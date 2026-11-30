@@ -292,6 +292,11 @@ fieldset {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 36%, rgba(255, 255, 255, 0) 60%);
   pointer-events: none;
 }
+/* Glass laid over a dark photo or band (the residence contact section): the
+   same rim and light, a brighter fill so it reads as frosted white, not grey. */
+.thumb-glass--bright {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88));
+}
 /* Tinted glass: the row under the thumb, and the chosen option. */
 .thumb-glass-tint {
   color: #fff;

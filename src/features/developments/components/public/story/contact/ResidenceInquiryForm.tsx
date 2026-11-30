@@ -18,7 +18,7 @@ interface ResidenceInquiryFormProps {
 }
 
 const INPUT =
-  'block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-red-500';
+  'block w-full rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-red-500';
 
 /** A chevron for the select, drawn the same in every browser (Safari's own select is flat). */
 const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`;
@@ -56,7 +56,7 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
         e.preventDefault();
         form.submit();
       }}
-      className={bare ? 'space-y-4' : 'space-y-4 rounded-3xl bg-white p-6 shadow-2xl sm:p-7'}
+      className={bare ? 'space-y-4' : 'thumb-glass thumb-glass--panel thumb-glass--bright relative space-y-4 rounded-[28px] p-6 sm:p-7'}
     >
       {!bare && <h3 id="inquiry-heading" className="font-display text-2xl font-medium text-slate-900">{t('story.inquiry.heading', 'Ask the sales team')}</h3>}
       <div className="grid gap-4 sm:grid-cols-2">
@@ -91,7 +91,7 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
       <button
         type="submit"
         disabled={form.sending}
-        className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60"
+        className="thumb-glass-tint inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 motion-reduce:transition-none"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
         {form.sending ? t('explorer.inquiry.sending', 'Sending…') : t('explorer.inquiry.submit', 'Send inquiry')}

@@ -35,14 +35,14 @@ export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, web
         <a
           href={tel}
           aria-label={t('story.bar.callNumber', { phone: contact?.phone, defaultValue: 'Call {{phone}}' })}
-          className="group mt-4 flex items-center gap-4 rounded-2xl bg-white p-3 pr-5 text-slate-950 shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          className="thumb-glass thumb-glass--panel thumb-glass--bright group relative mt-4 flex items-center gap-4 rounded-[22px] p-3 pr-5 text-slate-950 transition-transform active:scale-[0.98] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+          <span className="thumb-glass-tint flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
             <Phone className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="min-w-0">
             <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{t('story.cta.callNow', 'Call now')}</span>
-            <span className="block break-all text-2xl font-bold leading-tight tracking-tight tabular-nums sm:text-[1.7rem]">{contact?.phone}</span>
+            <span className="block whitespace-nowrap text-[1.35rem] font-bold leading-tight tracking-tight tabular-nums min-[400px]:text-2xl sm:text-[1.7rem]">{contact?.phone}</span>
           </span>
         </a>
       )}

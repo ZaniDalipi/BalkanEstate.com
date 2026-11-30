@@ -21,7 +21,7 @@ interface ResidenceContactBarProps {
 export const CONTACT_SECTION_ID = 'contact';
 
 const BUTTON =
-  'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
+  'relative inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-3 text-[15px] font-semibold transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none';
 
 /**
  * Phones and tablets: a bar fixed to the bottom of the screen, always one tap
@@ -52,11 +52,12 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
             animate={reduced ? { opacity: 1 } : { y: 0 }}
             exit={reduced ? { opacity: 0 } : { y: '110%' }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 pt-2.5 shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur-md md:left-(--sidebar-rail-w) lg:hidden"
-            style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom, 0px))' }}
+            // Floats above the home indicator, as iOS bars do: inset from the edges and the bottom.
+            className="fixed inset-x-3 z-30 md:left-[calc(var(--sidebar-rail-w)+0.75rem)] lg:hidden"
+            style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}
           >
-            <div className="mx-auto max-w-xl">
-              <div className="mb-2 flex items-center gap-2">
+            <div className="thumb-glass thumb-glass--panel relative mx-auto max-w-xl rounded-[28px] p-2.5">
+              <div className="mb-2 flex items-center gap-2 px-1.5">
                 <BuilderLogo name={company} url={development.builder?.logo?.url} size={28} />
                 <p className="min-w-0 truncate text-xs text-slate-600">
                   <span className="font-semibold text-slate-900">{who}</span>
@@ -67,16 +68,16 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
                   <a
                     href={tel}
                     aria-label={t('story.bar.callNumber', { phone: contact?.phone, defaultValue: 'Call {{phone}}' })}
-                    className={`${BUTTON} border border-slate-300 bg-white text-slate-900 hover:border-primary hover:text-primary`}
+                    className={`${BUTTON} thumb-glass text-slate-900`}
                   >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
                     {t('story.bar.call', 'Call')}
                   </a>
                 )}
                 <button
                   type="button"
                   onClick={() => (canAsk ? setAsking(true) : scrollToSection('units'))}
-                  className={`${BUTTON} bg-primary text-white hover:bg-primary-dark`}
+                  className={`${BUTTON} thumb-glass-tint`}
                 >
                   {canAsk ? <Send className="h-4 w-4" aria-hidden="true" /> : <ArrowDown className="h-4 w-4" aria-hidden="true" />}
                   {canAsk ? t('explorer.inquiry.submit', 'Send inquiry') : t('immersive.cta', 'View apartments')}

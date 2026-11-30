@@ -5,12 +5,10 @@ import { cn } from '@/src/lib/utils';
 import { telHref } from '../../../../utils/builderLinks';
 
 const VARIANT = {
-  /** On a white page. */
-  outline: 'border border-slate-300 bg-white text-slate-900 hover:border-primary hover:text-primary focus-visible:ring-primary',
+  /** The app's liquid glass (`thumb-glass`), on a white page or inside a glass bar. */
+  'glass-light': 'thumb-glass relative text-slate-900 hover:text-primary focus-visible:ring-primary',
   /** Over a photo. */
   glass: 'border border-white/30 bg-black/35 text-white backdrop-blur-md hover:bg-black/50 focus-visible:ring-white',
-  /** Beside a dark primary button. */
-  soft: 'bg-primary/[0.08] text-primary hover:bg-primary/15 focus-visible:ring-primary',
 } as const;
 
 interface CallSalesButtonProps {
@@ -42,7 +40,7 @@ export const CallSalesButton: React.FC<CallSalesButtonProps> = ({ phone, variant
         className
       )}
     >
-      <Phone className="h-4 w-4" aria-hidden="true" />
+      <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
       {phone}
     </a>
   );

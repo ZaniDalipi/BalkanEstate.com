@@ -102,7 +102,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companio
           ) : null}
         </div>
         <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white transition-colors duration-300 group-hover:bg-primary"
+          className="thumb-glass-tint flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
           aria-hidden="true"
         >
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none" />
