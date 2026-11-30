@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PublicUnit } from '../types';
-import { constructionStage, countUpValue, hasCoordinates, rangeOf, residenceChapters, residenceFigures, splitLead, unitMix } from './residenceStory';
+import { constructionStage, contactBarVisible, countUpValue, hasCoordinates, rangeOf, residenceChapters, residenceFigures, splitLead, unitMix } from './residenceStory';
 
 const unit = (over: Partial<PublicUnit>): PublicUnit =>
   ({ id: Math.random().toString(36), unitType: 'apartment', availability: 'available', listingIds: [], ...over }) as PublicUnit;
@@ -106,5 +106,15 @@ describe('residenceChapters', () => {
     expect(hasCoordinates({ lat: 41.3, lng: 19.8 })).toBe(true);
     expect(hasCoordinates({ lat: 41.3 })).toBe(false);
     expect(hasCoordinates({ lat: Number.NaN, lng: 1 })).toBe(false);
+  });
+});
+
+describe('contactBarVisible', () => {
+  it('shows once past the top picture, and hides while the contact section is on screen', () => {
+    expect(contactBarVisible(700, 5000, 800)).toBe(false);
+    expect(contactBarVisible(200, 5000, 800)).toBe(true);
+    expect(contactBarVisible(-4000, 300, 800)).toBe(false);
+    expect(contactBarVisible(-4000, null, 800)).toBe(true);
+    expect(contactBarVisible(null, null, 800)).toBe(false);
   });
 });

@@ -18,6 +18,7 @@ import { ResidenceSpecs } from './profile/ResidenceSpecs';
 import { ConstructionTimeline } from './profile/ConstructionTimeline';
 import { PaymentPlanChapter } from './profile/PaymentPlanChapter';
 import { ResidenceContactBand } from './ResidenceContactBand';
+import { ResidenceContactBar } from './contact/ResidenceContactBar';
 import { ResidenceFigures } from './ResidenceFigures';
 import { ResidenceStory } from './ResidenceStory';
 import { SectionIntro } from './SectionIntro';
@@ -92,6 +93,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
       <ResidenceLocation development={development} index={chapters.get('location')} />
 
       <ResidenceContactBand development={development} onViewHomes={() => scrollToSection('units')} types={story.mix} />
+      <ResidenceContactBar development={development} priceFrom={story.figures.priceFrom} currency={currency} />
     </div>
   );
 };

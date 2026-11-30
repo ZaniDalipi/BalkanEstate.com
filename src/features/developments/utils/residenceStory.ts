@@ -150,3 +150,13 @@ export const residenceChapters = (has: {
 /** Whether the residence has a map position. */
 export const hasCoordinates = (d: { lat?: number; lng?: number }): boolean =>
   typeof d.lat === 'number' && typeof d.lng === 'number' && Number.isFinite(d.lat) && Number.isFinite(d.lng);
+
+/**
+ * Whether the phone contact bar shows: once the reader has scrolled past the
+ * picture at the top (the story's top is in the upper part of the screen),
+ * and not while the contact section itself is on screen.
+ */
+export const contactBarVisible = (storyTop: number | null, contactTop: number | null, viewportHeight: number): boolean => {
+  if (storyTop === null || storyTop > viewportHeight * 0.6) return false;
+  return contactTop === null || contactTop > viewportHeight;
+};

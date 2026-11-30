@@ -1712,6 +1712,12 @@
       "accent": "ndërsa ndërtohet",
       "step": "Hapi {{n}}",
       "example": "Nga {{amount}}"
+    },
+    "bar": {
+      "label": "Kontaktoni ekipin e shitjeve",
+      "from": "Nga {{price}}",
+      "callNumber": "Telefononi {{phone}}",
+      "ask": "Pyetni"
     }
   },
   "profile": {

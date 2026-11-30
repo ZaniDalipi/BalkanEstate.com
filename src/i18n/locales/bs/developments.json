@@ -1724,6 +1724,12 @@
       "accent": "kako se gradi",
       "step": "Korak {{n}}",
       "example": "Od {{amount}}"
+    },
+    "bar": {
+      "label": "Kontaktirajte prodajni tim",
+      "from": "Od {{price}}",
+      "callNumber": "Pozovite {{phone}}",
+      "ask": "Pitajte"
     }
   },
   "profile": {

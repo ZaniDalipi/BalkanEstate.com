@@ -1712,6 +1712,12 @@
       "accent": "as it is built",
       "step": "Step {{n}}",
       "example": "From {{amount}}"
+    },
+    "bar": {
+      "label": "Contact the sales team",
+      "from": "From {{price}}",
+      "callNumber": "Call {{phone}}",
+      "ask": "Ask"
     }
   },
   "profile": {

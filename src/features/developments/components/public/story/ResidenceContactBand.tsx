@@ -10,6 +10,7 @@ import { SectionIntro } from './SectionIntro';
 import { Reveal } from './Reveal';
 import type { UnitMixRow } from '../../../utils/residenceStory';
 import { ResidenceInquiryForm } from './contact/ResidenceInquiryForm';
+import { CONTACT_SECTION_ID } from './contact/ResidenceContactBar';
 
 const GHOST =
   'inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
@@ -35,7 +36,7 @@ export const ResidenceContactBand: React.FC<ResidenceContactBandProps> = ({ deve
   const site = safeWebHref(development.website);
 
   return (
-    <section aria-labelledby="contact-heading" className="relative isolate mt-16 overflow-hidden rounded-[32px] bg-slate-950 px-6 py-16 sm:px-12 sm:py-24">
+    <section id={CONTACT_SECTION_ID} aria-labelledby="contact-heading" className="relative isolate mt-16 scroll-mt-24 overflow-hidden rounded-[32px] bg-slate-950 px-6 py-16 sm:px-12 sm:py-24">
       {photo && <img src={optimizeImageUrl(photo, { width: 1600 })} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" />}
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-slate-950 via-slate-950/85 to-primary/40" aria-hidden="true" />
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center">

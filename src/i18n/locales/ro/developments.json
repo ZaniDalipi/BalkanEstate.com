@@ -1724,6 +1724,12 @@
       "accent": "pe măsură ce se construiește",
       "step": "Pasul {{n}}",
       "example": "De la {{amount}}"
+    },
+    "bar": {
+      "label": "Contactați echipa de vânzări",
+      "from": "De la {{price}}",
+      "callNumber": "Sunați la {{phone}}",
+      "ask": "Întrebați"
     }
   },
   "profile": {
