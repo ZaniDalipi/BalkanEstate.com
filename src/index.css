@@ -2743,6 +2743,94 @@ html.reduce-motion .celebration-bar {
 }
 html.reduce-motion .be-page-fade { animation: none; }
 
+/* Sticky scroll stacks (home page featured listings and residences): each
+   card shrinks as the next slides over it. Run as a CSS scroll-driven
+   animation, so it moves in step with the scroll and the card layer is
+   painted once; from JS it trailed Safari's scrolling by a frame and WebKit
+   re-painted the whole card at every new scale. The list names the timeline,
+   useScrollStackTimeline.ts writes each slot's --stack-start/--stack-end, and
+   the card carries its end size in --stack-scale. Only where supported: other
+   browsers keep the JS version, and these classes are not set there. */
+@keyframes be-stack-shrink {
+  from { transform: scale(1); }
+  to   { transform: scale(var(--stack-scale, 1)); }
+}
+@supports (animation-timeline: --be-stack) {
+  .be-stack-list {
+    view-timeline: --be-stack block;
+  }
+  .be-stack-card {
+    transform-origin: top center;
+    animation: be-stack-shrink linear both;
+    /* After the shorthand, which resets it. */
+    animation-timeline: --be-stack;
+    animation-range: cover var(--stack-start, 0px) cover var(--stack-end, 1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .be-stack-card { animation: none; }
+}
+
+/* Testimonial fly-away (blocks/animated-cards-stack.tsx): each card lifts,
+   turns and fades over its share of the stack's scroll. Same timing as the
+   framer version; the drop-shadow stays still instead of re-blurring every
+   frame. `contain` 0–100% is the stack's top meeting the scrollport's top
+   until its bottom meets the scrollport's bottom (framer's
+   "start start → end end"). */
+@keyframes be-fly-card {
+  from { transform: translateZ(var(--fly-z, 0px)) translateY(0%) scale(1) rotate(var(--fly-rot-from, 0deg)); }
+  80%  { opacity: 1; }
+  to   { transform: translateZ(var(--fly-z, 0px)) translateY(-180%) scale(0.85) rotate(var(--fly-rot-to, 0deg)); opacity: 0; }
+}
+
+/* App showcase (ui/ContainerScroll.tsx): the tablet tips back from 20deg and
+   settles to size, the title lifts, the phone rises in. Over the section's
+   own exit-crossing range: its top meeting the scrollport's top until its
+   bottom does (framer's "start start → end start"). */
+@keyframes be-showcase-tablet {
+  from { transform: rotateX(20deg) scale(var(--showcase-scale-from, 1)); }
+  to   { transform: rotateX(0deg) scale(var(--showcase-scale-to, 1)); }
+}
+@keyframes be-showcase-header {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-100px); }
+}
+@keyframes be-showcase-phone {
+  0%   { transform: translateY(60px) scale(0.85) rotateX(20deg); opacity: 0; }
+  30%  { opacity: 1; }
+  50%  { transform: translateY(20px) scale(1) rotateX(10deg); }
+  100% { transform: translateY(-40px) scale(1) rotateX(0deg); opacity: 1; }
+}
+
+@supports (animation-timeline: --be-fly) {
+  .be-fly-stack {
+    view-timeline: --be-fly block;
+  }
+  .be-fly-card {
+    animation: be-fly-card linear both;
+    animation-timeline: --be-fly;
+    animation-range: contain var(--fly-from, 0%) contain var(--fly-to, 100%);
+  }
+
+  .be-showcase {
+    view-timeline: --be-showcase block;
+  }
+  .be-showcase-tablet,
+  .be-showcase-header,
+  .be-showcase-phone {
+    animation: be-showcase-tablet linear both;
+    animation-timeline: --be-showcase;
+    animation-range: exit-crossing 0% exit-crossing 100%;
+  }
+  /* Keeps the inner mouse tilt in the same 3D space as the scroll tilt. */
+  .be-showcase-tablet,
+  .be-showcase-phone {
+    transform-style: preserve-3d;
+  }
+  .be-showcase-header { animation-name: be-showcase-header; }
+  .be-showcase-phone  { animation-name: be-showcase-phone; }
+}
+
 /* No grey flash on tap in mobile Safari/Chrome; pressed states come from the
    app's own press feedback instead. */
 html {

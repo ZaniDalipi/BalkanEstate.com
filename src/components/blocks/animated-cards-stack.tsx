@@ -9,6 +9,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { cn } from '@/src/lib/utils';
+import { supportsScrollDrivenAnimations } from '@/src/shared/hooks/useScrollStackTimeline';
 
 const cardVariants = cva('absolute will-change-transform', {
   variants: {
@@ -40,6 +41,8 @@ interface CardStickyProps
 
 interface ContainerScrollContextValue {
   scrollYProgress: MotionValue<number>;
+  /** The cards run as CSS scroll-driven animations (index.css → testimonial fly-away). */
+  cssDriven: boolean;
 }
 
 const ContainerScrollContext = React.createContext<
@@ -62,6 +65,7 @@ export const ContainerScroll: React.FC<
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const containerRef = React.useRef<HTMLElement>(null);
   const [, forceUpdate] = React.useState(0);
+  const [cssDriven] = React.useState(supportsScrollDrivenAnimations);
 
   // Find the nearest scrollable ancestor so useScroll tracks the correct
   // container (e.g. when the page scrolls inside a <main> with overflow-y-auto
@@ -89,10 +93,10 @@ export const ContainerScroll: React.FC<
   });
 
   return (
-    <ContainerScrollContext.Provider value={{ scrollYProgress }}>
+    <ContainerScrollContext.Provider value={{ scrollYProgress, cssDriven }}>
       <div
         ref={scrollRef}
-        className={cn('relative min-h-svh w-full', className)}
+        className={cn('relative min-h-svh w-full', cssDriven && 'be-fly-stack', className)}
         style={{ perspective: '1000px', ...style }}
         {...props}
       >
@@ -138,18 +142,79 @@ export const CardTransformed = React.forwardRef<
     },
     ref
   ) => {
-    const { scrollYProgress } = useContainerScrollContext();
+    const { scrollYProgress, cssDriven } = useContainerScrollContext();
+    const { start, extendedEnd, initialRotation, flyAwayRotation } = cardFlight(index, arrayLength, incrementRotation);
 
-    const start = index / (arrayLength + 1);
-    const end = (index + 1) / (arrayLength + 1);
+    // The same flight as below, run by CSS: in step with the scroll, and
+    // without a drop-shadow re-blurred (and the card re-painted) every frame,
+    // which is what made this stack judder in Safari.
+    if (cssDriven) {
+      const flight = {
+        '--fly-from': `${(start * 100).toFixed(2)}%`,
+        '--fly-to': `${(extendedEnd * 100).toFixed(2)}%`,
+        '--fly-z': `${index * incrementZ}px`,
+        '--fly-rot-from': `${initialRotation}deg`,
+        '--fly-rot-to': `${flyAwayRotation}deg`,
+      } as React.CSSProperties;
+      // A motion.div only so the same props pass through; nothing here is animated by JS.
+      return (
+        <motion.div
+          ref={ref}
+          style={{
+            top: index * incrementY,
+            backfaceVisibility: 'hidden',
+            zIndex: (arrayLength - index) * incrementZ,
+            filter: variant === 'light' ? 'drop-shadow(0px 8px 24px rgba(0,0,0,0.15))' : undefined,
+            ...flight,
+            ...style,
+          }}
+          className={cn('be-fly-card', cardVariants({ variant, className }))}
+          {...props}
+        />
+      );
+    }
 
-    // Extend the active range so each card has more scroll distance
-    const extendedEnd = Math.min(end + (end - start) * 0.4, 1);
+    return (
+      <MotionCard
+        ref={ref}
+        {...{ scrollYProgress, index, arrayLength, incrementY, incrementZ, start, extendedEnd, initialRotation, flyAwayRotation, className, variant, style, ...props }}
+      />
+    );
+  }
+);
+CardTransformed.displayName = 'CardTransformed';
+
+/** Where a card's flight starts and ends (fractions of the stack's scroll) and how it turns. */
+const cardFlight = (index: number, arrayLength: number, incrementRotation: number) => {
+  const start = index / (arrayLength + 1);
+  const end = (index + 1) / (arrayLength + 1);
+  // Extend the active range so each card has more scroll distance
+  const extendedEnd = Math.min(end + (end - start) * 0.4, 1);
+  // Each card starts with a fan rotation (index * step) and flies away with extra tilt
+  const initialRotation = index * incrementRotation;
+  const flyAwayRotation = incrementRotation === 0 ? 0 : initialRotation + 15;
+  return { start, extendedEnd, initialRotation, flyAwayRotation };
+};
+
+interface MotionCardProps extends HTMLMotionProps<'div'>, VariantProps<typeof cardVariants> {
+  scrollYProgress: MotionValue<number>;
+  index: number;
+  arrayLength: number;
+  incrementY: number;
+  incrementZ: number;
+  start: number;
+  extendedEnd: number;
+  initialRotation: number;
+  flyAwayRotation: number;
+}
+
+/** Fallback for browsers without scroll-driven animations: framer reads the scroll. */
+const MotionCard = React.forwardRef<HTMLDivElement, MotionCardProps>(
+  (
+    { scrollYProgress, index, arrayLength, incrementY, incrementZ, start, extendedEnd, initialRotation, flyAwayRotation, className, variant, style, ...props },
+    ref
+  ) => {
     const range = React.useMemo(() => [start, extendedEnd], [start, extendedEnd]);
-
-    // Each card starts with a fan rotation (index * step) and flies away with extra tilt
-    const initialRotation = index * incrementRotation;
-    const flyAwayRotation = incrementRotation === 0 ? 0 : initialRotation + 15;
 
     // Cards start at normal size and scale down slightly as they fly away
     const scale = useTransform(scrollYProgress, range, [1, 0.85]);
@@ -199,7 +264,7 @@ export const CardTransformed = React.forwardRef<
     );
   }
 );
-CardTransformed.displayName = 'CardTransformed';
+MotionCard.displayName = 'MotionCard';
 
 export const ReviewStars = React.forwardRef<HTMLDivElement, ReviewProps>(
   ({ rating, maxRating = 5, className, ...props }, ref) => {

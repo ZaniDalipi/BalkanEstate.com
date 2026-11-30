@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import { StickyStackSlot } from '@/src/components/ui/StickyStackSlot';
+import { useScrollStackTimeline } from '@/src/shared/hooks/useScrollStackTimeline';
 import { usePublicDevelopments } from '@/src/features/developments/hooks/useDevelopments';
 import { HomeSectionHeader } from '../HomeSectionHeader';
 import { ResidenceStackCard } from './ResidenceStackCard';
@@ -18,6 +19,9 @@ const SHOWN = 5;
 const HomeResidencesSection: React.FC = () => {
   const { t } = useTranslation('home');
   const { developments, total, isLoading, error } = usePublicDevelopments({ limit: SHOWN });
+  const listRef = useRef<HTMLDivElement>(null);
+  // framer's "start start → end start": the line is the top edge.
+  const cssDriven = useScrollStackTimeline(listRef, 0, developments.length > 0);
   const all = { label: total > SHOWN ? t('residences.viewAllCount', { n: total, defaultValue: 'All {{n}} residences' }) : t('residences.viewAll', 'All residences'), to: paths.developments() };
 
   if (error) {
@@ -34,9 +38,9 @@ const HomeResidencesSection: React.FC = () => {
   return (
     <section aria-labelledby="home-residences-heading" className="bg-white pt-12">
       <HomeSectionHeader id="home-residences-heading" title={t('residences.title', 'New residences')} subtitle={t('residences.subtitle', 'Explore new buildings floor by floor and pick your apartment.')} action={all} />
-      <div style={{ paddingBottom: Math.max(0, developments.length - 1) * 24 + 48 }}>
+      <div ref={listRef} className={cssDriven ? 'be-stack-list' : undefined} style={{ paddingBottom: Math.max(0, developments.length - 1) * 24 + 48 }}>
         {developments.map((d, i) => (
-          <StickyStackSlot key={d.id} index={i} total={developments.length}>
+          <StickyStackSlot key={d.id} index={i} total={developments.length} cssDriven={cssDriven}>
             <ResidenceStackCard development={d} />
           </StickyStackSlot>
         ))}

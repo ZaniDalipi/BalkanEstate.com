@@ -6,6 +6,7 @@ import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
 import { formatCityPlace } from '@/shared/geo';
 import { resolveConstruction } from '@/shared/property/construction';
 import { statsForType, type StatKey } from '@/shared/property/typeAttributes';
+import { useScrollStackTimeline } from '@/src/shared/hooks/useScrollStackTimeline';
 import { resolveDisplayArea } from '@/shared/property/area';
 import type { TFunction } from 'i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
@@ -159,7 +160,7 @@ const CARD_COLORS = [
     'rgba(239, 68, 68, 0.7)',
 ];
 
-const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: boolean }> = ({ property, index, totalCards, color, onClick, isMobile = false }) => {
+const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: boolean; cssDriven?: boolean }> = ({ property, index, totalCards, color, onClick, isMobile = false, cssDriven = false }) => {
     const { t } = useTranslation(['home']);
     const construction = resolveConstruction(property);
     const cardRef = useRef<HTMLDivElement>(null);
@@ -170,12 +171,13 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
         return `${symbol}${price.toLocaleString()}`;
     };
 
+    const targetScale = 1 - (totalCards - index) * 0.04;
+
     useEffect(() => {
         const card = cardRef.current;
         const container = containerRef.current;
-        if (!card || !container) return;
-
-        const targetScale = 1 - (totalCards - index) * 0.04;
+        // CSS runs the shrink where the browser can (see useScrollStackTimeline).
+        if (!card || !container || cssDriven) return;
 
         gsap.set(card, {
             scale: 1,
@@ -200,7 +202,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
         return () => {
             trigger.kill();
         };
-    }, [index, totalCards]);
+    }, [targetScale, cssDriven]);
 
     return (
         <div
@@ -220,7 +222,9 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
             <div
                 ref={cardRef}
                 onClick={onClick}
+                className={cssDriven ? 'be-stack-card' : undefined}
                 style={{
+                    ...(cssDriven ? { '--stack-scale': targetScale } as React.CSSProperties : null),
                     position: 'relative',
                     width: isMobile ? '92%' : '75%',
                     maxWidth: '960px',
@@ -728,6 +732,9 @@ export const StackedCards: React.FC<StackedCardsProps> = ({
 }) => {
     const { t } = useTranslation(['home']);
     const isMobile = useIsMobile();
+    const listRef = useRef<HTMLDivElement>(null);
+    // GSAP's "top center → bottom center": the line is halfway down.
+    const cssDriven = useScrollStackTimeline(listRef, 0.5, properties.length > 0);
     const displayTitle = title ?? t('featured.title');
     const displaySubtitle = subtitle ?? t('featured.subtitle');
 
@@ -809,6 +816,8 @@ export const StackedCards: React.FC<StackedCardsProps> = ({
                 below gives it somewhere to land instead of running into the next
                 section. */}
             <div
+                ref={listRef}
+                className={cssDriven ? 'be-stack-list' : undefined}
                 style={{
                     width: '100%',
                     paddingBottom: `${Math.max(0, Math.min(properties.length, 6) - 1) * 25 + 48}px`,
@@ -823,6 +832,7 @@ export const StackedCards: React.FC<StackedCardsProps> = ({
                         color={CARD_COLORS[index % CARD_COLORS.length]}
                         onClick={() => onPropertyClick(property)}
                         isMobile={isMobile}
+                        cssDriven={cssDriven}
                     />
                 ))}
             </div>
