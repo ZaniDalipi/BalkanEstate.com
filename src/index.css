@@ -16,6 +16,8 @@
 @theme {
   /* Font Family */
   --font-sans: 'Inter', sans-serif;
+  /* Editorial headings (residence pages). Georgia covers Greek, which Playfair lacks. */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   /* Primary Colors */
   --color-primary: #0252CD;

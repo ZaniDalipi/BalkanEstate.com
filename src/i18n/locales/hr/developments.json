@@ -1626,5 +1626,66 @@
     "inactive": "Nije aktivna u imeniku, pa kupci zasad vide polja ispod.",
     "view": "Pogledaj njezinu stranicu",
     "unlink": "Odveži"
+  },
+  "story": {
+    "figures": {
+      "label": "Rezidencija u brojkama",
+      "homes": "Stanovi",
+      "available": "Trenutačno dostupno",
+      "floors": "Katovi",
+      "area": "Veličine",
+      "priceFrom": "Cijene od"
+    },
+    "about": {
+      "eyebrow": "O projektu",
+      "title": "{{accent}} u mjestu {{place}}",
+      "accent": "Novi način života"
+    },
+    "mix": {
+      "eyebrow": "Tipovi stanova",
+      "title": "Dom za {{accent}}",
+      "accent": "svako poglavlje života",
+      "lead": "Od kompaktnih garsonijera do prostranih obiteljskih stanova. Odaberite tip i pogledajte svaki stan koji je još u prodaji.",
+      "studio": "Garsonijera",
+      "size": "Površina",
+      "view": "Pogledaj ove stanove",
+      "availableOf": "Dostupno {{available}} od {{total}}"
+    },
+    "details": {
+      "eyebrow": "Pojedinosti projekta",
+      "title": "Sve {{accent}}",
+      "accent": "na jednom mjestu",
+      "basement": "Podzemne etaže",
+      "pricePerSqm": "Cijena po m² od",
+      "address": "Adresa",
+      "developer": "Investitor"
+    },
+    "progress": {
+      "title": "Napredak gradnje",
+      "now": "Trenutačna faza"
+    },
+    "amenities": {
+      "eyebrow": "Život ovdje",
+      "title": "Svaki detalj, {{accent}}",
+      "accent": "pomno osmišljen"
+    },
+    "buildings": {
+      "title": "Upoznajte {{accent}}",
+      "accent": "svaku zgradu"
+    },
+    "units": {
+      "title": "Odaberite {{accent}}",
+      "accent": "svoj dom"
+    },
+    "location": {
+      "title": "Život u mjestu {{accent}}"
+    },
+    "cta": {
+      "eyebrow": "Javite nam se",
+      "title": "Pronađite {{accent}} u rezidenciji {{name}}",
+      "accent": "svoj novi dom",
+      "lead": "Pregledajte stanove koji su još dostupni ili razgovarajte s prodajnim timom. Rado će odgovoriti na svako pitanje o rezidenciji.",
+      "contact": "Vaš kontakt"
+    }
   }
 }

@@ -1626,5 +1626,66 @@
     "inactive": "Nije aktivna u imeniku, pa kupci za sada vide polja ispod.",
     "view": "Pogledaj njenu stranicu",
     "unlink": "Odveži"
+  },
+  "story": {
+    "figures": {
+      "label": "Rezidencija u brojkama",
+      "homes": "Stanovi",
+      "available": "Trenutno dostupno",
+      "floors": "Spratovi",
+      "area": "Veličine",
+      "priceFrom": "Cijene od"
+    },
+    "about": {
+      "eyebrow": "O projektu",
+      "title": "{{accent}} u mjestu {{place}}",
+      "accent": "Novi način života"
+    },
+    "mix": {
+      "eyebrow": "Tipovi stanova",
+      "title": "Dom za {{accent}}",
+      "accent": "svako poglavlje života",
+      "lead": "Od kompaktnih garsonjera do prostranih porodičnih stanova. Izaberite tip da vidite svaki stan koji je još u prodaji.",
+      "studio": "Garsonjera",
+      "size": "Površina",
+      "view": "Pogledaj ove stanove",
+      "availableOf": "Dostupno {{available}} od {{total}}"
+    },
+    "details": {
+      "eyebrow": "Detalji projekta",
+      "title": "Sve {{accent}}",
+      "accent": "na jednom mjestu",
+      "basement": "Podzemni nivoi",
+      "pricePerSqm": "Cijena po m² od",
+      "address": "Adresa",
+      "developer": "Investitor"
+    },
+    "progress": {
+      "title": "Napredak gradnje",
+      "now": "Trenutna faza"
+    },
+    "amenities": {
+      "eyebrow": "Život ovdje",
+      "title": "Svaki detalj, {{accent}}",
+      "accent": "pažljivo osmišljen"
+    },
+    "buildings": {
+      "title": "Upoznajte {{accent}}",
+      "accent": "svaku zgradu"
+    },
+    "units": {
+      "title": "Izaberite {{accent}}",
+      "accent": "svoj dom"
+    },
+    "location": {
+      "title": "Život u mjestu {{accent}}"
+    },
+    "cta": {
+      "eyebrow": "Kontaktirajte nas",
+      "title": "Pronađite {{accent}} u rezidenciji {{name}}",
+      "accent": "svoj novi dom",
+      "lead": "Pregledajte stanove koji su još dostupni ili razgovarajte sa prodajnim timom. Rado će odgovoriti na svako pitanje o rezidenciji.",
+      "contact": "Vaš kontakt"
+    }
   }
 }

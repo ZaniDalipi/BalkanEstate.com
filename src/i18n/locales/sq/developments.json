@@ -1614,5 +1614,66 @@
     "inactive": "Nuk është aktive në drejtori, ndaj blerësit shohin fushat më poshtë tani për tani.",
     "view": "Shiko faqen e saj",
     "unlink": "Shkëput"
+  },
+  "story": {
+    "figures": {
+      "label": "Rezidenca në shifra",
+      "homes": "Shtëpi",
+      "available": "Në dispozicion tani",
+      "floors": "Kate",
+      "area": "Sipërfaqet",
+      "priceFrom": "Çmimet nga"
+    },
+    "about": {
+      "eyebrow": "Rreth projektit",
+      "title": "{{accent}} në {{place}}",
+      "accent": "Një mënyrë e re jetese"
+    },
+    "mix": {
+      "eyebrow": "Llojet e apartamenteve",
+      "title": "Një shtëpi për {{accent}}",
+      "accent": "çdo kapitull të jetës",
+      "lead": "Nga studio kompakte deri te shtëpi të gjera familjare. Zgjidhni një lloj për të parë çdo apartament që është ende në shitje.",
+      "studio": "Garsoniere",
+      "size": "Sipërfaqja",
+      "view": "Shiko këto shtëpi",
+      "availableOf": "{{available}} nga {{total}} në dispozicion"
+    },
+    "details": {
+      "eyebrow": "Detajet e projektit",
+      "title": "Gjithçka {{accent}}",
+      "accent": "me një shikim",
+      "basement": "Nivele nëntokësore",
+      "pricePerSqm": "Çmimi për m² nga",
+      "address": "Adresa",
+      "developer": "Zhvilluesi"
+    },
+    "progress": {
+      "title": "Ecuria e ndërtimit",
+      "now": "Faza aktuale"
+    },
+    "amenities": {
+      "eyebrow": "Të jetosh këtu",
+      "title": "Çdo detaj, {{accent}}",
+      "accent": "i menduar me kujdes"
+    },
+    "buildings": {
+      "title": "Njihuni me {{accent}}",
+      "accent": "secilën ndërtesë"
+    },
+    "units": {
+      "title": "Zgjidhni {{accent}}",
+      "accent": "shtëpinë tuaj"
+    },
+    "location": {
+      "title": "Jeta në {{accent}}"
+    },
+    "cta": {
+      "eyebrow": "Na kontaktoni",
+      "title": "Gjeni {{accent}} në {{name}}",
+      "accent": "shtëpinë tuaj të re",
+      "lead": "Shfletoni shtëpitë që janë ende në dispozicion ose bisedoni me ekipin e shitjeve. Ata do t’u përgjigjen me kënaqësi të gjitha pyetjeve për rezidencën.",
+      "contact": "Kontakti juaj"
+    }
   }
 }

@@ -1,11 +1,17 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MapPin } from 'lucide-react';
 import type { Development } from '../../types';
+import { mapsSearchHref } from '../../utils/builderLinks';
+import { ACCENT } from './story/AccentTitle';
+import { SectionIntro } from './story/SectionIntro';
 
 const Map3DBuildings = lazy(() => import('@/features/map/components/Map3DBuildings'));
 
 interface ResidenceLocationProps {
   development: Development;
+  /** Chapter number in the page, e.g. "06". */
+  index?: string;
 }
 
 /** Mount the heavy WebGL map only once it is close to the viewport. */
@@ -40,7 +46,7 @@ function useNearViewport<T extends HTMLElement>(ref: React.RefObject<T | null>):
  * when the development has no coordinates. The map is lazy-loaded and only
  * mounts near the viewport, so it never costs visitors who don't scroll to it.
  */
-export const ResidenceLocation: React.FC<ResidenceLocationProps> = ({ development }) => {
+export const ResidenceLocation: React.FC<ResidenceLocationProps> = ({ development, index }) => {
   const { t } = useTranslation('developments');
   const ref = useRef<HTMLDivElement>(null);
   const near = useNearViewport(ref);
@@ -57,11 +63,26 @@ export const ResidenceLocation: React.FC<ResidenceLocationProps> = ({ developmen
   const heightClassName = 'h-[420px] sm:h-[520px]';
 
   return (
-    <section id="location" aria-labelledby="location-heading" className="mt-10 scroll-mt-20">
-      <h2 id="location-heading" className="mb-4 text-2xl font-bold text-foreground">
-        {t('detail.location')}
-      </h2>
-      <div ref={ref} className="overflow-hidden rounded-2xl border border-border">
+    <section id="location" aria-labelledby="location-heading" className="scroll-mt-24 py-16 sm:py-24">
+      <SectionIntro
+        index={index}
+        eyebrow={t('detail.location', 'Location')}
+        title={t('story.location.title', { accent: ACCENT, defaultValue: 'Life in {{accent}}' })}
+        accent={development.municipality || development.city}
+        titleId="location-heading"
+      />
+      {address && (
+        <a
+          href={mapsSearchHref(address)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-slate-700 underline-offset-4 hover:text-primary hover:underline"
+        >
+          <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+          {address}
+        </a>
+      )}
+      <div ref={ref} className="mt-8 overflow-hidden rounded-[28px] border border-slate-200 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.5)]">
         {near ? (
           <Suspense
             fallback={<div className={`${heightClassName} animate-pulse bg-muted`} aria-hidden="true" />}

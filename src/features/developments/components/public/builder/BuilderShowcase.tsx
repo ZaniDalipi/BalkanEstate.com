@@ -38,7 +38,7 @@ export const BuilderShowcase: React.FC<BuilderShowcaseProps> = ({ builder, onOpe
         <div className="relative z-10 -mt-10 flex items-start gap-4">
           <BuilderLogo name={builder.name} url={builder.logo?.url} size={88} className="shadow-lg ring-4 ring-white" />
           <div className="min-w-0 flex-1 pt-11">
-            <h2 id="builder-public-heading" className="break-words text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{builder.name}</h2>
+            <h2 id="builder-public-heading" className="break-words font-display text-2xl font-medium tracking-tight text-slate-900 sm:text-3xl">{builder.name}</h2>
             {builder.tagline && <p className="text-sm text-slate-600">{builder.tagline}</p>}
           </div>
         </div>

@@ -1626,5 +1626,66 @@
     "inactive": "Nu este activă în catalog, așa că deocamdată cumpărătorii văd câmpurile de mai jos.",
     "view": "Vezi pagina ei",
     "unlink": "Dezleagă"
+  },
+  "story": {
+    "figures": {
+      "label": "Rezidența în cifre",
+      "homes": "Locuințe",
+      "available": "Disponibile acum",
+      "floors": "Etaje",
+      "area": "Suprafețe",
+      "priceFrom": "Prețuri de la"
+    },
+    "about": {
+      "eyebrow": "Despre proiect",
+      "title": "{{accent}} în {{place}}",
+      "accent": "Un nou mod de a locui"
+    },
+    "mix": {
+      "eyebrow": "Tipuri de apartamente",
+      "title": "O casă pentru {{accent}}",
+      "accent": "fiecare etapă a vieții",
+      "lead": "De la garsoniere compacte la locuințe spațioase pentru familie. Alegeți un tip pentru a vedea fiecare apartament încă de vânzare.",
+      "studio": "Garsonieră",
+      "size": "Suprafață",
+      "view": "Vezi aceste locuințe",
+      "availableOf": "{{available}} din {{total}} disponibile"
+    },
+    "details": {
+      "eyebrow": "Detaliile proiectului",
+      "title": "Totul {{accent}}",
+      "accent": "dintr-o privire",
+      "basement": "Niveluri subterane",
+      "pricePerSqm": "Preț pe m² de la",
+      "address": "Adresă",
+      "developer": "Dezvoltator"
+    },
+    "progress": {
+      "title": "Stadiul construcției",
+      "now": "Etapa actuală"
+    },
+    "amenities": {
+      "eyebrow": "Viața aici",
+      "title": "Fiecare detaliu, {{accent}}",
+      "accent": "atent gândit"
+    },
+    "buildings": {
+      "title": "Descoperiți {{accent}}",
+      "accent": "fiecare clădire"
+    },
+    "units": {
+      "title": "Alegeți {{accent}}",
+      "accent": "casa dvs."
+    },
+    "location": {
+      "title": "Viața în {{accent}}"
+    },
+    "cta": {
+      "eyebrow": "Contactați-ne",
+      "title": "Găsiți-vă {{accent}} în {{name}}",
+      "accent": "noua casă",
+      "lead": "Răsfoiți locuințele încă disponibile sau vorbiți cu echipa de vânzări. Vă vor răspunde cu plăcere la orice întrebare despre rezidență.",
+      "contact": "Persoana de contact"
+    }
   }
 }
