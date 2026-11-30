@@ -105,7 +105,8 @@
     "cancelConfirmBody": "Vaši izbori će biti izgubljeni. Novi pregled možete pokrenuti bilo kada.",
     "cancelConfirmYes": "Da, otkaži",
     "cancelConfirmNo": "Nastavi pregled",
-    "failed": "Preuzimanje oglasa nije uspjelo."
+    "failed": "Preuzimanje oglasa nije uspjelo.",
+    "emptyNewOnly": "Svi oglasi sa ovog izvora su već uvezeni ili su u vašim nacrtima."
   },
   "adapter": {
     "rss": "RSS / Atom izvor",
@@ -393,5 +394,11 @@
     "missingSelectors": "Ovaj feed ne zna kako pronaći oglase na stranici. Ponovno ga postavite s adrese web stranice.",
     "missingListingUrls": "Ovaj feed nema stranica oglasa za čitanje. Ponovno ga postavite s adrese web stranice.",
     "notAnObject": "Postavke feeda moraju biti JSON objekt, npr. { \"endpoint\": \"https://…\" }."
+  },
+  "batch": {
+    "label": "Preuzmi",
+    "all": "Svi oglasi",
+    "size": "{{count}} oglasa",
+    "newOnly": "Preskoči oglase koje već imam"
   }
 }

@@ -35,6 +35,10 @@ interface HtmlScrapeAdapterConfig {
   usePlaywright?: boolean;
 }
 
+/** The listing was imported before (known by its id or its page URL). */
+const isSkipped = (stub: RawListing, skip: ReadonlySet<string>): boolean =>
+  skip.has(stub.id) || (stub.url !== undefined && skip.has(stub.url));
+
 /** Default cap for concurrent detail-page fetches against the same source. */
 const DEFAULT_DETAIL_CONCURRENCY = 4;
 const DEFAULT_MAX_PAGES = 500;
@@ -111,6 +115,8 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     options: FetchOptions
   ): Promise<RawListing[]> {
     const indexUrls = Array.from(new Set([cfg.indexUrl, ...(cfg.indexUrls ?? [])]));
+    const skip = options.skip;
+    const include = skip?.size ? (stub: RawListing) => !isSkipped(stub, skip) : undefined;
     const all: RawListing[] = [];
     const seen = new Set<string>();
     let blocked: BotChallengeError | null = null;
@@ -128,6 +134,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
             pageStart: indexUrl === cfg.indexUrl ? cfg.pageStart : undefined,
             maxPages: cfg.maxPages ?? DEFAULT_MAX_PAGES,
             limit: limit ? limit - all.length : undefined,
+            include,
             deadline,
           },
           // Per-page progress so the UI shows "N listings found" while pages load.
@@ -151,7 +158,8 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     if (!sitemap?.urls.length) {
       throw new Error(`${blocked.message}, and it has no sitemap listing its properties.`);
     }
-    const urls = limit ? sitemap.urls.slice(0, limit) : sitemap.urls;
+    const fresh = skip?.size ? sitemap.urls.filter((url) => !skip.has(url)) : sitemap.urls;
+    const urls = limit ? fresh.slice(0, limit) : fresh;
     return urls.map((url) => ({ id: url, url, raw: { url } }));
   }
 

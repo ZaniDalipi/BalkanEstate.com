@@ -153,7 +153,8 @@
     "cancelConfirmBody": "Your selections will be lost. You can start a new preview anytime.",
     "cancelConfirmYes": "Yes, cancel",
     "cancelConfirmNo": "Keep reviewing",
-    "failed": "Fetching the listings failed."
+    "failed": "Fetching the listings failed.",
+    "emptyNewOnly": "Every listing on this source is already imported or in your drafts."
   },
   "adapter": {
     "rss": "RSS / Atom feed",
@@ -394,5 +395,11 @@
     "missingSelectors": "This feed doesn't know how to find listings on the page. Set it up again from the website's address.",
     "missingListingUrls": "This feed has no listing pages to read. Set it up again from the website's address.",
     "notAnObject": "Feed settings must be a JSON object, like { \"endpoint\": \"https://…\" }."
+  },
+  "batch": {
+    "label": "Fetch",
+    "all": "All listings",
+    "size": "{{count}} listings",
+    "newOnly": "Skip listings I already have"
   }
 }

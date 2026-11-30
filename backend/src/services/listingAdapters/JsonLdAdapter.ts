@@ -4,6 +4,7 @@ import { isValidListingItem } from '../listingNormalizerService';
 import { looksLikeListingPath } from '../listingDetectorService';
 import { listingJsonLdNodes } from '../listingAttributes/jsonLdNodes';
 import { isBotChallengePage } from './htmlScrape/indexPages';
+import { nextHrefFromSelector } from './htmlScrape/crawlIndexPages';
 import { httpGet } from './httpClient';
 import { discoverSitemapUrls } from './sitemap';
 import { usableAdapterConfig } from './adapterConfig';
@@ -127,7 +128,7 @@ export class JsonLdAdapter implements SourceAdapter {
           urls.push(abs);
         });
         if (cfg.nextPageSelector) {
-          const nextHref = $(cfg.nextPageSelector).attr('href');
+          const nextHref = nextHrefFromSelector($, cfg.nextPageSelector);
           current = nextHref ? resolveUrl(pageUrl, nextHref) : undefined;
         } else {
           current = undefined;
@@ -135,6 +136,12 @@ export class JsonLdAdapter implements SourceAdapter {
       }
     } else {
       throw new Error(`JsonLdAdapter: provide listingUrls OR (indexUrl + linkSelector) (source ${source.slug})`);
+    }
+
+    // Listings imported before are passed over without reading their pages.
+    if (options.skip?.size) {
+      const skip = options.skip;
+      urls = urls.filter((u) => !skip.has(u));
     }
 
     // Report total URL count before starting individual page fetches so the

@@ -1,5 +1,6 @@
 import Property from '../models/Property';
 import { getAdapter } from './listingAdapters';
+import { knownListingIds } from './knownListingIds';
 import type { IListingSource } from '../models/ListingSource';
 import type { FetchOptions, RawListing } from './listingAdapters/types';
 import { extractMappedFields, parsePriceAmount } from './listingNormalizerService';
@@ -148,13 +149,38 @@ const extractPreviewItem = (raw: RawListing, source: IListingSource): Omit<Previ
 
 export interface PreviewResult { previewId: string; items: PreviewListing[]; fetched: number }
 
+/** How much of a feed one preview fetches. */
+export interface PreviewPlan {
+  /** At most this many listings. */
+  limit: number;
+  /** Leave out the listings already imported, so `limit` counts only new ones (the next batch). */
+  newOnly?: boolean;
+}
+
+/** Adapters that pass over `skip` themselves, before reading any listing page. */
+const SKIPPING_ADAPTERS = new Set(['htmlScrape', 'jsonLd']);
+
+/** Fetch the feed for the plan; with `newOnly`, only listings not imported yet. */
+const fetchForPlan = async (
+  source: IListingSource,
+  plan: PreviewPlan,
+  onProgress?: FetchOptions['onProgress']
+): Promise<RawListing[]> => {
+  const adapter = getAdapter(source);
+  if (!plan.newOnly) return adapter.fetchListings(source, { limit: plan.limit, onProgress });
+  const skip = await knownListingIds(source);
+  // Feeds read in one go (JSON, XML, RSS) are cheap: fetch past the known ones, then drop them.
+  const limit = SKIPPING_ADAPTERS.has(source.adapterType) ? plan.limit : plan.limit + skip.size;
+  const raws = await adapter.fetchListings(source, { limit, skip, onProgress });
+  return raws.filter((r) => !skip.has(r.id) && !(r.url && skip.has(r.url))).slice(0, plan.limit);
+};
+
 export const previewSource = async (
   source: IListingSource,
-  limit: number,
+  plan: PreviewPlan,
   onProgress?: FetchOptions['onProgress']
 ): Promise<PreviewResult> => {
-  const adapter = getAdapter(source);
-  const allRaws = await adapter.fetchListings(source, { limit, onProgress });
+  const allRaws = await fetchForPlan(source, plan, onProgress);
 
   // Drop items whose fetched detail page has no real-estate content signals.
   // Items without detailHtml pass through (URL-based filtering already applied

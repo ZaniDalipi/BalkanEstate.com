@@ -1,7 +1,7 @@
 import type { IListingSource } from '../models/ListingSource';
 import { createJobStore, type JobRecord } from './backgroundJobs';
 import type { FetchOptions } from './listingAdapters/types';
-import { previewSource, type PreviewResult } from './listingPreviewService';
+import { previewSource, type PreviewPlan, type PreviewResult } from './listingPreviewService';
 
 /**
  * Fetching a whole feed (every catalogue page, then every listing's page at a
@@ -39,7 +39,7 @@ const toPublic = (job: JobRecord<PreviewCounts, PreviewResult>): PreviewJob => {
 
 export type PreviewRunner = (
   source: IListingSource,
-  limit: number,
+  plan: PreviewPlan,
   onProgress: NonNullable<FetchOptions['onProgress']>
 ) => Promise<PreviewResult>;
 
@@ -47,12 +47,12 @@ export type PreviewRunner = (
 export const startPreviewJob = (
   source: IListingSource,
   userId: string,
-  limit: number,
+  plan: PreviewPlan,
   run: PreviewRunner = previewSource
 ): PreviewJob =>
   toPublic(
     store.start(String(source._id), userId, (update) =>
-      run(source, limit, (found, detailsFetched) =>
+      run(source, plan, (found, detailsFetched) =>
         update((p) => ({ found: Math.max(p.found, found), detailsFetched }))
       )
     )

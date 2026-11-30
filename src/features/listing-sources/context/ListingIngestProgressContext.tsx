@@ -5,6 +5,7 @@ import {
   type PreviewListing,
   type ImportJob,
   type PreviewJob,
+  type FetchPlan,
   confirmMyListingSourceImport,
   getMyListingSourceImportJob,
   getMyListingSourcePreviewJob,
@@ -70,6 +71,8 @@ export interface PendingPreview {
   sourceName: string;
   previewId: string;
   items: PreviewListing[];
+  /** The fetch left out listings already imported. */
+  newOnly?: boolean;
 }
 
 export interface FetchingPreview {
@@ -86,6 +89,7 @@ export interface FetchingPreview {
 
 interface PreviewWaiter {
   sourceName: string;
+  newOnly?: boolean;
   resolve: () => void;
   reject: (err: Error) => void;
 }
@@ -101,7 +105,7 @@ interface ContextValue {
   pendingPreview: PendingPreview | null;
   fetchingPreviews: Map<string, FetchingPreview>;
   /** Kick off a preview fetch. Resolves once the modal is queued or rejects on failure. */
-  startPreview: (sourceId: string, sourceName: string, limit?: number) => Promise<void>;
+  startPreview: (sourceId: string, sourceName: string, plan?: FetchPlan) => Promise<void>;
   /** Confirm the currently-pending preview. Closes the modal immediately and runs the import in the background via the dock. */
   confirmPreview: (approvedIds: string[]) => void;
   /** Close the modal without importing. */
@@ -269,6 +273,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
           sourceName: waiter.sourceName,
           previewId: job.result.previewId,
           items: job.result.items,
+          newOnly: waiter.newOnly,
         });
         waiter.resolve();
       } else {
@@ -305,7 +310,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
   });
 
   const startPreview = useCallback(
-    (sourceId: string, sourceName: string, limit?: number): Promise<void> => {
+    (sourceId: string, sourceName: string, plan?: FetchPlan): Promise<void> => {
       if (waiters.current.has(sourceId)) return Promise.resolve(); // already fetching
       setFetchingPreviews((prev) => {
         const next = new Map(prev);
@@ -313,9 +318,9 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
         return next;
       });
       const done = new Promise<void>((resolve, reject) => {
-        waiters.current.set(sourceId, { sourceName, resolve, reject });
+        waiters.current.set(sourceId, { sourceName, newOnly: plan?.newOnly, resolve, reject });
       });
-      startMyListingSourcePreview(sourceId, { limit })
+      startMyListingSourcePreview(sourceId, plan)
         .then((job) => {
           setFetchingPreviews((prev) => {
             const existing = prev.get(sourceId);

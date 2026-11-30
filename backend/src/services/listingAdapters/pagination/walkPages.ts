@@ -20,6 +20,12 @@ export interface WalkPagesOptions<T> {
   /** Stable identity of an item, used to tell new items from repeats. */
   keyOf: (item: T) => string;
   onPage?: (itemsSoFar: number) => void;
+  /**
+   * Keep only items this accepts. Left-out items still count as seen (a page
+   * of them is not "the last page"), but not towards `limit` — so a batch of
+   * N new listings walks past the ones already imported.
+   */
+  include?: (item: T) => boolean;
   /** Guess the page-URL pattern when page 1 has no next link. Default true. */
   guessPattern?: boolean;
 }
@@ -89,7 +95,7 @@ export const walkPages = async <T>(opts: WalkPagesOptions<T>): Promise<T[]> => {
       seen.add(key);
       return true;
     });
-    all.push(...fresh);
+    all.push(...(opts.include ? fresh.filter(opts.include) : fresh));
     opts.onPage?.(all.length);
     if (opts.limit && all.length >= opts.limit) break;
     if (fresh.length === 0) break;

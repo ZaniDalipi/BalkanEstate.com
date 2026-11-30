@@ -99,7 +99,7 @@ export const preview = async (req: Request, res: Response): Promise<void> => {
   }
   const limit = req.query.limit ? Math.max(1, Math.min(200, Number(req.query.limit))) : 50;
   try {
-    const result = await previewSource(source, limit);
+    const result = await previewSource(source, { limit });
     res.json(result);
   } catch (err) {
     res.status(500).json({ message: (err as Error).message });

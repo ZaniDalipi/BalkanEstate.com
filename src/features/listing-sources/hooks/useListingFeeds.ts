@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { feedErrorText } from '../utils/feedErrorText';
 import {
+  type FetchPlan,
   type IngestStats,
   type ListingSource,
   bulkDeleteMyListingSources,
@@ -45,7 +46,8 @@ export interface UseListingFeedsReturn {
   refresh: () => Promise<void>;
   deleteFeed: (id: string) => Promise<void>;
   runFeed: (id: string) => void;
-  previewFeed: (id: string) => void;
+  /** Fetch the feed for review: all of it, or a batch (`plan`). */
+  previewFeed: (id: string, plan?: FetchPlan) => void;
   confirmFeed: (approvedIds: string[]) => void;
   cancelPreview: () => void;
   toggleEnabled: (source: ListingSource) => Promise<void>;
@@ -198,11 +200,11 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
    * the dock and modal can be rendered at the app root and stay visible
    * across navigations.
    */
-  const previewFeed = useCallback((id: string): void => {
+  const previewFeed = useCallback((id: string, plan?: FetchPlan): void => {
     const source = sources.find((s) => s.id === id);
     if (!source) return;
     setError(null);
-    void startPreview(id, source.name).catch((e: Error & { code?: unknown }) => {
+    void startPreview(id, source.name, plan).catch((e: Error & { code?: unknown }) => {
       setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
     });
   }, [sources, startPreview, t]);

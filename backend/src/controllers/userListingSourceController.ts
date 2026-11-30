@@ -287,7 +287,9 @@ export const runNow = async (req: Request, res: Response): Promise<void> => {
  * Start fetching listings from the adapter, without saving anything. Answers
  * 202 with a job to poll; once done the job carries a previewId and the
  * display items so the user can review/select before importing.
- * Fetches the whole feed (every page) by default, up to FEED_PREVIEW_MAX.
+ * Fetches the whole feed (every page) by default, up to FEED_PREVIEW_MAX;
+ * `?limit=N` fetches a batch, `&newOnly=true` the next batch of listings not
+ * imported yet.
  */
 export const preview = async (req: Request, res: Response): Promise<void> => {
   const userId = requireUserId(req, res);
@@ -314,9 +316,11 @@ export const preview = async (req: Request, res: Response): Promise<void> => {
     return;
   }
   const limit = parsedLimit.value;
+  // ?newOnly=true: the next batch — leave out listings already imported.
+  const newOnly = req.query.newOnly === 'true';
 
   // Runs in the background; the client polls GET /:id/preview/:jobId for progress.
-  const job = startPreviewJob(source, String(userId), limit);
+  const job = startPreviewJob(source, String(userId), { limit, newOnly });
   res.status(202).json({ job });
 };
 

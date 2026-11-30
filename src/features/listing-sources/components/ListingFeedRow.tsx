@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { IngestStats, ListingSource } from '../api/listingSourceApi';
+import type { FetchPlan, IngestStats, ListingSource } from '../api/listingSourceApi';
 import { type FetchingPreview, useSyncSession } from '../context/ListingIngestProgressContext';
 import ListingIngestProgressModal from './ListingIngestProgressModal';
 import PreviewFetchProgress from './PreviewFetchProgress';
+import FetchBatchPicker from './FetchBatchPicker';
+import { DEFAULT_FETCH_PLAN } from '../utils/fetchBatch';
 import { feedErrorText } from '../utils/feedErrorText';
 
 interface Props {
@@ -20,7 +22,8 @@ interface Props {
   onSelect: () => void;
   onEdit: () => void;
   onDelete: () => void;
-  onRun: () => void;
+  /** Fetch the feed for review: all of it, or the batch picked on the row. */
+  onRun: (plan: FetchPlan) => void;
   onToggleEnabled: () => void;
   onClearImports: () => void;
 }
@@ -63,6 +66,8 @@ const ListingFeedRow: React.FC<Props> = ({
   const { t } = useTranslation(['listingFeeds', 'common']);
   const session = useSyncSession(source.id);
   const [modalOpen, setModalOpen] = useState(false);
+  const [plan, setPlan] = useState<FetchPlan>(DEFAULT_FETCH_PLAN);
+  const run = () => onRun(plan);
 
   const busy = isDeleting || isClearing;
   const fetchingPreview = isPreviewing && !isRunning;
@@ -124,6 +129,8 @@ const ListingFeedRow: React.FC<Props> = ({
               <span>{t('listingFeeds:failed')}: <strong>{source.listingsFailed}</strong></span>
               <span>{t('listingFeeds:lastRun')}: <strong>{formatRelative(source.lastRunAt)}</strong></span>
             </div>
+
+            <FetchBatchPicker plan={plan} onChange={setPlan} disabled={isRunning || fetchingPreview || busy} />
 
             {source.lastErrorMessage && (
               <div className="mt-2 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-2 py-1 break-words">
@@ -198,7 +205,7 @@ const ListingFeedRow: React.FC<Props> = ({
 
             <button
               type="button"
-              onClick={onRun}
+              onClick={run}
               disabled={isRunning || fetchingPreview || busy}
               className="px-3 py-1.5 text-sm rounded-lg bg-primary text-white hover:bg-primary-dark disabled:opacity-50 flex items-center gap-1.5"
             >
@@ -253,7 +260,7 @@ const ListingFeedRow: React.FC<Props> = ({
         finalStats={lastRun}
         onClose={() => setModalOpen(false)}
         onMinimize={() => setModalOpen(false)}
-        onRetry={onRun}
+        onRetry={run}
       />
     </div>
   );

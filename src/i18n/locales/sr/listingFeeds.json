@@ -105,7 +105,8 @@
     "cancelConfirmBody": "Ваши избори ће бити изгубљени. Нови преглед можете покренути било када.",
     "cancelConfirmYes": "Да, откажи",
     "cancelConfirmNo": "Настави преглед",
-    "failed": "Преузимање огласа није успело."
+    "failed": "Преузимање огласа није успело.",
+    "emptyNewOnly": "Svi oglasi sa ovog izvora su već uvezeni ili su u vašim nacrtima."
   },
   "adapter": {
     "rss": "RSS / Atom извор",
@@ -393,5 +394,11 @@
     "missingSelectors": "Овај фид не зна како да пронађе огласе на страници. Поново га подесите са адресе веб сајта.",
     "missingListingUrls": "Овај фид нема страница огласа за читање. Поново га подесите са адресе веб сајта.",
     "notAnObject": "Подешавања фида морају бити JSON објекат, нпр. { \"endpoint\": \"https://…\" }."
+  },
+  "batch": {
+    "label": "Preuzmi",
+    "all": "Svi oglasi",
+    "size": "{{count}} oglasa",
+    "newOnly": "Preskoči oglase koje već imam"
   }
 }

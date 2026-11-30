@@ -264,7 +264,7 @@ const MyListingFeeds: React.FC = () => {
               onSelect={() => toggleSelected(source.id)}
               onEdit={() => { setEditing(source); setView('edit'); }}
               onDelete={() => handleDelete(source.id)}
-              onRun={() => previewFeed(source.id)}
+              onRun={(plan) => previewFeed(source.id, plan)}
               onToggleEnabled={() => void toggleEnabled(source)}
               onClearImports={() => handleClearImports(source)}
             />

@@ -213,12 +213,29 @@ export type PreviewJob =
   | (PreviewJobBase & { status: 'done'; result: PreviewResult })
   | (PreviewJobBase & { status: 'failed'; error: string; errorCode?: string });
 
+/** How much of a feed one fetch reads: everything, or a batch. */
+export interface FetchPlan {
+  /** At most this many listings; unset = the whole feed. */
+  limit?: number;
+  /** Leave out listings already imported, so a batch is the next N new ones. */
+  newOnly?: boolean;
+}
+
+/** `?limit=N&newOnly=true` for a plan; empty for the whole feed. */
+export const fetchPlanQuery = (plan?: FetchPlan): string => {
+  const params = new URLSearchParams();
+  if (plan?.limit) params.set('limit', String(plan.limit));
+  if (plan?.newOnly) params.set('newOnly', 'true');
+  const query = params.toString();
+  return query ? `?${query}` : '';
+};
+
 /** Start fetching a feed's listings for review. Returns at once with a job to poll. */
 export const startMyListingSourcePreview = async (
   id: string,
-  options?: { limit?: number }
+  plan?: FetchPlan
 ): Promise<PreviewJob> => {
-  const params = options?.limit ? `?limit=${options.limit}` : '';
+  const params = fetchPlanQuery(plan);
   const res = await apiRequest<{ job: PreviewJob }>(`${BASE}/${id}/preview${params}`, {
     method: 'POST',
     requiresAuth: true,

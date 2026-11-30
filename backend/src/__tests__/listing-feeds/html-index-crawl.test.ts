@@ -13,11 +13,14 @@ const card = (n: number) => `
   </div>`;
 
 /** Listing index of a fake agency site; `pager` decides how page 2+ is reachable. */
-const page = (n: number, pager: 'numbers' | 'none') => {
+const page = (n: number, pager: 'numbers' | 'none' | 'bootstrap') => {
   const from = (n - 1) * PER_PAGE;
   const cards = Array.from({ length: Math.max(0, Math.min(PER_PAGE, TOTAL - from)) }, (_, i) => card(from + i + 1)).join('');
   const pages = Math.ceil(TOTAL / PER_PAGE);
-  const nav = pager === 'numbers'
+  const link = (to: number, label: string, rel = '') => `<li><a class="page-link" href="${BASE}?page=${to}"${rel}>${label}</a></li>`;
+  const bootstrap = `<ul class="pagination">${n > 1 ? link(n - 1, '‹', ' rel="prev"') : ''}${
+    Array.from({ length: pages }, (_, i) => link(i + 1, String(i + 1))).join('')}${n < pages ? link(n + 1, '›', ' rel="next"') : ''}</ul>`;
+  const nav = pager === 'bootstrap' ? bootstrap : pager === 'numbers'
     ? `<nav class="pagination">${Array.from({ length: pages }, (_, i) => `<a href="${BASE}?strana=${i + 1}">${i + 1}</a>`).join('')}</nav>`
     : '<button class="load-more">Učitaj još</button>';
   return `<html><body><div class="results">${cards}</div>${nav}</body></html>`;
@@ -50,5 +53,23 @@ describe('crawlIndexPages', () => {
     const fetchHtml = async () => page(1, 'none').replace(/<button[^>]*>.*?<\/button>/, '');
     const [first] = await crawlIndexPages({ ...config, maxPages: 1 }, { fetchHtml });
     expect(first.raw).toMatchObject({ beds: '2', sqft: '51', price: '101.000 €' });
+  });
+
+  it('follows a Bootstrap pager whose "next" selector matches every page link', async () => {
+    // Detection used to save `a.page-link`: on page 2 its first match is "‹", back to page 1.
+    const fetchHtml = jest.fn(async (url: string) => page(Number(new URL(url).searchParams.get('page') ?? '1'), 'bootstrap'));
+    const stubs = await crawlIndexPages({ ...config, nextPageSelector: 'a.page-link' }, { fetchHtml });
+    expect(stubs).toHaveLength(TOTAL);
+  });
+
+  it('a batch of new listings walks past the ones already imported', async () => {
+    const fetchHtml = jest.fn(async (url: string) => page(Number(new URL(url).searchParams.get('strana') ?? '1'), 'numbers'));
+    const imported = new Set(Array.from({ length: 30 }, (_, i) => `https://agency.example/nekretnina/stan-${i + 1}-12${i + 1}`));
+    const stubs = await crawlIndexPages(
+      { ...config, limit: 10, include: (stub) => !imported.has(stub.url ?? '') },
+      { fetchHtml }
+    );
+    expect(stubs.map((s) => s.raw.title)).toEqual(Array.from({ length: 10 }, (_, i) => `Stan ${31 + i}`));
+    expect(fetchHtml).toHaveBeenCalledTimes(2);
   });
 });
