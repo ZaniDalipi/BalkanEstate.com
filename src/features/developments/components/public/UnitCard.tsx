@@ -1,15 +1,18 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { BedDouble, Bath, Maximize, Compass, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { optimizeImageUrl } from '@/config/mediaConfig';
 import { cn } from '@/src/lib/utils';
 import type { PublicUnit } from '../../types';
 import { AvailabilityBadge } from '../shared/Badges';
 import { CompanionNote } from './explorer/CompanionNote';
-import { formatPrice, formatArea } from '../../utils/format';
+import { UnitCardSpecs } from './UnitCardSpecs';
+import { formatPrice } from '../../utils/format';
 import { unitArea } from '../../utils/unitFilters';
 import { isPursuable } from '../../utils/availability';
+import { unitHighlights } from '../../utils/unitCard';
 
 interface UnitCardProps {
   unit: PublicUnit;
@@ -20,23 +23,19 @@ interface UnitCardProps {
   companions?: { comesWith: PublicUnit[]; soldWith: PublicUnit[] };
 }
 
-const Spec: React.FC<{ icon: React.ReactNode; value: React.ReactNode }> = ({ icon, value }) => (
-  <span className="inline-flex items-center gap-1 text-sm text-slate-600">
-    {icon}
-    {value}
-  </span>
-);
-
 /**
- * Buyer-facing unit card: number, floor, key specs, price and EFFECTIVE
- * availability. Area is unitArea() — the same field the area filter uses.
- * Units that can no longer be pursued are dimmed so the grid reads at a glance.
+ * Buyer-facing unit card: type and floor, the number set large, its plan when
+ * there is one, the key specs, up to three highlights, and the price. Units
+ * that can no longer be pursued are dimmed so the grid reads at a glance.
  */
 export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companions }) => {
   const { t } = useTranslation('developments');
   const area = unitArea(unit);
   const price = !unit.priceOnRequest && unit.price ? unit.price : undefined;
   const open = () => (onOpen ? onOpen(unit.id) : navigate(paths.developmentUnit(slug, unit.id)));
+  const type = t(`explorer.unitType.${unit.unitType}`, unit.unitType);
+  const highlights = unitHighlights(unit);
+  const plan = unit.floorplan?.url;
 
   return (
     <div
@@ -49,46 +48,64 @@ export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companio
           open();
         }
       }}
+      aria-label={`${type} ${unit.unitNumber} · ${t('unit.viewDetails', 'View details')}`}
       className={cn(
-        'flex cursor-pointer flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-        !isPursuable(unit.availability) && 'opacity-70'
+        'group flex cursor-pointer flex-col rounded-3xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_48px_-30px_rgba(2,82,205,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        !isPursuable(unit.availability) && 'opacity-60 grayscale-[40%]'
       )}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h3 className="text-base font-semibold text-slate-900">
-            {t('unit.number', 'Unit number')} {unit.unitNumber}
-          </h3>
-          <p className="text-xs text-slate-500">
-            {[unit.buildingName, unit.floorLabel, unit.unitType].filter(Boolean).join(' · ')}
+      <div className="flex items-start gap-4">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+            {[type, unit.floorLabel].filter(Boolean).join(' · ')}
           </p>
+          <h3 className="mt-1 font-display text-[1.75rem] font-medium leading-tight text-slate-900">{unit.unitNumber}</h3>
+          {unit.buildingName && <p className="truncate text-xs text-slate-500">{unit.buildingName}</p>}
         </div>
-        <AvailabilityBadge state={unit.availability} />
+        {plan ? (
+          <img
+            src={optimizeImageUrl(plan, { width: 160 })}
+            alt={t('explorer.drawer.floorplan', 'Floor plan')}
+            loading="lazy"
+            decoding="async"
+            className="h-[72px] w-[72px] shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-contain p-1"
+          />
+        ) : (
+          <AvailabilityBadge state={unit.availability} className="shrink-0" />
+        )}
       </div>
+      {plan && <AvailabilityBadge state={unit.availability} className="mt-3 self-start" />}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        {typeof unit.beds === 'number' && <Spec icon={<BedDouble className="h-4 w-4" aria-hidden="true" />} value={unit.beds} />}
-        {typeof unit.baths === 'number' && <Spec icon={<Bath className="h-4 w-4" aria-hidden="true" />} value={unit.baths} />}
-        {area ? <Spec icon={<Maximize className="h-4 w-4" aria-hidden="true" />} value={formatArea(area)} /> : null}
-        {unit.orientation && <Spec icon={<Compass className="h-4 w-4" aria-hidden="true" />} value={unit.orientation} />}
-      </div>
+      <UnitCardSpecs unit={unit} area={area} className="mt-4" />
 
-      {companions && <CompanionNote {...companions} />}
+      {highlights.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {highlights.map((h) => (
+            <li key={h.key} className="rounded-full bg-primary/[0.07] px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+              {t(h.key, h.defaultValue)}
+            </li>
+          ))}
+        </ul>
+      )}
 
-      <div className="mt-auto flex items-end justify-between gap-2 pt-1">
-        <div>
+      {companions && <div className="mt-3"><CompanionNote {...companions} /></div>}
+
+      <div className="mt-auto flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
+        <div className="min-w-0">
           {price ? (
-            <p className="text-lg font-bold text-slate-900">{formatPrice(price, unit.currency)}</p>
+            <p className="font-display text-2xl font-medium text-slate-900">{formatPrice(price, unit.currency)}</p>
           ) : (
-            <p className="text-sm text-slate-500">{t('unit.priceOnRequest', 'Price on request')}</p>
+            <p className="text-sm font-medium text-slate-600">{t('unit.priceOnRequest', 'Price on request')}</p>
           )}
           {price && area ? (
             <p className="text-xs text-slate-500">{formatPrice(unit.pricePerSqm ?? Math.round(price / area), unit.currency)}/m²</p>
           ) : null}
         </div>
-        <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-          {t('unit.viewDetails', 'View details')}
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        <span
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white transition-colors duration-300 group-hover:bg-primary"
+          aria-hidden="true"
+        >
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none" />
         </span>
       </div>
     </div>

@@ -24,13 +24,15 @@ interface ResidenceNavProps {
   current?: string;
   /** What the back button says (default: all residences). */
   backLabel?: string;
+  /** Whether the bar lists the sections (off where the page has its own sticky chapter bar). */
+  showSections?: boolean;
 }
 
 /**
  * The residence's own bar, so its page reads like the builder's website: back
  * to all residences, its logo and name, its sections, and "View apartments".
  */
-export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, sections, onSection, onBack, tone, current, backLabel }) => {
+export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, sections, onSection, onBack, tone, current, backLabel, showSections = true }) => {
   const { t } = useTranslation('developments');
   const onPicture = tone === 'picture';
   const place = [development.city, development.country].filter(Boolean).join(', ');
@@ -60,6 +62,7 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
       </div>
 
       {/* From 1280px: below that they would wrap; the page's own section bar lists them. */}
+      {showSections && (
       <ul className="mx-auto hidden items-center gap-1 xl:flex">
         {sections.map((s) => (
           <li key={s.id}>
@@ -77,8 +80,9 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
           </li>
         ))}
       </ul>
+      )}
 
-      <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+      <div className={cn('ml-auto flex shrink-0 items-center gap-2', showSections && 'xl:ml-0')}>
         <ResidencePhotosButton photos={residencePhotos(development)} variant={onPicture ? 'glass' : 'outline'} className={onPicture ? 'rounded-full' : undefined} />
         <ShareResidenceButton slug={development.slug} name={development.name} place={place} variant={onPicture ? 'glass' : 'outline'} />
         <button

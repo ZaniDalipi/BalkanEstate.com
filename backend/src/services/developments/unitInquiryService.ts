@@ -18,6 +18,7 @@ import { ValidationError } from './developmentService';
 import { NotFoundError } from './developmentListingService';
 import { toObjectId } from './developmentRefs';
 import { loadPublishedDevelopment, visibleUnitFilter } from './developmentPublicService';
+import type { IDevelopment } from '../../models/Development';
 
 const log = createLogger('UnitInquiryService');
 
@@ -33,9 +34,13 @@ export class InquiriesDisabledError extends Error {
   }
 }
 
+/** The client's text for each field's refusal (developments:apiErrors.<code>). */
+const FIELD_CODES: Record<string, string> = { email: 'EMAIL_INVALID', phone: 'PHONE_INVALID' };
+
 class InquiryValidationError extends ValidationError {
   constructor(public readonly errors: { field: string; message: string }[]) {
-    super(errors[0]?.message ?? 'Invalid inquiry');
+    const field = errors[0]?.field;
+    super(errors[0]?.message ?? 'Invalid inquiry', { code: (field && FIELD_CODES[field]) || 'FIELD_INVALID', field });
   }
 }
 
@@ -70,6 +75,62 @@ export const validateUnitInquiry = (raw: unknown): UnitInquiryInput => {
   return { name, email, phone: phone || undefined, message };
 };
 
+/**
+ * Save an inquiry about a residence (or one of its units) for the residence's
+ * owner and email them. The email is best effort: the inquiry is already saved.
+ */
+export const deliverDevelopmentInquiry = async (args: {
+  development: IDevelopment;
+  input: UnitInquiryInput;
+  subject: string;
+  unitId?: mongoose.Types.ObjectId;
+  listingId?: mongoose.Types.ObjectId;
+  buyerId?: mongoose.Types.ObjectId | string;
+}): Promise<string> => {
+  const { development, input, subject } = args;
+  const owner = await User.findById(development.ownerId).select('name email').lean();
+  const location = [development.city, development.country].filter(Boolean).join(', ');
+
+  const inquiry = await Inquiry.create({
+    type: 'development',
+    status: 'new',
+    buyerName: input.name,
+    buyerEmail: input.email,
+    buyerPhone: input.phone,
+    buyerId: args.buyerId,
+    recipientId: owner?._id ?? development.ownerId,
+    recipientName: owner?.name,
+    recipientEmail: owner?.email,
+    developmentId: development._id,
+    unitId: args.unitId,
+    propertyId: args.listingId,
+    propertyTitle: subject,
+    message: input.message,
+    location,
+  });
+
+  if (owner?.email) {
+    // Lazy import keeps the heavy email module off this module's load path.
+    void import('../emailService')
+      .then(({ sendAgentInquiry }) =>
+        sendAgentInquiry({
+          agentEmail: owner.email,
+          agentName: owner.name,
+          buyerName: input.name,
+          buyerEmail: input.email,
+          buyerPhone: input.phone,
+          message: input.message,
+          propertyTitle: subject,
+          propertyId: args.listingId ? String(args.listingId) : undefined,
+          location,
+          inquiryType: 'general',
+        })
+      )
+      .catch((err) => log.warn(`Inquiry email failed for inquiry ${String(inquiry._id)}:`, err));
+  }
+  return String(inquiry._id);
+};
+
 export const sendUnitInquiry = async (params: {
   slug: unknown;
   unitId: unknown;
@@ -86,56 +147,21 @@ export const sendUnitInquiry = async (params: {
 
   const input = validateUnitInquiry(params.payload);
 
-  const [owner, primaryListing] = await Promise.all([
-    User.findById(development.ownerId).select('name email').lean(),
-    unit.primaryListingId
-      ? Property.findOne({ _id: unit.primaryListingId, status: { $ne: 'draft' } }).select('_id title').lean()
-      : Promise.resolve(null),
-  ]);
+  const primaryListing = unit.primaryListingId
+    ? await Property.findOne({ _id: unit.primaryListingId, status: { $ne: 'draft' } }).select('_id title').lean()
+    : null;
 
-  const subjectTitle = `${development.name} — Unit ${unit.unitNumber}`;
-  const location = [development.city, development.country].filter(Boolean).join(', ');
-
-  const inquiry = await Inquiry.create({
-    type: 'development',
-    status: 'new',
-    buyerName: input.name,
-    buyerEmail: input.email,
-    buyerPhone: input.phone,
-    buyerId: params.buyerId,
-    recipientId: owner?._id ?? development.ownerId,
-    recipientName: owner?.name,
-    recipientEmail: owner?.email,
-    developmentId,
-    unitId: unit._id,
+  const inquiryId = await deliverDevelopmentInquiry({
+    development,
+    input,
+    subject: `${development.name} — Unit ${unit.unitNumber}`,
+    unitId: unit._id as mongoose.Types.ObjectId,
     // With a published primary listing the inquiry is also tied to it, but
     // the unit/development refs are always recorded.
-    propertyId: primaryListing?._id,
-    propertyTitle: subjectTitle,
-    message: input.message,
-    location,
+    listingId: primaryListing?._id as mongoose.Types.ObjectId | undefined,
+    buyerId: params.buyerId,
   });
 
-  if (owner?.email) {
-    // Lazy import keeps the heavy email module off this module's load path.
-    void import('../emailService')
-      .then(({ sendAgentInquiry }) =>
-        sendAgentInquiry({
-          agentEmail: owner.email,
-          agentName: owner.name,
-          buyerName: input.name,
-          buyerEmail: input.email,
-          buyerPhone: input.phone,
-          message: input.message,
-          propertyTitle: subjectTitle,
-          propertyId: primaryListing ? String(primaryListing._id) : undefined,
-          location,
-          inquiryType: 'general',
-        })
-      )
-      .catch((err) => log.warn(`Unit inquiry email failed for inquiry ${String(inquiry._id)}:`, err));
-  }
-
-  log.info(`Unit inquiry ${String(inquiry._id)} saved for development ${String(developmentId)}`);
-  return { inquiryId: String(inquiry._id) };
+  log.info(`Unit inquiry ${inquiryId} saved for development ${String(developmentId)}`);
+  return { inquiryId };
 };

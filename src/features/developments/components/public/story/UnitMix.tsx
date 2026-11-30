@@ -21,6 +21,7 @@ const GRID: Record<number, string> = { 1: 'sm:grid-cols-2', 2: 'sm:grid-cols-2',
 export const UnitMix: React.FC<UnitMixProps> = ({ rows, currency, onPick, index }) => {
   const { t } = useTranslation('developments');
   if (rows.length === 0) return null;
+  const withPlan = rows.some((r) => r.plan);
   return (
     <section id="types" aria-labelledby="types-heading" className="scroll-mt-24 py-16 sm:py-24">
       <SectionIntro
@@ -34,7 +35,7 @@ export const UnitMix: React.FC<UnitMixProps> = ({ rows, currency, onPick, index 
       <ul className={`mt-12 grid gap-5 ${GRID[rows.length] ?? 'sm:grid-cols-2 lg:grid-cols-3'}`}>
         {rows.map((row, i) => (
           <Reveal as="li" key={row.beds} delay={Math.min(i, 5) * 0.07}>
-            <UnitMixCard row={row} currency={currency} onPick={onPick} />
+            <UnitMixCard row={row} currency={currency} onPick={onPick} withPlan={withPlan} />
           </Reveal>
         ))}
       </ul>

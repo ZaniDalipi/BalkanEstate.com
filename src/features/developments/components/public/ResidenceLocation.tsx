@@ -5,6 +5,7 @@ import type { Development } from '../../types';
 import { mapsSearchHref } from '../../utils/builderLinks';
 import { ACCENT } from './story/AccentTitle';
 import { SectionIntro } from './story/SectionIntro';
+import { NearbyList } from './story/profile/NearbyList';
 
 const Map3DBuildings = lazy(() => import('@/features/map/components/Map3DBuildings'));
 
@@ -57,7 +58,8 @@ export const ResidenceLocation: React.FC<ResidenceLocationProps> = ({ developmen
     !Number.isNaN(development.lat) &&
     !Number.isNaN(development.lng);
 
-  if (!hasCoords) return null;
+  const nearby = development.nearby ?? [];
+  if (!hasCoords && nearby.length === 0) return null;
 
   const address = [development.address, development.city, development.country].filter(Boolean).join(', ');
   const heightClassName = 'h-[420px] sm:h-[520px]';
@@ -82,24 +84,35 @@ export const ResidenceLocation: React.FC<ResidenceLocationProps> = ({ developmen
           {address}
         </a>
       )}
-      <div ref={ref} className="mt-8 overflow-hidden rounded-[28px] border border-slate-200 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.5)]">
-        {near ? (
-          <Suspense
-            fallback={<div className={`${heightClassName} animate-pulse bg-muted`} aria-hidden="true" />}
-          >
-            <Map3DBuildings
-              lat={development.lat as number}
-              lng={development.lng as number}
-              address={address}
-              title={development.name}
-              heightClassName={heightClassName}
-              zoom={16}
-              pitch={55}
-              bearing={-18}
-            />
-          </Suspense>
-        ) : (
-          <div className={`${heightClassName} bg-muted`} aria-hidden="true" />
+      <div className={nearby.length && hasCoords ? 'mt-8 grid gap-6 lg:grid-cols-12' : 'mt-8'}>
+        {hasCoords && (
+          <div className={nearby.length ? 'lg:col-span-8' : undefined}>
+            <div ref={ref} className="overflow-hidden rounded-[28px] border border-slate-200 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.5)]">
+              {near ? (
+                <Suspense
+                  fallback={<div className={`${heightClassName} animate-pulse bg-muted`} aria-hidden="true" />}
+                >
+                  <Map3DBuildings
+                    lat={development.lat as number}
+                    lng={development.lng as number}
+                    address={address}
+                    title={development.name}
+                    heightClassName={heightClassName}
+                    zoom={16}
+                    pitch={55}
+                    bearing={-18}
+                  />
+                </Suspense>
+              ) : (
+                <div className={`${heightClassName} bg-muted`} aria-hidden="true" />
+              )}
+            </div>
+          </div>
+        )}
+        {nearby.length > 0 && (
+          <div className={hasCoords ? 'lg:col-span-4' : 'max-w-xl'}>
+            <NearbyList places={nearby} />
+          </div>
         )}
       </div>
     </section>

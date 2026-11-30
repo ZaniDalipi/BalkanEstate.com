@@ -13,6 +13,10 @@ import { ACCENT } from './AccentTitle';
 import { AmenityList } from './AmenityList';
 import { BuildingList } from './BuildingList';
 import { ProjectDetails } from './ProjectDetails';
+import { ResidenceGallery } from './ResidenceGallery';
+import { ResidenceSpecs } from './profile/ResidenceSpecs';
+import { ConstructionTimeline } from './profile/ConstructionTimeline';
+import { PaymentPlanChapter } from './profile/PaymentPlanChapter';
 import { ResidenceContactBand } from './ResidenceContactBand';
 import { ResidenceFigures } from './ResidenceFigures';
 import { ResidenceStory } from './ResidenceStory';
@@ -46,14 +50,20 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
 
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <SectionNav sections={story.navSections} onSection={onSection} />
+      <SectionNav sections={story.navSections} onSection={onSection} onViewHomes={() => scrollToSection('units')} />
 
       <ResidenceStory development={development}>
         <ResidenceFigures figures={story.figures} currency={currency} />
       </ResidenceStory>
 
+      {chapters.has('gallery') && <ResidenceGallery index={chapters.get('gallery') ?? ''} photos={story.photos} />}
       {chapters.has('types') && <UnitMix index={chapters.get('types') ?? ''} rows={story.mix} currency={currency} onPick={pickType} />}
       <ProjectDetails index={chapters.get('details') ?? ''} development={development} buildings={buildings} figures={story.figures} currency={currency} />
+      {chapters.has('specs') && <ResidenceSpecs index={chapters.get('specs') ?? ''} specs={development.specifications ?? []} />}
+      {chapters.has('timeline') && <ConstructionTimeline index={chapters.get('timeline') ?? ''} milestones={development.milestones ?? []} />}
+      {chapters.has('payment') && (
+        <PaymentPlanChapter index={chapters.get('payment') ?? ''} plan={development.paymentPlan} priceFrom={story.figures.priceFrom} currency={currency} />
+      )}
       {chapters.has('amenities') && <AmenityList index={chapters.get('amenities') ?? ''} amenities={story.amenities} />}
       {chapters.has('buildings') && <BuildingList index={chapters.get('buildings') ?? ''} buildings={buildings} floors={floors} />}
 
@@ -81,7 +91,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
 
       <ResidenceLocation development={development} index={chapters.get('location')} />
 
-      <ResidenceContactBand development={development} onViewHomes={() => scrollToSection('units')} />
+      <ResidenceContactBand development={development} onViewHomes={() => scrollToSection('units')} types={story.mix} />
     </div>
   );
 };

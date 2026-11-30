@@ -927,7 +927,8 @@
       "explorer": "Eksplorues interaktiv",
       "listings": "Shpalljet e lidhura",
       "settings": "Detajet dhe cilësimet",
-      "activity": "Aktiviteti"
+      "activity": "Aktiviteti",
+      "profile": "Informacioni i projektit"
     },
     "overview": {
       "status": "Statusi",
@@ -967,7 +968,8 @@
     "settings": {
       "heading": "Cilësimet e eksploruesit",
       "allowInquiries": "Prano kërkesa për njësi pa shpallje",
-      "allowInquiriesHint": "Blerësit mund t'ju kontaktojnë nga paneli i apartamentit. Kërkesat vijnë në kutinë tuaj."
+      "allowInquiriesHint": "Blerësit mund t'ju kontaktojnë nga paneli i apartamentit. Kërkesat vijnë në kutinë tuaj.",
+      "allowInquiriesPage": "Formulari i kontaktit në fund të faqes së rezidencës përdor të njëjtin cilësim."
     }
   },
   "activity": {
@@ -1457,7 +1459,8 @@
     "BUSINESS_NOT_FOUND": "Kjo kompani nuk është ndër listimet tuaja në Drejtorinë e Bizneseve. Zgjidhni një që e zotëroni.",
     "CODE_IN_USE": "Ky kod është përdorur, ndaj mbetet në regjistër. Çaktivizojeni në vend të kësaj.",
     "CODE_NOT_FOUND": "Ky kod nuk ekziston më. Ringarkoni faqen.",
-    "FLOORPLAN_REQUIRED": "Ngarko fillimisht një planimetri, pastaj vendos fotot mbi të."
+    "FLOORPLAN_REQUIRED": "Ngarko fillimisht një planimetri, pastaj vendos fotot mbi të.",
+    "PAYMENT_PLAN_TOTAL": "Këstet shkojnë gjithsej {{total}}%. Duhet të jenë saktësisht 100%."
   },
   "notices": {
     "trialEndsSoon": {
@@ -1637,7 +1640,8 @@
       "studio": "Garsoniere",
       "size": "Sipërfaqja",
       "view": "Shiko këto shtëpi",
-      "availableOf": "{{available}} nga {{total}} në dispozicion"
+      "availableOf": "{{available}} nga {{total}} në dispozicion",
+      "plan": "Plani tipik i banesës"
     },
     "details": {
       "eyebrow": "Detajet e projektit",
@@ -1674,6 +1678,153 @@
       "accent": "shtëpinë tuaj të re",
       "lead": "Shfletoni shtëpitë që janë ende në dispozicion ose bisedoni me ekipin e shitjeve. Ata do t’u përgjigjen me kënaqësi të gjitha pyetjeve për rezidencën.",
       "contact": "Kontakti juaj"
+    },
+    "gallery": {
+      "eyebrow": "Galeria",
+      "title": "Shihni {{accent}}",
+      "accent": "çdo cep",
+      "open": "Hap foton {{n}} nga {{total}}"
+    },
+    "inquiry": {
+      "heading": "Pyesni ekipin e shitjeve",
+      "interest": "Jam i interesuar për",
+      "anyType": "Çdo lloj apartamenti",
+      "defaultMessage": "Përshëndetje, jam i interesuar për {{name}}. Ju lutem më dërgoni listën e çmimeve dhe banesat që janë ende në dispozicion."
+    },
+    "specs": {
+      "eyebrow": "Specifikimet",
+      "title": "Ndërtuar për të {{accent}}",
+      "accent": "zgjatur",
+      "lead": "Materialet dhe sistemet pas çdo banese, siç i specifikon zhvilluesi."
+    },
+    "timeline": {
+      "eyebrow": "Ndërtimi",
+      "title": "Hap pas hapi, {{accent}}",
+      "accent": "sipas planit",
+      "done": "Përfunduar",
+      "next": "Në vijim",
+      "planned": "Planifikuar",
+      "photo": "Foto: {{title}}"
+    },
+    "payment": {
+      "eyebrow": "Plani i pagesës",
+      "title": "Paguani {{accent}}",
+      "accent": "ndërsa ndërtohet",
+      "step": "Hapi {{n}}",
+      "example": "Nga {{amount}}"
+    }
+  },
+  "profile": {
+    "save": "Ruaj",
+    "saved": "U ruajt. Blerësit e shohin në faqen e rezidencës.",
+    "full": "Kjo listë është plot.",
+    "remove": "Hiq rreshtin {{n}}",
+    "choose": "Zgjidhni…",
+    "errors": {
+      "required": "Kjo fushë është e detyrueshme.",
+      "tooLong": "Kjo është shumë e gjatë.",
+      "tooMany": "Kjo listë ka shumë hyrje.",
+      "pick": "Zgjidhni një nga lista.",
+      "month": "Zgjidhni një muaj.",
+      "percent": "Shkruani një numër të plotë nga 1 deri në 100.",
+      "total": "Pjesët duhet të shkojnë saktësisht 100%.",
+      "minutes": "Shkruani një numër të plotë minutash nga 1 deri në 240."
+    },
+    "specs": {
+      "title": "Specifikimet dhe përfundimet",
+      "intro": "Si është ndërtuar rezidenca: dritaret, ngrohja, fasada, izolimi, ashensorët, klasa sizmike… Blerësit i krahasojnë këto mes projekteve.",
+      "text": "Çfarë është",
+      "placeholder": "p.sh. Dritare PVC me xham të trefishtë, Rehau",
+      "add": "Shto një specifikim",
+      "category": {
+        "label": "Pjesa",
+        "structure": "Struktura",
+        "facade": "Fasada",
+        "windows": "Dritaret",
+        "insulation": "Izolimi",
+        "heating": "Ngrohja",
+        "cooling": "Ftohja",
+        "ventilation": "Ventilimi",
+        "flooring": "Dyshemetë",
+        "kitchen": "Kuzhina",
+        "bathrooms": "Banjot",
+        "doors": "Dyert",
+        "lifts": "Ashensorët",
+        "seismic": "Siguria sizmike",
+        "energy": "Klasa energjetike",
+        "security": "Siguria",
+        "parking": "Parkimi",
+        "other": "Tjetër"
+      }
+    },
+    "milestones": {
+      "title": "Kalendari i ndërtimit",
+      "intro": "Çfarë është bërë dhe çfarë vjen më pas, muaj pas muaji. Shtoni një foto nga galeria e rezidencës për të treguar ecurinë.",
+      "name": "Faza",
+      "placeholder": "p.sh. Themelet përfunduan",
+      "month": "Muaji",
+      "note": "Shënim (opsional)",
+      "done": "Përfunduar",
+      "add": "Shto një fazë",
+      "noPhotos": "Shtoni foto në galerinë e rezidencës që t’i shihni këtu.",
+      "photoN": "Foto {{n}}",
+      "noPhoto": "Pa foto",
+      "photo": "Foto për fazën {{n}}"
+    },
+    "payment": {
+      "title": "Plani i pagesës",
+      "intro": "Kur paguajnë blerësit dhe sa, p.sh. 30% në nënshkrim, 40% te çatia, 30% në dorëzim. Lëreni bosh nëse shisni vetëm me pagesë të plotë.",
+      "label": "Kur",
+      "placeholder": "p.sh. Në nënshkrimin e kontratës",
+      "percent": "Pjesa (%)",
+      "total": "Gjithsej: {{total}}% nga 100%",
+      "add": "Shto një këst",
+      "note": "Shënim për blerësit (opsional)",
+      "notePlaceholder": "p.sh. Pranohen kredi bankare. 5% zbritje për pagesë të plotë."
+    },
+    "nearby": {
+      "title": "Çfarë ka afër",
+      "intro": "Shkolla, dyqane, qendra, plazhi… dhe sa kohë duhet për të shkuar. Shfaqet pranë hartës në faqen e rezidencës.",
+      "kind": "Vendi",
+      "name": "Emri (opsional)",
+      "nameRequired": "Emri",
+      "minutes": "Minuta",
+      "mode": "Me",
+      "add": "Shto një vend",
+      "suggest": "Sugjero vende nga harta",
+      "noPin": "Vendosni pozicionin e rezidencës në hartë (Detajet dhe cilësimet) për të marrë sugjerime.",
+      "loading": "Po kërkojmë rreth rezidencës…",
+      "failed": "Vendet e hartës nuk u ngarkuan. Mund t’i shtoni vetë vendet.",
+      "none": "Nuk u gjetën vende të tjera brenda rreth 1.5 km.",
+      "estimate": "Kohët janë vlerësuar nga distanca. Kontrollojini para se të ruani.",
+      "addSuggestion": "Shto {{place}}",
+      "kinds": {
+        "centre": "Qendra e qytetit",
+        "school": "Shkolla",
+        "kindergarten": "Kopshti",
+        "university": "Universiteti",
+        "supermarket": "Supermarketi",
+        "shopping": "Qendra tregtare",
+        "pharmacy": "Farmacia",
+        "hospital": "Spitali",
+        "park": "Parku",
+        "gym": "Palestra",
+        "restaurant": "Restorante",
+        "transit": "Transporti publik",
+        "beach": "Plazhi",
+        "airport": "Aeroporti",
+        "other": "Tjetër"
+      },
+      "modes": {
+        "walk": "Në këmbë",
+        "drive": "Me makinë",
+        "transit": "Me transport publik"
+      },
+      "time": {
+        "walk": "{{n}} min në këmbë",
+        "drive": "{{n}} min me makinë",
+        "transit": "{{n}} min me autobus"
+      }
     }
   }
 }

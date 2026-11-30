@@ -63,6 +63,8 @@ export interface UnitMixRow {
   area: NumberRange | null;
   /** Lowest shown price among the available ones (all of them when none is available). */
   priceFrom: number | null;
+  /** A typical floor plan: an available home's, else any one's; null when none has a plan. */
+  plan: string | null;
 }
 
 /** A home's bedrooms: its own count, else 0 for a studio; null when it doesn't say. */
@@ -87,6 +89,7 @@ export const unitMix = (units: PublicUnit[]): UnitMixRow[] => {
         available: available.length,
         area: rangeOf(group.map(unitArea)),
         priceFrom: rangeOf((available.length ? available : group).map(shownPrice))?.min ?? null,
+        plan: (available.find((u) => u.floorplan?.url) ?? group.find((u) => u.floorplan?.url))?.floorplan?.url ?? null,
       };
     });
 };
@@ -111,14 +114,36 @@ export const countUpValue = (target: number, elapsedMs: number, durationMs: numb
   return Math.round(target * (1 - (1 - t) ** 3));
 };
 
-export type ResidenceChapter = 'overview' | 'types' | 'details' | 'amenities' | 'buildings' | 'units' | 'location';
+export type ResidenceChapter = 'overview' | 'gallery' | 'types' | 'details' | 'specs' | 'timeline' | 'payment' | 'amenities' | 'buildings' | 'units' | 'location';
 
 /**
  * The page's chapters in reading order, numbered "01", "02", … so the
  * numbers stay consecutive whichever of them a residence has.
  */
-export const residenceChapters = (has: { types: boolean; amenities: boolean; buildings: boolean; location: boolean }): Map<ResidenceChapter, string> => {
-  const order: ResidenceChapter[] = ['overview', ...(has.types ? ['types' as const] : []), 'details', ...(has.amenities ? ['amenities' as const] : []), ...(has.buildings ? ['buildings' as const] : []), 'units', ...(has.location ? ['location' as const] : [])];
+export const residenceChapters = (has: {
+  gallery?: boolean;
+  types: boolean;
+  specs?: boolean;
+  timeline?: boolean;
+  payment?: boolean;
+  amenities: boolean;
+  buildings: boolean;
+  location: boolean;
+}): Map<ResidenceChapter, string> => {
+  const optional: Array<[ResidenceChapter, boolean | undefined]> = [
+    ['overview', true],
+    ['gallery', has.gallery],
+    ['types', has.types],
+    ['details', true],
+    ['specs', has.specs],
+    ['timeline', has.timeline],
+    ['payment', has.payment],
+    ['amenities', has.amenities],
+    ['buildings', has.buildings],
+    ['units', true],
+    ['location', has.location],
+  ];
+  const order = optional.filter(([, shown]) => shown).map(([id]) => id);
   return new Map(order.map((id, i) => [id, String(i + 1).padStart(2, '0')]));
 };
 

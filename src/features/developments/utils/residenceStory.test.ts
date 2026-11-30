@@ -42,9 +42,20 @@ describe('unitMix', () => {
       unit({}),
     ]);
     expect(rows).toEqual([
-      { beds: 0, total: 1, available: 1, area: { min: 31, max: 31 }, priceFrom: 60000 },
-      { beds: 2, total: 2, available: 1, area: { min: 64, max: 70 }, priceFrom: 150000 },
+      { beds: 0, total: 1, available: 1, area: { min: 31, max: 31 }, priceFrom: 60000, plan: null },
+      { beds: 2, total: 2, available: 1, area: { min: 64, max: 70 }, priceFrom: 150000, plan: null },
     ]);
+  });
+
+  it('shows the plan of a home still for sale when it has one, else any plan of the type', () => {
+    const plan = (url: string) => ({ url }) as PublicUnit['floorplan'];
+    const rows = unitMix([
+      unit({ beds: 1, availability: 'sold', floorplan: plan('sold.png') }),
+      unit({ beds: 1, floorplan: plan('free.png') }),
+      unit({ beds: 2, availability: 'sold', floorplan: plan('only.png') }),
+      unit({ beds: 3 }),
+    ]);
+    expect(rows.map((r) => r.plan)).toEqual(['free.png', 'only.png', null]);
   });
 
   it('prices a sold-out type from all of its homes', () => {
@@ -84,6 +95,9 @@ describe('residenceChapters', () => {
     expect([...all.entries()]).toEqual([
       ['overview', '01'], ['types', '02'], ['details', '03'], ['amenities', '04'], ['buildings', '05'], ['units', '06'], ['location', '07'],
     ]);
+    expect([...residenceChapters({ gallery: true, types: false, amenities: false, buildings: false, location: false }).keys()]).toEqual(['overview', 'gallery', 'details', 'units']);
+    const profile = residenceChapters({ types: false, specs: true, timeline: true, payment: true, amenities: false, buildings: false, location: false });
+    expect([...profile.keys()]).toEqual(['overview', 'details', 'specs', 'timeline', 'payment', 'units']);
     const bare = residenceChapters({ types: false, amenities: false, buildings: false, location: false });
     expect([...bare.entries()]).toEqual([['overview', '01'], ['details', '02'], ['units', '03']]);
   });

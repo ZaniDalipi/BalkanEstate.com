@@ -51,6 +51,7 @@ import type {
   SceneViewMetaPayload,
   PublicSceneView,
   UnitInquiryPayload,
+  ResidenceInquiryPayload,
   DevelopmentRole,
   AuditLogPage,
   AuditLogQuery,
@@ -132,6 +133,10 @@ export const getPublicViews = (
   if (targetId) qs.set('targetId', targetId);
   return apiRequest<{ views: PublicSceneView[] }>(`${PUBLIC}/${encodeURIComponent(slug)}/views?${qs.toString()}`);
 };
+
+/** Inquiry about the whole residence, from the contact section of its page. */
+export const sendResidenceInquiry = (slug: string, payload: ResidenceInquiryPayload): Promise<{ message: string }> =>
+  apiRequest(`${PUBLIC}/${encodeURIComponent(slug)}/inquiries`, { method: 'POST', body: payload });
 
 /** Inquiry about a unit that has no published listing (when the residence allows it). */
 export const sendUnitInquiry = (

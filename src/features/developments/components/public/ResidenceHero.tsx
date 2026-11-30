@@ -12,6 +12,8 @@ interface ResidenceHeroProps {
   development: Development;
   /** Smooth-scroll target for the "View available units" CTA. */
   onViewUnits: () => void;
+  /** Off where the bar above already has the Photos button. */
+  showPhotos?: boolean;
 }
 
 /**
@@ -21,7 +23,7 @@ interface ResidenceHeroProps {
  * location, and primary actions. Designed as the attention-grabbing top of a
  * premium development page; falls back to a branded gradient with no cover.
  */
-export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onViewUnits }) => {
+export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onViewUnits, showPhotos = true }) => {
   const { t, i18n } = useTranslation('developments');
   const { coverImage, name, city, country, address, category, constructionStatus, website } = development;
 
@@ -53,7 +55,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
       )}
       {/* Darkened only behind the text at the bottom, so the building itself stays bright. */}
       <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-      <ResidencePhotosButton photos={residencePhotos(development)} variant="glass" className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6" />
+      {showPhotos && <ResidencePhotosButton photos={residencePhotos(development)} variant="glass" className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6" />}
 
       <div className="relative flex min-h-[460px] flex-col justify-end gap-4 px-5 pb-20 pt-16 sm:aspect-[16/10] sm:max-h-[80vh] sm:px-10 sm:pb-24 lg:aspect-[2/1]">
         <div className="flex flex-wrap gap-2">
@@ -85,7 +87,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
             onClick={onViewUnits}
             className="group inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-lg transition-transform hover:-translate-y-0.5"
           >
-            {t('hero.viewUnits')}
+            {t('immersive.cta', 'View apartments')}
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
           </button>
           {website && (

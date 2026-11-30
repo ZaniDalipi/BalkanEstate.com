@@ -27,11 +27,11 @@ export function useResidenceChrome({ development, summary, sections, onSection }
 
   const onBack = () => navigate(paths.developments(), { direction: 'back' });
   const nav = (tone: 'picture' | 'paper') => (
-    <ResidenceNav development={development} sections={sections} onSection={onSection} onBack={onBack} tone={tone} />
+    <ResidenceNav development={development} sections={sections} onSection={onSection} onBack={onBack} tone={tone} showSections={false} />
   );
   const hero = (
     <div className="mx-auto max-w-6xl px-4">
-      <ResidenceHero development={development} onViewUnits={() => onSection('units')} />
+      <ResidenceHero development={development} onViewUnits={() => onSection('units')} showPhotos={!desktop} />
     </div>
   );
 

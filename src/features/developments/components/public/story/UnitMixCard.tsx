@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, LayoutGrid } from 'lucide-react';
+import { optimizeImageUrl } from '@/config/mediaConfig';
 import type { UnitMixRow } from '../../../utils/residenceStory';
 import { formatArea, formatNumber, formatPrice } from '../../../utils/format';
 
@@ -8,10 +9,12 @@ interface UnitMixCardProps {
   row: UnitMixRow;
   currency?: string;
   onPick: (beds: number) => void;
+  /** Reserve the plan's space even without one, so cards in a row line up. */
+  withPlan?: boolean;
 }
 
 /** One apartment type: its bedrooms set large, sizes, starting price and how many are left; opens those homes. */
-export const UnitMixCard: React.FC<UnitMixCardProps> = ({ row, currency = 'EUR', onPick }) => {
+export const UnitMixCard: React.FC<UnitMixCardProps> = ({ row, currency = 'EUR', onPick, withPlan }) => {
   const { t } = useTranslation('developments');
   const studio = row.beds === 0;
   const name = studio ? t('story.mix.studio', 'Studio') : `${row.beds} ${t('filters.bedrooms', 'Bedrooms')}`;
@@ -25,6 +28,21 @@ export const UnitMixCard: React.FC<UnitMixCardProps> = ({ row, currency = 'EUR',
       aria-label={`${name} · ${t('story.mix.view', 'View these homes')}`}
       className="group flex h-full w-full flex-col rounded-3xl border border-slate-200 bg-white p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_48px_-28px_rgba(2,82,205,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
+      {withPlan && (
+        <span className="-mx-2 -mt-2 mb-5 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-slate-50">
+          {row.plan ? (
+            <img
+              src={optimizeImageUrl(row.plan, { width: 480 })}
+              alt={t('story.mix.plan', 'Typical floor plan')}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+            />
+          ) : (
+            <LayoutGrid className="h-8 w-8 text-slate-300" aria-hidden="true" />
+          )}
+        </span>
+      )}
       <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{studio ? t('unit.type', 'Type') : t('filters.bedrooms', 'Bedrooms')}</span>
       <span className="mt-2 font-display text-5xl font-medium leading-none text-slate-900">{studio ? t('story.mix.studio', 'Studio') : row.beds}</span>
       <dl className="mt-6 space-y-2.5 border-t border-slate-100 pt-5 text-sm">
