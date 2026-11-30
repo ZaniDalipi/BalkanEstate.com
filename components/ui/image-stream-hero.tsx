@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { usePauseWhenOffscreen } from "@/src/shared/hooks/usePauseWhenOffscreen";
 
 /* ── the corridor ────────────────────────────────────────────────
  * Two rails of cards ride from far behind the screen toward the
@@ -229,6 +230,10 @@ export function ImageStreamHero({
   const cap = `ish-p-${id}`;
 
   const p = React.useMemo(() => ({ ...PATH, ...path }), [path]);
+
+  // Freeze the corridor while it is scrolled out of view (see the pause in
+  // the card style below).
+  const { ref: rootEl, offscreen } = usePauseWhenOffscreen<HTMLDivElement>();
 
   // LOCAL ADDITION: pointer-driven card picking (see the CSS note above).
   const cardEls = React.useRef<(HTMLDivElement | null)[]>([]);
@@ -489,15 +494,17 @@ export function ImageStreamHero({
       `${keyframes(1, right, p)}${keyframes(-1, left, p)}` +
       // Pausing rather than disabling keeps the corridor whole: every card is
       // already dropped mid-flight by its negative delay, so it freezes as a
-      // finished still instead of collapsing onto the axis.
-      `@media(prefers-reduced-motion:reduce){.${card}{animation-play-state:paused}}` +
+      // finished still instead of collapsing onto the axis. `!important`
+      // because each card's `animation` shorthand is inline, and it resets
+      // the play state to running; without it these two rules never applied.
+      `@media(prefers-reduced-motion:reduce){.${card}{animation-play-state:paused!important}}` +
       // The corridor is 14 continuously 3D-transformed cards, run at all
       // times it's on screen — the heaviest sustained GPU load on the home
       // page. `html.save-power` (src/utils/perfMode.ts) marks touch/phone
       // devices, where that cost shows up as device heat and battery drain;
       // freeze the same way reduced-motion does rather than unmount the
       // corridor, so the layout and the interactive tap targets stay intact.
-      `html.save-power .${card}{animation-play-state:paused}` +
+      `html.save-power .${card}{animation-play-state:paused!important}` +
       // LOCAL ADDITION: interactive rails.
       //
       // The active card is chosen in JS, not by :hover. Chromium cannot
@@ -549,6 +556,7 @@ export function ImageStreamHero({
 
   return (
     <div
+      ref={rootEl}
       className={cn("relative overflow-hidden", className)}
       {...props}
       style={{ containerType: "inline-size", ...props.style }}
@@ -671,7 +679,11 @@ export function ImageStreamHero({
                     // running as part of that same declaration — inline
                     // always wins over an external rule for the same
                     // property, no matter how the selector is written.
-                    ...(onImageSelect && active !== null ? { animationPlayState: "paused" } : null),
+                    //
+                    // Scrolled out of view, every card pauses the same way:
+                    // 14+ animated 3D layers kept running under the rest of
+                    // the page, and on Safari that showed up as scroll jank.
+                    ...((onImageSelect && active !== null) || offscreen ? { animationPlayState: "paused" } : null),
                     // Raise the active card above its neighbours. `zIndex` is
                     // kept for the flattened case (a browser that ignores
                     // preserve-3d), but `translate` is what actually does it

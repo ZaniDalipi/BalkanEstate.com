@@ -197,3 +197,20 @@ describe('the WebKit rules in index.css', () => {
     expect(css).not.toContain('html.is-webkit [class*="blur-3xl"]');
   });
 });
+
+describe('the WebKit rules for result cards', () => {
+  const css = readFileSync(resolve(__dirname, '../index.css'), 'utf8');
+  const section = css.slice(css.indexOf('--- 6. Glass on result cards'));
+
+  it('drops the blur from every pill inside a result card', () => {
+    for (const card of ['.property-card', '.highlighted-property-card', '.luxury-villa-card', '.business-card']) {
+      expect(section).toContain(card);
+    }
+    expect(section).toMatch(/:is\([^)]*\.backdrop-blur-sm[^)]*\.backdrop-blur-md[^)]*\)[^{]*\{\s*backdrop-filter: none;/);
+  });
+
+  it('drops the business card frost and caps the other liquid surfaces at 8px', () => {
+    expect(section).toContain('html.is-webkit .business-card.liquid-surface');
+    expect(css).toContain('html.is-webkit .liquid-surface { backdrop-filter: blur(8px) saturate(180%); }');
+  });
+});

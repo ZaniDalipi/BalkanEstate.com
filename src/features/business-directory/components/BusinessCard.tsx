@@ -58,7 +58,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
       <button
         type="button"
         onClick={() => onClick(listing)}
-        className="liquid-surface group w-full overflow-hidden rounded-[26px] text-left transition-transform duration-500"
+        className="business-card liquid-surface group w-full overflow-hidden rounded-[26px] text-left transition-transform duration-500"
       >
         {/* Category gradient banner / uploaded banner image */}
         <div className={`h-20 sm:h-22 ${listing.bannerUrl ? '' : `bg-gradient-to-r ${gradient}`} relative overflow-hidden`}>

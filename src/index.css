@@ -1969,6 +1969,21 @@ html.is-webkit .be-motion-blur {
   filter: none !important;
 }
 
+/* --- 6. Glass on result cards: none. ---------------------------------------
+   A results grid holds 20–40 cards, and each had 3–5 small blurred pills
+   over its photo (photo counter, type badge, carousel arrows, the save
+   button). Every one is a backdrop layer WebKit re-renders as the list
+   scrolls under the fixed header, and again on every frame of a card's hover
+   tilt. Over a dark-tinted photo a 4–8px blur is not visible anyway, so the
+   pills keep their tint and lose only the blur. The business card's own
+   frost sits on the directory's smooth pastel backdrop, where blurring a
+   gradient changes nothing either. */
+html.is-webkit :is(.property-card, .highlighted-property-card, .luxury-villa-card, .business-card)
+  :is(.backdrop-blur-xs, .backdrop-blur-sm, .backdrop-blur, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl),
+html.is-webkit .business-card.liquid-surface {
+  backdrop-filter: none;
+}
+
 /* ============================================================================
    Performance / Power Governor
    Classes on <html> are toggled by src/utils/perfMode.ts:
@@ -2884,7 +2899,7 @@ html {
   }
 
   /* Safari re-samples every blurred backdrop per frame: same look, lighter blur. */
-  html.is-webkit .liquid-surface { backdrop-filter: blur(12px) saturate(180%); }
+  html.is-webkit .liquid-surface { backdrop-filter: blur(8px) saturate(180%); }
   html.is-webkit .liquid-control,
   html.is-webkit .liquid-tint,
   html.is-webkit .liquid-dark,
