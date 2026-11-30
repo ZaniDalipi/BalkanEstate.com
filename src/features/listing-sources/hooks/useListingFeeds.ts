@@ -87,6 +87,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     confirmPreview,
     cancelPreview,
     resumeImport: resumeImportInContext,
+    forgetSource,
     onImportConfirmed,
   } = useListingIngestProgressContext();
   const previewingIds = useMemo(
@@ -164,13 +165,15 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     setError(null);
     try {
       await deleteMyListingSource(id);
+      // The server stopped its fetch and import; stop showing them.
+      forgetSource(id);
       setSources((prev) => prev.filter((s) => s.id !== id));
     } catch (e) {
       setError((e as Error).message);
     } finally {
       setDeletingIds((prev) => { const n = new Set(prev); n.delete(id); return n; });
     }
-  }, []);
+  }, [forgetSource]);
 
   /**
    * Fire-and-forget direct sync (bypasses review). Kept for backwards compat
@@ -227,6 +230,8 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     setError(null);
     void startPreview(id, source.name, plan)
       .catch((e: Error & { code?: unknown }) => {
+        // Deleted (e.g. from another tab) while fetching: not an error to show.
+        if (e.code === 'FEED_JOB_CANCELLED') return;
         setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
       })
       // How far the fetch got is kept on the server; show the row's new state.
@@ -310,6 +315,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     setError(null);
     try {
       await bulkDeleteMyListingSources(ids);
+      ids.forEach(forgetSource);
       setSources((prev) => prev.filter((s) => !selectedIds.has(s.id)));
       setSelectedIds(new Set());
     } catch (e) {
@@ -317,7 +323,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     } finally {
       setBulkDeleting(false);
     }
-  }, [selectedIds]);
+  }, [selectedIds, forgetSource]);
 
   const clearError = useCallback(() => setError(null), []);
 

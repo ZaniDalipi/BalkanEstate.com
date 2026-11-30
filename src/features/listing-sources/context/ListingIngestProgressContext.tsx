@@ -113,6 +113,11 @@ interface ContextValue {
   cancelPreview: () => void;
   /** Continue a cut-off import: the approved listings still waiting, shown in the dock like any import. */
   resumeImport: (sourceId: string, sourceName: string) => void;
+  /**
+   * The feed was deleted (the server stopped its work): drop its fetch,
+   * import and review from the page at once, without reporting an error.
+   */
+  forgetSource: (sourceId: string) => void;
   /** Subscribe to "import confirmed" events so a feature page can refresh its list. */
   onImportConfirmed: (handler: (sourceId: string) => void) => () => void;
 }
@@ -423,6 +428,18 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
     [registerSync, failSession, applyImportJob]
   );
 
+  const forgetSource = useCallback(
+    (sourceId: string): void => {
+      const waiter = waiters.current.get(sourceId);
+      waiters.current.delete(sourceId);
+      waiter?.resolve(); // settle quietly: there is nothing to review any more
+      stopFetching(sourceId);
+      dismissSession(sourceId);
+      setPendingPreview((prev) => (prev?.sourceId === sourceId ? null : prev));
+    },
+    [stopFetching, dismissSession]
+  );
+
   const onImportConfirmed = useCallback(
     (handler: (sourceId: string) => void): (() => void) => {
       importHandlers.add(handler);
@@ -447,6 +464,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       confirmPreview,
       cancelPreview,
       resumeImport,
+      forgetSource,
       onImportConfirmed,
     }),
     [
@@ -462,6 +480,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       confirmPreview,
       cancelPreview,
       resumeImport,
+      forgetSource,
       onImportConfirmed,
     ]
   );

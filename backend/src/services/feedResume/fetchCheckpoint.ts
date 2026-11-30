@@ -27,7 +27,11 @@ export const continuesPrevious = (last: IListingSource['lastFetch']): boolean =>
  * pages it read are kept and reused, so this one continues where it stopped;
  * after a finished fetch, it starts fresh.
  */
-export const beginFetch = async (source: IListingSource, plan: FetchPlanRecord): Promise<FetchCheckpoint> => {
+export const beginFetch = async (
+  source: IListingSource,
+  plan: FetchPlanRecord,
+  signal?: AbortSignal
+): Promise<FetchCheckpoint> => {
   const resumed = continuesPrevious(source.lastFetch);
   if (!resumed) await clearPageCache(source._id).catch(() => undefined);
 
@@ -43,7 +47,7 @@ export const beginFetch = async (source: IListingSource, plan: FetchPlanRecord):
   let latest = { found: 0, read: 0 };
   return {
     resumed,
-    pageCache: pageCacheFor(source._id),
+    pageCache: pageCacheFor(source._id, signal),
     progress: (found, read) => {
       latest = { found: Math.max(latest.found, found), read };
       if (Date.now() - lastWrite < PROGRESS_EVERY_MS) return Promise.resolve();

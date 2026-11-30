@@ -10,6 +10,7 @@ import { discoverSitemapUrls } from './sitemap';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
 import { cachedPage } from './cachedPage';
+import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 
 interface JsonLdAdapterConfig {
   /** Listing-page URLs to crawl, OR an `indexUrl` + `linkSelector` to discover them. */
@@ -66,7 +67,7 @@ export class JsonLdAdapter implements SourceAdapter {
   private async parsePage(
     url: string,
     accepted: Set<string>,
-    requestOpts: { userAgent?: string; requestDelayMs?: number; respectRobotsTxt?: boolean },
+    requestOpts: { userAgent?: string; requestDelayMs?: number; respectRobotsTxt?: boolean; signal?: AbortSignal },
     pageCache?: PageCache
   ): Promise<{ jsonLd: Record<string, unknown> | null; detailHtml: string } | null> {
     const fetchHtml = async (u: string) => String((await httpGet<string>(u, { ...requestOpts, responseType: 'text' })).data);
@@ -98,6 +99,7 @@ export class JsonLdAdapter implements SourceAdapter {
       userAgent: cfg.userAgent,
       requestDelayMs: cfg.requestDelayMs,
       respectRobotsTxt: cfg.respectRobotsTxt,
+      signal: options.signal,
     };
 
     let urls: string[] = [];
@@ -152,6 +154,7 @@ export class JsonLdAdapter implements SourceAdapter {
 
     let fetched = 0;
     for (const url of urls) {
+      throwIfCancelled(options.signal);
       try {
         const result = await this.parsePage(url, accepted, requestOpts, options.pageCache);
         options.onProgress?.(urls.length, ++fetched);
@@ -176,7 +179,8 @@ export class JsonLdAdapter implements SourceAdapter {
         );
         out.push({ id, url, raw });
         if (limit && out.length >= limit) break;
-      } catch {
+      } catch (err) {
+        if (isJobCancelled(err)) throw err;
         // skip failed page; orchestrator records per-listing failures
         options.onProgress?.(urls.length, ++fetched);
       }

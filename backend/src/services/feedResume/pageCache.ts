@@ -6,7 +6,7 @@ import { gunzipText, gzipText } from './gzipJson';
  * The listing pages already read for this source. Best effort: a cache that
  * can't be read or written only means the page is fetched again.
  */
-export const pageCacheFor = (sourceId: unknown): PageCache => ({
+export const pageCacheFor = (sourceId: unknown, signal?: AbortSignal): PageCache => ({
   get: async (url) => {
     try {
       const hit = await FeedPageCache.findOne({ source: sourceId, url }).select('html').lean();
@@ -16,6 +16,8 @@ export const pageCacheFor = (sourceId: unknown): PageCache => ({
     }
   },
   put: async (url, html) => {
+    // The feed was deleted while this page loaded: don't keep it.
+    if (signal?.aborted) return;
     try {
       await FeedPageCache.updateOne(
         { source: sourceId, url },

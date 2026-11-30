@@ -69,7 +69,8 @@ const toPublic = (job: JobRecord<RunProgress, IngestStats>): RunJob => {
 export type ImportRunner = (
   source: IListingSource,
   raws: RawListing[],
-  onProgress: (progress: IngestProgress) => void
+  onProgress: (progress: IngestProgress) => void,
+  signal?: AbortSignal
 ) => Promise<IngestStats>;
 
 /**
@@ -77,10 +78,11 @@ export type ImportRunner = (
  * processed — whatever is still queued after a cut-off import is what
  * "Continue import" does.
  */
-const defaultRunner: ImportRunner = (source, raws, onProgress) => {
+const defaultRunner: ImportRunner = (source, raws, onProgress, signal) => {
   let dequeued = Promise.resolve();
   return runSource(source, {
     preFetched: raws,
+    signal,
     onProgress: (progress) => {
       const id = progress.currentItem?.id;
       if (id) dequeued = dequeued.then(() => dequeueImport(source._id, id)).catch(() => undefined);
@@ -91,6 +93,9 @@ const defaultRunner: ImportRunner = (source, raws, onProgress) => {
     return stats;
   });
 };
+
+/** Stop the import running for this source (its feed was deleted). */
+export const cancelImportJobs = (sourceId: string): number => store.cancel(sourceId);
 
 /** An import is running for this source on this server. */
 export const isImportRunning = (sourceId: string): boolean => store.isRunning(sourceId);
@@ -103,8 +108,8 @@ export const startImportJob = (
   run: ImportRunner = defaultRunner
 ): RunJob =>
   toPublic(
-    store.start(String(source._id), userId, (update) =>
-      run(source, raws, (next) => update((p) => applyProgress(p, next)))
+    store.start(String(source._id), userId, (update, signal) =>
+      run(source, raws, (next) => update((p) => applyProgress(p, next)), signal)
     )
   );
 

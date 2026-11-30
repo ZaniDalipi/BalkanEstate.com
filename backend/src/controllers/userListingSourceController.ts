@@ -6,8 +6,8 @@ import Property from '../models/Property';
 import { runSource } from '../services/listingIngestService';
 import { deleteDraftsForSources } from '../services/importReviewService';
 import { getPreviewSession, deletePreviewSession } from '../services/listingPreviewService';
-import { getPreviewJob, isPreviewRunning, startPreviewJob } from '../services/listingPreviewJobs';
-import { getImportJob, isImportRunning, startImportJob } from '../services/listingRunJobs';
+import { cancelPreviewJobs, getPreviewJob, isPreviewRunning, startPreviewJob } from '../services/listingPreviewJobs';
+import { cancelImportJobs, getImportJob, isImportRunning, startImportJob } from '../services/listingRunJobs';
 import { clearImportQueue, enqueueImport, loadImportQueue, queuedImportCounts } from '../services/feedResume/importQueue';
 import { clearPageCaches } from '../services/feedResume/pageCache';
 import { resumeStateOf } from '../services/feedResume/resumeState';
@@ -32,6 +32,17 @@ import type { RawListing } from '../services/listingAdapters/types';
  * responsibility for the target site's ToS, so `acceptedTermsAt` is
  * stamped automatically at create time.
  */
+
+/**
+ * Stop the fetch and import running for these sources, at once — before
+ * their data is removed, so nothing is written back afterwards.
+ */
+const stopFeedJobs = (sourceIds: unknown[]): void => {
+  for (const id of sourceIds) {
+    cancelPreviewJobs(String(id));
+    cancelImportJobs(String(id));
+  }
+};
 
 /** Drop what unfinished fetches and imports kept for these sources. */
 const forgetFeedProgress = async (sourceIds: unknown[]): Promise<void> => {
@@ -186,6 +197,7 @@ export const remove = async (req: Request, res: Response): Promise<void> => {
     res.status(404).json({ message: 'ListingSource not found' });
     return;
   }
+  stopFeedJobs([source._id]);
   await Property.deleteMany({ source: source.slug });
   await deleteDraftsForSources([source._id]);
   await forgetFeedProgress([source._id]);
@@ -220,6 +232,7 @@ export const bulkDelete = async (req: Request, res: Response): Promise<void> => 
   const sources = await ListingSource.find({ _id: { $in: decoded }, userId }).select('slug');
   const slugs = sources.map((s) => s.slug);
   const ids = sources.map((s) => s._id);
+  stopFeedJobs(ids);
 
   await Property.deleteMany({ source: { $in: slugs } });
   await deleteDraftsForSources(ids);
@@ -246,6 +259,8 @@ export const clearImports = async (req: Request, res: Response): Promise<void> =
     return;
   }
 
+  // A running import would keep adding drafts back.
+  stopFeedJobs([source._id]);
   const result = await Property.deleteMany({ source: source.slug });
   // Also forget review decisions so the next sync re-queues everything.
   await deleteDraftsForSources([source._id]);

@@ -8,6 +8,7 @@ import { discoverSitemapUrls } from './sitemap';
 import type { SelectorMap } from './htmlScrape/selectors';
 import { pMap } from './pMap';
 import { cachedPage } from './cachedPage';
+import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, RawListing, SourceAdapter } from './types';
 
@@ -66,7 +67,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     const limit = options.limit ?? cfg.limit;
     const usePlaywright = cfg.usePlaywright === true;
     const followDetails = cfg.followDetails === true;
-    const fetchHtml = this.htmlFetcher(cfg, usePlaywright);
+    const fetchHtml = this.htmlFetcher(cfg, usePlaywright, options.signal);
 
     const deadline = Date.now() + (cfg.maxDurationMs ?? DEFAULT_MAX_DURATION_MS);
     const stubs = await this.crawlAllIndexes(cfg, followDetails, limit, deadline, fetchHtml, options);
@@ -81,12 +82,15 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     const detailHtmls = await pMap(
       stubs,
       async (stub) => {
+        throwIfCancelled(options.signal);
         const html = await cachedPage(stub.url ?? '', fetchHtml, options.pageCache);
         options.onProgress?.(stubs.length, ++detailsCompleted);
         return html;
       },
       concurrency
     );
+    // pMap turns failures into gaps; a cancelled fetch must stop, not return what it had.
+    throwIfCancelled(options.signal);
 
     const out: RawListing[] = [];
     stubs.forEach((stub, i) => {
@@ -136,6 +140,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
             maxPages: cfg.maxPages ?? DEFAULT_MAX_PAGES,
             limit: limit ? limit - all.length : undefined,
             include,
+            signal: options.signal,
             deadline,
           },
           // Per-page progress so the UI shows "N listings found" while pages load.
@@ -165,15 +170,21 @@ export class HtmlScrapeAdapter implements SourceAdapter {
   }
 
   /** Fetch a page's HTML with up to 3 attempts; 4xx answers are final. */
-  private htmlFetcher(cfg: HtmlScrapeAdapterConfig, usePlaywright: boolean): (url: string) => Promise<string> {
+  private htmlFetcher(
+    cfg: HtmlScrapeAdapterConfig,
+    usePlaywright: boolean,
+    signal?: AbortSignal
+  ): (url: string) => Promise<string> {
     const requestOpts = {
       userAgent: cfg.userAgent,
       requestDelayMs: cfg.requestDelayMs,
       respectRobotsTxt: cfg.respectRobotsTxt,
+      signal,
     };
     return async (url: string): Promise<string> => {
       let lastErr: unknown;
       for (let attempt = 0; attempt < 3; attempt++) {
+        throwIfCancelled(signal);
         try {
           if (usePlaywright) {
             const r = await fetchWithBrowser(url, { waitUntil: 'networkidle', settleMs: 800 });
@@ -183,6 +194,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
           return String(r.data);
         } catch (err) {
           lastErr = err;
+          if (isJobCancelled(err)) throw err;
           const status = (err as { response?: { status?: number } })?.response?.status;
           if (status && status >= 400 && status < 500) throw err;
           if (attempt < 2) await new Promise((res) => setTimeout(res, 1_000 * (attempt + 1)));

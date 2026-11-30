@@ -33,6 +33,8 @@ export interface FetchOptions {
    * `limit` — so "the next 100" means 100 listings not imported yet.
    */
   skip?: ReadonlySet<string>;
+  /** Aborted when the fetch is cancelled (its feed was deleted): stop before the next request. */
+  signal?: AbortSignal;
   /** Pages read before; see PageCache. */
   pageCache?: PageCache;
   /**

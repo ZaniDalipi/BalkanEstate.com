@@ -52,13 +52,16 @@ describe('PreviewFetchProgress', () => {
   });
 });
 
+const onSettled = vi.fn();
+
 /** Shows what the feeds page and dock read from the context. */
 const Probe: React.FC = () => {
-  const { fetchingPreviews, pendingPreview, startPreview } = useListingIngestProgressContext();
+  const { fetchingPreviews, pendingPreview, startPreview, forgetSource } = useListingIngestProgressContext();
   const f = fetchingPreviews.get('src-1');
   return (
     <div>
-      <button onClick={() => void startPreview('src-1', 'Agency').catch(() => undefined)}>fetch</button>
+      <button onClick={() => void startPreview('src-1', 'Agency').then(() => onSettled('ok'), () => onSettled('error'))}>fetch</button>
+      <button onClick={() => forgetSource('src-1')}>deleted</button>
       {f && <PreviewFetchProgress fetching={f} />}
       {pendingPreview && <p>review {pendingPreview.items.length}</p>}
     </div>
@@ -103,5 +106,18 @@ describe('fetching a feed', () => {
     act(() => screen.getByText('fetch').click());
     await waitFor(() => expect(getJob).toHaveBeenCalled());
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+  });
+
+  it('drops the progress at once, without an error, when the feed is deleted', async () => {
+    startPreview.mockResolvedValue({ ...base, status: 'running', found: 0, detailsFetched: 0 });
+    getJob.mockResolvedValue({ ...base, status: 'running', found: 350, detailsFetched: 120 });
+    onSettled.mockReset();
+    renderWithProviders();
+    act(() => screen.getByText('fetch').click());
+    await waitFor(() => expect(screen.getByRole('status')).toBeInTheDocument());
+
+    act(() => screen.getByText('deleted').click());
+    expect(screen.queryByRole('status')).toBeNull();
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith('ok'));
   });
 });

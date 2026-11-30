@@ -27,6 +27,8 @@ export interface CrawlConfig {
   limit?: number;
   /** Keep only the stubs this accepts (e.g. not imported yet); see walkPages. */
   include?: (stub: RawListing) => boolean;
+  /** Aborted when the fetch is cancelled. */
+  signal?: AbortSignal;
   /** Wall-clock deadline (epoch ms) after which no further pages are fetched. */
   deadline: number;
 }
@@ -68,6 +70,7 @@ export const crawlIndexPages = (cfg: CrawlConfig, deps: CrawlDeps): Promise<RawL
     deadline: cfg.deadline,
     keyOf: (stub) => stub.url ?? stub.id,
     include: cfg.include,
+    signal: cfg.signal,
     onPage: deps.onPage,
     load: async (url, pageNo) => {
       const html = await deps.fetchHtml(url);

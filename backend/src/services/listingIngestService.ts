@@ -13,6 +13,7 @@ import {
 } from '../sockets/propertySocket';
 import { cronLogger } from '../utils/logger';
 import type { RawListing } from './listingAdapters/types';
+import { isJobCancelled, throwIfCancelled } from './jobCancellation';
 
 export interface IngestStats {
   sourceSlug: string;
@@ -49,6 +50,8 @@ interface RunOptions {
   preFetched?: RawListing[];
   /** Called with every progress update (the same ones sent over the socket). */
   onProgress?: (progress: IngestProgress) => void;
+  /** Aborted when the feed is deleted: stop before the next listing, saving nothing more. */
+  signal?: AbortSignal;
 }
 
 export type IngestProgress = Parameters<typeof emitListingIngestProgress>[1];
@@ -225,6 +228,7 @@ export const runSource = async (
       raws = await adapter.fetchListings(source, {
         since,
         limit,
+        signal: options.signal,
         onProgress: (discovered, detailsFetched) => {
           report({
             fetched: discovered,
@@ -263,6 +267,7 @@ export const runSource = async (
     const deferUntil = firstOfNextMonth();
 
     for (let i = 0; i < raws.length; i++) {
+      throwIfCancelled(options.signal);
       const raw = raws[i];
       try {
         if (reviewMode) {
@@ -401,6 +406,8 @@ export const runSource = async (
       } catch { /* non-critical — UI gracefully handles missing value */ }
     }
   } catch (err) {
+    // The feed was deleted: it has no record left to update.
+    if (isJobCancelled(err)) throw err;
     const msg = (err as Error).message;
     const code = (err as { code?: unknown }).code;
     stats.errors.push(`source: ${msg}`);

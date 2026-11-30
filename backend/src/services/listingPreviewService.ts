@@ -1,6 +1,7 @@
 import Property from '../models/Property';
 import { getAdapter } from './listingAdapters';
 import { knownListingIds } from './knownListingIds';
+import { throwIfCancelled } from './jobCancellation';
 import type { IListingSource } from '../models/ListingSource';
 import type { FetchOptions, PageCache, RawListing } from './listingAdapters/types';
 import { extractMappedFields, parsePriceAmount } from './listingNormalizerService';
@@ -165,14 +166,15 @@ const fetchForPlan = async (
   source: IListingSource,
   plan: PreviewPlan,
   onProgress?: FetchOptions['onProgress'],
-  pageCache?: PageCache
+  pageCache?: PageCache,
+  signal?: AbortSignal
 ): Promise<RawListing[]> => {
   const adapter = getAdapter(source);
-  if (!plan.newOnly) return adapter.fetchListings(source, { limit: plan.limit, onProgress, pageCache });
+  if (!plan.newOnly) return adapter.fetchListings(source, { limit: plan.limit, onProgress, pageCache, signal });
   const skip = await knownListingIds(source);
   // Feeds read in one go (JSON, XML, RSS) are cheap: fetch past the known ones, then drop them.
   const limit = SKIPPING_ADAPTERS.has(source.adapterType) ? plan.limit : plan.limit + skip.size;
-  const raws = await adapter.fetchListings(source, { limit, skip, onProgress, pageCache });
+  const raws = await adapter.fetchListings(source, { limit, skip, onProgress, pageCache, signal });
   return raws.filter((r) => !skip.has(r.id) && !(r.url && skip.has(r.url))).slice(0, plan.limit);
 };
 
@@ -184,9 +186,11 @@ export const previewSource = async (
   source: IListingSource,
   plan: PreviewPlan,
   onProgress?: FetchOptions['onProgress'],
-  pageCache?: PageCache
+  pageCache?: PageCache,
+  signal?: AbortSignal
 ): Promise<PreviewResult> => {
-  const allRaws = await fetchForPlan(source, plan, onProgress, pageCache);
+  const allRaws = await fetchForPlan(source, plan, onProgress, pageCache, signal);
+  throwIfCancelled(signal);
 
   // Drop items whose fetched detail page has no real-estate content signals.
   // Items without detailHtml pass through (URL-based filtering already applied
