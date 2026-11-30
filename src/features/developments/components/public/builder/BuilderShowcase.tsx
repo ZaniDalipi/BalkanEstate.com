@@ -7,6 +7,7 @@ import { BuilderContacts } from './BuilderContacts';
 import { BuilderFacts } from './BuilderFacts';
 import { BuilderLogo } from './BuilderLogo';
 import { companyLabel } from '../../../utils/companyLabel';
+import { GLASS_BUTTON } from '../story/glassButtons';
 
 interface BuilderShowcaseProps {
   builder?: DevelopmentBuilder;
@@ -49,7 +50,7 @@ export const BuilderShowcase: React.FC<BuilderShowcaseProps> = ({ builder, onOpe
             <button
               type="button"
               onClick={onOpenPage}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className={GLASS_BUTTON.primary}
             >
               {t('builderPublic.aboutCompany', 'About the company')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

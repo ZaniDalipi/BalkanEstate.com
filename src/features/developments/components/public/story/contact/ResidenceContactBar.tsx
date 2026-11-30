@@ -40,7 +40,6 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
   const tel = telHref(contact?.phone);
   const canAsk = development.allowUnitInquiries !== false;
   const company = development.builder?.name || development.name;
-  const who = [company, contact?.name].filter(Boolean).join(' · ');
 
   return (
     <>
@@ -57,10 +56,11 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
             style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}
           >
             <div className="thumb-glass thumb-glass--panel relative mx-auto max-w-xl rounded-[28px] p-2.5">
-              <div className="mb-2 flex items-center gap-2 px-1.5">
-                <BuilderLogo name={company} url={development.builder?.logo?.url} size={28} />
-                <p className="min-w-0 truncate text-xs text-slate-600">
-                  <span className="font-semibold text-slate-900">{who}</span>
+              <div className="mb-2.5 flex items-center gap-2.5 px-1.5">
+                <BuilderLogo name={company} url={development.builder?.logo?.url} size={36} />
+                <p className="min-w-0 truncate leading-tight">
+                  <span className="block truncate text-base font-bold text-slate-900">{company}</span>
+                  {contact?.name && <span className="block truncate text-xs text-slate-500">{contact.name}</span>}
                 </p>
               </div>
               <div className="flex gap-2">
@@ -90,10 +90,13 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
 
       {canAsk && (
         <Modal isOpen={asking} onClose={() => setAsking(false)} title={t('story.inquiry.heading', 'Ask the sales team')} size="md">
-          <p className="mb-4 flex items-center gap-2 text-sm text-slate-600">
-            <BuilderLogo name={company} url={development.builder?.logo?.url} size={32} />
-            <span>{t('story.inquiry.recipient', { name: company, defaultValue: 'Your message goes straight to {{name}}.' })}</span>
-          </p>
+          <div className="mb-5 flex items-center gap-3">
+            <BuilderLogo name={company} url={development.builder?.logo?.url} size={52} />
+            <div className="min-w-0">
+              <p className="truncate text-xl font-bold text-slate-900">{company}</p>
+              <p className="text-sm text-slate-600">{t('story.inquiry.recipient', { name: company, defaultValue: 'Your message goes straight to {{name}}.' })}</p>
+            </div>
+          </div>
           <ResidenceInquiryForm slug={development.slug} name={development.name} types={types} phone={contact?.phone} bare />
         </Modal>
       )}

@@ -90,10 +90,10 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
         <button
           type="button"
           onClick={() => onSection('units')}
-          className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-amber-400 pl-4 pr-1.5 text-sm font-semibold text-slate-900 shadow-lg shadow-amber-900/20 transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="thumb-glass-tint relative inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full pl-4 pr-1.5 text-sm font-semibold transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
         >
           {t('immersive.cta', 'View apartments')}
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-white" aria-hidden="true">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/25 text-white" aria-hidden="true">
             <ArrowDown className="h-4 w-4" />
           </span>
         </button>

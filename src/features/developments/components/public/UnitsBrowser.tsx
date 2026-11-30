@@ -5,6 +5,7 @@ import { AVAILABILITY_ORDER } from '../../utils/availability';
 import { UnitCard } from './UnitCard';
 import { companionsOf } from '../../utils/unitCompanions';
 import { EmptyState } from '../shared/States';
+import { GLASS_BUTTON } from './story/glassButtons';
 
 interface UnitsBrowserProps {
   /** Units already narrowed by the shared explorer filters. */
@@ -55,7 +56,7 @@ export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slu
           <select
             value={building}
             onChange={(e) => setBuilding(e.target.value)}
-            className="min-h-[44px] rounded-full border border-slate-200 bg-white px-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="thumb-glass relative min-h-[44px] rounded-full px-4 text-sm font-medium text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={t('detail.buildings', 'Buildings')}
           >
             <option value="all">{t('units.allBuildings', 'All buildings')}</option>
@@ -80,7 +81,7 @@ export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slu
               <button
                 type="button"
                 onClick={() => setLimit((l) => l + PAGE)}
-                className="min-h-[44px] rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 hover:border-primary/50"
+                className={GLASS_BUTTON.secondary}
               >
                 {t('explorer.showMore', { count: shown.length - limit, defaultValue: 'Show more ({{count}})' })}
               </button>

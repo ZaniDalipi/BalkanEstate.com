@@ -26,10 +26,10 @@ export const UnitMixCard: React.FC<UnitMixCardProps> = ({ row, currency = 'EUR',
       type="button"
       onClick={() => onPick(row.beds)}
       aria-label={`${name} · ${t('story.mix.view', 'View these homes')}`}
-      className="group flex h-full w-full flex-col rounded-3xl border border-slate-200 bg-white p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_48px_-28px_rgba(2,82,205,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="thumb-glass thumb-glass--panel thumb-glass--flat relative group flex h-full w-full flex-col rounded-[28px] p-6 text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {withPlan && (
-        <span className="-mx-2 -mt-2 mb-5 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-slate-50">
+        <span className="-mx-2 -mt-2 mb-5 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[20px] bg-white/80 ring-1 ring-inset ring-slate-900/5">
           {row.plan ? (
             <img
               src={optimizeImageUrl(row.plan, { width: 480 })}

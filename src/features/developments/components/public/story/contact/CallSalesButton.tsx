@@ -8,7 +8,7 @@ const VARIANT = {
   /** The app's liquid glass (`thumb-glass`), on a white page or inside a glass bar. */
   'glass-light': 'thumb-glass relative text-slate-900 hover:text-primary focus-visible:ring-primary',
   /** Over a photo. */
-  glass: 'border border-white/30 bg-black/35 text-white backdrop-blur-md hover:bg-black/50 focus-visible:ring-white',
+  glass: 'thumb-glass thumb-glass--clear relative text-white focus-visible:ring-white',
 } as const;
 
 interface CallSalesButtonProps {

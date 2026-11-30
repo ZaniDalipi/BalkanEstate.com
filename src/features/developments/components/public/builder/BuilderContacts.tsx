@@ -6,7 +6,7 @@ import { BUILDER_SOCIAL_LABELS, BUILDER_SOCIAL_NETWORKS, type BuilderSocialNetwo
 import { mailHref, safeWebHref, siteLabel, telHref } from '../../../utils/builderLinks';
 
 const SOCIAL_ICON: Record<BuilderSocialNetwork, LucideIcon> = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
-const btn = 'inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+const btn = 'thumb-glass relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold text-slate-900 transition-transform active:scale-[0.97] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none';
 
 /** Website, call, email and social links of the builder; external links open in a new tab. */
 export const BuilderContacts: React.FC<{ builder: DevelopmentBuilder }> = ({ builder }) => {
@@ -42,7 +42,7 @@ export const BuilderContacts: React.FC<{ builder: DevelopmentBuilder }> = ({ bui
         const Icon = SOCIAL_ICON[n];
         const label = BUILDER_SOCIAL_LABELS[n];
         return (
-          <a key={n} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} ${t('explorer.tour.newTab', '(opens in a new tab)')}`} className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <a key={n} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} ${t('explorer.tour.newTab', '(opens in a new tab)')}`} className="thumb-glass relative inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-700 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <Icon className="h-5 w-5" aria-hidden="true" />
           </a>
         );

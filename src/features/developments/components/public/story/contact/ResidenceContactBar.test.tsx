@@ -32,7 +32,8 @@ describe('ResidenceContactBar', () => {
   it('says who the buyer reaches, and calls the sales number', () => {
     mount();
     const bar = screen.getByRole('complementary', { name: 'Contact the sales team' });
-    expect(bar).toHaveTextContent('Balkan Build · Zani');
+    expect(within(bar).getByText('Balkan Build')).toHaveClass('font-bold');
+    expect(bar).toHaveTextContent('Zani');
     const call = within(bar).getByRole('link', { name: 'Call +389 11 111 111' });
     expect(call).toHaveAttribute('href', 'tel:+38911111111');
     expect(call).toHaveTextContent('Call');

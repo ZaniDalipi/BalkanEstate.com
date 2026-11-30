@@ -11,6 +11,7 @@ import type { UnitMixRow } from '../../../utils/residenceStory';
 import { ResidenceInquiryForm } from './contact/ResidenceInquiryForm';
 import { CONTACT_SECTION_ID } from './contact/ResidenceContactBar';
 import { SalesContactCard } from './contact/SalesContactCard';
+import { GLASS_BUTTON } from './glassButtons';
 
 
 interface ResidenceContactBandProps {
@@ -47,7 +48,7 @@ export const ResidenceContactBand: React.FC<ResidenceContactBandProps> = ({ deve
             <button
               type="button"
               onClick={onViewHomes}
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className={`group ${GLASS_BUTTON.onDark} min-h-[48px] px-6`}
             >
               {t('immersive.cta', 'View apartments')}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />

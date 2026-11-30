@@ -20,7 +20,7 @@ export const UnitCardSpecs: React.FC<{ unit: PublicUnit; area?: number; classNam
   // A studio says so even when its bedrooms were left empty.
   const beds = showsBedrooms(unit) ? unit.beds : unit.unitType === 'studio' ? 0 : undefined;
   return (
-    <div className={cn('grid grid-cols-2 gap-x-4 gap-y-2 rounded-2xl bg-slate-50 px-4 py-3', className)}>
+    <div className={cn('grid grid-cols-2 gap-x-4 gap-y-2 rounded-2xl bg-slate-900/[0.035] px-4 py-3 ring-1 ring-inset ring-white/60', className)}>
       {typeof beds === 'number' && (
         <Spec icon={<BedDouble className="h-4 w-4" aria-hidden="true" />} label={t('explorer.card.rooms', 'Bedrooms')}>
           {beds === 0 ? t('explorer.studio', 'Studio') : beds}

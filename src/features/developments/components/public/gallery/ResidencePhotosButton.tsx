@@ -30,10 +30,10 @@ export const ResidencePhotosButton: React.FC<ResidencePhotosButtonProps> = ({ ph
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          'inline-flex min-h-[44px] items-center gap-2 rounded-2xl px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2',
+          'relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition-transform active:scale-[0.97] focus:outline-none focus-visible:ring-2 motion-reduce:transition-none',
           variant === 'glass'
-            ? 'border border-white/30 bg-black/35 text-white backdrop-blur-md hover:bg-black/50 focus-visible:ring-white'
-            : 'border border-slate-300 bg-white text-slate-800 hover:border-primary/50 hover:text-primary focus-visible:ring-primary',
+            ? 'thumb-glass thumb-glass--clear text-white focus-visible:ring-white'
+            : 'thumb-glass text-slate-900 hover:text-primary focus-visible:ring-primary',
           className
         )}
       >

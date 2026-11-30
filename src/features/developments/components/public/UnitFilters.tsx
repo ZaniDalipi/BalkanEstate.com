@@ -8,6 +8,7 @@ import { formatPrice } from '../../utils/format';
 import { ChipGroup } from './explorer/filters/ChipGroup';
 import { RangeFilter } from './explorer/filters/RangeFilter';
 import { useFilterOptions } from './explorer/filters/useFilterOptions';
+import { GLASS_CARD } from './story/glassButtons';
 
 interface UnitFiltersProps {
   units: PublicUnit[];
@@ -51,7 +52,7 @@ export const UnitFilters: React.FC<UnitFiltersProps> = ({
   if (!hasPrimary && !hasMore) return null;
 
   return (
-    <div className={cn('rounded-2xl border border-slate-200 bg-white p-4 shadow-sm', className)}>
+    <div className={cn(GLASS_CARD, 'rounded-[28px] p-5', className)}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
           <SlidersHorizontal className="h-4 w-4 text-primary" aria-hidden="true" />

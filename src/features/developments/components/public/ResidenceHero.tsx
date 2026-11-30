@@ -7,6 +7,7 @@ import { residenceTimeline } from '../../utils/timeline';
 import type { Development } from '../../types';
 import { residencePhotos } from '../../utils/residencePhotos';
 import { ResidencePhotosButton } from './gallery/ResidencePhotosButton';
+import { GLASS_BUTTON } from './story/glassButtons';
 
 interface ResidenceHeroProps {
   development: Development;
@@ -32,7 +33,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
     timeline?.kind === 'built' ? t('detail.builtIn', { year: timeline.year, defaultValue: 'Built {{year}}' }) : timeline?.date ?? null;
 
   const Chip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+    <span className="thumb-glass thumb-glass--clear relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white">
       {children}
     </span>
   );
@@ -40,7 +41,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
   return (
     <section
       className={cn(
-        'relative overflow-hidden rounded-[28px] shadow-2xl ring-1 ring-black/5',
+        'relative overflow-hidden rounded-[32px] shadow-2xl ring-1 ring-black/5',
         !coverImage && 'bg-gradient-to-br from-primary/30 via-primary/10 to-muted'
       )}
     >
@@ -55,7 +56,12 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
       )}
       {/* Darkened only behind the text at the bottom, so the building itself stays bright. */}
       <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-      {showPhotos && <ResidencePhotosButton photos={residencePhotos(development)} variant="glass" className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6" />}
+      {showPhotos && (
+        // Placed by a wrapper: the glass button is `relative` itself (its rim and light need it).
+        <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
+          <ResidencePhotosButton photos={residencePhotos(development)} variant="glass" />
+        </div>
+      )}
 
       <div className="relative flex min-h-[460px] flex-col justify-end gap-4 px-5 pb-20 pt-16 sm:aspect-[16/10] sm:max-h-[80vh] sm:px-10 sm:pb-24 lg:aspect-[2/1]">
         <div className="flex flex-wrap gap-2">
@@ -85,7 +91,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
           <button
             type="button"
             onClick={onViewUnits}
-            className="group inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-lg transition-transform hover:-translate-y-0.5"
+            className={`group ${GLASS_BUTTON.onDark} min-h-[48px] px-6`}
           >
             {t('immersive.cta', 'View apartments')}
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
@@ -95,7 +101,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
               href={website}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+              className={`${GLASS_BUTTON.onPhoto} min-h-[48px]`}
             >
               <Globe className="h-4 w-4" aria-hidden="true" />
               {t('wizard.website')}

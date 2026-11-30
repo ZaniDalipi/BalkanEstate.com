@@ -7,6 +7,7 @@ import { residencePhotos } from '../../../utils/residencePhotos';
 import { ResidencePhotosButton } from '../gallery/ResidencePhotosButton';
 import { ResidencePhotoStrip } from '../gallery/ResidencePhotoStrip';
 import { BuilderByline } from '../builder/BuilderByline';
+import { GLASS_BUTTON } from '../story/glassButtons';
 
 interface ResidenceTitleBarProps {
   development: Development;
@@ -47,7 +48,7 @@ export const ResidenceTitleBar: React.FC<ResidenceTitleBarProps> = ({ developmen
         <button
           type="button"
           onClick={onViewUnits}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90 sm:flex-none"
+          className={`${GLASS_BUTTON.primary} flex-1 sm:flex-none`}
         >
           {t('immersive.cta', 'View apartments')}
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
