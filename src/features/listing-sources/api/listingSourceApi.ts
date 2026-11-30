@@ -22,8 +22,26 @@ export interface ListingSource {
   listingsImported: number;
   listingsUpdated: number;
   listingsFailed: number;
+  /** What an unfinished fetch or import left to continue (set by the feed list). */
+  resume?: ResumeState;
   createdAt: string;
   updatedAt: string;
+}
+
+/** An unfinished fetch or import of a feed, kept on the server so it can be continued. */
+export interface ResumeState {
+  /** The latest fetch didn't finish: how far it got, and the batch it was for. */
+  fetch?: {
+    /** `running` = still going on the server (e.g. after the page was reloaded). */
+    status: 'running' | 'interrupted' | 'failed';
+    found: number;
+    read: number;
+    limit?: number;
+    newOnly?: boolean;
+    error?: string;
+  };
+  /** Approved listings not imported yet. */
+  importQueued: number;
 }
 
 export interface ListingSourceInput {
@@ -300,6 +318,15 @@ export const confirmMyListingSourceImport = async (
     body: { previewId, approvedIds },
     requiresAuth: true,
   });
+
+/** Continue an import that was cut off: import the approved listings still waiting. */
+export const resumeMyListingSourceImport = async (id: string): Promise<ImportJob> => {
+  const res = await apiRequest<{ job: ImportJob }>(`${BASE}/${id}/resume-import`, {
+    method: 'POST',
+    requiresAuth: true,
+  });
+  return res.job;
+};
 
 export const getMyListingSourceImportJob = async (id: string, jobId: string): Promise<ImportJob> => {
   const res = await apiRequest<{ job: ImportJob }>(`${BASE}/${id}/import/${jobId}`, { requiresAuth: true });

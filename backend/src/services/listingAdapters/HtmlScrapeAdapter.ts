@@ -7,6 +7,7 @@ import { isBotChallengePage } from './htmlScrape/indexPages';
 import { discoverSitemapUrls } from './sitemap';
 import type { SelectorMap } from './htmlScrape/selectors';
 import { pMap } from './pMap';
+import { cachedPage } from './cachedPage';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, RawListing, SourceAdapter } from './types';
 
@@ -80,7 +81,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     const detailHtmls = await pMap(
       stubs,
       async (stub) => {
-        const html = await fetchHtml(stub.url ?? '');
+        const html = await cachedPage(stub.url ?? '', fetchHtml, options.pageCache);
         options.onProgress?.(stubs.length, ++detailsCompleted);
         return html;
       },

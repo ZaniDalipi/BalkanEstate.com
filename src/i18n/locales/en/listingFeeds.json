@@ -401,5 +401,13 @@
     "all": "All listings",
     "size": "{{count}} listings",
     "newOnly": "Skip listings I already have"
+  },
+  "resume": {
+    "showProgress": "Show progress",
+    "continueFetch": "Continue fetching",
+    "continueImport": "Continue import",
+    "importStopped": "{{count}} approved listings weren't imported yet — the import stopped before them.",
+    "fetchRunning": "A fetch of this feed is still running.",
+    "fetchStopped": "The last fetch stopped after reading {{read}} of {{found}} listings. What it read is saved — continuing picks up from there."
   }
 }

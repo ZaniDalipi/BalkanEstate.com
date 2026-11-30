@@ -1,5 +1,6 @@
 import type { IListingSource } from '../models/ListingSource';
 import { createJobStore, type JobRecord } from './backgroundJobs';
+import { dequeueImport } from './feedResume/importQueue';
 import { runSource, type IngestProgress, type IngestStats } from './listingIngestService';
 import type { RawListing } from './listingAdapters/types';
 
@@ -71,7 +72,28 @@ export type ImportRunner = (
   onProgress: (progress: IngestProgress) => void
 ) => Promise<IngestStats>;
 
-const defaultRunner: ImportRunner = (source, raws, onProgress) => runSource(source, { preFetched: raws, onProgress });
+/**
+ * Import the listings, taking each off the source's import queue once it is
+ * processed — whatever is still queued after a cut-off import is what
+ * "Continue import" does.
+ */
+const defaultRunner: ImportRunner = (source, raws, onProgress) => {
+  let dequeued = Promise.resolve();
+  return runSource(source, {
+    preFetched: raws,
+    onProgress: (progress) => {
+      const id = progress.currentItem?.id;
+      if (id) dequeued = dequeued.then(() => dequeueImport(source._id, id)).catch(() => undefined);
+      onProgress(progress);
+    },
+  }).then(async (stats) => {
+    await dequeued;
+    return stats;
+  });
+};
+
+/** An import is running for this source on this server. */
+export const isImportRunning = (sourceId: string): boolean => store.isRunning(sourceId);
 
 /** Import the approved listings of `source` in the background. */
 export const startImportJob = (

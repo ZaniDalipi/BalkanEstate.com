@@ -2,7 +2,7 @@ import Property from '../models/Property';
 import { getAdapter } from './listingAdapters';
 import { knownListingIds } from './knownListingIds';
 import type { IListingSource } from '../models/ListingSource';
-import type { FetchOptions, RawListing } from './listingAdapters/types';
+import type { FetchOptions, PageCache, RawListing } from './listingAdapters/types';
 import { extractMappedFields, parsePriceAmount } from './listingNormalizerService';
 import { resolveLocation } from './listingAttributes/resolveLocation';
 
@@ -164,23 +164,29 @@ const SKIPPING_ADAPTERS = new Set(['htmlScrape', 'jsonLd']);
 const fetchForPlan = async (
   source: IListingSource,
   plan: PreviewPlan,
-  onProgress?: FetchOptions['onProgress']
+  onProgress?: FetchOptions['onProgress'],
+  pageCache?: PageCache
 ): Promise<RawListing[]> => {
   const adapter = getAdapter(source);
-  if (!plan.newOnly) return adapter.fetchListings(source, { limit: plan.limit, onProgress });
+  if (!plan.newOnly) return adapter.fetchListings(source, { limit: plan.limit, onProgress, pageCache });
   const skip = await knownListingIds(source);
   // Feeds read in one go (JSON, XML, RSS) are cheap: fetch past the known ones, then drop them.
   const limit = SKIPPING_ADAPTERS.has(source.adapterType) ? plan.limit : plan.limit + skip.size;
-  const raws = await adapter.fetchListings(source, { limit, skip, onProgress });
+  const raws = await adapter.fetchListings(source, { limit, skip, onProgress, pageCache });
   return raws.filter((r) => !skip.has(r.id) && !(r.url && skip.has(r.url))).slice(0, plan.limit);
 };
 
+/**
+ * Fetch the listings for review. With a `pageCache` (an unfinished earlier
+ * fetch), pages it already read are not fetched again.
+ */
 export const previewSource = async (
   source: IListingSource,
   plan: PreviewPlan,
-  onProgress?: FetchOptions['onProgress']
+  onProgress?: FetchOptions['onProgress'],
+  pageCache?: PageCache
 ): Promise<PreviewResult> => {
-  const allRaws = await fetchForPlan(source, plan, onProgress);
+  const allRaws = await fetchForPlan(source, plan, onProgress, pageCache);
 
   // Drop items whose fetched detail page has no real-estate content signals.
   // Items without detailHtml pass through (URL-based filtering already applied

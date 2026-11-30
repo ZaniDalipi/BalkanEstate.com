@@ -5,6 +5,8 @@ import { type FetchingPreview, useSyncSession } from '../context/ListingIngestPr
 import ListingIngestProgressModal from './ListingIngestProgressModal';
 import PreviewFetchProgress from './PreviewFetchProgress';
 import FetchBatchPicker from './FetchBatchPicker';
+import ResumeBanner from './ResumeBanner';
+import { resumeOffers } from '../utils/resumeOffers';
 import { DEFAULT_FETCH_PLAN } from '../utils/fetchBatch';
 import { feedErrorText } from '../utils/feedErrorText';
 
@@ -24,6 +26,8 @@ interface Props {
   onDelete: () => void;
   /** Fetch the feed for review: all of it, or the batch picked on the row. */
   onRun: (plan: FetchPlan) => void;
+  /** Continue an import that was cut off. */
+  onResumeImport: () => void;
   onToggleEnabled: () => void;
   onClearImports: () => void;
 }
@@ -60,6 +64,7 @@ const ListingFeedRow: React.FC<Props> = ({
   onEdit,
   onDelete,
   onRun,
+  onResumeImport,
   onToggleEnabled,
   onClearImports,
 }) => {
@@ -131,6 +136,12 @@ const ListingFeedRow: React.FC<Props> = ({
             </div>
 
             <FetchBatchPicker plan={plan} onChange={setPlan} disabled={isRunning || fetchingPreview || busy} />
+
+            <ResumeBanner
+              offers={resumeOffers(source.resume, isRunning || fetchingPreview || busy)}
+              onContinueFetch={(resumePlan) => { setPlan(resumePlan); onRun(resumePlan); }}
+              onContinueImport={onResumeImport}
+            />
 
             {source.lastErrorMessage && (
               <div className="mt-2 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-2 py-1 break-words">

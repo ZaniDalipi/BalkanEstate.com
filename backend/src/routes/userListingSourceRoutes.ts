@@ -11,6 +11,7 @@ import {
   previewStatus,
   confirmImport,
   importStatus,
+  resumeImport,
   stats,
   detect,
   bulkDelete,
@@ -55,6 +56,7 @@ router.post('/:id/run', runNow);
 router.post('/:id/preview', preview);
 router.get('/:id/preview/:jobId', previewStatus);
 router.post('/:id/confirm-import', confirmImport);
+router.post('/:id/resume-import', resumeImport);
 router.get('/:id/import/:jobId', importStatus);
 router.post('/:id/clear-imports', clearImports);
 router.get('/:id/stats', stats);

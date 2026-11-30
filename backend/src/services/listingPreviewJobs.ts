@@ -1,6 +1,7 @@
 import type { IListingSource } from '../models/ListingSource';
 import { createJobStore, type JobRecord } from './backgroundJobs';
 import type { FetchOptions } from './listingAdapters/types';
+import { beginFetch } from './feedResume/fetchCheckpoint';
 import { previewSource, type PreviewPlan, type PreviewResult } from './listingPreviewService';
 
 /**
@@ -43,12 +44,39 @@ export type PreviewRunner = (
   onProgress: NonNullable<FetchOptions['onProgress']>
 ) => Promise<PreviewResult>;
 
+/**
+ * The fetch, recorded on the source as it goes: when it is cut off (server
+ * restart, error), the next fetch reuses the listing pages this one read.
+ */
+export const previewWithCheckpoint: PreviewRunner = async (source, plan, onProgress) => {
+  const checkpoint = await beginFetch(source, plan);
+  try {
+    const result = await previewSource(
+      source,
+      plan,
+      (found, read) => {
+        void checkpoint.progress(found, read);
+        onProgress(found, read);
+      },
+      checkpoint.pageCache
+    );
+    await checkpoint.finish({ ok: true });
+    return result;
+  } catch (err) {
+    await checkpoint.finish({ ok: false, error: (err as Error)?.message || 'The fetch failed' });
+    throw err;
+  }
+};
+
+/** A fetch is running for this source on this server. */
+export const isPreviewRunning = (sourceId: string): boolean => store.isRunning(sourceId);
+
 /** Start a preview of `source` for its owner, or return the one already running for it. */
 export const startPreviewJob = (
   source: IListingSource,
   userId: string,
   plan: PreviewPlan,
-  run: PreviewRunner = previewSource
+  run: PreviewRunner = previewWithCheckpoint
 ): PreviewJob =>
   toPublic(
     store.start(String(source._id), userId, (update) =>

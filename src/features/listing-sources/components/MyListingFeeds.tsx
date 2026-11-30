@@ -60,6 +60,7 @@ const MyListingFeeds: React.FC = () => {
     bulkDeleting,
     deleteFeed,
     previewFeed,
+    resumeImport,
     toggleEnabled,
     clearImports,
     upsertFeed,
@@ -265,6 +266,7 @@ const MyListingFeeds: React.FC = () => {
               onEdit={() => { setEditing(source); setView('edit'); }}
               onDelete={() => handleDelete(source.id)}
               onRun={(plan) => previewFeed(source.id, plan)}
+              onResumeImport={() => resumeImport(source.id)}
               onToggleEnabled={() => void toggleEnabled(source)}
               onClearImports={() => handleClearImports(source)}
             />

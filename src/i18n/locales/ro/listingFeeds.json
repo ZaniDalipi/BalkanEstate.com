@@ -400,5 +400,13 @@
     "all": "Toate anunțurile",
     "size": "{{count}} de anunțuri",
     "newOnly": "Sari peste anunțurile pe care le am deja"
+  },
+  "resume": {
+    "showProgress": "Arată progresul",
+    "continueFetch": "Continuă preluarea",
+    "continueImport": "Continuă importul",
+    "importStopped": "{{count}} anunțuri aprobate nu au fost încă importate — importul s-a oprit înaintea lor.",
+    "fetchRunning": "O preluare a acestei surse este încă în desfășurare.",
+    "fetchStopped": "Ultima preluare s-a oprit după {{read}} din {{found}} anunțuri. Ce a citit este salvat — continuarea pornește de acolo."
   }
 }

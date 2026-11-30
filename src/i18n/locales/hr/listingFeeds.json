@@ -400,5 +400,13 @@
     "all": "Svi oglasi",
     "size": "{{count}} oglasa",
     "newOnly": "Preskoči oglase koje već imam"
+  },
+  "resume": {
+    "showProgress": "Prikaži napredak",
+    "continueFetch": "Nastavi preuzimanje",
+    "continueImport": "Nastavi uvoz",
+    "importStopped": "{{count}} odobrenih oglasa još nije uvezeno — uvoz je stao prije njih.",
+    "fetchRunning": "Preuzimanje ovog izvora još traje.",
+    "fetchStopped": "Posljednje preuzimanje stalo je nakon {{read}} od {{found}} oglasa. Pročitano je spremljeno — nastavak kreće odatle."
   }
 }

@@ -400,5 +400,13 @@
     "all": "Të gjitha shpalljet",
     "size": "{{count}} shpallje",
     "newOnly": "Kapërce shpalljet që i kam tashmë"
+  },
+  "resume": {
+    "showProgress": "Shfaq ecurinë",
+    "continueFetch": "Vazhdo marrjen",
+    "continueImport": "Vazhdo importin",
+    "importStopped": "{{count}} shpallje të miratuara nuk janë importuar ende — importi u ndal para tyre.",
+    "fetchRunning": "Një marrje e këtij burimi është ende në vazhdim.",
+    "fetchStopped": "Marrja e fundit u ndal pasi lexoi {{read}} nga {{found}} shpallje. Ajo që u lexua është ruajtur — vazhdimi nis nga aty."
   }
 }

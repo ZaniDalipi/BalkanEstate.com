@@ -10,6 +10,7 @@ import {
   getMyListingSourceImportJob,
   getMyListingSourcePreviewJob,
   startMyListingSourcePreview,
+  resumeMyListingSourceImport,
 } from '../api/listingSourceApi';
 import { useJobPolling, type JobWatch } from '../hooks/useJobPolling';
 import { sessionFromImportJob } from '../utils/importJobSession';
@@ -110,6 +111,8 @@ interface ContextValue {
   confirmPreview: (approvedIds: string[]) => void;
   /** Close the modal without importing. */
   cancelPreview: () => void;
+  /** Continue a cut-off import: the approved listings still waiting, shown in the dock like any import. */
+  resumeImport: (sourceId: string, sourceName: string) => void;
   /** Subscribe to "import confirmed" events so a feature page can refresh its list. */
   onImportConfirmed: (handler: (sourceId: string) => void) => () => void;
 }
@@ -410,6 +413,15 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
     [pendingPreview, registerSync, markDone, failSession, applyImportJob]
   );
 
+  const resumeImport = useCallback(
+    (sourceId: string, sourceName: string): void => {
+      registerSync(sourceId, sourceName);
+      resumeMyListingSourceImport(sourceId)
+        .then((job) => applyImportJob(sourceId, job))
+        .catch((err) => failSession(sourceId, (err as Error).message || 'Import failed'));
+    },
+    [registerSync, failSession, applyImportJob]
+  );
 
   const onImportConfirmed = useCallback(
     (handler: (sourceId: string) => void): (() => void) => {
@@ -434,6 +446,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       startPreview,
       confirmPreview,
       cancelPreview,
+      resumeImport,
       onImportConfirmed,
     }),
     [
@@ -448,6 +461,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       startPreview,
       confirmPreview,
       cancelPreview,
+      resumeImport,
       onImportConfirmed,
     ]
   );

@@ -34,6 +34,8 @@ export interface JobStore<P, R> {
   ) => JobRecord<P, R>;
   /** The job, only if it belongs to this user and source. */
   get: (jobId: string, userId: string, sourceId: string) => JobRecord<P, R> | undefined;
+  /** A job is running for this source on this server. */
+  isRunning: (sourceId: string) => boolean;
 }
 
 export const createJobStore = <P, R>(initialProgress: () => P): JobStore<P, R> => {
@@ -89,5 +91,10 @@ export const createJobStore = <P, R>(initialProgress: () => P): JobStore<P, R> =
     return job && job.userId === userId && job.sourceId === sourceId ? job : undefined;
   };
 
-  return { start, get };
+  const isRunning: JobStore<P, R>['isRunning'] = (sourceId) => {
+    for (const job of jobs.values()) if (job.status === 'running' && job.sourceId === sourceId) return true;
+    return false;
+  };
+
+  return { start, get, isRunning };
 };

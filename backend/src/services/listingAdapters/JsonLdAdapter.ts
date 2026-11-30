@@ -8,7 +8,8 @@ import { nextHrefFromSelector } from './htmlScrape/crawlIndexPages';
 import { httpGet } from './httpClient';
 import { discoverSitemapUrls } from './sitemap';
 import { usableAdapterConfig } from './adapterConfig';
-import type { FetchOptions, RawListing, SourceAdapter } from './types';
+import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
+import { cachedPage } from './cachedPage';
 
 interface JsonLdAdapterConfig {
   /** Listing-page URLs to crawl, OR an `indexUrl` + `linkSelector` to discover them. */
@@ -65,10 +66,11 @@ export class JsonLdAdapter implements SourceAdapter {
   private async parsePage(
     url: string,
     accepted: Set<string>,
-    requestOpts: { userAgent?: string; requestDelayMs?: number; respectRobotsTxt?: boolean }
+    requestOpts: { userAgent?: string; requestDelayMs?: number; respectRobotsTxt?: boolean },
+    pageCache?: PageCache
   ): Promise<{ jsonLd: Record<string, unknown> | null; detailHtml: string } | null> {
-    const response = await httpGet<string>(url, { ...requestOpts, responseType: 'text' });
-    const html = String(response.data);
+    const fetchHtml = async (u: string) => String((await httpGet<string>(u, { ...requestOpts, responseType: 'text' })).data);
+    const html = await cachedPage(url, fetchHtml, pageCache);
     if (isBotChallengePage(html)) return null;
     const $ = cheerio.load(html);
     const blocks: unknown[] = [];
@@ -151,7 +153,7 @@ export class JsonLdAdapter implements SourceAdapter {
     let fetched = 0;
     for (const url of urls) {
       try {
-        const result = await this.parsePage(url, accepted, requestOpts);
+        const result = await this.parsePage(url, accepted, requestOpts, options.pageCache);
         options.onProgress?.(urls.length, ++fetched);
         if (!result) continue;
         const { jsonLd, detailHtml } = result;

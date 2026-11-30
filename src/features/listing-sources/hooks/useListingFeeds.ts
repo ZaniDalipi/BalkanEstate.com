@@ -48,6 +48,8 @@ export interface UseListingFeedsReturn {
   runFeed: (id: string) => void;
   /** Fetch the feed for review: all of it, or a batch (`plan`). */
   previewFeed: (id: string, plan?: FetchPlan) => void;
+  /** Continue an import that was cut off (the approved listings still waiting). */
+  resumeImport: (id: string) => void;
   confirmFeed: (approvedIds: string[]) => void;
   cancelPreview: () => void;
   toggleEnabled: (source: ListingSource) => Promise<void>;
@@ -84,6 +86,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     startPreview,
     confirmPreview,
     cancelPreview,
+    resumeImport: resumeImportInContext,
     onImportConfirmed,
   } = useListingIngestProgressContext();
   const previewingIds = useMemo(
@@ -113,6 +116,24 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
   }, []);
 
   useEffect(() => { void refresh(); }, [refresh]);
+
+  /** Re-read the list without a loading state: counters and what's left to continue. */
+  const reloadQuietly = useCallback(async () => {
+    try {
+      setSources(await listMyListingSources());
+    } catch {
+      /* refresh failure non-fatal */
+    }
+  }, []);
+
+  // When an import ends — done or failed — the "continue" offers on the rows change.
+  const finishedImportsKey = useMemo(
+    () => Array.from(sessions.values()).filter((s) => s.isDone).map((s) => `${s.sourceId}:${s.jobId ?? ''}`).join('|'),
+    [sessions]
+  );
+  useEffect(() => {
+    if (finishedImportsKey) void reloadQuietly();
+  }, [finishedImportsKey, reloadQuietly]);
 
   // Prune selection when sources list changes (deleted ids should drop out).
   useEffect(() => {
@@ -204,10 +225,18 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     const source = sources.find((s) => s.id === id);
     if (!source) return;
     setError(null);
-    void startPreview(id, source.name, plan).catch((e: Error & { code?: unknown }) => {
-      setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
-    });
-  }, [sources, startPreview, t]);
+    void startPreview(id, source.name, plan)
+      .catch((e: Error & { code?: unknown }) => {
+        setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
+      })
+      // How far the fetch got is kept on the server; show the row's new state.
+      .finally(() => void reloadQuietly());
+  }, [sources, startPreview, t, reloadQuietly]);
+
+  const resumeImport = useCallback((id: string): void => {
+    const source = sources.find((s) => s.id === id);
+    if (source) resumeImportInContext(id, source.name);
+  }, [sources, resumeImportInContext]);
 
   /**
    * Import the listings the user approved. Delegates to the context so the
@@ -222,16 +251,8 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
   // import confirmed elsewhere in the app — so this page stays in sync even
   // if the user triggered the import from a different surface.
   useEffect(() => {
-    return onImportConfirmed(() => {
-      void (async () => {
-        try {
-          setSources(await listMyListingSources());
-        } catch {
-          /* refresh failure non-fatal */
-        }
-      })();
-    });
-  }, [onImportConfirmed]);
+    return onImportConfirmed(() => void reloadQuietly());
+  }, [onImportConfirmed, reloadQuietly]);
 
   const toggleEnabled = useCallback(async (source: ListingSource) => {
     setTogglingIds((prev) => new Set(prev).add(source.id));
@@ -330,6 +351,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     deleteFeed,
     runFeed,
     previewFeed,
+    resumeImport,
     confirmFeed,
     cancelPreview,
     toggleEnabled,

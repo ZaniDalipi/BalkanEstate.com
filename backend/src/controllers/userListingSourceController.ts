@@ -6,8 +6,11 @@ import Property from '../models/Property';
 import { runSource } from '../services/listingIngestService';
 import { deleteDraftsForSources } from '../services/importReviewService';
 import { getPreviewSession, deletePreviewSession } from '../services/listingPreviewService';
-import { getPreviewJob, startPreviewJob } from '../services/listingPreviewJobs';
-import { getImportJob, startImportJob } from '../services/listingRunJobs';
+import { getPreviewJob, isPreviewRunning, startPreviewJob } from '../services/listingPreviewJobs';
+import { getImportJob, isImportRunning, startImportJob } from '../services/listingRunJobs';
+import { clearImportQueue, enqueueImport, loadImportQueue, queuedImportCounts } from '../services/feedResume/importQueue';
+import { clearPageCaches } from '../services/feedResume/pageCache';
+import { resumeStateOf } from '../services/feedResume/resumeState';
 import {
   detectFeedForUrl,
   detectFromJsonSample,
@@ -29,6 +32,11 @@ import type { RawListing } from '../services/listingAdapters/types';
  * responsibility for the target site's ToS, so `acceptedTermsAt` is
  * stamped automatically at create time.
  */
+
+/** Drop what unfinished fetches and imports kept for these sources. */
+const forgetFeedProgress = async (sourceIds: unknown[]): Promise<void> => {
+  await Promise.all([clearImportQueue(sourceIds), clearPageCaches(sourceIds)]).catch(() => undefined);
+};
 
 const USER_ALLOWED_ADAPTERS = new Set([
   'rss',
@@ -64,7 +72,15 @@ export const list = async (req: Request, res: Response): Promise<void> => {
   const userId = requireUserId(req, res);
   if (!userId) return;
   const sources = await ListingSource.find({ userId }).sort({ createdAt: -1 });
-  res.json({ sources });
+  // What an unfinished fetch or import left to continue, per source.
+  const queued = await queuedImportCounts(sources.map((src) => src._id)).catch(() => new Map<string, number>());
+  res.json({
+    sources: sources.map((src) => {
+      const sid = String(src._id);
+      const live = { fetching: isPreviewRunning(sid), importing: isImportRunning(sid) };
+      return { ...src.toJSON(), resume: resumeStateOf(src.lastFetch, live, queued.get(sid) ?? 0) };
+    }),
+  });
 };
 
 /** GET /api/listing-sources/:id */
@@ -172,6 +188,7 @@ export const remove = async (req: Request, res: Response): Promise<void> => {
   }
   await Property.deleteMany({ source: source.slug });
   await deleteDraftsForSources([source._id]);
+  await forgetFeedProgress([source._id]);
   res.json({ ok: true });
 };
 
@@ -206,6 +223,7 @@ export const bulkDelete = async (req: Request, res: Response): Promise<void> => 
 
   await Property.deleteMany({ source: { $in: slugs } });
   await deleteDraftsForSources(ids);
+  await forgetFeedProgress(ids);
   const result = await ListingSource.deleteMany({ _id: { $in: ids }, userId });
 
   res.json({ ok: true, deleted: result.deletedCount ?? 0, deletedSlugs: slugs });
@@ -231,6 +249,9 @@ export const clearImports = async (req: Request, res: Response): Promise<void> =
   const result = await Property.deleteMany({ source: source.slug });
   // Also forget review decisions so the next sync re-queues everything.
   await deleteDraftsForSources([source._id]);
+  // Nothing left to continue either: the next sync starts from the beginning.
+  await forgetFeedProgress([source._id]);
+  source.lastFetch = undefined;
 
   source.listingsImported = 0;
   source.listingsUpdated = 0;
@@ -393,6 +414,9 @@ export const confirmImport = async (req: Request, res: Response): Promise<void> 
 
   deletePreviewSession(previewId);
 
+  // Kept until each one is imported, so a cut-off import can be continued.
+  await enqueueImport(source._id, preFetched);
+
   if (preFetched.length === 0) {
     res.json({
       stats: {
@@ -411,6 +435,34 @@ export const confirmImport = async (req: Request, res: Response): Promise<void> 
 
   // Runs in the background; the client polls GET /:id/import/:jobId for progress.
   const job = startImportJob(source, String(userId), preFetched);
+  res.status(202).json({ job });
+};
+
+/**
+ * POST /api/listing-sources/:id/resume-import
+ * Continue an import that was cut off: import the approved listings still
+ * waiting. Answers 202 with a job to poll, like confirm-import.
+ */
+export const resumeImport = async (req: Request, res: Response): Promise<void> => {
+  const userId = requireUserId(req, res);
+  if (!userId) return;
+  const id = requireValidId(req, res);
+  if (!id) return;
+
+  const source = await ListingSource.findOne({ _id: id, userId });
+  if (!source) {
+    res.status(404).json({ message: 'ListingSource not found' });
+    return;
+  }
+  const waiting = await loadImportQueue(source._id);
+  if (waiting.length === 0) {
+    res.status(409).json({
+      message: 'There is nothing left to import — fetch the listings again to add more.',
+      code: 'NOTHING_TO_RESUME',
+    });
+    return;
+  }
+  const job = startImportJob(source, String(userId), waiting);
   res.status(202).json({ job });
 };
 
