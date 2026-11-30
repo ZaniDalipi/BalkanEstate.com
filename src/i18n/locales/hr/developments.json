@@ -1689,7 +1689,9 @@
       "title": "Pronađite {{accent}} u rezidenciji {{name}}",
       "accent": "svoj novi dom",
       "lead": "Pregledajte stanove koji su još dostupni ili razgovarajte s prodajnim timom. Rado će odgovoriti na svako pitanje o rezidenciji.",
-      "contact": "Vaš kontakt"
+      "contact": "Vaš kontakt",
+      "callUs": "Nazovite prodajni tim",
+      "callNow": "Nazovite odmah"
     },
     "gallery": {
       "eyebrow": "Galerija",

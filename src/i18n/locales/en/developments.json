@@ -1677,7 +1677,9 @@
       "title": "Find your {{accent}} in {{name}}",
       "accent": "new home",
       "lead": "Browse the homes that are still available, or talk to the sales team. They will gladly answer every question about the residence.",
-      "contact": "Your contact"
+      "contact": "Your contact",
+      "callUs": "Call the sales team",
+      "callNow": "Call now"
     },
     "gallery": {
       "eyebrow": "Gallery",

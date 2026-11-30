@@ -15,6 +15,9 @@ interface ResidenceInquiryFormProps {
 const INPUT =
   'block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-red-500';
 
+/** A chevron for the select, drawn the same in every browser (Safari's own select is flat). */
+const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`;
+
 /** "Ask the sales team": name, email, phone, the type asked about and a message, checked before and after sending. */
 export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug, name, types }) => {
   const { t } = useTranslation('developments');
@@ -60,7 +63,7 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
       </InquiryField>
       {types.length > 0 && (
         <InquiryField id="ri-bedrooms" label={t('story.inquiry.interest', 'Interested in')} error={err('bedrooms')}>
-          <select className={INPUT} value={form.values.bedrooms} onChange={(e) => form.set('bedrooms', e.target.value)}>
+          <select className={`${INPUT} min-h-[46px] appearance-none bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat pr-10`} style={{ backgroundImage: CHEVRON }} value={form.values.bedrooms} onChange={(e) => form.set('bedrooms', e.target.value)}>
             <option value="">{t('story.inquiry.anyType', 'Any apartment type')}</option>
             {types.map((r) => (
               <option key={r.beds} value={r.beds}>

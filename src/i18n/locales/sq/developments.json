@@ -1677,7 +1677,9 @@
       "title": "Gjeni {{accent}} në {{name}}",
       "accent": "shtëpinë tuaj të re",
       "lead": "Shfletoni shtëpitë që janë ende në dispozicion ose bisedoni me ekipin e shitjeve. Ata do t’u përgjigjen me kënaqësi të gjitha pyetjeve për rezidencën.",
-      "contact": "Kontakti juaj"
+      "contact": "Kontakti juaj",
+      "callUs": "Telefononi ekipin e shitjeve",
+      "callNow": "Telefononi tani"
     },
     "gallery": {
       "eyebrow": "Galeria",

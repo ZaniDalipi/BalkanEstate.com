@@ -1689,7 +1689,9 @@
       "title": "Găsiți-vă {{accent}} în {{name}}",
       "accent": "noua casă",
       "lead": "Răsfoiți locuințele încă disponibile sau vorbiți cu echipa de vânzări. Vă vor răspunde cu plăcere la orice întrebare despre rezidență.",
-      "contact": "Persoana de contact"
+      "contact": "Persoana de contact",
+      "callUs": "Sunați echipa de vânzări",
+      "callNow": "Sunați acum"
     },
     "gallery": {
       "eyebrow": "Galerie",
