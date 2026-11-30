@@ -1722,6 +1722,12 @@
       "label": "Kontaktoni ekipin e shitjeve",
       "callNumber": "Telefononi {{phone}}",
       "call": "Telefono"
+    },
+    "loading": {
+      "homes": "Po ngarkohen banesat…"
+    },
+    "unit": {
+      "callAbout": "Telefononi {{phone}} për apartamentin {{unit}}"
     }
   },
   "profile": {

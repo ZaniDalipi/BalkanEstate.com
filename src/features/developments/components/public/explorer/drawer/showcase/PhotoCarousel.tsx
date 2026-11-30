@@ -45,7 +45,7 @@ const deal: Variants = {
 const fade: Variants = { enter: { opacity: 0 }, center: { opacity: 1, transition: { duration: 0.2 } }, exit: { opacity: 0, transition: { duration: 0.2 } } };
 
 const ARROW =
-  'absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-lg ring-1 ring-black/5 backdrop-blur transition hover:scale-105 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95';
+  'absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center thumb-glass rounded-full text-slate-800 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95';
 
 export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({ photos, labels, index, dir, onStep, name }) => {
   const { t } = useTranslation('developments');

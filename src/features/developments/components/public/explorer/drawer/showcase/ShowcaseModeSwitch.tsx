@@ -24,7 +24,7 @@ export const ShowcaseModeSwitch: React.FC<ShowcaseModeSwitchProps> = ({ modes, m
     <div
       role="group"
       aria-label={t('explorer.showcase.modes', 'What to show')}
-      className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-white/95 p-1 shadow-md ring-1 ring-black/5"
+      className="thumb-glass relative flex max-w-full gap-1 overflow-x-auto rounded-full p-1.5"
     >
       {modes.map((m) => (
         <button
@@ -38,7 +38,7 @@ export const ShowcaseModeSwitch: React.FC<ShowcaseModeSwitchProps> = ({ modes, m
           )}
         >
           {mode === m && (
-            <motion.span layoutId="showcase-mode" className="absolute inset-0 rounded-full bg-slate-900" transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }} aria-hidden="true" />
+            <motion.span layoutId="showcase-mode" className="thumb-glass-tint absolute inset-0 rounded-full" transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }} aria-hidden="true" />
           )}
           <span className="relative">{label[m]}</span>
         </button>

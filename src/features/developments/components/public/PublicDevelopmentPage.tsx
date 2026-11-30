@@ -27,7 +27,7 @@ const PublicDevelopmentPage: React.FC = () => {
   const { t } = useTranslation('developments');
   const { slug } = useParams();
   const { development, buildings, floors, entrances, isLoading, error } = usePublicDevelopment(slug);
-  const { units, summary } = usePublicDevelopmentUnits(slug);
+  const { units, summary, isLoading: unitsLoading } = usePublicDevelopmentUnits(slug);
   const explorerRef = useRef<HTMLDivElement>(null);
   const { criteria, setCriteria, nav, setNav } = useExplorerUrlState();
   const drawer = useUnitDrawer();
@@ -99,6 +99,7 @@ const PublicDevelopmentPage: React.FC = () => {
         criteria={criteria}
         setCriteria={setCriteria}
         story={story}
+        unitsLoading={unitsLoading}
         onSection={onSection}
         openDeveloper={openDeveloper}
         onOpenUnit={drawer.open}

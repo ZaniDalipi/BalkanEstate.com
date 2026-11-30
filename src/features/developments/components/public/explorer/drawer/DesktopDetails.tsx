@@ -16,7 +16,7 @@ interface DesktopDetailsProps {
   children: React.ReactNode;
 }
 
-const CARD_LOOK = 'flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_40px_90px_-30px_rgba(60,40,20,0.45)] ring-1 ring-black/5 landscape:rounded-2xl';
+const CARD_LOOK = 'thumb-glass thumb-glass--panel thumb-glass--bright flex flex-col overflow-hidden rounded-[32px] landscape:rounded-2xl';
 const COLUMN = 'relative flex h-full w-full max-w-[460px] shrink-0 flex-col bg-white shadow-2xl';
 
 /**

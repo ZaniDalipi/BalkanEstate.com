@@ -1734,6 +1734,12 @@
       "label": "Javite se prodajnom timu",
       "callNumber": "Nazovite {{phone}}",
       "call": "Nazovi"
+    },
+    "loading": {
+      "homes": "Učitavanje stanova…"
+    },
+    "unit": {
+      "callAbout": "Nazovite {{phone}} u vezi sa stanom {{unit}}"
     }
   },
   "profile": {

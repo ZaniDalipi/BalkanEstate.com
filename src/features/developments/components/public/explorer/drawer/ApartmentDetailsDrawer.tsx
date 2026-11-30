@@ -74,7 +74,7 @@ const Panel: React.FC<ApartmentDetailsDrawerProps & { desktop: boolean }> = ({ s
         type="button"
         onClick={onClose}
         data-autofocus
-        className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="thumb-glass absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full text-slate-700 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         aria-label={t('explorer.drawer.close', 'Close')}
       >
         <X className="h-5 w-5" aria-hidden="true" />
@@ -102,7 +102,7 @@ const Panel: React.FC<ApartmentDetailsDrawerProps & { desktop: boolean }> = ({ s
       <motion.div className="absolute inset-0 bg-slate-950/50" style={{ opacity: sheet.backdrop }} onClick={onClose} aria-hidden="true" />
       <motion.div
         {...dialog}
-        className="absolute inset-x-0 bottom-0 flex flex-col rounded-t-3xl bg-white shadow-2xl outline-none will-change-transform"
+        className="thumb-glass thumb-glass--panel thumb-glass--bright absolute inset-x-0 bottom-0 flex flex-col rounded-t-[32px] outline-none will-change-transform"
         style={{ y: sheet.y, height: sheet.geometry.sheetHeight }}
       >
         {body}

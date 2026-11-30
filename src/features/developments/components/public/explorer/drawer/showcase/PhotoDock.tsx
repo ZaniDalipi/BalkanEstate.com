@@ -24,7 +24,7 @@ export const PhotoDock: React.FC<PhotoDockProps> = ({ photos, labels, index, onS
     <div
       role="group"
       aria-label={t('explorer.drawer.openGallery', 'Open photos')}
-      className="absolute bottom-4 left-1/2 z-10 flex max-w-[calc(100%-2rem)] -translate-x-1/2 gap-1 overflow-x-auto rounded-2xl bg-white/95 p-1.5 shadow-md ring-1 ring-black/5 landscape:bottom-2 landscape:p-1"
+      className="absolute bottom-4 left-1/2 z-10 flex max-w-[calc(100%-2rem)] -translate-x-1/2 gap-1 overflow-x-auto rounded-[22px] p-1.5 thumb-glass landscape:bottom-2 landscape:p-1"
     >
       {photos.map((p, i) => {
         const on = i === index;
@@ -40,7 +40,7 @@ export const PhotoDock: React.FC<PhotoDockProps> = ({ photos, labels, index, onS
             {on && (
               <motion.span
                 layoutId="showcase-dock-active"
-                className="absolute inset-0 z-0 rounded-xl bg-slate-900"
+                className="thumb-glass-tint absolute inset-0 z-0 rounded-2xl"
                 transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 30 }}
               />
             )}

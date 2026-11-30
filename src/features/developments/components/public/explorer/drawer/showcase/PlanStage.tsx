@@ -20,7 +20,7 @@ interface PlanStageProps {
 
 const MODE = 'min-h-[44px] min-w-[44px] rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary landscape:min-h-[32px]';
 const ICON = 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary landscape:min-h-[32px]';
-export const SHOWCASE_DOCK = 'absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full bg-white/95 p-1 shadow-md ring-1 ring-black/5 landscape:bottom-2';
+export const SHOWCASE_DOCK = 'absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full p-1.5 thumb-glass landscape:bottom-2';
 
 /**
  * The apartment's own floor plan as a model on a table: its walls stand up
@@ -69,7 +69,7 @@ export const PlanStage: React.FC<PlanStageProps> = ({ plan, alt, origin }) => {
             type="button"
             aria-pressed={tilted === on}
             onClick={() => setTilted(on)}
-            className={cn(MODE, tilted === on ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100')}
+            className={cn(MODE, tilted === on ? 'thumb-glass-tint' : 'text-slate-700 hover:bg-white/60')}
           >
             {on ? t('explorer.showcase.tilted', '3D') : t('explorer.showcase.flat', '2D')}
           </button>

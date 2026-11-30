@@ -12,7 +12,7 @@ interface InquiryFieldProps {
 /** A labelled form field with its reason next to it when it was refused. */
 export const InquiryField: React.FC<InquiryFieldProps> = ({ id, label, error, children }) => (
   <div>
-    <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-slate-700">{label}</label>
+    <label htmlFor={id} className="mb-1.5 ml-1 block text-[13px] font-medium text-slate-500">{label}</label>
     {React.cloneElement(children, { id, 'aria-invalid': !!error, 'aria-describedby': error ? `${id}-error` : undefined })}
     {error && (
       <p id={`${id}-error`} role="alert" className="mt-1.5 text-xs text-red-600">{error}</p>

@@ -37,9 +37,9 @@ export const UnitHeader: React.FC<UnitHeaderProps> = ({ unit, variant }) => {
         </div>
         <h2 className="mt-3 text-3xl font-light tracking-tight text-slate-900">{txt.title(unit)}</h2>
         {facts.length > 0 && <p className="mt-1 text-sm text-slate-500">{facts.join(' · ')}</p>}
-        <div className="mt-4 rounded-2xl bg-slate-900 px-5 py-4 text-white">
+        <div className="thumb-glass-tint relative mt-4 rounded-[22px] px-5 py-4">
           <p className="text-2xl font-semibold tracking-tight">{txt.price(unit)}</p>
-          {showPrice && perSqm ? <p className="mt-0.5 text-sm text-white/65">{formatPrice(perSqm, unit.currency)}/m²</p> : null}
+          {showPrice && perSqm ? <p className="mt-0.5 text-sm text-white/75">{formatPrice(perSqm, unit.currency)}/m²</p> : null}
         </div>
       </header>
     );

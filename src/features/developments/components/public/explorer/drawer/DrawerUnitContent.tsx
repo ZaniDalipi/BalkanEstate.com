@@ -12,6 +12,8 @@ import { TourButton } from './TourButton';
 import { UnitFloorShot } from './UnitFloorShot';
 import { hasUnitMedia } from './unitGallery';
 import { useFloorShot } from './showcase/useFloorShot';
+import { UnitCallCard } from './UnitCallCard';
+import { isPursuable } from '../../../../utils/availability';
 
 interface DrawerUnitContentProps {
   slug: string;
@@ -70,6 +72,8 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
         <DrawerCompanions companions={companions} onOpen={drawer.open} />
 
         {unit.description && <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">{unit.description}</p>}
+
+        {isPursuable(unit.availability) && <UnitCallCard slug={slug} unitNumber={unit.unitNumber} />}
 
         {full && (
           <UnitActions

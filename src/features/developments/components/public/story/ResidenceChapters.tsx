@@ -35,13 +35,15 @@ interface ResidenceChaptersProps {
   criteria: UnitCriteria;
   setCriteria: (c: UnitCriteria) => void;
   story: ReturnType<typeof useResidenceStory>;
+  /** The homes are still being fetched: placeholders instead of zeros and "no units". */
+  unitsLoading?: boolean;
   onSection: (id: string) => void;
   openDeveloper?: () => void;
   onOpenUnit: (id: string) => void;
 }
 
 /** Everything under the explorer: the residence told chapter by chapter, its homes, location and contact. */
-export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ development, buildings, floors, units, matchedUnits, criteria, setCriteria, story, onSection, openDeveloper, onOpenUnit }) => {
+export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ development, buildings, floors, units, matchedUnits, criteria, setCriteria, story, unitsLoading, onSection, openDeveloper, onOpenUnit }) => {
   const { t } = useTranslation('developments');
   const { chapters, currency } = story;
   const pickType = (beds: number) => {
@@ -54,7 +56,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
       <SectionNav sections={story.navSections} onSection={onSection} onViewHomes={() => scrollToSection('units')} phone={development.contact?.phone} />
 
       <ResidenceStory development={development}>
-        <ResidenceFigures figures={story.figures} currency={currency} />
+        <ResidenceFigures figures={story.figures} currency={currency} loading={unitsLoading} />
       </ResidenceStory>
 
       {chapters.has('gallery') && <ResidenceGallery index={chapters.get('gallery') ?? ''} photos={story.photos} />}
@@ -84,7 +86,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
           </div>
         )}
         {units.length > 0 && <UnitFilters units={units} criteria={criteria} onChange={setCriteria} matchCount={matchedUnits.length} className="mb-6" />}
-        <UnitsBrowser units={matchedUnits} allUnits={units} slug={development.slug} onOpenUnit={onOpenUnit} filtered={hasActiveCriteria(criteria)} />
+        <UnitsBrowser units={matchedUnits} allUnits={units} slug={development.slug} onOpenUnit={onOpenUnit} filtered={hasActiveCriteria(criteria)} loading={unitsLoading} />
         <div className="mt-12">
           <FollowCard slug={development.slug} developmentName={development.name} />
         </div>

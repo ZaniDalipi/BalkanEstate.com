@@ -1734,6 +1734,12 @@
       "label": "Kontaktirajte prodajni tim",
       "callNumber": "Pozovite {{phone}}",
       "call": "Pozovi"
+    },
+    "loading": {
+      "homes": "Učitavanje stanova…"
+    },
+    "unit": {
+      "callAbout": "Pozovite {{phone}} u vezi sa stanom {{unit}}"
     }
   },
   "profile": {

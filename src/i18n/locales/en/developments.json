@@ -1722,6 +1722,12 @@
       "label": "Contact the sales team",
       "callNumber": "Call {{phone}}",
       "call": "Call"
+    },
+    "loading": {
+      "homes": "Loading homes…"
+    },
+    "unit": {
+      "callAbout": "Call {{phone}} about apartment {{unit}}"
     }
   },
   "profile": {

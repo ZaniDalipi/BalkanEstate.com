@@ -5,6 +5,7 @@ import type { UnitMixRow } from '../../../../utils/residenceStory';
 import { InquiryField } from './InquiryField';
 import { useResidenceInquiry } from './useResidenceInquiry';
 import { PreferToCall } from './PreferToCall';
+import { GLASS_FIELD } from '../glassButtons';
 
 interface ResidenceInquiryFormProps {
   slug: string;
@@ -17,8 +18,7 @@ interface ResidenceInquiryFormProps {
   bare?: boolean;
 }
 
-const INPUT =
-  'block w-full rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-red-500';
+const INPUT = GLASS_FIELD;
 
 /** A chevron for the select, drawn the same in every browser (Safari's own select is flat). */
 const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`;

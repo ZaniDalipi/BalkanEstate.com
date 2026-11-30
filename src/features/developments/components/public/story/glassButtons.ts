@@ -21,3 +21,10 @@ export const GLASS_BUTTON = {
 
 /** A glass card in a list on a white page: rim and light, no blur (see .thumb-glass--flat). */
 export const GLASS_CARD = 'thumb-glass thumb-glass--panel thumb-glass--flat relative';
+
+/**
+ * A text field the iOS way: filled, rounded, no hard border; it lightens and
+ * takes a soft blue ring on focus, and a red one when it was refused.
+ */
+export const GLASS_FIELD =
+  'block w-full rounded-2xl border-0 bg-slate-900/[0.045] px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 ring-1 ring-inset ring-slate-900/[0.06] transition-[background-color,box-shadow] duration-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/45 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500/70 disabled:opacity-60 motion-reduce:transition-none';

@@ -1734,6 +1734,12 @@
       "label": "Contactați echipa de vânzări",
       "callNumber": "Sunați la {{phone}}",
       "call": "Sună"
+    },
+    "loading": {
+      "homes": "Se încarcă locuințele…"
+    },
+    "unit": {
+      "callAbout": "Sunați la {{phone}} despre apartamentul {{unit}}"
     }
   },
   "profile": {

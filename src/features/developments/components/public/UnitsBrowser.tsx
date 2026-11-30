@@ -1,11 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import type { PublicUnit } from '../../types';
 import { AVAILABILITY_ORDER } from '../../utils/availability';
 import { UnitCard } from './UnitCard';
 import { companionsOf } from '../../utils/unitCompanions';
 import { EmptyState } from '../shared/States';
 import { GLASS_BUTTON } from './story/glassButtons';
+import { UnitsGridSkeleton } from './loading/UnitsGridSkeleton';
+import { useRefreshing } from './loading/useRefreshing';
 
 interface UnitsBrowserProps {
   /** Units already narrowed by the shared explorer filters. */
@@ -16,6 +19,8 @@ interface UnitsBrowserProps {
   onOpenUnit?: (unitId: string) => void;
   /** Whether filters are narrowing `units` (changes the empty-state copy). */
   filtered?: boolean;
+  /** The homes are still being fetched: placeholders, never "no units". */
+  loading?: boolean;
 }
 
 const PAGE = 24;
@@ -24,9 +29,12 @@ const PAGE = 24;
  * Responsive grid of unit cards for the units the shared filters let
  * through (availability, beds, area… live in UnitFilters / the explorer, so
  * the grid and the facade always agree). Adds a building picker for
- * multi-building residences; pursuable units sort first.
+ * multi-building residences; pursuable units sort first. While the homes
+ * load, and for a moment each time a filter or the building changes what is
+ * listed, placeholder cards shimmer; then the new cards fade in.
  */
-export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slug, onOpenUnit, filtered }) => {
+export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slug, onOpenUnit, filtered, loading }) => {
+  const reduced = useReducedMotion();
   const unitsById = useMemo(() => new Map((allUnits ?? units).map((u) => [u.id, u])), [allUnits, units]);
   const { t } = useTranslation('developments');
   const [building, setBuilding] = useState('all');
@@ -45,6 +53,10 @@ export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slu
       .sort((a, b) => rank(a) - rank(b) || a.unitNumber.localeCompare(b.unitNumber, undefined, { numeric: true }));
   }, [units, building]);
 
+  const signature = useMemo(() => `${building}|${shown.map((u) => u.id).join(',')}`, [building, shown]);
+  const refreshing = useRefreshing(signature);
+
+  if (loading) return <UnitsGridSkeleton count={6} />;
   if (units.length === 0) {
     return <EmptyState title={filtered ? t('units.noneForFilter', 'No units match this filter.') : t('unit.none', 'No units yet.')} />;
   }
@@ -67,15 +79,23 @@ export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slu
         </div>
       )}
 
-      {shown.length === 0 ? (
+      {refreshing ? (
+        <UnitsGridSkeleton count={Math.max(1, Math.min(shown.length, limit, 6))} />
+      ) : shown.length === 0 ? (
         <EmptyState title={t('units.noneForFilter', 'No units match this filter.')} />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            key={signature}
+            initial={{ opacity: 0, y: reduced ? 0 : 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {shown.slice(0, limit).map((u) => (
               <UnitCard key={u.id} unit={u} slug={slug} onOpen={onOpenUnit} companions={companionsOf(u, unitsById)} />
             ))}
-          </div>
+          </motion.div>
           {shown.length > limit && (
             <div className="mt-6 flex justify-center">
               <button

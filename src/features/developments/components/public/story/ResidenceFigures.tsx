@@ -5,6 +5,7 @@ import type { ResidenceFigures as Figures } from '../../../utils/residenceStory'
 import { formatNumber, formatPrice } from '../../../utils/format';
 import { useCountUp } from './useCountUp';
 import { Reveal } from './Reveal';
+import { Shimmer } from '../loading/Shimmer';
 
 const VALUE = 'break-words font-display text-[2rem] font-medium leading-none tracking-tight sm:text-[2.5rem] lg:text-[2.15rem] xl:text-[2.4rem]';
 
@@ -30,11 +31,25 @@ const Count: React.FC<{ value: number; accent?: boolean }> = ({ value, accent })
 interface ResidenceFiguresProps {
   figures: Figures;
   currency?: string;
+  /** The homes are still loading: the figures shimmer instead of showing 0. */
+  loading?: boolean;
 }
 
 /** The residence in big numbers: homes, what is left, buildings, storeys, sizes and the starting price. */
-export const ResidenceFigures: React.FC<ResidenceFiguresProps> = ({ figures, currency = 'EUR' }) => {
+export const ResidenceFigures: React.FC<ResidenceFiguresProps> = ({ figures, currency = 'EUR', loading }) => {
   const { t } = useTranslation('developments');
+  if (loading) {
+    return (
+      <ul role="status" aria-busy="true" aria-label={t('story.loading.homes', 'Loading homes…')} className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-6">
+        {Array.from({ length: 6 }, (_, i) => (
+          <li key={i} className="flex flex-col gap-4 border-t border-slate-200 py-5 pr-4 sm:py-6">
+            <Shimmer className="h-3 w-20" />
+            <Shimmer className="h-9 w-24 rounded-xl" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
   const { area } = figures;
   const items: React.ReactNode[] = [
     <Figure key="homes" label={t('story.figures.homes', 'Homes')} delay={0}>
