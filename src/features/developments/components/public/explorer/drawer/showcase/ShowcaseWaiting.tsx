@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { FloorShotState } from './floorShotState';
+import { Shimmer } from '../../../../shared/Shimmer';
 
 interface ShowcaseWaitingProps {
   floor: FloorShotState;
@@ -31,7 +32,7 @@ export const ShowcaseWaiting: React.FC<ShowcaseWaitingProps> = ({ floor }) => {
   }
   return (
     <div aria-busy="true" className="flex w-[min(100cqw-3rem,560px)] flex-col items-center gap-3">
-      <div className="aspect-[3/2] w-full animate-pulse rounded-3xl motion-reduce:animate-none bg-white/70 shadow-sm ring-1 ring-black/5" />
+      <Shimmer className="aspect-[3/2] w-full rounded-3xl shadow-sm ring-1 ring-black/5" />
       <span className="sr-only">{t('explorer.showcase.loading', 'Loading the floor picture…')}</span>
     </div>
   );

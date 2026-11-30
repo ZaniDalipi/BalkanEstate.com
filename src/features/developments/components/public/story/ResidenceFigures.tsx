@@ -5,7 +5,7 @@ import type { ResidenceFigures as Figures } from '../../../utils/residenceStory'
 import { formatNumber, formatPrice } from '../../../utils/format';
 import { useCountUp } from './useCountUp';
 import { Reveal } from './Reveal';
-import { Shimmer } from '../loading/Shimmer';
+import { Shimmer } from '../../shared/Shimmer';
 
 const VALUE = 'break-words font-display text-[2rem] font-medium leading-none tracking-tight sm:text-[2.5rem] lg:text-[2.15rem] xl:text-[2.4rem]';
 

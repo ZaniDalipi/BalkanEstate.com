@@ -17,6 +17,7 @@ import { ImmersiveStage } from './immersive/ImmersiveStage';
 import { floorStack } from './floors/floorStack';
 import { usePrefetchPublicViews } from '../../../hooks/useScenes';
 import type { ResidenceExplorerProps } from './residenceExplorerProps';
+import { StagePlaceholder } from './StagePlaceholder';
 
 export type { ResidenceExplorerProps };
 
@@ -60,7 +61,7 @@ export const ResidenceExplorer: React.FC<ResidenceExplorerProps> = (p) => {
   };
 
   if (target.isLoading && target.views.length === 0 && !p.nav.building) {
-    return <div className={p.immersive ? 'h-dvh w-full animate-pulse bg-slate-800' : 'aspect-video w-full animate-pulse bg-slate-200'} aria-busy="true" />;
+    return <StagePlaceholder className={p.immersive ? 'h-dvh' : 'aspect-video'} />;
   }
   if (target.nothingPublished) return <>{p.fallback ?? null}</>;
 

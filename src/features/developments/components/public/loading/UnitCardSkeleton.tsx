@@ -1,6 +1,6 @@
 import React from 'react';
 import { GLASS_CARD } from '../story/glassButtons';
-import { Shimmer } from './Shimmer';
+import { Shimmer } from '../../shared/Shimmer';
 
 /** A unit card's placeholder, shaped like the real one so nothing jumps when the homes arrive. */
 export const UnitCardSkeleton: React.FC = () => (

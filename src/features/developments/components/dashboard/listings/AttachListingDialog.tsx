@@ -15,6 +15,7 @@ import { formatPrice } from '../../../utils/format';
 import type { AttachmentConflict, DashboardUnit } from '../../../types';
 import { ConflictList } from './ConflictList';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { SkeletonList } from '../../shared/States';
 
 interface AttachListingDialogProps {
   developmentId: string;
@@ -83,7 +84,12 @@ export const AttachListingDialog: React.FC<AttachListingDialogProps> = ({ develo
           />
         </div>
         <ul role="listbox" aria-label={t('manage.listings.results', 'Your listings')} className="max-h-72 space-y-1 overflow-y-auto">
-          {isLoading && <li className="px-2 py-3 text-sm text-slate-500">{t('inventory.loading', 'Loading…')}</li>}
+          {isLoading && (
+            <li role="presentation">
+              <span className="sr-only">{t('inventory.loading', 'Loading…')}</span>
+              <SkeletonList rows={4} />
+            </li>
+          )}
           {!isLoading && listings.length === 0 && (
             <li className="px-2 py-3 text-sm text-slate-500">{t('manage.listings.noResults', 'No listings found.')}</li>
           )}

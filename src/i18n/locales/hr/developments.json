@@ -376,7 +376,8 @@
       "compared": "U usporedbi",
       "openListing": "Otvori cijeli oglas",
       "expand": "Prikaži sve detalje",
-      "collapse": "Prikaži zgradu"
+      "collapse": "Prikaži zgradu",
+      "loading": "Učitavanje stana…"
     },
     "inquiry": {
       "heading": "Pitajte o ovom stanu",
@@ -494,7 +495,8 @@
       "hasPlan": "Ima tlocrt"
     },
     "viewsFailed": "Slika se nije mogla učitati.",
-    "phoneHint": "Povucite za razgledavanje · dodirnite zgradu da je istražite"
+    "phoneHint": "Povucite za razgledavanje · dodirnite zgradu da je istražite",
+    "loadingPicture": "Učitavanje slike…"
   },
   "feature": {
     "big_terrace": "S velikom terasom",

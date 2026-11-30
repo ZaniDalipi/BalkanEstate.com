@@ -8,7 +8,7 @@ import { companionsOf } from '../../utils/unitCompanions';
 import { EmptyState } from '../shared/States';
 import { GLASS_BUTTON } from './story/glassButtons';
 import { UnitsGridSkeleton } from './loading/UnitsGridSkeleton';
-import { useRefreshing } from './loading/useRefreshing';
+import { useRefreshing } from '../shared/useRefreshing';
 
 interface UnitsBrowserProps {
   /** Units already narrowed by the shared explorer filters. */

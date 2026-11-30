@@ -15,6 +15,7 @@ import { InventoryToolbar } from './InventoryToolbar';
 import { UnitEditDialog } from './UnitEditDialog';
 import { editPermissions } from './permissions';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { RefreshingList } from '../../shared/RefreshingList';
 
 interface InventoryTableProps {
   developmentId: string;
@@ -104,8 +105,10 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({ developmentId, r
         onExport={onExport}
         isExporting={isExporting}
       />
-      <div aria-busy={inv.isFetching} className={inv.isPlaceholderData ? 'opacity-60 transition-opacity' : undefined}>
-        {body}
+      <div aria-busy={inv.isFetching}>
+        <RefreshingList signature={JSON.stringify([inv.filters, inv.skip, inv.limit, inv.sort])} pending={inv.isPlaceholderData} rows={Math.min(inv.limit, 6)}>
+          {body}
+        </RefreshingList>
       </div>
       {inv.total > 0 && (
         <InventoryPagination total={inv.total} limit={inv.limit} skip={inv.skip} onLimit={inv.setLimit} onSkip={inv.setSkip} isFetching={inv.isFetching} />

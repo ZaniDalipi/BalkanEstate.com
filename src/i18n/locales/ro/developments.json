@@ -376,7 +376,8 @@
       "compared": "În comparație",
       "openListing": "Deschide anunțul complet",
       "expand": "Arată toate detaliile",
-      "collapse": "Arată clădirea"
+      "collapse": "Arată clădirea",
+      "loading": "Se încarcă apartamentul…"
     },
     "inquiry": {
       "heading": "Întreabă despre acest apartament",
@@ -494,7 +495,8 @@
       "hasPlan": "Are plan de etaj"
     },
     "viewsFailed": "Imaginea nu a putut fi încărcată.",
-    "phoneHint": "Glisați pentru a privi în jur · atingeți o clădire pentru a o explora"
+    "phoneHint": "Glisați pentru a privi în jur · atingeți o clădire pentru a o explora",
+    "loadingPicture": "Se încarcă imaginea…"
   },
   "feature": {
     "big_terrace": "Cu terasă mare",

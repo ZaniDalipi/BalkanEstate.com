@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { act, render, renderHook, screen } from '@testing-library/react';
 import type { PublicUnit } from '../../../types';
-import { REFRESH_MS, useRefreshing } from './useRefreshing';
+import { REFRESH_MS, useRefreshing } from '../../shared/useRefreshing';
 import { UnitsBrowser } from '../UnitsBrowser';
 
 vi.mock('react-i18next', async () => (await import('../explorer/__tests__/i18nMock')).default);

@@ -376,7 +376,8 @@
       "compared": "Në krahasim",
       "openListing": "Hap njoftimin e plotë",
       "expand": "Shfaq të gjitha detajet",
-      "collapse": "Shfaq ndërtesën"
+      "collapse": "Shfaq ndërtesën",
+      "loading": "Po ngarkohet apartamenti…"
     },
     "inquiry": {
       "heading": "Pyet për këtë apartament",
@@ -491,7 +492,8 @@
       "hasPlan": "Ka plan kati"
     },
     "viewsFailed": "Fotografia nuk mund të ngarkohej.",
-    "phoneHint": "Rrëshqit për të parë përreth · prek një ndërtesë për ta eksploruar"
+    "phoneHint": "Rrëshqit për të parë përreth · prek një ndërtesë për ta eksploruar",
+    "loadingPicture": "Po ngarkohet fotoja…"
   },
   "feature": {
     "big_terrace": "Me tarracë të madhe",

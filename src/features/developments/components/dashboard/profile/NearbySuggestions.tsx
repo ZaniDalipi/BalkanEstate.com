@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MapPinned, Plus } from 'lucide-react';
 import type { NearbyPlace } from '../../../types';
 import type { useNearbySuggestions } from './useNearbySuggestions';
+import { Shimmer } from '../../shared/Shimmer';
 
 interface NearbySuggestionsProps {
   state: ReturnType<typeof useNearbySuggestions>;
@@ -31,7 +32,18 @@ export const NearbySuggestions: React.FC<NearbySuggestionsProps> = ({ state, ask
       </button>
     );
   }
-  if (state.isLoading) return <p role="status" className={`${box} text-sm text-slate-600`}>{t('profile.nearby.loading', 'Looking around the residence…')}</p>;
+  if (state.isLoading) {
+    return (
+      <div role="status" aria-busy="true" className={box}>
+        <p className="mb-2 text-xs text-slate-500">{t('profile.nearby.loading', 'Looking around the residence…')}</p>
+        <div className="flex flex-wrap gap-2">
+          {[28, 36, 24, 32].map((w) => (
+            <Shimmer key={w} className="h-11" style={{ width: `${w * 4}px` }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (state.isError) {
     return (
       <div role="alert" className={`${box} flex flex-wrap items-center gap-3 text-sm text-red-700`}>

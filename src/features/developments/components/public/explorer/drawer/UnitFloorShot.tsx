@@ -6,6 +6,7 @@ import type { PublicUnit } from '../../../../types';
 import { useUnitText } from '../useUnitText';
 import { FloorShotView } from './showcase/FloorShotView';
 import type { FloorShotState } from './showcase/floorShotState';
+import { Shimmer } from '../../../shared/Shimmer';
 
 interface UnitFloorShotProps {
   unit: PublicUnit;
@@ -35,7 +36,8 @@ export const UnitFloorShot: React.FC<UnitFloorShotProps> = ({ unit, floor, varia
     body = <FloorShotView shot={floor.shot} alt={alt} caption={floorName || undefined} className={box} style={{ aspectRatio: ratio }} />;
   } else if (floor.status === 'loading') {
     body = (
-      <div aria-busy="true" className={cn(box, 'aspect-[3/2] animate-pulse bg-slate-100 motion-reduce:animate-none')}>
+      <div role="status" aria-busy="true" className={cn(box, 'relative aspect-[3/2]')}>
+        <Shimmer className="absolute inset-0 h-full w-full rounded-[inherit]" />
         <span className="sr-only">{t('explorer.showcase.loading', 'Loading the floor picture…')}</span>
       </div>
     );

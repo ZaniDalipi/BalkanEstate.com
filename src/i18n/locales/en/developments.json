@@ -352,7 +352,8 @@
       "compared": "In comparison",
       "openListing": "Open full listing",
       "expand": "Show all details",
-      "collapse": "Show the building"
+      "collapse": "Show the building",
+      "loading": "Loading the apartment…"
     },
     "inquiry": {
       "heading": "Ask about this apartment",
@@ -467,7 +468,8 @@
       "hasPlan": "Has a floor plan"
     },
     "viewsFailed": "The picture could not be loaded.",
-    "phoneHint": "Swipe to look around · tap a building to explore"
+    "phoneHint": "Swipe to look around · tap a building to explore",
+    "loadingPicture": "Loading the picture…"
   },
   "feature": {
     "big_terrace": "With big terrace",

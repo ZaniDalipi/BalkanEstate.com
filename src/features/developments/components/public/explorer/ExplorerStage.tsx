@@ -14,6 +14,7 @@ import { OrbitView } from './orbit/OrbitView';
 import { ExplorerStageControls } from './ExplorerStageControls';
 import { useFloorPreview } from './floors/useFloorPreview';
 import type { ExplorerStageProps } from './explorerStageProps';
+import { StagePlaceholder } from './StagePlaceholder';
 
 export type { ExplorerStageProps };
 
@@ -50,6 +51,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
     >
       {/* On phones a column: the docked top bar above the picture, then the picture itself. */}
       <div className={full ? 'absolute inset-0 flex items-center justify-center' : 'relative flex flex-col sm:static sm:block'}>
+        {!view && <StagePlaceholder className="aspect-video" />}
         {view && (
           <PhonePanorama pictureKey={`${targetKey}:${view.viewKey}`} enabled={!full}>
             {/* Views of one building orbit into each other; a new building fades in, so drilling in after the glide reads as one move. */}

@@ -6,6 +6,7 @@ import type { DashboardUnit } from '../../../types';
 import { useExtraUnits } from '../../../hooks/useExtraUnits';
 import { isExtraUnit } from '../../../utils/unitCompanions';
 import type { UnitSectionProps } from './UnitFieldControls';
+import { Shimmer } from '../../shared/Shimmer';
 
 interface UnitCompanionsSectionProps extends UnitSectionProps {
   developmentId: string;
@@ -44,7 +45,7 @@ export const UnitCompanionsSection: React.FC<UnitCompanionsSectionProps> = ({ de
             {t('companions.editor.hint', 'Parking spots and storage rooms sold with this unit. Buyers see them light up together on the picture.')}
           </p>
           {isLoading ? (
-            <div className="h-11 animate-pulse rounded-lg bg-slate-100" aria-busy="true" />
+            <div role="status" aria-busy="true"><Shimmer className="h-11 rounded-xl" /></div>
           ) : isError ? (
             <p role="alert" className="text-sm text-red-700">
               {t('companions.editor.loadError', 'Could not load the parking spots.')}{' '}

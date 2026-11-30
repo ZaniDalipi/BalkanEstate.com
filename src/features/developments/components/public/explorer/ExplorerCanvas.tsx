@@ -21,6 +21,7 @@ import { HIDE_WHEN_IMMERSED } from './dive/diveStyle';
 import { useApartmentDive } from './dive/useApartmentDive';
 import { coverBox } from './immersive/coverBox';
 import { useElementSize } from './immersive/useElementSize';
+import { FilterSweep } from './FilterSweep';
 
 export interface ExplorerCanvasProps {
   view: Pick<PublicSceneView, 'imageUrl' | 'imageWidth' | 'imageHeight' | 'hotspots' | 'viewName'>;
@@ -91,6 +92,7 @@ export const ExplorerCanvas: React.FC<ExplorerCanvasProps> = ({
   const card = hovered ? cardFor(hovered) : undefined;
   const frame: React.CSSProperties = cover ? coverBox(stage, W / H) : { inset: 0 };
 
+  const matchedSignature = useMemo(() => (matchedIds ? [...matchedIds].sort().join(',') : ''), [matchedIds]);
   return (
     <div
       ref={rootRef}
@@ -151,6 +153,8 @@ export const ExplorerCanvas: React.FC<ExplorerCanvasProps> = ({
       )}
 
       <DiveHud show={present && dive.flying} unit={dive.target ? unitsById.get(dive.target.linkId) : undefined} onBack={dive.cancel} onSkip={dive.skip} />
+      {/* The filters lit other apartments: a light passes over the picture. */}
+      <FilterSweep signature={matchedSignature} />
     </div>
   );
 };

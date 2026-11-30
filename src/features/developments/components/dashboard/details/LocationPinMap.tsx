@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
 import { formatCoordinate } from '../../../utils/format';
 import type { LocationValue } from './useLocationFields';
+import { Shimmer } from '../../shared/Shimmer';
 
 // The app's own listing location picker (Leaflet, search, satellite, drag).
 // Loaded on demand so the map library only ships with this form.
@@ -36,7 +37,7 @@ export const LocationPinMap: React.FC<LocationPinMapProps> = ({ value, onChange,
   const defaultAddress = `${value.city}, ${value.country}`;
   return (
     <div className={disabled ? 'pointer-events-none opacity-60' : undefined} aria-disabled={disabled || undefined}>
-      <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-slate-100" aria-hidden="true" />}>
+      <Suspense fallback={<Shimmer className="h-80 rounded-xl" />}>
         <MapLocationPicker
           lat={lat}
           lng={lng}
