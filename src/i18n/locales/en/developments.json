@@ -353,7 +353,8 @@
       "openListing": "Open full listing",
       "expand": "Show all details",
       "collapse": "Show the building",
-      "loading": "Loading the apartment…"
+      "loading": "Loading the apartment…",
+      "allPhotos": "All {{count}} photos"
     },
     "inquiry": {
       "heading": "Ask about this apartment",
@@ -1730,7 +1731,9 @@
     },
     "unit": {
       "callAbout": "Call {{phone}} about apartment {{unit}}"
-    }
+    },
+    "ownerNoPhone": "Only you see this: buyers have no number to call, so the Call buttons are hidden.",
+    "ownerAddPhone": "Add a sales phone"
   },
   "profile": {
     "save": "Save",

@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Development, DevelopmentBuilding, DevelopmentFloor, PublicUnit } from '../../../types';
 import { hasActiveCriteria, type UnitCriteria } from '../../../utils/unitFilters';
+import { salesPhone } from '../../../utils/salesPhone';
 import { AvailabilityBar } from '../AvailabilityBar';
 import { FollowCard } from '../FollowCard';
 import { ResidenceLocation } from '../ResidenceLocation';
@@ -53,7 +54,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
 
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <SectionNav sections={story.navSections} onSection={onSection} onViewHomes={() => scrollToSection('units')} phone={development.contact?.phone} />
+      <SectionNav sections={story.navSections} onSection={onSection} onViewHomes={() => scrollToSection('units')} phone={salesPhone(development)} />
 
       <ResidenceStory development={development}>
         <ResidenceFigures figures={story.figures} currency={currency} loading={unitsLoading} />

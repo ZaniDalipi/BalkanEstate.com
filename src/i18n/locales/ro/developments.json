@@ -377,7 +377,8 @@
       "openListing": "Deschide anunțul complet",
       "expand": "Arată toate detaliile",
       "collapse": "Arată clădirea",
-      "loading": "Se încarcă apartamentul…"
+      "loading": "Se încarcă apartamentul…",
+      "allPhotos": "Toate cele {{count}} fotografii"
     },
     "inquiry": {
       "heading": "Întreabă despre acest apartament",
@@ -1742,7 +1743,9 @@
     },
     "unit": {
       "callAbout": "Sunați la {{phone}} despre apartamentul {{unit}}"
-    }
+    },
+    "ownerNoPhone": "Doar dumneavoastră vedeți asta: cumpărătorii nu au un număr de apelat, așa că butoanele de apel sunt ascunse.",
+    "ownerAddPhone": "Adăugați un telefon de vânzări"
   },
   "profile": {
     "save": "Salvează",

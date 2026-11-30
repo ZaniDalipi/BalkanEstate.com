@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import type { Development } from '../../../types';
 import { residencePhotos } from '../../../utils/residencePhotos';
+import { salesPhone } from '../../../utils/salesPhone';
 import { ACCENT } from './AccentTitle';
 import { SectionIntro } from './SectionIntro';
 import { Reveal } from './Reveal';
@@ -11,6 +12,7 @@ import type { UnitMixRow } from '../../../utils/residenceStory';
 import { ResidenceInquiryForm } from './contact/ResidenceInquiryForm';
 import { CONTACT_SECTION_ID } from './contact/ResidenceContactBar';
 import { SalesContactCard } from './contact/SalesContactCard';
+import { MissingPhoneHint } from './contact/MissingPhoneHint';
 import { GLASS_BUTTON } from './glassButtons';
 
 
@@ -53,12 +55,13 @@ export const ResidenceContactBand: React.FC<ResidenceContactBandProps> = ({ deve
               {t('immersive.cta', 'View apartments')}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </button>
-            <SalesContactCard contact={development.contact} website={development.website} />
+            <SalesContactCard contact={development.contact} phone={salesPhone(development)} website={development.website} />
+            <MissingPhoneHint development={development} className="mt-6 max-w-md" />
           </Reveal>
         </div>
         {development.allowUnitInquiries !== false && (
           <Reveal delay={0.2} className="lg:col-span-6">
-            <ResidenceInquiryForm slug={development.slug} name={development.name} types={types} phone={development.contact?.phone} />
+            <ResidenceInquiryForm slug={development.slug} name={development.name} types={types} phone={salesPhone(development)} />
           </Reveal>
         )}
       </div>

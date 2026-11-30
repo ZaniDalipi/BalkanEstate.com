@@ -377,7 +377,8 @@
       "openListing": "Otvori cijeli oglas",
       "expand": "Prikaži sve detalje",
       "collapse": "Prikaži zgradu",
-      "loading": "Učitavanje stana…"
+      "loading": "Učitavanje stana…",
+      "allPhotos": "Svih {{count}} fotografija"
     },
     "inquiry": {
       "heading": "Pitajte o ovom stanu",
@@ -1742,7 +1743,9 @@
     },
     "unit": {
       "callAbout": "Nazovite {{phone}} u vezi sa stanom {{unit}}"
-    }
+    },
+    "ownerNoPhone": "Ovo vidite samo vi: kupci nemaju broj koji bi nazvali, pa su gumbi za poziv skriveni.",
+    "ownerAddPhone": "Dodajte prodajni telefon"
   },
   "profile": {
     "save": "Spremi",
