@@ -28,6 +28,9 @@ export const developmentKeys = {
   pricing: () => [...developmentKeys.public(), 'pricing'] as const,
   follow: (slug: string) => [...developmentKeys.publicDetail(slug), 'follow'] as const,
 
+  /** Places near a residence's pin, for the "What's nearby" suggestions (rounded so a nudge reuses the answer). */
+  nearbyPlaces: (lat: number, lng: number) => [...developmentKeys.all, 'nearby-places', lat.toFixed(3), lng.toFixed(3)] as const,
+
   // Dashboard (authored)
   mine: () => [...developmentKeys.all, 'mine'] as const,
   mineList: (filters?: object) =>

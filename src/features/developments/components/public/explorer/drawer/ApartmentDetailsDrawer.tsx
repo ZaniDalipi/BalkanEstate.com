@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { X } from 'lucide-react';
 import type { DevelopmentFloor, PublicUnit } from '../../../../types';
 import { useFocusTrap } from './useFocusTrap';
 import { useEscapeLayer } from '../useEscapeLayer';
@@ -11,6 +10,7 @@ import { SHEET_SHARE } from '../../../../utils/sheetSnap';
 import { useSheetMotion } from '../../../../hooks/useSheetMotion';
 import { DrawerUnitContent } from './DrawerUnitContent';
 import { SheetHandle } from './SheetHandle';
+import { SheetCloseButton } from './SheetCloseButton';
 import { DesktopDetails } from './DesktopDetails';
 import { useIsDesktop } from '../../../../hooks/useIsDesktop';
 import { useShowcase } from './showcase/useShowcase';
@@ -69,16 +69,15 @@ const Panel: React.FC<ApartmentDetailsDrawerProps & { desktop: boolean }> = ({ s
   const dialog = { ref, role: 'dialog', 'aria-modal': true, 'aria-label': t('explorer.drawer.title', 'Apartment details'), tabIndex: -1, onKeyDown: trapKeys } as const;
   const body = (
     <>
-      {!desktop && <SheetHandle size={size} onToggle={sheet.toggle} />}
-      <button
-        type="button"
-        onClick={onClose}
-        data-autofocus
-        className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        aria-label={t('explorer.drawer.close', 'Close')}
-      >
-        <X className="h-5 w-5" aria-hidden="true" />
-      </button>
+      {desktop ? (
+        <SheetCloseButton onClose={onClose} className="absolute right-3 top-3 z-10" />
+      ) : (
+        // Phones: the handle and the close button share the sheet's header, above the photo.
+        <div className="relative shrink-0">
+          <SheetHandle size={size} onToggle={sheet.toggle} />
+          <SheetCloseButton onClose={onClose} className="absolute right-2 top-1/2 -translate-y-1/2" />
+        </div>
+      )}
       {/* At half height the content does not scroll: a swipe up grows the sheet instead (then it scrolls). */}
       <div
         ref={contentRef}
@@ -102,7 +101,7 @@ const Panel: React.FC<ApartmentDetailsDrawerProps & { desktop: boolean }> = ({ s
       <motion.div className="absolute inset-0 bg-slate-950/50" style={{ opacity: sheet.backdrop }} onClick={onClose} aria-hidden="true" />
       <motion.div
         {...dialog}
-        className="absolute inset-x-0 bottom-0 flex flex-col rounded-t-3xl bg-white shadow-2xl outline-none will-change-transform"
+        className="thumb-glass thumb-glass--panel thumb-glass--bright absolute inset-x-0 bottom-0 flex flex-col rounded-t-[32px] outline-none will-change-transform"
         style={{ y: sheet.y, height: sheet.geometry.sheetHeight }}
       >
         {body}

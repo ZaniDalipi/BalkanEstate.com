@@ -7,20 +7,14 @@ import { paths } from '@/src/app/router/paths';
 import { usePublicDevelopment, usePublicDevelopmentUnits } from '../../hooks';
 import { useExplorerUrlState } from '../../hooks/useExplorerUrlState';
 import { useUnitDrawer } from '../../hooks/useUnitDrawer';
-import { filterUnits, hasActiveCriteria } from '../../utils/unitFilters';
+import { filterUnits } from '../../utils/unitFilters';
 import { LoadingState, ErrorState } from '../shared/States';
-import { StatsBar } from './StatsBar';
-import { AvailabilityBar } from './AvailabilityBar';
-import { UnitFilters } from './UnitFilters';
-import { UnitsBrowser } from './UnitsBrowser';
-import { FollowCard } from './FollowCard';
-import { ResidenceLocation } from './ResidenceLocation';
 import { ResidenceExplorer } from './explorer/ResidenceExplorer';
-import { ResidenceSections } from './explorer/ResidenceSections';
 import { ApartmentDetailsDrawer } from './explorer/drawer/ApartmentDetailsDrawer';
-import { BuilderShowcase } from './builder/BuilderShowcase';
 import { useResidenceChrome } from './hero/useResidenceChrome';
 import { useResidenceSections } from './hero/useResidenceSections';
+import { ResidenceChapters } from './story/ResidenceChapters';
+import { useResidenceStory } from './story/useResidenceStory';
 
 /**
  * Public residence page. The interactive explorer is the full-bleed hero
@@ -33,7 +27,7 @@ const PublicDevelopmentPage: React.FC = () => {
   const { t } = useTranslation('developments');
   const { slug } = useParams();
   const { development, buildings, floors, entrances, isLoading, error } = usePublicDevelopment(slug);
-  const { units, summary } = usePublicDevelopmentUnits(slug);
+  const { units, summary, isLoading: unitsLoading } = usePublicDevelopmentUnits(slug);
   const explorerRef = useRef<HTMLDivElement>(null);
   const { criteria, setCriteria, nav, setNav } = useExplorerUrlState();
   const drawer = useUnitDrawer();
@@ -42,6 +36,7 @@ const PublicDevelopmentPage: React.FC = () => {
   // "The builder" opens the company's own page; the other sections scroll.
   const { sections, onSection, openDeveloper } = useResidenceSections(development);
   const chrome = useResidenceChrome({ development, summary, sections, onSection });
+  const story = useResidenceStory({ development, units, buildings, summary, sections });
 
   if (isLoading) {
     return (
@@ -63,7 +58,7 @@ const PublicDevelopmentPage: React.FC = () => {
   }
 
   return (
-    <main className="w-full overflow-x-clip bg-white pb-12">
+    <main className="w-full overflow-x-clip bg-white pb-36 lg:pb-12">
       {!chrome.desktop && (
         <div className="mx-auto max-w-6xl px-4 pt-4">
           <button type="button" onClick={() => navigate(paths.developments(), { direction: 'back' })} className="mb-2 inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
@@ -95,50 +90,20 @@ const PublicDevelopmentPage: React.FC = () => {
         />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="relative z-10 mt-6 px-0 sm:px-8">
-          <StatsBar summary={summary} buildings={buildings.length} />
-        </div>
-
-        <nav aria-label={t('explorer.sections', 'Page sections')} className="sticky top-0 z-20 -mx-4 mt-6 overflow-x-auto border-b border-slate-200 bg-white/90 px-4 backdrop-blur">
-          <ul className="flex gap-1 py-2">
-            {sections.map((s) => (
-              <li key={s.id}>
-                <button type="button" onClick={() => onSection(s.id)} className="min-h-[44px] whitespace-nowrap rounded-full px-3 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-                  {s.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {units.length > 0 && (
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">{t('units.availabilityHeading', 'Availability')}</h2>
-            <AvailabilityBar units={units} />
-          </div>
-        )}
-
-        <BuilderShowcase builder={development.builder} onOpenPage={openDeveloper} />
-
-        <ResidenceSections development={development} buildings={buildings} floors={floors} />
-
-        <div className="mt-8">
-          <FollowCard slug={development.slug} developmentName={development.name} />
-        </div>
-
-        <section id="units" aria-labelledby="units-heading" className="mt-12 scroll-mt-20">
-          <h2 id="units-heading" className="mb-5 text-2xl font-extrabold tracking-tight text-slate-900">
-            {t('units.heading', 'Available homes')}
-          </h2>
-          {units.length > 0 && (
-            <UnitFilters units={units} criteria={criteria} onChange={setCriteria} matchCount={matchedUnits.length} className="mb-5" />
-          )}
-          <UnitsBrowser units={matchedUnits} allUnits={units} slug={development.slug} onOpenUnit={drawer.open} filtered={hasActiveCriteria(criteria)} />
-        </section>
-
-        <ResidenceLocation development={development} />
-      </div>
+      <ResidenceChapters
+        development={development}
+        buildings={buildings}
+        floors={floors}
+        units={units}
+        matchedUnits={matchedUnits}
+        criteria={criteria}
+        setCriteria={setCriteria}
+        story={story}
+        unitsLoading={unitsLoading}
+        onSection={onSection}
+        openDeveloper={openDeveloper}
+        onOpenUnit={drawer.open}
+      />
 
       <ApartmentDetailsDrawer
         slug={development.slug}

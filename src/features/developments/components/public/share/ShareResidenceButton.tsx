@@ -47,10 +47,10 @@ export const ShareResidenceButton: React.FC<ShareResidenceButtonProps> = ({ slug
         type="button"
         onClick={() => void share()}
         className={cn(
-          'inline-flex min-h-[44px] items-center gap-1.5 px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2',
+          'relative inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 motion-reduce:transition-none',
           variant === 'glass'
-            ? 'rounded-full border border-white/30 bg-black/30 text-white backdrop-blur-md hover:bg-black/45 focus-visible:ring-white'
-            : 'rounded-xl border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 focus-visible:ring-primary'
+            ? 'thumb-glass thumb-glass--clear text-white focus-visible:ring-white'
+            : 'thumb-glass text-slate-900 hover:text-primary focus-visible:ring-primary'
         )}
       >
         <Share2 className="h-4 w-4" aria-hidden="true" />

@@ -107,7 +107,8 @@ describe('the company page', () => {
   it('a residence without a builder says so, leads back, and never asks for a company', async () => {
     h.development = residence();
     mount();
-    const note = await screen.findByRole('status');
+    // The loading placeholder is a status region too; wait for the note itself.
+    const note = (await screen.findByText('This residence has not introduced its builder yet.')).closest('[role="status"]') as HTMLElement;
     expect(note).toHaveTextContent('This residence has not introduced its builder yet.');
     fireEvent.click(within(note).getByRole('button', { name: 'Back to East Gate' }));
     expect(h.navigate).toHaveBeenCalledWith('/developments/east-gate');

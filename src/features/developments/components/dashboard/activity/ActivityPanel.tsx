@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/src/components/ui/button';
 import { useAuditLog, type AuditFamily } from '../../../hooks/useAuditLog';
-import { EmptyState, ErrorState, LoadingState } from '../../shared/States';
+import { EmptyState, ErrorState, LoadingState, SkeletonList } from '../../shared/States';
 import { ActivityEntryRow } from './ActivityEntryRow';
 import { ActivityFilterChips } from './ActivityFilterChips';
+import { RefreshingList } from '../../shared/RefreshingList';
 
 interface ActivityPanelProps {
   developmentId: string;
@@ -38,11 +39,14 @@ export const ActivityPanel: React.FC<ActivityPanelProps> = ({ developmentId }) =
           <p className="text-sm text-slate-600" aria-live="polite">
             {t('activity.showing', 'Showing {{shown}} of {{total}}', { shown: log.entries.length, total: log.total })}
           </p>
-          <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-            {log.entries.map((entry) => (
-              <ActivityEntryRow key={entry.id} entry={entry} />
-            ))}
-          </ul>
+          <RefreshingList signature={family} rows={4}>
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              {log.entries.map((entry) => (
+                <ActivityEntryRow key={entry.id} entry={entry} />
+              ))}
+            </ul>
+          </RefreshingList>
+          {log.isFetchingMore && <SkeletonList rows={3} />}
           {log.error && <p role="alert" className="text-sm text-red-700">{t('activity.loadMoreFailed', 'Could not load more activity. Try again.')}</p>}
           {log.hasMore && (
             <div className="flex justify-center">

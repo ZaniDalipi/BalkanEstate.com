@@ -205,6 +205,7 @@ the endpoint returns 404.
 | `GET /:slug/views?targetType&targetId` | Published views only. Hotspots are filtered to visible units, live buildings and floors, and non-draft listings. |
 | `GET /:slug/scene` | Legacy: the `main` (or lowest `sortOrder`) published view. |
 | `POST /:slug/units/:unitId/inquiries` | `{name, email, phone?, message}`, rate limited to 30/h. Returns 403 `inquiries_disabled` when the development turned inquiries off. |
+| `POST /:slug/inquiries` | Residence-wide inquiry from the contact section: `{name, email, phone?, message, bedrooms?}` (bedrooms 0–10, 0 = studio). Same rate limit, same `allowUnitInquiries` switch, saved and emailed by the shared `deliverDevelopmentInquiry`. |
 | `GET/POST/DELETE /:slug/follow` | Published developments only. |
 
 **Dashboard** (`/api/dashboard/developments/:developmentId`, auth +
@@ -1001,6 +1002,32 @@ Tests: `dive/ApartmentDive.test.tsx` (the steps, Skip, Back, Esc, the way
 back), `flightPath`, `holeMask`, `coverBox`, `placeCard`, `showcaseMedia`,
 `drawer/DesktopShowcase.test.tsx`, `ResidenceExplorer.test.tsx` (the
 full-screen hero) and `hero/ResidenceHero.test.tsx`.
+
+## 7b-11b. The residence profile (specifications, timeline, payment plan, nearby)
+
+Four optional fields on `Development`, edited in the dashboard's **Project info** tab
+(`components/dashboard/profile/`) and shown as chapters of the public page
+(`components/public/story/profile/`).
+
+| Field | Shape | Rules (server: `services/developments/residenceProfile.ts`) |
+|-------|-------|------|
+| `specifications` | `[{ category, text }]` | category from `SPEC_CATEGORIES`; text 1–200 chars; ≤ 30 |
+| `milestones` | `[{ title, date, done, note?, photoUrl? }]` | `date` sent as `YYYY-MM`, stored as the 1st of the month (UTC), sorted; title ≤ 80, note ≤ 300; `photoUrl` must be one of the residence's own photos; ≤ 20 |
+| `paymentPlan` | `{ steps: [{ label, percent }], note? }` | whole percents 1–100 adding up to exactly 100 (`PAYMENT_PLAN_TOTAL`, `params.total`); ≤ 10 steps |
+| `nearby` | `[{ kind, name?, minutes, mode }]` | kind from `NEARBY_KINDS` (`other` needs a name); minutes 1–240; mode walk/drive/transit; sorted by minutes; ≤ 20 |
+
+- The enums live in `config/developments.ts` (mirrored in the frontend `types/index.ts`).
+- They go through the ordinary `PATCH /dashboard/developments/:id`, so permissions
+  (`project.edit`) and the audit trail are unchanged. An empty list clears a field.
+- Every refusal names the exact field path (`paymentPlan.steps.2.percent`); the editor
+  puts the text next to that input. The client repeats the checks in
+  `validation/residenceProfileValidation.ts`.
+- Each editor card saves only its own field (`useProfileSection`), so two people editing
+  different cards never overwrite each other.
+- **Suggest places from the map** (`useNearbySuggestions`): loads up to 9 POI tiles around
+  the pin and proposes the nearest school, shop, park, transit stop… per kind, with a
+  time *estimated* from the straight-line distance × 1.3 (walk ≤ 25 min, else by car).
+  Suggestions become ordinary rows the owner can correct before saving.
 
 ## 7b-12. Floors: the elevator, and the apartment on its floor
 

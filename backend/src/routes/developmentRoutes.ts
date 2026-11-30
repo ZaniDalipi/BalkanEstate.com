@@ -11,7 +11,7 @@ import {
   getBusinessResidences,
 } from '../controllers/developmentController';
 import { getPublishedScene, listPublicViews } from '../controllers/developmentSceneController';
-import { sendUnitInquiry } from '../controllers/developmentInquiryController';
+import { sendResidenceInquiry, sendUnitInquiry } from '../controllers/developmentInquiryController';
 import {
   follow,
   getStatus,
@@ -56,6 +56,7 @@ router.get('/:slug/views', listPublicViews);
 router.get('/:slug/developer', getPublicDeveloperProfile);
 router.get('/:slug/units/:unitId', getPublicUnit);
 router.post('/:slug/units/:unitId/inquiries', unitInquiryRateLimiter, sendUnitInquiry);
+router.post('/:slug/inquiries', unitInquiryRateLimiter, sendResidenceInquiry);
 router.get('/:slug/units', listPublicUnits);
 
 // Follow / alerts (signed-in buyers)

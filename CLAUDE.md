@@ -185,6 +185,12 @@ holds the detailed React/TypeScript guidance.
 - **Validation and error handling on both sides.** Show the reason next to the
   field (`role="alert"`). Never leave the user at a dead end; offer the next
   best thing.
+- **Loading is always shown.** Whatever loads or changes data (a fetch, a
+  save, a filter or selection that changes what is listed) shows placeholders
+  shaped like the content, shimmering (`animate-shimmer`), for as long as it
+  takes, then fades the result in. A change that is instant still shows them
+  briefly (`useRefreshing`, ~380ms) so it reads as a deliberate change. Never
+  show an empty state or zeros while loading. Respect `useReducedMotion()`.
 - **Translate every new text into all 10 locales** (en, sq, bs, hr, me, sr,
   mk, bg, el, ro) in the same change, and keep an English `defaultValue` in
   code.

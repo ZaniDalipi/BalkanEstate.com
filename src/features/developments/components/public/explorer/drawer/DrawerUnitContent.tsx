@@ -12,6 +12,9 @@ import { TourButton } from './TourButton';
 import { UnitFloorShot } from './UnitFloorShot';
 import { hasUnitMedia } from './unitGallery';
 import { useFloorShot } from './showcase/useFloorShot';
+import { UnitCallCard } from './UnitCallCard';
+import { isPursuable } from '../../../../utils/availability';
+import { Shimmer } from '../../../shared/Shimmer';
 
 interface DrawerUnitContentProps {
   slug: string;
@@ -36,9 +39,17 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
 
   if (!unit) {
     return isLoading ? (
-      <div className="space-y-3 p-5" aria-busy="true">
-        <div className="aspect-[4/3] w-full animate-pulse rounded-2xl bg-slate-100" />
-        <div className="h-6 w-1/2 animate-pulse rounded bg-slate-100" />
+      <div role="status" aria-busy="true" className="space-y-4 p-5">
+        <span className="sr-only">{t('explorer.drawer.loading', 'Loading the apartment…')}</span>
+        <Shimmer className="aspect-[4/3] w-full rounded-[22px]" />
+        <Shimmer className="h-3 w-24" />
+        <Shimmer className="h-8 w-1/2 rounded-lg" />
+        <Shimmer className="h-20 w-full rounded-[22px]" />
+        <div className="grid grid-cols-2 gap-2">
+          {[0, 1, 2, 3].map((i) => (
+            <Shimmer key={i} className="h-14 rounded-2xl" />
+          ))}
+        </div>
       </div>
     ) : (
       <p role="alert" className="p-6 text-sm text-slate-600">
@@ -70,6 +81,8 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
         <DrawerCompanions companions={companions} onOpen={drawer.open} />
 
         {unit.description && <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">{unit.description}</p>}
+
+        {isPursuable(unit.availability) && <UnitCallCard slug={slug} unitNumber={unit.unitNumber} />}
 
         {full && (
           <UnitActions

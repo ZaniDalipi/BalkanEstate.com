@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import Modal from '@/src/shared/components/ui/Modal';
 import { useInventoryQuery } from '../../../hooks/useInventoryQuery';
 import type { DashboardUnit } from '../../../types';
+import { SkeletonList } from '../../shared/States';
 
 interface UnitPickerDialogProps {
   developmentId: string;
@@ -32,7 +33,12 @@ export const UnitPickerDialog: React.FC<UnitPickerDialogProps> = ({ developmentI
           />
         </div>
         <ul aria-label={t('manage.listings.pickUnitResults', 'Units')} className="max-h-80 space-y-1 overflow-y-auto">
-          {inv.isLoading && <li className="px-2 py-3 text-sm text-slate-500">{t('inventory.loading', 'Loading…')}</li>}
+          {inv.isLoading && (
+            <li>
+              <span className="sr-only">{t('inventory.loading', 'Loading…')}</span>
+              <SkeletonList rows={4} />
+            </li>
+          )}
           {!inv.isLoading && inv.error && inv.units.length === 0 && (
             <li role="alert" className="px-2 py-3 text-sm text-red-700">{t('inventory.loadFailed', 'Could not load units.')}</li>
           )}

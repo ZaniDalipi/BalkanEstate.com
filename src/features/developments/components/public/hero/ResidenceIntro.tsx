@@ -63,7 +63,7 @@ export const ResidenceIntro: React.FC<ResidenceIntroProps> = ({ development, sum
           <BuilderByline builder={development.builder} onOpen={onViewBuilder} />
         </motion.div>
       )}
-      <motion.p {...enter(0.5)} className="mt-7 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm text-white/85 ring-1 ring-white/20 backdrop-blur-sm">
+      <motion.p {...enter(0.5)} className="thumb-glass thumb-glass--clear relative mt-7 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-white [text-shadow:none]">
         <MousePointerClick className="h-4 w-4" aria-hidden="true" />
         {t('immersive.hint', 'Hover the building and choose an apartment')}
       </motion.p>

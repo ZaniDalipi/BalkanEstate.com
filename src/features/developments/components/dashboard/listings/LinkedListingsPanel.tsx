@@ -16,6 +16,7 @@ import { AttachListingDialog } from './AttachListingDialog';
 import { LinkedUnitRow } from './LinkedUnitRow';
 import { UnitPickerDialog } from './UnitPickerDialog';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { RefreshingList } from '../../shared/RefreshingList';
 
 interface LinkedListingsPanelProps {
   developmentId: string;
@@ -99,11 +100,13 @@ export const LinkedListingsPanel: React.FC<LinkedListingsPanelProps> = ({ develo
           <p className="text-sm text-slate-600">
             {t('manage.listings.linkedTotal', 'Units with a linked listing: {{n}}', { n: inv.total })}
           </p>
-          <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-            {inv.units.map((u) => (
-              <LinkedUnitRow key={u.id} unit={u} canAttach={canAttach} canDetach={canDetach} isDetaching={isDetaching} onAttach={setAttachTo} onDetach={onDetach} />
-            ))}
-          </ul>
+          <RefreshingList signature={JSON.stringify([inv.filters, inv.skip, inv.limit])} pending={inv.isPlaceholderData} rows={Math.min(inv.limit, 5)}>
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              {inv.units.map((u) => (
+                <LinkedUnitRow key={u.id} unit={u} canAttach={canAttach} canDetach={canDetach} isDetaching={isDetaching} onAttach={setAttachTo} onDetach={onDetach} />
+              ))}
+            </ul>
+          </RefreshingList>
           <InventoryPagination total={inv.total} limit={inv.limit} skip={inv.skip} onLimit={inv.setLimit} onSkip={inv.setSkip} isFetching={inv.isFetching} />
         </>
       )}

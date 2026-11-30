@@ -26,7 +26,8 @@ interface ApartmentShowcaseProps {
 }
 
 const PILL =
-  'inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-semibold text-slate-800 shadow-md ring-1 ring-black/5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary landscape:min-h-[32px] landscape:px-3';
+  // Always placed `absolute` by its caller, which the glass needs.
+  'thumb-glass inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold text-slate-800 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary landscape:min-h-[32px] landscape:px-3';
 
 /**
  * The stage beside the apartment details (tablet and up): the building has

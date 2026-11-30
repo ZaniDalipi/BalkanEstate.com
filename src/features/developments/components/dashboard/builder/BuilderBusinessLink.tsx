@@ -9,6 +9,7 @@ import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { useBuilderBusiness } from '../../../hooks/useBuilderBusiness';
 import { FormSelect } from '../../shared/FormSelect';
 import { LinkedBusinessCard } from './LinkedBusinessCard';
+import { Shimmer } from '../../shared/Shimmer';
 
 interface BuilderBusinessLinkProps {
   development: Development;
@@ -50,7 +51,7 @@ export const BuilderBusinessLink: React.FC<BuilderBusinessLinkProps> = ({ develo
   } else if (!canEdit) {
     body = <p className="text-sm text-slate-600">{t('builderBusiness.notLinked', 'Not linked to a Business Directory company.')}</p>;
   } else if (isLoading) {
-    body = <div aria-busy="true" className="h-11 animate-pulse rounded-xl bg-slate-100 motion-reduce:animate-none" />;
+    body = <div role="status" aria-busy="true"><Shimmer className="h-11 rounded-xl" /></div>;
   } else if (error) {
     body = (
       <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-slate-700">

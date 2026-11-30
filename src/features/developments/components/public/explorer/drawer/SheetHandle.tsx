@@ -20,7 +20,7 @@ export const SheetHandle: React.FC<SheetHandleProps> = ({ size, onToggle }) => {
       onClick={onToggle}
       aria-expanded={size === 'full'}
       aria-label={size === 'full' ? t('explorer.drawer.collapse', 'Show the building') : t('explorer.drawer.expand', 'Show all details')}
-      className="flex h-11 w-full shrink-0 touch-none items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+      className="flex h-12 w-full shrink-0 touch-none items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
     >
       <span className="h-1.5 w-10 rounded-full bg-slate-300" aria-hidden="true" />
     </button>

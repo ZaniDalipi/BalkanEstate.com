@@ -8,6 +8,7 @@ import { ResidencePlanCard } from './billing/ResidencePlanCard';
 import { PublishSection } from './PublishSection';
 import { ResidenceGallerySection } from './gallery/ResidenceGallerySection';
 import type { Development, UnitAvailability } from '../../types';
+import { Shimmer } from '../shared/Shimmer';
 
 interface OverviewPanelProps {
   development: Development;
@@ -18,13 +19,18 @@ interface OverviewPanelProps {
   canEditPhotos?: boolean;
 }
 
-const Stat: React.FC<{ label: string; value?: number; state?: UnitAvailability }> = ({ label, value, state }) => (
+const Stat: React.FC<{ label: string; value?: number; state?: UnitAvailability; loading?: boolean }> = ({ label, value, state, loading }) => (
   <div className="rounded-xl border border-slate-200 bg-white p-4">
     <p className="flex items-center gap-1.5 text-xs font-medium uppercase text-slate-500">
       {state && <span className={`h-2 w-2 rounded-full ${AVAILABILITY_META[state].dotClass}`} aria-hidden="true" />}
       {label}
     </p>
-    <p className="mt-1 text-2xl font-semibold text-slate-900">{value ?? '—'}</p>
+    {loading && value === undefined ? (
+      // Still counting: a placeholder, not a dash that reads like "none".
+      <Shimmer className="mt-2 h-7 w-12 rounded-lg" />
+    ) : (
+      <p className="mt-1 text-2xl font-semibold text-slate-900">{value ?? '—'}</p>
+    )}
   </div>
 );
 
@@ -44,10 +50,10 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({ development, canPu
           {t('manage.overview.units', 'Units')}
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat label={t('manage.overview.total', 'Total')} value={counts.total} />
-          <Stat label={t('availability.available', 'Available')} value={counts.available} state="available" />
-          <Stat label={t('availability.reserved', 'Reserved')} value={counts.reserved} state="reserved" />
-          <Stat label={t('availability.sold', 'Sold')} value={counts.sold} state="sold" />
+          <Stat label={t('manage.overview.total', 'Total')} value={counts.total} loading={counts.isLoading} />
+          <Stat label={t('availability.available', 'Available')} value={counts.available} state="available" loading={counts.isLoading} />
+          <Stat label={t('availability.reserved', 'Reserved')} value={counts.reserved} state="reserved" loading={counts.isLoading} />
+          <Stat label={t('availability.sold', 'Sold')} value={counts.sold} state="sold" loading={counts.isLoading} />
         </div>
       </section>
 

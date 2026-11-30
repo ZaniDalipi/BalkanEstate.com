@@ -26,8 +26,62 @@ import {
 import { ROBOTS_INDEX, buildHead, pageUrl, plainText, renderPage, truncate } from '../scripts/lib/page-shell.mjs';
 
 export interface ResidenceData {
-  development?: { name?: string; slug?: string; city?: string; country?: string; description?: string };
+  development?: {
+    name?: string;
+    slug?: string;
+    city?: string;
+    country?: string;
+    address?: string;
+    description?: string;
+    lat?: number;
+    lng?: number;
+    coverImage?: string;
+    amenities?: string[];
+  };
   buildings?: Array<{ name?: string; stats?: { units?: number; available?: number } }>;
+  /** From GET /developments/:slug/units, when that call succeeded. */
+  summary?: { total?: number; available?: number; priceMin?: number | null; priceMax?: number | null; currency?: string };
+}
+
+/**
+ * schema.org data for the residence: an ApartmentComplex with its address and
+ * map position, photo, number of homes (all and still free), amenities, and,
+ * when prices are public, the range as an AggregateOffer.
+ */
+export function residenceJsonLd(data: ResidenceData, url: string, total: number, available: number): Record<string, unknown> {
+  const dev = data.development ?? {};
+  const about = plainText(dev.description);
+  const s = data.summary;
+  const hasGeo = typeof dev.lat === 'number' && typeof dev.lng === 'number' && Number.isFinite(dev.lat) && Number.isFinite(dev.lng);
+  const amenities = (dev.amenities ?? []).filter((a) => typeof a === 'string' && a.trim()).slice(0, 40);
+  const low = typeof s?.priceMin === 'number' && s.priceMin > 0 ? s.priceMin : undefined;
+  const high = typeof s?.priceMax === 'number' && s.priceMax > 0 ? s.priceMax : low;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ApartmentComplex',
+    name: dev.name?.trim() || 'New residence',
+    url,
+    ...(about ? { description: truncate(about, 500) } : {}),
+    ...(dev.coverImage && /^https:\/\//.test(dev.coverImage) ? { image: dev.coverImage } : {}),
+    ...(dev.city || dev.country
+      ? { address: { '@type': 'PostalAddress', ...(dev.address ? { streetAddress: dev.address } : {}), addressLocality: dev.city, addressCountry: dev.country } }
+      : {}),
+    ...(hasGeo ? { geo: { '@type': 'GeoCoordinates', latitude: dev.lat, longitude: dev.lng } } : {}),
+    ...(total ? { numberOfAccommodationUnits: total, numberOfAvailableAccommodationUnits: available } : {}),
+    ...(amenities.length ? { amenityFeature: amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })) } : {}),
+    ...(low
+      ? {
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: s?.currency || 'EUR',
+            lowPrice: low,
+            highPrice: high,
+            ...(s?.available ? { offerCount: s.available } : {}),
+            availability: available > 0 ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+          },
+        }
+      : {}),
+  };
 }
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,119}$/;
@@ -43,8 +97,8 @@ export function buildResidencePage(data: ResidenceData, slug: string, lang = 'en
   const place = [dev.city, dev.country].filter(Boolean).join(', ');
   const path = `/developments/${encodeURIComponent(slug)}`;
   const buildings = data.buildings ?? [];
-  const total = buildings.reduce((n, b) => n + (b.stats?.units ?? 0), 0);
-  const available = buildings.reduce((n, b) => n + (b.stats?.available ?? 0), 0);
+  const total = data.summary?.total ?? buildings.reduce((n, b) => n + (b.stats?.units ?? 0), 0);
+  const available = data.summary?.available ?? buildings.reduce((n, b) => n + (b.stats?.available ?? 0), 0);
 
   const heading = place ? `${name} – New homes in ${place}` : `${name} – New homes`;
   const facts = [
@@ -80,14 +134,7 @@ export function buildResidencePage(data: ResidenceData, slug: string, lang = 'en
       ogType: 'website',
       jsonLd: [
         crumbs.jsonLd,
-        {
-          '@context': 'https://schema.org',
-          '@type': 'ApartmentComplex',
-          name,
-          url: pageUrl(lang, path),
-          ...(about ? { description: truncate(about, 500) } : {}),
-          ...(place ? { address: { '@type': 'PostalAddress', addressLocality: dev.city, addressCountry: dev.country } } : {}),
-        },
+        residenceJsonLd(data, pageUrl(lang, path), total, available),
       ],
     }),
     body,
@@ -108,5 +155,8 @@ export async function handleResidenceOgRequest(context: PagesContext, slug: stri
     return respond(context, notFoundPage(lang, 'Residence', '/developments', 'All residences'));
   }
   if (result.status === 'error' || !result.data.development?.name) return passThrough(context);
-  return respond(context, buildResidencePage(result.data, slug, lang));
+  // Prices are a bonus: the page is still served when this call fails.
+  const units = await fetchApi<{ summary?: ResidenceData['summary'] }>(`${API_BASE}/developments/${encodeURIComponent(slug)}/units`);
+  const summary = units.status === 'ok' ? units.data.summary : undefined;
+  return respond(context, buildResidencePage({ ...result.data, summary }, slug, lang));
 }

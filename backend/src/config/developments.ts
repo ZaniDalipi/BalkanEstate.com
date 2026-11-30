@@ -284,3 +284,20 @@ export const isDevelopmentRole = (value: unknown): value is DevelopmentRole =>
 export const isUnitAvailability = (value: unknown): value is UnitAvailability =>
   typeof value === 'string' &&
   (UNIT_AVAILABILITY_STATES as readonly string[]).includes(value);
+
+/** Residence profile choices (services/developments/residenceProfile.ts holds the rules). */
+export const SPEC_CATEGORIES = [
+  'structure', 'facade', 'windows', 'insulation', 'heating', 'cooling', 'ventilation', 'flooring',
+  'kitchen', 'bathrooms', 'doors', 'lifts', 'seismic', 'energy', 'security', 'parking', 'other',
+] as const;
+export type SpecCategory = (typeof SPEC_CATEGORIES)[number];
+
+export const NEARBY_KINDS = [
+  'centre', 'school', 'kindergarten', 'university', 'supermarket', 'shopping', 'pharmacy', 'hospital',
+  'park', 'gym', 'restaurant', 'transit', 'beach', 'airport', 'other',
+] as const;
+export type NearbyKind = (typeof NEARBY_KINDS)[number];
+
+export const TRAVEL_MODES = ['walk', 'drive', 'transit'] as const;
+export type TravelMode = (typeof TRAVEL_MODES)[number];
+

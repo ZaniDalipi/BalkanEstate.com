@@ -376,7 +376,8 @@
       "compared": "U poređenju",
       "openListing": "Otvori cijeli oglas",
       "expand": "Prikaži sve detalje",
-      "collapse": "Prikaži zgradu"
+      "collapse": "Prikaži zgradu",
+      "loading": "Učitavanje stana…"
     },
     "inquiry": {
       "heading": "Pitajte o ovom stanu",
@@ -494,7 +495,8 @@
       "hasPlan": "Ima tlocrt"
     },
     "viewsFailed": "Slika se nije mogla učitati.",
-    "phoneHint": "Prevucite da razgledate · dodirnite zgradu da je istražite"
+    "phoneHint": "Prevucite da razgledate · dodirnite zgradu da je istražite",
+    "loadingPicture": "Učitavanje slike…"
   },
   "feature": {
     "big_terrace": "Sa velikom terasom",
@@ -934,7 +936,8 @@
       "explorer": "Interaktivni preglednik",
       "listings": "Povezani oglasi",
       "settings": "Detalji i postavke",
-      "activity": "Aktivnost"
+      "activity": "Aktivnost",
+      "profile": "Informacije o projektu"
     },
     "overview": {
       "status": "Status",
@@ -974,7 +977,8 @@
     "settings": {
       "heading": "Postavke istraživača",
       "allowInquiries": "Primaj upite za jedinice bez oglasa",
-      "allowInquiriesHint": "Kupci vas mogu kontaktirati iz panela stana. Upiti stižu u vaš inbox."
+      "allowInquiriesHint": "Kupci vas mogu kontaktirati iz panela stana. Upiti stižu u vaš inbox.",
+      "allowInquiriesPage": "Kontakt obrazac na kraju stranice rezidencije koristi istu postavku."
     }
   },
   "activity": {
@@ -1468,7 +1472,8 @@
     "BUSINESS_NOT_FOUND": "Ova kompanija nije među vašim unosima u Imeniku firmi. Odaberite onu koju posjedujete.",
     "CODE_IN_USE": "Ovaj kod je iskorišten, pa ostaje u evidenciji. Umjesto toga ga isključite.",
     "CODE_NOT_FOUND": "Ovaj kod više ne postoji. Ponovo učitajte stranicu.",
-    "FLOORPLAN_REQUIRED": "Prvo učitajte tlocrt, a zatim na njega postavite fotografije."
+    "FLOORPLAN_REQUIRED": "Prvo učitajte tlocrt, a zatim na njega postavite fotografije.",
+    "PAYMENT_PLAN_TOTAL": "Rate ukupno iznose {{total}}%. Moraju iznositi tačno 100%."
   },
   "notices": {
     "trialEndsSoon": {
@@ -1626,5 +1631,230 @@
     "inactive": "Nije aktivna u imeniku, pa kupci za sada vide polja ispod.",
     "view": "Pogledaj njenu stranicu",
     "unlink": "Odveži"
+  },
+  "story": {
+    "figures": {
+      "label": "Rezidencija u brojkama",
+      "homes": "Stanovi",
+      "available": "Trenutno dostupno",
+      "floors": "Spratovi",
+      "area": "Veličine",
+      "priceFrom": "Cijene od"
+    },
+    "about": {
+      "eyebrow": "O projektu",
+      "title": "{{accent}} u mjestu {{place}}",
+      "accent": "Novi način života"
+    },
+    "mix": {
+      "eyebrow": "Tipovi stanova",
+      "title": "Dom za {{accent}}",
+      "accent": "svako poglavlje života",
+      "lead": "Od kompaktnih garsonjera do prostranih porodičnih stanova. Odaberite tip da vidite svaki stan koji je još u prodaji.",
+      "studio": "Garsonjera",
+      "size": "Površina",
+      "view": "Pogledaj ove stanove",
+      "availableOf": "Dostupno {{available}} od {{total}}",
+      "plan": "Tipski tlocrt"
+    },
+    "details": {
+      "eyebrow": "Detalji projekta",
+      "title": "Sve {{accent}}",
+      "accent": "na jednom mjestu",
+      "basement": "Podzemni nivoi",
+      "pricePerSqm": "Cijena po m² od",
+      "address": "Adresa",
+      "developer": "Investitor"
+    },
+    "progress": {
+      "title": "Napredak gradnje",
+      "now": "Trenutna faza"
+    },
+    "amenities": {
+      "eyebrow": "Život ovdje",
+      "title": "Svaki detalj, {{accent}}",
+      "accent": "pažljivo osmišljen"
+    },
+    "buildings": {
+      "title": "Upoznajte {{accent}}",
+      "accent": "svaku zgradu"
+    },
+    "units": {
+      "title": "Odaberite {{accent}}",
+      "accent": "svoj dom"
+    },
+    "location": {
+      "title": "Život u mjestu {{accent}}"
+    },
+    "cta": {
+      "eyebrow": "Kontaktirajte nas",
+      "title": "Pronađite {{accent}} u rezidenciji {{name}}",
+      "accent": "svoj novi dom",
+      "lead": "Pregledajte stanove koji su još dostupni ili razgovarajte s prodajnim timom. Rado će odgovoriti na svako pitanje o rezidenciji.",
+      "contact": "Vaš kontakt",
+      "callUs": "Pozovite prodajni tim",
+      "callNow": "Pozovite odmah"
+    },
+    "gallery": {
+      "eyebrow": "Galerija",
+      "title": "Pogledajte {{accent}}",
+      "accent": "svaki kutak",
+      "open": "Otvori fotografiju {{n}} od {{total}}"
+    },
+    "inquiry": {
+      "heading": "Pitajte prodajni tim",
+      "interest": "Zanima me",
+      "anyType": "Bilo koji tip stana",
+      "defaultMessage": "Zdravo, zanima me {{name}}. Molim vas pošaljite mi cjenovnik i stanove koji su još dostupni.",
+      "preferCall": "Radije biste razgovarali?",
+      "sooner": "Treba vam odgovor brže?",
+      "recipient": "Vaša poruka ide direktno kompaniji {{name}}."
+    },
+    "specs": {
+      "eyebrow": "Specifikacije",
+      "title": "Građeno da {{accent}}",
+      "accent": "traje",
+      "lead": "Materijali i sistemi iza svakog stana, kako ih navodi investitor."
+    },
+    "timeline": {
+      "eyebrow": "Gradnja",
+      "title": "Korak po korak, {{accent}}",
+      "accent": "prema planu",
+      "done": "Završeno",
+      "next": "Sljedeće",
+      "planned": "Planirano",
+      "photo": "Fotografija: {{title}}"
+    },
+    "payment": {
+      "eyebrow": "Plan plaćanja",
+      "title": "Plaćajte {{accent}}",
+      "accent": "kako se gradi",
+      "step": "Korak {{n}}",
+      "example": "Od {{amount}}"
+    },
+    "bar": {
+      "label": "Kontaktirajte prodajni tim",
+      "callNumber": "Pozovite {{phone}}",
+      "call": "Pozovi"
+    },
+    "loading": {
+      "homes": "Učitavanje stanova…"
+    },
+    "unit": {
+      "callAbout": "Pozovite {{phone}} u vezi sa stanom {{unit}}"
+    }
+  },
+  "profile": {
+    "save": "Sačuvaj",
+    "saved": "Sačuvano. Kupci to vide na stranici rezidencije.",
+    "full": "Ova lista je puna.",
+    "remove": "Ukloni red {{n}}",
+    "choose": "Odaberite…",
+    "errors": {
+      "required": "Ovo polje je obavezno.",
+      "tooLong": "Ovo je predugo.",
+      "tooMany": "Ova lista ima previše stavki.",
+      "pick": "Odaberite jednu stavku s liste.",
+      "month": "Odaberite mjesec.",
+      "percent": "Unesite cijeli broj od 1 do 100.",
+      "total": "Udjeli moraju iznositi tačno 100%.",
+      "minutes": "Unesite cijeli broj minuta od 1 do 240."
+    },
+    "specs": {
+      "title": "Specifikacije i završni radovi",
+      "intro": "Kako je rezidencija građena: prozori, grijanje, fasada, izolacija, liftovi, seizmička klasa… Kupci ovo upoređuju između projekata.",
+      "text": "Šta je",
+      "placeholder": "npr. PVC prozori s trostrukim staklom, Rehau",
+      "add": "Dodaj specifikaciju",
+      "category": {
+        "label": "Dio",
+        "structure": "Konstrukcija",
+        "facade": "Fasada",
+        "windows": "Prozori",
+        "insulation": "Izolacija",
+        "heating": "Grijanje",
+        "cooling": "Hlađenje",
+        "ventilation": "Ventilacija",
+        "flooring": "Podovi",
+        "kitchen": "Kuhinja",
+        "bathrooms": "Kupatila",
+        "doors": "Vrata",
+        "lifts": "Liftovi",
+        "seismic": "Seizmička sigurnost",
+        "energy": "Energetski razred",
+        "security": "Sigurnost",
+        "parking": "Parking",
+        "other": "Ostalo"
+      }
+    },
+    "milestones": {
+      "title": "Vremenski plan gradnje",
+      "intro": "Šta je urađeno i šta slijedi, mjesec po mjesec. Dodajte fotografiju iz galerije rezidencije da pokažete napredak.",
+      "name": "Faza",
+      "placeholder": "npr. Temelji završeni",
+      "month": "Mjesec",
+      "note": "Napomena (neobavezno)",
+      "done": "Završeno",
+      "add": "Dodaj fazu",
+      "noPhotos": "Dodajte fotografije u galeriju rezidencije da biste ih vidjeli ovdje.",
+      "photoN": "Fotografija {{n}}",
+      "noPhoto": "Bez fotografije",
+      "photo": "Fotografija za fazu {{n}}"
+    },
+    "payment": {
+      "title": "Plan plaćanja",
+      "intro": "Kada kupci plaćaju i koliko, npr. 30% pri potpisivanju, 40% na krovu, 30% pri primopredaji. Ostavite prazno ako prodajete samo uz punu uplatu.",
+      "label": "Kada",
+      "placeholder": "npr. Pri potpisivanju ugovora",
+      "percent": "Udio (%)",
+      "total": "Ukupno: {{total}}% od 100%",
+      "add": "Dodaj ratu",
+      "note": "Napomena za kupce (neobavezno)",
+      "notePlaceholder": "npr. Prihvatamo bankovne kredite. 5% popusta za punu uplatu."
+    },
+    "nearby": {
+      "title": "Šta je u blizini",
+      "intro": "Škole, prodavnice, centar, plaža… i koliko treba da se stigne. Prikazuje se pored mape na stranici rezidencije.",
+      "kind": "Mjesto",
+      "name": "Naziv (neobavezno)",
+      "nameRequired": "Naziv",
+      "minutes": "Minute",
+      "mode": "Način",
+      "add": "Dodaj mjesto",
+      "suggest": "Predloži mjesta s mape",
+      "noPin": "Postavite položaj rezidencije na mapi (Detalji i postavke) da dobijete prijedloge.",
+      "loading": "Tražimo oko rezidencije…",
+      "failed": "Mjesta s mape nisu učitana. Mjesta možete dodati i sami.",
+      "none": "U krugu od oko 1,5 km nisu pronađena druga mjesta.",
+      "estimate": "Vremena su procijenjena prema udaljenosti. Provjerite ih prije spremanja.",
+      "addSuggestion": "Dodaj {{place}}",
+      "kinds": {
+        "centre": "Centar grada",
+        "school": "Škola",
+        "kindergarten": "Vrtić",
+        "university": "Univerzitet",
+        "supermarket": "Supermarket",
+        "shopping": "Tržni centar",
+        "pharmacy": "Apoteka",
+        "hospital": "Bolnica",
+        "park": "Park",
+        "gym": "Teretana",
+        "restaurant": "Restorani",
+        "transit": "Javni prevoz",
+        "beach": "Plaža",
+        "airport": "Aerodrom",
+        "other": "Ostalo"
+      },
+      "modes": {
+        "walk": "Pješke",
+        "drive": "Autom",
+        "transit": "Javnim prevozom"
+      },
+      "time": {
+        "walk": "{{n}} min pješke",
+        "drive": "{{n}} min autom",
+        "transit": "{{n}} min autobusom"
+      }
+    }
   }
 }

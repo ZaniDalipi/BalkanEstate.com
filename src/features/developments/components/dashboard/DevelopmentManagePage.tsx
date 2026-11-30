@@ -19,15 +19,17 @@ import { LinkedListingsPanel } from './listings/LinkedListingsPanel';
 import { ManageTabs, panelId, tabId, useTabParam, type ManageTab } from './ManageTabs';
 import { OverviewPanel } from './OverviewPanel';
 import { SettingsPanel } from './SettingsPanel';
+import { ProfilePanel } from './profile/ProfilePanel';
 
-const TAB_IDS = ['overview', 'inventory', 'explorer', 'listings', 'activity', 'settings'] as const;
+const TAB_IDS = ['overview', 'inventory', 'explorer', 'listings', 'profile', 'activity', 'settings'] as const;
 type TabId = (typeof TAB_IDS)[number];
 const PREFIX = 'dev-manage';
 
 /**
  * Dashboard page for one development, split into tabs (synced to `?tab=`):
  * overview (status, publish, unit totals, cover), inventory (builder + table),
- * the interactive explorer studio, linked listings, activity (audit trail, only
+ * the interactive explorer studio, linked listings, project info (specifications,
+ * construction timeline, payment plan, what's nearby), activity (audit trail, only
  * for roles with `team.manage`) and settings.
  */
 const DevelopmentManagePage: React.FC = () => {
@@ -74,6 +76,7 @@ const DevelopmentManagePage: React.FC = () => {
     { id: 'inventory', label: t('manage.tabs.inventory', 'Inventory') },
     { id: 'explorer', label: t('manage.tabs.explorer', 'Interactive explorer') },
     { id: 'listings', label: t('manage.tabs.listings', 'Linked listings') },
+    { id: 'profile', label: t('manage.tabs.profile', 'Project info') },
     ...(showActivity ? [{ id: 'activity' as const, label: t('manage.tabs.activity', 'Activity') }] : []),
     { id: 'settings', label: t('manage.tabs.settings', 'Details & settings') },
   ];
@@ -133,6 +136,7 @@ const DevelopmentManagePage: React.FC = () => {
         </section>
       )}
       {panel('listings', <LinkedListingsPanel developmentId={development.id} role={role} />)}
+      {panel('profile', <ProfilePanel development={development} canEdit={roleCan(role, 'project.edit')} />)}
       {showActivity && panel('activity', <ActivityPanel developmentId={development.id} />)}
       {panel('settings', <SettingsPanel development={development} canEdit={roleCan(role, 'project.edit')} />)}
     </main>

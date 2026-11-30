@@ -352,7 +352,8 @@
       "compared": "In comparison",
       "openListing": "Open full listing",
       "expand": "Show all details",
-      "collapse": "Show the building"
+      "collapse": "Show the building",
+      "loading": "Loading the apartment…"
     },
     "inquiry": {
       "heading": "Ask about this apartment",
@@ -467,7 +468,8 @@
       "hasPlan": "Has a floor plan"
     },
     "viewsFailed": "The picture could not be loaded.",
-    "phoneHint": "Swipe to look around · tap a building to explore"
+    "phoneHint": "Swipe to look around · tap a building to explore",
+    "loadingPicture": "Loading the picture…"
   },
   "feature": {
     "big_terrace": "With big terrace",
@@ -927,7 +929,8 @@
       "explorer": "Interactive explorer",
       "listings": "Linked listings",
       "settings": "Details & settings",
-      "activity": "Activity"
+      "activity": "Activity",
+      "profile": "Project info"
     },
     "overview": {
       "status": "Status",
@@ -967,7 +970,8 @@
     "settings": {
       "heading": "Explorer settings",
       "allowInquiries": "Accept inquiries for units without a listing",
-      "allowInquiriesHint": "Buyers can contact you from the apartment drawer. Inquiries arrive in your inbox."
+      "allowInquiriesHint": "Buyers can contact you from the apartment drawer. Inquiries arrive in your inbox.",
+      "allowInquiriesPage": "The contact form at the end of the residence page uses the same setting."
     }
   },
   "activity": {
@@ -1457,7 +1461,8 @@
     "BUSINESS_NOT_FOUND": "This company is not one of your Business Directory listings. Pick one you own.",
     "CODE_IN_USE": "This code was used, so it stays for the records. Switch it off instead.",
     "CODE_NOT_FOUND": "This code no longer exists. Reload the page.",
-    "FLOORPLAN_REQUIRED": "Upload a floor plan first, then place the photos on it."
+    "FLOORPLAN_REQUIRED": "Upload a floor plan first, then place the photos on it.",
+    "PAYMENT_PLAN_TOTAL": "The instalments add up to {{total}}%. They must add up to exactly 100%."
   },
   "notices": {
     "trialEndsSoon": {
@@ -1614,5 +1619,230 @@
     "inactive": "It is not live in the directory, so buyers see the fields below for now.",
     "view": "View its page",
     "unlink": "Unlink"
+  },
+  "story": {
+    "figures": {
+      "label": "The residence in numbers",
+      "homes": "Homes",
+      "available": "Available now",
+      "floors": "Storeys",
+      "area": "Sizes",
+      "priceFrom": "Prices from"
+    },
+    "about": {
+      "eyebrow": "About the project",
+      "title": "{{accent}} in {{place}}",
+      "accent": "A new way of living"
+    },
+    "mix": {
+      "eyebrow": "Apartment types",
+      "title": "A home for {{accent}}",
+      "accent": "every chapter of life",
+      "lead": "From compact studios to generous family homes. Choose a type to see every apartment that is still for sale.",
+      "studio": "Studio",
+      "size": "Size",
+      "view": "View these homes",
+      "availableOf": "{{available}} of {{total}} available",
+      "plan": "Typical floor plan"
+    },
+    "details": {
+      "eyebrow": "Project details",
+      "title": "Everything {{accent}}",
+      "accent": "at a glance",
+      "basement": "Underground levels",
+      "pricePerSqm": "Price per m² from",
+      "address": "Address",
+      "developer": "Developer"
+    },
+    "progress": {
+      "title": "Construction progress",
+      "now": "Current stage"
+    },
+    "amenities": {
+      "eyebrow": "Living here",
+      "title": "Every detail, {{accent}}",
+      "accent": "carefully considered"
+    },
+    "buildings": {
+      "title": "Get to know {{accent}}",
+      "accent": "each building"
+    },
+    "units": {
+      "title": "Choose {{accent}}",
+      "accent": "your home"
+    },
+    "location": {
+      "title": "Life in {{accent}}"
+    },
+    "cta": {
+      "eyebrow": "Get in touch",
+      "title": "Find your {{accent}} in {{name}}",
+      "accent": "new home",
+      "lead": "Browse the homes that are still available, or talk to the sales team. They will gladly answer every question about the residence.",
+      "contact": "Your contact",
+      "callUs": "Call the sales team",
+      "callNow": "Call now"
+    },
+    "gallery": {
+      "eyebrow": "Gallery",
+      "title": "See {{accent}}",
+      "accent": "every corner",
+      "open": "Open photo {{n}} of {{total}}"
+    },
+    "inquiry": {
+      "heading": "Ask the sales team",
+      "interest": "Interested in",
+      "anyType": "Any apartment type",
+      "defaultMessage": "Hello, I am interested in {{name}}. Please send me the price list and the homes that are still available.",
+      "preferCall": "Prefer to talk?",
+      "sooner": "Need an answer sooner?",
+      "recipient": "Your message goes straight to {{name}}."
+    },
+    "specs": {
+      "eyebrow": "Specifications",
+      "title": "Built to {{accent}}",
+      "accent": "last",
+      "lead": "The materials and systems behind every home, as the developer specifies them."
+    },
+    "timeline": {
+      "eyebrow": "Construction",
+      "title": "Step by step, {{accent}}",
+      "accent": "on schedule",
+      "done": "Done",
+      "next": "Next",
+      "planned": "Planned",
+      "photo": "Photo: {{title}}"
+    },
+    "payment": {
+      "eyebrow": "Payment plan",
+      "title": "Pay {{accent}}",
+      "accent": "as it is built",
+      "step": "Step {{n}}",
+      "example": "From {{amount}}"
+    },
+    "bar": {
+      "label": "Contact the sales team",
+      "callNumber": "Call {{phone}}",
+      "call": "Call"
+    },
+    "loading": {
+      "homes": "Loading homes…"
+    },
+    "unit": {
+      "callAbout": "Call {{phone}} about apartment {{unit}}"
+    }
+  },
+  "profile": {
+    "save": "Save",
+    "saved": "Saved. Buyers see it on the residence page.",
+    "full": "This list is full.",
+    "remove": "Remove line {{n}}",
+    "choose": "Choose…",
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "This is too long.",
+      "tooMany": "This list has too many entries.",
+      "pick": "Choose one from the list.",
+      "month": "Choose a month.",
+      "percent": "Enter a whole number from 1 to 100.",
+      "total": "The shares must add up to exactly 100%.",
+      "minutes": "Enter a whole number of minutes from 1 to 240."
+    },
+    "specs": {
+      "title": "Specifications & finishes",
+      "intro": "How the residence is built: windows, heating, façade, insulation, lifts, seismic class… Buyers compare these between projects.",
+      "text": "What it is",
+      "placeholder": "e.g. Triple-glazed PVC windows, Rehau",
+      "add": "Add a specification",
+      "category": {
+        "label": "Part",
+        "structure": "Structure",
+        "facade": "Façade",
+        "windows": "Windows",
+        "insulation": "Insulation",
+        "heating": "Heating",
+        "cooling": "Cooling",
+        "ventilation": "Ventilation",
+        "flooring": "Flooring",
+        "kitchen": "Kitchen",
+        "bathrooms": "Bathrooms",
+        "doors": "Doors",
+        "lifts": "Lifts",
+        "seismic": "Seismic safety",
+        "energy": "Energy class",
+        "security": "Security",
+        "parking": "Parking",
+        "other": "Other"
+      }
+    },
+    "milestones": {
+      "title": "Construction timeline",
+      "intro": "What is done and what comes next, month by month. Add a photo from the residence gallery to show the progress.",
+      "name": "Milestone",
+      "placeholder": "e.g. Foundations finished",
+      "month": "Month",
+      "note": "Note (optional)",
+      "done": "Done",
+      "add": "Add a milestone",
+      "noPhotos": "Add photos to the residence gallery to show them here.",
+      "photoN": "Photo {{n}}",
+      "noPhoto": "No photo",
+      "photo": "Photo for milestone {{n}}"
+    },
+    "payment": {
+      "title": "Payment plan",
+      "intro": "When buyers pay and how much, e.g. 30% on signing, 40% at the roof, 30% on handover. Leave it empty if you sell only with full payment.",
+      "label": "When",
+      "placeholder": "e.g. On signing the contract",
+      "percent": "Share (%)",
+      "total": "Total: {{total}}% of 100%",
+      "add": "Add an instalment",
+      "note": "Note for buyers (optional)",
+      "notePlaceholder": "e.g. Bank loans accepted. 5% off for full payment."
+    },
+    "nearby": {
+      "title": "What's nearby",
+      "intro": "Schools, shops, the centre, the beach… and how long it takes to get there. Shown next to the map on the residence page.",
+      "kind": "Place",
+      "name": "Name (optional)",
+      "nameRequired": "Name",
+      "minutes": "Minutes",
+      "mode": "By",
+      "add": "Add a place",
+      "suggest": "Suggest places from the map",
+      "noPin": "Set the residence’s position on the map (Details & settings) to get suggestions.",
+      "loading": "Looking around the residence…",
+      "failed": "The map places could not be loaded. You can still add places yourself.",
+      "none": "No other places were found within about 1.5 km.",
+      "estimate": "Times are estimated from the distance. Check them before saving.",
+      "addSuggestion": "Add {{place}}",
+      "kinds": {
+        "centre": "City centre",
+        "school": "School",
+        "kindergarten": "Kindergarten",
+        "university": "University",
+        "supermarket": "Supermarket",
+        "shopping": "Shopping centre",
+        "pharmacy": "Pharmacy",
+        "hospital": "Hospital",
+        "park": "Park",
+        "gym": "Gym",
+        "restaurant": "Restaurants",
+        "transit": "Public transport",
+        "beach": "Beach",
+        "airport": "Airport",
+        "other": "Other"
+      },
+      "modes": {
+        "walk": "On foot",
+        "drive": "By car",
+        "transit": "By public transport"
+      },
+      "time": {
+        "walk": "{{n}} min walk",
+        "drive": "{{n}} min by car",
+        "transit": "{{n}} min by bus"
+      }
+    }
   }
 }

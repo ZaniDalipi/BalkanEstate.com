@@ -376,7 +376,8 @@
       "compared": "În comparație",
       "openListing": "Deschide anunțul complet",
       "expand": "Arată toate detaliile",
-      "collapse": "Arată clădirea"
+      "collapse": "Arată clădirea",
+      "loading": "Se încarcă apartamentul…"
     },
     "inquiry": {
       "heading": "Întreabă despre acest apartament",
@@ -494,7 +495,8 @@
       "hasPlan": "Are plan de etaj"
     },
     "viewsFailed": "Imaginea nu a putut fi încărcată.",
-    "phoneHint": "Glisați pentru a privi în jur · atingeți o clădire pentru a o explora"
+    "phoneHint": "Glisați pentru a privi în jur · atingeți o clădire pentru a o explora",
+    "loadingPicture": "Se încarcă imaginea…"
   },
   "feature": {
     "big_terrace": "Cu terasă mare",
@@ -934,7 +936,8 @@
       "explorer": "Explorator interactiv",
       "listings": "Anunțuri asociate",
       "settings": "Detalii și setări",
-      "activity": "Activitate"
+      "activity": "Activitate",
+      "profile": "Informații despre proiect"
     },
     "overview": {
       "status": "Stare",
@@ -974,7 +977,8 @@
     "settings": {
       "heading": "Setări explorator",
       "allowInquiries": "Acceptă solicitări pentru unități fără anunț",
-      "allowInquiriesHint": "Cumpărătorii vă pot contacta din panoul apartamentului. Solicitările ajung în inboxul dvs."
+      "allowInquiriesHint": "Cumpărătorii vă pot contacta din panoul apartamentului. Solicitările ajung în inboxul dvs.",
+      "allowInquiriesPage": "Formularul de contact de la finalul paginii rezidenței folosește aceeași setare."
     }
   },
   "activity": {
@@ -1468,7 +1472,8 @@
     "BUSINESS_NOT_FOUND": "Această companie nu este printre înregistrările dvs. din Catalogul de firme. Alegeți una pe care o dețineți.",
     "CODE_IN_USE": "Acest cod a fost folosit, așa că rămâne în evidență. Dezactivați-l în schimb.",
     "CODE_NOT_FOUND": "Acest cod nu mai există. Reîncărcați pagina.",
-    "FLOORPLAN_REQUIRED": "Încărcați mai întâi un plan, apoi plasați fotografiile pe el."
+    "FLOORPLAN_REQUIRED": "Încărcați mai întâi un plan, apoi plasați fotografiile pe el.",
+    "PAYMENT_PLAN_TOTAL": "Ratele însumează {{total}}%. Trebuie să însumeze exact 100%."
   },
   "notices": {
     "trialEndsSoon": {
@@ -1626,5 +1631,230 @@
     "inactive": "Nu este activă în catalog, așa că deocamdată cumpărătorii văd câmpurile de mai jos.",
     "view": "Vezi pagina ei",
     "unlink": "Dezleagă"
+  },
+  "story": {
+    "figures": {
+      "label": "Rezidența în cifre",
+      "homes": "Locuințe",
+      "available": "Disponibile acum",
+      "floors": "Etaje",
+      "area": "Suprafețe",
+      "priceFrom": "Prețuri de la"
+    },
+    "about": {
+      "eyebrow": "Despre proiect",
+      "title": "{{accent}} în {{place}}",
+      "accent": "Un nou mod de a locui"
+    },
+    "mix": {
+      "eyebrow": "Tipuri de apartamente",
+      "title": "O casă pentru {{accent}}",
+      "accent": "fiecare etapă a vieții",
+      "lead": "De la garsoniere compacte la locuințe spațioase pentru familie. Alegeți un tip pentru a vedea fiecare apartament încă de vânzare.",
+      "studio": "Garsonieră",
+      "size": "Suprafață",
+      "view": "Vezi aceste locuințe",
+      "availableOf": "{{available}} din {{total}} disponibile",
+      "plan": "Plan tipic"
+    },
+    "details": {
+      "eyebrow": "Detaliile proiectului",
+      "title": "Totul {{accent}}",
+      "accent": "dintr-o privire",
+      "basement": "Niveluri subterane",
+      "pricePerSqm": "Preț pe m² de la",
+      "address": "Adresă",
+      "developer": "Dezvoltator"
+    },
+    "progress": {
+      "title": "Stadiul construcției",
+      "now": "Etapa actuală"
+    },
+    "amenities": {
+      "eyebrow": "Viața aici",
+      "title": "Fiecare detaliu, {{accent}}",
+      "accent": "atent gândit"
+    },
+    "buildings": {
+      "title": "Descoperiți {{accent}}",
+      "accent": "fiecare clădire"
+    },
+    "units": {
+      "title": "Alegeți {{accent}}",
+      "accent": "casa dvs."
+    },
+    "location": {
+      "title": "Viața în {{accent}}"
+    },
+    "cta": {
+      "eyebrow": "Contactați-ne",
+      "title": "Găsiți-vă {{accent}} în {{name}}",
+      "accent": "noua casă",
+      "lead": "Răsfoiți locuințele încă disponibile sau vorbiți cu echipa de vânzări. Vă vor răspunde cu plăcere la orice întrebare despre rezidență.",
+      "contact": "Persoana de contact",
+      "callUs": "Sunați echipa de vânzări",
+      "callNow": "Sunați acum"
+    },
+    "gallery": {
+      "eyebrow": "Galerie",
+      "title": "Vedeți {{accent}}",
+      "accent": "fiecare colț",
+      "open": "Deschide fotografia {{n}} din {{total}}"
+    },
+    "inquiry": {
+      "heading": "Întrebați echipa de vânzări",
+      "interest": "Mă interesează",
+      "anyType": "Orice tip de apartament",
+      "defaultMessage": "Bună ziua, mă interesează {{name}}. Vă rog să-mi trimiteți lista de prețuri și locuințele încă disponibile.",
+      "preferCall": "Preferați să vorbiți?",
+      "sooner": "Aveți nevoie de un răspuns mai repede?",
+      "recipient": "Mesajul dvs. ajunge direct la {{name}}."
+    },
+    "specs": {
+      "eyebrow": "Specificații",
+      "title": "Construit să {{accent}}",
+      "accent": "dureze",
+      "lead": "Materialele și sistemele din spatele fiecărei locuințe, așa cum le specifică dezvoltatorul."
+    },
+    "timeline": {
+      "eyebrow": "Construcție",
+      "title": "Pas cu pas, {{accent}}",
+      "accent": "conform planului",
+      "done": "Finalizat",
+      "next": "Urmează",
+      "planned": "Planificat",
+      "photo": "Fotografie: {{title}}"
+    },
+    "payment": {
+      "eyebrow": "Plan de plată",
+      "title": "Plătiți {{accent}}",
+      "accent": "pe măsură ce se construiește",
+      "step": "Pasul {{n}}",
+      "example": "De la {{amount}}"
+    },
+    "bar": {
+      "label": "Contactați echipa de vânzări",
+      "callNumber": "Sunați la {{phone}}",
+      "call": "Sună"
+    },
+    "loading": {
+      "homes": "Se încarcă locuințele…"
+    },
+    "unit": {
+      "callAbout": "Sunați la {{phone}} despre apartamentul {{unit}}"
+    }
+  },
+  "profile": {
+    "save": "Salvează",
+    "saved": "Salvat. Cumpărătorii îl văd pe pagina rezidenței.",
+    "full": "Această listă este plină.",
+    "remove": "Elimină rândul {{n}}",
+    "choose": "Alegeți…",
+    "errors": {
+      "required": "Acest câmp este obligatoriu.",
+      "tooLong": "Textul este prea lung.",
+      "tooMany": "Această listă are prea multe intrări.",
+      "pick": "Alegeți o opțiune din listă.",
+      "month": "Alegeți o lună.",
+      "percent": "Introduceți un număr întreg de la 1 la 100.",
+      "total": "Procentele trebuie să însumeze exact 100%.",
+      "minutes": "Introduceți un număr întreg de minute de la 1 la 240."
+    },
+    "specs": {
+      "title": "Specificații și finisaje",
+      "intro": "Cum este construită rezidența: tâmplărie, încălzire, fațadă, izolație, lifturi, clasă seismică… Cumpărătorii le compară între proiecte.",
+      "text": "Ce este",
+      "placeholder": "ex. Tâmplărie PVC cu geam triplu, Rehau",
+      "add": "Adaugă o specificație",
+      "category": {
+        "label": "Element",
+        "structure": "Structură",
+        "facade": "Fațadă",
+        "windows": "Tâmplărie",
+        "insulation": "Izolație",
+        "heating": "Încălzire",
+        "cooling": "Răcire",
+        "ventilation": "Ventilație",
+        "flooring": "Pardoseli",
+        "kitchen": "Bucătărie",
+        "bathrooms": "Băi",
+        "doors": "Uși",
+        "lifts": "Lifturi",
+        "seismic": "Siguranță seismică",
+        "energy": "Clasă energetică",
+        "security": "Securitate",
+        "parking": "Parcare",
+        "other": "Altele"
+      }
+    },
+    "milestones": {
+      "title": "Calendarul construcției",
+      "intro": "Ce s-a făcut și ce urmează, lună de lună. Adăugați o fotografie din galeria rezidenței pentru a arăta progresul.",
+      "name": "Etapă",
+      "placeholder": "ex. Fundația finalizată",
+      "month": "Luna",
+      "note": "Notă (opțional)",
+      "done": "Finalizat",
+      "add": "Adaugă o etapă",
+      "noPhotos": "Adăugați fotografii în galeria rezidenței pentru a le vedea aici.",
+      "photoN": "Fotografia {{n}}",
+      "noPhoto": "Fără fotografie",
+      "photo": "Fotografie pentru etapa {{n}}"
+    },
+    "payment": {
+      "title": "Plan de plată",
+      "intro": "Când plătesc cumpărătorii și cât, ex. 30% la semnare, 40% la acoperiș, 30% la predare. Lăsați gol dacă vindeți doar cu plata integrală.",
+      "label": "Când",
+      "placeholder": "ex. La semnarea contractului",
+      "percent": "Procent (%)",
+      "total": "Total: {{total}}% din 100%",
+      "add": "Adaugă o rată",
+      "note": "Notă pentru cumpărători (opțional)",
+      "notePlaceholder": "ex. Acceptăm credite bancare. 5% reducere la plata integrală."
+    },
+    "nearby": {
+      "title": "Ce este în apropiere",
+      "intro": "Școli, magazine, centrul, plaja… și cât durează până acolo. Apare lângă hartă pe pagina rezidenței.",
+      "kind": "Loc",
+      "name": "Nume (opțional)",
+      "nameRequired": "Nume",
+      "minutes": "Minute",
+      "mode": "Cu",
+      "add": "Adaugă un loc",
+      "suggest": "Sugerează locuri de pe hartă",
+      "noPin": "Setați poziția rezidenței pe hartă (Detalii și setări) pentru a primi sugestii.",
+      "loading": "Căutăm în jurul rezidenței…",
+      "failed": "Locurile de pe hartă nu s-au putut încărca. Puteți adăuga locuri și singuri.",
+      "none": "Nu s-au găsit alte locuri pe o rază de aproximativ 1,5 km.",
+      "estimate": "Timpii sunt estimați după distanță. Verificați-i înainte de salvare.",
+      "addSuggestion": "Adaugă {{place}}",
+      "kinds": {
+        "centre": "Centrul orașului",
+        "school": "Școală",
+        "kindergarten": "Grădiniță",
+        "university": "Universitate",
+        "supermarket": "Supermarket",
+        "shopping": "Centru comercial",
+        "pharmacy": "Farmacie",
+        "hospital": "Spital",
+        "park": "Parc",
+        "gym": "Sală de sport",
+        "restaurant": "Restaurante",
+        "transit": "Transport public",
+        "beach": "Plajă",
+        "airport": "Aeroport",
+        "other": "Altele"
+      },
+      "modes": {
+        "walk": "Pe jos",
+        "drive": "Cu mașina",
+        "transit": "Cu transportul public"
+      },
+      "time": {
+        "walk": "{{n}} min pe jos",
+        "drive": "{{n}} min cu mașina",
+        "transit": "{{n}} min cu autobuzul"
+      }
+    }
   }
 }

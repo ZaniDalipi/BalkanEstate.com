@@ -80,7 +80,8 @@ describe('InventoryTable', () => {
     const header = screen.getByRole('button', { name: 'unit.number' });
     await userEvent.click(header);
     await waitFor(() => expect(lastQuery()?.sort).toBe('-unitNumber'));
-    await userEvent.click(screen.getByRole('button', { name: 'unit.price' }));
+    // A sort shows placeholders for a moment, then the re-sorted table (headers included) comes back.
+    await userEvent.click(await screen.findByRole('button', { name: 'unit.price' }, { timeout: 2000 }));
     await waitFor(() => expect(lastQuery()?.sort).toBe('price'));
   });
 

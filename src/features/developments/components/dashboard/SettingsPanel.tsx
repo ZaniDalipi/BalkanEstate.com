@@ -40,7 +40,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ development, canEd
               {t(
                 'manage.settings.allowInquiriesHint',
                 'Buyers can contact you from the apartment drawer. Inquiries arrive in your inbox.'
-              )}
+              )}{' '}
+              {t('manage.settings.allowInquiriesPage', 'The contact form at the end of the residence page uses the same setting.')}
             </span>
           </span>
         </label>

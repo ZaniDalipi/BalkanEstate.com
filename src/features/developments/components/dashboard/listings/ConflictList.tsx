@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AttachmentConflict } from '../../../types';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { SkeletonList } from '../../shared/States';
 
 interface ConflictListProps {
   conflicts: AttachmentConflict[] | null;
@@ -14,7 +15,14 @@ interface ConflictListProps {
 export const ConflictList: React.FC<ConflictListProps> = ({ conflicts, isLoading, force, onForce }) => {
   const { t } = useTranslation('developments');
   const apiText = useApiErrorText();
-  if (isLoading) return <p className="text-sm text-slate-500">{t('manage.listings.checking', 'Checking for conflicts…')}</p>;
+  if (isLoading) {
+    return (
+      <div>
+        <p className="text-sm text-slate-500">{t('manage.listings.checking', 'Checking for conflicts…')}</p>
+        <SkeletonList rows={2} />
+      </div>
+    );
+  }
   if (!conflicts) return null;
   if (conflicts.length === 0) {
     return <p className="text-sm text-green-700" role="status">{t('attach.noConflicts', 'No conflicts — ready to attach.')}</p>;

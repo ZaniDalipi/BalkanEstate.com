@@ -162,7 +162,8 @@ describe('GET /:slug/units/:unitId', () => {
     expect(l.id).toBe(encodeId(String(t.pending._id)));
     expect(l.status).toBe('pending');
     expect(l.isNegotiable).toBe(false);
-    expect(l.images).toEqual([{ url: 'https://example.com/a.jpg' }]);
+    // Each photo keeps its room tag (the fixture's photo has the default, "other") and nothing else.
+    expect(l.images).toEqual([{ url: 'https://example.com/a.jpg', tag: 'other' }]);
     const strings = allStrings(res.body);
     expect(strings).not.toContain('secret/key/a');
     expect(strings).not.toContain('secret/fp');

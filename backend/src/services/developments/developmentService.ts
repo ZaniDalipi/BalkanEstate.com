@@ -17,6 +17,7 @@ import {
 } from '../../config/developments';
 import { normalizeBuilderText } from './builderProfile';
 import { withHttps } from './webAddress';
+import { normalizeMilestones, normalizeNearby, normalizePaymentPlan, normalizeSpecifications } from './residenceProfile';
 
 /** A trimmed string, or '' for anything that isn't a string (so bad input is a 400, not a crash). */
 const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
@@ -45,6 +46,11 @@ export interface CreateDevelopmentInput {
   builder?: unknown;
   /** Accept buyer inquiries about individual units (default true). */
   allowUnitInquiries?: boolean;
+  /** The residence profile; each is checked by residenceProfile.ts. */
+  specifications?: unknown;
+  milestones?: unknown;
+  paymentPlan?: unknown;
+  nearby?: unknown;
   /** When creating on behalf of an agency the caller owns/admins. */
   agencyId?: string;
   /** An agency owner/admin creating a residence of their own, not the agency's. */
@@ -228,6 +234,10 @@ const EDITABLE_FIELDS: (keyof CreateDevelopmentInput)[] = [
   'contact',
   'builder',
   'allowUnitInquiries',
+  'specifications',
+  'milestones',
+  'paymentPlan',
+  'nearby',
 ];
 
 export const updateDevelopment = async (
@@ -283,6 +293,10 @@ export const updateDevelopment = async (
       // The Business Directory link has its own endpoint (it checks who owns the business) and is kept.
       if (development.builder?.businessListingId) kept.businessListingId = development.builder.businessListingId;
       development.set('builder', fields || Object.keys(kept).length ? { ...(fields ?? {}), ...kept } : undefined);
+      continue;
+    }
+    if (key === 'specifications' || key === 'milestones' || key === 'paymentPlan' || key === 'nearby') {
+      development.set(key, normalizeProfileField(key, value, development));
       continue;
     }
     if (key === 'contact') {
@@ -466,5 +480,22 @@ export class ValidationError extends Error {
     super(message);
     this.name = 'ValidationError';
     applyErrorMeta(this, meta);
+  }
+}
+
+/** The clean value for one residence-profile field (undefined clears it). */
+function normalizeProfileField(key: 'specifications' | 'milestones' | 'paymentPlan' | 'nearby', value: unknown, development: IDevelopment): unknown {
+  switch (key) {
+    case 'specifications':
+      return normalizeSpecifications(value);
+    case 'milestones': {
+      // A milestone photo must be one of the residence's own.
+      const photos = [development.coverImage, ...(development.gallery ?? []).map((p) => p.url)].filter((u): u is string => !!u);
+      return normalizeMilestones(value, photos);
+    }
+    case 'paymentPlan':
+      return normalizePaymentPlan(value);
+    default:
+      return normalizeNearby(value);
   }
 }

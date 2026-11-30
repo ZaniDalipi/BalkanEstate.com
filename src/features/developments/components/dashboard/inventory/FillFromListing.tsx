@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Copy, Loader2, Undo2 } from 'lucide-react';
+import { CheckCircle2, Copy, Undo2 } from 'lucide-react';
 import { useUnitPrefill } from '../../../hooks/useUnitPrefill';
 import type { UnitPrefill } from '../../../types';
 import { ListingLinkPicker } from '../../scene/ListingLinkPicker';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { SkeletonList } from '../../shared/States';
 
 /** What was filled, from which listing — enough to describe it. */
 export interface FilledFrom {
@@ -98,10 +99,10 @@ export const FillFromListing: React.FC<FillFromListingProps> = ({ developmentId,
           <p className="text-sm text-slate-700">{t('inventory.prefill.hint', 'Choose a listing — its details are copied here so you don’t type them twice.')}</p>
           <ListingLinkPicker developmentId={developmentId} value="" onPick={(id) => void pick(id)} onClear={() => setOpen(false)} />
           {prefill.isLoading && (
-            <p className="flex items-center gap-1.5 text-sm text-slate-600">
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              {t('inventory.prefill.loading', 'Reading the listing…')}
-            </p>
+            <div>
+              <p className="text-sm text-slate-600">{t('inventory.prefill.loading', 'Reading the listing…')}</p>
+              <SkeletonList rows={2} />
+            </div>
           )}
           {prefill.error && (
             <p role="alert" className="text-sm text-red-700">

@@ -53,17 +53,17 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
       {(thumbs.length > 0 || unit.floorplan?.url) && (
         <div className="flex gap-2 overflow-x-auto px-5 pt-3">
           {thumbs.map((url, i) => (
-            <button key={url} type="button" onClick={() => open({ kind: 'photos', index: i + 1 })} className="shrink-0 overflow-hidden rounded-lg" aria-label={`${t('explorer.drawer.photo', 'Photo')} ${i + 2}`}>
+            <button key={url} type="button" onClick={() => open({ kind: 'photos', index: i + 1 })} className="shrink-0 overflow-hidden rounded-xl ring-1 ring-slate-900/5" aria-label={`${t('explorer.drawer.photo', 'Photo')} ${i + 2}`}>
               <img src={optimizeImageUrl(url, { width: 160 })} alt="" className="h-14 w-20 object-cover" loading="lazy" />
             </button>
           ))}
           {!heroBeside && photos.length > 6 && (
-            <button type="button" onClick={() => open({ kind: 'photos', index: 0 })} className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700">
+            <button type="button" onClick={() => open({ kind: 'photos', index: 0 })} className="thumb-glass relative inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-slate-800">
               <Images className="h-4 w-4" aria-hidden="true" />+{photos.length - 6}
             </button>
           )}
           {unit.floorplan?.url && (
-            <button type="button" onClick={() => open({ kind: 'plan' })} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 hover:border-primary/50">
+            <button type="button" onClick={() => open({ kind: 'plan' })} className="thumb-glass relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-slate-900 transition-transform active:scale-[0.97] hover:text-primary motion-reduce:transition-none">
               <LayoutGrid className="h-4 w-4 text-primary" aria-hidden="true" />
               {t('explorer.drawer.floorplan', 'Floor plan')}
             </button>

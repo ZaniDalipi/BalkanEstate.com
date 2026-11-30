@@ -6,7 +6,8 @@
 import request from 'supertest';
 import Agency from '../../models/Agency';
 import { createDevelopment } from '../../services/developments/developmentService';
-import { setResidenceStatus } from '../../services/developments/billing/residenceBillingService';
+import ResidencePurchase from '../../models/ResidencePurchase';
+import { recomputeBilling, setResidenceStatus } from '../../services/developments/billing/residenceBillingService';
 import { buildApp, setupDevelopment, makeUser, encodeId, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();
@@ -25,7 +26,17 @@ const residence = async (owner: unknown, name: string, builder: string | undefin
     dev.builder = { name: builder };
     await dev.save();
   }
-  if (publish) await setResidenceStatus(dev, 'published');
+  if (publish) {
+    // One free trial runs at a time per account, so each further residence is
+    // published with a Residence Pass, as a real owner of several would.
+    const now = new Date();
+    await ResidencePurchase.create({
+      developmentId: dev._id, ownerId: dev.ownerId, actorId: dev.ownerId, kind: 'pass', quantity: 1, amount: 0, listPrice: 0,
+      status: 'completed', provider: 'admin', periodStart: now, periodEnd: new Date(now.getTime() + 365 * 86_400_000),
+      orderId: `test-pass-${String(dev._id)}`,
+    });
+    await setResidenceStatus((await recomputeBilling(dev._id)) ?? dev, 'published');
+  }
   return dev;
 };
 

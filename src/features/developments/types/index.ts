@@ -88,11 +88,61 @@ export interface Development {
   gallery?: DevelopmentPhoto[];
   /** Whether buyers may send an inquiry about a unit that has no linked listing. */
   allowUnitInquiries?: boolean;
+  specifications?: ResidenceSpec[];
+  milestones?: ResidenceMilestone[];
+  paymentPlan?: PaymentPlan;
+  nearby?: NearbyPlace[];
   status: DevelopmentStatus;
   publishedAt?: string;
   stats: DevelopmentStats;
   createdAt: string;
   updatedAt: string;
+}
+
+/** Residence profile choices — mirror backend config/developments.ts. */
+export const SPEC_CATEGORIES = [
+  'structure', 'facade', 'windows', 'insulation', 'heating', 'cooling', 'ventilation', 'flooring',
+  'kitchen', 'bathrooms', 'doors', 'lifts', 'seismic', 'energy', 'security', 'parking', 'other',
+] as const;
+export type SpecCategory = (typeof SPEC_CATEGORIES)[number];
+
+export const NEARBY_KINDS = [
+  'centre', 'school', 'kindergarten', 'university', 'supermarket', 'shopping', 'pharmacy', 'hospital',
+  'park', 'gym', 'restaurant', 'transit', 'beach', 'airport', 'other',
+] as const;
+export type NearbyKind = (typeof NEARBY_KINDS)[number];
+
+export const TRAVEL_MODES = ['walk', 'drive', 'transit'] as const;
+export type TravelMode = (typeof TRAVEL_MODES)[number];
+
+/** One line of the building specification ("Windows: triple-glazed PVC"). */
+export interface ResidenceSpec {
+  category: SpecCategory;
+  text: string;
+}
+
+/** A construction milestone; `date` is an ISO date on the first of its month. */
+export interface ResidenceMilestone {
+  title: string;
+  date: string;
+  done: boolean;
+  note?: string;
+  /** One of the residence's own photos. */
+  photoUrl?: string;
+}
+
+/** Instalments that add up to 100%. */
+export interface PaymentPlan {
+  steps: { label: string; percent: number }[];
+  note?: string;
+}
+
+/** A place nearby and how long it takes to get there. */
+export interface NearbyPlace {
+  kind: NearbyKind;
+  name?: string;
+  minutes: number;
+  mode: TravelMode;
 }
 
 /** A residence gallery photo (public: no storage key). */
@@ -323,6 +373,12 @@ export type UpdateDevelopmentPayload = Partial<Omit<CreateDevelopmentPayload, 'l
   /** `null` removes the builder's text (the logo and banner are removed separately). */
   builder?: BuilderPayload | null;
   allowUnitInquiries?: boolean;
+  /** An empty list (or a plan without steps) clears the field. */
+  specifications?: ResidenceSpec[];
+  /** `date` as "YYYY-MM". */
+  milestones?: Array<Omit<ResidenceMilestone, 'date'> & { date: string }>;
+  paymentPlan?: PaymentPlan;
+  nearby?: NearbyPlace[];
 };
 
 export interface CreateBuildingPayload {
@@ -836,6 +892,11 @@ export interface UnitInquiryPayload {
   email: string;
   phone?: string;
   message: string;
+}
+
+/** An inquiry about the whole residence; `bedrooms` is the type asked about (0 = studio). */
+export interface ResidenceInquiryPayload extends UnitInquiryPayload {
+  bedrooms?: number;
 }
 
 /** One row of a development's audit trail (GET /dashboard/developments/:id/audit). */

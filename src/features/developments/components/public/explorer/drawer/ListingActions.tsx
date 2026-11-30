@@ -8,6 +8,7 @@ import { useProperty } from '@/src/features/properties/hooks/useProperty';
 import { SocialShare } from '@/src/components/marketing/SocialShare';
 import { cn } from '@/src/lib/utils';
 import OpenHouseSection from '@/src/features/open-houses/components/OpenHouseSection';
+import { GLASS_BUTTON } from '../../story/glassButtons';
 
 const PropertyInquiryModal = lazy(() => import('@/src/features/inquiries/components/PropertyInquiryModal'));
 const ScheduleViewingModal = lazy(() => import('@/src/features/rental/components/ScheduleViewingModal'));
@@ -19,8 +20,7 @@ interface ListingActionsProps {
   onModalChange: (open: boolean) => void;
 }
 
-const secondary =
-  'inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+const secondary = GLASS_BUTTON.secondary;
 
 /** Platform actions for a unit's primary listing (inquiry, viewing, save, compare, share, open). */
 export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursuable, onModalChange }) => {
@@ -52,7 +52,7 @@ export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursu
     <div className="space-y-3">
       {pursuable && (
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" disabled={!property} onClick={() => setOpen('inquiry')} className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-sm font-semibold text-white hover:bg-primary/90 disabled:opacity-60">
+          <button type="button" disabled={!property} onClick={() => setOpen('inquiry')} className={`${GLASS_BUTTON.primary} min-h-[48px] px-3`}>
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
             {t('explorer.drawer.inquire', 'Send inquiry')}
           </button>

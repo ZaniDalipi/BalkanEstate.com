@@ -4,7 +4,7 @@
  * people get the app.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { buildResidenceOgHtml, handleResidenceOgRequest, residenceCardUrl, type ResidenceData } from '@/functions/_og-residence';
+import { buildResidenceOgHtml, handleResidenceOgRequest, residenceCardUrl, residenceJsonLd, type ResidenceData } from '@/functions/_og-residence';
 
 const data: ResidenceData = {
   development: { name: 'Plaza <Tirana>', slug: 'plaza-tirana', city: 'Tirana', country: 'Albania', description: 'A glass tower on a new square.' },
@@ -69,5 +69,46 @@ describe('residence link preview', () => {
     vi.stubGlobal('fetch', fetchSpy);
     await handleResidenceOgRequest(context('Twitterbot/1.0'), '../admin', 'en');
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe('residence structured data', () => {
+  const rich: ResidenceData = {
+    ...data,
+    development: { ...data.development, address: 'Rruga e Kavajës 1', lat: 41.32, lng: 19.81, coverImage: 'https://media.test/cover.jpg', amenities: ['Pool', ' '] },
+    summary: { total: 98, available: 44, priceMin: 85000, priceMax: 310000, currency: 'EUR' },
+  };
+
+  it('describes the complex: address, position, photo, homes, amenities and the price range', () => {
+    const ld = residenceJsonLd(rich, 'https://balkanestate.com/en/developments/plaza-tirana', 98, 44);
+    expect(ld).toMatchObject({
+      '@type': 'ApartmentComplex',
+      image: 'https://media.test/cover.jpg',
+      address: { streetAddress: 'Rruga e Kavajës 1', addressLocality: 'Tirana', addressCountry: 'Albania' },
+      geo: { latitude: 41.32, longitude: 19.81 },
+      numberOfAccommodationUnits: 98,
+      numberOfAvailableAccommodationUnits: 44,
+      amenityFeature: [{ name: 'Pool', value: true }],
+      offers: { '@type': 'AggregateOffer', lowPrice: 85000, highPrice: 310000, priceCurrency: 'EUR', offerCount: 44, availability: 'https://schema.org/InStock' },
+    });
+  });
+
+  it('leaves out what it does not know, and prices that are not public', () => {
+    const ld = residenceJsonLd({ development: { name: 'Plain' }, summary: { priceMin: null, priceMax: null } }, 'https://x', 0, 0);
+    expect(ld).not.toHaveProperty('offers');
+    expect(ld).not.toHaveProperty('geo');
+    expect(ld).not.toHaveProperty('numberOfAccommodationUnits');
+  });
+
+  it('crawlers get the price range from the homes; a failed homes call still serves the page', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      calls.push(url);
+      return url.endsWith('/units') ? new Response('down', { status: 500 }) : new Response(JSON.stringify(rich), { status: 200 });
+    }));
+    const res = await handleResidenceOgRequest(context('Googlebot/2.1'), 'plaza-tirana', 'sq');
+    expect(res.status).toBe(200);
+    expect(calls.some((u) => u.endsWith('/developments/plaza-tirana/units'))).toBe(true);
+    expect(await res.text()).toContain('"@type":"ApartmentComplex"');
   });
 });

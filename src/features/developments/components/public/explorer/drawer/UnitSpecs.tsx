@@ -12,7 +12,7 @@ interface SpecProps {
 }
 
 const Spec: React.FC<SpecProps> = ({ icon, label, value }) => (
-  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+  <div className="thumb-glass thumb-glass--flat relative flex items-center gap-2.5 rounded-2xl px-3 py-2.5">
     <span className="text-primary" aria-hidden="true">{icon}</span>
     <div className="min-w-0">
       <div className="truncate text-sm font-semibold text-slate-900">{value}</div>
@@ -51,7 +51,7 @@ export const UnitSpecs: React.FC<{ unit: PublicUnit }> = ({ unit }) => {
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{t('explorer.filters.features', 'Features')}</h3>
           <ul className="flex flex-wrap gap-1.5">
             {features.map((f) => (
-              <li key={f} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">
+              <li key={f} className="thumb-glass thumb-glass--flat relative rounded-full px-3 py-1 text-xs font-semibold text-slate-700">
                 {t(`feature.${f}`, f.replace(/_/g, ' '))}
               </li>
             ))}

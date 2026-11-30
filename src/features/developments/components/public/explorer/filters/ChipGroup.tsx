@@ -31,10 +31,10 @@ export function ChipGroup<V extends string | number>({ label, options, selected,
               onClick={() => onToggle(o.value)}
               aria-pressed={on}
               className={cn(
-                'inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-[36px]',
+                'relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-transform active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none sm:min-h-[36px]',
                 on
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-primary/50'
+                  ? 'thumb-glass-tint'
+                  : 'thumb-glass thumb-glass--flat text-slate-800 hover:text-primary'
               )}
             >
               {o.swatchClass && <span className={cn('h-2.5 w-2.5 rounded-full', o.swatchClass)} aria-hidden="true" />}

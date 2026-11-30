@@ -7,6 +7,7 @@ import { residencePhotos } from '../../../utils/residencePhotos';
 import { BuilderLogo } from '../builder/BuilderLogo';
 import { ResidencePhotosButton } from '../gallery/ResidencePhotosButton';
 import { ShareResidenceButton } from '../share/ShareResidenceButton';
+import { CallSalesButton } from '../story/contact/CallSalesButton';
 
 export interface NavSection {
   id: string;
@@ -24,13 +25,15 @@ interface ResidenceNavProps {
   current?: string;
   /** What the back button says (default: all residences). */
   backLabel?: string;
+  /** Whether the bar lists the sections (off where the page has its own sticky chapter bar). */
+  showSections?: boolean;
 }
 
 /**
  * The residence's own bar, so its page reads like the builder's website: back
  * to all residences, its logo and name, its sections, and "View apartments".
  */
-export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, sections, onSection, onBack, tone, current, backLabel }) => {
+export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, sections, onSection, onBack, tone, current, backLabel, showSections = true }) => {
   const { t } = useTranslation('developments');
   const onPicture = tone === 'picture';
   const place = [development.city, development.country].filter(Boolean).join(', ');
@@ -60,6 +63,7 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
       </div>
 
       {/* From 1280px: below that they would wrap; the page's own section bar lists them. */}
+      {showSections && (
       <ul className="mx-auto hidden items-center gap-1 xl:flex">
         {sections.map((s) => (
           <li key={s.id}>
@@ -77,17 +81,19 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
           </li>
         ))}
       </ul>
+      )}
 
-      <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+      <div className={cn('ml-auto flex shrink-0 items-center gap-2', showSections && 'xl:ml-0')}>
+        <CallSalesButton phone={development.contact?.phone} variant={onPicture ? 'glass' : 'glass-light'} />
         <ResidencePhotosButton photos={residencePhotos(development)} variant={onPicture ? 'glass' : 'outline'} className={onPicture ? 'rounded-full' : undefined} />
         <ShareResidenceButton slug={development.slug} name={development.name} place={place} variant={onPicture ? 'glass' : 'outline'} />
         <button
           type="button"
           onClick={() => onSection('units')}
-          className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-amber-400 pl-4 pr-1.5 text-sm font-semibold text-slate-900 shadow-lg shadow-amber-900/20 transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="thumb-glass-tint relative inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full pl-4 pr-1.5 text-sm font-semibold transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
         >
           {t('immersive.cta', 'View apartments')}
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-white" aria-hidden="true">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/25 text-white" aria-hidden="true">
             <ArrowDown className="h-4 w-4" />
           </span>
         </button>

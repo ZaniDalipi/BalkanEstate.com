@@ -1,5 +1,7 @@
 import mongoose, { Document, Schema } from 'mongoose';
 import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
+// Type-only: erased at runtime, so no load cycle with the services.
+import type { NearbyPlace, PaymentPlan, ResidenceMilestone, ResidenceSpec } from '../services/developments/residenceProfile';
 import {
   DEVELOPMENT_CATEGORIES,
   DEVELOPMENT_CONSTRUCTION_STATUSES,
@@ -8,6 +10,9 @@ import {
   type DevelopmentCategory,
   type DevelopmentConstructionStatus,
   type DevelopmentStatus,
+  NEARBY_KINDS,
+  SPEC_CATEGORIES,
+  TRAVEL_MODES,
 } from '../config/developments';
 
 /**
@@ -122,6 +127,14 @@ export interface IDevelopment extends Document {
   website?: string;
   contact?: IDevelopmentContact;
   builder?: IDevelopmentBuilder;
+  /** How it is built; see services/developments/residenceProfile.ts for the rules. */
+  specifications?: ResidenceSpec[];
+  /** Construction milestones, in date order. */
+  milestones?: ResidenceMilestone[];
+  /** Instalments that add up to 100%. */
+  paymentPlan?: PaymentPlan;
+  /** Places nearby with the travel time. */
+  nearby?: NearbyPlace[];
   coverMediaId?: mongoose.Types.ObjectId;
   /** Cover image URL + storage key (mirrors the Agency cover pattern). */
   coverImage?: string;
@@ -221,6 +234,45 @@ const DevelopmentSchema: Schema = new Schema(
       name: { type: String, trim: true },
       email: { type: String, trim: true },
       phone: { type: String, trim: true },
+    },
+    specifications: {
+      type: [{ _id: false, category: { type: String, enum: SPEC_CATEGORIES, required: true }, text: { type: String, trim: true, maxlength: 200, required: true } }],
+      default: undefined,
+    },
+    milestones: {
+      type: [
+        {
+          _id: false,
+          title: { type: String, trim: true, maxlength: 80, required: true },
+          date: { type: Date, required: true },
+          done: { type: Boolean, default: false },
+          note: { type: String, trim: true, maxlength: 300 },
+          photoUrl: { type: String, trim: true },
+        },
+      ],
+      default: undefined,
+    },
+    paymentPlan: {
+      type: new mongoose.Schema(
+        {
+          steps: [{ _id: false, label: { type: String, trim: true, maxlength: 80, required: true }, percent: { type: Number, min: 1, max: 100, required: true } }],
+          note: { type: String, trim: true, maxlength: 300 },
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
+    nearby: {
+      type: [
+        {
+          _id: false,
+          kind: { type: String, enum: NEARBY_KINDS, required: true },
+          name: { type: String, trim: true, maxlength: 60 },
+          minutes: { type: Number, min: 1, max: 240, required: true },
+          mode: { type: String, enum: TRAVEL_MODES, default: 'walk' },
+        },
+      ],
+      default: undefined,
     },
     builder: {
       name: { type: String, trim: true, maxlength: 120 },

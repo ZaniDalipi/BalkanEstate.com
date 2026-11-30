@@ -7,6 +7,7 @@ import { BuilderContacts } from './BuilderContacts';
 import { BuilderFacts } from './BuilderFacts';
 import { BuilderLogo } from './BuilderLogo';
 import { companyLabel } from '../../../utils/companyLabel';
+import { GLASS_BUTTON } from '../story/glassButtons';
 
 interface BuilderShowcaseProps {
   builder?: DevelopmentBuilder;
@@ -38,7 +39,7 @@ export const BuilderShowcase: React.FC<BuilderShowcaseProps> = ({ builder, onOpe
         <div className="relative z-10 -mt-10 flex items-start gap-4">
           <BuilderLogo name={builder.name} url={builder.logo?.url} size={88} className="shadow-lg ring-4 ring-white" />
           <div className="min-w-0 flex-1 pt-11">
-            <h2 id="builder-public-heading" className="break-words text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{builder.name}</h2>
+            <h2 id="builder-public-heading" className="break-words font-display text-2xl font-medium tracking-tight text-slate-900 sm:text-3xl">{builder.name}</h2>
             {builder.tagline && <p className="text-sm text-slate-600">{builder.tagline}</p>}
           </div>
         </div>
@@ -49,7 +50,7 @@ export const BuilderShowcase: React.FC<BuilderShowcaseProps> = ({ builder, onOpe
             <button
               type="button"
               onClick={onOpenPage}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className={GLASS_BUTTON.primary}
             >
               {t('builderPublic.aboutCompany', 'About the company')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

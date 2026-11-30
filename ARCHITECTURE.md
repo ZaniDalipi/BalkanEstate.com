@@ -1439,6 +1439,10 @@ how-tos — is in [`docs/RESIDENCE_EXPLORER.md`](docs/RESIDENCE_EXPLORER.md).
   *Residence details*, and `AmenitiesInput`.
 - Edit forms send only changed fields (`detailsDraft.changedFields`), so a save
   never overwrites a teammate's change to a field the form didn't touch.
+- The public page is told in chapters (`components/public/story/`): about, gallery,
+  apartment types, details, specifications, construction timeline, payment plan,
+  amenities, buildings, homes, location (with what's nearby) and a contact form. The
+  residence profile behind four of them is described in `docs/RESIDENCE_EXPLORER.md` §7b-11b.
 - Validation returns i18n keys (`validation/developmentValidation.ts`); the server
   repeats every check (`developmentService.normalizeAmenities/normalizeContact`).
 - **Server refusals carry a code, never shown as English.** Every 4xx from the
