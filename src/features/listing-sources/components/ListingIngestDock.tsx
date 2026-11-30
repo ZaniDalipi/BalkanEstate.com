@@ -132,6 +132,7 @@ const ListingIngestDock: React.FC = () => {
           sourceName={pendingPreview.sourceName}
           previewId={pendingPreview.previewId}
           items={pendingPreview.items}
+          newOnly={pendingPreview.newOnly}
           onConfirm={handleConfirmPreview}
           onCancel={cancelPreview}
           isConfirming={false}

@@ -7,6 +7,8 @@ import { isBotChallengePage } from './htmlScrape/indexPages';
 import { discoverSitemapUrls } from './sitemap';
 import type { SelectorMap } from './htmlScrape/selectors';
 import { pMap } from './pMap';
+import { cachedPage } from './cachedPage';
+import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, RawListing, SourceAdapter } from './types';
 
@@ -35,6 +37,10 @@ interface HtmlScrapeAdapterConfig {
   usePlaywright?: boolean;
 }
 
+/** The listing was imported before (known by its id or its page URL). */
+const isSkipped = (stub: RawListing, skip: ReadonlySet<string>): boolean =>
+  skip.has(stub.id) || (stub.url !== undefined && skip.has(stub.url));
+
 /** Default cap for concurrent detail-page fetches against the same source. */
 const DEFAULT_DETAIL_CONCURRENCY = 4;
 const DEFAULT_MAX_PAGES = 500;
@@ -61,7 +67,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     const limit = options.limit ?? cfg.limit;
     const usePlaywright = cfg.usePlaywright === true;
     const followDetails = cfg.followDetails === true;
-    const fetchHtml = this.htmlFetcher(cfg, usePlaywright);
+    const fetchHtml = this.htmlFetcher(cfg, usePlaywright, options.signal);
 
     const deadline = Date.now() + (cfg.maxDurationMs ?? DEFAULT_MAX_DURATION_MS);
     const stubs = await this.crawlAllIndexes(cfg, followDetails, limit, deadline, fetchHtml, options);
@@ -76,12 +82,15 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     const detailHtmls = await pMap(
       stubs,
       async (stub) => {
-        const html = await fetchHtml(stub.url ?? '');
+        throwIfCancelled(options.signal);
+        const html = await cachedPage(stub.url ?? '', fetchHtml, options.pageCache);
         options.onProgress?.(stubs.length, ++detailsCompleted);
         return html;
       },
       concurrency
     );
+    // pMap turns failures into gaps; a cancelled fetch must stop, not return what it had.
+    throwIfCancelled(options.signal);
 
     const out: RawListing[] = [];
     stubs.forEach((stub, i) => {
@@ -111,6 +120,8 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     options: FetchOptions
   ): Promise<RawListing[]> {
     const indexUrls = Array.from(new Set([cfg.indexUrl, ...(cfg.indexUrls ?? [])]));
+    const skip = options.skip;
+    const include = skip?.size ? (stub: RawListing) => !isSkipped(stub, skip) : undefined;
     const all: RawListing[] = [];
     const seen = new Set<string>();
     let blocked: BotChallengeError | null = null;
@@ -128,6 +139,8 @@ export class HtmlScrapeAdapter implements SourceAdapter {
             pageStart: indexUrl === cfg.indexUrl ? cfg.pageStart : undefined,
             maxPages: cfg.maxPages ?? DEFAULT_MAX_PAGES,
             limit: limit ? limit - all.length : undefined,
+            include,
+            signal: options.signal,
             deadline,
           },
           // Per-page progress so the UI shows "N listings found" while pages load.
@@ -151,20 +164,27 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     if (!sitemap?.urls.length) {
       throw new Error(`${blocked.message}, and it has no sitemap listing its properties.`);
     }
-    const urls = limit ? sitemap.urls.slice(0, limit) : sitemap.urls;
+    const fresh = skip?.size ? sitemap.urls.filter((url) => !skip.has(url)) : sitemap.urls;
+    const urls = limit ? fresh.slice(0, limit) : fresh;
     return urls.map((url) => ({ id: url, url, raw: { url } }));
   }
 
   /** Fetch a page's HTML with up to 3 attempts; 4xx answers are final. */
-  private htmlFetcher(cfg: HtmlScrapeAdapterConfig, usePlaywright: boolean): (url: string) => Promise<string> {
+  private htmlFetcher(
+    cfg: HtmlScrapeAdapterConfig,
+    usePlaywright: boolean,
+    signal?: AbortSignal
+  ): (url: string) => Promise<string> {
     const requestOpts = {
       userAgent: cfg.userAgent,
       requestDelayMs: cfg.requestDelayMs,
       respectRobotsTxt: cfg.respectRobotsTxt,
+      signal,
     };
     return async (url: string): Promise<string> => {
       let lastErr: unknown;
       for (let attempt = 0; attempt < 3; attempt++) {
+        throwIfCancelled(signal);
         try {
           if (usePlaywright) {
             const r = await fetchWithBrowser(url, { waitUntil: 'networkidle', settleMs: 800 });
@@ -174,6 +194,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
           return String(r.data);
         } catch (err) {
           lastErr = err;
+          if (isJobCancelled(err)) throw err;
           const status = (err as { response?: { status?: number } })?.response?.status;
           if (status && status >= 400 && status < 500) throw err;
           if (attempt < 2) await new Promise((res) => setTimeout(res, 1_000 * (attempt + 1)));

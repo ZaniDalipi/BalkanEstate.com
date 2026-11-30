@@ -13,10 +13,30 @@ export interface RawListing {
   raw: Record<string, unknown>;
 }
 
+/**
+ * Listing pages already read in an earlier, unfinished fetch of the same
+ * source. Adapters look here before fetching a page and keep each page they
+ * read, so a fetch that was cut off continues where it stopped.
+ */
+export interface PageCache {
+  get(url: string): Promise<string | undefined>;
+  put(url: string, html: string): Promise<void>;
+}
+
 export interface FetchOptions {
   since?: Date;
   /** Max number of listings to return in a single run (safety cap). */
   limit?: number;
+  /**
+   * Ids or URLs of listings already imported. Adapters that read a page per
+   * listing pass over these before reading them, and they don't count towards
+   * `limit` — so "the next 100" means 100 listings not imported yet.
+   */
+  skip?: ReadonlySet<string>;
+  /** Aborted when the fetch is cancelled (its feed was deleted): stop before the next request. */
+  signal?: AbortSignal;
+  /** Pages read before; see PageCache. */
+  pageCache?: PageCache;
   /**
    * Called during long-running fetches so the ingest service can emit
    * intermediate socket progress events. `discovered` = total URLs found so

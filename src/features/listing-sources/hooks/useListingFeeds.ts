@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { feedErrorText } from '../utils/feedErrorText';
 import {
+  type FetchPlan,
   type IngestStats,
   type ListingSource,
   bulkDeleteMyListingSources,
@@ -45,7 +46,10 @@ export interface UseListingFeedsReturn {
   refresh: () => Promise<void>;
   deleteFeed: (id: string) => Promise<void>;
   runFeed: (id: string) => void;
-  previewFeed: (id: string) => void;
+  /** Fetch the feed for review: all of it, or a batch (`plan`). */
+  previewFeed: (id: string, plan?: FetchPlan) => void;
+  /** Continue an import that was cut off (the approved listings still waiting). */
+  resumeImport: (id: string) => void;
   confirmFeed: (approvedIds: string[]) => void;
   cancelPreview: () => void;
   toggleEnabled: (source: ListingSource) => Promise<void>;
@@ -82,6 +86,8 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     startPreview,
     confirmPreview,
     cancelPreview,
+    resumeImport: resumeImportInContext,
+    forgetSource,
     onImportConfirmed,
   } = useListingIngestProgressContext();
   const previewingIds = useMemo(
@@ -112,6 +118,24 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
 
   useEffect(() => { void refresh(); }, [refresh]);
 
+  /** Re-read the list without a loading state: counters and what's left to continue. */
+  const reloadQuietly = useCallback(async () => {
+    try {
+      setSources(await listMyListingSources());
+    } catch {
+      /* refresh failure non-fatal */
+    }
+  }, []);
+
+  // When an import ends — done or failed — the "continue" offers on the rows change.
+  const finishedImportsKey = useMemo(
+    () => Array.from(sessions.values()).filter((s) => s.isDone).map((s) => `${s.sourceId}:${s.jobId ?? ''}`).join('|'),
+    [sessions]
+  );
+  useEffect(() => {
+    if (finishedImportsKey) void reloadQuietly();
+  }, [finishedImportsKey, reloadQuietly]);
+
   // Prune selection when sources list changes (deleted ids should drop out).
   useEffect(() => {
     setSelectedIds((prev) => {
@@ -141,13 +165,15 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     setError(null);
     try {
       await deleteMyListingSource(id);
+      // The server stopped its fetch and import; stop showing them.
+      forgetSource(id);
       setSources((prev) => prev.filter((s) => s.id !== id));
     } catch (e) {
       setError((e as Error).message);
     } finally {
       setDeletingIds((prev) => { const n = new Set(prev); n.delete(id); return n; });
     }
-  }, []);
+  }, [forgetSource]);
 
   /**
    * Fire-and-forget direct sync (bypasses review). Kept for backwards compat
@@ -198,14 +224,24 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
    * the dock and modal can be rendered at the app root and stay visible
    * across navigations.
    */
-  const previewFeed = useCallback((id: string): void => {
+  const previewFeed = useCallback((id: string, plan?: FetchPlan): void => {
     const source = sources.find((s) => s.id === id);
     if (!source) return;
     setError(null);
-    void startPreview(id, source.name).catch((e: Error & { code?: unknown }) => {
-      setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
-    });
-  }, [sources, startPreview, t]);
+    void startPreview(id, source.name, plan)
+      .catch((e: Error & { code?: unknown }) => {
+        // Deleted (e.g. from another tab) while fetching: not an error to show.
+        if (e.code === 'FEED_JOB_CANCELLED') return;
+        setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
+      })
+      // How far the fetch got is kept on the server; show the row's new state.
+      .finally(() => void reloadQuietly());
+  }, [sources, startPreview, t, reloadQuietly]);
+
+  const resumeImport = useCallback((id: string): void => {
+    const source = sources.find((s) => s.id === id);
+    if (source) resumeImportInContext(id, source.name);
+  }, [sources, resumeImportInContext]);
 
   /**
    * Import the listings the user approved. Delegates to the context so the
@@ -220,16 +256,8 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
   // import confirmed elsewhere in the app — so this page stays in sync even
   // if the user triggered the import from a different surface.
   useEffect(() => {
-    return onImportConfirmed(() => {
-      void (async () => {
-        try {
-          setSources(await listMyListingSources());
-        } catch {
-          /* refresh failure non-fatal */
-        }
-      })();
-    });
-  }, [onImportConfirmed]);
+    return onImportConfirmed(() => void reloadQuietly());
+  }, [onImportConfirmed, reloadQuietly]);
 
   const toggleEnabled = useCallback(async (source: ListingSource) => {
     setTogglingIds((prev) => new Set(prev).add(source.id));
@@ -287,6 +315,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     setError(null);
     try {
       await bulkDeleteMyListingSources(ids);
+      ids.forEach(forgetSource);
       setSources((prev) => prev.filter((s) => !selectedIds.has(s.id)));
       setSelectedIds(new Set());
     } catch (e) {
@@ -294,7 +323,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     } finally {
       setBulkDeleting(false);
     }
-  }, [selectedIds]);
+  }, [selectedIds, forgetSource]);
 
   const clearError = useCallback(() => setError(null), []);
 
@@ -328,6 +357,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     deleteFeed,
     runFeed,
     previewFeed,
+    resumeImport,
     confirmFeed,
     cancelPreview,
     toggleEnabled,

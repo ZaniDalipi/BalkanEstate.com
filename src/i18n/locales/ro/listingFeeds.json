@@ -105,7 +105,8 @@
     "cancelConfirmBody": "Selecțiile tale se vor pierde. Poți începe oricând o nouă previzualizare.",
     "cancelConfirmYes": "Da, anulează",
     "cancelConfirmNo": "Continuă verificarea",
-    "failed": "Preluarea anunțurilor nu a reușit."
+    "failed": "Preluarea anunțurilor nu a reușit.",
+    "emptyNewOnly": "Toate anunțurile din această sursă sunt deja importate sau în ciornele tale."
   },
   "adapter": {
     "rss": "Flux RSS / Atom",
@@ -393,5 +394,19 @@
     "missingSelectors": "Acest feed nu știe cum să găsească anunțurile pe pagină. Configurați-l din nou de la adresa site-ului.",
     "missingListingUrls": "Acest feed nu are pagini de anunțuri de citit. Configurați-l din nou de la adresa site-ului.",
     "notAnObject": "Setările feedului trebuie să fie un obiect JSON, de exemplu { \"endpoint\": \"https://…\" }."
+  },
+  "batch": {
+    "label": "Preia",
+    "all": "Toate anunțurile",
+    "size": "{{count}} de anunțuri",
+    "newOnly": "Sari peste anunțurile pe care le am deja"
+  },
+  "resume": {
+    "showProgress": "Arată progresul",
+    "continueFetch": "Continuă preluarea",
+    "continueImport": "Continuă importul",
+    "importStopped": "{{count}} anunțuri aprobate nu au fost încă importate — importul s-a oprit înaintea lor.",
+    "fetchRunning": "O preluare a acestei surse este încă în desfășurare.",
+    "fetchStopped": "Ultima preluare s-a oprit după {{read}} din {{found}} anunțuri. Ce a citit este salvat — continuarea pornește de acolo."
   }
 }

@@ -529,10 +529,10 @@ const detectPagination = (
   }
 
   // 2. Anchor/button with rel="next" attribute
-  const anchorNext = $('a[rel="next"], button[rel="next"]');
-  if (anchorNext.length) {
-    const cls = (anchorNext.first().attr('class') || '').split(/\s+/).filter(Boolean);
-    return { type: 'nextSelector', selector: cls.length ? `a.${cls[0]}` : 'a[rel="next"]' };
+  //    Keep rel="next" in the selector: the anchor's class alone (Bootstrap's
+  //    `page-link`) matches every pager link, "‹ previous" included.
+  if ($('a[rel~="next"]').length) {
+    return { type: 'nextSelector', selector: 'a[rel~="next"]' };
   }
 
   // 3. Common class patterns for "next page" anchors

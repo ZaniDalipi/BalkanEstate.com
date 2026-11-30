@@ -1,4 +1,5 @@
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
+import { throwIfCancelled } from '../jobCancellation';
 import robotsParser from 'robots-parser';
 import { cronLogger } from '../../utils/logger';
 
@@ -74,6 +75,8 @@ export interface RequestOptions {
   timeout?: number;
   headers?: Record<string, string>;
   responseType?: AxiosRequestConfig['responseType'];
+  /** Aborted when the job reading this page is cancelled (its feed was deleted). */
+  signal?: AbortSignal;
 }
 
 /**
@@ -109,6 +112,8 @@ export const httpGet = async <T = unknown>(url: string, options: RequestOptions 
     await released;
     if (hostQueue.get(host) === released) hostQueue.delete(host);
   }
+  // Stopped while waiting its turn: don't send the request.
+  throwIfCancelled(options.signal);
 
   // Build a realistic browser-like header set so anti-bot middleware (Cloudflare,
   // Imperva) doesn't refuse the request. Caller-supplied headers always win.
@@ -142,8 +147,10 @@ export const httpGet = async <T = unknown>(url: string, options: RequestOptions 
       maxRedirects: 5,
       decompress: true,
       validateStatus: (s) => s >= 200 && s < 400,
+      signal: options.signal,
     });
   } catch (err) {
+    throwIfCancelled(options.signal);
     // Wrap with a more diagnostic message so the user can tell why it failed.
     if (axios.isAxiosError(err)) {
       const status = err.response?.status;

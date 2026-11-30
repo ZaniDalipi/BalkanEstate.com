@@ -105,7 +105,8 @@
     "cancelConfirmBody": "Zgjedhjet tuaja do të humbasin. Mund të nisni një pamje të re në çdo kohë.",
     "cancelConfirmYes": "Po, anulo",
     "cancelConfirmNo": "Vazhdo rishikimin",
-    "failed": "Marrja e shpalljeve dështoi."
+    "failed": "Marrja e shpalljeve dështoi.",
+    "emptyNewOnly": "Çdo shpallje nga ky burim është importuar tashmë ose është në draftet tuaja."
   },
   "adapter": {
     "rss": "Burim RSS / Atom",
@@ -393,5 +394,19 @@
     "missingSelectors": "Ky feed nuk di si t'i gjejë shpalljet në faqe. Konfigurojeni sërish nga adresa e faqes.",
     "missingListingUrls": "Ky feed nuk ka faqe shpalljesh për të lexuar. Konfigurojeni sërish nga adresa e faqes.",
     "notAnObject": "Cilësimet e feed-it duhet të jenë objekt JSON, p.sh. { \"endpoint\": \"https://…\" }."
+  },
+  "batch": {
+    "label": "Merr",
+    "all": "Të gjitha shpalljet",
+    "size": "{{count}} shpallje",
+    "newOnly": "Kapërce shpalljet që i kam tashmë"
+  },
+  "resume": {
+    "showProgress": "Shfaq ecurinë",
+    "continueFetch": "Vazhdo marrjen",
+    "continueImport": "Vazhdo importin",
+    "importStopped": "{{count}} shpallje të miratuara nuk janë importuar ende — importi u ndal para tyre.",
+    "fetchRunning": "Një marrje e këtij burimi është ende në vazhdim.",
+    "fetchStopped": "Marrja e fundit u ndal pasi lexoi {{read}} nga {{found}} shpallje. Ajo që u lexua është ruajtur — vazhdimi nis nga aty."
   }
 }

@@ -22,8 +22,26 @@ export interface ListingSource {
   listingsImported: number;
   listingsUpdated: number;
   listingsFailed: number;
+  /** What an unfinished fetch or import left to continue (set by the feed list). */
+  resume?: ResumeState;
   createdAt: string;
   updatedAt: string;
+}
+
+/** An unfinished fetch or import of a feed, kept on the server so it can be continued. */
+export interface ResumeState {
+  /** The latest fetch didn't finish: how far it got, and the batch it was for. */
+  fetch?: {
+    /** `running` = still going on the server (e.g. after the page was reloaded). */
+    status: 'running' | 'interrupted' | 'failed';
+    found: number;
+    read: number;
+    limit?: number;
+    newOnly?: boolean;
+    error?: string;
+  };
+  /** Approved listings not imported yet. */
+  importQueued: number;
 }
 
 export interface ListingSourceInput {
@@ -213,12 +231,29 @@ export type PreviewJob =
   | (PreviewJobBase & { status: 'done'; result: PreviewResult })
   | (PreviewJobBase & { status: 'failed'; error: string; errorCode?: string });
 
+/** How much of a feed one fetch reads: everything, or a batch. */
+export interface FetchPlan {
+  /** At most this many listings; unset = the whole feed. */
+  limit?: number;
+  /** Leave out listings already imported, so a batch is the next N new ones. */
+  newOnly?: boolean;
+}
+
+/** `?limit=N&newOnly=true` for a plan; empty for the whole feed. */
+export const fetchPlanQuery = (plan?: FetchPlan): string => {
+  const params = new URLSearchParams();
+  if (plan?.limit) params.set('limit', String(plan.limit));
+  if (plan?.newOnly) params.set('newOnly', 'true');
+  const query = params.toString();
+  return query ? `?${query}` : '';
+};
+
 /** Start fetching a feed's listings for review. Returns at once with a job to poll. */
 export const startMyListingSourcePreview = async (
   id: string,
-  options?: { limit?: number }
+  plan?: FetchPlan
 ): Promise<PreviewJob> => {
-  const params = options?.limit ? `?limit=${options.limit}` : '';
+  const params = fetchPlanQuery(plan);
   const res = await apiRequest<{ job: PreviewJob }>(`${BASE}/${id}/preview${params}`, {
     method: 'POST',
     requiresAuth: true,
@@ -283,6 +318,15 @@ export const confirmMyListingSourceImport = async (
     body: { previewId, approvedIds },
     requiresAuth: true,
   });
+
+/** Continue an import that was cut off: import the approved listings still waiting. */
+export const resumeMyListingSourceImport = async (id: string): Promise<ImportJob> => {
+  const res = await apiRequest<{ job: ImportJob }>(`${BASE}/${id}/resume-import`, {
+    method: 'POST',
+    requiresAuth: true,
+  });
+  return res.job;
+};
 
 export const getMyListingSourceImportJob = async (id: string, jobId: string): Promise<ImportJob> => {
   const res = await apiRequest<{ job: ImportJob }>(`${BASE}/${id}/import/${jobId}`, { requiresAuth: true });

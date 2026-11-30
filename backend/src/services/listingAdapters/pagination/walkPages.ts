@@ -1,4 +1,5 @@
 import { pageUrlFor, pageUrlPatterns, type PageUrlPattern } from './pageUrlGuesses';
+import { throwIfCancelled } from '../../jobCancellation';
 
 export interface LoadedPage<T> {
   items: T[];
@@ -20,6 +21,14 @@ export interface WalkPagesOptions<T> {
   /** Stable identity of an item, used to tell new items from repeats. */
   keyOf: (item: T) => string;
   onPage?: (itemsSoFar: number) => void;
+  /**
+   * Keep only items this accepts. Left-out items still count as seen (a page
+   * of them is not "the last page"), but not towards `limit` — so a batch of
+   * N new listings walks past the ones already imported.
+   */
+  include?: (item: T) => boolean;
+  /** Aborted when the fetch is cancelled: no further page is read. */
+  signal?: AbortSignal;
   /** Guess the page-URL pattern when page 1 has no next link. Default true. */
   guessPattern?: boolean;
 }
@@ -66,6 +75,7 @@ export const walkPages = async <T>(opts: WalkPagesOptions<T>): Promise<T[]> => {
   let prefetched: { url: string; page: LoadedPage<T> } | null = null;
 
   for (let i = 0; i < opts.maxPages && url; i++) {
+    throwIfCancelled(opts.signal);
     if (visited.has(url) || isPastDeadline(opts.deadline)) break;
     visited.add(url);
 
@@ -77,7 +87,8 @@ export const walkPages = async <T>(opts: WalkPagesOptions<T>): Promise<T[]> => {
     } else {
       try {
         page = await opts.load(url, pageNo);
-      } catch {
+      } catch (err) {
+        throwIfCancelled(opts.signal);
         break; // many APIs answer 400/404 past the last page
       }
     }
@@ -89,7 +100,7 @@ export const walkPages = async <T>(opts: WalkPagesOptions<T>): Promise<T[]> => {
       seen.add(key);
       return true;
     });
-    all.push(...fresh);
+    all.push(...(opts.include ? fresh.filter(opts.include) : fresh));
     opts.onPage?.(all.length);
     if (opts.limit && all.length >= opts.limit) break;
     if (fresh.length === 0) break;

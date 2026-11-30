@@ -4,10 +4,13 @@ import { isValidListingItem } from '../listingNormalizerService';
 import { looksLikeListingPath } from '../listingDetectorService';
 import { listingJsonLdNodes } from '../listingAttributes/jsonLdNodes';
 import { isBotChallengePage } from './htmlScrape/indexPages';
+import { nextHrefFromSelector } from './htmlScrape/crawlIndexPages';
 import { httpGet } from './httpClient';
 import { discoverSitemapUrls } from './sitemap';
 import { usableAdapterConfig } from './adapterConfig';
-import type { FetchOptions, RawListing, SourceAdapter } from './types';
+import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
+import { cachedPage } from './cachedPage';
+import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 
 interface JsonLdAdapterConfig {
   /** Listing-page URLs to crawl, OR an `indexUrl` + `linkSelector` to discover them. */
@@ -64,10 +67,11 @@ export class JsonLdAdapter implements SourceAdapter {
   private async parsePage(
     url: string,
     accepted: Set<string>,
-    requestOpts: { userAgent?: string; requestDelayMs?: number; respectRobotsTxt?: boolean }
+    requestOpts: { userAgent?: string; requestDelayMs?: number; respectRobotsTxt?: boolean; signal?: AbortSignal },
+    pageCache?: PageCache
   ): Promise<{ jsonLd: Record<string, unknown> | null; detailHtml: string } | null> {
-    const response = await httpGet<string>(url, { ...requestOpts, responseType: 'text' });
-    const html = String(response.data);
+    const fetchHtml = async (u: string) => String((await httpGet<string>(u, { ...requestOpts, responseType: 'text' })).data);
+    const html = await cachedPage(url, fetchHtml, pageCache);
     if (isBotChallengePage(html)) return null;
     const $ = cheerio.load(html);
     const blocks: unknown[] = [];
@@ -95,6 +99,7 @@ export class JsonLdAdapter implements SourceAdapter {
       userAgent: cfg.userAgent,
       requestDelayMs: cfg.requestDelayMs,
       respectRobotsTxt: cfg.respectRobotsTxt,
+      signal: options.signal,
     };
 
     let urls: string[] = [];
@@ -127,7 +132,7 @@ export class JsonLdAdapter implements SourceAdapter {
           urls.push(abs);
         });
         if (cfg.nextPageSelector) {
-          const nextHref = $(cfg.nextPageSelector).attr('href');
+          const nextHref = nextHrefFromSelector($, cfg.nextPageSelector);
           current = nextHref ? resolveUrl(pageUrl, nextHref) : undefined;
         } else {
           current = undefined;
@@ -137,14 +142,21 @@ export class JsonLdAdapter implements SourceAdapter {
       throw new Error(`JsonLdAdapter: provide listingUrls OR (indexUrl + linkSelector) (source ${source.slug})`);
     }
 
+    // Listings imported before are passed over without reading their pages.
+    if (options.skip?.size) {
+      const skip = options.skip;
+      urls = urls.filter((u) => !skip.has(u));
+    }
+
     // Report total URL count before starting individual page fetches so the
     // frontend transitions from "discovering" to "syncing N/total" immediately.
     options.onProgress?.(urls.length, 0);
 
     let fetched = 0;
     for (const url of urls) {
+      throwIfCancelled(options.signal);
       try {
-        const result = await this.parsePage(url, accepted, requestOpts);
+        const result = await this.parsePage(url, accepted, requestOpts, options.pageCache);
         options.onProgress?.(urls.length, ++fetched);
         if (!result) continue;
         const { jsonLd, detailHtml } = result;
@@ -167,7 +179,8 @@ export class JsonLdAdapter implements SourceAdapter {
         );
         out.push({ id, url, raw });
         if (limit && out.length >= limit) break;
-      } catch {
+      } catch (err) {
+        if (isJobCancelled(err)) throw err;
         // skip failed page; orchestrator records per-listing failures
         options.onProgress?.(urls.length, ++fetched);
       }
