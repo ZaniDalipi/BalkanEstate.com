@@ -1703,7 +1703,10 @@
       "heading": "Pitajte prodajni tim",
       "interest": "Zanima me",
       "anyType": "Bilo koji tip stana",
-      "defaultMessage": "Pozdrav, zanima me {{name}}. Molim vas pošaljite mi cjenik i stanove koji su još dostupni."
+      "defaultMessage": "Pozdrav, zanima me {{name}}. Molim vas pošaljite mi cjenik i stanove koji su još dostupni.",
+      "preferCall": "Radije biste razgovarali?",
+      "sooner": "Trebate odgovor brže?",
+      "recipient": "Vaša poruka ide izravno tvrtki {{name}}."
     },
     "specs": {
       "eyebrow": "Specifikacije",
@@ -1729,9 +1732,8 @@
     },
     "bar": {
       "label": "Javite se prodajnom timu",
-      "from": "Od {{price}}",
       "callNumber": "Nazovite {{phone}}",
-      "ask": "Pitajte"
+      "call": "Nazovi"
     }
   },
   "profile": {

@@ -19,7 +19,7 @@ const types = [
 const mount = () =>
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { mutations: { retry: false } } })}>
-      <ResidenceInquiryForm slug="vardar" name="Vardar Gardens" types={types} />
+      <ResidenceInquiryForm slug="vardar" name="Vardar Gardens" types={types} phone="+389 70 123 456" />
     </QueryClientProvider>
   );
 const fill = (label: RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
@@ -30,6 +30,12 @@ beforeEach(() => {
 });
 
 describe('ResidenceInquiryForm', () => {
+  it('offers the sales number under the button for buyers who would rather talk', () => {
+    mount();
+    expect(screen.getByText('Prefer to talk?')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Call +389 70 123 456' })).toHaveAttribute('href', 'tel:+38970123456');
+  });
+
   it('sends the inquiry with the type asked about, then thanks the buyer', async () => {
     api.sendResidenceInquiry.mockResolvedValue({ message: 'ok' });
     mount();
@@ -42,6 +48,9 @@ describe('ResidenceInquiryForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send inquiry' }));
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('your inquiry was sent'));
+    // After sending, the number is still offered for a faster answer.
+    expect(screen.getByRole('status')).toHaveTextContent('Need an answer sooner?');
+    expect(screen.getByRole('link', { name: 'Call +389 70 123 456' })).toHaveAttribute('href', 'tel:+38970123456');
     expect(api.sendResidenceInquiry).toHaveBeenCalledWith('vardar', expect.objectContaining({ name: 'Ana Buyer', email: 'ana@example.com', bedrooms: 2 }));
   });
 

@@ -1703,7 +1703,10 @@
       "heading": "Întrebați echipa de vânzări",
       "interest": "Mă interesează",
       "anyType": "Orice tip de apartament",
-      "defaultMessage": "Bună ziua, mă interesează {{name}}. Vă rog să-mi trimiteți lista de prețuri și locuințele încă disponibile."
+      "defaultMessage": "Bună ziua, mă interesează {{name}}. Vă rog să-mi trimiteți lista de prețuri și locuințele încă disponibile.",
+      "preferCall": "Preferați să vorbiți?",
+      "sooner": "Aveți nevoie de un răspuns mai repede?",
+      "recipient": "Mesajul dvs. ajunge direct la {{name}}."
     },
     "specs": {
       "eyebrow": "Specificații",
@@ -1729,9 +1732,8 @@
     },
     "bar": {
       "label": "Contactați echipa de vânzări",
-      "from": "De la {{price}}",
       "callNumber": "Sunați la {{phone}}",
-      "ask": "Întrebați"
+      "call": "Sună"
     }
   },
   "profile": {

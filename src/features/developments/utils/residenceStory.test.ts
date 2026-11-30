@@ -110,11 +110,10 @@ describe('residenceChapters', () => {
 });
 
 describe('contactBarVisible', () => {
-  it('shows once past the top picture, and hides while the contact section is on screen', () => {
-    expect(contactBarVisible(700, 5000, 800)).toBe(false);
-    expect(contactBarVisible(200, 5000, 800)).toBe(true);
-    expect(contactBarVisible(-4000, 300, 800)).toBe(false);
-    expect(contactBarVisible(-4000, null, 800)).toBe(true);
-    expect(contactBarVisible(null, null, 800)).toBe(false);
+  it('shows from the start, and hides while the contact section is on screen', () => {
+    expect(contactBarVisible(5000, 800)).toBe(true);
+    expect(contactBarVisible(300, 800)).toBe(false);
+    expect(contactBarVisible(-200, 800)).toBe(false);
+    expect(contactBarVisible(null, 800)).toBe(true);
   });
 });

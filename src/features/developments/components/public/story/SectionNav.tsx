@@ -5,12 +5,15 @@ import { cn } from '@/src/lib/utils';
 import type { NavSection } from '../hero/ResidenceNav';
 import { useActiveSection } from './useActiveSection';
 import { useScrollEdges } from './useScrollEdges';
+import { CallSalesButton } from './contact/CallSalesButton';
 
 interface SectionNavProps {
   sections: NavSection[];
   onSection: (id: string) => void;
   /** Shows "View apartments" at the bar's end (from tablet up). */
   onViewHomes?: () => void;
+  /** The sales number, kept in reach while scrolling (from tablet up; phones have the bottom bar). */
+  phone?: string;
 }
 
 /**
@@ -18,7 +21,7 @@ interface SectionNavProps {
  * kept in view, fades where more chapters hide off the edge, and the way to
  * the apartments.
  */
-export const SectionNav: React.FC<SectionNavProps> = ({ sections, onSection, onViewHomes }) => {
+export const SectionNav: React.FC<SectionNavProps> = ({ sections, onSection, onViewHomes, phone }) => {
   const { t } = useTranslation('developments');
   const active = useActiveSection(sections.map((s) => s.id));
   const listRef = useRef<HTMLUListElement>(null);
@@ -63,6 +66,11 @@ export const SectionNav: React.FC<SectionNavProps> = ({ sections, onSection, onV
         <span className={cn('pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent transition-opacity', edges.start ? 'opacity-100' : 'opacity-0')} aria-hidden="true" />
         <span className={cn('pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent transition-opacity', edges.end ? 'opacity-100' : 'opacity-0')} aria-hidden="true" />
       </div>
+      {phone && (
+        <div className="ml-3 hidden md:block">
+          <CallSalesButton phone={phone} variant="soft" />
+        </div>
+      )}
       {onViewHomes && (
         <button
           type="button"

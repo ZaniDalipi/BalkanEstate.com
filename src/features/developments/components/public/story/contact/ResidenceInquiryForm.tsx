@@ -4,12 +4,17 @@ import { CheckCircle2, Send } from 'lucide-react';
 import type { UnitMixRow } from '../../../../utils/residenceStory';
 import { InquiryField } from './InquiryField';
 import { useResidenceInquiry } from './useResidenceInquiry';
+import { PreferToCall } from './PreferToCall';
 
 interface ResidenceInquiryFormProps {
   slug: string;
   name: string;
   /** The residence's apartment types, offered as "interested in". */
   types: UnitMixRow[];
+  /** The sales number, offered under the button for those who would rather talk. */
+  phone?: string;
+  /** Inside a dialog that has its own title: no card and no heading of its own. */
+  bare?: boolean;
 }
 
 const INPUT =
@@ -19,7 +24,7 @@ const INPUT =
 const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`;
 
 /** "Ask the sales team": name, email, phone, the type asked about and a message, checked before and after sending. */
-export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug, name, types }) => {
+export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug, name, types, phone, bare }) => {
   const { t } = useTranslation('developments');
   const form = useResidenceInquiry(
     slug,
@@ -34,7 +39,10 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
     return (
       <div role="status" className="flex items-start gap-3 rounded-3xl bg-white p-6 text-sm text-slate-800 shadow-2xl">
         <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
-        <p>{t('explorer.inquiry.success', 'Thank you — your inquiry was sent. The developer will get back to you soon.')}</p>
+        <div>
+          <p>{t('explorer.inquiry.success', 'Thank you — your inquiry was sent. The developer will get back to you soon.')}</p>
+          <PreferToCall phone={phone} label={t('story.inquiry.sooner', 'Need an answer sooner?')} />
+        </div>
       </div>
     );
   }
@@ -42,14 +50,15 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
   return (
     <form
       noValidate
-      aria-labelledby="inquiry-heading"
+      aria-labelledby={bare ? undefined : 'inquiry-heading'}
+      aria-label={bare ? t('story.inquiry.heading', 'Ask the sales team') : undefined}
       onSubmit={(e) => {
         e.preventDefault();
         form.submit();
       }}
-      className="space-y-4 rounded-3xl bg-white p-6 shadow-2xl sm:p-7"
+      className={bare ? 'space-y-4' : 'space-y-4 rounded-3xl bg-white p-6 shadow-2xl sm:p-7'}
     >
-      <h3 id="inquiry-heading" className="font-display text-2xl font-medium text-slate-900">{t('story.inquiry.heading', 'Ask the sales team')}</h3>
+      {!bare && <h3 id="inquiry-heading" className="font-display text-2xl font-medium text-slate-900">{t('story.inquiry.heading', 'Ask the sales team')}</h3>}
       <div className="grid gap-4 sm:grid-cols-2">
         <InquiryField id="ri-name" label={t('explorer.inquiry.name', 'Name')} error={err('name')}>
           <input className={INPUT} value={form.values.name} onChange={(e) => form.set('name', e.target.value)} autoComplete="name" maxLength={100} />
@@ -87,6 +96,7 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
         <Send className="h-4 w-4" aria-hidden="true" />
         {form.sending ? t('explorer.inquiry.sending', 'Sending…') : t('explorer.inquiry.submit', 'Send inquiry')}
       </button>
+      <PreferToCall phone={phone} label={t('story.inquiry.preferCall', 'Prefer to talk?')} centered />
     </form>
   );
 };

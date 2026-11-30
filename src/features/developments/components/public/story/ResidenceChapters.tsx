@@ -51,7 +51,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
 
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <SectionNav sections={story.navSections} onSection={onSection} onViewHomes={() => scrollToSection('units')} />
+      <SectionNav sections={story.navSections} onSection={onSection} onViewHomes={() => scrollToSection('units')} phone={development.contact?.phone} />
 
       <ResidenceStory development={development}>
         <ResidenceFigures figures={story.figures} currency={currency} />
@@ -93,7 +93,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
       <ResidenceLocation development={development} index={chapters.get('location')} />
 
       <ResidenceContactBand development={development} onViewHomes={() => scrollToSection('units')} types={story.mix} />
-      <ResidenceContactBar development={development} priceFrom={story.figures.priceFrom} currency={currency} />
+      <ResidenceContactBar development={development} types={story.mix} />
     </div>
   );
 };

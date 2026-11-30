@@ -1691,7 +1691,10 @@
       "heading": "Ask the sales team",
       "interest": "Interested in",
       "anyType": "Any apartment type",
-      "defaultMessage": "Hello, I am interested in {{name}}. Please send me the price list and the homes that are still available."
+      "defaultMessage": "Hello, I am interested in {{name}}. Please send me the price list and the homes that are still available.",
+      "preferCall": "Prefer to talk?",
+      "sooner": "Need an answer sooner?",
+      "recipient": "Your message goes straight to {{name}}."
     },
     "specs": {
       "eyebrow": "Specifications",
@@ -1717,9 +1720,8 @@
     },
     "bar": {
       "label": "Contact the sales team",
-      "from": "From {{price}}",
       "callNumber": "Call {{phone}}",
-      "ask": "Ask"
+      "call": "Call"
     }
   },
   "profile": {

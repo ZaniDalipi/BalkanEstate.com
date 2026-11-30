@@ -1691,7 +1691,10 @@
       "heading": "Pyesni ekipin e shitjeve",
       "interest": "Jam i interesuar për",
       "anyType": "Çdo lloj apartamenti",
-      "defaultMessage": "Përshëndetje, jam i interesuar për {{name}}. Ju lutem më dërgoni listën e çmimeve dhe banesat që janë ende në dispozicion."
+      "defaultMessage": "Përshëndetje, jam i interesuar për {{name}}. Ju lutem më dërgoni listën e çmimeve dhe banesat që janë ende në dispozicion.",
+      "preferCall": "Preferoni të flisni?",
+      "sooner": "Ju duhet një përgjigje më shpejt?",
+      "recipient": "Mesazhi juaj shkon drejtpërdrejt te {{name}}."
     },
     "specs": {
       "eyebrow": "Specifikimet",
@@ -1717,9 +1720,8 @@
     },
     "bar": {
       "label": "Kontaktoni ekipin e shitjeve",
-      "from": "Nga {{price}}",
       "callNumber": "Telefononi {{phone}}",
-      "ask": "Pyetni"
+      "call": "Telefono"
     }
   },
   "profile": {

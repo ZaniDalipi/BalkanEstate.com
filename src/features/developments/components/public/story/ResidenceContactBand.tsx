@@ -57,7 +57,7 @@ export const ResidenceContactBand: React.FC<ResidenceContactBandProps> = ({ deve
         </div>
         {development.allowUnitInquiries !== false && (
           <Reveal delay={0.2} className="lg:col-span-6">
-            <ResidenceInquiryForm slug={development.slug} name={development.name} types={types} />
+            <ResidenceInquiryForm slug={development.slug} name={development.name} types={types} phone={development.contact?.phone} />
           </Reveal>
         )}
       </div>
