@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Phone, Send } from 'lucide-react';
-import Modal from '@/src/shared/components/ui/Modal';
 import type { Development } from '../../../../types';
 import type { UnitMixRow } from '../../../../utils/residenceStory';
 import { telHref } from '../../../../utils/builderLinks';
+import { salesPhone } from '../../../../utils/salesPhone';
+import { GlassSheet } from '../../../shared/GlassSheet';
+import { MissingPhoneHint } from './MissingPhoneHint';
 import { BuilderLogo } from '../../builder/BuilderLogo';
 import { scrollToSection } from '../../hero/useResidenceSections';
 import { ResidenceInquiryForm } from './ResidenceInquiryForm';
@@ -26,8 +28,9 @@ const BUTTON =
 /**
  * Phones and tablets: a bar fixed to the bottom of the screen, always one tap
  * from the people behind the residence — who they are (the builder, else the
- * residence), "Call" to the sales number, and "Send inquiry", which opens the
- * inquiry form right there; it goes to the residence's owner. Without
+ * residence), "Call" to the sales number (the residence's own, else the
+ * builder's), and "Send inquiry", which opens the inquiry form in a sheet
+ * sized for the phone; it goes to the residence's owner. Without
  * inquiries the second button leads to the apartments. The bar steps aside
  * while the contact section itself is on screen.
  */
@@ -37,7 +40,8 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
   const visible = useContactBarVisible(CONTACT_SECTION_ID);
   const [asking, setAsking] = useState(false);
   const contact = development.contact;
-  const tel = telHref(contact?.phone);
+  const phone = salesPhone(development);
+  const tel = telHref(phone);
   const canAsk = development.allowUnitInquiries !== false;
   const company = development.builder?.name || development.name;
 
@@ -63,11 +67,12 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
                   {contact?.name && <span className="block truncate text-xs text-slate-500">{contact.name}</span>}
                 </p>
               </div>
+              <MissingPhoneHint development={development} className="mb-2.5" />
               <div className="flex gap-2">
                 {tel && (
                   <a
                     href={tel}
-                    aria-label={t('story.bar.callNumber', { phone: contact?.phone, defaultValue: 'Call {{phone}}' })}
+                    aria-label={t('story.bar.callNumber', { phone, defaultValue: 'Call {{phone}}' })}
                     className={`${BUTTON} thumb-glass text-slate-900`}
                   >
                     <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -89,16 +94,27 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
       </AnimatePresence>
 
       {canAsk && (
-        <Modal isOpen={asking} onClose={() => setAsking(false)} title={t('story.inquiry.heading', 'Ask the sales team')} size="md">
+        <GlassSheet open={asking} onClose={() => setAsking(false)} title={t('story.inquiry.heading', 'Ask the sales team')}>
           <div className="mb-5 flex items-center gap-3">
-            <BuilderLogo name={company} url={development.builder?.logo?.url} size={52} />
+            <BuilderLogo name={company} url={development.builder?.logo?.url} size={48} />
             <div className="min-w-0">
-              <p className="truncate text-xl font-bold text-slate-900">{company}</p>
-              <p className="text-sm text-slate-600">{t('story.inquiry.recipient', { name: company, defaultValue: 'Your message goes straight to {{name}}.' })}</p>
+              <p className="truncate text-lg font-bold text-slate-900">{company}</p>
+              <p className="text-sm leading-snug text-slate-600">{t('story.inquiry.recipient', { name: company, defaultValue: 'Your message goes straight to {{name}}.' })}</p>
             </div>
           </div>
-          <ResidenceInquiryForm slug={development.slug} name={development.name} types={types} phone={contact?.phone} bare />
-        </Modal>
+          {tel && (
+            <a
+              href={tel}
+              aria-label={t('story.bar.callNumber', { phone, defaultValue: 'Call {{phone}}' })}
+              className={`${BUTTON} thumb-glass mb-5 w-full text-slate-900`}
+            >
+              <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
+              <span className="tabular-nums">{phone}</span>
+            </a>
+          )}
+          <MissingPhoneHint development={development} className="mb-5" />
+          <ResidenceInquiryForm slug={development.slug} name={development.name} types={types} phone={phone} bare />
+        </GlassSheet>
       )}
     </>
   );

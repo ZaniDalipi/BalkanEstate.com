@@ -52,6 +52,14 @@ describe('ResidenceContactBar', () => {
     expect(await within(dialog).findByRole('status')).toHaveTextContent('your inquiry was sent');
   });
 
+  it('calls the builder when the residence has no sales number of its own, and offers it in the inquiry too', () => {
+    mount({ ...dev, contact: { name: 'Zani' }, builder: { name: 'Balkan Build', phone: '+389 2 333 444' } });
+    const bar = screen.getByRole('complementary');
+    expect(within(bar).getByRole('link', { name: 'Call +389 2 333 444' })).toHaveAttribute('href', 'tel:+3892333444');
+    fireEvent.click(within(bar).getByRole('button', { name: 'Send inquiry' }));
+    expect(within(screen.getByRole('dialog')).getByRole('link', { name: 'Call +389 2 333 444' })).toHaveTextContent('+389 2 333 444');
+  });
+
   it('without inquiries or a phone, it leads to the apartments', () => {
     mount({ ...dev, contact: undefined, allowUnitInquiries: false });
     expect(screen.queryByRole('link')).not.toBeInTheDocument();

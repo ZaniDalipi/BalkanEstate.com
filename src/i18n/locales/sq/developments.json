@@ -377,7 +377,8 @@
       "openListing": "Hap njoftimin e plotë",
       "expand": "Shfaq të gjitha detajet",
       "collapse": "Shfaq ndërtesën",
-      "loading": "Po ngarkohet apartamenti…"
+      "loading": "Po ngarkohet apartamenti…",
+      "allPhotos": "Të gjitha {{count}} fotot"
     },
     "inquiry": {
       "heading": "Pyet për këtë apartament",
@@ -1730,7 +1731,9 @@
     },
     "unit": {
       "callAbout": "Telefononi {{phone}} për apartamentin {{unit}}"
-    }
+    },
+    "ownerNoPhone": "Këtë e shihni vetëm ju: blerësit nuk kanë numër për të telefonuar, ndaj butonat e thirrjes janë të fshehur.",
+    "ownerAddPhone": "Shtoni një telefon shitjesh"
   },
   "profile": {
     "save": "Ruaj",

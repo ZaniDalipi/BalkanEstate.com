@@ -3,20 +3,25 @@ import { useTranslation } from 'react-i18next';
 import { Phone } from 'lucide-react';
 import { usePublicDevelopment } from '../../../../hooks/useDevelopment';
 import { telHref } from '../../../../utils/builderLinks';
+import { salesPhone } from '../../../../utils/salesPhone';
+import { MissingPhoneHint } from '../../story/contact/MissingPhoneHint';
 import { BuilderLogo } from '../../builder/BuilderLogo';
 import { GLASS_BUTTON } from '../../story/glassButtons';
 
 /**
  * "Prefer to talk?" in the apartment panel: the builder (or the residence)
  * and a Call button to its sales number. Reads the residence already loaded
- * for the page (same query, no extra request). Nothing without a number.
+ * for the page (same query, no extra request). The number is the residence's
+ * own, else its builder's; without one buyers see nothing here and the owner
+ * sees how to add one.
  */
 export const UnitCallCard: React.FC<{ slug: string; unitNumber: string }> = ({ slug, unitNumber }) => {
   const { t } = useTranslation('developments');
   const { development } = usePublicDevelopment(slug);
-  const phone = development?.contact?.phone;
+  const phone = salesPhone(development);
   const tel = telHref(phone);
-  if (!development || !tel) return null;
+  if (!development) return null;
+  if (!tel) return <MissingPhoneHint development={development} />;
   const company = development.builder?.name || development.name;
 
   return (

@@ -42,23 +42,40 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
   return (
     <div>
       {hero ? (
-        <button type="button" onClick={() => (photos.length ? open({ kind: 'photos', index: 0 }) : open({ kind: 'plan' }))} className="block w-full" aria-label={t('explorer.drawer.openGallery', 'Open photos')}>
-          <img src={optimizeImageUrl(hero, { width: 960 })} srcSet={imageSrcSet(hero, [480, 960, 1280]) || undefined} sizes="(min-width: 768px) 460px, 100vw" alt="" className="aspect-[4/3] w-full bg-slate-100 object-cover" />
-        </button>
+        <div className="px-4">
+          <button
+            type="button"
+            onClick={() => (photos.length ? open({ kind: 'photos', index: 0 }) : open({ kind: 'plan' }))}
+            className="group relative block aspect-[3/2] w-full overflow-hidden rounded-[24px] bg-slate-100 ring-1 ring-slate-900/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label={t('explorer.drawer.openGallery', 'Open photos')}
+          >
+            {/* The whole photo, never cropped; its own colours, blurred, fill the frame around it. */}
+            <img src={optimizeImageUrl(hero, { width: 160 })} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl" />
+            <img src={optimizeImageUrl(hero, { width: 960 })} srcSet={imageSrcSet(hero, [480, 960, 1280]) || undefined} sizes="(min-width: 768px) 460px, 100vw" alt="" className="relative h-full w-full object-contain transition-transform duration-500 group-active:scale-[0.99] motion-reduce:transition-none" />
+            {photos.length > 1 && (
+              <span className="thumb-glass thumb-glass--clear absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white">
+                <Images className="h-3.5 w-3.5" aria-hidden="true" />
+                {photos.length}
+              </span>
+            )}
+          </button>
+        </div>
       ) : heroBeside ? null : (
-        <div className="flex aspect-[16/9] w-full items-center justify-center bg-slate-100 text-slate-400">
-          <Building2 className="h-12 w-12" aria-hidden="true" />
+        <div className="px-4">
+          <div className="flex aspect-[3/2] w-full items-center justify-center rounded-[24px] bg-slate-100 text-slate-400">
+            <Building2 className="h-12 w-12" aria-hidden="true" />
+          </div>
         </div>
       )}
       {(thumbs.length > 0 || unit.floorplan?.url) && (
-        <div className="flex gap-2 overflow-x-auto px-5 pt-3">
+        <div className="flex gap-2 overflow-x-auto px-4 pb-1 pt-3">
           {thumbs.map((url, i) => (
-            <button key={url} type="button" onClick={() => open({ kind: 'photos', index: i + 1 })} className="shrink-0 overflow-hidden rounded-xl ring-1 ring-slate-900/5" aria-label={`${t('explorer.drawer.photo', 'Photo')} ${i + 2}`}>
+            <button key={url} type="button" onClick={() => open({ kind: 'photos', index: i + 1 })} className="shrink-0 overflow-hidden rounded-2xl ring-1 ring-slate-900/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label={`${t('explorer.drawer.photo', 'Photo')} ${i + 2}`}>
               <img src={optimizeImageUrl(url, { width: 160 })} alt="" className="h-14 w-20 object-cover" loading="lazy" />
             </button>
           ))}
           {!heroBeside && photos.length > 6 && (
-            <button type="button" onClick={() => open({ kind: 'photos', index: 0 })} className="thumb-glass relative inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-slate-800">
+            <button type="button" onClick={() => open({ kind: 'photos', index: 0 })} aria-label={t('explorer.drawer.allPhotos', { count: photos.length, defaultValue: 'All {{count}} photos' })} className="thumb-glass relative inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-slate-800">
               <Images className="h-4 w-4" aria-hidden="true" />+{photos.length - 6}
             </button>
           )}
@@ -68,6 +85,8 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
               {t('explorer.drawer.floorplan', 'Floor plan')}
             </button>
           )}
+          {/* Safari drops a scrolling row's end padding: keep the last pill clear of the edge. */}
+          <span aria-hidden="true" className="w-2 shrink-0" />
         </div>
       )}
       {viewer &&

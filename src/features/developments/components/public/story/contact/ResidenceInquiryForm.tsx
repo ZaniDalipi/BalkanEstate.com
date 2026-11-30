@@ -96,7 +96,8 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
         <Send className="h-4 w-4" aria-hidden="true" />
         {form.sending ? t('explorer.inquiry.sending', 'Sending…') : t('explorer.inquiry.submit', 'Send inquiry')}
       </button>
-      <PreferToCall phone={phone} label={t('story.inquiry.preferCall', 'Prefer to talk?')} centered />
+      {/* In a sheet the number already leads, above the form. */}
+      {!bare && <PreferToCall phone={phone} label={t('story.inquiry.preferCall', 'Prefer to talk?')} centered />}
     </form>
   );
 };

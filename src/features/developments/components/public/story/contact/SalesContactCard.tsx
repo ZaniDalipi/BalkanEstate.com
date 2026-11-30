@@ -6,6 +6,8 @@ import { mailHref, safeWebHref, siteLabel, telHref } from '../../../../utils/bui
 
 interface SalesContactCardProps {
   contact?: DevelopmentContact;
+  /** The number to call: the contact's own, else the builder's (see salesPhone). */
+  phone?: string;
   website?: string;
 }
 
@@ -17,9 +19,9 @@ const LINK =
  * the main way to reach them, the person's name, then email and website.
  * Renders nothing when the residence gives no way to reach anyone.
  */
-export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, website }) => {
+export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, phone, website }) => {
   const { t } = useTranslation('developments');
-  const tel = telHref(contact?.phone);
+  const tel = telHref(phone);
   const mail = mailHref(contact?.email);
   const site = safeWebHref(website);
   if (!tel && !mail && !site) return null;
@@ -34,7 +36,7 @@ export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, web
       {tel && (
         <a
           href={tel}
-          aria-label={t('story.bar.callNumber', { phone: contact?.phone, defaultValue: 'Call {{phone}}' })}
+          aria-label={t('story.bar.callNumber', { phone, defaultValue: 'Call {{phone}}' })}
           className="thumb-glass thumb-glass--panel thumb-glass--bright group relative mt-4 flex items-center gap-4 rounded-[22px] p-3 pr-5 text-slate-950 transition-transform active:scale-[0.98] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
           <span className="thumb-glass-tint flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
@@ -42,7 +44,7 @@ export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, web
           </span>
           <span className="min-w-0">
             <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{t('story.cta.callNow', 'Call now')}</span>
-            <span className="block whitespace-nowrap text-[1.35rem] font-bold leading-tight tracking-tight tabular-nums min-[400px]:text-2xl sm:text-[1.7rem]">{contact?.phone}</span>
+            <span className="block whitespace-nowrap text-[1.35rem] font-bold leading-tight tracking-tight tabular-nums min-[400px]:text-2xl sm:text-[1.7rem]">{phone}</span>
           </span>
         </a>
       )}

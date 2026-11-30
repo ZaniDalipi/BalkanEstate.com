@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
 import type { Development } from '../../../types';
 import { residencePhotos } from '../../../utils/residencePhotos';
+import { salesPhone } from '../../../utils/salesPhone';
 import { BuilderLogo } from '../builder/BuilderLogo';
 import { ResidencePhotosButton } from '../gallery/ResidencePhotosButton';
 import { ShareResidenceButton } from '../share/ShareResidenceButton';
@@ -84,7 +85,7 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
       )}
 
       <div className={cn('ml-auto flex shrink-0 items-center gap-2', showSections && 'xl:ml-0')}>
-        <CallSalesButton phone={development.contact?.phone} variant={onPicture ? 'glass' : 'glass-light'} />
+        <CallSalesButton phone={salesPhone(development)} variant={onPicture ? 'glass' : 'glass-light'} />
         <ResidencePhotosButton photos={residencePhotos(development)} variant={onPicture ? 'glass' : 'outline'} className={onPicture ? 'rounded-full' : undefined} />
         <ShareResidenceButton slug={development.slug} name={development.name} place={place} variant={onPicture ? 'glass' : 'outline'} />
         <button
