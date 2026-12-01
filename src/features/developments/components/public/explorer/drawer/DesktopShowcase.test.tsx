@@ -118,11 +118,12 @@ describe('desktop apartment showcase', () => {
     expect(dialog).toContainElement(await screen.findByTestId('apartment-showcase'));
   });
 
-  it('does not repeat the plan as the details’ main picture; the floor-plan button stays', async () => {
+  it('does not repeat the photos in the details; the floor plan has its own section', async () => {
     mount();
     await screen.findByRole('heading', { name: 'Apt A12' });
     expect(screen.queryByRole('button', { name: 'Open photos' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Floor plan' })).toBeInTheDocument();
+    const plan = screen.getByRole('region', { name: 'Floor plan' });
+    expect(within(plan).getByRole('button', { name: 'View floor plan' })).toBeInTheDocument();
   });
 
   it('“Back to building” closes the apartment', async () => {

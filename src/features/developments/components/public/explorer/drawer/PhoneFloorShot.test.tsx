@@ -77,7 +77,8 @@ describe('phone details sheet: the apartment on its floor’s picture', () => {
     mount();
     const section = await screen.findByRole('region', { name: 'On its floor' });
     expect(await within(section).findByTestId('floor-shot')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Floor plan' })).toBeInTheDocument();
+    // The plan is a section of its own, under the price, not a button among the photos.
+    expect(within(screen.getByRole('region', { name: 'Floor plan' })).getByRole('button', { name: 'View floor plan' })).toBeInTheDocument();
   });
 
   it('offers to try again when the picture could not load', async () => {

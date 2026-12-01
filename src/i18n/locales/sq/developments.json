@@ -378,7 +378,8 @@
       "expand": "Shfaq të gjitha detajet",
       "collapse": "Shfaq ndërtesën",
       "loading": "Po ngarkohet apartamenti…",
-      "allPhotos": "Të gjitha {{count}} fotot"
+      "allPhotos": "Të gjitha {{count}} fotot",
+      "viewPlan": "Shiko planimetrinë"
     },
     "inquiry": {
       "heading": "Pyet për këtë apartament",

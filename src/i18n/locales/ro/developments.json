@@ -378,7 +378,8 @@
       "expand": "Arată toate detaliile",
       "collapse": "Arată clădirea",
       "loading": "Se încarcă apartamentul…",
-      "allPhotos": "Toate cele {{count}} fotografii"
+      "allPhotos": "Toate cele {{count}} fotografii",
+      "viewPlan": "Vezi planul"
     },
     "inquiry": {
       "heading": "Întreabă despre acest apartament",

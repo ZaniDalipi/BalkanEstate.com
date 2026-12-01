@@ -378,7 +378,8 @@
       "expand": "Prikaži sve detalje",
       "collapse": "Prikaži zgradu",
       "loading": "Učitavanje stana…",
-      "allPhotos": "Svih {{count}} fotografija"
+      "allPhotos": "Svih {{count}} fotografija",
+      "viewPlan": "Pogledaj tlocrt"
     },
     "inquiry": {
       "heading": "Pitajte o ovom stanu",

@@ -354,7 +354,8 @@
       "expand": "Show all details",
       "collapse": "Show the building",
       "loading": "Loading the apartment…",
-      "allPhotos": "All {{count}} photos"
+      "allPhotos": "All {{count}} photos",
+      "viewPlan": "View floor plan"
     },
     "inquiry": {
       "heading": "Ask about this apartment",

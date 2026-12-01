@@ -10,7 +10,10 @@ import { DrawerCompanions } from './DrawerCompanions';
 import { useUnitDrawer } from '../../../../hooks/useUnitDrawer';
 import { TourButton } from './TourButton';
 import { UnitFloorShot } from './UnitFloorShot';
-import { hasUnitMedia } from './unitGallery';
+import { hasUnitMedia, unitPhotos } from './unitGallery';
+import { UnitFloorPlanCard } from './UnitFloorPlanCard';
+import { UnitMediaViewer } from './UnitMediaViewer';
+import { useUnitViewer } from './useUnitViewer';
 import { useFloorShot } from './showcase/useFloorShot';
 import { UnitCallCard } from './UnitCallCard';
 import { isPursuable } from '../../../../utils/availability';
@@ -27,7 +30,7 @@ interface DrawerUnitContentProps {
   floors?: Pick<DevelopmentFloor, 'id' | 'hasViews'>[];
 }
 
-/** The drawer body: media, heading + price, specs, features and the actions. */
+/** The drawer body: photos, heading + price, the floor plan, specs, features and the actions. */
 export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unitId, preview, onChildModalChange, besideShowcase, floors }) => {
   const { t } = useTranslation('developments');
   const { unit: full, development, listings, companions, isLoading, error } = usePublicUnit(slug, unitId);
@@ -36,6 +39,7 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
   // Beside the showcase its floor picture is on the stage; here (phones, or no showcase) it is part of the details.
   const hasPicture = unit?.floorId ? floors?.find((f) => f.id === unit.floorId)?.hasViews : undefined;
   const floor = useFloorShot(slug, unit, { enabled: !besideShowcase, hasPicture });
+  const media = useUnitViewer(onChildModalChange);
 
   if (!unit) {
     return isLoading ? (
@@ -59,6 +63,7 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
   }
 
   const primary = listings.find((l) => l.id === unit.primaryListingId);
+  const photos = unitPhotos(unit, primary);
   // No photo or plan: the floor picture leads, in place of the empty placeholder.
   const floorLeads = floor.status !== 'none' && !hasUnitMedia(unit, primary);
 
@@ -67,10 +72,13 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
       {floorLeads ? (
         <UnitFloorShot unit={unit} floor={floor} variant="hero" />
       ) : (
-        <UnitMedia unit={unit} primaryListing={primary} onModalChange={onChildModalChange} heroBeside={besideShowcase} />
+        // Beside the showcase (desktop) the photos are already on the stage.
+        !besideShowcase && <UnitMedia unit={unit} photos={photos} onOpen={media.open} />
       )}
       <div className={besideShowcase ? 'space-y-5 px-6 pt-6' : 'space-y-5 px-5 pt-5'}>
         <UnitHeader unit={unit} variant={besideShowcase ? 'card' : 'sheet'} />
+
+        <UnitFloorPlanCard unit={unit} onOpen={() => media.open({ kind: 'plan' })} />
 
         <TourButton unit={unit} />
 
@@ -93,6 +101,7 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
           />
         )}
       </div>
+      <UnitMediaViewer viewer={media.viewer} unit={unit} photos={photos} onClose={media.close} />
     </div>
   );
 };
