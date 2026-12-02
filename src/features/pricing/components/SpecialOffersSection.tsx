@@ -1,5 +1,6 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Animated } from '@/src/components/ui/Animations';
 import { CheckIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -10,7 +11,6 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 
 interface SpecialOffersSectionProps {
-  t: (key: string, defaultValue?: string, options?: Record<string, unknown>) => string;
   dispatch: (action: Record<string, unknown>) => void;
   isAuthenticated: boolean;
   specialOffers: PromotionPlan[];
@@ -138,7 +138,6 @@ function getPrice(pricing: PromotionPlan['pricing'], duration: number): number {
 }
 
 const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
-  t,
   dispatch,
   isAuthenticated,
   specialOffers,
@@ -154,6 +153,7 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
   onSelectListingForPromotion,
   onPurchasePromotion,
 }) => {
+  const { t } = useTranslation(['pricing', 'common']);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to this section when arriving with a pre-selected offer (e.g. from home page)

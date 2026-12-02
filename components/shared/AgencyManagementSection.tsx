@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { User, UserRole } from '../../types';
-import { getAgencies, verifyInvitationCode, createJoinRequest, leaveAgency } from '../../services/apiService';
+import { getAgencies, verifyInvitationCode, createJoinRequest } from '../../services/apiService';
+import { leaveAgency } from '../../src/features/agencies/api';
+import { userAfterLeavingAgency } from '../../src/features/agencies/utils/leaveAgency';
 import { useAppContext } from '../../context/AppContext';
 import { useConfirmation } from '../../src/shared/hooks/useConfirmation';
 import { useNotification } from '../../src/shared/hooks/useNotification';
@@ -365,11 +367,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
       // Update user context immediately (including subscription downgrade if applicable)
       dispatch({
         type: 'UPDATE_USER',
-        payload: {
-          agencyName: t('agencies:badge.independentAgent', 'Independent Agent'),
-          agencyId: null,
-          ...(result.subscription ? { subscription: result.subscription } : {}),
-        }
+        payload: userAfterLeavingAgency(currentUser, result, t('agencies:badge.independentAgent', 'Independent Agent')),
       });
 
       // Notify SubscriptionManagement and other components to clear stale agency subscription data

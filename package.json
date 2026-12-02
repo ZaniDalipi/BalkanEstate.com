@@ -26,7 +26,8 @@
     "test:e2e:debug": "npx playwright test --debug",
     "test:all": "vitest run && npx playwright test",
     "sync:places": "node scripts/sync-place-catalog.mjs",
-    "check:boundaries": "node scripts/check-boundaries.mjs"
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "type-check": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@dicebear/collection": "^9.4.0",

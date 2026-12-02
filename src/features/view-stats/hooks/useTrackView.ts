@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { viewStatsApiClient, EntityType } from '@/src/data/api/ViewStatsApiClient';
+import { viewStatsApiClient, EntityType } from '@/src/features/analytics/data/viewStatsApi';
 import { API_URL } from '@/src/shared/api/config';
 
 interface UseTrackViewOptions {

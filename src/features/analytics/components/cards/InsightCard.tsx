@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { Insight } from '@/src/data/api/ViewStatsApiClient';
+import { Insight } from '@/src/features/analytics/data/viewStatsApi';
 import { INSIGHT_PRIORITY_CONFIG } from '@/src/features/analytics/constants';
 import { truncateText } from '@/src/features/analytics/utils/helpers';
 

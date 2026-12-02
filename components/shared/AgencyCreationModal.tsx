@@ -221,6 +221,8 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
         email: source.email || '',
         website: source.website || '',
         licenseNumber: source.licenseNumber || '',
+        // Was missing: the input then received undefined and lost the saved value.
+        registrationNumber: source.registrationNumber || '',
         yearsInBusiness: source.yearsInBusiness?.toString() || '',
         languages: source.languages || [],
         facebookUrl: source.facebookUrl || '',

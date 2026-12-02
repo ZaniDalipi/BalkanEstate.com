@@ -7,9 +7,10 @@ import { TrashIcon, MagnifyingGlassIcon, ChevronLeftIcon, ChevronRightIcon } fro
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 
-interface AdminBusinessListing extends BusinessListing {
+/** A listing as the admin API returns it: owner may be missing and includes the email. */
+interface AdminBusinessListing extends Omit<BusinessListing, 'owner'> {
   _id: string;
-  owner?: { name: string; email: string; avatarUrl?: string };
+  owner?: BusinessListing['owner'] & { email?: string };
 }
 
 const BusinessListingManager: React.FC = () => {

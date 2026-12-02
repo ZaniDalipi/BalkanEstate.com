@@ -38,7 +38,7 @@ const commonFields = {
 
 /** Run one listing through form → API → database → API → page. */
 const walkTheChain = (formState: Record<string, unknown>) => {
-    const submitted = stripAttributesForType(formState.propertyType, { ...commonFields, ...formState });
+    const submitted = stripAttributesForType(formState.propertyType, { ...commonFields, ...formState } as Record<string, unknown>);
     const requestBody = transformToBackendProperty(submitted as unknown as Property);
 
     const sanitizedBody: Record<string, unknown> = {};

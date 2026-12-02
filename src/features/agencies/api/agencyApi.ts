@@ -1,3 +1,4 @@
+import type { User } from '@/types';
 // Agencies API module
 // Handles all agency-related API calls
 
@@ -244,7 +245,23 @@ export const applyFeaturedCoupon = async (agencyId: string, couponCode: string):
 
 // --- Agent Self-Service ---
 
-export const leaveAgency = async (): Promise<{ message: string; user: { id: string; agencyId: null; agencyName: string } }> => {
+/** What `POST /agents/leave-agency` returns (agencyController.leaveAgency). */
+export interface LeaveAgencyResult {
+  message: string;
+  /** True when the agency-paid subscription was taken away on leaving. */
+  subscriptionRevoked: boolean;
+  user: { id: string; agencyId: null; agencyName: string };
+  /** The agent's own subscription after leaving, when they have one. */
+  subscription?: {
+    tier: NonNullable<User['subscription']>['tier'];
+    status: NonNullable<User['subscription']>['status'];
+    listingsLimit: number;
+    savedSearchesLimit: number;
+    promotionCoupons: { monthly: number; available: number; used: number; rollover: number };
+  };
+}
+
+export const leaveAgency = async (): Promise<LeaveAgencyResult> => {
   return apiRequest('/agents/leave-agency', {
     method: 'POST',
     requiresAuth: true,

@@ -8,7 +8,7 @@ import {
   ComparisonStats,
   DashboardResponse,
   ReportResponse,
-} from '@/src/data/api/ViewStatsApiClient';
+} from '@/src/features/analytics/data/viewStatsApi';
 
 // Query keys for React Query cache management
 export const viewStatsKeys = {

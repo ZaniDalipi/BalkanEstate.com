@@ -26,6 +26,8 @@ vi.mock('react-i18next', () => ({
         i18n: { language: 'en', changeLanguage: vi.fn() },
     }),
     Trans: ({ children }: { children?: React.ReactNode }) => children,
+    // Imported by the i18n setup the form pulls in; a no-op plugin is enough here.
+    initReactI18next: { type: '3rdParty', init: vi.fn() },
 }));
 
 // The map picker pulls in the Google Maps loader, which has nothing to do

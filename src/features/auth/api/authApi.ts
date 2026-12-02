@@ -9,6 +9,13 @@ import type { User, UserRole, LoginHistoryEntry } from '@/src/shared/types';
 
 // --- Authentication API ---
 
+/**
+ * The signed-in user from `/auth/me`. Unlike `checkAuth`, a failure is thrown
+ * and the session is left alone (used to refresh the user after a payment).
+ */
+export const fetchCurrentUser = (): Promise<{ user: User }> =>
+  apiRequest<{ user: User }>('/auth/me', { requiresAuth: true, encryptResponse: true });
+
 export const checkAuth = async (): Promise<User | null> => {
   try {
     const token = tokenService.getAccessToken();

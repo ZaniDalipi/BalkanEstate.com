@@ -14,7 +14,7 @@ const getSocket = (): Socket => {
       reconnectionDelayMax: 5000,
       reconnectionAttempts: 5,
       transports: ['websocket', 'polling'],
-      credentials: 'include',
+      // (A `credentials: 'include'` option used to sit here; socket.io ignores it, so it was removed.)
     });
   }
   return globalSocket;

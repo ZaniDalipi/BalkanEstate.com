@@ -26,7 +26,8 @@ export const MAX_VISIBLE_POIS = 300;
 export const POI_STYLE: Record<PoiCategory, { icon: SoftIconName; color: string }> = {
   transport: { icon: 'car', color: '#0EA5E9' },
   education: { icon: 'gradCap', color: '#6366F1' },
-  health: { icon: 'hospital', color: '#EF4444' },
+  // 'hospital' is a spec illustration, not a soft icon: the pin used to show a broken image.
+  health: { icon: 'heart', color: '#EF4444' },
   shopping: { icon: 'store', color: '#F59E0B' },
   park: { icon: 'tree', color: '#22C55E' },
   dining: { icon: 'wine', color: '#EC4899' },

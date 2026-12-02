@@ -4,6 +4,8 @@ export type ListingAdapterType = 'rss' | 'jsonFeed' | 'xmlFeed' | 'jsonLd' | 'cu
 
 export interface ListingSource {
   id: string;
+  /** When the owner accepted the scraping terms (HTML adapters only). */
+  acceptedTermsAt?: string;
   userId?: string;
   name: string;
   slug: string;

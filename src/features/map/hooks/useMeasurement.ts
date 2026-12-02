@@ -2,10 +2,10 @@
  * useMeasurement - Handles map measurement tools
  */
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { SaveMeasurementUseCase, GetMeasurementsUseCase } from '@/src/domain/usecases/measurement';
-import { measurementRepository } from '@/src/data/repositories/MeasurementRepository';
-import { MeasurementLimitExceededError, InvalidMeasurementError } from '@/src/domain/repositories/IMeasurementRepository';
-import { MEASUREMENT_LIMITS } from '@/src/domain/entities/Measurement';
+import { SaveMeasurementUseCase, GetMeasurementsUseCase } from '../measurement/domain/usecases';
+import { measurementRepository } from '../measurement/data/measurementRepository';
+import { MeasurementLimitExceededError, InvalidMeasurementError } from '../measurement/domain/measurementRepositoryContract';
+import { MEASUREMENT_LIMITS } from '../measurement/domain/measurement';
 
 export interface MeasurementPoint {
   lat: number;

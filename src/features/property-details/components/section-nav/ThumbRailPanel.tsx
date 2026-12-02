@@ -11,7 +11,8 @@ import type { NavSection } from './sectionDefs';
 import type { RailSide } from './sectionNavStore';
 import type { PanelLayout } from './thumbRailLayout';
 
-interface Props extends React.HTMLAttributes<HTMLDivElement> {
+// `onSelect` is this panel's own row callback, not the DOM select event.
+interface Props extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
   side: RailSide;
   geometry: PanelLayout;
   room: number;

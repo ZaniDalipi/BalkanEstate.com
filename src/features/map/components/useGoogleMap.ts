@@ -31,10 +31,10 @@ import { SmoothMarkerClusterer, ViewportClusterAlgorithm } from '../utils/smooth
 import { runInChunks } from '../utils/chunkedWork';
 import { nextMarkerArea, isInArea, type Area } from '../utils/markerArea';
 import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM } from '@/config/cadastreLayers';
-import { SaveMeasurementUseCase, GetMeasurementsUseCase } from '@/src/domain/usecases/measurement';
-import { measurementRepository } from '@/src/data/repositories/MeasurementRepository';
-import { MeasurementLimitExceededError, InvalidMeasurementError } from '@/src/domain/repositories/IMeasurementRepository';
-import { MEASUREMENT_LIMITS } from '@/src/domain/entities/Measurement';
+import { SaveMeasurementUseCase, GetMeasurementsUseCase } from '../measurement/domain/usecases';
+import { measurementRepository } from '../measurement/data/measurementRepository';
+import { MeasurementLimitExceededError, InvalidMeasurementError } from '../measurement/domain/measurementRepositoryContract';
+import { MEASUREMENT_LIMITS } from '../measurement/domain/measurement';
 import { validateCoordinates } from '@/shared/utils/validation';
 import {
   useGoogleMapLoader,

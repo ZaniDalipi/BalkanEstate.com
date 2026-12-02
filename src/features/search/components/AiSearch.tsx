@@ -20,16 +20,7 @@ import { paths } from '@/src/app/router/paths';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 
 // --- Web Speech API types ---
-interface SpeechRecognitionEvent extends Event { results: SpeechRecognitionResultList; resultIndex: number; }
-interface SpeechRecognitionErrorEvent extends Event { error: string; }
-interface SpeechRecognitionInstance extends EventTarget {
-    continuous: boolean; interimResults: boolean; lang: string;
-    start(): void; stop(): void; abort(): void;
-    onresult: ((event: SpeechRecognitionEvent) => void) | null;
-    onerror: ((event: SpeechRecognitionErrorEvent) => void) | null;
-    onend: (() => void) | null; onstart: (() => void) | null;
-}
-declare global { interface Window { SpeechRecognition: new () => SpeechRecognitionInstance; webkitSpeechRecognition: new () => SpeechRecognitionInstance; } }
+// Web Speech API types: src/types/speech-recognition.d.ts (shared with the business directory).
 
 // --- Balkan language map for speech recognition ---
 const BALKAN_SPEECH_LANGS: Record<string, string> = {
@@ -606,7 +597,7 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
     const [limitInfo, setLimitInfo] = useState<{ limit: number; used: number; remaining: number; resetDate: string } | null>(null);
     const chatEndRef = useRef<HTMLDivElement>(null);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
-    const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+    const recognitionRef = useRef<SpeechRecognition | null>(null);
     const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
     const isVoiceSessionRef = useRef(false);
 

@@ -191,7 +191,7 @@ export const useLocationSearch = ({
         id: `local:${match.country}:${match.city}:${match.name}`,
         title: canonicalPlaceName(match.name),
         subtitle: formatPlace(match, { context }).secondary,
-        source: 'local',
+        source: 'local' as const,
         lat: match.lat,
         lng: match.lng,
         distanceKm: match.distanceKm,

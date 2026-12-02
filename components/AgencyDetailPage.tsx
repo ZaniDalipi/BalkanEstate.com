@@ -18,6 +18,7 @@ import DefaultAvatar from './shared/DefaultAvatar';
 import UserAvatar from './shared/UserAvatar';
 import { formatPrice } from '../utils/currency';
 import { createJoinRequest, removeAgentFromAgency, addAgencyAdmin, removeAgencyAdmin, verifyInvitationCode, leaveAgency } from '../src/features/agencies/api';
+import { userAfterLeavingAgency } from '../src/features/agencies/utils/leaveAgency';
 import { Agency } from '../types';
 import { socketService } from '../services/socketService';
 import { tokenService } from '../src/shared/api/tokenService';
@@ -93,6 +94,9 @@ interface Agent {
 // Extended Agency type to include optional id and rating for compatibility
 interface ExtendedAgency extends Agency {
   id?: string;
+  /** Storage ids of the uploaded logo and cover, kept so a later upload can replace them. */
+  logoPublicId?: string;
+  coverImagePublicId?: string;
   rating?: number;
   promotionCoupons?: {
     monthly: number;
@@ -873,11 +877,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
       if (dispatch && currentUser) {
         dispatch({
           type: 'UPDATE_USER',
-          payload: {
-            agencyId: null,
-            agencyName: 'Independent Agent',
-            ...(response.subscription ? { subscription: response.subscription } : {}),
-          },
+          payload: userAfterLeavingAgency(currentUser, response, 'Independent Agent'),
         });
       }
 
@@ -2479,7 +2479,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                                   <button
                                     onClick={() => {
                                       navigator.clipboard.writeText(coupon.code);
-                                      success(t('coupons.codeCopied', 'Code copied!'));
+                                      success(t('coupons.codeCopied', 'Code copied!'), '');
                                     }}
                                     className="p-1 text-slate-400 hover:text-violet-600 transition-colors"
                                     title={t('coupons.copyCode', 'Copy code')}

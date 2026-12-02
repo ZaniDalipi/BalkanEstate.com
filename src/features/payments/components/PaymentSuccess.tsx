@@ -7,7 +7,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { verifyPayment as verifyPaymentApi, getSubscriptionStatus, type VerifyPaymentResponse } from '../api/paymentApi';
 import { PaymentProvider } from '@/config/paymentConfig';
 import { createAgency } from '@/features/agencies/api/agencyApi';
-import { authApiClient } from '@/src/data/api/AuthApiClient';
+import { fetchCurrentUser } from '@/src/features/auth/api/authApi';
 import { trackEcommerce, trackEvent } from '@/src/components/marketing/Analytics';
 import { propertyKeys } from '@/src/features/properties/api';
 import { tokenService } from '@/src/shared/api/tokenService';
@@ -184,7 +184,7 @@ const PaymentSuccess: React.FC = () => {
         });
 
         try {
-          const response = await authApiClient.getCurrentUser();
+          const response = await fetchCurrentUser();
           if (response && response.user) {
             dispatch({ type: 'SET_CURRENT_USER', payload: response.user });
           }
@@ -242,7 +242,7 @@ const PaymentSuccess: React.FC = () => {
 
         // Immediately refresh user data so the creator has dashboard access right away
         try {
-          const response = await authApiClient.getCurrentUser();
+          const response = await fetchCurrentUser();
           if (response && response.user) {
             dispatch({ type: 'SET_CURRENT_USER', payload: response.user });
           }

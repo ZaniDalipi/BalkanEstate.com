@@ -371,7 +371,6 @@ const PricingPage: React.FC = () => {
           {/* Special Offers */}
           {specialOffers.length > 0 && activeTab === 'listing' && (
             <SpecialOffersSection
-              t={t}
               dispatch={dispatch}
               isAuthenticated={state.isAuthenticated}
               specialOffers={specialOffers}

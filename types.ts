@@ -47,6 +47,8 @@ export type SellerType = 'any' | 'agent' | 'private';
 // --- Data Models ---
 
 export interface Seller {
+    /** The seller's user id, when the API includes it. */
+    id?: string;
     type: 'agent' | 'private';
     name: string;
     avatarUrl?: string;
@@ -96,7 +98,7 @@ export interface User {
     lng?: number;
     agencyName?: string;
     agentId?: string;
-    agencyId?: string; // Agency ID for agents
+    agencyId?: string | null; // Agency ID for agents; null right after leaving an agency
     licenseNumber?: string;
     licenseVerified?: boolean;
     licenseVerificationDate?: Date;
@@ -228,6 +230,8 @@ export interface Agent extends User {
 
 export interface Agency {
     _id: string;
+    /** Obfuscated id from the API's toJSON (most responses send both). */
+    id?: string;
     slug?: string;
     name: string;
     description?: string;

@@ -1,4 +1,4 @@
-import { Period } from '@/data/api/ViewStatsApiClient';
+import { Period } from '@/src/features/analytics/data/viewStatsApi';
 
 /**
  * Period options for analytics time range selector

@@ -12,6 +12,10 @@ export interface Product {
   billingPeriod?: string;
   trialPeriodDays?: number;
   features: string[];
+  /** Plan limits, as stored on the backend Product model. */
+  listingsLimit?: number;
+  promotionCoupons?: number;
+  teamMembersLimit?: number;
   targetRole: 'buyer' | 'seller' | 'agent' | 'all';
   displayOrder: number;
   badge?: string;

@@ -6,7 +6,7 @@ import {
   useMyPropertiesViewStats,
   useDownloadReport,
 } from '@/src/features/view-stats/hooks';
-import { Period } from '@/src/data/api/ViewStatsApiClient';
+import { Period } from '@/src/features/analytics/data/viewStatsApi';
 import { AppView } from '@/types';
 import { getMyListings } from '@/src/features/properties/api/propertyApi';
 import RentalDashboardStats from '@/src/features/rental/components/RentalDashboardStats';

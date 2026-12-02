@@ -34,6 +34,8 @@ export interface Property {
   parking?: number;
   description?: string;
   isPromoted?: boolean;
+  /** Set while promoted ("standard" when promoted from the admin table). */
+  promotionTier?: string;
   views?: number;
   imageUrl?: string;
   images?: PropertyImage[];
