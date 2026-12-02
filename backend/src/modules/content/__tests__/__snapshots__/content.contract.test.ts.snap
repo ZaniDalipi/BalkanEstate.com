@@ -1,0 +1,265 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`admin articles API lists every article, optionally by status 1`] = `
+{
+  "articles": [
+    {
+      "__v": 0,
+      "_id": "<id>",
+      "author": {
+        "_id": "<id>",
+        "email": "admin@content.test",
+        "name": "Ada Admin",
+      },
+      "category": "investment",
+      "content": "<p>Body text for the article.</p>",
+      "country": "Serbia",
+      "countryCode": "RS",
+      "coverImageFit": "cover",
+      "createdAt": "<date>",
+      "excerpt": "Where to invest.",
+      "isFeatured": false,
+      "publishedAt": "<date>",
+      "readTime": 1,
+      "slug": "investing-in-belgrade",
+      "status": "published",
+      "tags": [
+        "belgrade",
+        "prices",
+      ],
+      "title": "Investing in Belgrade (2026)",
+      "updatedAt": "<date>",
+      "viewCount": 0,
+    },
+    {
+      "__v": 0,
+      "_id": "<id>",
+      "author": {
+        "_id": "<id>",
+        "email": "admin@content.test",
+        "name": "Ada Admin",
+      },
+      "category": "market",
+      "content": "<p>Body text for the article.</p>",
+      "country": "Albania",
+      "countryCode": "AL",
+      "coverImageFit": "cover",
+      "createdAt": "<date>",
+      "excerpt": "Prices in Tirana rose.",
+      "isFeatured": true,
+      "publishedAt": "<date>",
+      "readTime": 1,
+      "slug": "tirana-prices-climb",
+      "status": "published",
+      "tags": [
+        "tirana",
+        "prices",
+      ],
+      "title": "Tirana prices climb",
+      "updatedAt": "<date>",
+      "viewCount": 5,
+    },
+    {
+      "__v": 0,
+      "_id": "<id>",
+      "author": {
+        "_id": "<id>",
+        "email": "admin@content.test",
+        "name": "Ada Admin",
+      },
+      "category": "guide",
+      "content": "<p>Body text for the article.</p>",
+      "coverImageFit": "cover",
+      "createdAt": "<date>",
+      "excerpt": "Not public yet.",
+      "isFeatured": false,
+      "readTime": 1,
+      "slug": "unfinished-draft",
+      "status": "draft",
+      "tags": [
+        "draft",
+      ],
+      "title": "Unfinished draft",
+      "updatedAt": "<date>",
+      "viewCount": 0,
+    },
+  ],
+  "pagination": {
+    "limit": 20,
+    "page": 1,
+    "total": 3,
+    "totalPages": 1,
+  },
+}
+`;
+
+exports[`public articles API lists published articles, featured first, without content 1`] = `
+{
+  "articles": [
+    {
+      "__v": 0,
+      "_id": "<id>",
+      "author": {
+        "_id": "<id>",
+        "avatarOptions": "{"top":"fixed"}",
+        "gender": "male",
+        "name": "Ada Admin",
+      },
+      "category": "market",
+      "country": "Albania",
+      "countryCode": "AL",
+      "coverImageFit": "cover",
+      "createdAt": "<date>",
+      "excerpt": "Prices in Tirana rose.",
+      "isFeatured": true,
+      "publishedAt": "<date>",
+      "readTime": 1,
+      "slug": "tirana-prices-climb",
+      "status": "published",
+      "tags": [
+        "tirana",
+        "prices",
+      ],
+      "title": "Tirana prices climb",
+      "updatedAt": "<date>",
+      "viewCount": 5,
+    },
+    {
+      "__v": 0,
+      "_id": "<id>",
+      "author": {
+        "_id": "<id>",
+        "avatarOptions": "{"top":"fixed"}",
+        "gender": "male",
+        "name": "Ada Admin",
+      },
+      "category": "investment",
+      "country": "Serbia",
+      "countryCode": "RS",
+      "coverImageFit": "cover",
+      "createdAt": "<date>",
+      "excerpt": "Where to invest.",
+      "isFeatured": false,
+      "publishedAt": "<date>",
+      "readTime": 1,
+      "slug": "investing-in-belgrade",
+      "status": "published",
+      "tags": [
+        "belgrade",
+        "prices",
+      ],
+      "title": "Investing in Belgrade (2026)",
+      "updatedAt": "<date>",
+      "viewCount": 0,
+    },
+  ],
+  "pagination": {
+    "limit": 12,
+    "page": 1,
+    "total": 2,
+    "totalPages": 1,
+  },
+}
+`;
+
+exports[`public articles API returns a published article by slug, and 404 for drafts and malformed slugs 1`] = `
+{
+  "article": {
+    "__v": 0,
+    "_id": "<id>",
+    "author": {
+      "_id": "<id>",
+      "avatarOptions": "{"top":"fixed"}",
+      "gender": "male",
+      "name": "Ada Admin",
+    },
+    "category": "market",
+    "content": "<p>Body text for the article.</p>",
+    "country": "Albania",
+    "countryCode": "AL",
+    "coverImageFit": "cover",
+    "createdAt": "<date>",
+    "excerpt": "Prices in Tirana rose.",
+    "isFeatured": true,
+    "publishedAt": "<date>",
+    "readTime": 1,
+    "slug": "tirana-prices-climb",
+    "status": "published",
+    "tags": [
+      "tirana",
+      "prices",
+    ],
+    "title": "Tirana prices climb",
+    "updatedAt": "<date>",
+    "viewCount": 5,
+  },
+}
+`;
+
+exports[`public articles API returns facets: categories, countries and tags of published articles 1`] = `
+{
+  "categories": [
+    {
+      "count": 1,
+      "name": "investment",
+    },
+    {
+      "count": 1,
+      "name": "market",
+    },
+  ],
+  "countries": [
+    {
+      "count": 1,
+      "name": "Albania",
+    },
+    {
+      "count": 1,
+      "name": "Serbia",
+    },
+  ],
+}
+`;
+
+exports[`public news API lists news newest first with pagination, filtered by country 1`] = `
+{
+  "articles": [
+    {
+      "__v": 0,
+      "_id": "<id>",
+      "category": "market",
+      "country": "Albania",
+      "countryCode": "AL",
+      "createdAt": "<date>",
+      "excerpt": "Growth continues.",
+      "fetchedAt": "<date>",
+      "publishedAt": "<date>",
+      "source": "Example News",
+      "sourceUrl": "https://news.example/a",
+      "title": "Albania housing market grows",
+      "updatedAt": "<date>",
+    },
+    {
+      "__v": 0,
+      "_id": "<id>",
+      "category": "investment",
+      "country": "Serbia",
+      "countryCode": "RS",
+      "createdAt": "<date>",
+      "excerpt": "From long ago.",
+      "fetchedAt": "<date>",
+      "publishedAt": "<date>",
+      "source": "Example News",
+      "sourceUrl": "https://news.example/b",
+      "title": "Old Serbia property story",
+      "updatedAt": "<date>",
+    },
+  ],
+  "pagination": {
+    "limit": 12,
+    "page": 1,
+    "total": 2,
+    "totalPages": 1,
+  },
+}
+`;
