@@ -13,7 +13,7 @@ import { runWeeklyStatsJobs } from '../jobs/weeklyStatsJob';
 import { processNewListingAlerts, processPriceDropAlerts } from '../jobs/propertyAlertsJob';
 import { sendHotHourRecommendations, cleanupOldPatterns } from '../services/proBuyerEmailService';
 import { processMonthlyCouponRefresh } from '../services/monthlyCouponService';
-import { fetchAndStoreNews, cleanupOldNews } from '../services/newsService';
+import { fetchAndStoreNews, cleanupOldNews } from '../modules/content';
 import { cleanupOrphanedTempImages } from '../services/mediaService';
 import { runMediaRetention } from '../services/media/mediaRetentionService';
 import { startPropertyStatsJob, stopPropertyStatsJob } from '../jobs/computePropertyStatsJob';

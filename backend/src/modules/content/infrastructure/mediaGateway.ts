@@ -1,0 +1,30 @@
+/**
+ * Image storage for articles and news covers, through the shared media
+ * service (Cloudflare R2). Loaded lazily, as the former handlers did, so the
+ * module does not load the storage client until an image is touched.
+ */
+const media = () => import('../../../services/mediaService');
+
+export const mediaGateway = {
+  /** Never throws (the media service swallows storage errors). */
+  async deleteImage(publicId: string): Promise<void> {
+    await (await media()).deleteImage(publicId);
+  },
+
+  /** Never throws. */
+  async deleteImages(publicIds: string[]): Promise<void> {
+    await (await media()).deleteImages(publicIds);
+  },
+
+  /** Store an uploaded article image (resized to fit 1920×1080). */
+  async uploadArticleImage(buffer: Buffer, userId: string): Promise<{ url: string; publicId: string }> {
+    const result = await (await media()).uploadImage(buffer, {
+      userId,
+      // Same storage type as before; articles have no type of their own.
+      type: 'listing' as never,
+      maxWidth: 1920,
+      maxHeight: 1080,
+    });
+    return { url: result.url, publicId: result.publicId };
+  },
+};

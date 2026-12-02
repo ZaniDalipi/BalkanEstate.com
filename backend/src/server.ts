@@ -131,8 +131,7 @@ import fileRoutes from './routes/fileRoutes';
 import routingRoutes from './routes/routingRoutes';
 import terrainRoutes from './routes/terrainRoutes';
 import mapProxyRoutes from './routes/mapProxyRoutes';
-import newsRoutes from './routes/newsRoutes';
-import articleRoutes from './routes/articleRoutes';
+import { articleRouter, newsRouter } from './modules/content';
 import testimonialRoutes from './routes/testimonialRoutes';
 import pushRoutes from './routes/pushRoutes';
 import businessListingRoutes from './routes/businessListingRoutes';
@@ -409,8 +408,8 @@ app.use('/api/routing', routingRoutes); // Travel routes visitor → business (O
 app.use('/api/terrain', terrainRoutes); // Elevation grid for the map's slope tool (Terrain Tiles, IP rate limited)
 app.use('/api/map', mapProxyRoutes); // Weather tile & FIRMS WMS proxy (API keys server-side)
 app.use('/api/files', fileRoutes); // File access with storage access policy (ownership-based)
-app.use('/api/news', newsRoutes); // Public real estate news
-app.use('/api/articles', articleRoutes); // Public blog articles
+app.use('/api/news', newsRouter); // Public real estate news (modules/content)
+app.use('/api/articles', articleRouter); // Public blog articles (modules/content)
 app.use('/api/testimonials', testimonialRoutes); // User testimonials (submit + public list)
 app.use('/api/push', pushRoutes); // Push notification subscriptions
 app.use('/api/business-listings', businessListingRoutes); // Business directory listings

@@ -4,7 +4,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import { findGalleryCity, pickNewsCover, usableImageUrl, type GalleryCity } from '../services/news/newsCover';
+import { findGalleryCity, pickNewsCover, usableImageUrl, type GalleryCity } from '../modules/content/domain/newsCover';
 
 const gallery: GalleryCity[] = [
   { city: 'Tirana', country: 'Albania', imageUrl: 'https://res.cloudinary.com/demo/image/upload/v1/tirana.jpg' },

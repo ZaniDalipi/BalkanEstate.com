@@ -1,8 +1,12 @@
 /**
  * Content module (blog articles + real-estate news): public API.
  *
- * Batch 1 boundary: re-exports the existing routers so callers and the
- * contract tests depend on this module before its internals move.
+ * Other code imports from here only, never from the module's folders.
+ *   articleRouter        → mount at /api/articles
+ *   newsRouter           → mount at /api/news
+ *   adminContentRouter   → mount inside the admin router (/api/admin)
+ *   fetchAndStoreNews,
+ *   cleanupOldNews       → scheduled jobs (cron/index.ts)
  */
-export { default as articleRouter } from '../../routes/articleRoutes';
-export { default as newsRouter } from '../../routes/newsRoutes';
+export { articleRouter, newsRouter, adminContentRouter } from './presentation/contentRoutes';
+export { fetchAndStoreNews, cleanupOldNews } from './application/newsIngestion';
