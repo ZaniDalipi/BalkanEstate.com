@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { fetchLatestNews, type NewsApiItem } from '@/src/features/blog';
+import { articleKeys, fetchLatestNews, type NewsApiItem } from '@/src/features/blog';
 
 export interface NewsItem {
   id: string;
@@ -162,7 +162,7 @@ export function useRealEstateNews() {
   const [selectedCountry, setSelectedCountry] = useState('All');
 
   const { data: allNews = [], isPending } = useQuery<NewsItem[]>({
-    queryKey: ['realEstateNews'],
+    queryKey: articleKeys.news(),
     queryFn: fetchNews,
     staleTime: 15 * 60 * 1000,
     gcTime: 60 * 60 * 1000,

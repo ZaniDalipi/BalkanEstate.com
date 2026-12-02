@@ -1,6 +1,6 @@
 # Dependency Rules — BalkanEstateAI
 
-> Phase 1 deliverable. These rules apply to **new and migrated code** from Phase 2 onwards. Existing violations are listed in [DEPENDENCY_ANALYSIS.md](DEPENDENCY_ANALYSIS.md) and are removed batch by batch, not all at once.
+> Phase 1 deliverable, updated in Phase 2 with what the pilot implemented. These rules apply to **new and migrated code** from Phase 2 onwards. Existing violations are listed in [DEPENDENCY_ANALYSIS.md](DEPENDENCY_ANALYSIS.md) and are removed batch by batch, not all at once.
 > Until a checker exists (§5), reviewers enforce them in PRs.
 
 ## 1. Frontend layers
@@ -28,7 +28,7 @@ flowchart TB
 | `src/infrastructure` | ✗ | ✗ | ✗ | ✓ (types and utils only) | ✓ |
 
 Rules:
-1. **F1 — Public API.** A feature exposes what others may use through `features/<f>/index.ts`. The router imports pages from there through `lazy(() => import('@/src/features/<f>'))`, or from a `pages.ts` re-export when lazy chunking needs one module per page.
+1. **F1 — Public API.** A feature exposes what others may use through `features/<f>/index.ts` (hooks, API functions, types; **no pages**). Each routed or lazily loaded page has its own entry file `features/<f>/<Page>.page.ts` (`export { default } from './presentation/pages/<Page>'`). The router, `routePreload.ts` and other features import those, so each page keeps its own chunk. *(Phase 2: a `pages.ts` exporting several pages was rejected because a dynamic import of it bundles all of them together.)*
 2. **F2 — No cycles between features.** If A imports B, B must not import A. Code both need moves to `shared` (when it's generic) or to one owner that exposes it.
 3. **F3 — `shared` is domain-free.** If a file mentions a domain concept (subscription, residence, villa, agency, promotion), it does not belong in `shared`.
 4. **F4 — One HTTP path.** Only `src/infrastructure/http` calls `fetch` for our API. Features call it through `features/<f>/api/*Api.ts`. Raw `fetch` is allowed only for third-party URLs, and those calls live in the feature's `api/` too.
@@ -72,7 +72,7 @@ flowchart TB
 
 Rules:
 1. **B1 — Routes are thin.** A route line holds path, middleware and handler, nothing else. No `await Model.` in route files.
-2. **B2 — Controllers map HTTP.** They read `req`, call one service function, and shape `res`. They throw `AppError` and don't catch it (wrapped in `asyncHandler`). No model imports in **new or migrated** controllers.
+2. **B2 — Controllers map HTTP.** They read `req`, call one service function, and shape `res`. Errors are handled by `handle(fn, fallbackMessage)` from `backend/src/shared/http` (implemented in Phase 2 instead of a bare `asyncHandler`): an `AppError` becomes its status and body, anything else a 500 with the endpoint's existing message. No model imports in **new or migrated** controllers.
 3. **B3 — Services own rules and transactions.** A write that touches more than one document goes through `withOptionalTransaction`. Services don't import `express`.
 4. **B4 — Modules talk through `index.ts`.** Module A may call module B's exported service functions. It may not import B's controller or routes, and should avoid importing B's models directly (call B's service instead) unless B exposes a read helper.
 5. **B5 — Infrastructure is replaceable.** Email, storage, AI, payments, geo and push are called only through `infrastructure/<x>/index.ts`. No vendor SDK imports outside `infrastructure/`.
@@ -92,11 +92,22 @@ Rules:
 - Legacy re-export shims at old paths (`types.ts`, `constants.ts`, moved components). Each shim has a `@deprecated` JSDoc and is removed once its importer count reaches 0.
 - `features/admin` may import other features' public APIs widely; it is a composition feature. It must not import their internals.
 
-## 5. Enforcement (proposal, decision in Phase 3)
-| Option | New dependency? | Notes |
-|---|---|---|
-| ESLint + `eslint-plugin-boundaries` or `no-restricted-imports` | Yes (ESLint isn't installed today) | Also enables the rules against literal `queryKey` and `console` |
-| `dependency-cruiser` with a rules file | Yes | Best for cycle detection; produces graphs |
-| A small node script in `scripts/` over the TS import graph | No | The same approach as this audit; enough for F2, F3, F10 and B1 |
+## 5. Enforcement
 
-Recommendation: start with the **script** in Phase 2 (no new dependency), and decide on ESLint in Phase 3, since a linter is a broader decision.
+**Implemented in Phase 2:** `scripts/check-boundaries.mjs` (`npm run check:boundaries`, no new dependency). For each **migrated** module listed in its `MODULES` config it checks:
+
+| Check | Example it reports |
+|---|---|
+| Public API: outside code imports only `index.ts` or `*.page.ts` | `src/x.ts → '@/src/features/blog/data/articlesApi'` |
+| Layer direction and allowed packages per layer | blog `domain` importing `react`; content `domain` importing `mongoose`; `application` importing `express` |
+| Code outside the module, per layer | blog `data` may only use `src/shared/api` |
+| Legacy root imports, with a listed exception and its reason | blog → `components/shared/UserAvatar` (allowed until Phase 3) |
+| Import cycles inside the module | `domain/a.ts → domain/b.ts → domain/a.ts` |
+
+It scans the whole repo (about 3,200 files), so legacy code is checked only for how it reaches into migrated modules. It was verified by planting four violations, all reported, then removing them. Add each newly migrated module to `MODULES`.
+
+**Not yet:** it doesn't run in CI (CI changes are a Phase 3 decision, D7), and there is no ESLint. Adopting `eslint-plugin-boundaries` or `dependency-cruiser` remains a Phase 3 decision; the script's config maps directly onto either.
+
+### Test locations
+- Frontend: `src/features/<f>/tests/` (vitest includes `src/**`).
+- Backend: `backend/src/modules/<m>/__tests__/`. The folder is named `__tests__` because that's what jest's `testMatch` (`**/__tests__/**/*.test.ts`) picks up. A `tests/` folder would silently never run, as `backend/src/tests` shows.

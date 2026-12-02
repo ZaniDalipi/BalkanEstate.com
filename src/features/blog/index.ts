@@ -10,6 +10,8 @@ export type {
 } from './domain/article';
 export { ARTICLE_CATEGORIES } from './domain/article';
 export type { NewsApiItem } from './data/articlesApi';
+/** Query keys, for features that read or invalidate blog/news data. */
+export { articleKeys } from './data/articleKeys';
 export { useArticles } from './presentation/hooks/useArticles';
 
 import { articlesApi } from './data/articlesApi';
