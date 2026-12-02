@@ -16,7 +16,7 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en' },
   }),
 }));
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (url: string) => {
     if (h.total instanceof Error) return Promise.reject(h.total);
     return Promise.resolve(url.startsWith('/properties') ? { pagination: { total: h.total } } : { total: 3 });

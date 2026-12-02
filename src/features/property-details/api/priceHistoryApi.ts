@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { PropertyPriceHistoryResponse } from '@/src/shared/types';
 
 export async function getPropertyPriceHistory(propertyId: string): Promise<PropertyPriceHistoryResponse> {

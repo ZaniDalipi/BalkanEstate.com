@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { HostOpenHouse, OpenHouse, OpenHouseDraft, RsvpInput } from '../types';
 
 // `requiresAuth` only adds the token when there is one: signed-in visitors

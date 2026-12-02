@@ -12,7 +12,7 @@ import {
   isNavigationNeeded,
   resolveRoute,
 } from '@/app/navigation/sidebarNavigation';
-import { createLogger } from '@/shared/utils/logger';
+import { createLogger } from '../../src/infrastructure/monitoring/logger';
 import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '../../constants';
 import LanguageSwitcher from '../../src/components/LanguageSwitcher';
 import UserAvatar from './UserAvatar';

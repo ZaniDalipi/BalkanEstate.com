@@ -10,7 +10,7 @@ import { createAgency } from '@/features/agencies/api/agencyApi';
 import { fetchCurrentUser } from '@/src/features/auth/api/authApi';
 import { trackEcommerce, trackEvent } from '@/src/components/marketing/Analytics';
 import { propertyKeys } from '@/src/features/properties/api';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { clearAgencyDraft } from '@/src/features/agencies/utils/agencyDraft';

@@ -2,7 +2,7 @@
 // This ensures API keys are never exposed in the browser bundle
 
 import { Property, PropertyImageTag, ChatMessage, AiSearchQuery, Filters } from '../types';
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, uploadRequest } from '../src/infrastructure/api';
 import type { LatLngBounds } from 'leaflet';
 
 export interface ImageTag {

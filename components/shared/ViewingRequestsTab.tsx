@@ -1,9 +1,9 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { API_URL } from '../../src/shared/api/config';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
-import { tokenService } from '../../src/shared/api/tokenService';
+import { API_URL } from '../../src/infrastructure/api/config';
+import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
+import { tokenService } from '../../src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

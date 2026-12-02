@@ -6,7 +6,7 @@ import { createAgency } from '@/src/features/agencies/api/agencyApi';
 import Footer from '@/components/shared/Footer';
 import { ArrowLeftIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { validatePaymentRedirectUrl } from '@/src/utils/security';
 import { replacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import { navigate } from '@/src/app/router/navigation';

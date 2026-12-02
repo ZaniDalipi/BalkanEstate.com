@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
-import { uploadRequest } from '@/src/shared/api/httpClient';
+import { uploadRequest } from '@/src/infrastructure/api/httpClient';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/config/seededCityImages';
 import { validateVillaDestination } from '@/src/shared/utils/validation';

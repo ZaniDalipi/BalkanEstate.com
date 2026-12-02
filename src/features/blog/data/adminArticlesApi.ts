@@ -2,7 +2,7 @@
  * Admin article API (`/api/admin/articles…`). Signed-in requests through the
  * shared `httpClient`: bearer token, refresh on 401, CSRF header on writes.
  */
-import { apiRequest, uploadRequest } from '@/src/shared/api/httpClient';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api/httpClient';
 import type { ArticleCategory, ArticleDetail, ArticleStatus } from '../domain/article';
 
 export const ADMIN_PAGE_SIZE = 20;

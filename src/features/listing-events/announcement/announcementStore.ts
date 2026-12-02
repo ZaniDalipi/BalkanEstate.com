@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { safeLocalStorage } from '@/src/app/store/safeLocalStorage';
+import { safeLocalStorage } from '@/src/infrastructure/storage/safeLocalStorage';
 import type { AnnouncementMemory } from './announcementRules';
 
 interface AnnouncementState extends AnnouncementMemory {

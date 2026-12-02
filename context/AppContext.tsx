@@ -23,9 +23,9 @@ import {
   updateSavedSearchAccessTime as apiUpdateSavedSearchAccessTime
 } from '../services/apiService';
 import { MUNICIPALITY_DATA } from '../services/propertyService';
-import { socketService } from '../services/socketService';
+import { socketService } from '../src/infrastructure/realtime/socketService';
 import { notificationService } from '../services/notificationService';
-import { tokenService, hasLikelyValidSession } from '../src/shared/api/tokenService';
+import { tokenService, hasLikelyValidSession } from '../src/infrastructure/api/tokenService';
 import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';
 import { queryClient } from '../src/app/config/queryClient';

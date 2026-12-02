@@ -1,7 +1,7 @@
 // Conversation API: messaging endpoints, through the shared httpClient
 // (bearer token, refresh on 401, CSRF on writes).
 
-import { apiRequest, uploadRequest } from '@/src/shared/api/httpClient';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api/httpClient';
 
 const auth = { requiresAuth: true } as const;
 

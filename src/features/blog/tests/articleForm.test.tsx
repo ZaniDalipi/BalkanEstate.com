@@ -6,8 +6,8 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import ArticleManagerForm from '../presentation/admin/ArticleManagerForm';
-import { tokenService } from '@/src/shared/api/tokenService';
-import { API_URL } from '@/src/shared/api/config';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
+import { API_URL } from '@/src/infrastructure/api/config';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

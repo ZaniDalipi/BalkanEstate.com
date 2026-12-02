@@ -3,7 +3,7 @@
 
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { safeLocalStorage } from '@/src/app/store/safeLocalStorage';
+import { safeLocalStorage } from '@/src/infrastructure/storage/safeLocalStorage';
 
 export type RailSide = 'left' | 'right';
 /** always: a thin rail stays on the edge · scroll: it steps aside while scrolling · hidden: only a small tab. */

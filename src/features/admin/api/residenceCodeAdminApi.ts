@@ -1,5 +1,5 @@
 /** Admin › Residences › Unlock codes: codes that unlock a Residence Pass or extra buildings. */
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export type ResidenceCodeKind = 'pass' | 'extra_building';
 export type ResidenceCodeStatus = 'active' | 'used' | 'expired' | 'disabled' | 'scheduled';

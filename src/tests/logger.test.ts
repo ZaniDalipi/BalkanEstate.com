@@ -9,7 +9,7 @@ import {
   configureLogger,
   disableLogging,
   enableLogging,
-} from '../shared/utils/logger';
+} from '../infrastructure/monitoring/logger';
 
 describe('createLogger', () => {
   let consoleSpy: {

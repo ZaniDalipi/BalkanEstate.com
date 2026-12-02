@@ -1,9 +1,9 @@
 import { io, Socket } from 'socket.io-client';
-import { Message } from '../types';
+import { Message } from '../../../types';
 
 // Property event types for real-time updates
 export interface PropertyEvent {
-  property?: any;
+  property?: unknown;
   propertyId?: string;
   timestamp: string;
 }
@@ -18,16 +18,25 @@ export interface PropertyBulkEvent {
   timestamp: string;
 }
 
+/** A user or agency update pushed by the server; `type` says what happened. */
+export interface RealtimeUpdate {
+  type?: string;
+  [field: string]: unknown;
+}
+
+/** A handler for a payload whose shape the subscriber declares (socket payloads are untyped JSON). */
+type AnyPayloadHandler = (data: unknown) => void;
+
 class SocketService {
   private socket: Socket | null = null;
   private messageHandlers: Map<string, Set<(message: Message) => void>> = new Map();
   private typingHandlers: Map<string, Set<(data: { userId: string; isTyping: boolean }) => void>> = new Map();
   private readHandlers: Map<string, Set<(data: { messageIds: string[]; readBy: string }) => void>> = new Map();
-  private conversationHandlers: Set<(conversation: any) => void> = new Set();
+  private conversationHandlers: Set<(conversation: unknown) => void> = new Set();
   private deleteHandlers: Set<(conversationId: string) => void> = new Set();
-  private userUpdateHandlers: Set<(data: any) => void> = new Set();
-  private agencyUpdateHandlers: Map<string, Set<(data: any) => void>> = new Map();
-  private newNotificationHandlers: Set<(data: any) => void> = new Set();
+  private userUpdateHandlers: Set<(data: RealtimeUpdate) => void> = new Set();
+  private agencyUpdateHandlers: Map<string, Set<(data: RealtimeUpdate) => void>> = new Map();
+  private newNotificationHandlers: Set<AnyPayloadHandler> = new Set();
   private globalMessageHandlers: Set<(data: { conversationId: string; message: Message }) => void> = new Set();
   private currentUserId: string | null = null;
 
@@ -96,7 +105,7 @@ class SocketService {
     });
 
     // Handle real-time notification events
-    this.socket.on('new-notification', (data: any) => {
+    this.socket.on('new-notification', (data: unknown) => {
       this.newNotificationHandlers.forEach(handler => handler(data));
     });
 
@@ -117,7 +126,7 @@ class SocketService {
     });
 
     // Handle new conversations
-    this.socket.on('new-conversation', (conversation: any) => {
+    this.socket.on('new-conversation', (conversation: unknown) => {
       // New conversation received
       this.conversationHandlers.forEach(handler => handler(conversation));
     });
@@ -129,7 +138,7 @@ class SocketService {
 
     // Handle user updates (agency joins, profile changes, etc.)
     if (this.currentUserId) {
-      this.socket.on(`user-update-${this.currentUserId}`, (data: any) => {
+      this.socket.on(`user-update-${this.currentUserId}`, (data: RealtimeUpdate) => {
         // User update received
         this.userUpdateHandlers.forEach(handler => handler(data));
       });
@@ -245,7 +254,7 @@ class SocketService {
   }
 
   // Subscribe to new conversations
-  onNewConversation(handler: (conversation: any) => void) {
+  onNewConversation(handler: (conversation: unknown) => void) {
     this.conversationHandlers.add(handler);
 
     return () => {
@@ -263,7 +272,7 @@ class SocketService {
   }
 
   // Subscribe to user updates
-  onUserUpdate(handler: (data: any) => void) {
+  onUserUpdate(handler: (data: RealtimeUpdate) => void) {
     this.userUpdateHandlers.add(handler);
 
     return () => {
@@ -277,7 +286,7 @@ class SocketService {
 
     // If already connected, start listening for user-specific events
     if (this.socket?.connected && userId) {
-      this.socket.on(`user-update-${userId}`, (data: any) => {
+      this.socket.on(`user-update-${userId}`, (data: RealtimeUpdate) => {
         // User update received
         this.userUpdateHandlers.forEach(handler => handler(data));
       });
@@ -285,13 +294,13 @@ class SocketService {
   }
 
   // Subscribe to agency updates
-  onAgencyUpdate(agencyId: string, handler: (data: any) => void) {
+  onAgencyUpdate(agencyId: string, handler: (data: RealtimeUpdate) => void) {
     if (!this.agencyUpdateHandlers.has(agencyId)) {
       this.agencyUpdateHandlers.set(agencyId, new Set());
 
       // Start listening to this agency's events if socket is connected
       if (this.socket?.connected) {
-        this.socket.on(`agency-update-${agencyId}`, (data: any) => {
+        this.socket.on(`agency-update-${agencyId}`, (data: RealtimeUpdate) => {
           // Agency update received
           const handlers = this.agencyUpdateHandlers.get(agencyId);
           if (handlers) {
@@ -380,9 +389,10 @@ class SocketService {
   }
 
   /** Subscribe to real-time notification events from the backend */
-  onNewNotification(handler: (data: any) => void) {
-    this.newNotificationHandlers.add(handler);
-    return () => { this.newNotificationHandlers.delete(handler); };
+  onNewNotification<T>(handler: (data: T) => void) {
+    const h = handler as AnyPayloadHandler;
+    this.newNotificationHandlers.add(h);
+    return () => { this.newNotificationHandlers.delete(h); };
   }
 
   /** Subscribe to ALL incoming messages across all conversations */

@@ -8,9 +8,9 @@ import { useAppContext } from '../../context/AppContext';
 import { useConfirmation } from '../../src/shared/hooks/useConfirmation';
 import { useNotification } from '../../src/shared/hooks/useNotification';
 import { TicketIcon, CheckCircleIcon, ExclamationTriangleIcon, ArrowRightIcon } from '../../constants';
-import { API_URL } from '../../src/shared/api/config';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
-import { tokenService } from '../../src/shared/api/tokenService';
+import { API_URL } from '../../src/infrastructure/api/config';
+import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
+import { tokenService } from '../../src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

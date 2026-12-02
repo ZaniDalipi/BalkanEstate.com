@@ -7,6 +7,7 @@ import {
   generateResponseKey,
   decryptResponse,
   invalidatePublicKey,
+  isEncryptedPayload,
   type ResponseKeyInfo,
 } from './payloadEncryption';
 
@@ -46,9 +47,22 @@ export const ensureCsrfToken = (): Promise<void> => {
   return _csrfBootstrap;
 };
 
+/** Fields the server's JSON error body may carry. */
+interface ErrorBody {
+  message?: string;
+  code?: string | null;
+}
+
+/** Error thrown for a non-2xx answer: read `statusCode` (and `code`), never the message text. */
+const httpError = (message: string, statusCode: number, body: ErrorBody, withDetails = true): Error =>
+  Object.assign(new Error(message), withDetails
+    ? { code: body.code || null, statusCode, details: body }
+    : { statusCode });
+
 export interface RequestOptions {
   method?: string;
-  body?: any;
+  /** Sent as JSON. */
+  body?: unknown;
   headers?: Record<string, string>;
   requiresAuth?: boolean;
   /** Encrypt the server response (only use for sensitive endpoints like auth, profile) */
@@ -153,60 +167,52 @@ export const apiRequest = async <T>(
     config.body = JSON.stringify(body);
   }
 
-  try {
-    const response = await fetch(`${API_URL}${endpoint}`, config);
+  const response = await fetch(`${API_URL}${endpoint}`, config);
 
-    // Handle non-JSON responses
-    const contentType = response.headers.get('content-type');
-    const isJson = contentType && contentType.includes('application/json');
+  // Handle non-JSON responses
+  const contentType = response.headers.get('content-type');
+  const isJson = contentType && contentType.includes('application/json');
 
-    // Handle 401 Unauthorized - try to refresh token
-    if (response.status === 401 && requiresAuth && retryCount === 0) {
-      const newAccessToken = await refreshAccessToken();
+  // Handle 401 Unauthorized - try to refresh token
+  if (response.status === 401 && requiresAuth && retryCount === 0) {
+    const newAccessToken = await refreshAccessToken();
 
-      if (newAccessToken) {
-        return apiRequest<T>(endpoint, options, 1);
-      } else {
-        tokenService.clearTokens();
-        // Emit custom event for session expiration
-        window.dispatchEvent(new CustomEvent('session-expired'));
-        throw new Error('Session expired. Please login again.');
-      }
+    if (newAccessToken) {
+      return apiRequest<T>(endpoint, options, 1);
+    } else {
+      tokenService.clearTokens();
+      // Emit custom event for session expiration
+      window.dispatchEvent(new CustomEvent('session-expired'));
+      throw new Error('Session expired. Please login again.');
     }
-
-    if (!response.ok) {
-      const rawError = isJson ? await response.json() : { message: response.statusText };
-      let error = rawError;
-      if (keyInfo && rawError?.__encrypted) {
-        try { error = await decryptResponse(rawError, keyInfo.rawKey); } catch { /* use raw */ }
-      }
-      const err: any = new Error(error.message || 'An error occurred');
-      err.code = error.code || null;
-      err.statusCode = response.status;
-      err.details = error;
-      throw err;
-    }
-
-    const rawData = isJson ? await response.json() : ({} as any);
-
-    // Decrypt response if it came back encrypted
-    if (keyInfo && rawData?.__encrypted) {
-      try {
-        return await decryptResponse(rawData, keyInfo.rawKey) as T;
-      } catch {
-        // Key mismatch (server restarted?) — invalidate and retry once
-        invalidatePublicKey();
-        if (retryCount === 0) {
-          return apiRequest<T>(endpoint, options, 1);
-        }
-        throw new Error('Failed to decrypt server response');
-      }
-    }
-
-    return rawData as T;
-  } catch (error: any) {
-    throw error;
   }
+
+  if (!response.ok) {
+    const rawError: unknown = isJson ? await response.json() : { message: response.statusText };
+    let error = rawError as ErrorBody;
+    if (keyInfo && isEncryptedPayload(rawError)) {
+      try { error = await decryptResponse(rawError, keyInfo.rawKey) as ErrorBody; } catch { /* use raw */ }
+    }
+    throw httpError(error.message || 'An error occurred', response.status, error);
+  }
+
+  const rawData: unknown = isJson ? await response.json() : {};
+
+  // Decrypt response if it came back encrypted
+  if (keyInfo && isEncryptedPayload(rawData)) {
+    try {
+      return await decryptResponse(rawData, keyInfo.rawKey) as T;
+    } catch {
+      // Key mismatch (server restarted?) — invalidate and retry once
+      invalidatePublicKey();
+      if (retryCount === 0) {
+        return apiRequest<T>(endpoint, options, 1);
+      }
+      throw new Error('Failed to decrypt server response');
+    }
+  }
+
+  return rawData as T;
 };
 
 // Helper for file uploads with automatic token refresh
@@ -317,10 +323,8 @@ export const blobRequest = async (
 
   if (!response.ok) {
     const isJson = response.headers.get('content-type')?.includes('application/json');
-    const data = isJson ? await response.json().catch(() => ({})) : {};
-    const err: any = new Error(data.message || response.statusText || 'Request failed');
-    err.statusCode = response.status;
-    throw err;
+    const data: ErrorBody = isJson ? await response.json().catch(() => ({})) : {};
+    throw httpError(data.message || response.statusText || 'Request failed', response.status, data, false);
   }
 
   return { blob: await response.blob(), headers: response.headers };

@@ -17,7 +17,7 @@ import {
 import { Credential, getCredentials, getAgentPublicCredentials } from '@/src/features/credentials/api/credentialApi';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { sendMessage } from '@/src/features/conversations/api/conversationApi';
-import { API_URL } from '@/src/shared/api/config';
+import { API_URL } from '@/src/infrastructure/api/config';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

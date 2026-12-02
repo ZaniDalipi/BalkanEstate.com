@@ -19,7 +19,7 @@ import { isLanguageSupported, type LanguageCode } from '@/src/i18n';
 import { activateLanguage, detectPreferredLanguage } from '@/src/utils/languageRouting';
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
 import { getProperty, propertyKeys } from '@/src/features/properties/api';
 import { routeImporters } from '@/src/app/navigation/routePreload';

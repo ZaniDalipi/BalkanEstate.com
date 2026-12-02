@@ -6,9 +6,9 @@ import { SparklesIcon, BoltIcon, ChartBarIcon } from '../../constants';
 import { useAppContext } from '../../context/AppContext';
 import { Property } from '../../types';
 import { useSellerProducts, Product } from '@/src/shared/query';
-import { API_URL } from '../../src/shared/api/config';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
-import { tokenService } from '../../src/shared/api/tokenService';
+import { API_URL } from '../../src/infrastructure/api/config';
+import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
+import { tokenService } from '../../src/infrastructure/api/tokenService';
 
 interface PromotionOfferModalProps {
     isOpen: boolean;

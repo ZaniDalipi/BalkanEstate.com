@@ -1,5 +1,5 @@
 /** Admin archive of removed, sold and rented listings. */
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export type ArchiveReason = 'deleted' | 'sold' | 'rented';
 export type ArchiveDeletedBy = 'owner' | 'admin' | 'agency';

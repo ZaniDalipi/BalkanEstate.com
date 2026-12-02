@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { Typewriter } from '@/src/components/ui/typewriter';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { splitHighlights } from '@/shared/search';
 import { useUniversalSearch } from '@/src/features/search/universal/useUniversalSearch';
 import { rememberSearch } from '@/src/features/search/universal/recentSearches';

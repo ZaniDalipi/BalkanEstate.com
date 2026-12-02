@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getFeaturedSubscription } from '../../services/apiService';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { API_URL } from '../../src/shared/api/config';
+import { API_URL } from '../../src/infrastructure/api/config';
 import { useTranslation } from 'react-i18next';
 
 // Add shimmer animation styles

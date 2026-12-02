@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import AdminSidebar from './AdminSidebar';
 import AdminHeader from './AdminHeader';
-import { API_URL } from '@/src/shared/api/config';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { API_URL } from '@/src/infrastructure/api/config';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

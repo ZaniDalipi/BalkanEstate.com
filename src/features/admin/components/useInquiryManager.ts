@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export interface Inquiry {
   _id: string;

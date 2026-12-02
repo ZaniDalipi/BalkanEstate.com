@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import Modal from './Modal';
 import { createFeaturedSubscription } from '../../services/apiService';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { API_URL } from '../../src/shared/api/config';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
-import { tokenService } from '../../src/shared/api/tokenService';
+import { API_URL } from '../../src/infrastructure/api/config';
+import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
+import { tokenService } from '../../src/infrastructure/api/tokenService';
 
 interface FeaturedProduct {
   productId: string;

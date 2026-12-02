@@ -10,7 +10,7 @@ import {
   HomeIcon,
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { useAppContext } from '@/context/AppContext';
 

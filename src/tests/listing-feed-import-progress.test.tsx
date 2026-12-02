@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-vi.mock('@/shared/hooks/useSocket', () => ({ useSocket: () => null }));
+vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => null }));
 
 const startPreview = vi.fn();
 const confirmImport = vi.fn();

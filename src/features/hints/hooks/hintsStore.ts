@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { safeLocalStorage } from '@/src/app/store/safeLocalStorage';
+import { safeLocalStorage } from '@/src/infrastructure/storage/safeLocalStorage';
 
 interface HintsState {
   /** Tips may show up on their own (the panel always works). */

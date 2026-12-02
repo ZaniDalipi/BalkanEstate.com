@@ -33,18 +33,14 @@ export class MeasurementRepository implements IMeasurementRepository {
    * Get all saved measurements for the current user
    */
   async getMeasurements(): Promise<MeasurementsListResponse> {
-    try {
-      const response = await measurementApiClient.getMeasurements();
+    const response = await measurementApiClient.getMeasurements();
 
-      return {
-        measurements: MeasurementMapper.toDomainList(response.measurements),
-        count: response.count,
-        maxAllowed: response.maxAllowed,
-        isPro: response.isPro,
-      };
-    } catch (error) {
-      throw error;
-    }
+    return {
+      measurements: MeasurementMapper.toDomainList(response.measurements),
+      count: response.count,
+      maxAllowed: response.maxAllowed,
+      isPro: response.isPro,
+    };
   }
 
   /**
@@ -167,8 +163,7 @@ export class MeasurementRepository implements IMeasurementRepository {
         maxAllowed: response.maxAllowed,
         isPro: response.isPro,
       };
-    } catch (error) {
-      // Error: canSaveMeasurement error:', error);
+    } catch {
       // Default to allowing save if we can't check (will be validated server-side)
       return { canSave: true, count: 0, maxAllowed: 5, isPro: false };
     }

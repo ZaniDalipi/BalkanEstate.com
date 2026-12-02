@@ -6,7 +6,7 @@
  * The backend auto-routes via PaymentProviderFactory.
  */
 
-import { apiRequest } from '@/shared/api/httpClient';
+import { apiRequest } from '@/src/infrastructure/api/httpClient';
 import {
   PaymentProvider,
   getProviderForCountry,

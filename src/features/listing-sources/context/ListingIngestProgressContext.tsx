@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { useSocket } from '@/shared/hooks/useSocket';
+import { useSocket } from '@/src/infrastructure/realtime/useSocket';
 import {
   type IngestStats,
   type PreviewListing,

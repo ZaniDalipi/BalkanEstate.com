@@ -19,7 +19,7 @@ import { validateCityPhoto } from '../shared/utils/validation';
 const apiRequest = vi.fn();
 const uploadRequest = vi.fn();
 
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (...args: unknown[]) => apiRequest(...args),
   uploadRequest: (...args: unknown[]) => uploadRequest(...args),
 }));

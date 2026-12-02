@@ -61,7 +61,7 @@ export const initSentry = (): void => {
     ],
 
     // Filter out sensitive data
-    beforeSend(event, hint) {
+    beforeSend(event) {
       // Don't send events in development unless explicitly enabled
       if (isDevelopment && !import.meta.env.VITE_SENTRY_DEV_ENABLED) {
         return null;
@@ -98,7 +98,7 @@ export const initSentry = (): void => {
  */
 export const captureError = (
   error: Error,
-  context?: Record<string, any>
+  context?: Record<string, unknown>
 ): void => {
   Sentry.captureException(error, {
     extra: context,
@@ -111,7 +111,7 @@ export const captureError = (
 export const captureMessage = (
   message: string,
   level: 'info' | 'warning' | 'error' = 'info',
-  context?: Record<string, any>
+  context?: Record<string, unknown>
 ): void => {
   Sentry.captureMessage(message, {
     level,
@@ -144,7 +144,7 @@ export const setUser = (user: {
 export const addBreadcrumb = (
   message: string,
   category: string,
-  data?: Record<string, any>
+  data?: Record<string, unknown>
 ): void => {
   Sentry.addBreadcrumb({
     message,

@@ -1,5 +1,5 @@
 /** Residence Pass endpoints (dashboard billing + public pricing). */
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { ResidenceBilling, ResidenceCheckoutPayload, ResidencePricing } from '../types';
 
 const DASH = '/dashboard/developments';

@@ -8,7 +8,7 @@ import { ChevronRightIcon } from '@/constants';
 import { useAppContext } from '@/context/AppContext';
 import { formatPrice } from '@/utils/currency';
 import { slugify } from '@/utils/slug';
-import { API_URL } from '@/src/shared/api/config';
+import { API_URL } from '@/src/infrastructure/api/config';
 import { cn } from '@/lib/utils';
 import { calcScore, getAchievementBadge, MAX_SCORE } from '../utils/agentScoring';
 import { navigate } from '@/src/app/router/navigation';

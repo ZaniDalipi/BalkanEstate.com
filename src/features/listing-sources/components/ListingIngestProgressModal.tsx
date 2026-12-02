@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/shared/components/ui/Modal';
-import { useSocket } from '@/shared/hooks/useSocket';
+import { useSocket } from '@/src/infrastructure/realtime/useSocket';
 import type { ListingIngestProgressEvent, ProcessedItem, SyncSession } from '../context/ListingIngestProgressContext';
 import type { IngestStats, ListingSource } from '../api/listingSourceApi';
 import { useOpenImportReview } from '../hooks/useOpenImportReview';

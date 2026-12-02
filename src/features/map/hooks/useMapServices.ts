@@ -5,7 +5,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/shared/api/config';
+import { API_URL } from '@/src/infrastructure/api/config';
 
 export interface MapServices {
   owm: boolean;

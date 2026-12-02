@@ -4,7 +4,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, devtools, persist } from 'zustand/middleware';
 import { useShallow } from 'zustand/react/shallow';
-import { safeLocalStorage } from './safeLocalStorage';
+import { safeLocalStorage } from '../../infrastructure/storage/safeLocalStorage';
 import { readCollapsedPreference } from '@/src/features/search/splitView/listCollapse';
 
 export type AuthModalView = 'login' | 'signup' | 'forgotPassword' | 'forgotPasswordSuccess' | 'phoneCode' | 'phoneDetails';

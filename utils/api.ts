@@ -1,5 +1,5 @@
 // API Base URL - imported from shared config
-import { API_URL as API_BASE_URL } from '../src/shared/api/config';
+import { API_URL as API_BASE_URL } from '../src/infrastructure/api/config';
 
 // Types
 export interface Product {

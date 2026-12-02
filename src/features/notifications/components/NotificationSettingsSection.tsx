@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bell, BellOff, Mail, MessageSquare, TrendingDown, Home, BarChart2, Megaphone, Globe2, CheckCircle, AlertTriangle, Loader2, ShieldCheck } from 'lucide-react';
 import { usePushNotifications } from '../hooks/usePushNotifications';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { replaceQueryString } from '@/src/app/router/navigation';
 
 interface EmailPreferences {

@@ -1,7 +1,7 @@
 // Cities API module
 // Handles city market data and recommendations API calls
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { CityMarketData } from '@/src/shared/types';
 
 // --- City Market Data API ---

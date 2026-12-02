@@ -8,7 +8,7 @@ import { SpinnerIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { Button } from '@/components/ui/liquid-glass-button';
 import { getCityMarketData } from '@/src/features/cities/api/cityApi';
-import { API_URL } from '@/src/shared/api/config';
+import { API_URL } from '@/src/infrastructure/api/config';
 
 const PropertyCalculator: React.FC = () => {
   const { t } = useTranslation(['calculators']);

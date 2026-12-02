@@ -1,6 +1,6 @@
 // Suburb, image, and geo-boundary API module
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { SuburbData } from '@/src/shared/types/suburb.types';
 
 export interface GeoJSONFeatureCollection {

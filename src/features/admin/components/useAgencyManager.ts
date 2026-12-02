@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Agency } from '@/types';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import {
   activateAgencySubscription,
   deactivateAgencySubscription,

@@ -3,7 +3,7 @@
  * (token injection, CSRF, 401 refresh). Thin transport only — no business
  * logic, no React. Responses are narrowed to the feature's types.
  */
-import { apiRequest, uploadRequest, blobRequest } from '@/src/shared/api';
+import { apiRequest, uploadRequest, blobRequest } from '@/src/infrastructure/api';
 import type { ImportRowPayload } from '../utils/csvImport';
 import type {
   PublicDeveloper,

@@ -11,7 +11,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
 const apiRequest = vi.fn();
 
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (...args: unknown[]) => apiRequest(...args),
 }));
 

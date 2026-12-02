@@ -5,7 +5,7 @@ import { XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { Agency } from '@/types';
 import { AgencyEditForm } from './useAgencyManager';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { AgencyAllowanceCard } from './residences/AgencyAllowanceCard';
 

@@ -1,7 +1,7 @@
 // Properties API module
 // Handles all property-related API calls
 
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 import type { Property, Filters, UserRole } from '@/src/shared/types';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { validateYouTubeUrl } from '@/src/shared/utils/validation';
 
 export interface Step {

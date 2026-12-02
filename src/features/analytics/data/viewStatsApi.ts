@@ -1,7 +1,7 @@
 // View Statistics API Client
 // Handles all view tracking and statistics-related API calls
 
-import { apiRequest, blobRequest } from '@/src/shared/api/httpClient';
+import { apiRequest, blobRequest } from '@/src/infrastructure/api/httpClient';
 
 export type EntityType = 'property' | 'agent' | 'agency';
 export type Period = '7d' | '30d' | '90d' | 'all';

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share2 } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
-import { API_URL } from '@/src/shared/api/config';
+import { API_URL } from '@/src/infrastructure/api/config';
 import { getCurrentLanguageFromUrl } from '@/src/utils/languageRouting';
 import { residenceShareLinks } from '../../../utils/residenceShare';
 import { ShareResidenceDialog } from './ShareResidenceDialog';

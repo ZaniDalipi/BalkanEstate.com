@@ -20,8 +20,8 @@ import { formatPrice } from '../utils/currency';
 import { createJoinRequest, removeAgentFromAgency, addAgencyAdmin, removeAgencyAdmin, verifyInvitationCode, leaveAgency } from '../src/features/agencies/api';
 import { userAfterLeavingAgency } from '../src/features/agencies/utils/leaveAgency';
 import { Agency } from '../types';
-import { socketService } from '../services/socketService';
-import { tokenService } from '../src/shared/api/tokenService';
+import { socketService } from '../src/infrastructure/realtime/socketService';
+import { tokenService } from '../src/infrastructure/api/tokenService';
 import { SEO, Breadcrumbs, generateAgencyBreadcrumbs } from '../src/components/seo';
 import { useTrackView } from '../src/features/view-stats/hooks';
 import { useConfirmation } from '../src/shared/hooks/useConfirmation';
@@ -34,8 +34,8 @@ import {
   updateAgencyAchievement,
   deleteAgencyAchievement
 } from '../src/features/achievements/api/achievementApi';
-import { API_URL } from '../src/shared/api/config';
-import { csrfHeaders as _csrfHeaders, ensureCsrfToken as _ensureCsrf } from '../src/shared/api/httpClient';
+import { API_URL } from '../src/infrastructure/api/config';
+import { csrfHeaders as _csrfHeaders, ensureCsrfToken as _ensureCsrf } from '../src/infrastructure/api/httpClient';
 import MapLocationPicker from '../src/features/seller/components/MapLocationPicker';
 import { searchLocation } from '../services/osmService';
 import { toggleAgencyFavorite, checkAgencyFavorite } from '../src/features/saved/api/savedApi';

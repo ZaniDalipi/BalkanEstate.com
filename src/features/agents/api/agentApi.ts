@@ -1,7 +1,7 @@
 // Agents API module
 // Handles all agent-related API calls
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { Agent, User } from '@/src/shared/types';
 
 // --- Transformers ---

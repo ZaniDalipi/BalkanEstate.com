@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { VillaDestination } from '../data/villaDestinations';
 
 /** Shape returned by `GET /api/villa-destinations`. */

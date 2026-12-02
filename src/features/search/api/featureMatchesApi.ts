@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { FeatureMatchRequest } from '@/utils/featureMatchRequest';
 
 /** Ids of listings whose full text (tags, title, description) has every requested feature. */

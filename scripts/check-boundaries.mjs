@@ -37,7 +37,7 @@ const MODULES = [
       // Pure rules: only other domain files.
       domain: { mayImport: ['domain'], packages: [] },
       // API calls: domain + the shared http client.
-      data: { mayImport: ['domain', 'data'], packages: [], external: ['src/shared/api'] },
+      data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api'] },
       presentation: { mayImport: ['domain', 'data', 'presentation'], packages: '*', external: '*' },
       tests: { mayImport: '*', packages: '*', external: '*' },
     },
@@ -110,7 +110,7 @@ const resolveSpec = (spec, fromFile) => {
   if (spec.startsWith('@/')) {
     const rest = spec.slice(2);
     // Same order as vite.config.ts: src/ aliases first, then the repo root.
-    const srcAliases = ['shared', 'features', 'hooks', 'lib', 'domain', 'app', 'data', 'i18n'];
+    const srcAliases = ['shared', 'features', 'hooks', 'lib', 'app', 'i18n'];
     if (srcAliases.includes(rest.split('/')[0])) return resolveFile(join(ROOT, 'src', rest));
     return resolveFile(join(ROOT, rest));
   }

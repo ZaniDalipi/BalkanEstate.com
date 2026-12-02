@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 import type { AdBannerAdmin, AdPage, AdPlacement } from '@/src/features/promo/types';
 
 /** Placement options with human labels for the admin form. */

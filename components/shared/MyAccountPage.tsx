@@ -32,11 +32,11 @@ import { useConfirmation } from '../../src/shared/hooks/useConfirmation';
 import { useNotification } from '../../src/shared/hooks/useNotification';
 import { localizePath, navigate } from '../../src/app/router/navigation';
 import { paths } from '../../src/app/router/paths';
-import { API_URL } from '../../src/shared/api/config';
+import { API_URL } from '../../src/infrastructure/api/config';
 import { convertToUploadableImage, isHeicFile } from '../../src/shared/utils/imageConversion';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
-import { apiLogger } from '../../src/shared/utils/logger';
-import { tokenService } from '../../src/shared/api/tokenService';
+import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
+import { apiLogger } from '../../src/infrastructure/monitoring/logger';
+import { tokenService } from '../../src/infrastructure/api/tokenService';
 import NotificationSettingsSection from '../../src/features/notifications/components/NotificationSettingsSection';
 import { usePendingImportCount } from '../../src/features/listing-sources/hooks/useImportReview';
 import { SoftIcon, NavPicture, type SoftIconName } from '@/src/shared/illustrations';
@@ -777,7 +777,7 @@ const DeleteAccountSection: React.FC = () => {
 
         setIsDeleting(true);
         try {
-            const { encryptSensitiveFields } = await import('@/src/shared/api/payloadEncryption');
+            const { encryptSensitiveFields } = await import('../../src/infrastructure/api/payloadEncryption');
             let body: Record<string, any> = {};
             if (hasPassword) {
                 body = await encryptSensitiveFields({ password }, ['password']);

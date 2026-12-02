@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { API_URL } from '@/src/shared/api/config';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { API_URL } from '@/src/infrastructure/api/config';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
 
 // Types
 export interface Product {

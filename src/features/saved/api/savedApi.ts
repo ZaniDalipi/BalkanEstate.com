@@ -1,7 +1,7 @@
 // Saved API module
 // Handles favorites and saved searches API calls
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { Property, SavedSearch } from '@/src/shared/types';
 import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
 

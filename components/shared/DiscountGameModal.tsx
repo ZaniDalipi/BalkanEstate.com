@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import Modal from './Modal';
 import WhackAnIconAnimation from '@/features/seller/components/WhackAnIconAnimation';
-import { apiRequest } from '../../src/shared/api/httpClient';
+import { apiRequest } from '../../src/infrastructure/api/httpClient';
 import { gameRewardKeys } from '../../src/shared/query/queryKeys';
 
 export type GameReward =

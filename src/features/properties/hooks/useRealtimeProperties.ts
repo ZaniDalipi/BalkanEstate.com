@@ -23,7 +23,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { socketService, PropertyEvent } from '@/services/socketService';
+import { socketService, PropertyEvent } from '@/src/infrastructure/realtime/socketService';
 import { propertyKeys } from '../api';
 
 interface UseRealtimePropertiesOptions {

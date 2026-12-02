@@ -15,7 +15,7 @@ import imageCompression from 'browser-image-compression';
 import { convertToUploadableImage, isHeicFile, needsConversion } from '@/shared/utils/imageConversion';
 import { PLAN_LISTING_LIMITS } from '@/shared/utils/subscriptionHelpers';
 import { SubscriptionPlan } from '@/shared/types/user.types';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import {
     draftKey, draftHasContent, saveListingDraft, loadListingDraft, clearListingDraft,
     toStoredImage, fromStoredImage, fromStoredFloorplan, LISTING_DRAFT_TTL_MS,

@@ -1,10 +1,10 @@
 // Auth API module
 // Handles all authentication-related API calls
 
-import { apiRequest } from '@/src/shared/api';
-import { tokenService } from '@/src/shared/api/tokenService';
-import { API_URL } from '@/src/shared/api/config';
-import { encryptSensitiveFields } from '@/src/shared/api/payloadEncryption';
+import { apiRequest } from '@/src/infrastructure/api';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
+import { API_URL } from '@/src/infrastructure/api/config';
+import { encryptSensitiveFields } from '@/src/infrastructure/api/payloadEncryption';
 import type { User, UserRole, LoginHistoryEntry } from '@/src/shared/types';
 
 // --- Authentication API ---

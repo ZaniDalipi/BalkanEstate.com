@@ -2,7 +2,7 @@
 // A saved city is a subscription: it drives the Explore-Cities market
 // update email, so these calls always require an authenticated reader.
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export interface SavedCity {
   city: string;

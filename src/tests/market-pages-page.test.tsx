@@ -15,7 +15,7 @@ import type { MarketHub, MarketPageData } from '@/src/features/market-pages/type
 const apiRequest = vi.fn();
 const seo = vi.fn();
 
-vi.mock('@/src/shared/api', () => ({ apiRequest: (...args: unknown[]) => apiRequest(...args) }));
+vi.mock('@/src/infrastructure/api', () => ({ apiRequest: (...args: unknown[]) => apiRequest(...args) }));
 vi.mock('@/src/features/market-pages/hooks/useMarketText', () => ({
   useMarketText: () => ({ t: marketTranslator('en'), lang: 'en' }),
 }));

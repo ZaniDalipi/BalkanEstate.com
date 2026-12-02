@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { API_URL } from '@/src/shared/api/config';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { API_URL } from '@/src/infrastructure/api/config';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
 
 interface NavigationHeatmapData {
   pageViews: Array<{ path: string; views: number; uniqueVisitors: number }>;

@@ -1,5 +1,5 @@
 /** Who gets the admin alert emails (new users, new listings, admin role changes). */
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export type AlertRecipientSource = 'panel' | 'env' | 'admins' | 'none';
 

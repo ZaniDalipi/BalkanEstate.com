@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { LatLng, TravelMode, TravelRoute } from '../utils/travel';
 
 /** A road / foot / bike route from the visitor to the business (proxied by our backend). */

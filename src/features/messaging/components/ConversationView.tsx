@@ -10,7 +10,7 @@ import { ChevronLeftIcon, TrashIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { getConversation, sendMessage as sendMessageAPI, uploadMessageImage, getSecurityWarning } from '@/services/apiService';
 import { generatePropertySlug } from '@/utils/slug';
-import { socketService } from '@/services/socketService';
+import { socketService } from '@/src/infrastructure/realtime/socketService';
 import { notificationService } from '@/services/notificationService';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';

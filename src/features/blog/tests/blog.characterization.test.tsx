@@ -13,8 +13,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import BlogPage from '@/src/features/blog/BlogPage.page';
 import ArticleManager from '@/src/features/blog/ArticleManager.page';
-import { tokenService } from '@/src/shared/api/tokenService';
-import { API_URL } from '@/src/shared/api/config';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
+import { API_URL } from '@/src/infrastructure/api/config';
 
 const nav = vi.hoisted(() => ({ navigate: vi.fn() }));
 

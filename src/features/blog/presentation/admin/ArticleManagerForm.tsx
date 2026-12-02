@@ -122,13 +122,6 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
     }
   };
 
-  const restoreSelection = () => {
-    const sel = window.getSelection();
-    if (sel && savedRangeRef.current) {
-      sel.removeAllRanges();
-      sel.addRange(savedRangeRef.current);
-    }
-  };
 
   const execCmd = useCallback((cmd: string, value?: string) => {
     editorRef.current?.focus();
@@ -138,12 +131,6 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
   const execBlock = useCallback((tag: string) => {
     editorRef.current?.focus();
     document.execCommand('formatBlock', false, tag);
-  }, []);
-
-  const insertHTML = useCallback((html: string) => {
-    editorRef.current?.focus();
-    restoreSelection();
-    document.execCommand('insertHTML', false, html);
   }, []);
 
   const handleEditorInput = () => {

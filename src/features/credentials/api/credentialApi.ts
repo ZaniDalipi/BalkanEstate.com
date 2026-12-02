@@ -1,4 +1,4 @@
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 
 export interface Credential {
   id: string;

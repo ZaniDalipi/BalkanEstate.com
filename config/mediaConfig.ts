@@ -16,7 +16,7 @@
  * external images (listing feeds) go through our resizing proxy.
  */
 
-import { API_URL } from '../src/shared/api/config';
+import { API_URL } from '../src/infrastructure/api/config';
 import {
   parseMediaUrl,
   parseR2PhotoUrl,

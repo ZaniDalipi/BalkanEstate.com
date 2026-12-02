@@ -239,7 +239,7 @@ export function useUpdateUserListingCounter() {
       listingsCreatedThisMonth: number;
       resetMonth: boolean;
     }) => {
-      const { apiRequest } = await import('@/src/shared/api');
+      const { apiRequest } = await import('@/src/infrastructure/api');
       return apiRequest<{
         success: boolean;
         message?: string;
@@ -326,7 +326,7 @@ export function useUpdateUserListingLimit() {
       listingsLimit: number;
       sendNotification?: boolean;
     }) => {
-      const { apiRequest } = await import('@/src/shared/api');
+      const { apiRequest } = await import('@/src/infrastructure/api');
       return apiRequest<{
         success: boolean;
         message?: string;

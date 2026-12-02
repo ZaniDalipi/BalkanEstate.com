@@ -4,7 +4,7 @@
 // the seller as a download. Nothing is stored: sellers post the video to
 // TikTok / YouTube / Instagram and paste that link into their listing.
 
-import { apiRequest, blobRequest } from '@/src/shared/api';
+import { apiRequest, blobRequest } from '@/src/infrastructure/api';
 
 // --- Types ---
 

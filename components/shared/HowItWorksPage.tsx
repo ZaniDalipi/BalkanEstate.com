@@ -6,7 +6,7 @@ import { paths } from '../../src/app/router/paths';
 import { HOW_IT_WORKS_TABS } from '../../src/shared/constants/app.constants';
 import { HowItWorksTab } from '../../types';
 import Footer from './Footer';
-import { API_URL } from '../../src/shared/api/config';
+import { API_URL } from '../../src/infrastructure/api/config';
 import { useHowItWorksPrices } from '../../src/shared/query/hooks';
 import { SoftIcon, type SoftIconName } from '../../src/shared/illustrations';
 

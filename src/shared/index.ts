@@ -5,7 +5,7 @@
 export * from './types';
 
 // API utilities
-export * from './api';
+export * from '../infrastructure/api';
 
 // Components
 export * from './components';

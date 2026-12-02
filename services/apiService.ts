@@ -12,8 +12,8 @@
  * - Admin: import { getAdminAnalytics, ... } from '@/src/features/admin/api'
  *
  * Core utilities:
- * - HTTP Client: import { apiRequest } from '@/src/shared/api'
- * - Token Service: import { tokenService } from '@/src/shared/api'
+ * - HTTP Client: import { apiRequest } from '../src/infrastructure/api'
+ * - Token Service: import { tokenService } from '../src/infrastructure/api'
  *
  * This file is maintained for backward compatibility only.
  */
@@ -25,8 +25,8 @@ import {
   decryptResponse,
   invalidatePublicKey,
   type ResponseKeyInfo,
-} from '@/src/shared/api/payloadEncryption';
-import { tokenService } from '@/src/shared/api/tokenService';
+} from '../src/infrastructure/api/payloadEncryption';
+import { tokenService } from '../src/infrastructure/api/tokenService';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';

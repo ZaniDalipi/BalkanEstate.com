@@ -1,5 +1,5 @@
 import { NominatimResult } from '../types';
-import { API_URL } from '../src/shared/api/config';
+import { API_URL } from '../src/infrastructure/api/config';
 
 /**
  * Returns an appropriate map zoom level based on the geographic size of a

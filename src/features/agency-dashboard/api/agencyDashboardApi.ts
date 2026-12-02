@@ -2,7 +2,7 @@
 // Handles all agency dashboard API calls
 // Transforms backend responses to match frontend types
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type {
   OverviewData,
   DashboardAgent,

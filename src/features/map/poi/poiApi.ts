@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { parsePoiResponse } from './parsePoiResponse';
 import type { Poi } from './poiTypes';
 

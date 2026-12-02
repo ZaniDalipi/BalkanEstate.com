@@ -2,7 +2,7 @@
  * Public blog and news API. Every call goes through the shared `httpClient`
  * (same base URL as before; CSRF header on the view counter).
  */
-import { apiRequest } from '@/src/shared/api/httpClient';
+import { apiRequest } from '@/src/infrastructure/api/httpClient';
 import type { ArticleDetail, ArticleFacet, ArticleFilters, ArticlesResponse } from '../domain/article';
 import { articleQueryString } from '../domain/articleQuery';
 

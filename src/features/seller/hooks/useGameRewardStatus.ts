@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiRequest } from '@/src/shared/api/httpClient';
+import { apiRequest } from '@/src/infrastructure/api/httpClient';
 import { gameRewardKeys } from '@/src/shared/query/queryKeys';
 
 export interface GameRewardCode {

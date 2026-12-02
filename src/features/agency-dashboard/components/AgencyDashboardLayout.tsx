@@ -8,7 +8,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useAgencyOverview } from '../hooks/useAgencyOverview';
 import { agencyDashboardKeys } from '../api/agencyDashboardKeys';
-import { socketService } from '@/services/socketService';
+import { socketService } from '@/src/infrastructure/realtime/socketService';
 import { getAgencyJoinRequests } from '@/src/features/agencies/api/agencyApi';
 import type { AgencyDashboardSection } from '@/types';
 

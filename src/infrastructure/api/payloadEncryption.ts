@@ -164,6 +164,18 @@ export const generateResponseKey = async (): Promise<ResponseKeyInfo | null> => 
   }
 };
 
+/** An AES-256-GCM encrypted body, as the server sends it. */
+export interface EncryptedPayload {
+  __encrypted: true;
+  iv: string;
+  tag: string;
+  data: string;
+}
+
+/** Whether a parsed JSON body is an encrypted payload. */
+export const isEncryptedPayload = (value: unknown): value is EncryptedPayload =>
+  typeof value === 'object' && value !== null && Boolean((value as { __encrypted?: unknown }).__encrypted);
+
 /**
  * Decrypt a server response that was AES-256-GCM encrypted.
  * The server sends { __encrypted: true, iv, tag, data }.
@@ -171,7 +183,7 @@ export const generateResponseKey = async (): Promise<ResponseKeyInfo | null> => 
 export const decryptResponse = async (
   encrypted: { iv: string; tag: string; data: string },
   rawKey: ArrayBuffer,
-): Promise<any> => {
+): Promise<unknown> => {
   const aesKey = await crypto.subtle.importKey(
     'raw',
     rawKey,
@@ -209,16 +221,16 @@ export const decryptResponse = async (
  * Falls back to plaintext if encryption fails (e.g., browser doesn't support Web Crypto).
  */
 export const encryptSensitiveFields = async (
-  body: Record<string, any>,
+  body: Record<string, unknown>,
   fieldsToEncrypt: string[],
-): Promise<Record<string, any>> => {
+): Promise<Record<string, unknown>> => {
   // Check if Web Crypto API is available
   if (!crypto?.subtle) {
     return body;
   }
 
   try {
-    const result: Record<string, any> = {};
+    const result: Record<string, unknown> = {};
 
     for (const [key, value] of Object.entries(body)) {
       if (fieldsToEncrypt.includes(key) && typeof value === 'string' && value.length > 0) {

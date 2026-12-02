@@ -20,7 +20,7 @@ import { BALKAN_COUNTRIES } from '@/constants/countries';
 import { FloatingSphere, GlossyPill, AbstractBlob, RealEstateOrb, Decorative3DStyles } from '@/components/shared/Decorative3D';
 import AgentsHeroBanner from '@/components/shared/AgentsHeroBanner';
 import { HERO_IMAGES } from '@/config/mediaConfig';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 
 type SortOption = 'rating' | 'experience' | 'sales' | 'recent' | 'name' | 'licensed';

@@ -27,7 +27,8 @@
     "test:all": "vitest run && npx playwright test",
     "sync:places": "node scripts/sync-place-catalog.mjs",
     "check:boundaries": "node scripts/check-boundaries.mjs",
-    "type-check": "tsc --noEmit -p tsconfig.json"
+    "type-check": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src"
   },
   "dependencies": {
     "@dicebear/collection": "^9.4.0",
@@ -84,6 +85,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.5",
+    "@eslint/js": "9.39.5",
     "@playwright/test": "^1.58.2",
     "@tailwindcss/vite": "^4.1.18",
     "@testing-library/jest-dom": "^6.9.1",
@@ -104,6 +106,9 @@
     "@vitest/coverage-v8": "^4.0.18",
     "autoprefixer": "^10.4.23",
     "baseline-browser-mapping": "^2.9.18",
+    "eslint": "9.39.5",
+    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-plugin-boundaries": "7.4.4",
     "fake-indexeddb": "^6.2.5",
     "fflate": "0.8.3",
     "jsdom": "^28.0.0",
@@ -111,6 +116,7 @@
     "sharp": "^0.34.5",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.8.2",
+    "typescript-eslint": "8.73.0",
     "vite": "^6.4.2",
     "vite-plugin-pwa": "^0.21.0",
     "vitest": "^4.0.18",

@@ -6,7 +6,7 @@ import {
   XMarkIcon,
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 interface AgentRequest {
   _id: string;

@@ -13,7 +13,7 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import VillaDestinationForm, { emptyDraft, type DestinationDraft } from '../features/admin/components/VillaDestinationForm';
 import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/config/seededCityImages';
 
-vi.mock('@/src/shared/api/httpClient', () => ({
+vi.mock('@/src/infrastructure/api/httpClient', () => ({
     uploadRequest: vi.fn().mockResolvedValue({ url: 'https://example.com/a.jpg', publicId: 'a' }),
 }));
 

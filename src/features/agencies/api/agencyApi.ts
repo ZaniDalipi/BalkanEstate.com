@@ -2,7 +2,7 @@ import type { User } from '@/types';
 // Agencies API module
 // Handles all agency-related API calls
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { Agency, AgencyFilters, Agent } from '@/src/shared/types';
 
 // --- Agency API ---

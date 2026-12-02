@@ -7,12 +7,12 @@ import {
 } from '../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAppContext } from '../../context/AppContext';
-import { API_URL } from '../../src/shared/api/config';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
+import { API_URL } from '../../src/infrastructure/api/config';
+import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
 import { trackEcommerce, trackEvent } from '../../src/components/marketing/Analytics';
-import { encryptSensitiveFields } from '../../src/shared/api/payloadEncryption';
+import { encryptSensitiveFields } from '../../src/infrastructure/api/payloadEncryption';
 import { validatePaymentRedirectUrl } from '../../src/utils/security';
-import { tokenService } from '../../src/shared/api/tokenService';
+import { tokenService } from '../../src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

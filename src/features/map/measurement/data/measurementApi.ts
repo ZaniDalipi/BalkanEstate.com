@@ -1,7 +1,7 @@
 // Measurement API Client
 // Handles all measurement-related API requests
 
-import { apiRequest } from '@/src/shared/api/httpClient';
+import { apiRequest } from '@/src/infrastructure/api/httpClient';
 
 // API DTOs
 export interface MeasurementPointDTO {

@@ -15,7 +15,7 @@
  * only pulled into the bundle the first time a user actually uploads a HEIC.
  */
 
-import { logger } from './logger';
+import { logger } from '../../infrastructure/monitoring/logger';
 
 /**
  * Formats browsers generally CANNOT decode via canvas/<img>, so they must be

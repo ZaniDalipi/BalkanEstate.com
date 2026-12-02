@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export type RoadKind = 'motorway' | 'trunk' | 'primary' | 'secondary' | 'tertiary';
 export type SourceKind = RoadKind | 'street' | 'railway' | 'tram' | 'airport' | 'nightclub' | 'bar';

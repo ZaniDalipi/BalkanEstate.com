@@ -8,7 +8,7 @@ import { UserRole } from '@/types';
 import Footer from '@/components/shared/Footer';
 import { ArrowRightIcon, ArrowLeftIcon } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { API_URL } from '@/src/shared/api/config';
+import { API_URL } from '@/src/infrastructure/api/config';
 import { Upload, X } from 'lucide-react';
 import PhoneInput, { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
 import { navigate } from '@/src/app/router/navigation';

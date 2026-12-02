@@ -6,7 +6,7 @@ import { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as maplibregl from 'maplibre-gl';
 import { useShadowTimelapse } from '../hooks/useShadowTimelapse';
-import { mapLogger } from '@/src/shared/utils/logger';
+import { mapLogger } from '@/src/infrastructure/monitoring/logger';
 import type { Map3DBuildingsProps } from './Map3DConstants';
 import { TIME_LIGHTING } from './Map3DConstants';
 import { softIconHtml, type SoftIconName } from '@/src/shared/illustrations';
