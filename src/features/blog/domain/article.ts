@@ -55,3 +55,23 @@ export interface ArticleFilters {
   page?: number;
   limit?: number;
 }
+
+/** Every category, in the order the filters show them. */
+export const ARTICLE_CATEGORIES: readonly ArticleCategory[] = [
+  'market', 'investment', 'regulation', 'development', 'tourism', 'guide', 'lifestyle',
+];
+
+export const isArticleCategory = (value: string): value is ArticleCategory =>
+  (ARTICLE_CATEGORIES as readonly string[]).includes(value);
+
+/** Flag shown next to a country name (articles store the English name). */
+export const COUNTRY_FLAGS: Readonly<Record<string, string>> = {
+  Albania: '🇦🇱', Serbia: '🇷🇸', Croatia: '🇭🇷', Greece: '🇬🇷',
+  Montenegro: '🇲🇪', 'North Macedonia': '🇲🇰', Bulgaria: '🇧🇬',
+  Kosovo: '🇽🇰', Slovenia: '🇸🇮', 'Bosnia & Herzegovina': '🇧🇦', Romania: '🇷🇴',
+};
+
+export const countryFlag = (country?: string): string => (country ? COUNTRY_FLAGS[country] ?? '' : '');
+
+/** A facet row from `/articles/categories` or `/articles/countries`. */
+export interface ArticleFacet { name: string; count: number }

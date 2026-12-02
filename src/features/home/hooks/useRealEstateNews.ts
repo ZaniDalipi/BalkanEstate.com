@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
+import { fetchLatestNews, type NewsApiItem } from '@/src/features/blog';
 
 export interface NewsItem {
   id: string;
@@ -27,21 +27,7 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
 
 const COUNTRIES = ['All', 'Albania', 'Serbia', 'Croatia', 'Greece', 'Montenegro', 'North Macedonia', 'Bulgaria', 'Kosovo', 'Slovenia', 'Bosnia & Herzegovina', 'Romania'];
 
-interface ApiNewsArticle {
-  id?: string;
-  _id?: string;
-  title: string;
-  excerpt: string;
-  country: string;
-  countryCode: string;
-  source: string;
-  sourceUrl: string;
-  publishedAt: string;
-  category: string;
-  coverImageUrl?: string;
-}
-
-function transformApiNews(articles: ApiNewsArticle[]): NewsItem[] {
+function transformApiNews(articles: NewsApiItem[]): NewsItem[] {
   return articles.map((a, i) => ({
     id: a.id || a._id || String(i),
     title: a.title,
@@ -162,14 +148,9 @@ async function enrichWithThumbnails(items: NewsItem[]): Promise<NewsItem[]> {
 async function fetchNews(): Promise<NewsItem[]> {
   let items: NewsItem[];
   try {
-    const res = await fetch(`${API_CONFIG.BASE_URL}/news?limit=50`);
-    if (!res.ok) {
-      items = FALLBACK_NEWS;
-    } else {
-      const data = await res.json();
-      const articles = transformApiNews(data.articles || []);
-      items = articles.length > 0 ? articles : FALLBACK_NEWS;
-    }
+    const data = await fetchLatestNews(50);
+    const articles = transformApiNews(data.articles || []);
+    items = articles.length > 0 ? articles : FALLBACK_NEWS;
   } catch {
     items = FALLBACK_NEWS;
   }

@@ -1,94 +1,51 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import ArticleManagerForm from './ArticleManagerForm';
-import { tokenService } from '@/src/shared/api/tokenService';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
-import { SoftIcon } from '@/src/shared/illustrations';
-
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-interface Article {
-  _id: string;
-  title: string;
-  category: string;
-  country?: string;
-  status: 'draft' | 'published';
-  publishedAt?: string;
-  viewCount: number;
-  createdAt?: string;
-}
+import { SoftIcon } from '@/src/shared/illustrations';
+import type { AdminArticleRow, AdminStatusFilter } from '../../data/adminArticlesApi';
+import { useAdminArticles } from '../hooks/useAdminArticles';
+import ArticleManagerForm from './ArticleManagerForm';
 
-type StatusFilter = 'all' | 'draft' | 'published';
+/** "Server returned 500" style text, as the manager has always shown. */
+const failure = (prefix: string, err: unknown): string => {
+  const status = (err as { statusCode?: number } | null)?.statusCode;
+  if (status) return `${prefix} (${status})`;
+  return err instanceof Error ? err.message : prefix;
+};
 
+/** Admin list of every article with publish, edit and delete. */
 const ArticleManager: React.FC = () => {
   const { t } = useTranslation();
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
-  const [total, setTotal] = useState(0);
+  const [statusFilter, setStatusFilter] = useState<AdminStatusFilter>('all');
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
-  const fetchArticles = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const token = tokenService.getAccessToken();
-      const qs = new URLSearchParams({ page: String(page), limit: '20' });
-      if (statusFilter !== 'all') qs.set('status', statusFilter);
+  const {
+    articles, total, totalPages, isLoading: loading, loadError, reload, refreshAll, togglePublish, remove,
+  } = useAdminArticles(page, statusFilter);
 
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles?${qs}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(`Server returned ${res.status}`);
-      const data = await res.json();
-      setArticles(data.articles ?? []);
-      setTotal(data.pagination?.total ?? 0);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load articles');
-      setArticles([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [page, statusFilter]);
+  const loadErrorText = loadError
+    ? ((loadError as { statusCode?: number }).statusCode ? `Server returned ${(loadError as { statusCode?: number }).statusCode}` : loadError.message || 'Failed to load articles')
+    : null;
+  const error = actionError ?? loadErrorText;
+  const deletingId = remove.isPending ? remove.variables : null;
+  const togglingId = togglePublish.isPending ? togglePublish.variables : null;
 
-  useEffect(() => { fetchArticles(); }, [fetchArticles]);
-
-  const handleDelete = async (id: string, title: string) => {
-    if (!window.confirm(`Delete "${title}"? This cannot be undone.`)) return;
-    setDeletingId(id);
-    try {
-      const token = tokenService.getAccessToken();
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/${id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(`Delete failed (${res.status})`);
-      fetchArticles();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Delete failed');
-    } finally {
-      setDeletingId(null);
-    }
+  const fetchArticles = () => {
+    setActionError(null);
+    void reload();
   };
 
-  const handleTogglePublish = async (article: Article) => {
-    setTogglingId(article._id);
-    try {
-      const token = tokenService.getAccessToken();
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/${article._id}/publish`, {
-        method: 'PATCH',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(`Toggle failed (${res.status})`);
-      fetchArticles();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Toggle failed');
-    } finally {
-      setTogglingId(null);
-    }
+  const handleDelete = (id: string, title: string) => {
+    if (!window.confirm(`Delete "${title}"? This cannot be undone.`)) return;
+    setActionError(null);
+    remove.mutate(id, { onError: err => setActionError(failure('Delete failed', err)) });
+  };
+
+  const handleTogglePublish = (article: AdminArticleRow) => {
+    setActionError(null);
+    togglePublish.mutate(article._id, { onError: err => setActionError(failure('Toggle failed', err)) });
   };
 
   const handleEdit = (id: string) => {
@@ -99,10 +56,8 @@ const ArticleManager: React.FC = () => {
   const handleFormClose = () => {
     setShowForm(false);
     setEditingId(null);
-    fetchArticles();
+    void refreshAll();
   };
-
-  const totalPages = Math.ceil(total / 20);
 
   return (
     <div className="space-y-6">
@@ -131,7 +86,7 @@ const ArticleManager: React.FC = () => {
         {(['all', 'draft', 'published'] as const).map(status => (
           <button
             key={status}
-            onClick={() => { setStatusFilter(status); setPage(1); }}
+            onClick={() => { setActionError(null); setStatusFilter(status); setPage(1); }}
             className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
               statusFilter === status
                 ? 'bg-white text-slate-900 shadow-sm'

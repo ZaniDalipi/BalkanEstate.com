@@ -2,29 +2,12 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { motion } from 'framer-motion';
-import { useQuery } from '@tanstack/react-query';
-import { ArticleCategory } from '../types/article.types';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
-
-const COUNTRY_FLAGS: Record<string, string> = {
-  'Albania': '🇦🇱',
-  'Serbia': '🇷🇸',
-  'Croatia': '🇭🇷',
-  'Greece': '🇬🇷',
-  'Montenegro': '🇲🇪',
-  'North Macedonia': '🇲🇰',
-  'Bulgaria': '🇧🇬',
-  'Kosovo': '🇽🇰',
-  'Slovenia': '🇸🇮',
-  'Bosnia & Herzegovina': '🇧🇦',
-  'Romania': '🇷🇴',
-};
-
-const CATEGORIES: ArticleCategory[] = ['market', 'investment', 'regulation', 'development', 'tourism', 'guide', 'lifestyle'];
+import { ARTICLE_CATEGORIES, countryFlag, type ArticleCategory, type ArticleFacet } from '../../domain/article';
+import { usePopularTags } from '../hooks/useArticleFacets';
 
 interface BlogFiltersProps {
-  categories: { name: string; count: number }[];
-  countries: { name: string; count: number }[];
+  categories: ArticleFacet[];
+  countries: ArticleFacet[];
   selectedCategory?: ArticleCategory;
   selectedCountry?: string;
   selectedTag?: string;
@@ -46,18 +29,7 @@ const BlogFilters: React.FC<BlogFiltersProps> = ({
   const { t } = useTranslation('blog');
   const [showAllCountries, setShowAllCountries] = useState(false);
 
-  // Fetch popular tags
-  const { data: tagsData } = useQuery({
-    queryKey: ['article-popular-tags'],
-    queryFn: async () => {
-      const res = await fetch(`${API_CONFIG.BASE_URL}/articles/tags`);
-      if (!res.ok) return { tags: [] };
-      return res.json();
-    },
-    staleTime: 10 * 60 * 1000,
-  });
-
-  const popularTags: string[] = tagsData?.tags?.slice(0, 20) || [];
+  const popularTags = usePopularTags();
   const visibleCountries = showAllCountries ? countries : countries.slice(0, 6);
 
   return (
@@ -76,7 +48,7 @@ const BlogFilters: React.FC<BlogFiltersProps> = ({
             {t('filters.all', 'All')}
           </FilterPill>
           {categories.map(cat => {
-            const category = CATEGORIES.find(c => c === cat.name) as ArticleCategory | undefined;
+            const category = ARTICLE_CATEGORIES.find(c => c === cat.name);
             if (!category) return null;
             return (
               <FilterPill
@@ -108,7 +80,7 @@ const BlogFilters: React.FC<BlogFiltersProps> = ({
               active={selectedCountry === country.name}
               onClick={() => onCountryChange(country.name)}
             >
-              {COUNTRY_FLAGS[country.name] && <span className="mr-1">{COUNTRY_FLAGS[country.name]}</span>}
+              {countryFlag(country.name) && <span className="mr-1">{countryFlag(country.name)}</span>}
               {country.name}
               <span className="ml-1 opacity-60">({country.count})</span>
             </FilterPill>

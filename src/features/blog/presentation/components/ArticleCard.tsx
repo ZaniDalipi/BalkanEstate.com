@@ -1,26 +1,12 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { ArticleListItem } from '../types/article.types';
+import { countryFlag, type ArticleListItem } from '../../domain/article';
+import { articleDateLabel } from '../../domain/articleDates';
+import { categoryStyle } from './categoryStyles';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { cn } from '@/lib/utils';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-const COUNTRY_FLAGS: Record<string, string> = {
-  Albania: '🇦🇱', Serbia: '🇷🇸', Croatia: '🇭🇷', Greece: '🇬🇷',
-  Montenegro: '🇲🇪', 'North Macedonia': '🇲🇰', Bulgaria: '🇧🇬',
-  Kosovo: '🇽🇰', Slovenia: '🇸🇮', 'Bosnia & Herzegovina': '🇧🇦', Romania: '🇷🇴',
-};
-
-const CATEGORY_COLORS: Record<string, { pill: string; accent: string }> = {
-  market:      { pill: 'bg-slate-100 text-slate-700',    accent: 'from-slate-400 to-slate-600' },
-  investment:  { pill: 'bg-emerald-100 text-emerald-700', accent: 'from-emerald-400 to-teal-500' },
-  regulation:  { pill: 'bg-amber-100 text-amber-700',    accent: 'from-amber-400 to-orange-500' },
-  development: { pill: 'bg-violet-100 text-violet-700',  accent: 'from-violet-400 to-purple-500' },
-  tourism:     { pill: 'bg-rose-100 text-rose-700',      accent: 'from-rose-400 to-pink-500' },
-  guide:       { pill: 'bg-blue-100 text-blue-700',      accent: 'from-blue-400 to-indigo-500' },
-  lifestyle:   { pill: 'bg-pink-100 text-pink-700',      accent: 'from-pink-400 to-rose-500' },
-};
-
 interface ArticleCardProps {
   article: ArticleListItem;
   index: number;
@@ -107,12 +93,10 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
     navigate(paths.blogArticle(article.slug));
   };
 
-  const publishedDate = article.publishedAt
-    ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-    : '';
+  const publishedDate = articleDateLabel(article.publishedAt, 'short');
 
-  const cat = CATEGORY_COLORS[article.category] ?? { pill: 'bg-neutral-100 text-neutral-700', accent: 'from-slate-400 to-slate-600' };
-  const flag = article.country ? COUNTRY_FLAGS[article.country] : '';
+  const cat = categoryStyle(article.category);
+  const flag = countryFlag(article.country);
 
   return (
     // Outer: visibility animation only — no transform that would conflict with image

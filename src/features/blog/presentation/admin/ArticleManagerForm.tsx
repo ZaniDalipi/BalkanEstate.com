@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { tokenService } from '@/src/shared/api/tokenService';
-import { csrfHeaders } from '@/src/shared/api/httpClient';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
+import { adminArticlesApi, type ArticlePayload } from '../../data/adminArticlesApi';
+import { isFullHtmlPage } from '../../domain/articleContent';
 import { convertToUploadableImage } from '@/shared/utils/imageConversion';
 import { SoftIcon } from '@/src/shared/illustrations';
 
@@ -37,8 +36,6 @@ const BALKAN_COUNTRIES = [
 
 type ActiveSection = 'write' | 'preview';
 
-const detectHtmlPage = (content: string) =>
-  content.includes('<style') || content.trimStart().startsWith('<!DOCTYPE') || content.trimStart().startsWith('<html');
 
 const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onClose }) => {
   const { t } = useTranslation();
@@ -89,14 +86,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
   const loadArticle = async (id: string) => {
     try {
       setFetchingArticle(true);
-      const token = tokenService.getAccessToken();
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/${id}`, {
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(t('admin:ui.articleManagerForm.failedToLoadArticle', 'Failed to load article'));
-      const data = await res.json();
-      const a = data.article;
+      const { article: a } = await adminArticlesApi.get(id);
       setTitle(a.title || '');
       setExcerpt(a.excerpt || '');
       setCategory(a.category || 'guide');
@@ -110,7 +100,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
       setIsFeatured(a.isFeatured || false);
       // Detect full HTML pages (have <style> tags / DOCTYPE) and switch to source mode
       const rawContent = a.content || '';
-      if (detectHtmlPage(rawContent)) {
+      if (isFullHtmlPage(rawContent)) {
         setHtmlMode(true);
         setHtmlSource(rawContent);
       } else {
@@ -185,17 +175,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
       setCoverUploading(true);
       // Convert HEIC/HEIF to JPEG so the cover image renders in browsers.
       const file = await convertToUploadableImage(selected);
-      const token = tokenService.getAccessToken();
-      const formData = new FormData();
-      formData.append('image', file);
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/upload-image`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}`, ...csrfHeaders() },
-        body: formData,
-      });
-      if (!res.ok) throw new Error(t('admin:ui.articleManagerForm.uploadFailed', 'Upload failed'));
-      const data = await res.json();
+      const data = await adminArticlesApi.uploadImage(file);
       setCoverImageUrl(data.url);
       setCoverImagePublicId(data.publicId || '');
     } catch {
@@ -214,17 +194,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
       setInlineUploading(true);
       // Convert HEIC/HEIF to JPEG so the inserted image renders in browsers.
       const file = await convertToUploadableImage(selected);
-      const token = tokenService.getAccessToken();
-      const formData = new FormData();
-      formData.append('image', file);
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/upload-image`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}`, ...csrfHeaders() },
-        body: formData,
-      });
-      if (!res.ok) throw new Error(t('admin:ui.articleManagerForm.uploadFailed', 'Upload failed'));
-      const data = await res.json();
+      const data = await adminArticlesApi.uploadImage(file);
 
       // Restore focus + selection before inserting so execCommand works
       editorRef.current?.focus();
@@ -313,12 +283,11 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
     try {
       setLoading(true);
       setError('');
-      const token = tokenService.getAccessToken();
-      const payload = {
+      const payload: ArticlePayload = {
         title: title.trim(),
         excerpt: excerpt.trim(),
         content,
-        category,
+        category: category as ArticlePayload['category'],
         tags,
         country: country || undefined,
         countryCode: countryCode || undefined,
@@ -329,22 +298,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
         isFeatured,
       };
 
-      const method = articleId ? 'PATCH' : 'POST';
-      const url = articleId
-        ? `${API_CONFIG.BASE_URL}/admin/articles/${articleId}`
-        : `${API_CONFIG.BASE_URL}/admin/articles`;
-
-      const res = await fetch(url, {
-        method,
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...csrfHeaders() },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error((errData as any).message || 'Failed to save article');
-      }
+      await adminArticlesApi.save(articleId, payload);
 
       setSaveSuccess(true);
       setTimeout(() => {
@@ -352,7 +306,11 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
         onClose();
       }, 800);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Error saving article');
+      // API errors show the server's message (as before); other failures their own.
+      const apiMessage = (err as { statusCode?: number; details?: { message?: string } }).statusCode
+        ? (err as { details?: { message?: string } }).details?.message || 'Failed to save article'
+        : null;
+      setError(apiMessage ?? (err instanceof Error ? err.message : 'Error saving article'));
     } finally {
       setLoading(false);
     }

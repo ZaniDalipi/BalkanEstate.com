@@ -68,7 +68,7 @@ const MarketPage = lazy(() => import('@/src/features/market-pages/components/Mar
 const PriceTablePage = lazy(() => import('@/src/features/market-pages/components/prices/PriceTablePage'));
 const NotFoundPage = lazy(() => import('@/src/components/ui/not-found-2').then(m => ({ default: m.NotFound })));
 const AboutPage = lazy(() => import('@/src/features/legal/components/AboutPage'));
-const BlogPage = lazy(() => import('@/src/features/blog/components/BlogPage'));
+const BlogPage = lazy(() => import('@/src/features/blog/BlogPage.page'));
 const PublicDevelopmentsPage = lazy(() => import('@/src/features/developments/components/public/PublicDevelopmentsPage'));
 const PublicDevelopmentPage = lazy(() => import('@/src/features/developments/components/public/PublicDevelopmentPage'));
 const DeveloperPage = lazy(() => import('@/src/features/developments/components/public/developer/DeveloperPage'));

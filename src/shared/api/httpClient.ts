@@ -53,6 +53,8 @@ export interface RequestOptions {
   requiresAuth?: boolean;
   /** Encrypt the server response (only use for sensitive endpoints like auth, profile) */
   encryptResponse?: boolean;
+  /** Cancels the request (TanStack Query passes one to every queryFn). */
+  signal?: AbortSignal;
 }
 
 // Refresh the access token using the refresh token (sent via httpOnly cookie)
@@ -97,7 +99,7 @@ export const apiRequest = async <T>(
   options: RequestOptions = {},
   retryCount = 0
 ): Promise<T> => {
-  const { method = 'GET', body, headers = {}, requiresAuth = false, encryptResponse: shouldEncrypt = false } = options;
+  const { method = 'GET', body, headers = {}, requiresAuth = false, encryptResponse: shouldEncrypt = false, signal } = options;
 
   // Only generate response encryption key for sensitive endpoints
   let keyInfo: ResponseKeyInfo | null = null;
@@ -121,6 +123,7 @@ export const apiRequest = async <T>(
 
   const config: RequestInit = {
     method,
+    signal,
     credentials: 'include', // Send httpOnly cookies (refresh token)
     // A signed-in read is often a read-back of something the user just changed
     // (renewed, moved, marked sold). Always check with the server instead of

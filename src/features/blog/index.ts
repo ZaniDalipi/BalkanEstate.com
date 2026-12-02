@@ -1,10 +1,17 @@
 /**
- * Blog feature: public API.
+ * Blog feature: public API for other features.
  *
- * Batch 1 boundary: re-exports the current modules so other features, the
- * router and tests depend on this file before the internals move.
+ * Import from here only (never from domain/, data/ or presentation/).
+ * Pages are not exported here: each lazily loaded page has its own entry file
+ * (`BlogPage.page.ts`, `ArticleManager.page.ts`) so it stays in its own chunk.
  */
-export { default as BlogPage } from './components/BlogPage';
-export { useArticles } from './hooks/useArticles';
-export type { ArticleListItem, ArticleCategory } from './types/article.types';
-export { default as ArticleManager } from '../admin/components/ArticleManager';
+export type {
+  ArticleListItem, ArticleDetail, ArticleCategory, ArticleFilters, ArticlesResponse,
+} from './domain/article';
+export { ARTICLE_CATEGORIES } from './domain/article';
+export type { NewsApiItem } from './data/articlesApi';
+export { useArticles } from './presentation/hooks/useArticles';
+
+import { articlesApi } from './data/articlesApi';
+/** Latest real-estate news (`GET /news`), for the home page. */
+export const fetchLatestNews = (limit = 50) => articlesApi.news(limit);

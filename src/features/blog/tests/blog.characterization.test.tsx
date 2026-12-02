@@ -11,7 +11,8 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { BlogPage, ArticleManager } from '@/src/features/blog';
+import BlogPage from '@/src/features/blog/BlogPage.page';
+import ArticleManager from '@/src/features/blog/ArticleManager.page';
 import { tokenService } from '@/src/shared/api/tokenService';
 import { API_URL } from '@/src/shared/api/config';
 
@@ -146,15 +147,15 @@ describe('blog list page', () => {
     expect(requested('GET', '/articles?')).toHaveLength(3);
   }, 10000);
 
-  // CURRENT behaviour (pre-migration): the hook means not to retry 4xx, but it
-  // detects them by the text "(4" in the error message, which is missing when the
-  // server sends its own message, so a 400 is retried twice anyway.
-  it('retries a client error that carries a server message (pre-migration quirk)', async () => {
+  // Intended behaviour change (Phase 2): before the move the hook meant not to
+  // retry 4xx, but detected them by the text "(4" in the error message, so a
+  // 400 carrying a server message was retried twice. It now reads the status code.
+  it('does not retry a client error', async () => {
     routes['GET /articles'] = () => ({ status: 400, body: { message: 'bad' } });
     renderAt('/blog', <BlogPage />, '/blog');
-    expect(await screen.findByText('Failed to load articles', undefined, { timeout: 8000 })).toBeInTheDocument();
-    expect(requested('GET', '/articles?')).toHaveLength(3);
-  }, 10000);
+    expect(await screen.findByText('Failed to load articles')).toBeInTheDocument();
+    expect(requested('GET', '/articles?')).toHaveLength(1);
+  });
 
   it('shows the empty state when nothing matches', async () => {
     routes['GET /articles'] = () => ({ body: { articles: [], pagination: { page: 1, limit: 12, total: 0, totalPages: 0 } } });

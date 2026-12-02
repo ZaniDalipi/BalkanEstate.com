@@ -31,7 +31,7 @@ import VillaDestinationsManager from './VillaDestinationsManager';
 import CityShowcaseManager from './CityShowcaseManager';
 import CityPhotosManager from './CityPhotosManager';
 import BusinessListingManager from './BusinessListingManager';
-import ArticleManager from './ArticleManager';
+import ArticleManager from '@/src/features/blog/ArticleManager.page';
 import AdBannerManager from './AdBannerManager';
 import type { AdminSection } from '@/types';
 import { tokenService } from '@/src/shared/api/tokenService';
