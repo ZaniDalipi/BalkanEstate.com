@@ -4,5 +4,5 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as ComparisonBar } from './components/ComparisonBar';
-export { default as ComparisonModal } from './components/ComparisonModal';
+export { default as ComparisonBar } from './presentation/components/ComparisonBar';
+export { default as ComparisonModal } from './presentation/components/ComparisonModal';
