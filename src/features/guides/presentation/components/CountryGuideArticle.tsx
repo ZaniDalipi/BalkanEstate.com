@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
-import { GUIDES_LAST_UPDATED, type CountryGuide } from '../data/countryGuides';
+import { GUIDES_LAST_UPDATED, type CountryGuide } from '../../data/countryGuides';
 import { marketCountrySlug } from '@/src/features/market-pages';
 
 interface CountryGuideArticleProps {
