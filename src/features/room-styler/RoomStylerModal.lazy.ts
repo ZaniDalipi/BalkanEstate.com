@@ -1,2 +1,2 @@
 /** Lazy entry: loaded on demand by other features. */
-export { default } from './components/RoomStylerModal';
+export { default } from './presentation/components/RoomStylerModal';
