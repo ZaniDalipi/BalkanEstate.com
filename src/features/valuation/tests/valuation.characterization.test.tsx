@@ -100,9 +100,46 @@ describe('valuation page', () => {
     expect(post.body).toMatchSnapshot('request body');
     await waitFor(() => expect(textOf(container)).toContain('152'));
     expect(textOf(container)).toMatchSnapshot('report');
+    fireEvent.click(screen.getAllByRole('button').find(b => /result\.valueBreakdown/.test(b.textContent ?? ''))!);
+    fireEvent.click(screen.getAllByRole('button').find(b => /result\.comparableProperties/.test(b.textContent ?? ''))!);
+    await waitFor(() => expect(textOf(container)).toContain('Rruga Ibrahim Rugova'));
+    expect(textOf(container)).toMatchSnapshot('report with breakdown and comparables');
     const saved = JSON.parse(store.get('be:valuation-history:v1') ?? '[]');
     expect(saved).toHaveLength(1);
     expect(saved[0]._id).toBe('v1');
+  });
+
+  it('sends every detail and advanced option the visitor set', async () => {
+    renderPage();
+    const search = document.querySelector('form input[type="text"]') as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'Myslym Shyri' } });
+    const option = await screen.findByText(/Myslym Shyri/, { selector: 'button *, button' }, { timeout: 2000 });
+    fireEvent.click(option.closest('button') ?? option);
+    const byText = (re: RegExp) => screen.getAllByRole('button').find(b => re.test(b.textContent ?? ''))!;
+    fireEvent.click(byText(/propertyTypes\.villa/));
+    fireEvent.click(byText(/propertyTypes\.apartment/));
+    const size = document.querySelector('input[inputmode="numeric"]') as HTMLInputElement;
+    fireEvent.change(size, { target: { value: '95a' } });
+    const counters = screen.getAllByRole('button').filter(b => /[+−]$/.test(b.getAttribute('aria-label') ?? ''));
+    fireEvent.click(counters[3]); // baths +
+    fireEvent.click(counters[8]); // toilets − (stays 0)
+    fireEvent.click(counters[13]); // storage rooms +
+    fireEvent.click(byText(/conditions\.excellent/));
+    fireEvent.click(byText(/form\.showAdvanced/));
+    const numbers = [...document.querySelectorAll('input[type="number"]')] as HTMLInputElement[];
+    fireEvent.change(numbers[0], { target: { value: '2012' } });
+    fireEvent.change(numbers[1], { target: { value: '4' } });
+    fireEvent.change(numbers[2], { target: { value: '9' } });
+    fireEvent.click(byText(/views\.sea/));
+    fireEvent.click(byText(/views\.city/));
+    fireEvent.click(byText(/views\.sea/));
+    fireEvent.click(byText(/furnishing\.semiFurnished/));
+    fireEvent.click(byText(/amenities\.balcony/));
+    fireEvent.click(byText(/amenities\.parking/));
+    expect(document.body.textContent).toMatch(/roomsTotal/);
+    fireEvent.click(document.querySelector('button[type="submit"]') as HTMLButtonElement);
+    await waitFor(() => expect(calls.some(c => c.method === 'POST' && c.url.endsWith('/valuations'))).toBe(true));
+    expect(calls.find(c => c.method === 'POST' && c.url.endsWith('/valuations'))!.body).toMatchSnapshot('full request body');
   });
 
   it('shows the device history saved earlier', () => {

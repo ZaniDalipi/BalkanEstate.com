@@ -150,3 +150,53 @@ export function formatEurPerSqm(value: number): string {
     style: 'currency', currency: 'EUR', maximumFractionDigits: 0, minimumFractionDigits: 0,
   }).format(Math.round(value));
 }
+
+/** Which market figure a panel shows: national statistics or our own listings. */
+export type MarketSource = 'official' | 'listings';
+
+/** The panel's starting country: an explicit code, else a matched name, else North Macedonia. */
+export function initialReferenceCode(countryCode?: string, countryName?: string): string {
+  if (countryCode) return getMarketReference(countryCode).code;
+  if (countryName) return findReferenceByCountryName(countryName)?.code ?? 'MK';
+  return 'MK';
+}
+
+/** The figures the backend may have for a city (all optional). */
+export interface CityMarketFigures {
+  avgPricePerSqm?: number;
+  officialSourceName?: string;
+  officialSourceUrl?: string;
+  listingAvgPricePerSqm?: number;
+}
+
+export interface OfficialBenchmark {
+  value: number;
+  sourceName: string;
+  sourceUrl: string;
+  period: string;
+  /** True when the backend had no figure and the curated capital value is shown. */
+  isFallback: boolean;
+}
+
+/** The official €/m²: the backend's figure when it has one, else the curated capital value. */
+export function officialBenchmark(reference: CountryMarketReference, figures?: CityMarketFigures): OfficialBenchmark {
+  const hasFigure = !!(figures?.avgPricePerSqm && figures.avgPricePerSqm > 0);
+  return {
+    value: hasFigure ? figures!.avgPricePerSqm! : reference.capital.centerPerSqm,
+    sourceName: figures?.officialSourceName ?? reference.source.name,
+    sourceUrl: figures?.officialSourceUrl ?? reference.source.url,
+    period: reference.period,
+    isFallback: !hasFigure,
+  };
+}
+
+/** How far a property's €/m² is from the benchmark, or null when either is missing. */
+export function benchmarkDifference(propertyPerSqm: number | undefined, benchmark: number): { pct: number; isAbove: boolean } | null {
+  if (typeof propertyPerSqm !== 'number' || propertyPerSqm <= 0 || benchmark <= 0) return null;
+  const pct = ((propertyPerSqm - benchmark) / benchmark) * 100;
+  return { pct, isAbove: pct > 0 };
+}
+
+/** A comparison bar's width in percent (never thinner than 4% so it stays visible). */
+export const comparisonBarPct = (value: number, max: number): number =>
+  max > 0 ? Math.max(4, (value / max) * 100) : 0;

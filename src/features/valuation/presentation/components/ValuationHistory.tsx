@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatPrice } from '@/utils/currency';
-import type { PropertyValuation } from '../types';
-import { valuationKey } from '../data/valuationHistoryStore';
+import type { PropertyValuation } from '../../domain/valuation';
+import { valuationKey } from '../../domain/valuationHistory';
 import { formatCityPlace } from '@/shared/geo';
 
 interface ValuationHistoryProps {

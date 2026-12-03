@@ -69,6 +69,7 @@ const frontendFeature = (feature, legacy = []) => ({
 const MODULES = [
   frontendFeature('blog', ['components/shared/UserAvatar']),
   frontendFeature('calculators', ['components/shared/Footer', 'utils/currency', 'constants']),
+  frontendFeature('valuation', ['components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',
