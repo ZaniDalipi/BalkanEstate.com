@@ -4,7 +4,7 @@ import { useAppContext } from '@/context/AppContext';
 import SavedSearchAccordion from './SavedSearchAccordion';
 import { MagnifyingGlassPlusIcon, TrashIcon } from '@/constants';
 import { SavedSearch, Filters, SellerType } from '@/types';
-import AdvertisementBanner from '@/src/features/seller/components/AdvertisementBanner';
+import { AdvertisementBanner } from '@/src/features/seller';
 import Footer from '@/components/shared/Footer';
 import FeaturedAgencies from '@/components/FeaturedAgencies';
 import { SEO } from '@/src/components/seo';

@@ -9,17 +9,11 @@ import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../types';
 import { SparklesIcon, ArrowPathIcon } from '../../constants';
-import PromotionModal from '../../src/features/promotions/components/PromotionModal';
-import PromotionHistoryModal from '../../src/features/promotions/components/PromotionHistoryModal';
-import PromotedPropertyCard, { TIER_CONFIG } from '../../src/features/promotions/components/PromotedPropertyCard';
-import {
-  usePromotionsQuery,
-  useToggleAutoExtend,
-  useAutoExtendCheckout,
-  useRefreshPromotions,
-  type PromotionFilter,
-} from '../../src/features/promotions/hooks/usePromotionData';
-import { useMyListings } from '../../src/features/properties/hooks/useMyListings';
+import { PromotionModal } from '../../src/features/promotions';
+import { PromotionHistoryModal } from '../../src/features/promotions';
+import { PromotedPropertyCard, TIER_CONFIG } from '../../src/features/promotions';
+import { usePromotionsQuery, useToggleAutoExtend, useAutoExtendCheckout, useRefreshPromotions, type PromotionFilter } from '../../src/features/promotions';
+import { useMyListings } from '../../src/features/properties';
 import { formatPrice } from '../../utils/currency';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

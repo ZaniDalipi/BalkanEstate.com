@@ -12,8 +12,8 @@ import {
 import StarRating from '@/components/shared/StarRating';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import { formatPrice } from '@/utils/currency';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
-import PropertyCardSkeleton from '@/src/features/property-details/components/PropertyCardSkeleton';
+import { PropertyCard } from '@/src/features/property-details';
+import { PropertyCardSkeleton } from '@/src/features/property-details';
 import AgentReviewForm from '@/components/shared/AgentReviewForm';
 import AchievementsSection from '@/components/shared/AchievementsSection';
 import { Achievement } from '@/components/shared/AchievementsSection';
@@ -23,8 +23,8 @@ import 'leaflet/dist/leaflet.css';
 import { AgentStats, MarketInsights } from './useAgentProfile';
 import { filterPropertiesByQuery, parseSearchTerms } from '../utils/propertySearch';
 import { pageSlice, pageWindow } from '../utils/listingPagination';
-import { Credential } from '@/src/features/credentials/api/credentialApi';
-import CredentialsSection from '@/src/features/credentials/components/CredentialsSection';
+import { Credential } from '@/src/features/credentials';
+import { CredentialsSection } from '@/src/features/credentials';
 import { ListingTypePicture, SoftIcon } from '@/src/shared/illustrations';
 
 // Component to fix map rendering issues in dynamic containers

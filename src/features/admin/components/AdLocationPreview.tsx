@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AdPage, AdPlacement } from '@/src/features/promo/types';
+import type { AdPage, AdPlacement } from '@/src/features/promo';
 
 import { useTranslation } from 'react-i18next';
 interface Props {

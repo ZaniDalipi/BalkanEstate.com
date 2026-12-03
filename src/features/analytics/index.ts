@@ -1,27 +1,8 @@
-// Components
-export {
-  ProgressBar,
-  MiniBarChart,
-  DeviceChart,
-  TrafficChart,
-  HourlyHeatmap,
-  Sparkline,
-  StatCard,
-  InsightCard,
-  PropertyRow,
-  PremiumUpgradeBanner,
-} from './components';
-
-export type {
-  StatCardProps,
-  InsightCardProps,
-  PropertyRowProps,
-  PropertyRowData,
-} from './components';
-
-// Constants
-export { PERIOD_OPTIONS, STAT_CARD_COLORS, INSIGHT_PRIORITY_CONFIG } from './constants';
-export type { StatCardColor, InsightPriority } from './constants';
-
-// Utils
-export { truncateText, calculatePerformanceLevel, getPerformanceColor, formatDuration, calculateTrend } from './utils';
+/**
+ * analytics: public API. Code outside this feature imports only from here or from a
+ * `*.page.ts` / `*.lazy.ts` entry (lazily loaded pages and components).
+ * Re-exports only: no code with side effects (the build treats this file as
+ * side-effect free, so unused re-exports stay out of importers' bundles).
+ */
+export { viewStatsApiClient } from './data/viewStatsApi';
+export type { ComparisonStats, DashboardResponse, EntityStatsResponse, EntityType, MyPropertiesStatsResponse, Period, ReportResponse } from './data/viewStatsApi';

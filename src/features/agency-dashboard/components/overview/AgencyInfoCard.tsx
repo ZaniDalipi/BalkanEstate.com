@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAgency } from '@/src/features/agencies/hooks/useAgency';
+import { useAgency } from '@/src/features/agencies';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface AgencyInfoCardProps {

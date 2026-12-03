@@ -3,7 +3,7 @@ import React, { useState, useCallback, useRef, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next';
 import { GoogleMap, OverlayViewF, OverlayView } from '@react-google-maps/api';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useGoogleMapLoader, GOOGLE_MAPS_MAP_ID } from '@/src/features/map/hooks/useGoogleMapLoader';
+import { useGoogleMapLoader, GOOGLE_MAPS_MAP_ID } from '@/src/features/map';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import {
   PhoneIcon,

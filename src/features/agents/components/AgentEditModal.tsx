@@ -7,8 +7,8 @@ import {
 import { SoftIcon } from '@/src/shared/illustrations';
 import AchievementsSection from '@/components/shared/AchievementsSection';
 import { Achievement } from '@/components/shared/AchievementsSection';
-import CredentialsSection from '@/src/features/credentials/components/CredentialsSection';
-import { Credential } from '@/src/features/credentials/api/credentialApi';
+import { CredentialsSection } from '@/src/features/credentials';
+import { Credential } from '@/src/features/credentials';
 import { EditFormData } from './useAgentProfile';
 import ServiceAreaMapPicker from './ServiceAreaMapPicker';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';

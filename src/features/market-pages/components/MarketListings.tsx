@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
-import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { PropertyCard } from '@/src/features/property-details';
+import { transformBackendProperty } from '@/src/features/properties';
 import { AppLink } from '@/src/app/router/AppLink';
 import type { MarketDeal, MarketListingRow } from '../types';
 import { useMarketText } from '../hooks/useMarketText';

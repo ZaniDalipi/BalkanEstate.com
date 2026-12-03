@@ -6,7 +6,7 @@ import type { Property } from '@/types';
 import { formatPrice } from '@/utils/currency';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import ManageOpenHouses from '@/src/features/open-houses/components/ManageOpenHouses';
+import { ManageOpenHouses } from '@/src/features/open-houses';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { decodeHtmlEntities } from '@/src/shared/utils/sanitize';
 import type { ListingFeedback } from '../../hooks/useListingTasks';

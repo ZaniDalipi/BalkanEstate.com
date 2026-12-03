@@ -3,7 +3,7 @@
  * area. Small areas only (a few km), so a local flat-earth approximation is
  * accurate to well under a metre.
  */
-import { pointInPolygon, type Point } from '@/src/features/developments/utils/polygonGeometry';
+import { pointInPolygon, type Point } from '@/src/features/developments';
 import type { ElevationGrid, GridBounds, TerrainPoint } from '../types';
 
 export const METERS_PER_DEG_LAT = 110574;

@@ -22,7 +22,7 @@ import {
 import FooterCityscape from './FooterCityscape';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths, pathForView, withQuery } from '@/src/app/router/paths';
-import { COUNTRY_GUIDES } from '@/src/features/guides/data/countryGuides';
+import { COUNTRY_GUIDES } from '@/src/features/guides';
 import type { AppView } from '@/types';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 

@@ -1,5 +1,5 @@
-import type { Poi, PoiCategory } from '@/src/features/map/poi/poiTypes';
-import type { ViewBounds } from '@/src/features/map/poi/poiTiles';
+import type { Poi, PoiCategory } from '@/src/features/map';
+import type { ViewBounds } from '@/src/features/map';
 import type { NearbyKind, NearbyPlace } from '../types';
 
 /**

@@ -2,7 +2,7 @@
  * Can this drawn area be analysed? Checked before asking the server, which
  * checks the size again. Errors are codes; the panel turns them into text.
  */
-import { isSelfIntersecting, type Point } from '@/src/features/developments/utils/polygonGeometry';
+import { isSelfIntersecting, type Point } from '@/src/features/developments';
 import { calculatePolygonArea } from '../../hooks/useMeasurement';
 import type { TerrainPoint } from '../types';
 import { METERS_PER_DEG_LAT, METERS_PER_DEG_LNG, pointsBounds } from './gridGeometry';

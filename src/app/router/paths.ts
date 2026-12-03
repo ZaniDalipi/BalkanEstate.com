@@ -11,8 +11,8 @@
  */
 
 import type { AppView, AdminSection, AgencyDashboardSection, HowItWorksTab } from '@/types';
-import { marketPath } from '@/src/features/market-pages/utils/marketRoutes';
-import type { MarketDeal } from '@/src/features/market-pages/types';
+import { marketPath } from '@/src/features/market-pages';
+import type { MarketDeal } from '@/src/features/market-pages';
 
 export type QueryInit = Record<string, string | number | boolean | null | undefined>;
 

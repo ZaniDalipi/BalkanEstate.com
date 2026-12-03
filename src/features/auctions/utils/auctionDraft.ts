@@ -1,5 +1,5 @@
 import type { ListingAuction } from '@/src/shared/types/property.types';
-import { localDateTime } from '@/src/features/open-houses/utils/openHouseDraft';
+import { localDateTime } from '@/src/features/open-houses';
 import { formatDMY, toISODate } from '@/src/shared/utils/dmyDate';
 
 /**

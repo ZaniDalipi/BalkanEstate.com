@@ -1,5 +1,5 @@
 import { apiRequest } from '@/src/infrastructure/api';
-import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { transformBackendProperty } from '@/src/features/properties';
 import type { Property } from '@/src/shared/types';
 import { thisWeekRange } from '../utils/thisWeekRange';
 

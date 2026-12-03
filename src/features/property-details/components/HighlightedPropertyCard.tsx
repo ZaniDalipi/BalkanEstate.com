@@ -10,7 +10,7 @@ import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { typeHasAttribute } from '@/shared/property/typeAttributes';
 import SellerAvatar from '@/shared/components/property/SellerAvatar';
 import { navigate, localizePath } from '@/src/app/router/navigation';
-import { rememberOpenedProperty } from '@/src/features/map/mapViewMemory';
+import { rememberOpenedProperty } from '@/src/features/map';
 import { paths } from '@/src/app/router/paths';
 
 // Chevron Icons

@@ -6,14 +6,14 @@ import { ArrowLeftIcon, LogoIcon, ClipboardDocumentIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { verifyPayment as verifyPaymentApi, getSubscriptionStatus, type VerifyPaymentResponse } from '../api/paymentApi';
 import { PaymentProvider } from '@/config/paymentConfig';
-import { createAgency } from '@/features/agencies/api/agencyApi';
-import { fetchCurrentUser } from '@/src/features/auth/api/authApi';
+import { createAgency } from '@/features/agencies';
+import { fetchCurrentUser } from '@/src/features/auth';
 import { trackEcommerce, trackEvent } from '@/src/components/marketing/Analytics';
-import { propertyKeys } from '@/src/features/properties/api';
+import { propertyKeys } from '@/src/features/properties';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { clearAgencyDraft } from '@/src/features/agencies/utils/agencyDraft';
+import { clearAgencyDraft } from '@/src/features/agencies';
 
 interface PaymentDetails {
   paymentStatus?: string;

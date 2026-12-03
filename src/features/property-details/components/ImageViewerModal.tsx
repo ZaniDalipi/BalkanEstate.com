@@ -11,7 +11,7 @@ import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { ViewerMorphLayer } from './ViewerMorphLayer';
 
-const RoomStylerModal = lazy(() => import('../../room-styler/components/RoomStylerModal'));
+const RoomStylerModal = lazy(() => import('../../room-styler/RoomStylerModal.lazy'));
 
 interface ImageViewerModalProps {
     images: { url: string; tag: string }[];

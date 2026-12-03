@@ -2,21 +2,16 @@ import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Agent, Agency } from '@/types';
 import { useAppContext } from '@/context/AppContext';
-import { useRealtimeProperties } from '@/src/features/properties/hooks';
+import { useRealtimeProperties } from '@/src/features/properties';
 import { getAgencyAgents, getAllAgents } from '@/services/apiService';
-import { getPropertiesBySellerId } from '@/src/features/properties/api/propertyApi';
-import { useTrackView } from '@/src/features/view-stats/hooks';
+import { getPropertiesBySellerId } from '@/src/features/properties';
+import { useTrackView } from '@/src/features/view-stats';
 import { updateAgentProfile, toggleSavedAgent, checkSavedAgent, getAgent as fetchAgentById } from '@/src/features/agents/api/agentApi';
 import { Achievement } from '@/components/shared/AchievementsSection';
-import {
-  getUserAchievements,
-  addUserAchievement,
-  updateUserAchievement,
-  deleteUserAchievement
-} from '@/src/features/achievements/api/achievementApi';
-import { Credential, getCredentials, getAgentPublicCredentials } from '@/src/features/credentials/api/credentialApi';
+import { getUserAchievements, addUserAchievement, updateUserAchievement, deleteUserAchievement } from '@/src/features/achievements';
+import { Credential, getCredentials, getAgentPublicCredentials } from '@/src/features/credentials';
 import { useNotification } from '@/src/shared/hooks/useNotification';
-import { sendMessage } from '@/src/features/conversations/api/conversationApi';
+import { sendMessage } from '@/src/features/conversations';
 import { API_URL } from '@/src/infrastructure/api/config';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

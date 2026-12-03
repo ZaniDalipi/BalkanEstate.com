@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import Modal from './Modal';
-import WhackAnIconAnimation from '@/features/seller/components/WhackAnIconAnimation';
+import { WhackAnIconAnimation } from '@/features/seller';
 import { apiRequest } from '../../src/infrastructure/api/httpClient';
 import { gameRewardKeys } from '../../src/shared/query/queryKeys';
 

@@ -3,7 +3,7 @@
 
 import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 import type { Conversation, Message, Property } from '@/src/shared/types';
-import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { transformBackendProperty } from '@/src/features/properties';
 
 // --- Transformers ---
 

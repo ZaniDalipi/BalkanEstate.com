@@ -6,8 +6,8 @@ import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
 import type { LinkedListing, PublicUnit } from '../../../../types';
 import { planViewerPhotos, unitPhotos } from './unitGallery';
 
-const ImageViewerModal = lazy(() => import('@/src/features/property-details/components/ImageViewerModal'));
-const FloorPlanViewerModal = lazy(() => import('@/src/features/property-details/components/FloorPlanViewerModal'));
+const ImageViewerModal = lazy(() => import('@/src/features/property-details/ImageViewerModal.lazy'));
+const FloorPlanViewerModal = lazy(() => import('@/src/features/property-details/FloorPlanViewerModal.lazy'));
 
 interface UnitMediaProps {
   unit: PublicUnit;

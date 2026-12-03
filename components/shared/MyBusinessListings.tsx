@@ -1,7 +1,7 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useCallback, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMyBusinessListings, useDeleteBusinessListing } from '@/src/features/business-directory/hooks';
+import { useMyBusinessListings, useDeleteBusinessListing } from '@/src/features/business-directory';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { generateBusinessSlug } from '@/utils/slug';
@@ -15,10 +15,10 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useAppContext } from '@/context/AppContext';
-import BusinessDraftsSection from '@/src/features/business-directory/components/drafts/BusinessDraftsSection';
-import { useBusinessDrafts } from '@/src/features/business-directory/components/drafts/useBusinessDrafts';
+import { BusinessDraftsSection } from '@/src/features/business-directory';
+import { useBusinessDrafts } from '@/src/features/business-directory';
 
-const EditBusinessListingForm = lazy(() => import('@/src/features/business-directory/components/EditBusinessListingForm'));
+const EditBusinessListingForm = lazy(() => import('@/src/features/business-directory/EditBusinessListingForm.lazy'));
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
   construction: 'from-amber-500 to-orange-600',

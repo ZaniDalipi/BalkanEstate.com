@@ -12,7 +12,7 @@ import { getCityFallbackGradient } from '@/config/mediaConfig';
 import { cityImageSources } from '../utils/cityImage';
 import { useAppContext } from '@/context/AppContext';
 import { searchLocation } from '@/services/osmService';
-import { findPlace } from '@/src/features/search/universal/places';
+import { findPlace } from '@/src/features/search';
 import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
 import SuburbDetailPanel from './SuburbDetailPanel';

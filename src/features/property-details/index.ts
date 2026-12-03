@@ -1,3 +1,11 @@
-// Property details feature barrel export
-
-export * from './components';
+/**
+ * property-details: public API. Code outside this feature imports only from here or from a
+ * `*.page.ts` / `*.lazy.ts` entry (lazily loaded pages and components).
+ * Re-exports only: no code with side effects (the build treats this file as
+ * side-effect free, so unused re-exports stay out of importers' bundles).
+ */
+export { default as FloorPlanViewerModal } from './components/FloorPlanViewerModal';
+export { default as HighlightedPropertiesSection } from './components/HighlightedPropertiesSection';
+export { default as ImageViewerModal } from './components/ImageViewerModal';
+export { default as PropertyCard } from './components/PropertyCard';
+export { default as PropertyCardSkeleton } from './components/PropertyCardSkeleton';

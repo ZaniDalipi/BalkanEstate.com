@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/src/shared/components/ui/Input';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { useApiErrorText } from '@/src/features/developments/hooks/useApiErrorText';
+import { useApiErrorText } from '@/src/features/developments';
 import type { CreateResidenceCodes, CreatedResidenceCodes, ResidenceCodeKind } from '../../../api/residenceCodeAdminApi';
 import { CODE_FORM_DEFAULTS, CODE_FORM_LIMITS, codeFormPayload, validateCodeForm, type CodeFormError, type CodeFormErrors, type CodeFormField, type CodeFormValues } from './residenceCodeForm';
 import { useResidenceCodeText } from './useResidenceCodeText';

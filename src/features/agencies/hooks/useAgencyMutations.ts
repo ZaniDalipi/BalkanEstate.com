@@ -9,8 +9,8 @@ import {
   createJoinRequest,
   getAgencyJoinRequests,
 } from '../api';
-import { leaveAgency } from '@/src/features/agents/api';
-import { agencyDashboardKeys } from '@/src/features/agency-dashboard/api/agencyDashboardKeys';
+import { leaveAgency } from '@/src/features/agents';
+import { agencyDashboardKeys } from '@/src/features/agency-dashboard';
 
 export function useCreateAgency() {
   const queryClient = useQueryClient();

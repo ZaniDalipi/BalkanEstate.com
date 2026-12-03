@@ -12,9 +12,9 @@ import UserListingsSuggestions from './UserListingsSuggestions';
 
 const ViewingRequestsTab = lazy(() => import('./ViewingRequestsTab'));
 const MyBusinessListings = lazy(() => import('./MyBusinessListings'));
-const MyListingFeeds = lazy(() => import('../../src/features/listing-sources/components/MyListingFeeds'));
-const ImportReviewQueue = lazy(() => import('../../src/features/listing-sources/components/review/ImportReviewQueue'));
-const DevelopmentsDashboardPage = lazy(() => import('../../src/features/developments/components/dashboard/DevelopmentsDashboardPage'));
+const MyListingFeeds = lazy(() => import('../../src/features/listing-sources/MyListingFeeds.lazy'));
+const ImportReviewQueue = lazy(() => import('../../src/features/listing-sources/ImportReviewQueue.lazy'));
+const DevelopmentsDashboardPage = lazy(() => import('../../src/features/developments/DevelopmentsDashboardPage.page'));
 import { User, UserRole, Agency } from '../../types';
 import { XMarkIcon } from '../../constants';
 import DefaultAvatar from './DefaultAvatar';
@@ -22,11 +22,11 @@ import AvatarCustomizer, { type AvatarOptions, parseAvatarOptions, getDefaultAva
 import AgentLicenseModal from './AgentLicenseModal';
 import AgencyManagementSection from './AgencyManagementSection';
 import { switchRole, joinAgencyByInvitationCode, getAgencies, updateAgentProfile, changeEmail, getLoginHistory, changePassword, setPasswordForSocialUser } from '../../services/apiService';
-import { submitLicense, getLicenseFormatHint } from '../../src/features/credentials/api/licenseApi';
+import { submitLicense, getLicenseFormatHint } from '../../src/features/credentials';
 import Footer from './Footer';
 import PhoneInput from '../../src/shared/components/ui/PhoneInput';
 import { BALKAN_LOCATIONS } from '../../utils/balkanLocations';
-import MapLocationPicker from '../../src/features/seller/components/MapLocationPicker';
+import { MapLocationPicker } from '../../src/features/seller';
 import { SEO } from '../../src/components/seo';
 import { useConfirmation } from '../../src/shared/hooks/useConfirmation';
 import { useNotification } from '../../src/shared/hooks/useNotification';
@@ -37,8 +37,8 @@ import { convertToUploadableImage, isHeicFile } from '../../src/shared/utils/ima
 import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
 import { apiLogger } from '../../src/infrastructure/monitoring/logger';
 import { tokenService } from '../../src/infrastructure/api/tokenService';
-import NotificationSettingsSection from '../../src/features/notifications/components/NotificationSettingsSection';
-import { usePendingImportCount } from '../../src/features/listing-sources/hooks/useImportReview';
+import { NotificationSettingsSection } from '../../src/features/notifications';
+import { usePendingImportCount } from '../../src/features/listing-sources';
 import { SoftIcon, NavPicture, type SoftIconName } from '@/src/shared/illustrations';
 
 /** Where the location map opens before an agent has set a pin. */

@@ -12,7 +12,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import StarRating from '@/components/shared/StarRating';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import UserAvatar from '@/components/shared/UserAvatar';
-import AgentInquiryModal from '@/src/features/inquiries/components/AgentInquiryModal';
+import { AgentInquiryModal } from '@/src/features/inquiries';
 import { Agency } from '@/types';
 import { AppraisalFormData, ConsultationFormData, MarketInsights } from './useAgentProfile';
 

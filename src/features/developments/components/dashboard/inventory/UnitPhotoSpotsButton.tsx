@@ -7,7 +7,7 @@ import { useUnitAdmin } from '../../../hooks/useUnitAdmin';
 import type { DashboardUnit, UnitImage } from '../../../types';
 import { gallerySpotChanges, placedCount } from './unitPhotoSpots';
 
-const FloorPlanPhotoPlacer = lazy(() => import('@/src/features/seller/components/FloorPlanPhotoPlacer'));
+const FloorPlanPhotoPlacer = lazy(() => import('@/src/features/seller/FloorPlanPhotoPlacer.lazy'));
 
 interface UnitPhotoSpotsButtonProps {
   developmentId: string;

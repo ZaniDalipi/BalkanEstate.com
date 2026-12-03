@@ -1,6 +1,6 @@
 import type { Property } from '@/types';
 import { createPropertyMatcher } from '@/shared/search';
-import { searchPlaces } from '@/src/features/search/universal/places';
+import { searchPlaces } from '@/src/features/search';
 import { searchLocation, getZoomFromBoundingBox } from '@/services/osmService';
 
 /**

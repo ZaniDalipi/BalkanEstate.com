@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
-import { useBusinessResidences } from '@/src/features/developments/hooks/useBusinessResidences';
-import { DevelopmentCard } from '@/src/features/developments/components/shared/DevelopmentCard';
+import { useBusinessResidences } from '@/src/features/developments';
+import { DevelopmentCard } from '@/src/features/developments';
 import { DetailSection } from './DetailSection';
 
 /**

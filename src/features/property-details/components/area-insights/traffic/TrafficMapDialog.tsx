@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/features/developments';
 
 export interface TrafficMapDialogProps {
   onClose: () => void;

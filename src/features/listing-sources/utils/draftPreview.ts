@@ -1,4 +1,4 @@
-import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { transformBackendProperty } from '@/src/features/properties';
 import type { Property } from '@/src/shared/types';
 import type { DraftPatch, ImportedDraftDetail } from '../api/importReviewApi';
 

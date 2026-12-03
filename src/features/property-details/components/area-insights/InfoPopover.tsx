@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Info } from 'lucide-react';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/features/developments';
 
 export interface InfoPopoverProps {
   /** What the popover explains; names the button ("About …") and the panel. */

@@ -2,11 +2,11 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Agency, Property } from '../types';
-import { getAgency } from '../src/features/agencies/api';
-import PropertyCard from '@/features/property-details/components/PropertyCard';
+import { getAgency } from '../src/features/agencies';
+import { PropertyCard } from '@/features/property-details';
 import { BuildingOfficeIcon, PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '../constants';
 import UserAvatar from './shared/UserAvatar';
-import { useTrackView } from '../src/features/view-stats/hooks';
+import { useTrackView } from '../src/features/view-stats';
 
 interface AgencyPageProps {
   agencyId: string;

@@ -10,7 +10,7 @@ import { findCityCentre, findCountryCentre } from '@/shared/geo';
 // Leaflet and its tile layers are a heavy import, and an admin who only
 // renames a destination or swaps its photo never needs them, so the picker is
 // fetched the first time the map is actually revealed.
-const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
+const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
 
 /** Where the map opens when neither the destination nor its country is known. */
 const FALLBACK_CENTRE = { lat: 42.0, lng: 21.0 } as const;

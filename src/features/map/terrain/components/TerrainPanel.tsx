@@ -7,7 +7,7 @@ import React, { useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, ChevronUp, Mountain, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/features/developments';
 import type { TerrainTool } from '../hooks/useTerrainTool';
 import TerrainDrawStep from './TerrainDrawStep';
 import TerrainResults from './TerrainResults';

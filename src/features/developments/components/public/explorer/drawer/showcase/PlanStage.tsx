@@ -10,7 +10,7 @@ import { PlanWalls } from './walls/PlanWalls';
 import { usePlanOrbit } from './walls/usePlanOrbit';
 import { usePlanWalls } from './walls/usePlanWalls';
 
-const FloorPlanViewerModal = lazy(() => import('@/src/features/property-details/components/FloorPlanViewerModal'));
+const FloorPlanViewerModal = lazy(() => import('@/src/features/property-details/FloorPlanViewerModal.lazy'));
 
 interface PlanStageProps {
   plan: { url: string; ratio: number; photos?: PropertyImage[] };

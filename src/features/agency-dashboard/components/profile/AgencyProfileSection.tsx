@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAgency, useUpdateAgency } from '@/src/features/agencies/hooks';
+import { useAgency, useUpdateAgency } from '@/src/features/agencies';
 import ProfileForm from './ProfileForm';
 import AchievementsPanel from './AchievementsPanel';
 import { SoftIcon } from '@/src/shared/illustrations';

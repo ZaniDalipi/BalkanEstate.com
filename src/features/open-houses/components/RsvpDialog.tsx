@@ -2,7 +2,7 @@ import React, { useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/features/developments';
 import { validateRsvp, type RsvpErrors, type RsvpField } from '../utils/validateRsvp';
 import type { RsvpInput } from '../types';
 import Field from './FormField';

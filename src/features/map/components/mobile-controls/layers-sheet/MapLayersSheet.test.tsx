@@ -5,6 +5,8 @@ import MapLayersSheet, { type MapLayersSheetProps } from './MapLayersSheet';
 import BottomSheet from './BottomSheet';
 
 vi.mock('react-i18next', () => ({
+  // Read when src/i18n loads (reached through a feature's public index).
+  initReactI18next: { type: '3rdParty', init: vi.fn() },
   useTranslation: () => ({ t: (k: string, fallback?: string) => (typeof fallback === 'string' ? fallback : k) }),
 }));
 

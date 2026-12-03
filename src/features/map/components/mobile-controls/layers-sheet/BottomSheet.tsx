@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom';
 import { motion, useDragControls, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ErrorBoundary } from '@/src/app/components/ErrorBoundary';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
-import { useSheetFocus } from '@/src/features/developments/components/shared/useSheetFocus';
-import { shouldDismissSheet } from '@/src/features/developments/utils/sheetDismiss';
+import { useEscapeLayer } from '@/src/features/developments';
+import { useSheetFocus } from '@/src/features/developments';
+import { shouldDismissSheet } from '@/src/features/developments';
 import SheetErrorFallback from './SheetErrorFallback';
 import XmarkIcon from '@/src/components/ui/XmarkIcon';
 

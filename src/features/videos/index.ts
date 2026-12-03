@@ -1,22 +1,7 @@
-// Video Generation Feature Module
-// Renders a showcase video the seller downloads and posts themselves —
-// videos are never stored by us; listings link to TikTok/YouTube/Instagram.
-
-// Components
+/**
+ * videos: public API. Code outside this feature imports only from here or from a
+ * `*.page.ts` / `*.lazy.ts` entry (lazily loaded pages and components).
+ * Re-exports only: no code with side effects (the build treats this file as
+ * side-effect free, so unused re-exports stay out of importers' bundles).
+ */
 export { default as VideoGenerator } from './components/VideoGenerator';
-
-// Hooks
-export { useVideoPreview, useGenerateVideo } from './hooks/useVideoGeneration';
-
-// API
-export { getVideoPreview, generatePropertyVideo, saveVideoToDevice } from './api/videoApi';
-
-// Types
-export type {
-  VideoFormat,
-  VideoQuality,
-  MusicStyle,
-  VideoGenerationOptions,
-  DownloadedVideo,
-  VideoPreview,
-} from './api/videoApi';

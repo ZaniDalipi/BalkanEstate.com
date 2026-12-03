@@ -6,7 +6,7 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { useTranslation } from 'react-i18next';
 import { Property, PropertyImageTag } from '@/types';
 import { useAppContext } from '@/context/AppContext';
-import { useRealtimeProperties, useProperty } from '@/src/features/properties/hooks';
+import { useRealtimeProperties, useProperty } from '@/src/features/properties';
 import { ArrowLeftIcon, SparklesIcon, UserIcon, XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { formatPrice } from '@/utils/currency';
@@ -18,9 +18,9 @@ import FloorPlanViewerModal from './FloorPlanViewerModal';
 import { getFloorPlans } from '@/shared/utils/floorplans';
 import PropertySectionNav from './PropertySectionNav';
 import FeaturedAgencies from '@/components/FeaturedAgencies';
-import RentalTermsSection from '@/src/features/rental/components/RentalTermsSection';
-import RentalHistorySection from '@/src/features/rental/components/RentalHistorySection';
-import RentalRulesByCountry from '@/src/features/rental/components/RentalRulesByCountry';
+import { RentalTermsSection } from '@/src/features/rental';
+import { RentalHistorySection } from '@/src/features/rental';
+import { RentalRulesByCountry } from '@/src/features/rental';
 import PropertyPriceHistory from './PropertyPriceHistory';
 import NeighborhoodPrices from './area-prices/NeighborhoodPrices';
 import AirQualityCard from './area-insights/AirQualityCard';
@@ -41,12 +41,12 @@ import {
 } from '@/src/components/property';
 import SimilarProperties from '@/src/components/property/SimilarProperties';
 import { useFastTap } from '@/src/shared/interaction/useFastTap';
-import { useTrackView } from '@/src/features/view-stats/hooks';
+import { useTrackView } from '@/src/features/view-stats';
 import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
-import PromotionModal from '@/src/features/promotions/components/PromotionModal';
-import ScheduleViewingModal from '@/src/features/rental/components/ScheduleViewingModal';
-import ListingEventBanner from '@/src/features/listing-events/components/ListingEventBanner';
-import ExternalSourceBadge from '@/src/features/properties/components/ExternalSourceBadge';
+import { PromotionModal } from '@/src/features/promotions';
+import { ScheduleViewingModal } from '@/src/features/rental';
+import { ListingEventBanner } from '@/src/features/listing-events';
+import { ExternalSourceBadge } from '@/src/features/properties';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { getSellerDisplayName, getSellerRoleLabel } from '@/src/shared/utils/seller';
 import { buildMapFocusTarget, resolveMapDestination } from '@/shared/map/mapDestination';
@@ -60,7 +60,7 @@ import { buildGalleryImages, groupGalleryImagesByTag } from '@/shared/property/g
 import { paths, withQuery } from '@/src/app/router/paths';
 import { AppLink } from '@/src/app/router/AppLink';
 import { navigate, goBack } from '@/src/app/router/navigation';
-import { ListingResidenceBadge } from '@/src/features/developments/components/public/listing/ListingResidenceBadge';
+import { ListingResidenceBadge } from '@/src/features/developments';
 
 /**
  * PropertyDetailsPage Component

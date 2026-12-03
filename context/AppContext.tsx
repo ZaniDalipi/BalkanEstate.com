@@ -29,7 +29,7 @@ import { tokenService, hasLikelyValidSession } from '../src/infrastructure/api/t
 import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';
 import { queryClient } from '../src/app/config/queryClient';
-import { propertyKeys } from '../src/features/properties/api/propertyKeys';
+import { propertyKeys } from '../src/features/properties';
 
 const initialSearchPageState: SearchPageState = {
     filters: initialFilters,

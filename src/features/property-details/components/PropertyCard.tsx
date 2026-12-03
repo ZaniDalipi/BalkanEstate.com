@@ -14,15 +14,15 @@ import PropertyImage, { getPropertyImageSources } from '@/src/components/ui/Prop
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { getSellerDisplayName, getSellerRoleLabel } from '@/shared/utils/seller';
 import SellerAvatar from '@/shared/components/property/SellerAvatar';
-import ExternalSourceBadge from '@/features/properties/components/ExternalSourceBadge';
-import EventRibbon from '@/src/features/listing-events/components/EventRibbon';
+import { ExternalSourceBadge } from '@/features/properties';
+import { EventRibbon } from '@/src/features/listing-events';
 import { canonicalPlaceName } from '@/shared/geo';
 import { resolveConstruction } from '@/shared/property/construction';
 import { attributeEntries, statsForType, type TypeAttribute } from '@/shared/property/typeAttributes';
 import { ATTRIBUTE_DISPLAY, PARKING_TYPE_FALLBACKS, isParkingTypeValue } from '@/shared/property/attributeDisplay';
 import { SpecIllustration, SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { navigate, localizePath } from '@/src/app/router/navigation';
-import { rememberOpenedProperty } from '@/src/features/map/mapViewMemory';
+import { rememberOpenedProperty } from '@/src/features/map';
 import { paths } from '@/src/app/router/paths';
 import { ListingTypePicture } from '@/src/shared/illustrations';
 

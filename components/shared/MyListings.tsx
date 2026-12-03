@@ -2,20 +2,20 @@ import React, { useMemo, useState, useEffect, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next';
 import { Property, PropertyStatus, UserRole } from '../../types';
 import { useAppContext } from '../../context/AppContext';
-import { useRealtimeProperties, useMyListingsInfinite } from '../../src/features/properties/hooks';
+import { useRealtimeProperties, useMyListingsInfinite } from '../../src/features/properties';
 import { PencilIcon } from '../../constants';
 import Modal from './Modal';
 import ListingCardSkeleton from './ListingCardSkeleton';
-import PromotionModal from '../../src/features/promotions/components/PromotionModal';
+import { PromotionModal } from '../../src/features/promotions';
 import { VideoGenerator } from '../../src/features/videos';
-import { useUnfinishedListingDrafts } from '@/src/features/seller/hooks/useUnfinishedListingDrafts';
+import { useUnfinishedListingDrafts } from '@/src/features/seller';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useRouteView } from '@/src/app/router/useRouteView';
-import { MyListingsFilters } from '@/src/features/seller/components/myListings/MyListingsFilters';
-import { MyListingCard } from '@/src/features/seller/components/myListings/MyListingCard';
-import { useMyListingMutations } from '@/src/features/seller/hooks/useMyListingMutations';
-import { renewalStatusOf, type ListingActionId, type RenewalStatus } from '@/src/features/seller/utils/listingActions';
+import { MyListingsFilters } from '@/src/features/seller';
+import { MyListingCard } from '@/src/features/seller';
+import { useMyListingMutations } from '@/src/features/seller';
+import { renewalStatusOf, type ListingActionId, type RenewalStatus } from '@/src/features/seller';
 import { validateNotPastDate } from '@/src/shared/utils/validation';
 
 const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {

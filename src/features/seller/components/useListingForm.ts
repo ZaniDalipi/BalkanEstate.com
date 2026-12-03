@@ -26,9 +26,9 @@ import { buildConstructionFields, normalizeConstructionStatus } from '@/shared/p
 import { stripAttributesForType } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';
 import { FILE_LIMITS } from '@/src/shared/constants/app.constants';
-import type { OpenHouseDraft } from '@/src/features/open-houses/types';
+import type { OpenHouseDraft } from '@/src/features/open-houses';
 import type { ListingAuction } from '@/src/shared/types/property.types';
-import { auctionToForm, draftAuction, type AuctionError, type AuctionFormValues } from '@/src/features/auctions/utils/auctionDraft';
+import { auctionToForm, draftAuction, type AuctionError, type AuctionFormValues } from '@/src/features/auctions';
 
 /**
  * Maximum images a listing can carry. The backend applies the same cap to both

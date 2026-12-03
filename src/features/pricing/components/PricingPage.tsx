@@ -24,7 +24,7 @@ import BuyerPlansSection from './BuyerPlansSection';
 import ListingPromotionSection from './ListingPromotionSection';
 import AgencyFeatureSection from './AgencyFeatureSection';
 import SpecialOffersSection from './SpecialOffersSection';
-import { ResidencePricingSection } from '@/src/features/developments/components/public/pricing/ResidencePricingSection';
+import { ResidencePricingSection } from '@/src/features/developments';
 
 const PricingPage: React.FC = () => {
   const {

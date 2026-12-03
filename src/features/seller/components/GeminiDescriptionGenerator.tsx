@@ -6,7 +6,7 @@ import { XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import MarketInsightsAnimation from './MarketInsightsAnimation';
 import MapLocationPicker from './MapLocationPicker';
-import PromotionSelector from '@/src/features/promotions/components/PromotionSelector';
+import { PromotionSelector } from '@/src/features/promotions';
 import Modal from '@/src/shared/components/ui/Modal';
 import RoleSelector from './RoleSelector';
 import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
@@ -26,8 +26,8 @@ import { Button } from '@/components/ui/liquid-glass-button';
 import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
-import OpenHouseDraftFields from '@/src/features/open-houses/components/OpenHouseDraftFields';
-import AuctionFields from '@/src/features/auctions/components/AuctionFields';
+import { OpenHouseDraftFields } from '@/src/features/open-houses';
+import { AuctionFields } from '@/src/features/auctions';
 import { getCurrencySymbol } from '@/utils/currency';
 import {
     LANGUAGES, TagListInput,

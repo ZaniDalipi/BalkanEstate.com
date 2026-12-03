@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useOpenHouses } from '@/src/features/open-houses/hooks/useOpenHouses';
+import { useOpenHouses } from '@/src/features/open-houses';
 import { useNow } from '../hooks/useNow';
 import { listingEvents } from '../utils/listingEvents';
 import type { EventSource } from '../types';

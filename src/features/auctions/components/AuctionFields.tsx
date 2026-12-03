@@ -1,7 +1,7 @@
 import React, { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import FormField from '@/src/features/open-houses/components/FormField';
-import DmyDateField from '@/src/features/open-houses/components/DmyDateField';
+import { FormField } from '@/src/features/open-houses';
+import { DmyDateField } from '@/src/features/open-houses';
 import { EMPTY_AUCTION_FORM, type AuctionError, type AuctionFormValues } from '../utils/auctionDraft';
 import AuctionModePicker from './AuctionModePicker';
 

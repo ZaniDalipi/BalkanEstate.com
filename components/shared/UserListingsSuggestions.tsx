@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '../../context/AppContext';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
+import { PropertyCard } from '@/src/features/property-details';
 import { UserRole } from '../../types';
 
 interface UserListingsSuggestionsProps {

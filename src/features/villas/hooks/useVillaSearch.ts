@@ -1,20 +1,20 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { readMapView } from '@/src/features/map/mapViewMemory';
+import { readMapView } from '@/src/features/map';
 import { useAppContext } from '@/context/AppContext';
 import { Property, Filters, initialFilters, SavedSearch } from '@/types';
-import type { Suggestion } from '@/src/features/search/universal/types';
+import type { Suggestion } from '@/src/features/search';
 import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
 import L from 'leaflet';
 import { filterAndSortProperties, filterProperties, mergeById } from '@/utils/propertyUtils';
-import { useFeatureMatches } from '@/src/features/search/hooks/useFeatureMatches';
-import { narrowToMapView } from '@/src/features/search/mapList';
-import { frameSearchTarget } from '@/src/features/search/frameSearch';
-import { applyQueryToFilters } from '@/src/features/search/universal/queryToFilters';
+import { useFeatureMatches } from '@/src/features/search';
+import { narrowToMapView } from '@/src/features/search';
+import { frameSearchTarget } from '@/src/features/search';
+import { applyQueryToFilters } from '@/src/features/search';
 import { getCountryData } from '@/constants/countries';
-import { useRealtimeProperties, useClosedProperties } from '@/src/features/properties/hooks';
+import { useRealtimeProperties, useClosedProperties } from '@/src/features/properties';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
-import { serializeBounds } from '@/src/features/rental/hooks/useRentalSearch';
+import { serializeBounds } from '@/src/features/rental';
 import { resolveVillaSearchTarget } from './villaSearchTarget';
 import { getSearchLayout } from '@/src/shared/utils/searchLayout';
 

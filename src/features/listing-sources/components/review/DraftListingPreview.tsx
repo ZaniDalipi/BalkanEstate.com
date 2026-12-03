@@ -6,8 +6,8 @@ import {
   PropertyMapLink,
   PropertyPhotos,
 } from '@/src/components/property';
-import RentalTermsSection from '@/src/features/rental/components/RentalTermsSection';
-import ImageViewerModal from '@/src/features/property-details/components/ImageViewerModal';
+import { RentalTermsSection } from '@/src/features/rental';
+import { ImageViewerModal } from '@/src/features/property-details';
 
 interface DraftListingPreviewProps {
   property: Property;

@@ -1,14 +1,5 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
-import {
-  viewStatsApiClient,
-  EntityType,
-  Period,
-  EntityStatsResponse,
-  MyPropertiesStatsResponse,
-  ComparisonStats,
-  DashboardResponse,
-  ReportResponse,
-} from '@/src/features/analytics/data/viewStatsApi';
+import { viewStatsApiClient, EntityType, Period, EntityStatsResponse, MyPropertiesStatsResponse, ComparisonStats, DashboardResponse, ReportResponse } from '@/src/features/analytics';
 
 // Query keys for React Query cache management
 export const viewStatsKeys = {

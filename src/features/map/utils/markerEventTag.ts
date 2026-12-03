@@ -1,7 +1,7 @@
 import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import { formatDMY } from '@/src/shared/utils/dmyDate';
-import { nextListingEvent } from '@/src/features/listing-events/utils/listingEvents';
-import type { EventSource } from '@/src/features/listing-events/types';
+import { nextListingEvent } from '@/src/features/listing-events';
+import type { EventSource } from '@/src/features/listing-events';
 
 export interface MarkerEventTag {
   kind: 'openHouse' | 'auction';

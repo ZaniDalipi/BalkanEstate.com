@@ -6,7 +6,7 @@ import type { Property, Filters, UserRole } from '@/src/shared/types';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';
-import { eventSearchParams } from '@/src/features/listing-events/utils/eventSearchParams';
+import { eventSearchParams } from '@/src/features/listing-events';
 
 // --- Transformers ---
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon, CheckCircleIcon, XCircleIcon, ClockIcon } from '../constants';
-import { getAgencyJoinRequests, approveJoinRequest, rejectJoinRequest } from '../src/features/agencies/api';
+import { getAgencyJoinRequests, approveJoinRequest, rejectJoinRequest } from '../src/features/agencies';
 import { formatPrice } from '../utils/currency';
 import { useNotification } from '../src/shared/hooks/useNotification';
 import UserAvatar from '@/components/shared/UserAvatar';

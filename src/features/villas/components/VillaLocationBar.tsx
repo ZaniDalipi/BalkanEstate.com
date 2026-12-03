@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/types';
-import UniversalSearchBox from '@/src/features/search/universal/UniversalSearchBox';
-import type { Suggestion } from '@/src/features/search/universal/types';
+import { UniversalSearchBox } from '@/src/features/search';
+import type { Suggestion } from '@/src/features/search';
 
 /**
  * The villas corridor's location bar.

@@ -1,4 +1,4 @@
-import { searchPlaces } from '@/src/features/search/universal/places';
+import { searchPlaces } from '@/src/features/search';
 import type { Coordinates } from '@/shared/geo';
 
 /**

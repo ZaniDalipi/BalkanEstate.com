@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo, lazy, Suspense, startTransition, useReducer } from 'react';
 import { RouterProvider, Outlet } from 'react-router-dom';
-import { useSubscriptionExpiry } from './src/features/subscription/hooks/useSubscriptionExpiry';
+import { useSubscriptionExpiry } from './src/features/subscription';
 import { useTranslation } from 'react-i18next';
 // Page transitions use lightweight CSS instead of framer-motion to reduce initial bundle
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
 import { MobileHomeBell } from './src/app/components/MobileHomeBell';
-import { residenceUpPath } from './src/features/developments/utils/residenceUpPath';
+import { residenceUpPath } from './src/features/developments';
 import { MobileTopBarActions } from './src/app/components/MobileTopBarActions';
 import { PageStage } from './src/app/components/PageStage';
 import { AppProvider, useAppContext } from './context/AppContext';
@@ -14,8 +14,8 @@ import { AlertProvider } from './context/AlertContext';
 import { ConfirmationProvider } from './src/shared/hooks/useConfirmation';
 import { NotificationProvider } from './src/shared/hooks/useNotification';
 import { QueryProvider } from './src/app/providers/QueryProvider';
-import { ListingIngestProgressProvider } from './src/features/listing-sources/context/ListingIngestProgressContext';
-import ListingIngestDock from './src/features/listing-sources/components/ListingIngestDock';
+import { ListingIngestProgressProvider } from './src/features/listing-sources';
+import { ListingIngestDock } from './src/features/listing-sources';
 import { ErrorBoundary } from './src/app/components/ErrorBoundary';
 import { AnimationProvider } from './src/components/ui/Animations';
 import { ViewTransition } from './src/components/ui/ViewTransition';
@@ -54,24 +54,24 @@ const Header = lazyWithRetry(() => import('./components/shared/Header'));
 
 // App-wide components that are not pages. Pages are declared in the route
 // table (src/app/router/routes.tsx).
-const AuthPage = lazyWithRetry(() => import('./src/features/auth/components/AuthModal'));
-const EmailVerificationRequired = lazyWithRetry(() => import('./src/features/auth/components/EmailVerificationRequired'));
+const AuthPage = lazyWithRetry(() => import('./src/features/auth/AuthModal.lazy'));
+const EmailVerificationRequired = lazyWithRetry(() => import('./src/features/auth/EmailVerificationRequired.lazy'));
 const AlertDialog = lazy(() => import('./components/shared/AlertDialog'));
-const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/components/SessionExpiredModal'));
-const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/components/SubscriptionExpiryModals'));
-const EnterpriseCreationForm = lazy(() => import('./src/features/seller/components/EnterpriseCreationForm'));
+const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/SessionExpiredModal.lazy'));
+const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/SubscriptionExpiryModals.lazy'));
+const EnterpriseCreationForm = lazy(() => import('./src/features/seller/EnterpriseCreationForm.lazy'));
 const ListingLimitWarningModal = lazy(() => import('./components/shared/ListingLimitWarningModal'));
 const DiscountGameModal = lazy(() => import('./components/shared/DiscountGameModal'));
-const StickyAdBanner = lazy(() => import('./src/features/promo/components/StickyBar'));
-const HintsHost = lazy(() => import('./src/features/hints').then(m => ({ default: m.HintsHost })));
-const EventsAnnouncementDialog = lazy(() => import('./src/features/listing-events/announcement/EventsAnnouncementDialog'));
-const AdPreviewIndicator = lazy(() => import('./src/features/promo/components/PreviewIndicator'));
+const StickyAdBanner = lazy(() => import('./src/features/promo/StickyBar.lazy'));
+const HintsHost = lazy(() => import('./src/features/hints/HintsHost.lazy').then(m => ({ default: m.HintsHost })));
+const EventsAnnouncementDialog = lazy(() => import('./src/features/listing-events/EventsAnnouncementDialog.lazy'));
+const AdPreviewIndicator = lazy(() => import('./src/features/promo/PreviewIndicator.lazy'));
 
 // Google Maps API is deferred - only loads when map pages are visited (see MapComponent.tsx)
 
 // Cookie Consent Banner (lazy loaded - shown after initial render)
 const ConsentBanner = lazy(() => import('./src/shared/components/ConsentBanner'));
-const PushNotificationPrompt = lazy(() => import('./src/features/notifications/components/PushNotificationPrompt'));
+const PushNotificationPrompt = lazy(() => import('./src/features/notifications/PushNotificationPrompt.lazy'));
 
 // Splash screen (lazy loaded - shown on initial app load to hide loading)
 const SplashScreen = lazy(() => import('./src/components/ui/SplashScreen'));
@@ -271,7 +271,7 @@ const MainLayout: React.FC = () => {
 
   // Map the current view to an ad-banner "page" so advertisers can target placements.
   // Admin / dashboard / auth / checkout style views never show ads.
-  const adPage = useMemo<import('./src/features/promo/types').AdPage | null>(() => {
+  const adPage = useMemo<import('./src/features/promo').AdPage | null>(() => {
     if (isPropertyDetail) return 'property-details';
     if (view === 'agents') return 'agents';
     if (view === 'agencies') return 'agencies';

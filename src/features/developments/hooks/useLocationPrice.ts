@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getCityMarketData } from '@/src/features/cities/api/cityApi';
+import { getCityMarketData } from '@/src/features/cities';
 
 /**
  * The city's average for-sale price per m² (the same figure the city pages

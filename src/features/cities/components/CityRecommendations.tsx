@@ -11,7 +11,7 @@ import { FloatingSphere, Decorative3DStyles } from '@/components/shared/Decorati
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { searchLocation } from '@/services/osmService';
-import { findPlace } from '@/src/features/search/universal/places';
+import { findPlace } from '@/src/features/search';
 import { useSavedCities } from '../hooks/useSavedCities';
 import { savedCityKey } from '../api/savedCitiesApi';
 import CityMarketCard from './CityMarketCard';

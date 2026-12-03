@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchPoiTile } from '@/src/features/map/poi/poiApi';
-import { tilesInBounds } from '@/src/features/map/poi/poiTiles';
-import type { Poi } from '@/src/features/map/poi/poiTypes';
+import { fetchPoiTile } from '@/src/features/map';
+import { tilesInBounds } from '@/src/features/map';
+import type { Poi } from '@/src/features/map';
 import { developmentKeys } from '../../../api/developmentKeys';
 import type { NearbyKind } from '../../../types';
 import { searchBounds, suggestNearby } from '../../../utils/nearbySuggestions';

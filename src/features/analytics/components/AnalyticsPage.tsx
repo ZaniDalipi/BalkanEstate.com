@@ -1,31 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
-import {
-  useDashboardOverview,
-  useMyPropertiesViewStats,
-  useDownloadReport,
-} from '@/src/features/view-stats/hooks';
+import { useDashboardOverview, useMyPropertiesViewStats, useDownloadReport } from '@/src/features/view-stats';
 import { Period } from '@/src/features/analytics/data/viewStatsApi';
 import { AppView } from '@/types';
-import { getMyListings } from '@/src/features/properties/api/propertyApi';
-import RentalDashboardStats from '@/src/features/rental/components/RentalDashboardStats';
+import { getMyListings } from '@/src/features/properties';
+import { RentalDashboardStats } from '@/src/features/rental';
 import {
   DocumentArrowDownIcon,
   ArrowLeftIcon,
 } from '@/constants';
-import {
-  StatCard,
-  InsightCard,
-  PropertyRow,
-  type PropertyRowData,
-  DeviceChart,
-  TrafficChart,
-  HourlyHeatmap,
-  PremiumUpgradeBanner,
-  PERIOD_OPTIONS,
-  truncateText,
-} from '@/src/features/analytics';
+import StatCard from './cards/StatCard';
+import InsightCard from './cards/InsightCard';
+import PropertyRow, { type PropertyRowData } from './cards/PropertyRow';
+import DeviceChart from './charts/DeviceChart';
+import TrafficChart from './charts/TrafficChart';
+import { HourlyHeatmap } from './charts/HourlyHeatmap';
+import PremiumUpgradeBanner from './PremiumUpgradeBanner';
+import { PERIOD_OPTIONS } from '../constants';
+import { truncateText } from '../utils/helpers';
 import { navigate, goBack, localizePath } from '@/src/app/router/navigation';
 import { paths, pathForView } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';

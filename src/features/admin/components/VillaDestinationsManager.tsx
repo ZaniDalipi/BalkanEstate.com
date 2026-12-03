@@ -14,7 +14,7 @@ import {
     type AdminVillaDestination,
 } from '../api/adminApi';
 import VillaDestinationForm, { type DestinationDraft, emptyDraft } from './VillaDestinationForm';
-import { VILLA_DESTINATIONS } from '@/src/features/home/data/villaDestinations';
+import { VILLA_DESTINATIONS } from '@/src/features/home';
 
 /**
  * The `query` of every destination the app ships with. The import endpoint

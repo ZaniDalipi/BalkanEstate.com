@@ -15,25 +15,7 @@ import {
   checkSavedAgent,
   leaveAgency,
 } from '../api/agentApi';
-import {
-  getAgencies,
-  getAgency,
-  getFeaturedAgencies,
-  createAgency,
-  updateAgency,
-  getAgencyAgents,
-  addAgentToAgency,
-  removeAgentFromAgency,
-  joinAgencyByInvitationCode,
-  createJoinRequest,
-  getAgentJoinRequests,
-  getAgencyJoinRequests,
-  approveJoinRequest,
-  rejectJoinRequest,
-  cancelJoinRequest,
-  verifyInvitationCode,
-  findAgencyByInvitationCode,
-} from '@/src/features/agencies/api/agencyApi';
+import { getAgencies, getAgency, getFeaturedAgencies, createAgency, updateAgency, getAgencyAgents, addAgentToAgency, removeAgentFromAgency, joinAgencyByInvitationCode, createJoinRequest, getAgentJoinRequests, getAgencyJoinRequests, approveJoinRequest, rejectJoinRequest, cancelJoinRequest, verifyInvitationCode, findAgencyByInvitationCode } from '@/src/features/agencies';
 
 // ============================================================================
 // QUERY KEYS

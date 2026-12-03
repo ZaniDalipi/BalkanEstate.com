@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { otherLayerOpen } from '@/src/features/hints/utils/otherLayerOpen';
+import { otherLayerOpen } from '@/src/features/hints';
 import { shouldShowAnnouncement, type ListingOwner } from './announcementRules';
 import { useEventsAnnouncementStore } from './announcementStore';
 

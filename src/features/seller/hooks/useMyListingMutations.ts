@@ -10,7 +10,7 @@ import { useCallback } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import * as api from '@/services/apiService';
 import type { Property, PropertyStatus, UserRole } from '@/types';
-import type { MyListingsCounts } from '@/src/features/properties/api';
+import type { MyListingsCounts } from '@/src/features/properties';
 import { useListingTasks } from './useListingTasks';
 
 type ListingRole = 'agent' | 'private_seller';

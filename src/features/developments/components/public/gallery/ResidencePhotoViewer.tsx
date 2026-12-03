@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 
-const ImageViewerModal = lazy(() => import('@/src/features/property-details/components/ImageViewerModal'));
+const ImageViewerModal = lazy(() => import('@/src/features/property-details/ImageViewerModal.lazy'));
 
 interface ResidencePhotoViewerProps {
   photos: string[];

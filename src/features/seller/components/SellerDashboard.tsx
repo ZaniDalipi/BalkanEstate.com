@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import GeminiDescriptionGenerator from './GeminiDescriptionGenerator';
 import type { ImportDraftToPublish, Property } from '@/types';
 import Footer from '@/components/shared/Footer';
-import { useImportDraftPrefill } from '@/src/features/listing-sources/hooks/useDraftListingForm';
+import { useImportDraftPrefill } from '@/src/features/listing-sources';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface CreateListingPageProps {

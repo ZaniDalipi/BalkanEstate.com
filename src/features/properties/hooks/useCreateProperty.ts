@@ -3,7 +3,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { propertyKeys, createProperty } from '../api';
-import { authKeys } from '@/src/features/auth/api';
+import { authKeys } from '@/src/features/auth';
 import type { Property } from '@/types';
 
 /**

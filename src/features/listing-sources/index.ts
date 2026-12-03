@@ -1,2 +1,10 @@
-export { default as MyListingFeeds } from './components/MyListingFeeds';
-export * from './api/listingSourceApi';
+/**
+ * listing-sources: public API. Code outside this feature imports only from here or from a
+ * `*.page.ts` / `*.lazy.ts` entry (lazily loaded pages and components).
+ * Re-exports only: no code with side effects (the build treats this file as
+ * side-effect free, so unused re-exports stay out of importers' bundles).
+ */
+export { default as ListingIngestDock } from './components/ListingIngestDock';
+export { ListingIngestProgressProvider } from './context/ListingIngestProgressContext';
+export { useImportDraftPrefill } from './hooks/useDraftListingForm';
+export { usePendingImportCount } from './hooks/useImportReview';

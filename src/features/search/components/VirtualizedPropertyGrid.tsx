@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useEffect, memo, useState } from 'react';
 import { Property } from '@/types';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
+import { PropertyCard } from '@/src/features/property-details';
 import Footer from '@/components/shared/Footer';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 

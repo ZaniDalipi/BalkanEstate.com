@@ -7,7 +7,7 @@ import { Shimmer } from '../../shared/Shimmer';
 
 // The app's own listing location picker (Leaflet, search, satellite, drag).
 // Loaded on demand so the map library only ships with this form.
-const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
+const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
 
 interface LocationPinMapProps {
   value: LocationValue;

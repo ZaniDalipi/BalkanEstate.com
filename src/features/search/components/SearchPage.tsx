@@ -1,7 +1,7 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import MapComponent, { useWarmMap } from '@/src/features/map/components/LazyMap';
+import { LazyMap as MapComponent, useWarmMap } from '@/src/features/map';
 import PropertyList from './PropertyList';
 import { Property, ChatMessage, AiSearchQuery } from '@/types';
 import { Bars3Icon, UserCircleIcon, AdjustmentsHorizontalIcon, Squares2x2Icon, XMarkIcon, MapIcon } from '@/constants';
@@ -27,7 +27,7 @@ import { useSettledHidden } from '@/src/shared/hooks/useSettledHidden';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
-import MapLoadingVeil from '@/src/features/map/components/MapLoadingVeil';
+import { MapLoadingVeil } from '@/src/features/map';
 import ListCollapseTab from '../splitView/ListCollapseTab';
 import MapSearchDock from '../splitView/MapSearchDock';
 import { useListCollapse } from '../splitView/useListCollapse';

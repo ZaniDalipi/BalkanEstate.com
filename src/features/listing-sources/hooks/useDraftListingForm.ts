@@ -4,7 +4,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { ImportDraftToPublish } from '@/types';
 import { importReviewKeys, propertyKeys } from '@/src/shared/query/queryKeys';
-import type { ListingPrefill } from '@/src/features/seller/components/useListingForm';
+import type { ListingPrefill } from '@/src/features/seller';
 import { getImportDraft, linkImportDraft } from '../api/importReviewApi';
 import { toPreviewProperty } from '../utils/draftPreview';
 import { IMPORT_REVIEW_TAB_SLUG } from './useOpenImportReview';

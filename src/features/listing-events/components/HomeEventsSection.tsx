@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
+import { PropertyCard } from '@/src/features/property-details';
 import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import { formatDMY } from '@/src/shared/utils/dmyDate';
 import { useOpenHousesThisWeek } from '../hooks/useListingEventsFeed';

@@ -125,6 +125,9 @@ vi.mock('@sentry/react', () => ({
   setUser: vi.fn(),
   setContext: vi.fn(),
   addBreadcrumb: vi.fn(),
+  // Read when src/infrastructure/monitoring/sentry.ts loads.
+  ErrorBoundary: ({ children }: { children?: unknown }) => children,
+  withProfiler: <T,>(component: T) => component,
 }));
 
 // Console error suppression for expected warnings in tests

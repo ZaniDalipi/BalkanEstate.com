@@ -23,21 +23,23 @@ for (const f of feats) {
   const files = walk(join(ROOT,'src/features',f));
   const text = files.map(x => readFileSync(x,'utf8'));
   rows[f] = { files: files.length, loc: text.reduce((a,t)=>a+t.split('\n').length,0), index: existsSync(join(ROOT,'src/features',f,'index.ts')),
-    pages: readdirSync(join(ROOT,'src/features',f)).filter(n=>n.endsWith('.page.ts')).length, deepIn: 0, fetch: text.reduce((a,t)=>a+(t.match(/\bfetch\(/g)||[]).length,0),
+    pages: readdirSync(join(ROOT,'src/features',f)).filter(n=>/\.(page|lazy)\.ts$/.test(n)).length, deepIn: 0, deepInTests: 0, fetch: text.reduce((a,t)=>a+(t.match(/\bfetch\(/g)||[]).length,0),
     apiService: text.filter(t=>/services\/apiService/.test(t)).length, appContext: text.filter(t=>/context\/AppContext/.test(t)).length };
 }
 for (const file of all) {
   const relFrom = relative(ROOT,file);
-  const text = readFileSync(file,'utf8');
+  const text = readFileSync(file,'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   for (const m of text.matchAll(IMPORT_RE)) { const spec = m[1]||m[2]||m[3]; const t = res(spec,file); if (!t) continue;
     const rt = relative(ROOT,t); const mm = rt.match(/^src\/features\/([^/]+)\/(.+)$/); if (!mm) continue;
     if (relFrom.startsWith(`src/features/${mm[1]}/`)) continue;
-    if (mm[2]==='index.ts' || mm[2].endsWith('.page.ts')) continue;
-    rows[mm[1]].deepIn++; }
+    if (mm[2]==='index.ts' || /\.(page|lazy)\.ts$/.test(mm[2])) continue;
+    const test = /\.(test|spec)\.[jt]sx?$/.test(relFrom) || /(^|\/)(tests?|__tests__|e2e)\//.test(relFrom);
+    const exempt = relFrom.startsWith('functions/') || relFrom.startsWith('scripts/');
+    if (test) rows[mm[1]].deepInTests++; else if (!exempt) rows[mm[1]].deepIn++; }
 }
-console.log('| Feature | Files | LOC | `index.ts` | Page entries | Deep imports in | Raw `fetch(` | Files using `apiService` | Files using `AppContext` |');
-console.log('|---|---:|---:|:-:|---:|---:|---:|---:|---:|');
-let tot={files:0,loc:0,deep:0};
-for (const f of feats) { const r=rows[f]; tot.files+=r.files; tot.loc+=r.loc; tot.deep+=r.deepIn;
-  console.log(`| ${f} | ${r.files} | ${r.loc.toLocaleString('en')} | ${r.index?'✓':'—'} | ${r.pages} | ${r.deepIn} | ${r.fetch} | ${r.apiService} | ${r.appContext} |`); }
-console.log(`| **Total (${feats.length})** | ${tot.files} | ${tot.loc.toLocaleString('en')} | | | ${tot.deep} | | | |`);
+console.log('| Feature | Files | LOC | `index.ts` | Lazy entries (`.page`/`.lazy`) | Deep imports in (code) | Deep imports in (tests) | Raw `fetch(` | Files using `apiService` | Files using `AppContext` |');
+console.log('|---|---:|---:|:-:|---:|---:|---:|---:|---:|---:|');
+let tot={files:0,loc:0,deep:0,deepT:0};
+for (const f of feats) { const r=rows[f]; tot.files+=r.files; tot.loc+=r.loc; tot.deep+=r.deepIn; tot.deepT+=r.deepInTests;
+  console.log(`| ${f} | ${r.files} | ${r.loc.toLocaleString('en')} | ${r.index?'✓':'—'} | ${r.pages} | ${r.deepIn} | ${r.deepInTests} | ${r.fetch} | ${r.apiService} | ${r.appContext} |`); }
+console.log(`| **Total (${feats.length})** | ${tot.files} | ${tot.loc.toLocaleString('en')} | | | ${tot.deep} | ${tot.deepT} | | | |`);

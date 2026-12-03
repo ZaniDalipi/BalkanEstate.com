@@ -10,7 +10,7 @@ import { sendContactInquiry, uploadAdvertisingImage } from '@/services/apiServic
 import { useContactForm } from '../hooks/use-contact-form';
 import ContactForm from './ContactForm';
 import ContactSuccess from './ContactSuccess';
-import LegalFooter from '@/src/features/legal/components/LegalFooter';
+import { LegalFooter } from '@/src/features/legal';
 import type { ContactFormData } from '../types';
 import type { AppView } from '@/types';
 import { navigate } from '@/src/app/router/navigation';

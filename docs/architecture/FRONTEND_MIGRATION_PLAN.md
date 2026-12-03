@@ -32,7 +32,7 @@
 | Batch | Content | Status |
 |---|---|---|
 | B1 | Foundations: tsconfig scope and 0 type errors, ESLint (scoped), `src/infrastructure/`, the second HTTP stack removed, CI gates, docs skeleton | **Done** |
-| B2 | Tier A for all 46 features: public APIs, page entries, deep-import codemod, dead legacy files deleted, legacy files classified | Pending |
+| B2 | Tier A for all features: curated public APIs, page and lazy entries, deep-import codemod, dead files deleted, legacy files classified | **Done** (45 features; `onboarding` was dead and is deleted) |
 | B3 | Standalone tools: calculators, valuation, room-styler, videos, comparison, guides, legal, hints + achievements, onboarding | Pending |
 | B4 | Engagement: saved (out of `AppContext`), notifications, inquiries + contact, open-houses, listing-events, auctions | Pending |
 | B5 | Participants: agencies, agents, agency-dashboard, business-directory, credentials, a new `account` feature | Pending |

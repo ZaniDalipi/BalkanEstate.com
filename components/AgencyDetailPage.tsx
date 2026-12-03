@@ -8,8 +8,8 @@ import { useAppContext } from '../context/AppContext';
 import { ArrowLeftIcon, XMarkIcon, ShieldCheckIcon, PencilIcon, ChevronRightIcon } from '../constants';
 import NotificationCenter from '../src/shared/components/NotificationCenter';
 import { convertToUploadableImage, isHeicFile } from '../src/shared/utils/imageConversion';
-import PropertyCard from '../src/features/property-details/components/PropertyCard';
-import PropertyCardSkeleton from '../src/features/property-details/components/PropertyCardSkeleton';
+import { PropertyCard } from '../src/features/property-details';
+import { PropertyCardSkeleton } from '../src/features/property-details';
 import AgencyJoinRequestsModal from './AgencyJoinRequestsModal';
 import InvitationCodeModal from './InvitationCodeModal';
 import FeaturedSubscriptionCard from './shared/FeaturedSubscriptionCard';
@@ -17,28 +17,23 @@ import FeaturedSubscriptionDialog from './shared/FeaturedSubscriptionDialog';
 import DefaultAvatar from './shared/DefaultAvatar';
 import UserAvatar from './shared/UserAvatar';
 import { formatPrice } from '../utils/currency';
-import { createJoinRequest, removeAgentFromAgency, addAgencyAdmin, removeAgencyAdmin, verifyInvitationCode, leaveAgency } from '../src/features/agencies/api';
-import { userAfterLeavingAgency } from '../src/features/agencies/utils/leaveAgency';
+import { createJoinRequest, removeAgentFromAgency, addAgencyAdmin, removeAgencyAdmin, verifyInvitationCode, leaveAgency } from '../src/features/agencies';
+import { userAfterLeavingAgency } from '../src/features/agencies';
 import { Agency } from '../types';
 import { socketService } from '../src/infrastructure/realtime/socketService';
 import { tokenService } from '../src/infrastructure/api/tokenService';
 import { SEO, Breadcrumbs, generateAgencyBreadcrumbs } from '../src/components/seo';
-import { useTrackView } from '../src/features/view-stats/hooks';
+import { useTrackView } from '../src/features/view-stats';
 import { useConfirmation } from '../src/shared/hooks/useConfirmation';
 import { useNotification } from '../src/shared/hooks/useNotification';
 import Footer from './shared/Footer';
 import AchievementsSection, { Achievement } from './shared/AchievementsSection';
-import {
-  getAgencyAchievements,
-  addAgencyAchievement,
-  updateAgencyAchievement,
-  deleteAgencyAchievement
-} from '../src/features/achievements/api/achievementApi';
+import { getAgencyAchievements, addAgencyAchievement, updateAgencyAchievement, deleteAgencyAchievement } from '../src/features/achievements';
 import { API_URL } from '../src/infrastructure/api/config';
 import { csrfHeaders as _csrfHeaders, ensureCsrfToken as _ensureCsrf } from '../src/infrastructure/api/httpClient';
-import MapLocationPicker from '../src/features/seller/components/MapLocationPicker';
+import { MapLocationPicker } from '../src/features/seller';
 import { searchLocation } from '../services/osmService';
-import { toggleAgencyFavorite, checkAgencyFavorite } from '../src/features/saved/api/savedApi';
+import { toggleAgencyFavorite, checkAgencyFavorite } from '../src/features/saved';
 import { SocialShare } from '../src/components/marketing/SocialShare';
 import { goBack, navigate } from '@/src/app/router/navigation';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';

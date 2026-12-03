@@ -7,7 +7,7 @@ import { ACCENT } from './story/AccentTitle';
 import { SectionIntro } from './story/SectionIntro';
 import { NearbyList } from './story/profile/NearbyList';
 
-const Map3DBuildings = lazy(() => import('@/features/map/components/Map3DBuildings'));
+const Map3DBuildings = lazy(() => import('@/features/map/Map3DBuildings.lazy'));
 
 interface ResidenceLocationProps {
   development: Development;

@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { motion } from 'framer-motion';
-import { useCityMarketData } from '@/src/features/cities/hooks/useCityQueries';
+import { useCityMarketData } from '@/src/features/cities';
 import {
   MARKET_REFERENCE_COUNTRIES,
   getMarketReference,

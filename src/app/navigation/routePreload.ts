@@ -22,7 +22,7 @@
 import type { AppView } from '@/types';
 
 const importers = {
-  propertyDetails: () => import('@/features/property-details/components/PropertyDetailsPage'),
+  propertyDetails: () => import('@/features/property-details/PropertyDetailsPage.page'),
   agencyDetail: () => import('@/components/AgencyDetailPage'),
 } as const;
 
@@ -36,27 +36,27 @@ export type PreloadableRoute = keyof typeof importers;
  * works either way.
  */
 const viewImporters: Partial<Record<AppView, () => Promise<unknown>>> = {
-  home: () => import('@/features/home/components/HomePage'),
-  search: () => import('@/features/search/components'),
-  rentals: () => import('@/features/rental/components/RentalSearchPage'),
-  villas: () => import('@/features/villas/components/VillaSearchPage'),
-  'explore-cities': () => import('@/features/cities/components/CityRecommendations'),
-  'saved-searches': () => import('@/features/saved/components/SavedSearchesPage'),
-  'saved-properties': () => import('@/features/saved/components/SavedHomesPage'),
-  agents: () => import('@/features/agents/components/AgentsPage'),
+  home: () => import('@/features/home/HomePage.page'),
+  search: () => import('@/features/search/SearchPage.page'),
+  rentals: () => import('@/features/rental/RentalSearchPage.page'),
+  villas: () => import('@/features/villas/VillaSearchPage.page'),
+  'explore-cities': () => import('@/features/cities/CityRecommendations.page'),
+  'saved-searches': () => import('@/features/saved/SavedSearchesPage.page'),
+  'saved-properties': () => import('@/features/saved/SavedHomesPage.page'),
+  agents: () => import('@/features/agents/AgentsPage.page'),
   agencies: () => import('@/components/AgenciesListPage'),
-  'business-directory': () => import('@/features/business-directory/components/BusinessDirectoryPage'),
-  developments: () => import('@/features/developments/components/public/PublicDevelopmentsPage'),
+  'business-directory': () => import('@/features/business-directory/BusinessDirectoryPage.page'),
+  developments: () => import('@/features/developments/PublicDevelopmentsPage.page'),
   'how-it-works': () => import('@/components/shared/HowItWorksPage'),
   blog: () => import('@/src/features/blog/BlogPage.page'),
-  admin: () => import('@/features/admin/components/AdminDashboard'),
-  valuation: () => import('@/features/valuation/components/ValuationPage'),
-  'mortgage-calculator': () => import('@/features/calculators/components/MortgageCalculatorPage'),
-  analytics: () => import('@/features/analytics/components/AnalyticsPage'),
-  inbox: () => import('@/features/messaging/components/InboxPage'),
+  admin: () => import('@/features/admin/AdminDashboard.page'),
+  valuation: () => import('@/features/valuation/ValuationPage.page'),
+  'mortgage-calculator': () => import('@/features/calculators/MortgageCalculatorPage.page'),
+  analytics: () => import('@/features/analytics/AnalyticsPage.page'),
+  inbox: () => import('@/features/messaging/InboxPage.page'),
   account: () => import('@/components/shared/MyAccountPage'),
-  'create-listing': () => import('@/features/seller/components/SellerDashboard'),
-  pricing: () => import('@/features/pricing/components/PricingPage'),
+  'create-listing': () => import('@/features/seller/SellerDashboard.page'),
+  pricing: () => import('@/features/pricing/PricingPage.page'),
 };
 
 const started = new Set<string>();

@@ -1,6 +1,6 @@
 import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import { formatDMY } from '@/src/shared/utils/dmyDate';
-import { formatOpenHouseWindow, openHouseWhen, type OpenHouseWhen } from '@/src/features/open-houses/utils/openHouseFormat';
+import { formatOpenHouseWindow, openHouseWhen, type OpenHouseWhen } from '@/src/features/open-houses';
 import type { ListingEvent } from '../types';
 
 /** "Sat 21/11/2026 · 18:00" in the viewer's clock — an auction is one moment. */

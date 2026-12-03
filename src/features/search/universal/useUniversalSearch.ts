@@ -30,8 +30,8 @@ import {
   isPlacesAvailable,
   resolvePlaceDetails,
 } from '@/shared/places';
-import { useGoogleMapLoader } from '@/src/features/map/hooks/useGoogleMapLoader';
-import { getCountryCode } from '@/src/features/seller/hooks/useLocationSearch';
+import { useGoogleMapLoader } from '@/src/features/map';
+import { getCountryCode } from '@/src/features/seller';
 import { validateSearchQuery } from '@/shared/utils/validation';
 import { createSearchIndex, parseSearchQuery, type ParsedQuery } from '@/shared/search';
 import { searchPlaces, type IndexedPlace } from './places';

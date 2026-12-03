@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { useMyBusinessListings } from '@/src/features/business-directory/hooks/useBusinessListings';
+import { useMyBusinessListings } from '@/src/features/business-directory';
 import type { Development } from '../../../types';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { useBuilderBusiness } from '../../../hooks/useBuilderBusiness';

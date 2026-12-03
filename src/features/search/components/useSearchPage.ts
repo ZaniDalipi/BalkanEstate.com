@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
-import { useRealtimeProperties, useClosedProperties } from '@/src/features/properties/hooks';
+import { useRealtimeProperties, useClosedProperties } from '@/src/features/properties';
 import { SavedSearch, ChatMessage, AiSearchQuery, Filters, initialFilters, SearchPageState, Property, NominatimResult } from '@/types';
 import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
 import { searchLocation, getZoomFromBoundingBox } from '@/services/osmService';
@@ -23,7 +23,7 @@ import type { Suggestion } from '../universal/types';
 import { isPropertyTypeFilter } from '@/shared/types/property.types';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { readMapView, rememberOpenedProperty } from '@/src/features/map/mapViewMemory';
+import { readMapView, rememberOpenedProperty } from '@/src/features/map';
 import { getSearchLayout } from '@/src/shared/utils/searchLayout';
 
 // Helper to serialize Leaflet bounds to a consistent JSON format

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useApiErrorText } from '@/src/features/developments/hooks/useApiErrorText';
+import { useApiErrorText } from '@/src/features/developments';
 import { useAgencyResidenceAllowance } from '../../hooks/useResidenceAdmin';
 import { NumberDialog } from './NumberDialog';
 import { MAX_EXTRA_RESIDENCES, rangeProblem } from './residenceAdminValidation';

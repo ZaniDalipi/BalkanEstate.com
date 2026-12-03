@@ -7,9 +7,9 @@ import {
     PropertyPhotos,
     PropertyMapLink,
 } from '@/src/components/property';
-import RentalTermsSection from '@/src/features/rental/components/RentalTermsSection';
-import ImageViewerModal from '@/src/features/property-details/components/ImageViewerModal';
-import FloorPlanViewerModal from '@/src/features/property-details/components/FloorPlanViewerModal';
+import { RentalTermsSection } from '@/src/features/rental';
+import { ImageViewerModal } from '@/src/features/property-details';
+import { FloorPlanViewerModal } from '@/src/features/property-details';
 import { getFloorPlans } from '@/shared/utils/floorplans';
 import ListingSubmitOverlay from './ListingSubmitOverlay';
 import { Button } from '@/components/ui/liquid-glass-button';

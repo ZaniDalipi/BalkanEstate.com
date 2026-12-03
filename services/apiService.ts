@@ -1,15 +1,9 @@
 /**
- * @deprecated This file is deprecated. Import from feature-specific API modules instead:
- *
- * - Auth: import { login, signup, logout, ... } from '@/src/features/auth/api'
- * - Properties: import { getProperties, createProperty, ... } from '@/src/features/properties/api'
- * - Agencies: import { getAgencies, getAgency, ... } from '@/src/features/agencies/api'
- * - Agents: import { getAllAgents, getAgent, ... } from '@/src/features/agents/api'
- * - Conversations: import { getConversations, sendMessage, ... } from '@/src/features/conversations/api'
- * - Saved: import { getFavorites, getSavedSearches, ... } from '@/src/features/saved/api'
- * - Promotions: import { getPromotionTiers, purchasePromotion, ... } from '@/src/features/promotions/api'
- * - Cities: import { getFeaturedCities, getCityMarketData, ... } from '@/src/features/cities/api'
- * - Admin: import { getAdminAnalytics, ... } from '@/src/features/admin/api'
+ * @deprecated This file is deprecated. Use the feature's own API functions instead:
+ * inside a feature, its `api/` (or `data/`) module; from other code, the feature's
+ * public `src/features/<feature>/index.ts` (add the export there if it is missing).
+ * Features: auth, properties, agencies, agents, conversations, saved, promotions,
+ * cities, admin.
  *
  * Core utilities:
  * - HTTP Client: import { apiRequest } from '../src/infrastructure/api'

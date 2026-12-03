@@ -4,14 +4,14 @@ import { ArrowUpRight, CalendarDays, GitCompareArrows, Heart, MessageSquare } fr
 import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { useProperty } from '@/src/features/properties/hooks/useProperty';
+import { useProperty } from '@/src/features/properties';
 import { SocialShare } from '@/src/components/marketing/SocialShare';
 import { cn } from '@/src/lib/utils';
-import OpenHouseSection from '@/src/features/open-houses/components/OpenHouseSection';
+import { OpenHouseSection } from '@/src/features/open-houses';
 import { GLASS_BUTTON } from '../../story/glassButtons';
 
-const PropertyInquiryModal = lazy(() => import('@/src/features/inquiries/components/PropertyInquiryModal'));
-const ScheduleViewingModal = lazy(() => import('@/src/features/rental/components/ScheduleViewingModal'));
+const PropertyInquiryModal = lazy(() => import('@/src/features/inquiries/PropertyInquiryModal.lazy'));
+const ScheduleViewingModal = lazy(() => import('@/src/features/rental/ScheduleViewingModal.lazy'));
 
 interface ListingActionsProps {
   listingId: string;

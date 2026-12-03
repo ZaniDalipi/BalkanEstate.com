@@ -15,7 +15,7 @@ import { useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { HAS_GOOGLE_MAPS_KEY } from '@/src/features/map/hooks/useGoogleMapLoader';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/features/developments';
 import type { PlotSurface } from '../../hooks/usePlotModel';
 import { useSurroundings } from '../../hooks/useSurroundings';
 import type { TerrainAnalysis, TerrainPoint } from '../../types';

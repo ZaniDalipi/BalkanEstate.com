@@ -5,6 +5,8 @@ import DrawLoginGate from './DrawLoginGate';
 import { useDrawLoginGate } from './useDrawLoginGate';
 
 vi.mock('react-i18next', () => ({
+  // Read when src/i18n loads (reached through a feature's public index).
+  initReactI18next: { type: '3rdParty', init: vi.fn() },
   useTranslation: () => ({ t: (k: string, fallback?: string) => (typeof fallback === 'string' ? fallback : k) }),
 }));
 

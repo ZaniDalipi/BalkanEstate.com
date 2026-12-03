@@ -4,7 +4,7 @@ import { useAppContext } from '@/context/AppContext';
 import ConversationList from './ConversationList';
 import ConversationView from './ConversationView';
 import { SoftIcon } from '@/src/shared/illustrations';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
+import { PropertyCard } from '@/src/features/property-details';
 import { SEO } from '@/src/components/seo';
 
 const InboxPage: React.FC = () => {

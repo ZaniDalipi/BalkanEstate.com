@@ -15,6 +15,8 @@ import { render, screen } from '@testing-library/react';
 import type { Property } from '@/types';
 
 vi.mock('react-i18next', () => ({
+  // Read when src/i18n loads (reached through a feature's public index).
+  initReactI18next: { type: '3rdParty', init: vi.fn() },
   useTranslation: () => ({
     t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key),
   }),

@@ -20,7 +20,7 @@ const PARKING_TYPE_FALLBACKS: Record<ParkingType, string> = {
     outdoor: 'Outdoor',
 };
 import MapLocationPicker from './MapLocationPicker';
-import { ResidenceSuggestions } from '@/src/features/developments/components/public/ResidenceSuggestions';
+import { ResidenceSuggestions } from '@/src/features/developments';
 import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
 import type { ListingData, ImageData, FieldErrors } from './ListingFormHelpers';
 import {

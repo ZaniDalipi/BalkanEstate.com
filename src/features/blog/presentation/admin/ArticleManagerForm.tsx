@@ -70,10 +70,6 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
   // Holds HTML content fetched before the editor DOM is ready
   const pendingContentRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (articleId) loadArticle(articleId);
-  }, [articleId]);
-
   // Once fetchingArticle resolves and the editor mounts, inject any pending content
   useEffect(() => {
     if (!fetchingArticle && pendingContentRef.current !== null && editorRef.current) {
@@ -112,6 +108,14 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
       setFetchingArticle(false);
     }
   };
+
+  // Load when the article changes, not when `loadArticle` is recreated (a
+  // language switch would otherwise reload it and drop unsaved edits).
+  const loadArticleRef = useRef(loadArticle);
+  loadArticleRef.current = loadArticle;
+  useEffect(() => {
+    if (articleId) loadArticleRef.current(articleId);
+  }, [articleId]);
 
   // ── Rich Text Editor Commands ──────────────────────────────────────────────
 

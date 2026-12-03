@@ -13,6 +13,8 @@ const h = vi.hoisted(() => ({
 
 // Read the English defaults (with {{values}} filled in), as a user sees them.
 vi.mock('react-i18next', () => ({
+  // Read when src/i18n loads (reached through a feature's public index).
+  initReactI18next: { type: '3rdParty', init: vi.fn() },
   useTranslation: () => ({
     t: (key: string, opts?: Record<string, unknown>) => {
       const text = typeof opts?.defaultValue === 'string' ? opts.defaultValue : key;

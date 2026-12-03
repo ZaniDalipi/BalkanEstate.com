@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { buildOpenHouseIcs, downloadIcs } from '@/src/features/open-houses/utils/openHouseIcs';
+import { buildOpenHouseIcs, downloadIcs } from '@/src/features/open-houses';
 import { directionsUrl, eventRelative, eventWhen } from '../utils/eventFormat';
 import type { ListingEvent } from '../types';
 import AuctionDetails from './AuctionDetails';

@@ -11,7 +11,7 @@ import { formatPrice } from '@/utils/currency';
 import { resolveDisplayArea } from '@/shared/property/area';
 import { PROMOTION_TIER_COLORS, PROMOTION_TIER_ICONS } from './googleMapConstants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import EventRibbon from '@/src/features/listing-events/components/EventRibbon';
+import { EventRibbon } from '@/src/features/listing-events';
 
 interface GoogleMapPropertyPopupProps {
   property: Property;

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
-import type { AdBannerAdmin, AdPage, AdPlacement } from '@/src/features/promo/types';
+import type { AdBannerAdmin, AdPage, AdPlacement } from '@/src/features/promo';
 
 /** Placement options with human labels for the admin form. */
 export const PLACEMENT_OPTIONS: { id: AdPlacement; label: string }[] = [

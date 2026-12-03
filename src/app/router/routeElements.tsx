@@ -21,7 +21,7 @@ import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
-import { getProperty, propertyKeys } from '@/src/features/properties/api';
+import { getProperty, propertyKeys } from '@/src/features/properties';
 import { routeImporters } from '@/src/app/navigation/routePreload';
 import { lazyWithRetry } from './lazyWithRetry';
 import { localizePath } from './navigation';
@@ -33,8 +33,8 @@ import { signedInLandingPage } from '@/src/shared/auth/authReturn';
 
 const PropertyDetailsPage = lazyWithRetry(routeImporters.propertyDetails);
 const AgencyDetailPage = lazyWithRetry(routeImporters.agencyDetail);
-const SellerDashboard = lazy(() => import('@/src/features/seller/components/SellerDashboard'));
-const SearchPage = lazy(() => import('@/src/features/search/components').then(m => ({ default: m.SearchPage })));
+const SellerDashboard = lazy(() => import('@/src/features/seller/SellerDashboard.page'));
+const SearchPage = lazy(() => import('@/src/features/search/SearchPage.page').then(m => ({ default: m.SearchPage })));
 const NotFoundPage = lazy(() => import('@/src/components/ui/not-found-2').then(m => ({ default: m.NotFound })));
 
 /** Navigation state a page may be handed by the link that opened it. */

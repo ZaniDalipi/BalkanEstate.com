@@ -54,7 +54,7 @@ import { initSecurity } from './src/utils/security';
 initSecurity();
 
 // Dev-only: exposes __adsenseDebug() for checking the AdSense connection.
-import { installAdsenseDebug } from './src/features/promo/debug';
+import { installAdsenseDebug } from './src/features/promo';
 installAdsenseDebug();
 
 // Initialize the performance / power governor. Sets classes on <html> that CSS
@@ -100,7 +100,7 @@ import { recoverFromStaleChunk } from './src/utils/chunkRecovery';
  * the boot path just to ask a question about a string.
  */
 import { queryClient } from './src/app/config/queryClient';
-import { showcaseCitiesQuery } from './src/features/home/hooks/useShowcaseCities';
+import { showcaseCitiesQuery } from './src/features/home';
 if (/^\/(?:[a-z]{2}\/?)?$/.test(window.location.pathname)) {
   queryClient.prefetchQuery(showcaseCitiesQuery).catch(() => { /* the hook owns retry and error state */ });
 }

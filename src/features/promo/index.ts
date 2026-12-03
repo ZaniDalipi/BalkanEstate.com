@@ -1,9 +1,11 @@
-export { default as StickyAdBanner } from './components/StickyBar';
-export { default as AdSlot } from './components/Slot';
+/**
+ * promo: public API. Code outside this feature imports only from here or from a
+ * `*.page.ts` / `*.lazy.ts` entry (lazily loaded pages and components).
+ * Re-exports only: no code with side effects (the build treats this file as
+ * side-effect free, so unused re-exports stay out of importers' bundles).
+ */
+export { interleaveInFeedAds } from './components/InFeedSlot';
 export { default as SideRailAds } from './components/SideRails';
-export { default as InFeedAd, interleaveInFeedAds } from './components/InFeedSlot';
-export { default as AdPreviewIndicator } from './components/PreviewIndicator';
-export { useAdBanners, selectByPlacement } from './hooks/useBanners';
-export { useAdPreview, exitAdPreview } from './hooks/usePreview';
-export { fetchAdBanners, trackClick, trackImpression } from './api/bannerApi';
-export * from './types';
+export { default as AdSlot, default as Slot } from './components/Slot';
+export { installAdsenseDebug } from './debug';
+export type { AdBannerAdmin, AdPage, AdPlacement } from './types';

@@ -1,8 +1,24 @@
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/**
+ * A feature's public `index.ts` only re-exports (lint-enforced). Marking it
+ * side-effect free lets Rollup drop the re-exported modules an importer does
+ * not use; without this, importing one hook from a feature would pull every
+ * module the index re-exports (and their libraries) into the importer's chunk.
+ */
+const featureIndexesSideEffectFree = (): Plugin => ({
+  name: 'feature-indexes-side-effect-free',
+  transform(code, id) {
+    if (/[\\/]src[\\/]features[\\/][^\\/]+[\\/]index\.ts$/.test(id)) {
+      return { code, map: null, moduleSideEffects: false };
+    }
+    return null;
+  },
+});
 
 export default defineConfig(({ mode }) => {
     // Load env file based on `mode` in the current working directory.
@@ -58,6 +74,7 @@ export default defineConfig(({ mode }) => {
         } : undefined, // No proxy in staging/production (direct API calls)
       },
       plugins: [
+        featureIndexesSideEffectFree(),
         tailwindcss(),
         react(),
         VitePWA({
@@ -354,7 +371,9 @@ export default defineConfig(({ mode }) => {
           output: {
             // Use content-based hash for cache busting
             entryFileNames: `assets/[name].[hash].js`,
-            chunkFileNames: `assets/[name].[hash].js`,
+            // A lazy page or component loads through its feature's `<X>.page.ts` /
+            // `<X>.lazy.ts` entry; name the chunk after X, as before the entries.
+            chunkFileNames: chunk => `assets/${chunk.name.replace(/\.(page|lazy)$/, '')}.[hash].js`,
             assetFileNames: `assets/[name].[hash].[ext]`,
             manualChunks(id) {
               // Absolute, so a `constants/` folder inside a feature is not
@@ -506,22 +525,20 @@ export default defineConfig(({ mode }) => {
               // produce that. The auth screens are lazy imports, so they still
               // arrive as chunks of their own — just ones it is allowed to
               // arrange safely.
-              // Legal pages - each page separate for better code splitting
-              if (id.includes('/features/legal/components/PrivacyPolicyPage')) {
+              // Legal pages - each page separate for better code splitting. The
+              // page's lazy entry (legal/<Page>.page.ts) goes with it; left out,
+              // Rollup parks that facade in the main entry and preloads the page.
+              if (/\/features\/legal\/(components\/)?PrivacyPolicyPage/.test(id)) {
                 return 'legal-privacy';
               }
-              if (id.includes('/features/legal/components/TermsOfServicePage')) {
+              if (/\/features\/legal\/(components\/)?TermsOfServicePage/.test(id)) {
                 return 'legal-terms';
               }
-              if (id.includes('/features/legal/components/CookiePolicyPage')) {
+              if (/\/features\/legal\/(components\/)?CookiePolicyPage/.test(id)) {
                 return 'legal-cookies';
               }
-              if (id.includes('/features/legal/components/RefundPolicyPage')) {
+              if (/\/features\/legal\/(components\/)?RefundPolicyPage/.test(id)) {
                 return 'legal-refund';
-              }
-              // Onboarding (standalone)
-              if (id.includes('/features/onboarding/')) {
-                return 'onboarding';
               }
               // Homepage below-fold sections (lazy-loaded)
               if (id.includes('/features/home/components/CategoriesSection') ||

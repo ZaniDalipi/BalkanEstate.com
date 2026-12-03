@@ -9,7 +9,7 @@ import { paths } from '@/src/app/router/paths';
 import { useAgencyOverview } from '../hooks/useAgencyOverview';
 import { agencyDashboardKeys } from '../api/agencyDashboardKeys';
 import { socketService } from '@/src/infrastructure/realtime/socketService';
-import { getAgencyJoinRequests } from '@/src/features/agencies/api/agencyApi';
+import { getAgencyJoinRequests } from '@/src/features/agencies';
 import type { AgencyDashboardSection } from '@/types';
 
 interface AgencyDashboardLayoutProps {

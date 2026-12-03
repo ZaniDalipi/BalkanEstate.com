@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { ContainerScroll } from '@/src/components/ui/ContainerScroll';
 import { useHowItWorksContent, HowItWorksContent } from '../hooks/useHowItWorksContent';
-import { getProperties } from '@/src/features/properties/api/propertyApi';
+import { getProperties } from '@/src/features/properties';
 import { extractYouTubeId } from '@/src/shared/utils/validation';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 

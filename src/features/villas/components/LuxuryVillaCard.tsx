@@ -8,7 +8,7 @@ import PropertyImage from '@/src/components/ui/PropertyImage';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import VillaBookingModal from './VillaBookingModal';
 import { navigate, localizePath } from '@/src/app/router/navigation';
-import { rememberOpenedProperty } from '@/src/features/map/mapViewMemory';
+import { rememberOpenedProperty } from '@/src/features/map';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 

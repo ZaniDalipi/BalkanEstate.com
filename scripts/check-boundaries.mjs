@@ -4,14 +4,18 @@
  *
  *   node scripts/check-boundaries.mjs        (npm run check:boundaries)
  *
- * For every module listed in MODULES below it checks:
- *  1. Public API — code outside the module imports only its public entries.
+ * Every frontend feature (src/features/<f>) is checked for rule 1 (Tier A).
+ * Layered modules, listed in MODULES below, are also checked for rules 2–4:
+ *  1. Public API — code outside the module imports only its public entries
+ *     (index.ts, *.page.ts, *.lazy.ts). Exempt importers: tests (they may test
+ *     internals) and functions/ + scripts/, which run without Vite and import
+ *     pure files by path.
  *  2. Layers     — each layer imports only the layers (and packages) it may.
  *  3. Cycles     — no import cycle between files inside the module.
  *  4. Legacy     — no imports from the legacy root folders, except the listed ones.
  *
- * Only migrated modules are listed, so legacy code is not flagged. Add a module
- * here when it is migrated (see docs/architecture/FEATURE_MODULE_GUIDE.md).
+ * Add a module to MODULES when it gets its layers (Tier B, see
+ * docs/architecture/FEATURE_MODULE_GUIDE.md); Tier A modules are found automatically.
  * Exit code 1 when any rule is broken.
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -21,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Folders the whole repo scans for imports of a module. */
-const SCAN = ['src', 'components', 'context', 'hooks', 'services', 'utils', 'config', 'App.tsx', 'index.tsx', 'backend/src', 'functions', 'scripts'];
+const SCAN = ['src', 'components', 'context', 'hooks', 'services', 'utils', 'config', 'constants', 'constants.ts', 'types.ts', 'App.tsx', 'index.tsx', 'backend/src', 'functions', 'scripts'];
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'coverage']);
 const EXTS = ['.ts', '.tsx', '.js', '.mjs', '.jsx'];
 
@@ -31,8 +35,7 @@ const MODULES = [
   {
     name: 'frontend feature: blog',
     root: 'src/features/blog',
-    // What other code may import.
-    publicEntries: ['index.ts', 'BlogPage.page.ts', 'ArticleManager.page.ts'],
+    // What other code may import: index.ts, *.page.ts, *.lazy.ts (see FEATURE_ENTRY).
     layers: {
       // Pure rules: only other domain files.
       domain: { mayImport: ['domain'], packages: [] },
@@ -49,7 +52,7 @@ const MODULES = [
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',
-    publicEntries: ['index.ts'],
+    publicEntry: p => p === 'index.ts',
     layers: {
       // Pure rules: no imports outside the domain, no packages.
       domain: { mayImport: ['domain'], packages: [] },
@@ -70,6 +73,21 @@ const MODULES = [
     legacyAllowed: {},
   },
 ];
+
+/** A frontend feature's public entries: its index.ts and lazy page/component entries. */
+const FEATURE_ENTRY = p => p === 'index.ts' || /^[^/]+\.(page|lazy)\.ts$/.test(p);
+
+// Tier A: every feature folder not listed above (public-API rule only).
+for (const f of readdirSync(join(ROOT, 'src/features'))) {
+  const root = `src/features/${f}`;
+  if (!statSync(join(ROOT, root)).isDirectory() || MODULES.some(m => m.root === root)) continue;
+  MODULES.push({ name: `feature: ${f}`, root, layers: {}, legacyAllowed: {} });
+}
+for (const m of MODULES) if (!m.publicEntry) m.publicEntry = FEATURE_ENTRY;
+
+/** Importers exempt from the public-API rule (see the header). */
+const isTestFile = r => /\.(test|spec)\.[jt]sx?$/.test(r) || /(^|\/)(tests?|__tests__|e2e)\//.test(r) || r.startsWith('src/tests/');
+const exemptImporter = r => isTestFile(r) || r.startsWith('functions/') || r.startsWith('scripts/');
 
 // ── File walking and import parsing ──────────────────────────────────────────
 
@@ -129,7 +147,7 @@ const allFiles = SCAN.flatMap(p => walk(p));
 for (const mod of MODULES) {
   const inModule = abs => rel(abs).startsWith(mod.root + '/');
   const layerOf = abs => rel(abs).slice(mod.root.length + 1).split('/')[0];
-  const publicPaths = new Set(mod.publicEntries.map(e => `${mod.root}/${e}`));
+  const isPublic = abs => mod.publicEntry(rel(abs).slice(mod.root.length + 1));
   const graph = new Map();
 
   for (const file of allFiles) {
@@ -140,8 +158,8 @@ for (const mod of MODULES) {
 
       if (!fromInside) {
         // 1. Public API
-        if (target && inModule(target) && !publicPaths.has(rel(target))) {
-          problems.push(`[public API] ${mod.name}: ${where} (import from ${mod.publicEntries.join(' or ')})`);
+        if (target && inModule(target) && !isPublic(target) && !exemptImporter(rel(file))) {
+          problems.push(`[public API] ${mod.name}: ${where} (import its index.ts or a *.page.ts / *.lazy.ts entry)`);
         }
         continue;
       }
@@ -209,4 +227,5 @@ if (problems.length > 0) {
   for (const p of problems) console.error(`  ${p}`);
   process.exit(1);
 }
-console.log(`✔ Boundaries OK for ${MODULES.map(m => m.name).join(', ')} (${allFiles.length} files scanned)`);
+const layered = MODULES.filter(m => Object.keys(m.layers).length > 0);
+console.log(`✔ Boundaries OK: public API of ${MODULES.length} modules; layers, legacy imports and cycles of ${layered.map(m => m.name).join(', ')} (${allFiles.length} files scanned)`);

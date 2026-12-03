@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import PropertyCardSkeleton from '@/src/features/property-details/components/PropertyCardSkeleton';
+import { PropertyCardSkeleton } from '@/src/features/property-details';
 
 /**
  * What the list panel shows while it slides in and the map is being let go:

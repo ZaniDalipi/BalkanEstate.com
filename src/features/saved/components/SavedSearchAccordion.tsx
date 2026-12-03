@@ -1,14 +1,14 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SavedSearch } from '@/types';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
+import { PropertyCard } from '@/src/features/property-details';
 import { ChevronUpIcon, ChevronDownIcon, TrashIcon, PencilIcon, CheckCircleIcon, XMarkIcon, BellIcon } from '@/constants';
 import { useAppContext } from '@/context/AppContext';
 import { filterProperties } from '@/utils/propertyUtils';
-import PropertyCardSkeleton from '@/src/features/property-details/components/PropertyCardSkeleton';
+import { PropertyCardSkeleton } from '@/src/features/property-details';
 import L from 'leaflet';
 import * as api from '@/services/apiService';
-import MapComponent from '@/src/features/map/components/MapComponent';
+import { MapComponent } from '@/src/features/map';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { BellDotIcon } from 'lucide-react';

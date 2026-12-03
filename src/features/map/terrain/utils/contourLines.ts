@@ -4,7 +4,7 @@
  * cell centres, the pieces joined into lines). Laid on a 3D map they show
  * steepness at a glance: the closer the lines, the steeper. Pure.
  */
-import { pointInPolygon, type Point } from '@/src/features/developments/utils/polygonGeometry';
+import { pointInPolygon, type Point } from '@/src/features/developments';
 import type { ElevationGrid, TerrainPoint } from '../types';
 import { cellCenter } from './gridGeometry';
 import { fillGaps } from './resample';

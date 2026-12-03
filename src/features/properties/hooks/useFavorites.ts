@@ -4,7 +4,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { propertyKeys } from '../api';
-import { getFavorites, toggleSavedHome } from '@/src/features/saved/api';
+import { getFavorites, toggleSavedHome } from '@/src/features/saved';
 import type { Property } from '@/types';
 
 /**

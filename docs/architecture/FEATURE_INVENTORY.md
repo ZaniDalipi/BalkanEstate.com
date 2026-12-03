@@ -6,8 +6,10 @@
 
 **Tiers** ([ADR-0001](decisions/ADR-0001-two-tier-migration.md)):
 
-- **A — bounded:** public `index.ts` (no pages, no heavy libraries) and `<Page>.page.ts` entries.
-  Every outside import goes through them, and the feature is listed in `check:boundaries` and ESLint.
+- **A — bounded:** a curated public `index.ts` (re-exports only, no pages) plus a `<X>.page.ts`
+  entry per lazily loaded page and a `<X>.lazy.ts` entry per other lazily loaded component. Code
+  outside the feature imports only these; `check:boundaries` and ESLint enforce it
+  ([ADR-0006](decisions/ADR-0006-curated-public-entries.md)).
 - **B — layered:** Tier A plus `domain/`, `data/` (shared HTTP client, `<f>Keys.ts`) and
   `presentation/`. No raw `fetch`, no `services/apiService`, and no duplicated `AppContext` state.
 
@@ -15,73 +17,74 @@
 
 | Feature | Target tier | Batch | Status | Notes |
 |---|---|---|---|---|
+| **All 45 features** | A | P3-B2 | **Done (A)** | Curated `index.ts` + 65 lazy entries; 0 deep imports from code (tests may still reach internals) |
 | blog | B | Phase 2 | **Done (B)** | Reference implementation |
 | map/measurement | B | P3-B1 | **Done (B)** | Moved from `src/domain` + `src/data`; on the shared HTTP client |
 | analytics (view stats API) | B (part) | P3-B1 | API moved | `data/viewStatsApi.ts` replaces the second HTTP stack's `ViewStatsApiClient` |
 | messaging (conversation API) | B (part) | P3-B1 | API moved | `data/conversationApi.ts`; `conversations` merges in B8 |
-| calculators, valuation, room-styler, videos, comparison, guides, legal, hints, achievements, onboarding | B | B3 | Pending | |
+| calculators, valuation, room-styler, videos, comparison, guides, legal, hints, achievements | B | B3 | Pending | `onboarding` was dead and is deleted (P3-B2) |
 | saved, notifications, inquiries, contact, open-houses, listing-events, auctions | B | B4 | Pending | `saved` leaves `AppContext` |
 | agencies, agents, agency-dashboard, business-directory, credentials | B | B5 | Pending | Dedupe the three `leaveAgency` implementations |
 | properties, property-details, rental, seller, search, villas | B (API/keys) | B6 | Pending | Large hooks split only along clear seams |
 | developments, map, listing-sources | A + targeted B | B7 | Pending | Fix the `developments` 3-file cycle |
 | auth, pricing, subscription, payments, messaging, conversations, analytics, view-stats, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
 
-All 46 features get Tier A in B2.
 
-## Measured inventory (2026-12-02, after P3-B1)
+## Measured inventory (2026-12-03, after P3-B2)
 
 "Deep imports in" counts import, export, `import()` and `vi.mock` specifiers from outside the
-feature that reach into any file other than `index.ts` or a `*.page.ts` entry. Tests are included.
+feature that reach a file other than `index.ts` or a `*.page.ts` / `*.lazy.ts` entry. Code must be
+0 (enforced); tests may test internals. `functions/` and `scripts/` run without Vite and import
+pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 from tests.)
 
-| Feature | Files | LOC | `index.ts` | Page entries | Deep imports in | Raw `fetch(` | Files using `apiService` | Files using `AppContext` |
-|---|---:|---:|:-:|---:|---:|---:|---:|---:|
-| achievements | 1 | 124 | — | 0 | 2 | 0 | 0 | 0 |
-| admin | 128 | 27,295 | ✓ | 0 | 12 | 4 | 0 | 8 |
-| agencies | 16 | 2,661 | ✓ | 0 | 25 | 0 | 0 | 2 |
-| agency-dashboard | 45 | 4,682 | ✓ | 0 | 2 | 0 | 0 | 3 |
-| agents | 25 | 6,995 | ✓ | 0 | 10 | 5 | 3 | 4 |
-| analytics | 19 | 2,528 | ✓ | 0 | 6 | 0 | 0 | 1 |
-| auctions | 4 | 285 | — | 0 | 3 | 0 | 0 | 0 |
-| auth | 21 | 2,871 | ✓ | 0 | 9 | 0 | 5 | 4 |
-| blog | 38 | 3,517 | ✓ | 2 | 0 | 0 | 0 | 0 |
-| business-directory | 103 | 9,520 | ✓ | 0 | 21 | 0 | 0 | 5 |
-| calculators | 6 | 1,702 | ✓ | 0 | 6 | 0 | 0 | 0 |
-| cities | 26 | 4,743 | ✓ | 0 | 21 | 1 | 3 | 2 |
-| comparison | 4 | 359 | ✓ | 0 | 2 | 0 | 0 | 0 |
-| contact | 6 | 956 | — | 0 | 5 | 0 | 1 | 1 |
-| conversations | 8 | 580 | ✓ | 0 | 2 | 0 | 0 | 0 |
-| credentials | 3 | 1,300 | — | 0 | 6 | 0 | 0 | 0 |
-| developments | 579 | 42,341 | ✓ | 0 | 70 | 1 | 0 | 15 |
-| guides | 3 | 718 | — | 0 | 7 | 0 | 0 | 0 |
-| hints | 16 | 736 | ✓ | 0 | 2 | 0 | 0 | 0 |
-| home | 35 | 8,584 | — | 0 | 10 | 5 | 0 | 3 |
-| inquiries | 3 | 816 | — | 0 | 3 | 0 | 2 | 2 |
-| legal | 7 | 1,608 | — | 0 | 6 | 0 | 0 | 0 |
-| listing-events | 28 | 1,411 | ✓ | 0 | 11 | 0 | 0 | 0 |
-| listing-sources | 53 | 6,565 | ✓ | 0 | 38 | 0 | 0 | 0 |
-| map | 241 | 29,484 | ✓ | 0 | 32 | 9 | 1 | 3 |
-| market-pages | 22 | 1,439 | — | 0 | 33 | 0 | 0 | 0 |
-| messaging | 9 | 1,316 | ✓ | 0 | 2 | 0 | 2 | 3 |
-| notifications | 5 | 1,098 | ✓ | 0 | 4 | 0 | 0 | 1 |
-| onboarding | 3 | 343 | ✓ | 0 | 0 | 0 | 1 | 1 |
-| open-houses | 23 | 1,354 | ✓ | 0 | 12 | 0 | 0 | 0 |
-| payments | 5 | 1,053 | ✓ | 0 | 2 | 0 | 0 | 1 |
-| pricing | 10 | 3,008 | — | 0 | 8 | 3 | 0 | 1 |
-| promo | 12 | 1,496 | ✓ | 0 | 18 | 0 | 0 | 0 |
-| promotions | 14 | 2,786 | ✓ | 0 | 9 | 0 | 2 | 0 |
-| properties | 17 | 1,625 | ✓ | 0 | 37 | 0 | 1 | 0 |
-| property-details | 79 | 11,255 | ✓ | 0 | 41 | 0 | 2 | 4 |
-| rental | 11 | 3,569 | — | 0 | 16 | 2 | 1 | 1 |
-| room-styler | 7 | 646 | ✓ | 0 | 1 | 0 | 0 | 1 |
-| saved | 11 | 1,858 | ✓ | 0 | 8 | 0 | 2 | 3 |
-| search | 54 | 8,506 | ✓ | 0 | 46 | 0 | 0 | 3 |
-| seller | 45 | 10,699 | ✓ | 0 | 50 | 2 | 5 | 5 |
-| subscription | 2 | 474 | — | 0 | 2 | 3 | 0 | 1 |
-| valuation | 15 | 2,240 | ✓ | 0 | 2 | 0 | 0 | 1 |
-| videos | 5 | 881 | ✓ | 0 | 0 | 1 | 0 | 0 |
-| view-stats | 3 | 240 | — | 0 | 5 | 0 | 0 | 0 |
-| villas | 8 | 3,795 | — | 0 | 5 | 1 | 1 | 3 |
-| **Total (46)** | 1778 | 222,062 | | | 612 | | | |
+| Feature | Files | LOC | `index.ts` | Lazy entries (`.page`/`.lazy`) | Deep imports in (code) | Deep imports in (tests) | Raw `fetch(` | Files using `apiService` | Files using `AppContext` |
+|---|---:|---:|:-:|---:|---:|---:|---:|---:|---:|
+| achievements | 2 | 132 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| admin | 129 | 27,301 | ✓ | 1 | 0 | 9 | 4 | 0 | 8 |
+| agencies | 18 | 2,676 | ✓ | 2 | 0 | 0 | 0 | 0 | 2 |
+| agency-dashboard | 46 | 4,687 | ✓ | 1 | 0 | 0 | 0 | 0 | 3 |
+| agents | 26 | 6,977 | ✓ | 1 | 0 | 2 | 5 | 3 | 4 |
+| analytics | 20 | 2,505 | ✓ | 1 | 0 | 2 | 0 | 0 | 1 |
+| auctions | 5 | 295 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
+| auth | 26 | 2,889 | ✓ | 5 | 0 | 0 | 0 | 5 | 4 |
+| blog | 38 | 3,521 | ✓ | 2 | 0 | 0 | 0 | 0 | 0 |
+| business-directory | 105 | 9,537 | ✓ | 2 | 0 | 8 | 0 | 0 | 5 |
+| calculators | 7 | 1,710 | ✓ | 1 | 0 | 2 | 0 | 0 | 0 |
+| cities | 28 | 4,753 | ✓ | 2 | 0 | 12 | 1 | 3 | 2 |
+| comparison | 4 | 364 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| contact | 8 | 967 | ✓ | 1 | 0 | 4 | 0 | 1 | 1 |
+| conversations | 8 | 583 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| credentials | 4 | 1,311 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| developments | 586 | 42,374 | ✓ | 7 | 0 | 25 | 1 | 0 | 15 |
+| guides | 5 | 729 | ✓ | 1 | 0 | 1 | 0 | 0 | 0 |
+| hints | 17 | 746 | ✓ | 1 | 0 | 0 | 0 | 0 | 0 |
+| home | 37 | 8,596 | ✓ | 1 | 0 | 5 | 5 | 0 | 3 |
+| inquiries | 5 | 828 | ✓ | 1 | 0 | 0 | 0 | 2 | 2 |
+| legal | 13 | 1,631 | ✓ | 5 | 0 | 0 | 0 | 0 | 0 |
+| listing-events | 30 | 1,426 | ✓ | 2 | 0 | 1 | 0 | 0 | 0 |
+| listing-sources | 55 | 6,579 | ✓ | 2 | 0 | 32 | 0 | 0 | 0 |
+| map | 242 | 29,509 | ✓ | 1 | 0 | 11 | 9 | 1 | 3 |
+| market-pages | 25 | 1,454 | ✓ | 2 | 0 | 14 | 0 | 0 | 0 |
+| messaging | 10 | 1,323 | ✓ | 1 | 0 | 0 | 0 | 2 | 3 |
+| notifications | 6 | 1,105 | ✓ | 1 | 0 | 2 | 0 | 0 | 1 |
+| open-houses | 23 | 1,369 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
+| payments | 7 | 1,062 | ✓ | 2 | 0 | 0 | 0 | 0 | 1 |
+| pricing | 12 | 3,020 | ✓ | 1 | 0 | 5 | 3 | 0 | 1 |
+| promo | 14 | 1,505 | ✓ | 2 | 0 | 10 | 0 | 0 | 0 |
+| promotions | 14 | 2,794 | ✓ | 0 | 0 | 0 | 0 | 2 | 0 |
+| properties | 17 | 1,633 | ✓ | 0 | 0 | 11 | 0 | 1 | 0 |
+| property-details | 82 | 11,272 | ✓ | 3 | 0 | 8 | 0 | 2 | 4 |
+| rental | 14 | 3,591 | ✓ | 2 | 0 | 2 | 2 | 1 | 1 |
+| room-styler | 8 | 650 | ✓ | 1 | 0 | 0 | 0 | 0 | 1 |
+| saved | 13 | 1,867 | ✓ | 2 | 0 | 1 | 0 | 2 | 3 |
+| search | 55 | 8,527 | ✓ | 1 | 0 | 11 | 0 | 0 | 3 |
+| seller | 49 | 10,727 | ✓ | 4 | 0 | 27 | 2 | 5 | 5 |
+| subscription | 4 | 485 | ✓ | 1 | 0 | 0 | 3 | 0 | 1 |
+| valuation | 16 | 2,245 | ✓ | 1 | 0 | 0 | 0 | 0 | 1 |
+| videos | 5 | 866 | ✓ | 0 | 0 | 0 | 1 | 0 | 0 |
+| view-stats | 4 | 239 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| villas | 10 | 3,806 | ✓ | 1 | 0 | 3 | 1 | 1 | 3 |
+| **Total (45)** | 1852 | 222,166 | | | 0 | 210 | | | |
 
 ## Infrastructure (`src/infrastructure/`, P3-B1)
 
@@ -100,3 +103,112 @@ feature that reach into any file other than `index.ts` or a `*.page.ts` entry. T
 - `src/features/auth/hooks/useAuthQueries.ts`, `src/features/auth/components/ExampleAuthUsage.tsx`,
   `src/components/ui/animated-cards-stack.tsx` (unused).
 - The `@/domain`, `@/data` and `@/presentation` path aliases.
+
+## Removed in P3-B2 (dead code, each re-verified: no importer in the resolved graph, no reference by name)
+
+- `src/features/index.ts` (a barrel of 17 feature barrels, never imported) and the whole
+  `src/features/onboarding` feature (never imported or routed).
+- Legacy: `components/{EnterpriseCreationForm,Map/CadastreLayer,Map/SelectableCadastreLayer}.tsx`
+  (duplicates of the feature copies), `components/agency-detail/*` (barrel + 3 cards),
+  `components/shared/{PromotionOfferModal,AnimatedCounter,BottomNav,HeroSearchSection,Loader3D,StepByStepGuide}.tsx`,
+  `components/shared/how-it-works/*`, `components/shared/subscription/*`,
+  `components/ui/{apple-liquid-glass-switcher,liquid-glass,text-scroll-animation}.tsx`,
+  `constants/index.ts` (shadowed by `constants.ts`), `hooks/usePromotions.ts`,
+  `utils/{cityData,location,e2eEncryption}.ts`.
+- `src/shared/index.ts`, `src/components/ui/{aurora-background,avatar,empty,gooey-text-morphing,text-scroll-animation}.tsx`,
+  `src/hooks/useSwipeGesture.ts`, `src/i18n/{LanguageSelector,TranslationContext}.tsx`.
+- `playwright-report/index.html` untracked (build output; the folder is git-ignored).
+- 41 files in all. Built CSS lost 71 classes that only these files used (checked: none is
+  built dynamically by live code).
+
+## Legacy root files: where each one goes (P3-B2 classification)
+
+Resolved from the import graph (production code; a legacy file used only by other legacy files
+counts their consumers). "One feature" files move into that feature in its Tier B batch; "shared"
+files move to `src/shared` (UI, pure utils) or `src/infrastructure` (I/O) in B9; "app shell" files
+move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
+
+| Legacy file | Used by (resolved through other legacy files) | Proposed home |
+|---|---|---|
+| `components/AgenciesListPage.tsx` | app, feature:agencies | shared |
+| `components/AgenciesMap.tsx` | feature:agencies | features/agencies |
+| `components/AgencyDetailPage.tsx` | app, feature:agencies | shared |
+| `components/AgencyJoinRequestsModal.tsx` | app, feature:agencies | shared |
+| `components/AgencyPage.tsx` | feature:agencies | features/agencies |
+| `components/FeaturedAgencies.tsx` | feature:agencies, feature:agents, feature:property-details, feature:saved | shared |
+| `components/InvitationCodeModal.tsx` | app, feature:agencies | shared |
+| `components/shared/AchievementsSection.tsx` | app, feature:agencies, feature:agents | shared |
+| `components/shared/AgenciesHeroBanner.tsx` | app, feature:agencies | shared |
+| `components/shared/AgencyBadge.tsx` | feature:agents | features/agents |
+| `components/shared/AgencyCreationModal.tsx` | feature:seller | features/seller |
+| `components/shared/AgencyManagementSection.tsx` | app | app shell (src/app) |
+| `components/shared/AgentLicenseModal.tsx` | app | app shell (src/app) |
+| `components/shared/AgentReviewForm.tsx` | feature:agents | features/agents |
+| `components/shared/AgentsHeroBanner.tsx` | feature:agents | features/agents |
+| `components/shared/AlertDialog.tsx` | app, feature:seller | shared |
+| `components/shared/AvatarCustomizer.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:blog, feature:business-directory, feature:home, feature:inquiries, feature:messaging, feature:property-details, feature:rental, feature:saved, feature:search, feature:villas, src-shared | shared |
+| `components/shared/Decorative3D.tsx` | app, feature:agencies, feature:agents, feature:cities, feature:pricing, feature:saved | shared |
+| `components/shared/DefaultAvatar.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:blog, feature:business-directory, feature:home, feature:inquiries, feature:messaging, feature:property-details, feature:rental, feature:saved, feature:search, feature:villas, src-shared | shared |
+| `components/shared/DiscountGameModal.tsx` | app | app shell (src/app) |
+| `components/shared/ExploreCitiesHeroBanner.tsx` | feature:cities | features/cities |
+| `components/shared/FeaturedSubscriptionCard.tsx` | app, feature:agencies | shared |
+| `components/shared/FeaturedSubscriptionDialog.tsx` | app, feature:agencies | shared |
+| `components/shared/Footer.tsx` | app, feature:agencies, feature:agents, feature:business-directory, feature:calculators, feature:cities, feature:guides, feature:home, feature:legal, feature:market-pages, feature:pricing, feature:property-details, feature:rental, feature:saved, feature:search, feature:seller, feature:valuation, feature:villas | shared |
+| `components/shared/FooterCityscape.tsx` | app, feature:agencies, feature:agents, feature:business-directory, feature:calculators, feature:cities, feature:guides, feature:home, feature:legal, feature:market-pages, feature:pricing, feature:property-details, feature:rental, feature:saved, feature:search, feature:seller, feature:valuation, feature:villas | shared |
+| `components/shared/Header.tsx` | app | app shell (src/app) |
+| `components/shared/HowItWorksPage.tsx` | app | app shell (src/app) |
+| `components/shared/ListingCardSkeleton.tsx` | app | app shell (src/app) |
+| `components/shared/ListingLimitWarningModal.tsx` | app | app shell (src/app) |
+| `components/shared/Modal.tsx` | app, feature:agencies, feature:comparison, feature:pricing, feature:property-details, feature:search, feature:seller, feature:subscription | shared |
+| `components/shared/MyAccountPage.tsx` | app | app shell (src/app) |
+| `components/shared/MyBusinessListings.tsx` | app | app shell (src/app) |
+| `components/shared/MyListings.tsx` | app | app shell (src/app) |
+| `components/shared/MyMeasurements.tsx` | app | app shell (src/app) |
+| `components/shared/MyPromotions.tsx` | app | app shell (src/app) |
+| `components/shared/NumberInputWithSteppers.tsx` | feature:seller | features/seller |
+| `components/shared/PaymentWindow.tsx` | app, feature:pricing, feature:seller, feature:subscription | shared |
+| `components/shared/ProfileStatistics.tsx` | app | app shell (src/app) |
+| `components/shared/SavedItemsHeroBanner.tsx` | feature:saved | features/saved |
+| `components/shared/SavedSearchesHeroBanner.tsx` | feature:saved | features/saved |
+| `components/shared/Sidebar.tsx` | app | app shell (src/app) |
+| `components/shared/StarRating.tsx` | feature:agents, feature:saved | shared |
+| `components/shared/SubscriptionManagement.tsx` | app | app shell (src/app) |
+| `components/shared/Toast.tsx` | feature:rental, feature:saved, feature:search, feature:villas | shared |
+| `components/shared/UserAvatar.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:blog, feature:business-directory, feature:home, feature:inquiries, feature:messaging, src-shared | shared |
+| `components/shared/UserListingsSuggestions.tsx` | app | app shell (src/app) |
+| `components/shared/ViewingRequestsTab.tsx` | app | app shell (src/app) |
+| `components/shared/upgrade-plan-card/UpgradeOptionsGrid.tsx` | app | app shell (src/app) |
+| `components/shared/upgrade-plan-card/UpgradePlanCard.tsx` | app | app shell (src/app) |
+| `components/shared/upgrade-plan-card/index.ts` | app | app shell (src/app) |
+| `components/shared/upgrade-plan-card/useUpgradeOptions.ts` | app | app shell (src/app) |
+| `components/ui/image-stream-hero.tsx` | feature:home | features/home |
+| `components/ui/liquid-glass-button.tsx` | app, feature:rental, feature:seller, feature:villas | shared |
+| `components/ui/liquid-glass-control.tsx` | feature:seller | features/seller |
+| `config/cadastreLayers.ts` | feature:map | features/map |
+| `config/galleryImages.ts` | feature:property-details, src-shared | shared |
+| `config/legacyCloudinary.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:blog, feature:business-directory, feature:cities, feature:comparison, feature:developments, feature:home, feature:inquiries, feature:listing-sources, feature:map, feature:messaging, feature:pricing, feature:promo, feature:promotions, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:villas, functions, src-shared | shared (used by functions/scripts: keep a path they can import) |
+| `config/mapStyles.ts` | feature:cities, feature:map, feature:property-details | shared |
+| `config/mediaConfig.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:blog, feature:business-directory, feature:cities, feature:comparison, feature:developments, feature:home, feature:inquiries, feature:listing-sources, feature:map, feature:messaging, feature:pricing, feature:promo, feature:promotions, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:villas, functions, src-shared | shared (used by functions/scripts: keep a path they can import) |
+| `config/paymentConfig.ts` | feature:payments | features/payments |
+| `config/seededCityImages.ts` | feature:admin | features/admin |
+| `constants.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:blog, feature:business-directory, feature:calculators, feature:cities, feature:comparison, feature:credentials, feature:guides, feature:home, feature:inquiries, feature:legal, feature:map, feature:market-pages, feature:messaging, feature:payments, feature:pricing, feature:promotions, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
+| `constants/countries.ts` | feature:admin, feature:agents, feature:property-details, feature:rental, feature:saved, feature:search, feature:villas, src-shared | shared |
+| `constants/icons.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:blog, feature:business-directory, feature:calculators, feature:cities, feature:comparison, feature:credentials, feature:guides, feature:home, feature:inquiries, feature:legal, feature:map, feature:market-pages, feature:messaging, feature:payments, feature:pricing, feature:promotions, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
+| `constants/phoneCountryCodes.ts` | app, feature:auth, feature:developments, src-shared | shared |
+| `context/AlertContext.tsx` | app, feature:seller | shared |
+| `context/AppContext.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
+| `services/apiService.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:promotions, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
+| `services/geminiService.ts` | feature:rental, feature:room-styler, feature:search, feature:seller, feature:villas | shared |
+| `services/notificationService.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
+| `services/osmService.ts` | app, feature:agencies, feature:cities, feature:map, feature:rental, feature:room-styler, feature:search, feature:seller, feature:valuation, feature:villas | shared |
+| `services/propertyService.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
+| `types.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:calculators, feature:cities, feature:comparison, feature:contact, feature:developments, feature:guides, feature:home, feature:inquiries, feature:legal, feature:listing-sources, feature:map, feature:market-pages, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:promotions, feature:properties, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:videos, feature:villas, src-shared | shared |
+| `utils/amenityMatch.ts` | feature:rental, feature:saved, feature:search, feature:villas | shared |
+| `utils/api.ts` | src-shared | shared |
+| `utils/balkanLocations.ts` | app, feature:agencies, feature:business-directory, feature:developments, feature:rental, feature:search, feature:seller, feature:villas, src-shared | shared |
+| `utils/bedroomFilter.ts` | feature:rental, feature:saved, feature:search, feature:villas | shared |
+| `utils/currency.ts` | app, feature:agencies, feature:agents, feature:analytics, feature:calculators, feature:cities, feature:comparison, feature:listing-events, feature:map, feature:messaging, feature:promotions, feature:property-details, feature:rental, feature:search, feature:seller, feature:valuation, feature:villas, src-shared | shared |
+| `utils/featureMatchRequest.ts` | feature:rental, feature:saved, feature:search, feature:villas | shared |
+| `utils/priceUtils.ts` | feature:property-details, src-shared | shared |
+| `utils/propertyUtils.ts` | feature:rental, feature:saved, feature:search, feature:villas | shared |
+| `utils/slug.ts` | app, feature:agents, feature:business-directory, feature:home, feature:messaging, feature:property-details, feature:rental, feature:saved, feature:search, feature:villas, functions, src-shared | shared (used by functions/scripts: keep a path they can import) |

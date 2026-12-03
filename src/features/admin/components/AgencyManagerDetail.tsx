@@ -9,7 +9,7 @@ import { apiRequest } from '@/src/infrastructure/api';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { AgencyAllowanceCard } from './residences/AgencyAllowanceCard';
 
-const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
+const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
 
 const subscriptionStatusStyles: Record<string, string> = {
   active: 'bg-green-100 text-green-800',

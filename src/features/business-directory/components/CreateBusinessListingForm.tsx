@@ -18,7 +18,7 @@ import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
 import CustomCategorySuggestions, { CUSTOM_CATEGORY_SUGGESTIONS_ID } from './CustomCategorySuggestions';
 
-const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
+const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
 
 interface CreateBusinessListingFormProps {
   onBack: () => void;
