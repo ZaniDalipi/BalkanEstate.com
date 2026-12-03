@@ -9,7 +9,7 @@
 | 1 | Repository audit & architecture plan | Done | 2026-12-01 | 2026-12-01 | Docs commit `1aac624` (pushed to `refactor/modular-architecture`) |
 | 1.5 | Security hotfix batch *(proposed, outside the six phases)* | Proposed | — | — | Needs separate approval ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
-| 3 | Frontend modularization | **In progress** (B1 done) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Local commits only; nothing pushed |
+| 3 | Frontend modularization | **In progress** (B1–B3 done) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Local commits only; nothing pushed |
 | 4 | Backend modularization | Pending | — | — | |
 | 5 | Shared contracts & monorepo | Pending | — | — | |
 | 6 | Final validation & cleanup | Pending | — | — | |
@@ -32,27 +32,27 @@
 
 ## Baseline metrics (trend these per batch)
 
-| Metric | Phase 1 baseline | After Phase 2 | Target | After P3-B1 | After P3-B2 |
-|---|---|---|---|---|---|
-| Frontend type errors (frontend files only) | 65 | 65 (identical set) | 0 | **0** (`npm run type-check`) | **0** |
-| Frontend type errors reported by root `tsc` (scope bug) | 6,549 | unchanged (tsconfig not touched) | n/a after the tsconfig fix | **0** (tsconfig scoped to the frontend) | 0 |
-| Vitest failing files / tests | 2 / 2 (of 419 / 3,118) | 2 / 2 (of 422 / 3,147) | 0 | **0 / 0** (of 422 / 3,164; 1 file skipped) | **0 / 0** (of 422 / 3,164; 1 skipped) |
-| Backend jest failing suites / tests (perf test excluded) | 8 / 80 (of 169 / 1,731), all stale or harness | 8 / 80 (of 172 / 1,775) | 0 | 0 / 0 of the 164 suites CI runs (1,659 tests); the 8 known suites + perf test excluded in CI and listed there | not re-run (no backend change) |
-| Backend perf test (alone) | 24 / 48 failing (harness H1) | not re-run (pilot doesn't touch it) | 0 | not re-run | not re-run |
-| Backend `src/tests` suites that compile | 0 / 4 | 0 / 4 | 4 / 4 (or replaced) | 0 / 4 | 0 / 4 |
-| E2E Chromium, seeded: failed / skipped | 7 / 33 (of 128) | 9 pre-existing + 0 new / 29 (of 130; developments also seeded) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) |
-| E2E mobile, seeded: failed / skipped | 4 / 35 (of 128) | 4 / 35 (of 130) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) |
-| CI `main` status | failing at frontend type-check; builds skipped | unchanged | green, with tests | `ci.yml` now runs type-check, lint, boundaries, vitest and jest (not yet run on GitHub: nothing pushed) | unchanged (nothing pushed) |
-| Raw `fetch` calls to our API | ~85 | ~71 (−14: blog, admin article manager, home news) | 0 | not re-counted (the second HTTP stack is gone) | — |
-| Importers of `services/apiService.ts` | 51 | 51 | 0 | not re-counted | — |
-| Importers of `context/AppContext.tsx` | 111 | 111 | 0 | not re-counted | — |
-| Query key factories outside the owning feature / literal keys | 28 / 46 | 28 / 40 (blog's 6 literal keys moved into `articleKeys`) | 0 / 0 | — | — |
-| Feature pairs that import each other | 12 | 12 | 0 | — | — |
-| `../../../` or deeper imports | 395 | ~395 (blog uses at most `../../`) | 0 | — | — |
-| Imports from legacy root folders (statements, `src`→root) | ~735 | ~733 (blog: 1 listed exception, UserAvatar) | 0 | — | — |
-| Backend controllers importing models | 74 / 91 | 74 / 91 legacy; 0 / 2 in `modules/content` | 0 in migrated modules | — | — |
-| Route files with inline DB queries | 7 | 4 (articleRoutes and newsRoutes removed; adminRoutes' content block removed) | 0 | — | — |
-| `console.*` in backend non-test code | 52 | 52 (none in the module) | 0 | — | — |
+| Metric | Phase 1 baseline | After Phase 2 | Target | After P3-B1 | After P3-B2 | After P3-B3 |
+|---|---|---|---|---|---|---|
+| Frontend type errors (frontend files only) | 65 | 65 (identical set) | 0 | **0** (`npm run type-check`) | **0** | **0** |
+| Frontend type errors reported by root `tsc` (scope bug) | 6,549 | unchanged (tsconfig not touched) | n/a after the tsconfig fix | **0** (tsconfig scoped to the frontend) | 0 | 0 |
+| Vitest failing files / tests | 2 / 2 (of 419 / 3,118) | 2 / 2 (of 422 / 3,147) | 0 | **0 / 0** (of 422 / 3,164; 1 file skipped) | **0 / 0** (of 422 / 3,164; 1 skipped) | **0 / 0** (of 437 / 3,255; 1 skipped) |
+| Backend jest failing suites / tests (perf test excluded) | 8 / 80 (of 169 / 1,731), all stale or harness | 8 / 80 (of 172 / 1,775) | 0 | 0 / 0 of the 164 suites CI runs (1,659 tests); the 8 known suites + perf test excluded in CI and listed there | not re-run (no backend change) | not re-run (no backend change) |
+| Backend perf test (alone) | 24 / 48 failing (harness H1) | not re-run (pilot doesn't touch it) | 0 | not re-run | not re-run | not re-run |
+| Backend `src/tests` suites that compile | 0 / 4 | 0 / 4 | 4 / 4 (or replaced) | 0 / 4 | 0 / 4 | 0 / 4 |
+| E2E Chromium, seeded: failed / skipped | 7 / 33 (of 128) | 9 pre-existing + 0 new / 29 (of 130; developments also seeded) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) | not run (next after B4) |
+| E2E mobile, seeded: failed / skipped | 4 / 35 (of 128) | 4 / 35 (of 130) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) | not run (next after B4) |
+| CI `main` status | failing at frontend type-check; builds skipped | unchanged | green, with tests | `ci.yml` now runs type-check, lint, boundaries, vitest and jest (not yet run on GitHub: nothing pushed) | unchanged (nothing pushed) | unchanged (nothing pushed) |
+| Raw `fetch` calls to our API | ~85 | ~71 (−14: blog, admin article manager, home news) | 0 | not re-counted (the second HTTP stack is gone) | — | — |
+| Importers of `services/apiService.ts` | 51 | 51 | 0 | not re-counted | — | — |
+| Importers of `context/AppContext.tsx` | 111 | 111 | 0 | not re-counted | — | — |
+| Query key factories outside the owning feature / literal keys | 28 / 46 | 28 / 40 (blog's 6 literal keys moved into `articleKeys`) | 0 / 0 | — | — | `roomStylerKeys` moved into room-styler; videos' literal preview key → `videoKeys` |
+| Feature pairs that import each other | 12 | 12 | 0 | — | — | — |
+| `../../../` or deeper imports | 395 | ~395 (blog uses at most `../../`) | 0 | — | — | — |
+| Imports from legacy root folders (statements, `src`→root) | ~735 | ~733 (blog: 1 listed exception, UserAvatar) | 0 | — | — | B3 features: only the listed `TRANSITIONAL_LEGACY` files |
+| Backend controllers importing models | 74 / 91 | 74 / 91 legacy; 0 / 2 in `modules/content` | 0 in migrated modules | — | — | — |
+| Route files with inline DB queries | 7 | 4 (articleRoutes and newsRoutes removed; adminRoutes' content block removed) | 0 | — | — | — |
+| `console.*` in backend non-test code | 52 | 52 (none in the module) | 0 | — | — | — |
 
 ## Decision log
 
@@ -90,7 +90,8 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 | 2.5 Enforcement, E2E, docs | 2 | `e90dcf2` | ~10 | `check:boundaries` OK; blog E2E 2/2 on both browsers; full suites match the baseline | |
 | P3-B1a Type errors, one HTTP stack, dead layer | 3 | `8b34452` | 116 | type-check 0; vitest 0 failing (+19 tests from 2 harness fixes) | 53 dead files deleted |
 | P3-B1b ESLint, `src/infrastructure/`, CI, docs | 3 | `36bfb18` | 186 | type-check 0; lint clean; boundaries OK; vitest 422/422 files; jest (CI selection) 164/164; build OK | See below |
-| P3-B2 Tier A sweep | 3 | (this commit) | ~300 | type-check 0; lint clean; boundaries OK (46 modules); vitest 422/422 files; build OK, bundle unchanged; 59-route smoke 0 errors | 41 dead files deleted; `onboarding` removed |
+| P3-B2 Tier A sweep | 3 | `a41865a` | ~300 | type-check 0; lint clean; boundaries OK (46 modules); vitest 422/422 files; build OK, bundle unchanged; 59-route smoke 0 errors | 41 dead files deleted; `onboarding` removed |
+| P3-B3 Standalone tools, Tier B | 3 | `e0faa97`, `75b806a`, `9029858`, `4f168d3`, `1bb0526`, `be54b20`, `3636ce7`, `5e82312`, `441ab11`, `e6cd5c8`, (docs) | ~170 | type-check 0; lint clean; boundaries OK (10 layered modules); vitest 437 files / 3,255 tests, 0 failing; build OK, bundle −0.3 kB; 59-route smoke 0 errors | 1 dead file deleted (`tiktokLinkResolver`); unused exports, barrels and dead navigate-by-view code removed |
 
 ## Phase 3 — current state (resume here)
 
@@ -123,11 +124,34 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 
 **Build after B2:** total JS 17,543.6 kB (B1 17,544.9 kB), main entry 204,791 B (B1 204,798 B), the same eager preloads, 285 prerendered files, 152 sitemap URLs, 251 precache entries (one chunk fewer), CSS 655.15 → 648.09 kB (classes used only by deleted files). The vitest import phase grew from ~56 s to ~84 s; the whole run is ~153 s.
 
-**Next:** B3, low-risk standalone tools (Tier B): `calculators`, `valuation`, `room-styler`, `videos`, `comparison`, `guides`, `legal`, `hints` + `achievements`.
+**Done (B3), Tier B for the standalone tools** (one commit per feature, characterization tests first in `e0faa97`):
+
+| Feature | domain/ | data/ | presentation/ | Tests |
+|---|---|---|---|---|
+| calculators | `mortgageMath`, `rentVsBuy`, `mortgageProfiles` | — (no API) | page; MortgageCalculator 62 lines, RentVsBuyCalculator 86 lines, split into `mortgage/` and `rentVsBuy/` parts + 2 hooks | 5 characterization + 16 domain (golden values from the old maths) |
+| valuation | types, `marketReference` (+ benchmark rules), `valuationHistory`, `valuationForm`, `valuationReport` | `valuationApi`, `valuationKeys` (same shapes), `valuationHistoryStore` (localStorage I/O only) | page = SEO + hero + form/result + history + intro; form, result and market panel split by section; flow, form, location-search and market hooks | 5 characterization (2 added on the old code: full request body, full report) + 16 domain/store |
+| room-styler | `roomStyles`, `roomStyler` (quota, style set, limit message, file name) | `roomStylerApi` (out of `services/geminiService.ts`), `roomStylerKeys` (out of `src/shared/query/queryKeys.ts`, same shape) | modal = header, stage, notices, style picker, footer + `useRoomRestyle` | 4 characterization + 4 domain |
+| videos | types, default settings (request field order), file-name/header rules | `videoApi`, `videoKeys` (`['videoPreview', id, format, duration]`) | VideoGenerator 527 → 123 lines: options form (format picker, choice grids, preview info), ready state, platforms | 4 characterization + 4 domain |
+| comparison | best value per row, land rule, best-cell rule | — | modal 243 → 36 lines: cards (mobile) + table (desktop), `useComparisonRows` | 3 characterization + 3 domain |
+| guides | `guideSchema` (JSON-LD and description, pinned by tests) | `countryGuides.js` stays at its path (functions/ and scripts/ import it) | page routes between `GuidesIndex` and `CountryGuideView` | 2 characterization + 3 domain |
+| legal | — | — | pages in `presentation/pages`; one `LegalPageHeader` for the 4 policies; dead `handleNavigate`/`AppView` and the ignored `LegalFooter` `onNavigate` removed (ContactUsPage no longer passes it); `manualChunks` regexes follow the new paths | 8 characterization |
+| hints | catalogue, picking, grouping, device fit, page rules | — | browser reads in `presentation/dom/`; store, hooks, components | 2 existing files moved to `tests/` (imports only) |
+| achievements | types, "optional on a profile" rule | `achievementApi` (typed narrowing instead of `any`) | — | 4 characterization + 1 domain |
+
+- All 10 layered features are in `MIGRATED` (eslint) and `MODULES` (`check:boundaries`), each with the legacy files it still uses listed in `TRANSITIONAL_LEGACY` (with the reason; B9 removes them).
+- No `any`, no new legacy imports, no URL, request, query-key, translation-key or SEO change. All characterization snapshots unchanged after the refactors.
+- FEATURE_INVENTORY.md regenerated. LOC grew with the tests and the split files (the 9 features: 9,073 → 10,983 incl. tests). `AppContext` 1 → 2 in room-styler and valuation is the characterization tests' mock (production still 1 each). Raw `fetch` in videos 1 → 0 (the dead TikTok resolver).
+
+**Build after B3** (same method as B2, the JS sizes Vite reports): total JS 17,543.6 → 17,543.3 kB in 242 chunks; main entry 204,791 → 204,785 B; the same 11 eager preloads; `MortgageCalculatorPage`, `ValuationPage`, `BuyingGuidesPage`, `AboutPage` and `legal-*` chunk names kept; 285 prerendered files, 152 sitemap URLs, 251 precache entries; CSS 648.09 → 647.85 kB (no class used by a rendered element lost: checked token by token). 59-route smoke on `vite preview`: 0 errors, same text length on every B3 page; scripted pass: mortgage submit + term change, valuation advanced options, privacy back button.
+
+**Correction to the B2 note:** "legal chunks not preloaded" holds for terms, cookies and refund, not for `legal-privacy`. Rollup pulls the shared `SEO`, `AppLink`, `utils/slug` and `shared/config/contact` modules into that manual chunk, so the entry preloads it. A B2 rebuild shows the same. This is pre-existing and was not changed in B3; see open items.
+
+**Next:** B4, engagement (Tier B): `saved`, `notifications`, `inquiries` + `contact`, `open-houses`, `listing-events`, `auctions`; then the full E2E run (Chromium + mobile) against the Phase 2 numbers.
 
 **Then:** B4–B9 per FRONTEND_MIGRATION_PLAN.md.
 
 **Open items:**
+- The entry preloads `legal-privacy` (~63 kB with the policy text) because shared modules land in that manual chunk (pre-existing; fix by giving those modules a chunk of their own, then re-measure).
 - Merging the two socket clients (B7).
 - The `filterStore` mention in `CLAUDE.md` is stale (that file was unused and is deleted); fix it in B9.
 - Validation rules:

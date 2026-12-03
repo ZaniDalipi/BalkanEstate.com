@@ -22,7 +22,7 @@
 | map/measurement | B | P3-B1 | **Done (B)** | Moved from `src/domain` + `src/data`; on the shared HTTP client |
 | analytics (view stats API) | B (part) | P3-B1 | API moved | `data/viewStatsApi.ts` replaces the second HTTP stack's `ViewStatsApiClient` |
 | messaging (conversation API) | B (part) | P3-B1 | API moved | `data/conversationApi.ts`; `conversations` merges in B8 |
-| calculators, valuation, room-styler, videos, comparison, guides, legal, hints, achievements | B | B3 | Pending | `onboarding` was dead and is deleted (P3-B2) |
+| calculators, valuation, room-styler, videos, comparison, guides, legal, hints, achievements | B | P3-B3 | **Done (B)** | Layered, in `MIGRATED` and `MODULES`; remaining legacy imports listed per feature in `check-boundaries.mjs`. `comparison` still moves into `properties` in B6. `onboarding` was dead and is deleted (P3-B2) |
 | saved, notifications, inquiries, contact, open-houses, listing-events, auctions | B | B4 | Pending | `saved` leaves `AppContext` |
 | agencies, agents, agency-dashboard, business-directory, credentials | B | B5 | Pending | Dedupe the three `leaveAgency` implementations |
 | properties, property-details, rental, seller, search, villas | B (API/keys) | B6 | Pending | Large hooks split only along clear seams |
@@ -39,7 +39,7 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 
 | Feature | Files | LOC | `index.ts` | Lazy entries (`.page`/`.lazy`) | Deep imports in (code) | Deep imports in (tests) | Raw `fetch(` | Files using `apiService` | Files using `AppContext` |
 |---|---:|---:|:-:|---:|---:|---:|---:|---:|---:|
-| achievements | 2 | 132 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| achievements | 5 | 213 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | admin | 129 | 27,301 | ✓ | 1 | 0 | 9 | 4 | 0 | 8 |
 | agencies | 18 | 2,676 | ✓ | 2 | 0 | 0 | 0 | 0 | 2 |
 | agency-dashboard | 46 | 4,687 | ✓ | 1 | 0 | 0 | 0 | 0 | 3 |
@@ -49,18 +49,18 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 | auth | 26 | 2,889 | ✓ | 5 | 0 | 0 | 0 | 5 | 4 |
 | blog | 38 | 3,521 | ✓ | 2 | 0 | 0 | 0 | 0 | 0 |
 | business-directory | 105 | 9,537 | ✓ | 2 | 0 | 8 | 0 | 0 | 5 |
-| calculators | 7 | 1,710 | ✓ | 1 | 0 | 2 | 0 | 0 | 0 |
+| calculators | 25 | 2,107 | ✓ | 1 | 0 | 2 | 0 | 0 | 0 |
 | cities | 28 | 4,753 | ✓ | 2 | 0 | 12 | 1 | 3 | 2 |
-| comparison | 4 | 364 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| comparison | 12 | 552 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | contact | 8 | 967 | ✓ | 1 | 0 | 4 | 0 | 1 | 1 |
 | conversations | 8 | 583 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | credentials | 4 | 1,311 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | developments | 586 | 42,374 | ✓ | 7 | 0 | 25 | 1 | 0 | 15 |
-| guides | 5 | 729 | ✓ | 1 | 0 | 1 | 0 | 0 | 0 |
-| hints | 17 | 746 | ✓ | 1 | 0 | 0 | 0 | 0 | 0 |
+| guides | 12 | 884 | ✓ | 1 | 0 | 1 | 0 | 0 | 0 |
+| hints | 18 | 750 | ✓ | 1 | 0 | 0 | 0 | 0 | 0 |
 | home | 37 | 8,596 | ✓ | 1 | 0 | 5 | 5 | 0 | 3 |
 | inquiries | 5 | 828 | ✓ | 1 | 0 | 0 | 0 | 2 | 2 |
-| legal | 13 | 1,631 | ✓ | 5 | 0 | 0 | 0 | 0 | 0 |
+| legal | 14 | 1,616 | ✓ | 5 | 0 | 0 | 0 | 0 | 0 |
 | listing-events | 30 | 1,426 | ✓ | 2 | 0 | 1 | 0 | 0 | 0 |
 | listing-sources | 55 | 6,579 | ✓ | 2 | 0 | 32 | 0 | 0 | 0 |
 | map | 242 | 29,509 | ✓ | 1 | 0 | 11 | 9 | 1 | 3 |
@@ -75,16 +75,16 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 | properties | 17 | 1,633 | ✓ | 0 | 0 | 11 | 0 | 1 | 0 |
 | property-details | 82 | 11,272 | ✓ | 3 | 0 | 8 | 0 | 2 | 4 |
 | rental | 14 | 3,591 | ✓ | 2 | 0 | 2 | 2 | 1 | 1 |
-| room-styler | 8 | 650 | ✓ | 1 | 0 | 0 | 0 | 0 | 1 |
+| room-styler | 19 | 979 | ✓ | 1 | 0 | 0 | 0 | 0 | 2 |
 | saved | 13 | 1,867 | ✓ | 2 | 0 | 1 | 0 | 2 | 3 |
 | search | 55 | 8,527 | ✓ | 1 | 0 | 11 | 0 | 0 | 3 |
 | seller | 49 | 10,727 | ✓ | 4 | 0 | 27 | 2 | 5 | 5 |
 | subscription | 4 | 485 | ✓ | 1 | 0 | 0 | 3 | 0 | 1 |
-| valuation | 16 | 2,245 | ✓ | 1 | 0 | 0 | 0 | 0 | 1 |
-| videos | 5 | 866 | ✓ | 0 | 0 | 0 | 1 | 0 | 0 |
+| valuation | 41 | 2,916 | ✓ | 1 | 0 | 0 | 0 | 0 | 2 |
+| videos | 17 | 966 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | view-stats | 4 | 239 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | villas | 10 | 3,806 | ✓ | 1 | 0 | 3 | 1 | 1 | 3 |
-| **Total (45)** | 1852 | 222,166 | | | 0 | 210 | | | |
+| **Total (45)** | 1938 | 224,076 | | | 0 | 210 | | | |
 
 ## Infrastructure (`src/infrastructure/`, P3-B1)
 
