@@ -76,6 +76,7 @@ const MODULES = [
   frontendFeature('guides', ['components/shared/Footer']),
   frontendFeature('legal', ['components/shared/Footer']),
   frontendFeature('hints'),
+  frontendFeature('achievements'),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

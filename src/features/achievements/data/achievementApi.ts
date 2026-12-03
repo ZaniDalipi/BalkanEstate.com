@@ -1,30 +1,5 @@
 import { apiRequest } from '@/src/infrastructure/api';
-
-export interface Achievement {
-  id: string;
-  type: 'award' | 'certification' | 'milestone' | 'recognition' | 'membership';
-  title: string;
-  description?: string;
-  dateReceived: Date | string;
-  expiryDate?: Date | string;
-  issuingOrganization: string;
-  documentUrl?: string;
-  documentPublicId?: string;
-  isVerified: boolean;
-  verifiedAt?: Date | string;
-  createdAt: Date | string;
-  updatedAt?: Date | string;
-}
-
-export interface AchievementInput {
-  type: Achievement['type'];
-  title: string;
-  description?: string;
-  dateReceived: Date | string;
-  expiryDate?: Date | string;
-  issuingOrganization: string;
-  documentUrl?: string;
-}
+import { isMissingAchievements, type Achievement, type AchievementInput } from '../domain/achievement';
 
 // User (Agent) Achievements
 
@@ -35,9 +10,9 @@ export const getUserAchievements = async (userId: string): Promise<Achievement[]
       encryptResponse: true,
     });
     return data.achievements;
-  } catch (error: any) {
+  } catch (error) {
     // Return empty array for 404 (not found) and 403 (forbidden) - achievements are optional
-    if (error?.statusCode === 404 || error?.statusCode === 403) {
+    if (isMissingAchievements((error as { statusCode?: number } | null)?.statusCode)) {
       return [];
     }
     // Re-throw other errors

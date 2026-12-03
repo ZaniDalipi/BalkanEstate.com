@@ -12,6 +12,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 
 /** Migrated code that this config lints. */
 export const MIGRATED = [
+  'src/features/achievements',
   'src/features/blog',
   'src/features/calculators',
   'src/features/comparison',

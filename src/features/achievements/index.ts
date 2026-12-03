@@ -4,4 +4,4 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { addAgencyAchievement, addUserAchievement, deleteAgencyAchievement, deleteUserAchievement, getAgencyAchievements, getUserAchievements, updateAgencyAchievement, updateUserAchievement } from './api/achievementApi';
+export { addAgencyAchievement, addUserAchievement, deleteAgencyAchievement, deleteUserAchievement, getAgencyAchievements, getUserAchievements, updateAgencyAchievement, updateUserAchievement } from './data/achievementApi';
