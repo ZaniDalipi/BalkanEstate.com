@@ -1,16 +1,12 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import {
-  getVideoPreview,
-  generatePropertyVideo,
-  VideoGenerationOptions,
-  DownloadedVideo,
-  VideoFormat,
-} from '../api/videoApi';
+import { generatePropertyVideo, getVideoPreview } from '../../data/videoApi';
+import { videoKeys } from '../../data/videoKeys';
+import type { DownloadedVideo, VideoFormat, VideoGenerationOptions } from '../../domain/video';
 
 export const useVideoPreview = (propertyId: string, options?: { format?: VideoFormat; duration?: number }) => {
   return useQuery({
-    queryKey: ['videoPreview', propertyId, options?.format, options?.duration],
+    queryKey: videoKeys.preview(propertyId, options?.format, options?.duration),
     queryFn: () => getVideoPreview(propertyId, options),
     enabled: !!propertyId,
     staleTime: 5 * 60 * 1000, // 5 minutes

@@ -4,4 +4,4 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as VideoGenerator } from './components/VideoGenerator';
+export { default as VideoGenerator } from './presentation/components/VideoGenerator';

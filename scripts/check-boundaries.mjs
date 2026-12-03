@@ -71,6 +71,7 @@ const MODULES = [
   frontendFeature('calculators', ['components/shared/Footer', 'utils/currency', 'constants']),
   frontendFeature('valuation', ['components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService']),
   frontendFeature('room-styler', ['constants', 'config/mediaConfig', 'context/AppContext']),
+  frontendFeature('videos', ['types']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

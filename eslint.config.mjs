@@ -16,6 +16,7 @@ export const MIGRATED = [
   'src/features/calculators',
   'src/features/room-styler',
   'src/features/valuation',
+  'src/features/videos',
   'src/features/map/measurement',
   'src/infrastructure',
 ];
