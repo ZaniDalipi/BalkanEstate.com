@@ -368,7 +368,7 @@ const ContactUsPage: React.FC = () => {
         </div>
       </div>
 
-      <LegalFooter onNavigate={handleNavigate} />
+      <LegalFooter />
     </div>
   );
 };

@@ -7,29 +7,12 @@ import {
   openCookieSettings,
   DENY_ALL,
 } from '@/src/shared/utils/cookieConsent';
-import LegalFooter from './LegalFooter';
+import LegalFooter from '../components/LegalFooter';
+import LegalPageHeader from '../components/LegalPageHeader';
 import { SEO } from '@/src/components/seo';
-import { navigate } from '@/src/app/router/navigation';
-import { paths, pathForView } from '@/src/app/router/paths';
-import type { AppView } from '@/types';
-
-// Inline ArrowLeftIcon to avoid importing all icons
-const ArrowLeftIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-  </svg>
-);
 
 const CookiePolicyPage: React.FC = () => {
   const { t } = useTranslation(['legal', 'common']);
-
-  const handleBack = () => {
-    navigate(paths.home(), { direction: 'back' });
-  };
-
-  const handleNavigate = (view: string) => {
-    navigate(pathForView(view as AppView) ?? paths.home(), { direction: 'forward' });
-  };
 
   const handleManageCookies = () => {
     // Withdrawing consent must be as easy as giving it: drop the stored record,
@@ -49,22 +32,11 @@ const CookiePolicyPage: React.FC = () => {
       />
       <div className="flex-1">
         <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
-          {/* Header */}
-          <div className="mb-8">
-              <button
-                onClick={handleBack}
-                className="flex items-center gap-2 text-gray-600 hover:text-primary transition-colors mb-4"
-              >
-                <ArrowLeftIcon className="w-5 h-5" />
-                <span className="font-medium">{t('common:back', 'Back')}</span>
-              </button>
-              <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2 landscape:text-2xl">
-                {t('legal:cookies.title', 'Cookie Policy')}
-              </h1>
-              <p className="text-gray-600">
-                {t('legal:cookies.lastUpdated', 'Last updated')}: {lastUpdated}
-              </p>
-            </div>
+          <LegalPageHeader
+            title={t('legal:cookies.title', 'Cookie Policy')}
+            lastUpdatedLabel={t('legal:cookies.lastUpdated', 'Last updated')}
+            lastUpdated={lastUpdated}
+          />
 
           {/* Content */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 space-y-8">
@@ -335,7 +307,7 @@ const CookiePolicyPage: React.FC = () => {
         </div>
       </div>
 
-      <LegalFooter onNavigate={handleNavigate} />
+      <LegalFooter />
     </div>
   );
 };

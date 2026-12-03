@@ -528,16 +528,16 @@ export default defineConfig(({ mode }) => {
               // Legal pages - each page separate for better code splitting. The
               // page's lazy entry (legal/<Page>.page.ts) goes with it; left out,
               // Rollup parks that facade in the main entry and preloads the page.
-              if (/\/features\/legal\/(components\/)?PrivacyPolicyPage/.test(id)) {
+              if (/\/features\/legal\/(presentation\/pages\/)?PrivacyPolicyPage/.test(id)) {
                 return 'legal-privacy';
               }
-              if (/\/features\/legal\/(components\/)?TermsOfServicePage/.test(id)) {
+              if (/\/features\/legal\/(presentation\/pages\/)?TermsOfServicePage/.test(id)) {
                 return 'legal-terms';
               }
-              if (/\/features\/legal\/(components\/)?CookiePolicyPage/.test(id)) {
+              if (/\/features\/legal\/(presentation\/pages\/)?CookiePolicyPage/.test(id)) {
                 return 'legal-cookies';
               }
-              if (/\/features\/legal\/(components\/)?RefundPolicyPage/.test(id)) {
+              if (/\/features\/legal\/(presentation\/pages\/)?RefundPolicyPage/.test(id)) {
                 return 'legal-refund';
               }
               // Homepage below-fold sections (lazy-loaded)

@@ -74,6 +74,7 @@ const MODULES = [
   frontendFeature('videos', ['types']),
   frontendFeature('comparison', ['components/shared/Modal', 'types', 'utils/currency', 'constants', 'config/mediaConfig']),
   frontendFeature('guides', ['components/shared/Footer']),
+  frontendFeature('legal', ['components/shared/Footer']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

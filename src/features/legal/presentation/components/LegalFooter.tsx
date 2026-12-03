@@ -7,12 +7,8 @@ import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 
-interface LegalFooterProps {
-  /** Kept for existing callers; links are real hrefs and navigate themselves. */
-  onNavigate?: (view: string) => void;
-}
-
-const LegalFooter: React.FC<LegalFooterProps> = () => {
+/** The legal pages' footer: brand, the policy links (real hrefs) and the contact email. */
+const LegalFooter: React.FC = () => {
   const { t } = useTranslation(['footer']);
 
   const legalLinks = [
