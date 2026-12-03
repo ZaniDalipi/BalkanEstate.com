@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { HintGroup } from '../utils/hintGroups';
-import type { HintPage } from '../utils/hintCatalog';
+import type { HintGroup } from '../../domain/hintGroups';
+import type { HintPage } from '../../domain/hintCatalog';
 
 /** One group of tips in the Tips panel. */
 const HintGroupList: React.FC<{ group: HintGroup }> = ({ group }) => {

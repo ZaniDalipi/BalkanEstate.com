@@ -4,5 +4,5 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { useHintsStore } from './hooks/hintsStore';
-export { otherLayerOpen } from './utils/otherLayerOpen';
+export { useHintsStore } from './presentation/hooks/hintsStore';
+export { otherLayerOpen } from './presentation/dom/otherLayerOpen';

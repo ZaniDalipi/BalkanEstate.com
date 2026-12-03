@@ -5,9 +5,9 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { useEscapeLayer } from '@/src/features/developments';
 import { useRouteView } from '@/src/app/router/useRouteView';
 import { useHintsStore } from '../hooks/hintsStore';
-import { hintPageFor } from '../utils/hintPage';
-import { groupHints } from '../utils/hintGroups';
-import { readDeviceTraits } from '../utils/hintDevice';
+import { hintPageFor } from '../../domain/hintPage';
+import { groupHints } from '../../domain/hintGroups';
+import { readDeviceTraits } from '../dom/readDeviceTraits';
 import HintsAutoSwitch from './HintsAutoSwitch';
 import HintGroupList from './HintGroupList';
 

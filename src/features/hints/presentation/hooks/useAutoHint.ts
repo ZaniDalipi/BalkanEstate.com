@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from 'react';
 import { useRouteView } from '@/src/app/router/useRouteView';
-import { hintPageFor } from '../utils/hintPage';
-import { pickHint } from '../utils/pickHint';
-import { readDeviceTraits } from '../utils/hintDevice';
-import { otherLayerOpen } from '../utils/otherLayerOpen';
+import { hintPageFor } from '../../domain/hintPage';
+import { pickHint } from '../../domain/pickHint';
+import { readDeviceTraits } from '../dom/readDeviceTraits';
+import { otherLayerOpen } from '../dom/otherLayerOpen';
 import { useHintsStore } from './hintsStore';
 
 /** Wait this long on a page before a tip shows up, so it never greets a loading screen. */

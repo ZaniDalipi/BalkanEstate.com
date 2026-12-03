@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { pickHint, hintsFor, HINT_COOLDOWN_MS, MAX_AUTO_HINTS_PER_VISIT } from './pickHint';
-import { HINTS } from './hintCatalog';
-import { hintFitsDevice } from './hintDevice';
-import { hintPageFor } from './hintPage';
-import { groupHints } from './hintGroups';
+import { pickHint, hintsFor, HINT_COOLDOWN_MS, MAX_AUTO_HINTS_PER_VISIT } from '../domain/pickHint';
+import { HINTS } from '../domain/hintCatalog';
+import { hintFitsDevice } from '../domain/hintDevice';
+import { hintPageFor } from '../domain/hintPage';
+import { groupHints } from '../domain/hintGroups';
 
 const phone = { touch: true, installed: false };
 const laptop = { touch: false, installed: false };

@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { HINTS } from '../utils/hintCatalog';
+import { HINTS } from '../../domain/hintCatalog';
 import { useHintsStore } from '../hooks/hintsStore';
 
 /**

@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import HintsHost from './HintsHost';
-import { useHintsStore } from '../hooks/hintsStore';
-import { HINT_DELAY_MS, HINT_RETRY_MS, HINT_VISIBLE_MS } from '../hooks/useAutoHint';
+import HintsHost from '../presentation/components/HintsHost';
+import { useHintsStore } from '../presentation/hooks/hintsStore';
+import { HINT_DELAY_MS, HINT_RETRY_MS, HINT_VISIBLE_MS } from '../presentation/hooks/useAutoHint';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 
