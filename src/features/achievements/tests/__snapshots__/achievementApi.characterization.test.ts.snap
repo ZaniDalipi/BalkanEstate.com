@@ -1,0 +1,60 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`achievements API > sends the same requests 1`] = `
+[
+  {
+    "body": undefined,
+    "method": "GET",
+    "path": "/achievements/user/u1",
+  },
+  {
+    "body": {
+      "dateReceived": "2026-01-01",
+      "issuingOrganization": "Org",
+      "title": "Top agent",
+      "type": "award",
+    },
+    "method": "POST",
+    "path": "/achievements/user",
+  },
+  {
+    "body": {
+      "title": "Renamed",
+    },
+    "method": "PUT",
+    "path": "/achievements/user/x1",
+  },
+  {
+    "body": undefined,
+    "method": "DELETE",
+    "path": "/achievements/user/x1",
+  },
+  {
+    "body": undefined,
+    "method": "GET",
+    "path": "/achievements/agency/ag1",
+  },
+  {
+    "body": {
+      "dateReceived": "2026-01-01",
+      "issuingOrganization": "Org",
+      "title": "Top agent",
+      "type": "award",
+    },
+    "method": "POST",
+    "path": "/achievements/agency/ag1",
+  },
+  {
+    "body": {
+      "title": "Renamed",
+    },
+    "method": "PUT",
+    "path": "/achievements/agency/ag1/x1",
+  },
+  {
+    "body": undefined,
+    "method": "DELETE",
+    "path": "/achievements/agency/ag1/x1",
+  },
+]
+`;

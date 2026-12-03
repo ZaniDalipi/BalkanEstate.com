@@ -1,0 +1,89 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`about page > shows the same text 1`] = `"legal:about.titlelegal:about.introlegal:about.operator.titlelegal:about.operator.textlegal:about.operator.general: info@balkanestateai.comlegal:about.operator.support: support@balkanestateai.comlegal:about.operator.privacy: privacy@balkanestateai.comlegal:about.operator.phone: +389 71 967 915legal:about.operator.contactFormlegal:about.features.titlelegal:about.features.search.titlelegal:about.features.search.textlegal:about.features.listing.titlelegal:about.features.listing.textlegal:about.features.area.titlelegal:about.features.area.textlegal:about.features.cities.titlelegal:about.features.cities.textlegal:about.features.calculators.titlelegal:about.features.calculators.textlegal:about.features.valuation.titlelegal:about.features.valuation.textlegal:about.features.guides.titlelegal:about.features.guides.textlegal:about.features.agents.titlelegal:about.features.agents.textlegal:about.listings.titlelegal:about.listings.text1legal:about.listings.text2legal:about.listings.text3legal:about.checks.titlelegal:about.checks.text1legal:about.checks.text2 legal:about.checks.guidesLink legal:about.checks.text3legal:about.report.titlelegal:about.report.textlegal:about.report.linklegal:about.money.titlelegal:about.money.textlegal:about.money.pricinglegal:about.money.privacylegal:about.money.cookieslegal:about.money.termslegal:about.faq.titleWhich countries does BalkanEstateAI cover?Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia. The site is available in English, Albanian, Serbian, Bulgarian, Croatian, Bosnian, Macedonian, Montenegrin, Romanian and Greek.Who publishes the listings?Listings are created by property owners, agents and agencies who have an account. Some listings are imported from agency feeds or other websites; those show the original source and link back to it.Does BalkanEstateAI verify every listing?No. We do not inspect properties or check each listing's details, so the seller or agent is responsible for what they publish. Before paying any deposit, check ownership at the official land registry and use a licensed local lawyer — each of our country buying guides names the registry to check.How do I report a listing that looks wrong or fraudulent?Use the "Report it to us" link at the bottom of any listing page, or the contact form. Reports go to our support team, which reviews them.Is BalkanEstateAI free for buyers and renters?Yes. Searching, saving properties and contacting sellers or agents is free. Agents and agencies can pay for subscriptions and promoted listings, and the site also shows advertising if you accept advertising cookies.Where is AI used on the site?AI helps sellers draft a listing description from their photos, powers natural-language search, and produces automated price estimates. A seller reviews and publishes their own description, and automated estimates are indications, not professional valuations."`;
+
+exports[`cookies policy page > shows the same text and links > links 1`] = `
+[
+  "https://myadcenter.google.com/",
+  "https://support.google.com/chrome/answer/95647",
+  "https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer",
+  "https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac",
+  "https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09",
+  "/en/about",
+  "/en/privacy",
+  "/en/terms",
+  "/en/cookies",
+  "/en/refund",
+  "/en/contact",
+  "mailto:contact@balkanestateai.com",
+]
+`;
+
+exports[`cookies policy page > shows the same text and links 1`] = `"common:backlegal:cookies.titlelegal:cookies.lastUpdated: October 11, 2026legal:cookies.intro.titlelegal:cookies.intro.textlegal:cookies.why.titlelegal:cookies.why.textlegal:cookies.why.essentiallegal:cookies.why.preferenceslegal:cookies.why.searcheslegal:cookies.why.analyticslegal:cookies.why.securitylegal:cookies.why.adslegal:cookies.types.titlelegal:cookies.types.essential.titlelegal:cookies.types.essential.requiredlegal:cookies.types.essential.descauth_tokenlegal:cookies.types.essential.authlegal:cookies.duration.30dayssession_idlegal:cookies.types.essential.sessionlegal:cookies.duration.sessioncsrf_tokenlegal:cookies.types.essential.csrflegal:cookies.duration.sessioncookie_consentlegal:cookies.types.essential.consentlegal:cookies.duration.1yearlegal:cookies.types.functional.titlelegal:cookies.types.functional.optionallegal:cookies.types.functional.desclanguagelegal:cookies.types.functional.languagelegal:cookies.duration.1yearcurrencylegal:cookies.types.functional.currencylegal:cookies.duration.1yearrecent_searcheslegal:cookies.types.functional.searcheslegal:cookies.duration.30daysviewed_propertieslegal:cookies.types.functional.viewedlegal:cookies.duration.30dayslegal:cookies.types.analytics.titlelegal:cookies.types.analytics.optionallegal:cookies.types.analytics.desc_galegal:cookies.types.analytics.galegal:cookies.duration.2years_gidlegal:cookies.types.analytics.gidlegal:cookies.duration.24hours_gatlegal:cookies.types.analytics.gatlegal:cookies.duration.1minutelegal:cookies.types.marketing.titlelegal:cookies.types.marketing.optionallegal:cookies.types.marketing.desc__gads, __gpi, IDElegal:cookies.types.marketing.adsenselegal:cookies.duration.upTo13monthslegal:cookies.types.marketing.adsenseNote myadcenter.google.com._fbplegal:cookies.types.marketing.fblegal:cookies.duration.3monthsads_sessionlegal:cookies.types.marketing.adslegal:cookies.duration.30dayslegal:cookies.manage.titlelegal:cookies.manage.textlegal:cookies.manage.buttonlegal:cookies.browser.titlelegal:cookies.browser.textlegal:ui.cookiePolicyPage.googleChromelegal:ui.cookiePolicyPage.mozillaFirefoxlegal:ui.cookiePolicyPage.safarilegal:ui.cookiePolicyPage.microsoftEdgelegal:cookies.thirdParty.titlelegal:cookies.thirdParty.textlegal:cookies.updates.titlelegal:cookies.updates.textlegal:cookies.contact.titlelegal:cookies.contact.textBalkanEstate AIlegal:ui.cookiePolicyPage.email privacy@balkanestateai.comlegal:ui.cookiePolicyPage.phone +389 71 967 915BalkanEstate AIfooter:links.aboutfooter:legal.privacyPolicyfooter:legal.termsOfServicefooter:legal.cookiePolicyfooter:legal.refundPolicyfooter:links.contactUscontact@balkanestateai.com© 2026 BalkanEstate AI. footer:legal.allRightsReserved"`;
+
+exports[`legal footer > links to the legal pages 1`] = `
+[
+  "/en/about",
+  "/en/privacy",
+  "/en/terms",
+  "/en/cookies",
+  "/en/refund",
+  "/en/contact",
+  "mailto:contact@balkanestateai.com",
+]
+`;
+
+exports[`privacy policy page > shows the same text and links > links 1`] = `
+[
+  "https://policies.google.com/privacy",
+  "https://policies.google.com/technologies/ads",
+  "https://privacy.microsoft.com/privacystatement",
+  "https://sentry.io/privacy/",
+  "https://www.cloudflare.com/privacypolicy/",
+  "https://aws.amazon.com/privacy/",
+  "https://myadcenter.google.com/",
+  "https://www.aboutads.info/choices/",
+  "https://www.youronlinechoices.eu/",
+  "https://policies.google.com/technologies/partner-sites",
+  "/en/about",
+  "/en/privacy",
+  "/en/terms",
+  "/en/cookies",
+  "/en/refund",
+  "/en/contact",
+  "mailto:contact@balkanestateai.com",
+]
+`;
+
+exports[`privacy policy page > shows the same text and links 1`] = `"common:backlegal:privacy.titlelegal:privacy.lastUpdated: October 11, 2026legal:privacy.intro.titlelegal:privacy.intro.textlegal:privacy.collect.titlelegal:privacy.collect.textlegal:privacy.collect.personal.titlelegal:privacy.collect.personal.namelegal:privacy.collect.personal.accountlegal:privacy.collect.personal.profilelegal:privacy.collect.personal.paymentlegal:privacy.collect.personal.communicationlegal:privacy.collect.auto.titlelegal:privacy.collect.auto.devicelegal:privacy.collect.auto.iplegal:privacy.collect.auto.usagelegal:privacy.collect.auto.cookieslegal:privacy.use.titlelegal:privacy.use.providelegal:privacy.use.accountlegal:privacy.use.communicatelegal:privacy.use.processlegal:privacy.use.improvelegal:privacy.use.personalizelegal:privacy.use.protectlegal:privacy.use.legallegal:privacy.share.titlelegal:privacy.share.textlegal:privacy.share.agents legal:privacy.share.agentsDesclegal:privacy.share.providers legal:privacy.share.providersDesclegal:privacy.share.legal legal:privacy.share.legalDesclegal:privacy.share.business legal:privacy.share.businessDesclegal:privacy.legalBasis.titlelegal:privacy.legalBasis.textlegal:privacy.legalBasis.consent legal:privacy.legalBasis.consentDesclegal:privacy.legalBasis.contract legal:privacy.legalBasis.contractDesclegal:privacy.legalBasis.legitimate legal:privacy.legalBasis.legitimateDesclegal:privacy.legalBasis.legal legal:privacy.legalBasis.legalDesclegal:privacy.security.titlelegal:privacy.security.textlegal:privacy.rights.titlelegal:privacy.rights.textlegal:privacy.rights.accesslegal:privacy.rights.correctlegal:privacy.rights.deletelegal:privacy.rights.restrictlegal:privacy.rights.portabilitylegal:privacy.rights.withdrawlegal:privacy.rights.contactlegal:privacy.rights.complaintlegal:privacy.automated.titlelegal:privacy.automated.textlegal:privacy.retention.titlelegal:privacy.retention.textlegal:privacy.retention.periodslegal:privacy.retention.accountlegal:privacy.retention.transactionslegal:privacy.retention.messageslegal:privacy.retention.analyticslegal:privacy.retention.logslegal:privacy.thirdParty.titlelegal:privacy.thirdParty.textlegal:privacy.thirdParty.paymentTitlelegal:privacy.thirdParty.providerlegal:ui.privacyPolicyPage.googleAnalyticslegal:privacy.thirdParty.analyticslegal:ui.privacyPolicyPage.privacyPolicyGoogle AdSenselegal:privacy.thirdParty.adsensePrivacy Policy →Microsoft Claritylegal:privacy.thirdParty.clarityPrivacy Policy →Sentrylegal:privacy.thirdParty.sentryPrivacy Policy →Cloudflarelegal:privacy.thirdParty.cloudflarelegal:ui.privacyPolicyPage.privacyPolicylegal:ui.privacyPolicyPage.awsAmazonWebServiceslegal:privacy.thirdParty.awslegal:ui.privacyPolicyPage.privacyPolicylegal:privacy.ads.titlelegal:privacy.ads.introlegal:privacy.ads.vendorslegal:privacy.ads.googlelegal:privacy.ads.optOutGoogle legal:privacy.ads.adsSettings.legal:privacy.ads.optOutOthers www.aboutads.info legal:privacy.ads.or www.youronlinechoices.eu.legal:privacy.ads.howGoogle policies.google.com/technologies/partner-siteslegal:privacy.transfers.titlelegal:privacy.transfers.textlegal:privacy.children.titlelegal:privacy.children.textlegal:privacy.changes.titlelegal:privacy.changes.textlegal:privacy.dpo.titlelegal:privacy.dpo.textlegal:privacy.dpo.rolelegal:ui.privacyPolicyPage.emailDpoBalkanestateaiComlegal:privacy.contact.titlelegal:privacy.contact.textBalkanEstate AIlegal:ui.privacyPolicyPage.email privacy@balkanestateai.comlegal:ui.privacyPolicyPage.phone +389 71 967 915legal:privacy.contact.addressBalkanEstate AIfooter:links.aboutfooter:legal.privacyPolicyfooter:legal.termsOfServicefooter:legal.cookiePolicyfooter:legal.refundPolicyfooter:links.contactUscontact@balkanestateai.com© 2026 BalkanEstate AI. footer:legal.allRightsReserved"`;
+
+exports[`refund policy page > shows the same text and links > links 1`] = `
+[
+  "mailto:refunds@balkanestateai.com",
+  "mailto:refunds@balkanestateai.com",
+  "mailto:support@balkanestateai.com",
+  "/en/about",
+  "/en/privacy",
+  "/en/terms",
+  "/en/cookies",
+  "/en/refund",
+  "/en/contact",
+  "mailto:contact@balkanestateai.com",
+]
+`;
+
+exports[`refund policy page > shows the same text and links 1`] = `"common:backlegal:refund.titlelegal:refund.lastUpdated: January 12, 2026legal:refund.intro.titlelegal:refund.intro.textlegal:refund.guarantee.titlelegal:ui.refundPolicyPage.monthlySubscriptionslegal:ui.refundPolicyPage.n7Dayslegal:ui.refundPolicyPage.fullRefundWithin7Dayslegal:ui.refundPolicyPage.yearlySubscriptionslegal:ui.refundPolicyPage.n30Dayslegal:ui.refundPolicyPage.fullRefundWithin30Dayslegal:refund.guarantee.textlegal:refund.guarantee.newSublegal:refund.guarantee.upgradelegal:refund.guarantee.firstTimelegal:refund.eligibility.titlelegal:refund.eligibility.textlegal:refund.eligibility.withinPeriodlegal:refund.eligibility.firstPurchaselegal:refund.eligibility.notAbusedlegal:refund.eligibility.goodFaithlegal:refund.nonRefundable.titlelegal:refund.nonRefundable.textlegal:refund.nonRefundable.afterPeriodlegal:refund.nonRefundable.renewallegal:refund.nonRefundable.abuselegal:refund.nonRefundable.repeatlegal:refund.nonRefundable.partiallegal:refund.howTo.titlelegal:refund.howTo.text1legal:refund.howTo.step1.titlelegal:refund.howTo.step1.text2legal:refund.howTo.step2.titlelegal:refund.howTo.step2.text3legal:refund.howTo.step3.titlelegal:refund.howTo.step3.text4legal:refund.howTo.step4.titlelegal:refund.howTo.step4.textlegal:refund.contact.titlelegal:refund.contact.textlegal:ui.refundPolicyPage.email refunds@balkanestateai.comlegal:ui.refundPolicyPage.phone +389 71 967 915legal:refund.contact.responselegal:refund.processing.titlelegal:refund.processing.textlegal:refund.processing.reviewlegal:ui.refundPolicyPage.n23BusinessDayslegal:refund.processing.processlegal:ui.refundPolicyPage.n510BusinessDayslegal:refund.processing.banklegal:ui.refundPolicyPage.variesByBankUpTolegal:refund.processing.notelegal:refund.provider.titlelegal:refund.provider.textlegal:refund.cancellation.titlelegal:refund.cancellation.textlegal:refund.cancellation.cancellegal:refund.cancellation.cancelDesclegal:refund.cancellation.refundlegal:refund.cancellation.refundDesclegal:refund.prorated.titlelegal:refund.prorated.textlegal:refund.disputes.titlelegal:refund.disputes.textlegal:refund.contactUs.titlelegal:refund.contactUs.textBalkanEstate AIlegal:ui.refundPolicyPage.refunds refunds@balkanestateai.comlegal:ui.refundPolicyPage.support support@balkanestateai.comlegal:ui.refundPolicyPage.phone +389 71 967 915BalkanEstate AIfooter:links.aboutfooter:legal.privacyPolicyfooter:legal.termsOfServicefooter:legal.cookiePolicyfooter:legal.refundPolicyfooter:links.contactUscontact@balkanestateai.com© 2026 BalkanEstate AI. footer:legal.allRightsReserved"`;
+
+exports[`terms policy page > shows the same text and links > links 1`] = `
+[
+  "/en/about",
+  "/en/privacy",
+  "/en/terms",
+  "/en/cookies",
+  "/en/refund",
+  "/en/contact",
+  "mailto:contact@balkanestateai.com",
+]
+`;
+
+exports[`terms policy page > shows the same text and links 1`] = `"common:backlegal:terms.titlelegal:terms.lastUpdated: January 12, 2026legal:terms.intro.titlelegal:terms.intro.textlegal:terms.eligibility.titlelegal:terms.eligibility.textlegal:terms.account.titlelegal:terms.account.textlegal:terms.account.accuratelegal:terms.account.updatelegal:terms.account.securelegal:terms.account.notifylegal:terms.account.responsiblelegal:terms.listings.titlelegal:terms.listings.textlegal:terms.listings.ownershiplegal:terms.listings.accuratelegal:terms.listings.photoslegal:terms.listings.legallegal:terms.listings.updatelegal:terms.listings.respondlegal:terms.listings.removelegal:terms.payments.titlelegal:terms.payments.textlegal:terms.payments.recurringlegal:terms.payments.autolegal:terms.payments.cancellegal:terms.payments.refundlegal:terms.payments.pricelegal:terms.payments.provider.titlelegal:terms.payments.provider.morStatementlegal:terms.payments.provider.textlegal:terms.payments.provider.buyerTermslegal:terms.prohibited.titlelegal:terms.prohibited.textlegal:terms.prohibited.falselegal:terms.prohibited.spamlegal:terms.prohibited.harasslegal:terms.prohibited.impersonatelegal:terms.prohibited.scrapelegal:terms.prohibited.interferelegal:terms.prohibited.circumventlegal:terms.prohibited.illegallegal:terms.ip.titlelegal:terms.ip.textlegal:terms.disclaimer.titlelegal:terms.disclaimer.textlegal:terms.liability.titlelegal:terms.liability.textlegal:terms.indemnity.titlelegal:terms.indemnity.textlegal:terms.termination.titlelegal:terms.termination.textlegal:terms.userContent.titlelegal:terms.userContent.textlegal:terms.userContent.ownlegal:terms.userContent.licenselegal:terms.userContent.sublicenselegal:terms.userContent.retainlegal:terms.userContent.removelegal:terms.userContent.responsibilitylegal:terms.api.titlelegal:terms.api.textlegal:terms.api.prohibitedlegal:terms.api.ratelegal:terms.api.partnershiplegal:terms.api.robotslegal:terms.professional.titlelegal:terms.professional.textlegal:terms.forceMajeure.titlelegal:terms.forceMajeure.textlegal:terms.disputes.titlelegal:terms.disputes.textlegal:terms.disputes.informal legal:terms.disputes.informalDesclegal:terms.disputes.mediation legal:terms.disputes.mediationDesclegal:terms.disputes.jurisdiction legal:terms.disputes.jurisdictionDesclegal:terms.disputes.time legal:terms.disputes.timeDesclegal:terms.law.titlelegal:terms.law.textlegal:terms.severability.titlelegal:terms.severability.textlegal:terms.entireAgreement.titlelegal:terms.entireAgreement.textlegal:terms.waiver.titlelegal:terms.waiver.textlegal:terms.assignment.titlelegal:terms.assignment.textlegal:terms.modifications.titlelegal:terms.modifications.textlegal:terms.contact.titlelegal:terms.contact.textBalkanEstate AIlegal:ui.termsOfServicePage.email legal@balkanestateai.comlegal:ui.termsOfServicePage.phone +389 71 967 915BalkanEstate AIfooter:links.aboutfooter:legal.privacyPolicyfooter:legal.termsOfServicefooter:legal.cookiePolicyfooter:legal.refundPolicyfooter:links.contactUscontact@balkanestateai.com© 2026 BalkanEstate AI. footer:legal.allRightsReserved"`;

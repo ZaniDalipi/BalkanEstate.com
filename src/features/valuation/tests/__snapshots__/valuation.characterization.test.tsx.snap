@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`valuation page > sends the form to POST /valuations, shows the report and saves it on the device > report 1`] = `"valuation:page.badgevaluation:page.titlevaluation:page.subtitlevaluation:result.reportTitleTirana, Albania · Nov 1, 2026 · #V1valuation:result.savedBadgevaluation:result.estimatedValue152.000 €140.000 €-165.000 €valuation:result.confidence:78% - valuation:confidence.highvaluation:result.pricePerSqm1.900 €/m²valuation:result.marketTrendvaluation:marketTrend.stablevaluation:result.demandScore72/100valuation:result.avgDaysOnMarket41 valuation:result.daysvaluation:marketReference.titlevaluation:marketReference.subtitlevaluation:marketReference.officialvaluation:marketReference.listingsvaluation:marketReference.countryNorth MacedoniaAlbaniaSerbiaKosovoMontenegroBosnia and HerzegovinaCroatiaSloveniaBulgariaGreeceRomaniavaluation:marketReference.avgOfficial · Tirana2.600 €/m²valuation:marketReference.thisProperty1.900 €/m²valuation:marketReference.marketOfficial2.600 €/m²valuation:marketReference.belowMarketvaluation:marketReference.sourceLabel: INSTAT — Institute of Statistics ↗2025valuation:marketReference.disclaimervaluation:result.aiInsightsCentral location, steady demand.valuation:result.valueBreakdownvaluation:result.comparableProperties (1)valuation:result.propertySummaryvaluation:result.location:Tirana, Albaniavaluation:result.type:apartmentvaluation:result.size:80 m²valuation:result.bedrooms:3valuation:result.bathrooms:1valuation:result.livingRooms:1valuation:result.kitchens:1valuation:result.newValuationvaluation:result.readyToSellvaluation:result.listPropertyCTAvaluation:result.listPropertyButton"`;
+
+exports[`valuation page > sends the form to POST /valuations, shows the report and saves it on the device > request body 1`] = `
+{
+  "address": "Rruga Myslym Shyri, Tirana, Albania",
+  "baths": 1,
+  "beds": 3,
+  "city": "Tirana",
+  "country": "Albania",
+  "diningRooms": 0,
+  "hasBalcony": false,
+  "hasElevator": false,
+  "hasGarden": false,
+  "hasParking": false,
+  "hasPool": false,
+  "kitchens": 1,
+  "language": "en",
+  "lat": 41.3275,
+  "livingRooms": 1,
+  "lng": 19.8187,
+  "offices": 0,
+  "propertyType": "apartment",
+  "sqft": 80,
+  "storageRooms": 0,
+  "toilets": 0,
+}
+`;
