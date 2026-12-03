@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import MortgageCalculator from '../features/calculators/components/MortgageCalculator';
+import MortgageCalculator from '../features/calculators/presentation/components/MortgageCalculator';
 
 const TRACK_WIDTH = 300;
 

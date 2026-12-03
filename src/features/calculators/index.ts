@@ -4,5 +4,5 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as MortgageCalculator } from './components/MortgageCalculator';
-export { default as RentVsBuyCalculator } from './components/RentVsBuyCalculator';
+export { default as MortgageCalculator } from './presentation/components/MortgageCalculator';
+export { default as RentVsBuyCalculator } from './presentation/components/RentVsBuyCalculator';

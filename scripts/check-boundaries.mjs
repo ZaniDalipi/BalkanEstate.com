@@ -31,24 +31,44 @@ const EXTS = ['.ts', '.tsx', '.js', '.mjs', '.jsx'];
 
 const LEGACY_ROOTS = ['components', 'context', 'hooks', 'services', 'utils', 'config', 'constants', 'constants.ts', 'types.ts'];
 
+/** The layers of a migrated frontend feature (the blog's layout). */
+const FRONTEND_LAYERS = {
+  // Pure rules: only other domain files.
+  domain: { mayImport: ['domain'], packages: [] },
+  // API calls: domain + the shared http client.
+  data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api'] },
+  presentation: { mayImport: ['domain', 'data', 'presentation'], packages: '*', external: '*' },
+  tests: { mayImport: '*', packages: '*', external: '*' },
+};
+
+/**
+ * Legacy root files migrated features may still import, until the shared code
+ * moves (Phase 3, B9), with the reason. A feature lists the ones it uses.
+ */
+const TRANSITIONAL_LEGACY = {
+  'components/shared/UserAvatar': 'shared avatar component, moves to src/shared in B9',
+  'components/shared/Footer': 'shared site footer, moves to src/shared in B9',
+  'components/shared/Modal': 'shared dialog, moves to src/shared in B9',
+  'utils/currency': 'shared price formatting, moves to src/shared in B9',
+  'constants': 'shared icon set, moves to src/shared in B9',
+  'config/mediaConfig': 'image URL helpers, move to src/infrastructure/media in B9',
+  'types': 'shared Property/AppView types, move to src/shared in B9',
+  'context/AppContext': 'session state, replaced by the auth feature in B8',
+  'services/osmService': 'geocoding client, moves to src/infrastructure in B9',
+};
+
+/** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
+const frontendFeature = (feature, legacy = []) => ({
+  name: `frontend feature: ${feature}`,
+  root: `src/features/${feature}`,
+  // What other code may import: index.ts, *.page.ts, *.lazy.ts (see FEATURE_ENTRY).
+  layers: FRONTEND_LAYERS,
+  legacyAllowed: Object.fromEntries(legacy.map(file => [file, TRANSITIONAL_LEGACY[file]])),
+});
+
 const MODULES = [
-  {
-    name: 'frontend feature: blog',
-    root: 'src/features/blog',
-    // What other code may import: index.ts, *.page.ts, *.lazy.ts (see FEATURE_ENTRY).
-    layers: {
-      // Pure rules: only other domain files.
-      domain: { mayImport: ['domain'], packages: [] },
-      // API calls: domain + the shared http client.
-      data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api'] },
-      presentation: { mayImport: ['domain', 'data', 'presentation'], packages: '*', external: '*' },
-      tests: { mayImport: '*', packages: '*', external: '*' },
-    },
-    // Legacy root imports still allowed (to be removed in Phase 3), with the reason.
-    legacyAllowed: {
-      'components/shared/UserAvatar': 'shared avatar component, moves to src/shared in Phase 3',
-    },
-  },
+  frontendFeature('blog', ['components/shared/UserAvatar']),
+  frontendFeature('calculators', ['components/shared/Footer', 'utils/currency', 'constants']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

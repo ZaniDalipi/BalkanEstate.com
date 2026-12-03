@@ -61,6 +61,22 @@ describe('RentVsBuyCalculator', () => {
     act(() => { vi.advanceTimersByTime(400); });
     expect(textOf(container)).toMatchSnapshot();
   });
+  it('opens the advanced settings, flags an invalid value and recomputes from them', () => {
+    const { container } = render(<RentVsBuyCalculator propertyPrice={200000} country="XK" />);
+    fireEvent.click(screen.getByRole('button', { name: /advanced/i }));
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(textOf(container)).toMatchSnapshot('advanced open');
+    expect([...container.querySelectorAll('input[type="number"]')].map(i => [i.id, (i as HTMLInputElement).placeholder])).toMatchSnapshot('advanced fields');
+    const inputs = [...container.querySelectorAll('input[type="number"]')] as HTMLInputElement[];
+    fireEvent.change(inputs[1], { target: { value: '150' } });
+    expect(textOf(container)).toContain('calculators:common.invalidValue');
+    fireEvent.change(inputs[1], { target: { value: '30' } });
+    fireEvent.change(inputs[2], { target: { value: '4.5' } });
+    fireEvent.change(inputs[inputs.length - 1], { target: { value: '2' } });
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(textOf(container)).not.toContain('calculators:common.invalidValue');
+    expect(textOf(container)).toMatchSnapshot('advanced changed');
+  });
 });
 
 describe('MortgageCalculatorPage', () => {

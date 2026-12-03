@@ -16,6 +16,63 @@ exports[`MortgageCalculatorPage > shows the calculator after a valid price, and 
 
 exports[`MortgageCalculatorPage > shows the calculator after a valid price, and an inline error for a too-low one > initial 1`] = `"calculators:mortgage.titlecalculators:mortgage.descriptioncalculators:mortgage.fields.countryNorth MacedoniaAlbaniaSerbiaKosovoMontenegroBosnia and HerzegovinaCroatiaSloveniaBulgariaGreeceRomaniacalculators:mortgage.fields.propertyPrice€calculators:mortgage.fields.quickSelect50,000100,000150,000200,000300,000500,000calculators:common.calculatecalculators:mortgage.features.accuratecalculators:mortgage.features.accurateDesccalculators:mortgage.features.flexiblecalculators:mortgage.features.flexibleDesccalculators:mortgage.features.localcalculators:mortgage.features.localDesccalculators:mortgage.howItWorks1calculators:mortgage.step1Titlecalculators:mortgage.step1Desc2calculators:mortgage.step2Titlecalculators:mortgage.step2Desc3calculators:mortgage.step3Titlecalculators:mortgage.step3Desc"`;
 
+exports[`RentVsBuyCalculator > opens the advanced settings, flags an invalid value and recomputes from them > advanced changed 1`] = `"calculators:rentVsBuy.titlecalculators:rentVsBuy.fields.planningToStay8 calculators:rentVsBuy.fields.years1y10y20y30ycalculators:rentVsBuy.fields.estimatedMonthlyRentcalculators:rentVsBuy.advanced.titlecalculators:rentVsBuy.groups.loanSettingscalculators:rentVsBuy.advanced.downPayment%calculators:rentVsBuy.advanced.interestRate%calculators:rentVsBuy.advanced.loanTermcalculators:mortgage.fields.yrscalculators:rentVsBuy.groups.propertyCostscalculators:rentVsBuy.advanced.propertyTaxes%/yrcalculators:rentVsBuy.advanced.homeInsurance%/yrcalculators:rentVsBuy.advanced.maintenance%/yrcalculators:rentVsBuy.groups.marketAssumptionscalculators:rentVsBuy.advanced.homeAppreciation%/yrcalculators:rentVsBuy.advanced.rentIncrease%/yrcalculators:rentVsBuy.groups.transactionCostscalculators:rentVsBuy.advanced.closingCosts%calculators:rentVsBuy.advanced.sellingCosts%calculators:rentVsBuy.groups.investmentcalculators:rentVsBuy.advanced.investmentReturn%/yrcalculators:rentVsBuy.results.cheaperTocalculators:rentVsBuy.results.buycalculators:rentVsBuy.results.estimatedSavings: 3.720 €calculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.totalCostToRent69.924 €calculators:rentVsBuy.results.owncalculators:rentVsBuy.results.netCostToOwn66.204 €calculators:rentVsBuy.results.yearlyCostComparisoncalculators:rentVsBuy.results.yearcalculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.buycalculators:rentVsBuy.results.year 18.004 €11.055 €calculators:rentVsBuy.results.year 28.204 €11.211 €calculators:rentVsBuy.results.year 38.409 €11.372 €calculators:rentVsBuy.results.year 48.619 €11.537 €calculators:rentVsBuy.results.year 58.835 €11.708 €calculators:rentVsBuy.results.year 69.056 €11.884 €calculators:rentVsBuy.results.year 79.282 €12.064 €calculators:rentVsBuy.results.year 89.514 €12.251 €calculators:rentVsBuy.disclaimer"`;
+
+exports[`RentVsBuyCalculator > opens the advanced settings, flags an invalid value and recomputes from them > advanced fields 1`] = `
+[
+  [
+    "estimated-rent",
+    "€ 667",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.downpayment",
+    "20",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.interestrate",
+    "3.5",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.loanterm",
+    "30",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.propertytaxes",
+    "1.2",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.homeinsurance",
+    "0.4",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.maintenance",
+    "1.0",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.homeappreciation",
+    "3.0",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.rentincrease",
+    "2.5",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.closingcosts",
+    "3.0",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.sellingcosts",
+    "6.0",
+  ],
+  [
+    "rvb-calculators:rentvsbuy.advanced.investmentreturn",
+    "7.0",
+  ],
+]
+`;
+
+exports[`RentVsBuyCalculator > opens the advanced settings, flags an invalid value and recomputes from them > advanced open 1`] = `"calculators:rentVsBuy.titlecalculators:rentVsBuy.fields.planningToStay8 calculators:rentVsBuy.fields.years1y10y20y30ycalculators:rentVsBuy.fields.estimatedMonthlyRentcalculators:rentVsBuy.advanced.titlecalculators:rentVsBuy.groups.loanSettingscalculators:rentVsBuy.advanced.downPayment%calculators:rentVsBuy.advanced.interestRate%calculators:rentVsBuy.advanced.loanTermcalculators:mortgage.fields.yrscalculators:rentVsBuy.groups.propertyCostscalculators:rentVsBuy.advanced.propertyTaxes%/yrcalculators:rentVsBuy.advanced.homeInsurance%/yrcalculators:rentVsBuy.advanced.maintenance%/yrcalculators:rentVsBuy.groups.marketAssumptionscalculators:rentVsBuy.advanced.homeAppreciation%/yrcalculators:rentVsBuy.advanced.rentIncrease%/yrcalculators:rentVsBuy.groups.transactionCostscalculators:rentVsBuy.advanced.closingCosts%calculators:rentVsBuy.advanced.sellingCosts%calculators:rentVsBuy.groups.investmentcalculators:rentVsBuy.advanced.investmentReturn%/yrcalculators:rentVsBuy.results.cheaperTocalculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.estimatedSavings: 5.674 €calculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.totalCostToRent69.924 €calculators:rentVsBuy.results.owncalculators:rentVsBuy.results.netCostToOwn75.598 €calculators:rentVsBuy.results.yearlyCostComparisoncalculators:rentVsBuy.results.yearcalculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.buycalculators:rentVsBuy.results.year 18.004 €10.340 €calculators:rentVsBuy.results.year 28.204 €10.496 €calculators:rentVsBuy.results.year 38.409 €10.657 €calculators:rentVsBuy.results.year 48.619 €10.823 €calculators:rentVsBuy.results.year 58.835 €10.993 €calculators:rentVsBuy.results.year 69.056 €11.169 €calculators:rentVsBuy.results.year 79.282 €11.349 €calculators:rentVsBuy.results.year 89.514 €11.536 €calculators:rentVsBuy.disclaimer"`;
+
 exports[`RentVsBuyCalculator > recomputes from a typed rent 1`] = `"calculators:rentVsBuy.titlecalculators:rentVsBuy.fields.planningToStay8 calculators:rentVsBuy.fields.years1y10y20y30ycalculators:rentVsBuy.fields.estimatedMonthlyRentcalculators:rentVsBuy.advanced.titlecalculators:rentVsBuy.results.cheaperTocalculators:rentVsBuy.results.buycalculators:rentVsBuy.results.estimatedSavings: 81.652 €calculators:rentVsBuy.results.breakEvenPoint: 2 calculators:rentVsBuy.fields.yearscalculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.totalCostToRent157.250 €calculators:rentVsBuy.results.owncalculators:rentVsBuy.results.netCostToOwn75.598 €calculators:rentVsBuy.results.yearlyCostComparisoncalculators:rentVsBuy.results.yearcalculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.buycalculators:rentVsBuy.results.year 118.000 €10.340 €calculators:rentVsBuy.results.year 218.450 €10.496 €calculators:rentVsBuy.results.year 318.911 €10.657 €calculators:rentVsBuy.results.year 419.384 €10.823 €calculators:rentVsBuy.results.year 519.869 €10.993 €calculators:rentVsBuy.results.year 620.365 €11.169 €calculators:rentVsBuy.results.year 720.874 €11.349 €calculators:rentVsBuy.results.year 821.396 €11.536 €calculators:rentVsBuy.disclaimer"`;
 
 exports[`RentVsBuyCalculator > shows the same verdict and totals for HR at 650000 € 1`] = `"calculators:rentVsBuy.titlecalculators:rentVsBuy.fields.planningToStay8 calculators:rentVsBuy.fields.years1y10y20y30ycalculators:rentVsBuy.fields.estimatedMonthlyRentcalculators:rentVsBuy.advanced.titlecalculators:rentVsBuy.results.cheaperTocalculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.estimatedSavings: 18.519 €calculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.totalCostToRent227.174 €calculators:rentVsBuy.results.owncalculators:rentVsBuy.results.netCostToOwn245.693 €calculators:rentVsBuy.results.yearlyCostComparisoncalculators:rentVsBuy.results.yearcalculators:rentVsBuy.results.rentcalculators:rentVsBuy.results.buycalculators:rentVsBuy.results.year 126.004 €33.606 €calculators:rentVsBuy.results.year 226.654 €34.113 €calculators:rentVsBuy.results.year 327.320 €34.635 €calculators:rentVsBuy.results.year 428.003 €35.173 €calculators:rentVsBuy.results.year 528.704 €35.727 €calculators:rentVsBuy.results.year 629.421 €36.298 €calculators:rentVsBuy.results.year 730.157 €36.886 €calculators:rentVsBuy.results.year 830.911 €37.491 €calculators:rentVsBuy.disclaimer"`;

@@ -1,2 +1,2 @@
 /** Lazy page entry (router and route preloading). */
-export { default } from './components/MortgageCalculatorPage';
+export { default } from './presentation/pages/MortgageCalculatorPage';

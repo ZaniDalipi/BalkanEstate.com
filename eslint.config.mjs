@@ -13,6 +13,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 /** Migrated code that this config lints. */
 export const MIGRATED = [
   'src/features/blog',
+  'src/features/calculators',
   'src/features/map/measurement',
   'src/infrastructure',
 ];
@@ -29,8 +30,14 @@ const LEGACY_PATTERNS = [
   '@/components/*', '@/context/*', '@/services/*', '@/utils/*', '@/config/*', '@/constants', '@/constants/*', '@/types',
 ];
 
-/** Legacy imports still allowed, until the shared UI moves (Phase 3, legacy batch). */
-const LEGACY_EXCEPTIONS = ['components/shared/UserAvatar'];
+/**
+ * Legacy imports migrated code may still use, until the shared code moves (B9).
+ * scripts/check-boundaries.mjs checks which feature uses which (TRANSITIONAL_LEGACY).
+ */
+const LEGACY_EXCEPTIONS = [
+  'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Modal',
+  'utils/currency', 'constants', 'config/mediaConfig', 'types', 'context/AppContext', 'services/osmService',
+];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;
 

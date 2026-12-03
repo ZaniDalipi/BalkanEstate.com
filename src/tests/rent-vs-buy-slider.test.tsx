@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import RentVsBuyCalculator from '../features/calculators/components/RentVsBuyCalculator';
+import RentVsBuyCalculator from '../features/calculators/presentation/components/RentVsBuyCalculator';
 
 const TRACK_WIDTH = 300;
 
