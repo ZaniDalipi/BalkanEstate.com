@@ -88,6 +88,7 @@ const MODULES = [
   frontendFeature('auctions'),
   frontendFeature('open-houses'),
   frontendFeature('listing-events', ['types', 'utils/currency']),
+  frontendFeature('contact', ['context/AppContext']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

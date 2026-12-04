@@ -6,7 +6,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { validateEmail, validateName, sanitizeText } from '@/src/shared/utils/validation';
 import { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
-import type { ContactFormData, ContactFormErrors } from '../types';
+import type { ContactFormData, ContactFormErrors } from '../../domain/contact';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
 
 const INITIAL_FORM_DATA: ContactFormData = {

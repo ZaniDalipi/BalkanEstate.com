@@ -280,6 +280,33 @@ export const uploadRequest = async <T>(
   return response.json();
 };
 
+/**
+ * Upload for visitors who may not be signed in (e.g. the contact form's ad
+ * image): no access token, but the CSRF cookie is bootstrapped and sent back in
+ * the header, or the backend rejects the POST with 403. Errors have the same
+ * shape as uploadRequest's.
+ */
+export const publicUploadRequest = async <T>(endpoint: string, formData: FormData): Promise<T> => {
+  await ensureCsrfToken();
+  const csrfToken = getCsrfToken();
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {},
+    body: formData,
+  });
+  if (!response.ok) {
+    const isJson = response.headers.get('content-type')?.includes('application/json');
+    const errorData: { message?: string; code?: string } = isJson ? await response.json().catch(() => ({})) : {};
+    throw Object.assign(new Error(errorData.message || response.statusText || 'Upload failed'), {
+      code: errorData.code || null,
+      statusCode: response.status,
+      details: errorData,
+    });
+  }
+  return response.json();
+};
+
 /** A binary response (e.g. a generated file) plus the headers that describe it. */
 export interface BlobResponse {
   blob: Blob;

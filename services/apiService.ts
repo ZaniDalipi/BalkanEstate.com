@@ -636,47 +636,6 @@ export const sendAreaSearchInquiry = async (params: AreaSearchInquiryParams): Pr
   return response;
 };
 
-export interface ContactInquiryParams {
-  name: string;
-  email: string;
-  phone?: string;
-  subject: string;
-  message: string;
-  // Advertising requests only:
-  adPage?: string;
-  adPlacement?: string;
-  attachmentUrl?: string;
-}
-
-export const sendContactInquiry = async (params: ContactInquiryParams): Promise<{ message: string; inquiryId: string }> => {
-  const response = await apiRequest<{ message: string; inquiryId: string }>('/inquiries/contact', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
-/** Upload an advertising creative for an advertising contact request. Returns the hosted URL. */
-export const uploadAdvertisingImage = async (file: File): Promise<{ url: string }> => {
-  const form = new FormData();
-  form.append('image', file);
-  // Public visitors may not have the __csrf cookie yet; bootstrap it, then send
-  // it back in the header (double-submit) or the backend rejects with 403.
-  await ensureCsrfToken();
-  const csrfToken = getCsrfToken();
-  const res = await fetch(`${API_URL}/inquiries/advertising-image`, {
-    method: 'POST',
-    body: form,
-    credentials: 'include',
-    headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {},
-  });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error((data as { message?: string }).message || 'Failed to upload image');
-  }
-  return res.json();
-};
-
 export const updateUser = async (userData: Partial<User>): Promise<User> => {
   const response = await apiRequest<{ user: User }>('/auth/profile', {
     method: 'PUT',

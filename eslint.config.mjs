@@ -17,6 +17,7 @@ export const MIGRATED = [
   'src/features/blog',
   'src/features/calculators',
   'src/features/comparison',
+  'src/features/contact',
   'src/features/guides',
   'src/features/hints',
   'src/features/legal',

@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ContactFormData, ContactFormErrors } from '../types';
+import type { ContactFormData, ContactFormErrors } from '../../domain/contact';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
