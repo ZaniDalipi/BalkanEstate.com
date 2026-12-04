@@ -9,7 +9,7 @@
 | 1 | Repository audit & architecture plan | Done | 2026-12-01 | 2026-12-01 | Docs commit `1aac624` (pushed to `refactor/modular-architecture`) |
 | 1.5 | Security hotfix batch *(proposed, outside the six phases)* | Proposed | — | — | Needs separate approval ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
-| 3 | Frontend modularization | **In progress** (B1–B3 done) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Local commits only; nothing pushed |
+| 3 | Frontend modularization | **In progress** (B1–B4 done) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Local commits only; nothing pushed |
 | 4 | Backend modularization | Pending | — | — | |
 | 5 | Shared contracts & monorepo | Pending | — | — | |
 | 6 | Final validation & cleanup | Pending | — | — | |
@@ -32,27 +32,27 @@
 
 ## Baseline metrics (trend these per batch)
 
-| Metric | Phase 1 baseline | After Phase 2 | Target | After P3-B1 | After P3-B2 | After P3-B3 |
-|---|---|---|---|---|---|---|
-| Frontend type errors (frontend files only) | 65 | 65 (identical set) | 0 | **0** (`npm run type-check`) | **0** | **0** |
-| Frontend type errors reported by root `tsc` (scope bug) | 6,549 | unchanged (tsconfig not touched) | n/a after the tsconfig fix | **0** (tsconfig scoped to the frontend) | 0 | 0 |
-| Vitest failing files / tests | 2 / 2 (of 419 / 3,118) | 2 / 2 (of 422 / 3,147) | 0 | **0 / 0** (of 422 / 3,164; 1 file skipped) | **0 / 0** (of 422 / 3,164; 1 skipped) | **0 / 0** (of 437 / 3,255; 1 skipped) |
-| Backend jest failing suites / tests (perf test excluded) | 8 / 80 (of 169 / 1,731), all stale or harness | 8 / 80 (of 172 / 1,775) | 0 | 0 / 0 of the 164 suites CI runs (1,659 tests); the 8 known suites + perf test excluded in CI and listed there | not re-run (no backend change) | not re-run (no backend change) |
-| Backend perf test (alone) | 24 / 48 failing (harness H1) | not re-run (pilot doesn't touch it) | 0 | not re-run | not re-run | not re-run |
-| Backend `src/tests` suites that compile | 0 / 4 | 0 / 4 | 4 / 4 (or replaced) | 0 / 4 | 0 / 4 | 0 / 4 |
-| E2E Chromium, seeded: failed / skipped | 7 / 33 (of 128) | 9 pre-existing + 0 new / 29 (of 130; developments also seeded) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) | not run (next after B4) |
-| E2E mobile, seeded: failed / skipped | 4 / 35 (of 128) | 4 / 35 (of 130) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) | not run (next after B4) |
-| CI `main` status | failing at frontend type-check; builds skipped | unchanged | green, with tests | `ci.yml` now runs type-check, lint, boundaries, vitest and jest (not yet run on GitHub: nothing pushed) | unchanged (nothing pushed) | unchanged (nothing pushed) |
-| Raw `fetch` calls to our API | ~85 | ~71 (−14: blog, admin article manager, home news) | 0 | not re-counted (the second HTTP stack is gone) | — | — |
-| Importers of `services/apiService.ts` | 51 | 51 | 0 | not re-counted | — | — |
-| Importers of `context/AppContext.tsx` | 111 | 111 | 0 | not re-counted | — | — |
-| Query key factories outside the owning feature / literal keys | 28 / 46 | 28 / 40 (blog's 6 literal keys moved into `articleKeys`) | 0 / 0 | — | — | `roomStylerKeys` moved into room-styler; videos' literal preview key → `videoKeys` |
-| Feature pairs that import each other | 12 | 12 | 0 | — | — | — |
-| `../../../` or deeper imports | 395 | ~395 (blog uses at most `../../`) | 0 | — | — | — |
-| Imports from legacy root folders (statements, `src`→root) | ~735 | ~733 (blog: 1 listed exception, UserAvatar) | 0 | — | — | B3 features: only the listed `TRANSITIONAL_LEGACY` files |
-| Backend controllers importing models | 74 / 91 | 74 / 91 legacy; 0 / 2 in `modules/content` | 0 in migrated modules | — | — | — |
-| Route files with inline DB queries | 7 | 4 (articleRoutes and newsRoutes removed; adminRoutes' content block removed) | 0 | — | — | — |
-| `console.*` in backend non-test code | 52 | 52 (none in the module) | 0 | — | — | — |
+| Metric | Phase 1 baseline | After Phase 2 | Target | After P3-B1 | After P3-B2 | After P3-B3 | After P3-B4 |
+|---|---|---|---|---|---|---|---|
+| Frontend type errors (frontend files only) | 65 | 65 (identical set) | 0 | **0** (`npm run type-check`) | **0** | **0** | **0** |
+| Frontend type errors reported by root `tsc` (scope bug) | 6,549 | unchanged (tsconfig not touched) | n/a after the tsconfig fix | **0** (tsconfig scoped to the frontend) | 0 | 0 | 0 |
+| Vitest failing files / tests | 2 / 2 (of 419 / 3,118) | 2 / 2 (of 422 / 3,147) | 0 | **0 / 0** (of 422 / 3,164; 1 file skipped) | **0 / 0** (of 422 / 3,164; 1 skipped) | **0 / 0** (of 437 / 3,255; 1 skipped) | **0 / 0** (of 446 / 3,322; 1 skipped) |
+| Backend jest failing suites / tests (perf test excluded) | 8 / 80 (of 169 / 1,731), all stale or harness | 8 / 80 (of 172 / 1,775) | 0 | 0 / 0 of the 164 suites CI runs (1,659 tests); the 8 known suites + perf test excluded in CI and listed there | not re-run (no backend change) | not re-run (no backend change) | not re-run (no backend change) |
+| Backend perf test (alone) | 24 / 48 failing (harness H1) | not re-run (pilot doesn't touch it) | 0 | not re-run | not re-run | not re-run | not re-run |
+| Backend `src/tests` suites that compile | 0 / 4 | 0 / 4 | 4 / 4 (or replaced) | 0 / 4 | 0 / 4 | 0 / 4 | 0 / 4 |
+| E2E Chromium, seeded: failed / skipped | 7 / 33 (of 128) | 9 pre-existing + 0 new / 29 (of 130; developments also seeded) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) | not run (next after B4) | **9 / 29** (of 130): the same 9 pre-existing failures, 0 new |
+| E2E mobile, seeded: failed / skipped | 4 / 35 (of 128) | 4 / 35 (of 130) | 0 / by-design skips only | not run (next full run after B4) | not run (next after B4) | not run (next after B4) | **5 / 35** (of 130): the 4 pre-existing + 1 flaky (phone sheet, see B4 notes), 0 new |
+| CI `main` status | failing at frontend type-check; builds skipped | unchanged | green, with tests | `ci.yml` now runs type-check, lint, boundaries, vitest and jest (not yet run on GitHub: nothing pushed) | unchanged (nothing pushed) | unchanged (nothing pushed) | unchanged (nothing pushed) |
+| Raw `fetch` calls to our API | ~85 | ~71 (−14: blog, admin article manager, home news) | 0 | not re-counted (the second HTTP stack is gone) | — | — | — |
+| Importers of `services/apiService.ts` | 51 | 51 | 0 | not re-counted | — | — | 36 (B4: contact, inquiries and saved off it) |
+| Importers of `context/AppContext.tsx` | 111 | 111 | 0 | not re-counted | — | — | 88 |
+| Query key factories outside the owning feature / literal keys | 28 / 46 | 28 / 40 (blog's 6 literal keys moved into `articleKeys`) | 0 / 0 | — | — | `roomStylerKeys` moved into room-styler; videos' literal preview key → `videoKeys` | `openHouseKeys`, `listingEventKeys` moved into their features; saved keys only in `saved/data/savedKeys`; dead `propertyKeys.favorites` removed |
+| Feature pairs that import each other | 12 | 12 | 0 | — | — | — | — |
+| `../../../` or deeper imports | 395 | ~395 (blog uses at most `../../`) | 0 | — | — | — | — |
+| Imports from legacy root folders (statements, `src`→root) | ~735 | ~733 (blog: 1 listed exception, UserAvatar) | 0 | — | — | B3 features: only the listed `TRANSITIONAL_LEGACY` files | B4 features: only the listed `TRANSITIONAL_LEGACY` files |
+| Backend controllers importing models | 74 / 91 | 74 / 91 legacy; 0 / 2 in `modules/content` | 0 in migrated modules | — | — | — | — |
+| Route files with inline DB queries | 7 | 4 (articleRoutes and newsRoutes removed; adminRoutes' content block removed) | 0 | — | — | — | — |
+| `console.*` in backend non-test code | 52 | 52 (none in the module) | 0 | — | — | — | — |
 
 ## Decision log
 
@@ -92,6 +92,8 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 | P3-B1b ESLint, `src/infrastructure/`, CI, docs | 3 | `36bfb18` | 186 | type-check 0; lint clean; boundaries OK; vitest 422/422 files; jest (CI selection) 164/164; build OK | See below |
 | P3-B2 Tier A sweep | 3 | `a41865a` | ~300 | type-check 0; lint clean; boundaries OK (46 modules); vitest 422/422 files; build OK, bundle unchanged; 59-route smoke 0 errors | 41 dead files deleted; `onboarding` removed |
 | P3-B3 Standalone tools, Tier B | 3 | `e0faa97`, `75b806a`, `9029858`, `4f168d3`, `1bb0526`, `be54b20`, `3636ce7`, `5e82312`, `441ab11`, `e6cd5c8`, (docs) | ~170 | type-check 0; lint clean; boundaries OK (10 layered modules); vitest 437 files / 3,255 tests, 0 failing; build OK, bundle −0.3 kB; 59-route smoke 0 errors | 1 dead file deleted (`tiktokLinkResolver`); unused exports, barrels and dead navigate-by-view code removed |
+| Privacy preload fix | 3 | `efc4c9b` | 2 | build: −52 kB downloaded up front; smoke 0 errors | see "Fixed after B3" |
+| P3-B4 Engagement, Tier B | 3 | `5e8ccd8`, `5b034a9`, `1fbcb7f`, `7cae479`, `bc54a5b`, `1e4c1d1`, `f6a5cfa`, `46e0664`, `943ce61`, (docs) | 217 | type-check 0; lint clean; boundaries OK (17 layered modules); vitest 446 files / 3,322 tests, 0 failing; build OK; 59-route smoke 0 errors; signed-in pass 17/17; E2E: no new failure | saved state left `AppContext`; dead saved hooks, `useFavorites`, `propertyKeys.favorites` and `sendAreaSearchInquiry` deleted |
 
 ## Phase 3 — current state (resume here)
 
@@ -157,12 +159,48 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 
 285 prerendered files and 152 sitemap URLs (legal titles and canonicals unchanged); 59-route smoke 0 errors; the home page requests no legal chunk; opening /en/privacy fetches `PrivacyPolicyPage`, `LegalFooter` and `LegalPageHeader`.
 
-**Next:** B4, engagement (Tier B): `saved`, `notifications`, `inquiries` + `contact`, `open-houses`, `listing-events`, `auctions`; then the full E2E run (Chromium + mobile) against the Phase 2 numbers.
+**Done (B4), Tier B for engagement** (characterization tests committed on the old code before each refactor):
 
-**Then:** B4–B9 per FRONTEND_MIGRATION_PLAN.md.
+| Feature | domain/ | data/ | presentation/ | Tests |
+|---|---|---|---|---|
+| auctions | `auctionDraft` | — | AuctionFields, mode picker | existing test moved to `tests/` |
+| open-houses | types, draft, RSVP rules, error keys, formatting, ICS text | `openHouseApi`, `openHouseKeys` (out of the shared `queryKeys.ts`, same shapes) | components, hooks; the ICS download in `presentation/dom/downloadIcs` | 3 existing files moved; ICS golden test |
+| listing-events | events, formats, week/weekend ranges, search params, announcement rules | `eventFeedApi` (raw rows; the hook maps them), `listingEventKeys` (same shapes) | dialog, persisted store (storage key unchanged), banner, chips, home section | 3 existing files moved; the search integration test is in `src/tests/listingEventsSearch.test.ts` |
+| contact | `contact` (inquiry body, topic from the URL) | `contactApi` (out of `apiService`; the advertising image upload uses the new `publicUploadRequest`) | page 376 → 106 lines: info card, quick help, messaging apps, `useContactRequest` | 6 characterization + 2 domain |
+| inquiries | `inquiry` (bodies, problems, listing reference, agent id) | `inquiryApi` (out of `apiService`; VillaBookingModal imports it through the index) | both modals share `useInquiryForm`; preview, form, type picker split out (PropertyInquiryModal 149, AgentInquiryModal 214 lines) | 7 characterization + 6 domain |
+| notifications | notification list rules, push rules, e-mail preferences | `notificationApi`, `pushApi`, `emailPreferencesApi` | NotificationCenter (lazy entry for the header) → `useNotificationCenter` + panel + item; push hook 340 → 142 lines; settings split into rows; `notificationService` moved in | 4 + 8 characterization + 19 domain |
+| saved | `savedHomes`, `savedSearches`, `searchArea`, `searchAlerts`, `groupHomes`, `exampleSearch`, `savedAgency` | `savedApi` (alerts, delete-all, rename out of `apiService`), `savedKeys` (`['saved','homes']`, `['saved','searches']` kept; `agents`, `agencies` added) | see below | 9 characterization + 14 domain |
+
+**Saved: TanStack Query is the only store.** `AppContext` lost `savedHomes`/`savedSearches`, 6 reducer cases and 3 functions. The session still loads both lists once per sign-in with `getMyData()` and seeds them into the query cache (`seedSavedLists`); sign-out, session expiry and a failed social sign-in empty them (`clearSavedLists`). The queries are `enabled: false` with `staleTime`/`gcTime: Infinity`, so they never fetch by themselves: the requests are exactly as before. The 12 consumers use `useSavedHomes`, `useIsSavedHome`, `useToggleSavedHome`, `useSavedSearches`, `useAddSavedSearch` from the saved index. SavedHomesPage 494 → 127 lines, SavedSearchesPage 367 → 98, SavedSearchAccordion 507 → 76. The two hero banners moved in from `components/shared` (only saved used them). The 9 characterization tests passed unchanged; no assertion changed anywhere (the developments drawer tests needed no edit). `services/apiService` keeps `getMyData` and its two loaders until the auth move (B8).
+
+**Other changes:** `localDateTime` moved to `src/shared/utils/dmyDate`; `PURE_SHARED` (`dmyDate`, `intlLocale`, `validation`, `src/shared/types`) may be imported by `domain/` and `data/`; `publicUploadRequest` added to the HTTP client (no token, CSRF bootstrapped, same errors as `uploadRequest`). **One intended behaviour change:** the ICS export left `;` unescaped (the code and its test wrote `'\;'`, which in a JS string is just `;`); it now writes `\;` as RFC 5545 requires (stated in `5e8ccd8`).
+
+**Build after B4** (same method, against the privacy fix): downloaded up front 1,849,512 → **1,847,752 B**, the same 10 preloads; main entry 215,102 → 213,072 B; total JS 17,545.6 → 17,548.7 kB, 250 → 252 chunks; Rollup re-export warnings 13 → 11 (the two saved ones are gone, none new); 285 prerendered files, 152 sitemap URLs.
+
+**Smoke (59 routes, `vite preview`):** 0 errors. Against a rebuild of `efc4c9b` run the same day, every page's text length is identical except the home page, which varies run to run on both builds (6,666 / 6,692 / 6,710 on the old build). An earlier comparison against the stored legal-fix run showed −212 characters on routes 30–59; the same-day rebuild showed that was the stored run's conditions, not a change.
+
+**Signed-in pass** (dev server + local backend, in-memory DB seeded as in Phase 2, placeholder secrets as env vars), scripted with Playwright, 17/17:
+- sign-in loads `/favorites` and `/saved-searches` once, and once per full page load after it (7 loads → 7 + 7 requests; none from the saved hooks);
+- heart on a search card and on the detail page sends the toggle and shows as saved; `/saved-properties` lists the new home;
+- save search from search, villas and rentals sends `POST /saved-searches`; `/saved-searches` lists it and opening it sends the `PATCH …/access`;
+- the notification bell opens its panel; the property inquiry and the contact form are sent; after sign-out no saved homes show; no page errors.
+- Not covered by the script: the developments drawer heart and the agent inquiry (both have component tests; the drawer E2E specs fail before B4 too).
+
+**E2E** (same setup, developments seeded):
+- Chromium: 92 passed, 9 failed, 29 skipped. The 9 are exactly the pre-existing ones (agent edit button, 3 auth-modal selectors, 2 id-obfuscation S12, new-listing prompt, 2 residence explorer). The Phase 2 run's blog tag-filter failure passes now.
+- Mobile: 90 passed, 5 failed, 35 skipped: the 4 pre-existing plus `residence-explorer.spec.ts:156` (phone sheet). That test is **flaky under load, before B4 too**: alone 3/3 pass on B4; with the spec repeated in parallel the pre-B4 build passed 7 of 12 and B4 9 of 15. It drives a velocity gesture with 20 ms steps. Recorded as flaky, not changed.
+- Found while scripting: `PropertyInquiryModal` has no `role="dialog"`/label (the same before B4); added to the open items.
+
+**Next:** B5, marketplace participants: `agencies`, `agents`, `agency-dashboard` (+ legacy `components/Agency*`, `agency-detail/*`; agency-permission characterization tests first), `business-directory`, and a new `account` feature (`credentials`, legacy `MyAccountPage`, `ProfileStatistics`, `My*` tabs).
+
+**Then:** B6–B9 per FRONTEND_MIGRATION_PLAN.md.
 
 **Open items:**
 - Merging the two socket clients (B7).
+- `services/apiService` still has `getMyData`, `getFavorites`, `getSavedSearches` (used by the session; they move with auth in B8, where `getMyData` can call the saved feature's loaders: today that would make a cycle through `properties`).
+- `AgentInquiryModal` is 214 lines; split further if it grows.
+- `PropertyInquiryModal` (and the agent one) lack `role="dialog"` and a label: an accessibility fix, outside the refactor (no behaviour change allowed in B4).
+- `e2e/residence-explorer.spec.ts:156` is flaky under parallel load (pre-existing); consider `test.describe.configure({ mode: 'serial' })` or a time-independent gesture.
 - The `filterStore` mention in `CLAUDE.md` is stale (that file was unused and is deleted); fix it in B9.
 - Validation rules:
   - never run vitest, jest or E2E at the same time (memory);

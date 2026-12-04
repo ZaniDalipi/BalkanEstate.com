@@ -23,14 +23,14 @@
 | analytics (view stats API) | B (part) | P3-B1 | API moved | `data/viewStatsApi.ts` replaces the second HTTP stack's `ViewStatsApiClient` |
 | messaging (conversation API) | B (part) | P3-B1 | API moved | `data/conversationApi.ts`; `conversations` merges in B8 |
 | calculators, valuation, room-styler, videos, comparison, guides, legal, hints, achievements | B | P3-B3 | **Done (B)** | Layered, in `MIGRATED` and `MODULES`; remaining legacy imports listed per feature in `check-boundaries.mjs`. `comparison` still moves into `properties` in B6. `onboarding` was dead and is deleted (P3-B2) |
-| saved, notifications, inquiries, contact, open-houses, listing-events, auctions | B | B4 | Pending | `saved` leaves `AppContext` |
+| saved, notifications, inquiries, contact, open-houses, listing-events, auctions | B | P3-B4 | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. Saved homes and searches left `AppContext`: the query cache is the only store, seeded at sign-in. `NotificationCenter`, `notificationText`, `notificationService` moved into notifications; contact and inquiry sends and the saved mutations out of `apiService` |
 | agencies, agents, agency-dashboard, business-directory, credentials | B | B5 | Pending | Dedupe the three `leaveAgency` implementations |
 | properties, property-details, rental, seller, search, villas | B (API/keys) | B6 | Pending | Large hooks split only along clear seams |
 | developments, map, listing-sources | A + targeted B | B7 | Pending | Fix the `developments` 3-file cycle |
 | auth, pricing, subscription, payments, messaging, conversations, analytics, view-stats, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
 
 
-## Measured inventory (2026-12-03, after P3-B2)
+## Measured inventory (2026-12-04, after P3-B4)
 
 "Deep imports in" counts import, export, `import()` and `vi.mock` specifiers from outside the
 feature that reach a file other than `index.ts` or a `*.page.ts` / `*.lazy.ts` entry. Code must be
@@ -45,46 +45,46 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 | agency-dashboard | 46 | 4,687 | ✓ | 1 | 0 | 0 | 0 | 0 | 3 |
 | agents | 26 | 6,977 | ✓ | 1 | 0 | 2 | 5 | 3 | 4 |
 | analytics | 20 | 2,505 | ✓ | 1 | 0 | 2 | 0 | 0 | 1 |
-| auctions | 5 | 295 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
+| auctions | 5 | 294 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
 | auth | 26 | 2,889 | ✓ | 5 | 0 | 0 | 0 | 5 | 4 |
 | blog | 38 | 3,521 | ✓ | 2 | 0 | 0 | 0 | 0 | 0 |
 | business-directory | 105 | 9,537 | ✓ | 2 | 0 | 8 | 0 | 0 | 5 |
 | calculators | 25 | 2,107 | ✓ | 1 | 0 | 2 | 0 | 0 | 0 |
 | cities | 28 | 4,753 | ✓ | 2 | 0 | 12 | 1 | 3 | 2 |
 | comparison | 12 | 552 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
-| contact | 8 | 967 | ✓ | 1 | 0 | 4 | 0 | 1 | 1 |
+| contact | 14 | 1,168 | ✓ | 1 | 0 | 4 | 0 | 0 | 2 |
 | conversations | 8 | 583 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | credentials | 4 | 1,311 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
-| developments | 586 | 42,374 | ✓ | 7 | 0 | 25 | 1 | 0 | 15 |
+| developments | 586 | 42,376 | ✓ | 7 | 0 | 25 | 1 | 0 | 15 |
 | guides | 12 | 884 | ✓ | 1 | 0 | 1 | 0 | 0 | 0 |
 | hints | 18 | 750 | ✓ | 1 | 0 | 0 | 0 | 0 | 0 |
-| home | 37 | 8,596 | ✓ | 1 | 0 | 5 | 5 | 0 | 3 |
-| inquiries | 5 | 828 | ✓ | 1 | 0 | 0 | 0 | 2 | 2 |
+| home | 37 | 8,599 | ✓ | 1 | 0 | 5 | 5 | 0 | 3 |
+| inquiries | 13 | 1,098 | ✓ | 1 | 0 | 0 | 0 | 0 | 2 |
 | legal | 14 | 1,616 | ✓ | 5 | 0 | 0 | 0 | 0 | 0 |
-| listing-events | 30 | 1,426 | ✓ | 2 | 0 | 1 | 0 | 0 | 0 |
+| listing-events | 31 | 1,410 | ✓ | 2 | 0 | 1 | 0 | 0 | 0 |
 | listing-sources | 55 | 6,579 | ✓ | 2 | 0 | 32 | 0 | 0 | 0 |
 | map | 242 | 29,509 | ✓ | 1 | 0 | 11 | 9 | 1 | 3 |
 | market-pages | 25 | 1,454 | ✓ | 2 | 0 | 14 | 0 | 0 | 0 |
 | messaging | 10 | 1,323 | ✓ | 1 | 0 | 0 | 0 | 2 | 3 |
-| notifications | 6 | 1,105 | ✓ | 1 | 0 | 2 | 0 | 0 | 1 |
-| open-houses | 23 | 1,369 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
+| notifications | 32 | 2,150 | ✓ | 2 | 0 | 4 | 0 | 0 | 3 |
+| open-houses | 25 | 1,373 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
 | payments | 7 | 1,062 | ✓ | 2 | 0 | 0 | 0 | 0 | 1 |
 | pricing | 12 | 3,020 | ✓ | 1 | 0 | 5 | 3 | 0 | 1 |
 | promo | 14 | 1,505 | ✓ | 2 | 0 | 10 | 0 | 0 | 0 |
 | promotions | 14 | 2,794 | ✓ | 0 | 0 | 0 | 0 | 2 | 0 |
-| properties | 17 | 1,633 | ✓ | 0 | 0 | 11 | 0 | 1 | 0 |
-| property-details | 82 | 11,272 | ✓ | 3 | 0 | 8 | 0 | 2 | 4 |
-| rental | 14 | 3,591 | ✓ | 2 | 0 | 2 | 2 | 1 | 1 |
+| properties | 16 | 1,500 | ✓ | 0 | 0 | 11 | 0 | 1 | 0 |
+| property-details | 82 | 11,279 | ✓ | 3 | 0 | 8 | 0 | 2 | 4 |
+| rental | 14 | 3,593 | ✓ | 2 | 0 | 2 | 2 | 1 | 1 |
 | room-styler | 19 | 979 | ✓ | 1 | 0 | 0 | 0 | 0 | 2 |
-| saved | 13 | 1,867 | ✓ | 2 | 0 | 1 | 0 | 2 | 3 |
-| search | 55 | 8,527 | ✓ | 1 | 0 | 11 | 0 | 0 | 3 |
+| saved | 39 | 2,603 | ✓ | 2 | 0 | 1 | 0 | 1 | 5 |
+| search | 55 | 8,531 | ✓ | 1 | 0 | 11 | 0 | 0 | 3 |
 | seller | 49 | 10,727 | ✓ | 4 | 0 | 27 | 2 | 5 | 5 |
 | subscription | 4 | 485 | ✓ | 1 | 0 | 0 | 3 | 0 | 1 |
 | valuation | 41 | 2,916 | ✓ | 1 | 0 | 0 | 0 | 0 | 2 |
 | videos | 17 | 966 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | view-stats | 4 | 239 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
-| villas | 10 | 3,806 | ✓ | 1 | 0 | 3 | 1 | 1 | 3 |
-| **Total (45)** | 1938 | 224,076 | | | 0 | 210 | | | |
+| villas | 10 | 3,810 | ✓ | 1 | 0 | 3 | 1 | 0 | 3 |
+| **Total (45)** | 2006 | 226,204 | | | 0 | 212 | | | |
 
 ## Infrastructure (`src/infrastructure/`, P3-B1)
 
@@ -168,8 +168,8 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `components/shared/NumberInputWithSteppers.tsx` | feature:seller | features/seller |
 | `components/shared/PaymentWindow.tsx` | app, feature:pricing, feature:seller, feature:subscription | shared |
 | `components/shared/ProfileStatistics.tsx` | app | app shell (src/app) |
-| `components/shared/SavedItemsHeroBanner.tsx` | feature:saved | features/saved |
-| `components/shared/SavedSearchesHeroBanner.tsx` | feature:saved | features/saved |
+| `components/shared/SavedItemsHeroBanner.tsx` | feature:saved | **moved** to `features/saved/presentation/components` (P3-B4) |
+| `components/shared/SavedSearchesHeroBanner.tsx` | feature:saved | **moved** to `features/saved/presentation/components` (P3-B4) |
 | `components/shared/Sidebar.tsx` | app | app shell (src/app) |
 | `components/shared/StarRating.tsx` | feature:agents, feature:saved | shared |
 | `components/shared/SubscriptionManagement.tsx` | app | app shell (src/app) |
@@ -199,7 +199,7 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `context/AppContext.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
 | `services/apiService.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:promotions, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
 | `services/geminiService.ts` | feature:rental, feature:room-styler, feature:search, feature:seller, feature:villas | shared |
-| `services/notificationService.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
+| `services/notificationService.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | **moved** to `features/notifications/presentation/dom` (P3-B4) |
 | `services/osmService.ts` | app, feature:agencies, feature:cities, feature:map, feature:rental, feature:room-styler, feature:search, feature:seller, feature:valuation, feature:villas | shared |
 | `services/propertyService.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:cities, feature:contact, feature:developments, feature:home, feature:inquiries, feature:map, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:villas, src-shared | shared |
 | `types.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:auth, feature:business-directory, feature:calculators, feature:cities, feature:comparison, feature:contact, feature:developments, feature:guides, feature:home, feature:inquiries, feature:legal, feature:listing-sources, feature:map, feature:market-pages, feature:messaging, feature:notifications, feature:payments, feature:pricing, feature:promotions, feature:properties, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:subscription, feature:valuation, feature:videos, feature:villas, src-shared | shared |
