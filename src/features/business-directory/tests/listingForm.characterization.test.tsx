@@ -12,7 +12,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { formDraftKey, writeFormDraft } from '@/src/shared/utils/formDraftStorage';
-import CreateBusinessListingForm from '@/src/features/business-directory/components/CreateBusinessListingForm';
+import CreateBusinessListingForm from '@/src/features/business-directory/presentation/components/CreateBusinessListingForm';
 import EditBusinessListingForm from '@/src/features/business-directory/EditBusinessListingForm.lazy';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 

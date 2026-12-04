@@ -9,7 +9,7 @@
 | 1 | Repository audit & architecture plan | Done | 2026-12-01 | 2026-12-01 | Docs commit `1aac624` (pushed to `refactor/modular-architecture`) |
 | 1.5 | Security hotfix batch *(proposed, outside the six phases)* | Proposed | — | — | Needs separate approval ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
-| 3 | Frontend modularization | **In progress** (B1–B4 done) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Local commits only; nothing pushed |
+| 3 | Frontend modularization | **In progress** (B1–B4 and B5a done) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Local commits only; nothing pushed |
 | 4 | Backend modularization | Pending | — | — | |
 | 5 | Shared contracts & monorepo | Pending | — | — | |
 | 6 | Final validation & cleanup | Pending | — | — | |
@@ -94,6 +94,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 | P3-B3 Standalone tools, Tier B | 3 | `e0faa97`, `75b806a`, `9029858`, `4f168d3`, `1bb0526`, `be54b20`, `3636ce7`, `5e82312`, `441ab11`, `e6cd5c8`, (docs) | ~170 | type-check 0; lint clean; boundaries OK (10 layered modules); vitest 437 files / 3,255 tests, 0 failing; build OK, bundle −0.3 kB; 59-route smoke 0 errors | 1 dead file deleted (`tiktokLinkResolver`); unused exports, barrels and dead navigate-by-view code removed |
 | Privacy preload fix | 3 | `efc4c9b` | 2 | build: −52 kB downloaded up front; smoke 0 errors | see "Fixed after B3" |
 | P3-B4 Engagement, Tier B | 3 | `5e8ccd8`, `5b034a9`, `1fbcb7f`, `7cae479`, `bc54a5b`, `1e4c1d1`, `f6a5cfa`, `46e0664`, `943ce61`, (docs) | 217 | type-check 0; lint clean; boundaries OK (17 layered modules); vitest 446 files / 3,322 tests, 0 failing; build OK; 59-route smoke 0 errors; signed-in pass 17/17; E2E: no new failure | saved state left `AppContext`; dead saved hooks, `useFavorites`, `propertyKeys.favorites` and `sendAreaSearchInquiry` deleted |
+| P3-B5a Business directory, Tier B | 3 | `6a49e8801`, (refactor + docs) | ~120 | type-check 0; lint clean; boundaries OK (18 layered modules); vitest 450 files / 3,344 tests, 0 failing; build OK (−29 kB JS); 59-route smoke 0 errors; signed-in pass 20/20 | Create and Edit forms merged into one; `MyBusinessListings` moved in; barrels removed |
 
 ## Phase 3 — current state (resume here)
 
@@ -191,7 +192,24 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - Mobile: 90 passed, 5 failed, 35 skipped: the 4 pre-existing plus `residence-explorer.spec.ts:156` (phone sheet). That test is **flaky under load, before B4 too**: alone 3/3 pass on B4; with the spec repeated in parallel the pre-B4 build passed 7 of 12 and B4 9 of 15. It drives a velocity gesture with 20 ms steps. Recorded as flaky, not changed.
 - Found while scripting: `PropertyInquiryModal` has no `role="dialog"`/label (the same before B4); added to the open items.
 
-**Next:** B5, marketplace participants: `agencies`, `agents`, `agency-dashboard` (+ legacy `components/Agency*`, `agency-detail/*`; agency-permission characterization tests first), `business-directory`, and a new `account` feature (`credentials`, legacy `MyAccountPage`, `ProfileStatistics`, `My*` tabs).
+**Done (B5a), Tier B for `business-directory`** (characterization tests committed on the old code first, `6a49e8801`: the create body, the edit PUT with clears, `isActive` and the logo upload, the phone error, and the directory page's requests, tabs, pagination and create gate):
+- Layers: `api/` → `data/`; the pure utils → `domain/` (plus new `listingForm`, `directoryFilters`, `imageFile`, `mapCoords`); `drawShareCard` → `presentation/dom/`; tests → `tests/`. The `data/` and `components/` barrels are gone; `presentation/hooks/index.ts` stays (outside tests mock it). `businessDirectoryKeys.routeUnknown()` replaces the inline `['…','route','none']` key, same shape.
+- **One form:** Create (1,275 lines) and Edit (1,322) are thin wrappers over `BusinessListingForm` + `useBusinessListingForm` (`useListingFields`, `useListingImages`) and 18 section components. Each keeps its draft key, `edit-` ids, copy keys, buttons, status card and reset. Payloads come from `buildCreatePayload` (filled fields only) and `buildUpdatePayload` (every field, cleared ones empty), unit-tested.
+- **Splits:** `BusinessDirectoryPage` 748 → 174 lines (`useDirectoryResults`, `useVoiceSearch`, `directory/*`); `BusinessDirectoryMap` 441 → 106 (`useGeocodedListings`, `map/*`; its `exhaustive-deps` disable is gone, the listings are read through a ref); `MyBusinessListings` moved in from `components/shared` (`MyBusinessListings.lazy.ts`, card, states, `useMyBusinessActions`; it uses `categoryGradient` instead of its own copy of the table).
+- **Lint fixes the stricter rules found:** an unused index in `lanyardMembers`; `useShareCard` built a new `File` each render, which re-created `shareFile` every time (now memoized).
+- **Chunking:** merging the forms first put the shared form body in the `BusinessDirectoryPage` chunk, so editing from My Account downloaded the directory page (142 kB). The page now lazy-loads the create form (`ListingFormSkeleton` while it loads), so the body is its own chunk, which Rollup named `listingFormVariant`. Edit path 38.0 → 40.2 kB; directory page chunk 137.9 → 105.6 kB.
+- Outside tests changed by path only: `my-businesses-drafts.test.tsx` (import from the `.lazy` entry), `BuilderBusinessLink.test.tsx` and the drafts tests (deep paths). No assertion changed.
+
+**Build after B5a** (same method): downloaded up front 1,847,752 → **1,847,621 B**, the same preloads; main entry 213,072 → 212,941 B; total JS 17,548.7 → 17,519.8 kB, 252 → 253 chunks; the same re-export warnings (none new); 285 prerendered files, 152 sitemap URLs.
+
+**Smoke (59 routes, `vite preview`):** 0 errors. Every route shows +212 characters (the cookie banner and splash text in the page text) against the stored B4 run, the legal pages included, and account/login/register differ the same way on unrelated routes: the stored run's conditions, as B4 found the same way. The business pages render the same hero, tabs, categories and footer.
+
+**Signed-in pass** (dev server + local backend, in-memory DB, dev admin seeded, placeholder secrets), Playwright, 20/20 (two checks of the first script were rewritten after a selector mistake and an empty tab, then passed):
+- `/business-directory/new` opens the lazy form; create sends one POST with only the filled fields and lands on the "mine" tab.
+- Account → My Businesses lists it; Edit opens in place filled from the listing; clearing the description and hiding it sends `PUT` with `description: ''` and `isActive: false`; the card says Inactive; re-enabling sends `isActive: true` and keeps the clear.
+- The directory asks for `page=1&limit=20`; the Individuals tab sets the URL and `listingType=individual`; the map shows "1 on map"; no uncaught page errors.
+
+**Next:** B5b, `agencies`, `agents`, `agency-dashboard`, `credentials` (+ legacy `components/Agency*`; the `AgencyDetailPage` permission-matrix characterization tests first), then B5c, a new `account` feature. See the plan in FRONTEND_MIGRATION_PLAN.md.
 
 **Then:** B6–B9 per FRONTEND_MIGRATION_PLAN.md.
 
@@ -202,6 +220,7 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - `PropertyInquiryModal` (and the agent one) lack `role="dialog"` and a label: an accessibility fix, outside the refactor (no behaviour change allowed in B4).
 - `e2e/residence-explorer.spec.ts:156` is flaky under parallel load (pre-existing); consider `test.describe.configure({ mode: 'serial' })` or a time-independent gesture.
 - The `filterStore` mention in `CLAUDE.md` is stale (that file was unused and is deleted); fix it in B9.
+- B5 records, unchanged on purpose: the Edit business form has no `aria-pressed` on the type buttons (Create has); the business directory loads two map libraries (Google Maps for the directory map, MapLibre for the detail page's map).
 - Validation rules:
   - never run vitest, jest or E2E at the same time (memory);
   - E2E uses placeholder secrets as env vars only.

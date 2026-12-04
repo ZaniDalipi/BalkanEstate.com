@@ -11,7 +11,7 @@ import MyMeasurements from './MyMeasurements';
 import UserListingsSuggestions from './UserListingsSuggestions';
 
 const ViewingRequestsTab = lazy(() => import('./ViewingRequestsTab'));
-const MyBusinessListings = lazy(() => import('./MyBusinessListings'));
+const MyBusinessListings = lazy(() => import('@/src/features/business-directory/MyBusinessListings.lazy'));
 const MyListingFeeds = lazy(() => import('../../src/features/listing-sources/MyListingFeeds.lazy'));
 const ImportReviewQueue = lazy(() => import('../../src/features/listing-sources/ImportReviewQueue.lazy'));
 const DevelopmentsDashboardPage = lazy(() => import('../../src/features/developments/DevelopmentsDashboardPage.page'));

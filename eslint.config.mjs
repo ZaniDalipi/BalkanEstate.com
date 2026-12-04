@@ -15,6 +15,7 @@ export const MIGRATED = [
   'src/features/achievements',
   'src/features/auctions',
   'src/features/blog',
+  'src/features/business-directory',
   'src/features/calculators',
   'src/features/comparison',
   'src/features/contact',
@@ -55,6 +56,8 @@ const LEGACY_EXCEPTIONS = [
   // saved (B4): shared UI and helpers, each with its move in check-boundaries.mjs TRANSITIONAL_LEGACY.
   'components/FeaturedAgencies', 'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
   'components/shared/StarRating', 'components/shared/Toast', 'utils/propertyUtils', 'utils/slug',
+  // business-directory (B5a): country/city lists.
+  'utils/balkanLocations',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

@@ -71,6 +71,7 @@ const TRANSITIONAL_LEGACY = {
   'components/shared/Toast': 'shared toast, moves to src/shared in B9',
   'utils/propertyUtils': 'listing filter matching, moves with the search feature in B6',
   'utils/slug': 'listing URL slugs, move to src/shared in B9',
+  'utils/balkanLocations': 'Balkan country and city lists, move to src/shared in B9',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -102,6 +103,10 @@ const MODULES = [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/propertyUtils', 'utils/slug',
     'components/FeaturedAgencies', 'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
     'components/shared/Footer', 'components/shared/StarRating', 'components/shared/Toast', 'services/apiService',
+  ]),
+  frontendFeature('business-directory', [
+    'context/AppContext', 'constants', 'config/mediaConfig', 'utils/slug', 'utils/balkanLocations',
+    'components/shared/Footer', 'components/shared/UserAvatar',
   ]),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
   {

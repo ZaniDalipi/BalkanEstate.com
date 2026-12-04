@@ -13,7 +13,7 @@ vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: { id: 'u1', email: 'me@example.com', phone: '' } }, dispatch: vi.fn() }),
 }));
 
-vi.mock('@/src/features/business-directory/hooks', () => ({
+vi.mock('@/src/features/business-directory/presentation/hooks', () => ({
   useCreateBusinessListing: () => ({ createListing, isLoading: false, error: null }),
   useUploadBusinessLogo: () => ({ uploadLogo: vi.fn() }),
   useUploadBusinessBanner: () => ({ uploadBanner: vi.fn() }),
@@ -21,7 +21,7 @@ vi.mock('@/src/features/business-directory/hooks', () => ({
 
 vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({ default: () => null }));
 
-import CreateBusinessListingForm from '../features/business-directory/components/CreateBusinessListingForm';
+import CreateBusinessListingForm from '../features/business-directory/presentation/components/CreateBusinessListingForm';
 
 class MemoryStorage implements Storage {
   private items = new Map<string, string>();

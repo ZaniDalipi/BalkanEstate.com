@@ -1,2 +1,2 @@
 /** Lazy entry: loaded on demand by other features. */
-export { default } from './components/EditBusinessListingForm';
+export { default } from './presentation/components/EditBusinessListingForm';

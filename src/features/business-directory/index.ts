@@ -4,11 +4,11 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { BusinessRailCard } from './components/BusinessRailCard';
-export { default as FeaturedProfessionalsRail } from './components/FeaturedProfessionalsRail';
-export { default as MagneticTiltCard } from './components/MagneticTiltCard';
-export { default as BusinessDraftsSection } from './components/drafts/BusinessDraftsSection';
-export { useBusinessDrafts } from './components/drafts/useBusinessDrafts';
-export { useDeleteBusinessListing, useMyBusinessListings } from './hooks';
-export { useBusinessListings } from './hooks/useBusinessListings';
-export { MAX_LANYARDS } from './utils/lanyardMembers';
+export { BusinessRailCard } from './presentation/components/BusinessRailCard';
+export { default as FeaturedProfessionalsRail } from './presentation/components/FeaturedProfessionalsRail';
+export { default as MagneticTiltCard } from './presentation/components/MagneticTiltCard';
+export { default as BusinessDraftsSection } from './presentation/components/drafts/BusinessDraftsSection';
+export { useBusinessDrafts } from './presentation/hooks/useBusinessDrafts';
+export { useDeleteBusinessListing, useMyBusinessListings } from './presentation/hooks';
+export { useBusinessListings } from './presentation/hooks/useBusinessListings';
+export { MAX_LANYARDS } from './presentation/components/lanyardMembers';

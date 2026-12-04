@@ -24,7 +24,9 @@
 | messaging (conversation API) | B (part) | P3-B1 | API moved | `data/conversationApi.ts`; `conversations` merges in B8 |
 | calculators, valuation, room-styler, videos, comparison, guides, legal, hints, achievements | B | P3-B3 | **Done (B)** | Layered, in `MIGRATED` and `MODULES`; remaining legacy imports listed per feature in `check-boundaries.mjs`. `comparison` still moves into `properties` in B6. `onboarding` was dead and is deleted (P3-B2) |
 | saved, notifications, inquiries, contact, open-houses, listing-events, auctions | B | P3-B4 | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. Saved homes and searches left `AppContext`: the query cache is the only store, seeded at sign-in. `NotificationCenter`, `notificationText`, `notificationService` moved into notifications; contact and inquiry sends and the saved mutations out of `apiService` |
-| agencies, agents, agency-dashboard, business-directory, credentials | B | B5 | Pending | Dedupe the three `leaveAgency` implementations |
+| business-directory | B | P3-B5a | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. One `BusinessListingForm` behind the Create and Edit wrappers; `MyBusinessListings` moved in from `components/shared` (`MyBusinessListings.lazy.ts`). More files, fewer lines per file (156 files / 9,626 LOC, was 105 / 9,537) |
+| agencies, agents, agency-dashboard, credentials | B | B5b | Pending | Dedupe the three `leaveAgency` implementations |
+| account (new: `MyAccountPage`, `ProfileStatistics`, settings) | B | B5c | Pending | The `My*` tabs move to their owning features |
 | properties, property-details, rental, seller, search, villas | B (API/keys) | B6 | Pending | Large hooks split only along clear seams |
 | developments, map, listing-sources | A + targeted B | B7 | Pending | Fix the `developments` 3-file cycle |
 | auth, pricing, subscription, payments, messaging, conversations, analytics, view-stats, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
@@ -48,7 +50,7 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 | auctions | 5 | 294 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
 | auth | 26 | 2,889 | ✓ | 5 | 0 | 0 | 0 | 5 | 4 |
 | blog | 38 | 3,521 | ✓ | 2 | 0 | 0 | 0 | 0 | 0 |
-| business-directory | 105 | 9,537 | ✓ | 2 | 0 | 8 | 0 | 0 | 5 |
+| business-directory | 156 | 9,626 | ✓ | 3 | 0 | 8 | 0 | 0 | 8 |
 | calculators | 25 | 2,107 | ✓ | 1 | 0 | 2 | 0 | 0 | 0 |
 | cities | 28 | 4,753 | ✓ | 2 | 0 | 12 | 1 | 3 | 2 |
 | comparison | 12 | 552 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -161,7 +163,7 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `components/shared/ListingLimitWarningModal.tsx` | app | app shell (src/app) |
 | `components/shared/Modal.tsx` | app, feature:agencies, feature:comparison, feature:pricing, feature:property-details, feature:search, feature:seller, feature:subscription | shared |
 | `components/shared/MyAccountPage.tsx` | app | app shell (src/app) |
-| `components/shared/MyBusinessListings.tsx` | app | app shell (src/app) |
+| ~~`components/shared/MyBusinessListings.tsx`~~ | — | moved to `business-directory` (P3-B5a) |
 | `components/shared/MyListings.tsx` | app | app shell (src/app) |
 | `components/shared/MyMeasurements.tsx` | app | app shell (src/app) |
 | `components/shared/MyPromotions.tsx` | app | app shell (src/app) |

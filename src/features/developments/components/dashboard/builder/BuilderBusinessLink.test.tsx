@@ -13,7 +13,7 @@ const h = vi.hoisted(() => ({
   mine: { listings: [] as unknown[], isLoading: false, error: null as unknown, refetch: vi.fn() },
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate }));
-vi.mock('@/src/features/business-directory/hooks/useBusinessListings', () => ({ useMyBusinessListings: () => h.mine }));
+vi.mock('@/src/features/business-directory/presentation/hooks/useBusinessListings', () => ({ useMyBusinessListings: () => h.mine }));
 vi.mock('../../../api/developmentsApi', () => ({ linkBuilderBusiness: (...a: unknown[]) => h.link(...a) }));
 
 const business = (id: string, name: string, extra: Record<string, unknown> = {}) => ({ id, name, slug: `${name.toLowerCase().replace(/\s/g, '-')}`, city: 'Skopje', isActive: true, ...extra });
