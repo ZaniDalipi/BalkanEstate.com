@@ -142,16 +142,26 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - No `any`, no new legacy imports, no URL, request, query-key, translation-key or SEO change. All characterization snapshots unchanged after the refactors.
 - FEATURE_INVENTORY.md regenerated. LOC grew with the tests and the split files (the 9 features: 9,073 → 10,983 incl. tests). `AppContext` 1 → 2 in room-styler and valuation is the characterization tests' mock (production still 1 each). Raw `fetch` in videos 1 → 0 (the dead TikTok resolver).
 
-**Build after B3** (same method as B2, the JS sizes Vite reports): total JS 17,543.6 → 17,543.3 kB in 242 chunks; main entry 204,791 → 204,785 B; the same 11 eager preloads; `MortgageCalculatorPage`, `ValuationPage`, `BuyingGuidesPage`, `AboutPage` and `legal-*` chunk names kept; 285 prerendered files, 152 sitemap URLs, 251 precache entries; CSS 648.09 → 647.85 kB (no class used by a rendered element lost: checked token by token). 59-route smoke on `vite preview`: 0 errors, same text length on every B3 page; scripted pass: mortgage submit + term change, valuation advanced options, privacy back button.
+**Build after B3** (same method as B2, the JS sizes Vite reports): total JS 17,543.6 → 17,543.3 kB in 242 chunks; main entry 204,791 → 204,785 B; the same 11 eager preloads; `MortgageCalculatorPage`, `ValuationPage`, `BuyingGuidesPage`, `AboutPage` and `legal-*` chunk names kept (the legal pages were renamed afterwards, see below); 285 prerendered files, 152 sitemap URLs, 251 precache entries; CSS 648.09 → 647.85 kB (no class used by a rendered element lost: checked token by token). 59-route smoke on `vite preview`: 0 errors, same text length on every B3 page; scripted pass: mortgage submit + term change, valuation advanced options, privacy back button.
 
-**Correction to the B2 note:** "legal chunks not preloaded" holds for terms, cookies and refund, not for `legal-privacy`. Rollup pulls the shared `SEO`, `AppLink`, `utils/slug` and `shared/config/contact` modules into that manual chunk, so the entry preloads it. A B2 rebuild shows the same. This is pre-existing and was not changed in B3; see open items.
+**Correction to the B2 note:** "legal chunks not preloaded" held for terms, cookies and refund, not for `legal-privacy`: Rollup moved the shared `SEO`, `AppLink`, `utils/slug` and `shared/config/contact` modules into that manual chunk, so the entry preloaded it (a B2 rebuild showed the same).
+
+**Fixed after B3 (`vite.config.ts`):** the four `legal-*` manual-chunk rules are gone. Each legal page is its own lazy chunk named after its entry (`PrivacyPolicyPage`, `TermsOfServicePage`, `CookiePolicyPage`, `RefundPolicyPage`), like `AboutPage`. Measured on the built site:
+
+| | Before | After |
+|---|---|---|
+| Downloaded up front (entry + modulepreloads) | 1,901,873 B, 11 preloads incl. `legal-privacy` (62,678 B) | **1,849,512 B** (−52,361 B), 10 preloads, no legal chunk |
+| Main entry | 204,785 B | 215,102 B (now holds `SEO` and `utils/slug`, which it needs) |
+| Total JS (Vite-reported) | 17,543.3 kB, 242 chunks | 17,545.6 kB, 250 chunks (`AppLink`, contact, Breadcrumbs, FAQSchema, legal footer/header now small lazy chunks) |
+| Rollup warnings | 13 re-export warnings | the same 13 |
+
+285 prerendered files and 152 sitemap URLs (legal titles and canonicals unchanged); 59-route smoke 0 errors; the home page requests no legal chunk; opening /en/privacy fetches `PrivacyPolicyPage`, `LegalFooter` and `LegalPageHeader`.
 
 **Next:** B4, engagement (Tier B): `saved`, `notifications`, `inquiries` + `contact`, `open-houses`, `listing-events`, `auctions`; then the full E2E run (Chromium + mobile) against the Phase 2 numbers.
 
 **Then:** B4–B9 per FRONTEND_MIGRATION_PLAN.md.
 
 **Open items:**
-- The entry preloads `legal-privacy` (~63 kB with the policy text) because shared modules land in that manual chunk (pre-existing; fix by giving those modules a chunk of their own, then re-measure).
 - Merging the two socket clients (B7).
 - The `filterStore` mention in `CLAUDE.md` is stale (that file was unused and is deleted); fix it in B9.
 - Validation rules:

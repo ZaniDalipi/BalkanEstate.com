@@ -525,21 +525,13 @@ export default defineConfig(({ mode }) => {
               // produce that. The auth screens are lazy imports, so they still
               // arrive as chunks of their own — just ones it is allowed to
               // arrange safely.
-              // Legal pages - each page separate for better code splitting. The
-              // page's lazy entry (legal/<Page>.page.ts) goes with it; left out,
-              // Rollup parks that facade in the main entry and preloads the page.
-              if (/\/features\/legal\/(presentation\/pages\/)?PrivacyPolicyPage/.test(id)) {
-                return 'legal-privacy';
-              }
-              if (/\/features\/legal\/(presentation\/pages\/)?TermsOfServicePage/.test(id)) {
-                return 'legal-terms';
-              }
-              if (/\/features\/legal\/(presentation\/pages\/)?CookiePolicyPage/.test(id)) {
-                return 'legal-cookies';
-              }
-              if (/\/features\/legal\/(presentation\/pages\/)?RefundPolicyPage/.test(id)) {
-                return 'legal-refund';
-              }
+              // Legal pages are not manual chunks either. Rollup moves a manual
+              // chunk's unassigned dependencies into it, so `legal-privacy` took in
+              // the app-wide SEO components, AppLink, the slug helpers and the
+              // contact config, and the entry preloaded the whole privacy policy
+              // to reach them. Like AboutPage, each legal page is now its own
+              // lazy chunk (named after its `*.page.ts` entry), fetched only when
+              // its route is visited.
               // Homepage below-fold sections (lazy-loaded)
               if (id.includes('/features/home/components/CategoriesSection') ||
                   id.includes('/features/home/components/PopularCitiesSection') ||
