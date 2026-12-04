@@ -11,7 +11,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { getConversation, sendMessage as sendMessageAPI, uploadMessageImage, getSecurityWarning } from '@/services/apiService';
 import { generatePropertySlug } from '@/utils/slug';
 import { socketService } from '@/src/infrastructure/realtime/socketService';
-import { notificationService } from '@/services/notificationService';
+import { notificationService } from '@/src/features/notifications';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';

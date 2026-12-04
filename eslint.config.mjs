@@ -23,6 +23,7 @@ export const MIGRATED = [
   'src/features/inquiries',
   'src/features/legal',
   'src/features/listing-events',
+  'src/features/notifications',
   'src/features/open-houses',
   'src/features/room-styler',
   'src/features/valuation',

@@ -8,7 +8,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import NotificationCenter from '@/src/shared/components/NotificationCenter';
+import NotificationCenter from '@/src/features/notifications/presentation/components/NotificationCenter';
 
 const h = vi.hoisted(() => ({
   apiRequest: vi.fn(),

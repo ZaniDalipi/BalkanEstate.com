@@ -15,7 +15,7 @@ vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (...args: unknown[]) => apiRequest(...args),
 }));
 
-vi.mock('../features/notifications/hooks/usePushNotifications', () => ({
+vi.mock('../features/notifications/presentation/hooks/usePushNotifications', () => ({
   usePushNotifications: () => ({
     isSupported: false,
     permission: 'unsupported',
@@ -27,7 +27,7 @@ vi.mock('../features/notifications/hooks/usePushNotifications', () => ({
   }),
 }));
 
-import NotificationSettingsSection from '../features/notifications/components/NotificationSettingsSection';
+import NotificationSettingsSection from '../features/notifications/presentation/components/NotificationSettingsSection';
 
 const ALL_ON = {
   weeklyStats: true,

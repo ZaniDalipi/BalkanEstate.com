@@ -24,7 +24,7 @@ import {
 } from '../services/apiService';
 import { MUNICIPALITY_DATA } from '../services/propertyService';
 import { socketService } from '../src/infrastructure/realtime/socketService';
-import { notificationService } from '../services/notificationService';
+import { notificationService } from '../src/features/notifications';
 import { tokenService, hasLikelyValidSession } from '../src/infrastructure/api/tokenService';
 import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';

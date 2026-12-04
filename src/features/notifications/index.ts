@@ -4,4 +4,6 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as NotificationSettingsSection } from './components/NotificationSettingsSection';
+export { default as NotificationSettingsSection } from './presentation/components/NotificationSettingsSection';
+export { default as NotificationCenter } from './presentation/components/NotificationCenter';
+export { notificationService } from './presentation/dom/notificationService';

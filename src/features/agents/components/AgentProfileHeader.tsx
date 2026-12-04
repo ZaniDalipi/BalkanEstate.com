@@ -14,7 +14,7 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
-import NotificationCenter from '@/shared/components/NotificationCenter';
+import { NotificationCenter } from '@/src/features/notifications';
 import { AgentStats } from './useAgentProfile';
 import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';

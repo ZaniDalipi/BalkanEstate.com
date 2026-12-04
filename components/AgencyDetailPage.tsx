@@ -6,7 +6,7 @@ import L from 'leaflet';
 import { User } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import { ArrowLeftIcon, XMarkIcon, ShieldCheckIcon, PencilIcon, ChevronRightIcon } from '../constants';
-import NotificationCenter from '../src/shared/components/NotificationCenter';
+import { NotificationCenter } from '../src/features/notifications';
 import { convertToUploadableImage, isHeicFile } from '../src/shared/utils/imageConversion';
 import { PropertyCard } from '../src/features/property-details';
 import { PropertyCardSkeleton } from '../src/features/property-details';

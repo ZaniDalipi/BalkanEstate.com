@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { notificationTarget } from './notificationTarget';
+import { notificationTarget } from '../presentation/notificationTarget';
 
 describe('notificationTarget', () => {
   it('follows a same-origin action link, never an external one', () => {

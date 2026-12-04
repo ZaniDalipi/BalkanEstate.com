@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 
-const NotificationCenter = lazy(() => import('@/src/shared/components/NotificationCenter'));
+const NotificationCenter = lazy(() => import('@/src/features/notifications/NotificationCenter.lazy'));
 
 /**
  * The notification bell on the phone home page, which has no top bar: a

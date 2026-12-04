@@ -4,7 +4,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 
 // Only signed-in users have notifications, so the bell loads on demand.
-const NotificationCenter = lazy(() => import('@/src/shared/components/NotificationCenter'));
+const NotificationCenter = lazy(() => import('@/src/features/notifications/NotificationCenter.lazy'));
 
 interface MobileTopBarActionsProps {
   isAuthenticated: boolean;

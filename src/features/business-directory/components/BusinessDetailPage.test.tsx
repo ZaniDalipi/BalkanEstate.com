@@ -38,7 +38,7 @@ vi.mock('@/context/AppContext', () => ({
 }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
 vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
-vi.mock('@/shared/components/NotificationCenter', () => ({ default: () => null }));
+vi.mock('@/src/features/notifications/presentation/components/NotificationCenter', () => ({ default: () => null }));
 vi.mock('./EditBusinessListingForm', () => ({
   default: () => {
     h.editForm();

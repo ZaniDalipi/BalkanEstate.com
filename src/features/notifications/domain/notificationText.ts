@@ -1,4 +1,4 @@
-import { toIntlLocale } from './intlLocale';
+import { toIntlLocale } from '../../../shared/utils/intlLocale';
 
 /**
  * Notifications are stored with English title/message. Those that carry

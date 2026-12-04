@@ -9,7 +9,7 @@ const nav = vi.hoisted(() => ({ navigate: vi.fn() }));
 vi.mock('@/src/app/router/navigation', () => nav);
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: true, currentUser: { _id: 'u1' } } }) }));
 vi.mock('@/src/infrastructure/realtime/socketService', () => ({ socketService: { onNewNotification: () => () => undefined } }));
-vi.mock('@/services/notificationService', () => ({ notificationService: { showNotification: vi.fn() } }));
+vi.mock('@/src/features/notifications/presentation/dom/notificationService', () => ({ notificationService: { showNotification: vi.fn() } }));
 
 const notification = {
   _id: 'n1',

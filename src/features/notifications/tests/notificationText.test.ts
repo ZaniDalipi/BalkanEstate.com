@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'fs';
 import { join, resolve } from 'path';
-import { NOTICE_TEXT, notificationText } from './notificationText';
+import { NOTICE_TEXT, notificationText } from '../domain/notificationText';
 
 const fake = (key: string, o: Record<string, unknown>) => `${key}|${Object.entries(o).filter(([k]) => k !== 'defaultValue').map(([k, v]) => `${k}=${v}`).join(',')}`;
 
@@ -25,7 +25,7 @@ describe('notificationText', () => {
   });
 
   it('has every notice in all 10 languages, with the same placeholders', () => {
-    const root = resolve(__dirname, '../../..');
+    const root = resolve(__dirname, '../../../..');
     const ph = (s: string) => (s.match(/\{\{\w+\}\}/g) ?? []).sort();
     for (const lang of ['en', 'sq', 'bs', 'hr', 'me', 'sr', 'mk', 'bg', 'el', 'ro']) {
       const notices = JSON.parse(readFileSync(join(root, 'src/i18n/locales', lang, 'developments.json'), 'utf8')).notices;
