@@ -114,6 +114,7 @@ const MODULES = [
     'services/osmService', 'components/shared/Footer', 'components/shared/Modal', 'components/shared/UserAvatar',
     'components/shared/Decorative3D', 'components/shared/AchievementsSection', 'components/shared/PaymentWindow',
   ]),
+  frontendFeature('agency-dashboard', ['context/AppContext', 'types', 'constants', 'components/shared/UserAvatar']),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
   {
     name: 'backend module: content',

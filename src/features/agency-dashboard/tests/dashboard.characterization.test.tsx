@@ -23,14 +23,14 @@ vi.mock('@/src/infrastructure/realtime/socketService', () => ({ socketService: {
 const { section } = vi.hoisted(() => ({
   section: (name: string) => ({ default: () => `section:${name}` }),
 }));
-vi.mock('@/src/features/agency-dashboard/components/overview/OverviewSection', () => section('overview'));
-vi.mock('@/src/features/agency-dashboard/components/agents/AgentManagementSection', () => section('agents'));
-vi.mock('@/src/features/agency-dashboard/components/properties/PropertyManagementSection', () => section('properties'));
-vi.mock('@/src/features/agency-dashboard/components/leads/LeadsInquiriesSection', () => section('leads'));
-vi.mock('@/src/features/agency-dashboard/components/analytics/AnalyticsReportsSection', () => section('analytics'));
-vi.mock('@/src/features/agency-dashboard/components/financial/FinancialBillingSection', () => section('financial'));
-vi.mock('@/src/features/agency-dashboard/components/profile/AgencyProfileSection', () => section('profile'));
-vi.mock('@/src/features/agency-dashboard/components/team/TeamCommunicationSection', () => section('team'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/overview/OverviewSection', () => section('overview'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/agents/AgentManagementSection', () => section('agents'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/properties/PropertyManagementSection', () => section('properties'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/leads/LeadsInquiriesSection', () => section('leads'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/analytics/AnalyticsReportsSection', () => section('analytics'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/financial/FinancialBillingSection', () => section('financial'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/profile/AgencyProfileSection', () => section('profile'));
+vi.mock('@/src/features/agency-dashboard/presentation/components/team/TeamCommunicationSection', () => section('team'));
 
 let joinRequests: { status: string }[] = [];
 let sent: string[] = [];
