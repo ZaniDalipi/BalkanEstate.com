@@ -230,7 +230,19 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - `FeaturedAgencies` disconnects its observer on unmount.
 - The products dialog requests (`/products`, `/products?role=seller`) go through `fetchProducts` like the rest of the site; the unused agent product fetch in the management section is gone.
 
-*Next in B5b:* split `CreateAgencyPage` (1,096 lines) and `AgencyCreationModal` (1,055) along their form steps (they share most fields); then `agency-dashboard` (`useUpdateAgency` already moved in; use `agencyKeys.dashboardJoinRequests`), `agents` (dedupe `leaveAgency`, move the `apiService` calls, split `useAgentProfile`), `credentials`; then register and validate (build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E).
+*Done since, local commits `df8888dcf`, `bcc6b61cb`, `3bf6b233d`:*
+- `CreateAgencyPage` 1,096 → 60 lines: `domain/agencyCreateForm` (+10 tests), `hooks/create/{useCreateAgencyForm,useAgencyFormFields,useLogoFile}`, `components/create/*` (hero, stepper, eligibility, 4 steps, nav). Characterization tests unchanged.
+- `AgencyCreationModal` 1,055 → 110 lines: `domain/agencyDialogForm` (+10 tests), `hooks/creation/{useAgencyCreationDialog,useDialogFields,useDialogCreate}` (the logo picker reuses `useLogoFile`), `components/creation/*` (header, progress, notices, footer, one per step). Characterization tests unchanged; +3 tests for the new dialog semantics.
+- `agency-dashboard` layered and registered: `data/` (requests only), `domain/` (types, `dashboardMappers`, `dashboardFinancial`: +13 tests), `presentation/` (hooks incl. `usePendingJoinRequestCount` on `agencyKeys.dashboardJoinRequests` and `useAgencyLiveUpdates`; the sidebar split into brand, section list, links). Barrels removed. Characterization tests unchanged.
+- Validation at `3bf6b233d`: type-check 0; lint clean; boundaries OK (20 layered modules); agencies + agency-dashboard tests 13 files / 136 tests pass. Full vitest, build, smoke and E2E run in step 7.
+
+*More intended behaviour changes (each a fix):*
+- The create page's error line and the dialog's field and dialog errors have `role="alert"`.
+- The creation dialog is a labelled modal (`role="dialog"`, `aria-modal`, `aria-labelledby`); Esc does what its close button does (closes, or asks first when something was typed).
+- The dialog's map follows the chosen city (reopened with a city typed, it could centre on the profile's city).
+
+*Next in B5b:* `agents` (dedupe `leaveAgency` onto the agencies one; move the `apiService` calls into `data/agentApi`; split `useAgentProfile` 891, `AgentProfileTabs` 1,086, `AgentsPage` 1,063, `AgentContactActions` 599, `AgentProfileHeader` 515), then `credentials` (`CredentialsSection` 1,150; `AgentLicenseModal` moves in); then register and validate (build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E).
+Agencies files still over 150 lines, left for a later pass (each one job, no clear seam yet): `FeaturedSubscriptionCard` 361, `FeaturedSubscriptionDialog` 340, `InvitationCodeModal` 333, `FeaturedAgencies` 273, `AgencyJoinRequestsModal` 252, `AgenciesHeroBanner` 232, `AgencyBadge` 203.
 
 **Then:** B5c, a new `account` feature. See the plan in FRONTEND_MIGRATION_PLAN.md.
 
