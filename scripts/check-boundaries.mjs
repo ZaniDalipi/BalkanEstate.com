@@ -63,6 +63,14 @@ const TRANSITIONAL_LEGACY = {
   'types': 'shared Property/AppView types, move to src/shared in B9',
   'context/AppContext': 'session state, replaced by the auth feature in B8',
   'services/osmService': 'geocoding client, moves to src/infrastructure in B9',
+  'services/apiService': 'session API mocked by characterization tests, moves to the auth feature in B8',
+  'components/FeaturedAgencies': 'agency showcase, moves to the agencies feature in B5',
+  'components/shared/Decorative3D': 'shared decorative shapes, move to src/shared in B9',
+  'components/shared/DefaultAvatar': 'shared avatar fallback, moves to src/shared in B9',
+  'components/shared/StarRating': 'shared rating stars, move to src/shared in B9',
+  'components/shared/Toast': 'shared toast, moves to src/shared in B9',
+  'utils/propertyUtils': 'listing filter matching, moves with the search feature in B6',
+  'utils/slug': 'listing URL slugs, move to src/shared in B9',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -90,6 +98,11 @@ const MODULES = [
   frontendFeature('listing-events', ['types', 'utils/currency']),
   frontendFeature('contact', ['context/AppContext']),
   frontendFeature('notifications', ['context/AppContext']),
+  frontendFeature('saved', [
+    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/propertyUtils', 'utils/slug',
+    'components/FeaturedAgencies', 'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
+    'components/shared/Footer', 'components/shared/StarRating', 'components/shared/Toast', 'services/apiService',
+  ]),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
   {
     name: 'backend module: content',

@@ -6,6 +6,7 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { useTranslation } from 'react-i18next';
 import { Property, PropertyImageTag } from '@/types';
 import { useAppContext } from '@/context/AppContext';
+import { useSavedHomes, useToggleSavedHome } from '@/src/features/saved';
 import { useRealtimeProperties, useProperty } from '@/src/features/properties';
 import { ArrowLeftIcon, SparklesIcon, UserIcon, XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -78,7 +79,9 @@ import { ListingResidenceBadge } from '@/src/features/developments';
  */
 const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cachedProperty }) => {
   const { t, i18n } = useTranslation(['property', 'rental', 'common']);
-  const { state, dispatch, createConversation, toggleSavedHome, fetchProperties } = useAppContext();
+  const { state, dispatch, createConversation, fetchProperties } = useAppContext();
+  const toggleSavedHome = useToggleSavedHome();
+  const savedHomes = useSavedHomes();
   const { error } = useNotification();
 
   // Fetch fresh property data to ensure we have latest fields (e.g., generated video)
@@ -253,7 +256,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
   const sellerRoleLabel = getSellerRoleLabel(property.seller, sellerLabels);
 
   // Computed values
-  const isFavorited = state.savedHomes.some((p) => p.id === property.id);
+  const isFavorited = savedHomes.some((p) => p.id === property.id);
 
   // Calculate days since listing
   const daysListed = React.useMemo(() => {

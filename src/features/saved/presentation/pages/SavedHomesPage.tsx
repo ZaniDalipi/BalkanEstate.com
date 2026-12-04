@@ -1,0 +1,126 @@
+import React, { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAppContext } from '@/context/AppContext';
+import { useRealtimeProperties } from '@/src/features/properties';
+import type { Property } from '@/types';
+import { HeartIcon } from '@/constants';
+import { ComparisonBar, ComparisonModal } from '@/src/features/comparison';
+import Toast from '@/components/shared/Toast';
+import FeaturedAgencies from '@/components/FeaturedAgencies';
+import Footer from '@/components/shared/Footer';
+import { generatePropertySlug } from '@/utils/slug';
+import SavedItemsHeroBanner from '@/src/features/saved/presentation/components/SavedItemsHeroBanner';
+import { navigate } from '@/src/app/router/navigation';
+import { paths } from '@/src/app/router/paths';
+import { groupHomesByPlace } from '../../domain/groupHomes';
+import { useSavedHomes } from '../hooks/useSavedHomes';
+import { useSavedPeople } from '../hooks/useSavedPeople';
+import SavedPropertiesTab from '../components/homes/SavedPropertiesTab';
+import SavedAgentsTab from '../components/homes/SavedAgentsTab';
+import SavedAgenciesTab from '../components/homes/SavedAgenciesTab';
+
+type Tab = 'properties' | 'agents' | 'agencies';
+
+/** /saved-homes: the saved homes, agents and agencies, with the comparison bar. */
+const SavedPropertiesPage: React.FC = () => {
+  const { t } = useTranslation(['property', 'nav', 'agents']);
+  const { state, dispatch } = useAppContext();
+  const { comparisonList, properties, isAuthenticated, isLoadingUserData } = state;
+  const savedHomes = useSavedHomes();
+  const people = useSavedPeople(isAuthenticated);
+  const [isComparisonModalOpen, setComparisonModalOpen] = useState(false);
+  const [toast, setToast] = useState<{ show: boolean, message: string, type: 'success' | 'error' }>({ show: false, message: '', type: 'success' });
+  const [activeTab, setActiveTab] = useState<Tab>('properties');
+
+  // Live listing updates over the socket while the page is open.
+  useRealtimeProperties({});
+
+  const showToast = (message: string, type: 'success' | 'error') => setToast({ show: true, message, type });
+  const groupedHomes = useMemo(() => groupHomesByPlace(savedHomes), [savedHomes]);
+  const selectedForComparison = useMemo(
+    () => comparisonList.map(id => properties.find(p => p.id === id)).filter((p): p is Property => p !== undefined),
+    [comparisonList, properties],
+  );
+  const exampleProperties = useMemo(() => properties.slice(0, 4), [properties]);
+  const removeFromComparison = (id: string) => dispatch({ type: 'REMOVE_FROM_COMPARISON', payload: id });
+
+  const handleViewComparedProperty = (property: Property) => {
+    setComparisonModalOpen(false);
+    navigate(paths.property(generatePropertySlug(property)), { state: { property }, direction: 'up' });
+  };
+
+  const renderContent = () => {
+    if (!isAuthenticated) {
+      return (
+        <div className="text-center py-16 px-4 bg-white rounded-2xl shadow-lg">
+          <HeartIcon className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.loginToView')}</h3>
+          <p className="text-neutral-500 mt-2">{t('property:saved.saveDescription')}</p>
+          <button
+            onClick={() => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } })}
+            className="mt-6 px-6 py-3 bg-primary text-white font-bold rounded-lg shadow-md hover:bg-primary-dark transition-colors"
+          >
+            {t('nav:loginRegister')}
+          </button>
+        </div>
+      );
+    }
+    if (activeTab === 'agents') return <SavedAgentsTab agents={people.agents} isLoading={people.isLoadingAgents} />;
+    if (activeTab === 'agencies') return <SavedAgenciesTab agencies={people.agencies} isLoading={people.isLoadingAgencies} />;
+    return (
+      <SavedPropertiesTab
+        groupedHomes={groupedHomes}
+        isLoading={isLoadingUserData}
+        exampleProperties={exampleProperties}
+        showToast={showToast}
+      />
+    );
+  };
+
+  return (
+    <div className="bg-neutral-50 flex flex-col">
+      <Toast show={toast.show} message={toast.message} type={toast.type} onClose={() => setToast({ ...toast, show: false })} />
+      <ComparisonModal
+        isOpen={isComparisonModalOpen}
+        onClose={() => setComparisonModalOpen(false)}
+        properties={selectedForComparison}
+        onRemove={removeFromComparison}
+        onViewProperty={handleViewComparedProperty}
+      />
+
+      {/* Hero banner with the tabs */}
+      <SavedItemsHeroBanner
+        savedPropertiesCount={savedHomes.length}
+        savedAgentsCount={people.agents.length}
+        savedAgenciesCount={people.agencies.length}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+      />
+
+      <main className={`flex-grow ${comparisonList.length > 0 ? 'pb-20' : 'pb-8'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {renderContent()}
+        </div>
+      </main>
+      {comparisonList.length > 0 && (
+        <ComparisonBar
+          properties={selectedForComparison}
+          onCompareNow={() => setComparisonModalOpen(true)}
+          onRemove={removeFromComparison}
+          onClear={() => dispatch({ type: 'CLEAR_COMPARISON' })}
+        />
+      )}
+
+      <div className="bg-neutral-50 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h3 className="text-xl font-bold text-neutral-800 mb-4">{t('property:saved.featuredAgencies')}</h3>
+          <FeaturedAgencies />
+        </div>
+      </div>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default SavedPropertiesPage;

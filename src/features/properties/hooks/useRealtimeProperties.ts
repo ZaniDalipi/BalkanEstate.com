@@ -127,11 +127,6 @@ export function useRealtimeProperties(options: UseRealtimePropertiesOptions = {}
         refetchType: 'active',
       });
 
-      queryClient.invalidateQueries({
-        queryKey: propertyKeys.favorites(),
-        refetchType: 'active',
-      });
-
       onPropertyDeleted?.(data);
     });
 

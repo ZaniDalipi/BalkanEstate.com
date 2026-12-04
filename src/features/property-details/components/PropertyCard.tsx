@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
 import { ScaleIcon } from '@/constants';
 import { useAppContext } from '@/context/AppContext';
+import { useIsSavedHome, useToggleSavedHome } from '@/src/features/saved';
 import { preloadRoute } from '@/app/navigation/routePreload';
 import { generatePropertySlug } from '@/utils/slug';
 import { formatPrice } from '@/utils/currency';
@@ -853,13 +854,14 @@ PropertyCardInner.displayName = 'PropertyCardInner';
  */
 const PropertyCard: React.FC<PropertyCardProps> = ({ property, showToast, showCompareButton, priority, wide }) => {
   const { t } = useTranslation();
-  const { state, dispatch, toggleSavedHome, updateSearchPageState } = useAppContext();
+  const { state, dispatch, updateSearchPageState } = useAppContext();
+  const toggleSavedHome = useToggleSavedHome();
 
   // Defensive check for required fields
   const hasRequiredFields = property && property.id && property.price !== undefined;
 
   // Extract primitive values from context - these are compared by memo()
-  const isFavorited = state.savedHomes.some(p => p.id === property?.id);
+  const isFavorited = useIsSavedHome(property?.id);
   const isInComparison = state.comparisonList.includes(property?.id || '');
   const isAuthenticated = state.isAuthenticated;
   const comparisonCount = state.comparisonList.length;

@@ -21,5 +21,4 @@ export const propertyKeys = {
   details: () => [...propertyKeys.all, 'detail'] as const,
   detail: (id: string) => [...propertyKeys.details(), id] as const,
   myListings: () => [...propertyKeys.all, 'my-listings'] as const,
-  favorites: () => [...propertyKeys.all, 'favorites'] as const,
 } as const;

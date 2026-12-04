@@ -80,10 +80,6 @@ export function useDeleteProperty() {
         queryKey: propertyKeys.myListings(),
         refetchType: 'active',
       });
-      queryClient.invalidateQueries({
-        queryKey: propertyKeys.favorites(),
-        refetchType: 'active',
-      });
 
       // Invalidate user data to refresh subscription counts
       if (result?.updatedSubscription) {

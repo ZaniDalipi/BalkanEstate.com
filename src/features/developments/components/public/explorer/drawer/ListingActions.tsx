@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRight, CalendarDays, GitCompareArrows, Heart, MessageSquare } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
+import { useIsSavedHome, useToggleSavedHome } from '@/src/features/saved';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useProperty } from '@/src/features/properties';
@@ -25,7 +26,8 @@ const secondary = GLASS_BUTTON.secondary;
 /** Platform actions for a unit's primary listing (inquiry, viewing, save, compare, share, open). */
 export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursuable, onModalChange }) => {
   const { t } = useTranslation('developments');
-  const { state, dispatch, toggleSavedHome } = useAppContext();
+  const { state, dispatch } = useAppContext();
+  const toggleSavedHome = useToggleSavedHome();
   const { property } = useProperty(listingId, { enabled: !!listingId, enablePolling: false });
   const [modal, setModal] = useState<'inquiry' | 'viewing' | null>(null);
   const setOpen = (m: typeof modal) => {
@@ -33,7 +35,7 @@ export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursu
     onModalChange(m !== null);
   };
 
-  const saved = !!property && state.savedHomes.some((p) => p.id === property.id);
+  const saved = useIsSavedHome(property?.id);
   const compared = state.comparisonList.includes(listingId);
   const requireAuth = () => {
     if (state.isAuthenticated) return true;

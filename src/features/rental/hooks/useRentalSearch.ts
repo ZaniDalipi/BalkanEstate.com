@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
+import { useAddSavedSearch } from '@/src/features/saved';
 import { Property, Filters, initialFilters, SavedSearch } from '@/types';
 import type { Suggestion } from '@/src/features/search';
 import { applyQueryToFilters } from '@/src/features/search';
@@ -40,7 +41,8 @@ const RENTAL_DEFAULTS: Filters = { ...initialFilters, listingType: 'rent', saleS
 
 export function useRentalSearch() {
     const { t } = useTranslation(['search', 'rental', 'common']);
-    const { state, dispatch, updateSearchPageState, addSavedSearch } = useAppContext();
+    const { state, dispatch, updateSearchPageState } = useAppContext();
+    const addSavedSearch = useAddSavedSearch();
     const { isAuthenticated, currentUser } = state;
 
     // Full rental dataset (fetched once, filtered client-side)

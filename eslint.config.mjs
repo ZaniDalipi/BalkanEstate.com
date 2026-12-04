@@ -24,6 +24,7 @@ export const MIGRATED = [
   'src/features/legal',
   'src/features/listing-events',
   'src/features/notifications',
+  'src/features/saved',
   'src/features/open-houses',
   'src/features/room-styler',
   'src/features/valuation',
@@ -51,6 +52,9 @@ const LEGACY_PATTERNS = [
 const LEGACY_EXCEPTIONS = [
   'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Modal',
   'utils/currency', 'constants', 'config/mediaConfig', 'types', 'context/AppContext', 'services/osmService',
+  // saved (B4): shared UI and helpers, each with its move in check-boundaries.mjs TRANSITIONAL_LEGACY.
+  'components/FeaturedAgencies', 'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
+  'components/shared/StarRating', 'components/shared/Toast', 'utils/propertyUtils', 'utils/slug',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

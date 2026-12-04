@@ -15,7 +15,6 @@ interface SavedItemsHeroBannerProps {
   savedAgenciesCount?: number;
   activeTab: TabOption;
   onTabChange: (tab: TabOption) => void;
-  groupedCountries?: number;
 }
 
 const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
@@ -24,11 +23,8 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
   savedAgenciesCount = 0,
   activeTab,
   onTabChange,
-  groupedCountries = 0
 }) => {
   const { t } = useTranslation(['saved']);
-
-  const totalSaved = savedPropertiesCount + savedAgentsCount + savedAgenciesCount;
 
   return (
     <div className="relative overflow-hidden">

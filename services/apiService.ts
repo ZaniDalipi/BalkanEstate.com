@@ -854,16 +854,6 @@ export const uploadPropertyImages = async (
 
 // --- FAVORITES API ---
 
-export const toggleSavedHome = async (propertyId: string, isSaved: boolean): Promise<{ success: true }> => {
-  await apiRequest('/favorites/toggle', {
-    method: 'POST',
-    body: { propertyId },
-    requiresAuth: true,
-  });
-
-  return { success: true };
-};
-
 export const getFavorites = async (): Promise<Property[]> => {
   const response = await apiRequest<{ favorites: any[] }>('/favorites', {
     requiresAuth: true,
@@ -876,75 +866,12 @@ export const getFavorites = async (): Promise<Property[]> => {
 
 // --- SAVED SEARCHES API ---
 
-export const addSavedSearch = async (search: SavedSearch): Promise<SavedSearch> => {
-  const response = await apiRequest<{ savedSearch: any }>('/saved-searches', {
-    method: 'POST',
-    body: {
-      name: search.name,
-      filters: search.filters,
-      drawnBoundsJSON: search.drawnBoundsJSON,
-    },
-    requiresAuth: true,
-  });
-
-  return transformBackendSavedSearch(response.savedSearch);
-};
-
 export const getSavedSearches = async (): Promise<SavedSearch[]> => {
   const response = await apiRequest<{ savedSearches: any[] }>('/saved-searches', {
     requiresAuth: true,
   });
 
   return response.savedSearches.map(transformBackendSavedSearch);
-};
-
-export const updateSavedSearchAccessTime = async (searchId: string, seenPropertyIds?: string[]): Promise<{ success: true }> => {
-  await apiRequest(`/saved-searches/${searchId}/access`, {
-    method: 'PATCH',
-    requiresAuth: true,
-    body: seenPropertyIds ? { seenPropertyIds } : undefined,
-  });
-
-  return { success: true };
-};
-
-export const updateSavedSearch = async (searchId: string, name: string): Promise<SavedSearch> => {
-  const response = await apiRequest<{ savedSearch: any }>(`/saved-searches/${searchId}`, {
-    method: 'PUT',
-    requiresAuth: true,
-    body: { name },
-  });
-
-  return transformBackendSavedSearch(response.savedSearch);
-};
-
-export const updateSavedSearchAlerts = async (
-  searchId: string,
-  alertsEnabled: boolean,
-  alertFrequency: 'instant' | 'daily' | 'weekly'
-): Promise<SavedSearch> => {
-  const response = await apiRequest<{ savedSearch: any }>(`/saved-searches/${searchId}/alerts`, {
-    method: 'PATCH',
-    requiresAuth: true,
-    body: { alertsEnabled, alertFrequency },
-  });
-
-  return transformBackendSavedSearch(response.savedSearch);
-};
-
-export const deleteSavedSearch = async (searchId: string): Promise<void> => {
-  await apiRequest(`/saved-searches/${searchId}`, {
-    method: 'DELETE',
-    requiresAuth: true,
-  });
-};
-
-export const deleteAllSavedSearches = async (): Promise<{ message: string }> => {
-  const response = await apiRequest<{ message: string }>('/saved-searches/all', {
-    method: 'DELETE',
-    requiresAuth: true,
-  });
-  return response;
 };
 
 // --- CONVERSATIONS/MESSAGING API ---

@@ -9,6 +9,7 @@ import { PaperAirplaneIcon, MicrophoneIcon, StopCircleIcon, SparklesIcon, Speake
 import { formatPrice } from '@/utils/currency';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { useAppContext } from '@/context/AppContext';
+import { useSavedHomes, useToggleSavedHome } from '@/src/features/saved';
 import AiMessageLimitModal from './AiMessageLimitModal';
 import { filterProperties } from '@/utils/propertyUtils';
 import { aiQueryToFilters } from '../ai/aiQueryToFilters';
@@ -336,7 +337,8 @@ const SwipeModal: React.FC<{
     onGoToFavorites: () => void;
     t: (key: string, options?: string | Record<string, unknown>) => string;
 }> = ({ isOpen, properties, onClose, onGoToFavorites, t }) => {
-    const { toggleSavedHome, state } = useAppContext();
+    const toggleSavedHome = useToggleSavedHome();
+    const savedHomes = useSavedHomes();
     const [currentIndex, setCurrentIndex] = useState(0);
     const [savedProps, setSavedProps] = useState<Property[]>([]);
     const [lastSwipeDir, setLastSwipeDir] = useState<'left' | 'right'>('left');
@@ -353,11 +355,11 @@ const SwipeModal: React.FC<{
         setLastSwipeDir(dir);
         if (dir === 'right') {
             setSavedProps(prev => [...prev, property]);
-            const alreadySaved = state.savedHomes.some(p => p.id === property.id);
+            const alreadySaved = savedHomes.some(p => p.id === property.id);
             if (!alreadySaved) toggleSavedHome(property);
         }
         setCurrentIndex(prev => prev + 1);
-    }, [currentIndex, properties, toggleSavedHome, state.savedHomes]);
+    }, [currentIndex, properties, toggleSavedHome, savedHomes]);
 
     const handleVisitProperty = useCallback(() => {
         const property = properties[currentIndex];

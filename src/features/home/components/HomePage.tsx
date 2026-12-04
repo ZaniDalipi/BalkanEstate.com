@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
+import { useSavedHomes, useSavedSearches } from '@/src/features/saved';
 import { SEO } from '@/src/components/seo';
 import { Property } from '@/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -51,6 +52,8 @@ interface HomePageProps {
 const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
   const { t } = useTranslation(['home', 'common']);
   const { state, dispatch } = useAppContext();
+  const savedHomes = useSavedHomes();
+  const savedSearches = useSavedSearches();
   const [searchQuery, setSearchQuery] = useState('');
   const searchQueryRef = useRef(searchQuery);
 
@@ -264,8 +267,8 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
         <QuickAccessSection
           user={currentUser}
           onNavigate={handleNavigate}
-          savedSearchesCount={state.savedSearches.length}
-          savedHomesCount={state.savedHomes.length}
+          savedSearchesCount={savedSearches.length}
+          savedHomesCount={savedHomes.length}
           unreadMessagesCount={state.conversations.reduce(
             (acc, c) => acc + (c.buyerUnreadCount || 0) + (c.sellerUnreadCount || 0),
             0

@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
+import { useAddSavedSearch } from '@/src/features/saved';
 import { useRealtimeProperties, useClosedProperties } from '@/src/features/properties';
 import { SavedSearch, ChatMessage, AiSearchQuery, Filters, initialFilters, SearchPageState, Property, NominatimResult } from '@/types';
 import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
@@ -38,7 +39,8 @@ export const serializeBounds = (bounds: L.LatLngBounds): string => {
 
 export function useSearchPage() {
     const { t } = useTranslation(['search', 'common']);
-    const { state, dispatch, fetchProperties, updateSearchPageState, addSavedSearch } = useAppContext();
+    const { state, dispatch, fetchProperties, updateSearchPageState } = useAppContext();
+    const addSavedSearch = useAddSavedSearch();
     const { properties: availableProperties, isAuthenticated, isLoadingProperties: isLoadingAvailable, currentUser, searchPageState } = state;
     const { filters, activeFilters, mapBoundsJSON, drawnBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, focusMapOnProperty } = searchPageState;
 

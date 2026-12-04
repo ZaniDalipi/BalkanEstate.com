@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { readMapView } from '@/src/features/map';
 import { useAppContext } from '@/context/AppContext';
+import { useAddSavedSearch } from '@/src/features/saved';
 import { Property, Filters, initialFilters, SavedSearch } from '@/types';
 import type { Suggestion } from '@/src/features/search';
 import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
@@ -69,7 +70,8 @@ function readDeepLink(search: string): VillaDeepLink {
 
 export function useVillaSearch() {
     const { t } = useTranslation(['search', 'villas', 'common']);
-    const { state, dispatch, updateSearchPageState, addSavedSearch } = useAppContext();
+    const { state, dispatch, updateSearchPageState } = useAppContext();
+    const addSavedSearch = useAddSavedSearch();
     const { isAuthenticated, currentUser } = state;
 
     // What is on the market; sold and let villas are folded in on demand below.

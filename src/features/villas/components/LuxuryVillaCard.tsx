@@ -2,6 +2,7 @@ import React, { useState, useCallback, useMemo, memo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
 import { useAppContext } from '@/context/AppContext';
+import { useIsSavedHome, useToggleSavedHome } from '@/src/features/saved';
 import { generatePropertySlug } from '@/utils/slug';
 import { formatPrice } from '@/utils/currency';
 import PropertyImage from '@/src/components/ui/PropertyImage';
@@ -44,7 +45,8 @@ const MAX_IMAGES = 6;
 
 const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priority }) => {
     const { t } = useTranslation(['villas', 'property', 'rental', 'common']);
-    const { state, dispatch, toggleSavedHome } = useAppContext();
+    const { state, dispatch } = useAppContext();
+    const toggleSavedHome = useToggleSavedHome();
     const [imgIndex, setImgIndex] = useState(0);
     const [bookingOpen, setBookingOpen] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
@@ -84,7 +86,7 @@ const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priori
         setBookingOpen(true);
     }, []);
 
-    const isFavorited = state.savedHomes.some(p => p.id === property.id);
+    const isFavorited = useIsSavedHome(property.id);
 
     const allImages = useMemo(() => {
         const base = property.imageUrl ? [property.imageUrl] : [];

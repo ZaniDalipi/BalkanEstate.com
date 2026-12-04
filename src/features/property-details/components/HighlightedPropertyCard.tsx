@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAppContext } from '@/context/AppContext';
+import { useIsSavedHome, useToggleSavedHome } from '@/src/features/saved';
 import { generatePropertySlug } from '@/utils/slug';
 import { formatPrice } from '@/utils/currency';
 import PropertyImage, { getPropertyImageSources } from '@/src/components/ui/PropertyImage';
@@ -455,9 +456,10 @@ HighlightedCardInner.displayName = 'HighlightedCardInner';
  */
 const HighlightedPropertyCard: React.FC<HighlightedPropertyCardProps> = ({ property, showToast }) => {
   const { t } = useTranslation();
-  const { state, dispatch, toggleSavedHome } = useAppContext();
+  const { state, dispatch } = useAppContext();
+  const toggleSavedHome = useToggleSavedHome();
 
-  const isFavorited = state.savedHomes.some(p => p.id === property.id);
+  const isFavorited = useIsSavedHome(property.id);
 
   // Use refs for values that change often but are only needed in handlers
   const stateRef = useRef(state);
