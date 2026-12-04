@@ -4,6 +4,6 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as AuctionFields } from './components/AuctionFields';
-export { auctionToForm, draftAuction } from './utils/auctionDraft';
-export type { AuctionError, AuctionFormValues } from './utils/auctionDraft';
+export { default as AuctionFields } from './presentation/components/AuctionFields';
+export { auctionToForm, draftAuction } from './domain/auctionDraft';
+export type { AuctionError, AuctionFormValues } from './domain/auctionDraft';

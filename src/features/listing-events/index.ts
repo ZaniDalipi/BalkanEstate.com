@@ -4,9 +4,9 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as EventFilterChips } from './components/EventFilterChips';
-export { default as EventRibbon } from './components/EventRibbon';
-export { default as ListingEventBanner } from './components/ListingEventBanner';
-export type { EventSource } from './types';
-export { eventSearchParams } from './utils/eventSearchParams';
-export { matchesEventFilters, nextEventTime, nextListingEvent } from './utils/listingEvents';
+export { default as EventFilterChips } from './presentation/components/EventFilterChips';
+export { default as EventRibbon } from './presentation/components/EventRibbon';
+export { default as ListingEventBanner } from './presentation/components/ListingEventBanner';
+export type { EventSource } from './domain/listingEvent';
+export { eventSearchParams } from './domain/eventSearchParams';
+export { matchesEventFilters, nextEventTime, nextListingEvent } from './domain/listingEvents';

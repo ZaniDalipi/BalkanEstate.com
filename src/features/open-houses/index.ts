@@ -4,14 +4,14 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as DmyDateField } from './components/DmyDateField';
-export { default as FormField } from './components/FormField';
-export { default as ManageOpenHouses } from './components/ManageOpenHouses';
-export { default as OpenHouseDraftFields } from './components/OpenHouseDraftFields';
-export { default as OpenHouseSection } from './components/OpenHouseSection';
-export { useOpenHouses } from './hooks/useOpenHouses';
-export type { OpenHouseDraft } from './types';
-export { localDateTime } from './utils/openHouseDraft';
-export { formatOpenHouseWindow, openHouseWhen } from './utils/openHouseFormat';
-export type { OpenHouseWhen } from './utils/openHouseFormat';
-export { buildOpenHouseIcs, downloadIcs } from './utils/openHouseIcs';
+export { default as DmyDateField } from './presentation/components/DmyDateField';
+export { default as FormField } from './presentation/components/FormField';
+export { default as ManageOpenHouses } from './presentation/components/ManageOpenHouses';
+export { default as OpenHouseDraftFields } from './presentation/components/OpenHouseDraftFields';
+export { default as OpenHouseSection } from './presentation/components/OpenHouseSection';
+export { useOpenHouses } from './presentation/hooks/useOpenHouses';
+export type { OpenHouseDraft } from './domain/openHouse';
+export { formatOpenHouseWindow, openHouseWhen } from './domain/openHouseFormat';
+export type { OpenHouseWhen } from './domain/openHouseFormat';
+export { buildOpenHouseIcs } from './domain/openHouseIcs';
+export { downloadIcs } from './presentation/dom/downloadIcs';

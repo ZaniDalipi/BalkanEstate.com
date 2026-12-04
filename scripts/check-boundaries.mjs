@@ -31,12 +31,20 @@ const EXTS = ['.ts', '.tsx', '.js', '.mjs', '.jsx'];
 
 const LEGACY_ROOTS = ['components', 'context', 'hooks', 'services', 'utils', 'config', 'constants', 'constants.ts', 'types.ts'];
 
+/**
+ * Pure shared code a feature's domain/ and data/ may use: date and locale
+ * formatting, the shared validators and the shared types. None of it imports
+ * React, a package, I/O or legacy code (checked when added, B4); the
+ * frontend's counterpart of the backend's `backend/src/shared`.
+ */
+const PURE_SHARED = ['src/shared/utils/dmyDate', 'src/shared/utils/intlLocale', 'src/shared/utils/validation', 'src/shared/types'];
+
 /** The layers of a migrated frontend feature (the blog's layout). */
 const FRONTEND_LAYERS = {
-  // Pure rules: only other domain files.
-  domain: { mayImport: ['domain'], packages: [] },
+  // Pure rules: only other domain files and pure shared code.
+  domain: { mayImport: ['domain'], packages: [], external: PURE_SHARED },
   // API calls: domain + the shared http client.
-  data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api'] },
+  data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api', ...PURE_SHARED] },
   presentation: { mayImport: ['domain', 'data', 'presentation'], packages: '*', external: '*' },
   tests: { mayImport: '*', packages: '*', external: '*' },
 };
@@ -77,6 +85,9 @@ const MODULES = [
   frontendFeature('legal', ['components/shared/Footer']),
   frontendFeature('hints'),
   frontendFeature('achievements'),
+  frontendFeature('auctions'),
+  frontendFeature('open-houses'),
+  frontendFeature('listing-events', ['types', 'utils/currency']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

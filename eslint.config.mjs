@@ -13,12 +13,15 @@ import reactHooks from 'eslint-plugin-react-hooks';
 /** Migrated code that this config lints. */
 export const MIGRATED = [
   'src/features/achievements',
+  'src/features/auctions',
   'src/features/blog',
   'src/features/calculators',
   'src/features/comparison',
   'src/features/guides',
   'src/features/hints',
   'src/features/legal',
+  'src/features/listing-events',
+  'src/features/open-houses',
   'src/features/room-styler',
   'src/features/valuation',
   'src/features/videos',
