@@ -89,6 +89,7 @@ const MODULES = [
   frontendFeature('open-houses'),
   frontendFeature('listing-events', ['types', 'utils/currency']),
   frontendFeature('contact', ['context/AppContext']),
+  frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

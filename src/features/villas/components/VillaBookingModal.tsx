@@ -6,7 +6,7 @@ import DraftRestoredNotice from '@/src/shared/components/ui/DraftRestoredNotice'
 import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { sendPropertyInquiry } from '@/services/apiService';
+import { sendPropertyInquiry } from '@/src/features/inquiries';
 import { Property } from '@/types';
 import { formatPrice } from '@/utils/currency';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';

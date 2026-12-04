@@ -590,52 +590,6 @@ export const resendVerificationEmail = async (email: string): Promise<{ success:
   return response;
 };
 
-// Inquiry Functions
-export interface InquiryParams {
-  buyerName: string;
-  buyerEmail: string;
-  buyerPhone?: string;
-  message: string;
-}
-
-export interface PropertyInquiryParams extends InquiryParams {
-  propertyId: string;
-}
-
-export interface AgentInquiryParams extends InquiryParams {
-  agentId: string;
-}
-
-export interface AreaSearchInquiryParams extends InquiryParams {
-  location: string;
-  propertyType?: string;
-  budget?: number;
-}
-
-export const sendPropertyInquiry = async (params: PropertyInquiryParams): Promise<{ message: string; recipient: string }> => {
-  const response = await apiRequest<{ message: string; recipient: string }>('/inquiries/property', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
-export const sendAgentInquiry = async (params: AgentInquiryParams): Promise<{ message: string; recipient: string }> => {
-  const response = await apiRequest<{ message: string; recipient: string }>('/inquiries/agent', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
-export const sendAreaSearchInquiry = async (params: AreaSearchInquiryParams): Promise<{ message: string; agentCount: number }> => {
-  const response = await apiRequest<{ message: string; agentCount: number }>('/inquiries/area-search', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
 export const updateUser = async (userData: Partial<User>): Promise<User> => {
   const response = await apiRequest<{ user: User }>('/auth/profile', {
     method: 'PUT',

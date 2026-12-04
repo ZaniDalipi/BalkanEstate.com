@@ -1,2 +1,2 @@
 /** Lazy entry: loaded on demand by other features. */
-export { default } from './components/PropertyInquiryModal';
+export { default } from './presentation/components/PropertyInquiryModal';
