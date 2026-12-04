@@ -1,5 +1,5 @@
 import React from 'react';
-import AgencyCreationModal from '@/components/shared/AgencyCreationModal';
+import { AgencyCreationModal } from '@/src/features/agencies';
 import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

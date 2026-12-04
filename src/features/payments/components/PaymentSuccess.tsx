@@ -222,7 +222,7 @@ const PaymentSuccess: React.FC = () => {
 
       if (result && (result.agency || result._id || result.id)) {
         setAgencyCreated(true);
-        setAgencyResult(result);
+        setAgencyResult(result as AgencyResult);
 
         // Store coupons if generated
         if (result.agency?.agentCoupons && Array.isArray(result.agency.agentCoupons)) {

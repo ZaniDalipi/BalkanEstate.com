@@ -11,7 +11,7 @@ import AgentCard from './AgentCard';
 import { AdSlot } from '@/src/features/promo';
 import AgentScoringPanel from './AgentScoringPanel';
 import AgentProfilePage from './AgentProfilePage';
-import AgencyBadge from '@/components/shared/AgencyBadge';
+import { AgencyBadge } from '@/src/features/agencies';
 import { ChevronDownIcon, ChevronUpIcon, PhoneIcon, UserCircleIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import Footer from '@/components/shared/Footer';

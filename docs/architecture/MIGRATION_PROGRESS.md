@@ -209,7 +209,30 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - Account → My Businesses lists it; Edit opens in place filled from the listing; clearing the description and hiding it sends `PUT` with `description: ''` and `isActive: false`; the card says Inactive; re-enabling sends `isActive: true` and keeps the clear.
 - The directory asks for `page=1&limit=20`; the Individuals tab sets the URL and `listingType=individual`; the map shows "1 on map"; no uncaught page errors.
 
-**Next:** B5b, `agencies`, `agents`, `agency-dashboard`, `credentials` (+ legacy `components/Agency*`; the `AgencyDetailPage` permission-matrix characterization tests first), then B5c, a new `account` feature. See the plan in FRONTEND_MIGRATION_PLAN.md.
+**B5b in progress (resume here).** Characterization tests on the old code: `ede3d102d` (the agency page's role matrix, the agencies list, agents, the dashboard layout, scoring golden values).
+
+*Done, commit "refactor(agencies)": `agencies` is layered (Tier B) and registered in `MIGRATED` and `MODULES`.*
+- `domain/`: types, permissions, members, coupons, gradient (one preset list, replacing 3 copies), edit form, stats, geocode, scoring, leave-agency, join requests, plus `agencyManagement`, `agencyDirectory`, `enterprisePlan`, `agencyCheckout`. The scoring's icon names are a local `ScoringIcon` union (domain may not import the illustrations).
+- `data/`: `agencyApi` (every agency endpoint; the 11 raw fetches of the old page, the coupon redeem, logo/cover uploads, featured subscription, `startAgencyCheckout`), `couponApi`, `agencyKeys` (old shapes kept; `page`, `coupons`, `achievements`, `favourite`, `featuredSubscription`, `geocode`, `myJoinRequests`, `dashboardJoinRequests` added). The unused `agencyKeys` block in `src/shared/query/queryKeys.ts` is deleted.
+- `presentation/`: `AgencyDetailPage` 3,691 → ~130 lines (`hooks/detail/*`, `components/detail/{hero,about,team,properties,edit}`); `AgenciesListPage` 759 → 82 (`useAgencyDirectory`, `useCreateAgencyGate`, `components/list/*`); `AgencyPaymentPage` 626 → 64 (`hooks/payment/*`, `components/payment/*`); `AgencyManagementSection` 748 → 70 (`hooks/management/*`, `components/management/*`); `FeaturedSubscriptionDialog` and `Card` read through `usePublicProducts` (new backward-compatible `enabled` option) and `useFeaturedSubscription`. The create-agency draft helper is in `presentation/drafts/` (it touches storage).
+- Tests: 14 + 9 characterization unchanged in their assertions (the list test now wraps the page in a `QueryClientProvider`, harness only); +33 domain tests (`tests/domain.test.ts`); +6 component tests for the management section (`tests/agencyManagement.test.tsx`). `saved.characterization.test.tsx` mocks `FeaturedAgencies` through the agencies index (path only).
+- Validation: type-check 0; lint clean; boundaries OK (19 layered modules); vitest 458 files / 3,446 tests, 0 failing. Build, smoke and E2E run once B5b is complete (step 7).
+
+*Intended behaviour changes (each a fix):*
+- The old raw `fetch` calls now go through `httpClient`: they gain the 401 refresh and the CSRF header.
+- `useUpdateAgency` writes the saved agency into the cache; `useAgency` reads `statusCode` instead of matching the message.
+- The agency page loads its coupons again on window focus, for members only (as before, nobody else asks).
+- Repositioning the cover or logo says "saved" only when the save worked (it said so after an error too).
+- The account's pending join requests were never shown: the old code read `data.requests`, the server sends `joinRequests`. They now show, with `requestedAt` as the date.
+- After creating an agency with Enterprise already active, the session's user is set from `/auth/me`'s `user` field (the old code stored the whole response as the user).
+- The agency-management error line has `role="alert"`; its "loading agencies" box shimmers.
+- The agencies list no longer re-renders on every mouse move (an unused parallax state); sorting is done on the loaded list instead of asking the server again, and the list comes from the query cache when a filter is revisited.
+- `FeaturedAgencies` disconnects its observer on unmount.
+- The products dialog requests (`/products`, `/products?role=seller`) go through `fetchProducts` like the rest of the site; the unused agent product fetch in the management section is gone.
+
+*Next in B5b:* split `CreateAgencyPage` (1,096 lines) and `AgencyCreationModal` (1,055) along their form steps (they share most fields); then `agency-dashboard` (`useUpdateAgency` already moved in; use `agencyKeys.dashboardJoinRequests`), `agents` (dedupe `leaveAgency`, move the `apiService` calls, split `useAgentProfile`), `credentials`; then register and validate (build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E).
+
+**Then:** B5c, a new `account` feature. See the plan in FRONTEND_MIGRATION_PLAN.md.
 
 **Then:** B6–B9 per FRONTEND_MIGRATION_PLAN.md.
 
@@ -219,6 +242,7 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - `AgentInquiryModal` is 214 lines; split further if it grows.
 - `PropertyInquiryModal` (and the agent one) lack `role="dialog"` and a label: an accessibility fix, outside the refactor (no behaviour change allowed in B4).
 - `e2e/residence-explorer.spec.ts:156` is flaky under parallel load (pre-existing); consider `test.describe.configure({ mode: 'serial' })` or a time-independent gesture.
+- `components/shared/PaymentWindow` is a transitional legacy import of agencies (moves to billing in B8).
 - The `filterStore` mention in `CLAUDE.md` is stale (that file was unused and is deleted); fix it in B9.
 - B5 records, unchanged on purpose: the Edit business form has no `aria-pressed` on the type buttons (Create has); the business directory loads two map libraries (Google Maps for the directory map, MapLibre for the detail page's map).
 - Validation rules:

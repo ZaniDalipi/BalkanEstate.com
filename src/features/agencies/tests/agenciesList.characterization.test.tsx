@@ -7,8 +7,9 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
-import AgenciesListPage from '@/components/AgenciesListPage';
+import AgenciesListPage from '@/src/features/agencies/AgenciesListPage.page';
 
 type TestUser = { id: string; role: string; agencyId?: string };
 
@@ -49,7 +50,12 @@ afterEach(() => vi.unstubAllGlobals());
 
 const renderAs = async (user: TestUser | null) => {
   h.user = user;
-  render(<MemoryRouter><AgenciesListPage /></MemoryRouter>);
+  // The page reads through TanStack Query since the P3-B5 split (the app provides the client).
+  render(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <MemoryRouter><AgenciesListPage /></MemoryRouter>
+    </QueryClientProvider>,
+  );
   await screen.findAllByText('Besa Big');
 };
 const lists = () => sent.filter(r => r.path === '/agencies');

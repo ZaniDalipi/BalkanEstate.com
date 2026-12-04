@@ -34,7 +34,7 @@ const AgencyInfoCard: React.FC<AgencyInfoCardProps> = ({ agencyId }) => {
 
   if (!agency) return null;
 
-  const agencyData = agency as Record<string, unknown>;
+  const agencyData = agency as unknown as Record<string, unknown>;
 
   const formatDate = (dateStr: string): string => {
     if (!dateStr) return '-';

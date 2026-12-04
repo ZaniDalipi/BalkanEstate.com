@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAgency, useUpdateAgency } from '@/src/features/agencies';
+import { useAgency } from '@/src/features/agencies';
+import { useUpdateAgency } from '../../hooks/useUpdateAgency';
 import ProfileForm from './ProfileForm';
 import AchievementsPanel from './AchievementsPanel';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -38,7 +39,7 @@ const AgencyProfileSection: React.FC<AgencyProfileSectionProps> = ({ agencyId })
     );
   }
 
-  const agencyRecord = agency as Record<string, unknown>;
+  const agencyRecord = agency as unknown as Record<string, unknown>;
 
   return (
     <div className="space-y-6">

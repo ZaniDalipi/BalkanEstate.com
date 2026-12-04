@@ -6,7 +6,7 @@ import type { Property } from '@/types';
 import { HeartIcon } from '@/constants';
 import { ComparisonBar, ComparisonModal } from '@/src/features/comparison';
 import Toast from '@/components/shared/Toast';
-import FeaturedAgencies from '@/components/FeaturedAgencies';
+import { FeaturedAgencies } from '@/src/features/agencies';
 import Footer from '@/components/shared/Footer';
 import { generatePropertySlug } from '@/utils/slug';
 import SavedItemsHeroBanner from '@/src/features/saved/presentation/components/SavedItemsHeroBanner';

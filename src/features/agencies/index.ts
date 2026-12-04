@@ -4,11 +4,22 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { addAgencyAdmin, approveJoinRequest, createJoinRequest, getAgencies, getAgency, getAgencyJoinRequests, leaveAgency, rejectJoinRequest, removeAgencyAdmin, removeAgentFromAgency, verifyInvitationCode } from './api';
-export { addAgentToAgency, cancelJoinRequest, createAgency, findAgencyByInvitationCode, getAgencyAgents, getAgentJoinRequests, getFeaturedAgencies, getTopAgencies, joinAgencyByInvitationCode, updateAgency } from './api/agencyApi';
-export { default as AgencyScoringPanel } from './components/AgencyScoringPanel';
-export { useAgency, useUpdateAgency } from './hooks';
-export { useFeaturedAgencies } from './hooks/useAgencies';
-export { clearAgencyDraft } from './utils/agencyDraft';
-export { AGENCY_MAX_SCORE, AGENCY_SCORING_METRIC_DEFS, calcAgencyScore, getAgencyAchievementBadge } from './utils/agencyScoring';
-export { userAfterLeavingAgency } from './utils/leaveAgency';
+export {
+  createAgency, getAgencies, getAgency, getAgencyAgents, getAgencyBySlug, getAgencyJoinRequests, getFeaturedAgencies, getTopAgencies,
+  joinAgencyByInvitationCode, leaveAgency, updateAgency,
+} from './data/agencyApi';
+export type { AgencyListResponse, LeaveAgencyResult } from './data/agencyApi';
+export type { JoinRequest } from './domain/joinRequest';
+export { agencyKeys } from './data/agencyKeys';
+export type { AgencyDetail, AgencyMember } from './domain/agencyTypes';
+export { clearAgencyDraft } from './presentation/drafts/agencyDraft';
+export { AGENCY_MAX_SCORE, AGENCY_SCORING_METRIC_DEFS, calcAgencyScore, getAgencyAchievementBadge } from './domain/agencyScoring';
+export { userAfterLeavingAgency } from './domain/leaveAgency';
+export { presetGradientCss } from './domain/agencyGradient';
+export { useAgency } from './presentation/hooks/useAgency';
+export { useFeaturedAgencies } from './presentation/hooks/useFeaturedAgencies';
+export { default as AgencyScoringPanel } from './presentation/components/AgencyScoringPanel';
+export { default as FeaturedAgencies } from './presentation/components/FeaturedAgencies';
+export { default as AgencyBadge } from './presentation/components/AgencyBadge';
+export { default as AgencyCreationModal } from './presentation/components/creation/AgencyCreationModal';
+export { default as AgencyManagementSection } from './presentation/components/management/AgencyManagementSection';

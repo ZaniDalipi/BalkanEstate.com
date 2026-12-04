@@ -18,7 +18,7 @@ import { resolveViewerImages } from '../utils/photoParam';
 import FloorPlanViewerModal from './FloorPlanViewerModal';
 import { getFloorPlans } from '@/shared/utils/floorplans';
 import PropertySectionNav from './PropertySectionNav';
-import FeaturedAgencies from '@/components/FeaturedAgencies';
+import { FeaturedAgencies } from '@/src/features/agencies';
 import { RentalTermsSection } from '@/src/features/rental';
 import { RentalHistorySection } from '@/src/features/rental';
 import { RentalRulesByCountry } from '@/src/features/rental';

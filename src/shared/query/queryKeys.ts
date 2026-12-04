@@ -150,21 +150,6 @@ export const featuredKeys = {
 };
 
 // ============================================================================
-// Agency Query Keys
-// Used by: Admin AgencyManager, agency pages
-// ============================================================================
-
-export const agencyKeys = {
-  all: ['agencies'] as const,
-
-  admin: () => [...agencyKeys.all, 'admin'] as const,
-  adminList: () => [...agencyKeys.admin(), 'list'] as const,
-
-  public: () => [...agencyKeys.all, 'public'] as const,
-  publicAgency: (agencyId: string) => [...agencyKeys.public(), agencyId] as const,
-};
-
-// ============================================================================
 // Promotion Plans Query Keys
 // Used by: Admin PromotionPlansManager, public promotion pages
 // ============================================================================

@@ -23,7 +23,7 @@ import type { AppView } from '@/types';
 
 const importers = {
   propertyDetails: () => import('@/features/property-details/PropertyDetailsPage.page'),
-  agencyDetail: () => import('@/components/AgencyDetailPage'),
+  agencyDetail: () => import('@/src/features/agencies/AgencyDetailPage.page'),
 } as const;
 
 export type PreloadableRoute = keyof typeof importers;
@@ -44,7 +44,7 @@ const viewImporters: Partial<Record<AppView, () => Promise<unknown>>> = {
   'saved-searches': () => import('@/features/saved/SavedSearchesPage.page'),
   'saved-properties': () => import('@/features/saved/SavedHomesPage.page'),
   agents: () => import('@/features/agents/AgentsPage.page'),
-  agencies: () => import('@/components/AgenciesListPage'),
+  agencies: () => import('@/src/features/agencies/AgenciesListPage.page'),
   'business-directory': () => import('@/features/business-directory/BusinessDirectoryPage.page'),
   developments: () => import('@/features/developments/PublicDevelopmentsPage.page'),
   'how-it-works': () => import('@/components/shared/HowItWorksPage'),

@@ -19,9 +19,8 @@ import { isLanguageSupported, type LanguageCode } from '@/src/i18n';
 import { activateLanguage, detectPreferredLanguage } from '@/src/utils/languageRouting';
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
-import { tokenService } from '@/src/infrastructure/api/tokenService';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
 import { getProperty, propertyKeys } from '@/src/features/properties';
+import { getAgencyBySlug } from '@/src/features/agencies';
 import { routeImporters } from '@/src/app/navigation/routePreload';
 import { lazyWithRetry } from './lazyWithRetry';
 import { localizePath } from './navigation';
@@ -196,23 +195,6 @@ function normalizeAgencySlug(slug: string): string {
   return slug.replace(',', '/').replace(/\/+$/, '');
 }
 
-/** null: the API says there is no such agency. Throws on network/server errors. */
-async function fetchAgency(slug: string): Promise<Agency | null> {
-  // The token lets the backend recognise the owner (and add them as a member).
-  const token = tokenService.getAccessToken();
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const path = slug.split('/').map(encodeURIComponent).join('/');
-  const response = await fetch(`${API_CONFIG.BASE_URL}/agencies/${path}`, { headers });
-  if (response.status === 404 || response.status === 400) return null;
-  const contentType = response.headers.get('content-type');
-  if (!response.ok || !contentType?.includes('application/json')) {
-    throw new Error(`Agency request failed (${response.status})`);
-  }
-  const data = await response.json();
-  return (data.agency as Agency) ?? null;
-}
-
 /** `/agencies/:country/:name` (or `/agencies/:id`) */
 export const AgencyRoute: React.FC = () => {
   const slug = normalizeAgencySlug(useParams()['*'] ?? '');
@@ -227,7 +209,7 @@ export const AgencyRoute: React.FC = () => {
     }
     let cancelled = false;
     setAgency(undefined);
-    fetchAgency(slug)
+    getAgencyBySlug(slug)
       .then(
         (result) => { if (!cancelled) setAgency(result); },
         () => { if (!cancelled) setAgency('error'); },

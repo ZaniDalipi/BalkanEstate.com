@@ -6,7 +6,7 @@ import {
     CheckCircleIcon,
 } from '@/constants';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
-import FeaturedAgencies from '@/components/FeaturedAgencies';
+import { FeaturedAgencies } from '@/src/features/agencies';
 import { SEO, Breadcrumbs, generateAgentBreadcrumbs } from '@/src/components/seo';
 import { PageTransition, Animated } from '@/src/components/ui/Animations';
 

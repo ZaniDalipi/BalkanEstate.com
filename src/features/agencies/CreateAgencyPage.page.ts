@@ -1,2 +1,2 @@
 /** Lazy page entry (router and route preloading). */
-export { default } from './components/CreateAgencyPage';
+export { default } from './presentation/pages/CreateAgencyPage';

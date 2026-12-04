@@ -30,7 +30,7 @@ vi.mock('@/src/infrastructure/realtime/socketService', () => ({
   socketService: new Proxy({}, { get: () => vi.fn(() => () => undefined) }),
 }));
 vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
-vi.mock('@/components/FeaturedAgencies', () => ({ default: () => null }));
+vi.mock('@/src/features/agencies', async (orig) => ({ ...(await orig<object>()), FeaturedAgencies: () => null }));
 
 const backendHome = (id: string, title: string, city: string) => ({
   _id: id, title, price: 100000, city, country: 'Albania', address: 'Rr. 1', status: 'active',

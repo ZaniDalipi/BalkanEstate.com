@@ -20,7 +20,7 @@ import { XMarkIcon } from '../../constants';
 import DefaultAvatar from './DefaultAvatar';
 import AvatarCustomizer, { type AvatarOptions, parseAvatarOptions, getDefaultAvatarOptions } from './AvatarCustomizer';
 import AgentLicenseModal from './AgentLicenseModal';
-import AgencyManagementSection from './AgencyManagementSection';
+import { AgencyManagementSection } from '../../src/features/agencies';
 import { switchRole, joinAgencyByInvitationCode, getAgencies, updateAgentProfile, changeEmail, getLoginHistory, changePassword, setPasswordForSocialUser } from '../../services/apiService';
 import { submitLicense, getLicenseFormatHint } from '../../src/features/credentials';
 import Footer from './Footer';

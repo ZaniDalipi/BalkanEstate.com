@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import Footer from '@/components/shared/Footer';
-import FeaturedAgencies from '@/components/FeaturedAgencies';
+import { FeaturedAgencies } from '@/src/features/agencies';
 import SavedSearchesHeroBanner from '@/src/features/saved/presentation/components/SavedSearchesHeroBanner';
 import { SEO } from '@/src/components/seo';
 import { exampleSearch } from '../../domain/exampleSearch';

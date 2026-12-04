@@ -13,6 +13,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 /** Migrated code that this config lints. */
 export const MIGRATED = [
   'src/features/achievements',
+  'src/features/agencies',
   'src/features/auctions',
   'src/features/blog',
   'src/features/business-directory',
@@ -54,10 +55,14 @@ const LEGACY_EXCEPTIONS = [
   'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Modal',
   'utils/currency', 'constants', 'config/mediaConfig', 'types', 'context/AppContext', 'services/osmService',
   // saved (B4): shared UI and helpers, each with its move in check-boundaries.mjs TRANSITIONAL_LEGACY.
-  'components/FeaturedAgencies', 'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
+  'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
   'components/shared/StarRating', 'components/shared/Toast', 'utils/propertyUtils', 'utils/slug',
   // business-directory (B5a): country/city lists.
   'utils/balkanLocations',
+  // agencies (B5b): the awards list agents and agencies show; moves to achievements in B9.
+  'components/shared/AchievementsSection',
+  // agencies (B5b): the checkout dialog; moves to billing in B8.
+  'components/shared/PaymentWindow',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

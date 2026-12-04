@@ -14,12 +14,14 @@ import { productKeys } from '../queryKeys';
  * usePublicProducts - Fetches visible products for display
  *
  * @param role - Optional filter by target role (buyer, seller, agent)
+ * @param options.enabled - false until the products are needed (e.g. a dialog opens)
  * @returns React Query result with products array
  */
-export function usePublicProducts(role?: 'buyer' | 'seller' | 'agent') {
+export function usePublicProducts(role?: 'buyer' | 'seller' | 'agent', { enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: productKeys.publicByRole(role),
     queryFn: () => fetchProducts(role),
+    enabled,
     staleTime: 30 * 1000, // 30 seconds - same as admin for consistency
     refetchOnWindowFocus: true,
     refetchOnMount: true,

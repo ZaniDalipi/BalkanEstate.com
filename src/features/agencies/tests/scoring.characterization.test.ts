@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { Agency, Agent } from '@/types';
-import { calcAgencyScore, calcAgencyScoreBreakdown, getAgencyAchievementBadge } from '@/src/features/agencies/utils/agencyScoring';
+import { calcAgencyScore, calcAgencyScoreBreakdown, getAgencyAchievementBadge } from '@/src/features/agencies/domain/agencyScoring';
 import { calcScore, calcScoreBreakdown, getAchievementBadge } from '@/src/features/agents/utils/agentScoring';
 
 const agencies = {

@@ -11,7 +11,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
-import AgencyDetailPage from '@/components/AgencyDetailPage';
+import AgencyDetailPage from '@/src/features/agencies/AgencyDetailPage.page';
 
 type TestUser = { id: string; role: string; agencyId?: string; subscription?: { tier: string; status: string } };
 
