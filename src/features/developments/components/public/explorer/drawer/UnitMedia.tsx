@@ -95,7 +95,7 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
             {viewer.kind === 'photos' ? (
               <ImageViewerModal images={photos.map((url) => ({ url, tag: 'other' }))} startIndex={viewer.index} onClose={close} propertyId={unit.primaryListingId} />
             ) : (
-              <FloorPlanViewerModal floors={[{ url: unit.floorplan!.url, label: t('explorer.drawer.floorplan', 'Floor plan') }]} photos={planViewerPhotos(all)} onClose={close} title={`${t('explorer.apt', 'Apt')} ${unit.unitNumber}`} />
+              <FloorPlanViewerModal floors={unit.floorplans?.length ? unit.floorplans : [{ url: unit.floorplan!.url, label: t('explorer.drawer.floorplan', 'Floor plan') }]} photos={planViewerPhotos(all)} onClose={close} title={`${t('explorer.apt', 'Apt')} ${unit.unitNumber}`} />
             )}
           </Suspense>,
           document.body

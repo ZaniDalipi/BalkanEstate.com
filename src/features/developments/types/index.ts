@@ -474,6 +474,12 @@ export interface PublicUnit extends DevelopmentUnit {
   tourSource?: 'unit' | 'listing';
   /** For a parking spot / storage room: the units it is sold with. */
   soldWithUnitIds?: string[];
+  /** The card's photo: its own first photo, else its linked listing's cover. */
+  coverUrl?: string;
+  /** Whose plan `floorplan` is: the unit's own, or its linked listing's (when it has none). */
+  floorplanSource?: 'unit' | 'listing';
+  /** Detail only, with a listing's plan: every floor of it (Floor 1, Floor 2…), in order. */
+  floorplans?: { url: string; label?: string }[];
 }
 
 /** A unit sold together with the one shown: what it comes with, or what it is sold with. */
@@ -496,7 +502,7 @@ export interface LinkedListing {
   title?: string;
   imageUrl?: string;
   /** `tag` is the listing's room tag for the photo (living_room, kitchen, …), when it has one. */
-  images?: { url: string; tag?: string }[];
+  images?: { url: string; tag?: string; floorplanSpot?: UnitPhotoSpot }[];
   price?: number;
   listingType?: 'sale' | 'rent';
   beds?: number;
@@ -712,6 +718,8 @@ export interface UnitPhotoSpot {
   x: number;
   y: number;
   angle: number;
+  /** A listing's plans only: which floor's plan (0 = the first). */
+  floor?: number;
 }
 
 /** One photo placed on (or, with null, taken off) the unit's floor plan. */

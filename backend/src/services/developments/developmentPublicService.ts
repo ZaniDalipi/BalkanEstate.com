@@ -24,6 +24,7 @@ import { toObjectId } from './developmentRefs';
 import { resolveEffectiveAvailability } from './unitAvailability';
 import { publicResidenceFilter } from './billing/publicResidenceFilter';
 import { effectiveTour } from './unitTour';
+import { listingCover, listingPhotoSpot, listingPlans, type ListingMediaSource } from './unitListingMedia';
 import { isPropertyImageTag } from '../../config/propertyImageTags';
 import { loadOwnerAgency, resolveCompany } from './residenceCompany';
 import { loadLinkedBusiness } from './builderBusiness';
@@ -109,7 +110,10 @@ const publicBuilder = (b: IDevelopment['builder']): Record<string, unknown> | un
   return plain;
 };
 
-type ListingLite = { _id: mongoose.Types.ObjectId; status?: string; virtualTour360Url?: string };
+type ListingLite = { _id: mongoose.Types.ObjectId; status?: string; virtualTour360Url?: string } & ListingMediaSource;
+
+/** What a unit needs from each listing: its status, tour, cover and floor plans. */
+const LISTING_LITE_SELECT = 'status virtualTour360Url imageUrl floorplanUrl floorplans';
 
 /** One batched status lookup for every listing attached to the given units. */
 const loadListingStatuses = async (units: IDevelopmentUnit[]): Promise<Map<string, ListingLite>> => {
@@ -117,7 +121,7 @@ const loadListingStatuses = async (units: IDevelopmentUnit[]): Promise<Map<strin
     (id) => new mongoose.Types.ObjectId(id)
   );
   if (ids.length === 0) return new Map();
-  const rows = (await Property.find({ _id: { $in: ids } }).select('status virtualTour360Url').lean()) as ListingLite[];
+  const rows = (await Property.find({ _id: { $in: ids } }).select(LISTING_LITE_SELECT).lean()) as ListingLite[];
   return new Map(rows.map((r) => [String(r._id), r]));
 };
 
@@ -222,8 +226,22 @@ export const toPublicUnit = (
   for (const f of UNIT_DETAIL_FIELDS) delete json[f];
   // The floor plan is small (one URL) and the explorer's hover card previews it,
   // so the list carries it too; description and gallery stay detail-only.
+  // A unit with no plan or photo of its own shows its listing's: the plan
+  // (every floor of it in the detail) and, on its card, the listing's cover.
+  const primaryListing = primary ? ctx.listings.get(primary) : undefined;
   const floorplan = stripImage(unit.floorplan);
-  if (floorplan) json.floorplan = floorplan;
+  const borrowedPlans = floorplan ? [] : listingPlans(primaryListing);
+  if (floorplan) {
+    json.floorplan = floorplan;
+    json.floorplanSource = 'unit';
+  } else if (borrowedPlans.length) {
+    json.floorplan = { url: borrowedPlans[0].url };
+    json.floorplanSource = 'listing';
+    if (opts.detail) json.floorplans = borrowedPlans;
+  }
+  const ownCover = (unit.gallery ?? []).find((g) => typeof g?.url === 'string' && g.url)?.url;
+  const cover = ownCover ?? listingCover(primaryListing);
+  if (cover) json.coverUrl = cover;
   if (opts.detail) {
     if (typeof unit.description === 'string' && unit.description) json.description = unit.description;
     json.gallery = (unit.gallery ?? []).map(stripImage).filter(Boolean);
@@ -351,7 +369,10 @@ export const listPublicUnits = async (slug: unknown) => {
 };
 
 const LISTING_PUBLIC_SELECT =
-  'title imageUrl images price listingType beds baths sqft createdByName createdByAgencyName status isNegotiable virtualTour360Url';
+  'title imageUrl images price listingType beds baths sqft createdByName createdByAgencyName status isNegotiable virtualTour360Url floorplanUrl floorplans';
+
+/** Most listing photos a unit shows (a listing holds far fewer in practice). */
+const MAX_UNIT_LISTING_PHOTOS = 60;
 
 /** GET /:slug/units/:unitId → { unit, development, listings } */
 export const getPublicUnitDetail = async (slug: unknown, rawUnitId: unknown) => {
@@ -377,8 +398,19 @@ export const getPublicUnitDetail = async (slug: unknown, rawUnitId: unknown) => 
       : Promise.resolve([]),
     loadListingStatuses(related),
   ]);
-  const listings = new Map(
-    listingDocs.map((l) => [String(l._id), { _id: l._id as mongoose.Types.ObjectId, status: l.status, virtualTour360Url: l.virtualTour360Url }])
+  const listings = new Map<string, ListingLite>(
+    listingDocs.map((l) => [
+      String(l._id),
+      {
+        _id: l._id as mongoose.Types.ObjectId,
+        status: l.status,
+        virtualTour360Url: l.virtualTour360Url,
+        imageUrl: l.imageUrl,
+        images: l.images,
+        floorplanUrl: l.floorplanUrl,
+        floorplans: l.floorplans,
+      },
+    ])
   );
   const links = linkMaps([unit, ...related]);
   const ctx: UnitContext = { listings, buildingName: maps.buildingName, entranceName: maps.entranceName, floorById: maps.floorById, links };
@@ -414,9 +446,13 @@ export const getPublicUnitDetail = async (slug: unknown, rawUnitId: unknown) => 
       imageUrl: l.imageUrl,
       images: (Array.isArray(l.images) ? l.images : [])
         .filter((img) => img && typeof img.url === 'string')
-        .slice(0, 6)
+        .slice(0, MAX_UNIT_LISTING_PHOTOS)
         // The room tag (living_room, kitchen…) labels the photo in the apartment showcase; only known tags go out.
-        .map((img) => ({ url: img.url, ...(isPropertyImageTag(img.tag) ? { tag: img.tag } : {}) })),
+        // Its place on the listing's plan goes too, for when the unit shows that plan.
+        .map((img) => {
+          const spot = listingPhotoSpot(img.floorplanSpot);
+          return { url: img.url, ...(isPropertyImageTag(img.tag) ? { tag: img.tag } : {}), ...(spot ? { floorplanSpot: spot } : {}) };
+        }),
       price: l.price,
       listingType: l.listingType,
       beds: l.beds,

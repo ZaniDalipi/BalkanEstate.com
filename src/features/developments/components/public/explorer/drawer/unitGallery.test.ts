@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { hasUnitMedia, planViewerPhotos, unitGallery, unitPhotos } from './unitGallery';
 
 describe('unitGallery', () => {
-  it('prefers the unit gallery', () => {
-    expect(unitGallery({ gallery: [{ url: 'a' }] }, { id: 'l', images: [{ url: 'x' }] })).toEqual(['a']);
+  it('shows the unit gallery first, then every photo of its linked listing, each once', () => {
+    expect(unitGallery({ gallery: [{ url: 'a' }] }, { id: 'l', images: [{ url: 'x' }, { url: 'a' }] })).toEqual(['a', 'x']);
+    const many = Array.from({ length: 17 }, (_, i) => ({ url: `p${i}` }));
+    expect(unitGallery({ gallery: [{ url: 'own' }] }, { id: 'l', images: many })).toHaveLength(18);
   });
   it('falls back to the primary listing photos, then its cover', () => {
     expect(unitGallery({ gallery: [] }, { id: 'l', images: [{ url: 'x' }] })).toEqual(['x']);
@@ -15,7 +17,13 @@ describe('unitGallery', () => {
 describe('unitPhotos', () => {
   it('keeps the listing’s room tags so the showcase can label each photo', () => {
     expect(unitPhotos({}, { id: 'l', images: [{ url: 'x', tag: 'kitchen' }, { url: 'y' }] })).toEqual([{ url: 'x', tag: 'kitchen' }, { url: 'y' }]);
-    expect(unitPhotos({ gallery: [{ url: 'a' }] }, { id: 'l', images: [{ url: 'x', tag: 'kitchen' }] })).toEqual([{ url: 'a' }]);
+    expect(unitPhotos({ gallery: [{ url: 'a' }] }, { id: 'l', images: [{ url: 'x', tag: 'kitchen' }] })).toEqual([{ url: 'a' }, { url: 'x', tag: 'kitchen' }]);
+  });
+  it('keeps a listing photo\'s place on the plan only when the plan shown is the listing\'s', () => {
+    const spot = { x: 1, y: 2, angle: 0 };
+    const listing = { id: 'l', images: [{ url: 'x', floorplanSpot: spot }] };
+    expect(unitPhotos({ floorplanSource: 'listing' }, listing)).toEqual([{ url: 'x', floorplanSpot: spot }]);
+    expect(unitPhotos({ floorplanSource: 'unit' }, listing)).toEqual([{ url: 'x' }]);
   });
 });
 

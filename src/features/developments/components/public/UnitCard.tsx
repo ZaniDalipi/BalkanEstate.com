@@ -24,8 +24,8 @@ interface UnitCardProps {
 }
 
 /**
- * Buyer-facing unit card: type and floor, the number set large, its plan when
- * there is one, the key specs, up to three highlights, and the price. Units
+ * Buyer-facing unit card: type and floor, the number set large, its photo
+ * (its own, else its linked listing's cover) or else its plan, the key specs, up to three highlights, and the price. Units
  * that can no longer be pursued are dimmed so the grid reads at a glance.
  */
 export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companions }) => {
@@ -35,7 +35,9 @@ export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companio
   const open = () => (onOpen ? onOpen(unit.id) : navigate(paths.developmentUnit(slug, unit.id)));
   const type = t(`explorer.unitType.${unit.unitType}`, unit.unitType);
   const highlights = unitHighlights(unit);
+  const photo = unit.coverUrl;
   const plan = unit.floorplan?.url;
+  const picture = photo ?? plan;
 
   return (
     <div
@@ -62,19 +64,22 @@ export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companio
           <h3 className="mt-1 font-display text-[1.75rem] font-medium leading-tight text-slate-900">{unit.unitNumber}</h3>
           {unit.buildingName && <p className="truncate text-xs text-slate-500">{unit.buildingName}</p>}
         </div>
-        {plan ? (
+        {picture ? (
           <img
-            src={optimizeImageUrl(plan, { width: 160 })}
-            alt={t('explorer.drawer.floorplan', 'Floor plan')}
+            src={optimizeImageUrl(picture, { width: 160, height: 160 })}
+            alt={photo ? '' : t('explorer.drawer.floorplan', 'Floor plan')}
             loading="lazy"
             decoding="async"
-            className="h-[72px] w-[72px] shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-contain p-1"
+            className={cn(
+              'h-[72px] w-[72px] shrink-0 rounded-xl border border-slate-100 bg-slate-50',
+              photo ? 'object-cover' : 'object-contain p-1'
+            )}
           />
         ) : (
           <AvailabilityBadge state={unit.availability} className="shrink-0" />
         )}
       </div>
-      {plan && <AvailabilityBadge state={unit.availability} className="mt-3 self-start" />}
+      {picture && <AvailabilityBadge state={unit.availability} className="mt-3 self-start" />}
 
       <UnitCardSpecs unit={unit} area={area} className="mt-4" />
 

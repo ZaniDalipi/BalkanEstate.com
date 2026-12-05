@@ -196,6 +196,42 @@ describe('GET /:slug/units/:unitId', () => {
     ]);
   });
 
+  it('shows the linked listing\'s cover, every floor plan and all its photos on a unit with none of its own', async () => {
+    const t = await setupPublic();
+    const photos = Array.from({ length: 17 }, (_, i) => ({ url: `https://cdn.test/${i}.jpg`, tag: 'other', floorplanSpot: { x: i, y: i, angle: 0, floor: i % 2 } }));
+    await Property.updateOne(
+      { _id: t.pending._id },
+      { $set: { images: photos, imageUrl: 'https://cdn.test/cover.jpg', floorplans: [{ url: 'https://cdn.test/f1.png', label: 'Floor 1' }, { url: 'https://cdn.test/f2.png' }] } }
+    );
+
+    const list = await request(app).get(`${PUB}/${t.dev.slug}/units`);
+    const a1 = list.body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    expect(a1.coverUrl).toBe('https://cdn.test/cover.jpg');
+    expect(a1.floorplan).toEqual({ url: 'https://cdn.test/f1.png' });
+    expect(a1.floorplanSource).toBe('listing');
+    expect(a1).not.toHaveProperty('floorplans');
+
+    const res = await request(app).get(`${PUB}/${t.dev.slug}/units/${encodeId(String(t.unit._id))}`);
+    expect(res.body.unit.floorplans).toEqual([{ url: 'https://cdn.test/f1.png', label: 'Floor 1' }, { url: 'https://cdn.test/f2.png' }]);
+    const listing = res.body.listings[0];
+    expect(listing.images).toHaveLength(17);
+    expect(listing.images[1]).toEqual({ url: 'https://cdn.test/1.jpg', tag: 'other', floorplanSpot: { x: 1, y: 1, angle: 0, floor: 1 } });
+  });
+
+  it('keeps the unit\'s own plan and first photo ahead of its listing\'s', async () => {
+    const t = await setupPublic();
+    await Property.updateOne({ _id: t.pending._id }, { $set: { floorplans: [{ url: 'https://cdn.test/listing-plan.png' }] } });
+    await DevelopmentUnit.updateOne(
+      { _id: t.unit._id },
+      { $set: { floorplan: { url: 'https://cdn.test/own-plan.png' }, gallery: [{ url: 'https://cdn.test/own.jpg' }] } }
+    );
+    const list = await request(app).get(`${PUB}/${t.dev.slug}/units`);
+    const a1 = list.body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    expect(a1.coverUrl).toBe('https://cdn.test/own.jpg');
+    expect(a1.floorplan).toEqual({ url: 'https://cdn.test/own-plan.png' });
+    expect(a1.floorplanSource).toBe('unit');
+  });
+
   it('hides the on-request price on the detail too', async () => {
     const t = await setupPublic();
     const res = await request(app).get(`${PUB}/${t.dev.slug}/units/${encodeId(String(t.onRequest._id))}`);

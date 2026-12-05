@@ -20,8 +20,8 @@ export type ShowcaseMode = 'plan' | 'floor' | 'photos';
 /** Most telling first: the apartment's own plan, then where it sits on its floor, then its photos. */
 const ORDER: ShowcaseMode[] = ['plan', 'floor', 'photos'];
 
-/** At most this many photos get a thumbnail under the showcase. */
-export const SHOWCASE_PHOTOS = 8;
+/** At most this many photos get a thumbnail under the showcase (the dock scrolls). */
+export const SHOWCASE_PHOTOS = 60;
 
 /**
  * Gather what there is to show for an apartment (`photos` as `unitPhotos`
@@ -31,7 +31,8 @@ export function showcaseMedia(unit: Pick<PublicUnit, 'floorplan'>, photos: UnitP
   const media: ShowcaseMedia = {};
   const plan = unit.floorplan;
   if (plan?.url) {
-    const placed = planViewerPhotos(photos);
+    // The showcase shows one plan: a photo placed on another floor of the listing's plans stays off it.
+    const placed = planViewerPhotos(photos.map((p) => (p.floorplanSpot?.floor ? { url: p.url, ...(p.tag ? { tag: p.tag } : {}) } : p)));
     media.plan = { url: plan.url, ratio: plan.width && plan.height ? plan.width / plan.height : 4 / 3, ...(placed ? { photos: placed } : {}) };
   }
   if (floor) media.floor = floor;
