@@ -251,7 +251,20 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 
 *More intended behaviour changes:* the directory no longer re-renders on every mouse move (unused state); a testimonial "response" block that read from the translation function (never rendered; the backend has no such field) is removed; the market report is cached while open.
 
-*Next in B5b:* split `AgentProfileTabs` 1,086, `AgentContactActions` 599, `AgentProfileHeader` 515; then `credentials` (`CredentialsSection` 1,150; `AgentLicenseModal` moves in); then register and validate (build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E).
+*Done since, local commit `90ae4e044` "refactor(agents): split the profile tabs, side column and header":*
+- `AgentProfileTabs` 1,086 → 95 lines (`components/tabs/{overview,listings,reviews}/*`, `ProfileTabBar`, shared `mapMarkers`, `useListingFilters` over the pure `domain/agentListings`); `AgentContactActions` 599 → 103 (`components/contact/*`: contact card, agency card, appraisal, similar agents, credentials, quick stats, the two request dialogs on one `RequestDialog` frame); `AgentProfileHeader` 515 → 82 (`components/header/*`: agency and independent bars, `AccountButton`, `useHeaderNav`, `HeroAvatar`, `HeroInfo`; the hero's agency card is `AgencyMembershipCard variant="hero"` instead of a copy). Props of the three shells unchanged.
+- Intended changes: the appraisal and consultation dialogs are labelled modals with Esc and a named 44px close button; the header avatar's load-error state is keyed on the URL instead of reset by an effect.
+- +4 test files (`agentListings`, `listingsTab`, `requestDialogs`, `profileHeader`).
+
+*Done since, local commit `78bc68783` "refactor(credentials)": `credentials` is layered and registered (22 layered modules).*
+- `domain/`: `credential` (types, private-document rule), `credentialDates` (expiry, time left, DD/MM/YYYY, caret rule), `credentialForm` (checks as translation key + English text, payload with ISO dates), `license` (countries), `agentLicenseForm` (the become-an-agent checks and payload; phone split/join takes the code list as a parameter).
+- `data/`: `credentialApi` and `licenseApi` typed (no `any`), `credentialKeys` (new: the licence format hint).
+- `presentation/`: `CredentialsSection` 1,150 → 57 lines (header, licence banner + one `LicenseForm` for the red and blue variants, card, empty state, notices, `dialog/*`; `useCredentialEditor`, `useLicenseSubmission`). `AgentLicenseModal` 736 lines moved in from `components/shared` and split (`agentLicense/*`, `useAgentLicenseForm`; largest file 97 lines); `MyAccountPage` imports it from the credentials index. `constants/phoneCountryCodes` is a new transitional legacy import.
+- Intended changes: the format hint and the dialog's agency list are queries (the agency list is not fetched in phone-only mode; same request otherwise); the add/edit dialog is labelled, Esc closes it, icon buttons and the visibility switch have names, field errors are `role="alert"` and linked to their fields; the licence dialog's close button is 44px; self-clearing messages stop their timers on unmount; the dead `err.formatHint` branch is removed (the server's message was and is shown).
+- +4 test files (`credentialRules`, `agentLicenseForm`, `credentialsSection`, `agentLicenseModal`).
+- Validation at `78bc68783`: type-check 0; lint clean; boundaries OK (22 layered modules).
+
+*Next in B5b:* step 7, the full validation (vitest, build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E `agency-detail`, `agent-profile`).
 Agencies files still over 150 lines, left for a later pass (each one job, no clear seam yet): `FeaturedSubscriptionCard` 361, `FeaturedSubscriptionDialog` 340, `InvitationCodeModal` 333, `FeaturedAgencies` 273, `AgencyJoinRequestsModal` 252, `AgenciesHeroBanner` 232, `AgencyBadge` 203.
 
 **Then:** B5c, a new `account` feature. See the plan in FRONTEND_MIGRATION_PLAN.md.
