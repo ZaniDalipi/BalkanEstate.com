@@ -241,7 +241,17 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - The creation dialog is a labelled modal (`role="dialog"`, `aria-modal`, `aria-labelledby`); Esc does what its close button does (closes, or asks first when something was typed).
 - The dialog's map follows the chosen city (reopened with a city typed, it could centre on the profile's city).
 
-*Next in B5b:* `agents` (dedupe `leaveAgency` onto the agencies one; move the `apiService` calls into `data/agentApi`; split `useAgentProfile` 891, `AgentProfileTabs` 1,086, `AgentsPage` 1,063, `AgentContactActions` 599, `AgentProfileHeader` 515), then `credentials` (`CredentialsSection` 1,150; `AgentLicenseModal` moves in); then register and validate (build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E).
+*Done since, local commit `e26e1eba0` "refactor(agents)": `agents` is layered and registered (21 layered modules).*
+- `domain/`: `agentFromApi` (`toAgent`; `toListedAgent` keeps the directory's old shape: record ids, no server score or licence state), `agentProfile` (stats, insights, owner, coordinates, edit form, request messages, colleagues), `agentDirectory` (search incl. country names, filters, order; the country table is a parameter), `agentScoring` and `propertySearch` with structural types.
+- `data/`: typed `agentApi` (`searchAgents` and `sendAgentRequest` off `apiService`; dead `getAgentDetails`/`addAgentReview` removed), `agentKeys`, `nominatimApi` (third-party, plain fetch with a lint comment; `osmService` asks differently, so kept).
+- `presentation/`: `useAgentProfile` 891 → 150 lines composed of `hooks/profile/*` (fresh agent, listings, circle, saved, achievements, credentials, outreach, edit, share); `AgentsPage` 1,063 → 135 (`hooks/directory/*`, `components/directory/*`). `MarketReportModal` reads `useCityMarketData`.
+- agencies: `getPublicAgency` (no token, same request as the raw fetches it replaces); `getAgencyAgents` maps `avatarOptions`/`gender`. Agents' `leaveAgency` duplicate removed.
+- Tests: characterization assertions unchanged (profile and directory tests render in a `QueryClientProvider`, harness only); +3 domain test files (`agentFromApi`, `agentDirectory`, `agentProfile`).
+- Validation at `e26e1eba0`: type-check 0; lint clean; boundaries OK; full vitest 467 files / 3,510 tests, 0 failing.
+
+*More intended behaviour changes:* the directory no longer re-renders on every mouse move (unused state); a testimonial "response" block that read from the translation function (never rendered; the backend has no such field) is removed; the market report is cached while open.
+
+*Next in B5b:* split `AgentProfileTabs` 1,086, `AgentContactActions` 599, `AgentProfileHeader` 515; then `credentials` (`CredentialsSection` 1,150; `AgentLicenseModal` moves in); then register and validate (build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E).
 Agencies files still over 150 lines, left for a later pass (each one job, no clear seam yet): `FeaturedSubscriptionCard` 361, `FeaturedSubscriptionDialog` 340, `InvitationCodeModal` 333, `FeaturedAgencies` 273, `AgencyJoinRequestsModal` 252, `AgenciesHeroBanner` 232, `AgencyBadge` 203.
 
 **Then:** B5c, a new `account` feature. See the plan in FRONTEND_MIGRATION_PLAN.md.
