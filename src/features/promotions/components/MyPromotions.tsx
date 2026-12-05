@@ -7,14 +7,14 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '../../types';
-import { SparklesIcon, ArrowPathIcon } from '../../constants';
-import { PromotionModal } from '../../src/features/promotions';
-import { PromotionHistoryModal } from '../../src/features/promotions';
-import { PromotedPropertyCard, TIER_CONFIG } from '../../src/features/promotions';
-import { usePromotionsQuery, useToggleAutoExtend, useAutoExtendCheckout, useRefreshPromotions, type PromotionFilter } from '../../src/features/promotions';
-import { useMyListings } from '../../src/features/properties';
-import { formatPrice } from '../../utils/currency';
+import { Property } from '../../../../types';
+import { SparklesIcon, ArrowPathIcon } from '../../../../constants';
+import { PromotionModal } from '..';
+import { PromotionHistoryModal } from '..';
+import { PromotedPropertyCard, TIER_CONFIG } from '..';
+import { usePromotionsQuery, useToggleAutoExtend, useAutoExtendCheckout, useRefreshPromotions, type PromotionFilter } from '..';
+import { useMyListings } from '../../properties';
+import { formatPrice } from '../../../../utils/currency';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

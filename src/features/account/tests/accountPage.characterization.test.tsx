@@ -61,12 +61,12 @@ vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
 vi.mock('@/components/shared/DefaultAvatar', () => ({ default: () => <span>default-avatar</span> }));
 
 // Stand-ins for the other features' tabs and sections.
-vi.mock('@/components/shared/MyListings', () => ({ default: () => <p>tab:listings</p> }));
-vi.mock('@/components/shared/MyPromotions', () => ({ default: () => <p>tab:promotions</p> }));
-vi.mock('@/components/shared/MyMeasurements', () => ({ default: () => <p>tab:measurements</p> }));
+vi.mock('@/src/features/seller/MyListings.lazy', () => ({ default: () => <p>tab:listings</p> }));
+vi.mock('@/src/features/promotions/MyPromotions.lazy', () => ({ default: () => <p>tab:promotions</p> }));
+vi.mock('@/src/features/map/MyMeasurements.lazy', () => ({ default: () => <p>tab:measurements</p> }));
 vi.mock('@/components/shared/SubscriptionManagement', () => ({ default: () => <p>tab:subscription</p> }));
 vi.mock('@/components/shared/ProfileStatistics', () => ({ default: () => <p>tab:performance</p> }));
-vi.mock('@/components/shared/ViewingRequestsTab', () => ({ default: () => <p>tab:viewings</p> }));
+vi.mock('@/src/features/open-houses/ViewingRequestsTab.lazy', () => ({ default: () => <p>tab:viewings</p> }));
 vi.mock('@/components/shared/UserListingsSuggestions', () => ({ default: () => <p>suggestions</p> }));
 vi.mock('@/src/features/business-directory/MyBusinessListings.lazy', () => ({ default: () => <p>tab:businesses</p> }));
 vi.mock('@/src/features/listing-sources/MyListingFeeds.lazy', () => ({ default: () => <p>tab:feeds</p> }));

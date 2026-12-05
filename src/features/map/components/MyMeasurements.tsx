@@ -2,8 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MapContainer, TileLayer, Polygon, Polyline, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import * as api from '../../services/apiService';
-import { SavedMeasurement } from '../../services/apiService';
+import { measurementApiClient as api, type MeasurementDTO as SavedMeasurement } from '../measurement/data/measurementApi';
 import 'leaflet/dist/leaflet.css';
 import { SoftIcon } from '@/src/shared/illustrations';
 

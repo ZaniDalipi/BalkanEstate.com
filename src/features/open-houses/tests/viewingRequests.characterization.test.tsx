@@ -11,7 +11,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import ViewingRequestsTab from '@/components/shared/ViewingRequestsTab';
+import ViewingRequestsTab from '@/src/features/open-houses/presentation/components/ViewingRequestsTab';
 
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: vi.fn() }));
 
@@ -86,9 +86,9 @@ describe('the list', () => {
     renderTab();
     await screen.findByText('Sea flat');
     fireEvent.click(filterButton('property:viewings.status.approved'));
-    await waitFor(() => expect(screen.queryByText('Sea flat')).toBeNull());
+    expect(await screen.findByText('apartment in Tirana')).toBeInTheDocument();
+    expect(screen.queryByText('Sea flat')).toBeNull();
     expect(new URLSearchParams(lists().at(-1)!.search).get('status')).toBe('confirmed');
-    expect(screen.getByText('apartment in Tirana')).toBeInTheDocument();
   });
 
   it('says so when there are none for a status', async () => {

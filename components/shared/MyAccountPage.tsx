@@ -3,14 +3,14 @@ import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useAppContext } from '../../context/AppContext';
-import MyListings from './MyListings';
 import SubscriptionManagement from './SubscriptionManagement';
 import ProfileStatistics from './ProfileStatistics';
-import MyPromotions from './MyPromotions';
-import MyMeasurements from './MyMeasurements';
 import UserListingsSuggestions from './UserListingsSuggestions';
 
-const ViewingRequestsTab = lazy(() => import('./ViewingRequestsTab'));
+const MyListings = lazy(() => import('../../src/features/seller/MyListings.lazy'));
+const MyPromotions = lazy(() => import('../../src/features/promotions/MyPromotions.lazy'));
+const MyMeasurements = lazy(() => import('../../src/features/map/MyMeasurements.lazy'));
+const ViewingRequestsTab = lazy(() => import('../../src/features/open-houses/ViewingRequestsTab.lazy'));
 const MyBusinessListings = lazy(() => import('@/src/features/business-directory/MyBusinessListings.lazy'));
 const MyListingFeeds = lazy(() => import('../../src/features/listing-sources/MyListingFeeds.lazy'));
 const ImportReviewQueue = lazy(() => import('../../src/features/listing-sources/ImportReviewQueue.lazy'));
@@ -2270,7 +2270,7 @@ const MyAccountPage: React.FC = () => {
     const renderContent = () => {
         switch (activeTab) {
             case 'listings':
-                return hasSellerTabs ? <MyListings sellerId={state.currentUser!.id} /> : null;
+                return hasSellerTabs ? <Suspense fallback={<div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}><MyListings sellerId={state.currentUser!.id} /></Suspense> : null;
             case 'developments':
                 return hasSellerTabs ? (
                     <Suspense fallback={<div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}>
@@ -2278,7 +2278,7 @@ const MyAccountPage: React.FC = () => {
                     </Suspense>
                 ) : null;
             case 'promotions':
-                return hasSellerTabs ? <MyPromotions /> : null;
+                return hasSellerTabs ? <Suspense fallback={<div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}><MyPromotions /></Suspense> : null;
             case 'profile':
                 return <ProfileSettings user={state.currentUser!} onLogout={handleLogout} />;
             case 'performance':
@@ -2286,7 +2286,7 @@ const MyAccountPage: React.FC = () => {
             case 'subscription':
                  return <SubscriptionManagement userId={state.currentUser!.id} />;
             case 'measurements':
-                 return <MyMeasurements userId={state.currentUser!.id} />;
+                 return <Suspense fallback={<div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}><MyMeasurements userId={state.currentUser!.id} /></Suspense>;
             case 'viewings':
                  return hasSellerTabs ? <Suspense fallback={<div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}><ViewingRequestsTab /></Suspense> : null;
             case 'security':

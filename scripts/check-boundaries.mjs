@@ -101,7 +101,7 @@ const MODULES = [
   frontendFeature('hints'),
   frontendFeature('achievements'),
   frontendFeature('auctions'),
-  frontendFeature('open-houses'),
+  frontendFeature('open-houses', ['config/mediaConfig']),
   frontendFeature('listing-events', ['types', 'utils/currency']),
   frontendFeature('contact', ['context/AppContext']),
   frontendFeature('notifications', ['context/AppContext']),
