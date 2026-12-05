@@ -3,12 +3,15 @@
  * written before the P3-B5 split and kept unchanged after it: what it loads
  * for an agency agent and for an independent one, who counts as the owner,
  * and the sign-in gates and the conversation behind "contact".
- * The network is stubbed at `fetch`.
+ * The network is stubbed at `fetch`. After the split the hook renders inside a
+ * QueryClientProvider (a harness change; the assertions are the same).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, renderHook, waitFor } from '@testing-library/react';
+import React from 'react';
+import { act, renderHook as renderBare, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Agent } from '@/types';
-import { useAgentProfile } from '@/src/features/agents/components/useAgentProfile';
+import { useAgentProfile } from '@/src/features/agents/presentation/hooks/useAgentProfile';
 
 type TestUser = { id: string; role: string };
 const h = vi.hoisted(() => ({
@@ -64,6 +67,12 @@ beforeEach(() => {
   }));
 });
 afterEach(() => vi.unstubAllGlobals());
+
+// The hook now reads through TanStack Query, so it renders inside a fresh client (harness only).
+const renderHook = <R,>(hook: () => R) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return renderBare(hook, { wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider> });
+};
 
 const asked = (path: string) => sent.some(r => r.method === 'GET' && r.path === path);
 

@@ -5,7 +5,7 @@
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
 export {
-  createAgency, getAgencies, getAgency, getAgencyAgents, getAgencyBySlug, getAgencyJoinRequests, getFeaturedAgencies, getTopAgencies,
+  createAgency, getAgencies, getAgency, getAgencyAgents, getAgencyBySlug, getAgencyJoinRequests, getFeaturedAgencies, getPublicAgency, getTopAgencies,
   joinAgencyByInvitationCode, leaveAgency, updateAgency,
 } from './data/agencyApi';
 export type { AgencyListResponse, LeaveAgencyResult } from './data/agencyApi';

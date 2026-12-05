@@ -73,6 +73,10 @@ const TRANSITIONAL_LEGACY = {
   'utils/balkanLocations': 'Balkan country and city lists, move to src/shared in B9',
   'components/shared/AchievementsSection': 'awards list for agents and agencies, moves to the achievements feature in B9',
   'components/shared/PaymentWindow': 'checkout dialog, moves to the billing feature in B8',
+  'constants/countries': 'Balkan country table, moves to src/shared in B9',
+  'components/shared/AgentsHeroBanner': 'agents page hero, moves into the agents feature in B9',
+  'components/shared/AgentReviewForm': 'review form for agents, moves into the agents feature in B9',
+  'lib/utils': 'class-name helper (cn), moves to src/shared in B9',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -113,6 +117,12 @@ const MODULES = [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
     'services/osmService', 'components/shared/Footer', 'components/shared/Modal', 'components/shared/UserAvatar',
     'components/shared/Decorative3D', 'components/shared/AchievementsSection', 'components/shared/PaymentWindow',
+  ]),
+  frontendFeature('agents', [
+    'context/AppContext', 'types', 'constants', 'constants/countries', 'config/mediaConfig', 'utils/currency', 'utils/slug',
+    'lib/utils', 'components/shared/DefaultAvatar', 'components/shared/AchievementsSection', 'components/shared/StarRating',
+    'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Decorative3D',
+    'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
   ]),
   frontendFeature('agency-dashboard', ['context/AppContext', 'types', 'constants', 'components/shared/UserAvatar']),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),

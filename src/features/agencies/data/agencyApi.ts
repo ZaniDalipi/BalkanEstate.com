@@ -60,6 +60,15 @@ export const getAgency = async (agencyId: string): Promise<AgencyDetail> => {
 };
 
 /**
+ * The agency as anyone sees it (no token sent, so viewing it never counts as
+ * the owner's visit): for links from an agent's profile or card.
+ */
+export const getPublicAgency = async (agencyId: string): Promise<AgencyDetail | undefined> => {
+  const response = await apiRequest<{ agency?: AgencyDetail }>(`/agencies/${agencyId}`, { requiresAuth: false });
+  return response.agency;
+};
+
+/**
  * The agency page's data: the agency with its members, and its listings. Signed
  * in, the token lets the backend recognise the owner (and add them as a member).
  */
@@ -134,6 +143,7 @@ export const startAgencyCheckout = (body: {
 export const getAgencyAgents = async (agencyId: string): Promise<{ agents: Agent[] }> => {
   interface RawMember {
     _id?: string; id?: string; name?: string; email?: string; phone?: string; avatarUrl?: string; role?: string;
+    avatarOptions?: string | null; gender?: Agent['gender'];
     stats?: { rating?: number; propertiesSold?: number; activeListings?: number; totalSalesValue?: number };
   }
   const response = await apiRequest<{ agency?: { name?: string; agents?: RawMember[] } }>(`/agencies/${agencyId}`, { requiresAuth: false });
@@ -144,6 +154,8 @@ export const getAgencyAgents = async (agencyId: string): Promise<{ agents: Agent
     email: agent.email || '',
     phone: agent.phone || '',
     avatarUrl: agent.avatarUrl,
+    avatarOptions: agent.avatarOptions || null,
+    gender: agent.gender || 'male',
     role: agent.role || 'agent',
     agencyName: response.agency?.name,
     rating: agent.stats?.rating || 0,

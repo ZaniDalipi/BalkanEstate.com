@@ -15,6 +15,7 @@ export const MIGRATED = [
   'src/features/achievements',
   'src/features/agencies',
   'src/features/agency-dashboard',
+  'src/features/agents',
   'src/features/auctions',
   'src/features/blog',
   'src/features/business-directory',
@@ -64,6 +65,8 @@ const LEGACY_EXCEPTIONS = [
   'components/shared/AchievementsSection',
   // agencies (B5b): the checkout dialog; moves to billing in B8.
   'components/shared/PaymentWindow',
+  // agents (B5b): the country table, the page hero and the review form; see TRANSITIONAL_LEGACY.
+  'constants/countries', 'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

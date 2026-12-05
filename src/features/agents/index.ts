@@ -4,6 +4,5 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { leaveAgency } from './api';
-export { getAllAgents, getSavedAgents, getTopAgents } from './api/agentApi';
-export { calcScore, getAchievementBadge, SCORING_METRIC_DEFS } from './utils/agentScoring';
+export { getAllAgents, getSavedAgents, getTopAgents } from './data/agentApi';
+export { calcScore, getAchievementBadge, SCORING_METRIC_DEFS } from './domain/agentScoring';

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { LISTINGS_PER_PAGE, pageCount, pageSlice, pageWindow } from '@/src/features/agents/utils/listingPagination';
+import { LISTINGS_PER_PAGE, pageCount, pageSlice, pageWindow } from '@/src/features/agents/domain/listingPagination';
 
 const listings = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 

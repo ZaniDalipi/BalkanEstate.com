@@ -3,12 +3,15 @@
  * and kept unchanged after it: the requests it starts with, the order of the
  * agents, the client-side search, the "find me an agent" request, and an
  * agent link that is not in the list.
- * The network is stubbed at `fetch`.
+ * The network is stubbed at `fetch`. After the split the page reads through
+ * TanStack Query, so it renders inside a fresh QueryClientProvider (a harness
+ * change; the assertions are the same).
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AgentsPage from '@/src/features/agents/AgentsPage.page';
 
 const h = vi.hoisted(() => ({ dispatch: vi.fn() }));
@@ -20,7 +23,7 @@ vi.mock('@/src/components/seo', async (orig) => ({ ...(await orig<object>()), SE
 vi.mock('@/src/features/promo', async (orig) => ({ ...(await orig<object>()), AdSlot: () => null }));
 vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
 // The profile has its own tests; here it only has to be the page shown.
-vi.mock('@/src/features/agents/components/AgentProfilePage', () => ({
+vi.mock('@/src/features/agents/presentation/pages/AgentProfilePage', () => ({
   default: ({ agent }: { agent: { name: string } }) => <div>profile of {agent.name}</div>,
 }));
 
@@ -53,12 +56,14 @@ afterEach(() => vi.unstubAllGlobals());
 
 const renderAt = (url = '/agents') =>
   render(
-    <MemoryRouter initialEntries={[url]}>
-      <Routes>
-        <Route path="/agents" element={<AgentsPage />} />
-        <Route path="/agents/:agentId" element={<AgentsPage />} />
-      </Routes>
-    </MemoryRouter>,
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <MemoryRouter initialEntries={[url]}>
+        <Routes>
+          <Route path="/agents" element={<AgentsPage />} />
+          <Route path="/agents/:agentId" element={<AgentsPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 
 describe('agents page', () => {
