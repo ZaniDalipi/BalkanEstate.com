@@ -10,8 +10,8 @@ describe('showcaseMedia', () => {
     expect(showcaseMedia({ floorplan: { url: 'https://m/p.png' } }, [])).toEqual({ plan: { url: 'https://m/p.png', ratio: 4 / 3 } });
   });
 
-  it('gathers everything there is: plan, floor picture and photos (with their room tags, all of a listing’s photos)', () => {
-    const photos = Array.from({ length: 12 }, (_, i) => ({ url: `https://m/${i}.jpg`, ...(i === 0 ? { tag: 'living_room' } : {}) }));
+  it('gathers everything there is: plan, floor picture and photos (with their room tags, 35 at most)', () => {
+    const photos = Array.from({ length: 40 }, (_, i) => ({ url: `https://m/${i}.jpg`, ...(i === 0 ? { tag: 'living_room' } : {}) }));
     const media = showcaseMedia({ floorplan: { url: 'https://m/p.png' } }, [{ url: '' }, ...photos], { view: floorView });
     expect(media).toEqual({ plan: { url: 'https://m/p.png', ratio: 4 / 3 }, floor: { view: floorView }, photos: photos.slice(0, SHOWCASE_PHOTOS) });
     expect(showcaseModes(media!)).toEqual(['plan', 'floor', 'photos']);

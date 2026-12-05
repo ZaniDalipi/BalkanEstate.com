@@ -21,7 +21,7 @@ export type ShowcaseMode = 'plan' | 'floor' | 'photos';
 const ORDER: ShowcaseMode[] = ['plan', 'floor', 'photos'];
 
 /** At most this many photos get a thumbnail under the showcase (the dock scrolls). */
-export const SHOWCASE_PHOTOS = 60;
+export const SHOWCASE_PHOTOS = 35;
 
 /**
  * Gather what there is to show for an apartment (`photos` as `unitPhotos`

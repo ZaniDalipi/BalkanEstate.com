@@ -197,9 +197,9 @@ describe('GET /:slug/units/:unitId', () => {
     ]);
   });
 
-  it('shows the linked listing\'s cover, every floor plan and all its photos on a unit with none of its own', async () => {
+  it('shows the linked listing\'s cover, every floor plan and up to 35 of its photos on a unit with none of its own', async () => {
     const t = await setupPublic();
-    const photos = Array.from({ length: 17 }, (_, i) => ({ url: `https://cdn.test/${i}.jpg`, tag: 'other', floorplanSpot: { x: i, y: i, angle: 0, floor: i % 2 } }));
+    const photos = Array.from({ length: 40 }, (_, i) => ({ url: `https://cdn.test/${i}.jpg`, tag: 'other', floorplanSpot: { x: i, y: i, angle: 0, floor: i % 2 } }));
     await Property.updateOne(
       { _id: t.pending._id },
       { $set: { images: photos, imageUrl: 'https://cdn.test/cover.jpg', floorplans: [{ url: 'https://cdn.test/f1.png', label: 'Floor 1' }, { url: 'https://cdn.test/f2.png' }] } }
@@ -215,7 +215,7 @@ describe('GET /:slug/units/:unitId', () => {
     const res = await request(app).get(`${PUB}/${t.dev.slug}/units/${encodeId(String(t.unit._id))}`);
     expect(res.body.unit.floorplans).toEqual([{ url: 'https://cdn.test/f1.png', label: 'Floor 1' }, { url: 'https://cdn.test/f2.png' }]);
     const listing = res.body.listings[0];
-    expect(listing.images).toHaveLength(17);
+    expect(listing.images).toHaveLength(35);
     expect(listing.images[1]).toEqual({ url: 'https://cdn.test/1.jpg', tag: 'other', floorplanSpot: { x: 1, y: 1, angle: 0, floor: 1 } });
   });
 

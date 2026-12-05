@@ -391,8 +391,8 @@ export const listPublicUnits = async (slug: unknown) => {
 const LISTING_PUBLIC_SELECT =
   'title imageUrl images price listingType beds baths sqft netArea grossArea createdByName createdByAgencyName status isNegotiable virtualTour360Url floorplanUrl floorplans';
 
-/** Most listing photos a unit shows (a listing holds far fewer in practice). */
-const MAX_UNIT_LISTING_PHOTOS = 60;
+/** Most listing photos a unit shows. */
+const MAX_UNIT_LISTING_PHOTOS = 35;
 
 /** GET /:slug/units/:unitId → { unit, development, listings } */
 export const getPublicUnitDetail = async (slug: unknown, rawUnitId: unknown) => {
