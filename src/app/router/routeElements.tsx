@@ -175,10 +175,18 @@ export const ListingEditorRoute: React.FC<{ kind: 'sale' | 'rent' | 'edit' }> = 
     refetchOnMount: 'always',
   });
 
+  // The form edits the listing as it was when the page opened. Saving refreshes
+  // the cached listing; handing that new copy to the form re-seeded it and put
+  // the editor back over the success screen until the redirect fired (and a
+  // background refetch mid-edit would wipe the seller's changes).
+  const [opened, setOpened] = useState<{ for: string; property: Property } | undefined>(undefined);
+  const fresh = kind === 'edit' && isFetchedAfterMount ? data : undefined;
+  if (fresh && propertyId && opened?.for !== propertyId) setOpened({ for: propertyId, property: fresh });
+
   if (kind === 'edit') {
     // A listing that cannot be loaded cannot be edited: back to the search.
-    if (isError) return <Redirect to={paths.search()} keepQuery={false} />;
-    const property = isFetchedAfterMount ? data : undefined;
+    const property = opened?.for === propertyId ? opened.property : undefined;
+    if (isError && !property) return <Redirect to={paths.search()} keepQuery={false} />;
     if (!property) return <PageLoader />;
     return <SellerDashboard key={property.id} propertyToEdit={property} />;
   }
