@@ -1,20 +1,11 @@
 import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
+import type { Credential } from '../domain/credential';
 
-export interface Credential {
-  id: string;
-  type: 'license' | 'certification' | 'award' | 'membership';
-  title: string;
-  issuer: string;
-  issueNumber?: string;
-  issueDate?: string;
-  expiryDate?: string;
-  documentUrl?: string;
-  documentPublicId?: string;
-  status: 'pending' | 'verified' | 'rejected' | 'expired';
-  isPublic: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
+/** Credentials are optional: "not found" and "forbidden" read as none. */
+const isAbsent = (error: unknown): boolean => {
+  const status = (error as { statusCode?: number } | null)?.statusCode;
+  return status === 404 || status === 403;
+};
 
 export const getCredentials = async (): Promise<Credential[]> => {
   try {
@@ -23,12 +14,8 @@ export const getCredentials = async (): Promise<Credential[]> => {
       encryptResponse: true,
     });
     return data.credentials || [];
-  } catch (error: any) {
-    // Return empty array for 404 (not found) and 403 (forbidden) - credentials are optional
-    if (error?.statusCode === 404 || error?.statusCode === 403) {
-      return [];
-    }
-    // Re-throw other errors
+  } catch (error) {
+    if (isAbsent(error)) return [];
     throw error;
   }
 };
@@ -37,12 +24,8 @@ export const getAgentPublicCredentials = async (agentId: string): Promise<Creden
   try {
     const data = await apiRequest<{ credentials: Credential[] }>(`/credentials/agent/${agentId}`);
     return data.credentials || [];
-  } catch (error: any) {
-    // Return empty array for 404 (not found) and 403 (forbidden) - credentials are optional
-    if (error?.statusCode === 404 || error?.statusCode === 403) {
-      return [];
-    }
-    // Re-throw other errors
+  } catch (error) {
+    if (isAbsent(error)) return [];
     throw error;
   }
 };
@@ -89,13 +72,6 @@ export const deleteCredential = async (credentialId: string): Promise<void> => {
     requiresAuth: true,
   });
 };
-
-/**
- * True when a document is stored privately and must be opened through a
- * short-lived signed link (R2 private bucket: the stored URL points at the
- * API's /files/open/ route, which needs the auth header a plain link lacks).
- */
-export const isPrivateDocumentUrl = (url?: string): boolean => !!url && url.includes('/files/open/');
 
 /**
  * Open a privately stored document in a new tab. The tab is opened first

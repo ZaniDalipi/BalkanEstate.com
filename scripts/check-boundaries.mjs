@@ -76,6 +76,7 @@ const TRANSITIONAL_LEGACY = {
   'constants/countries': 'Balkan country table, moves to src/shared in B9',
   'components/shared/AgentsHeroBanner': 'agents page hero, moves into the agents feature in B9',
   'components/shared/AgentReviewForm': 'review form for agents, moves into the agents feature in B9',
+  'constants/phoneCountryCodes': 'phone country codes and formatting, moves to src/shared in B9',
   'lib/utils': 'class-name helper (cn), moves to src/shared in B9',
 };
 
@@ -124,6 +125,7 @@ const MODULES = [
     'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Decorative3D',
     'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
   ]),
+  frontendFeature('credentials', ['constants', 'constants/phoneCountryCodes']),
   frontendFeature('agency-dashboard', ['context/AppContext', 'types', 'constants', 'components/shared/UserAvatar']),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
   {

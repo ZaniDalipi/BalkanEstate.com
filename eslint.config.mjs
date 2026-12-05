@@ -22,6 +22,7 @@ export const MIGRATED = [
   'src/features/calculators',
   'src/features/comparison',
   'src/features/contact',
+  'src/features/credentials',
   'src/features/guides',
   'src/features/hints',
   'src/features/inquiries',
@@ -67,6 +68,8 @@ const LEGACY_EXCEPTIONS = [
   'components/shared/PaymentWindow',
   // agents (B5b): the country table, the page hero and the review form; see TRANSITIONAL_LEGACY.
   'constants/countries', 'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
+  // credentials (B5b): the phone country codes of the become-an-agent form; see TRANSITIONAL_LEGACY.
+  'constants/phoneCountryCodes',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;
