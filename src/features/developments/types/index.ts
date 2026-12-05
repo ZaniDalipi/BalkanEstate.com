@@ -470,6 +470,8 @@ export interface PublicUnit extends DevelopmentUnit {
   availabilitySource?: AvailabilitySource;
   /** Price withheld publicly; `price`/`pricePerSqm` are absent. */
   priceOnRequest?: boolean;
+  /** With `priceOnRequest`: its linked listing is "by negotiation", so the unit says so too. */
+  priceNegotiable?: boolean;
   /** Whether a published listing is attached (`primaryListingId` is then set). */
   hasListing?: boolean;
   /** Where `virtualTourUrl` comes from: the unit itself or its linked listing. */

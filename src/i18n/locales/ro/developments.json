@@ -130,7 +130,8 @@
     "connectedListings": "Anunțuri legate",
     "howMany": "Câte",
     "addMany": "Adaugă unități ({{n}})",
-    "numbersHint": "Adaugă {{numbers}}."
+    "numbersHint": "Adaugă {{numbers}}.",
+    "byNegotiation": "Preț negociabil"
   },
   "attach": {
     "title": "Legați un anunț existent",

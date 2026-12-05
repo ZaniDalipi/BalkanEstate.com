@@ -130,7 +130,8 @@
     "connectedListings": "Connected listings",
     "howMany": "How many",
     "addMany": "Add units ({{n}})",
-    "numbersHint": "Adds {{numbers}}."
+    "numbersHint": "Adds {{numbers}}.",
+    "byNegotiation": "By negotiation"
   },
   "attach": {
     "title": "Attach existing listing",

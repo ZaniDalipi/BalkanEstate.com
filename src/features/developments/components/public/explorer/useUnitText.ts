@@ -35,7 +35,9 @@ export function useUnitText() {
     (u: PublicUnit) =>
       !u.priceOnRequest && typeof u.price === 'number' && u.price > 0
         ? formatPrice(u.price, u.currency)
-        : t('unit.priceOnRequest', 'Price on request'),
+        : u.priceNegotiable
+          ? t('unit.byNegotiation', 'By negotiation')
+          : t('unit.priceOnRequest', 'Price on request'),
     [t]
   );
   const area = useCallback((u: PublicUnit) => {

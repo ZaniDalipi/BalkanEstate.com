@@ -236,6 +236,8 @@ export const toPublicUnit = (
   // A listing "by negotiation" shows no price: the unit says "Price on request".
   const onRequest = !!facts.priceWithheld || (!facts.price && unit.priceVisibility === 'on_request');
   json.priceOnRequest = onRequest;
+  // Say it as the listing does: "By negotiation", not "Price on request".
+  if (facts.priceWithheld) json.priceNegotiable = true;
   if (onRequest) {
     delete json.price;
     delete json.pricePerSqm;

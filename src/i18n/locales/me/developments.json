@@ -130,7 +130,8 @@
     "connectedListings": "Povezani oglasi",
     "howMany": "Koliko",
     "addMany": "Dodaj jedinice ({{n}})",
-    "numbersHint": "Dodaje {{numbers}}."
+    "numbersHint": "Dodaje {{numbers}}.",
+    "byNegotiation": "Po dogovoru"
   },
   "attach": {
     "title": "Povežite postojeći oglas",

@@ -130,7 +130,8 @@
     "connectedListings": "Повезани огласи",
     "howMany": "Колико",
     "addMany": "Додај јединице ({{n}})",
-    "numbersHint": "Додаје {{numbers}}."
+    "numbersHint": "Додаје {{numbers}}.",
+    "byNegotiation": "По договору"
   },
   "attach": {
     "title": "Повежите постојећи оглас",
