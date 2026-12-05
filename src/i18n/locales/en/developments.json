@@ -899,7 +899,11 @@
       "addedTitle": "Photos added",
       "added": "Photos added to the gallery: {{n}}.",
       "spotsSavedTitle": "Photos placed",
-      "spotsSaved": "Buyers now see where each photo was taken on the floor plan."
+      "spotsSaved": "Buyers now see where each photo was taken on the floor plan.",
+      "move": "Move photo {{n}}",
+      "moved": "Photo moved to position {{to}} of {{count}}.",
+      "reorderHint": "Drag photos to change their order, or use a photo’s handle with the arrow keys. The first photo leads.",
+      "savingOrder": "Saving the new order…"
     },
     "prefill": {
       "open": "Fill from one of your listings",

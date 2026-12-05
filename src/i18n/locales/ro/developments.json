@@ -906,7 +906,11 @@
       "addedTitle": "Fotografii adăugate",
       "added": "Fotografii adăugate în galerie: {{n}}.",
       "spotsSavedTitle": "Fotografii plasate",
-      "spotsSaved": "Cumpărătorii văd acum unde a fost făcută fiecare fotografie pe plan."
+      "spotsSaved": "Cumpărătorii văd acum unde a fost făcută fiecare fotografie pe plan.",
+      "move": "Mută fotografia {{n}}",
+      "moved": "Fotografia a fost mutată pe poziția {{to}} din {{count}}.",
+      "reorderHint": "Trageți fotografiile pentru a le schimba ordinea sau folosiți mânerul unei fotografii cu tastele săgeți. Prima fotografie apare prima.",
+      "savingOrder": "Se salvează noua ordine…"
     },
     "prefill": {
       "open": "Completează dintr-unul dintre anunțurile dvs.",

@@ -45,6 +45,7 @@ import { assertTypeChangeKeepsLinks, resolveLinkedUnits, unlinkEverywhere, UnitL
 import { applyToLinkedUnits, linkedIdsOf, parseAlsoLinked } from './linkedAvailability';
 import { tourUrlProblem } from './unitTour';
 import { assertUnitPhotoSpots } from './unitPhotoSpots';
+import { isGalleryPermutation } from './residenceGallery';
 
 const log = createLogger('UnitAdminService');
 
@@ -1003,6 +1004,45 @@ export const removeUnitGalleryImage = async (params: {
     targetType: 'unit',
     targetId: updated._id as mongoose.Types.ObjectId,
     metadata: { gallery: { removed: 1 } },
+  });
+  return toDashboardUnit(developmentId, updated);
+};
+
+/**
+ * Put the unit's gallery in a new order: `urls` lists every photo once.
+ * Each photo keeps everything it has (its place on the plan included). The
+ * write is guarded on the gallery as it was read, so a photo added or removed
+ * meanwhile turns it into a refusal to reload instead of a lost photo.
+ */
+export const reorderUnitGallery = async (params: {
+  development: IDevelopment;
+  actorId: Id;
+  unitId: unknown;
+  urls: unknown;
+}): Promise<DashboardUnitJSON> => {
+  const { development, actorId, urls } = params;
+  const developmentId = development._id as mongoose.Types.ObjectId;
+  const unit = await requireRefInDevelopment(DevelopmentUnit, params.unitId, developmentId, 'unitId');
+  const gallery = unit.gallery ?? [];
+  if (!isGalleryPermutation(urls, gallery)) {
+    throw new ValidationError('The order must list every photo of the unit once', { code: 'GALLERY_ORDER_INVALID', field: 'urls' });
+  }
+  if (urls.every((u, i) => u === gallery[i].url)) return toDashboardUnit(developmentId, unit);
+  const plain = (unit.toObject().gallery ?? []) as Array<{ url: string }>;
+  const byUrl = new Map(plain.map((g) => [g.url, g]));
+  const updated = await DevelopmentUnit.findOneAndUpdate(
+    { _id: unit._id, developmentId, deletedAt: LIVE, 'gallery.url': { $all: urls }, gallery: { $size: gallery.length } },
+    { $set: { gallery: urls.map((u) => byUrl.get(u)) } },
+    { new: true, runValidators: true }
+  );
+  if (!updated) throw new ValidationError('The photos changed meanwhile; reload and try again', { code: 'GALLERY_ORDER_INVALID', field: 'urls' });
+  await recordDevelopmentAudit({
+    developmentId,
+    action: 'unit.update',
+    actorId,
+    targetType: 'unit',
+    targetId: updated._id as mongoose.Types.ObjectId,
+    metadata: { gallery: { reordered: true } },
   });
   return toDashboardUnit(developmentId, updated);
 };

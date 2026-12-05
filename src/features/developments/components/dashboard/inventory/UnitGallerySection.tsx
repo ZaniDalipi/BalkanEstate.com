@@ -1,10 +1,7 @@
 import React, { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X } from 'lucide-react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
-import { cn } from '@/src/lib/utils';
 import { useUnitAdmin } from '../../../hooks/useUnitAdmin';
 import type { DashboardUnit, UnitImage } from '../../../types';
 import { GALLERY_MAX_TOTAL, checkGalleryFiles, type GalleryFileProblem } from './galleryFiles';
@@ -12,6 +9,8 @@ import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { UnitPhotoSpotsButton } from './UnitPhotoSpotsButton';
 import { GalleryAddButton } from './GalleryAddButton';
 import { usePlacePhotosFlow } from './usePlacePhotosFlow';
+import { UnitGalleryGrid } from './gallery/UnitGalleryGrid';
+import { useUnitGalleryOrder } from './gallery/useUnitGalleryOrder';
 
 interface UnitGallerySectionProps {
   developmentId: string;
@@ -31,9 +30,9 @@ interface UnitGallerySectionProps {
 }
 
 /**
- * A unit's photo gallery: thumbnails with a remove button each, and a
- * multi-file "Add photos" picker, and placing photos on the floor plan.
- * All act immediately (separate from Save).
+ * A unit's photo gallery: thumbnails to put in order by dragging, each with
+ * a remove button, a multi-file "Add photos" picker, and placing photos on
+ * the floor plan. All act immediately (separate from Save).
  */
 export const UnitGallerySection: React.FC<UnitGallerySectionProps> = ({ developmentId, unitId, gallery, canUpload, canRemove, onUnit, preparePlan }) => {
   const { t } = useTranslation('developments');
@@ -44,7 +43,8 @@ export const UnitGallerySection: React.FC<UnitGallerySectionProps> = ({ developm
   const { addGalleryImages, isUploadingGallery, removeGalleryImage, isRemovingGalleryImage } = useUnitAdmin(developmentId);
   const [error, setError] = useState<string | null>(null);
   const remaining = Math.max(0, GALLERY_MAX_TOTAL - gallery.length);
-  const busy = isUploadingGallery || isRemovingGalleryImage;
+  const order = useUnitGalleryOrder(developmentId, unitId, gallery, onUnit);
+  const busy = isUploadingGallery || isRemovingGalleryImage || order.saving;
   const picker = useRef<HTMLInputElement>(null);
   const placing = usePlacePhotosFlow({
     photoCount: gallery.length,
@@ -111,29 +111,15 @@ export const UnitGallerySection: React.FC<UnitGallerySectionProps> = ({ developm
       {gallery.length === 0 ? (
         <p className="mb-2 text-sm text-slate-500">{t('inventory.gallery.none', 'No photos yet.')}</p>
       ) : (
-        <ul className="mb-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-          {gallery.map((img, i) => (
-            <li key={`${img.url}-${i}`} className="relative overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
-              <img
-                src={optimizeImageUrl(img.url, { width: 240, height: 180, crop: 'fill' })}
-                alt={t('inventory.gallery.alt', 'Unit photo {{n}}', { n: i + 1 })}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              {canRemove && (
-                <button
-                  type="button"
-                  onClick={() => onRemove(i)}
-                  disabled={busy}
-                  aria-label={t('inventory.gallery.remove', 'Remove photo {{n}}', { n: i + 1 })}
-                  className="absolute right-1 top-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow hover:bg-white hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 sm:h-9 sm:w-9"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
+        <UnitGalleryGrid
+          photos={order.photos}
+          canReorder={canUpload && gallery.length > 1}
+          canRemove={canRemove}
+          disabled={busy}
+          saving={order.saving}
+          onReorder={order.save}
+          onRemove={onRemove}
+        />
       )}
       {canUpload && (
         <GalleryAddButton ref={picker} busy={busy} full={remaining === 0} uploading={isUploadingGallery} onPick={onPick} onOpen={placing.forget} />
@@ -154,7 +140,7 @@ export const UnitGallerySection: React.FC<UnitGallerySectionProps> = ({ developm
           />
         </div>
       )}
-      {error && <p role="alert" className="mt-2 text-sm text-red-600">{error}</p>}
+      {(error || order.error) && <p role="alert" className="mt-2 text-sm text-red-600">{error ?? apiText.text(order.error)}</p>}
     </section>
   );
 };

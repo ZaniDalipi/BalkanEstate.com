@@ -906,7 +906,11 @@
       "addedTitle": "Fotografije dodane",
       "added": "Fotografija dodano u galeriju: {{n}}.",
       "spotsSavedTitle": "Fotografije postavljene",
-      "spotsSaved": "Kupci sada vide gdje je svaka fotografija snimljena na tlocrtu."
+      "spotsSaved": "Kupci sada vide gdje je svaka fotografija snimljena na tlocrtu.",
+      "move": "Pomakni fotografiju {{n}}",
+      "moved": "Fotografija je pomaknuta na mjesto {{to}} od {{count}}.",
+      "reorderHint": "Povucite fotografije da promijenite redoslijed ili upotrijebite ručicu fotografije sa strelicama. Prva fotografija prikazuje se prva.",
+      "savingOrder": "Spremanje novog redoslijeda…"
     },
     "prefill": {
       "open": "Ispuni iz jednog od vaših oglasa",

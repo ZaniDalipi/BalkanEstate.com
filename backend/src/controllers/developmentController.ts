@@ -611,6 +611,21 @@ export const deleteUnitGalleryImage = async (req: Request, res: Response): Promi
   }
 };
 
+/** PATCH /:developmentId/units/:unitId/gallery/order — body `{ urls }`: every photo once, in the new order. */
+export const reorderUnitGallery = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const unit = await unitAdmin.reorderUnitGallery({
+      development: req.development!,
+      actorId: currentUser(req)._id as mongoose.Types.ObjectId,
+      unitId: req.params.unitId,
+      urls: (req.body as { urls?: unknown } | undefined)?.urls,
+    });
+    res.json({ unit });
+  } catch (error) {
+    sendServiceError(res, error, 'reorder unit gallery');
+  }
+};
+
 /** PATCH /:developmentId/units/:unitId/gallery/spots — body `{ spots: [{ url, spot: { x, y, angle } | null }] }` */
 export const updateUnitGallerySpots = async (req: Request, res: Response): Promise<void> => {
   try {

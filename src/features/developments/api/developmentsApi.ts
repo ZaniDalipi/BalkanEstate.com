@@ -376,6 +376,10 @@ export const deleteUnitGalleryImage = (
 ): Promise<{ unit: DashboardUnit }> =>
   apiRequest(`${DASH}/${developmentId}/units/${unitId}/gallery/${index}`, { method: 'DELETE', requiresAuth: true });
 
+/** Put the unit's photos in a new order: `urls` lists every photo once. */
+export const reorderUnitGallery = (developmentId: string, unitId: string, urls: string[]): Promise<{ unit: DashboardUnit }> =>
+  apiRequest(`${DASH}/${developmentId}/units/${unitId}/gallery/order`, { method: 'PATCH', body: { urls }, requiresAuth: true });
+
 /** Place gallery photos on the unit's floor plan (or take them off, with `spot: null`). */
 export const setUnitGallerySpots = (
   developmentId: string,

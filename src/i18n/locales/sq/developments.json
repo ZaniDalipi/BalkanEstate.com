@@ -899,7 +899,11 @@
       "addedTitle": "Fotot u shtuan",
       "added": "Foto të shtuara në galeri: {{n}}.",
       "spotsSavedTitle": "Fotot u vendosën",
-      "spotsSaved": "Blerësit tani shohin ku është bërë secila foto në planimetri."
+      "spotsSaved": "Blerësit tani shohin ku është bërë secila foto në planimetri.",
+      "move": "Zhvendos foton {{n}}",
+      "moved": "Fotoja u zhvendos në pozicionin {{to}} nga {{count}}.",
+      "reorderHint": "Tërhiqni fotot për të ndryshuar renditjen, ose përdorni dorezën e fotos me tastet me shigjeta. Fotoja e parë del e para.",
+      "savingOrder": "Po ruhet renditja e re…"
     },
     "prefill": {
       "open": "Plotëso nga një prej njoftimeve tuaja",
