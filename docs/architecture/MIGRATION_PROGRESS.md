@@ -95,6 +95,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 | Privacy preload fix | 3 | `efc4c9b` | 2 | build: −52 kB downloaded up front; smoke 0 errors | see "Fixed after B3" |
 | P3-B4 Engagement, Tier B | 3 | `5e8ccd8`, `5b034a9`, `1fbcb7f`, `7cae479`, `bc54a5b`, `1e4c1d1`, `f6a5cfa`, `46e0664`, `943ce61`, (docs) | 217 | type-check 0; lint clean; boundaries OK (17 layered modules); vitest 446 files / 3,322 tests, 0 failing; build OK; 59-route smoke 0 errors; signed-in pass 17/17; E2E: no new failure | saved state left `AppContext`; dead saved hooks, `useFavorites`, `propertyKeys.favorites` and `sendAreaSearchInquiry` deleted |
 | P3-B5a Business directory, Tier B | 3 | `6a49e8801`, (refactor + docs) | ~120 | type-check 0; lint clean; boundaries OK (18 layered modules); vitest 450 files / 3,344 tests, 0 failing; build OK (−29 kB JS); 59-route smoke 0 errors; signed-in pass 20/20 | Create and Edit forms merged into one; `MyBusinessListings` moved in; barrels removed |
+| P3-B5b Agencies, agents, agency dashboard, credentials, Tier B | 3 | `ede3d102d` (tests), `bcc6b61cb`, `df8888dcf`, `bcc6b61cb`, `3bf6b233d`, `e26e1eba0`, `90ae4e044`, `78bc68783`, `2a6797b26`, (docs) | ~500 | type-check 0; lint clean; boundaries OK (22 layered modules); vitest 475 files / 3,548 tests, 0 failing; build OK (entry −1.5 kB); 59-route smoke 0 errors; signed-in pass 9/9; targeted E2E: no new failure | `leaveAgency` once; agencies ↔ dashboard cycle broken; 7 big files split; `AgentLicenseModal` and 4 agency dialogs moved in |
 
 ## Phase 3 — current state (resume here)
 
@@ -209,7 +210,7 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - Account → My Businesses lists it; Edit opens in place filled from the listing; clearing the description and hiding it sends `PUT` with `description: ''` and `isActive: false`; the card says Inactive; re-enabling sends `isActive: true` and keeps the clear.
 - The directory asks for `page=1&limit=20`; the Individuals tab sets the URL and `listingType=individual`; the map shows "1 on map"; no uncaught page errors.
 
-**B5b in progress (resume here).** Characterization tests on the old code: `ede3d102d` (the agency page's role matrix, the agencies list, agents, the dashboard layout, scoring golden values).
+**B5b done.** Characterization tests on the old code: `ede3d102d` (the agency page's role matrix, the agencies list, agents, the dashboard layout, scoring golden values).
 
 *Done, commit "refactor(agencies)": `agencies` is layered (Tier B) and registered in `MIGRATED` and `MODULES`.*
 - `domain/`: types, permissions, members, coupons, gradient (one preset list, replacing 3 copies), edit form, stats, geocode, scoring, leave-agency, join requests, plus `agencyManagement`, `agencyDirectory`, `enterprisePlan`, `agencyCheckout`. The scoring's icon names are a local `ScoringIcon` union (domain may not import the illustrations).
@@ -264,7 +265,12 @@ The 15,143.8 kB in PILOT_IMPLEMENTATION.md was measured another way and is not c
 - +4 test files (`credentialRules`, `agentLicenseForm`, `credentialsSection`, `agentLicenseModal`).
 - Validation at `78bc68783`: type-check 0; lint clean; boundaries OK (22 layered modules).
 
-*Next in B5b:* step 7, the full validation (vitest, build against B5a: entry 212,941 B, eager 1,847,621 B; 285 prerendered, 152 sitemap URLs; smoke; targeted E2E `agency-detail`, `agent-profile`).
+*Step 7, validation of B5b (done):*
+- type-check 0; lint clean; boundaries OK (22 layered modules); vitest 475 files (1 skipped) / 3,548 tests, 0 failing.
+- **Build found one regression, fixed in `2a6797b26`:** the agency route element (main entry) imported `getAgencyBySlug` from `agencyApi`, so Rollup put the whole module (every agency endpoint) in the entry, +1.9 kB. The lookup is now `data/agencyBySlugApi.ts`. After the fix: main entry 212,941 → **211,478 B**; downloaded up front 1,847,621 → **1,846,162 B**, the same preloads; JS chunks 253 → 262 (the splits), their summed size 15,115.3 → 15,105.8 kB (same method on both logs); the same 7 re-export warnings, none new; 285 prerendered files, 152 sitemap URLs.
+- **Smoke (59 routes, `vite preview`):** 0 errors. Against a rebuild of B5a (`5b55c563a`) run the same day, page text matches except: home (its rotating destinations differ run to run) and `/agents`, `/agents/a1`: with no backend the old page showed "No agents found" at once, the new one shows its loading state for ~7.8 s first. **Intended:** the directory is now a query, and queries follow the site-wide retry policy (3 retries, 1/2/4 s) like every other list. Measured: the empty state appears after 7,787 ms.
+- **Signed-in pass** (dev server + local backend, in-memory DB seeded with products, dev admin, agencies, properties; placeholder secrets), Playwright, 9/9: the agencies list shows the seeded agencies; the agency page loads by slug and shows its name, also signed in as the seeded owner; the agents directory asks for `limit=100` and settles; the account page renders for the agent; no uncaught page errors.
+- **Targeted E2E** (`agency-detail`, `agent-profile`; Chromium and mobile): per browser 2 passed, 15 skipped, 1 failed, exactly as B4. The failure is the pre-existing "edit button when not logged in" (it reads `localStorage` before any page loads). The agency-detail tests skip because their card selector expects links and the cards are buttons (as before B5).
 Agencies files still over 150 lines, left for a later pass (each one job, no clear seam yet): `FeaturedSubscriptionCard` 361, `FeaturedSubscriptionDialog` 340, `InvitationCodeModal` 333, `FeaturedAgencies` 273, `AgencyJoinRequestsModal` 252, `AgenciesHeroBanner` 232, `AgencyBadge` 203.
 
 **Then:** B5c, a new `account` feature. See the plan in FRONTEND_MIGRATION_PLAN.md.
@@ -272,6 +278,9 @@ Agencies files still over 150 lines, left for a later pass (each one job, no cle
 **Then:** B6–B9 per FRONTEND_MIGRATION_PLAN.md.
 
 **Open items:**
+- The global query `retry` (`src/app/config/queryClient.ts`) reads `error.response.status`, which the HTTP client never sets (it sets `statusCode`), so 401/403/404 are retried 3 times too. Pre-existing; a fix changes behaviour site-wide, so it is left for a separate change.
+- `e2e/agency-detail.spec.ts` looks for `a[href*="/agencies/"]` cards and skips everything when there are none: the cards are buttons. Pre-existing; give the cards a `data-testid="agency-card"` or make them links.
+- agencies files still over 150 lines (listed above); `AgentEditModal` (agents) is also over 150 lines.
 - Merging the two socket clients (B7).
 - `services/apiService` still has `getMyData`, `getFavorites`, `getSavedSearches` (used by the session; they move with auth in B8, where `getMyData` can call the saved feature's loaders: today that would make a cycle through `properties`).
 - `AgentInquiryModal` is 214 lines; split further if it grows.

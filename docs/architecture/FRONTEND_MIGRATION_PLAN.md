@@ -35,7 +35,7 @@
 | B2 | Tier A for all features: curated public APIs, page and lazy entries, deep-import codemod, dead files deleted, legacy files classified | **Done** (45 features; `onboarding` was dead and is deleted) |
 | B3 | Standalone tools: calculators, valuation, room-styler, videos, comparison, guides, legal, hints, achievements | **Done** (one commit per feature; `achievements` stays its own feature: it is the awards API, unrelated to UI hints) |
 | B4 | Engagement: saved (out of `AppContext`), notifications, inquiries + contact, open-houses, listing-events, auctions | **Done** (saved homes/searches live only in the query cache, seeded at sign-in; full E2E run: no new failure; details in MIGRATION_PROGRESS.md) |
-| B5 | Participants: agencies, agents, agency-dashboard, business-directory, credentials, a new `account` feature | **In progress**: B5a (business-directory) done; B5b (agencies, agents, agency-dashboard, credentials) and B5c (account) next |
+| B5 | Participants: agencies, agents, agency-dashboard, business-directory, credentials, a new `account` feature | **In progress**: B5a (business-directory) and B5b (agencies, agents, agency-dashboard, credentials) done; B5c (account) next |
 | B6 | Core marketplace: properties (+ property-details, rental, comparison), seller, search + villas | Pending |
 | B7 | Advanced: developments, map, listing-sources (one socket client) | Pending |
 | B8 | Critical: auth, billing (pricing + subscription + payments), messaging + conversations, analytics + view-stats, admin, promotions/promo, cities/market-pages, home | Pending |
