@@ -24,7 +24,7 @@ import { toObjectId } from './developmentRefs';
 import { resolveEffectiveAvailability } from './unitAvailability';
 import { publicResidenceFilter } from './billing/publicResidenceFilter';
 import { effectiveTour } from './unitTour';
-import { listingCover, listingPhotoSpot, listingPlans, type ListingMediaSource } from './unitListingMedia';
+import { listingCover, listingPhotoSpot, listingPlans, listingUnitFacts, type ListingFactsSource, type ListingMediaSource } from './unitListingMedia';
 import { isPropertyImageTag } from '../../config/propertyImageTags';
 import { loadOwnerAgency, resolveCompany } from './residenceCompany';
 import { loadLinkedBusiness } from './builderBusiness';
@@ -110,10 +110,10 @@ const publicBuilder = (b: IDevelopment['builder']): Record<string, unknown> | un
   return plain;
 };
 
-type ListingLite = { _id: mongoose.Types.ObjectId; status?: string; virtualTour360Url?: string } & ListingMediaSource;
+type ListingLite = { _id: mongoose.Types.ObjectId; status?: string; virtualTour360Url?: string } & ListingMediaSource & ListingFactsSource;
 
-/** What a unit needs from each listing: its status, tour, cover and floor plans. */
-const LISTING_LITE_SELECT = 'status virtualTour360Url imageUrl floorplanUrl floorplans';
+/** What a unit needs from each listing: its status, tour, cover, floor plans and figures. */
+const LISTING_LITE_SELECT = 'status virtualTour360Url imageUrl floorplanUrl floorplans listingType price beds baths sqft netArea grossArea';
 
 /** One batched status lookup for every listing attached to the given units. */
 const loadListingStatuses = async (units: IDevelopmentUnit[]): Promise<Map<string, ListingLite>> => {
@@ -210,7 +210,30 @@ export const toPublicUnit = (
   json.linkedUnitIds = (ctx.links?.comesWith.get(id) ?? []).map(encodeId);
   json.soldWithUnitIds = (ctx.links?.soldWith.get(id) ?? []).map(encodeId);
 
-  const onRequest = unit.priceVisibility === 'on_request';
+  // The linked (primary) listing is authoritative for the apartment's figures:
+  // its beds, baths, area and, for a sale, its price replace the unit's own.
+  const primaryListing = primary ? ctx.listings.get(primary) : undefined;
+  const facts = listingUnitFacts(primaryListing);
+  if (facts.beds !== undefined) json.beds = facts.beds;
+  if (facts.baths !== undefined) json.baths = facts.baths;
+  if (facts.area) {
+    json.totalArea = facts.area.totalArea;
+    if (facts.area.netArea) json.netArea = facts.area.netArea;
+    else delete json.netArea;
+    if (facts.area.grossArea) json.grossArea = facts.area.grossArea;
+    else delete json.grossArea;
+  }
+  if (facts.price) {
+    // The listing publishes its price anyway, so the unit shows it too.
+    json.price = facts.price;
+    json.currency = 'EUR';
+    const area = (json.totalArea ?? json.netArea ?? json.grossArea) as number | undefined;
+    if (area && area > 0) json.pricePerSqm = Math.round(facts.price / area);
+    else delete json.pricePerSqm;
+  }
+  if (facts.beds !== undefined || facts.baths !== undefined || facts.area || facts.price) json.factsSource = 'listing';
+
+  const onRequest = !facts.price && unit.priceVisibility === 'on_request';
   json.priceOnRequest = onRequest;
   if (onRequest) {
     delete json.price;
@@ -228,7 +251,6 @@ export const toPublicUnit = (
   // so the list carries it too; description and gallery stay detail-only.
   // A unit with no plan or photo of its own shows its listing's: the plan
   // (every floor of it in the detail) and, on its card, the listing's cover.
-  const primaryListing = primary ? ctx.listings.get(primary) : undefined;
   const floorplan = stripImage(unit.floorplan);
   const borrowedPlans = floorplan ? [] : listingPlans(primaryListing);
   if (floorplan) {
@@ -353,23 +375,21 @@ export const listPublicUnits = async (slug: unknown) => {
   const ctx: UnitContext = { listings, buildingName: maps.buildingName, entranceName: maps.entranceName, floorById: maps.floorById, links: linkMaps(units) };
   const projected = units.map((u) => toPublicUnit(u, ctx));
 
-  // Price range over publicly priced units only.
-  const priced = units.filter(
-    (u) => u.priceVisibility !== 'on_request' && typeof u.price === 'number' && u.price > 0
-  );
+  // Price range over publicly priced units only, as buyers see them (a linked listing's price included).
+  const priced = projected.filter((u) => !u.priceOnRequest && typeof u.price === 'number' && u.price > 0);
   const prices = priced.map((u) => u.price as number);
   const summary = {
     total: projected.length,
     available: projected.filter((u) => u.availability === 'available').length,
     priceMin: prices.length ? Math.min(...prices) : null,
     priceMax: prices.length ? Math.max(...prices) : null,
-    currency: priced[0]?.currency ?? 'EUR',
+    currency: (priced[0]?.currency as string | undefined) ?? 'EUR',
   };
   return { units: projected, summary };
 };
 
 const LISTING_PUBLIC_SELECT =
-  'title imageUrl images price listingType beds baths sqft createdByName createdByAgencyName status isNegotiable virtualTour360Url floorplanUrl floorplans';
+  'title imageUrl images price listingType beds baths sqft netArea grossArea createdByName createdByAgencyName status isNegotiable virtualTour360Url floorplanUrl floorplans';
 
 /** Most listing photos a unit shows (a listing holds far fewer in practice). */
 const MAX_UNIT_LISTING_PHOTOS = 60;
@@ -409,6 +429,13 @@ export const getPublicUnitDetail = async (slug: unknown, rawUnitId: unknown) => 
         images: l.images,
         floorplanUrl: l.floorplanUrl,
         floorplans: l.floorplans,
+        listingType: l.listingType,
+        price: l.price,
+        beds: l.beds,
+        baths: l.baths,
+        sqft: l.sqft,
+        netArea: l.netArea,
+        grossArea: l.grossArea,
       },
     ])
   );

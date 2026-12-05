@@ -1,4 +1,4 @@
-import { listingCover, listingPhotoSpot, listingPlans } from '../../services/developments/unitListingMedia';
+import { listingCover, listingPhotoSpot, listingPlans, listingUnitFacts } from '../../services/developments/unitListingMedia';
 
 describe('unit listing media', () => {
   it('takes the listing cover, else its first photo', () => {
@@ -22,5 +22,14 @@ describe('unit listing media', () => {
     expect(listingPhotoSpot({ x: 10, y: 20, angle: 90, floor: 2 })).toEqual({ x: 10, y: 20, angle: 90, floor: 2 });
     expect(listingPhotoSpot({ x: '10', y: 20, angle: 90 })).toBeUndefined();
     expect(listingPhotoSpot(null)).toBeUndefined();
+  });
+
+  it('takes the listing\'s figures, and its price only for a sale', () => {
+    expect(listingUnitFacts({ listingType: 'sale', price: 250000.4, beds: 2, baths: 0, sqft: 100, netArea: 90 })).toEqual({
+      beds: 2, baths: 0, area: { totalArea: 100, netArea: 90 }, price: 250000,
+    });
+    expect(listingUnitFacts({ listingType: 'rent', price: 900, beds: 1 })).toEqual({ beds: 1 });
+    expect(listingUnitFacts({ listingType: 'sale', price: 0, sqft: 0, beds: -1 })).toEqual({});
+    expect(listingUnitFacts(undefined)).toEqual({});
   });
 });

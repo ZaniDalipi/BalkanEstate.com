@@ -474,6 +474,8 @@ export interface PublicUnit extends DevelopmentUnit {
   tourSource?: 'unit' | 'listing';
   /** For a parking spot / storage room: the units it is sold with. */
   soldWithUnitIds?: string[];
+  /** `listing`: beds, baths, area and (for a sale) price come from its linked listing, which is authoritative. */
+  factsSource?: 'listing';
   /** The card's photo: its own first photo, else its linked listing's cover. */
   coverUrl?: string;
   /** Whose plan `floorplan` is: the unit's own, or its linked listing's (when it has none). */
