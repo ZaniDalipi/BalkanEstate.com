@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -47,5 +47,27 @@ describe('ListingEditorRoute (edit)', () => {
     expect(await screen.findByText('editing: Notary office, Skopje')).toBeInTheDocument();
     expect(getProperty).toHaveBeenCalledWith('p1');
     expect(screen.queryByText('editing: no venue')).not.toBeInTheDocument();
+  });
+
+  it('keeps editing the listing it opened when the cached copy is refreshed after a save', async () => {
+    const client = new QueryClient();
+    render(
+      <QueryClientProvider client={client}>
+        <MemoryRouter initialEntries={['/edit-listing/p1']}>
+          <Routes>
+            <Route path="/edit-listing/:propertyId" element={<React.Suspense fallback={null}><ListingEditorRoute kind="edit" /></React.Suspense>} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>
+    );
+    expect(await screen.findByText('editing: Notary office, Skopje')).toBeInTheDocument();
+    // Saving refreshes the listing in the cache; the form (and its success
+    // screen) must not be handed the new copy and reset to the editor.
+    await act(async () => {
+      client.setQueryData(['properties', 'detail', 'p1'], { ...full, auction: { ...full.auction, location: 'Saved venue' } });
+      await new Promise((resolve) => setTimeout(resolve, 20)); // let the query notify its observers
+    });
+    expect(screen.getByText('editing: Notary office, Skopje')).toBeInTheDocument();
+    expect(screen.queryByText('editing: Saved venue')).not.toBeInTheDocument();
   });
 });
