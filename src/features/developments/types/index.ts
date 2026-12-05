@@ -84,6 +84,8 @@ export interface Development {
   coverImage?: string;
   /** Lists only: the cover, else the first gallery photo, else the first published explorer picture. */
   previewImage?: string;
+  /** Lists only: the lowest price a buyer sees on its homes (a linked sale listing's price included), when any is shown. */
+  priceFrom?: number;
   /** More photos of the residence, in the owner's order (at most 15). */
   gallery?: DevelopmentPhoto[];
   /** Whether buyers may send an inquiry about a unit that has no linked listing. */

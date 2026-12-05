@@ -9,7 +9,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const full = { id: 'p1', title: 'Full', auction: { startsAt: '2026-12-12T11:00:00.000Z', mode: 'in_person', location: 'Notary office, Skopje' } };
-const getProperty = vi.fn(async () => full);
+const getProperty = vi.fn(async (_id: string) => full);
 vi.mock('@/src/features/properties/api', () => ({
   getProperty: (id: string) => getProperty(id),
   propertyKeys: { detail: (id: string) => ['properties', 'detail', id] },

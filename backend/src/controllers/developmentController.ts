@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { loadResidenceCardFacts, withCardFacts } from '../services/developments/residenceCardFacts';
 import mongoose from 'mongoose';
 import { IUser } from '../models/User';
 import Development from '../models/Development';
@@ -385,9 +386,11 @@ export const listPublic = async (req: Request, res: Response): Promise<void> => 
       Development.find(query).sort({ publishedAt: -1 }).skip(skip).limit(limit),
       Development.countDocuments(query),
     ]);
-    const previews = await listPreviewImages(items);
+    const [previews, facts] = await Promise.all([listPreviewImages(items), loadResidenceCardFacts(items.map((d) => d._id))]);
     res.json({
-      developments: items.map((d) => ({ ...toPublicDevelopment(d), ...(previews.get(String(d._id)) ? { previewImage: previews.get(String(d._id)) } : {}) })),
+      developments: items.map((d) =>
+        withCardFacts({ ...toPublicDevelopment(d), ...(previews.get(String(d._id)) ? { previewImage: previews.get(String(d._id)) } : {}) }, facts.get(String(d._id)))
+      ),
       total,
     });
   } catch (error) {

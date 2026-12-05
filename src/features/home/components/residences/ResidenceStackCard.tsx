@@ -6,6 +6,7 @@ import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import type { Development } from '@/src/features/developments/types';
 import { residencePhotos } from '@/src/features/developments/utils/residencePhotos';
+import { formatPrice } from '@/src/features/developments/utils/format';
 
 /**
  * A residence as a big photo card for the home page stack: its cover (or
@@ -50,6 +51,7 @@ export const ResidenceStackCard: React.FC<{ development: Development }> = ({ dev
           <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
           {[d.city, d.country].filter(Boolean).join(', ')}
           {d.builder?.name && <span className="text-white/70"> · {t('home:residences.builtBy', { name: d.builder.name, defaultValue: 'Built by {{name}}' })}</span>}
+          {d.priceFrom ? <span className="text-white/70"> · {t('developments:immersive.priceFrom', { price: formatPrice(d.priceFrom), defaultValue: 'From {{price}}' })}</span> : null}
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           {units > 0 && (

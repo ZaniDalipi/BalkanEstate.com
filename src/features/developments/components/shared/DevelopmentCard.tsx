@@ -5,6 +5,7 @@ import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
 import { cn } from '@/src/lib/utils';
 import type { Development } from '../../types';
 import { StatusPill } from './Badges';
+import { formatPrice } from '../../utils/format';
 
 interface DevelopmentCardProps {
   development: Development;
@@ -78,6 +79,11 @@ export const DevelopmentCard: React.FC<DevelopmentCardProps> = ({
             {country ? `, ${country}` : ''}
           </span>
         </p>
+        {development.priceFrom ? (
+          <p className="text-sm font-semibold text-foreground">
+            {t('immersive.priceFrom', { price: formatPrice(development.priceFrom), defaultValue: 'From {{price}}' })}
+          </p>
+        ) : null}
         <div className="mt-1 flex items-center gap-4 text-xs text-muted-foreground">
           <span className="rounded-full bg-muted px-2 py-0.5">{t(`category.${category}`)}</span>
           <span className="flex items-center gap-1">

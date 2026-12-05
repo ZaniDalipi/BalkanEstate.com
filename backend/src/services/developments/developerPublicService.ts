@@ -10,6 +10,7 @@
  * account id ever leaves.
  */
 import mongoose from 'mongoose';
+import { loadResidenceCardFacts, withCardFacts } from './residenceCardFacts';
 import Development, { IDevelopment } from '../../models/Development';
 import { NotFoundError } from './developmentListingService';
 import { listPreviewImages, loadPublishedDevelopment, toPublicDevelopment } from './developmentPublicService';
@@ -33,10 +34,10 @@ const isSameAccount = (a: IDevelopment, b: IDevelopment): boolean =>
 
 /** Residences as list cards: the public projection with the picture lists use. */
 const asCards = async (residences: IDevelopment[]) => {
-  const previews = await listPreviewImages(residences);
+  const [previews, facts] = await Promise.all([listPreviewImages(residences), loadResidenceCardFacts(residences.map((d) => d._id))]);
   return residences.map((d) => {
     const preview = previews.get(String(d._id));
-    return { ...toPublicDevelopment(d), ...(preview ? { previewImage: preview } : {}) };
+    return withCardFacts({ ...toPublicDevelopment(d), ...(preview ? { previewImage: preview } : {}) }, facts.get(String(d._id)));
   });
 };
 
