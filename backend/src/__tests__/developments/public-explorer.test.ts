@@ -237,6 +237,20 @@ describe('GET /:slug/units/:unitId', () => {
     expect(detail.body.unit).toMatchObject({ beds: 2, baths: 2, totalArea: 100, price: 250000 });
   });
 
+  it('says "price on request" while its linked listing is by negotiation, and shows the price again after', async () => {
+    const t = await setupPublic();
+    await DevelopmentUnit.updateOne({ _id: t.unit._id }, { $set: { price: 150000, priceVisibility: 'public' } });
+    await Property.updateOne({ _id: t.pending._id }, { $set: { price: 1500000, isNegotiable: true } });
+    const a1 = async () => (await request(app).get(`${PUB}/${t.dev.slug}/units`)).body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    const negotiable = await a1();
+    expect(negotiable.priceOnRequest).toBe(true);
+    expect(negotiable).not.toHaveProperty('price');
+    expect(negotiable).not.toHaveProperty('pricePerSqm');
+
+    await Property.updateOne({ _id: t.pending._id }, { $set: { isNegotiable: false } });
+    expect(await a1()).toMatchObject({ priceOnRequest: false, price: 1500000 });
+  });
+
   it('never shows a rent as the unit\'s price', async () => {
     const t = await setupPublic();
     await DevelopmentUnit.updateOne({ _id: t.unit._id }, { $set: { price: 150000, priceVisibility: 'on_request' } });

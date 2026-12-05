@@ -3,6 +3,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { propertyKeys, updateProperty } from '../api';
+import { refreshResidenceViews } from '@/src/features/developments/api/refreshResidenceViews';
 import type { Property } from '@/types';
 
 /**
@@ -62,6 +63,7 @@ export function useUpdateProperty() {
         queryKey: propertyKeys.myListings(),
         refetchType: 'active',
       });
+      void refreshResidenceViews(queryClient);
     },
   });
 

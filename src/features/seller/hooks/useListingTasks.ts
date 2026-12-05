@@ -3,6 +3,8 @@
 // result (a short confirmation, or the reason it failed with a way to retry).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { queryClient } from '@/src/app/config/queryClient';
+import { refreshResidenceViews } from '@/src/features/developments/api/refreshResidenceViews';
 import type { TextRef } from '../utils/listingActions';
 import {
   isRetryable, listingActionErrorText, listingActionSuccessText, readApiFailure,
@@ -71,6 +73,8 @@ export function useListingTasks() {
       let result: ListingFeedback | null = null;
       try {
         await work();
+        // Renewed, sold, rented, moved, deleted: a residence unit showing this listing changes with it.
+        void refreshResidenceViews(queryClient);
         const text = listingActionSuccessText(task);
         result = text ? { kind: 'success', task, text } : null;
       } catch (error: unknown) {

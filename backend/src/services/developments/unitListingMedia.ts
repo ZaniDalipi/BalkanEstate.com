@@ -50,6 +50,8 @@ export const listingPhotoSpot = (raw: unknown): { x: number; y: number; angle: n
 export interface ListingFactsSource {
   listingType?: string;
   price?: unknown;
+  /** "By negotiation": the listing shows no price. */
+  isNegotiable?: unknown;
   beds?: unknown;
   baths?: unknown;
   sqft?: unknown;
@@ -65,6 +67,8 @@ export interface ListingUnitFacts {
   area?: { totalArea: number; netArea?: number; grossArea?: number };
   /** A sale listing's asking price, in euros (listing prices are). A rent is no unit price. */
   price?: number;
+  /** A sale listing "by negotiation": it shows no price, so neither does the unit. */
+  priceWithheld?: true;
 }
 
 const positive = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : undefined);
@@ -87,6 +91,10 @@ export const listingUnitFacts = (l: ListingFactsSource | undefined): ListingUnit
     const net = positive(l.netArea);
     const gross = positive(l.grossArea);
     facts.area = { totalArea: total, ...(net ? { netArea: net } : {}), ...(gross ? { grossArea: gross } : {}) };
+  }
+  if (l.listingType === 'sale' && l.isNegotiable === true) {
+    facts.priceWithheld = true;
+    return facts;
   }
   const price = l.listingType === 'sale' ? positive(l.price) : undefined;
   if (price) facts.price = Math.round(price);

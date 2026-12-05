@@ -29,6 +29,7 @@ import { tokenService, hasLikelyValidSession } from '../src/shared/api/tokenServ
 import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';
 import { queryClient } from '../src/app/config/queryClient';
+import { refreshResidenceViews } from '../src/features/developments/api/refreshResidenceViews';
 import { propertyKeys } from '../src/features/properties/api/propertyKeys';
 
 const initialSearchPageState: SearchPageState = {
@@ -655,6 +656,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const result = await apiCreateListing(property);
       // Add the new property to the list
       dispatch({ type: 'ADD_PROPERTY', payload: result.property });
+      void refreshResidenceViews(queryClient);
 
       // Update user's subscription counts if returned from backend
       if (result.updatedSubscription) {
@@ -680,6 +682,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       dispatch({ type: 'UPDATE_PROPERTY', payload: updatedProperty });
       // The listing's page reads it through the query cache; drop the old copy.
       void queryClient.invalidateQueries({ queryKey: propertyKeys.detail(updatedProperty.id) });
+      // A unit in a residence shows this listing: show it changed there too.
+      void refreshResidenceViews(queryClient);
       return updatedProperty;
   }, []);
   

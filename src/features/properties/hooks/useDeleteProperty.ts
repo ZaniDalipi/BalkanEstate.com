@@ -4,6 +4,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { propertyKeys, deleteProperty } from '../api';
 import { authKeys } from '@/src/features/auth/api';
+import { refreshResidenceViews } from '@/src/features/developments/api/refreshResidenceViews';
 
 /**
  * Hook to delete a property listing
@@ -70,6 +71,8 @@ export function useDeleteProperty() {
     onSuccess: (result, propertyId) => {
       // Remove from cache
       queryClient.removeQueries({ queryKey: propertyKeys.detail(propertyId) });
+      // A residence unit that showed it no longer does.
+      void refreshResidenceViews(queryClient);
 
       // Invalidate and immediately refetch lists
       queryClient.invalidateQueries({

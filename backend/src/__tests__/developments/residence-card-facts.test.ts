@@ -28,6 +28,11 @@ describe('residenceCardFacts', () => {
     expect(facts.priceFrom).toBe(90000);
   });
 
+  it('gives no price for a unit whose listing is by negotiation', () => {
+    const listings = new Map<string, CardListing>([['l', { status: 'active', listingType: 'sale', price: 1500000, isNegotiable: true }]]);
+    expect(residenceCardFacts([unit({ listingIds: ['l'], price: 200000 })], listings).priceFrom).toBeNull();
+  });
+
   it('leaves parking and storage out of the price, and says null when nothing is priced', () => {
     expect(residenceCardFacts([unit({ unitType: 'parking', price: 10000 }), unit()], new Map()).priceFrom).toBeNull();
   });

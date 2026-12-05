@@ -32,4 +32,9 @@ describe('unit listing media', () => {
     expect(listingUnitFacts({ listingType: 'sale', price: 0, sqft: 0, beds: -1 })).toEqual({});
     expect(listingUnitFacts(undefined)).toEqual({});
   });
+
+  it('withholds the price of a sale listing "by negotiation"', () => {
+    expect(listingUnitFacts({ listingType: 'sale', price: 1500000, isNegotiable: true, beds: 2 })).toEqual({ beds: 2, priceWithheld: true });
+    expect(listingUnitFacts({ listingType: 'rent', price: 900, isNegotiable: true })).toEqual({});
+  });
 });

@@ -113,7 +113,7 @@ const publicBuilder = (b: IDevelopment['builder']): Record<string, unknown> | un
 type ListingLite = { _id: mongoose.Types.ObjectId; status?: string; virtualTour360Url?: string } & ListingMediaSource & ListingFactsSource;
 
 /** What a unit needs from each listing: its status, tour, cover, floor plans and figures. */
-const LISTING_LITE_SELECT = 'status virtualTour360Url imageUrl floorplanUrl floorplans listingType price beds baths sqft netArea grossArea';
+const LISTING_LITE_SELECT = 'status virtualTour360Url imageUrl floorplanUrl floorplans listingType price isNegotiable beds baths sqft netArea grossArea';
 
 /** One batched status lookup for every listing attached to the given units. */
 const loadListingStatuses = async (units: IDevelopmentUnit[]): Promise<Map<string, ListingLite>> => {
@@ -231,9 +231,10 @@ export const toPublicUnit = (
     if (area && area > 0) json.pricePerSqm = Math.round(facts.price / area);
     else delete json.pricePerSqm;
   }
-  if (facts.beds !== undefined || facts.baths !== undefined || facts.area || facts.price) json.factsSource = 'listing';
+  if (facts.beds !== undefined || facts.baths !== undefined || facts.area || facts.price || facts.priceWithheld) json.factsSource = 'listing';
 
-  const onRequest = !facts.price && unit.priceVisibility === 'on_request';
+  // A listing "by negotiation" shows no price: the unit says "Price on request".
+  const onRequest = !!facts.priceWithheld || (!facts.price && unit.priceVisibility === 'on_request');
   json.priceOnRequest = onRequest;
   if (onRequest) {
     delete json.price;
@@ -431,6 +432,7 @@ export const getPublicUnitDetail = async (slug: unknown, rawUnitId: unknown) => 
         floorplans: l.floorplans,
         listingType: l.listingType,
         price: l.price,
+        isNegotiable: l.isNegotiable,
         beds: l.beds,
         baths: l.baths,
         sqft: l.sqft,

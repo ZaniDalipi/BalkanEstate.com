@@ -41,9 +41,10 @@ export const residenceCardFacts = (units: CardUnit[], listings: Map<string, Card
       attached.map((x) => x.l.status)
     ).availability;
     const primaryId = attached.some((x) => x.id === String(u.primaryListingId)) ? String(u.primaryListingId) : attached[0]?.id;
-    const fromListing = listingUnitFacts(primaryId ? listings.get(primaryId) : undefined).price;
+    const fromListing = listingUnitFacts(primaryId ? listings.get(primaryId) : undefined);
     const own = u.priceVisibility !== 'on_request' && typeof u.price === 'number' && u.price > 0 ? u.price : undefined;
-    return { home: !NOT_A_HOME.has(u.unitType ?? ''), available: availability === 'available', price: fromListing ?? own };
+    const price = fromListing.priceWithheld ? undefined : fromListing.price ?? own;
+    return { home: !NOT_A_HOME.has(u.unitType ?? ''), available: availability === 'available', price };
   });
   const homes = rows.filter((r) => r.home);
   const free = homes.filter((r) => r.available);
@@ -60,7 +61,7 @@ export const loadResidenceCardFacts = async (developmentIds: unknown[]): Promise
     .lean()) as unknown as CardUnit[];
   const listingIds = Array.from(new Set(units.flatMap((u) => (u.listingIds ?? []).map(String)))).map((id) => new mongoose.Types.ObjectId(id));
   const rows = listingIds.length
-    ? ((await Property.find({ _id: { $in: listingIds } }).select('status listingType price').lean()) as Array<CardListing & { _id: unknown }>)
+    ? ((await Property.find({ _id: { $in: listingIds } }).select('status listingType price isNegotiable').lean()) as Array<CardListing & { _id: unknown }>)
     : [];
   const listings = new Map(rows.map((r) => [String(r._id), r]));
   const byDevelopment = new Map<string, CardUnit[]>();

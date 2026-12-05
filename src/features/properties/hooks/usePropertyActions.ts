@@ -4,6 +4,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { propertyKeys, markPropertyAsSold, uploadPropertyImages } from '../api';
 import { apiRequest } from '@/src/shared/api';
+import { refreshResidenceViews } from '@/src/features/developments/api/refreshResidenceViews';
 import type { Property } from '@/types';
 
 /**
@@ -27,6 +28,7 @@ export function useMarkPropertyAsSold() {
       // Invalidate lists
       queryClient.invalidateQueries({ queryKey: propertyKeys.lists() });
       queryClient.invalidateQueries({ queryKey: propertyKeys.myListings() });
+      void refreshResidenceViews(queryClient);
     },
   });
 
@@ -88,6 +90,7 @@ export function useUploadPropertyImages() {
       // Invalidate property to refetch with new images
       queryClient.invalidateQueries({ queryKey: propertyKeys.detail(propertyId) });
       queryClient.invalidateQueries({ queryKey: propertyKeys.myListings() });
+      void refreshResidenceViews(queryClient);
     },
   });
 
