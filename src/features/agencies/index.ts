@@ -6,7 +6,7 @@
  */
 export {
   createAgency, getAgencies, getAgency, getAgencyAgents, getAgencyJoinRequests, getFeaturedAgencies, getPublicAgency, getTopAgencies,
-  joinAgencyByInvitationCode, leaveAgency, updateAgency,
+  getSignedInUser, joinAgencyByInvitationCode, leaveAgency, updateAgency,
 } from './data/agencyApi';
 export { getAgencyBySlug } from './data/agencyBySlugApi';
 export type { AgencyListResponse, LeaveAgencyResult } from './data/agencyApi';

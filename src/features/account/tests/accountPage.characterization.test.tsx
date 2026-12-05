@@ -18,7 +18,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import MyAccountPage from '@/components/shared/MyAccountPage';
+import MyAccountPage from '@/src/features/account/presentation/pages/MyAccountPage';
 
 type TestUser = {
   id: string; name: string; email: string; role: string; phone?: string; gender?: string;
@@ -65,9 +65,9 @@ vi.mock('@/src/features/seller/MyListings.lazy', () => ({ default: () => <p>tab:
 vi.mock('@/src/features/promotions/MyPromotions.lazy', () => ({ default: () => <p>tab:promotions</p> }));
 vi.mock('@/src/features/map/MyMeasurements.lazy', () => ({ default: () => <p>tab:measurements</p> }));
 vi.mock('@/components/shared/SubscriptionManagement', () => ({ default: () => <p>tab:subscription</p> }));
-vi.mock('@/components/shared/ProfileStatistics', () => ({ default: () => <p>tab:performance</p> }));
+vi.mock('@/src/features/account/presentation/stats/ProfileStatistics', () => ({ default: () => <p>tab:performance</p> }));
 vi.mock('@/src/features/open-houses/ViewingRequestsTab.lazy', () => ({ default: () => <p>tab:viewings</p> }));
-vi.mock('@/components/shared/UserListingsSuggestions', () => ({ default: () => <p>suggestions</p> }));
+vi.mock('@/src/features/account/presentation/profile/UserListingsSuggestions', () => ({ default: () => <p>suggestions</p> }));
 vi.mock('@/src/features/business-directory/MyBusinessListings.lazy', () => ({ default: () => <p>tab:businesses</p> }));
 vi.mock('@/src/features/listing-sources/MyListingFeeds.lazy', () => ({ default: () => <p>tab:feeds</p> }));
 vi.mock('@/src/features/listing-sources/ImportReviewQueue.lazy', () => ({ default: () => <p>tab:importReview</p> }));
@@ -91,7 +91,7 @@ vi.mock('@/src/features/credentials', async (orig) => ({
     </div>
   ) : null),
 }));
-vi.mock('@/components/shared/AvatarCustomizer', async (orig) => ({
+vi.mock('@/src/features/account/presentation/avatar/AvatarCustomizer', async (orig) => ({
   ...(await orig<object>()),
   default: (p: { isOpen: boolean; onSaveAvatar: (o: object) => void; onUploadPhoto: (f: File) => void }) => (p.isOpen ? (
     <div>

@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
-import ProfileStatistics from '@/components/shared/ProfileStatistics';
+import ProfileStatistics from '@/src/features/account/presentation/stats/ProfileStatistics';
 
 type TestUser = {
   id: string; name: string; role: string; listingsCount?: number; totalListingsCreated?: number;

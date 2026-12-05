@@ -78,6 +78,7 @@ const TRANSITIONAL_LEGACY = {
   'components/shared/AgentReviewForm': 'review form for agents, moves into the agents feature in B9',
   'constants/phoneCountryCodes': 'phone country codes and formatting, moves to src/shared in B9',
   'lib/utils': 'class-name helper (cn), moves to src/shared in B9',
+  'components/shared/SubscriptionManagement': 'the account\'s plans tab, moves to the billing feature in B8',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -126,6 +127,10 @@ const MODULES = [
     'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
   ]),
   frontendFeature('credentials', ['constants', 'constants/phoneCountryCodes']),
+  frontendFeature('account', [
+    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
+    'components/shared/Footer', 'components/shared/DefaultAvatar', 'components/shared/SubscriptionManagement',
+  ]),
   frontendFeature('agency-dashboard', ['context/AppContext', 'types', 'constants', 'components/shared/UserAvatar']),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
   {

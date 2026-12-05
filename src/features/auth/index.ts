@@ -6,3 +6,5 @@
  */
 export { authKeys } from './api';
 export { fetchCurrentUser } from './api/authApi';
+export { changeEmail, changePassword, getLoginHistory, setPasswordForSocialUser, switchRole } from './api/authApi';
+export type { SwitchRoleData } from './api/authApi';

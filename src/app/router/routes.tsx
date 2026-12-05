@@ -45,7 +45,7 @@ const CityDashboard = lazy(() => import('@/src/features/cities/CityDashboard.pag
 const SavedSearchesPage = lazy(() => import('@/src/features/saved/SavedSearchesPage.page'));
 const SavedPropertiesPage = lazy(() => import('@/src/features/saved/SavedHomesPage.page'));
 const InboxPage = lazy(() => import('@/src/features/messaging/InboxPage.page'));
-const MyAccountPage = lazy(() => import('@/components/shared/MyAccountPage'));
+const MyAccountPage = lazy(() => import('@/src/features/account/MyAccountPage.page'));
 const AgentsPage = lazy(() => import('@/src/features/agents/AgentsPage.page'));
 const AgenciesListPage = lazy(() => import('@/src/features/agencies/AgenciesListPage.page'));
 const BusinessDirectoryPage = lazy(() => import('@/src/features/business-directory/BusinessDirectoryPage.page'));

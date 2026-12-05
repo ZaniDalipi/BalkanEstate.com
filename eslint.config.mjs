@@ -12,6 +12,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 
 /** Migrated code that this config lints. */
 export const MIGRATED = [
+  'src/features/account',
   'src/features/achievements',
   'src/features/agencies',
   'src/features/agency-dashboard',
@@ -70,6 +71,8 @@ const LEGACY_EXCEPTIONS = [
   'constants/countries', 'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
   // credentials (B5b): the phone country codes of the become-an-agent form; see TRANSITIONAL_LEGACY.
   'constants/phoneCountryCodes',
+  // account (B5c): the plans tab; moves to billing in B8.
+  'components/shared/SubscriptionManagement',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

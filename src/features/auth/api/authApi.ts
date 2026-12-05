@@ -193,6 +193,31 @@ export const changePassword = async (
   return response;
 };
 
+/** Changing the email signs the user out everywhere until the new address is verified. */
+export const changeEmail = async (newEmail: string): Promise<{ message: string; requiresVerification: boolean }> => {
+  const body = await encryptSensitiveFields({ newEmail }, ['newEmail']);
+  const response = await apiRequest<{ message: string; requiresVerification: boolean }>('/auth/change-email', {
+    method: 'POST',
+    requiresAuth: true,
+    body,
+    encryptResponse: true,
+  });
+
+  tokenService.clearTokens();
+  return response;
+};
+
+/** A password for an account that signs in with Google or Apple, so it can also sign in with email. */
+export const setPasswordForSocialUser = async (newPassword: string): Promise<{ message: string }> => {
+  const body = await encryptSensitiveFields({ newPassword }, ['newPassword']);
+  return apiRequest<{ message: string }>('/auth/set-password', {
+    method: 'POST',
+    requiresAuth: true,
+    body,
+    encryptResponse: true,
+  });
+};
+
 // --- OAuth ---
 
 export const getAvailableOAuthProviders = async (): Promise<{
@@ -330,6 +355,7 @@ export interface SwitchRoleData {
   phone?: string;
   agencyInvitationCode?: string;
   agentId?: string;
+  selectedAgencyId?: string;
   languages?: string[];
 }
 

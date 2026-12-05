@@ -26,13 +26,13 @@
 | saved, notifications, inquiries, contact, open-houses, listing-events, auctions | B | P3-B4 | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. Saved homes and searches left `AppContext`: the query cache is the only store, seeded at sign-in. `NotificationCenter`, `notificationText`, `notificationService` moved into notifications; contact and inquiry sends and the saved mutations out of `apiService` |
 | business-directory | B | P3-B5a | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. One `BusinessListingForm` behind the Create and Edit wrappers; `MyBusinessListings` moved in from `components/shared` (`MyBusinessListings.lazy.ts`). More files, fewer lines per file (156 files / 9,626 LOC, was 105 / 9,537) |
 | agencies, agents, agency-dashboard, credentials | B | P3-B5b | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. One `leaveAgency` (agencies); `useUpdateAgency` moved to agency-dashboard (cycle broken); the raw agency fetches are on the HTTP client. Big pages split (`AgencyDetailPage` 3,691 → ~130 lines, `AgentsPage` 1,063 → 128, `CredentialsSection` 1,150 → 57); `AgentLicenseModal` and the agency dialogs moved in from `components/shared`. agents keeps 2 raw `fetch` calls to Nominatim (third-party, with a lint comment) |
-| account (new: `MyAccountPage`, `ProfileStatistics`, settings) | B | B5c | Pending | The `My*` tabs move to their owning features |
+| account (new: `MyAccountPage`, `ProfileStatistics`, settings) | B | P3-B5c | **Done (B)** | New layered feature, in `MIGRATED` and `MODULES`; `MyAccountPage.page.ts` is the route entry. `MyAccountPage` 2,409 → 68 lines, `ProfileStatistics` 849 → 67, `AvatarCustomizer` 732 → 144 (pickers split out). The 12 + 5 raw fetches are on the HTTP client. The other features' tabs moved to their owners: `MyListings` → seller, `MyPromotions` → promotions, `MyMeasurements` → map, `ViewingRequestsTab` → open-houses (each behind a `*.lazy.ts`) |
 | properties, property-details, rental, seller, search, villas | B (API/keys) | B6 | Pending | Large hooks split only along clear seams |
 | developments, map, listing-sources | A + targeted B | B7 | Pending | Fix the `developments` 3-file cycle |
 | auth, pricing, subscription, payments, messaging, conversations, analytics, view-stats, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
 
 
-## Measured inventory (2026-12-05, after P3-B5b)
+## Measured inventory (2026-12-05, after P3-B5c)
 
 "Deep imports in" counts import, export, `import()` and `vi.mock` specifiers from outside the
 feature that reach a file other than `index.ts` or a `*.page.ts` / `*.lazy.ts` entry. Code must be
@@ -41,6 +41,7 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 
 | Feature | Files | LOC | `index.ts` | Lazy entries (`.page`/`.lazy`) | Deep imports in (code) | Deep imports in (tests) | Raw `fetch(` | Files using `apiService` | Files using `AppContext` |
 |---|---:|---:|:-:|---:|---:|---:|---:|---:|---:|
+| account | 82 | 5,093 | ✓ | 1 | 0 | 0 | 0 | 0 | 11 |
 | achievements | 5 | 213 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | admin | 129 | 27,301 | ✓ | 1 | 0 | 9 | 4 | 0 | 8 |
 | agencies | 187 | 13,280 | ✓ | 4 | 0 | 0 | 0 | 0 | 21 |
@@ -48,7 +49,7 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 | agents | 93 | 7,588 | ✓ | 1 | 0 | 3 | 2 | 0 | 14 |
 | analytics | 20 | 2,505 | ✓ | 1 | 0 | 2 | 0 | 0 | 1 |
 | auctions | 5 | 294 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
-| auth | 26 | 2,889 | ✓ | 5 | 0 | 0 | 0 | 5 | 4 |
+| auth | 26 | 2,917 | ✓ | 5 | 0 | 0 | 0 | 5 | 4 |
 | blog | 38 | 3,521 | ✓ | 2 | 0 | 0 | 0 | 0 | 0 |
 | business-directory | 156 | 9,626 | ✓ | 3 | 0 | 8 | 0 | 0 | 8 |
 | calculators | 25 | 2,107 | ✓ | 1 | 0 | 2 | 0 | 0 | 0 |
@@ -56,7 +57,7 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 | comparison | 12 | 552 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | contact | 14 | 1,168 | ✓ | 1 | 0 | 4 | 0 | 0 | 2 |
 | conversations | 8 | 583 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
-| credentials | 42 | 2,417 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
+| credentials | 42 | 2,420 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | developments | 586 | 42,376 | ✓ | 7 | 0 | 25 | 1 | 0 | 15 |
 | guides | 12 | 884 | ✓ | 1 | 0 | 1 | 0 | 0 | 0 |
 | hints | 18 | 750 | ✓ | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -65,28 +66,28 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 | legal | 14 | 1,616 | ✓ | 5 | 0 | 0 | 0 | 0 | 0 |
 | listing-events | 31 | 1,410 | ✓ | 2 | 0 | 1 | 0 | 0 | 0 |
 | listing-sources | 55 | 6,579 | ✓ | 2 | 0 | 32 | 0 | 0 | 0 |
-| map | 242 | 29,509 | ✓ | 1 | 0 | 11 | 9 | 1 | 3 |
+| map | 244 | 29,979 | ✓ | 2 | 0 | 11 | 9 | 1 | 3 |
 | market-pages | 25 | 1,454 | ✓ | 2 | 0 | 14 | 0 | 0 | 0 |
 | messaging | 10 | 1,323 | ✓ | 1 | 0 | 0 | 0 | 2 | 3 |
 | notifications | 32 | 2,150 | ✓ | 2 | 0 | 4 | 0 | 0 | 3 |
-| open-houses | 25 | 1,373 | ✓ | 0 | 0 | 1 | 0 | 0 | 0 |
+| open-houses | 41 | 2,248 | ✓ | 1 | 0 | 1 | 0 | 0 | 0 |
 | payments | 7 | 1,062 | ✓ | 2 | 0 | 0 | 0 | 0 | 1 |
 | pricing | 12 | 3,020 | ✓ | 1 | 0 | 5 | 3 | 0 | 1 |
 | promo | 14 | 1,505 | ✓ | 2 | 0 | 10 | 0 | 0 | 0 |
-| promotions | 14 | 2,794 | ✓ | 0 | 0 | 0 | 0 | 2 | 0 |
+| promotions | 16 | 3,318 | ✓ | 1 | 0 | 0 | 0 | 2 | 0 |
 | properties | 16 | 1,500 | ✓ | 0 | 0 | 11 | 0 | 1 | 0 |
 | property-details | 82 | 11,279 | ✓ | 3 | 0 | 8 | 0 | 2 | 4 |
 | rental | 14 | 3,593 | ✓ | 2 | 0 | 2 | 2 | 1 | 1 |
 | room-styler | 19 | 979 | ✓ | 1 | 0 | 0 | 0 | 0 | 2 |
 | saved | 39 | 2,603 | ✓ | 2 | 0 | 1 | 0 | 1 | 5 |
 | search | 55 | 8,531 | ✓ | 1 | 0 | 11 | 0 | 0 | 3 |
-| seller | 49 | 10,727 | ✓ | 4 | 0 | 27 | 2 | 5 | 5 |
+| seller | 51 | 11,381 | ✓ | 5 | 0 | 27 | 2 | 5 | 6 |
 | subscription | 4 | 485 | ✓ | 1 | 0 | 0 | 3 | 0 | 1 |
 | valuation | 41 | 2,916 | ✓ | 1 | 0 | 0 | 0 | 0 | 2 |
 | videos | 17 | 966 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | view-stats | 4 | 239 | ✓ | 0 | 0 | 0 | 0 | 0 | 0 |
 | villas | 10 | 3,810 | ✓ | 1 | 0 | 3 | 1 | 0 | 3 |
-| **Total (45)** | 2339 | 238,754 | | | 0 | 213 | | | |
+| **Total (46)** | 2443 | 246,401 | | | 0 | 213 | | | |
 
 ## Infrastructure (`src/infrastructure/`, P3-B1)
 
@@ -148,7 +149,7 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `components/shared/AgentReviewForm.tsx` | feature:agents | features/agents |
 | `components/shared/AgentsHeroBanner.tsx` | feature:agents | features/agents |
 | `components/shared/AlertDialog.tsx` | app, feature:seller | shared |
-| `components/shared/AvatarCustomizer.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:blog, feature:business-directory, feature:home, feature:inquiries, feature:messaging, feature:property-details, feature:rental, feature:saved, feature:search, feature:villas, src-shared | shared |
+| ~~`components/shared/AvatarCustomizer.tsx`~~ | — | moved to `account` (P3-B5c) |
 | `components/shared/Decorative3D.tsx` | app, feature:agencies, feature:agents, feature:cities, feature:pricing, feature:saved | shared |
 | `components/shared/DefaultAvatar.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:blog, feature:business-directory, feature:home, feature:inquiries, feature:messaging, feature:property-details, feature:rental, feature:saved, feature:search, feature:villas, src-shared | shared |
 | `components/shared/DiscountGameModal.tsx` | app | app shell (src/app) |
@@ -162,14 +163,14 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `components/shared/ListingCardSkeleton.tsx` | app | app shell (src/app) |
 | `components/shared/ListingLimitWarningModal.tsx` | app | app shell (src/app) |
 | `components/shared/Modal.tsx` | app, feature:agencies, feature:comparison, feature:pricing, feature:property-details, feature:search, feature:seller, feature:subscription | shared |
-| `components/shared/MyAccountPage.tsx` | app | app shell (src/app) |
+| ~~`components/shared/MyAccountPage.tsx`~~ | — | moved to `account` (P3-B5c) |
 | ~~`components/shared/MyBusinessListings.tsx`~~ | — | moved to `business-directory` (P3-B5a) |
-| `components/shared/MyListings.tsx` | app | app shell (src/app) |
-| `components/shared/MyMeasurements.tsx` | app | app shell (src/app) |
-| `components/shared/MyPromotions.tsx` | app | app shell (src/app) |
+| ~~`components/shared/MyListings.tsx`~~ | — | moved to `seller` (P3-B5c) |
+| ~~`components/shared/MyMeasurements.tsx`~~ | — | moved to `map` (P3-B5c) |
+| ~~`components/shared/MyPromotions.tsx`~~ | — | moved to `promotions` (P3-B5c) |
 | `components/shared/NumberInputWithSteppers.tsx` | feature:seller | features/seller |
 | `components/shared/PaymentWindow.tsx` | app, feature:pricing, feature:seller, feature:subscription | shared |
-| `components/shared/ProfileStatistics.tsx` | app | app shell (src/app) |
+| ~~`components/shared/ProfileStatistics.tsx`~~ | — | moved to `account` (P3-B5c) |
 | `components/shared/SavedItemsHeroBanner.tsx` | feature:saved | **moved** to `features/saved/presentation/components` (P3-B4) |
 | `components/shared/SavedSearchesHeroBanner.tsx` | feature:saved | **moved** to `features/saved/presentation/components` (P3-B4) |
 | `components/shared/Sidebar.tsx` | app | app shell (src/app) |
@@ -177,8 +178,8 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `components/shared/SubscriptionManagement.tsx` | app | app shell (src/app) |
 | `components/shared/Toast.tsx` | feature:rental, feature:saved, feature:search, feature:villas | shared |
 | `components/shared/UserAvatar.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:blog, feature:business-directory, feature:home, feature:inquiries, feature:messaging, src-shared | shared |
-| `components/shared/UserListingsSuggestions.tsx` | app | app shell (src/app) |
-| `components/shared/ViewingRequestsTab.tsx` | app | app shell (src/app) |
+| ~~`components/shared/UserListingsSuggestions.tsx`~~ | — | moved to `account` (P3-B5c) |
+| ~~`components/shared/ViewingRequestsTab.tsx`~~ | — | moved to `open-houses` (P3-B5c) |
 | `components/shared/upgrade-plan-card/UpgradeOptionsGrid.tsx` | app | app shell (src/app) |
 | `components/shared/upgrade-plan-card/UpgradePlanCard.tsx` | app | app shell (src/app) |
 | `components/shared/upgrade-plan-card/index.ts` | app | app shell (src/app) |

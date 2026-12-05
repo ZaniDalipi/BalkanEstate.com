@@ -10,3 +10,5 @@ export { getLicenseFormatHint, submitLicense } from './data/licenseApi';
 export type { AgentLicenseData } from './domain/agentLicenseForm';
 export { default as CredentialsSection } from './presentation/components/CredentialsSection';
 export { default as AgentLicenseModal } from './presentation/components/agentLicense/AgentLicenseModal';
+export { LICENSE_COUNTRIES } from './domain/license';
+export { useLicenseSubmission, type LicenseSubmission } from './presentation/hooks/useLicenseSubmission';

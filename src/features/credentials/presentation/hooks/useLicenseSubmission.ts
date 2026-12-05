@@ -3,9 +3,10 @@ import { useQuery } from '@tanstack/react-query';
 import { getLicenseFormatHint, submitLicense } from '../../data/licenseApi';
 import { credentialKeys } from '../../data/credentialKeys';
 import { canSubmitLicense } from '../../domain/license';
+import type { LicenseSubmitResponse } from '../../data/licenseApi';
 
 /** The licence form on the agent's own credentials: number, country (with its format hint), and sending it for review. */
-export function useLicenseSubmission(onSubmitted?: () => void) {
+export function useLicenseSubmission(onSubmitted?: (result: LicenseSubmitResponse) => void) {
   const [showForm, setShowForm] = useState(false);
   const [licenseNumber, setNumber] = useState('');
   const [country, setCountry] = useState('');
@@ -32,10 +33,10 @@ export function useLicenseSubmission(onSubmitted?: () => void) {
     setSubmitting(true);
     setError(null);
     try {
-      await submitLicense({ licenseNumber: licenseNumber.trim(), country });
+      const result = await submitLicense({ licenseNumber: licenseNumber.trim(), country });
       setSuccess(true);
       setShowForm(false);
-      onSubmitted?.();
+      onSubmitted?.(result);
     } catch (err) {
       setError((err as Error | null)?.message || 'Failed to submit license');
     } finally {
