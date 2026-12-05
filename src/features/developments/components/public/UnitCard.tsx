@@ -100,7 +100,9 @@ export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companio
           {price ? (
             <p className="font-display text-2xl font-medium text-slate-900">{formatPrice(price, unit.currency)}</p>
           ) : (
-            <p className="text-sm font-medium text-slate-600">{t('unit.priceOnRequest', 'Price on request')}</p>
+            <p className="text-sm font-medium text-slate-600">
+              {unit.priceNegotiable ? t('unit.byNegotiation', 'By negotiation') : t('unit.priceOnRequest', 'Price on request')}
+            </p>
           )}
           {price && area ? (
             <p className="text-xs text-slate-500">{formatPrice(unit.pricePerSqm ?? Math.round(price / area), unit.currency)}/m²</p>

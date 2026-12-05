@@ -130,7 +130,8 @@
     "connectedListings": "Njoftimet e lidhura",
     "howMany": "Sa",
     "addMany": "Shto njësitë ({{n}})",
-    "numbersHint": "Shton {{numbers}}."
+    "numbersHint": "Shton {{numbers}}.",
+    "byNegotiation": "Me Negocim"
   },
   "attach": {
     "title": "Lidhni një njoftim ekzistues",

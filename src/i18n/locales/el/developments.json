@@ -130,7 +130,8 @@
     "connectedListings": "Συνδεδεμένες αγγελίες",
     "howMany": "Πόσες",
     "addMany": "Προσθήκη μονάδων ({{n}})",
-    "numbersHint": "Προσθέτει {{numbers}}."
+    "numbersHint": "Προσθέτει {{numbers}}.",
+    "byNegotiation": "Κατόπιν Διαπραγμάτευσης"
   },
   "attach": {
     "title": "Σύνδεση υπάρχουσας αγγελίας",

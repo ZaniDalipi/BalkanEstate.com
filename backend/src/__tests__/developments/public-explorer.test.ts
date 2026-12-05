@@ -244,11 +244,14 @@ describe('GET /:slug/units/:unitId', () => {
     const a1 = async () => (await request(app).get(`${PUB}/${t.dev.slug}/units`)).body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
     const negotiable = await a1();
     expect(negotiable.priceOnRequest).toBe(true);
+    expect(negotiable.priceNegotiable).toBe(true);
     expect(negotiable).not.toHaveProperty('price');
     expect(negotiable).not.toHaveProperty('pricePerSqm');
 
     await Property.updateOne({ _id: t.pending._id }, { $set: { isNegotiable: false } });
-    expect(await a1()).toMatchObject({ priceOnRequest: false, price: 1500000 });
+    const priced = await a1();
+    expect(priced).toMatchObject({ priceOnRequest: false, price: 1500000 });
+    expect(priced).not.toHaveProperty('priceNegotiable');
   });
 
   it('never shows a rent as the unit\'s price', async () => {

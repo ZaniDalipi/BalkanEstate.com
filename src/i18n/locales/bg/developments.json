@@ -130,7 +130,8 @@
     "connectedListings": "Свързани обяви",
     "howMany": "Колко",
     "addMany": "Добави обекти ({{n}})",
-    "numbersHint": "Добавя {{numbers}}."
+    "numbersHint": "Добавя {{numbers}}.",
+    "byNegotiation": "По договаряне"
   },
   "attach": {
     "title": "Свържете съществуваща обява",
