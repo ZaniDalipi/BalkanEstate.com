@@ -30,7 +30,7 @@ vi.mock('@/src/app/router/routeElements', () => ({
 }));
 vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => null }));
-vi.mock('@/src/features/property-details/components/PropertyCard', () => ({
+vi.mock('@/src/features/property-details/presentation/components/PropertyCard', () => ({
   default: ({ property }: { property: { title: string } }) => <article>{property.title}</article>,
 }));
 

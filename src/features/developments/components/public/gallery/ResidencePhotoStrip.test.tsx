@@ -4,7 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { ResidencePhotoStrip } from './ResidencePhotoStrip';
 
 vi.mock('react-i18next', async () => (await import('../explorer/__tests__/i18nMock')).default);
-vi.mock('@/src/features/property-details/components/ImageViewerModal', () => ({
+vi.mock('@/src/features/property-details/presentation/components/ImageViewerModal', () => ({
   default: ({ images, startIndex, onClose }: { images: { url: string }[]; startIndex: number; onClose: () => void }) => (
     <div role="dialog" aria-label="viewer">
       photo {startIndex + 1} of {images.length} <button type="button" onClick={onClose}>close</button>

@@ -30,7 +30,7 @@ vi.mock('@/src/components/property', () => ({
     ),
 }));
 vi.mock('@/src/features/rental/components/RentalTermsSection', () => ({ default: () => null }));
-vi.mock('@/src/features/property-details/components/ImageViewerModal', () => ({ default: () => null }));
+vi.mock('@/src/features/property-details/presentation/components/ImageViewerModal', () => ({ default: () => null }));
 
 const mockEdit = vi.fn();
 vi.mock('@/src/features/listing-sources/hooks/useImportReview', () => ({

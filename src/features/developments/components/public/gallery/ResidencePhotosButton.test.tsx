@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ResidencePhotosButton } from './ResidencePhotosButton';
 
-vi.mock('@/src/features/property-details/components/ImageViewerModal', () => ({
+vi.mock('@/src/features/property-details/presentation/components/ImageViewerModal', () => ({
   default: ({ images, onClose }: { images: { url: string }[]; onClose: () => void }) => (
     <div role="dialog" aria-label="viewer">
       {images.length} photos <button type="button" onClick={onClose}>close</button>

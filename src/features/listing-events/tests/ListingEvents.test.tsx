@@ -15,7 +15,7 @@ vi.mock('@/src/features/open-houses/data/openHouseApi', () => ({
   fetchPropertyOpenHouses: () => Promise.resolve(h.openHouses),
 }));
 vi.mock('../data/eventFeedApi', () => ({ fetchOpenHousesThisWeek: (...a: unknown[]) => h.feed(...a) }));
-vi.mock('@/src/features/property-details/components/PropertyCard', () => ({
+vi.mock('@/src/features/property-details/presentation/components/PropertyCard', () => ({
   default: ({ property }: { property: { title: string } }) => <div>{property.title}</div>,
 }));
 

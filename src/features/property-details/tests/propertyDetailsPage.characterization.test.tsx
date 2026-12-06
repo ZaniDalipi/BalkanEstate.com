@@ -71,15 +71,15 @@ vi.mock('@/src/features/promo', () => ({ AdSlot: () => <div data-testid="ad" /> 
 vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
 vi.mock('@/components/shared/DefaultAvatar', () => ({ default: () => null }));
 vi.mock('@/shared/components/property/SellerAvatar', () => ({ default: () => null }));
-vi.mock('../components/ImageViewerModal', () => ({ default: () => <div data-testid="photo-viewer" /> }));
-vi.mock('../components/FloorPlanViewerModal', () => ({ default: () => null }));
-vi.mock('../components/PropertySectionNav', () => ({ default: () => null }));
-vi.mock('../components/PropertyPriceHistory', () => ({ default: () => null }));
-vi.mock('../components/area-prices/NeighborhoodPrices', () => ({ default: () => null }));
-vi.mock('../components/area-insights/AirQualityCard', () => ({ default: () => null }));
-vi.mock('../components/area-insights/ZoneDynamicsCard', () => ({ default: () => null }));
-vi.mock('../components/area-insights/NoiseCard', () => ({ default: () => null }));
-vi.mock('../components/area-insights/TrafficCard', () => ({ default: () => null }));
+vi.mock('../presentation/components/ImageViewerModal', () => ({ default: () => <div data-testid="photo-viewer" /> }));
+vi.mock('../presentation/components/FloorPlanViewerModal', () => ({ default: () => null }));
+vi.mock('../presentation/components/PropertySectionNav', () => ({ default: () => null }));
+vi.mock('../presentation/components/PropertyPriceHistory', () => ({ default: () => null }));
+vi.mock('../presentation/components/area-prices/NeighborhoodPrices', () => ({ default: () => null }));
+vi.mock('../presentation/components/area-insights/AirQualityCard', () => ({ default: () => null }));
+vi.mock('../presentation/components/area-insights/ZoneDynamicsCard', () => ({ default: () => null }));
+vi.mock('../presentation/components/area-insights/NoiseCard', () => ({ default: () => null }));
+vi.mock('../presentation/components/area-insights/TrafficCard', () => ({ default: () => null }));
 
 import PropertyDetailsPage from '@/src/features/property-details/PropertyDetailsPage.page';
 

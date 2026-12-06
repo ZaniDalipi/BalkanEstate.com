@@ -20,7 +20,7 @@ vi.mock('../../services/apiService', () => ({
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn() }));
 
-import ImageViewerModal from '../features/property-details/components/ImageViewerModal';
+import ImageViewerModal from '../features/property-details/presentation/components/ImageViewerModal';
 
 const show = (url: string) =>
   render(<ImageViewerModal images={[{ url, tag: 'living_room' }]} startIndex={0} onClose={() => undefined} />);

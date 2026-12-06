@@ -5,7 +5,7 @@ import {
   fmtCompactEur,
   fmtDistance,
   fmtQuarter,
-} from '@/src/features/property-details/components/area-prices/format';
+} from '@/src/features/property-details/domain/areaPriceFormat';
 
 describe('neighbourhood price formatting', () => {
   it('shortens prices for map pins', () => {
