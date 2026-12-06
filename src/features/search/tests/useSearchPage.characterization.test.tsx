@@ -48,13 +48,13 @@ vi.mock('@/services/osmService', () => ({
   searchLocation: h.searchLocation,
   getZoomFromBoundingBox: () => 11,
 }));
-vi.mock('@/src/features/search/hooks/useFeatureMatches', () => ({ useFeatureMatches: () => undefined }));
-vi.mock('@/src/features/search/universal/places', () => ({ searchPlaces: h.places }));
+vi.mock('@/src/features/search/presentation/hooks/useFeatureMatches', () => ({ useFeatureMatches: () => undefined }));
+vi.mock('@/src/features/search/domain/places', () => ({ searchPlaces: h.places }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate }));
 vi.mock('@/src/features/map', () => ({ readMapView: () => h.mapView, rememberOpenedProperty: h.remember }));
 vi.mock('@/src/shared/utils/searchLayout', () => ({ getSearchLayout: () => 'desktop' }));
 
-import { useSearchPage, serializeBounds } from '../components/useSearchPage';
+import { useSearchPage, serializeBounds } from '../presentation/hooks/useSearchPage';
 
 const AppCtx = React.createContext<App | null>(null);
 h.useApp = () => React.useContext(AppCtx);

@@ -4,7 +4,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createTestQueryClient } from '@/src/tests/test-utils';
 import { initialFilters } from '@/types';
-import { rentHandoffState } from '@/src/features/search/ai/rentHandoff';
+import { rentHandoffState } from '@/src/features/search/domain/rentHandoff';
 
 /**
  * Searching the rent page.

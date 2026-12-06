@@ -3,8 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import L from 'leaflet';
 import type { Property } from '@/types';
-import { outOfAreaFallback, OUT_OF_AREA_RADIUS_KM } from '@/src/features/search/outOfArea';
-import { narrowToMapView } from '@/src/features/search/mapList';
+import { outOfAreaFallback, OUT_OF_AREA_RADIUS_KM } from '@/src/features/search/domain/outOfArea';
+import { narrowToMapView } from '@/src/features/search/domain/mapList';
 import { validateActivePromotion } from '@/shared/utils/validation';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 

@@ -13,7 +13,7 @@ import type { Property } from '@/types';
 const searchPlaces = vi.fn();
 const searchLocation = vi.fn();
 
-vi.mock('@/src/features/search/universal/places', () => ({
+vi.mock('@/src/features/search/domain/places', () => ({
     searchPlaces: (...args: unknown[]) => searchPlaces(...args),
 }));
 

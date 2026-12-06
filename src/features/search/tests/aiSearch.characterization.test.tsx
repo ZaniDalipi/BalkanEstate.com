@@ -20,15 +20,15 @@ const h = vi.hoisted(() => ({
 
 vi.mock('@/services/geminiService', () => ({ getAiChatResponse: h.chat }));
 vi.mock('@/src/features/saved', () => ({ useSavedHomes: () => h.saved, useToggleSavedHome: () => h.toggleSaved }));
-vi.mock('@/src/features/search/hooks/useFeatureMatches', () => ({ useFeatureMatches: () => undefined }));
+vi.mock('@/src/features/search/presentation/hooks/useFeatureMatches', () => ({ useFeatureMatches: () => undefined }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate, localizePath: (p: string) => p }));
 vi.mock('@/shared/utils/pwa', () => ({ shouldOpenInNewTab: () => false }));
-vi.mock('@/src/features/search/components/AiMessageLimitModal', () => ({
+vi.mock('@/src/features/search/presentation/components/ai/AiMessageLimitModal', () => ({
   default: ({ isOpen, limitInfo }: { isOpen: boolean; limitInfo: { limit: number } | null }) =>
     isOpen ? <div data-testid="limit-modal">{limitInfo?.limit}</div> : null,
 }));
 
-import AiSearch from '../components/AiSearch';
+import AiSearch from '../presentation/components/ai/AiSearch';
 
 const home = (id: string, city: string): Property => ({
   id, city, country: 'Albania', lat: 41.3, lng: 19.8, price: 90_000, listingType: 'sale', status: 'active',

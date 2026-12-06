@@ -16,7 +16,7 @@ vi.mock('@/src/features/property-details', () => ({
   PropertyCardSkeleton: () => <div data-testid="skeleton" />,
   HighlightedPropertiesSection: () => <div data-testid="highlighted" />,
 }));
-vi.mock('@/src/features/search/components/AiSearch', () => ({ default: () => <div data-testid="ai-search" /> }));
+vi.mock('@/src/features/search/presentation/components/ai/AiSearch', () => ({ default: () => <div data-testid="ai-search" /> }));
 vi.mock('@/src/components/search/OutOfAreaBanner', () => ({
   default: (p: { kind: string; query: string; location: string | null; isQueryUnmatched: boolean }) => (
     <div data-testid="out-of-area">{`${p.kind}|${p.query}|${p.location}|${p.isQueryUnmatched}`}</div>
@@ -25,14 +25,14 @@ vi.mock('@/src/components/search/OutOfAreaBanner', () => ({
 vi.mock('@/src/features/listing-events', () => ({ EventFilterChips: () => null }));
 vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => null, interleaveInFeedAds: (cards: React.ReactNode[]) => cards }));
-vi.mock('@/src/features/search/universal/UniversalSearchBox', () => ({
+vi.mock('@/src/features/search/presentation/components/universal/UniversalSearchBox', () => ({
   default: (p: { value: string; onValueChange: (v: string) => void; onSubmit: () => void }) => (
     <input aria-label="where" value={p.value} onChange={e => p.onValueChange(e.target.value)} onKeyDown={e => e.key === 'Enter' && p.onSubmit()} />
   ),
 }));
 vi.mock('@/src/hooks/useMediaQuery', () => ({ useShortLandscape: () => false }));
 
-import PropertyList from '../components/PropertyList';
+import PropertyList from '../presentation/components/results/PropertyList';
 
 const observers: Array<(entries: Array<{ isIntersecting: boolean }>) => void> = [];
 class CapturingObserver {

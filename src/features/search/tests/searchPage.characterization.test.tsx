@@ -21,33 +21,33 @@ const h = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock('@/src/features/search/components/useSearchPage', () => ({ useSearchPage: () => h.page }));
+vi.mock('@/src/features/search/presentation/hooks/useSearchPage', () => ({ useSearchPage: () => h.page }));
 vi.mock('@/src/features/map', () => ({
   LazyMap: (p: Record<string, unknown>) => { h.mapProps = p; return <div data-testid="map" />; },
   useWarmMap: vi.fn(),
   MapLoadingVeil: () => null,
 }));
-vi.mock('@/src/features/search/components/PropertyList', () => ({
+vi.mock('@/src/features/search/presentation/components/results/PropertyList', () => ({
   default: (p: Record<string, unknown>) => { h.listProps = p; return <div data-testid="list" />; },
 }));
-vi.mock('@/src/features/search/components/AiSearch', () => ({ default: () => <div data-testid="ai-search" /> }));
-vi.mock('@/src/features/search/components/SearchHeader', () => ({ default: () => <div data-testid="search-header" /> }));
-vi.mock('@/src/features/search/components/SearchLocationBar', () => ({ default: () => <div data-testid="location-bar" /> }));
-vi.mock('@/src/features/search/components/SearchMobileFilters', () => ({
+vi.mock('@/src/features/search/presentation/components/ai/AiSearch', () => ({ default: () => <div data-testid="ai-search" /> }));
+vi.mock('@/src/features/search/presentation/components/SearchHeader', () => ({ default: () => <div data-testid="search-header" /> }));
+vi.mock('@/src/features/search/presentation/components/SearchLocationBar', () => ({ default: () => <div data-testid="location-bar" /> }));
+vi.mock('@/src/features/search/presentation/components/SearchMobileFilters', () => ({
   default: ({ onClose }: { onClose: () => void }) => <div data-testid="filters-sheet"><button onClick={onClose}>close-sheet</button></div>,
 }));
-vi.mock('@/src/features/search/splitView/MapSearchDock', () => ({
+vi.mock('@/src/features/search/presentation/components/splitView/MapSearchDock', () => ({
   default: ({ shown, children }: { shown: boolean; children: React.ReactNode }) => <div data-testid="dock" data-shown={shown}>{children}</div>,
 }));
-vi.mock('@/src/features/search/splitView/ListCollapseTab', () => ({
+vi.mock('@/src/features/search/presentation/components/splitView/ListCollapseTab', () => ({
   default: ({ count }: { count: number | null }) => <div data-testid="collapse-tab">{String(count)}</div>,
 }));
-vi.mock('@/src/features/search/splitView/useListCollapse', () => ({ useListCollapse: () => ({ collapsed: false, toggle: vi.fn() }) }));
-vi.mock('@/src/features/search/hooks/useViewSwitchGuard', () => ({ useViewSwitchGuard: () => h.guard }));
-vi.mock('@/src/features/search/hooks/useListMemory', () => ({
+vi.mock('@/src/features/search/presentation/components/splitView/useListCollapse', () => ({ useListCollapse: () => ({ collapsed: false, toggle: vi.fn() }) }));
+vi.mock('@/src/features/search/presentation/hooks/useViewSwitchGuard', () => ({ useViewSwitchGuard: () => h.guard }));
+vi.mock('@/src/features/search/presentation/hooks/useListMemory', () => ({
   useListMemory: () => ({ panelRef: { current: null }, initialVisibleCount: 20, onVisibleCountChange: vi.fn() }),
 }));
-vi.mock('@/src/features/search/utils/panelHandoff', () => ({
+vi.mock('@/src/features/search/domain/panelHandoff', () => ({
   planPanels: () => ({ renderList: true, renderMap: true, listPending: false, mapPending: false }),
 }));
 vi.mock('@/src/shared/hooks/useDeferredMount', () => ({ useDeferredMount: () => true }));
@@ -74,7 +74,7 @@ vi.mock('@/src/components/ui/LiquidGlassSwitch', () => ({
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate }));
 
-import SearchPage from '../components/SearchPage';
+import SearchPage from '../presentation/pages/SearchPage';
 
 const listing = (id: string, extra: Partial<Property> = {}): Property => ({
   id, title: `Flat ${id}`, city: 'Tirana', country: 'Albania', price: 90_000, beds: 2, baths: 1, sqft: 60,

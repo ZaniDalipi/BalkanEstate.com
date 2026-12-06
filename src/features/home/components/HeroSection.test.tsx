@@ -22,7 +22,7 @@ vi.mock('@/src/infrastructure/api', () => ({
     return Promise.resolve(url.startsWith('/properties') ? { pagination: { total: h.total } } : { total: 3 });
   },
 }));
-vi.mock('@/src/features/search/universal/useUniversalSearch', () => ({
+vi.mock('@/src/features/search/presentation/components/universal/useUniversalSearch', () => ({
   useUniversalSearch: () => ({ groups: [], suggestions: [], isSearching: false, resolvePlace: vi.fn() }),
 }));
 vi.mock('@/src/components/ui/typewriter', () => ({ Typewriter: () => null }));

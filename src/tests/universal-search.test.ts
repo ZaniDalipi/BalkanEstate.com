@@ -25,10 +25,10 @@ vi.mock('@/src/features/map/hooks/useGoogleMapLoader', () => ({
   GOOGLE_MAPS_MAP_ID: undefined,
 }));
 
-const { searchPlaces, findPlace, ALL_PLACES } = await import('@/src/features/search/universal/places');
-const { useUniversalSearch } = await import('@/src/features/search/universal/useUniversalSearch');
+const { searchPlaces, findPlace, ALL_PLACES } = await import('@/src/features/search/domain/places');
+const { useUniversalSearch } = await import('@/src/features/search/presentation/components/universal/useUniversalSearch');
 const { getRecentSearches, rememberSearch, forgetSearch, clearRecentSearches } = await import(
-  '@/src/features/search/universal/recentSearches'
+  '@/src/features/search/data/recentSearches'
 );
 
 /**

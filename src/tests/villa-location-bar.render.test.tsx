@@ -21,7 +21,7 @@ vi.mock('react-i18next', () => ({
 
 // The engine is exercised by its own tests; here it only has to stay quiet so
 // the bar can be rendered without reaching for a gazetteer or Google Places.
-vi.mock('@/src/features/search/universal/useUniversalSearch', () => ({
+vi.mock('@/src/features/search/presentation/components/universal/useUniversalSearch', () => ({
     useUniversalSearch: () => ({
         groups: [],
         suggestions: [],
