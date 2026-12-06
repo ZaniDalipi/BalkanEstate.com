@@ -14,3 +14,19 @@ export function isRentalExpired(property: Pick<Property, 'status' | 'rentedUntil
   if (property.status !== 'rented' || !property.rentedUntil) return false;
   return startOfDay(property.rentedUntil) < startOfDay(now);
 }
+
+/**
+ * Whether a chosen "rented until" date (yyyy-mm-dd) is before today. The form compares
+ * with today's UTC date, as the date input does; the save handler compares local days.
+ */
+export function isRentedUntilInPast(value: string, now: number = Date.now()): boolean {
+  return !!value && new Date(value) < new Date(new Date(now).toISOString().split('T')[0]);
+}
+
+/** The save handler's check: the chosen day is before today, in local days. */
+export function isBeforeToday(value: string, now: number = Date.now()): boolean {
+  return startOfDay(value) < startOfDay(now);
+}
+
+/** Today as yyyy-mm-dd (UTC), the earliest date the form offers. */
+export const todayIso = (now: number = Date.now()) => new Date(now).toISOString().split('T')[0];
