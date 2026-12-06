@@ -293,6 +293,16 @@ Agencies files still over 150 lines, left for a later pass (each one job, no cle
 - **Signed-in pass** (dev server + local backend on an in-memory DB, placeholder secrets), 20/20, 0 page errors: every tab, profile save, role switch, avatar dialog (Esc → discard confirmation), password validation, login history, statistics load and refresh, viewings, the `my-listings` alias. Notes: the script must accept cookies first (the cookie banner is a `role="dialog"` and owns Esc) and close the events announcement; 404s on `/agents/user/:id` and `PUT /agents/profile` come from the seed having no agent records (the old code sent the same requests).
 - **Targeted E2E** (`auth-flow`, `responsive-layout`, `agency-detail`, `agent-profile`; Chromium and mobile): 105 passed, 30 skipped, 5 failed, all pre-existing: 3 Chromium `auth-flow` tests (same in P2 and B4) and the 2 `agent-profile` "edit button when not logged in" (same in B4 and B5b).
 
+**B6 in progress (plan: sub-batches B6a properties, B6b property-details, B6c search, B6d rental + villas, B6e seller; full E2E after B6e).**
+
+*B6a done:* `d85bd84ab` (characterization tests: list/seller/My Listings requests, the detail query's key and polling, sold/rented query, the realtime cache effects), `b50ae71ea` (refactor).
+- `domain/`: typed listing record (`PropertyRecord`, no `any`; partial rows allowed, the role as the API's string), `propertyFromRecord` / `propertyToRecord` (the mappers), `propertyQuery` (list and My Listings query strings), `myListings` (chunk rules). `data/`: `propertyApi` (5 reads), `propertyKeys` (same shapes). `presentation/`: 5 hooks, `ExternalSourceBadge`.
+- `src/shared/property/{typeAttributes,area,construction}` added to `PURE_SHARED` (pure, checked).
+- Deleted (no importer): 6 dead hooks, 2 barrels, 7 unused API functions, the stale README.
+- Intended: the list request no longer adds open-house/auction parameters; no caller passes those filters, so every request sent is unchanged.
+- Validation: type-check 0; lint clean; boundaries OK (24 layered modules); vitest 483 files / 3,708 tests, 0 failing; build OK: entry 214,546 B, JS up front 1,825,654 B (both below B5c), 285 prerendered, 152 sitemap URLs, re-export warnings 3 unique (search ×2, seller ×1; fewer than before); smoke 59/59, 0 errors (`dashboard/developments` and `login` redirect signed-out visitors to search, and their text length varies run to run on the same build).
+- **Found, recorded, not changed:** the two copies of the listing mapper differ: `services/apiService` reads `originalPrice`, `priceReducedAt` and the generated video; the feature's reads open-house and auction data. So seller, property-details and rental history keep calling `apiService` for their mutations in B6, and merging the mappers is a separate decision (B8 at the latest). `useProperty`/`useMyListings` retry rules read `error.response.status`, which the HTTP client never sets, so a 404 is retried 3 times and `isNotFound` is always false (pinned by a test).
+
 **Then:** B6–B9 per FRONTEND_MIGRATION_PLAN.md.
 
 **Open items:**
