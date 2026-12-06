@@ -54,7 +54,8 @@ vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate }));
 vi.mock('@/src/features/map', () => ({ readMapView: () => h.mapView, rememberOpenedProperty: h.remember }));
 vi.mock('@/src/shared/utils/searchLayout', () => ({ getSearchLayout: () => 'desktop' }));
 
-import { useSearchPage, serializeBounds } from '../presentation/hooks/useSearchPage';
+import { useSearchPage } from '../presentation/hooks/useSearchPage';
+import { serializeBounds } from '../domain/mapBounds';
 
 const AppCtx = React.createContext<App | null>(null);
 h.useApp = () => React.useContext(AppCtx);

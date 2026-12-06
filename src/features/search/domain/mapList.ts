@@ -1,6 +1,6 @@
-import L from 'leaflet';
 import type { Property } from '@/types';
 import { outOfAreaFallback, type OutOfAreaKind } from './outOfArea';
+import type { AreaBounds } from './mapBounds';
 
 /**
  * The list follows the map.
@@ -17,10 +17,16 @@ import { outOfAreaFallback, type OutOfAreaKind } from './outOfArea';
 export interface MapNarrowingInput {
     /** Already filtered and sorted — this only narrows and reorders. */
     properties: Property[];
-    /** A user-drawn area, when there is one. */
-    drawnBounds: L.LatLngBounds | null;
+    /** A user-drawn area, when there is one. Leaflet's bounds are `AreaBounds`. */
+    drawnBounds: AreaBounds | null;
     /** The current viewport. */
-    mapBounds: L.LatLngBounds | null;
+    mapBounds: AreaBounds | null;
+    /**
+     * List every match whatever the map shows (a drawn area with homes in it
+     * still wins). The buy page sets it on a phone after "Reset filters",
+     * until the map is moved.
+     */
+    showAll?: boolean;
     /**
      * False while the dataset is still arriving: narrowing a half-loaded list
      * by bounds shows an empty page for a moment and then fills in.
@@ -51,16 +57,19 @@ export const narrowToMapView = ({
     drawnBounds,
     mapBounds,
     ready,
+    showAll = false,
 }: MapNarrowingInput): MapNarrowingResult => {
     if (drawnBounds) {
-        const withinDrawn = properties.filter(p => drawnBounds.contains(L.latLng(p.lat, p.lng)));
+        const withinDrawn = properties.filter(p => drawnBounds.contains([p.lat, p.lng]));
         // An area with nothing in it falls through to the viewport rules
         // rather than showing an empty list.
         if (withinDrawn.length > 0) return inView(withinDrawn);
     }
 
+    if (showAll) return inView(properties);
+
     if (mapBounds && ready && properties.length > 0) {
-        const withinView = properties.filter(p => mapBounds.contains(L.latLng(p.lat, p.lng)));
+        const withinView = properties.filter(p => mapBounds.contains([p.lat, p.lng]));
         if (withinView.length > 0) return inView(withinView);
 
         // Nothing here: premium from anywhere, other promotions nearby, and

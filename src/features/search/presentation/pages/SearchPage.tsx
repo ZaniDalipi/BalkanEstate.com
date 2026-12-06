@@ -82,16 +82,12 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         // Local state
         isMobile,
         isTablet,
-        isQueryInputFocused,
-        setIsQueryInputFocused,
         toast,
         setToast,
         isSaving,
         isDrawing,
         flyToTarget,
         localFilters,
-        suggestions,
-        searchWrapperRef,
         isSearchingLocation,
         hoveredPropertyId,
         setHoveredPropertyId,
@@ -113,7 +109,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         seoTitle,
         seoDescription,
         // Handlers
-        handleSuggestionClick,
         handleSelectSuggestion,
         toggleDrawing,
         handleDrawComplete,
@@ -466,7 +461,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                                     paddingRight: 'max(calc(env(safe-area-inset-right, 0px) + 8px), var(--floating-header-w, 0px))',
                                 }}
                             >
-                                <div ref={searchWrapperRef} className="pointer-events-auto w-full space-y-2">
+                                <div className="pointer-events-auto w-full space-y-2">
                                     <div
                                         className="w-full bg-white/60 backdrop-blur-xl rounded-full p-1 flex items-center gap-0.5 sm:gap-1 border border-white/40"
                                         style={{
