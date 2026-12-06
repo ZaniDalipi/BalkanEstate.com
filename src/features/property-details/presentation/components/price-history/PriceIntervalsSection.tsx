@@ -8,10 +8,9 @@ import { fmtEur } from '../../../domain/priceFormat';
 /** A rental's pricing schedule by period, marking the one running now. */
 interface PriceIntervalsProps {
   intervals: PriceInterval[];
-  currentPrice: number;
 }
 
-const PriceIntervalsSection: React.FC<PriceIntervalsProps> = ({ intervals, currentPrice }) => {
+const PriceIntervalsSection: React.FC<PriceIntervalsProps> = ({ intervals }) => {
   const { t, i18n } = useTranslation(['property']);
   const locale = toIntlLocale(i18n.language);
   if (intervals.length === 0) return null;

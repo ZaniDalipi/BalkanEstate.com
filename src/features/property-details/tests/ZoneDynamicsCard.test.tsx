@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import ZoneDynamicsCard from '../ZoneDynamicsCard';
-import type { ZoneDynamics } from '../../../../domain/areaPrices';
+import ZoneDynamicsCard from '../presentation/components/area-insights/ZoneDynamicsCard';
+import type { ZoneDynamics } from '../domain/areaPrices';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 
 const hook = vi.hoisted(() => ({ useAreaPrices: vi.fn() }));
-vi.mock('../../../hooks/useAreaPrices', () => hook);
+vi.mock('../presentation/hooks/useAreaPrices', () => hook);
 
 const withDynamics = (dynamics: ZoneDynamics | undefined) =>
   hook.useAreaPrices.mockReturnValue({ data: { dynamics }, isLoading: false, error: null });

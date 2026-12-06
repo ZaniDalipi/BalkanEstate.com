@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import InfoPopover, { shiftIntoView } from '../InfoPopover';
+import InfoPopover, { shiftIntoView } from '../presentation/components/area-insights/InfoPopover';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 

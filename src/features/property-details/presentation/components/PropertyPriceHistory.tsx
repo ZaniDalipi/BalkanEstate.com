@@ -64,7 +64,7 @@ const PropertyPriceHistory: React.FC<{ property: Property }> = ({ property }) =>
       )}
 
       <ChangeTimeline entries={entries} sqft={sqft} />
-      {view.isRental && view.intervals.length > 0 && <PriceIntervalsSection intervals={view.intervals} currentPrice={view.currentPrice} />}
+      {view.isRental && view.intervals.length > 0 && <PriceIntervalsSection intervals={view.intervals} />}
     </div>
   );
 };

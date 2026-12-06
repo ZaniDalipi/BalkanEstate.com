@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_ROW_PX, MIN_ROW_PX, PANEL_CHROME_PX, isSlide, panelLayout, rowIndexAt } from './thumbRailLayout';
+import { MAX_ROW_PX, MIN_ROW_PX, PANEL_CHROME_PX, isSlide, panelLayout, rowIndexAt } from '../domain/thumbRailLayout';
 
 const phone = { viewportHeight: 844, topInset: 80, bottomInset: 100 };
 

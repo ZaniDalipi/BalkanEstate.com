@@ -2,12 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import AirQualityCard from '../AirQualityCard';
+import AirQualityCard from '../presentation/components/area-insights/AirQualityCard';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 
 const api = vi.hoisted(() => ({ getAirQuality: vi.fn() }));
-vi.mock('../../../../data/airQualityApi', async (importOriginal) => ({
+vi.mock('../data/airQualityApi', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   getAirQuality: api.getAirQuality,
 }));

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   HOURLY_SHARE, areaIntensity, busiestWindows, hourShare, nowSlot, roadIntensity, shadeFor,
-} from './trafficProfile';
+} from '../domain/trafficProfile';
 
 describe('trafficProfile', () => {
   it('has a share for every hour of both day types', () => {

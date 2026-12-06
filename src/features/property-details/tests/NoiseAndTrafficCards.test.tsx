@@ -2,20 +2,20 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import { MAX_PENDING_POLLS, PENDING_POLL_MS } from '../../../hooks/useSurroundings';
-import NoiseCard from '../NoiseCard';
-import TrafficCard from '../TrafficCard';
+import { MAX_PENDING_POLLS, PENDING_POLL_MS } from '../presentation/hooks/useSurroundings';
+import NoiseCard from '../presentation/components/area-insights/NoiseCard';
+import TrafficCard from '../presentation/components/area-insights/TrafficCard';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 // Leaflet cannot draw in jsdom; the stub shows which day and hour it was given.
-vi.mock('../traffic/TypicalTrafficMap', () => ({
+vi.mock('../presentation/components/area-insights/traffic/TypicalTrafficMap', () => ({
   default: ({ day, hour, interactive }: { day: string; hour: number; interactive: boolean }) => (
     <div>{`map ${interactive ? 'full' : 'card'} ${day} ${hour}`}</div>
   ),
 }));
 
 const api = vi.hoisted(() => ({ getSurroundings: vi.fn() }));
-vi.mock('../../../../data/surroundingsApi', async (importOriginal) => ({
+vi.mock('../data/surroundingsApi', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   getSurroundings: api.getSurroundings,
 }));

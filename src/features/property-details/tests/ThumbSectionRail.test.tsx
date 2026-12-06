@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import ThumbSectionRail from './ThumbSectionRail';
-import { useSectionNavPrefs } from './sectionNavStore';
-import { readRailGeometry } from '../../../domain/railGeometry';
-import type { NavSection } from './sectionDefs';
+import ThumbSectionRail from '../presentation/components/section-nav/ThumbSectionRail';
+import { useSectionNavPrefs } from '../presentation/components/section-nav/sectionNavStore';
+import { readRailGeometry } from '../domain/railGeometry';
+import type { NavSection } from '../presentation/components/section-nav/sectionDefs';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 vi.mock('@/src/shared/illustrations', () => ({ SoftIcon: () => null }));

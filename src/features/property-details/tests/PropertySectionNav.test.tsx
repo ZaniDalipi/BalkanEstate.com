@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import React, { useState } from 'react';
 import { render, screen, act, waitFor } from '@testing-library/react';
-import PropertySectionNav from './PropertySectionNav';
+import PropertySectionNav from '../presentation/components/PropertySectionNav';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 vi.mock('@/src/shared/illustrations', () => ({ SoftIcon: () => null }));

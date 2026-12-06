@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { formatDistance } from './surroundingsLabels';
-import { validateSurroundingsResponse } from './surroundings';
-import { isPropertyId } from './isPropertyId';
+import { formatDistance } from '../domain/surroundingsLabels';
+import { validateSurroundingsResponse } from '../domain/surroundings';
+import { isPropertyId } from '../domain/isPropertyId';
 
 const ok = {
   status: 'ok',

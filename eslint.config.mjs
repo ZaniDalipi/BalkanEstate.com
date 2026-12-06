@@ -33,6 +33,7 @@ export const MIGRATED = [
   'src/features/saved',
   'src/features/open-houses',
   'src/features/properties',
+  'src/features/property-details',
   'src/features/room-styler',
   'src/features/valuation',
   'src/features/videos',
@@ -74,6 +75,11 @@ const LEGACY_EXCEPTIONS = [
   'constants/phoneCountryCodes',
   // account (B5c): the plans tab; moves to billing in B8.
   'components/shared/SubscriptionManagement',
+  // property-details (B6b): the gallery sources, map tile styles, old Cloudinary photos and
+  // price-drop helpers; see TRANSITIONAL_LEGACY.
+  'config/galleryImages', 'config/mapStyles', 'config/legacyCloudinary', 'utils/priceUtils',
+  // property-details (B6b): mark rented/available and send-to-chat; moves to the auth feature in B8.
+  'services/apiService',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

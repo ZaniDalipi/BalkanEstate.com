@@ -90,7 +90,7 @@ const HighlightedPropertiesSection: React.FC<HighlightedPropertiesSectionProps> 
       <div className="space-y-4">
         {highlightedProperties.map((property, index) => (
           <HighlightedPropertyCard
-            key={property.id || (property as any)._id || `highlighted-${index}`}
+            key={property.id || (property as Property & { _id?: string })._id || `highlighted-${index}`}
             property={property}
             showToast={showToast}
           />

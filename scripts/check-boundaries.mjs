@@ -83,6 +83,10 @@ const TRANSITIONAL_LEGACY = {
   'constants/phoneCountryCodes': 'phone country codes and formatting, moves to src/shared in B9',
   'lib/utils': 'class-name helper (cn), moves to src/shared in B9',
   'components/shared/SubscriptionManagement': 'the account\'s plans tab, moves to the billing feature in B8',
+  'config/galleryImages': 'photo gallery sources and cache warm-up, shared with src/components/property; moves to src/infrastructure/media in B9',
+  'config/mapStyles': 'map tile styles, shared with the map feature; moves to src/infrastructure in B9',
+  'config/legacyCloudinary': 'URLs of photos still on Cloudinary, moves to src/infrastructure/media in B9',
+  'utils/priceUtils': 'price-drop display helpers, shared with src/components/property; move to src/shared in B9',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -120,6 +124,11 @@ const MODULES = [
     'components/shared/Footer', 'components/shared/UserAvatar',
   ]),
   frontendFeature('properties'),
+  frontendFeature('property-details', [
+    'context/AppContext', 'types', 'constants', 'constants/countries', 'config/mediaConfig', 'config/galleryImages',
+    'config/mapStyles', 'config/legacyCloudinary', 'utils/currency', 'utils/slug', 'utils/priceUtils', 'services/apiService',
+    'components/shared/Modal', 'components/shared/Footer', 'components/shared/DefaultAvatar',
+  ]),
   frontendFeature('agencies', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
     'services/osmService', 'components/shared/Footer', 'components/shared/Modal', 'components/shared/UserAvatar',

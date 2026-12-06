@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parsePhotoParam, resolveViewerImages, withPhotoParam } from './photoParam';
+import { parsePhotoParam, resolveViewerImages, withPhotoParam } from '../domain/photoParam';
 
 describe('parsePhotoParam', () => {
   it('reads the 1-based photo number as a 0-based index', () => {

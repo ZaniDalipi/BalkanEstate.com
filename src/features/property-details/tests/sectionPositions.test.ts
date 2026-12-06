@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { orderByPosition, pickActiveSection } from './sectionPositions';
+import { orderByPosition, pickActiveSection } from '../domain/sectionPositions';
 
 describe('pickActiveSection', () => {
   it('is the page top before any section reaches the line', () => {

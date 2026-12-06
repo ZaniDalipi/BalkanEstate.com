@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { aqiBand, orderSeasons, seasonYears } from './airQualityBands';
-import { validateAirQualityResponse, type SeasonAirQuality } from './airQuality';
+import { aqiBand, orderSeasons, seasonYears } from '../domain/airQualityBands';
+import { validateAirQualityResponse, type SeasonAirQuality } from '../domain/airQuality';
 
 const season = (over: Partial<SeasonAirQuality>): SeasonAirQuality => ({
   season: 'summer', start: '2026-06-01', end: '2026-08-31', aqi: 30, pm25: 8, ...over,
