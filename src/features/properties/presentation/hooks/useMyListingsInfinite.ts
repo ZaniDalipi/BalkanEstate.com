@@ -6,17 +6,11 @@ import { useCallback, useMemo } from 'react';
 import { useInfiniteQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
 import { propertyKeys } from '@/src/shared/query/queryKeys';
 import type { Property } from '@/src/shared/types';
-import { getMyListingsPage, type MyListingsCounts, type MyListingsFilters, type MyListingsPage } from '../api';
-
-export const MY_LISTINGS_PAGE_SIZE = 20;
-
-const EMPTY_COUNTS: MyListingsCounts = { all: 0, sale: 0, rent: 0, private_seller: 0, agent: 0 };
-
-/** Whether a loaded listing still belongs to the server's result for these filters */
-const matchesFilters = (p: Property, f: MyListingsFilters) =>
-  (!f.status || f.status === 'all' || p.status === f.status) &&
-  (!f.role || p.createdAsRole === f.role) &&
-  (!f.listingType || (p.listingType || 'sale') === f.listingType);
+import { getMyListingsPage } from '../../data/propertyApi';
+import {
+  EMPTY_MY_LISTINGS_COUNTS, MY_LISTINGS_PAGE_SIZE, mergeMyListingsPages, nextMyListingsOffset,
+  type MyListingsCounts, type MyListingsFilters, type MyListingsPage,
+} from '../../domain/myListings';
 
 /**
  * Usage:
@@ -36,10 +30,7 @@ export function useMyListingsInfinite(filters: MyListingsFilters, options?: { en
     // The next chunk starts after the loaded listings that still match the
     // filters: one whose status was just changed here has left the server's
     // result set and must not shift the offset.
-    getNextPageParam: (lastPage, pages) =>
-      lastPage.hasMore
-        ? pages.reduce((n, page) => n + page.properties.filter(p => matchesFilters(p, filters)).length, 0)
-        : undefined,
+    getNextPageParam: (lastPage, pages) => nextMyListingsOffset(lastPage, pages, filters),
     enabled: options?.enabled ?? true,
     staleTime: 30 * 1000,
     gcTime: 10 * 60 * 1000,
@@ -48,19 +39,7 @@ export function useMyListingsInfinite(filters: MyListingsFilters, options?: { en
     refetchOnMount: 'always',
   });
 
-  const listings = useMemo(() => {
-    const seen = new Set<string>();
-    const result: Property[] = [];
-    for (const page of query.data?.pages ?? []) {
-      for (const p of page.properties) {
-        if (!seen.has(p.id)) {
-          seen.add(p.id);
-          result.push(p);
-        }
-      }
-    }
-    return result;
-  }, [query.data]);
+  const listings = useMemo(() => mergeMyListingsPages(query.data?.pages ?? []), [query.data]);
 
   /**
    * Optimistically update the loaded listings. The updater runs on each chunk,
@@ -95,7 +74,7 @@ export function useMyListingsInfinite(filters: MyListingsFilters, options?: { en
 
   return {
     listings,
-    counts: query.data?.pages[0]?.counts ?? EMPTY_COUNTS,
+    counts: query.data?.pages[0]?.counts ?? EMPTY_MY_LISTINGS_COUNTS,
     isLoading: query.isPending,
     /** The first chunk could not be loaded (nothing to show yet). */
     isError: query.isError && !query.data,

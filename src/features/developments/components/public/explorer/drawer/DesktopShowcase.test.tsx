@@ -33,7 +33,7 @@ vi.mock('@/context/AppContext', () => ({
     toggleSavedHome: vi.fn(),
   }),
 }));
-vi.mock('@/src/features/properties/hooks/useProperty', () => ({ useProperty: () => ({ property: null }) }));
+vi.mock('@/src/features/properties/presentation/hooks/useProperty', () => ({ useProperty: () => ({ property: null }) }));
 vi.mock('@/src/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
 
 const PLAN = { url: 'https://media.test/plan.png', width: 1200, height: 900 };

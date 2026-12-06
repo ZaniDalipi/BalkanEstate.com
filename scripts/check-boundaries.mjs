@@ -37,7 +37,11 @@ const LEGACY_ROOTS = ['components', 'context', 'hooks', 'services', 'utils', 'co
  * React, a package, I/O or legacy code (checked when added, B4); the
  * frontend's counterpart of the backend's `backend/src/shared`.
  */
-const PURE_SHARED = ['src/shared/utils/dmyDate', 'src/shared/utils/intlLocale', 'src/shared/utils/validation', 'src/shared/types'];
+const PURE_SHARED = [
+  'src/shared/utils/dmyDate', 'src/shared/utils/intlLocale', 'src/shared/utils/validation', 'src/shared/types',
+  // The listing attribute rules (type attributes, total area, construction status): pure, checked in B6a.
+  'src/shared/property/typeAttributes', 'src/shared/property/area', 'src/shared/property/construction',
+];
 
 /** The layers of a migrated frontend feature (the blog's layout). */
 const FRONTEND_LAYERS = {
@@ -115,6 +119,7 @@ const MODULES = [
     'context/AppContext', 'constants', 'config/mediaConfig', 'utils/slug', 'utils/balkanLocations',
     'components/shared/Footer', 'components/shared/UserAvatar',
   ]),
+  frontendFeature('properties'),
   frontendFeature('agencies', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
     'services/osmService', 'components/shared/Footer', 'components/shared/Modal', 'components/shared/UserAvatar',

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { PropertyCard } from '@/src/features/property-details';
-import { transformBackendProperty } from '@/src/features/properties';
+import { transformBackendProperty, type PropertyRecord } from '@/src/features/properties';
 import { AppLink } from '@/src/app/router/AppLink';
 import type { MarketDeal, MarketListingRow } from '../types';
 import { useMarketText } from '../hooks/useMarketText';
@@ -22,7 +22,7 @@ const MarketListings: React.FC<MarketListingsProps> = ({ deal, listings, placeTe
   const { t } = useMarketText();
   // Rows the card cannot show (no id) are dropped rather than rendered half-empty.
   const properties = useMemo(
-    () => listings.filter((row) => row.id || row._id).map((row) => transformBackendProperty(row)),
+    () => listings.filter((row) => row.id || row._id).map((row) => transformBackendProperty(row as PropertyRecord)),
     [listings],
   );
   const mapLink = (

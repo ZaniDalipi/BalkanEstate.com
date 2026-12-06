@@ -30,8 +30,10 @@ vi.mock('@/services/geminiService', () => ({
 // Sold and let villas, as the server would hand them over once asked for.
 const closed = vi.hoisted(() => ({ villas: [] as unknown[], askedFor: [] as boolean[] }));
 
-vi.mock('@/src/features/properties/hooks', () => ({
+vi.mock('@/src/features/properties/presentation/hooks/useRealtimeProperties', () => ({
   useRealtimeProperties: () => {},
+}));
+vi.mock('@/src/features/properties/presentation/hooks/useClosedProperties', () => ({
   useClosedProperties: (enabled: boolean) => {
     closed.askedFor.push(enabled);
     return { closedProperties: enabled ? closed.villas : [], isLoadingClosed: false };

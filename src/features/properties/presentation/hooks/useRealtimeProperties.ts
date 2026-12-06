@@ -24,7 +24,7 @@
 import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { socketService, PropertyEvent } from '@/src/infrastructure/realtime/socketService';
-import { propertyKeys } from '../api';
+import { propertyKeys } from '../../data/propertyKeys';
 
 interface UseRealtimePropertiesOptions {
   /** Enable/disable real-time updates (default: true) */
@@ -61,8 +61,6 @@ export function useRealtimeProperties(options: UseRealtimePropertiesOptions = {}
 
     // Handle new property created - invalidate all property lists
     const unsubCreated = socketService.onPropertyCreated((data) => {
-      // Log removed
-
       // Invalidate all property list queries to show the new listing
       queryClient.invalidateQueries({
         queryKey: propertyKeys.lists(),
@@ -81,8 +79,6 @@ export function useRealtimeProperties(options: UseRealtimePropertiesOptions = {}
 
     // Handle property updated
     const unsubUpdated = socketService.onPropertyUpdated((data) => {
-      // Log removed
-
       // Update the specific property in cache if we have it
       if (data.propertyId && data.property) {
         queryClient.setQueryData(
@@ -107,8 +103,6 @@ export function useRealtimeProperties(options: UseRealtimePropertiesOptions = {}
 
     // Handle property deleted
     const unsubDeleted = socketService.onPropertyDeleted((data) => {
-      // Log removed
-
       // Remove from cache immediately
       if (data.propertyId) {
         queryClient.removeQueries({
@@ -132,8 +126,6 @@ export function useRealtimeProperties(options: UseRealtimePropertiesOptions = {}
 
     // Handle status changes (sold, available, etc.)
     const unsubStatus = socketService.onPropertyStatusChanged((data) => {
-      // Log removed
-
       // Update the property in cache
       if (data.propertyId && data.property) {
         queryClient.setQueryData(
@@ -150,9 +142,7 @@ export function useRealtimeProperties(options: UseRealtimePropertiesOptions = {}
     });
 
     // Handle bulk updates
-    const unsubBulk = socketService.onPropertyBulkUpdate((data) => {
-      // Log removed
-
+    const unsubBulk = socketService.onPropertyBulkUpdate(() => {
       // Invalidate all property queries on bulk operations
       queryClient.invalidateQueries({
         queryKey: propertyKeys.all,
@@ -174,12 +164,4 @@ export function useRealtimeProperties(options: UseRealtimePropertiesOptions = {}
   return {
     isConnected: socketService.isConnected(),
   };
-}
-
-/**
- * Simplified hook that just enables real-time updates
- * Use this in your app's root or search page
- */
-export function useEnableRealtimeProperties() {
-  useRealtimeProperties({ enabled: true });
 }

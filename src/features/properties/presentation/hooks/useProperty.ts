@@ -3,7 +3,9 @@
 // Real-time updates via polling (auto-refresh every 30 seconds)
 
 import { useQuery } from '@tanstack/react-query';
-import { propertyKeys, getProperty } from '../api';
+import { getProperty } from '../../data/propertyApi';
+import { propertyKeys } from '../../data/propertyKeys';
+import { replyStatus } from './replyStatus';
 
 interface UsePropertyOptions {
   enabled?: boolean;
@@ -59,9 +61,9 @@ export function useProperty(propertyId: string | null | undefined, options?: Use
     refetchOnMount: true, // Refresh on component mount
     refetchOnReconnect: true, // Refresh on network reconnect
     enabled: !!propertyId && enabled !== false,
-    retry: (failureCount, error: any) => {
+    retry: (failureCount, error) => {
       // Don't retry on 404 (property not found)
-      if (error?.response?.status === 404) return false;
+      if (replyStatus(error) === 404) return false;
       return failureCount < 3;
     },
   });
@@ -73,6 +75,6 @@ export function useProperty(propertyId: string | null | undefined, options?: Use
     error,
     refetch,
     dataUpdatedAt,
-    isNotFound: error?.response?.status === 404,
+    isNotFound: replyStatus(error) === 404,
   };
 }

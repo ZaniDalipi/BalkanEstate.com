@@ -8,10 +8,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import {
-  transformBackendProperty,
-  transformToBackendProperty,
-} from '../features/properties/api/propertyApi';
+import { transformBackendProperty } from '../features/properties/domain/propertyFromRecord';
+import { transformToBackendProperty } from '../features/properties/domain/propertyToRecord';
 import type { Property } from '@/types';
 
 const VILLA_FIELDS = [

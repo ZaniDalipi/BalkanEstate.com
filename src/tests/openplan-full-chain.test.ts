@@ -11,7 +11,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { stripAttributesForType, attributeEntries, statsForType } from '@/shared/property/typeAttributes';
-import { transformBackendProperty, transformToBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { transformBackendProperty } from '@/src/features/properties/domain/propertyFromRecord';
+import { transformToBackendProperty } from '@/src/features/properties/domain/propertyToRecord';
 import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/controllers/propertyController';
 import { normalizeTypeAttributes } from '@/backend/src/config/typeAttributes';
 import { sanitizeProperty } from '@/backend/src/utils/responseSanitizer';

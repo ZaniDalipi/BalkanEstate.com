@@ -10,11 +10,12 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const getMyListingsPage = vi.fn();
-vi.mock('@/src/features/properties/api', () => ({
+vi.mock('@/src/features/properties/data/propertyApi', () => ({
     getMyListingsPage: (...args: unknown[]) => getMyListingsPage(...args),
 }));
 
-const { useMyListingsInfinite, MY_LISTINGS_PAGE_SIZE } = await import('@/src/features/properties/hooks/useMyListingsInfinite');
+const { useMyListingsInfinite } = await import('@/src/features/properties/presentation/hooks/useMyListingsInfinite');
+const { MY_LISTINGS_PAGE_SIZE } = await import('@/src/features/properties/domain/myListings');
 
 const listing = (i: number, status = 'active') => ({ id: `p${i}`, status, listingType: 'sale' }) as never;
 const counts = { all: 45, sale: 45, rent: 0, private_seller: 0, agent: 45 };

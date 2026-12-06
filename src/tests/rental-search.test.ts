@@ -29,7 +29,7 @@ vi.mock('@/services/geminiService', () => ({
   generateSearchNameFromCoords: vi.fn().mockResolvedValue('Area'),
 }));
 
-vi.mock('@/src/features/properties/hooks', () => ({
+vi.mock('@/src/features/properties/presentation/hooks/useRealtimeProperties', () => ({
   useRealtimeProperties: () => {},
 }));
 

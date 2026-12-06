@@ -4,9 +4,14 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { getMyListings, getProperty, propertyKeys } from './api';
-export type { MyListingsCounts } from './api';
-export { getProperties, getPropertiesBySellerId, transformBackendProperty } from './api/propertyApi';
-export { default as ExternalSourceBadge } from './components/ExternalSourceBadge';
-export { useClosedProperties, useMyListingsInfinite, useProperty, useRealtimeProperties } from './hooks';
-export { useMyListings } from './hooks/useMyListings';
+export { getMyListings, getProperties, getPropertiesBySellerId, getProperty } from './data/propertyApi';
+export { propertyKeys } from './data/propertyKeys';
+export { transformBackendProperty } from './domain/propertyFromRecord';
+export type { PropertyRecord } from './domain/propertyRecord';
+export type { MyListingsCounts } from './domain/myListings';
+export { default as ExternalSourceBadge } from './presentation/components/ExternalSourceBadge';
+export { useClosedProperties } from './presentation/hooks/useClosedProperties';
+export { useMyListings } from './presentation/hooks/useMyListings';
+export { useMyListingsInfinite } from './presentation/hooks/useMyListingsInfinite';
+export { useProperty } from './presentation/hooks/useProperty';
+export { useRealtimeProperties } from './presentation/hooks/useRealtimeProperties';

@@ -1,55 +1,59 @@
-// useProperties Hook - Get list of properties with filters
-// Uses TanStack Query for automatic caching and refetching
+// useMyListings Hook - Get current user's property listings
+// Uses TanStack Query for automatic caching
 // Real-time updates via polling (auto-refresh every 10 seconds)
 
 import { useQuery } from '@tanstack/react-query';
-import { propertyKeys, getProperties } from '../api';
-import type { Filters } from '@/types';
+import { getMyListings } from '../../data/propertyApi';
+import { propertyKeys } from '../../data/propertyKeys';
+import { replyStatus } from './replyStatus';
 
 /**
- * Hook to get list of properties with optional filters
+ * Hook to get current user's property listings
  *
  * Features:
  * - Real-time updates via polling (every 10 seconds)
- * - Automatic caching per filter combination
- * - Background refetching
- * - Smart retry logic
- * - Optimistic updates support
+ * - Automatic caching
+ * - Requires authentication
+ * - Auto-refetch on window focus
  *
  * Usage:
  * ```tsx
- * const { properties, isLoading, error, refetch } = useProperties(filters);
+ * const { listings, isLoading, error } = useMyListings();
  * ```
  */
-export function useProperties(filters?: Filters, options?: { enablePolling?: boolean }) {
+export function useMyListings(options?: { enablePolling?: boolean }) {
   const { enablePolling = true } = options || {};
 
   const {
-    data: properties = [],
+    data: listings = [],
     isLoading,
     error,
     refetch,
     isFetching,
     dataUpdatedAt,
   } = useQuery({
-    queryKey: propertyKeys.list(filters),
-    queryFn: () => getProperties(filters),
+    queryKey: propertyKeys.myListings(),
+    queryFn: () => getMyListings(),
     staleTime: 5 * 1000, // 5 seconds - consider stale quickly for real-time feel
     gcTime: 10 * 60 * 1000, // 10 minutes cache retention
     refetchInterval: enablePolling ? 10 * 1000 : false, // Auto-refresh every 10 seconds
     refetchOnWindowFocus: true, // Refresh when user returns to tab
     refetchOnMount: true, // Refresh on component mount
     refetchOnReconnect: true, // Refresh on network reconnect
-    enabled: true,
+    retry: (failureCount, error) => {
+      // Don't retry on 401 (not authenticated)
+      if (replyStatus(error) === 401) return false;
+      return failureCount < 3;
+    },
   });
 
   return {
-    properties,
+    listings,
     isLoading,
     isFetching,
     error,
     refetch,
     dataUpdatedAt,
-    isEmpty: !isLoading && properties.length === 0,
+    isEmpty: !isLoading && listings.length === 0,
   };
 }

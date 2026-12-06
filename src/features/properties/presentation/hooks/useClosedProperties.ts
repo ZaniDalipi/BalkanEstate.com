@@ -6,7 +6,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { initialFilters, type Filters } from '@/src/shared/types';
-import { propertyKeys, getProperties } from '../api';
+import { getProperties } from '../../data/propertyApi';
+import { propertyKeys } from '../../data/propertyKeys';
 
 export interface ClosedPropertiesScope {
   /** 'sale' fetches sold homes only; 'any' fetches sold and rented. */

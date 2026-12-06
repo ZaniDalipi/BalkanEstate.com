@@ -28,7 +28,7 @@ vi.mock('../../../../api/developmentsApi', () => ({
 vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: false, savedHomes: [], comparisonList: [], currentUser: null }, dispatch: vi.fn(), toggleSavedHome: vi.fn() }),
 }));
-vi.mock('@/src/features/properties/hooks/useProperty', () => ({ useProperty: () => ({ property: null }) }));
+vi.mock('@/src/features/properties/presentation/hooks/useProperty', () => ({ useProperty: () => ({ property: null }) }));
 vi.mock('@/src/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
 
 const floorView: PublicSceneView = {

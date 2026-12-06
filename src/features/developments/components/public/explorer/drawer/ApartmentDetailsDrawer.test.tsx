@@ -32,7 +32,7 @@ vi.mock('@/context/AppContext', () => ({
     toggleSavedHome: vi.fn(),
   }),
 }));
-vi.mock('@/src/features/properties/hooks/useProperty', () => ({
+vi.mock('@/src/features/properties/presentation/hooks/useProperty', () => ({
   useProperty: (id: string) => ({ property: id ? { id, title: 'Listing', imageUrl: '' } : null }),
 }));
 vi.mock('@/src/components/marketing/SocialShare', () => ({ SocialShare: () => <button type="button">Share</button> }));
