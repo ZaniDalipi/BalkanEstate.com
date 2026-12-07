@@ -43,9 +43,39 @@ export function countdownParts(target: string, now: Date): CountdownParts {
   return { days: Math.floor(s / 86400), hours: Math.floor((s % 86400) / 3600), minutes: Math.floor((s % 3600) / 60), seconds: s % 60, done: false };
 }
 
-/** Google Maps directions to the home (works on phones and desktop). */
-export function directionsUrl(lat: number, lng: number): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
+export interface EventPlace {
+  address?: string;
+  city?: string;
+  country?: string;
+  lat?: number;
+  lng?: number;
+}
+
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** "Rruga X 12, Tirana, Albania": the text, plus the city and country it doesn't already name. */
+function placeText(text: string, p: EventPlace): string {
+  const folded = fold(text);
+  return [text, ...[p.city, p.country].filter((x): x is string => !!x && !folded.includes(fold(x)))].join(', ');
+}
+
+/**
+ * Where to send people for an event: an in-person auction's own venue, else the home's street address,
+ * else its pin, else its city. The street address beats the pin, which may only mark the city.
+ */
+export function eventDestination(event: ListingEvent, p: EventPlace): string | null {
+  const venue = event.kind === 'auction' && event.mode === 'in_person' ? event.location?.trim() : '';
+  if (venue) return placeText(venue, p);
+  const address = p.address?.trim();
+  if (address) return placeText(address, p);
+  if (p.lat != null && p.lng != null && Number.isFinite(p.lat) && Number.isFinite(p.lng)) return `${p.lat},${p.lng}`;
+  const city = [p.city, p.country].filter(Boolean).join(', ');
+  return city || null;
+}
+
+/** Google Maps directions to a place (works on phones and desktop). */
+export function directionsUrl(destination: string): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 }
 
 /** Only http(s) links are ever rendered as a link (the server checks too). */

@@ -5,7 +5,7 @@ import { openHousesThisWeek } from './weekOpenHouses';
 import type { EventSource } from '../types';
 import { eventSearchParams } from './eventSearchParams';
 import { listingEvents, matchesEventFilters, nextEventTime, nextListingEvent, auctionIsLive } from './listingEvents';
-import { countdownParts, directionsUrl, safeHttpUrl } from './eventFormat';
+import { countdownParts, directionsUrl, eventDestination, safeHttpUrl } from './eventFormat';
 import { markerEventTag } from '@/src/features/map/utils/markerEventTag';
 import { draftAuction, auctionToForm, EMPTY_AUCTION_FORM } from '@/src/features/auctions/utils/auctionDraft';
 
@@ -103,7 +103,29 @@ describe('eventFormat', () => {
     expect(safeHttpUrl('not a url')).toBeNull();
   });
   it('builds a directions link', () => {
-    expect(directionsUrl(42.28, 18.84)).toBe('https://www.google.com/maps/dir/?api=1&destination=42.28%2C18.84');
+    expect(directionsUrl('42.28,18.84')).toBe('https://www.google.com/maps/dir/?api=1&destination=42.28%2C18.84');
+    expect(directionsUrl('Rruga Myslym Shyri 12, Tirana')).toBe('https://www.google.com/maps/dir/?api=1&destination=Rruga%20Myslym%20Shyri%2012%2C%20Tirana');
+  });
+  describe('eventDestination', () => {
+    const oh = { kind: 'openHouse', startsAt: iso(21, 11), endsAt: iso(21, 13) } as const;
+    const home = { address: 'Rruga Myslym Shyri 12', city: 'Tirana', country: 'Albania', lat: 41.33, lng: 19.82 };
+    it('sends an open house to the street address, not the pin or city', () => {
+      expect(eventDestination(oh, home)).toBe('Rruga Myslym Shyri 12, Tirana, Albania');
+    });
+    it('does not repeat a city the address already names', () => {
+      expect(eventDestination(oh, { ...home, address: 'Rruga Myslym Shyri 12, TIRANA' })).toBe('Rruga Myslym Shyri 12, TIRANA, Albania');
+      expect(eventDestination(oh, { ...home, address: 'Rruga Myslym Shyri 12, Tirana, Albania' })).toBe('Rruga Myslym Shyri 12, Tirana, Albania');
+    });
+    it('sends an in-person auction to its venue', () => {
+      const auction = { kind: 'auction', startsAt: iso(21, 11), mode: 'in_person', location: 'Notary Hoxha, Rruga e Kavajës 5' } as const;
+      expect(eventDestination(auction, home)).toBe('Notary Hoxha, Rruga e Kavajës 5, Tirana, Albania');
+      expect(eventDestination({ ...auction, location: '' }, home)).toBe('Rruga Myslym Shyri 12, Tirana, Albania');
+    });
+    it('falls back to the pin, then the city', () => {
+      expect(eventDestination(oh, { ...home, address: '  ' })).toBe('41.33,19.82');
+      expect(eventDestination(oh, { city: 'Tirana', country: 'Albania' })).toBe('Tirana, Albania');
+      expect(eventDestination(oh, {})).toBeNull();
+    });
   });
 });
 

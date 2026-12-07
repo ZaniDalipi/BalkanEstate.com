@@ -85,7 +85,7 @@ describe('EventFilterChips', () => {
 });
 
 describe('ListingEventBanner', () => {
-  const property = { id: 'p1', title: 'Flat', city: 'Budva', country: 'Montenegro', lat: 42.28, lng: 18.84, status: 'active' };
+  const property = { id: 'p1', title: 'Flat', address: 'Mediteranska 4', city: 'Budva', country: 'Montenegro', lat: 42.28, lng: 18.84, status: 'active' };
 
   it('renders nothing for a listing without an open house or auction', async () => {
     const { container } = wrap(<ListingEventBanner property={property} />);
@@ -99,7 +99,7 @@ describe('ListingEventBanner', () => {
     expect(screen.getByText('Notary, Budva')).toBeInTheDocument();
     expect(screen.getByText('10% deposit')).toBeInTheDocument();
     expect(screen.getByText(/^2d 2h$|^2d 1h$/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', expect.stringContaining('42.28'));
+    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('Notary, Budva, Montenegro')));
     expect(screen.getByRole('button', { name: 'Add to calendar' })).toBeInTheDocument();
   });
 
@@ -113,6 +113,7 @@ describe('ListingEventBanner', () => {
     h.openHouses = [{ id: 'o1', propertyId: 'p1', startsAt: at(30), endsAt: at(32), spotsLeft: null, rsvpCount: 0, isFull: false, isGoing: false }];
     wrap(<ListingEventBanner property={property} />);
     expect(await screen.findByRole('button', { name: "I'm coming" })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('Mediteranska 4, Budva, Montenegro')));
   });
 });
 

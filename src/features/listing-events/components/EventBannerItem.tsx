@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { buildOpenHouseIcs, downloadIcs } from '@/src/features/open-houses/utils/openHouseIcs';
-import { directionsUrl, eventRelative, eventWhen } from '../utils/eventFormat';
+import { directionsUrl, eventDestination, eventRelative, eventWhen } from '../utils/eventFormat';
 import type { ListingEvent } from '../types';
 import AuctionDetails from './AuctionDetails';
 import Countdown from './Countdown';
@@ -25,6 +25,7 @@ const EventBannerItem: React.FC<EventBannerItemProps> = ({ event, property, now,
   const title = isOh ? t('openHouse.title', { defaultValue: 'Open house' }) : t('listingEvents.auction', { defaultValue: 'Auction' });
   const location = [property.address, property.city, property.country].filter(Boolean).join(', ');
   const inPerson = isOh || event.mode === 'in_person';
+  const destination = inPerson ? eventDestination(event, property) : null;
 
   const addToCalendar = () => downloadIcs(isOh ? 'open-house.ics' : 'auction.ics', buildOpenHouseIcs({
     id: `${event.kind}-${property.id}-${event.startsAt}`,
@@ -57,8 +58,8 @@ const EventBannerItem: React.FC<EventBannerItemProps> = ({ event, property, now,
         <button type="button" onClick={addToCalendar} className={`${BTN} text-neutral-700 hover:bg-white focus-visible:ring-neutral-400`}>
           {t('openHouse.addToCalendar', { defaultValue: 'Add to calendar' })}
         </button>
-        {inPerson && property.lat != null && property.lng != null && (
-          <a href={directionsUrl(property.lat, property.lng)} target="_blank" rel="noopener noreferrer" className={`${BTN} text-neutral-700 hover:bg-white focus-visible:ring-neutral-400`}>
+        {destination && (
+          <a href={directionsUrl(destination)} target="_blank" rel="noopener noreferrer" className={`${BTN} text-neutral-700 hover:bg-white focus-visible:ring-neutral-400`}>
             {t('listingEvents.directions', { defaultValue: 'Directions' })}
           </a>
         )}
