@@ -93,7 +93,15 @@
   "building": {
     "add": "Shto ndërtesë",
     "name": "Emri i ndërtesës",
-    "none": "Ende pa ndërtesa."
+    "none": "Ende pa ndërtesa.",
+    "kindLabel": "Çfarë po shtoni?",
+    "kindZone": "Zonë vilash ose shtëpish",
+    "kindBlock": "Pallat apartamentesh",
+    "zoneName": "Emri i zonës",
+    "zonePlaceholder": "p.sh. Vilat – Faza 1",
+    "addZone": "Shto zonë",
+    "zoneHint": "Vilat në një zonë nuk kanë kate: i shtoni menjëherë si njësi më poshtë.",
+    "kindZoneShort": "zonë"
   },
   "floor": {
     "add": "Shto kat",
@@ -132,7 +140,8 @@
     "howMany": "Sa",
     "addMany": "Shto njësitë ({{n}})",
     "numbersHint": "Shton {{numbers}}.",
-    "byNegotiation": "Me Negocim"
+    "byNegotiation": "Me Negocim",
+    "zoneLevel": "Vila: nuk duhet kat"
   },
   "attach": {
     "title": "Lidhni një njoftim ekzistues",
@@ -1469,7 +1478,8 @@
     "CODE_IN_USE": "Ky kod është përdorur, ndaj mbetet në regjistër. Çaktivizojeni në vend të kësaj.",
     "CODE_NOT_FOUND": "Ky kod nuk ekziston më. Ringarkoni faqen.",
     "FLOORPLAN_REQUIRED": "Ngarko fillimisht një planimetri, pastaj vendos fotot mbi të.",
-    "PAYMENT_PLAN_TOTAL": "Këstet shkojnë gjithsej {{total}}%. Duhet të jenë saktësisht 100%."
+    "PAYMENT_PLAN_TOTAL": "Këstet shkojnë gjithsej {{total}}%. Duhet të jenë saktësisht 100%.",
+    "ZONE_HAS_NO_FLOORS": "Një zonë nuk ka kate. Shtojini vilat e saj direkt si njësi."
   },
   "notices": {
     "trialEndsSoon": {

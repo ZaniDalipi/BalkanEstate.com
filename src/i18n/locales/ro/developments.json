@@ -93,7 +93,15 @@
   "building": {
     "add": "Adaugă clădire",
     "name": "Numele clădirii",
-    "none": "Nu există încă clădiri."
+    "none": "Nu există încă clădiri.",
+    "kindLabel": "Ce adaugi?",
+    "kindZone": "Zonă de vile sau case",
+    "kindBlock": "Bloc de apartamente",
+    "zoneName": "Numele zonei",
+    "zonePlaceholder": "ex. Vile – Etapa 1",
+    "addZone": "Adaugă zonă",
+    "zoneHint": "Vilele dintr-o zonă nu au etaje: le adaugi direct ca unități mai jos.",
+    "kindZoneShort": "zonă"
   },
   "floor": {
     "add": "Adaugă etaj",
@@ -132,7 +140,8 @@
     "howMany": "Câte",
     "addMany": "Adaugă unități ({{n}})",
     "numbersHint": "Adaugă {{numbers}}.",
-    "byNegotiation": "Preț negociabil"
+    "byNegotiation": "Preț negociabil",
+    "zoneLevel": "Vile: nu e nevoie de etaj"
   },
   "attach": {
     "title": "Legați un anunț existent",
@@ -1480,7 +1489,8 @@
     "CODE_IN_USE": "Acest cod a fost folosit, așa că rămâne în evidență. Dezactivați-l în schimb.",
     "CODE_NOT_FOUND": "Acest cod nu mai există. Reîncărcați pagina.",
     "FLOORPLAN_REQUIRED": "Încărcați mai întâi un plan, apoi plasați fotografiile pe el.",
-    "PAYMENT_PLAN_TOTAL": "Ratele însumează {{total}}%. Trebuie să însumeze exact 100%."
+    "PAYMENT_PLAN_TOTAL": "Ratele însumează {{total}}%. Trebuie să însumeze exact 100%.",
+    "ZONE_HAS_NO_FLOORS": "O zonă nu are etaje. Adaugă vilele ei direct ca unități."
   },
   "notices": {
     "trialEndsSoon": {

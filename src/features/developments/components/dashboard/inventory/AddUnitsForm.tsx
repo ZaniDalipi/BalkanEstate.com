@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/src/components/ui/button';
 import { Input } from '@/src/shared/components/ui/Input';
-import { useDevelopmentUnits } from '../../../hooks';
 import { useListingAttachment } from '../../../hooks/useDevelopmentMutations';
 import type { CreateUnitPayload, DevelopmentBuilding, DevelopmentFloor, DevelopmentUnit, UnitPrefill } from '../../../types';
 import { nextUnitNumbers } from '../../../utils/inventoryNaming';
@@ -14,7 +13,9 @@ import { usePrefillDescription } from './usePrefillDescription';
 import { FillFromListing } from './FillFromListing';
 import { UnitFeatureToggles } from './UnitFeatureToggles';
 import { roleCan } from './permissions';
+import { isZone } from '../../../utils/inventoryLayout';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { useUnitTarget } from './useUnitTarget';
 
 interface AddUnitsFormProps {
   developmentId: string;
@@ -37,11 +38,10 @@ const fromListing = ({ features: _f, unitType: _t, ...rest }: UnitPrefill['field
 export const AddUnitsForm: React.FC<AddUnitsFormProps> = ({ developmentId, buildings, floors, createUnit, isCreating, onError, role }) => {
   const { t } = useTranslation('developments');
   const apiText = useApiErrorText();
-  const [chosenBuilding, setChosenBuilding] = useState('');
-  const [floorId, setFloorId] = useState('');
   const [numberText, setNumberText] = useState<string | null>(null);
   const [countText, setCountText] = useState('1');
-  const [unitType, setUnitType] = useState('apartment');
+  // A zone holds villas; with only a zone to choose, start there.
+  const [unitType, setUnitType] = useState(() => (buildings.length === 1 && isZone(buildings[0]) ? 'villa' : 'apartment'));
   const [features, setFeatures] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [prefill, setPrefill] = useState<(UnitPrefill & { link: boolean }) | null>(null);
@@ -51,30 +51,27 @@ export const AddUnitsForm: React.FC<AddUnitsFormProps> = ({ developmentId, build
   const choices = useUnitChoices();
   const describe = usePrefillDescription();
 
-  const buildingId = chosenBuilding || (buildings.length === 1 ? buildings[0].id : '');
-  const building = buildings.find((b) => b.id === buildingId);
-  const buildingFloors = floors.filter((f) => f.buildingId === buildingId).sort((a, b) => a.level - b.level);
-  const floor = buildingFloors.find((f) => f.id === floorId);
-  const { units: onFloor } = useDevelopmentUnits(floor ? developmentId : undefined, { floorId: floor?.id, limit: 200 });
+  const target = useUnitTarget(developmentId, buildings, floors);
+  const { buildingId, building, floor, zone } = target;
 
   // One listing describes one apartment, so a filled form adds a single unit.
   const count = prefill ? 1 : Math.max(1, Math.min(50, Number.parseInt(countText, 10) || 1));
-  const existing = onFloor.map((u) => u.unitNumber);
+  const existing = target.existingNumbers;
   const custom = numberText?.trim();
-  const numbers = !floor
+  const numbers = !target.ready
     ? []
     : custom
-      ? [custom, ...(count > 1 ? nextUnitNumbers([...existing, custom], floor.level, count - 1) : [])]
-      : nextUnitNumbers(existing, floor.level, count, building?.code ?? '');
+      ? [custom, ...(count > 1 ? nextUnitNumbers([...existing, custom], target.level, count - 1) : [])]
+      : nextUnitNumbers(existing, target.level, count, building?.code ?? (zone ? 'V' : ''));
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!floor || numbers.length === 0) return;
+    if (!target.ready || numbers.length === 0) return;
     onError(null);
     setBusy(true);
     try {
       for (const unitNumber of numbers) {
-        const { unit } = await createUnit({ ...(prefill ? fromListing(prefill.fields) : {}), buildingId, floorId: floor.id, unitNumber, unitType: unitType.trim() || 'apartment', features });
+        const { unit } = await createUnit({ ...(prefill ? fromListing(prefill.fields) : {}), buildingId, ...(floor ? { floorId: floor.id } : {}), unitNumber, unitType: unitType.trim() || 'apartment', features });
         if (prefill?.link) await attach({ unitId: unit.id, listingId: prefill.listing.id });
       }
       setNumberText(null);
@@ -92,15 +89,14 @@ export const AddUnitsForm: React.FC<AddUnitsFormProps> = ({ developmentId, build
     setPrefill({ ...p, link });
     if (p.fields.unitType) setUnitType(p.fields.unitType);
     if (p.fields.features?.length) setFeatures((prev) => [...new Set([...prev, ...(p.fields.features ?? [])])]);
-    const match = buildingFloors.find((f) => f.level === p.floorLevel);
-    if (match && !floorId) setFloorId(match.id);
+    const match = target.buildingFloors.find((f) => f.level === p.floorLevel);
+    if (match && !target.floorId) target.setFloorId(match.id);
   };
   const chooseBuilding = (id: string) => {
-    setChosenBuilding(id);
-    setNumberText(null);
     // Keep the listing's floor when the newly chosen building has that level.
-    const match = prefill?.floorLevel === undefined ? undefined : floors.find((f) => f.buildingId === id && f.level === prefill.floorLevel);
-    setFloorId(match?.id ?? '');
+    target.chooseBuilding(id, prefill?.floorLevel);
+    setNumberText(null);
+    if (isZone(buildings.find((b) => b.id === id))) setUnitType('villa');
   };
 
   return (
@@ -117,25 +113,29 @@ export const AddUnitsForm: React.FC<AddUnitsFormProps> = ({ developmentId, build
       />
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-[1.7fr_1.1fr_0.9fr_0.5fr_1fr_auto] lg:items-end">
         <BuildingSelect options={options.buildingOptions} value={buildingId} onChange={chooseBuilding} />
-        <FormSelect
-          label={t('detail.floors')}
-          placeholder="—"
-          options={options.floorOptions(buildingId)}
-          value={floorId}
-          disabled={!buildingId}
-          onChange={(e) => {
-            setFloorId(e.target.value);
-            setNumberText(null);
-          }}
-        />
-        <Input label={t('unit.number')} value={numberText ?? numbers[0] ?? ''} placeholder={floor ? undefined : '401'} onChange={(e) => setNumberText(e.target.value || null)} disabled={!floor} />
-        <Input label={t('unit.howMany', 'How many')} type="number" min={1} max={50} value={countText} onChange={(e) => setCountText(e.target.value)} disabled={!floor || !!prefill} />
+        {zone ? (
+          <p className="self-end pb-3 text-sm text-slate-600">{t('unit.zoneLevel', 'Villas: no floor needed')}</p>
+        ) : (
+          <FormSelect
+            label={t('detail.floors')}
+            placeholder="—"
+            options={options.floorOptions(buildingId)}
+            value={target.floorId}
+            disabled={!buildingId}
+            onChange={(e) => {
+              target.setFloorId(e.target.value);
+              setNumberText(null);
+            }}
+          />
+        )}
+        <Input label={t('unit.number')} value={numberText ?? numbers[0] ?? ''} placeholder={target.ready ? undefined : '401'} onChange={(e) => setNumberText(e.target.value || null)} disabled={!target.ready} />
+        <Input label={t('unit.howMany', 'How many')} type="number" min={1} max={50} value={countText} onChange={(e) => setCountText(e.target.value)} disabled={!target.ready || !!prefill} />
         <FormSelect label={t('unit.type')} options={choices.types(unitType)} value={unitType} onChange={(e) => setUnitType(e.target.value)} />
-        <Button type="submit" variant="outline" disabled={busy || isCreating || !floor || numbers.length === 0}>
+        <Button type="submit" variant="outline" disabled={busy || isCreating || !target.ready || numbers.length === 0}>
           {count > 1 ? t('unit.addMany', { n: count, defaultValue: 'Add units ({{n}})' }) : t('unit.add')}
         </Button>
       </div>
-      {floor && numbers.length > 0 && (
+      {target.ready && numbers.length > 0 && (
         <p className="text-xs text-slate-600" aria-live="polite">
           {t('unit.numbersHint', { numbers: numbers.join(', '), defaultValue: 'Adds {{numbers}}.' })}
         </p>

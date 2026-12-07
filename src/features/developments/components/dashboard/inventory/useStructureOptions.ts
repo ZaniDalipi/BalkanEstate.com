@@ -16,7 +16,9 @@ export const useStructureOptions = (developmentId: string, buildings: Developmen
   const floorsOf = (buildingId: string) => floors.filter((f) => f.buildingId === buildingId).sort((a, b) => a.level - b.level);
 
   const buildingOptions: SelectOption[] = buildings.map((b) => {
-    const parts = [b.name, t('editor.structure.floors', { count: floorsOf(b.id).length, defaultValue: '{{count}} floors' })];
+    const parts = b.kind === 'zone'
+      ? [b.name, t('building.kindZoneShort', 'zone')]
+      : [b.name, t('editor.structure.floors', { count: floorsOf(b.id).length, defaultValue: '{{count}} floors' })];
     if (facets) parts.push(units(facets.byBuilding[b.id] ?? 0));
     return { value: b.id, label: parts.join(' · ') };
   });

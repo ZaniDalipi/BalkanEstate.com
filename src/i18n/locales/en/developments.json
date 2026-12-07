@@ -93,7 +93,15 @@
   "building": {
     "add": "Add building",
     "name": "Building name",
-    "none": "No buildings yet."
+    "none": "No buildings yet.",
+    "kindLabel": "What are you adding?",
+    "kindZone": "Zone of villas or houses",
+    "kindBlock": "Apartment block",
+    "zoneName": "Zone name",
+    "zonePlaceholder": "e.g. Villas – Phase 1",
+    "addZone": "Add zone",
+    "zoneHint": "Villas in a zone have no floors: you add them straight away as units below.",
+    "kindZoneShort": "zone"
   },
   "floor": {
     "add": "Add floor",
@@ -132,7 +140,8 @@
     "howMany": "How many",
     "addMany": "Add units ({{n}})",
     "numbersHint": "Adds {{numbers}}.",
-    "byNegotiation": "By negotiation"
+    "byNegotiation": "By negotiation",
+    "zoneLevel": "Villas: no floor needed"
   },
   "attach": {
     "title": "Attach existing listing",
@@ -1469,7 +1478,8 @@
     "CODE_IN_USE": "This code was used, so it stays for the records. Switch it off instead.",
     "CODE_NOT_FOUND": "This code no longer exists. Reload the page.",
     "FLOORPLAN_REQUIRED": "Upload a floor plan first, then place the photos on it.",
-    "PAYMENT_PLAN_TOTAL": "The instalments add up to {{total}}%. They must add up to exactly 100%."
+    "PAYMENT_PLAN_TOTAL": "The instalments add up to {{total}}%. They must add up to exactly 100%.",
+    "ZONE_HAS_NO_FLOORS": "A zone has no floors. Add its villas directly as units."
   },
   "notices": {
     "trialEndsSoon": {

@@ -1,7 +1,4 @@
 import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Button } from '@/src/components/ui/button';
-import { Input } from '@/src/shared/components/ui/Input';
 import { useInventoryMutations, useDevelopmentStructure } from '../../../hooks';
 import { useResidenceBilling } from '../../../hooks/useResidenceBilling';
 import { billingRefusal } from '../../../utils/billingError';
@@ -11,33 +8,36 @@ import { useBillingText } from '../billing/useBillingText';
 import { AddFloorsForm } from './AddFloorsForm';
 import { AddUnitsForm } from './AddUnitsForm';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { isZone, usesZones } from '../../../utils/inventoryLayout';
+import type { DevelopmentCategory } from '../../../types';
+import { AddBuildingForm } from './AddBuildingForm';
+
+interface QuickAddInventoryProps {
+  developmentId: string;
+  role?: string;
+  category?: DevelopmentCategory;
+}
 
 /**
  * Inventory builder: add buildings, then floors (one or a range, named for
- * you), then units (numbered for you, one or several at a time).
+ * you), then units (numbered for you, one or several at a time). Resorts and
+ * villa projects also add zones, whose villas skip the floor step.
  */
-export const QuickAddInventory: React.FC<{ developmentId: string; role?: string }> = ({ developmentId, role }) => {
-  const { t } = useTranslation('developments');
+export const QuickAddInventory: React.FC<QuickAddInventoryProps> = ({ developmentId, role, category }) => {
   const apiText = useApiErrorText();
   const { buildings, floors } = useDevelopmentStructure(developmentId);
   const { createBuilding, createFloor, createUnit, isCreatingBuilding, isCreatingFloor, isCreatingUnit } = useInventoryMutations(developmentId);
   const { billing } = useResidenceBilling(developmentId);
   const { refusalText } = useBillingText();
   const atLimit = !!billing && !canAddBuilding(billing);
-  const [buildingName, setBuildingName] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const blocks = buildings.filter((b) => !isZone(b));
+  const hasZone = blocks.length < buildings.length;
 
-  const onAddBuilding = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!buildingName.trim()) return;
-    setError(null);
-    try {
-      await createBuilding({ name: buildingName.trim() });
-      setBuildingName('');
-    } catch (err) {
-      const refusal = billingRefusal(err);
-      setError(refusal ? refusalText(refusal) : apiText.text(err));
-    }
+  const reportBuildingError = (err: unknown) => {
+    if (err === null) return setError(null);
+    const refusal = billingRefusal(err);
+    setError(refusal ? refusalText(refusal) : apiText.text(err));
   };
 
   return (
@@ -50,19 +50,12 @@ export const QuickAddInventory: React.FC<{ developmentId: string; role?: string 
       {atLimit && billing ? (
         <UnlockBuildingNotice developmentId={developmentId} billing={billing} canBuy={role === 'owner'} />
       ) : (
-      <form className="flex flex-col gap-2 sm:flex-row sm:items-end" onSubmit={onAddBuilding}>
-        <div className="flex-1">
-          <Input label={t('building.name')} value={buildingName} onChange={(e) => setBuildingName(e.target.value)} />
-        </div>
-        <Button type="submit" variant="outline" disabled={isCreatingBuilding || !buildingName.trim()}>
-          {t('building.add')}
-        </Button>
-      </form>
+      <AddBuildingForm withZones={usesZones(category)} isCreating={isCreatingBuilding} createBuilding={createBuilding} onError={reportBuildingError} />
       )}
-      {buildings.length > 0 && (
-        <AddFloorsForm developmentId={developmentId} buildings={buildings} floors={floors} createFloor={createFloor} isCreating={isCreatingFloor} onError={setError} />
+      {blocks.length > 0 && (
+        <AddFloorsForm developmentId={developmentId} buildings={blocks} floors={floors} createFloor={createFloor} isCreating={isCreatingFloor} onError={setError} />
       )}
-      {buildings.length > 0 && floors.length > 0 && (
+      {(hasZone || (blocks.length > 0 && floors.length > 0)) && (
         <AddUnitsForm developmentId={developmentId} buildings={buildings} floors={floors} createUnit={createUnit} isCreating={isCreatingUnit} onError={setError} role={role} />
       )}
     </div>

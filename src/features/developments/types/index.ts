@@ -155,12 +155,18 @@ export interface DevelopmentPhoto {
   height?: number;
 }
 
+/** 'building' has floors; 'zone' (villas of a resort) keeps its homes on one level. Mirrors backend BUILDING_KINDS. */
+export const BUILDING_KINDS = ['building', 'zone'] as const;
+export type BuildingKind = (typeof BUILDING_KINDS)[number];
+
 export interface DevelopmentBuilding {
   id: string;
   developmentId: string;
   name: string;
   code?: string;
   slug: string;
+  /** Missing on records saved before zones existed: a building. */
+  kind?: BuildingKind;
   description?: string;
   totalFloors?: number;
   basementLevels?: number;
@@ -387,6 +393,7 @@ export type UpdateDevelopmentPayload = Partial<Omit<CreateDevelopmentPayload, 'l
 export interface CreateBuildingPayload {
   name: string;
   code?: string;
+  kind?: BuildingKind;
   description?: string;
   totalFloors?: number;
   basementLevels?: number;
@@ -404,7 +411,8 @@ export interface CreateFloorPayload {
 
 export interface CreateUnitPayload {
   buildingId: string;
-  floorId: string;
+  /** Left out for a zone: the server keeps its homes on the zone's one level. */
+  floorId?: string;
   entranceId?: string;
   unitNumber: string;
   unitType: string;

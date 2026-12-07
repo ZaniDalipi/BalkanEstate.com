@@ -93,7 +93,15 @@
   "building": {
     "add": "Dodaj zgradu",
     "name": "Naziv zgrade",
-    "none": "Još nema zgrada."
+    "none": "Još nema zgrada.",
+    "kindLabel": "Šta dodajete?",
+    "kindZone": "Zona vila ili kuća",
+    "kindBlock": "Stambena zgrada",
+    "zoneName": "Naziv zone",
+    "zonePlaceholder": "npr. Vile – Faza 1",
+    "addZone": "Dodaj zonu",
+    "zoneHint": "Vile u zoni nemaju spratove: dodajete ih odmah kao jedinice ispod.",
+    "kindZoneShort": "zona"
   },
   "floor": {
     "add": "Dodaj sprat",
@@ -132,7 +140,8 @@
     "howMany": "Koliko",
     "addMany": "Dodaj jedinice ({{n}})",
     "numbersHint": "Dodaje {{numbers}}.",
-    "byNegotiation": "Po dogovoru"
+    "byNegotiation": "Po dogovoru",
+    "zoneLevel": "Vile: sprat nije potreban"
   },
   "attach": {
     "title": "Povežite postojeći oglas",
@@ -1480,7 +1489,8 @@
     "CODE_IN_USE": "Ovaj kod je iskorišten, pa ostaje u evidenciji. Umjesto toga ga isključite.",
     "CODE_NOT_FOUND": "Ovaj kod više ne postoji. Ponovo učitajte stranicu.",
     "FLOORPLAN_REQUIRED": "Prvo učitajte tlocrt, a zatim na njega postavite fotografije.",
-    "PAYMENT_PLAN_TOTAL": "Rate ukupno iznose {{total}}%. Moraju iznositi tačno 100%."
+    "PAYMENT_PLAN_TOTAL": "Rate ukupno iznose {{total}}%. Moraju iznositi tačno 100%.",
+    "ZONE_HAS_NO_FLOORS": "Zona nema spratove. Dodajte njene vile direktno kao jedinice."
   },
   "notices": {
     "trialEndsSoon": {

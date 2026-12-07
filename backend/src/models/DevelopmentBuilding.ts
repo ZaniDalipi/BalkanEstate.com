@@ -1,7 +1,9 @@
 import mongoose, { Document, Schema } from 'mongoose';
 import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
 import {
+  BUILDING_KINDS,
   DEVELOPMENT_CONSTRUCTION_STATUSES,
+  type BuildingKind,
   type DevelopmentConstructionStatus,
 } from '../config/developments';
 
@@ -15,6 +17,8 @@ export interface IDevelopmentBuilding extends Document {
   name: string;
   code?: string;
   slug: string;
+  /** 'building' has floors; 'zone' (villas of a resort) keeps its homes on one level. */
+  kind: BuildingKind;
   description?: string;
   phase?: DevelopmentConstructionStatus;
   totalFloors?: number;
@@ -41,6 +45,7 @@ const DevelopmentBuildingSchema: Schema = new Schema(
     name: { type: String, required: true, trim: true, maxlength: 200 },
     code: { type: String, trim: true, maxlength: 50 },
     slug: { type: String, required: true, trim: true, lowercase: true },
+    kind: { type: String, enum: BUILDING_KINDS, default: 'building' },
     description: { type: String, maxlength: 5000 },
     phase: { type: String, enum: DEVELOPMENT_CONSTRUCTION_STATUSES },
     totalFloors: { type: Number, min: 0 },

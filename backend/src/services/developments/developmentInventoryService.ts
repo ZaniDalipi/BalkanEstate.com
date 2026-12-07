@@ -11,8 +11,10 @@ import { recomputeDevelopmentStats, ValidationError } from './developmentService
 import { assertBuildingCapacity } from './billing/residenceBillingService';
 import { requireRefInDevelopment } from './developmentRefs';
 import {
+  BUILDING_KINDS,
   FLOOR_KINDS,
   UNIT_AVAILABILITY_STATES,
+  isBuildingKind,
   UNIT_VISIBILITIES,
   PRICE_VISIBILITIES,
   UNIT_CURRENCY,
@@ -20,6 +22,7 @@ import {
   isUnitFeature,
   isUnitVisibility,
   isPriceVisibility,
+  type BuildingKind,
   type FloorKind,
   type UnitAvailability,
   type UnitVisibility,
@@ -65,6 +68,7 @@ export const createBuilding = async (
   input: {
     name: string;
     code?: string;
+    kind?: BuildingKind;
     description?: string;
     totalFloors?: number;
     basementLevels?: number;
@@ -74,6 +78,9 @@ export const createBuilding = async (
   }
 ): Promise<IDevelopmentBuilding> => {
   if (!text(input.name)) throw new ValidationError('building name is required', { code: 'FIELD_REQUIRED', field: 'name' });
+  if (input.kind !== undefined && !isBuildingKind(input.kind)) {
+    throw new ValidationError(`kind must be one of: ${BUILDING_KINDS.join(', ')}`, { code: 'FIELD_INVALID', field: 'kind' });
+  }
   // Residence Pass: every building past the plan's limit has to be unlocked.
   await assertBuildingCapacity(developmentId, 1);
   const slug = await uniqueBuildingSlug(developmentId, input.name);
@@ -82,6 +89,7 @@ export const createBuilding = async (
     name: text(input.name),
     code: input.code,
     slug,
+    kind: input.kind ?? 'building',
     description: input.description,
     totalFloors: input.totalFloors,
     basementLevels: input.basementLevels,
@@ -114,6 +122,9 @@ export const createFloor = async (
   // The client speaks encoded ids; resolve them and prove the building (and
   // entrance) live in THIS development before writing anything.
   const building = await requireRefInDevelopment(DevelopmentBuilding, buildingId, developmentId, 'buildingId');
+  if (building.kind === 'zone') {
+    throw new ValidationError('a zone keeps its homes on one level; add them as units directly', { code: 'ZONE_HAS_NO_FLOORS', field: 'buildingId' });
+  }
   let entranceId: mongoose.Types.ObjectId | undefined;
   if (input.entranceId !== undefined && input.entranceId !== null && input.entranceId !== '') {
     const entrance = await requireRefInDevelopment(DevelopmentEntrance, input.entranceId, developmentId, 'entranceId');
@@ -165,6 +176,16 @@ export interface CreateUnitInput {
  * Resolve a unit's building / floor / entrance placement from client ids and
  * prove the chain floor ∈ building ∈ development (and entrance ∈ building).
  */
+/** Label of the one level a zone's homes sit on (never shown as a floor to buyers). */
+export const ZONE_LEVEL_LABEL = 'Ground floor';
+
+/** The single level of a zone: found, or made the first time a home is added. */
+const zoneLevel = async (developmentId: Id, building: IDevelopmentBuilding): Promise<IDevelopmentFloor> => {
+  const existing = await DevelopmentFloor.findOne({ developmentId, buildingId: building._id, deletedAt: null }).sort({ level: 1 });
+  if (existing) return existing;
+  return DevelopmentFloor.create({ developmentId, buildingId: building._id, label: ZONE_LEVEL_LABEL, level: 0, kind: 'ground', order: 0 });
+};
+
 export const resolveUnitPlacement = async (
   developmentId: Id,
   raw: { buildingId: unknown; floorId: unknown; entranceId?: unknown }
@@ -174,7 +195,10 @@ export const resolveUnitPlacement = async (
   entranceId?: mongoose.Types.ObjectId;
 }> => {
   const building = await requireRefInDevelopment(DevelopmentBuilding, raw.buildingId, developmentId, 'buildingId');
-  const floor = await requireRefInDevelopment(DevelopmentFloor, raw.floorId, developmentId, 'floorId');
+  const noFloor = raw.floorId === undefined || raw.floorId === null || raw.floorId === '';
+  const floor = building.kind === 'zone' && noFloor
+    ? await zoneLevel(developmentId, building)
+    : await requireRefInDevelopment(DevelopmentFloor, raw.floorId, developmentId, 'floorId');
   if (String(floor.buildingId) !== String(building._id)) {
     throw new ValidationError('floorId must belong to the building', { code: 'FLOOR_NOT_IN_BUILDING', field: 'floorId' });
   }

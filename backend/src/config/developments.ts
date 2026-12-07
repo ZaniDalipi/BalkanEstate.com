@@ -142,6 +142,16 @@ export const UNIT_CURRENCY = 'EUR';
  * the Balkans — do not assume floors start at 0 or share a naming convention.
  * The numeric `level` orders floors; the `kind` + `label` describe them.
  */
+/**
+ * What a building record is: an apartment block with floors, or a zone of a
+ * resort / villa project (e.g. "Villas – Phase 1") whose homes sit on one
+ * level and are added without a floor step.
+ */
+export const BUILDING_KINDS = ['building', 'zone'] as const;
+export type BuildingKind = (typeof BUILDING_KINDS)[number];
+export const isBuildingKind = (v: unknown): v is BuildingKind =>
+  typeof v === 'string' && (BUILDING_KINDS as readonly string[]).includes(v);
+
 export const FLOOR_KINDS = [
   'basement',
   'ground',

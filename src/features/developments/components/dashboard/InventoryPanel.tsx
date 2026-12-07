@@ -5,15 +5,17 @@ import { InventoryTable } from './inventory/InventoryTable';
 import { ImportUnitsButton } from './inventory/import/ImportUnitsButton';
 import { roleCan } from './inventory/permissions';
 import { BuildingsEntrances } from './entrances/BuildingsEntrances';
+import type { DevelopmentCategory } from '../../types';
 
 interface InventoryPanelProps {
   developmentId: string;
   slug?: string;
   role?: string;
+  category?: DevelopmentCategory;
 }
 
 /** Inventory tab: spreadsheet import and the quick builder, buildings with their entrances, then the unit table. */
-export const InventoryPanel: React.FC<InventoryPanelProps> = ({ developmentId, slug, role }) => {
+export const InventoryPanel: React.FC<InventoryPanelProps> = ({ developmentId, slug, role, category }) => {
   const { t } = useTranslation('developments');
   return (
     <div className="space-y-6">
@@ -24,7 +26,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ developmentId, s
           </h2>
           {roleCan(role, 'unit.manage') && <ImportUnitsButton developmentId={developmentId} />}
         </div>
-        <QuickAddInventory developmentId={developmentId} role={role} />
+        <QuickAddInventory developmentId={developmentId} role={role} category={category} />
       </section>
       <BuildingsEntrances developmentId={developmentId} role={role} />
       <section aria-labelledby="units-heading">
