@@ -27,6 +27,8 @@ import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
 import OpenHouseDraftFields from '@/src/features/open-houses/components/OpenHouseDraftFields';
+import ManageOpenHouses from '@/src/features/open-houses/components/ManageOpenHouses';
+import { ClockTimeInput } from '@/src/shared/components/forms/ClockTimeInput';
 import AuctionFields from '@/src/features/auctions/components/AuctionFields';
 import { getCurrencySymbol } from '@/utils/currency';
 import {
@@ -544,11 +546,11 @@ const GeminiDescriptionGenerator: React.FC<{
                                     {/* Check-in Time */}
                                     <div>
                                         <label htmlFor="checkInTime" className={`${labelClasses} !text-blue-500`}>{t('rental:form.checkInTime', 'Check-in Time')}</label>
-                                        <input
-                                            type="time"
+                                        <ClockTimeInput
                                             id="checkInTime"
+                                            error={fieldErrors.checkInTime}
                                             value={listingData.checkInTime}
-                                            onChange={(e) => setListingData(prev => ({ ...prev, checkInTime: e.target.value }))}
+                                            onChange={(v) => setListingData(prev => ({ ...prev, checkInTime: v }))}
                                             className={inputBaseClasses}
                                         />
                                     </div>
@@ -556,11 +558,11 @@ const GeminiDescriptionGenerator: React.FC<{
                                     {/* Check-out Time */}
                                     <div>
                                         <label htmlFor="checkOutTime" className={`${labelClasses} !text-blue-500`}>{t('rental:form.checkOutTime', 'Check-out Time')}</label>
-                                        <input
-                                            type="time"
+                                        <ClockTimeInput
                                             id="checkOutTime"
+                                            error={fieldErrors.checkOutTime}
                                             value={listingData.checkOutTime}
-                                            onChange={(e) => setListingData(prev => ({ ...prev, checkOutTime: e.target.value }))}
+                                            onChange={(v) => setListingData(prev => ({ ...prev, checkOutTime: v }))}
                                             className={inputBaseClasses}
                                         />
                                     </div>
@@ -730,22 +732,23 @@ const GeminiDescriptionGenerator: React.FC<{
                                 </div>
 
                                 {/* Time Range */}
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <div id={fieldAnchorId('visitAvailability')} className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.startTime', 'Start Time')}</label>
-                                        <input
-                                            type="time"
+                                        <label htmlFor="visit-startTime" className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.startTime', 'Start Time')}</label>
+                                        <ClockTimeInput
+                                            id="visit-startTime"
                                             value={listingData.visitAvailability.startTime}
-                                            onChange={(e) => handleVisitAvailabilityChange({ startTime: e.target.value })}
+                                            onChange={(v) => handleVisitAvailabilityChange({ startTime: v })}
                                             className="glass-input w-full px-3 py-2 text-sm"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.endTime', 'End Time')}</label>
-                                        <input
-                                            type="time"
+                                        <label htmlFor="visit-endTime" className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.endTime', 'End Time')}</label>
+                                        <ClockTimeInput
+                                            id="visit-endTime"
                                             value={listingData.visitAvailability.endTime}
-                                            onChange={(e) => handleVisitAvailabilityChange({ endTime: e.target.value })}
+                                            onChange={(v) => handleVisitAvailabilityChange({ endTime: v })}
+                                            error={fieldErrors.visitAvailability}
                                             className="glass-input w-full px-3 py-2 text-sm"
                                         />
                                     </div>
@@ -779,7 +782,6 @@ const GeminiDescriptionGenerator: React.FC<{
                         )}
                     </fieldset>
 
-                    {/* ===== Open house (optional, new listings only; later ones from My Listings) ===== */}
                     {/* ===== Auction (optional, new and edited listings) ===== */}
                     <AuctionFields
                         value={auctionForm}
@@ -788,12 +790,17 @@ const GeminiDescriptionGenerator: React.FC<{
                         serverError={fieldErrors.auction}
                     />
 
-                    {!propertyToEdit && (
+                    {/* ===== Open house (optional): planned with the new listing, or managed live on a published one ===== */}
+                    {!propertyToEdit ? (
                         <OpenHouseDraftFields
                             value={openHouseDrafts}
                             onChange={setOpenHouseDrafts}
                             error={fieldErrors.openHouses}
                         />
+                    ) : propertyToEdit.status === 'active' && (
+                        <div className="rounded-xl border border-neutral-200 bg-white px-4 pb-2 [&>div]:border-t-0">
+                            <ManageOpenHouses propertyId={propertyToEdit.id} />
+                        </div>
                     )}
 
                     {/* Description */}

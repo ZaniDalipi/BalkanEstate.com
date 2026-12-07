@@ -1948,7 +1948,7 @@ behaves exactly as before (no empty boxes, no badges, nothing extra sent).
 |---|---|---|
 | What | Time windows anyone may drop by; visitors RSVP | Information only — date, online or in person, place or link, starting price, deposit note. Bidding happens elsewhere (bank, notary, auction house) |
 | Stored in | `OpenHouse` collection (with `rsvps[]`) | `Property.auction` subdocument |
-| Set by the owner | Listing form (new listings) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings); `null` removes it |
+| Set by the owner | Listing form (new listings; a live edited listing gets the live manager) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings) and My Listings → "Auction" (`PUT /properties/:id` with only `{ auction }`); `null` removes it |
 | Rules | `backend/src/services/openHouse/openHouseRules.ts` | `backend/src/services/auction/auctionRules.ts` |
 | Client mirror | `features/open-houses/utils/openHouseDraft.ts` | `features/auctions/utils/auctionDraft.ts` |
 
@@ -1958,7 +1958,7 @@ OpenHouse / Property.auction ──► listingEventDates.refreshEventDates()
 GET /api/properties
   ├─ hasOpenHouse · openHouseFrom/To (visitor's weekend) · hasAuction · auctionWithinDays
   ├─ sortBy=events-soonest (skips the promotion re-sort)
-  └─ each card: nextOpenHouse + auction essentials (sanitizer strips internals)
+  └─ each card: nextOpenHouse + auction essentials incl. its link (sanitizer strips internals)
 ```
 
 - **Search runs in the browser too.** `utils/propertyUtils.ts` applies
@@ -1971,13 +1971,52 @@ GET /api/properties
   popup), `markerEventTag` (Google and Leaflet pins: "Open Sat", "Auction Fri"),
   `EventFilterChips` (open house this week / this weekend / any, auctions / this
   week), `ListingEventBanner` (listing page: countdown, calendar file,
-  directions or the auction link), `HomeEventsSection` (landing page: open houses
-  from now to the end of this Sunday, soonest first; hidden when there are none).
+  directions or the auction link), `HomeEventsSection` (landing page, two
+  `HomeEventRow`s: open houses from now to the end of this Sunday, and auctions in
+  the next 60 days, soonest first; shimmering cards while loading, a row hides
+  when it has none).
+- **Near you.** `listing-events/nearby/NearbyEventDialog` (mounted once in
+  `App.tsx`) tells a visitor about the nearest open house or auction coming up
+  (next 30 days) within 40 km. Location: the browser's own position when the
+  visitor already granted it to this site (`useVisitorLocation` locates
+  quietly; the page never prompts), otherwise Cloudflare's IP estimate for the
+  request from the Pages Function `GET /visitor-location`
+  (`functions/_visitor-location.ts`: rounded to ~1 km, `private, no-store`,
+  nothing logged or stored; in local dev it isn't there and the answer is
+  "unknown"). An IP estimate is city-level, so the dialog then says "≈ 17 km".
+  The privacy policy says so (`legal/components/PrivacyLocationSection`).
+- **Directions.** The listing's event banner sends Google Maps to the in-person
+  auction venue, else the home's street address with its city and country,
+  else its pin — never the city alone (`directionsDestination` in
+  `eventFormat.ts`).
+  Either position is rounded to ~1 km (`roundPosition`) and goes to
+  `GET /api/properties/events/nearby?lat&lng[&radiusKm≤50]`
+  (`nearbyEventRules.ts` validates and keeps the circle, `nearbyEvents.ts`
+  queries by `nextEventAt` and a lat/lng box; nothing is stored). It shows on
+  the home and search pages only (not on a listing, not in forms), after the
+  page settles and never over another dialog, once per event
+  (`nearbyStore`, remembered per browser) and at most once per visit.
 - **Dates.** Stored as UTC instants. Screens use the viewer's clock; emails and
   push use the listing's zone (`openHouseTime.ts`). Dates are always written
   dd/mm/yyyy (`src/shared/utils/dmyDate.ts`, with a short weekday in front), and
   typed that way too (`DmyDateField`), instead of the browser's date picker whose
   order follows the device's locale.
+- **Typed dates and times are checked as they are typed.** `autoFormatDate`
+  (`dmyDate.ts`) refuses a digit that can't make a real date — day 01–31, month
+  01–12, no 31/04 or 30/02, years 1900–2099 — and `autoFormatTime`
+  (`clockTime.ts`) does the same for hh:mm on a 24-hour clock (00:00–23:59; no
+  minus, no AM/PM). `useDmyDateInput` / `useClockTimeInput`
+  (`src/shared/components/forms`) wire that into any input and show the reason
+  at once (`validateDmyDate` with the allowed range, `validateClockTime`, both in
+  `validation.ts`, messages in `common:validation.*`). Use `DmyDateField` /
+  `ClockTimeField` in feature forms and `ClockTimeInput` where a form has its
+  own styling (listing form: check-in/out, viewing hours). Counts and prices are
+  digits only (`digitsOnly`). The drafts and the server still check everything.
+- **Listing clock times on the server.** `backend/src/utils/clockTime.ts`:
+  `checkInTime`, `checkOutTime` and `visitAvailability.startTime/endTime` must be
+  real times (end after start), `slotDurationMinutes` 10–240 and `days` 0–6
+  (Mongoose validators → 400 with the field). `viewingSlots()` returns no slots
+  for bad input — a 0-minute slot used to loop forever.
 - **People who saved the home** (`Favorite`, alerts on, never the owner) are told
   about a new open house or auction and reminded the day before
   (`savedHomeEventAlerts.ts`, `listingEventReminderJob.ts`, every 15 minutes in
@@ -1986,6 +2025,9 @@ GET /api/properties
   claimed with a flag before it is sent, so two runs never send it twice.
 - **Privacy.** Visitors never see who else is coming; a guest cancels only their
   own sign-up (by its id); only http(s) auction links are rendered.
+- **Auction links** get `https://` filled in when typed without it (`withHttps`,
+  client and `backend/src/utils/withHttps.ts`); the home page's auction row shows
+  each card's link under it.
 - **Telling sellers.** `listing-events/announcement/EventsAnnouncementDialog`
   (mounted once in `App.tsx`) opens when a signed-in user with listings
   (`subscription.activeListingsCount` / `listingsCount`) opens the app, during

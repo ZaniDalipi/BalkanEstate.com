@@ -363,7 +363,12 @@
     "maxLength": "Maximum {{count}} caractere permise",
     "minValue": "Valoarea minimă este {{value}}",
     "maxValue": "Valoarea maximă este {{value}}",
-    "invalidFormat": "Format invalid"
+    "invalidFormat": "Format invalid",
+    "dateIncomplete": "Scrie data ca zz/ll/aaaa",
+    "dateNotReal": "Această dată nu există. Verifică ziua și luna.",
+    "dateTooEarly": "Alege {{date}} sau mai târziu",
+    "dateTooLate": "Alege {{date}} sau mai devreme",
+    "timeInvalid": "Scrie ora ca hh:mm, de la 00:00 la 23:59"
   },
   "placeholders": {
     "searchCity": "Caută oraș, adresă...",
@@ -937,5 +942,9 @@
   "scroller": {
     "scrollLeft": "Derulează la stânga",
     "scrollRight": "Derulează la dreapta"
+  },
+  "formats": {
+    "date": "zz/ll/aaaa",
+    "time": "hh:mm"
   }
 }

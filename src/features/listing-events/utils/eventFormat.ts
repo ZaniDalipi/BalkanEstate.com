@@ -43,7 +43,9 @@ export function countdownParts(target: string, now: Date): CountdownParts {
   return { days: Math.floor(s / 86400), hours: Math.floor((s % 86400) / 3600), minutes: Math.floor((s % 3600) / 60), seconds: s % 60, done: false };
 }
 
-export interface EventPlace {
+export interface DirectionsPlace {
+  /** Where an in-person auction is held, when it isn't at the home. */
+  venue?: string;
   address?: string;
   city?: string;
   country?: string;
@@ -51,31 +53,37 @@ export interface EventPlace {
   lng?: number;
 }
 
-const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
-/** "Rruga X 12, Tirana, Albania": the text, plus the city and country it doesn't already name. */
-function placeText(text: string, p: EventPlace): string {
-  const folded = fold(text);
-  return [text, ...[p.city, p.country].filter((x): x is string => !!x && !folded.includes(fold(x)))].join(', ');
-}
+const clean = (v: string | undefined) => (v ?? '').trim();
+const sameText = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'base' }) === 0;
 
 /**
- * Where to send people for an event: an in-person auction's own venue, else the home's street address,
- * else its pin, else its city. The street address beats the pin, which may only mark the city.
+ * Where "Directions" should take the visitor: the auction venue, else the
+ * home's street address (with its city and country so the map finds the right
+ * street), else its pin. An address that is only the city name counts as no
+ * address, so a vague one never wins over the pin. Null when nothing is known.
  */
-export function eventDestination(event: ListingEvent, p: EventPlace): string | null {
-  const venue = event.kind === 'auction' && event.mode === 'in_person' ? event.location?.trim() : '';
-  if (venue) return placeText(venue, p);
-  const address = p.address?.trim();
-  if (address) return placeText(address, p);
-  if (p.lat != null && p.lng != null && Number.isFinite(p.lat) && Number.isFinite(p.lng)) return `${p.lat},${p.lng}`;
-  const city = [p.city, p.country].filter(Boolean).join(', ');
-  return city || null;
+export function directionsDestination(p: DirectionsPlace): string | null {
+  const venue = clean(p.venue);
+  if (venue) return venue;
+  const address = clean(p.address);
+  const city = clean(p.city);
+  const country = clean(p.country);
+  if (address && !sameText(address, city) && !sameText(address, country)) {
+    const parts = [address];
+    if (city && !address.toLowerCase().includes(city.toLowerCase())) parts.push(city);
+    if (country && !address.toLowerCase().includes(country.toLowerCase())) parts.push(country);
+    return parts.join(', ');
+  }
+  if (typeof p.lat === 'number' && typeof p.lng === 'number' && Number.isFinite(p.lat) && Number.isFinite(p.lng) && !(p.lat === 0 && p.lng === 0)) {
+    return `${p.lat},${p.lng}`;
+  }
+  return null;
 }
 
-/** Google Maps directions to a place (works on phones and desktop). */
-export function directionsUrl(destination: string): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+/** Google Maps directions (works on phones and desktop), or null with nowhere to go. */
+export function directionsUrl(place: DirectionsPlace): string | null {
+  const destination = directionsDestination(place);
+  return destination ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}` : null;
 }
 
 /** Only http(s) links are ever rendered as a link (the server checks too). */

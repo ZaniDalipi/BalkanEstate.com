@@ -25,8 +25,8 @@ describe('draftFromForm', () => {
     [{ date: '' }, 'date', 'dateRequired'],
     [{ start: '' }, 'start', 'startRequired'],
     [{ date: '14/11/2026' }, 'start', 'inPast'],
-    [{ date: '31/02/2027' }, 'date', 'dateInvalid'],
-    [{ date: '2026-11-21' }, 'date', 'dateInvalid'],
+    [{ date: '31/02/2027' }, 'date', 'common:validation.dateNotReal'],
+    [{ date: '2026-11-21' }, 'date', 'common:validation.dateIncomplete'],
     [{ end: '10:00' }, 'end', 'endBeforeStart'],
     [{ end: '11:15' }, 'end', 'tooShort'],
     [{ end: '18:00' }, 'end', 'tooLong'],
@@ -38,7 +38,7 @@ describe('draftFromForm', () => {
     expect(r.ok).toBe(false);
     if (r.ok === false) {
       expect(r.error.field).toBe(field);
-      expect(r.error.key).toBe(`property:openHouse.errors.${key}`);
+      expect(r.error.key).toBe(key.includes(':') ? key : `property:openHouse.errors.${key}`);
     }
   });
 

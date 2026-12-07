@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import EventRibbon from './EventRibbon';
 import EventFilterChips from './EventFilterChips';
@@ -10,11 +10,14 @@ import type { EventFilterValues } from '../utils/eventSearchParams';
 
 vi.mock('react-i18next', async () => (await import('./testI18n')).englishDefaults());
 
-const h = vi.hoisted(() => ({ openHouses: [] as unknown[], feed: vi.fn() }));
+const h = vi.hoisted(() => ({ openHouses: [] as unknown[], feed: vi.fn(), auctions: vi.fn() }));
 vi.mock('@/src/features/open-houses/api/openHouseApi', () => ({
   fetchPropertyOpenHouses: () => Promise.resolve(h.openHouses),
 }));
-vi.mock('../api/eventFeedApi', () => ({ fetchOpenHousesThisWeek: (...a: unknown[]) => h.feed(...a) }));
+vi.mock('../api/eventFeedApi', () => ({
+  fetchOpenHousesThisWeek: (...a: unknown[]) => h.feed(...a),
+  fetchUpcomingAuctions: (...a: unknown[]) => h.auctions(...a),
+}));
 vi.mock('@/src/features/property-details/components/PropertyCard', () => ({
   default: ({ property }: { property: { title: string } }) => <div>{property.title}</div>,
 }));
@@ -26,7 +29,7 @@ const wrap = (ui: React.ReactElement) => {
 
 const at = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
 
-beforeEach(() => { h.openHouses = []; h.feed.mockReset(); });
+beforeEach(() => { h.openHouses = []; h.feed.mockReset(); h.auctions.mockReset(); h.auctions.mockResolvedValue([]); });
 afterEach(() => vi.useRealTimers());
 
 describe('EventRibbon', () => {
@@ -99,8 +102,14 @@ describe('ListingEventBanner', () => {
     expect(screen.getByText('Notary, Budva')).toBeInTheDocument();
     expect(screen.getByText('10% deposit')).toBeInTheDocument();
     expect(screen.getByText(/^2d 2h$|^2d 1h$/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('Notary, Budva, Montenegro')));
+    // To where the auction is held, not to the home's pin.
+    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=Notary%2C%20Budva');
     expect(screen.getByRole('button', { name: 'Add to calendar' })).toBeInTheDocument();
+  });
+
+  it('gives directions to an open house\'s street address', () => {
+    wrap(<ListingEventBanner property={{ ...property, address: 'Mediteranska 4', nextOpenHouse: { startsAt: at(50), endsAt: at(52) } }} />);
+    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=Mediteranska%204%2C%20Budva%2C%20Montenegro');
   });
 
   it('links to an online auction only through a safe link', () => {
@@ -118,11 +127,31 @@ describe('ListingEventBanner', () => {
 });
 
 describe('HomeEventsSection', () => {
-  it('stays hidden when nothing is planned', async () => {
+  it('shows card placeholders while loading, then stays hidden when nothing is planned', async () => {
     h.feed.mockResolvedValue([]);
-    const { container } = wrap(<HomeEventsSection onSeeAll={vi.fn()} />);
-    await new Promise((r) => setTimeout(r, 0));
-    expect(container).toBeEmptyDOMElement();
+    const { container } = wrap(<HomeEventsSection onSeeAll={vi.fn()} onSeeAllAuctions={vi.fn()} />);
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
+  });
+
+  it('lists auctions coming up and opens the auction search', async () => {
+    h.feed.mockResolvedValue([]);
+    h.auctions.mockResolvedValue([
+      { id: 'a1', title: 'Bank auction flat', auction: { startsAt: at(48), mode: 'online', url: 'https://bank.example/a/1' } },
+      { id: 'a2', title: 'Unsafe link flat', auction: { startsAt: at(50), mode: 'online', url: 'javascript:alert(1)' } },
+    ]);
+    const onSeeAllAuctions = vi.fn();
+    wrap(<HomeEventsSection country="montenegro" onSeeAll={vi.fn()} onSeeAllAuctions={onSeeAllAuctions} />);
+    expect(await screen.findByText('Bank auction flat')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Auctions coming up' })).toBeInTheDocument();
+    expect(h.auctions).toHaveBeenCalledWith(8, 'montenegro', 60);
+    // Each auction card links to its auction page — http(s) only.
+    const links = screen.getAllByRole('link', { name: /Go to the auction page/ });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', 'https://bank.example/a/1');
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Open houses this week' })).not.toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'See all' }));
+    expect(onSeeAllAuctions).toHaveBeenCalled();
   });
 
   it("lists this week's open houses, soonest first, and opens the search", async () => {
@@ -136,12 +165,13 @@ describe('HomeEventsSection', () => {
       { id: 'thu', title: 'Thursday house', nextOpenHouse: oh(19, 17) },
     ]);
     const onSeeAll = vi.fn();
-    wrap(<HomeEventsSection country="montenegro" onSeeAll={onSeeAll} />);
-    expect(await screen.findByRole('heading', { name: 'Open houses this week' })).toBeInTheDocument();
+    wrap(<HomeEventsSection country="montenegro" onSeeAll={onSeeAll} onSeeAllAuctions={vi.fn()} />);
+    expect(await screen.findByText('Thursday house')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Open houses this week' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Thursday house', 'Saturday flat']);
     expect(screen.getByText(/Wed 18\/11\/2026 – Sun 22\/11\/2026/)).toBeInTheDocument();
     expect(h.feed).toHaveBeenCalledWith(8, 'montenegro', expect.any(Date));
-    fireEvent.click(screen.getByRole('button', { name: 'See all' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'See all' })[0]);
     expect(onSeeAll).toHaveBeenCalled();
   });
 });

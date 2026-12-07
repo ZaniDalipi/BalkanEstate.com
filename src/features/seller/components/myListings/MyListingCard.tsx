@@ -6,7 +6,7 @@ import type { Property } from '@/types';
 import { formatPrice } from '@/utils/currency';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import ManageOpenHouses from '@/src/features/open-houses/components/ManageOpenHouses';
+import ListingEventControls from './ListingEventControls';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { decodeHtmlEntities } from '@/src/shared/utils/sanitize';
 import type { ListingFeedback } from '../../hooks/useListingTasks';
@@ -137,12 +137,8 @@ export const MyListingCard: React.FC<MyListingCardProps> = ({
             feedback={feedback}
             onDismissFeedback={() => onDismissFeedback(property.id)}
           />
-          {/* Optional: plan open houses and see who's coming */}
-          {property.status === 'active' && (
-            <div className="mt-3">
-              <ManageOpenHouses propertyId={property.id} />
-            </div>
-          )}
+          {/* Optional: open houses and an auction, without opening the edit form */}
+          <ListingEventControls property={property} />
         </div>
       </div>
     </article>

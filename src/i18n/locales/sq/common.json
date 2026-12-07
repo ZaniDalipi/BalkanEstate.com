@@ -364,7 +364,12 @@
     "maxLength": "Maksimumi {{count}} karaktere të lejuara",
     "minValue": "Vlera minimale është {{value}}",
     "maxValue": "Vlera maksimale është {{value}}",
-    "invalidFormat": "Format i pavlefshëm"
+    "invalidFormat": "Format i pavlefshëm",
+    "dateIncomplete": "Shkruaj datën si dd/mm/vvvv",
+    "dateNotReal": "Kjo datë nuk ekziston. Kontrollo ditën dhe muajin.",
+    "dateTooEarly": "Zgjidh {{date}} ose më vonë",
+    "dateTooLate": "Zgjidh {{date}} ose më herët",
+    "timeInvalid": "Shkruaj orën si oo:mm, nga 00:00 deri në 23:59"
   },
   "placeholders": {
     "searchCity": "Kërko qytet, adresë...",
@@ -937,5 +942,9 @@
   "scroller": {
     "scrollLeft": "Lëviz majtas",
     "scrollRight": "Lëviz djathtas"
+  },
+  "formats": {
+    "date": "dd/mm/vvvv",
+    "time": "oo:mm"
   }
 }

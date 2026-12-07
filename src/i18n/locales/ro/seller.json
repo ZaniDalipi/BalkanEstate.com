@@ -343,7 +343,10 @@
       "endTime": "Ora de sfârșit",
       "slotDuration": "Durata intervalului",
       "notes": "Note pentru vizitatori",
-      "notesPlaceholder": "ex., Sunați la poartă, parcare disponibilă..."
+      "notesPlaceholder": "ex., Sunați la poartă, parcare disponibilă...",
+      "endBeforeStart": "Ora de final trebuie să fie după ora de început",
+      "noRoomForSlot": "Lasă loc pentru cel puțin o vizionare între ora de început și cea de final",
+      "pickDay": "Alege cel puțin o zi pentru vizionări"
     },
     "imageTags": {
       "exterior": "Exterior",

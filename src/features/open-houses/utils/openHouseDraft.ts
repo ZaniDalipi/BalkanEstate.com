@@ -1,4 +1,5 @@
 import { toISODate } from '@/src/shared/utils/dmyDate';
+import { validateDmyDate } from '@/src/shared/utils/validation';
 import type { OpenHouseDraft } from '../types';
 
 /**
@@ -31,6 +32,12 @@ const MIN_MS = 30 * 60 * 1000;
 const MAX_MS = 6 * 60 * 60 * 1000;
 const MAX_LEAD_MS = 180 * 24 * 60 * 60 * 1000;
 export const MAX_OPEN_HOUSES_PER_LISTING = 5;
+export const MAX_OPEN_HOUSE_CAPACITY = 500;
+
+/** The days an open house may be on: today up to 6 months ahead. */
+export function openHouseDateRange(now: Date): { min: Date; max: Date } {
+  return { min: now, max: new Date(now.getTime() + MAX_LEAD_MS) };
+}
 
 const err = (field: OpenHouseField, key: string, defaultValue: string): DraftResult =>
   ({ ok: false, error: { field, key: `property:openHouse.errors.${key}`, defaultValue } });
@@ -46,8 +53,9 @@ export function localDateTime(date: string, time: string): Date | null {
 
 export function draftFromForm(v: OpenHouseFormValues, now: Date): DraftResult {
   if (!v.date) return err('date', 'dateRequired', 'Choose a date');
+  const dateCheck = validateDmyDate(v.date);
+  if (!dateCheck.isValid) return { ok: false, error: { field: 'date', key: `common:validation.${dateCheck.code}`, defaultValue: dateCheck.error ?? '' } };
   const isoDate = toISODate(v.date);
-  if (!isoDate) return err('date', 'dateInvalid', 'Enter the date as dd/mm/yyyy');
   const start = localDateTime(isoDate, v.start);
   if (!start) return err('start', 'startRequired', 'Choose a start time');
   const end = localDateTime(isoDate, v.end);
@@ -62,7 +70,7 @@ export function draftFromForm(v: OpenHouseFormValues, now: Date): DraftResult {
   let capacity: number | undefined;
   if (v.capacity.trim() !== '') {
     const n = Number(v.capacity);
-    if (!Number.isInteger(n) || n < 1 || n > 500) return err('capacity', 'capacity', 'Enter a number from 1 to 500, or leave it empty');
+    if (!/^\d+$/.test(v.capacity.trim()) || n < 1 || n > MAX_OPEN_HOUSE_CAPACITY) return err('capacity', 'capacity', 'Enter a number from 1 to 500, or leave it empty');
     capacity = n;
   }
   const note = v.note.trim().slice(0, 500) || undefined;

@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import LegalFooter from './LegalFooter';
+import PrivacyLocationSection from './PrivacyLocationSection';
 import { SEO } from '@/src/components/seo';
 import { navigate } from '@/src/app/router/navigation';
 import { paths, pathForView } from '@/src/app/router/paths';
@@ -25,7 +26,7 @@ const PrivacyPolicyPage: React.FC = () => {
     navigate(pathForView(view as AppView) ?? paths.home(), { direction: 'forward' });
   };
 
-  const lastUpdated = 'October 11, 2026';
+  const lastUpdated = 'December 7, 2026';
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -111,6 +112,8 @@ const PrivacyPolicyPage: React.FC = () => {
               <li>{t('legal:privacy.use.legal', 'To comply with legal obligations')}</li>
             </ul>
           </section>
+
+          <PrivacyLocationSection />
 
           {/* Sharing Your Information */}
           <section>

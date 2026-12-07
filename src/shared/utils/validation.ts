@@ -1012,3 +1012,73 @@ export function validateDockApp(app: { id?: unknown; name?: unknown; icon?: unkn
   }
   return { isValid: true };
 }
+
+// ─── Dates (dd/mm/yyyy) and clock times (hh:mm, 24-hour) ─────────────────────
+
+/**
+ * A field check with a translation key (`common:validation.<code>`) and its
+ * values, so a form can show the reason in the visitor's language; `error`
+ * is the English text, also the `defaultValue`.
+ */
+export interface FieldCheck extends ValidationResult {
+  code?: 'dateIncomplete' | 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'timeInvalid';
+  params?: Record<string, string | number>;
+}
+
+const fail = (code: NonNullable<FieldCheck['code']>, error: string, params?: FieldCheck['params']): FieldCheck =>
+  ({ isValid: false, code, error, ...(params ? { params } : {}) });
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const dmyOf = (d: Date) => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+/**
+ * A date typed as dd/mm/yyyy: complete, real (no 31/04, no 29/02/2027) and,
+ * when given, between `min` and `max` (whole days, local time). Empty is valid
+ * — pair it with a "required" check where the date is needed.
+ */
+export function validateDmyDate(value: string, range: { min?: Date; max?: Date } = {}): FieldCheck {
+  const v = (value ?? '').trim();
+  if (v === '') return { isValid: true };
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+  if (!m) return fail('dateIncomplete', 'Enter the date as dd/mm/yyyy');
+  const [day, month, year] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(year, month - 1, day);
+  // new Date() rolls 31/04 into May; a real date keeps its day and month.
+  if (month < 1 || month > 12 || date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    return fail('dateNotReal', "This date doesn't exist. Check the day and the month.");
+  }
+  if (range.min && date < startOfDay(range.min)) {
+    return fail('dateTooEarly', 'Choose {{date}} or later', { date: dmyOf(range.min) });
+  }
+  if (range.max && date > startOfDay(range.max)) {
+    return fail('dateTooLate', 'Choose {{date}} or earlier', { date: dmyOf(range.max) });
+  }
+  return { isValid: true };
+}
+
+/** A clock time hh:mm on a 24-hour clock, 00:00–23:59. Empty is valid. */
+export function validateClockTime(value: string): FieldCheck {
+  const v = (value ?? '').trim();
+  if (v === '') return { isValid: true };
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? { isValid: true } : fail('timeInvalid', 'Enter the time as hh:mm, from 00:00 to 23:59');
+}
+
+/** Digits only (no minus, no decimal, no "e"), at most `maxDigits` of them. */
+export function digitsOnly(value: string, maxDigits: number): string {
+  return (value ?? '').replace(/\D/g, '').slice(0, maxDigits);
+}
+
+/**
+ * A typed web address with its scheme filled in: "bank.com/a" →
+ * "https://bank.com/a". http(s) is kept; another scheme ("javascript:") is
+ * returned as it is so an http(s) check refuses it. Mirrors
+ * backend/src/utils/withHttps.ts.
+ */
+export function withHttps(raw: string): string {
+  const v = (raw ?? '').trim();
+  if (v === '' || /^https?:\/\//i.test(v)) return v;
+  if (v.startsWith('//')) return `https:${v}`;
+  if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)) return v;
+  return `https://${v}`;
+}

@@ -6,6 +6,7 @@ import { MAX_OPEN_HOUSES_PER_LISTING } from '../utils/openHouseDraft';
 import { openHouseErrorKey } from '../utils/openHouseErrorKey';
 import HostOpenHouseRow from './HostOpenHouseRow';
 import OpenHouseWindowForm from './OpenHouseWindowForm';
+import EventIcon from '@/src/features/listing-events/components/EventIcon';
 
 interface ManageOpenHousesProps {
   propertyId: string;
@@ -31,11 +32,14 @@ const ManageOpenHouses: React.FC<ManageOpenHousesProps> = ({ propertyId }) => {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="flex min-h-[44px] w-full items-center justify-between text-left text-sm font-semibold text-neutral-800"
+        className="flex min-h-[44px] w-full items-center justify-between gap-2 text-left text-sm font-semibold text-neutral-800"
       >
-        <span>
-          {t('openHouse.manageTitle', { defaultValue: 'Open house' })}{' '}
-          <span className="font-normal text-neutral-500">{t('openHouse.optional', { defaultValue: '(optional)' })}</span>
+        <span className="flex items-center gap-2">
+          <EventIcon kind="openHouse" className="h-6 w-6" />
+          <span>
+            {t('openHouse.manageTitle', { defaultValue: 'Open house' })}{' '}
+            <span className="font-normal text-neutral-500">{t('openHouse.optional', { defaultValue: '(optional)' })}</span>
+          </span>
         </span>
         <span aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
       </button>

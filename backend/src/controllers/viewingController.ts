@@ -7,6 +7,7 @@ import { createNotificationWithPush } from '../services/engagementService';
 import { apiLogger } from '../utils/logger';
 import { getObjectIdParam, isValidObjectId } from '../utils/validateParams';
 import { resolveId } from '../utils/idObfuscation';
+import { viewingSlots } from '../utils/clockTime';
 
 /** Validate HH:MM time slot format */
 const TIME_SLOT_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -20,23 +21,6 @@ const MAX_EMAIL_LENGTH = 254;
 const MAX_PHONE_LENGTH = 30;
 const MAX_MESSAGE_LENGTH = 2000;
 
-/**
- * Generate time slots based on property's visit availability
- */
-function generateTimeSlots(startTime: string, endTime: string, durationMinutes: number): string[] {
-  const slots: string[] = [];
-  const [startH, startM] = startTime.split(':').map(Number);
-  const [endH, endM] = endTime.split(':').map(Number);
-  const startMinutes = startH * 60 + startM;
-  const endMinutes = endH * 60 + endM;
-
-  for (let m = startMinutes; m + durationMinutes <= endMinutes; m += durationMinutes) {
-    const h = Math.floor(m / 60);
-    const min = m % 60;
-    slots.push(`${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`);
-  }
-  return slots;
-}
 
 /**
  * @desc    Get available viewing slots for a property
@@ -60,7 +44,7 @@ export const getViewingAvailability = async (req: Request, res: Response): Promi
       res.json({
         enabled: false,
         days: [1, 2, 3, 4, 5],
-        timeSlots: generateTimeSlots('09:00', '18:00', 30),
+        timeSlots: viewingSlots('09:00', '18:00', 30),
         slotDurationMinutes: 30,
         notes: '',
         bookedSlots: [],
@@ -85,7 +69,7 @@ export const getViewingAvailability = async (req: Request, res: Response): Promi
     res.json({
       enabled: true,
       days: va.days,
-      timeSlots: generateTimeSlots(va.startTime, va.endTime, va.slotDurationMinutes),
+      timeSlots: viewingSlots(va.startTime, va.endTime, va.slotDurationMinutes),
       slotDurationMinutes: va.slotDurationMinutes,
       notes: va.notes || '',
       bookedSlots: Array.from(bookedSlots),
@@ -187,7 +171,7 @@ export const scheduleViewing = async (req: Request, res: Response): Promise<void
         return;
       }
 
-      const slots = generateTimeSlots(va.startTime, va.endTime, va.slotDurationMinutes);
+      const slots = viewingSlots(va.startTime, va.endTime, va.slotDurationMinutes);
       if (!slots.includes(timeSlot)) {
         res.status(400).json({ message: 'The selected time slot is not available' });
         return;

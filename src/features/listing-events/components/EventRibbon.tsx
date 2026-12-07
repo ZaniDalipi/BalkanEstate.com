@@ -41,7 +41,7 @@ const EventRibbon: React.FC<EventRibbonProps> = ({ property, className = '' }) =
       data-kind={event.kind}
       className={`inline-flex max-w-full items-center gap-1 rounded-full px-2 py-[3px] text-[10px] font-semibold text-white backdrop-blur-sm ${STYLE[event.kind]} ${className}`}
     >
-      <EventIcon kind={event.kind} className="h-3 w-3 flex-shrink-0" />
+      <EventIcon kind={event.kind} className="h-4 w-4" />
       <span className="truncate">{label}{price}</span>
     </span>
   );
