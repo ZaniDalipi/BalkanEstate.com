@@ -1288,6 +1288,17 @@
     "savingAuction": "Čuvanje…",
     "auctionSaved": "Aukcija je sačuvana. Kupci je vide na oglasu, u pretrazi i na mapi.",
     "auctionRemoved": "Aukcija je uklonjena s oglasa.",
-    "retry": "Pokušaj ponovo"
+    "retry": "Pokušaj ponovo",
+    "homeAuctionsTitle": "Predstojeće aukcije",
+    "homeAuctionsSubtitle": "Nekretnine na aukciji u narednih {{count}} dana, najranije prve.",
+    "nearby": {
+      "close": "Zatvori",
+      "openHouseBadge": "Dan otvorenih vrata u vašoj blizini",
+      "auctionBadge": "Aukcija u vašoj blizini",
+      "openHouseBody": "Otvoreno za posjetu {{day}}, {{time}}. Svratite, bez najave. {{place}} · {{distance}} km od vas.",
+      "auctionBody": "Ide na aukciju {{day}} u {{time}}. {{place}} · {{distance}} km od vas.",
+      "seeHome": "Pogledaj nekretninu",
+      "notNow": "Ne sada"
+    }
   }
 }

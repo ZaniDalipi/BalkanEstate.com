@@ -1971,8 +1971,21 @@ GET /api/properties
   popup), `markerEventTag` (Google and Leaflet pins: "Open Sat", "Auction Fri"),
   `EventFilterChips` (open house this week / this weekend / any, auctions / this
   week), `ListingEventBanner` (listing page: countdown, calendar file,
-  directions or the auction link), `HomeEventsSection` (landing page: open houses
-  from now to the end of this Sunday, soonest first; hidden when there are none).
+  directions or the auction link), `HomeEventsSection` (landing page, two
+  `HomeEventRow`s: open houses from now to the end of this Sunday, and auctions in
+  the next 60 days, soonest first; shimmering cards while loading, a row hides
+  when it has none).
+- **Near you.** `listing-events/nearby/NearbyEventDialog` (mounted once in
+  `App.tsx`) tells a visitor about the nearest open house or auction coming up
+  (next 30 days) within 40 km. Location comes only from a permission the visitor
+  already granted this site (`useVisitorLocation` locates quietly; the page never
+  prompts), is rounded to ~1 km (`roundPosition`) and goes to
+  `GET /api/properties/events/nearby?lat&lng[&radiusKm≤50]`
+  (`nearbyEventRules.ts` validates and keeps the circle, `nearbyEvents.ts`
+  queries by `nextEventAt` and a lat/lng box; nothing is stored). It shows on
+  the home and search pages only (not on a listing, not in forms), after the
+  page settles and never over another dialog, once per event
+  (`nearbyStore`, remembered per browser) and at most once per visit.
 - **Dates.** Stored as UTC instants. Screens use the viewer's clock; emails and
   push use the listing's zone (`openHouseTime.ts`). Dates are always written
   dd/mm/yyyy (`src/shared/utils/dmyDate.ts`, with a short weekday in front), and

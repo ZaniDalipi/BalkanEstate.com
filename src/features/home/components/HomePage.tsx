@@ -215,6 +215,12 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
     navigate(paths.search(), { direction: 'forward' });
   }, [state.searchPageState.filters, dispatch]);
 
+  const handleSeeUpcomingAuctions = useCallback(() => {
+    const filters = { ...state.searchPageState.filters, hasOpenHouse: null, openHouseWeekend: null, openHouseThisWeek: null, hasAuction: true, auctionWithinDays: null, sortBy: 'events_soonest' };
+    dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload: { filters, activeFilters: filters } });
+    navigate(paths.search(), { direction: 'forward' });
+  }, [state.searchPageState.filters, dispatch]);
+
   const handleCategoryClick = useCallback((propertyType: string, listingType?: string) => {
     const filters = { ...state.searchPageState.filters };
     if (propertyType !== 'any') {
@@ -277,9 +283,9 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
         <RecentlyViewedSection onPropertyClick={handlePropertyClick} />
       </Suspense>
 
-      {/* Open houses this week — hidden when there are none */}
+      {/* Open houses this week and auctions coming up — each hidden when there are none */}
       <Suspense fallback={null}>
-        <HomeEventsSection country={state.searchPageState.filters.country} onSeeAll={handleSeeUpcomingEvents} />
+        <HomeEventsSection country={state.searchPageState.filters.country} onSeeAll={handleSeeUpcomingEvents} onSeeAllAuctions={handleSeeUpcomingAuctions} />
       </Suspense>
 
       <div className="content-below-fold">

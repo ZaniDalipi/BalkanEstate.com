@@ -1287,6 +1287,17 @@
     "savingAuction": "Saving…",
     "auctionSaved": "Auction saved. Buyers see it on the listing, in search and on the map.",
     "auctionRemoved": "Auction removed from the listing.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "homeAuctionsTitle": "Auctions coming up",
+    "homeAuctionsSubtitle": "Homes going to auction in the next {{count}} days, soonest first.",
+    "nearby": {
+      "close": "Close",
+      "openHouseBadge": "Open house near you",
+      "auctionBadge": "Auction near you",
+      "openHouseBody": "Open to visit {{day}}, {{time}}. Drop by, no appointment needed. {{place}} · {{distance}} km from you.",
+      "auctionBody": "Goes to auction {{day}} at {{time}}. {{place}} · {{distance}} km from you.",
+      "seeHome": "See the home",
+      "notNow": "Not now"
+    }
   }
 }

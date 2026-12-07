@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import EventRibbon from './EventRibbon';
 import EventFilterChips from './EventFilterChips';
@@ -10,11 +10,14 @@ import type { EventFilterValues } from '../utils/eventSearchParams';
 
 vi.mock('react-i18next', async () => (await import('./testI18n')).englishDefaults());
 
-const h = vi.hoisted(() => ({ openHouses: [] as unknown[], feed: vi.fn() }));
+const h = vi.hoisted(() => ({ openHouses: [] as unknown[], feed: vi.fn(), auctions: vi.fn() }));
 vi.mock('@/src/features/open-houses/api/openHouseApi', () => ({
   fetchPropertyOpenHouses: () => Promise.resolve(h.openHouses),
 }));
-vi.mock('../api/eventFeedApi', () => ({ fetchOpenHousesThisWeek: (...a: unknown[]) => h.feed(...a) }));
+vi.mock('../api/eventFeedApi', () => ({
+  fetchOpenHousesThisWeek: (...a: unknown[]) => h.feed(...a),
+  fetchUpcomingAuctions: (...a: unknown[]) => h.auctions(...a),
+}));
 vi.mock('@/src/features/property-details/components/PropertyCard', () => ({
   default: ({ property }: { property: { title: string } }) => <div>{property.title}</div>,
 }));
@@ -26,7 +29,7 @@ const wrap = (ui: React.ReactElement) => {
 
 const at = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
 
-beforeEach(() => { h.openHouses = []; h.feed.mockReset(); });
+beforeEach(() => { h.openHouses = []; h.feed.mockReset(); h.auctions.mockReset(); h.auctions.mockResolvedValue([]); });
 afterEach(() => vi.useRealTimers());
 
 describe('EventRibbon', () => {
@@ -117,11 +120,24 @@ describe('ListingEventBanner', () => {
 });
 
 describe('HomeEventsSection', () => {
-  it('stays hidden when nothing is planned', async () => {
+  it('shows card placeholders while loading, then stays hidden when nothing is planned', async () => {
     h.feed.mockResolvedValue([]);
-    const { container } = wrap(<HomeEventsSection onSeeAll={vi.fn()} />);
-    await new Promise((r) => setTimeout(r, 0));
-    expect(container).toBeEmptyDOMElement();
+    const { container } = wrap(<HomeEventsSection onSeeAll={vi.fn()} onSeeAllAuctions={vi.fn()} />);
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
+  });
+
+  it('lists auctions coming up and opens the auction search', async () => {
+    h.feed.mockResolvedValue([]);
+    h.auctions.mockResolvedValue([{ id: 'a1', title: 'Bank auction flat', auction: { startsAt: at(48), mode: 'online' } }]);
+    const onSeeAllAuctions = vi.fn();
+    wrap(<HomeEventsSection country="montenegro" onSeeAll={vi.fn()} onSeeAllAuctions={onSeeAllAuctions} />);
+    expect(await screen.findByText('Bank auction flat')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Auctions coming up' })).toBeInTheDocument();
+    expect(h.auctions).toHaveBeenCalledWith(8, 'montenegro', 60);
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Open houses this week' })).not.toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'See all' }));
+    expect(onSeeAllAuctions).toHaveBeenCalled();
   });
 
   it("lists this week's open houses, soonest first, and opens the search", async () => {
@@ -135,12 +151,13 @@ describe('HomeEventsSection', () => {
       { id: 'thu', title: 'Thursday house', nextOpenHouse: oh(19, 17) },
     ]);
     const onSeeAll = vi.fn();
-    wrap(<HomeEventsSection country="montenegro" onSeeAll={onSeeAll} />);
-    expect(await screen.findByRole('heading', { name: 'Open houses this week' })).toBeInTheDocument();
+    wrap(<HomeEventsSection country="montenegro" onSeeAll={onSeeAll} onSeeAllAuctions={vi.fn()} />);
+    expect(await screen.findByText('Thursday house')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Open houses this week' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Thursday house', 'Saturday flat']);
     expect(screen.getByText(/Wed 18\/11\/2026 – Sun 22\/11\/2026/)).toBeInTheDocument();
     expect(h.feed).toHaveBeenCalledWith(8, 'montenegro', expect.any(Date));
-    fireEvent.click(screen.getByRole('button', { name: 'See all' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'See all' })[0]);
     expect(onSeeAll).toHaveBeenCalled();
   });
 });

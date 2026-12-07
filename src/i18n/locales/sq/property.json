@@ -1287,6 +1287,17 @@
     "savingAuction": "Po ruhet…",
     "auctionSaved": "Ankandi u ruajt. Blerësit e shohin në shpallje, në kërkim dhe në hartë.",
     "auctionRemoved": "Ankandi u hoq nga shpallja.",
-    "retry": "Provo përsëri"
+    "retry": "Provo përsëri",
+    "homeAuctionsTitle": "Ankande të ardhshme",
+    "homeAuctionsSubtitle": "Shtëpi që dalin në ankand në {{count}} ditët e ardhshme, më të afërtat së pari.",
+    "nearby": {
+      "close": "Mbyll",
+      "openHouseBadge": "Ditë e hapur pranë teje",
+      "auctionBadge": "Ankand pranë teje",
+      "openHouseBody": "E hapur për vizitë {{day}}, {{time}}. Eja, pa takim paraprak. {{place}} · {{distance}} km larg teje.",
+      "auctionBody": "Del në ankand {{day}} në orën {{time}}. {{place}} · {{distance}} km larg teje.",
+      "seeHome": "Shiko shtëpinë",
+      "notNow": "Jo tani"
+    }
   }
 }

@@ -1288,6 +1288,17 @@
     "savingAuction": "Se salvează…",
     "auctionSaved": "Licitația a fost salvată. Cumpărătorii o văd în anunț, în căutare și pe hartă.",
     "auctionRemoved": "Licitația a fost eliminată din anunț.",
-    "retry": "Încearcă din nou"
+    "retry": "Încearcă din nou",
+    "homeAuctionsTitle": "Licitații în curând",
+    "homeAuctionsSubtitle": "Locuințe scoase la licitație în următoarele {{count}} zile, cele mai apropiate primele.",
+    "nearby": {
+      "close": "Închide",
+      "openHouseBadge": "Zi porți deschise lângă tine",
+      "auctionBadge": "Licitație lângă tine",
+      "openHouseBody": "Deschis pentru vizită {{day}}, {{time}}. Treci pe la noi, fără programare. {{place}} · la {{distance}} km de tine.",
+      "auctionBody": "Iese la licitație {{day}} la {{time}}. {{place}} · la {{distance}} km de tine.",
+      "seeHome": "Vezi locuința",
+      "notNow": "Nu acum"
+    }
   }
 }
