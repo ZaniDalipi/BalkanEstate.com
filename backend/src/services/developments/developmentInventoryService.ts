@@ -8,6 +8,7 @@ import DevelopmentFloor, { IDevelopmentFloor } from '../../models/DevelopmentFlo
 import DevelopmentUnit, { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import { slugify } from '../media/mediaNaming';
 import { recomputeDevelopmentStats, ValidationError } from './developmentService';
+import { checkUnitStoreys } from './unitStoreys';
 import { assertBuildingCapacity } from './billing/residenceBillingService';
 import { requireRefInDevelopment } from './developmentRefs';
 import {
@@ -156,6 +157,7 @@ export interface CreateUnitInput {
   beds?: number;
   baths?: number;
   livingRooms?: number;
+  storeys?: number;
   externalArea?: number;
   terraceArea?: number;
   balconies?: number;
@@ -247,6 +249,7 @@ export const createUnit = async (
     const v = text(input[field]);
     if (v) assertUnitValue(field, v);
   }
+  const storeys = checkUnitStoreys(input.storeys);
   const placement = await resolveUnitPlacement(developmentId, input);
 
   try {
@@ -263,6 +266,7 @@ export const createUnit = async (
       beds: input.beds,
       baths: input.baths,
       livingRooms: input.livingRooms,
+      storeys,
       externalArea: input.externalArea,
       terraceArea: input.terraceArea,
       balconies: input.balconies,

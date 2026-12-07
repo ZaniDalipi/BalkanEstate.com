@@ -428,7 +428,8 @@
       "type": "Type",
       "forSale": "For sale",
       "forRent": "For rent",
-      "hasListing": "This apartment also has a listing with photos and details."
+      "hasListing": "This apartment also has a listing with photos and details.",
+      "storeys": "Storeys"
     },
     "showAvailability": "Show availability",
     "noUnitsInBuilding": "No apartments are listed for this building yet.",
@@ -853,11 +854,13 @@
         "currency": "Use a 3-letter currency code, e.g. EUR",
         "tooLong": "This text is too long",
         "choice": "Choose one of the options",
-        "url": "Enter a full web address starting with https://"
+        "url": "Enter a full web address starting with https://",
+        "storeysRange": "Enter a whole number from 1 to 10"
       },
       "notSet": "Not set",
       "euroOnly": "All prices are in euros (€).",
-      "linkFailed": "The unit was saved, but the listing could not be linked: {{reason}}"
+      "linkFailed": "The unit was saved, but the listing could not be linked: {{reason}}",
+      "storeys": "Storeys"
     },
     "delete": {
       "title": "Delete unit {{number}}?",

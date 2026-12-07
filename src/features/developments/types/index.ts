@@ -230,6 +230,8 @@ export interface DevelopmentUnit {
   beds?: number;
   baths?: number;
   livingRooms?: number;
+  /** Storeys of the home itself (a two-storey villa is 2), 1–10; unset for a flat. */
+  storeys?: number;
   /** Outdoor area that is not a terrace, m². `netArea` is the internal area. */
   externalArea?: number;
   terraceArea?: number;
@@ -422,6 +424,7 @@ export interface CreateUnitPayload {
   beds?: number;
   baths?: number;
   livingRooms?: number;
+  storeys?: number;
   balconies?: number;
   orientation?: string;
   viewType?: string;
@@ -798,6 +801,7 @@ export interface UpdateUnitPayload {
   beds?: number | null;
   baths?: number | null;
   livingRooms?: number | null;
+  storeys?: number | null;
   totalArea?: number | null;
   netArea?: number | null;
   grossArea?: number | null;

@@ -454,7 +454,8 @@
       "type": "Vrsta",
       "forSale": "Na prodaju",
       "forRent": "Za najam",
-      "hasListing": "Ovaj stan ima i oglas s fotografijama i detaljima."
+      "hasListing": "Ovaj stan ima i oglas s fotografijama i detaljima.",
+      "storeys": "Etaže"
     },
     "showAvailability": "Prikaži dostupnost",
     "noUnitsInBuilding": "Za ovu zgradu još nema navedenih stanova.",
@@ -860,11 +861,13 @@
         "currency": "Koristite troslovnu oznaku valute, npr. EUR",
         "tooLong": "Ovaj tekst je predug",
         "choice": "Odaberite jednu od opcija",
-        "url": "Unesite punu web-adresu koja počinje s https://"
+        "url": "Unesite punu web-adresu koja počinje s https://",
+        "storeysRange": "Unesite cijeli broj od 1 do 10"
       },
       "notSet": "Nije postavljeno",
       "euroOnly": "Sve cijene su u eurima (€).",
-      "linkFailed": "Jedinica je spremljena, ali oglas nije bilo moguće povezati: {{reason}}"
+      "linkFailed": "Jedinica je spremljena, ali oglas nije bilo moguće povezati: {{reason}}",
+      "storeys": "Etaže"
     },
     "delete": {
       "title": "Izbrisati jedinicu {{number}}?",

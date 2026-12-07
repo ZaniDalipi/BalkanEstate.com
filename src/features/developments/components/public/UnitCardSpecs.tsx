@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bath, BedDouble, Compass, Maximize } from 'lucide-react';
+import { Bath, BedDouble, Compass, Layers, Maximize } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
 import type { PublicUnit } from '../../types';
 import { formatArea } from '../../utils/format';
@@ -14,7 +14,7 @@ const Spec: React.FC<{ icon: React.ReactNode; label: string; children: React.Rea
   </div>
 );
 
-/** A unit's bedrooms, bathrooms, area and orientation, translated and labelled for screen readers. */
+/** A unit's bedrooms, bathrooms, storeys (when more than one), area and orientation, translated and labelled for screen readers. */
 export const UnitCardSpecs: React.FC<{ unit: PublicUnit; area?: number; className?: string }> = ({ unit, area, className }) => {
   const { t } = useTranslation('developments');
   // A studio says so even when its bedrooms were left empty.
@@ -29,6 +29,11 @@ export const UnitCardSpecs: React.FC<{ unit: PublicUnit; area?: number; classNam
       {typeof unit.baths === 'number' && (
         <Spec icon={<Bath className="h-4 w-4" aria-hidden="true" />} label={t('explorer.card.baths', 'Bathrooms')}>
           {unit.baths}
+        </Spec>
+      )}
+      {typeof unit.storeys === 'number' && unit.storeys > 1 && (
+        <Spec icon={<Layers className="h-4 w-4" aria-hidden="true" />} label={t('explorer.card.storeys', 'Storeys')}>
+          {unit.storeys}
         </Spec>
       )}
       {area ? (

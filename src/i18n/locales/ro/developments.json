@@ -454,7 +454,8 @@
       "type": "Tip",
       "forSale": "De vânzare",
       "forRent": "De închiriat",
-      "hasListing": "Acest apartament are și un anunț cu fotografii și detalii."
+      "hasListing": "Acest apartament are și un anunț cu fotografii și detalii.",
+      "storeys": "Niveluri"
     },
     "showAvailability": "Arată disponibilitatea",
     "noUnitsInBuilding": "Încă nu sunt listate apartamente pentru această clădire.",
@@ -860,11 +861,13 @@
         "currency": "Folosiți un cod de monedă din 3 litere, de ex. EUR",
         "tooLong": "Acest text este prea lung",
         "choice": "Alegeți una dintre opțiuni",
-        "url": "Introduceți o adresă web completă care începe cu https://"
+        "url": "Introduceți o adresă web completă care începe cu https://",
+        "storeysRange": "Introduceți un număr întreg de la 1 la 10"
       },
       "notSet": "Nesetat",
       "euroOnly": "Toate prețurile sunt în euro (€).",
-      "linkFailed": "Unitatea a fost salvată, dar anunțul nu a putut fi legat: {{reason}}"
+      "linkFailed": "Unitatea a fost salvată, dar anunțul nu a putut fi legat: {{reason}}",
+      "storeys": "Niveluri"
     },
     "delete": {
       "title": "Ștergeți unitatea {{number}}?",

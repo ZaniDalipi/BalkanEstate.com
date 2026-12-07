@@ -452,7 +452,8 @@
       "type": "Lloji",
       "forSale": "Në shitje",
       "forRent": "Me qira",
-      "hasListing": "Ky apartament ka edhe një shpallje me foto dhe detaje."
+      "hasListing": "Ky apartament ka edhe një shpallje me foto dhe detaje.",
+      "storeys": "Kate"
     },
     "showAvailability": "Shfaq disponueshmërinë",
     "noUnitsInBuilding": "Ende nuk ka apartamente të listuara për këtë ndërtesë.",
@@ -853,11 +854,13 @@
         "currency": "Përdorni një kod monedhe me 3 shkronja, p.sh. EUR",
         "tooLong": "Ky tekst është shumë i gjatë",
         "choice": "Zgjidhni një nga opsionet",
-        "url": "Shkruani një adresë të plotë uebi që fillon me https://"
+        "url": "Shkruani një adresë të plotë uebi që fillon me https://",
+        "storeysRange": "Shkruani një numër të plotë nga 1 deri në 10"
       },
       "notSet": "E pacaktuar",
       "euroOnly": "Të gjitha çmimet janë në euro (€).",
-      "linkFailed": "Njësia u ruajt, por njoftimi nuk mund të lidhej: {{reason}}"
+      "linkFailed": "Njësia u ruajt, por njoftimi nuk mund të lidhej: {{reason}}",
+      "storeys": "Kate"
     },
     "delete": {
       "title": "Të fshihet njësia {{number}}?",

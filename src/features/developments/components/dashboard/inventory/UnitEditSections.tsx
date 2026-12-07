@@ -101,6 +101,7 @@ export const UnitSizeSection: React.FC<UnitSectionProps> = (p) => {
       <NumberField {...p} name="beds" label={t('unit.beds', 'Beds')} disabled={d} />
       <NumberField {...p} name="baths" label={t('unit.baths', 'Baths')} disabled={d} />
       <NumberField {...p} name="livingRooms" label={t('inventory.edit.livingRooms', 'Living rooms')} disabled={d} />
+      <NumberField {...p} name="storeys" label={t('inventory.edit.storeys', 'Storeys')} disabled={d} />
       <NumberField {...p} name="netArea" label={t('inventory.edit.netArea', 'Internal area')} suffix="m²" step="0.01" disabled={d} />
       <NumberField {...p} name="totalArea" label={t('inventory.edit.totalArea', 'Total area')} suffix="m²" step="0.01" disabled={d} />
       <NumberField {...p} name="externalArea" label={t('inventory.edit.externalArea', 'External area')} suffix="m²" step="0.01" disabled={d} />

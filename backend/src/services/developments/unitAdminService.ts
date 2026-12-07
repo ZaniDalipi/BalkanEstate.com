@@ -34,6 +34,7 @@ import {
   type UnitAvailability,
 } from '../../config/developments';
 import { recomputeDevelopmentStats, ValidationError } from './developmentService';
+import { checkUnitStoreys } from './unitStoreys';
 import { AuthorizationError, NotFoundError } from './developmentListingService';
 import { requireRefInDevelopment, toObjectId } from './developmentRefs';
 import { recordDevelopmentAudit, diffFields } from './developmentAudit';
@@ -330,6 +331,7 @@ const UPDATABLE_FIELDS = [
   'floorId',
   'entranceId',
   ...NUMBER_FIELDS,
+  'storeys',
   'orientation',
   'viewType',
   'description',
@@ -388,7 +390,10 @@ export const updateUnit = async (params: UpdateUnitParams): Promise<DashboardUni
 
   for (const field of touched) {
     const value = body[field];
-    if ((NUMBER_FIELDS as readonly string[]).includes(field)) {
+    if (field === 'storeys') {
+      if (value === null) $unset.storeys = '';
+      else $set.storeys = checkUnitStoreys(value);
+    } else if ((NUMBER_FIELDS as readonly string[]).includes(field)) {
       if (value === null) $unset[field] = '';
       else if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
         throw new ValidationError(`${field} must be a non-negative number or null`, { code: 'FIELD_NOT_NUMBER', field });

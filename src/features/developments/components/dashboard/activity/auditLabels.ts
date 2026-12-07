@@ -53,6 +53,7 @@ const FIELD_LABELS: Record<string, [string, string]> = {
   beds: ['unit.beds', 'Beds'],
   baths: ['unit.baths', 'Baths'],
   livingRooms: ['inventory.edit.livingRooms', 'Living rooms'],
+  storeys: ['inventory.edit.storeys', 'Storeys'],
   netArea: ['inventory.edit.netArea', 'Internal area'],
   totalArea: ['inventory.edit.totalArea', 'Total area'],
   externalArea: ['inventory.edit.externalArea', 'External area'],
