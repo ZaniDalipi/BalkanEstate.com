@@ -36,9 +36,10 @@
   },
   "category": {
     "apartment_building": "Жилищна сграда",
-    "residential_towers": "Жилищни кули",
+    "residential_towers": "Жилищен комплекс",
+    "resort": "Курортен комплекс",
+    "villa_complex": "Вили и къщи",
     "gated_community": "Затворен комплекс",
-    "villa_complex": "Комплекс от вили",
     "mixed_use": "Смесено предназначение",
     "apartment_hotel": "Апартхотел"
   },

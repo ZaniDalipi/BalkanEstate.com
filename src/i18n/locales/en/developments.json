@@ -36,9 +36,10 @@
   },
   "category": {
     "apartment_building": "Apartment building",
-    "residential_towers": "Residential towers",
+    "residential_towers": "Apartment complex",
+    "resort": "Resort",
+    "villa_complex": "Villas & houses",
     "gated_community": "Gated community",
-    "villa_complex": "Villa complex",
     "mixed_use": "Mixed-use",
     "apartment_hotel": "Apartment-hotel"
   },

@@ -9,8 +9,9 @@
 export const DEVELOPMENT_CATEGORIES = [
   'apartment_building',
   'residential_towers',
-  'gated_community',
+  'resort',
   'villa_complex',
+  'gated_community',
   'mixed_use',
   'apartment_hotel',
 ] as const;

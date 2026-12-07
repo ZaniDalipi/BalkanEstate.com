@@ -36,9 +36,10 @@
   },
   "category": {
     "apartment_building": "Πολυκατοικία",
-    "residential_towers": "Οικιστικοί πύργοι",
+    "residential_towers": "Οικιστικό συγκρότημα",
+    "resort": "Θέρετρο",
+    "villa_complex": "Βίλες και μονοκατοικίες",
     "gated_community": "Κλειστός οικισμός",
-    "villa_complex": "Συγκρότημα βιλών",
     "mixed_use": "Μικτής χρήσης",
     "apartment_hotel": "Διαμερίσματα-ξενοδοχείο"
   },

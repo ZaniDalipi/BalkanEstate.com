@@ -36,9 +36,10 @@
   },
   "category": {
     "apartment_building": "Stambena zgrada",
-    "residential_towers": "Stambeni tornjevi",
+    "residential_towers": "Stambeni kompleks",
+    "resort": "Resort",
+    "villa_complex": "Vile i kuće",
     "gated_community": "Zatvoreno naselje",
-    "villa_complex": "Kompleks vila",
     "mixed_use": "Mješovita namjena",
     "apartment_hotel": "Apartmanski hotel"
   },

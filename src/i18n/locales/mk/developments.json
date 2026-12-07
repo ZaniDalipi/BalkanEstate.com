@@ -36,9 +36,10 @@
   },
   "category": {
     "apartment_building": "Станбена зграда",
-    "residential_towers": "Станбени кули",
+    "residential_towers": "Станбен комплекс",
+    "resort": "Ризорт",
+    "villa_complex": "Вили и куќи",
     "gated_community": "Затворена населба",
-    "villa_complex": "Комплекс на вили",
     "mixed_use": "Мешана намена",
     "apartment_hotel": "Апартмански хотел"
   },

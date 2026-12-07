@@ -36,9 +36,10 @@
   },
   "category": {
     "apartment_building": "Pallat banimi",
-    "residential_towers": "Kulla rezidenciale",
+    "residential_towers": "Kompleks banimi",
+    "resort": "Resort",
+    "villa_complex": "Vila dhe shtëpi",
     "gated_community": "Komunitet i mbyllur",
-    "villa_complex": "Kompleks vilash",
     "mixed_use": "Përdorim i përzier",
     "apartment_hotel": "Hotel-apartamente"
   },

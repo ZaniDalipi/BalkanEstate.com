@@ -36,9 +36,10 @@
   },
   "category": {
     "apartment_building": "Bloc de apartamente",
-    "residential_towers": "Turnuri rezidențiale",
+    "residential_towers": "Complex rezidențial",
+    "resort": "Resort",
+    "villa_complex": "Vile și case",
     "gated_community": "Comunitate închisă",
-    "villa_complex": "Complex de vile",
     "mixed_use": "Utilizare mixtă",
     "apartment_hotel": "Aparthotel"
   },
