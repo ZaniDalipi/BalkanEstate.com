@@ -1269,7 +1269,8 @@
       "auctionUrlRequired": "Adăugați linkul unde se poate licita online",
       "auctionPrice": "Introduceți prețul de pornire ca număr sau lăsați gol",
       "auctionServer": "Detaliile licitației nu pot fi salvate așa. Verificați-le și publicați din nou.",
-      "auctionDateInvalid": "Introduceți data ca zz/ll/aaaa"
+      "auctionDateInvalid": "Introduceți data ca zz/ll/aaaa",
+      "auctionServerSave": "Detaliile licitației nu pot fi salvate așa. Verifică-le și încearcă din nou."
     },
     "announce": {
       "close": "Închide mesajul",
@@ -1282,6 +1283,11 @@
       "never": "Nu mai afișa"
     },
     "homeWeekTitle": "Zile ale porților deschise săptămâna aceasta",
-    "homeWeekSubtitle": "{{range}} · treceți, fără programare."
+    "homeWeekSubtitle": "{{range}} · treceți, fără programare.",
+    "saveAuction": "Salvează licitația",
+    "savingAuction": "Se salvează…",
+    "auctionSaved": "Licitația a fost salvată. Cumpărătorii o văd în anunț, în căutare și pe hartă.",
+    "auctionRemoved": "Licitația a fost eliminată din anunț.",
+    "retry": "Încearcă din nou"
   }
 }

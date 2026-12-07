@@ -1268,7 +1268,8 @@
       "auctionUrlRequired": "Add the link where people can bid online",
       "auctionPrice": "Enter the starting price as a number, or leave it empty",
       "auctionServer": "The auction details can't be saved as they are. Check them and publish again.",
-      "auctionDateInvalid": "Enter the date as dd/mm/yyyy"
+      "auctionDateInvalid": "Enter the date as dd/mm/yyyy",
+      "auctionServerSave": "The auction details can't be saved as they are. Check them and try again."
     },
     "announce": {
       "close": "Close this message",
@@ -1281,6 +1282,11 @@
       "never": "Don't show this again"
     },
     "homeWeekTitle": "Open houses this week",
-    "homeWeekSubtitle": "{{range}} · drop by, no appointment needed."
+    "homeWeekSubtitle": "{{range}} · drop by, no appointment needed.",
+    "saveAuction": "Save auction",
+    "savingAuction": "Saving…",
+    "auctionSaved": "Auction saved. Buyers see it on the listing, in search and on the map.",
+    "auctionRemoved": "Auction removed from the listing.",
+    "retry": "Try again"
   }
 }

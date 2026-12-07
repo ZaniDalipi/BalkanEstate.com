@@ -27,6 +27,7 @@ import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
 import OpenHouseDraftFields from '@/src/features/open-houses/components/OpenHouseDraftFields';
+import ManageOpenHouses from '@/src/features/open-houses/components/ManageOpenHouses';
 import AuctionFields from '@/src/features/auctions/components/AuctionFields';
 import { getCurrencySymbol } from '@/utils/currency';
 import {
@@ -779,7 +780,6 @@ const GeminiDescriptionGenerator: React.FC<{
                         )}
                     </fieldset>
 
-                    {/* ===== Open house (optional, new listings only; later ones from My Listings) ===== */}
                     {/* ===== Auction (optional, new and edited listings) ===== */}
                     <AuctionFields
                         value={auctionForm}
@@ -788,12 +788,17 @@ const GeminiDescriptionGenerator: React.FC<{
                         serverError={fieldErrors.auction}
                     />
 
-                    {!propertyToEdit && (
+                    {/* ===== Open house (optional): planned with the new listing, or managed live on a published one ===== */}
+                    {!propertyToEdit ? (
                         <OpenHouseDraftFields
                             value={openHouseDrafts}
                             onChange={setOpenHouseDrafts}
                             error={fieldErrors.openHouses}
                         />
+                    ) : propertyToEdit.status === 'active' && (
+                        <div className="rounded-xl border border-neutral-200 bg-white px-4 pb-2 [&>div]:border-t-0">
+                            <ManageOpenHouses propertyId={propertyToEdit.id} />
+                        </div>
                     )}
 
                     {/* Description */}
