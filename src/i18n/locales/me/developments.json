@@ -101,7 +101,9 @@
     "zonePlaceholder": "npr. Vile – Faza 1",
     "addZone": "Dodaj zonu",
     "zoneHint": "Vile u zoni nemaju spratove: dodajete ih odmah kao jedinice ispod.",
-    "kindZoneShort": "zona"
+    "kindZoneShort": "zona",
+    "kindSwitchLabel": "Vrsta: {{name}}",
+    "kindSaving": "Čuvanje…"
   },
   "floor": {
     "add": "Dodaj sprat",
@@ -1490,7 +1492,8 @@
     "CODE_NOT_FOUND": "Ovaj kod više ne postoji. Ponovo učitajte stranicu.",
     "FLOORPLAN_REQUIRED": "Prvo učitajte osnovu, a zatim na nju postavite fotografije.",
     "PAYMENT_PLAN_TOTAL": "Rate ukupno iznose {{total}}%. Moraju iznositi tačno 100%.",
-    "ZONE_HAS_NO_FLOORS": "Zona nema spratove. Dodajte njene vile direktno kao jedinice."
+    "ZONE_HAS_NO_FLOORS": "Zona nema spratove. Dodajte njene vile direktno kao jedinice.",
+    "ZONE_NEEDS_ONE_LEVEL": "Ova zgrada ima {{floors}} spratova. Zona drži vile na jednom nivou: prvo izbrišite ostale spratove ili je ostavite kao stambenu zgradu."
   },
   "notices": {
     "trialEndsSoon": {

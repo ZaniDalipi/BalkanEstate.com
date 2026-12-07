@@ -18,6 +18,7 @@ export const API_ERROR_TEXT: Record<string, string> = {
   PHONE_INVALID: 'Enter a valid phone number, like +389 2 123 4567.',
   SOCIAL_HOST: 'This must be a link to {{network}}.',
   CURRENCY_EUR_ONLY: 'Prices are in euros (EUR).',
+  ZONE_NEEDS_ONE_LEVEL: 'This building has {{floors}} floors. A zone keeps its villas on one level: delete the other floors first, or keep it an apartment block.',
   ZONE_HAS_NO_FLOORS: 'A zone has no floors. Add its villas directly as units.',
   FLOOR_NOT_IN_BUILDING: 'This floor belongs to another building. Pick a floor of the chosen building.',
   ENTRANCE_NOT_IN_BUILDING: 'This entrance belongs to another building.',

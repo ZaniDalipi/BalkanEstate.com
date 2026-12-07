@@ -28,7 +28,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ developmentId, s
         </div>
         <QuickAddInventory developmentId={developmentId} role={role} category={category} />
       </section>
-      <BuildingsEntrances developmentId={developmentId} role={role} />
+      <BuildingsEntrances developmentId={developmentId} role={role} category={category} />
       <section aria-labelledby="units-heading">
         <h2 id="units-heading" className="mb-3 text-base font-semibold text-slate-900">
           {t('detail.units', 'Units')}

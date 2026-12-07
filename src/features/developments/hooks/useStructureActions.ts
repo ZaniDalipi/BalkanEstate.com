@@ -7,9 +7,10 @@ import {
   updateFloor,
   type StructureKind,
 } from '../api/developmentsApi';
+import type { BuildingKind } from '../types';
 
 /**
- * Rename / delete a building or floor from the dashboard. Every write refreshes
+ * Rename / delete a building or floor, or switch a building between zone and apartment block. Every write refreshes
  * the structure, inventory, pictures and public pages of the development.
  */
 export function useStructureActions(developmentId: string) {
@@ -30,6 +31,10 @@ export function useStructureActions(developmentId: string) {
     },
     onSuccess: refresh,
   });
+  const changeKind = useMutation({
+    mutationFn: ({ id, kind }: { id: string; kind: BuildingKind }) => updateBuilding(developmentId, id, { kind }),
+    onSuccess: refresh,
+  });
   const remove = useMutation({
     mutationFn: ({ kind, id }: { kind: StructureKind; id: string }) => deleteStructure(developmentId, kind, id),
     onSuccess: refresh,
@@ -38,7 +43,10 @@ export function useStructureActions(developmentId: string) {
   return {
     rename: rename.mutateAsync,
     remove: remove.mutateAsync,
+    /** Zone ⇄ apartment block; the server refuses a zone of a building with several floors. */
+    changeKind: changeKind.mutateAsync,
     impact: (kind: StructureKind, id: string) => getStructureDeleteImpact(developmentId, kind, id),
-    isBusy: rename.isPending || remove.isPending,
+    isBusy: rename.isPending || remove.isPending || changeKind.isPending,
+    isChangingKind: changeKind.isPending,
   };
 }

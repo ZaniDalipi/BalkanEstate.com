@@ -833,6 +833,7 @@ export interface BulkUnitUpdatePayload {
 export interface UpdateBuildingPayload {
   name?: string;
   code?: string;
+  kind?: BuildingKind;
   description?: string;
   totalFloors?: number;
   basementLevels?: number;

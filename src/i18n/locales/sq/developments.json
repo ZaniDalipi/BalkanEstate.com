@@ -101,7 +101,9 @@
     "zonePlaceholder": "p.sh. Vilat – Faza 1",
     "addZone": "Shto zonë",
     "zoneHint": "Vilat në një zonë nuk kanë kate: i shtoni menjëherë si njësi më poshtë.",
-    "kindZoneShort": "zonë"
+    "kindZoneShort": "zonë",
+    "kindSwitchLabel": "Lloji i {{name}}",
+    "kindSaving": "Po ruhet…"
   },
   "floor": {
     "add": "Shto kat",
@@ -1479,7 +1481,8 @@
     "CODE_NOT_FOUND": "Ky kod nuk ekziston më. Ringarkoni faqen.",
     "FLOORPLAN_REQUIRED": "Ngarko fillimisht një planimetri, pastaj vendos fotot mbi të.",
     "PAYMENT_PLAN_TOTAL": "Këstet shkojnë gjithsej {{total}}%. Duhet të jenë saktësisht 100%.",
-    "ZONE_HAS_NO_FLOORS": "Një zonë nuk ka kate. Shtojini vilat e saj direkt si njësi."
+    "ZONE_HAS_NO_FLOORS": "Një zonë nuk ka kate. Shtojini vilat e saj direkt si njësi.",
+    "ZONE_NEEDS_ONE_LEVEL": "Kjo ndërtesë ka {{floors}} kate. Një zonë i mban vilat në një nivel: fshini katet e tjera më parë, ose mbajeni si pallat apartamentesh."
   },
   "notices": {
     "trialEndsSoon": {

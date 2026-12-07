@@ -3,13 +3,21 @@ import { useTranslation } from 'react-i18next';
 import { useDevelopmentStructure } from '../../../hooks';
 import { roleCan } from '../inventory/permissions';
 import { BuildingEntrancesCard } from './BuildingEntrancesCard';
+import { isZone, usesZones } from '../../../utils/inventoryLayout';
+import type { DevelopmentCategory } from '../../../types';
 
 /**
  * "Buildings & entrances" on the Inventory tab: every building with its
  * entrances, and a spreadsheet import per building. Hidden until there is a
  * building.
  */
-export const BuildingsEntrances: React.FC<{ developmentId: string; role?: string }> = ({ developmentId, role }) => {
+interface BuildingsEntrancesProps {
+  developmentId: string;
+  role?: string;
+  category?: DevelopmentCategory;
+}
+
+export const BuildingsEntrances: React.FC<BuildingsEntrancesProps> = ({ developmentId, role, category }) => {
   const { t } = useTranslation('developments');
   const { buildings, entrances } = useDevelopmentStructure(developmentId);
   if (buildings.length === 0) return null;
@@ -28,6 +36,7 @@ export const BuildingsEntrances: React.FC<{ developmentId: string; role?: string
             entrances={entrances.filter((e) => e.buildingId === b.id).sort((x, y) => x.order - y.order)}
             canManage={roleCan(role, 'building.manage')}
             canImport={roleCan(role, 'unit.manage')}
+            canSwitchKind={usesZones(category) || isZone(b)}
           />
         ))}
       </div>

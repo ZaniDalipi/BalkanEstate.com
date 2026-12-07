@@ -5,7 +5,8 @@ import userEvent from '@testing-library/user-event';
 import { BuildingEntrancesCard } from './BuildingEntrancesCard';
 import type { DevelopmentBuilding, DevelopmentEntrance } from '../../../types';
 
-const h = vi.hoisted(() => ({ create: vi.fn(), update: vi.fn(), remove: vi.fn(), confirm: vi.fn() }));
+const h = vi.hoisted(() => ({ create: vi.fn(), update: vi.fn(), remove: vi.fn(), confirm: vi.fn(), changeKind: vi.fn() }));
+vi.mock('../../../hooks/useStructureActions', () => ({ useStructureActions: () => ({ changeKind: h.changeKind, isChangingKind: false }) }));
 vi.mock('../../../hooks/useEntranceActions', () => ({ useEntranceActions: () => ({ create: h.create, update: h.update, remove: h.remove, isBusy: false }) }));
 vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({ confirm: h.confirm }) }));
 vi.mock('../inventory/import/ImportUnitsButton', () => ({ ImportUnitsButton: ({ building }: { building: { name: string } }) => <button type="button">import {building.name}</button> }));
@@ -22,6 +23,7 @@ beforeEach(() => {
   h.create.mockReset().mockResolvedValue({ entrance: { ...entranceA, id: 'e2', name: 'Garage', kind: 'garage' } });
   h.remove.mockReset().mockResolvedValue({ success: true });
   h.confirm.mockReset().mockResolvedValue(true);
+  h.changeKind.mockReset().mockResolvedValue({ building: { ...building, kind: 'zone' } });
 });
 
 describe('BuildingEntrancesCard', () => {
@@ -61,5 +63,37 @@ describe('BuildingEntrancesCard', () => {
     renderCard([entranceA], false);
     expect(screen.queryByRole('button', { name: 'entrance.add' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'entrance.delete' })).toBeNull();
+  });
+});
+
+describe('BuildingEntrancesCard — zone or apartment block', () => {
+  const renderSwitch = (b: DevelopmentBuilding = building, canManage = true) =>
+    render(<BuildingEntrancesCard developmentId="d1" building={b} entrances={[]} canManage={canManage} canImport={false} canSwitchKind />);
+
+  it('shows the current type pressed and switches a building to a zone', async () => {
+    renderSwitch();
+    const block = screen.getByRole('button', { name: 'building.kindBlock' });
+    expect(block).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'building.kindZone' }));
+    await waitFor(() => expect(h.changeKind).toHaveBeenCalledWith({ id: 'b1', kind: 'zone' }));
+  });
+
+  it('switches a zone back to an apartment block', async () => {
+    renderSwitch({ ...building, kind: 'zone' });
+    expect(screen.getByRole('button', { name: 'building.kindZone' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'building.kindBlock' }));
+    await waitFor(() => expect(h.changeKind).toHaveBeenCalledWith({ id: 'b1', kind: 'building' }));
+  });
+
+  it('explains a refusal next to the building', async () => {
+    h.changeKind.mockRejectedValue(apiError(400, 'ZONE_NEEDS_ONE_LEVEL', 'kind', { floors: 3 }));
+    renderSwitch();
+    await userEvent.click(screen.getByRole('button', { name: 'building.kindZone' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('developments:apiErrors.ZONE_NEEDS_ONE_LEVEL');
+  });
+
+  it('is hidden from people who cannot manage buildings', () => {
+    renderSwitch(building, false);
+    expect(screen.queryByRole('group', { name: 'building.kindSwitchLabel' })).not.toBeInTheDocument();
   });
 });

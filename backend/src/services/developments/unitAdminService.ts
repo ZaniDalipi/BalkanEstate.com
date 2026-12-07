@@ -46,6 +46,7 @@ import { applyToLinkedUnits, linkedIdsOf, parseAlsoLinked } from './linkedAvaila
 import { tourUrlProblem } from './unitTour';
 import { assertUnitPhotoSpots } from './unitPhotoSpots';
 import { isGalleryPermutation } from './residenceGallery';
+import { checkKindChange } from './buildingKind';
 
 const log = createLogger('UnitAdminService');
 
@@ -900,7 +901,7 @@ const finiteNumber = (value: unknown, field: string): number => {
   return value;
 };
 
-const BUILDING_FIELDS = ['name', 'code', 'description', 'totalFloors', 'basementLevels', 'order'] as const;
+const BUILDING_FIELDS = ['name', 'code', 'kind', 'description', 'totalFloors', 'basementLevels', 'order'] as const;
 
 export const MAX_UNIT_GALLERY = 30;
 
@@ -1153,6 +1154,7 @@ export const updateBuilding = async (params: {
     else if (f === 'description') optString(v, f, 5000, $set, $unset);
     else if (f === 'totalFloors' || f === 'basementLevels') optCount(v, f, $set, $unset);
     else if (f === 'order') $set.order = finiteNumber(v, 'order');
+    else if (f === 'kind') $set.kind = await checkKindChange(building, v);
   }
   const update: mongoose.UpdateQuery<IDevelopmentBuilding> = {};
   if (Object.keys($set).length) update.$set = $set;

@@ -101,7 +101,9 @@
     "zonePlaceholder": "ex. Vile – Etapa 1",
     "addZone": "Adaugă zonă",
     "zoneHint": "Vilele dintr-o zonă nu au etaje: le adaugi direct ca unități mai jos.",
-    "kindZoneShort": "zonă"
+    "kindZoneShort": "zonă",
+    "kindSwitchLabel": "Tipul: {{name}}",
+    "kindSaving": "Se salvează…"
   },
   "floor": {
     "add": "Adaugă etaj",
@@ -1490,7 +1492,8 @@
     "CODE_NOT_FOUND": "Acest cod nu mai există. Reîncărcați pagina.",
     "FLOORPLAN_REQUIRED": "Încărcați mai întâi un plan, apoi plasați fotografiile pe el.",
     "PAYMENT_PLAN_TOTAL": "Ratele însumează {{total}}%. Trebuie să însumeze exact 100%.",
-    "ZONE_HAS_NO_FLOORS": "O zonă nu are etaje. Adaugă vilele ei direct ca unități."
+    "ZONE_HAS_NO_FLOORS": "O zonă nu are etaje. Adaugă vilele ei direct ca unități.",
+    "ZONE_NEEDS_ONE_LEVEL": "Această clădire are {{floors}} etaje. O zonă își ține vilele pe un singur nivel: șterge mai întâi celelalte etaje sau păstreaz-o ca bloc de apartamente."
   },
   "notices": {
     "trialEndsSoon": {

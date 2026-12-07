@@ -4,7 +4,9 @@ import { Building2, Plus } from 'lucide-react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { useEntranceActions } from '../../../hooks/useEntranceActions';
-import type { DevelopmentBuilding, DevelopmentEntrance } from '../../../types';
+import { useStructureActions } from '../../../hooks/useStructureActions';
+import type { BuildingKind, DevelopmentBuilding, DevelopmentEntrance } from '../../../types';
+import { BuildingKindSwitch } from './BuildingKindSwitch';
 import { ImportUnitsButton } from '../inventory/import/ImportUnitsButton';
 import { EntranceDialog } from './EntranceDialog';
 import { EntranceRow } from './EntranceRow';
@@ -15,18 +17,30 @@ interface BuildingEntrancesCardProps {
   entrances: DevelopmentEntrance[];
   canManage: boolean;
   canImport: boolean;
+  /** Offer the zone ⇄ apartment block switch (resorts, villa projects, or a building that already is a zone). */
+  canSwitchKind?: boolean;
 }
 
 type Editing = { mode: 'add' } | { mode: 'edit'; entrance: DevelopmentEntrance } | null;
 
 /** A building with its entrances (add, edit, delete) and an import just for this building. */
-export const BuildingEntrancesCard: React.FC<BuildingEntrancesCardProps> = ({ developmentId, building, entrances, canManage, canImport }) => {
+export const BuildingEntrancesCard: React.FC<BuildingEntrancesCardProps> = ({ developmentId, building, entrances, canManage, canImport, canSwitchKind = false }) => {
   const { t } = useTranslation('developments');
   const apiText = useApiErrorText();
   const { confirm } = useConfirmation();
   const { remove } = useEntranceActions(developmentId);
   const [editing, setEditing] = useState<Editing>(null);
   const [error, setError] = useState<string | null>(null);
+  const { changeKind, isChangingKind } = useStructureActions(developmentId);
+
+  const onKind = async (kind: BuildingKind) => {
+    setError(null);
+    try {
+      await changeKind({ id: building.id, kind });
+    } catch (err) {
+      setError(apiText.text(err));
+    }
+  };
 
   const onDelete = async (e: DevelopmentEntrance) => {
     setError(null);
@@ -52,6 +66,7 @@ export const BuildingEntrancesCard: React.FC<BuildingEntrancesCardProps> = ({ de
         <h3 id={`b-${building.id}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{building.name}</h3>
         {canImport && <ImportUnitsButton developmentId={developmentId} building={building} className="min-h-[44px] gap-1.5" />}
       </header>
+      {canManage && canSwitchKind && <BuildingKindSwitch building={building} busy={isChangingKind} onChange={(k) => void onKind(k)} />}
       {entrances.length > 0 ? (
         <ul className="space-y-2">
           {entrances.map((e) => (

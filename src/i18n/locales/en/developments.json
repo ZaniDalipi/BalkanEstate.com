@@ -101,7 +101,9 @@
     "zonePlaceholder": "e.g. Villas – Phase 1",
     "addZone": "Add zone",
     "zoneHint": "Villas in a zone have no floors: you add them straight away as units below.",
-    "kindZoneShort": "zone"
+    "kindZoneShort": "zone",
+    "kindSwitchLabel": "Type of {{name}}",
+    "kindSaving": "Saving…"
   },
   "floor": {
     "add": "Add floor",
@@ -1479,7 +1481,8 @@
     "CODE_NOT_FOUND": "This code no longer exists. Reload the page.",
     "FLOORPLAN_REQUIRED": "Upload a floor plan first, then place the photos on it.",
     "PAYMENT_PLAN_TOTAL": "The instalments add up to {{total}}%. They must add up to exactly 100%.",
-    "ZONE_HAS_NO_FLOORS": "A zone has no floors. Add its villas directly as units."
+    "ZONE_HAS_NO_FLOORS": "A zone has no floors. Add its villas directly as units.",
+    "ZONE_NEEDS_ONE_LEVEL": "This building has {{floors}} floors. A zone keeps its villas on one level: delete the other floors first, or keep it an apartment block."
   },
   "notices": {
     "trialEndsSoon": {
