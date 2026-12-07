@@ -102,8 +102,14 @@ describe('ListingEventBanner', () => {
     expect(screen.getByText('Notary, Budva')).toBeInTheDocument();
     expect(screen.getByText('10% deposit')).toBeInTheDocument();
     expect(screen.getByText(/^2d 2h$|^2d 1h$/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', expect.stringContaining('42.28'));
+    // To where the auction is held, not to the home's pin.
+    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=Notary%2C%20Budva');
     expect(screen.getByRole('button', { name: 'Add to calendar' })).toBeInTheDocument();
+  });
+
+  it('gives directions to an open house\'s street address', () => {
+    wrap(<ListingEventBanner property={{ ...property, address: 'Mediteranska 4', nextOpenHouse: { startsAt: at(50), endsAt: at(52) } }} />);
+    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=Mediteranska%204%2C%20Budva%2C%20Montenegro');
   });
 
   it('links to an online auction only through a safe link', () => {

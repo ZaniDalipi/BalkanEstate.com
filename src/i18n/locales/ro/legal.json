@@ -121,6 +121,16 @@
       "title": "Contactați-ne",
       "text": "Dacă aveți întrebări despre această Politică de confidențialitate, contactați-ne:",
       "address": "Adresa: Skopje, Macedonia de Nord"
+    },
+    "location": {
+      "title": "Locația dvs. și zilele porților deschise și licitațiile din apropiere",
+      "text": "Pentru a vă anunța despre zilele porților deschise și licitațiile care urmează în apropierea dvs., stabilim aproximativ unde vă aflați:",
+      "device": "Locația dispozitivului: doar dacă ați permis deja acestui site să vă folosească locația în browser. Nu o cerem niciodată doar pentru asta.",
+      "ip": "Altfel, o estimare din adresa dvs. IP: furnizorul nostru de găzduire, Cloudflare, oferă o estimare la nivel de oraș atunci când pagina o cere.",
+      "rounded": "În ambele cazuri, poziția este rotunjită la aproximativ 1 km, este folosită doar pentru a găsi anunțuri în apropierea dvs. și nu este stocată, înregistrată sau legată de contul dvs.",
+      "seen": "Ce sugestii ați văzut sau ați închis deja este reținut doar în propriul browser, ca să nu vedeți aceeași de două ori.",
+      "directions": "Când atingeți „Indicații”, adresa locuinței sau a licitației se deschide în Google Maps, care vă folosește apoi locația conform politicii de confidențialitate Google.",
+      "basis": "Facem acest lucru pe baza interesului nostru legitim de a vă arăta proprietăți relevante. Puteți dezactiva oricând accesul la locație pentru acest site din setările browserului și puteți închide sugestia: nu va mai apărea în timpul vizitei dvs."
     }
   },
   "terms": {

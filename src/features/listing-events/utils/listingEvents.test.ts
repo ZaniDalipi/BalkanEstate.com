@@ -5,7 +5,7 @@ import { openHousesThisWeek } from './weekOpenHouses';
 import type { EventSource } from '../types';
 import { eventSearchParams } from './eventSearchParams';
 import { listingEvents, matchesEventFilters, nextEventTime, nextListingEvent, auctionIsLive } from './listingEvents';
-import { countdownParts, directionsUrl, safeHttpUrl } from './eventFormat';
+import { countdownParts, directionsDestination, directionsUrl, safeHttpUrl } from './eventFormat';
 import { markerEventTag } from '@/src/features/map/utils/markerEventTag';
 import { draftAuction, auctionToForm, EMPTY_AUCTION_FORM } from '@/src/features/auctions/utils/auctionDraft';
 
@@ -102,8 +102,21 @@ describe('eventFormat', () => {
     expect(safeHttpUrl('javascript:alert(1)')).toBeNull();
     expect(safeHttpUrl('not a url')).toBeNull();
   });
-  it('builds a directions link', () => {
-    expect(directionsUrl(42.28, 18.84)).toBe('https://www.google.com/maps/dir/?api=1&destination=42.28%2C18.84');
+  it('sends directions to the street address, not just the city', () => {
+    const home = { address: 'Njegoševa 12', city: 'Kotor', country: 'Montenegro', lat: 42.28, lng: 18.84 };
+    expect(directionsDestination(home)).toBe('Njegoševa 12, Kotor, Montenegro');
+    expect(directionsUrl(home)).toBe('https://www.google.com/maps/dir/?api=1&destination=Njego%C5%A1eva%2012%2C%20Kotor%2C%20Montenegro');
+    // An address that already names the city isn't repeated.
+    expect(directionsDestination({ ...home, address: 'Njegoševa 12, Kotor' })).toBe('Njegoševa 12, Kotor, Montenegro');
+  });
+  it('goes to the auction venue when there is one', () => {
+    expect(directionsDestination({ venue: 'Hotel Fjord, Kotor', address: 'Njegoševa 12', city: 'Kotor' })).toBe('Hotel Fjord, Kotor');
+  });
+  it('uses the pin when the address is missing or only the city, and nothing with neither', () => {
+    expect(directionsDestination({ address: 'kotor', city: 'Kotor', lat: 42.28, lng: 18.84 })).toBe('42.28,18.84');
+    expect(directionsDestination({ city: 'Kotor', lat: 42.28, lng: 18.84 })).toBe('42.28,18.84');
+    expect(directionsUrl({ city: 'Kotor' })).toBeNull();
+    expect(directionsUrl({ city: 'Kotor', lat: 0, lng: 0 })).toBeNull();
   });
 });
 
