@@ -1948,7 +1948,7 @@ behaves exactly as before (no empty boxes, no badges, nothing extra sent).
 |---|---|---|
 | What | Time windows anyone may drop by; visitors RSVP | Information only — date, online or in person, place or link, starting price, deposit note. Bidding happens elsewhere (bank, notary, auction house) |
 | Stored in | `OpenHouse` collection (with `rsvps[]`) | `Property.auction` subdocument |
-| Set by the owner | Listing form (new listings) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings); `null` removes it |
+| Set by the owner | Listing form (new listings; a live edited listing gets the live manager) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings) and My Listings → "Auction" (`PUT /properties/:id` with only `{ auction }`); `null` removes it |
 | Rules | `backend/src/services/openHouse/openHouseRules.ts` | `backend/src/services/auction/auctionRules.ts` |
 | Client mirror | `features/open-houses/utils/openHouseDraft.ts` | `features/auctions/utils/auctionDraft.ts` |
 
@@ -1978,6 +1978,22 @@ GET /api/properties
   dd/mm/yyyy (`src/shared/utils/dmyDate.ts`, with a short weekday in front), and
   typed that way too (`DmyDateField`), instead of the browser's date picker whose
   order follows the device's locale.
+- **Typed dates and times are checked as they are typed.** `autoFormatDate`
+  (`dmyDate.ts`) refuses a digit that can't make a real date — day 01–31, month
+  01–12, no 31/04 or 30/02, years 1900–2099 — and `autoFormatTime`
+  (`clockTime.ts`) does the same for hh:mm on a 24-hour clock (00:00–23:59; no
+  minus, no AM/PM). `useDmyDateInput` / `useClockTimeInput`
+  (`src/shared/components/forms`) wire that into any input and show the reason
+  at once (`validateDmyDate` with the allowed range, `validateClockTime`, both in
+  `validation.ts`, messages in `common:validation.*`). Use `DmyDateField` /
+  `ClockTimeField` in feature forms and `ClockTimeInput` where a form has its
+  own styling (listing form: check-in/out, viewing hours). Counts and prices are
+  digits only (`digitsOnly`). The drafts and the server still check everything.
+- **Listing clock times on the server.** `backend/src/utils/clockTime.ts`:
+  `checkInTime`, `checkOutTime` and `visitAvailability.startTime/endTime` must be
+  real times (end after start), `slotDurationMinutes` 10–240 and `days` 0–6
+  (Mongoose validators → 400 with the field). `viewingSlots()` returns no slots
+  for bad input — a 0-minute slot used to loop forever.
 - **People who saved the home** (`Favorite`, alerts on, never the owner) are told
   about a new open house or auction and reminded the day before
   (`savedHomeEventAlerts.ts`, `listingEventReminderJob.ts`, every 15 minutes in

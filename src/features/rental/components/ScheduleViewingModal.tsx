@@ -8,6 +8,7 @@ import { apiRequest } from '@/src/shared/api';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import ConfirmationModal from '@/src/shared/components/ui/ConfirmationModal';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { viewingSlots } from '@/src/shared/utils/clockTime';
 
 interface ScheduleViewingModalProps {
     property: Property;
@@ -45,22 +46,6 @@ function formatTime12h(time: string): string {
     const period = h >= 12 ? 'PM' : 'AM';
     const h12 = h % 12 || 12;
     return `${h12}:${String(m).padStart(2, '0')} ${period}`;
-}
-
-/** Generate time slots from start/end time and duration (mirrors backend logic) */
-function generateTimeSlotsFromConfig(startTime: string, endTime: string, durationMinutes: number): string[] {
-    const slots: string[] = [];
-    const [startH, startM] = startTime.split(':').map(Number);
-    const [endH, endM] = endTime.split(':').map(Number);
-    if (isNaN(startH) || isNaN(startM) || isNaN(endH) || isNaN(endM)) return slots;
-    const startMinutes = startH * 60 + startM;
-    const endMinutes = endH * 60 + endM;
-    for (let m = startMinutes; m + durationMinutes <= endMinutes; m += durationMinutes) {
-        const h = Math.floor(m / 60);
-        const min = m % 60;
-        slots.push(`${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`);
-    }
-    return slots;
 }
 
 function generateICSFile(property: Property, date: string, timeSlot: string, durationMinutes: number, summaryLabel: string, descriptionLabel: string): string {
@@ -116,7 +101,7 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
             return {
                 enabled: true,
                 days: va.days ?? [1, 2, 3, 4, 5],
-                timeSlots: generateTimeSlotsFromConfig(
+                timeSlots: viewingSlots(
                     va.startTime ?? '09:00',
                     va.endTime ?? '18:00',
                     va.slotDurationMinutes ?? 30,
@@ -130,7 +115,7 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
         return {
             enabled: false,
             days: [1, 2, 3, 4, 5],
-            timeSlots: generateTimeSlotsFromConfig('09:00', '18:00', 30),
+            timeSlots: viewingSlots('09:00', '18:00', 30),
             slotDurationMinutes: 30,
             notes: '',
             bookedSlots: [],

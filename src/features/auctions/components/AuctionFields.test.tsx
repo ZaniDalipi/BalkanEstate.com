@@ -47,12 +47,26 @@ describe('AuctionFields', () => {
     fireEvent.click(screen.getByText('Publish'));
     expect(screen.getByRole('alert')).toHaveTextContent('Choose the auction date');
 
-    // Typed digits get their slashes; an impossible date is explained.
+    // Typed digits get their slashes; a day the month can't have can't be typed,
+    // and a date the year rules out is explained as soon as it is complete.
     fireEvent.change(screen.getByLabelText('Date'), { target: { value: '31022027' } });
-    expect(screen.getByLabelText('Date')).toHaveValue('31/02/2027');
+    expect(screen.getByLabelText('Date')).toHaveValue('31/0');
     expect(screen.getByLabelText('Date')).toHaveAttribute('placeholder', 'dd/mm/yyyy');
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '29022027' } });
+    expect(screen.getByLabelText('Date')).toHaveValue('29/02/2027');
+    expect(screen.getByRole('alert')).toHaveTextContent("This date doesn't exist");
     fireEvent.click(screen.getByText('Publish'));
-    expect(screen.getByRole('alert')).toHaveTextContent('Enter the date as dd/mm/yyyy');
+    expect(screen.getByRole('alert')).toHaveTextContent("This date doesn't exist");
+
+    // The time takes 24-hour hh:mm only: no hour past 23, no minus sign.
+    fireEvent.change(screen.getByLabelText('Time'), { target: { value: '2575' } });
+    expect(screen.getByLabelText('Time')).toHaveValue('2');
+    fireEvent.change(screen.getByLabelText('Time'), { target: { value: '-930' } });
+    expect(screen.getByLabelText('Time')).toHaveValue('09:30');
+
+    // Starting price: digits only.
+    fireEvent.change(screen.getByLabelText('Starting price (optional)'), { target: { value: '-75e3' } });
+    expect(screen.getByLabelText('Starting price (optional)')).toHaveValue('753');
 
     fireEvent.change(screen.getByLabelText('Date'), { target: { value: nextMonth() } });
     fireEvent.click(screen.getByText('Publish'));

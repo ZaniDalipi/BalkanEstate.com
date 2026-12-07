@@ -2,7 +2,9 @@ import React, { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import FormField from '@/src/features/open-houses/components/FormField';
 import DmyDateField from '@/src/features/open-houses/components/DmyDateField';
-import { EMPTY_AUCTION_FORM, type AuctionError, type AuctionFormValues } from '../utils/auctionDraft';
+import ClockTimeField from '@/src/features/open-houses/components/ClockTimeField';
+import { digitsOnly } from '@/src/shared/utils/validation';
+import { auctionDateRange, EMPTY_AUCTION_FORM, MAX_STARTING_PRICE, type AuctionError, type AuctionFormValues } from '../utils/auctionDraft';
 import AuctionModePicker from './AuctionModePicker';
 
 interface AuctionFieldsProps {
@@ -25,6 +27,8 @@ const AuctionFields: React.FC<AuctionFieldsProps> = ({ value, onChange, error, s
   const on = value !== null;
   const set = (field: keyof AuctionFormValues) => (e: React.ChangeEvent<HTMLInputElement>) =>
     value && onChange({ ...value, [field]: e.target.value });
+  const setValue = (field: keyof AuctionFormValues) => (next: string) => value && onChange({ ...value, [field]: next });
+  const range = auctionDateRange(new Date());
   const errorFor = (field: AuctionError['field']) => (error?.field === field ? t(error.key, { defaultValue: error.defaultValue }) : undefined);
 
   return (
@@ -53,8 +57,8 @@ const AuctionFields: React.FC<AuctionFieldsProps> = ({ value, onChange, error, s
       {value && (
         <div id={panelId} className="mt-3 space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <DmyDateField label={t('openHouse.date', { defaultValue: 'Date' })} value={value.date} onChange={(date) => onChange({ ...value, date })} error={errorFor('date')} />
-            <FormField label={t('listingEvents.time', { defaultValue: 'Time' })} type="time" step={900} value={value.time} onChange={set('time')} error={errorFor('time')} />
+            <DmyDateField label={t('openHouse.date', { defaultValue: 'Date' })} value={value.date} onChange={setValue('date')} error={errorFor('date')} min={range.min} max={range.max} />
+            <ClockTimeField label={t('listingEvents.time', { defaultValue: 'Time' })} value={value.time} onChange={setValue('time')} error={errorFor('time')} />
           </div>
           <AuctionModePicker value={value.mode} onChange={(mode) => onChange({ ...value, mode })} />
           {value.mode === 'in_person' ? (
@@ -65,7 +69,7 @@ const AuctionFields: React.FC<AuctionFieldsProps> = ({ value, onChange, error, s
             type="url" inputMode="url" placeholder="https://" maxLength={500} value={value.url} onChange={set('url')} error={errorFor('url')}
           />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <FormField label={t('listingEvents.startingPriceOptional', { defaultValue: 'Starting price (optional)' })} inputMode="numeric" value={value.startingPrice} onChange={set('startingPrice')} error={errorFor('startingPrice')} />
+            <FormField label={t('listingEvents.startingPriceOptional', { defaultValue: 'Starting price (optional)' })} inputMode="numeric" autoComplete="off" value={value.startingPrice} onChange={(e) => setValue('startingPrice')(digitsOnly(e.target.value, String(MAX_STARTING_PRICE).length))} error={errorFor('startingPrice')} />
             <FormField label={t('listingEvents.depositOptional', { defaultValue: 'Deposit & terms (optional)' })} maxLength={500} value={value.depositNote} onChange={set('depositNote')} />
           </div>
           {serverError && <p role="alert" className="text-sm text-red-600">{serverError}</p>}

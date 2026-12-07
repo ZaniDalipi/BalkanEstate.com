@@ -343,7 +343,10 @@
       "endTime": "Време завршетка",
       "slotDuration": "Трајање термина",
       "notes": "Напомене за посетиоце",
-      "notesPlaceholder": "нпр., Позвоните на капији, паркинг доступан..."
+      "notesPlaceholder": "нпр., Позвоните на капији, паркинг доступан...",
+      "endBeforeStart": "Vreme završetka mora biti posle vremena početka",
+      "noRoomForSlot": "Ostavite vremena za bar jedno razgledanje između početka i kraja",
+      "pickDay": "Izaberite bar jedan dan za razgledanja"
     },
     "imageTags": {
       "exterior": "Екстеријер",

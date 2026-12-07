@@ -367,7 +367,12 @@
     "maxLength": "Maximum {{count}} characters allowed",
     "minValue": "Minimum value is {{value}}",
     "maxValue": "Maximum value is {{value}}",
-    "invalidFormat": "Invalid format"
+    "invalidFormat": "Invalid format",
+    "dateIncomplete": "Enter the date as dd/mm/yyyy",
+    "dateNotReal": "This date doesn't exist. Check the day and the month.",
+    "dateTooEarly": "Choose {{date}} or later",
+    "dateTooLate": "Choose {{date}} or earlier",
+    "timeInvalid": "Enter the time as hh:mm, from 00:00 to 23:59"
   },
   "placeholders": {
     "searchCity": "Search city, address...",
@@ -957,5 +962,9 @@
   "scroller": {
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right"
+  },
+  "formats": {
+    "date": "dd/mm/yyyy",
+    "time": "hh:mm"
   }
 }

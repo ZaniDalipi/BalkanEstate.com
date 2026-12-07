@@ -364,7 +364,12 @@
     "maxLength": "Максимум {{count}} карактери",
     "minValue": "Минимална вредност е {{value}}",
     "maxValue": "Максимална вредност е {{value}}",
-    "invalidFormat": "Невалиден формат"
+    "invalidFormat": "Невалиден формат",
+    "dateIncomplete": "Внесете го датумот како дд/мм/гггг",
+    "dateNotReal": "Овој датум не постои. Проверете ги денот и месецот.",
+    "dateTooEarly": "Изберете {{date}} или подоцна",
+    "dateTooLate": "Изберете {{date}} или порано",
+    "timeInvalid": "Внесете го времето како чч:мм, од 00:00 до 23:59"
   },
   "placeholders": {
     "searchCity": "Пребарај град, адреса...",
@@ -937,5 +942,9 @@
   "scroller": {
     "scrollLeft": "Лизгај лево",
     "scrollRight": "Лизгај десно"
+  },
+  "formats": {
+    "date": "дд/мм/гггг",
+    "time": "чч:мм"
   }
 }

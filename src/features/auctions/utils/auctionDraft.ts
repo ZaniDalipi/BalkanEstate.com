@@ -1,6 +1,7 @@
 import type { ListingAuction } from '@/src/shared/types/property.types';
 import { localDateTime } from '@/src/features/open-houses/utils/openHouseDraft';
 import { formatDMY, toISODate } from '@/src/shared/utils/dmyDate';
+import { validateDmyDate } from '@/src/shared/utils/validation';
 
 /**
  * The seller's auction fields → what the API takes. Mirrors the server's
@@ -27,6 +28,13 @@ export interface AuctionError { field: AuctionField; key: string; defaultValue: 
 export type AuctionDraftResult = { ok: true; value: ListingAuction } | { ok: false; error: AuctionError };
 
 const MAX_LEAD_MS = 366 * 24 * 60 * 60 * 1000;
+/** The server's ceiling for a starting price. */
+export const MAX_STARTING_PRICE = 1_000_000_000;
+
+/** The days an auction may be on: today up to 12 months ahead. */
+export function auctionDateRange(now: Date): { min: Date; max: Date } {
+  return { min: now, max: new Date(now.getTime() + MAX_LEAD_MS) };
+}
 const err = (field: AuctionField, key: string, defaultValue: string): AuctionDraftResult =>
   ({ ok: false, error: { field, key: `property:listingEvents.errors.${key}`, defaultValue } });
 
@@ -63,8 +71,9 @@ const isHttpUrl = (s: string): boolean => {
  */
 export function draftAuction(v: AuctionFormValues, now: Date, existingStartsAt?: string): AuctionDraftResult {
   if (!v.date) return err('date', 'auctionDate', 'Choose the auction date');
+  const dateCheck = validateDmyDate(v.date);
+  if (!dateCheck.isValid) return { ok: false, error: { field: 'date', key: `common:validation.${dateCheck.code}`, defaultValue: dateCheck.error ?? '' } };
   const isoDate = toISODate(v.date);
-  if (!isoDate) return err('date', 'auctionDateInvalid', 'Enter the date as dd/mm/yyyy');
   const start = localDateTime(isoDate, v.time);
   if (!start) return err('time', 'auctionTime', 'Choose the auction time');
   const unchanged = existingStartsAt != null && Date.parse(existingStartsAt) === start.getTime();
@@ -80,7 +89,7 @@ export function draftAuction(v: AuctionFormValues, now: Date, existingStartsAt?:
   let startingPrice: number | undefined;
   if (v.startingPrice.trim()) {
     const n = Number(v.startingPrice.replace(/[\s.,](?=\d{3}\b)/g, ''));
-    if (!Number.isFinite(n) || n <= 0) return err('startingPrice', 'auctionPrice', 'Enter the starting price as a number, or leave it empty');
+    if (!Number.isFinite(n) || n <= 0 || n > MAX_STARTING_PRICE) return err('startingPrice', 'auctionPrice', 'Enter the starting price as a number, or leave it empty');
     startingPrice = Math.round(n);
   }
 
