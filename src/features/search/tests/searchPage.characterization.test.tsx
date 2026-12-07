@@ -22,6 +22,11 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock('@/src/features/search/presentation/hooks/useSearchPage', () => ({ useSearchPage: () => h.page }));
+// Harness (added with the P3-B6c split): the page's parts now translate with their own
+// useTranslation, so it answers like the page stub's `t` below (the English fallback).
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key), i18n: { language: 'en' } }),
+}));
 vi.mock('@/src/features/map', () => ({
   LazyMap: (p: Record<string, unknown>) => { h.mapProps = p; return <div data-testid="map" />; },
   useWarmMap: vi.fn(),
@@ -276,7 +281,7 @@ describe('overlays', () => {
   it('the AI chat dialog holds the assistant and closes through the state', () => {
     const p = page({ isAiChatModalOpen: true });
     renderPage();
-    const dialog = screen.getByRole('dialog', { name: 'search:ai.title' });
+    const dialog = screen.getByRole('dialog', { name: 'AI Property Search' });
     expect(within(dialog).getByTestId('ai-search')).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: 'close-dialog' }));
     expect(p.updateSearchPageState).toHaveBeenCalledWith({ isAiChatModalOpen: false });
