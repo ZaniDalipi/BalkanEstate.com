@@ -39,7 +39,7 @@ const HomeEventsSection: React.FC<HomeEventsSectionProps> = ({ country, onSeeAll
         <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="home-events-title" className="flex items-center gap-2 text-xl font-bold text-gray-900 sm:text-2xl">
-              <EventIcon kind="openHouse" className="h-6 w-6 text-emerald-600" />
+              <EventIcon kind="openHouse" className="h-7 w-7" />
               {t('listingEvents.homeWeekTitle', { defaultValue: 'Open houses this week' })}
             </h2>
             <p className="mt-1 text-sm text-gray-500">

@@ -35,7 +35,7 @@ const ManageOpenHouses: React.FC<ManageOpenHousesProps> = ({ propertyId }) => {
         className="flex min-h-[44px] w-full items-center justify-between gap-2 text-left text-sm font-semibold text-neutral-800"
       >
         <span className="flex items-center gap-2">
-          <EventIcon kind="openHouse" className="h-5 w-5 shrink-0 text-emerald-600" />
+          <EventIcon kind="openHouse" className="h-6 w-6" />
           <span>
             {t('openHouse.manageTitle', { defaultValue: 'Open house' })}{' '}
             <span className="font-normal text-neutral-500">{t('openHouse.optional', { defaultValue: '(optional)' })}</span>

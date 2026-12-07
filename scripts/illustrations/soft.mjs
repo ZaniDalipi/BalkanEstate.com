@@ -580,6 +580,26 @@ export const SOFT = {
     disc(32, 32, 24, 'blue') +
     line('M32 20v24M20 32h24', '#FFFFFF', 6) +
     gloss('M16 22a18 18 0 0 1 9-9'),
+  // ── listing events ──────────────────────────────────────────────────
+  // The home with its front door swung open and the hall lit: "come in".
+  openHouse: () =>
+    blob('M42 12h8v14h-8z', 'white') +
+    blob('M15 30 32 16 49 30V52H15Z', 'white') +
+    tube('M9 32 32 12 55 32', 'blue', 9) +
+    gloss('M14 29 32 13.5') +
+    blob('M25 36h11v16H25z', 'warm') +
+    blob('M25 36 17 39.5v16l8-3.5z', 'blue', { stroke: 2.4, depth: 1.6 }) +
+    `<circle cx="19.6" cy="47" r="1.5" fill="#FFDB70"/>` +
+    blob('M40 38h6v6h-6z', 'sky', { stroke: 2.2, depth: 1.2 }) +
+    logo(26.6, 21.6, 11.4),
+  // A gavel striking its sound block.
+  gavel: () =>
+    blob('M8 49h30v6H8z', 'wood', { stroke: 2.6, depth: 2 }) +
+    blob('M13 44h20v5H13z', 'wood', { stroke: 2.2, depth: 1.4 }) +
+    tube('M29 29 53 53', 'wood', 6.5) +
+    blob('M30.95 12.57 39.43 21.05 21.05 39.43 12.57 30.95Z', 'blue') +
+    line('M28.2 15.3 36.7 23.8M15.3 28.2 23.8 36.7', '#FFDB70', 3.4) +
+    gloss('M17 28.5 28.5 17'),
 };
 
 function medal(tone, n) {
