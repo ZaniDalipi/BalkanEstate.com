@@ -121,6 +121,16 @@
       "title": "Contact Us",
       "text": "If you have questions about this Privacy Policy or our data practices, please contact us:",
       "address": "Address: Skopje, North Macedonia"
+    },
+    "location": {
+      "title": "Your Location and Nearby Open Houses and Auctions",
+      "text": "To tell you about open houses and auctions coming up near you, we work out roughly where you are:",
+      "device": "Device location: only if you have already allowed this site to use your location in your browser. We never ask for it just for this.",
+      "ip": "Otherwise, an estimate from your IP address: our hosting provider, Cloudflare, gives a city-level estimate when the page asks for it.",
+      "rounded": "Either way, the position is rounded to about 1 km, used only to find listings near you, and is not stored, logged or linked to your account.",
+      "seen": "Which suggestions you have already seen or closed is remembered only in your own browser, so you do not see the same one twice.",
+      "directions": "When you tap \"Directions\", the address of the home or auction opens in Google Maps, which then uses your location under Google's own privacy policy.",
+      "basis": "We do this on the basis of our legitimate interest in showing you relevant properties. You can turn off location access for this site in your browser settings at any time, and close the suggestion: it will not appear again during your visit."
     }
   },
   "terms": {

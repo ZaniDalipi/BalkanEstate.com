@@ -343,7 +343,10 @@
       "endTime": "Vrijeme završetka",
       "slotDuration": "Trajanje termina",
       "notes": "Napomene za posjetitelje",
-      "notesPlaceholder": "npr., Pozvonite na vratima, parking dostupan..."
+      "notesPlaceholder": "npr., Pozvonite na vratima, parking dostupan...",
+      "endBeforeStart": "Vrijeme završetka mora biti nakon vremena početka",
+      "noRoomForSlot": "Ostavite vremena za barem jedno razgledavanje između početka i kraja",
+      "pickDay": "Odaberite barem jedan dan za razgledavanja"
     },
     "imageTags": {
       "exterior": "Eksterijer",

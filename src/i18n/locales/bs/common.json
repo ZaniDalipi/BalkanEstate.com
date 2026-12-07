@@ -364,7 +364,12 @@
     "maxLength": "Maksimalno {{count}} karaktera dozvoljeno",
     "minValue": "Minimalna vrijednost je {{value}}",
     "maxValue": "Maksimalna vrijednost je {{value}}",
-    "invalidFormat": "Neispravan format"
+    "invalidFormat": "Neispravan format",
+    "dateIncomplete": "Unesite datum kao dd/mm/gggg",
+    "dateNotReal": "Ovaj datum ne postoji. Provjerite dan i mjesec.",
+    "dateTooEarly": "Odaberite {{date}} ili kasnije",
+    "dateTooLate": "Odaberite {{date}} ili ranije",
+    "timeInvalid": "Unesite vrijeme kao hh:mm, od 00:00 do 23:59"
   },
   "placeholders": {
     "searchCity": "Pretražite grad, adresu...",
@@ -933,5 +938,9 @@
   "scroller": {
     "scrollLeft": "Pomjeri lijevo",
     "scrollRight": "Pomjeri desno"
+  },
+  "formats": {
+    "date": "dd/mm/gggg",
+    "time": "hh:mm"
   }
 }

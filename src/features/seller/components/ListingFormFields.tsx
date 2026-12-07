@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ClockTimeInput } from '@/src/shared/components/forms/ClockTimeInput';
 import { BALKAN_LOCATIONS, CityData } from '@/utils/balkanLocations';
 import { getCurrencySymbol } from '@/utils/currency';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
@@ -389,12 +390,11 @@ const ListingFormFields: React.FC<ListingFormFieldsProps> = memo(({
                             <label htmlFor="checkInTime" className={labelClasses}>
                                 {t('seller:createListing.dailyRental.checkIn', 'Check-in Time')}
                             </label>
-                            <input
-                                type="time"
+                            <ClockTimeInput
                                 id="checkInTime"
-                                name="checkInTime"
+                                error={fieldErrors.checkInTime}
                                 value={listingData.checkInTime}
-                                onChange={handleInputChange}
+                                onChange={(v) => setListingData(p => ({ ...p, checkInTime: v }))}
                                 className={inputBaseClasses}
                             />
                         </div>
@@ -402,12 +402,11 @@ const ListingFormFields: React.FC<ListingFormFieldsProps> = memo(({
                             <label htmlFor="checkOutTime" className={labelClasses}>
                                 {t('seller:createListing.dailyRental.checkOut', 'Check-out Time')}
                             </label>
-                            <input
-                                type="time"
+                            <ClockTimeInput
                                 id="checkOutTime"
-                                name="checkOutTime"
+                                error={fieldErrors.checkOutTime}
                                 value={listingData.checkOutTime}
-                                onChange={handleInputChange}
+                                onChange={(v) => setListingData(p => ({ ...p, checkOutTime: v }))}
                                 className={inputBaseClasses}
                             />
                         </div>

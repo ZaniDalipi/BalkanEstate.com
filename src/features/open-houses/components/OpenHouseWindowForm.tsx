@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { digitsOnly } from '@/src/shared/utils/validation';
 import {
   draftFromForm,
   EMPTY_OPEN_HOUSE_FORM,
+  MAX_OPEN_HOUSE_CAPACITY,
+  openHouseDateRange,
   overlapsAny,
   type DraftError,
   type OpenHouseFormValues,
@@ -10,6 +13,7 @@ import {
 import type { OpenHouseDraft } from '../types';
 import FormField from './FormField';
 import DmyDateField from './DmyDateField';
+import ClockTimeField from './ClockTimeField';
 
 interface OpenHouseWindowFormProps {
   /** Windows already chosen for this listing — a new one may not overlap them. */
@@ -25,10 +29,12 @@ const OpenHouseWindowForm: React.FC<OpenHouseWindowFormProps> = ({ existing, sub
   const [values, setValues] = useState<OpenHouseFormValues>(EMPTY_OPEN_HOUSE_FORM);
   const [error, setError] = useState<DraftError | null>(null);
 
-  const set = (field: keyof OpenHouseFormValues) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    setValues((v) => ({ ...v, [field]: e.target.value }));
+  const setValue = (field: keyof OpenHouseFormValues) => (next: string) => {
+    setValues((v) => ({ ...v, [field]: next }));
     setError(null);
   };
+  const set = (field: keyof OpenHouseFormValues) => (e: React.ChangeEvent<HTMLInputElement>) => setValue(field)(e.target.value);
+  const range = openHouseDateRange(new Date());
   const errorFor = (field: DraftError['field']) => (error?.field === field ? t(error.key, { defaultValue: error.defaultValue }) : undefined);
 
   // Not a <form>: this sits inside the listing form, and forms can't nest.
@@ -49,9 +55,9 @@ const OpenHouseWindowForm: React.FC<OpenHouseWindowFormProps> = ({ existing, sub
   return (
     <div className="space-y-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <DmyDateField label={t('openHouse.date', { defaultValue: 'Date' })} value={values.date} onChange={(date) => { setValues((v) => ({ ...v, date })); setError(null); }} error={errorFor('date')} />
-        <FormField label={t('openHouse.from', { defaultValue: 'From' })} type="time" step={900} value={values.start} onChange={set('start')} error={errorFor('start')} />
-        <FormField label={t('openHouse.to', { defaultValue: 'To' })} type="time" step={900} value={values.end} onChange={set('end')} error={errorFor('end')} />
+        <DmyDateField label={t('openHouse.date', { defaultValue: 'Date' })} value={values.date} onChange={setValue('date')} error={errorFor('date')} min={range.min} max={range.max} />
+        <ClockTimeField label={t('openHouse.from', { defaultValue: 'From' })} value={values.start} onChange={setValue('start')} error={errorFor('start')} />
+        <ClockTimeField label={t('openHouse.to', { defaultValue: 'To' })} value={values.end} onChange={setValue('end')} error={errorFor('end')} />
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <FormField
@@ -64,12 +70,10 @@ const OpenHouseWindowForm: React.FC<OpenHouseWindowFormProps> = ({ existing, sub
         />
         <FormField
           label={t('openHouse.capacityOptional', { defaultValue: 'Max. visitors (optional)' })}
-          type="number"
           inputMode="numeric"
-          min={1}
-          max={500}
+          autoComplete="off"
           value={values.capacity}
-          onChange={set('capacity')}
+          onChange={(e) => setValue('capacity')(digitsOnly(e.target.value, String(MAX_OPEN_HOUSE_CAPACITY).length))}
           error={errorFor('capacity')}
         />
       </div>

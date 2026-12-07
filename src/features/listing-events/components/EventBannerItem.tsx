@@ -25,7 +25,9 @@ const EventBannerItem: React.FC<EventBannerItemProps> = ({ event, property, now,
   const title = isOh ? t('openHouse.title', { defaultValue: 'Open house' }) : t('listingEvents.auction', { defaultValue: 'Auction' });
   const location = [property.address, property.city, property.country].filter(Boolean).join(', ');
   const inPerson = isOh || event.mode === 'in_person';
-  const destination = inPerson ? eventDestination(event, property) : null;
+  const directions = inPerson
+    ? directionsUrl({ ...property, venue: !isOh && event.mode === 'in_person' ? event.location : undefined })
+    : null;
 
   const addToCalendar = () => downloadIcs(isOh ? 'open-house.ics' : 'auction.ics', buildOpenHouseIcs({
     id: `${event.kind}-${property.id}-${event.startsAt}`,
@@ -58,8 +60,8 @@ const EventBannerItem: React.FC<EventBannerItemProps> = ({ event, property, now,
         <button type="button" onClick={addToCalendar} className={`${BTN} text-neutral-700 hover:bg-white focus-visible:ring-neutral-400`}>
           {t('openHouse.addToCalendar', { defaultValue: 'Add to calendar' })}
         </button>
-        {destination && (
-          <a href={directionsUrl(destination)} target="_blank" rel="noopener noreferrer" className={`${BTN} text-neutral-700 hover:bg-white focus-visible:ring-neutral-400`}>
+        {directions && (
+          <a href={directions} target="_blank" rel="noopener noreferrer" className={`${BTN} text-neutral-700 hover:bg-white focus-visible:ring-neutral-400`}>
             {t('listingEvents.directions', { defaultValue: 'Directions' })}
           </a>
         )}

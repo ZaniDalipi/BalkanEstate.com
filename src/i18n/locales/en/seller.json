@@ -347,7 +347,10 @@
       "endTime": "End Time",
       "slotDuration": "Slot Duration",
       "notes": "Notes for visitors",
-      "notesPlaceholder": "e.g., Ring bell at gate, parking available..."
+      "notesPlaceholder": "e.g., Ring bell at gate, parking available...",
+      "endBeforeStart": "The end time must be after the start time",
+      "noRoomForSlot": "Leave room for at least one viewing between the start and end time",
+      "pickDay": "Pick at least one day for viewings"
     },
     "imageTags": {
       "exterior": "Exterior",

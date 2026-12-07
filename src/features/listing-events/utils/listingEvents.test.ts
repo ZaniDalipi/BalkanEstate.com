@@ -5,7 +5,7 @@ import { openHousesThisWeek } from './weekOpenHouses';
 import type { EventSource } from '../types';
 import { eventSearchParams } from './eventSearchParams';
 import { listingEvents, matchesEventFilters, nextEventTime, nextListingEvent, auctionIsLive } from './listingEvents';
-import { countdownParts, directionsUrl, eventDestination, safeHttpUrl } from './eventFormat';
+import { countdownParts, directionsDestination, directionsUrl, safeHttpUrl } from './eventFormat';
 import { markerEventTag } from '@/src/features/map/utils/markerEventTag';
 import { draftAuction, auctionToForm, EMPTY_AUCTION_FORM } from '@/src/features/auctions/utils/auctionDraft';
 
@@ -102,30 +102,21 @@ describe('eventFormat', () => {
     expect(safeHttpUrl('javascript:alert(1)')).toBeNull();
     expect(safeHttpUrl('not a url')).toBeNull();
   });
-  it('builds a directions link', () => {
-    expect(directionsUrl('42.28,18.84')).toBe('https://www.google.com/maps/dir/?api=1&destination=42.28%2C18.84');
-    expect(directionsUrl('Rruga Myslym Shyri 12, Tirana')).toBe('https://www.google.com/maps/dir/?api=1&destination=Rruga%20Myslym%20Shyri%2012%2C%20Tirana');
+  it('sends directions to the street address, not just the city', () => {
+    const home = { address: 'Njegoševa 12', city: 'Kotor', country: 'Montenegro', lat: 42.28, lng: 18.84 };
+    expect(directionsDestination(home)).toBe('Njegoševa 12, Kotor, Montenegro');
+    expect(directionsUrl(home)).toBe('https://www.google.com/maps/dir/?api=1&destination=Njego%C5%A1eva%2012%2C%20Kotor%2C%20Montenegro');
+    // An address that already names the city isn't repeated.
+    expect(directionsDestination({ ...home, address: 'Njegoševa 12, Kotor' })).toBe('Njegoševa 12, Kotor, Montenegro');
   });
-  describe('eventDestination', () => {
-    const oh = { kind: 'openHouse', startsAt: iso(21, 11), endsAt: iso(21, 13) } as const;
-    const home = { address: 'Rruga Myslym Shyri 12', city: 'Tirana', country: 'Albania', lat: 41.33, lng: 19.82 };
-    it('sends an open house to the street address, not the pin or city', () => {
-      expect(eventDestination(oh, home)).toBe('Rruga Myslym Shyri 12, Tirana, Albania');
-    });
-    it('does not repeat a city the address already names', () => {
-      expect(eventDestination(oh, { ...home, address: 'Rruga Myslym Shyri 12, TIRANA' })).toBe('Rruga Myslym Shyri 12, TIRANA, Albania');
-      expect(eventDestination(oh, { ...home, address: 'Rruga Myslym Shyri 12, Tirana, Albania' })).toBe('Rruga Myslym Shyri 12, Tirana, Albania');
-    });
-    it('sends an in-person auction to its venue', () => {
-      const auction = { kind: 'auction', startsAt: iso(21, 11), mode: 'in_person', location: 'Notary Hoxha, Rruga e Kavajës 5' } as const;
-      expect(eventDestination(auction, home)).toBe('Notary Hoxha, Rruga e Kavajës 5, Tirana, Albania');
-      expect(eventDestination({ ...auction, location: '' }, home)).toBe('Rruga Myslym Shyri 12, Tirana, Albania');
-    });
-    it('falls back to the pin, then the city', () => {
-      expect(eventDestination(oh, { ...home, address: '  ' })).toBe('41.33,19.82');
-      expect(eventDestination(oh, { city: 'Tirana', country: 'Albania' })).toBe('Tirana, Albania');
-      expect(eventDestination(oh, {})).toBeNull();
-    });
+  it('goes to the auction venue when there is one', () => {
+    expect(directionsDestination({ venue: 'Hotel Fjord, Kotor', address: 'Njegoševa 12', city: 'Kotor' })).toBe('Hotel Fjord, Kotor');
+  });
+  it('uses the pin when the address is missing or only the city, and nothing with neither', () => {
+    expect(directionsDestination({ address: 'kotor', city: 'Kotor', lat: 42.28, lng: 18.84 })).toBe('42.28,18.84');
+    expect(directionsDestination({ city: 'Kotor', lat: 42.28, lng: 18.84 })).toBe('42.28,18.84');
+    expect(directionsUrl({ city: 'Kotor' })).toBeNull();
+    expect(directionsUrl({ city: 'Kotor', lat: 0, lng: 0 })).toBeNull();
   });
 });
 

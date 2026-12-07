@@ -1,10 +1,12 @@
 import React from 'react';
-import { DoorOpen, Gavel } from 'lucide-react';
+import { SoftIcon } from '@/src/shared/illustrations';
 
-/** Open door for an open house, gavel for an auction. Decorative. */
-const EventIcon: React.FC<{ kind: 'openHouse' | 'auction'; className?: string }> = ({ kind, className = 'h-3.5 w-3.5' }) => {
-  const Icon = kind === 'openHouse' ? DoorOpen : Gavel;
-  return <Icon aria-hidden="true" className={className} strokeWidth={2.2} />;
-};
+/**
+ * Open house: the home with its door open. Auction: a gavel. Both from the
+ * soft 3D icon set (scripts/illustrations/soft.mjs). Decorative.
+ */
+const EventIcon: React.FC<{ kind: 'openHouse' | 'auction'; className?: string }> = ({ kind, className = 'h-4 w-4' }) => (
+  <SoftIcon name={kind === 'openHouse' ? 'openHouse' : 'gavel'} className={`shrink-0 ${className}`} />
+);
 
 export default EventIcon;

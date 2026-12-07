@@ -8,6 +8,7 @@ import {
   XMarkIcon,
   CheckCircleIcon
 } from '@/constants';
+import { autoFormatDate } from '@/src/shared/utils/dmyDate';
 
 // Achievement type matching backend schema
 export interface Achievement {
@@ -68,13 +69,6 @@ const toISODate = (dmy: string): string => {
   const [d, m, y] = dmy.split('/');
   if (!d || !m || !y) return '';
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
-};
-
-const autoFormatDate = (value: string): string => {
-  const digits = value.replace(/\D/g, '').slice(0, 8);
-  if (digits.length > 4) return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-  if (digits.length > 2) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  return digits;
 };
 
 // Applies date formatting while restoring cursor to the correct digit position
