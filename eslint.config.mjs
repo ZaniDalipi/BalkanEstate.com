@@ -31,6 +31,7 @@ export const MIGRATED = [
   'src/features/listing-events',
   'src/features/notifications',
   'src/features/saved',
+  'src/features/search',
   'src/features/open-houses',
   'src/features/properties',
   'src/features/property-details',
@@ -80,6 +81,8 @@ const LEGACY_EXCEPTIONS = [
   'config/galleryImages', 'config/mapStyles', 'config/legacyCloudinary', 'utils/priceUtils',
   // property-details (B6b): mark rented/available and send-to-chat; moves to the auth feature in B8.
   'services/apiService',
+  // search (B6c): listing filter helpers and the AI client; see TRANSITIONAL_LEGACY.
+  'utils/bedroomFilter', 'utils/featureMatchRequest', 'services/geminiService',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

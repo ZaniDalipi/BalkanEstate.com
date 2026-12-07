@@ -41,6 +41,12 @@ const PURE_SHARED = [
   'src/shared/utils/dmyDate', 'src/shared/utils/intlLocale', 'src/shared/utils/validation', 'src/shared/types',
   // The listing attribute rules (type attributes, total area, construction status): pure, checked in B6a.
   'src/shared/property/typeAttributes', 'src/shared/property/area', 'src/shared/property/construction',
+  // Place names, distances and the text search engine: pure (no React, fetch or DOM), checked in B6c.
+  'src/shared/geo', 'src/shared/search',
+  // Amenity matching (moved from utils/ in B6c).
+  'src/shared/property/amenityMatch',
+  // The illustration name unions (type-only).
+  'src/shared/illustrations/types',
 ];
 
 /** The layers of a migrated frontend feature (the blog's layout). */
@@ -48,7 +54,8 @@ const FRONTEND_LAYERS = {
   // Pure rules: only other domain files and pure shared code.
   domain: { mayImport: ['domain'], packages: [], external: PURE_SHARED },
   // API calls: domain + the shared http client.
-  data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api', ...PURE_SHARED] },
+  // Google Places (src/shared/places) is a network client like the http client.
+  data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api', 'src/shared/places', ...PURE_SHARED] },
   presentation: { mayImport: ['domain', 'data', 'presentation'], packages: '*', external: '*' },
   tests: { mayImport: '*', packages: '*', external: '*' },
 };
@@ -72,7 +79,10 @@ const TRANSITIONAL_LEGACY = {
   'components/shared/DefaultAvatar': 'shared avatar fallback, moves to src/shared in B9',
   'components/shared/StarRating': 'shared rating stars, move to src/shared in B9',
   'components/shared/Toast': 'shared toast, moves to src/shared in B9',
-  'utils/propertyUtils': 'listing filter matching, moves with the search feature in B6',
+  'utils/propertyUtils': 'listing filter matching, shared by search, saved, rental and villas; any feature home makes a cycle (search↔saved, properties↔listing-events), so it moves to src/shared in B9',
+  'utils/bedroomFilter': 'bedroom filter rule used by propertyUtils (which imports it relatively), moves to src/shared with it in B9',
+  'utils/featureMatchRequest': 'feature-match request builder used by propertyUtils, moves to src/shared with it in B9',
+  'services/geminiService': 'AI client shared with seller and the hero, moves to src/infrastructure in B8',
   'utils/slug': 'listing URL slugs, move to src/shared in B9',
   'utils/balkanLocations': 'Balkan country and city lists, move to src/shared in B9',
   'components/shared/AchievementsSection': 'awards list for agents and agencies, moves to the achievements feature in B9',
@@ -124,6 +134,12 @@ const MODULES = [
     'components/shared/Footer', 'components/shared/UserAvatar',
   ]),
   frontendFeature('properties'),
+  frontendFeature('search', [
+    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/slug', 'utils/currency',
+    'utils/propertyUtils', 'utils/bedroomFilter', 'utils/featureMatchRequest',
+    'services/geminiService', 'services/osmService',
+    'components/shared/Modal', 'components/shared/Toast', 'components/shared/Footer', 'components/shared/DefaultAvatar',
+  ]),
   frontendFeature('property-details', [
     'context/AppContext', 'types', 'constants', 'constants/countries', 'config/mediaConfig', 'config/galleryImages',
     'config/mapStyles', 'config/legacyCloudinary', 'utils/currency', 'utils/slug', 'utils/priceUtils', 'services/apiService',

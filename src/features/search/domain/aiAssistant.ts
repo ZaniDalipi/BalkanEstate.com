@@ -1,5 +1,5 @@
-import type { AiSearchQuery, Property } from '@/types';
-import type { SoftIconName } from '@/src/shared/illustrations';
+import type { AiSearchQuery, Property } from '@/src/shared/types';
+import type { SoftIconName } from '@/src/shared/illustrations/types';
 
 /** Speech recognition and voice languages per site language. */
 const BALKAN_SPEECH_LANGS: Record<string, string> = {

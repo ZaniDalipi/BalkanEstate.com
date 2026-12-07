@@ -15,7 +15,7 @@
  * instantly while the geocoder is still being asked about the rest.
  */
 
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import {
   BALKAN_LOCALITIES,
   normalizePlaceName,

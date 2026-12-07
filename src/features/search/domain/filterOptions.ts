@@ -1,5 +1,5 @@
-import type { Filters } from '@/types';
-import type { SoftIconName } from '@/src/shared/illustrations';
+import type { Filters } from '@/src/shared/types';
+import type { SoftIconName } from '@/src/shared/illustrations/types';
 
 /**
  * The search form's option tables: the values each control offers and the

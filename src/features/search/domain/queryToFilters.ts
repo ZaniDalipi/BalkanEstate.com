@@ -16,7 +16,7 @@
  *     replaces the cap, because the sentence is the newer instruction.
  */
 
-import { type Filters } from '@/types';
+import { type Filters } from '@/src/shared/types';
 import { parseSearchQuery, type ParsedQuery, type QueryIntent } from '@/shared/search';
 
 export interface AppliedQuery {

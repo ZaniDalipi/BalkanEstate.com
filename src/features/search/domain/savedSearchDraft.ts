@@ -1,4 +1,4 @@
-import type { Filters, SavedSearch } from '@/types';
+import type { Filters, SavedSearch } from '@/src/shared/types';
 
 /**
  * Which search "Save search" saves, in order of priority:

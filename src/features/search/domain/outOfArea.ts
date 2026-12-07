@@ -1,4 +1,4 @@
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types';
 import type { PropertyPromotionTier } from '@/src/shared/types/property.types';
 import { validateActivePromotion, validateCoordinates } from '@/shared/utils/validation';
 import { haversineDistanceKm, type Coordinates } from '@/shared/geo';

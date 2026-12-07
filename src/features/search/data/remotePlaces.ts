@@ -9,10 +9,9 @@
  */
 import { getZoomFromBoundingBox, searchLocation } from '@/services/osmService';
 import {
-  formatGeocodedPlace, formatPlaceLabel, isSupportedCountryCode, placeSearchValue, type Coordinates,
+  formatGeocodedPlace, formatPlaceLabel, getCountryCode, isSupportedCountryCode, placeSearchValue, type Coordinates,
 } from '@/shared/geo';
 import { createSessionToken, fetchPlacePredictions, isPlacesAvailable } from '@/shared/places';
-import { getCountryCode } from '@/src/features/seller';
 import { keepNewPlaces } from '../domain/suggestionBuild';
 import type { PlaceSuggestion } from '../domain/suggestion';
 

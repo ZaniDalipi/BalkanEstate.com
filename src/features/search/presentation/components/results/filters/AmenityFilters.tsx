@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
-import { amenityAlternatives, amenityLabel } from '@/utils/amenityMatch';
+import { amenityAlternatives, amenityLabel } from '@/src/shared/property/amenityMatch';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AMENITY_SWITCHES, DISTANCE_FIELDS } from '../../../../domain/filterOptions';
 import type { OnFilterChange } from '../propertyListProps';

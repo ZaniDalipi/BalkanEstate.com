@@ -32,7 +32,7 @@
 
 import { normalizePlaceName } from './normalize';
 import { BALKAN_LOCALITIES } from './localities';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from './balkanLocations';
 import CITY_SPELLING_DATA from './placeSpellings.json';
 
 /**

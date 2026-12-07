@@ -66,7 +66,7 @@ const UniversalSearchBox: React.FC<UniversalSearchBoxProps> = ({
   const { groups, suggestions, isSearching, refreshRecents, resolvePlace } = useUniversalSearch({
     query: value, properties, country, near, enabled: isOpen, useRemoteSources,
   });
-  const box = useSearchBoxState({ isOpen, setIsOpen, value, onValueChange, onSelect, onSubmit, suggestions, refreshRecents, resolvePlace });
+  const box = useSearchBoxState({ setIsOpen, value, onValueChange, onSelect, onSubmit, suggestions, refreshRecents, resolvePlace });
 
   const dropdownVisible = isOpen && suggestions.length > 0;
   const iconSize = variant === 'bare' ? 'h-5 w-5' : 'h-4 w-4';

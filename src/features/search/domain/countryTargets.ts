@@ -1,4 +1,4 @@
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { boxFromCorners, type BoundsBox, type FlyTarget } from './mapBounds';
 
 /**

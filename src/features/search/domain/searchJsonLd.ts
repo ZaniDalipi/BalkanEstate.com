@@ -1,4 +1,4 @@
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types';
 
 /** A listing's name when it has no title: "2-Bed apartment in Tirana, Albania". */
 export const listingName = (p: Property): string =>

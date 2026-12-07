@@ -1,9 +1,9 @@
-import { initialFilters } from '@/types';
-import type { AiSearchQuery, Filters } from '@/types';
-import { BALKAN_COUNTRIES, normalizeCountryKey } from '@/constants/countries';
+import { initialFilters } from '@/src/shared/types';
+import type { AiSearchQuery, Filters } from '@/src/shared/types';
+import { BALKAN_COUNTRIES, normalizeCountryKey } from '@/src/shared/geo/countries';
 import { CONSTRUCTION_STATUSES } from '@/shared/property/construction';
 import { PROPERTY_TYPES } from '@/shared/types/property.types';
-import { amenityAlternatives } from '@/utils/amenityMatch';
+import { amenityAlternatives } from '@/src/shared/property/amenityMatch';
 
 /**
  * Turns what the AI assistant understood into the search filters, so every

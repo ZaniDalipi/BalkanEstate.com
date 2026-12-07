@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import type { Filters, Property, SearchPageState } from '@/types';
 import { initialFilters } from '@/types';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 
 type App = {
   state: Record<string, unknown> & { searchPageState: SearchPageState };
@@ -58,7 +58,7 @@ import { useSearchPage } from '../presentation/hooks/useSearchPage';
 import { serializeBounds } from '../domain/mapBounds';
 
 const AppCtx = React.createContext<App | null>(null);
-h.useApp = () => React.useContext(AppCtx);
+h.useApp = function useHarnessApp() { return React.useContext(AppCtx); };
 
 type Box = { sw: [number, number]; ne: [number, number] };
 const boundsJSON = ({ sw, ne }: Box) =>

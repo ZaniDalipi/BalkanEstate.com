@@ -22,9 +22,8 @@ const valueFor = (suggestion: Suggestion, current: string): string =>
  *   failed lookup is reported rather than ignored.
  * - A new value or result set drops the highlight.
  */
-export function useSearchBoxState({ isOpen, setIsOpen, value, onValueChange, onSelect, onSubmit, suggestions, refreshRecents, resolvePlace }: {
-  /** Owned by the box: the engine runs only while the list is open. */
-  isOpen: boolean;
+export function useSearchBoxState({ setIsOpen, value, onValueChange, onSelect, onSubmit, suggestions, refreshRecents, resolvePlace }: {
+  /** The box owns the open state (the engine runs only while the list is open). */
   setIsOpen: (open: boolean) => void;
   value: string;
   onValueChange: (value: string) => void;

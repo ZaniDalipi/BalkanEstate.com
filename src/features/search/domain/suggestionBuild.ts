@@ -3,7 +3,7 @@
  * returned: the query itself, places (the app's own, then remote), listings,
  * and recent searches when nothing is typed.
  */
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types';
 import { formatPropertyPlace } from '@/shared/geo';
 import { createSearchIndex, type ParsedQuery } from '@/shared/search';
 import type { IndexedPlace } from './places';

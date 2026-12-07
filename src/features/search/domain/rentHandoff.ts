@@ -1,5 +1,5 @@
-import type { Filters } from '@/types';
-import { initialFilters } from '@/types';
+import type { Filters } from '@/src/shared/types';
+import { initialFilters } from '@/src/shared/types';
 
 /**
  * An AI search for a rental belongs on the rentals page: the buy page only

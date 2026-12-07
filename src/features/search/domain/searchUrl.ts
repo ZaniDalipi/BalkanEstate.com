@@ -1,5 +1,5 @@
-import type { Filters } from '@/types';
-import { normalizeCountryKey } from '@/constants/countries';
+import type { Filters } from '@/src/shared/types';
+import { normalizeCountryKey } from '@/src/shared/geo/countries';
 import { isPropertyTypeFilter, type PropertyTypeFilter } from '@/shared/types/property.types';
 import { countryName } from './countryTargets';
 

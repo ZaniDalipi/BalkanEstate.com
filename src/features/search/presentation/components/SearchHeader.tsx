@@ -1,7 +1,7 @@
 import React from 'react';
 import { Filters, Property } from '@/types';
 import type { Coordinates } from '@/shared/geo';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import SearchLocationBar from './SearchLocationBar';
 import type { Suggestion } from '../../domain/suggestion';
 

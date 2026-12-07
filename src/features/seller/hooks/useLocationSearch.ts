@@ -6,6 +6,7 @@ import {
   formatGeocodedPlace,
   formatPlace,
   formatPlaceLabel,
+  getCountryCode,
   haversineDistanceKm,
   isSupportedCountryCode,
   normalizePlaceName,
@@ -82,12 +83,8 @@ const THIN_RESULTS_THRESHOLD = 4;
  */
 const SEARCH_BIAS_RADIUS_KM = 100;
 
-const countryCodeByName = new Map(
-  BALKAN_LOCATIONS.map((country) => [normalizePlaceName(country.name), country.code])
-);
-
-export const getCountryCode = (country?: string | null): string | undefined =>
-  country ? countryCodeByName.get(normalizePlaceName(country)) : undefined;
+/** Moved to the shared geo module (P3-B6c); re-exported so the seller's API stays the same. */
+export { getCountryCode };
 
 /**
  * Two same-named places closer together than this are the same settlement seen

@@ -1,4 +1,4 @@
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types';
 import { outOfAreaFallback, type OutOfAreaKind } from './outOfArea';
 import type { AreaBounds } from './mapBounds';
 

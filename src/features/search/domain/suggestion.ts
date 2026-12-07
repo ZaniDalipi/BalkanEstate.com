@@ -8,7 +8,7 @@
  * boundary the way it does on Google.
  */
 
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types';
 import type { IndexedPlace } from './places';
 import type { QueryIntent } from '@/shared/search';
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Filters } from '@/types';
-import { normalizeCountryKey } from '@/constants/countries';
+import { normalizeCountryKey } from '@/src/shared/geo/countries';
 import { searchLocation } from '@/services/osmService';
 import { countryFlyTarget, countryName } from '../../../domain/countryTargets';
 import type { FlyTarget } from '../../../domain/mapBounds';

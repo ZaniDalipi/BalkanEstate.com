@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import L from 'leaflet';
 import type { Property } from '@/types';
 import { initialFilters } from '@/types';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { boxCentre, boxFromCorners, parseBoundsJSON, serializeBounds, serializeBox } from '../domain/mapBounds';
 import { countryBox, countryFlyTarget, countryName } from '../domain/countryTargets';
 import { filtersFromUrl, readSearchUrl, urlCityLookup } from '../domain/searchUrl';

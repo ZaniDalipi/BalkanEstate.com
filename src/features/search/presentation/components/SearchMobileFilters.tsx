@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next';
 import React from 'react';
 import { Filters, Property, AiSearchQuery, ChatMessage } from '@/types';
 import { XMarkIcon } from '@/constants';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import PropertyList from './results/PropertyList';
 
 // Type for props passed to PropertyList (matching its interface)
