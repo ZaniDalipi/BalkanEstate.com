@@ -60,7 +60,7 @@ export const ImportReview: React.FC<ImportReviewProps> = ({ prepared, preview, p
             n: preview.buildingsCreated.length,
             limit: preview.buildingLimit.limit,
             allowed: preview.buildingLimit.allowed,
-            defaultValue: 'This file adds {{n}} new buildings, but this residence can have {{limit}} ({{allowed}} more). Unlock more buildings on the Overview tab, or use existing building names.',
+            defaultValue: 'This file adds {{n}} new buildings, but this project can have {{limit}} ({{allowed}} more). Unlock more buildings on the Overview tab, or use existing building names.',
           })}
         </p>
       )}

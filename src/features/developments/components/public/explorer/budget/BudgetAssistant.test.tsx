@@ -61,7 +61,7 @@ describe('BudgetAssistant', () => {
     renderIt(units);
     act(() => vi.advanceTimersByTime(4000));
     // Average 1.750/m²; A1 at 1.000/m² is 43% below.
-    expect(screen.getByRole('status')).toHaveTextContent('Bargain spotted: Apt A1 costs 100.000 €, 43% below this residence’s average per m².');
+    expect(screen.getByRole('status')).toHaveTextContent('Bargain spotted: Apt A1 costs 100.000 €, 43% below this project’s average per m².');
   });
 
   it('the bargain apartment in the bubble is a button that takes the buyer there', () => {

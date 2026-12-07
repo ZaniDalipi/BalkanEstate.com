@@ -24,7 +24,7 @@ export const ResidenceActions: React.FC<ResidenceActionsProps> = ({ residence, o
       </button>
       {residence.agency && (
         <button type="button" className={btn} onClick={() => onAction('agency', residence)}>
-          {t('admin:residences.action.agency', 'Agency residences')}
+          {t('admin:residences.action.agency', 'Agency projects')}
         </button>
       )}
     </div>

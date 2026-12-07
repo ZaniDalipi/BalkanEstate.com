@@ -28,8 +28,8 @@ export const API_ERROR_TEXT: Record<string, string> = {
   FLOOR_NOT_FOUND: 'This floor no longer exists. Reload the page.',
   IMAGE_NOT_FOUND: 'This picture was already removed. Reload the page.',
   LISTING_NOT_FOUND: 'This listing no longer exists.',
-  RESIDENCE_NOT_FOUND: 'This residence no longer exists. Reload the page.',
-  BUILDER_NOT_FOUND: 'This residence has not introduced its builder yet.',
+  RESIDENCE_NOT_FOUND: 'This project no longer exists. Reload the page.',
+  BUILDER_NOT_FOUND: 'This project has not introduced its builder yet.',
   BUSINESS_NOT_FOUND: 'This company is not one of your Business Directory listings. Pick one you own.',
   CODE_IN_USE: 'This code was used, so it stays for the records. Switch it off instead.',
   CODE_NOT_FOUND: 'This code no longer exists. Reload the page.',
@@ -40,9 +40,9 @@ export const API_ERROR_TEXT: Record<string, string> = {
   NO_CHANGES: 'Nothing to save: no field was changed.',
   FORBIDDEN_FIELDS: 'Your role is not allowed to change some of these fields.',
   FORBIDDEN: 'Your role is not allowed to make this change.',
-  NOT_TEAM_MEMBER: 'You are not on this residence’s team. Ask its owner to add you.',
+  NOT_TEAM_MEMBER: 'You are not on this project’s team. Ask its owner to add you.',
   NOT_SIGNED_IN: 'Your session has ended. Sign in again.',
-  AGENCY_NOT_YOURS: 'Only the agency’s owner or admins can create residences for it.',
+  AGENCY_NOT_YOURS: 'Only the agency’s owner or admins can create projects for it.',
   IMPORT_EMPTY: 'The file has no rows to import.',
   IMPORT_TOO_MANY: 'At most {{max}} rows per import. Split the file.',
   IMPORT_NO_BUILDING: 'No building.',
@@ -62,7 +62,7 @@ export const API_ERROR_TEXT: Record<string, string> = {
   GALLERY_FULL: 'A unit can have at most {{max}} pictures. Remove some first.',
   FLOORPLAN_REQUIRED: 'Upload a floor plan first, then place the photos on it.',
   PAYMENT_PLAN_TOTAL: 'The instalments add up to {{total}}%. They must add up to exactly 100%.',
-  RESIDENCE_GALLERY_FULL: 'A residence can have at most {{max}} photos. {{remaining}} more can be added.',
+  RESIDENCE_GALLERY_FULL: 'A project can have at most {{max}} photos. {{remaining}} more can be added.',
   GALLERY_ORDER_INVALID: 'The photos changed meanwhile. Reload the page and try again.',
   STORAGE_NOT_CONFIGURED: 'Picture uploads are not available right now. Try again later.',
   LISTING_NOT_YOURS: 'You can only use your own listings.',
@@ -83,9 +83,9 @@ export const API_ERROR_TEXT: Record<string, string> = {
   ALSO_LINKED_NOT_LIST: 'Tick the spots again: only spots this unit comes with can change with it.',
   ALSO_LINKED_NOT_LINKED: 'Tick the spots again: only spots this unit comes with can change with it.',
   ALSO_LINKED_NEEDS_STATUS: 'Spots can only follow a change of this unit’s status.',
-  LIMIT_BELOW_USED: 'This residence already has {{used}} buildings, so the limit can’t be lower.',
+  LIMIT_BELOW_USED: 'This project already has {{used}} buildings, so the limit can’t be lower.',
   GRANT_EMPTY: 'Give at least 1 month.',
-  AGENCY_NOT_SUBSCRIBED: 'This agency has no active subscription, so it has no free residences to add to.',
+  AGENCY_NOT_SUBSCRIBED: 'This agency has no active subscription, so it has no free projects to add to.',
 };
 
 /** Translated text when the code is unknown: by HTTP status (no status = no connection). */
@@ -104,7 +104,7 @@ export const API_STATUS_TEXT: Record<StatusTextKey, string> = {
 export const CONFLICT_TEXT: Record<string, string> = {
   listing_not_controlled_by_caller: 'You don’t manage this listing, so you can’t link it.',
   listing_archived_or_sold: 'This listing is sold or rented, so it can’t be linked.',
-  unit_in_other_development: 'This unit belongs to another residence.',
+  unit_in_other_development: 'This unit belongs to another project.',
   already_attached_to_this_unit: 'This listing is already linked to this unit.',
   listing_already_attached_elsewhere: 'This listing is linked to another unit. Linking it here moves it.',
 };

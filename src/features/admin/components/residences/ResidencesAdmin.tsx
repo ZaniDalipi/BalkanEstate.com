@@ -19,7 +19,7 @@ export const ResidencesAdmin: React.FC = () => {
   const { pathname } = useLocation();
   const tab: Tab = params.get('tab') === 'codes' ? 'codes' : 'residences';
   const tabs: { id: Tab; label: string; icon: 'building' | 'ticket' }[] = [
-    { id: 'residences', label: t('admin:residences.title', 'Residences'), icon: 'building' },
+    { id: 'residences', label: t('admin:residences.title', 'New builds'), icon: 'building' },
     { id: 'codes', label: t('admin:residenceCodes.title', 'Unlock codes'), icon: 'ticket' },
   ];
   const open = (next: Tab) => navigate(next === 'codes' ? `${pathname}?tab=codes` : pathname, { inPage: true });
@@ -27,7 +27,7 @@ export const ResidencesAdmin: React.FC = () => {
   return (
     <div>
       <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6">
-        <div role="tablist" aria-label={t('admin:residences.title', 'Residences')} className="flex gap-2 border-b border-gray-200">
+        <div role="tablist" aria-label={t('admin:residences.title', 'New builds')} className="flex gap-2 border-b border-gray-200">
           {tabs.map((x) => (
             <button
               key={x.id}

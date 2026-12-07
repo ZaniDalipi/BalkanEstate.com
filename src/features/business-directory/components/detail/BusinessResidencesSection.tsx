@@ -21,7 +21,7 @@ export const BusinessResidencesSection: React.FC<{ listing: BusinessListing }> =
       <DetailSection
         id="business-residences"
         icon="houses"
-        title={t('detail.residences', 'Residences')}
+        title={t('detail.residences', 'New builds')}
         subtitle={t('detail.residencesSubtitle', { name: listing.name, defaultValue: 'Homes {{name}} builds on BalkanEstate' })}
       >
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -60,7 +60,7 @@ export const ResidenceGallerySection: React.FC<ResidenceGallerySectionProps> = (
   const onRemove = async (index: number) => {
     const ok = await confirm({
       title: t('inventory.gallery.removeTitle', 'Remove this photo?'),
-      message: t('gallery.removeMessage', 'The photo is removed from the residence page.'),
+      message: t('gallery.removeMessage', 'The photo is removed from the project page.'),
       confirmLabel: t('inventory.gallery.removeConfirm', 'Remove photo'),
       cancelLabel: t('wizard.cancel', 'Cancel'),
       type: 'danger',
@@ -71,7 +71,7 @@ export const ResidenceGallerySection: React.FC<ResidenceGallerySectionProps> = (
   return (
     <div className="space-y-3">
       <p className="text-sm text-slate-600">
-        {t('gallery.hint', { max: RESIDENCE_GALLERY_MAX, defaultValue: 'Shown on the residence page after the cover. Up to {{max}} photos — JPG, PNG, WebP or AVIF, 10 MB each.' })}{' '}
+        {t('gallery.hint', { max: RESIDENCE_GALLERY_MAX, defaultValue: 'Shown on the project page after the cover. Up to {{max}} photos — JPG, PNG, WebP or AVIF, 10 MB each.' })}{' '}
         <span className="font-medium text-slate-800">{t('gallery.count', { n: photos.length, max: RESIDENCE_GALLERY_MAX, defaultValue: '{{n}} of {{max}}' })}</span>
       </p>
       {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}

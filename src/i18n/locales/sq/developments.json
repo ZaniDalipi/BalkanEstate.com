@@ -1,9 +1,9 @@
 {
-  "title": "Rezidenca dhe projekte",
+  "title": "Ndërtime të reja",
   "subtitle": "Krijoni dhe menaxhoni projekte rezidenciale",
   "nav": {
     "dashboard": "Projektet e mia",
-    "explore": "Eksploro rezidencat"
+    "explore": "Eksploroni ndërtimet e reja"
   },
   "list": {
     "empty": "Nuk keni ende asnjë projekt.",
@@ -13,12 +13,12 @@
     "open": "Hap"
   },
   "public": {
-    "title": "Rezidenca",
-    "empty": "Ende nuk ka rezidenca të publikuara.",
+    "title": "Ndërtime të reja",
+    "empty": "Ende nuk ka projekte të publikuara.",
     "available_one": "{{count}} njësi në dispozicion",
     "available_other": "{{count}} njësi në dispozicion",
     "viewDetails": "Shiko detajet",
-    "backToList": "Kthehu te rezidencat",
+    "backToList": "Kthehu te ndërtimet e reja",
     "subtitle": "Zbuloni projekte të reja rezidenciale në të gjithë Ballkanin."
   },
   "status": {
@@ -52,7 +52,7 @@
     "title": "Krijoni një projekt",
     "basics": "Informacioni bazë",
     "name": "Emri i projektit",
-    "namePlaceholder": "p.sh. Seaside Residences",
+    "namePlaceholder": "p.sh. Seaside Gardens",
     "description": "Përshkrimi",
     "country": "Shteti",
     "city": "Qyteti",
@@ -261,27 +261,27 @@
     "errArea": "Sipërfaqja minimale nuk mund të kalojë maksimalen."
   },
   "suggest": {
-    "heading": "A është kjo shtëpi pjesë e një rezidence?",
-    "subtitle": "Gjetëm projekte pranë kësaj vendndodhjeje. Lidhni shpalljen tuaj që blerësit ta zbulojnë brenda rezidencës.",
+    "heading": "A është kjo shtëpi pjesë e një projekti ndërtimi të ri?",
+    "subtitle": "Gjetëm projekte ndërtimi të ri pranë këtij vendndodhjeje. Lidhni njoftimin tuaj që blerësit ta gjejnë brenda projektit.",
     "distanceKm": "{{km}} km larg",
     "match": "{{score}}% përputhje",
-    "attach": "Lidhe me këtë rezidencë",
+    "attach": "Lidhe me këtë projekt",
     "attached": "E lidhur",
     "attaching": "Duke lidhur…",
     "request": "Kërko akses",
     "requesting": "Duke dërguar kërkesën…",
     "requested": "Aksesi u kërkua",
-    "requestHint": "Ju nuk e menaxhoni këtë rezidencë — do t’i kërkojmë pronarit miratimin.",
-    "saveFirst": "Ruani fillimisht shpalljen, pastaj lidheni me një rezidencë.",
-    "none": "Nuk u gjetën rezidenca pranë kësaj vendndodhjeje.",
-    "error": "Nuk u ngarkuan dot rezidencat e afërta.",
-    "viewResidence": "Shiko rezidencën",
+    "requestHint": "Ju nuk e menaxhoni këtë projekt — do t’i kërkojmë pronarit të miratojë lidhjen.",
+    "saveFirst": "Ruani së pari njoftimin, pastaj lidheni me një projekt.",
+    "none": "Nuk u gjetën projekte pranë këtij vendndodhjeje.",
+    "error": "Projektet aty pranë nuk u ngarkuan.",
+    "viewResidence": "Shiko projektin",
     "onApartment": "Në apartamentin {{unit}} · {{building}}",
-    "residenceOnly": "E lidhur me rezidencën, ende jo me një apartament",
+    "residenceOnly": "I lidhur me projektin, ende jo me një apartament",
     "changeApartment": "Ndrysho apartamentin",
     "chooseApartment": "Zgjidh apartamentin",
-    "linkResidenceOnly": "Lidhe vetëm me rezidencën",
-    "chooseHint": "Zgjidhni apartamentin që blerësit ta gjejnë këtë njoftim te ai në eksploruesin e rezidencës.",
+    "linkResidenceOnly": "Lidhe vetëm me projektin",
+    "chooseHint": "Zgjidhni apartamentin që blerësit ta gjejnë këtë njoftim tek ai në eksploruesin e projektit.",
     "attachAnyway": "Bashkëngjite gjithsesi"
   },
   "filters": {
@@ -305,10 +305,10 @@
     "bedrooms_other": "{{count}} dhoma gjumi",
     "studio": "Studio",
     "floor": "Kati",
-    "heading": "Eksploruesi interaktiv i rezidencës",
+    "heading": "Eksplorues interaktiv i projektit",
     "regions": "Apartamente dhe ndërtesa",
     "breadcrumb": "Navigimi i eksploruesit",
-    "residence": "Rezidenca",
+    "residence": "Projekti",
     "explore": "Eksploro",
     "legend": "Legjenda e disponueshmërisë",
     "views": "Pamjet e kamerës",
@@ -658,17 +658,17 @@
       "invalid_label": "Etiketa është shumë e gjatë"
     },
     "linkHelp": {
-      "building": "Hap atë ndërtesë. Përdoreni në foton e rezidencës: blerësit klikojnë një ndërtesë për të parë fotot e saj (ose apartamentet sipas katit).",
+      "building": "Hap atë ndërtesë. Përdoreni në foton e projektit: blerësit klikojnë një ndërtesë për të parë fotot e saj (ose apartamentet kat pas kati).",
       "floor": "Hap foton e atij kati, p.sh. një plan kati ku çdo apartament është i klikueshëm.",
-      "unit": "Një apartament nga Inventari juaj. Karta tregon numrin, katin, m², dhomat e gjumit, çmimin dhe statusin aktual; klikimi hap detajet. Përdoreni për apartamentet që shitni në këtë rezidencë.",
+      "unit": "Një apartament nga Inventari juaj. Karta tregon numrin, katin, m², dhomat e gjumit, çmimin dhe statusin aktual; klikimi hap detajet. Përdoreni për apartamentet që shitni në këtë projekt.",
       "listing": "Një shpallje e publikuar në BalkanEstate (p.sh. një banesë në rishitje). Karta tregon foton, çmimin, m², katin dhe dhomat; klikimi hap faqen e shpalljes. Për të shfaqur një shpallje në një nga apartamentet tuaja, lidheni zonën me njësinë dhe bashkëngjitni shpalljen te ajo njësi.",
       "entrance": "Shënon një hyrje ndërtese. Shfaq një etiketë por nuk hap asgjë.",
       "entranceDoor": "Shënon një derë me një kunj në ngjyrën e llojit të saj. Blerësit shohin llojin, qasjen pa shkallë dhe sa banesa shërben, dhe mund t’i shfaqin ato."
     },
     "guide": {
-      "title": "Si funksionon: fotoja e rezidencës, ndërtesat, njësitë dhe shpalljet",
+      "title": "Si funksionon: fotoja e projektit, ndërtesat, njësitë dhe njoftimet",
       "show": "Shfaq",
-      "step1": "Zgjidhni “Plani i vendit (nga ajri)”, ngarkoni një foto të gjithë rezidencës dhe vizatoni një zonë rreth çdo ndërtese → Lidhet me: Ndërtesë.",
+      "step1": "Zgjidhni “Plani i vendit (nga ajri)”, ngarkoni një foto të gjithë projektit dhe vizatoni një zonë rreth çdo ndërtese → Lidhet me: Ndërtesë.",
       "step2": "Zgjidhni një ndërtesë, shtoni një ose më shumë foto të saj (para, prapa…) dhe vizatoni një zonë mbi çdo apartament → Lidhet me: Njësi.",
       "step3": "Njësitë janë apartamentet në skedën Inventari (numri, kati, m², çmimi, statusi). Nëse një apartament reklamohet edhe si shpallje, bashkëngjiteni shpalljen te njësia te Shpalljet e lidhura.",
       "step4": "Ruani draftin, pastaj Publikoni. Blerësit kalojnë mbi një zonë për të parë kartën dhe klikojnë për ta hapur.",
@@ -940,8 +940,8 @@
     },
     "overview": {
       "status": "Statusi",
-      "publishedHint": "Blerësit mund ta gjejnë këtë rezidencë.",
-      "draftHint": "Vetëm ekipi juaj mund ta shohë këtë rezidencë.",
+      "publishedHint": "Blerësit mund ta gjejnë këtë projekt.",
+      "draftHint": "Vetëm ekipi juaj e sheh këtë projekt.",
       "units": "Njësitë",
       "total": "Gjithsej"
     },
@@ -977,12 +977,12 @@
       "heading": "Cilësimet e eksploruesit",
       "allowInquiries": "Prano kërkesa për njësi pa shpallje",
       "allowInquiriesHint": "Blerësit mund t'ju kontaktojnë nga paneli i apartamentit. Kërkesat vijnë në kutinë tuaj.",
-      "allowInquiriesPage": "Formulari i kontaktit në fund të faqes së rezidencës përdor të njëjtin cilësim."
+      "allowInquiriesPage": "Formulari i kontaktit në fund të faqes së projektit përdor të njëjtin cilësim."
     }
   },
   "activity": {
     "title": "Aktiviteti",
-    "subtitle": "Çdo ndryshim që ekipi juaj ka bërë në këtë rezidencë, më të rejat në fillim.",
+    "subtitle": "Çdo ndryshim që ekipi juaj ka bërë në këtë projekt, më të rejat së pari.",
     "filterLabel": "Filtro aktivitetin",
     "filters": {
       "all": "Të gjitha",
@@ -1040,30 +1040,30 @@
       "building_delete": "Fshiu ndërtesën",
       "floor_delete": "Fshiu katin",
       "unit_import": "Importoi njësi nga një tabelë",
-      "billing_purchase": "Bleu një Paketë Rezidence ose ndërtesa",
-      "billing_grant": "Paketa e Rezidencës u dhurua nga BalkanEstate"
+      "billing_purchase": "U ble Paketa e Projektit ose ndërtesa",
+      "billing_grant": "Paketa e Projektit u dha nga BalkanEstate"
     }
   },
   "details": {
-    "heading": "Detajet e rezidencës",
-    "intro": "Çfarë shohin blerësit për këtë rezidencë.",
+    "heading": "Detajet e projektit",
+    "intro": "Çfarë shohin blerësit për këtë projekt.",
     "readOnly": "Vetëm pronarët dhe administratorët mund t'i ndryshojnë këto detaje.",
-    "about": "Rreth rezidencës",
+    "about": "Rreth projektit",
     "completion": "Përfundimi i pritshëm",
     "description": "Përshkrimi",
     "location": "Vendndodhja",
     "municipality": "Komuna / zona",
     "lat": "Gjerësia gjeografike",
     "lng": "Gjatësia gjeografike",
-    "coordinatesHelper": "Plotësohen nga qyteti. Tërhiqni pikën në hartë ose shkruajini për ta vendosur saktë rezidencën.",
+    "coordinatesHelper": "Plotësohen nga qyteti. Tërhiqni pikën në hartë ose shkruajini për ta vendosur saktë projektin.",
     "amenities": "Komoditetet",
     "amenityPlaceholder": "p.sh. Parkim nëntokësor",
     "addAmenity": "Shto",
     "removeAmenity": "Hiq {{name}}",
-    "amenitiesHelper": "Shfaqen në faqen e rezidencës. Shtypni Enter pas secilit.",
+    "amenitiesHelper": "Shfaqet në faqen e projektit. Shtypni Enter pas secilit.",
     "amenitiesFull": "Mund të listoni deri në {{max}} komoditete.",
     "contact": "Kontakti i shitjeve",
-    "contactHelper": "Kush merret me pyetjet e shitjes për këtë rezidencë. Të gjitha fushat janë opsionale.",
+    "contactHelper": "Kush merret me pyetjet e shitjes për këtë projekt. Të gjitha fushat janë opsionale.",
     "contactName": "Emri",
     "contactEmail": "Email",
     "contactPhone": "Telefoni",
@@ -1071,16 +1071,16 @@
     "discard": "Anulo",
     "save": "Ruaj detajet",
     "saving": "Duke ruajtur…",
-    "saved": "Detajet e rezidencës u përditësuan.",
+    "saved": "Detajet e projektit u përditësuan.",
     "yearBuilt": "Viti i ndërtimit",
-    "pinTitle": "Vendosni rezidencën në hartë",
+    "pinTitle": "Vendoseni projektin në hartë",
     "pinNeedsCity": "Zgjidhni një qytet për të vendosur pikën në hartë."
   },
   "listingResidence": {
     "partOf": "Pjesë e {{name}}",
     "apartment": "Apartamenti {{number}}",
-    "viewApartment": "Shiheni në rezidencë",
-    "viewResidence": "Shiko rezidencën"
+    "viewApartment": "Shikoje në projekt",
+    "viewResidence": "Shiko projektin"
   },
   "import": {
     "open": "Importo nga tabela",
@@ -1161,7 +1161,7 @@
     },
     "dropHintXlsx": "Excel (.xlsx) ose CSV — direkt nga Excel, Google Sheets ose Numbers. Kolonat mund të jenë në çdo renditje dhe gjuhë; ne i njohim.",
     "sheet": "Fleta",
-    "buildingLimit": "Ky skedar shton {{n}} ndërtesa të reja, por kjo rezidencë mund të ketë {{limit}} ({{allowed}} më shumë). Zhbllokoni më shumë ndërtesa te skeda Përmbledhje, ose përdorni emra ndërtesash ekzistuese.",
+    "buildingLimit": "Ky skedar shton {{n}} ndërtesa të reja, por ky projekt mund të ketë {{limit}} (edhe {{allowed}}). Zhbllokoni më shumë ndërtesa te skeda Përmbledhje ose përdorni emra ekzistues ndërtesash.",
     "doneEntrances": "Hyrje të reja: {{n}}",
     "titleFor": "Importo njësi në {{building}}",
     "openFor": "Importo njësi në {{building}}",
@@ -1196,7 +1196,7 @@
     "noneFit": "Asnjë shtëpi në shitje nuk përshtatet me {{budget}} ende. Shtëpia më e përballueshme këtu:",
     "noneOnSale": "Asnjë shtëpi me çmim publik nuk është në shitje tani.",
     "bargainLocation": "{{pct}}% nën mesataren e {{place}} për m²",
-    "bargainResidence": "{{pct}}% nën mesataren e kësaj rezidence për m²",
+    "bargainResidence": "{{pct}}% nën mesataren e këtij projekti për m²",
     "bargain": "Okazion",
     "show": "Më çoni atje",
     "teaserBargain": "Okazion: {{unit}} kushton {{price}}, {{reason}}.",
@@ -1216,7 +1216,7 @@
     "state": {
       "none": "Ende e papublikuar",
       "trial": "Provë falas",
-      "active": "Paketa e Rezidencës",
+      "active": "Paketa e Projektit",
       "included": "Përfshirë në planin tuaj",
       "expired": "Prova mbaroi",
       "agency": "Falas me planin e agjencisë"
@@ -1227,20 +1227,20 @@
       "trial_other": "Publike edhe {{count}} ditë (deri më {{date}}). Blini paketën që të mbetet online.",
       "active": "Publike deri më {{date}}.",
       "included": "E mbuluar nga plani juaj deri më {{date}}.",
-      "expired": "Blerësit nuk e shohin këtë rezidencë. Blini paketën që ta riktheni online.",
-      "noTrial": "Publikimi i kësaj rezidence kërkon Paketën e Rezidencës.",
+      "expired": "Blerësit nuk e shohin këtë projekt. Blini një paketë për ta rikthyer online.",
+      "noTrial": "Publikimi i këtij projekti kërkon Paketën e Projektit.",
       "agency": "Falas sa kohë që abonimi i agjencisë është aktiv.",
       "agencyGrace": "Abonimi i agjencisë ka mbaruar. Publike deri më {{date}}; rinovoni që të mbetet online.",
-      "agencyFree": "Publikimi përdor një nga rezidencat falas të agjencisë këtë vit ({{left}} të mbetura)."
+      "agencyFree": "Publikimi përdor një nga projektet falas të agjencisë suaj këtë vit (mbeten {{left}})."
     },
     "refusal": {
-      "passRequired": "Prova falas ka mbaruar. Blini Paketën e Rezidencës për ta publikuar.",
-      "trialInProgress": "Një tjetër rezidencë e juaja është në provë falas. Blini paketën për ta publikuar këtë tani.",
+      "passRequired": "Prova falas ka përfunduar. Blini Paketën e Projektit për ta publikuar.",
+      "trialInProgress": "Një tjetër projekt i juaji është në provë falas. Blini një paketë për ta publikuar këtë tani.",
       "trialLimit": "Keni përdorur të gjitha provat falas. Blini paketën për ta publikuar.",
-      "buildingLimit": "Kjo rezidencë mund të ketë {{limit}} ndërtesa. Zhbllokoni më shumë për të shtuar një tjetër.",
+      "buildingLimit": "Ky projekt mund të ketë {{limit}} ndërtesa. Zhbllokoni më shumë për të shtuar një tjetër.",
       "paymentSoonAmount": "{{amount}} ende për t’u paguar. Pagesa merret vesh drejtpërdrejt me ne; futni një kod që e mbulon.",
       "paymentSoon": "Pagesa merret vesh drejtpërdrejt me ne. Futni kodin e zhbllokimit që ju dërguam.",
-      "couponInvalid": "Ky kod nuk vlen për rezidenca.",
+      "couponInvalid": "Ky kod nuk vlen për projektet e ndërtimeve të reja.",
       "coupon": {
         "unknown": "Nuk ka kod të tillë. Kontrolloni shkrimin.",
         "inactive": "Ky kod nuk është më aktiv.",
@@ -1249,8 +1249,8 @@
         "usedUp": "Ky kod është përdorur deri në fund.",
         "alreadyUsed": "E keni përdorur tashmë këtë kod.",
         "minimum": "Ky kod kërkon një blerje prej të paktën {{min}}.",
-        "otherPlan": "Ky kod është për një plan tjetër, jo për rezidenca.",
-        "notResidence": "Ky kod nuk vlen për rezidenca."
+        "otherPlan": "Ky kod është për një plan tjetër, jo për projektet e ndërtimeve të reja.",
+        "notResidence": "Ky kod nuk vlen për projektet e ndërtimeve të reja."
       }
     },
     "code": {
@@ -1278,12 +1278,12 @@
       "code": "Kodi {{code}}"
     },
     "done": {
-      "pass": "Paketa e Rezidencës është aktive",
-      "passMessage": "Rezidenca juaj është sërish publike.",
+      "pass": "Paketa e Projektit është aktive",
+      "passMessage": "Projekti juaj është sërish publik.",
       "extra": "Ndërtesat u zhbllokuan",
       "extraMessage": "Tani mund të shtoni më shumë ndërtesa."
     },
-    "buyPass": "Bli Paketën e Rezidencës",
+    "buyPass": "Bli Paketën e Projektit",
     "renew": "Rinovo paketën",
     "unlockBuildings": "Zhblloko më shumë ndërtesa",
     "unlock": "Zhblloko",
@@ -1291,55 +1291,55 @@
     "paymentsSoon": "Pagesa online vjen së shpejti. Nëse keni një kod zhbllokimi nga ne, shkruajeni më poshtë.",
     "buildingsUsed": "Ndërtesa",
     "usedOf": "{{used}} nga {{limit}}",
-    "askOwner": "Vetëm pronari i rezidencës mund ta blejë paketën.",
-    "askOwnerBuildings": "Kërkojini pronarit të rezidencës të zhbllokojë më shumë ndërtesa.",
+    "askOwner": "Vetëm pronari i projektit mund të blejë një paketë.",
+    "askOwnerBuildings": "Kërkojini pronarit të projektit të zhbllokojë më shumë ndërtesa.",
     "unlockOne": "Zhblloko 1 ndërtesë më shumë · {{price}}",
     "limit": {
-      "needPass": "Kjo rezidencë i ka {{limit}} ndërtesat e saj. Ndërtesat shtesë i shtohen Paketës së Rezidencës.",
-      "reached": "Kjo rezidencë i ka të gjitha {{limit}} ndërtesat e saj."
+      "needPass": "Ky projekt i ka {{limit}} ndërtesat e tij. Ndërtesat shtesë i shtohen Paketës së Projektit.",
+      "reached": "Ky projekt i ka të gjitha {{limit}} ndërtesat e tij."
     },
     "banner": {
-      "offline": "Kjo rezidencë është offline: prova falas mbaroi. Blerësit nuk e shohin derisa të blini Paketën e Rezidencës.",
-      "endingSoon_one": "Prova falas mbaron pas {{count}} dite. Blini Paketën e Rezidencës që kjo rezidencë të mbetet online.",
-      "endingSoon_other": "Prova falas mbaron pas {{count}} ditësh. Blini Paketën e Rezidencës që kjo rezidencë të mbetet online.",
-      "agencyGrace_one": "Abonimi i agjencisë ka mbaruar. Kjo rezidencë del offline pas {{count}} dite nëse nuk rinovoni.",
-      "agencyGrace_other": "Abonimi i agjencisë ka mbaruar. Kjo rezidencë del offline pas {{count}} ditësh nëse nuk rinovoni."
+      "offline": "Ky projekt është offline: prova falas mbaroi. Blerësit nuk e shohin derisa të blini Paketën e Projektit.",
+      "endingSoon_one": "Prova falas mbaron pas {{count}} dite. Blini Paketën e Projektit që ky projekt të mbetet online.",
+      "endingSoon_other": "Prova falas mbaron pas {{count}} ditësh. Blini Paketën e Projektit që ky projekt të mbetet online.",
+      "agencyGrace_one": "Abonimi i agjencisë suaj ka përfunduar. Ky projekt del offline pas {{count}} dite nëse nuk e rinovoni.",
+      "agencyGrace_other": "Abonimi i agjencisë suaj ka përfunduar. Ky projekt del offline pas {{count}} ditësh nëse nuk e rinovoni."
     },
-    "publishedOffline": "E publikuar, por offline derisa të blihet Paketa e Rezidencës.",
+    "publishedOffline": "I publikuar, por offline derisa të blihet Paketa e Projektit.",
     "publishWithPass": "Bli paketën dhe publiko",
     "publishTrial": "Publiko · falas për {{days}} ditë",
-    "createNote": "Krijimi është falas. Publikimi nis një provë falas 15-ditore; pas saj, Paketa e Rezidencës e mban online.",
+    "createNote": "Krijimi është falas. Publikimi nis një provë falas 15-ditore; pas saj, Paketa e Projektit e mban online.",
     "publishAgency": "Publiko · falas me planin e agjencisë",
     "arrange": {
       "title": "Si të paguani",
       "body": "Nuk pranojmë pagesa online. Pagesën e marrim vesh drejtpërdrejt me ju: na shkruani, i konfirmojmë detajet së bashku dhe ju dërgojmë një kod zhbllokimi për ta futur më poshtë.",
       "emailAria": "Shkruani te {{email}} për këtë blerje",
-      "mailBody": "Përshëndetje,\n\nDëshiroj të blej: {{item}} ({{price}}).\nRezidenca: {{link}}\n\nFaleminderit.",
+      "mailBody": "Përshëndetje,\n\nDëshiroj të blej: {{item}} ({{price}}).\nProjekti: {{link}}\n\nFaleminderit.",
       "extraItem": "Ndërtesa shtesë: {{n}}",
       "copy": "Kopjo adresën",
       "copied": "U kopjua",
       "copyFailed": "Nuk u kopjua. Zgjidhni {{email}} më lart, ose shkruajini nga aplikacioni juaj i postës.",
-      "passItem": "Paketa e Rezidencës",
+      "passItem": "Paketa e Projektit",
       "withCode": "me kodin {{code}}"
     }
   },
   "pricingSection": {
-    "title": "Rezidenca",
+    "title": "Ndërtime të reja",
     "subtitle": "Për zhvillues dhe agjenci që shesin një projekt të ri.",
     "step1": "Krijojeni falas",
     "step1Text": "Ndërtesa, kate, apartamente dhe eksploruesi interaktiv.",
     "step2": "Publikoni: {{days}} ditë falas",
     "step2Text": "Blerësit e gjejnë menjëherë.",
-    "step3": "Paketa e Rezidencës · {{price}}",
+    "step3": "Paketa e Projektit · {{price}}",
     "step3Text": "{{months}} muaj online, {{n}} ndërtesa të përfshira.",
     "extra": "Ndërtesa shtesë: {{price}} secila, për pjesën e mbetur të periudhës së paketës.",
-    "premium": "Pro përfshin {{pro}} rezidencë. Paketat e tjera kanë {{pct}}% zbritje.",
-    "cta": "Krijo një rezidencë",
-    "agency": "Agjencitë: {{n}} rezidencë falas çdo vit abonimi, publike sa kohë janë të abonuara."
+    "premium": "Pro përfshin {{pro}} projekt. Paketat e tjera kanë {{pct}}% zbritje.",
+    "cta": "Krijo një projekt",
+    "agency": "Agjencitë: {{n}} projekt falas çdo vit abonimi, publik për sa kohë zgjat abonimi."
   },
   "share": {
     "button": "Ndaj",
-    "title": "Ndaje këtë rezidencë",
+    "title": "Ndaje këtë projekt",
     "previewAlt": "{{name}} me ndërtesat e shënuara, siç shfaqet kur ndahet",
     "hint": "Kur postohet në rrjetet sociale, lidhja shfaq këtë foto.",
     "text": "{{name}} – banesa të reja në {{place}}"
@@ -1390,7 +1390,7 @@
     "FLOOR_NOT_FOUND": "Ky kat nuk ekziston më. Ringarkoni faqen.",
     "IMAGE_NOT_FOUND": "Kjo foto është hequr tashmë. Ringarkoni faqen.",
     "LISTING_NOT_FOUND": "Ky njoftim nuk ekziston më.",
-    "RESIDENCE_NOT_FOUND": "Kjo rezidencë nuk ekziston më. Ringarkoni faqen.",
+    "RESIDENCE_NOT_FOUND": "Ky projekt nuk ekziston më. Ringarkoni faqen.",
     "AGENCY_NOT_FOUND": "Kjo agjenci nuk ekziston më. Ringarkoni faqen.",
     "VIEW_NOT_FOUND": "Kjo pamje nuk ekziston më. Ringarkoni faqen.",
     "UNIT_NUMBER_TAKEN": "Njësia {{number}} ekziston tashmë këtu. Përdorni një numër tjetër.",
@@ -1398,9 +1398,9 @@
     "NO_CHANGES": "Nuk ka asgjë për të ruajtur: asnjë fushë nuk u ndryshua.",
     "FORBIDDEN_FIELDS": "Roli juaj nuk lejohet të ndryshojë disa nga këto fusha.",
     "FORBIDDEN": "Roli juaj nuk lejohet ta bëjë këtë ndryshim.",
-    "NOT_TEAM_MEMBER": "Nuk jeni në ekipin e kësaj rezidence. Kërkojini pronarit t’ju shtojë.",
+    "NOT_TEAM_MEMBER": "Nuk jeni në ekipin e këtij projekti. Kërkojini pronarit t’ju shtojë.",
     "NOT_SIGNED_IN": "Seanca juaj ka mbaruar. Hyni sërish.",
-    "AGENCY_NOT_YOURS": "Vetëm pronari ose administratorët e agjencisë mund të krijojnë rezidenca për të.",
+    "AGENCY_NOT_YOURS": "Vetëm pronari ose administratorët e agjencisë mund të krijojnë projekte për të.",
     "IMPORT_EMPTY": "Skedari nuk ka rreshta për t’u importuar.",
     "IMPORT_TOO_MANY": "Deri në {{max}} rreshta për import. Ndajeni skedarin.",
     "IMPORT_NO_BUILDING": "Pa ndërtesë.",
@@ -1437,9 +1437,9 @@
     "ALSO_LINKED_NOT_LIST": "Shënojini sërish vendet: vetëm vendet me të cilat vjen kjo njësi mund të ndryshojnë bashkë me të.",
     "ALSO_LINKED_NOT_LINKED": "Shënojini sërish vendet: vetëm vendet me të cilat vjen kjo njësi mund të ndryshojnë bashkë me të.",
     "ALSO_LINKED_NEEDS_STATUS": "Vendet mund të ndjekin vetëm një ndryshim të statusit të kësaj njësie.",
-    "LIMIT_BELOW_USED": "Kjo rezidencë ka tashmë {{used}} ndërtesa, ndaj kufiri nuk mund të jetë më i ulët.",
+    "LIMIT_BELOW_USED": "Ky projekt ka tashmë {{used}} ndërtesa, prandaj kufiri nuk mund të jetë më i ulët.",
     "GRANT_EMPTY": "Jepni të paktën 1 muaj.",
-    "AGENCY_NOT_SUBSCRIBED": "Kjo agjenci nuk ka abonim aktiv, ndaj nuk ka rezidenca falas ku të shtohen.",
+    "AGENCY_NOT_SUBSCRIBED": "Kjo agjenci nuk ka abonim aktiv, prandaj nuk ka projekte falas për të shtuar.",
     "status": {
       "badRequest": "Diçka në formular nuk është e vlefshme. Kontrollojeni dhe provoni sërish.",
       "forbidden": "Roli juaj nuk lejohet ta bëjë këtë ndryshim.",
@@ -1453,7 +1453,7 @@
     "conflict": {
       "listing_not_controlled_by_caller": "Nuk e menaxhoni këtë njoftim, ndaj nuk mund ta lidhni.",
       "listing_archived_or_sold": "Ky njoftim është shitur ose dhënë me qira, ndaj nuk mund të lidhet.",
-      "unit_in_other_development": "Kjo njësi i përket një rezidence tjetër.",
+      "unit_in_other_development": "Kjo njësi i përket një projekti tjetër.",
       "already_attached_to_this_unit": "Ky njoftim është tashmë i lidhur me këtë njësi.",
       "listing_already_attached_elsewhere": "Ky njoftim është i lidhur me një njësi tjetër. Nëse e lidhni këtu, zhvendoset."
     },
@@ -1461,9 +1461,9 @@
     "SOCIAL_HOST": "Kjo duhet të jetë një lidhje në {{network}}.",
     "ENTRANCE_NAME_TAKEN": "Kjo ndërtesë ka tashmë një hyrje me emrin “{{name}}”.",
     "ENTRANCE_IN_USE": "{{count}} njësi e përdorin ende këtë hyrje. Kalojini më parë në një hyrje tjetër.",
-    "RESIDENCE_GALLERY_FULL": "Një rezidencë mund të ketë deri në {{max}} foto. Mund të shtohen edhe {{remaining}}.",
+    "RESIDENCE_GALLERY_FULL": "Një projekt mund të ketë deri në {{max}} foto. Mund të shtohen edhe {{remaining}}.",
     "GALLERY_ORDER_INVALID": "Fotot ndryshuan ndërkohë. Ringarkoni faqen dhe provoni përsëri.",
-    "BUILDER_NOT_FOUND": "Kjo rezidencë ende nuk e ka prezantuar ndërtuesin.",
+    "BUILDER_NOT_FOUND": "Ky projekt nuk e ka prezantuar ende ndërtuesin e tij.",
     "BUSINESS_NOT_FOUND": "Kjo kompani nuk është ndër listimet tuaja në Drejtorinë e Bizneseve. Zgjidhni një që e zotëroni.",
     "CODE_IN_USE": "Ky kod është përdorur, ndaj mbetet në regjistër. Çaktivizojeni në vend të kësaj.",
     "CODE_NOT_FOUND": "Ky kod nuk ekziston më. Ringarkoni faqen.",
@@ -1473,11 +1473,11 @@
   "notices": {
     "trialEndsSoon": {
       "title": "{{name}}: prova falas mbaron së shpejti",
-      "message": "Ditë të mbetura para se {{name}} të dalë offline: {{days}}. Blini Paketën e Rezidencës për ta mbajtur publike."
+      "message": "Ditë të mbetura para se {{name}} të dalë offline: {{days}}. Blini Paketën e Projektit që të mbetet publik."
     },
     "trialEnded": {
       "title": "{{name}} është offline",
-      "message": "Prova falas e {{name}} ka mbaruar. Blini Paketën e Rezidencës për ta vënë sërish online."
+      "message": "Prova falas e {{name}} ka përfunduar. Blini Paketën e Projektit për ta rikthyer online."
     },
     "agencyGrace": {
       "title": "{{name}}: rinovoni planin e agjencisë",
@@ -1494,7 +1494,7 @@
   },
   "builder": {
     "heading": "Ndërtuesi",
-    "intro": "Kompania që ndërton këtë rezidencë. Blerësit e shohin në krye të faqes së rezidencës, me banerin, logon dhe kontaktet.",
+    "intro": "Kompania që ndërton këtë projekt. Blerësit e shohin në krye të faqes së projektit, me banerin, logon dhe kontaktet e saj.",
     "name": "Emri i kompanisë",
     "tagline": "Slogani",
     "taglinePlaceholder": "p.sh. Ndërtojmë shtëpi në Shkup që nga 2004",
@@ -1532,12 +1532,12 @@
     "aboutHeading": "Rreth {{name}}",
     "officeContact": "Zyra dhe kontakti",
     "openInMaps": "Hap në Harta",
-    "residencesHeading": "Rezidencat nga {{name}}",
-    "thisResidence": "Kjo rezidencë",
-    "residencesLoading": "Po ngarkohen rezidencat e tjera…",
-    "residencesError": "Rezidencat e tjera nuk mund të ngarkoheshin.",
+    "residencesHeading": "Projektet e {{name}}",
+    "thisResidence": "Ky projekt",
+    "residencesLoading": "Po ngarkohen projektet e tyre të tjera…",
+    "residencesError": "Projektet e tyre të tjera nuk u ngarkuan.",
     "backTo": "Kthehu te {{name}}",
-    "noProfile": "Kjo rezidencë ende nuk e ka prezantuar ndërtuesin.",
+    "noProfile": "Ky projekt nuk e ka prezantuar ende ndërtuesin e tij.",
     "seeHomes": "Shiko banesat në {{name}}",
     "companyLabel": "Kompania",
     "companyBy": "Nga",
@@ -1591,7 +1591,7 @@
   },
   "gallery": {
     "heading": "Fotot",
-    "hint": "Shfaqen në faqen e rezidencës pas kopertinës. Deri në {{max}} foto — JPG, PNG, WebP ose AVIF, 10 MB secila.",
+    "hint": "Shfaqet në faqen e projektit pas kopertinës. Deri në {{max}} foto — JPG, PNG, WebP ose AVIF, 10 MB secila.",
     "count": "{{n}} nga {{max}}",
     "add": "Shto foto",
     "uploading": "Po ngarkohet…",
@@ -1599,7 +1599,7 @@
     "moveEarlier": "Zhvendos foton {{n}} më përpara",
     "moveLater": "Zhvendos foton {{n}} më pas",
     "remove": "Hiq foton {{n}}",
-    "removeMessage": "Fotoja hiqet nga faqja e rezidencës.",
+    "removeMessage": "Fotoja u hoq nga faqja e projektit.",
     "showAll": "Fotot ({{n}})",
     "open": "Hap foton {{n}} nga {{total}}"
   },
@@ -1607,16 +1607,16 @@
     "headline": "Gjeni shtëpinë tuaj në {{name}}",
     "priceFrom": "Nga {{price}}",
     "hint": "Kaloni mbi ndërtesë dhe zgjidhni një apartament",
-    "back": "Të gjitha rezidencat",
-    "nav": "Rezidenca",
+    "back": "Të gjitha ndërtimet e reja",
+    "nav": "Projekti",
     "cta": "Shiko apartamentet"
   },
   "builderBusiness": {
     "title": "Kompania në Drejtorinë e Bizneseve",
-    "intro": "Kur lidhet, blerësit shohin të dhënat dhe faqen e saj; faqja e saj e liston këtë rezidencë. Mund të lidhen vetëm kompanitë që zotëroni.",
+    "intro": "Kur lidhet, blerësit shohin detajet dhe faqen e saj; faqja e saj liston këtë projekt. Mund të lidhen vetëm kompanitë që zotëroni.",
     "pick": "Kompania juaj",
     "link": "Lidh kompaninë",
-    "none": "Ende nuk keni kompani në Drejtorinë e Bizneseve. Shtojeni një herë dhe lidheni me të gjitha rezidencat tuaja.",
+    "none": "Ende nuk keni kompani në Drejtorinë e Bizneseve. Shtojeni një herë dhe lidheni me të gjitha projektet tuaja.",
     "add": "Shtoni kompaninë tuaj",
     "loadError": "Bizneset tuaja nuk mund të ngarkoheshin.",
     "notLinked": "Nuk është e lidhur me një kompani të Drejtorisë së Bizneseve.",
@@ -1628,7 +1628,7 @@
   },
   "story": {
     "figures": {
-      "label": "Rezidenca në shifra",
+      "label": "Projekti në shifra",
       "homes": "Shtëpi",
       "available": "Në dispozicion tani",
       "floors": "Kate",
@@ -1684,7 +1684,7 @@
       "eyebrow": "Na kontaktoni",
       "title": "Gjeni {{accent}} në {{name}}",
       "accent": "shtëpinë tuaj të re",
-      "lead": "Shfletoni shtëpitë që janë ende në dispozicion ose bisedoni me ekipin e shitjeve. Ata do t’u përgjigjen me kënaqësi të gjitha pyetjeve për rezidencën.",
+      "lead": "Shfletoni shtëpitë që janë ende të lira, ose flisni me ekipin e shitjes. Ata do t’i përgjigjen me kënaqësi çdo pyetjeje për projektin.",
       "contact": "Kontakti juaj",
       "callUs": "Telefononi ekipin e shitjeve",
       "callNow": "Telefononi tani"
@@ -1742,7 +1742,7 @@
   },
   "profile": {
     "save": "Ruaj",
-    "saved": "U ruajt. Blerësit e shohin në faqen e rezidencës.",
+    "saved": "U ruajt. Blerësit e shohin në faqen e projektit.",
     "full": "Kjo listë është plot.",
     "remove": "Hiq rreshtin {{n}}",
     "choose": "Zgjidhni…",
@@ -1758,7 +1758,7 @@
     },
     "specs": {
       "title": "Specifikimet dhe përfundimet",
-      "intro": "Si është ndërtuar rezidenca: dritaret, ngrohja, fasada, izolimi, ashensorët, klasa sizmike… Blerësit i krahasojnë këto mes projekteve.",
+      "intro": "Si është ndërtuar: dritaret, ngrohja, fasada, izolimi, ashensorët, klasa sizmike… Blerësit i krahasojnë këto mes projekteve.",
       "text": "Çfarë është",
       "placeholder": "p.sh. Dritare PVC me xham të trefishtë, Rehau",
       "add": "Shto një specifikim",
@@ -1785,14 +1785,14 @@
     },
     "milestones": {
       "title": "Kalendari i ndërtimit",
-      "intro": "Çfarë është bërë dhe çfarë vjen më pas, muaj pas muaji. Shtoni një foto nga galeria e rezidencës për të treguar ecurinë.",
+      "intro": "Çfarë është bërë dhe çfarë vjen më pas, muaj pas muaji. Shtoni një foto nga galeria e projektit për të treguar ecurinë.",
       "name": "Faza",
       "placeholder": "p.sh. Themelet përfunduan",
       "month": "Muaji",
       "note": "Shënim (opsional)",
       "done": "Përfunduar",
       "add": "Shto një fazë",
-      "noPhotos": "Shtoni foto në galerinë e rezidencës që t’i shihni këtu.",
+      "noPhotos": "Shtoni foto te galeria e projektit për t’i shfaqur këtu.",
       "photoN": "Foto {{n}}",
       "noPhoto": "Pa foto",
       "photo": "Foto për fazën {{n}}"
@@ -1810,7 +1810,7 @@
     },
     "nearby": {
       "title": "Çfarë ka afër",
-      "intro": "Shkolla, dyqane, qendra, plazhi… dhe sa kohë duhet për të shkuar. Shfaqet pranë hartës në faqen e rezidencës.",
+      "intro": "Shkolla, dyqane, qendra, plazhi… dhe sa kohë duhet për të arritur. Shfaqet pranë hartës në faqen e projektit.",
       "kind": "Vendi",
       "name": "Emri (opsional)",
       "nameRequired": "Emri",
@@ -1818,8 +1818,8 @@
       "mode": "Me",
       "add": "Shto një vend",
       "suggest": "Sugjero vende nga harta",
-      "noPin": "Vendosni pozicionin e rezidencës në hartë (Detajet dhe cilësimet) për të marrë sugjerime.",
-      "loading": "Po kërkojmë rreth rezidencës…",
+      "noPin": "Vendosni pozicionin e projektit në hartë (Detajet dhe cilësimet) për të marrë sugjerime.",
+      "loading": "Po kërkojmë rreth projektit…",
       "failed": "Vendet e hartës nuk u ngarkuan. Mund t’i shtoni vetë vendet.",
       "none": "Nuk u gjetën vende të tjera brenda rreth 1.5 km.",
       "estimate": "Kohët janë vlerësuar nga distanca. Kontrollojini para se të ruani.",

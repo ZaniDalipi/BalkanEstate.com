@@ -46,9 +46,9 @@ describe('ResidenceNav', () => {
         tone="picture"
       />
     );
-    const bar = screen.getByRole('navigation', { name: 'Residence' });
+    const bar = screen.getByRole('navigation', { name: 'Project' });
     expect(bar).toHaveTextContent('Aria Residences');
-    fireEvent.click(screen.getByRole('button', { name: 'All residences' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All new builds' }));
     expect(onBack).toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Location' }));
     expect(onSection).toHaveBeenLastCalledWith('location');

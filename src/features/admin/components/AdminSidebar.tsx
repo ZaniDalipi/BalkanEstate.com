@@ -162,7 +162,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         },
         {
           id: 'residences',
-          label: t('admin:sidebar.residences', 'Residences'),
+          label: t('admin:sidebar.residences', 'New builds'),
           icon: <HomeModernIcon className="w-5 h-5" />,
         },
         {

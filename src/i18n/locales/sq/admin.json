@@ -54,7 +54,7 @@
     "adBanners": "Banerët reklamues",
     "emailTemplates": "Shabllonet e email-it",
     "siteSettings": "Cilësimet e faqes",
-    "residences": "Rezidencat",
+    "residences": "Ndërtime të reja",
     "archivedListings": "Njoftimet e arkivuara"
   },
   "properties": {
@@ -233,7 +233,7 @@
       "description": "Përshkrimi",
       "descriptionPlaceholder": "Shënim i brendshëm për këtë kod...",
       "createCode": "Krijo kod",
-      "residenceHint": "Kodet e zhbllokimit për rezidencat krijohen më lehtë te Rezidencat › Kodet e zhbllokimit (duhet të emërtojnë një produkt rezidence dhe të mbulojnë çmimin e plotë)."
+      "residenceHint": "Kodet e zhbllokimit për projektet krijohen më lehtë te Ndërtime të reja › Kodet e zhbllokimit (duhet të emërtojnë një produkt projekti dhe të mbulojnë çmimin e plotë)."
     },
     "bulk": {
       "numberOfCodes": "Numri i Kodeve",
@@ -656,10 +656,10 @@
       "stripeProductPlaceholder": "prod_...",
       "stripePriceId": "ID e Çmimit Stripe",
       "stripePricePlaceholder": "price_...",
-      "includedBuildings": "Ndërtesa të përfshira për rezidencë",
-      "includedBuildingsDesc": "Çdo rezidencë mund të ketë kaq ndërtesa; më shumë zhbllokohen për rezidencë. Përdorni {includedBuildings} te veçoritë.",
-      "residencesPerYear": "Rezidenca falas për vit abonimi",
-      "residencesPerYearDesc": "Agjencitë mund të publikojnë falas kaq rezidenca çdo vit abonimi. Përdorni {residencesPerYear} te veçoritë."
+      "includedBuildings": "Ndërtesa të përfshira për projekt",
+      "includedBuildingsDesc": "Çdo projekt mund të ketë kaq ndërtesa; më shumë zhbllokohen për projekt. Përdorni {includedBuildings} te veçoritë.",
+      "residencesPerYear": "Projekte falas për vit abonimi",
+      "residencesPerYearDesc": "Agjencitë mund të publikojnë falas kaq projekte çdo vit abonimi. Përdorni {residencesPerYear} te veçoritë."
     },
     "placeholders": {
       "title": "Placeholderët e Disponueshëm",
@@ -1967,8 +1967,8 @@
       "enterprisePlan": "Plani Enterprise",
       "agentProMonthly": "Agjent Pro (mujor)",
       "agentProYearly": "Agjent Pro (vjetor)",
-      "residenceExtraBuilding": "Ndërtesa shtesë të rezidencës",
-      "residencePass": "Karta e Rezidencës (12 muaj)"
+      "residenceExtraBuilding": "Ndërtesa shtesë të projektit",
+      "residencePass": "Paketa e Projektit (12 muaj)"
     },
     "analyticsDashboard": {
       "failedToFetchStats": "Marrja e statistikave dështoi",
@@ -2076,9 +2076,9 @@
     }
   },
   "residences": {
-    "title": "Rezidencat",
-    "subtitle": "Planet, kufijtë e ndërtesave dhe rezidencat falas të agjencive.",
-    "search": "Kërko rezidenca",
+    "title": "Ndërtime të reja",
+    "subtitle": "Planet, kufijtë e ndërtesave dhe projektet falas të agjencive.",
+    "search": "Kërko projekte",
     "searchPlaceholder": "Emri ose qyteti",
     "filterLabel": "Plani",
     "filter": {
@@ -2093,13 +2093,13 @@
     "state": {
       "none": "E papublikuar",
       "trial": "Provë falas",
-      "active": "Paketa e Rezidencës",
+      "active": "Paketa e Projektit",
       "included": "Përfshirë në plan",
       "agency": "Falas nga agjencia",
       "expired": "Mbaroi"
     },
     "col": {
-      "residence": "Rezidenca",
+      "residence": "Projekti",
       "owner": "Pronari / agjencia",
       "plan": "Plani",
       "publicUntil": "Publike deri më",
@@ -2108,8 +2108,8 @@
     },
     "notPublic": "Jo publike",
     "custom": "i personalizuar",
-    "empty": "Asnjë rezidencë nuk përputhet.",
-    "loadError": "Rezidencat nuk u ngarkuan.",
+    "empty": "Asnjë projekt nuk përputhet.",
+    "loadError": "Projektet nuk u ngarkuan.",
     "retry": "Provo sërish",
     "pages": "Faqet",
     "prev": "Para",
@@ -2118,35 +2118,35 @@
     "action": {
       "buildings": "Kufiri i ndërtesave",
       "grant": "Jep paketë",
-      "agency": "Rezidencat e agjencisë"
+      "agency": "Projektet e agjencisë"
     },
     "limit": {
       "title": "Kufiri i ndërtesave · {{name}}",
-      "label": "Ndërtesa që mund të ketë kjo rezidencë",
+      "label": "Ndërtesat që mund të ketë ky projekt",
       "help": "Tani ka {{used}}. Pa kufi të personalizuar: {{included}} (plus të blerat).",
       "submit": "Ruaj kufirin",
       "reset": "Kthehu te kufiri standard",
       "saved": "{{name}} tani mund të ketë {{limit}} ndërtesa."
     },
     "grant": {
-      "title": "Jep një Paketë Rezidence · {{name}}",
+      "title": "Jep një Paketë Projekti · {{name}}",
       "label": "Muaj",
       "help": "Falas, shtohet pas paketës që ka tashmë.",
       "submit": "Jep paketë",
       "saved": "{{name}}: u shtuan {{months}} muaj."
     },
     "allowance": {
-      "title": "Rezidenca falas",
+      "title": "Projekte falas",
       "usedOf": "{{used}} nga {{allowed}} të përdorura",
       "year": "Ky vit abonimi: {{from}} – {{to}} · {{perYear}} në vit + {{extra}} të shtuara",
-      "add": "Shto rezidenca falas",
-      "lapsed": "Pa abonim aktiv. Rezidencat e saj falas mbeten publike deri më {{date}}.",
-      "none": "Pa abonim aktiv, pra pa rezidenca falas.",
-      "dialogTitle": "Shto rezidenca falas · {{name}}",
-      "dialogLabel": "Rezidenca shtesë për këtë vit abonimi",
+      "add": "Shto projekte falas",
+      "lapsed": "Pa abonim aktiv. Projektet e saj falas mbeten publike deri më {{date}}.",
+      "none": "Pa abonim aktiv, prandaj pa projekte falas.",
+      "dialogTitle": "Shto projekte falas · {{name}}",
+      "dialogLabel": "Projekte shtesë për këtë vit abonimi",
       "submit": "Shto",
-      "modalTitle": "{{name}} · rezidenca falas",
-      "error": "Rezidencat e agjencisë nuk u ngarkuan."
+      "modalTitle": "{{name}} · projekte falas",
+      "error": "Projektet e agjencisë nuk u ngarkuan."
     },
     "note": "Shënim (opsional)",
     "cancel": "Anulo",
@@ -2157,7 +2157,7 @@
       "required": "Shkruani një numër.",
       "whole": "Përdorni një numër të plotë.",
       "range": "Përdorni një numër nga 1 deri në {{max}}.",
-      "belowUsed": "Kjo rezidencë ka tashmë {{used}} ndërtesa."
+      "belowUsed": "Ky projekt ka tashmë {{used}} ndërtesa."
     }
   },
   "residenceCodes": {
@@ -2210,16 +2210,16 @@
       "percentHint": "1 deri në {{max}}; pronari paguan pjesën tjetër",
       "fixedHint": "Asnjëherë më shumë se çmimi; pronari paguan pjesën tjetër"
     },
-    "intro": "Pronarët shkruajnë një kod te “Bli Kartën e Rezidencës” për ta zhbllokuar pa paguar online. Çdo kod mbulon çmimin e plotë të asaj që zhbllokon.",
+    "intro": "Pronarët shkruajnë një kod te “Bli Paketën e Projektit” për ta zhbllokuar pa paguar online. Çdo kod mbulon çmimin e plotë të asaj që zhbllokon.",
     "kind": {
       "extra_building": "Ndërtesa shtesë",
-      "pass": "Karta e Rezidencës"
+      "pass": "Paketa e Projektit"
     },
     "loadError": "Kodet nuk mund të ngarkoheshin.",
     "markSent": "Shëno si të dërguar",
     "markUnsent": "Shëno si të padërguar",
     "new": "Kode të reja",
-    "removedResidence": "një rezidencë e fshirë",
+    "removedResidence": "një projekt i fshirë",
     "search": "Gjej një kod",
     "searchPlaceholder": "p.sh. RES-7K3P",
     "sent": "Dërguar",

@@ -60,7 +60,7 @@ export const ResidenceStackCard: React.FC<{ development: Development }> = ({ dev
             </span>
           )}
           <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-lg transition-transform group-hover:translate-x-0.5">
-            {t('home:residences.explore', 'Explore residence')}
+            {t('home:residences.explore', 'Explore project')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </div>

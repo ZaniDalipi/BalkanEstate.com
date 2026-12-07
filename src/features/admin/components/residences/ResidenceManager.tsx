@@ -29,8 +29,8 @@ export const ResidenceManager: React.FC = () => {
   return (
     <div className="mx-auto w-full max-w-7xl space-y-4 px-4 py-4 sm:px-6">
       <header>
-        <h1 className="text-2xl font-bold text-gray-900">{t('admin:residences.title', 'Residences')}</h1>
-        <p className="text-sm text-gray-600">{t('admin:residences.subtitle', 'Plans, building limits and agencies’ free residences.')}</p>
+        <h1 className="text-2xl font-bold text-gray-900">{t('admin:residences.title', 'New builds')}</h1>
+        <p className="text-sm text-gray-600">{t('admin:residences.subtitle', 'Plans, building limits and agencies’ free projects.')}</p>
       </header>
       <ResidenceFilters search={search} onSearch={(v) => { setSearch(v); setPage(1); }} filter={filter} onFilter={(f) => { setFilter(f); setPage(1); }} />
 
@@ -40,11 +40,11 @@ export const ResidenceManager: React.FC = () => {
         </div>
       ) : isError || !data ? (
         <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          {t('admin:residences.loadError', 'Could not load residences.')}{' '}
+          {t('admin:residences.loadError', 'Could not load projects.')}{' '}
           <button type="button" onClick={() => void refetch()} className="min-h-[44px] font-semibold underline">{t('admin:residences.retry', 'Try again')}</button>
         </div>
       ) : data.items.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-gray-300 p-8 text-center text-gray-600">{t('admin:residences.empty', 'No residences match.')}</p>
+        <p className="rounded-xl border border-dashed border-gray-300 p-8 text-center text-gray-600">{t('admin:residences.empty', 'No projects match.')}</p>
       ) : (
         <div className={isFetching ? 'opacity-60 transition-opacity' : undefined}>
           <ul className="grid gap-3 md:grid-cols-2 2xl:hidden">

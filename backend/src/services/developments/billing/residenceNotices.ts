@@ -17,7 +17,7 @@ const day = (d: Date | null | undefined) => (d ? d.toISOString().slice(0, 10) : 
 const noticeText = (key: string, name: string, daysLeft: number | null, until?: Date | null) => {
   switch (key) {
     case 'expired':
-      return { title: `${name} is offline`, message: `The free trial of ${name} has ended. Buy a Residence Pass to put it back online.` };
+      return { title: `${name} is offline`, message: `The free trial of ${name} has ended. Buy a Project Pass to put it back online.` };
     case 'agencyGrace':
       return {
         title: `${name}: renew your agency plan`,
@@ -26,7 +26,7 @@ const noticeText = (key: string, name: string, daysLeft: number | null, until?: 
     case 'agencyOffline':
       return { title: `${name} is offline`, message: `Your agency subscription has ended, so ${name} is offline. Renew to put it back online.` };
     default:
-      return { title: `${name}: free trial ends soon`, message: `${name} goes offline in ${daysLeft ?? 0} day(s). Buy a Residence Pass to keep it public.` };
+      return { title: `${name}: free trial ends soon`, message: `${name} goes offline in ${daysLeft ?? 0} day(s). Buy a Project Pass to keep it public.` };
   }
 };
 

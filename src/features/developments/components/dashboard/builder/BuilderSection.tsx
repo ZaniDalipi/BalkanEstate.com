@@ -33,7 +33,7 @@ export const BuilderSection: React.FC<BuilderSectionProps> = ({ development, can
       </h2>
       <p className="mb-5 mt-1 text-sm text-slate-600">
         {canEdit
-          ? t('builder.intro', 'The company building this residence. Buyers see it at the top of the residence page, with its banner, logo and contacts.')
+          ? t('builder.intro', 'The company building this project. Buyers see it at the top of the project page, with its banner, logo and contacts.')
           : t('details.readOnly', 'Only owners and admins can change these details.')}
       </p>
       <BuilderBusinessLink development={development} canEdit={canEdit} />

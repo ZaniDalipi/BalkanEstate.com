@@ -46,7 +46,7 @@ export const getPublicDeveloper = async (slug: unknown) => {
   const [agency, business] = await Promise.all([loadOwnerAgency(development), loadLinkedBusiness(development)]);
   const builder = resolveCompany(toPublicDevelopment(development).builder as Record<string, unknown> | undefined, business, agency);
   const name = typeof builder?.name === 'string' ? builder.name : undefined;
-  if (!builder || !name) throw new NotFoundError('This residence has no builder profile', { code: 'BUILDER_NOT_FOUND' });
+  if (!builder || !name) throw new NotFoundError('This project has no builder profile', { code: 'BUILDER_NOT_FOUND' });
 
   const agencyName = typeof agency?.name === 'string' ? agency.name : undefined;
   const linkedId = business ? (development.builder?.businessListingId as mongoose.Types.ObjectId | undefined) : undefined;

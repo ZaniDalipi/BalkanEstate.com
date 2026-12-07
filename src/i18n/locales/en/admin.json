@@ -54,7 +54,7 @@
     "adBanners": "Ad Banners",
     "emailTemplates": "Email Templates",
     "siteSettings": "Site Settings",
-    "residences": "Residences",
+    "residences": "New builds",
     "archivedListings": "Archived Listings"
   },
   "properties": {
@@ -238,7 +238,7 @@
       "description": "Description",
       "descriptionPlaceholder": "Internal note about this code...",
       "createCode": "Create Code",
-      "residenceHint": "Residence unlock codes are easier to make in Residences › Unlock codes (they must name a residence product and cover its full price)."
+      "residenceHint": "Project unlock codes are easier to make in New builds › Unlock codes (they must name a project product and cover its full price)."
     },
     "bulk": {
       "numberOfCodes": "Number of Codes",
@@ -656,10 +656,10 @@
       "stripeProductPlaceholder": "prod_...",
       "stripePriceId": "Stripe Price ID",
       "stripePricePlaceholder": "price_...",
-      "includedBuildings": "Buildings included per residence",
-      "includedBuildingsDesc": "Every residence can have this many buildings; more are unlocked per residence. Use {includedBuildings} in the features.",
-      "residencesPerYear": "Free residences per subscription year",
-      "residencesPerYearDesc": "Agencies can publish this many residences for free each subscription year. Use {residencesPerYear} in the features."
+      "includedBuildings": "Buildings included per project",
+      "includedBuildingsDesc": "Every project can have this many buildings; more are unlocked per project. Use {includedBuildings} in the features.",
+      "residencesPerYear": "Free projects per subscription year",
+      "residencesPerYearDesc": "Agencies can publish this many projects for free each subscription year. Use {residencesPerYear} in the features."
     },
     "placeholders": {
       "title": "Available Placeholders",
@@ -1976,8 +1976,8 @@
       "agentProMonthly": "Agent Pro (Monthly)",
       "agentProYearly": "Agent Pro (Yearly)",
       "buyerPro": "Buyer Pro",
-      "residenceExtraBuilding": "Residence extra buildings",
-      "residencePass": "Residence Pass (12 months)"
+      "residenceExtraBuilding": "Project extra buildings",
+      "residencePass": "Project Pass (12 months)"
     },
     "analyticsDashboard": {
       "failedToFetchStats": "Failed to fetch stats",
@@ -2085,9 +2085,9 @@
     }
   },
   "residences": {
-    "title": "Residences",
-    "subtitle": "Plans, building limits and agencies’ free residences.",
-    "search": "Search residences",
+    "title": "New builds",
+    "subtitle": "Plans, building limits and agencies’ free projects.",
+    "search": "Search projects",
     "searchPlaceholder": "Name or city",
     "filterLabel": "Plan",
     "filter": {
@@ -2102,13 +2102,13 @@
     "state": {
       "none": "Not published",
       "trial": "Free trial",
-      "active": "Residence Pass",
+      "active": "Project Pass",
       "included": "Plan included",
       "agency": "Agency free",
       "expired": "Ended"
     },
     "col": {
-      "residence": "Residence",
+      "residence": "Project",
       "owner": "Owner / agency",
       "plan": "Plan",
       "publicUntil": "Public until",
@@ -2117,8 +2117,8 @@
     },
     "notPublic": "Not public",
     "custom": "custom",
-    "empty": "No residences match.",
-    "loadError": "Could not load residences.",
+    "empty": "No projects match.",
+    "loadError": "Could not load projects.",
     "retry": "Try again",
     "pages": "Pages",
     "prev": "Previous",
@@ -2127,35 +2127,35 @@
     "action": {
       "buildings": "Building limit",
       "grant": "Give pass",
-      "agency": "Agency residences"
+      "agency": "Agency projects"
     },
     "limit": {
       "title": "Building limit · {{name}}",
-      "label": "Buildings this residence can have",
+      "label": "Buildings this project can have",
       "help": "It has {{used}} now. Without a custom limit: {{included}} (plus any bought).",
       "submit": "Save limit",
       "reset": "Back to the standard limit",
       "saved": "{{name}} can now have {{limit}} buildings."
     },
     "grant": {
-      "title": "Give a Residence Pass · {{name}}",
+      "title": "Give a Project Pass · {{name}}",
       "label": "Months",
       "help": "Free, added after any pass it already has.",
       "submit": "Give pass",
       "saved": "{{name}}: {{months}} months added."
     },
     "allowance": {
-      "title": "Free residences",
+      "title": "Free projects",
       "usedOf": "{{used}} of {{allowed}} used",
       "year": "This subscription year: {{from}} – {{to}} · {{perYear}} per year + {{extra}} added",
-      "add": "Add free residences",
-      "lapsed": "No active subscription. Its free residences stay public until {{date}}.",
-      "none": "No active subscription, so no free residences.",
-      "dialogTitle": "Add free residences · {{name}}",
-      "dialogLabel": "Extra residences for this subscription year",
+      "add": "Add free projects",
+      "lapsed": "No active subscription. Its free projects stay public until {{date}}.",
+      "none": "No active subscription, so no free projects.",
+      "dialogTitle": "Add free projects · {{name}}",
+      "dialogLabel": "Extra projects for this subscription year",
       "submit": "Add",
-      "modalTitle": "{{name}} · free residences",
-      "error": "Could not load the agency’s residences."
+      "modalTitle": "{{name}} · free projects",
+      "error": "Could not load the agency’s projects."
     },
     "note": "Note (optional)",
     "cancel": "Cancel",
@@ -2166,7 +2166,7 @@
       "required": "Enter a number.",
       "whole": "Use a whole number.",
       "range": "Use a number from 1 to {{max}}.",
-      "belowUsed": "This residence already has {{used}} buildings."
+      "belowUsed": "This project already has {{used}} buildings."
     }
   },
   "residenceCodes": {
@@ -2219,16 +2219,16 @@
       "percentHint": "1 to {{max}}; the owner pays the rest",
       "fixedHint": "Never more than the price; the owner pays the rest"
     },
-    "intro": "Owners type a code in “Buy Residence Pass” to unlock it without paying online. Each code covers the full price of what it unlocks.",
+    "intro": "Owners type a code in “Buy Project Pass” to unlock it without paying online. Each code covers the full price of what it unlocks.",
     "kind": {
       "extra_building": "Extra buildings",
-      "pass": "Residence Pass"
+      "pass": "Project Pass"
     },
     "loadError": "Could not load the codes.",
     "markSent": "Mark sent",
     "markUnsent": "Mark not sent",
     "new": "New codes",
-    "removedResidence": "a removed residence",
+    "removedResidence": "a removed project",
     "search": "Find a code",
     "searchPlaceholder": "e.g. RES-7K3P",
     "sent": "Sent",

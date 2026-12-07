@@ -21,7 +21,7 @@ export const SpecificationsEditor: React.FC<{ development: Development; canEdit:
     <ProfileCard
       id="profile-specs"
       title={t('profile.specs.title', 'Specifications & finishes')}
-      intro={t('profile.specs.intro', 'How the residence is built: windows, heating, façade, insulation, lifts, seismic class… Buyers compare these between projects.')}
+      intro={t('profile.specs.intro', 'How it is built: windows, heating, façade, insulation, lifts, seismic class… Buyers compare these between projects.')}
       canEdit={canEdit}
       dirty={s.dirty}
       saved={s.saved}

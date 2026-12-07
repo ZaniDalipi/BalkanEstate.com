@@ -116,9 +116,9 @@ export async function ownerTrialCounts(scope: { ownerId: Id; agencyId?: Id | nul
 }
 
 const PUBLISH_MESSAGES = {
-  PASS_REQUIRED: 'The free trial has ended. Buy a Residence Pass to publish this residence.',
-  TRIAL_IN_PROGRESS: 'Another residence of yours is on its free trial. Buy a Residence Pass to publish this one now.',
-  TRIAL_LIMIT: 'You have used all your free trials. Buy a Residence Pass to publish this residence.',
+  PASS_REQUIRED: 'The free trial has ended. Buy a Project Pass to publish this project.',
+  TRIAL_IN_PROGRESS: 'Another project of yours is on its free trial. Buy a Project Pass to publish this one now.',
+  TRIAL_LIMIT: 'You have used all your free trials. Buy a Project Pass to publish this project.',
 } as const;
 
 /**
@@ -178,7 +178,7 @@ export async function assertBuildingCapacity(developmentId: Id, adding = 1, now 
   if (check.ok === false) {
     throw new BillingError(
       'BUILDING_LIMIT',
-      `This residence can have ${check.limit} buildings. Unlock more to add another.`,
+      `This project can have ${check.limit} buildings. Unlock more to add another.`,
       { limit: check.limit, current: check.current, allowed: check.allowed, adding }
     );
   }

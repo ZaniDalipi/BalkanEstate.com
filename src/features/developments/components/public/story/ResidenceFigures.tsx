@@ -92,7 +92,7 @@ export const ResidenceFigures: React.FC<ResidenceFiguresProps> = ({ figures, cur
   );
 
   return (
-    <ul aria-label={t('story.figures.label', 'The residence in numbers')} className={cn('grid grid-cols-2 gap-x-6 sm:grid-cols-3', items.length > 4 && 'lg:grid-cols-6')}>
+    <ul aria-label={t('story.figures.label', 'The project in numbers')} className={cn('grid grid-cols-2 gap-x-6 sm:grid-cols-3', items.length > 4 && 'lg:grid-cols-6')}>
       {items}
     </ul>
   );

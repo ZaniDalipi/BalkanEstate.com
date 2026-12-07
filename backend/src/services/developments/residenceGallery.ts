@@ -22,7 +22,7 @@ const log = createLogger('ResidenceGallery');
 type Oid = mongoose.Types.ObjectId;
 
 const full = (count: number) =>
-  new ValidationError(`A residence gallery holds at most ${DEVELOPMENT_GALLERY_MAX} photos`, {
+  new ValidationError(`A project gallery holds at most ${DEVELOPMENT_GALLERY_MAX} photos`, {
     code: 'RESIDENCE_GALLERY_FULL',
     params: { max: DEVELOPMENT_GALLERY_MAX, remaining: Math.max(0, DEVELOPMENT_GALLERY_MAX - count) },
   });

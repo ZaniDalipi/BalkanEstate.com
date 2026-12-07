@@ -24,7 +24,7 @@ export const MilestonesEditor: React.FC<{ development: Development; canEdit: boo
     <ProfileCard
       id="profile-milestones"
       title={t('profile.milestones.title', 'Construction timeline')}
-      intro={t('profile.milestones.intro', 'What is done and what comes next, month by month. Add a photo from the residence gallery to show the progress.')}
+      intro={t('profile.milestones.intro', 'What is done and what comes next, month by month. Add a photo from the project gallery to show the progress.')}
       canEdit={canEdit}
       dirty={s.dirty}
       saved={s.saved}

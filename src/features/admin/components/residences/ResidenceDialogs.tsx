@@ -29,7 +29,7 @@ export const ResidenceDialogs: React.FC<ResidenceDialogsProps> = ({ open, includ
     return (
       <NumberDialog
         title={t('admin:residences.limit.title', { name: r.name, defaultValue: 'Building limit · {{name}}' })}
-        label={t('admin:residences.limit.label', 'Buildings this residence can have')}
+        label={t('admin:residences.limit.label', 'Buildings this project can have')}
         help={t('admin:residences.limit.help', { used: r.buildings.used, included: includedBuildings, defaultValue: 'It has {{used}} now. Without a custom limit: {{included}} (plus any bought).' })}
         initial={String(r.buildings.adminLimit ?? r.buildings.limit)}
         validate={(raw) => {
@@ -53,7 +53,7 @@ export const ResidenceDialogs: React.FC<ResidenceDialogsProps> = ({ open, includ
   if (open.action === 'grant') {
     return (
       <NumberDialog
-        title={t('admin:residences.grant.title', { name: r.name, defaultValue: 'Give a Residence Pass · {{name}}' })}
+        title={t('admin:residences.grant.title', { name: r.name, defaultValue: 'Give a Project Pass · {{name}}' })}
         label={t('admin:residences.grant.label', 'Months')}
         help={t('admin:residences.grant.help', 'Free, added after any pass it already has.')}
         initial="12"

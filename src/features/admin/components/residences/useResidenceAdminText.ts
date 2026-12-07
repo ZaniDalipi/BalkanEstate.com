@@ -12,7 +12,7 @@ export function useResidenceAdminText() {
       ({
         none: t('admin:residences.state.none', 'Not published'),
         trial: t('admin:residences.state.trial', 'Free trial'),
-        active: t('admin:residences.state.active', 'Residence Pass'),
+        active: t('admin:residences.state.active', 'Project Pass'),
         included: t('admin:residences.state.included', 'Plan included'),
         agency: t('admin:residences.state.agency', 'Agency free'),
         expired: t('admin:residences.state.expired', 'Ended'),
@@ -45,7 +45,7 @@ export function useResidenceAdminText() {
         required: t('admin:residences.problem.required', 'Enter a number.'),
         whole: t('admin:residences.problem.whole', 'Use a whole number.'),
         range: t('admin:residences.problem.range', { max, defaultValue: 'Use a number from 1 to {{max}}.' }),
-        belowUsed: t('admin:residences.problem.belowUsed', { used, defaultValue: 'This residence already has {{used}} buildings.' }),
+        belowUsed: t('admin:residences.problem.belowUsed', { used, defaultValue: 'This project already has {{used}} buildings.' }),
       })[p],
     [t]
   );

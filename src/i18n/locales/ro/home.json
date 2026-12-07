@@ -264,14 +264,14 @@
     }
   },
   "residences": {
-    "title": "Ansambluri noi",
+    "title": "Construcții noi",
     "subtitle": "Explorați clădiri noi etaj cu etaj și alegeți-vă apartamentul.",
-    "viewAll": "Toate ansamblurile",
-    "viewAllCount": "Toate cele {{n}} ansambluri",
-    "explore": "Explorează ansamblul",
+    "viewAll": "Toate construcțiile noi",
+    "viewAllCount": "Toate cele {{n}} proiecte",
+    "explore": "Explorează proiectul",
     "available": "{{available}} din {{total}} locuințe disponibile",
     "builtBy": "Construit de {{name}}",
-    "loadFailed": "Ansamblurile noi nu au putut fi încărcate acum."
+    "loadFailed": "Construcțiile noi nu au putut fi încărcate acum."
   },
   "businesses": {
     "title": "Director de firme",

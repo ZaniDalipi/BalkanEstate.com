@@ -1,9 +1,9 @@
 {
-  "title": "Residences & Developments",
+  "title": "New builds",
   "subtitle": "Create and manage residential developments",
   "nav": {
     "dashboard": "My Developments",
-    "explore": "Explore Residences"
+    "explore": "Explore new builds"
   },
   "list": {
     "empty": "You have no developments yet.",
@@ -13,12 +13,12 @@
     "open": "Open"
   },
   "public": {
-    "title": "Residences",
-    "empty": "No published residences yet.",
+    "title": "New builds",
+    "empty": "No published projects yet.",
     "available_one": "{{count}} unit available",
     "available_other": "{{count}} units available",
     "viewDetails": "View details",
-    "backToList": "Back to residences",
+    "backToList": "Back to new builds",
     "subtitle": "Explore new residential developments across the Balkans."
   },
   "status": {
@@ -52,7 +52,7 @@
     "title": "Create a development",
     "basics": "Basic information",
     "name": "Project name",
-    "namePlaceholder": "e.g. Seaside Residences",
+    "namePlaceholder": "e.g. Seaside Gardens",
     "description": "Description",
     "country": "Country",
     "city": "City",
@@ -281,10 +281,10 @@
     "bedrooms_other": "{{count}} bedrooms",
     "studio": "Studio",
     "floor": "Floor",
-    "heading": "Interactive residence explorer",
+    "heading": "Interactive project explorer",
     "regions": "Apartments and buildings",
     "breadcrumb": "Explorer navigation",
-    "residence": "Residence",
+    "residence": "Project",
     "explore": "Explore",
     "legend": "Availability legend",
     "views": "Camera views",
@@ -488,27 +488,27 @@
     "smart_home": "Smart home"
   },
   "suggest": {
-    "heading": "Is this home part of a residence?",
-    "subtitle": "We found developments near this location. Attach your listing so buyers discover it inside the residence.",
+    "heading": "Is this home part of a new-build project?",
+    "subtitle": "We found new-build projects near this location. Attach your listing so buyers discover it inside the project.",
     "distanceKm": "{{km}} km away",
     "match": "{{score}}% match",
-    "attach": "Attach to this residence",
+    "attach": "Attach to this project",
     "attached": "Attached",
     "attaching": "Attaching…",
     "request": "Request access",
     "requesting": "Requesting…",
     "requested": "Access requested",
-    "requestHint": "You don't manage this residence — we'll ask its owner to approve the attachment.",
-    "saveFirst": "Save the listing first, then attach it to a residence.",
-    "none": "No residences found near this location.",
-    "error": "Could not load nearby residences.",
-    "viewResidence": "View residence",
+    "requestHint": "You don't manage this project — we'll ask its owner to approve the attachment.",
+    "saveFirst": "Save the listing first, then attach it to a project.",
+    "none": "No projects found near this location.",
+    "error": "Could not load nearby projects.",
+    "viewResidence": "View project",
     "onApartment": "On apartment {{unit}} · {{building}}",
-    "residenceOnly": "Linked to the residence, not to an apartment yet",
+    "residenceOnly": "Linked to the project, not to an apartment yet",
     "changeApartment": "Change apartment",
     "chooseApartment": "Choose apartment",
-    "linkResidenceOnly": "Link to the residence only",
-    "chooseHint": "Choose the apartment so buyers find this listing on it in the residence explorer.",
+    "linkResidenceOnly": "Link to the project only",
+    "chooseHint": "Choose the apartment so buyers find this listing on it in the project explorer.",
     "attachAnyway": "Attach anyway"
   },
   "editor": {
@@ -658,17 +658,17 @@
       "invalid_label": "Label is too long"
     },
     "linkHelp": {
-      "building": "Opens that building. Use on the residence picture: buyers click a building to see its own pictures (or its apartments floor by floor).",
+      "building": "Opens that building. Use on the project picture: buyers click a building to see its own pictures (or its apartments floor by floor).",
       "floor": "Opens that floor’s picture, e.g. a floor plan where each apartment is clickable.",
-      "unit": "An apartment from your Inventory. The card shows its number, floor, m², bedrooms, price and live status; clicking opens its details. Use this for apartments you sell in this residence.",
+      "unit": "An apartment from your Inventory. The card shows its number, floor, m², bedrooms, price and live status; clicking opens its details. Use this for apartments you sell in this project.",
       "listing": "A published BalkanEstate listing (e.g. a resale flat). The card shows the listing’s photo, price, m², floor and rooms; clicking opens the listing page. To show a listing on one of your apartments, link the region to the unit and attach the listing to that unit instead.",
       "entrance": "Marks a building entrance. It shows a label but does not open anything.",
       "entranceDoor": "Marks a door with a pin in its kind’s colour. Buyers see the kind, step-free access and how many homes it serves, and can show those homes."
     },
     "guide": {
-      "title": "How it works: residence picture, buildings, units and listings",
+      "title": "How it works: project picture, buildings, units and listings",
       "show": "Show",
-      "step1": "Pick “Site plan (aerial)”, upload one picture of the whole residence and draw a region around each building → Links to: Building.",
+      "step1": "Pick “Site plan (aerial)”, upload one picture of the whole project and draw a region around each building → Links to: Building.",
       "step2": "Pick a building, add one or more pictures of it (front, back…) and draw a region over each apartment → Links to: Unit.",
       "step3": "Units are the apartments in your Inventory tab (number, floor, m², price, status). If an apartment is also advertised, attach its listing to the unit in Linked listings.",
       "step4": "Save draft, then Publish. Buyers hover a region to see its card and click to open it.",
@@ -940,8 +940,8 @@
     },
     "overview": {
       "status": "Status",
-      "publishedHint": "Buyers can find this residence.",
-      "draftHint": "Only your team can see this residence.",
+      "publishedHint": "Buyers can find this project.",
+      "draftHint": "Only your team can see this project.",
       "units": "Units",
       "total": "Total"
     },
@@ -977,12 +977,12 @@
       "heading": "Explorer settings",
       "allowInquiries": "Accept inquiries for units without a listing",
       "allowInquiriesHint": "Buyers can contact you from the apartment drawer. Inquiries arrive in your inbox.",
-      "allowInquiriesPage": "The contact form at the end of the residence page uses the same setting."
+      "allowInquiriesPage": "The contact form at the end of the project page uses the same setting."
     }
   },
   "activity": {
     "title": "Activity",
-    "subtitle": "Every change your team made to this residence, newest first.",
+    "subtitle": "Every change your team made to this project, newest first.",
     "filterLabel": "Filter activity",
     "filters": {
       "all": "All",
@@ -1040,30 +1040,30 @@
       "building_delete": "Deleted building",
       "floor_delete": "Deleted floor",
       "unit_import": "Imported units from a spreadsheet",
-      "billing_purchase": "Bought a Residence Pass or buildings",
-      "billing_grant": "Residence Pass granted by BalkanEstate"
+      "billing_purchase": "Bought a Project Pass or buildings",
+      "billing_grant": "Project Pass granted by BalkanEstate"
     }
   },
   "details": {
-    "heading": "Residence details",
-    "intro": "What buyers see about this residence.",
+    "heading": "Project details",
+    "intro": "What buyers see about this project.",
     "readOnly": "Only owners and admins can change these details.",
-    "about": "About the residence",
+    "about": "About the project",
     "completion": "Expected completion",
     "description": "Description",
     "location": "Location",
     "municipality": "Municipality / area",
     "lat": "Latitude",
     "lng": "Longitude",
-    "coordinatesHelper": "Filled in from the city. Drag the pin on the map, or type them, to place the residence exactly.",
+    "coordinatesHelper": "Filled in from the city. Drag the pin on the map, or type them, to place the project exactly.",
     "amenities": "Amenities",
     "amenityPlaceholder": "e.g. Underground parking",
     "addAmenity": "Add",
     "removeAmenity": "Remove {{name}}",
-    "amenitiesHelper": "Shown on the residence page. Press Enter after each one.",
+    "amenitiesHelper": "Shown on the project page. Press Enter after each one.",
     "amenitiesFull": "You can list up to {{max}} amenities.",
     "contact": "Sales contact",
-    "contactHelper": "Who handles sales questions about this residence. All fields are optional.",
+    "contactHelper": "Who handles sales questions about this project. All fields are optional.",
     "contactName": "Name",
     "contactEmail": "Email",
     "contactPhone": "Phone",
@@ -1071,16 +1071,16 @@
     "discard": "Discard",
     "save": "Save details",
     "saving": "Saving…",
-    "saved": "The residence details were updated.",
+    "saved": "The project details were updated.",
     "yearBuilt": "Year built",
-    "pinTitle": "Pin the residence on the map",
+    "pinTitle": "Pin the project on the map",
     "pinNeedsCity": "Choose a city to place the pin on the map."
   },
   "listingResidence": {
     "partOf": "Part of {{name}}",
     "apartment": "Apartment {{number}}",
-    "viewApartment": "See it in the residence",
-    "viewResidence": "View residence"
+    "viewApartment": "See it in the project",
+    "viewResidence": "View project"
   },
   "import": {
     "open": "Import from spreadsheet",
@@ -1161,7 +1161,7 @@
     },
     "dropHintXlsx": "Excel (.xlsx) or CSV — straight from Excel, Google Sheets or Numbers. Columns can be in any order and language; we recognise them.",
     "sheet": "Worksheet",
-    "buildingLimit": "This file adds {{n}} new buildings, but this residence can have {{limit}} ({{allowed}} more). Unlock more buildings on the Overview tab, or use existing building names.",
+    "buildingLimit": "This file adds {{n}} new buildings, but this project can have {{limit}} ({{allowed}} more). Unlock more buildings on the Overview tab, or use existing building names.",
     "doneEntrances": "New entrances: {{n}}",
     "titleFor": "Import units into {{building}}",
     "openFor": "Import units into {{building}}",
@@ -1196,7 +1196,7 @@
     "noneFit": "Nothing on sale fits {{budget}} yet. The most affordable home here:",
     "noneOnSale": "No homes with a public price are on sale right now.",
     "bargainLocation": "{{pct}}% below the {{place}} average per m²",
-    "bargainResidence": "{{pct}}% below this residence’s average per m²",
+    "bargainResidence": "{{pct}}% below this project’s average per m²",
     "bargain": "Bargain",
     "show": "Take me there",
     "teaserBargain": "Bargain spotted: {{unit}} costs {{price}}, {{reason}}.",
@@ -1216,7 +1216,7 @@
     "state": {
       "none": "Not published yet",
       "trial": "Free trial",
-      "active": "Residence Pass",
+      "active": "Project Pass",
       "included": "Included in your plan",
       "expired": "Trial ended",
       "agency": "Free with your agency plan"
@@ -1227,20 +1227,20 @@
       "trial_other": "Public for {{count}} more days (until {{date}}). Buy a pass to keep it online.",
       "active": "Public until {{date}}.",
       "included": "Covered by your plan until {{date}}.",
-      "expired": "Buyers can’t see this residence. Buy a pass to put it back online.",
-      "noTrial": "Publishing this residence needs a Residence Pass.",
+      "expired": "Buyers can’t see this project. Buy a pass to put it back online.",
+      "noTrial": "Publishing this project needs a Project Pass.",
       "agency": "Free while your agency subscription is active.",
       "agencyGrace": "Your agency subscription has ended. Public until {{date}}; renew to keep it online.",
-      "agencyFree": "Publishing uses one of your agency’s free residences this year ({{left}} left)."
+      "agencyFree": "Publishing uses one of your agency’s free projects this year ({{left}} left)."
     },
     "refusal": {
-      "passRequired": "The free trial has ended. Buy a Residence Pass to publish.",
-      "trialInProgress": "Another of your residences is on its free trial. Buy a pass to publish this one now.",
+      "passRequired": "The free trial has ended. Buy a Project Pass to publish.",
+      "trialInProgress": "Another of your projects is on its free trial. Buy a pass to publish this one now.",
       "trialLimit": "You have used all your free trials. Buy a pass to publish.",
-      "buildingLimit": "This residence can have {{limit}} buildings. Unlock more to add another.",
+      "buildingLimit": "This project can have {{limit}} buildings. Unlock more to add another.",
       "paymentSoonAmount": "{{amount}} is still due. Payment is agreed with us directly; enter a code that covers it.",
       "paymentSoon": "Payment is agreed with us directly. Enter the unlock code we sent you.",
-      "couponInvalid": "This code is not valid for residences.",
+      "couponInvalid": "This code is not valid for new-build projects.",
       "coupon": {
         "unknown": "There is no such code. Check the spelling.",
         "inactive": "This code is no longer active.",
@@ -1249,8 +1249,8 @@
         "usedUp": "This code has been used up.",
         "alreadyUsed": "You have already used this code.",
         "minimum": "This code needs a purchase of at least {{min}}.",
-        "otherPlan": "This code is for another plan, not for residences.",
-        "notResidence": "This code is not valid for residences."
+        "otherPlan": "This code is for another plan, not for new-build projects.",
+        "notResidence": "This code is not valid for new-build projects."
       }
     },
     "code": {
@@ -1278,12 +1278,12 @@
       "code": "Code {{code}}"
     },
     "done": {
-      "pass": "Residence Pass active",
-      "passMessage": "Your residence is public again.",
+      "pass": "Project Pass active",
+      "passMessage": "Your project is public again.",
       "extra": "Buildings unlocked",
       "extraMessage": "You can add more buildings now."
     },
-    "buyPass": "Buy Residence Pass",
+    "buyPass": "Buy Project Pass",
     "renew": "Renew pass",
     "unlockBuildings": "Unlock more buildings",
     "unlock": "Unlock",
@@ -1291,55 +1291,55 @@
     "paymentsSoon": "Online payment is coming soon. If you have an unlock code from us, enter it below.",
     "buildingsUsed": "Buildings",
     "usedOf": "{{used}} of {{limit}}",
-    "askOwner": "Only the residence owner can buy a pass.",
-    "askOwnerBuildings": "Ask the residence owner to unlock more buildings.",
+    "askOwner": "Only the project owner can buy a pass.",
+    "askOwnerBuildings": "Ask the project owner to unlock more buildings.",
     "unlockOne": "Unlock 1 more building · {{price}}",
     "limit": {
-      "needPass": "This residence has its {{limit}} buildings. More buildings are added to a Residence Pass.",
-      "reached": "This residence has all {{limit}} of its buildings."
+      "needPass": "This project has its {{limit}} buildings. More buildings are added to a Project Pass.",
+      "reached": "This project has all {{limit}} of its buildings."
     },
     "banner": {
-      "offline": "This residence is offline: its free trial ended. Buyers can’t see it until you buy a Residence Pass.",
-      "endingSoon_one": "The free trial ends in {{count}} day. Buy a Residence Pass to keep this residence online.",
-      "endingSoon_other": "The free trial ends in {{count}} days. Buy a Residence Pass to keep this residence online.",
-      "agencyGrace_one": "Your agency subscription has ended. This residence goes offline in {{count}} day unless you renew.",
-      "agencyGrace_other": "Your agency subscription has ended. This residence goes offline in {{count}} days unless you renew."
+      "offline": "This project is offline: its free trial ended. Buyers can’t see it until you buy a Project Pass.",
+      "endingSoon_one": "The free trial ends in {{count}} day. Buy a Project Pass to keep this project online.",
+      "endingSoon_other": "The free trial ends in {{count}} days. Buy a Project Pass to keep this project online.",
+      "agencyGrace_one": "Your agency subscription has ended. This project goes offline in {{count}} day unless you renew.",
+      "agencyGrace_other": "Your agency subscription has ended. This project goes offline in {{count}} days unless you renew."
     },
-    "publishedOffline": "Published, but offline until a Residence Pass is bought.",
+    "publishedOffline": "Published, but offline until a Project Pass is bought.",
     "publishWithPass": "Buy pass and publish",
     "publishTrial": "Publish · free for {{days}} days",
-    "createNote": "Free to set up. Publishing starts a free 15-day trial; after it, a Residence Pass keeps it online.",
+    "createNote": "Free to set up. Publishing starts a free 15-day trial; after it, a Project Pass keeps it online.",
     "publishAgency": "Publish · free with your agency plan",
     "arrange": {
       "title": "How to pay",
       "body": "We don’t take payments online. We agree the payment with you directly: write to us, we confirm the details together and send you an unlock code to enter below.",
       "emailAria": "Write to {{email}} about this purchase",
-      "mailBody": "Hello,\n\nI would like to buy: {{item}} ({{price}}).\nResidence: {{link}}\n\nThank you.",
+      "mailBody": "Hello,\n\nI would like to buy: {{item}} ({{price}}).\nProject: {{link}}\n\nThank you.",
       "extraItem": "Extra buildings: {{n}}",
       "copy": "Copy address",
       "copied": "Copied",
       "copyFailed": "Couldn’t copy. Select {{email}} above, or write to it from your email app.",
-      "passItem": "Residence Pass",
+      "passItem": "Project Pass",
       "withCode": "with code {{code}}"
     }
   },
   "pricingSection": {
-    "title": "Residences",
+    "title": "New builds",
     "subtitle": "For developers and agencies selling a new-build project.",
     "step1": "Set it up for free",
     "step1Text": "Buildings, floors, apartments and the interactive explorer.",
     "step2": "Publish: {{days}} days free",
     "step2Text": "Buyers can find it straight away.",
-    "step3": "Residence Pass · {{price}}",
+    "step3": "Project Pass · {{price}}",
     "step3Text": "{{months}} months online, {{n}} buildings included.",
     "extra": "More buildings: {{price}} each, for the rest of the pass period.",
-    "premium": "Pro includes {{pro}} residence. More passes are {{pct}}% off.",
-    "cta": "Create a residence",
-    "agency": "Agencies: {{n}} free residence every subscription year, public while subscribed."
+    "premium": "Pro includes {{pro}} project. More passes are {{pct}}% off.",
+    "cta": "Create a project",
+    "agency": "Agencies: {{n}} free project every subscription year, public while subscribed."
   },
   "share": {
     "button": "Share",
-    "title": "Share this residence",
+    "title": "Share this project",
     "previewAlt": "{{name}} with its buildings marked, as it shows when shared",
     "hint": "Posted on social media, the link shows this picture.",
     "text": "{{name}} – new homes in {{place}}"
@@ -1390,7 +1390,7 @@
     "FLOOR_NOT_FOUND": "This floor no longer exists. Reload the page.",
     "IMAGE_NOT_FOUND": "This picture was already removed. Reload the page.",
     "LISTING_NOT_FOUND": "This listing no longer exists.",
-    "RESIDENCE_NOT_FOUND": "This residence no longer exists. Reload the page.",
+    "RESIDENCE_NOT_FOUND": "This project no longer exists. Reload the page.",
     "AGENCY_NOT_FOUND": "This agency no longer exists. Reload the page.",
     "VIEW_NOT_FOUND": "This view no longer exists. Reload the page.",
     "UNIT_NUMBER_TAKEN": "Unit {{number}} already exists here. Use another number.",
@@ -1398,9 +1398,9 @@
     "NO_CHANGES": "Nothing to save: no field was changed.",
     "FORBIDDEN_FIELDS": "Your role is not allowed to change some of these fields.",
     "FORBIDDEN": "Your role is not allowed to make this change.",
-    "NOT_TEAM_MEMBER": "You are not on this residence’s team. Ask its owner to add you.",
+    "NOT_TEAM_MEMBER": "You are not on this project’s team. Ask its owner to add you.",
     "NOT_SIGNED_IN": "Your session has ended. Sign in again.",
-    "AGENCY_NOT_YOURS": "Only the agency’s owner or admins can create residences for it.",
+    "AGENCY_NOT_YOURS": "Only the agency’s owner or admins can create projects for it.",
     "IMPORT_EMPTY": "The file has no rows to import.",
     "IMPORT_TOO_MANY": "At most {{max}} rows per import. Split the file.",
     "IMPORT_NO_BUILDING": "No building.",
@@ -1437,9 +1437,9 @@
     "ALSO_LINKED_NOT_LIST": "Tick the spots again: only spots this unit comes with can change with it.",
     "ALSO_LINKED_NOT_LINKED": "Tick the spots again: only spots this unit comes with can change with it.",
     "ALSO_LINKED_NEEDS_STATUS": "Spots can only follow a change of this unit’s status.",
-    "LIMIT_BELOW_USED": "This residence already has {{used}} buildings, so the limit can’t be lower.",
+    "LIMIT_BELOW_USED": "This project already has {{used}} buildings, so the limit can’t be lower.",
     "GRANT_EMPTY": "Give at least 1 month.",
-    "AGENCY_NOT_SUBSCRIBED": "This agency has no active subscription, so it has no free residences to add to.",
+    "AGENCY_NOT_SUBSCRIBED": "This agency has no active subscription, so it has no free projects to add to.",
     "status": {
       "badRequest": "Something in the form isn’t valid. Check it and try again.",
       "forbidden": "Your role is not allowed to make this change.",
@@ -1453,7 +1453,7 @@
     "conflict": {
       "listing_not_controlled_by_caller": "You don’t manage this listing, so you can’t link it.",
       "listing_archived_or_sold": "This listing is sold or rented, so it can’t be linked.",
-      "unit_in_other_development": "This unit belongs to another residence.",
+      "unit_in_other_development": "This unit belongs to another project.",
       "already_attached_to_this_unit": "This listing is already linked to this unit.",
       "listing_already_attached_elsewhere": "This listing is linked to another unit. Linking it here moves it."
     },
@@ -1461,9 +1461,9 @@
     "SOCIAL_HOST": "This must be a link to {{network}}.",
     "ENTRANCE_NAME_TAKEN": "This building already has an entrance called “{{name}}”.",
     "ENTRANCE_IN_USE": "{{count}} units still use this entrance. Move them to another entrance first.",
-    "RESIDENCE_GALLERY_FULL": "A residence can have at most {{max}} photos. {{remaining}} more can be added.",
+    "RESIDENCE_GALLERY_FULL": "A project can have at most {{max}} photos. {{remaining}} more can be added.",
     "GALLERY_ORDER_INVALID": "The photos changed meanwhile. Reload the page and try again.",
-    "BUILDER_NOT_FOUND": "This residence has not introduced its builder yet.",
+    "BUILDER_NOT_FOUND": "This project has not introduced its builder yet.",
     "BUSINESS_NOT_FOUND": "This company is not one of your Business Directory listings. Pick one you own.",
     "CODE_IN_USE": "This code was used, so it stays for the records. Switch it off instead.",
     "CODE_NOT_FOUND": "This code no longer exists. Reload the page.",
@@ -1473,11 +1473,11 @@
   "notices": {
     "trialEndsSoon": {
       "title": "{{name}}: free trial ends soon",
-      "message": "Days left before {{name}} goes offline: {{days}}. Buy a Residence Pass to keep it public."
+      "message": "Days left before {{name}} goes offline: {{days}}. Buy a Project Pass to keep it public."
     },
     "trialEnded": {
       "title": "{{name}} is offline",
-      "message": "The free trial of {{name}} has ended. Buy a Residence Pass to put it back online."
+      "message": "The free trial of {{name}} has ended. Buy a Project Pass to put it back online."
     },
     "agencyGrace": {
       "title": "{{name}}: renew your agency plan",
@@ -1494,7 +1494,7 @@
   },
   "builder": {
     "heading": "The builder",
-    "intro": "The company building this residence. Buyers see it at the top of the residence page, with its banner, logo and contacts.",
+    "intro": "The company building this project. Buyers see it at the top of the project page, with its banner, logo and contacts.",
     "name": "Company name",
     "tagline": "Tagline",
     "taglinePlaceholder": "e.g. Building homes in Skopje since 2004",
@@ -1532,12 +1532,12 @@
     "aboutHeading": "About {{name}}",
     "officeContact": "Office and contact",
     "openInMaps": "Open in Maps",
-    "residencesHeading": "Residences by {{name}}",
-    "thisResidence": "This residence",
-    "residencesLoading": "Loading their other residences…",
-    "residencesError": "Their other residences could not be loaded.",
+    "residencesHeading": "Projects by {{name}}",
+    "thisResidence": "This project",
+    "residencesLoading": "Loading their other projects…",
+    "residencesError": "Their other projects could not be loaded.",
     "backTo": "Back to {{name}}",
-    "noProfile": "This residence has not introduced its builder yet.",
+    "noProfile": "This project has not introduced its builder yet.",
     "seeHomes": "See the homes in {{name}}",
     "companyLabel": "The company",
     "companyBy": "By",
@@ -1591,7 +1591,7 @@
   },
   "gallery": {
     "heading": "Photos",
-    "hint": "Shown on the residence page after the cover. Up to {{max}} photos — JPG, PNG, WebP or AVIF, 10 MB each.",
+    "hint": "Shown on the project page after the cover. Up to {{max}} photos — JPG, PNG, WebP or AVIF, 10 MB each.",
     "count": "{{n}} of {{max}}",
     "add": "Add photos",
     "uploading": "Uploading…",
@@ -1599,7 +1599,7 @@
     "moveEarlier": "Move photo {{n}} earlier",
     "moveLater": "Move photo {{n}} later",
     "remove": "Remove photo {{n}}",
-    "removeMessage": "The photo is removed from the residence page.",
+    "removeMessage": "The photo is removed from the project page.",
     "showAll": "Photos ({{n}})",
     "open": "Open photo {{n}} of {{total}}"
   },
@@ -1607,16 +1607,16 @@
     "headline": "Find your home in {{name}}",
     "priceFrom": "From {{price}}",
     "hint": "Hover the building and choose an apartment",
-    "back": "All residences",
-    "nav": "Residence",
+    "back": "All new builds",
+    "nav": "Project",
     "cta": "View apartments"
   },
   "builderBusiness": {
     "title": "Company in the Business Directory",
-    "intro": "Linked, buyers see its details and page; its page lists this residence. Only companies you own can be linked.",
+    "intro": "Linked, buyers see its details and page; its page lists this project. Only companies you own can be linked.",
     "pick": "Your company",
     "link": "Link company",
-    "none": "You have no company in the Business Directory yet. Add it once and link it to all your residences.",
+    "none": "You have no company in the Business Directory yet. Add it once and link it to all your projects.",
     "add": "Add your company",
     "loadError": "Your businesses could not be loaded.",
     "notLinked": "Not linked to a Business Directory company.",
@@ -1628,7 +1628,7 @@
   },
   "story": {
     "figures": {
-      "label": "The residence in numbers",
+      "label": "The project in numbers",
       "homes": "Homes",
       "available": "Available now",
       "floors": "Storeys",
@@ -1684,7 +1684,7 @@
       "eyebrow": "Get in touch",
       "title": "Find your {{accent}} in {{name}}",
       "accent": "new home",
-      "lead": "Browse the homes that are still available, or talk to the sales team. They will gladly answer every question about the residence.",
+      "lead": "Browse the homes that are still available, or talk to the sales team. They will gladly answer every question about the project.",
       "contact": "Your contact",
       "callUs": "Call the sales team",
       "callNow": "Call now"
@@ -1742,7 +1742,7 @@
   },
   "profile": {
     "save": "Save",
-    "saved": "Saved. Buyers see it on the residence page.",
+    "saved": "Saved. Buyers see it on the project page.",
     "full": "This list is full.",
     "remove": "Remove line {{n}}",
     "choose": "Choose…",
@@ -1758,7 +1758,7 @@
     },
     "specs": {
       "title": "Specifications & finishes",
-      "intro": "How the residence is built: windows, heating, façade, insulation, lifts, seismic class… Buyers compare these between projects.",
+      "intro": "How it is built: windows, heating, façade, insulation, lifts, seismic class… Buyers compare these between projects.",
       "text": "What it is",
       "placeholder": "e.g. Triple-glazed PVC windows, Rehau",
       "add": "Add a specification",
@@ -1785,14 +1785,14 @@
     },
     "milestones": {
       "title": "Construction timeline",
-      "intro": "What is done and what comes next, month by month. Add a photo from the residence gallery to show the progress.",
+      "intro": "What is done and what comes next, month by month. Add a photo from the project gallery to show the progress.",
       "name": "Milestone",
       "placeholder": "e.g. Foundations finished",
       "month": "Month",
       "note": "Note (optional)",
       "done": "Done",
       "add": "Add a milestone",
-      "noPhotos": "Add photos to the residence gallery to show them here.",
+      "noPhotos": "Add photos to the project gallery to show them here.",
       "photoN": "Photo {{n}}",
       "noPhoto": "No photo",
       "photo": "Photo for milestone {{n}}"
@@ -1810,7 +1810,7 @@
     },
     "nearby": {
       "title": "What's nearby",
-      "intro": "Schools, shops, the centre, the beach… and how long it takes to get there. Shown next to the map on the residence page.",
+      "intro": "Schools, shops, the centre, the beach… and how long it takes to get there. Shown next to the map on the project page.",
       "kind": "Place",
       "name": "Name (optional)",
       "nameRequired": "Name",
@@ -1818,8 +1818,8 @@
       "mode": "By",
       "add": "Add a place",
       "suggest": "Suggest places from the map",
-      "noPin": "Set the residence’s position on the map (Details & settings) to get suggestions.",
-      "loading": "Looking around the residence…",
+      "noPin": "Set the project’s position on the map (Details & settings) to get suggestions.",
+      "loading": "Looking around the project…",
       "failed": "The map places could not be loaded. You can still add places yourself.",
       "none": "No other places were found within about 1.5 km.",
       "estimate": "Times are estimated from the distance. Check them before saving.",

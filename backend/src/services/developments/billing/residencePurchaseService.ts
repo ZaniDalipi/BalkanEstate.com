@@ -63,7 +63,7 @@ async function extraPeriodEnd(dev: IDevelopment, now: Date): Promise<Date> {
   if (access.state === 'active' && dev.billing.paidUntil) return dev.billing.paidUntil;
   if (access.state === 'agency' && dev.billing.agencyUntil) return dev.billing.agencyUntil;
   if (access.state === 'included' && dev.billing.includedUntil) return dev.billing.includedUntil;
-  throw new BillingError('PASS_REQUIRED', 'Extra buildings are added to a Residence Pass. Buy the pass first.');
+  throw new BillingError('PASS_REQUIRED', 'Extra buildings are added to a Project Pass. Buy the pass first.');
 }
 
 interface ApplyInput {
@@ -125,7 +125,7 @@ export async function checkout(
   const valid = discount?.isValid(String(actorId), productId, price.amount);
   // Residence codes must name a residence product: general subscription codes don't apply.
   if (!discount || !valid?.valid || !discount.applicablePlans?.includes(productId)) {
-    throw new BillingError('COUPON_INVALID', valid?.reason ?? 'This code is not valid for residences.', discount ? couponReason(valid?.valid ? undefined : valid?.reason, discount.minPurchaseAmount) : { reason: 'unknown' }, 400);
+    throw new BillingError('COUPON_INVALID', valid?.reason ?? 'This code is not valid for new-build projects.', discount ? couponReason(valid?.valid ? undefined : valid?.reason, discount.minPurchaseAmount) : { reason: 'unknown' }, 400);
   }
   const off = discount.calculateDiscount(price.amount);
   const remaining = Math.round((price.amount - off) * 100) / 100;

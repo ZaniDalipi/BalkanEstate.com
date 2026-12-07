@@ -1,9 +1,9 @@
 {
-  "title": "Rezidencije i projekti",
+  "title": "Novogradnja",
   "subtitle": "Kreirajte i upravljajte stambenim projektima",
   "nav": {
     "dashboard": "Moji projekti",
-    "explore": "Istražite rezidencije"
+    "explore": "Istraži novogradnju"
   },
   "list": {
     "empty": "Još nemate nijedan projekat.",
@@ -13,12 +13,12 @@
     "open": "Otvori"
   },
   "public": {
-    "title": "Rezidencije",
-    "empty": "Još nema objavljenih rezidencija.",
+    "title": "Novogradnja",
+    "empty": "Još nema objavljenih projekata.",
     "available_one": "{{count}} jedinica dostupna",
     "available_other": "{{count}} jedinica dostupno",
     "viewDetails": "Pogledaj detalje",
-    "backToList": "Nazad na rezidencije",
+    "backToList": "Nazad na novogradnju",
     "subtitle": "Istražite nove stambene projekte širom Balkana."
   },
   "status": {
@@ -52,7 +52,7 @@
     "title": "Kreirajte projekat",
     "basics": "Osnovni podaci",
     "name": "Naziv projekta",
-    "namePlaceholder": "npr. Seaside Residences",
+    "namePlaceholder": "npr. Seaside Gardens",
     "description": "Opis",
     "country": "Država",
     "city": "Grad",
@@ -261,27 +261,27 @@
     "errArea": "Minimalna površina ne može premašiti maksimalnu."
   },
   "suggest": {
-    "heading": "Da li je ovaj dom dio rezidencije?",
-    "subtitle": "Pronašli smo projekte u blizini ove lokacije. Povežite svoj oglas da ga kupci otkriju unutar rezidencije.",
+    "heading": "Je li ovaj dom dio projekta novogradnje?",
+    "subtitle": "Pronašli smo projekte novogradnje u blizini ove lokacije. Povežite oglas da ga kupci otkriju unutar projekta.",
     "distanceKm": "{{km}} km udaljeno",
     "match": "{{score}}% podudaranje",
-    "attach": "Poveži s ovom rezidencijom",
+    "attach": "Poveži s ovim projektom",
     "attached": "Povezano",
     "attaching": "Povezivanje…",
     "request": "Zatraži pristup",
     "requesting": "Slanje zahtjeva…",
     "requested": "Pristup zatražen",
-    "requestHint": "Vi ne upravljate ovom rezidencijom — zatražit ćemo odobrenje od vlasnika.",
-    "saveFirst": "Prvo sačuvajte oglas, zatim ga povežite s rezidencijom.",
-    "none": "Nema rezidencija u blizini ove lokacije.",
-    "error": "Nije moguće učitati obližnje rezidencije.",
-    "viewResidence": "Pogledaj rezidenciju",
+    "requestHint": "Ne upravljate ovim projektom — zamolit ćemo vlasnika da odobri povezivanje.",
+    "saveFirst": "Prvo sačuvajte oglas, a zatim ga povežite s projektom.",
+    "none": "Nema projekata u blizini ove lokacije.",
+    "error": "Projekte u blizini nije moguće učitati.",
+    "viewResidence": "Pogledaj projekat",
     "onApartment": "Na stanu {{unit}} · {{building}}",
-    "residenceOnly": "Povezano s rezidencijom, još ne sa stanom",
+    "residenceOnly": "Povezano s projektom, još ne sa stanom",
     "changeApartment": "Promijeni stan",
     "chooseApartment": "Odaberi stan",
-    "linkResidenceOnly": "Poveži samo s rezidencijom",
-    "chooseHint": "Odaberite stan kako bi ga kupci pronašli na njemu u pregledniku rezidencije.",
+    "linkResidenceOnly": "Poveži samo s projektom",
+    "chooseHint": "Odaberite stan da kupci pronađu ovaj oglas na njemu u pregledu projekta.",
     "attachAnyway": "Ipak priloži"
   },
   "filters": {
@@ -305,10 +305,10 @@
     "bedrooms_other": "{{count}} spavaćih soba",
     "studio": "Garsonjera",
     "floor": "Sprat",
-    "heading": "Interaktivni pregled rezidencije",
+    "heading": "Interaktivni pregled projekta",
     "regions": "Stanovi i zgrade",
     "breadcrumb": "Navigacija pregleda",
-    "residence": "Rezidencija",
+    "residence": "Projekat",
     "explore": "Istraži",
     "legend": "Legenda dostupnosti",
     "views": "Pogledi kamere",
@@ -661,17 +661,17 @@
       "invalid_label": "Oznaka je predugačka"
     },
     "linkHelp": {
-      "building": "Otvara tu zgradu. Koristite na slici rezidencije: kupci kliknu na zgradu da vide njene slike (ili stanove po spratovima).",
+      "building": "Otvara tu zgradu. Koristite na slici projekta: kupci kliknu zgradu da vide njene slike (ili njene stanove sprat po sprat).",
       "floor": "Otvara sliku tog sprata, npr. tlocrt na kojem je svaki stan klikabilan.",
-      "unit": "Stan iz vašeg Inventara. Kartica prikazuje broj, sprat, m², spavaće sobe, cijenu i trenutni status; klik otvara detalje. Koristite za stanove koje prodajete u ovoj rezidenciji.",
+      "unit": "Stan iz vašeg Inventara. Kartica prikazuje broj, sprat, m², spavaće sobe, cijenu i trenutni status; klik otvara detalje. Koristite ovo za stanove koje prodajete u ovom projektu.",
       "listing": "Objavljeni oglas na BalkanEstate (npr. stan u preprodaji). Kartica prikazuje fotografiju, cijenu, m², sprat i sobe; klik otvara stranicu oglasa. Da prikažete oglas na jednom od svojih stanova, povežite područje sa jedinicom i priložite oglas toj jedinici.",
       "entrance": "Označava ulaz u zgradu. Prikazuje oznaku, ali ništa ne otvara.",
       "entranceDoor": "Označava vrata oznakom u boji njihove vrste. Kupci vide vrstu, pristup bez stepenica i koliko stanova ulaz opslužuje, i mogu prikazati te stanove."
     },
     "guide": {
-      "title": "Kako radi: slika rezidencije, zgrade, jedinice i oglasi",
+      "title": "Kako radi: slika projekta, zgrade, jedinice i oglasi",
       "show": "Prikaži",
-      "step1": "Odaberite “Situacioni plan (iz zraka)”, učitajte jednu sliku cijele rezidencije i nacrtajte područje oko svake zgrade → Povezuje se sa: Zgrada.",
+      "step1": "Odaberite „Plan lokacije (iz zraka)”, otpremite jednu sliku cijelog projekta i nacrtajte područje oko svake zgrade → Vodi na: Zgrada.",
       "step2": "Odaberite zgradu, dodajte jednu ili više slika (prednja, zadnja…) i nacrtajte područje preko svakog stana → Povezuje se sa: Jedinica.",
       "step3": "Jedinice su stanovi u kartici Inventar (broj, sprat, m², cijena, status). Ako se stan oglašava i kao oglas, priložite oglas jedinici u Povezanim oglasima.",
       "step4": "Sačuvajte nacrt, zatim Objavite. Kupci pređu mišem preko područja da vide karticu i kliknu da ga otvore.",
@@ -947,8 +947,8 @@
     },
     "overview": {
       "status": "Status",
-      "publishedHint": "Kupci mogu pronaći ovu rezidenciju.",
-      "draftHint": "Samo vaš tim može vidjeti ovu rezidenciju.",
+      "publishedHint": "Kupci mogu pronaći ovaj projekat.",
+      "draftHint": "Samo vaš tim vidi ovaj projekat.",
       "units": "Jedinice",
       "total": "Ukupno"
     },
@@ -984,12 +984,12 @@
       "heading": "Postavke istraživača",
       "allowInquiries": "Primaj upite za jedinice bez oglasa",
       "allowInquiriesHint": "Kupci vas mogu kontaktirati iz panela stana. Upiti stižu u vaš inbox.",
-      "allowInquiriesPage": "Kontakt obrazac na kraju stranice rezidencije koristi istu postavku."
+      "allowInquiriesPage": "Kontakt forma na kraju stranice projekta koristi istu postavku."
     }
   },
   "activity": {
     "title": "Aktivnost",
-    "subtitle": "Sve promjene koje je vaš tim napravio na ovoj rezidenciji, najnovije prve.",
+    "subtitle": "Svaka promjena koju je vaš tim napravio na ovom projektu, najnovije prvo.",
     "filterLabel": "Filtriraj aktivnost",
     "filters": {
       "all": "Sve",
@@ -1047,30 +1047,30 @@
       "building_delete": "Obrisana zgrada",
       "floor_delete": "Obrisan sprat",
       "unit_import": "Uvezene jedinice iz tabele",
-      "billing_purchase": "Kupljen paket rezidencije ili zgrade",
-      "billing_grant": "Paket rezidencije dodijelio BalkanEstate"
+      "billing_purchase": "Kupljen paket projekta ili zgrade",
+      "billing_grant": "Paket projekta dodijelio BalkanEstate"
     }
   },
   "details": {
-    "heading": "Detalji rezidencije",
-    "intro": "Šta kupci vide o ovoj rezidenciji.",
+    "heading": "Detalji projekta",
+    "intro": "Šta kupci vide o ovom projektu.",
     "readOnly": "Samo vlasnici i administratori mogu mijenjati ove detalje.",
-    "about": "O rezidenciji",
+    "about": "O projektu",
     "completion": "Očekivani završetak",
     "description": "Opis",
     "location": "Lokacija",
     "municipality": "Općina / područje",
     "lat": "Geografska širina",
     "lng": "Geografska dužina",
-    "coordinatesHelper": "Popunjeno prema gradu. Prevucite oznaku na mapi ili ih upišite da tačno postavite rezidenciju.",
+    "coordinatesHelper": "Popunjeno prema gradu. Prevucite oznaku na mapi ili ih upišite da tačno postavite projekat.",
     "amenities": "Sadržaji",
     "amenityPlaceholder": "npr. Podzemna garaža",
     "addAmenity": "Dodaj",
     "removeAmenity": "Ukloni {{name}}",
-    "amenitiesHelper": "Prikazuju se na stranici rezidencije. Pritisnite Enter nakon svakog.",
+    "amenitiesHelper": "Prikazuje se na stranici projekta. Pritisnite Enter nakon svake stavke.",
     "amenitiesFull": "Možete navesti do {{max}} sadržaja.",
     "contact": "Kontakt za prodaju",
-    "contactHelper": "Ko odgovara na prodajna pitanja o ovoj rezidenciji. Sva polja su opcionalna.",
+    "contactHelper": "Ko odgovara na prodajna pitanja o ovom projektu. Sva polja su neobavezna.",
     "contactName": "Ime",
     "contactEmail": "E-pošta",
     "contactPhone": "Telefon",
@@ -1078,16 +1078,16 @@
     "discard": "Odbaci",
     "save": "Sačuvaj detalje",
     "saving": "Čuvanje…",
-    "saved": "Detalji rezidencije su ažurirani.",
+    "saved": "Detalji projekta su ažurirani.",
     "yearBuilt": "Godina izgradnje",
-    "pinTitle": "Označite rezidenciju na mapi",
+    "pinTitle": "Označite projekat na mapi",
     "pinNeedsCity": "Odaberite grad da postavite oznaku na mapi."
   },
   "listingResidence": {
-    "partOf": "Dio rezidencije {{name}}",
+    "partOf": "Dio projekta {{name}}",
     "apartment": "Stan {{number}}",
-    "viewApartment": "Pogledajte u rezidenciji",
-    "viewResidence": "Pogledaj rezidenciju"
+    "viewApartment": "Pogledaj u projektu",
+    "viewResidence": "Pogledaj projekat"
   },
   "import": {
     "open": "Uvezi iz tabele",
@@ -1168,7 +1168,7 @@
     },
     "dropHintXlsx": "Excel (.xlsx) ili CSV — direktno iz Excela, Google Sheets ili Numbers. Kolone mogu biti bilo kojim redom i na bilo kojem jeziku; prepoznajemo ih.",
     "sheet": "Radni list",
-    "buildingLimit": "Ova datoteka dodaje {{n}} novih zgrada, a ova rezidencija može imati {{limit}} (još {{allowed}}). Otključajte još zgrada na kartici Pregled ili koristite postojeće nazive zgrada.",
+    "buildingLimit": "Ova datoteka dodaje {{n}} novih zgrada, ali ovaj projekat može imati {{limit}} (još {{allowed}}). Otključajte više zgrada na kartici Pregled ili koristite postojeće nazive zgrada.",
     "doneEntrances": "Novi ulazi: {{n}}",
     "titleFor": "Uvezi jedinice u {{building}}",
     "openFor": "Uvezi jedinice u {{building}}",
@@ -1204,7 +1204,7 @@
     "noneFit": "Još nijedan stan u prodaji ne odgovara iznosu {{budget}}. Najpovoljniji stan ovdje:",
     "noneOnSale": "Trenutno nema stanova u prodaji s javnom cijenom.",
     "bargainLocation": "{{pct}}% ispod prosjeka za {{place}} po m²",
-    "bargainResidence": "{{pct}}% ispod prosjeka ove rezidencije po m²",
+    "bargainResidence": "{{pct}}% ispod prosjeka ovog projekta po m²",
     "bargain": "Povoljno",
     "show": "Odvedi me tamo",
     "teaserBargain": "Povoljna ponuda: {{unit}} košta {{price}}, {{reason}}.",
@@ -1224,7 +1224,7 @@
     "state": {
       "none": "Još nije objavljeno",
       "trial": "Besplatna proba",
-      "active": "Paket rezidencije",
+      "active": "Paket projekta",
       "included": "Uključeno u vaš plan",
       "expired": "Proba je završena",
       "agency": "Besplatno uz plan agencije"
@@ -1236,20 +1236,20 @@
       "trial_other": "Javno još {{count}} dana (do {{date}}). Kupite paket da ostane online.",
       "active": "Javno do {{date}}.",
       "included": "Pokriveno vašim planom do {{date}}.",
-      "expired": "Kupci ne vide ovu rezidenciju. Kupite paket da je vratite online.",
-      "noTrial": "Za objavu ove rezidencije potreban je paket rezidencije.",
+      "expired": "Kupci ne vide ovaj projekat. Kupite paket da ga vratite online.",
+      "noTrial": "Za objavu ovog projekta potreban je paket projekta.",
       "agency": "Besplatno dok je pretplata agencije aktivna.",
       "agencyGrace": "Pretplata agencije je istekla. Javno do {{date}}; obnovite da ostane online.",
-      "agencyFree": "Objava koristi jednu od besplatnih rezidencija agencije ove godine (preostalo {{left}})."
+      "agencyFree": "Objava koristi jedan od besplatnih projekata vaše agencije ove godine (preostalo {{left}})."
     },
     "refusal": {
-      "passRequired": "Besplatna proba je završena. Kupite paket rezidencije da biste je objavili.",
-      "trialInProgress": "Druga vaša rezidencija je na besplatnoj probi. Kupite paket da odmah objavite ovu.",
+      "passRequired": "Besplatna proba je završila. Kupite paket projekta za objavu.",
+      "trialInProgress": "Drugi vaš projekat je na besplatnoj probi. Kupite paket da odmah objavite ovaj.",
       "trialLimit": "Iskoristili ste sve besplatne probe. Kupite paket da biste objavili.",
-      "buildingLimit": "Ova rezidencija može imati {{limit}} zgrada. Otključajte još da dodate novu.",
+      "buildingLimit": "Ovaj projekat može imati {{limit}} zgrada. Otključajte više da dodate još jednu.",
       "paymentSoonAmount": "Još je za platiti {{amount}}. Plaćanje se dogovara direktno s nama; unesite kod koji to pokriva.",
       "paymentSoon": "Plaćanje se dogovara direktno s nama. Unesite kod za otključavanje koji smo vam poslali.",
-      "couponInvalid": "Ovaj kod ne važi za rezidencije.",
+      "couponInvalid": "Ovaj kod ne važi za projekte novogradnje.",
       "coupon": {
         "unknown": "Takav kod ne postoji. Provjerite kako ste ga napisali.",
         "inactive": "Ovaj kod više nije aktivan.",
@@ -1258,8 +1258,8 @@
         "usedUp": "Ovaj kod je iskorišten.",
         "alreadyUsed": "Već ste iskoristili ovaj kod.",
         "minimum": "Ovaj kod traži kupovinu od najmanje {{min}}.",
-        "otherPlan": "Ovaj kod je za drugi paket, ne za rezidencije.",
-        "notResidence": "Ovaj kod ne važi za rezidencije."
+        "otherPlan": "Ovaj kod je za drugi plan, ne za projekte novogradnje.",
+        "notResidence": "Ovaj kod ne važi za projekte novogradnje."
       }
     },
     "code": {
@@ -1287,12 +1287,12 @@
       "code": "Kod {{code}}"
     },
     "done": {
-      "pass": "Paket rezidencije je aktivan",
-      "passMessage": "Vaša rezidencija je ponovo javna.",
+      "pass": "Paket projekta aktivan",
+      "passMessage": "Vaš projekat je ponovo javan.",
       "extra": "Zgrade su otključane",
       "extraMessage": "Sada možete dodati još zgrada."
     },
-    "buyPass": "Kupi paket rezidencije",
+    "buyPass": "Kupi paket projekta",
     "renew": "Obnovi paket",
     "unlockBuildings": "Otključaj još zgrada",
     "unlock": "Otključaj",
@@ -1300,57 +1300,57 @@
     "paymentsSoon": "Online plaćanje stiže uskoro. Ako imate kod za otključavanje od nas, unesite ga ispod.",
     "buildingsUsed": "Zgrade",
     "usedOf": "{{used}} od {{limit}}",
-    "askOwner": "Samo vlasnik rezidencije može kupiti paket.",
-    "askOwnerBuildings": "Zamolite vlasnika rezidencije da otključa još zgrada.",
+    "askOwner": "Samo vlasnik projekta može kupiti paket.",
+    "askOwnerBuildings": "Zamolite vlasnika projekta da otključa više zgrada.",
     "unlockOne": "Otključaj još 1 zgradu · {{price}}",
     "limit": {
-      "needPass": "Ova rezidencija ima svojih {{limit}} zgrada. Dodatne zgrade se dodaju na paket rezidencije.",
-      "reached": "Ova rezidencija ima svih {{limit}} svojih zgrada."
+      "needPass": "Ovaj projekat ima svojih {{limit}} zgrada. Dodatne zgrade se dodaju na paket projekta.",
+      "reached": "Ovaj projekat ima svih {{limit}} zgrada."
     },
     "banner": {
-      "offline": "Ova rezidencija je offline: besplatna proba je završena. Kupci je ne vide dok ne kupite paket rezidencije.",
-      "endingSoon_one": "Besplatna proba ističe za {{count}} dan. Kupite paket rezidencije da ova rezidencija ostane online.",
-      "endingSoon_few": "Besplatna proba ističe za {{count}} dana. Kupite paket rezidencije da ova rezidencija ostane online.",
-      "endingSoon_other": "Besplatna proba ističe za {{count}} dana. Kupite paket rezidencije da ova rezidencija ostane online.",
-      "agencyGrace_one": "Pretplata agencije je istekla. Ova rezidencija ide offline za {{count}} dan ako ne obnovite.",
-      "agencyGrace_few": "Pretplata agencije je istekla. Ova rezidencija ide offline za {{count}} dana ako ne obnovite.",
-      "agencyGrace_other": "Pretplata agencije je istekla. Ova rezidencija ide offline za {{count}} dana ako ne obnovite."
+      "offline": "Ovaj projekat je offline: besplatna proba je završila. Kupci ga ne vide dok ne kupite paket projekta.",
+      "endingSoon_one": "Besplatna proba ističe za {{count}} dan. Kupite paket projekta da ovaj projekat ostane online.",
+      "endingSoon_few": "Besplatna proba ističe za {{count}} dana. Kupite paket projekta da ovaj projekat ostane online.",
+      "endingSoon_other": "Besplatna proba ističe za {{count}} dana. Kupite paket projekta da ovaj projekat ostane online.",
+      "agencyGrace_one": "Pretplata vaše agencije je istekla. Ovaj projekat odlazi offline za {{count}} dan ako je ne obnovite.",
+      "agencyGrace_few": "Pretplata vaše agencije je istekla. Ovaj projekat odlazi offline za {{count}} dana ako je ne obnovite.",
+      "agencyGrace_other": "Pretplata vaše agencije je istekla. Ovaj projekat odlazi offline za {{count}} dana ako je ne obnovite."
     },
-    "publishedOffline": "Objavljeno, ali offline dok se ne kupi paket rezidencije.",
+    "publishedOffline": "Objavljeno, ali offline dok se ne kupi paket projekta.",
     "publishWithPass": "Kupi paket i objavi",
     "publishTrial": "Objavi · besplatno {{days}} dana",
-    "createNote": "Postavljanje je besplatno. Objavljivanje pokreće besplatnu probu od 15 dana; nakon nje paket rezidencije je drži online.",
+    "createNote": "Postavljanje je besplatno. Objava pokreće besplatnu probu od 15 dana; nakon nje paket projekta ga drži online.",
     "publishAgency": "Objavi · besplatno uz plan agencije",
     "arrange": {
       "title": "Kako platiti",
       "body": "Ne primamo online plaćanja. Plaćanje dogovaramo direktno s vama: pišite nam, zajedno potvrdimo detalje i pošaljemo vam kod za otključavanje koji unosite ispod.",
       "emailAria": "Pišite na {{email}} u vezi s ovom kupovinom",
-      "mailBody": "Zdravo,\n\nŽelim kupiti: {{item}} ({{price}}).\nRezidencija: {{link}}\n\nHvala.",
+      "mailBody": "Zdravo,\n\nŽelim kupiti: {{item}} ({{price}}).\nProjekat: {{link}}\n\nHvala.",
       "extraItem": "Dodatne zgrade: {{n}}",
       "copy": "Kopiraj adresu",
       "copied": "Kopirano",
       "copyFailed": "Kopiranje nije uspjelo. Označite {{email}} iznad ili pišite na nju iz svoje aplikacije za e-poštu.",
-      "passItem": "Paket rezidencije",
+      "passItem": "Paket projekta",
       "withCode": "s kodom {{code}}"
     }
   },
   "pricingSection": {
-    "title": "Rezidencije",
+    "title": "Novogradnja",
     "subtitle": "Za investitore i agencije koje prodaju novogradnju.",
     "step1": "Postavite besplatno",
     "step1Text": "Zgrade, spratovi, stanovi i interaktivni pregled.",
     "step2": "Objavite: {{days}} dana besplatno",
     "step2Text": "Kupci je odmah pronalaze.",
-    "step3": "Paket rezidencije · {{price}}",
+    "step3": "Paket projekta · {{price}}",
     "step3Text": "{{months}} mjeseci online, {{n}} zgrada uključeno.",
     "extra": "Dodatne zgrade: {{price}} po zgradi, do kraja perioda paketa.",
-    "premium": "Pro uključuje {{pro}} rezidenciju. Dodatni paketi su {{pct}}% jeftiniji.",
-    "cta": "Kreiraj rezidenciju",
-    "agency": "Agencije: {{n}} besplatna rezidencija svake godine pretplate, javna dok traje pretplata."
+    "premium": "Pro uključuje {{pro}} projekat. Dodatni paketi su {{pct}}% jeftiniji.",
+    "cta": "Kreiraj projekat",
+    "agency": "Agencije: {{n}} besplatan projekat svake godine pretplate, javan dok traje pretplata."
   },
   "share": {
     "button": "Podijeli",
-    "title": "Podijeli ovu rezidenciju",
+    "title": "Podijeli ovaj projekat",
     "previewAlt": "{{name}} s označenim zgradama, kako izgleda kad se podijeli",
     "hint": "Kad se objavi na društvenim mrežama, link prikazuje ovu sliku.",
     "text": "{{name}} – novi stanovi u {{place}}"
@@ -1401,7 +1401,7 @@
     "FLOOR_NOT_FOUND": "Ovaj sprat više ne postoji. Ponovo učitajte stranicu.",
     "IMAGE_NOT_FOUND": "Ova slika je već uklonjena. Ponovo učitajte stranicu.",
     "LISTING_NOT_FOUND": "Ovaj oglas više ne postoji.",
-    "RESIDENCE_NOT_FOUND": "Ova rezidencija više ne postoji. Ponovo učitajte stranicu.",
+    "RESIDENCE_NOT_FOUND": "Ovaj projekat više ne postoji. Ponovo učitajte stranicu.",
     "AGENCY_NOT_FOUND": "Ova agencija više ne postoji. Ponovo učitajte stranicu.",
     "VIEW_NOT_FOUND": "Ovaj prikaz više ne postoji. Ponovo učitajte stranicu.",
     "UNIT_NUMBER_TAKEN": "Jedinica {{number}} ovdje već postoji. Koristite drugi broj.",
@@ -1409,9 +1409,9 @@
     "NO_CHANGES": "Nema šta da se sačuva: nijedno polje nije promijenjeno.",
     "FORBIDDEN_FIELDS": "Vaša uloga ne dozvoljava izmjenu nekih od ovih polja.",
     "FORBIDDEN": "Vaša uloga ne dozvoljava ovu izmjenu.",
-    "NOT_TEAM_MEMBER": "Niste u timu ove rezidencije. Zamolite vlasnika da vas doda.",
+    "NOT_TEAM_MEMBER": "Niste u timu ovog projekta. Zamolite vlasnika da vas doda.",
     "NOT_SIGNED_IN": "Vaša sesija je istekla. Ponovo se prijavite.",
-    "AGENCY_NOT_YOURS": "Samo vlasnik ili administratori agencije mogu kreirati rezidencije za nju.",
+    "AGENCY_NOT_YOURS": "Samo vlasnik ili administratori agencije mogu kreirati projekte za nju.",
     "IMPORT_EMPTY": "Datoteka nema redova za uvoz.",
     "IMPORT_TOO_MANY": "Najviše {{max}} redova po uvozu. Podijelite datoteku.",
     "IMPORT_NO_BUILDING": "Nema zgrade.",
@@ -1448,9 +1448,9 @@
     "ALSO_LINKED_NOT_LIST": "Ponovo označite mjesta: s ovom jedinicom mogu se promijeniti samo mjesta koja dolaze uz nju.",
     "ALSO_LINKED_NOT_LINKED": "Ponovo označite mjesta: s ovom jedinicom mogu se promijeniti samo mjesta koja dolaze uz nju.",
     "ALSO_LINKED_NEEDS_STATUS": "Mjesta mogu pratiti samo promjenu statusa ove jedinice.",
-    "LIMIT_BELOW_USED": "Ova rezidencija već ima {{used}} zgrada, pa ograničenje ne može biti niže.",
+    "LIMIT_BELOW_USED": "Ovaj projekat već ima {{used}} zgrada, pa ograničenje ne može biti niže.",
     "GRANT_EMPTY": "Dodijelite barem 1 mjesec.",
-    "AGENCY_NOT_SUBSCRIBED": "Ova agencija nema aktivnu pretplatu, pa nema besplatnih rezidencija kojima bi se dodalo.",
+    "AGENCY_NOT_SUBSCRIBED": "Ova agencija nema aktivnu pretplatu, pa nema besplatnih projekata za dopunu.",
     "status": {
       "badRequest": "Nešto u obrascu nije ispravno. Provjerite i pokušajte ponovo.",
       "forbidden": "Vaša uloga ne dozvoljava ovu izmjenu.",
@@ -1464,7 +1464,7 @@
     "conflict": {
       "listing_not_controlled_by_caller": "Ne upravljate ovim oglasom, pa ga ne možete povezati.",
       "listing_archived_or_sold": "Ovaj oglas je prodan ili izdan, pa se ne može povezati.",
-      "unit_in_other_development": "Ova jedinica pripada drugoj rezidenciji.",
+      "unit_in_other_development": "Ova jedinica pripada drugom projektu.",
       "already_attached_to_this_unit": "Ovaj oglas je već povezan s ovom jedinicom.",
       "listing_already_attached_elsewhere": "Ovaj oglas je povezan s drugom jedinicom. Ako ga povežete ovdje, premjestit će se."
     },
@@ -1472,9 +1472,9 @@
     "SOCIAL_HOST": "Ovo mora biti link na {{network}}.",
     "ENTRANCE_NAME_TAKEN": "Ova zgrada već ima ulaz pod nazivom „{{name}}”.",
     "ENTRANCE_IN_USE": "Ovaj ulaz još koristi jedinica: {{count}}. Prvo ih premjestite u drugi ulaz.",
-    "RESIDENCE_GALLERY_FULL": "Rezidencija može imati najviše {{max}} fotografija. Može se dodati još {{remaining}}.",
+    "RESIDENCE_GALLERY_FULL": "Projekat može imati najviše {{max}} fotografija. Može se dodati još {{remaining}}.",
     "GALLERY_ORDER_INVALID": "Fotografije su se u međuvremenu promijenile. Osvježite stranicu i pokušajte ponovo.",
-    "BUILDER_NOT_FOUND": "Ova rezidencija još nije predstavila investitora.",
+    "BUILDER_NOT_FOUND": "Ovaj projekat još nije predstavio svog investitora.",
     "BUSINESS_NOT_FOUND": "Ova kompanija nije među vašim unosima u Imeniku firmi. Odaberite onu koju posjedujete.",
     "CODE_IN_USE": "Ovaj kod je iskorišten, pa ostaje u evidenciji. Umjesto toga ga isključite.",
     "CODE_NOT_FOUND": "Ovaj kod više ne postoji. Ponovo učitajte stranicu.",
@@ -1484,11 +1484,11 @@
   "notices": {
     "trialEndsSoon": {
       "title": "{{name}}: besplatni probni period uskoro ističe",
-      "message": "Preostalo dana prije nego što {{name}} postane nedostupna: {{days}}. Kupite Paket rezidencije da ostane javna."
+      "message": "Preostalo dana prije nego {{name}} ode offline: {{days}}. Kupite paket projekta da ostane javan."
     },
     "trialEnded": {
       "title": "{{name}} nije dostupna",
-      "message": "Besplatni probni period za {{name}} je istekao. Kupite Paket rezidencije da je ponovo objavite."
+      "message": "Besplatna proba za {{name}} je završila. Kupite paket projekta da ga vratite online."
     },
     "agencyGrace": {
       "title": "{{name}}: obnovite paket agencije",
@@ -1505,7 +1505,7 @@
   },
   "builder": {
     "heading": "Investitor i izvođač",
-    "intro": "Kompanija koja gradi ovu rezidenciju. Kupci je vide na vrhu stranice rezidencije, sa banerom, logom i kontaktima.",
+    "intro": "Kompanija koja gradi ovaj projekat. Kupci je vide na vrhu stranice projekta, s banerom, logom i kontaktima.",
     "name": "Naziv kompanije",
     "tagline": "Slogan",
     "taglinePlaceholder": "npr. Gradimo domove u Skoplju od 2004.",
@@ -1543,12 +1543,12 @@
     "aboutHeading": "O kompaniji {{name}}",
     "officeContact": "Ured i kontakt",
     "openInMaps": "Otvori u Mapama",
-    "residencesHeading": "Rezidencije kompanije {{name}}",
-    "thisResidence": "Ova rezidencija",
-    "residencesLoading": "Učitavanje ostalih rezidencija…",
-    "residencesError": "Ostale rezidencije nije bilo moguće učitati.",
+    "residencesHeading": "Projekti investitora {{name}}",
+    "thisResidence": "Ovaj projekat",
+    "residencesLoading": "Učitavanje njihovih drugih projekata…",
+    "residencesError": "Njihove druge projekte nije moguće učitati.",
     "backTo": "Nazad na {{name}}",
-    "noProfile": "Ova rezidencija još nije predstavila investitora.",
+    "noProfile": "Ovaj projekat još nije predstavio svog investitora.",
     "seeHomes": "Pogledaj stanove u {{name}}",
     "companyLabel": "Kompanija",
     "companyBy": "Od",
@@ -1603,7 +1603,7 @@
   },
   "gallery": {
     "heading": "Fotografije",
-    "hint": "Prikazuju se na stranici rezidencije nakon naslovne. Do {{max}} fotografija — JPG, PNG, WebP ili AVIF, do 10 MB svaka.",
+    "hint": "Prikazuje se na stranici projekta nakon naslovne slike. Do {{max}} fotografija — JPG, PNG, WebP ili AVIF, do 10 MB svaka.",
     "count": "{{n}} od {{max}}",
     "add": "Dodaj fotografije",
     "uploading": "Otpremanje…",
@@ -1611,7 +1611,7 @@
     "moveEarlier": "Pomjeri fotografiju {{n}} naprijed",
     "moveLater": "Pomjeri fotografiju {{n}} nazad",
     "remove": "Ukloni fotografiju {{n}}",
-    "removeMessage": "Fotografija se uklanja sa stranice rezidencije.",
+    "removeMessage": "Fotografija je uklonjena sa stranice projekta.",
     "showAll": "Fotografije ({{n}})",
     "open": "Otvori fotografiju {{n}} od {{total}}"
   },
@@ -1619,16 +1619,16 @@
     "headline": "Pronađite svoj dom u {{name}}",
     "priceFrom": "Od {{price}}",
     "hint": "Pređite mišem preko zgrade i odaberite stan",
-    "back": "Sve rezidencije",
-    "nav": "Rezidencija",
+    "back": "Sva novogradnja",
+    "nav": "Projekat",
     "cta": "Pogledajte stanove"
   },
   "builderBusiness": {
     "title": "Kompanija u Imeniku firmi",
-    "intro": "Kad je povezana, kupci vide njene podatke i stranicu; njena stranica prikazuje ovu rezidenciju. Mogu se povezati samo kompanije koje posjedujete.",
+    "intro": "Kad je povezana, kupci vide njene detalje i stranicu; njena stranica prikazuje ovaj projekat. Mogu se povezati samo kompanije koje posjedujete.",
     "pick": "Vaša kompanija",
     "link": "Poveži kompaniju",
-    "none": "Još nemate kompaniju u Imeniku firmi. Dodajte je jednom i povežite sa svim svojim rezidencijama.",
+    "none": "Još nemate kompaniju u Poslovnom imeniku. Dodajte je jednom i povežite sa svim svojim projektima.",
     "add": "Dodajte svoju kompaniju",
     "loadError": "Vaše firme nije bilo moguće učitati.",
     "notLinked": "Nije povezano s kompanijom iz Imenika firmi.",
@@ -1640,7 +1640,7 @@
   },
   "story": {
     "figures": {
-      "label": "Rezidencija u brojkama",
+      "label": "Projekat u brojkama",
       "homes": "Stanovi",
       "available": "Trenutno dostupno",
       "floors": "Spratovi",
@@ -1694,9 +1694,9 @@
     },
     "cta": {
       "eyebrow": "Kontaktirajte nas",
-      "title": "Pronađite {{accent}} u rezidenciji {{name}}",
+      "title": "Pronađite {{accent}} u projektu {{name}}",
       "accent": "svoj novi dom",
-      "lead": "Pregledajte stanove koji su još dostupni ili razgovarajte s prodajnim timom. Rado će odgovoriti na svako pitanje o rezidenciji.",
+      "lead": "Pregledajte domove koji su još dostupni ili razgovarajte s prodajnim timom. Rado će odgovoriti na svako pitanje o projektu.",
       "contact": "Vaš kontakt",
       "callUs": "Pozovite prodajni tim",
       "callNow": "Pozovite odmah"
@@ -1754,7 +1754,7 @@
   },
   "profile": {
     "save": "Sačuvaj",
-    "saved": "Sačuvano. Kupci to vide na stranici rezidencije.",
+    "saved": "Sačuvano. Kupci to vide na stranici projekta.",
     "full": "Ova lista je puna.",
     "remove": "Ukloni red {{n}}",
     "choose": "Odaberite…",
@@ -1770,7 +1770,7 @@
     },
     "specs": {
       "title": "Specifikacije i završni radovi",
-      "intro": "Kako je rezidencija građena: prozori, grijanje, fasada, izolacija, liftovi, seizmička klasa… Kupci ovo upoređuju između projekata.",
+      "intro": "Kako je izgrađen: prozori, grijanje, fasada, izolacija, liftovi, seizmička klasa… Kupci ovo porede između projekata.",
       "text": "Šta je",
       "placeholder": "npr. PVC prozori s trostrukim staklom, Rehau",
       "add": "Dodaj specifikaciju",
@@ -1797,14 +1797,14 @@
     },
     "milestones": {
       "title": "Vremenski plan gradnje",
-      "intro": "Šta je urađeno i šta slijedi, mjesec po mjesec. Dodajte fotografiju iz galerije rezidencije da pokažete napredak.",
+      "intro": "Šta je gotovo i šta slijedi, mjesec po mjesec. Dodajte fotografiju iz galerije projekta da pokažete napredak.",
       "name": "Faza",
       "placeholder": "npr. Temelji završeni",
       "month": "Mjesec",
       "note": "Napomena (neobavezno)",
       "done": "Završeno",
       "add": "Dodaj fazu",
-      "noPhotos": "Dodajte fotografije u galeriju rezidencije da biste ih vidjeli ovdje.",
+      "noPhotos": "Dodajte fotografije u galeriju projekta da ih prikažete ovdje.",
       "photoN": "Fotografija {{n}}",
       "noPhoto": "Bez fotografije",
       "photo": "Fotografija za fazu {{n}}"
@@ -1822,7 +1822,7 @@
     },
     "nearby": {
       "title": "Šta je u blizini",
-      "intro": "Škole, prodavnice, centar, plaža… i koliko treba da se stigne. Prikazuje se pored mape na stranici rezidencije.",
+      "intro": "Škole, prodavnice, centar, plaža… i koliko treba da se stigne. Prikazuje se pored mape na stranici projekta.",
       "kind": "Mjesto",
       "name": "Naziv (neobavezno)",
       "nameRequired": "Naziv",
@@ -1830,8 +1830,8 @@
       "mode": "Način",
       "add": "Dodaj mjesto",
       "suggest": "Predloži mjesta s mape",
-      "noPin": "Postavite položaj rezidencije na mapi (Detalji i postavke) da dobijete prijedloge.",
-      "loading": "Tražimo oko rezidencije…",
+      "noPin": "Postavite položaj projekta na mapi (Detalji i postavke) da dobijete prijedloge.",
+      "loading": "Tražimo oko projekta…",
       "failed": "Mjesta s mape nisu učitana. Mjesta možete dodati i sami.",
       "none": "U krugu od oko 1,5 km nisu pronađena druga mjesta.",
       "estimate": "Vremena su procijenjena prema udaljenosti. Provjerite ih prije spremanja.",

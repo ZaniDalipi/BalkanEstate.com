@@ -44,7 +44,7 @@ export const ResidenceContactBand: React.FC<ResidenceContactBandProps> = ({ deve
             title={t('story.cta.title', { accent: ACCENT, name: development.name, defaultValue: 'Find your {{accent}} in {{name}}' })}
             accent={t('story.cta.accent', 'new home')}
             titleId="contact-heading"
-            lead={t('story.cta.lead', 'Browse the homes that are still available, or talk to the sales team. They will gladly answer every question about the residence.')}
+            lead={t('story.cta.lead', 'Browse the homes that are still available, or talk to the sales team. They will gladly answer every question about the project.')}
           />
           <Reveal delay={0.15} className="mt-10">
             <button

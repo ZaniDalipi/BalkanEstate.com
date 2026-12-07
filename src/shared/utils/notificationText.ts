@@ -7,8 +7,8 @@ import { toIntlLocale } from './intlLocale';
  * fallback, so older notifications and unknown keys still read fine.
  */
 export const NOTICE_TEXT: Record<string, { title: string; message: string }> = {
-  trialEndsSoon: { title: '{{name}}: free trial ends soon', message: 'Days left before {{name}} goes offline: {{days}}. Buy a Residence Pass to keep it public.' },
-  trialEnded: { title: '{{name}} is offline', message: 'The free trial of {{name}} has ended. Buy a Residence Pass to put it back online.' },
+  trialEndsSoon: { title: '{{name}}: free trial ends soon', message: 'Days left before {{name}} goes offline: {{days}}. Buy a Project Pass to keep it public.' },
+  trialEnded: { title: '{{name}} is offline', message: 'The free trial of {{name}} has ended. Buy a Project Pass to put it back online.' },
   agencyGrace: { title: '{{name}}: renew your agency plan', message: 'Your agency subscription has ended. {{name}} stays public until {{date}}; renew to keep it online.' },
   agencyOffline: { title: '{{name}} is offline', message: 'Your agency subscription has ended, so {{name}} is offline. Renew to put it back online.' },
   unitAvailable: { title: 'New home available at {{residence}}', message: 'Unit {{unit}} is now available.' },

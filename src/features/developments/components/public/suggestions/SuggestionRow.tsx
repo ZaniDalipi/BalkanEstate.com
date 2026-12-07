@@ -45,7 +45,7 @@ export const SuggestionRow: React.FC<SuggestionRowProps> = ({ suggestion, listin
               <Check className="h-4 w-4" aria-hidden="true" />
               {onApartment
                 ? t('suggest.onApartment', { unit: attachment.unitNumber, building: attachment.buildingName ?? '', defaultValue: 'On apartment {{unit}} · {{building}}' })
-                : t('suggest.residenceOnly', 'Linked to the residence, not to an apartment yet')}
+                : t('suggest.residenceOnly', 'Linked to the project, not to an apartment yet')}
             </p>
           )}
         </div>
@@ -58,7 +58,7 @@ export const SuggestionRow: React.FC<SuggestionRowProps> = ({ suggestion, listin
               </button>
               {!attachment && (
                 <button type="button" onClick={row.linkResidenceOnly} disabled={!listingId || row.busy} className={linkBtn}>
-                  {t('suggest.linkResidenceOnly', 'Link to the residence only')}
+                  {t('suggest.linkResidenceOnly', 'Link to the project only')}
                 </button>
               )}
             </>
@@ -77,7 +77,7 @@ export const SuggestionRow: React.FC<SuggestionRowProps> = ({ suggestion, listin
       </div>
       {canAttach && !listingId && <p className="mt-2 text-xs text-muted-foreground">{t('suggest.saveFirst')}</p>}
       {canAttach && listingId && !attachment && (
-        <p className="mt-2 text-xs text-muted-foreground">{t('suggest.chooseHint', 'Choose the apartment so buyers find this listing on it in the residence explorer.')}</p>
+        <p className="mt-2 text-xs text-muted-foreground">{t('suggest.chooseHint', 'Choose the apartment so buyers find this listing on it in the project explorer.')}</p>
       )}
       {!canAttach && !row.requested && <p className="mt-2 text-xs text-muted-foreground">{t('suggest.requestHint')}</p>}
       {row.error && (

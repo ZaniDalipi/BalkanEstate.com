@@ -46,7 +46,7 @@ export const ResidenceCodesPanel: React.FC = () => {
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4">
         <SoftIcon name="ticket" className="h-10 w-10 shrink-0" />
         <p className="min-w-0 flex-1 text-sm text-gray-600">
-          {t('admin:residenceCodes.intro', 'Owners type a code in “Buy Residence Pass” to unlock it without paying online. Each code covers the full price of what it unlocks.')}
+          {t('admin:residenceCodes.intro', 'Owners type a code in “Buy Project Pass” to unlock it without paying online. Each code covers the full price of what it unlocks.')}
         </p>
         {!creating && (
           <button type="button" onClick={() => { setCreating(true); setCreated(null); }} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700">

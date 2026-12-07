@@ -54,7 +54,7 @@
     "adBanners": "Reklamni baneri",
     "emailTemplates": "Šabloni e-mailova",
     "siteSettings": "Podešavanja sajta",
-    "residences": "Rezidencije",
+    "residences": "Novogradnja",
     "archivedListings": "Arhivirani oglasi"
   },
   "properties": {
@@ -233,7 +233,7 @@
       "description": "Opis",
       "descriptionPlaceholder": "Interna bilješka o ovom kodu...",
       "createCode": "Kreiraj Kod",
-      "residenceHint": "Kodovi za otključavanje rezidencija lakše se prave u Rezidencije › Kodovi za otključavanje (moraju navesti proizvod rezidencije i pokriti punu cijenu)."
+      "residenceHint": "Kodovi za otključavanje projekata lakše se prave u Novogradnja › Kodovi za otključavanje (moraju navesti proizvod za projekte i pokriti punu cijenu)."
     },
     "bulk": {
       "numberOfCodes": "Broj Kodova",
@@ -656,10 +656,10 @@
       "stripeProductPlaceholder": "prod_...",
       "stripePriceId": "Stripe ID Cijene",
       "stripePricePlaceholder": "price_...",
-      "includedBuildings": "Zgrada uključeno po rezidenciji",
-      "includedBuildingsDesc": "Svaka rezidencija može imati ovoliko zgrada; više se otključava po rezidenciji. Koristite {includedBuildings} u opisu.",
-      "residencesPerYear": "Besplatne rezidencije po godini pretplate",
-      "residencesPerYearDesc": "Agencije mogu besplatno objaviti ovoliko rezidencija svake godine pretplate. Koristite {residencesPerYear} u opisu."
+      "includedBuildings": "Zgrada uključeno po projektu",
+      "includedBuildingsDesc": "Svaki projekat može imati ovoliko zgrada; više se otključava po projektu. Koristite {includedBuildings} u opisu.",
+      "residencesPerYear": "Besplatni projekti po godini pretplate",
+      "residencesPerYearDesc": "Agencije mogu besplatno objaviti ovoliko projekata svake godine pretplate. Koristite {residencesPerYear} u opisu."
     },
     "placeholders": {
       "title": "Dostupni Placeholderi",
@@ -1960,8 +1960,8 @@
       "enterprisePlan": "Enterprise plan",
       "agentProMonthly": "Agent Pro (mjesečno)",
       "agentProYearly": "Agent Pro (godišnje)",
-      "residenceExtraBuilding": "Dodatne zgrade rezidencije",
-      "residencePass": "Residence Pass (12 mjeseci)"
+      "residenceExtraBuilding": "Dodatne zgrade projekta",
+      "residencePass": "Paket projekta (12 mjeseci)"
     },
     "analyticsDashboard": {
       "failedToFetchStats": "Preuzimanje statistike nije uspjelo",
@@ -2069,9 +2069,9 @@
     }
   },
   "residences": {
-    "title": "Rezidencije",
-    "subtitle": "Planovi, limiti zgrada i besplatne rezidencije agencija.",
-    "search": "Pretraži rezidencije",
+    "title": "Novogradnja",
+    "subtitle": "Planovi, ograničenja zgrada i besplatni projekti agencija.",
+    "search": "Pretraži projekte",
     "searchPlaceholder": "Naziv ili grad",
     "filterLabel": "Plan",
     "filter": {
@@ -2086,13 +2086,13 @@
     "state": {
       "none": "Nije objavljeno",
       "trial": "Besplatna proba",
-      "active": "Paket rezidencije",
+      "active": "Paket projekta",
       "included": "Uključeno u plan",
       "agency": "Besplatno od agencije",
       "expired": "Završeno"
     },
     "col": {
-      "residence": "Rezidencija",
+      "residence": "Projekat",
       "owner": "Vlasnik / agencija",
       "plan": "Plan",
       "publicUntil": "Javno do",
@@ -2101,8 +2101,8 @@
     },
     "notPublic": "Nije javno",
     "custom": "prilagođeno",
-    "empty": "Nema rezidencija koje odgovaraju.",
-    "loadError": "Rezidencije se nisu učitale.",
+    "empty": "Nijedan projekat ne odgovara.",
+    "loadError": "Projekte nije moguće učitati.",
     "retry": "Pokušaj ponovo",
     "pages": "Stranice",
     "prev": "Prethodna",
@@ -2111,35 +2111,35 @@
     "action": {
       "buildings": "Limit zgrada",
       "grant": "Dodijeli paket",
-      "agency": "Rezidencije agencije"
+      "agency": "Projekti agencije"
     },
     "limit": {
       "title": "Limit zgrada · {{name}}",
-      "label": "Broj zgrada koje ova rezidencija može imati",
+      "label": "Zgrade koje ovaj projekat može imati",
       "help": "Sada ima {{used}}. Bez prilagođenog limita: {{included}} (plus kupljene).",
       "submit": "Sačuvaj limit",
       "reset": "Vrati standardni limit",
       "saved": "{{name}} sada može imati {{limit}} zgrada."
     },
     "grant": {
-      "title": "Dodijeli paket rezidencije · {{name}}",
+      "title": "Dodijeli paket projekta · {{name}}",
       "label": "Mjeseci",
       "help": "Besplatno, dodaje se nakon paketa koji već ima.",
       "submit": "Dodijeli paket",
       "saved": "{{name}}: dodano {{months}} mjeseci."
     },
     "allowance": {
-      "title": "Besplatne rezidencije",
+      "title": "Besplatni projekti",
       "usedOf": "{{used}} od {{allowed}} iskorišteno",
       "year": "Ova godina pretplate: {{from}} – {{to}} · {{perYear}} godišnje + {{extra}} dodano",
-      "add": "Dodaj besplatne rezidencije",
-      "lapsed": "Nema aktivne pretplate. Njene besplatne rezidencije ostaju javne do {{date}}.",
-      "none": "Nema aktivne pretplate, pa ni besplatnih rezidencija.",
-      "dialogTitle": "Dodaj besplatne rezidencije · {{name}}",
-      "dialogLabel": "Dodatne rezidencije za ovu godinu pretplate",
+      "add": "Dodaj besplatne projekte",
+      "lapsed": "Nema aktivne pretplate. Njeni besplatni projekti ostaju javni do {{date}}.",
+      "none": "Nema aktivne pretplate, pa nema ni besplatnih projekata.",
+      "dialogTitle": "Dodaj besplatne projekte · {{name}}",
+      "dialogLabel": "Dodatni projekti za ovu godinu pretplate",
       "submit": "Dodaj",
-      "modalTitle": "{{name}} · besplatne rezidencije",
-      "error": "Rezidencije agencije se nisu učitale."
+      "modalTitle": "{{name}} · besplatni projekti",
+      "error": "Projekte agencije nije moguće učitati."
     },
     "note": "Napomena (neobavezno)",
     "cancel": "Otkaži",
@@ -2150,7 +2150,7 @@
       "required": "Unesite broj.",
       "whole": "Koristite cijeli broj.",
       "range": "Koristite broj od 1 do {{max}}.",
-      "belowUsed": "Ova rezidencija već ima {{used}} zgrada."
+      "belowUsed": "Ovaj projekat već ima {{used}} zgrada."
     }
   },
   "residenceCodes": {
@@ -2203,16 +2203,16 @@
       "percentHint": "1 do {{max}}; vlasnik plaća ostatak",
       "fixedHint": "Nikad više od cijene; vlasnik plaća ostatak"
     },
-    "intro": "Vlasnici upisuju kod u “Kupi Residence Pass” da ga otključaju bez online plaćanja. Svaki kod pokriva punu cijenu onoga što otključava.",
+    "intro": "Vlasnici upisuju kod u „Kupi paket projekta” da ga otključaju bez online plaćanja. Svaki kod pokriva punu cijenu onoga što otključava.",
     "kind": {
       "extra_building": "Dodatne zgrade",
-      "pass": "Residence Pass"
+      "pass": "Paket projekta"
     },
     "loadError": "Kodove nije bilo moguće učitati.",
     "markSent": "Označi kao poslato",
     "markUnsent": "Označi kao neposlato",
     "new": "Novi kodovi",
-    "removedResidence": "obrisana rezidencija",
+    "removedResidence": "uklonjeni projekat",
     "search": "Pronađi kod",
     "searchPlaceholder": "npr. RES-7K3P",
     "sent": "Poslato",

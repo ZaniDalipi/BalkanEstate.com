@@ -38,7 +38,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
   const stage = (
     <section
       ref={fs.stageRef}
-      aria-label={t('explorer.heading', 'Interactive residence explorer')}
+      aria-label={t('explorer.heading', 'Interactive project explorer')}
       onKeyDown={onKeyDown}
       style={full ? { zIndex: 4000 } : undefined}
       className={cn(

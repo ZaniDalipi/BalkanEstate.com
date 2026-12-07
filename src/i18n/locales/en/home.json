@@ -263,14 +263,14 @@
     }
   },
   "residences": {
-    "title": "New residences",
+    "title": "New builds",
     "subtitle": "Explore new buildings floor by floor and pick your apartment.",
-    "viewAll": "All residences",
-    "viewAllCount": "All {{n}} residences",
-    "explore": "Explore residence",
+    "viewAll": "All new builds",
+    "viewAllCount": "All {{n}} projects",
+    "explore": "Explore project",
     "available": "{{available}} of {{total}} homes available",
     "builtBy": "Built by {{name}}",
-    "loadFailed": "New residences couldn’t be loaded right now."
+    "loadFailed": "New builds couldn’t be loaded right now."
   },
   "businesses": {
     "title": "Business directory",

@@ -65,7 +65,7 @@ export const BuilderBusinessLink: React.FC<BuilderBusinessLinkProps> = ({ develo
   } else if (live.length === 0) {
     body = (
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-600">{t('builderBusiness.none', 'You have no company in the Business Directory yet. Add it once and link it to all your residences.')}</p>
+        <p className="text-sm text-slate-600">{t('builderBusiness.none', 'You have no company in the Business Directory yet. Add it once and link it to all your projects.')}</p>
         <button type="button" onClick={() => navigate(paths.businessListingNew())} className={`${BTN} bg-slate-900 text-white hover:bg-slate-800`}>
           <SoftIcon name="plus" className="h-5 w-5" />
           {t('builderBusiness.add', 'Add your company')}
@@ -97,7 +97,7 @@ export const BuilderBusinessLink: React.FC<BuilderBusinessLinkProps> = ({ develo
         <SoftIcon name="store" className="h-9 w-9 shrink-0" />
         <div className="min-w-0">
           <h3 className="text-sm font-semibold text-slate-900">{t('builderBusiness.title', 'Company in the Business Directory')}</h3>
-          <p className="text-xs text-slate-600">{t('builderBusiness.intro', 'Linked, buyers see its details and page; its page lists this residence. Only companies you own can be linked.')}</p>
+          <p className="text-xs text-slate-600">{t('builderBusiness.intro', 'Linked, buyers see its details and page; its page lists this project. Only companies you own can be linked.')}</p>
         </div>
       </div>
       {body}

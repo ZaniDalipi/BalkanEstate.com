@@ -1,9 +1,9 @@
 {
-  "title": "Ansambluri și proiecte",
+  "title": "Construcții noi",
   "subtitle": "Creați și administrați proiecte rezidențiale",
   "nav": {
     "dashboard": "Proiectele mele",
-    "explore": "Explorați ansamblurile"
+    "explore": "Explorați construcțiile noi"
   },
   "list": {
     "empty": "Nu aveți încă niciun proiect.",
@@ -13,12 +13,12 @@
     "open": "Deschide"
   },
   "public": {
-    "title": "Ansambluri",
-    "empty": "Nu există încă ansambluri publicate.",
+    "title": "Construcții noi",
+    "empty": "Încă nu există proiecte publicate.",
     "available_one": "{{count}} unitate disponibilă",
     "available_other": "{{count}} unități disponibile",
     "viewDetails": "Vezi detalii",
-    "backToList": "Înapoi la ansambluri",
+    "backToList": "Înapoi la construcții noi",
     "subtitle": "Explorați proiecte rezidențiale noi din Balcani."
   },
   "status": {
@@ -52,7 +52,7 @@
     "title": "Creați un proiect",
     "basics": "Informații de bază",
     "name": "Numele proiectului",
-    "namePlaceholder": "ex. Seaside Residences",
+    "namePlaceholder": "ex. Seaside Gardens",
     "description": "Descriere",
     "country": "Țara",
     "city": "Orașul",
@@ -261,27 +261,27 @@
     "errArea": "Suprafața minimă nu poate depăși maximul."
   },
   "suggest": {
-    "heading": "Face parte această locuință dintr-un ansamblu?",
-    "subtitle": "Am găsit proiecte în apropierea acestei locații. Conectează anunțul tău pentru ca cumpărătorii să îl descopere în cadrul ansamblului.",
+    "heading": "Face parte această locuință dintr-un proiect nou?",
+    "subtitle": "Am găsit proiecte noi lângă această locație. Atașează anunțul ca să-l descopere cumpărătorii în cadrul proiectului.",
     "distanceKm": "la {{km}} km",
     "match": "{{score}}% potrivire",
-    "attach": "Conectează la acest ansamblu",
+    "attach": "Atașează la acest proiect",
     "attached": "Conectat",
     "attaching": "Se conectează…",
     "request": "Solicită acces",
     "requesting": "Se trimite cererea…",
     "requested": "Acces solicitat",
-    "requestHint": "Nu administrezi acest ansamblu — vom cere aprobarea proprietarului.",
-    "saveFirst": "Salvează mai întâi anunțul, apoi conectează-l la un ansamblu.",
-    "none": "Nu s-au găsit ansambluri în apropierea acestei locații.",
-    "error": "Nu s-au putut încărca ansamblurile din apropiere.",
-    "viewResidence": "Vezi ansamblul",
+    "requestHint": "Nu administrezi acest proiect — îi vom cere proprietarului să aprobe atașarea.",
+    "saveFirst": "Salvează mai întâi anunțul, apoi atașează-l la un proiect.",
+    "none": "Nu s-au găsit proiecte lângă această locație.",
+    "error": "Proiectele din apropiere nu s-au încărcat.",
+    "viewResidence": "Vezi proiectul",
     "onApartment": "În apartamentul {{unit}} · {{building}}",
-    "residenceOnly": "Legat de rezidență, încă nu de un apartament",
+    "residenceOnly": "Legat de proiect, încă nu de un apartament",
     "changeApartment": "Schimbă apartamentul",
     "chooseApartment": "Alege apartamentul",
-    "linkResidenceOnly": "Leagă doar de rezidență",
-    "chooseHint": "Alegeți apartamentul ca cumpărătorii să găsească anunțul pe el în exploratorul rezidenței.",
+    "linkResidenceOnly": "Leagă doar de proiect",
+    "chooseHint": "Alege apartamentul ca să găsească cumpărătorii acest anunț pe el în exploratorul proiectului.",
     "attachAnyway": "Atașează oricum"
   },
   "filters": {
@@ -305,10 +305,10 @@
     "bedrooms_other": "{{count}} dormitoare",
     "studio": "Garsonieră",
     "floor": "Etaj",
-    "heading": "Explorator interactiv al rezidenței",
+    "heading": "Explorator interactiv al proiectului",
     "regions": "Apartamente și clădiri",
     "breadcrumb": "Navigare explorator",
-    "residence": "Rezidență",
+    "residence": "Proiect",
     "explore": "Explorează",
     "legend": "Legendă disponibilitate",
     "views": "Unghiuri de cameră",
@@ -661,17 +661,17 @@
       "invalid_label": "Eticheta este prea lungă"
     },
     "linkHelp": {
-      "building": "Deschide clădirea respectivă. Folosiți pe imaginea ansamblului: cumpărătorii dau clic pe o clădire pentru a-i vedea imaginile (sau apartamentele pe etaje).",
+      "building": "Deschide acea clădire. Folosește pe imaginea proiectului: cumpărătorii dau clic pe o clădire ca să-i vadă imaginile (sau apartamentele etaj cu etaj).",
       "floor": "Deschide imaginea acelui etaj, de ex. un plan în care fiecare apartament este clicabil.",
-      "unit": "Un apartament din Inventarul dvs. Cardul arată numărul, etajul, m², dormitoarele, prețul și starea curentă; clicul deschide detaliile. Folosiți pentru apartamentele pe care le vindeți în acest ansamblu.",
+      "unit": "Un apartament din Inventarul tău. Cardul arată numărul, etajul, m², dormitoarele, prețul și starea curentă; clicul deschide detaliile. Folosește-l pentru apartamentele pe care le vinzi în acest proiect.",
       "listing": "Un anunț publicat pe BalkanEstate (de ex. un apartament la revânzare). Cardul arată fotografia, prețul, m², etajul și camerele; clicul deschide pagina anunțului. Pentru a afișa un anunț pe unul dintre apartamentele dvs., legați zona de unitate și atașați anunțul acelei unități.",
       "entrance": "Marchează o intrare în clădire. Afișează o etichetă, dar nu deschide nimic.",
       "entranceDoor": "Marchează o ușă cu un reper în culoarea tipului ei. Cumpărătorii văd tipul, accesul fără trepte și câte locuințe deservește, și le pot afișa."
     },
     "guide": {
-      "title": "Cum funcționează: imaginea ansamblului, clădiri, unități și anunțuri",
+      "title": "Cum funcționează: imaginea proiectului, clădiri, unități și anunțuri",
       "show": "Arată",
-      "step1": "Alegeți „Plan de situație (aerian)”, încărcați o imagine a întregului ansamblu și desenați o zonă în jurul fiecărei clădiri → Legat de: Clădire.",
+      "step1": "Alege „Plan de situație (aerian)”, încarcă o imagine cu întregul proiect și desenează o zonă în jurul fiecărei clădiri → Duce la: Clădire.",
       "step2": "Alegeți o clădire, adăugați una sau mai multe imagini ale ei (față, spate…) și desenați o zonă peste fiecare apartament → Legat de: Unitate.",
       "step3": "Unitățile sunt apartamentele din fila Inventar (număr, etaj, m², preț, stare). Dacă un apartament este promovat și ca anunț, atașați anunțul unității în Anunțuri legate.",
       "step4": "Salvați ciorna, apoi Publicați. Cumpărătorii trec cu mouse-ul peste o zonă pentru a vedea cardul și dau clic pentru a o deschide.",
@@ -947,8 +947,8 @@
     },
     "overview": {
       "status": "Stare",
-      "publishedHint": "Cumpărătorii pot găsi această rezidență.",
-      "draftHint": "Doar echipa dvs. poate vedea această rezidență.",
+      "publishedHint": "Cumpărătorii pot găsi acest proiect.",
+      "draftHint": "Doar echipa ta vede acest proiect.",
       "units": "Unități",
       "total": "Total"
     },
@@ -984,12 +984,12 @@
       "heading": "Setări explorator",
       "allowInquiries": "Acceptă solicitări pentru unități fără anunț",
       "allowInquiriesHint": "Cumpărătorii vă pot contacta din panoul apartamentului. Solicitările ajung în inboxul dvs.",
-      "allowInquiriesPage": "Formularul de contact de la finalul paginii rezidenței folosește aceeași setare."
+      "allowInquiriesPage": "Formularul de contact de la finalul paginii proiectului folosește aceeași setare."
     }
   },
   "activity": {
     "title": "Activitate",
-    "subtitle": "Toate modificările făcute de echipa dvs. la această rezidență, cele mai noi primele.",
+    "subtitle": "Fiecare modificare făcută de echipa ta în acest proiect, cele mai noi întâi.",
     "filterLabel": "Filtrează activitatea",
     "filters": {
       "all": "Toate",
@@ -1047,30 +1047,30 @@
       "building_delete": "Clădire ștearsă",
       "floor_delete": "Etaj șters",
       "unit_import": "Unități importate dintr-un tabel",
-      "billing_purchase": "A cumpărat un abonament de ansamblu sau clădiri",
-      "billing_grant": "Abonament de ansamblu acordat de BalkanEstate"
+      "billing_purchase": "A cumpărat un abonament de proiect sau clădiri",
+      "billing_grant": "Abonament de proiect acordat de BalkanEstate"
     }
   },
   "details": {
-    "heading": "Detaliile rezidenței",
-    "intro": "Ce văd cumpărătorii despre această rezidență.",
+    "heading": "Detaliile proiectului",
+    "intro": "Ce văd cumpărătorii despre acest proiect.",
     "readOnly": "Doar proprietarii și administratorii pot modifica aceste detalii.",
-    "about": "Despre rezidență",
+    "about": "Despre proiect",
     "completion": "Finalizare estimată",
     "description": "Descriere",
     "location": "Locație",
     "municipality": "Comună / zonă",
     "lat": "Latitudine",
     "lng": "Longitudine",
-    "coordinatesHelper": "Completate după oraș. Trageți marcajul pe hartă sau introduceți-le pentru a plasa exact rezidența.",
+    "coordinatesHelper": "Completate din oraș. Trage marcajul pe hartă sau scrie-le pentru a plasa proiectul exact.",
     "amenities": "Facilități",
     "amenityPlaceholder": "ex. Parcare subterană",
     "addAmenity": "Adaugă",
     "removeAmenity": "Elimină {{name}}",
-    "amenitiesHelper": "Apar pe pagina rezidenței. Apăsați Enter după fiecare.",
+    "amenitiesHelper": "Afișat pe pagina proiectului. Apasă Enter după fiecare.",
     "amenitiesFull": "Puteți enumera până la {{max}} facilități.",
     "contact": "Contact vânzări",
-    "contactHelper": "Cine răspunde la întrebările de vânzare despre această rezidență. Toate câmpurile sunt opționale.",
+    "contactHelper": "Cine se ocupă de întrebările de vânzare despre acest proiect. Toate câmpurile sunt opționale.",
     "contactName": "Nume",
     "contactEmail": "Email",
     "contactPhone": "Telefon",
@@ -1078,16 +1078,16 @@
     "discard": "Renunță",
     "save": "Salvează detaliile",
     "saving": "Se salvează…",
-    "saved": "Detaliile rezidenței au fost actualizate.",
+    "saved": "Detaliile proiectului au fost actualizate.",
     "yearBuilt": "Anul construcției",
-    "pinTitle": "Fixați rezidența pe hartă",
+    "pinTitle": "Fixează proiectul pe hartă",
     "pinNeedsCity": "Alegeți un oraș pentru a plasa marcajul pe hartă."
   },
   "listingResidence": {
     "partOf": "Parte din {{name}}",
     "apartment": "Apartamentul {{number}}",
-    "viewApartment": "Vedeți-l în rezidență",
-    "viewResidence": "Vezi rezidența"
+    "viewApartment": "Vezi-l în proiect",
+    "viewResidence": "Vezi proiectul"
   },
   "import": {
     "open": "Importă din tabel",
@@ -1168,7 +1168,7 @@
     },
     "dropHintXlsx": "Excel (.xlsx) sau CSV — direct din Excel, Google Sheets sau Numbers. Coloanele pot fi în orice ordine și limbă; le recunoaștem.",
     "sheet": "Foaie de calcul",
-    "buildingLimit": "Acest fișier adaugă {{n}} clădiri noi, dar ansamblul poate avea {{limit}} (încă {{allowed}}). Deblochează mai multe clădiri în fila Prezentare sau folosește nume de clădiri existente.",
+    "buildingLimit": "Acest fișier adaugă {{n}} clădiri noi, dar acest proiect poate avea {{limit}} (încă {{allowed}}). Deblochează mai multe clădiri în fila Prezentare sau folosește nume de clădiri existente.",
     "doneEntrances": "Intrări noi: {{n}}",
     "titleFor": "Importă unități în {{building}}",
     "openFor": "Importă unități în {{building}}",
@@ -1204,7 +1204,7 @@
     "noneFit": "Încă nicio locuință de vânzare nu se încadrează în {{budget}}. Cea mai accesibilă locuință de aici:",
     "noneOnSale": "Momentan nu există locuințe de vânzare cu preț public.",
     "bargainLocation": "Cu {{pct}}% sub media din {{place}} pe m²",
-    "bargainResidence": "Cu {{pct}}% sub media acestui ansamblu pe m²",
+    "bargainResidence": "{{pct}}% sub media pe m² a acestui proiect",
     "bargain": "Chilipir",
     "show": "Du-mă acolo",
     "teaserBargain": "Chilipir: {{unit}} costă {{price}}, {{reason}}.",
@@ -1224,7 +1224,7 @@
     "state": {
       "none": "Încă nepublicat",
       "trial": "Probă gratuită",
-      "active": "Abonament ansamblu",
+      "active": "Abonament de proiect",
       "included": "Inclus în planul tău",
       "expired": "Proba s-a încheiat",
       "agency": "Gratuit cu planul agenției"
@@ -1236,20 +1236,20 @@
       "trial_other": "Public încă {{count}} de zile (până pe {{date}}). Cumpără un abonament ca să rămână online.",
       "active": "Public până pe {{date}}.",
       "included": "Acoperit de planul tău până pe {{date}}.",
-      "expired": "Cumpărătorii nu văd acest ansamblu. Cumpără un abonament ca să-l readuci online.",
-      "noTrial": "Pentru publicarea acestui ansamblu este nevoie de un abonament de ansamblu.",
+      "expired": "Cumpărătorii nu văd acest proiect. Cumpără un abonament ca să revină online.",
+      "noTrial": "Publicarea acestui proiect necesită un abonament de proiect.",
       "agency": "Gratuit cât timp abonamentul agenției este activ.",
       "agencyGrace": "Abonamentul agenției s-a încheiat. Public până pe {{date}}; reînnoiește ca să rămână online.",
-      "agencyFree": "Publicarea folosește unul dintre ansamblurile gratuite ale agenției din acest an (mai sunt {{left}})."
+      "agencyFree": "Publicarea folosește unul dintre proiectele gratuite ale agenției tale din acest an (mai rămân {{left}})."
     },
     "refusal": {
-      "passRequired": "Proba gratuită s-a încheiat. Cumpără un abonament de ansamblu ca să-l publici.",
-      "trialInProgress": "Alt ansamblu al tău este în proba gratuită. Cumpără un abonament ca să-l publici acum pe acesta.",
+      "passRequired": "Perioada de probă gratuită s-a încheiat. Cumpără un abonament de proiect pentru a publica.",
+      "trialInProgress": "Un alt proiect al tău este în perioada de probă gratuită. Cumpără un abonament ca să-l publici acum pe acesta.",
       "trialLimit": "Ai folosit toate probele gratuite. Cumpără un abonament ca să publici.",
-      "buildingLimit": "Acest ansamblu poate avea {{limit}} clădiri. Deblochează mai multe ca să adaugi una nouă.",
+      "buildingLimit": "Acest proiect poate avea {{limit}} clădiri. Deblochează mai multe ca să adaugi alta.",
       "paymentSoonAmount": "Mai sunt de plătit {{amount}}. Plata se stabilește direct cu noi; introduceți un cod care o acoperă.",
       "paymentSoon": "Plata se stabilește direct cu noi. Introduceți codul de deblocare pe care vi l-am trimis.",
-      "couponInvalid": "Acest cod nu este valabil pentru ansambluri.",
+      "couponInvalid": "Acest cod nu este valabil pentru proiecte noi.",
       "coupon": {
         "unknown": "Nu există un astfel de cod. Verificați ortografia.",
         "inactive": "Acest cod nu mai este activ.",
@@ -1258,8 +1258,8 @@
         "usedUp": "Acest cod a fost epuizat.",
         "alreadyUsed": "Ați folosit deja acest cod.",
         "minimum": "Acest cod necesită o achiziție de cel puțin {{min}}.",
-        "otherPlan": "Acest cod este pentru alt plan, nu pentru ansambluri.",
-        "notResidence": "Acest cod nu este valabil pentru ansambluri."
+        "otherPlan": "Acest cod este pentru alt plan, nu pentru proiecte noi.",
+        "notResidence": "Acest cod nu este valabil pentru proiecte noi."
       }
     },
     "code": {
@@ -1287,12 +1287,12 @@
       "code": "Cod {{code}}"
     },
     "done": {
-      "pass": "Abonamentul de ansamblu este activ",
-      "passMessage": "Ansamblul tău este din nou public.",
+      "pass": "Abonament de proiect activ",
+      "passMessage": "Proiectul tău este din nou public.",
       "extra": "Clădiri deblocate",
       "extraMessage": "Acum poți adăuga mai multe clădiri."
     },
-    "buyPass": "Cumpără abonament de ansamblu",
+    "buyPass": "Cumpără abonament de proiect",
     "renew": "Reînnoiește abonamentul",
     "unlockBuildings": "Deblochează mai multe clădiri",
     "unlock": "Deblochează",
@@ -1300,57 +1300,57 @@
     "paymentsSoon": "Plata online vine în curând. Dacă ai un cod de deblocare de la noi, introdu-l mai jos.",
     "buildingsUsed": "Clădiri",
     "usedOf": "{{used}} din {{limit}}",
-    "askOwner": "Doar proprietarul ansamblului poate cumpăra un abonament.",
-    "askOwnerBuildings": "Roagă proprietarul ansamblului să deblocheze mai multe clădiri.",
+    "askOwner": "Doar proprietarul proiectului poate cumpăra un abonament.",
+    "askOwnerBuildings": "Cere-i proprietarului proiectului să deblocheze mai multe clădiri.",
     "unlockOne": "Deblochează încă 1 clădire · {{price}}",
     "limit": {
-      "needPass": "Acest ansamblu are cele {{limit}} clădiri ale sale. Clădirile în plus se adaugă la un abonament de ansamblu.",
-      "reached": "Acest ansamblu are toate cele {{limit}} clădiri."
+      "needPass": "Acest proiect are cele {{limit}} clădiri ale sale. Clădirile suplimentare se adaugă la un abonament de proiect.",
+      "reached": "Acest proiect are toate cele {{limit}} clădiri ale sale."
     },
     "banner": {
-      "offline": "Acest ansamblu este offline: proba gratuită s-a încheiat. Cumpărătorii nu îl văd până nu cumperi un abonament de ansamblu.",
-      "endingSoon_one": "Proba gratuită se încheie peste {{count}} zi. Cumpără un abonament de ansamblu ca să rămână online.",
-      "endingSoon_few": "Proba gratuită se încheie peste {{count}} zile. Cumpără un abonament de ansamblu ca să rămână online.",
-      "endingSoon_other": "Proba gratuită se încheie peste {{count}} de zile. Cumpără un abonament de ansamblu ca să rămână online.",
-      "agencyGrace_one": "Abonamentul agenției s-a încheiat. Acest ansamblu iese offline peste {{count}} zi dacă nu reînnoiești.",
-      "agencyGrace_few": "Abonamentul agenției s-a încheiat. Acest ansamblu iese offline peste {{count}} zile dacă nu reînnoiești.",
-      "agencyGrace_other": "Abonamentul agenției s-a încheiat. Acest ansamblu iese offline peste {{count}} de zile dacă nu reînnoiești."
+      "offline": "Acest proiect este offline: proba gratuită s-a încheiat. Cumpărătorii nu îl văd până nu cumperi un abonament de proiect.",
+      "endingSoon_one": "Proba gratuită se încheie peste {{count}} zi. Cumpără un abonament de proiect ca acest proiect să rămână online.",
+      "endingSoon_few": "Proba gratuită se încheie peste {{count}} zile. Cumpără un abonament de proiect ca acest proiect să rămână online.",
+      "endingSoon_other": "Proba gratuită se încheie peste {{count}} de zile. Cumpără un abonament de proiect ca acest proiect să rămână online.",
+      "agencyGrace_one": "Abonamentul agenției tale s-a încheiat. Acest proiect trece offline peste {{count}} zi dacă nu îl reînnoiești.",
+      "agencyGrace_few": "Abonamentul agenției tale s-a încheiat. Acest proiect trece offline peste {{count}} zile dacă nu îl reînnoiești.",
+      "agencyGrace_other": "Abonamentul agenției tale s-a încheiat. Acest proiect trece offline peste {{count}} de zile dacă nu îl reînnoiești."
     },
-    "publishedOffline": "Publicat, dar offline până se cumpără un abonament de ansamblu.",
+    "publishedOffline": "Publicat, dar offline până se cumpără un abonament de proiect.",
     "publishWithPass": "Cumpără abonament și publică",
     "publishTrial": "Publică · gratuit {{days}} zile",
-    "createNote": "Crearea este gratuită. Publicarea pornește o probă gratuită de 15 zile; după ea, abonamentul de ansamblu îl ține online.",
+    "createNote": "Crearea este gratuită. Publicarea pornește o perioadă de probă gratuită de 15 zile; după ea, un abonament de proiect îl menține online.",
     "publishAgency": "Publică · gratuit cu planul agenției",
     "arrange": {
       "title": "Cum plătiți",
       "body": "Nu primim plăți online. Stabilim plata direct cu dvs.: ne scrieți, confirmăm împreună detaliile și vă trimitem un cod de deblocare pe care îl introduceți mai jos.",
       "emailAria": "Scrieți la {{email}} despre această achiziție",
-      "mailBody": "Bună ziua,\n\nAș dori să cumpăr: {{item}} ({{price}}).\nAnsamblul: {{link}}\n\nMulțumesc.",
+      "mailBody": "Bună ziua,\n\nAș dori să cumpăr: {{item}} ({{price}}).\nProiect: {{link}}\n\nVă mulțumesc.",
       "extraItem": "Clădiri suplimentare: {{n}}",
       "copy": "Copiază adresa",
       "copied": "Copiat",
       "copyFailed": "Copierea nu a reușit. Selectați {{email}} mai sus sau scrieți din aplicația dvs. de e-mail.",
-      "passItem": "Abonament ansamblu",
+      "passItem": "Abonament de proiect",
       "withCode": "cu codul {{code}}"
     }
   },
   "pricingSection": {
-    "title": "Ansambluri",
+    "title": "Construcții noi",
     "subtitle": "Pentru dezvoltatori și agenții care vând un proiect nou.",
     "step1": "Creează-l gratuit",
     "step1Text": "Clădiri, etaje, apartamente și exploratorul interactiv.",
     "step2": "Publică: {{days}} zile gratuit",
     "step2Text": "Cumpărătorii îl găsesc imediat.",
-    "step3": "Abonament de ansamblu · {{price}}",
+    "step3": "Abonament de proiect · {{price}}",
     "step3Text": "{{months}} luni online, {{n}} clădiri incluse.",
     "extra": "Clădiri în plus: {{price}} fiecare, pentru restul perioadei abonamentului.",
-    "premium": "Pro include {{pro}} ansamblu. Abonamentele în plus au {{pct}}% reducere.",
-    "cta": "Creează un ansamblu",
-    "agency": "Agenții: {{n}} ansamblu gratuit în fiecare an de abonament, public cât timp sunt abonate."
+    "premium": "Pro include {{pro}} proiect. Abonamentele suplimentare au {{pct}}% reducere.",
+    "cta": "Creează un proiect",
+    "agency": "Agenții: {{n}} proiect gratuit în fiecare an de abonament, public cât timp abonamentul e activ."
   },
   "share": {
     "button": "Distribuie",
-    "title": "Distribuie acest ansamblu",
+    "title": "Distribuie acest proiect",
     "previewAlt": "{{name}} cu clădirile marcate, așa cum apare când e distribuit",
     "hint": "Postat pe rețelele sociale, linkul arată această imagine.",
     "text": "{{name}} – locuințe noi în {{place}}"
@@ -1401,7 +1401,7 @@
     "FLOOR_NOT_FOUND": "Acest etaj nu mai există. Reîncărcați pagina.",
     "IMAGE_NOT_FOUND": "Această imagine a fost deja eliminată. Reîncărcați pagina.",
     "LISTING_NOT_FOUND": "Acest anunț nu mai există.",
-    "RESIDENCE_NOT_FOUND": "Acest ansamblu nu mai există. Reîncărcați pagina.",
+    "RESIDENCE_NOT_FOUND": "Acest proiect nu mai există. Reîncarcă pagina.",
     "AGENCY_NOT_FOUND": "Această agenție nu mai există. Reîncărcați pagina.",
     "VIEW_NOT_FOUND": "Această vedere nu mai există. Reîncărcați pagina.",
     "UNIT_NUMBER_TAKEN": "Unitatea {{number}} există deja aici. Folosiți alt număr.",
@@ -1409,9 +1409,9 @@
     "NO_CHANGES": "Nimic de salvat: niciun câmp nu a fost modificat.",
     "FORBIDDEN_FIELDS": "Rolul dvs. nu permite modificarea unora dintre aceste câmpuri.",
     "FORBIDDEN": "Rolul dvs. nu permite această modificare.",
-    "NOT_TEAM_MEMBER": "Nu faceți parte din echipa acestui ansamblu. Cereți proprietarului să vă adauge.",
+    "NOT_TEAM_MEMBER": "Nu faci parte din echipa acestui proiect. Cere-i proprietarului să te adauge.",
     "NOT_SIGNED_IN": "Sesiunea dvs. a expirat. Autentificați-vă din nou.",
-    "AGENCY_NOT_YOURS": "Doar proprietarul sau administratorii agenției pot crea ansambluri pentru aceasta.",
+    "AGENCY_NOT_YOURS": "Doar proprietarul sau administratorii agenției pot crea proiecte pentru ea.",
     "IMPORT_EMPTY": "Fișierul nu are rânduri de importat.",
     "IMPORT_TOO_MANY": "Cel mult {{max}} rânduri per import. Împărțiți fișierul.",
     "IMPORT_NO_BUILDING": "Fără clădire.",
@@ -1448,9 +1448,9 @@
     "ALSO_LINKED_NOT_LIST": "Bifați din nou locurile: odată cu această unitate se pot schimba doar locurile pe care le include.",
     "ALSO_LINKED_NOT_LINKED": "Bifați din nou locurile: odată cu această unitate se pot schimba doar locurile pe care le include.",
     "ALSO_LINKED_NEEDS_STATUS": "Locurile pot urma doar o schimbare a statusului acestei unități.",
-    "LIMIT_BELOW_USED": "Acest ansamblu are deja {{used}} clădiri, deci limita nu poate fi mai mică.",
+    "LIMIT_BELOW_USED": "Acest proiect are deja {{used}} clădiri, deci limita nu poate fi mai mică.",
     "GRANT_EMPTY": "Acordați cel puțin 1 lună.",
-    "AGENCY_NOT_SUBSCRIBED": "Această agenție nu are un abonament activ, deci nu are ansambluri gratuite la care să se adauge.",
+    "AGENCY_NOT_SUBSCRIBED": "Această agenție nu are abonament activ, deci nu are proiecte gratuite la care să adauge.",
     "status": {
       "badRequest": "Ceva din formular nu este valid. Verificați și încercați din nou.",
       "forbidden": "Rolul dvs. nu permite această modificare.",
@@ -1464,7 +1464,7 @@
     "conflict": {
       "listing_not_controlled_by_caller": "Nu gestionați acest anunț, deci nu îl puteți lega.",
       "listing_archived_or_sold": "Acest anunț este vândut sau închiriat, deci nu poate fi legat.",
-      "unit_in_other_development": "Această unitate aparține altui ansamblu.",
+      "unit_in_other_development": "Această unitate aparține altui proiect.",
       "already_attached_to_this_unit": "Acest anunț este deja legat de această unitate.",
       "listing_already_attached_elsewhere": "Acest anunț este legat de altă unitate. Dacă îl legați aici, va fi mutat."
     },
@@ -1472,9 +1472,9 @@
     "SOCIAL_HOST": "Acesta trebuie să fie un link către {{network}}.",
     "ENTRANCE_NAME_TAKEN": "Această clădire are deja o intrare numită „{{name}}”.",
     "ENTRANCE_IN_USE": "{{count}} unități folosesc încă această intrare. Mutați-le mai întâi la altă intrare.",
-    "RESIDENCE_GALLERY_FULL": "Un ansamblu poate avea cel mult {{max}} fotografii. Se mai pot adăuga {{remaining}}.",
+    "RESIDENCE_GALLERY_FULL": "Un proiect poate avea cel mult {{max}} fotografii. Se mai pot adăuga {{remaining}}.",
     "GALLERY_ORDER_INVALID": "Fotografiile s-au schimbat între timp. Reîncărcați pagina și încercați din nou.",
-    "BUILDER_NOT_FOUND": "Acest ansamblu nu și-a prezentat încă constructorul.",
+    "BUILDER_NOT_FOUND": "Acest proiect nu și-a prezentat încă dezvoltatorul.",
     "BUSINESS_NOT_FOUND": "Această companie nu este printre înregistrările dvs. din Catalogul de firme. Alegeți una pe care o dețineți.",
     "CODE_IN_USE": "Acest cod a fost folosit, așa că rămâne în evidență. Dezactivați-l în schimb.",
     "CODE_NOT_FOUND": "Acest cod nu mai există. Reîncărcați pagina.",
@@ -1484,11 +1484,11 @@
   "notices": {
     "trialEndsSoon": {
       "title": "{{name}}: perioada de probă gratuită se încheie curând",
-      "message": "Zile rămase până când {{name}} devine indisponibil: {{days}}. Cumpărați un Pachet de ansamblu ca să rămână public."
+      "message": "Zile rămase până când {{name}} trece offline: {{days}}. Cumpără un abonament de proiect ca să rămână public."
     },
     "trialEnded": {
       "title": "{{name}} este indisponibil",
-      "message": "Perioada de probă gratuită pentru {{name}} s-a încheiat. Cumpărați un Pachet de ansamblu ca să îl publicați din nou."
+      "message": "Perioada de probă gratuită pentru {{name}} s-a încheiat. Cumpără un abonament de proiect ca să revină online."
     },
     "agencyGrace": {
       "title": "{{name}}: reînnoiți planul agenției",
@@ -1505,7 +1505,7 @@
   },
   "builder": {
     "heading": "Constructorul",
-    "intro": "Compania care construiește acest ansamblu. Cumpărătorii o văd în partea de sus a paginii ansamblului, cu bannerul, logoul și datele de contact.",
+    "intro": "Compania care construiește acest proiect. Cumpărătorii o văd în partea de sus a paginii proiectului, cu bannerul, logo-ul și datele de contact.",
     "name": "Numele companiei",
     "tagline": "Slogan",
     "taglinePlaceholder": "ex. Construim locuințe în Skopje din 2004",
@@ -1543,12 +1543,12 @@
     "aboutHeading": "Despre {{name}}",
     "officeContact": "Birou și contact",
     "openInMaps": "Deschide în Hărți",
-    "residencesHeading": "Ansambluri de la {{name}}",
-    "thisResidence": "Acest ansamblu",
-    "residencesLoading": "Se încarcă celelalte ansambluri…",
-    "residencesError": "Celelalte ansambluri nu au putut fi încărcate.",
+    "residencesHeading": "Proiecte de la {{name}}",
+    "thisResidence": "Acest proiect",
+    "residencesLoading": "Se încarcă celelalte proiecte ale lor…",
+    "residencesError": "Celelalte proiecte ale lor nu s-au putut încărca.",
     "backTo": "Înapoi la {{name}}",
-    "noProfile": "Acest ansamblu nu și-a prezentat încă constructorul.",
+    "noProfile": "Acest proiect nu și-a prezentat încă dezvoltatorul.",
     "seeHomes": "Vezi locuințele din {{name}}",
     "companyLabel": "Compania",
     "companyBy": "De la",
@@ -1603,7 +1603,7 @@
   },
   "gallery": {
     "heading": "Fotografii",
-    "hint": "Apar pe pagina ansamblului după copertă. Până la {{max}} fotografii — JPG, PNG, WebP sau AVIF, câte 10 MB.",
+    "hint": "Afișată pe pagina proiectului după copertă. Până la {{max}} fotografii — JPG, PNG, WebP sau AVIF, câte 10 MB fiecare.",
     "count": "{{n}} din {{max}}",
     "add": "Adaugă fotografii",
     "uploading": "Se încarcă…",
@@ -1611,7 +1611,7 @@
     "moveEarlier": "Mută fotografia {{n}} mai devreme",
     "moveLater": "Mută fotografia {{n}} mai târziu",
     "remove": "Elimină fotografia {{n}}",
-    "removeMessage": "Fotografia este eliminată de pe pagina ansamblului.",
+    "removeMessage": "Fotografia a fost eliminată de pe pagina proiectului.",
     "showAll": "Fotografii ({{n}})",
     "open": "Deschide fotografia {{n}} din {{total}}"
   },
@@ -1619,16 +1619,16 @@
     "headline": "Găsiți-vă casa în {{name}}",
     "priceFrom": "De la {{price}}",
     "hint": "Treceți peste clădire și alegeți un apartament",
-    "back": "Toate rezidențele",
-    "nav": "Rezidență",
+    "back": "Toate construcțiile noi",
+    "nav": "Proiect",
     "cta": "Vedeți apartamentele"
   },
   "builderBusiness": {
     "title": "Compania din Catalogul de firme",
-    "intro": "Odată legată, cumpărătorii îi văd datele și pagina; pagina ei afișează acest ansamblu. Se pot lega doar companiile pe care le dețineți.",
+    "intro": "Odată legată, cumpărătorii îi văd detaliile și pagina; pagina ei listează acest proiect. Se pot lega doar companiile pe care le deții.",
     "pick": "Compania dvs.",
     "link": "Leagă compania",
-    "none": "Nu aveți încă o companie în Catalogul de firme. Adăugați-o o dată și legați-o de toate ansamblurile dvs.",
+    "none": "Încă nu ai o companie în Directorul de afaceri. Adaug-o o dată și leag-o de toate proiectele tale.",
     "add": "Adăugați compania dvs.",
     "loadError": "Firmele dvs. nu au putut fi încărcate.",
     "notLinked": "Nu este legat de o companie din Catalogul de firme.",
@@ -1640,7 +1640,7 @@
   },
   "story": {
     "figures": {
-      "label": "Rezidența în cifre",
+      "label": "Proiectul în cifre",
       "homes": "Locuințe",
       "available": "Disponibile acum",
       "floors": "Etaje",
@@ -1696,7 +1696,7 @@
       "eyebrow": "Contactați-ne",
       "title": "Găsiți-vă {{accent}} în {{name}}",
       "accent": "noua casă",
-      "lead": "Răsfoiți locuințele încă disponibile sau vorbiți cu echipa de vânzări. Vă vor răspunde cu plăcere la orice întrebare despre rezidență.",
+      "lead": "Răsfoiește locuințele încă disponibile sau vorbește cu echipa de vânzări. Vor răspunde cu plăcere la orice întrebare despre proiect.",
       "contact": "Persoana de contact",
       "callUs": "Sunați echipa de vânzări",
       "callNow": "Sunați acum"
@@ -1754,7 +1754,7 @@
   },
   "profile": {
     "save": "Salvează",
-    "saved": "Salvat. Cumpărătorii îl văd pe pagina rezidenței.",
+    "saved": "Salvat. Cumpărătorii îl văd pe pagina proiectului.",
     "full": "Această listă este plină.",
     "remove": "Elimină rândul {{n}}",
     "choose": "Alegeți…",
@@ -1770,7 +1770,7 @@
     },
     "specs": {
       "title": "Specificații și finisaje",
-      "intro": "Cum este construită rezidența: tâmplărie, încălzire, fațadă, izolație, lifturi, clasă seismică… Cumpărătorii le compară între proiecte.",
+      "intro": "Cum este construit: ferestre, încălzire, fațadă, izolație, lifturi, clasă seismică… Cumpărătorii le compară între proiecte.",
       "text": "Ce este",
       "placeholder": "ex. Tâmplărie PVC cu geam triplu, Rehau",
       "add": "Adaugă o specificație",
@@ -1797,14 +1797,14 @@
     },
     "milestones": {
       "title": "Calendarul construcției",
-      "intro": "Ce s-a făcut și ce urmează, lună de lună. Adăugați o fotografie din galeria rezidenței pentru a arăta progresul.",
+      "intro": "Ce s-a făcut și ce urmează, lună de lună. Adaugă o fotografie din galeria proiectului ca să arăți progresul.",
       "name": "Etapă",
       "placeholder": "ex. Fundația finalizată",
       "month": "Luna",
       "note": "Notă (opțional)",
       "done": "Finalizat",
       "add": "Adaugă o etapă",
-      "noPhotos": "Adăugați fotografii în galeria rezidenței pentru a le vedea aici.",
+      "noPhotos": "Adaugă fotografii în galeria proiectului ca să le afișezi aici.",
       "photoN": "Fotografia {{n}}",
       "noPhoto": "Fără fotografie",
       "photo": "Fotografie pentru etapa {{n}}"
@@ -1822,7 +1822,7 @@
     },
     "nearby": {
       "title": "Ce este în apropiere",
-      "intro": "Școli, magazine, centrul, plaja… și cât durează până acolo. Apare lângă hartă pe pagina rezidenței.",
+      "intro": "Școli, magazine, centrul, plaja… și cât durează până acolo. Afișat lângă hartă pe pagina proiectului.",
       "kind": "Loc",
       "name": "Nume (opțional)",
       "nameRequired": "Nume",
@@ -1830,8 +1830,8 @@
       "mode": "Cu",
       "add": "Adaugă un loc",
       "suggest": "Sugerează locuri de pe hartă",
-      "noPin": "Setați poziția rezidenței pe hartă (Detalii și setări) pentru a primi sugestii.",
-      "loading": "Căutăm în jurul rezidenței…",
+      "noPin": "Setează poziția proiectului pe hartă (Detalii și setări) ca să primești sugestii.",
+      "loading": "Căutăm în jurul proiectului…",
       "failed": "Locurile de pe hartă nu s-au putut încărca. Puteți adăuga locuri și singuri.",
       "none": "Nu s-au găsit alte locuri pe o rază de aproximativ 1,5 km.",
       "estimate": "Timpii sunt estimați după distanță. Verificați-i înainte de salvare.",

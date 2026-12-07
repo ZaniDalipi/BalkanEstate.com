@@ -26,13 +26,13 @@ export const ResidenceLimitsFields: React.FC<ResidenceLimitsFieldsProps> = ({ pr
     <div className="mb-4 rounded-lg border-2 border-teal-300 bg-white p-4">
       <label htmlFor={id} className="block font-semibold text-teal-800">
         {isResidencePass(product)
-          ? t('admin:pricing.form.includedBuildings', 'Buildings included per residence')
-          : t('admin:pricing.form.residencesPerYear', 'Free residences per subscription year')}
+          ? t('admin:pricing.form.includedBuildings', 'Buildings included per project')
+          : t('admin:pricing.form.residencesPerYear', 'Free projects per subscription year')}
       </label>
       <p className="mb-2 text-xs text-gray-600">
         {isResidencePass(product)
-          ? t('admin:pricing.form.includedBuildingsDesc', 'Every residence can have this many buildings; more are unlocked per residence. Use {includedBuildings} in the features.')
-          : t('admin:pricing.form.residencesPerYearDesc', 'Agencies can publish this many residences for free each subscription year. Use {residencesPerYear} in the features.')}
+          ? t('admin:pricing.form.includedBuildingsDesc', 'Every project can have this many buildings; more are unlocked per project. Use {includedBuildings} in the features.')
+          : t('admin:pricing.form.residencesPerYearDesc', 'Agencies can publish this many projects for free each subscription year. Use {residencesPerYear} in the features.')}
       </p>
       <input
         id={id}

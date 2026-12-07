@@ -78,10 +78,10 @@ describe('the company page', () => {
 
   it('lists this residence first, then the others it builds, each opening its page', async () => {
     mount();
-    const list = await screen.findByRole('region', { name: 'Residences by Balkan Build' });
+    const list = await screen.findByRole('region', { name: 'Projects by Balkan Build' });
     await within(list).findByText('Sea Gate');
     const items = within(list).getAllByRole('listitem');
-    expect(items[0]).toHaveTextContent('This residence');
+    expect(items[0]).toHaveTextContent('This project');
     expect(items[0]).toHaveTextContent('East Gate');
     // Its card uses the picture the server picked for it.
     expect(items[0].querySelector('img')?.getAttribute('src')).toContain('east');
@@ -93,7 +93,7 @@ describe('the company page', () => {
   it('says when the other residences could not load, and tries again on request', async () => {
     h.developer.mockRejectedValueOnce(new Error('offline'));
     mount();
-    expect(await screen.findByRole('alert')).toHaveTextContent('Their other residences could not be loaded.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Their other projects could not be loaded.');
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('Sea Gate')).toBeInTheDocument();
   });
@@ -108,8 +108,8 @@ describe('the company page', () => {
     h.development = residence();
     mount();
     // The loading placeholder is a status region too; wait for the note itself.
-    const note = (await screen.findByText('This residence has not introduced its builder yet.')).closest('[role="status"]') as HTMLElement;
-    expect(note).toHaveTextContent('This residence has not introduced its builder yet.');
+    const note = (await screen.findByText('This project has not introduced its builder yet.')).closest('[role="status"]') as HTMLElement;
+    expect(note).toHaveTextContent('This project has not introduced its builder yet.');
     fireEvent.click(within(note).getByRole('button', { name: 'Back to East Gate' }));
     expect(h.navigate).toHaveBeenCalledWith('/developments/east-gate');
     expect(h.developer).not.toHaveBeenCalled();
@@ -118,7 +118,7 @@ describe('the company page', () => {
   it('on tablet and up, the residence bar marks the company page and its sections open on the residence page', async () => {
     asDesktop();
     mount();
-    const bar = await screen.findByRole('navigation', { name: 'Residence' });
+    const bar = await screen.findByRole('navigation', { name: 'Project' });
     expect(within(bar).getByRole('button', { name: 'The builder' })).toHaveAttribute('aria-current', 'page');
     fireEvent.click(within(bar).getByRole('button', { name: 'Location' }));
     expect(h.navigate).toHaveBeenCalledWith('/developments/east-gate', { state: { section: 'location' } });
@@ -134,7 +134,7 @@ describe('the company page', () => {
     mount();
     expect(await screen.findByText('The company behind East Gate')).toBeInTheDocument();
     expect(screen.queryByText('Developer of East Gate')).not.toBeInTheDocument();
-    const bar = screen.getByRole('navigation', { name: 'Residence' });
+    const bar = screen.getByRole('navigation', { name: 'Project' });
     expect(within(bar).getByRole('button', { name: 'The company' })).toHaveAttribute('aria-current', 'page');
     fireEvent.click(screen.getByRole('button', { name: 'Agency profile' }));
     expect(h.navigate).toHaveBeenCalledWith('/agencies/north-macedonia/vardar-homes');

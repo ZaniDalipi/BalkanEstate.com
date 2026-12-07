@@ -26,7 +26,7 @@ export const AgencyAllowanceCard: React.FC<AgencyAllowanceCardProps> = ({ agency
   if (error || !a) {
     return (
       <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-        <p>{t('admin:residences.allowance.error', 'Could not load the agency’s residences.')}</p>
+        <p>{t('admin:residences.allowance.error', 'Could not load the agency’s projects.')}</p>
         {error && <p className="mt-1">{apiText.text(error)}</p>}
         <button type="button" onClick={() => void retry()} className="min-h-[44px] font-semibold underline">
           {t('admin:residences.retry', 'Try again')}
@@ -37,7 +37,7 @@ export const AgencyAllowanceCard: React.FC<AgencyAllowanceCardProps> = ({ agency
 
   return (
     <section aria-labelledby={`allowance-${agencyId}`} className="rounded-xl border border-teal-200 bg-teal-50/50 p-4">
-      <h3 id={`allowance-${agencyId}`} className="font-semibold text-gray-900">{t('admin:residences.allowance.title', 'Free residences')}</h3>
+      <h3 id={`allowance-${agencyId}`} className="font-semibold text-gray-900">{t('admin:residences.allowance.title', 'Free projects')}</h3>
       {a.subscribed ? (
         <>
           <p className="mt-1 text-2xl font-bold text-gray-900">
@@ -51,20 +51,20 @@ export const AgencyAllowanceCard: React.FC<AgencyAllowanceCardProps> = ({ agency
             onClick={() => setAdding(true)}
             className="mt-3 min-h-[44px] w-full rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 sm:w-auto"
           >
-            {t('admin:residences.allowance.add', 'Add free residences')}
+            {t('admin:residences.allowance.add', 'Add free projects')}
           </button>
         </>
       ) : (
         <p className="mt-1 text-sm text-gray-700">
           {a.coveredUntil
-            ? t('admin:residences.allowance.lapsed', { date: day(a.coveredUntil), defaultValue: 'No active subscription. Its free residences stay public until {{date}}.' })
-            : t('admin:residences.allowance.none', 'No active subscription, so no free residences.')}
+            ? t('admin:residences.allowance.lapsed', { date: day(a.coveredUntil), defaultValue: 'No active subscription. Its free projects stay public until {{date}}.' })
+            : t('admin:residences.allowance.none', 'No active subscription, so no free projects.')}
         </p>
       )}
       {adding && (
         <NumberDialog
-          title={t('admin:residences.allowance.dialogTitle', { name: a.agencyName ?? '', defaultValue: 'Add free residences · {{name}}' })}
-          label={t('admin:residences.allowance.dialogLabel', 'Extra residences for this subscription year')}
+          title={t('admin:residences.allowance.dialogTitle', { name: a.agencyName ?? '', defaultValue: 'Add free projects · {{name}}' })}
+          label={t('admin:residences.allowance.dialogLabel', 'Extra projects for this subscription year')}
           initial="1"
           withNote
           validate={(raw) => {

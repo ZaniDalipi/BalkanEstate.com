@@ -238,7 +238,7 @@
       "gestureMac": "Use ⌘ + scroll to zoom the map",
       "gestureMobile": "Use two fingers to move the map"
     },
-    "residences": "Residences",
+    "residences": "New builds",
     "residencesSubtitle": "Homes {{name}} builds on BalkanEstate"
   },
   "days": {

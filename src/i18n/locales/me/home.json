@@ -264,14 +264,14 @@
     }
   },
   "residences": {
-    "title": "Nove rezidencije",
+    "title": "Novogradnja",
     "subtitle": "Istražite nove zgrade sprat po sprat i izaberite svoj stan.",
-    "viewAll": "Sve rezidencije",
-    "viewAllCount": "Svih {{n}} rezidencija",
-    "explore": "Istraži rezidenciju",
+    "viewAll": "Sva novogradnja",
+    "viewAllCount": "Svih {{n}} projekata",
+    "explore": "Istraži projekat",
     "available": "{{available}} od {{total}} stanova slobodno",
     "builtBy": "Gradi {{name}}",
-    "loadFailed": "Nove rezidencije trenutno nije moguće učitati."
+    "loadFailed": "Novogradnju trenutno nije moguće učitati."
   },
   "businesses": {
     "title": "Imenik firmi",

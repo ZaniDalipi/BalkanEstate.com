@@ -18,13 +18,13 @@ const SHOWN = 5;
 const HomeResidencesSection: React.FC = () => {
   const { t } = useTranslation('home');
   const { developments, total, isLoading, error } = usePublicDevelopments({ limit: SHOWN });
-  const all = { label: total > SHOWN ? t('residences.viewAllCount', { n: total, defaultValue: 'All {{n}} residences' }) : t('residences.viewAll', 'All residences'), to: paths.developments() };
+  const all = { label: total > SHOWN ? t('residences.viewAllCount', { n: total, defaultValue: 'All {{n}} projects' }) : t('residences.viewAll', 'All new builds'), to: paths.developments() };
 
   if (error) {
     return (
       <p role="status" className="mx-auto my-10 max-w-6xl px-4 text-sm text-slate-600">
-        {t('residences.loadFailed', 'New residences couldn’t be loaded right now.')}{' '}
-        <AppLink to={paths.developments()} className="font-semibold text-primary hover:underline">{t('residences.viewAll', 'All residences')}</AppLink>
+        {t('residences.loadFailed', 'New builds couldn’t be loaded right now.')}{' '}
+        <AppLink to={paths.developments()} className="font-semibold text-primary hover:underline">{t('residences.viewAll', 'All new builds')}</AppLink>
       </p>
     );
   }
@@ -33,7 +33,7 @@ const HomeResidencesSection: React.FC = () => {
 
   return (
     <section aria-labelledby="home-residences-heading" className="bg-white pt-12">
-      <HomeSectionHeader id="home-residences-heading" title={t('residences.title', 'New residences')} subtitle={t('residences.subtitle', 'Explore new buildings floor by floor and pick your apartment.')} action={all} />
+      <HomeSectionHeader id="home-residences-heading" title={t('residences.title', 'New builds')} subtitle={t('residences.subtitle', 'Explore new buildings floor by floor and pick your apartment.')} action={all} />
       <div style={{ paddingBottom: Math.max(0, developments.length - 1) * 24 + 48 }}>
         {developments.map((d, i) => (
           <StickyStackSlot key={d.id} index={i} total={developments.length}>

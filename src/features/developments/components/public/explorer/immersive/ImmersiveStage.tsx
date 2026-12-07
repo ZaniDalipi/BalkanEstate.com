@@ -47,7 +47,7 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
   const stage = (
     <section
       ref={fs.stageRef}
-      aria-label={t('explorer.heading', 'Interactive residence explorer')}
+      aria-label={t('explorer.heading', 'Interactive project explorer')}
       onKeyDown={onKeyDown}
       style={full ? { zIndex: 4000 } : undefined}
       className={cn('group/stage overflow-hidden bg-slate-950', full ? 'fixed inset-0' : 'relative h-dvh w-full')}

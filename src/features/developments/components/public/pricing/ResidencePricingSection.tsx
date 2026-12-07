@@ -22,14 +22,14 @@ export const ResidencePricingSection: React.FC = () => {
     { icon: Clock, title: t('pricingSection.step2', { days: p.trialDays, defaultValue: 'Publish: {{days}} days free' }), text: t('pricingSection.step2Text', 'Buyers can find it straight away.') },
     {
       icon: Building2,
-      title: t('pricingSection.step3', { price: formatCharge(p.pass), defaultValue: 'Residence Pass · {{price}}' }),
+      title: t('pricingSection.step3', { price: formatCharge(p.pass), defaultValue: 'Project Pass · {{price}}' }),
       text: t('pricingSection.step3Text', { months: p.passMonths, n: p.includedBuildings, defaultValue: '{{months}} months online, {{n}} buildings included.' }),
     },
   ];
 
   return (
     <section aria-labelledby="residence-pricing" className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-      <h2 id="residence-pricing" className="text-2xl font-bold text-slate-900">{t('pricingSection.title', 'Residences')}</h2>
+      <h2 id="residence-pricing" className="text-2xl font-bold text-slate-900">{t('pricingSection.title', 'New builds')}</h2>
       <p className="mt-1 text-slate-600">{t('pricingSection.subtitle', 'For developers and agencies selling a new-build project.')}</p>
       <ol className="mt-6 grid gap-4 sm:grid-cols-3">
         {steps.map(({ icon: Icon, title, text }) => (
@@ -50,12 +50,12 @@ export const ResidencePricingSection: React.FC = () => {
           {t('pricingSection.premium', {
             pro: p.includedByTier.pro ?? 0,
             pct: p.premiumDiscountPct,
-            defaultValue: 'Pro includes {{pro}} residence. More passes are {{pct}}% off.',
+            defaultValue: 'Pro includes {{pro}} project. More passes are {{pct}}% off.',
           })}
         </li>
         <li className="flex gap-2">
           <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-          {t('pricingSection.agency', { n: p.agencyResidencesPerYear ?? 1, defaultValue: 'Agencies: {{n}} free residence every subscription year, public while subscribed.' })}
+          {t('pricingSection.agency', { n: p.agencyResidencesPerYear ?? 1, defaultValue: 'Agencies: {{n}} free project every subscription year, public while subscribed.' })}
         </li>
       </ul>
       <button
@@ -64,7 +64,7 @@ export const ResidencePricingSection: React.FC = () => {
         className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-white hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         <Plus className="h-4 w-4" aria-hidden="true" />
-        {t('pricingSection.cta', 'Create a residence')}
+        {t('pricingSection.cta', 'Create a project')}
       </button>
     </section>
   );

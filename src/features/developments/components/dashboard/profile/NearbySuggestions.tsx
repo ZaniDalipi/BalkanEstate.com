@@ -22,7 +22,7 @@ export const NearbySuggestions: React.FC<NearbySuggestionsProps> = ({ state, ask
   const box = 'rounded-xl border border-dashed border-slate-300 p-3';
 
   if (!state.hasPin) {
-    return <p className={`${box} text-sm text-slate-600`}>{t('profile.nearby.noPin', 'Set the residence’s position on the map (Details & settings) to get suggestions.')}</p>;
+    return <p className={`${box} text-sm text-slate-600`}>{t('profile.nearby.noPin', 'Set the project’s position on the map (Details & settings) to get suggestions.')}</p>;
   }
   if (!asked) {
     return (
@@ -35,7 +35,7 @@ export const NearbySuggestions: React.FC<NearbySuggestionsProps> = ({ state, ask
   if (state.isLoading) {
     return (
       <div role="status" aria-busy="true" className={box}>
-        <p className="mb-2 text-xs text-slate-500">{t('profile.nearby.loading', 'Looking around the residence…')}</p>
+        <p className="mb-2 text-xs text-slate-500">{t('profile.nearby.loading', 'Looking around the project…')}</p>
         <div className="flex flex-wrap gap-2">
           {[28, 36, 24, 32].map((w) => (
             <Shimmer key={w} className="h-11" style={{ width: `${w * 4}px` }} />

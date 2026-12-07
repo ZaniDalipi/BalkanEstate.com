@@ -40,7 +40,7 @@ const CreateDevelopmentForm: React.FC = () => {
         <h1 className="text-2xl font-bold text-foreground">{t('wizard.title')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t('wizard.basics')}</p>
         <p className="mt-2 text-sm text-slate-600">
-          {t('billing.createNote', 'Free to set up. Publishing starts a free 15-day trial; after it, a Residence Pass keeps it online.')}
+          {t('billing.createNote', 'Free to set up. Publishing starts a free 15-day trial; after it, a Project Pass keeps it online.')}
         </p>
       </header>
 

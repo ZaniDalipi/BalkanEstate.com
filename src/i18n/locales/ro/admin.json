@@ -54,7 +54,7 @@
     "adBanners": "Bannere publicitare",
     "emailTemplates": "Șabloane de email",
     "siteSettings": "Setările site-ului",
-    "residences": "Ansambluri",
+    "residences": "Construcții noi",
     "archivedListings": "Anunțuri arhivate"
   },
   "properties": {
@@ -233,7 +233,7 @@
       "description": "Descriere",
       "descriptionPlaceholder": "Notă internă despre acest cod...",
       "createCode": "Creează Cod",
-      "residenceHint": "Codurile de deblocare pentru ansambluri se creează mai ușor în Ansambluri › Coduri de deblocare (trebuie să numească un produs pentru ansambluri și să acopere prețul întreg)."
+      "residenceHint": "Codurile de deblocare pentru proiecte se creează mai ușor în Construcții noi › Coduri de deblocare (trebuie să numească un produs pentru proiecte și să acopere prețul întreg)."
     },
     "bulk": {
       "numberOfCodes": "Număr de Coduri",
@@ -656,10 +656,10 @@
       "stripeProductPlaceholder": "prod_...",
       "stripePriceId": "ID Preț Stripe",
       "stripePricePlaceholder": "price_...",
-      "includedBuildings": "Clădiri incluse per ansamblu",
-      "includedBuildingsDesc": "Fiecare ansamblu poate avea atâtea clădiri; mai multe se deblochează per ansamblu. Folosește {includedBuildings} în caracteristici.",
-      "residencesPerYear": "Ansambluri gratuite pe an de abonament",
-      "residencesPerYearDesc": "Agențiile pot publica gratuit atâtea ansambluri în fiecare an de abonament. Folosește {residencesPerYear} în caracteristici."
+      "includedBuildings": "Clădiri incluse per proiect",
+      "includedBuildingsDesc": "Fiecare proiect poate avea atâtea clădiri; mai multe se deblochează per proiect. Folosește {includedBuildings} în caracteristici.",
+      "residencesPerYear": "Proiecte gratuite pe an de abonament",
+      "residencesPerYearDesc": "Agențiile pot publica gratuit atâtea proiecte în fiecare an de abonament. Folosește {residencesPerYear} în caracteristici."
     },
     "placeholders": {
       "title": "Placeholdere Disponibile",
@@ -1954,8 +1954,8 @@
       "enterprisePlan": "Planul Enterprise",
       "agentProMonthly": "Agent Pro (lunar)",
       "agentProYearly": "Agent Pro (anual)",
-      "residenceExtraBuilding": "Clădiri suplimentare pentru ansambluri",
-      "residencePass": "Residence Pass (12 luni)"
+      "residenceExtraBuilding": "Clădiri suplimentare pentru proiect",
+      "residencePass": "Abonament de proiect (12 luni)"
     },
     "analyticsDashboard": {
       "failedToFetchStats": "Preluarea statisticilor a eșuat",
@@ -2061,9 +2061,9 @@
     }
   },
   "residences": {
-    "title": "Ansambluri",
-    "subtitle": "Planuri, limite de clădiri și ansambluri gratuite ale agențiilor.",
-    "search": "Caută ansambluri",
+    "title": "Construcții noi",
+    "subtitle": "Planuri, limite de clădiri și proiectele gratuite ale agențiilor.",
+    "search": "Caută proiecte",
     "searchPlaceholder": "Nume sau oraș",
     "filterLabel": "Plan",
     "filter": {
@@ -2078,13 +2078,13 @@
     "state": {
       "none": "Nepublicat",
       "trial": "Probă gratuită",
-      "active": "Abonament de ansamblu",
+      "active": "Abonament de proiect",
       "included": "Inclus în plan",
       "agency": "Gratuit de la agenție",
       "expired": "Încheiat"
     },
     "col": {
-      "residence": "Ansamblu",
+      "residence": "Proiect",
       "owner": "Proprietar / agenție",
       "plan": "Plan",
       "publicUntil": "Public până pe",
@@ -2093,8 +2093,8 @@
     },
     "notPublic": "Nepublic",
     "custom": "personalizat",
-    "empty": "Niciun ansamblu nu corespunde.",
-    "loadError": "Ansamblurile nu s-au încărcat.",
+    "empty": "Niciun proiect nu corespunde.",
+    "loadError": "Proiectele nu s-au încărcat.",
     "retry": "Încearcă din nou",
     "pages": "Pagini",
     "prev": "Anterioara",
@@ -2103,35 +2103,35 @@
     "action": {
       "buildings": "Limită de clădiri",
       "grant": "Acordă abonament",
-      "agency": "Ansamblurile agenției"
+      "agency": "Proiectele agenției"
     },
     "limit": {
       "title": "Limită de clădiri · {{name}}",
-      "label": "Clădiri pe care le poate avea acest ansamblu",
+      "label": "Clădiri pe care le poate avea acest proiect",
       "help": "Are acum {{used}}. Fără limită personalizată: {{included}} (plus cele cumpărate).",
       "submit": "Salvează limita",
       "reset": "Înapoi la limita standard",
       "saved": "{{name}} poate avea acum {{limit}} clădiri."
     },
     "grant": {
-      "title": "Acordă un abonament de ansamblu · {{name}}",
+      "title": "Acordă un abonament de proiect · {{name}}",
       "label": "Luni",
       "help": "Gratuit, adăugat după abonamentul pe care îl are deja.",
       "submit": "Acordă abonament",
       "saved": "{{name}}: s-au adăugat {{months}} luni."
     },
     "allowance": {
-      "title": "Ansambluri gratuite",
+      "title": "Proiecte gratuite",
       "usedOf": "{{used}} din {{allowed}} folosite",
       "year": "Acest an de abonament: {{from}} – {{to}} · {{perYear}} pe an + {{extra}} adăugate",
-      "add": "Adaugă ansambluri gratuite",
-      "lapsed": "Fără abonament activ. Ansamblurile sale gratuite rămân publice până pe {{date}}.",
-      "none": "Fără abonament activ, deci fără ansambluri gratuite.",
-      "dialogTitle": "Adaugă ansambluri gratuite · {{name}}",
-      "dialogLabel": "Ansambluri în plus pentru acest an de abonament",
+      "add": "Adaugă proiecte gratuite",
+      "lapsed": "Fără abonament activ. Proiectele sale gratuite rămân publice până pe {{date}}.",
+      "none": "Fără abonament activ, deci fără proiecte gratuite.",
+      "dialogTitle": "Adaugă proiecte gratuite · {{name}}",
+      "dialogLabel": "Proiecte în plus pentru acest an de abonament",
       "submit": "Adaugă",
-      "modalTitle": "{{name}} · ansambluri gratuite",
-      "error": "Ansamblurile agenției nu s-au încărcat."
+      "modalTitle": "{{name}} · proiecte gratuite",
+      "error": "Proiectele agenției nu s-au încărcat."
     },
     "note": "Notă (opțional)",
     "cancel": "Anulează",
@@ -2142,7 +2142,7 @@
       "required": "Introdu un număr.",
       "whole": "Folosește un număr întreg.",
       "range": "Folosește un număr de la 1 la {{max}}.",
-      "belowUsed": "Acest ansamblu are deja {{used}} clădiri."
+      "belowUsed": "Acest proiect are deja {{used}} clădiri."
     }
   },
   "residenceCodes": {
@@ -2195,16 +2195,16 @@
       "percentHint": "De la 1 la {{max}}; proprietarul plătește restul",
       "fixedHint": "Niciodată mai mult decât prețul; proprietarul plătește restul"
     },
-    "intro": "Proprietarii introduc un cod în „Cumpără Residence Pass” pentru a-l debloca fără plată online. Fiecare cod acoperă prețul întreg al ce deblochează.",
+    "intro": "Proprietarii introduc un cod în „Cumpără abonament de proiect” pentru a-l debloca fără plată online. Fiecare cod acoperă prețul întreg al ce deblochează.",
     "kind": {
       "extra_building": "Clădiri suplimentare",
-      "pass": "Residence Pass"
+      "pass": "Abonament de proiect"
     },
     "loadError": "Codurile nu au putut fi încărcate.",
     "markSent": "Marchează ca trimis",
     "markUnsent": "Marchează ca netrimis",
     "new": "Coduri noi",
-    "removedResidence": "un ansamblu șters",
+    "removedResidence": "un proiect șters",
     "search": "Găsește un cod",
     "searchPlaceholder": "ex. RES-7K3P",
     "sent": "Trimis",

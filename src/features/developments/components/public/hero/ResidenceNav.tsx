@@ -38,13 +38,13 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
   const { t } = useTranslation('developments');
   const onPicture = tone === 'picture';
   const place = [development.city, development.country].filter(Boolean).join(', ');
-  const back = backLabel ?? t('immersive.back', 'All residences');
+  const back = backLabel ?? t('immersive.back', 'All new builds');
   const ghost = onPicture
     ? 'text-white/85 hover:bg-white/10 hover:text-white focus-visible:ring-white'
     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-primary';
 
   return (
-    <nav aria-label={t('immersive.nav', 'Residence')} className={cn('flex h-[4.5rem] items-center gap-3 px-4 xl:px-8', !onPicture && 'border-b border-slate-200 bg-white')}>
+    <nav aria-label={t('immersive.nav', 'Project')} className={cn('flex h-[4.5rem] items-center gap-3 px-4 xl:px-8', !onPicture && 'border-b border-slate-200 bg-white')}>
       <button
         type="button"
         onClick={onBack}

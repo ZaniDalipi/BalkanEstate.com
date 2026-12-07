@@ -63,11 +63,11 @@ export const ResidenceDetailsForm: React.FC<ResidenceDetailsFormProps> = ({ deve
   return (
     <section aria-labelledby="details-heading" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
       <h2 id="details-heading" className="text-base font-semibold text-slate-900">
-        {t('details.heading', 'Residence details')}
+        {t('details.heading', 'Project details')}
       </h2>
       <p className="mb-5 mt-1 text-sm text-slate-600">
         {canEdit
-          ? t('details.intro', 'What buyers see about this residence.')
+          ? t('details.intro', 'What buyers see about this project.')
           : t('details.readOnly', 'Only owners and admins can change these details.')}
       </p>
       <form onSubmit={onSubmit} noValidate className="space-y-6">
@@ -82,7 +82,7 @@ export const ResidenceDetailsForm: React.FC<ResidenceDetailsFormProps> = ({ deve
         {canEdit && (
           <div className="sticky bottom-0 -mx-4 flex items-center justify-end gap-3 border-t border-slate-200 bg-white px-4 py-3 sm:-mx-5 sm:px-5">
             <span role="status" className="mr-auto text-sm text-slate-600">
-              {dirty ? t('details.unsaved', 'You have unsaved changes.') : saved ? t('details.saved', 'The residence details were updated.') : null}
+              {dirty ? t('details.unsaved', 'You have unsaved changes.') : saved ? t('details.saved', 'The project details were updated.') : null}
             </span>
             <Button
               type="button"

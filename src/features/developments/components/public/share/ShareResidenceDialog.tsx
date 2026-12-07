@@ -19,7 +19,7 @@ export const ShareResidenceDialog: React.FC<ShareResidenceDialogProps> = ({ name
   const { t } = useTranslation('developments');
   const [cardFailed, setCardFailed] = useState(false);
   return (
-    <Modal isOpen onClose={onClose} title={t('share.title', 'Share this residence')} size="lg">
+    <Modal isOpen onClose={onClose} title={t('share.title', 'Share this project')} size="lg">
       <div className="space-y-4">
         {!cardFailed && (
           <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">

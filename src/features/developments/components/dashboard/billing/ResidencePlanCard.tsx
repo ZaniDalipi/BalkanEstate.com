@@ -48,7 +48,7 @@ export const ResidencePlanCard: React.FC<ResidencePlanCardProps> = ({ developmen
         </div>
         {canBuy && billing.state !== 'included' && billing.state !== 'agency' && (
           <Button className="min-h-[44px]" onClick={() => setBuying(true)} variant={billing.state === 'expired' ? 'default' : 'outline'}>
-            {renew ? t('billing.renew', 'Renew pass') : t('billing.buyPass', 'Buy Residence Pass')}
+            {renew ? t('billing.renew', 'Renew pass') : t('billing.buyPass', 'Buy Project Pass')}
             <span className="ml-1.5 text-xs opacity-80">{formatCharge(billing.prices.pass.unitPrice)}</span>
           </Button>
         )}
@@ -63,7 +63,7 @@ export const ResidencePlanCard: React.FC<ResidencePlanCardProps> = ({ developmen
         </div>
       </div>
       {!canBuy && billing.state !== 'included' && billing.state !== 'active' && billing.state !== 'agency' && (
-        <p className="mt-3 text-sm text-slate-500">{t('billing.askOwner', 'Only the residence owner can buy a pass.')}</p>
+        <p className="mt-3 text-sm text-slate-500">{t('billing.askOwner', 'Only the project owner can buy a pass.')}</p>
       )}
       {buying && <BuyResidenceDialog developmentId={developmentId} kind="pass" billing={billing} onClose={() => setBuying(false)} />}
     </section>
