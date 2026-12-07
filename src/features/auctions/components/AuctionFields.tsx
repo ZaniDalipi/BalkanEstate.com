@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import FormField from '@/src/features/open-houses/components/FormField';
 import DmyDateField from '@/src/features/open-houses/components/DmyDateField';
 import ClockTimeField from '@/src/features/open-houses/components/ClockTimeField';
-import { digitsOnly } from '@/src/shared/utils/validation';
+import { digitsOnly, withHttps } from '@/src/shared/utils/validation';
 import { auctionDateRange, EMPTY_AUCTION_FORM, MAX_STARTING_PRICE, type AuctionError, type AuctionFormValues } from '../utils/auctionDraft';
 import AuctionModePicker from './AuctionModePicker';
 
@@ -67,6 +67,8 @@ const AuctionFields: React.FC<AuctionFieldsProps> = ({ value, onChange, error, s
           <FormField
             label={value.mode === 'online' ? t('listingEvents.auctionLinkLabel', { defaultValue: 'Auction link' }) : t('listingEvents.auctionLinkOptional', { defaultValue: 'Auction link (optional)' })}
             type="url" inputMode="url" placeholder="https://" maxLength={500} value={value.url} onChange={set('url')} error={errorFor('url')}
+            onFocus={() => { if (!value.url) setValue('url')('https://'); }}
+            onBlur={() => setValue('url')(value.url.trim() === 'https://' ? '' : withHttps(value.url))}
           />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FormField label={t('listingEvents.startingPriceOptional', { defaultValue: 'Starting price (optional)' })} inputMode="numeric" autoComplete="off" value={value.startingPrice} onChange={(e) => setValue('startingPrice')(digitsOnly(e.target.value, String(MAX_STARTING_PRICE).length))} error={errorFor('startingPrice')} />

@@ -1,7 +1,7 @@
 import type { ListingAuction } from '@/src/shared/types/property.types';
 import { localDateTime } from '@/src/features/open-houses/utils/openHouseDraft';
 import { formatDMY, toISODate } from '@/src/shared/utils/dmyDate';
-import { validateDmyDate } from '@/src/shared/utils/validation';
+import { validateDmyDate, withHttps } from '@/src/shared/utils/validation';
 
 /**
  * The seller's auction fields → what the API takes. Mirrors the server's
@@ -81,7 +81,8 @@ export function draftAuction(v: AuctionFormValues, now: Date, existingStartsAt?:
   if (start.getTime() - now.getTime() > MAX_LEAD_MS) return err('date', 'auctionTooFar', 'An auction can be announced up to 12 months ahead');
 
   const location = v.location.trim();
-  const url = v.url.trim();
+  // A link typed without its scheme gets https:// in front.
+  const url = /^https?:\/\/$/i.test(v.url.trim()) ? '' : withHttps(v.url);
   if (url && !isHttpUrl(url)) return err('url', 'auctionUrl', 'The link must start with http:// or https://');
   if (v.mode === 'in_person' && !location) return err('location', 'auctionLocation', 'Tell bidders where the auction takes place');
   if (v.mode === 'online' && !url) return err('url', 'auctionUrlRequired', 'Add the link where people can bid online');

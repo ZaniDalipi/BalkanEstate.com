@@ -129,12 +129,19 @@ describe('HomeEventsSection', () => {
 
   it('lists auctions coming up and opens the auction search', async () => {
     h.feed.mockResolvedValue([]);
-    h.auctions.mockResolvedValue([{ id: 'a1', title: 'Bank auction flat', auction: { startsAt: at(48), mode: 'online' } }]);
+    h.auctions.mockResolvedValue([
+      { id: 'a1', title: 'Bank auction flat', auction: { startsAt: at(48), mode: 'online', url: 'https://bank.example/a/1' } },
+      { id: 'a2', title: 'Unsafe link flat', auction: { startsAt: at(50), mode: 'online', url: 'javascript:alert(1)' } },
+    ]);
     const onSeeAllAuctions = vi.fn();
     wrap(<HomeEventsSection country="montenegro" onSeeAll={vi.fn()} onSeeAllAuctions={onSeeAllAuctions} />);
     expect(await screen.findByText('Bank auction flat')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Auctions coming up' })).toBeInTheDocument();
     expect(h.auctions).toHaveBeenCalledWith(8, 'montenegro', 60);
+    // Each auction card links to its auction page — http(s) only.
+    const links = screen.getAllByRole('link', { name: /Go to the auction page/ });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', 'https://bank.example/a/1');
     await waitFor(() => expect(screen.queryByRole('heading', { name: 'Open houses this week' })).not.toBeInTheDocument());
     fireEvent.click(screen.getByRole('button', { name: 'See all' }));
     expect(onSeeAllAuctions).toHaveBeenCalled();

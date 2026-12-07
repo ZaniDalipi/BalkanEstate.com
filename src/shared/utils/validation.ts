@@ -1068,3 +1068,17 @@ export function validateClockTime(value: string): FieldCheck {
 export function digitsOnly(value: string, maxDigits: number): string {
   return (value ?? '').replace(/\D/g, '').slice(0, maxDigits);
 }
+
+/**
+ * A typed web address with its scheme filled in: "bank.com/a" →
+ * "https://bank.com/a". http(s) is kept; another scheme ("javascript:") is
+ * returned as it is so an http(s) check refuses it. Mirrors
+ * backend/src/utils/withHttps.ts.
+ */
+export function withHttps(raw: string): string {
+  const v = (raw ?? '').trim();
+  if (v === '' || /^https?:\/\//i.test(v)) return v;
+  if (v.startsWith('//')) return `https:${v}`;
+  if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)) return v;
+  return `https://${v}`;
+}

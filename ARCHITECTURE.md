@@ -1958,7 +1958,7 @@ OpenHouse / Property.auction ──► listingEventDates.refreshEventDates()
 GET /api/properties
   ├─ hasOpenHouse · openHouseFrom/To (visitor's weekend) · hasAuction · auctionWithinDays
   ├─ sortBy=events-soonest (skips the promotion re-sort)
-  └─ each card: nextOpenHouse + auction essentials (sanitizer strips internals)
+  └─ each card: nextOpenHouse + auction essentials incl. its link (sanitizer strips internals)
 ```
 
 - **Search runs in the browser too.** `utils/propertyUtils.ts` applies
@@ -2015,6 +2015,9 @@ GET /api/properties
   claimed with a flag before it is sent, so two runs never send it twice.
 - **Privacy.** Visitors never see who else is coming; a guest cancels only their
   own sign-up (by its id); only http(s) auction links are rendered.
+- **Auction links** get `https://` filled in when typed without it (`withHttps`,
+  client and `backend/src/utils/withHttps.ts`); the home page's auction row shows
+  each card's link under it.
 - **Telling sellers.** `listing-events/announcement/EventsAnnouncementDialog`
   (mounted once in `App.tsx`) opens when a signed-in user with listings
   (`subscription.activeListingsCount` / `listingsCount`) opens the app, during

@@ -76,7 +76,13 @@ describe('AuctionFields', () => {
     fireEvent.click(screen.getByText('Publish'));
     expect(screen.getByRole('alert')).toHaveTextContent('Add the link where people can bid online');
 
-    fireEvent.change(screen.getByLabelText('Auction link'), { target: { value: 'https://bank.example/a/1' } });
+    // The link starts as https:// and a bare address gets it filled in.
+    const link = screen.getByLabelText('Auction link');
+    fireEvent.focus(link);
+    expect(link).toHaveValue('https://');
+    fireEvent.change(link, { target: { value: 'bank.example/a/1' } });
+    fireEvent.blur(link);
+    expect(link).toHaveValue('https://bank.example/a/1');
     fireEvent.change(screen.getByLabelText('Starting price (optional)'), { target: { value: '75000' } });
     fireEvent.click(screen.getByText('Publish'));
     expect(onValid).toHaveBeenCalledWith(expect.objectContaining({ mode: 'online', url: 'https://bank.example/a/1', startingPrice: 75000 }));

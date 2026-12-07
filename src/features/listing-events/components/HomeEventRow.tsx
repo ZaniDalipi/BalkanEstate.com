@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import PropertyCard from '@/src/features/property-details/components/PropertyCard';
 import type { Property } from '@/src/shared/types';
 import EventIcon from './EventIcon';
+import { safeHttpUrl } from '../utils/eventFormat';
 
 interface HomeEventRowProps {
   id: string;
@@ -30,6 +31,24 @@ const CardPlaceholder: React.FC = () => (
     </div>
   </li>
 );
+
+/** Under an auction card: where to bid or read the terms (http(s) links only). */
+const AuctionLink: React.FC<{ url?: string }> = ({ url }) => {
+  const { t } = useTranslation('property');
+  const href = safeHttpUrl(url);
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 text-sm font-semibold text-amber-800 hover:bg-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+    >
+      {t('listingEvents.auctionLink', { defaultValue: 'Go to the auction page' })}
+      <span aria-hidden="true">↗</span>
+    </a>
+  );
+};
 
 /**
  * One home-page row of listings with an event (open houses this week,
@@ -62,6 +81,7 @@ const HomeEventRow: React.FC<HomeEventRowProps> = ({ id, kind, title, subtitle, 
             : listings?.map((p) => (
               <motion.li key={p.id} className={CARD} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
                 <PropertyCard property={p} />
+                <AuctionLink url={kind === 'auction' ? p.auction?.url : undefined} />
               </motion.li>
             ))}
         </ul>
