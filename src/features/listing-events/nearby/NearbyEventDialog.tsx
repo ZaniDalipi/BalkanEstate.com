@@ -22,7 +22,7 @@ const BTN = 'min-h-[44px] rounded-xl px-4 text-sm font-semibold focus:outline-no
 const NearbyEventDialog: React.FC = () => {
   const { t, i18n } = useTranslation('property');
   const reduceMotion = useReducedMotion();
-  const { shown, close } = useNearbyEventDialog();
+  const { shown, close, isApproximate } = useNearbyEventDialog();
   const titleId = useId();
   const bodyId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -41,6 +41,8 @@ const NearbyEventDialog: React.FC = () => {
   const isAuction = shown?.event.kind === 'auction';
   const when = shown ? eventWhen(shown.event, i18n.language) : null;
   const place = shown ? decodeHtmlEntities([shown.listing.city, shown.listing.country].filter(Boolean).join(', ')) : '';
+  // An IP estimate is only good to a few km: say "≈ 17", never "16.8".
+  const distance = shown ? (isApproximate ? `≈ ${Math.max(1, Math.round(shown.listing.distanceKm))}` : shown.listing.distanceKm) : '';
   const image = shown?.listing.imageUrl ? optimizeImageUrl(shown.listing.imageUrl, { width: 640, height: 320 }) : '';
 
   const seeHome = () => {
@@ -94,8 +96,8 @@ const NearbyEventDialog: React.FC = () => {
               </h2>
               <p id={bodyId} className="mt-1 text-sm text-neutral-700">
                 {isAuction
-                  ? t('listingEvents.nearby.auctionBody', { day: when.day, time: when.time, distance: shown.listing.distanceKm, place, defaultValue: 'Goes to auction {{day}} at {{time}}. {{place}} · {{distance}} km from you.' })
-                  : t('listingEvents.nearby.openHouseBody', { day: when.day, time: when.time, distance: shown.listing.distanceKm, place, defaultValue: 'Open to visit {{day}}, {{time}}. Drop by, no appointment needed. {{place}} · {{distance}} km from you.' })}
+                  ? t('listingEvents.nearby.auctionBody', { day: when.day, time: when.time, distance, place, defaultValue: 'Goes to auction {{day}} at {{time}}. {{place}} · {{distance}} km from you.' })
+                  : t('listingEvents.nearby.openHouseBody', { day: when.day, time: when.time, distance, place, defaultValue: 'Open to visit {{day}}, {{time}}. Drop by, no appointment needed. {{place}} · {{distance}} km from you.' })}
               </p>
               <div className="mt-4 flex flex-col gap-2">
                 <button ref={primaryRef} type="button" onClick={seeHome} className={`${BTN} ${isAuction ? 'bg-amber-600 hover:bg-amber-700 focus-visible:ring-amber-500' : 'bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-500'} text-white`}>

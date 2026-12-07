@@ -11,12 +11,14 @@ const h = vi.hoisted(() => ({
   location: { status: 'ready', position: { lat: 42.28456, lng: 18.84123 }, accuracyMeters: 50 } as Record<string, unknown>,
   view: { view: 'home', params: {} } as Record<string, unknown>,
   nearby: vi.fn(),
+  approx: vi.fn(),
   navigate: vi.fn(),
 }));
 vi.mock('@/src/features/business-directory/hooks/useVisitorLocation', () => ({ useVisitorLocation: () => ({ location: h.location, locate: vi.fn() }) }));
 vi.mock('@/src/app/router/useRouteView', () => ({ useRouteView: () => h.view }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (...a: unknown[]) => h.navigate(...a) }));
 vi.mock('../api/eventFeedApi', () => ({ fetchNearbyEvents: (...a: unknown[]) => h.nearby(...a) }));
+vi.mock('../api/visitorLocationApi', () => ({ fetchApproximateLocation: () => h.approx() }));
 
 const soon = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
 const listing = {
@@ -35,6 +37,8 @@ beforeEach(() => {
   h.view = { view: 'home', params: {} };
   h.location = { status: 'ready', position: { lat: 42.28456, lng: 18.84123 }, accuracyMeters: 50 };
   h.nearby.mockReset();
+  h.approx.mockReset();
+  h.approx.mockResolvedValue(null);
   h.navigate.mockReset();
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
 });
@@ -42,7 +46,7 @@ afterEach(() => vi.useRealTimers());
 
 /** Let the query answer, then the dialog's opening delay pass. */
 const settle = async () => {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
   }
 };
@@ -75,10 +79,28 @@ describe('NearbyEventDialog', () => {
     expect(h.navigate).toHaveBeenCalledWith('/property/kotor1', expect.objectContaining({ state: expect.anything() }));
   });
 
-  it('asks nothing and shows nothing without a location the visitor already shared', async () => {
+  it('falls back to the IP estimate when the visitor never shared a location, and says the distance is approximate', async () => {
     h.location = { status: 'idle' };
+    h.approx.mockResolvedValue({ lat: 42.28, lng: 18.84 });
+    h.nearby.mockResolvedValue([listing]);
     renderDialog();
     await settle();
+    expect(h.nearby).toHaveBeenCalledWith({ lat: 42.28, lng: 18.84 });
+    expect(screen.getByRole('dialog')).toHaveTextContent('≈ 17 km from you');
+  });
+
+  it('prefers the shared location and does not ask for the IP estimate', async () => {
+    h.nearby.mockResolvedValue([]);
+    renderDialog();
+    await settle();
+    expect(h.approx).not.toHaveBeenCalled();
+  });
+
+  it('shows nothing when neither location is known', async () => {
+    h.location = { status: 'denied' };
+    renderDialog();
+    await settle();
+    expect(h.approx).toHaveBeenCalled();
     expect(h.nearby).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
@@ -89,6 +111,7 @@ describe('NearbyEventDialog', () => {
     renderDialog();
     await settle();
     expect(h.nearby).not.toHaveBeenCalled();
+    expect(h.approx).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

@@ -1977,9 +1977,14 @@ GET /api/properties
   when it has none).
 - **Near you.** `listing-events/nearby/NearbyEventDialog` (mounted once in
   `App.tsx`) tells a visitor about the nearest open house or auction coming up
-  (next 30 days) within 40 km. Location comes only from a permission the visitor
-  already granted this site (`useVisitorLocation` locates quietly; the page never
-  prompts), is rounded to ~1 km (`roundPosition`) and goes to
+  (next 30 days) within 40 km. Location: the browser's own position when the
+  visitor already granted it to this site (`useVisitorLocation` locates
+  quietly; the page never prompts), otherwise Cloudflare's IP estimate for the
+  request from the Pages Function `GET /visitor-location`
+  (`functions/_visitor-location.ts`: rounded to ~1 km, `private, no-store`,
+  nothing logged or stored; in local dev it isn't there and the answer is
+  "unknown"). An IP estimate is city-level, so the dialog then says "≈ 17 km".
+  Either position is rounded to ~1 km (`roundPosition`) and goes to
   `GET /api/properties/events/nearby?lat&lng[&radiusKm≤50]`
   (`nearbyEventRules.ts` validates and keeps the circle, `nearbyEvents.ts`
   queries by `nextEventAt` and a lat/lng box; nothing is stored). It shows on
