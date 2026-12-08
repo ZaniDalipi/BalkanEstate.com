@@ -453,7 +453,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
         phoneContent={<PhoneMapContent pins={mapPins} />}
       >
         {/* Simulated app UI inside the tablet */}
-        <div className="h-full w-full bg-white overflow-y-auto">
+        <div className="h-full w-full bg-white overflow-y-auto overscroll-contain pb-4">
           {/* App header bar */}
           <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-sm border-b border-neutral-100 px-4 md:px-6 py-3 flex items-center justify-between">
             <BrandWordmark className="text-sm md:text-base" iconClassName="w-6 h-6 md:w-7 md:h-7" />
@@ -537,7 +537,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
                   <div
                     key={i}
                     onClick={() => handleFeatureClick(feature.route)}
-                    className={`rounded-xl p-3 border border-neutral-100/50 bg-white shadow-sm cursor-pointer group ${cardLeanClass(i)} hover:rotate-0 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none transition-[rotate,translate,box-shadow] duration-200`}
+                    className={`rounded-xl p-3 border border-neutral-100/50 bg-white shadow-sm cursor-pointer group ${cardLeanClass(i)} hover:rotate-0 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] motion-reduce:transition-none transition-[rotate,translate,scale,box-shadow] duration-200`}
                   >
                     <SoftIcon name={feature.icon} className="w-9 h-9 mb-2 group-hover:scale-110 transition-transform" />
                     <h4 className="text-[10px] md:text-xs font-semibold text-slate-800 leading-tight">

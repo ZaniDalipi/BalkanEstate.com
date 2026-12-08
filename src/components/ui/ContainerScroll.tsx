@@ -1,5 +1,7 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useRef, useState, useEffect, useCallback, useLayoutEffect } from 'react';
 import { useScroll, useTransform, useMotionValue, useSpring, motion, MotionValue } from 'framer-motion';
+import { findScrollParent } from '@/src/shared/utils/scrollParent';
+import { TabletFrame } from './tablet/TabletFrame';
 
 export const ContainerScroll: React.FC<{
   titleComponent: React.ReactNode;
@@ -7,8 +9,15 @@ export const ContainerScroll: React.FC<{
   phoneContent?: React.ReactNode;
 }> = ({ titleComponent, children, phoneContent }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  // The page scrolls <main>, not the window: follow whichever really scrolls,
+  // or the tablet stays tilted back at its starting angle forever.
+  const scroller = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    scroller.current = findScrollParent(containerRef.current) ?? document.documentElement;
+  }, []);
   const { scrollYProgress } = useScroll({
     target: containerRef,
+    container: scroller,
     offset: ['start start', 'end start'],
   });
   const [isMobile, setIsMobile] = useState(false);
@@ -69,7 +78,7 @@ export const ContainerScroll: React.FC<{
       >
         <Header translate={translate} titleComponent={titleComponent} />
         <div className="relative">
-          <Card rotate={rotate} scale={scale} tiltX={tiltX} tiltY={tiltY}>
+          <Card rotate={rotate} scale={scale} tiltX={tiltX} tiltY={tiltY} portrait={isMobile}>
             {children}
           </Card>
 
@@ -124,8 +133,10 @@ const Card: React.FC<{
   scale: MotionValue<number>;
   tiltX: MotionValue<number>;
   tiltY: MotionValue<number>;
+  /** Upright on a phone, on its side elsewhere. */
+  portrait: boolean;
   children: React.ReactNode;
-}> = ({ rotate, scale, tiltX, tiltY, children }) => {
+}> = ({ rotate, scale, tiltX, tiltY, portrait, children }) => {
   // Combine scroll rotateX with mouse tiltX
   const combinedRotateX = useTransform([rotate, tiltX], ([r, t]) => (r as number) + (t as number));
 
@@ -138,11 +149,10 @@ const Card: React.FC<{
         boxShadow:
           '0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003',
       }}
-      className="max-w-5xl -mt-12 mx-auto h-[30rem] md:h-[40rem] w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-[30px] shadow-2xl"
+      className="max-w-5xl -mt-12 mx-auto h-[30rem] md:h-[40rem] w-full rounded-[34px]"
     >
-      <div className="h-full w-full overflow-hidden rounded-2xl bg-gray-100 md:rounded-2xl md:p-4">
-        {children}
-      </div>
+      {/* an iPad mini: aluminium edge, bezel and camera, status bar, home bar */}
+      <TabletFrame portrait={portrait}>{children}</TabletFrame>
     </motion.div>
   );
 };
