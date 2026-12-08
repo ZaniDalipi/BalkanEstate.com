@@ -416,7 +416,7 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
     res.json({ imageDataUrl, style: styleDef.id });
   } catch (error) {
     if (error instanceof geminiService.RestyleError) {
-      res.status(error.kind === 'no_image' ? 422 : 503).json({ message: error.message });
+      res.status(error.kind === 'no_image' ? 422 : 503).json({ message: error.message, reason: error.reason });
       return;
     }
     apiLogger.error('Error in restyleRoom:', error instanceof Error ? error.message : String(error));

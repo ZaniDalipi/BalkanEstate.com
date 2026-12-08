@@ -545,8 +545,14 @@ export const addDisclaimerCaption = async (buffer: Buffer): Promise<Buffer> => {
  * `no_image` — the model answered but gave no picture (the photo didn't suit the
  * style, or a safety block); `unavailable` — no image model could be reached.
  */
+export type RestyleFailureReason = 'quota' | 'auth' | 'model_gone' | 'overloaded';
+
 export class RestyleError extends Error {
-  constructor(public readonly kind: 'no_image' | 'unavailable', message: string) {
+  constructor(
+    public readonly kind: 'no_image' | 'unavailable',
+    message: string,
+    public readonly reason?: RestyleFailureReason
+  ) {
     super(message);
     this.name = 'RestyleError';
   }
@@ -577,6 +583,23 @@ const isModelGone = (e: any): boolean => {
 const isAspectRatioRejected = (e: any): boolean => {
   const text = errorText(e);
   return text.includes('aspect') || text.includes('imageconfig') || text.includes('image_config');
+};
+
+const RESTYLE_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> = {
+  quota: 'The AI image quota is used up (the Gemini API key has no image-generation quota or billing left). Please try again later.',
+  auth: 'The AI image service refused our API key. Please try again later.',
+  model_gone: 'The AI image model is no longer available. Please try again later.',
+  overloaded: 'The AI image service is busy right now. Please try again in a minute.',
+};
+
+/** Sort a Gemini error into a reason we can show; undefined when it's none of them. */
+export const restyleFailureReason = (e: unknown): RestyleFailureReason | undefined => {
+  const text = errorText(e);
+  if ((e as any)?.status === 429 || text.includes('429') || text.includes('quota') || text.includes('resource_exhausted')) return 'quota';
+  if ((e as any)?.status === 401 || (e as any)?.status === 403 || text.includes('api key') || text.includes('permission')) return 'auth';
+  if (isModelGone(e)) return 'model_gone';
+  if (text.includes('503') || text.includes('overloaded') || text.includes('unavailable')) return 'overloaded';
+  return undefined;
 };
 
 /**
@@ -613,11 +636,8 @@ const generateRestyleImage = async (
       if (!isModelGone(e)) break;
     }
   }
-  const text = errorText(lastError);
-  if (text.includes('api key') || text.includes('permission') || text.includes('429') ||
-      text.includes('quota') || text.includes('503') || isModelGone(lastError)) {
-    throw new RestyleError('unavailable', 'The AI image service is unavailable right now. Please try again later.');
-  }
+  const reason = restyleFailureReason(lastError);
+  if (reason) throw new RestyleError('unavailable', RESTYLE_UNAVAILABLE_MESSAGES[reason], reason);
   throw lastError;
 };
 

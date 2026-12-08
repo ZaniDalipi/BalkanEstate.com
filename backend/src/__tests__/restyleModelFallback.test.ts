@@ -11,7 +11,7 @@ jest.mock('@google/genai', () => ({
   GoogleGenAI: jest.fn().mockImplementation(() => ({ models: { generateContent: mockGenerateContent } })),
 }));
 
-import { restyleRoomImage, RestyleError } from '../services/geminiService';
+import { restyleRoomImage, RestyleError, restyleFailureReason } from '../services/geminiService';
 
 const gone = () => Object.assign(new Error('models/x is not found for API version v1beta'), { status: 404 });
 
@@ -41,7 +41,7 @@ describe('restyleRoomImage model fallback', () => {
     mockGenerateContent.mockRejectedValue(gone());
     await expect(
       restyleRoomImage(source, 'image/jpeg', 'scandinavian', 'Scandinavian', 'light woods')
-    ).rejects.toMatchObject({ kind: 'unavailable' });
+    ).rejects.toMatchObject({ kind: 'unavailable', reason: 'model_gone' });
   });
 
   it('throws a "no_image" RestyleError when the model answers with text only', async () => {
@@ -51,5 +51,13 @@ describe('restyleRoomImage model fallback', () => {
     expect(err.kind).toBe('no_image');
     expect(err.message).toMatch(/Exterior tab/);
     expect(mockGenerateContent).toHaveBeenCalledTimes(1);
+  });
+
+  it('names the cause of an unavailable service', () => {
+    expect(restyleFailureReason(Object.assign(new Error('RESOURCE_EXHAUSTED: quota exceeded, limit: 0'), { status: 429 }))).toBe('quota');
+    expect(restyleFailureReason(Object.assign(new Error('API key not valid'), { status: 400 }))).toBe('auth');
+    expect(restyleFailureReason(gone())).toBe('model_gone');
+    expect(restyleFailureReason(Object.assign(new Error('The model is overloaded'), { status: 503 }))).toBe('overloaded');
+    expect(restyleFailureReason(new Error('something else'))).toBeUndefined();
   });
 });

@@ -230,10 +230,11 @@ describe('restyleRoom controller', () => {
 
   it('returns 503 when no image model can be reached', async () => {
     mockFindById.mockResolvedValue(null);
-    mockGenerate.mockRejectedValue(new geminiService.RestyleError('unavailable', 'down'));
+    mockGenerate.mockRejectedValue(new geminiService.RestyleError('unavailable', 'quota used up', 'quota'));
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: PHOTO_URL, style: 'scandinavian' }), res);
     expect(res.status).toHaveBeenCalledWith(503);
+    expect(res.json).toHaveBeenCalledWith({ message: 'quota used up', reason: 'quota' });
   });
 });
 
