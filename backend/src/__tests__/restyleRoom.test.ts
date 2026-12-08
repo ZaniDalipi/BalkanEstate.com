@@ -8,6 +8,7 @@ import sharp from 'sharp';
 // Mock the Gemini service so no real API call is made.
 jest.mock('../services/geminiService', () => ({
   restyleRoomImage: jest.fn(),
+  RestyleError: jest.requireActual('../services/geminiService').RestyleError,
 }));
 
 // Mock the Mongoose models so no DB connection is required.
@@ -216,6 +217,23 @@ describe('restyleRoom controller', () => {
       'u3',
       { $inc: { 'roomStyleUsage.monthlyCount': 1 } }
     );
+  });
+  it('returns 422 with the reason, and counts nothing, when the AI gives back no image', async () => {
+    mockFindById.mockResolvedValue(null);
+    mockGenerate.mockRejectedValue(new geminiService.RestyleError('no_image', 'switch to the Exterior tab'));
+    const res = makeRes();
+    await restyleRoom(makeReq({ imageUrl: PHOTO_URL, style: 'no-furniture' }), res);
+    expect(res.status).toHaveBeenCalledWith(422);
+    expect(res.json).toHaveBeenCalledWith({ message: 'switch to the Exterior tab' });
+    expect(mockFindByIdAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('returns 503 when no image model can be reached', async () => {
+    mockFindById.mockResolvedValue(null);
+    mockGenerate.mockRejectedValue(new geminiService.RestyleError('unavailable', 'down'));
+    const res = makeRes();
+    await restyleRoom(makeReq({ imageUrl: PHOTO_URL, style: 'scandinavian' }), res);
+    expect(res.status).toHaveBeenCalledWith(503);
   });
 });
 
