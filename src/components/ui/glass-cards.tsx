@@ -8,6 +8,9 @@ import { resolveDisplayArea } from '@/shared/property/area';
 import type { TFunction } from 'i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { useStackShrink } from './useStackShrink';
+import { TabletFrame } from './tablet/TabletFrame';
+import { TabletPhotoCarousel } from './tablet/TabletPhotoCarousel';
+import { cardPhotos } from './tablet/cardPhotos';
 
 function useIsMobile(breakpoint = 768) {
     const [isMobile, setIsMobile] = useState(
@@ -47,6 +50,8 @@ interface PropertyCardData {
     listingType?: 'sale' | 'rent';
     isNegotiable?: boolean;
     imageUrl: string;
+    /** The rest of the listing's photos, paged through on the tablet. */
+    images?: readonly (string | { url?: string | null })[];
     isPromoted?: boolean;
     promotionTier?: string;
     hasDiscount?: boolean;
@@ -189,98 +194,25 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                 onClick={onClick}
                 style={{
                     position: 'relative',
-                    width: isMobile ? '92%' : '75%',
-                    maxWidth: '960px',
-                    height: isMobile ? 'auto' : '480px',
-                    borderRadius: isMobile ? '20px' : '28px',
+                    // an iPad mini: upright on a phone, on its side (≈3:2) on wider screens
+                    width: isMobile ? '92%' : 'min(88%, 780px)',
+                    maxWidth: isMobile ? '420px' : undefined,
+                    height: isMobile ? 'auto' : '510px',
                     isolation: 'isolate',
                     top: `calc(-5vh + ${index * 25}px)`,
                     transformOrigin: 'top',
                     cursor: 'pointer'
                 }}
             >
-                {/* Liquid glass border glow */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        inset: '-2px',
-                        borderRadius: isMobile ? '22px' : '30px',
-                        background: `linear-gradient(
-                            135deg,
-                            ${color} 0%,
-                            ${color.replace('0.7', '0.3')} 30%,
-                            transparent 50%,
-                            ${color.replace('0.7', '0.2')} 70%,
-                            ${color} 100%
-                        )`,
-                        zIndex: -1,
-                        opacity: 0.8
-                    }}
-                />
-                {/* Outer soft shadow for depth */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        inset: '-1px',
-                        borderRadius: isMobile ? '21px' : '29px',
-                        boxShadow: `
-                            0 20px 60px -10px ${color.replace('0.7', '0.15')},
-                            0 8px 24px -4px rgba(0, 0, 0, 0.06)
-                        `,
-                        zIndex: -2,
-                        pointerEvents: 'none'
-                    }}
-                />
-
-                {/* Main Card — liquid glass surface */}
+                <TabletFrame portrait={isMobile}>
                 <div style={{
                     position: 'relative',
                     width: '100%',
                     height: '100%',
                     display: 'flex',
                     flexDirection: isMobile ? 'column' : 'row',
-                    borderRadius: isMobile ? '20px' : '28px',
-                    background: `linear-gradient(
-                        145deg,
-                        rgba(255, 255, 255, 0.97),
-                        rgba(255, 255, 255, 0.93) 40%,
-                        rgba(248, 250, 252, 0.95) 100%
-                    )`,
-                    border: '1px solid rgba(255, 255, 255, 0.6)',
-                    boxShadow: `
-                        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-                        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
-                        0 1px 3px rgba(0, 0, 0, 0.04)
-                    `,
-                    overflow: 'hidden'
+                    background: '#ffffff',
                 }}>
-                    {/* ── Top highlight line (liquid glass shine) ── */}
-                    <div style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: '5%',
-                        right: '5%',
-                        height: '1px',
-                        background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.95) 30%, rgba(255,255,255,0.95) 70%, transparent)',
-                        zIndex: 10,
-                        pointerEvents: 'none'
-                    }} />
-
-                    {/* ── Glass refraction overlay on right panel ── */}
-                    {!isMobile && (
-                    <div style={{
-                        position: 'absolute',
-                        top: 0,
-                        right: 0,
-                        width: '55%',
-                        height: '50%',
-                        background: 'linear-gradient(160deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.15) 40%, transparent 70%)',
-                        pointerEvents: 'none',
-                        zIndex: 5,
-                        borderRadius: '0 28px 0 0'
-                    }} />
-                    )}
-
                     {/* ── Property Image ── */}
                     <div style={{
                         width: isMobile ? '100%' : '45%',
@@ -288,36 +220,8 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                         aspectRatio: isMobile ? '16/10' : undefined,
                         position: 'relative',
                         overflow: 'hidden',
-                        borderRadius: isMobile ? '20px 20px 0 0' : '28px 0 0 28px'
                     }}>
-                        <img
-                            src={optimizeImageUrl(property.imageUrl, { width: 800, quality: 'auto', format: 'auto' })}
-                            srcSet={imageSrcSet(property.imageUrl, [480, 800, 1200])}
-                            sizes="(max-width: 768px) 100vw, 45vw"
-                            alt={property.title || property.address}
-                            style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'cover',
-                                transition: 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)'
-                            }}
-                            loading="eager"
-                            decoding="async"
-                            onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
-                            onMouseOut={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                        />
-
-                        {/* Image gradient overlay */}
-                        <div style={{
-                            position: 'absolute',
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            height: '50%',
-                            background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 60%, transparent 100%)',
-                            pointerEvents: 'none'
-                        }} />
-
+                        <TabletPhotoCarousel photos={cardPhotos(property.imageUrl, property.images)} alt={property.title || property.address}>
                         {/* Badges row */}
                         <div style={{
                             position: 'absolute',
@@ -421,15 +325,18 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                                 </>
                             )}
                         </div>
+                        </TabletPhotoCarousel>
                     </div>
 
                     {/* ── Property Details (right panel) ── */}
                     <div style={{
                         width: isMobile ? '100%' : '55%',
-                        padding: isMobile ? '1.25rem 1rem 1.5rem' : '2rem 2.5rem',
+                        padding: isMobile ? '1.25rem 1rem 1.75rem' : '1.75rem 2.25rem 2rem',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'center',
+                        // a screen: what does not fit scrolls inside it
+                        overflowY: 'auto',
                         position: 'relative',
                         zIndex: 6
                     }}>
@@ -554,37 +461,8 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                         </button>
                     </div>
 
-                    {/* ── Frosted glass noise texture ── */}
-                    <div style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        backgroundImage: `
-                            radial-gradient(circle at 25% 25%, rgba(255,255,255,0.06) 1px, transparent 1px),
-                            radial-gradient(circle at 75% 75%, rgba(255,255,255,0.04) 1px, transparent 1px)
-                        `,
-                        backgroundSize: '20px 20px, 30px 30px',
-                        pointerEvents: 'none',
-                        borderRadius: isMobile ? '20px' : '28px',
-                        opacity: 0.5,
-                        zIndex: 4
-                    }} />
-
-                    {/* ── Left edge liquid glass reflection ── */}
-                    <div style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '1.5px',
-                        height: '100%',
-                        background: 'linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.2) 40%, transparent 70%)',
-                        borderRadius: isMobile ? '20px 0 0 20px' : '28px 0 0 28px',
-                        pointerEvents: 'none',
-                        zIndex: 10
-                    }} />
                 </div>
+                </TabletFrame>
             </div>
         </div>
     );
