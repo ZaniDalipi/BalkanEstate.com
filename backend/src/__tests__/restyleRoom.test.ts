@@ -8,6 +8,9 @@ import sharp from 'sharp';
 // Mock the Gemini service so no real API call is made.
 jest.mock('../services/geminiService', () => ({
   restyleRoomImage: jest.fn(),
+  generateDescriptionFromImages: jest.fn(),
+  restyleFailureReason: jest.requireActual('../services/geminiService').restyleFailureReason,
+  RESTYLE_UNAVAILABLE_MESSAGES: jest.requireActual('../services/geminiService').RESTYLE_UNAVAILABLE_MESSAGES,
   RestyleError: jest.requireActual('../services/geminiService').RestyleError,
 }));
 
@@ -25,7 +28,7 @@ jest.mock('../models/Subscription', () => ({
 import * as geminiService from '../services/geminiService';
 import User from '../models/User';
 import Product from '../models/Product';
-import { restyleRoom, getRoomStyleUsage } from '../controllers/aiController';
+import { restyleRoom, getRoomStyleUsage, generateDescription } from '../controllers/aiController';
 
 const PHOTO_URL = 'https://media.example.com/users/u_1/listings/flat_2/photos/p1/original.jpg';
 const FUTURE = new Date(Date.now() + 86_400_000);
@@ -279,5 +282,31 @@ describe('getRoomStyleUsage controller', () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ limit: -1, remaining: -1, isPremium: true })
     );
+  });
+});
+
+describe('generateDescription controller errors', () => {
+  const mockDescribe = geminiService.generateDescriptionFromImages as jest.Mock;
+  const req = () =>
+    ({ body: { language: 'en', propertyType: 'apartment' }, files: [{ buffer: Buffer.from('x'), mimetype: 'image/jpeg' }] } as unknown as Request);
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    process.env.GOOGLE_AI_API_KEY = 'test-key';
+  });
+
+  it('says the key was refused (503, reason auth) when Gemini rejects the API key', async () => {
+    mockDescribe.mockRejectedValue(Object.assign(new Error('API key not valid. Please pass a valid API key.'), { status: 400 }));
+    const res = makeRes();
+    await generateDescription(req(), res);
+    expect(res.status).toHaveBeenCalledWith(503);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ reason: 'auth' }));
+  });
+
+  it('keeps the generic 500 for an unknown failure', async () => {
+    mockDescribe.mockRejectedValue(new Error('boom'));
+    const res = makeRes();
+    await generateDescription(req(), res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });

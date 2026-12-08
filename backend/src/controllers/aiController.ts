@@ -137,6 +137,13 @@ export const generateDescription = async (req: Request, res: Response): Promise<
     res.json(result);
   } catch (error) {
     apiLogger.error('Error in generateDescription:', error instanceof Error ? error.message : String(error));
+    // Say which kind of Gemini failure it was (never the key or Google's raw text),
+    // so a bad key or missing billing can be told apart without server logs.
+    const reason = geminiService.restyleFailureReason(error);
+    if (reason) {
+      res.status(503).json({ message: geminiService.RESTYLE_UNAVAILABLE_MESSAGES[reason], reason });
+      return;
+    }
     res.status(500).json({ message: 'Failed to generate property description. Please try again later.' });
   }
 };

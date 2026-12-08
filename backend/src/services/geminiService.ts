@@ -585,11 +585,11 @@ const isAspectRatioRejected = (e: any): boolean => {
   return text.includes('aspect') || text.includes('imageconfig') || text.includes('image_config');
 };
 
-const RESTYLE_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> = {
-  quota: 'The AI image quota is used up (the Gemini API key has no image-generation quota or billing left). Please try again later.',
-  auth: 'The AI image service refused our API key. Please try again later.',
-  model_gone: 'The AI image model is no longer available. Please try again later.',
-  overloaded: 'The AI image service is busy right now. Please try again in a minute.',
+export const RESTYLE_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> = {
+  quota: 'The AI quota is used up (the Gemini API key has no quota or billing left for this). Please try again later.',
+  auth: 'The AI service refused our API key. Please try again later.',
+  model_gone: 'The AI model is no longer available. Please try again later.',
+  overloaded: 'The AI service is busy right now. Please try again in a minute.',
 };
 
 /** Sort a Gemini error into a reason we can show; undefined when it's none of them. */
