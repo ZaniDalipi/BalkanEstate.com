@@ -13,6 +13,7 @@ import { useShareAndCopy } from '../hooks/useShareAndCopy';
 import RailActions from './RailActions';
 import ShareCardDialog from './share/ShareCardDialog';
 import { DetailToast } from './detail/DetailToast';
+import { useOffscreen } from '../hooks/useOffscreen';
 
 interface FeaturedProfessionalsRailProps {
   /** Listings on screen; individuals among them hang on the rail. */
@@ -40,6 +41,9 @@ const FeaturedProfessionalsRail: React.FC<FeaturedProfessionalsRailProps> = ({ l
   const [flipped, setFlipped] = useState<number | null>(null);
   const [sharing, setSharing] = useState<BusinessListing | null>(null);
   const { toast, copy } = useShareAndCopy('');
+  // the badges swing and flip on their own: stop that while the rail is out of view (Safari kept animating it under the next sections)
+  const [railElement, setRailElement] = useState<HTMLDivElement | null>(null);
+  const offscreen = useOffscreen(railElement);
 
   const members = useMemo(() => toLanyardMembers(people, {
     roleOf: (l) => categoryLabel(l, t),
@@ -91,13 +95,14 @@ const FeaturedProfessionalsRail: React.FC<FeaturedProfessionalsRailProps> = ({ l
   }
 
   return (
-    <div className={`${CARD} ${className}`} onClick={openInApp}>
+    <div ref={setRailElement} className={`${CARD} ${className}`} onClick={openInApp}>
       <TeamLanyardRail
         items={members}
         eyebrow={t('individuals.eyebrow', 'Meet the professionals')}
         heading={t('individuals.title', 'Featured Professionals')}
         caption={t('individuals.subtitle', 'Connect with skilled individuals offering expertise across the real estate sector')}
         autoplay
+        paused={offscreen}
         onActiveChange={setActive}
         onFlippedChange={setFlipped}
         labels={{

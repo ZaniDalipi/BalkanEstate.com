@@ -9,6 +9,7 @@ import { statsForType, type StatKey } from '@/shared/property/typeAttributes';
 import { resolveDisplayArea } from '@/shared/property/area';
 import type { TFunction } from 'i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import { isWebKitPage } from '@/src/utils/perfMode';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -174,6 +175,11 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
         const card = cardRef.current;
         const container = containerRef.current;
         if (!card || !container) return;
+        // Safari: no scrubbed shrink. A scale written from script makes WebKit
+        // redraw the whole card (photo, shadows) at the new size, and the
+        // `will-change` below would keep six viewport-sized layers alive while
+        // the deck scrolls. The cards still stack through `position: sticky`.
+        if (isWebKitPage() || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
         const targetScale = 1 - (totalCards - index) * 0.04;
 
