@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
 import { formatCityPlace } from '@/shared/geo';
 import { resolveConstruction } from '@/shared/property/construction';
@@ -9,9 +7,7 @@ import { statsForType, type StatKey } from '@/shared/property/typeAttributes';
 import { resolveDisplayArea } from '@/shared/property/area';
 import type { TFunction } from 'i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { isWebKitPage } from '@/src/utils/perfMode';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useStackShrink } from './useStackShrink';
 
 function useIsMobile(breakpoint = 768) {
     const [isMobile, setIsMobile] = useState(
@@ -171,42 +167,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
         return `${symbol}${price.toLocaleString()}`;
     };
 
-    useEffect(() => {
-        const card = cardRef.current;
-        const container = containerRef.current;
-        if (!card || !container) return;
-        // Safari: no scrubbed shrink. A scale written from script makes WebKit
-        // redraw the whole card (photo, shadows) at the new size, and the
-        // `will-change` below would keep six viewport-sized layers alive while
-        // the deck scrolls. The cards still stack through `position: sticky`.
-        if (isWebKitPage() || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-
-        const targetScale = 1 - (totalCards - index) * 0.04;
-
-        gsap.set(card, {
-            scale: 1,
-            transformOrigin: "center top",
-            willChange: 'transform',
-        });
-
-        const trigger = ScrollTrigger.create({
-            trigger: container,
-            start: "top center",
-            end: "bottom center",
-            scrub: 0.4,
-            onUpdate: (self) => {
-                const scale = gsap.utils.interpolate(1, targetScale, self.progress);
-                gsap.set(card, {
-                    scale: Math.max(scale, targetScale),
-                    transformOrigin: "center top",
-                });
-            }
-        });
-
-        return () => {
-            trigger.kill();
-        };
-    }, [index, totalCards]);
+    useStackShrink(containerRef, cardRef, index, totalCards);
 
     return (
         <div

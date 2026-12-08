@@ -14,9 +14,10 @@ describe('StackedCards', () => {
   beforeEach(() => { create.mockClear(); });
   afterEach(() => { document.documentElement.classList.remove('is-webkit'); });
 
-  it('shrinks the cards behind as the page scrolls', () => {
+  it('shrinks each card that another one covers as the page scrolls', () => {
     render(<StackedCards properties={[property, { ...property, id: 'p2' }] as never} onPropertyClick={() => {}} />);
-    expect(create).toHaveBeenCalledTimes(2);
+    // two cards: the first shrinks under the second, the last is never covered
+    expect(create).toHaveBeenCalledTimes(1);
   });
 
   it('leaves the scroll-scrubbed shrink and its layers out on Safari', () => {
