@@ -15,6 +15,7 @@ import {
 import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
 import { getRoomStyle } from '../data/roomStyles';
 import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
+import { isGeminiKeyConfigured } from '../config/geminiKey';
 
 function getNextMonthStart(): Date {
   const d = new Date();
@@ -28,7 +29,7 @@ function getNextMonthStart(): Date {
  * Check if the GOOGLE_AI_API_KEY is configured
  */
 const isApiKeyConfigured = (): boolean => {
-  return !!process.env.GOOGLE_AI_API_KEY;
+  return isGeminiKeyConfigured();
 };
 
 /**
@@ -139,9 +140,9 @@ export const generateDescription = async (req: Request, res: Response): Promise<
     apiLogger.error('Error in generateDescription:', error instanceof Error ? error.message : String(error));
     // Say which kind of Gemini failure it was (never the key or Google's raw text),
     // so a bad key or missing billing can be told apart without server logs.
-    const reason = geminiService.restyleFailureReason(error);
+    const reason = geminiService.geminiFailureReason(error);
     if (reason) {
-      res.status(503).json({ message: geminiService.RESTYLE_UNAVAILABLE_MESSAGES[reason], reason });
+      res.status(503).json({ message: geminiService.GEMINI_UNAVAILABLE_MESSAGES[reason], reason });
       return;
     }
     res.status(500).json({ message: 'Failed to generate property description. Please try again later.' });

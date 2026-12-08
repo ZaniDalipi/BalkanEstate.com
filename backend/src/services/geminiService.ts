@@ -5,6 +5,7 @@ import path from 'path';
 import { apiLogger } from '../utils/logger';
 import { AI_SEARCH_QUERY_SCHEMA, AI_SEARCH_RULES, sanitizeAiSearchQuery } from './aiSearchQuery';
 import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../config/propertyImageTags';
+import { getGeminiApiKey } from '../config/geminiKey';
 
 // Target long-edge (px) for the high-quality downloadable restyle image.
 const HQ_LONG_EDGE = 2048;
@@ -13,7 +14,7 @@ let ai: GoogleGenAI | null = null;
 
 const getAI = (): GoogleGenAI => {
   if (!ai) {
-    const apiKey = process.env.GOOGLE_AI_API_KEY;
+    const apiKey = getGeminiApiKey();
     if (!apiKey) {
       throw new Error('GOOGLE_AI_API_KEY is not configured');
     }
@@ -180,7 +181,7 @@ Remember: Write the ENTIRE response in ${language}.
     return result.text.trim();
   } catch (e) {
     apiLogger.error("Error fetching neighborhood insights:", e instanceof Error ? e.message : String(e));
-    throw new Error("Could not retrieve neighborhood insights at this time. Please try again later.");
+    throw Object.assign(new Error("Could not retrieve neighborhood insights at this time. Please try again later."), { cause: e });
   }
 };
 
@@ -585,7 +586,7 @@ const isAspectRatioRejected = (e: any): boolean => {
   return text.includes('aspect') || text.includes('imageconfig') || text.includes('image_config');
 };
 
-export const RESTYLE_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> = {
+export const GEMINI_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> = {
   quota: 'The AI quota is used up (the Gemini API key has no quota or billing left for this). Please try again later.',
   auth: 'The AI service refused our API key. Please try again later.',
   model_gone: 'The AI model is no longer available. Please try again later.',
@@ -593,7 +594,13 @@ export const RESTYLE_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> 
 };
 
 /** Sort a Gemini error into a reason we can show; undefined when it's none of them. */
-export const restyleFailureReason = (e: unknown): RestyleFailureReason | undefined => {
+export const geminiFailureReason = (e: unknown): RestyleFailureReason | undefined => {
+  // A wrapped error keeps Google's own error as its cause: judge by that.
+  const cause = (e as any)?.cause;
+  if (cause && cause !== e) {
+    const fromCause = geminiFailureReason(cause);
+    if (fromCause) return fromCause;
+  }
   const text = errorText(e);
   if ((e as any)?.status === 429 || text.includes('429') || text.includes('quota') || text.includes('resource_exhausted')) return 'quota';
   if ((e as any)?.status === 401 || (e as any)?.status === 403 || text.includes('api key') || text.includes('permission')) return 'auth';
@@ -636,8 +643,8 @@ const generateRestyleImage = async (
       if (!isModelGone(e)) break;
     }
   }
-  const reason = restyleFailureReason(lastError);
-  if (reason) throw new RestyleError('unavailable', RESTYLE_UNAVAILABLE_MESSAGES[reason], reason);
+  const reason = geminiFailureReason(lastError);
+  if (reason) throw new RestyleError('unavailable', GEMINI_UNAVAILABLE_MESSAGES[reason], reason);
   throw lastError;
 };
 

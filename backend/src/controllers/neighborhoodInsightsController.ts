@@ -1,5 +1,9 @@
 import { Request, Response } from 'express';
-import { getNeighborhoodInsights as getNeighborhoodInsightsFromGemini } from '../services/geminiService';
+import {
+  getNeighborhoodInsights as getNeighborhoodInsightsFromGemini,
+  geminiFailureReason,
+  GEMINI_UNAVAILABLE_MESSAGES,
+} from '../services/geminiService';
 import User from '../models/User';
 import Product from '../models/Product';
 import { apiLogger } from '../utils/logger';
@@ -9,12 +13,13 @@ import {
   ENTERPRISE_TIER_LIMITS,
   PRO_BUYER_LIMITS,
 } from '../config/subscriptionConstants';
+import { isGeminiKeyConfigured } from '../config/geminiKey';
 
 /**
  * Check if the GOOGLE_AI_API_KEY is configured
  */
 const isApiKeyConfigured = (): boolean => {
-  return !!process.env.GOOGLE_AI_API_KEY;
+  return isGeminiKeyConfigured();
 };
 
 // Usage limits
@@ -152,6 +157,10 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
       });
     } catch (error) {
       apiLogger.error('Error getting neighborhood insights:', error);
+      const reason = geminiFailureReason(error);
+      if (reason) {
+        return res.status(503).json({ message: GEMINI_UNAVAILABLE_MESSAGES[reason], reason });
+      }
       return res.status(500).json({
         message: 'Failed to generate neighborhood insights. Please try again later.',
       });

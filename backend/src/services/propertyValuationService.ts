@@ -9,11 +9,12 @@ import PropertyValuation, {
 import Property from '../models/Property';
 import CityMarketData from '../models/CityMarketData';
 import mongoose from 'mongoose';
+import { getGeminiApiKey } from '../config/geminiKey';
 
 let _ai: GoogleGenAI | null = null;
 const getAI = () => {
   if (!_ai) {
-    const apiKey = process.env.GOOGLE_AI_API_KEY;
+    const apiKey = getGeminiApiKey();
     if (!apiKey) throw new Error('GOOGLE_AI_API_KEY is not configured');
     _ai = new GoogleGenAI({ apiKey });
   }

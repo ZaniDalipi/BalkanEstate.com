@@ -9,8 +9,8 @@ import sharp from 'sharp';
 jest.mock('../services/geminiService', () => ({
   restyleRoomImage: jest.fn(),
   generateDescriptionFromImages: jest.fn(),
-  restyleFailureReason: jest.requireActual('../services/geminiService').restyleFailureReason,
-  RESTYLE_UNAVAILABLE_MESSAGES: jest.requireActual('../services/geminiService').RESTYLE_UNAVAILABLE_MESSAGES,
+  geminiFailureReason: jest.requireActual('../services/geminiService').geminiFailureReason,
+  GEMINI_UNAVAILABLE_MESSAGES: jest.requireActual('../services/geminiService').GEMINI_UNAVAILABLE_MESSAGES,
   RestyleError: jest.requireActual('../services/geminiService').RestyleError,
 }));
 

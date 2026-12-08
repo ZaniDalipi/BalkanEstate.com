@@ -14,6 +14,7 @@ import crypto from 'crypto';
 import { apiLogger } from '../utils/logger';
 import { buildSafeHttpsRedirect } from '../utils/redirectValidation';
 import { ALLOWED_PHOTO_HOSTS } from '../config/imageHosts';
+import { GEMINI_KEY_NAMES, geminiKeyConflictWarning, isGeminiKeyConfigured } from '../config/geminiKey';
 
 // Environment detection
 const isProduction = process.env.NODE_ENV === 'production';
@@ -37,7 +38,6 @@ export const validateEnvironment = (): void => {
     'PASSWORD_PEPPER',
     'FINGERPRINT_SECRET',
     'RESEND_API_KEY',
-    'GEMINI_API_KEY',
     'FRONTEND_URL',
     'BACKEND_URL',
   ];
@@ -57,6 +57,13 @@ export const validateEnvironment = (): void => {
       missing.push(varName);
     }
   });
+
+  // Gemini key: either name will do (see config/geminiKey.ts).
+  if (isProduction && !isGeminiKeyConfigured()) {
+    missing.push(GEMINI_KEY_NAMES.join(' or '));
+  }
+  const geminiConflict = geminiKeyConflictWarning();
+  if (geminiConflict) apiLogger.warn(`[ENV WARNING] ${geminiConflict}`);
 
   // Image storage (Cloudflare R2) — production can't take uploads without it.
   if (isProduction) {

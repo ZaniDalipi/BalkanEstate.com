@@ -6,6 +6,7 @@ import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../utils/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';
+import { getGeminiApiKey, isGeminiKeyConfigured } from '../config/geminiKey';
 
 // Type for lean documents (plain objects without Mongoose methods)
 export type CityMarketDataLean = FlattenMaps<ICityMarketData> & { _id: string };
@@ -20,7 +21,7 @@ export type CityMarketDataResponse = Omit<CityMarketDataLean, 'imageSource'> & {
   imageCredit?: string;
 };
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY || '');
+const genAI = new GoogleGenerativeAI(getGeminiApiKey() || '');
 
 interface CityDataFromGemini {
   city: string;
@@ -437,7 +438,7 @@ async function fetchCityDataFromGemini(
   cities: Array<{ city: string; country: string; countryCode: string }>,
   officialData?: Record<string, { avgPricePerSqm: number; source: string }>,
 ): Promise<CityDataFromGemini[]> {
-  if (!process.env.GEMINI_API_KEY && !process.env.GOOGLE_AI_API_KEY) {
+  if (!isGeminiKeyConfigured()) {
     apiLogger.warn('⚠️ Gemini API key not configured. Using fallback data generation.');
     return cities.map(generateFallbackCityData);
   }
