@@ -1,23 +1,17 @@
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useQuery } from '@tanstack/react-query';
 import { ContainerScroll } from '@/src/components/ui/ContainerScroll';
 import { useHowItWorksContent, HowItWorksContent } from '../hooks/useHowItWorksContent';
-import { getProperties } from '@/src/features/properties/api/propertyApi';
 import { extractYouTubeId } from '@/src/shared/utils/validation';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { BrandWordmark } from '@/src/shared/components/brand/BrandWordmark';
 import { ShowcaseFeatureTile } from './showcase/ShowcaseFeatureTile';
 import { ShowcaseSteps } from './showcase/ShowcaseSteps';
-import { PhoneAppScreen } from './showcase/PhoneAppScreen';
-import type { Property } from '@/types';
 import type { ShowcaseTone } from './showcase/showcaseTones';
 
 interface AppShowcaseSectionProps {
   onNavigate: (path: string) => void;
-  /** Opens a listing tapped on the showcase phone. */
-  onPropertyClick: (property: Property) => void;
 }
 
 /* ─── Route config for each static feature ─── */
@@ -215,23 +209,10 @@ const ContentCard: React.FC<{ item: HowItWorksContent; onClick: () => void }> = 
   }
 };
 
-const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate, onPropertyClick }) => {
+const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) => {
   const { t } = useTranslation(['home', 'howItWorks']);
   const { content, isLoading } = useHowItWorksContent();
   const [activeTab, setActiveTab] = useState<string>('all');
-
-  // Reuse same query key as HomePage's featured properties to avoid duplicate requests
-  const { data: phoneProperties = [], isLoading: phoneLoading } = useQuery({
-    queryKey: ['featuredProperties'],
-    queryFn: async () => {
-      const props = await getProperties({ sortBy: 'newest' } as any, { limit: 11 });
-      return props.filter(p => p.status === 'active').slice(0, 11);
-    },
-    staleTime: 5 * 60 * 1000,
-    gcTime: 30 * 60 * 1000,
-    retry: 2,
-  });
-
 
   const hasCMSContent = content.length > 0;
 
@@ -283,17 +264,9 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate, onP
             </motion.p>
           </div>
         }
-        phoneContent={
-          <PhoneAppScreen
-            properties={phoneProperties}
-            isLoading={phoneLoading}
-            onOpenProperty={onPropertyClick}
-            onSearch={() => onNavigate('/search')}
-          />
-        }
       >
         {/* Simulated app UI inside the tablet */}
-        <div className="h-full w-full bg-white overflow-y-auto overscroll-contain pb-4">
+        <div className="h-full w-full bg-white md:rounded-xl overflow-y-auto overscroll-contain pb-4">
           {/* App header bar */}
           <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-sm border-b border-neutral-100 px-4 md:px-6 py-3 flex items-center justify-between">
             <BrandWordmark className="text-sm md:text-base" iconClassName="w-6 h-6 md:w-7 md:h-7" />

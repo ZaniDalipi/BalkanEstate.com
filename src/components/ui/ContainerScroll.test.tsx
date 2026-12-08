@@ -3,11 +3,10 @@ import { render, screen } from '@testing-library/react';
 import { ContainerScroll } from './ContainerScroll';
 
 describe('ContainerScroll', () => {
-  it('shows its content on an iPad screen, with the status bar above it', () => {
+  it('shows the title and its content inside the dark tablet frame', () => {
     const { container } = render(<ContainerScroll titleComponent={<h2>Title</h2>}><p>App screen</p></ContainerScroll>);
-    expect(screen.getByText('App screen')).toBeTruthy();
-    expect(screen.getByText('9:41')).toBeTruthy();
-    // the screen is solid white: nothing behind the tablet shows through
-    expect(container.querySelector('.bg-white')?.contains(screen.getByText('App screen'))).toBe(true);
+    expect(screen.getByText('Title')).toBeTruthy();
+    const frame = container.querySelector('.bg-\\[\\#222222\\]');
+    expect(frame?.contains(screen.getByText('App screen'))).toBe(true);
   });
 });
