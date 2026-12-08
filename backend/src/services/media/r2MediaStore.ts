@@ -215,6 +215,46 @@ export const storeImage = async (input: Buffer, options: StoreImageOptions): Pro
   return toStored(asset);
 };
 
+export interface StoreClipOptions {
+  kind: MediaAssetKind;
+  context: MediaKeyContext;
+  /** File name inside the folder, e.g. clip.mp4. */
+  file: string;
+  contentType: string;
+}
+
+/**
+ * Store a short video as it is (no re-encoding) in the public bucket, in a
+ * folder of its own like a photo, and record it in MediaAsset so the usual
+ * delete removes it.
+ */
+export const storeClip = async (input: Buffer, options: StoreClipOptions): Promise<{ key: string; url: string; bytes: number }> => {
+  const key = photoKey(mediaFolder(options.kind, options.context), newPhotoId());
+  const config = getR2Config();
+  if (!config) throw new Error('R2 is not configured');
+  await getR2Client().send(
+    new PutObjectCommand({
+      Bucket: bucketName('public'),
+      Key: `${key}/${options.file}`,
+      Body: input,
+      ContentType: options.contentType,
+      CacheControl: IMMUTABLE_CACHE,
+    })
+  );
+  await MediaAsset.create({
+    key,
+    bucket: 'public',
+    kind: options.kind,
+    status: 'active',
+    ownerId: asObjectId(options.context.userId),
+    files: [options.file],
+    bytes: input.length,
+    totalBytes: input.length,
+  });
+  mediaLogger.info(`✅ Stored ${options.kind} clip in R2: ${key}/${options.file} (${Math.round(input.length / 1024)}KB)`);
+  return { key, url: mediaFileUrl(config.publicUrl, key, options.file), bytes: input.length };
+};
+
 /** The MediaAsset for a key, or null when the key isn't one of ours. */
 export const findAsset = (key: string) => MediaAsset.findOne({ key });
 
