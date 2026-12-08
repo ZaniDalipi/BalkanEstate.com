@@ -10,3 +10,17 @@ describe('ContainerScroll', () => {
     expect(frame?.contains(screen.getByText('App screen'))).toBe(true);
   });
 });
+
+describe('ContainerScroll on a phone or touch screen', () => {
+  it('shows the tablet still, without the tall scroll-linked stage', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ matches: true, media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
+    try {
+      const { container } = render(<ContainerScroll titleComponent={<h2>Title</h2>}><p>App screen</p></ContainerScroll>);
+      expect(screen.getByText('App screen')).toBeTruthy();
+      expect(container.querySelector('.h-\\[60rem\\]')).toBeNull();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+});

@@ -3,15 +3,15 @@ import { useScroll, useTransform, useReducedMotion, useInView, motion, type Moti
 import { findScrollParent } from '@/src/shared/utils/scrollParent';
 import { isWebKitPage } from '@/src/utils/perfMode';
 import { useTabletTilt } from './container-scroll/useTabletTilt';
+import { TabletCard } from './container-scroll/TabletCard';
+import { StillTablet } from './container-scroll/StillTablet';
 
-const SHADOW =
-  '0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003';
-
-/** True on phone-sized screens; follows a media query, not every resize event. */
-const useIsSmallScreen = (): boolean => {
-  const [small, setSmall] = useState(false);
+/** Phones and touch screens; follows a media query, not every resize event. */
+const STILL_QUERY = '(max-width: 768px), (pointer: coarse)';
+const useStillTablet = (): boolean => {
+  const [small, setSmall] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(STILL_QUERY).matches === true);
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)');
+    const mq = window.matchMedia(STILL_QUERY);
     const update = () => setSmall(mq.matches);
     update();
     mq.addEventListener('change', update);
@@ -20,13 +20,17 @@ const useIsSmallScreen = (): boolean => {
   return small;
 };
 
+/** The showcase tablet: moving with the scroll and the mouse on a desktop, still on phones and touch screens. */
+export const ContainerScroll: React.FC<{ titleComponent: React.ReactNode; children: React.ReactNode }> = (props) =>
+  useStillTablet() ? <StillTablet {...props} /> : <ScrollingTablet {...props} />;
+
 /**
- * The showcase tablet: tilted back as it comes up, lying flat as you scroll
+ * The desktop tablet: tilted back as it comes up, lying flat as you scroll
  * through it, and leaning toward the mouse. Kept cheap: one composited layer
  * only while on screen, no per-frame rescale on WebKit (it would redraw the
  * whole screen), and nothing moves with reduced motion.
  */
-export const ContainerScroll: React.FC<{
+const ScrollingTablet: React.FC<{
   titleComponent: React.ReactNode;
   children: React.ReactNode;
 }> = ({ titleComponent, children }) => {
@@ -39,15 +43,14 @@ export const ContainerScroll: React.FC<{
   const { scrollYProgress } = useScroll({ target: containerRef, container: scroller, offset: ['start start', 'end end'] });
 
   const reduceMotion = useReducedMotion() ?? false;
-  const isSmall = useIsSmallScreen();
   const onScreen = useInView(containerRef, { margin: '200px 0px' });
   const [staticScale] = useState(isWebKitPage);
 
   const rotate = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [20, 0]);
-  const scaleRange: [number, number] = isSmall ? [0.7, 0.9] : [1.05, 1];
+  const scaleRange: [number, number] = [1.05, 1];
   const scale = useTransform(scrollYProgress, [0, 1], reduceMotion || staticScale ? [scaleRange[1], scaleRange[1]] : scaleRange);
   const translate = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [0, -100]);
-  const { tiltX, tiltY, onPointerMove, onPointerLeave } = useTabletTilt(!reduceMotion && !isSmall && onScreen);
+  const { tiltX, tiltY, onPointerMove, onPointerLeave } = useTabletTilt(!reduceMotion && onScreen);
 
   return (
     <div
@@ -83,12 +86,9 @@ const Card: React.FC<{
 }> = ({ rotate, scale, tiltX, tiltY, promote, children }) => {
   const rotateX = useTransform([rotate, tiltX], ([r, t]) => (r as number) + (t as number));
   return (
-    <motion.div
-      style={{ rotateX, rotateY: tiltY, scale, boxShadow: SHADOW, willChange: promote ? 'transform' : 'auto' }}
-      className="max-w-5xl -mt-12 mx-auto h-[30rem] md:h-[40rem] w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-[30px]"
-    >
-      <div className="h-full w-full overflow-hidden rounded-2xl bg-gray-100 md:p-4">{children}</div>
-    </motion.div>
+    <TabletCard style={{ rotateX, rotateY: tiltY, scale, willChange: promote ? 'transform' : 'auto' }} className="-mt-12 h-[30rem] md:h-[40rem]">
+      {children}
+    </TabletCard>
   );
 };
 
