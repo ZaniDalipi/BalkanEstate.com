@@ -4,75 +4,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ContainerScroll } from '@/src/components/ui/ContainerScroll';
 import { useHowItWorksContent, HowItWorksContent } from '../hooks/useHowItWorksContent';
 import { extractYouTubeId } from '@/src/shared/utils/validation';
-import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import { SoftIcon } from '@/src/shared/illustrations';
 import { BrandWordmark } from '@/src/shared/components/brand/BrandWordmark';
 import { ShowcaseFeatureTile } from './showcase/ShowcaseFeatureTile';
 import { ShowcaseSteps } from './showcase/ShowcaseSteps';
-import type { ShowcaseTone } from './showcase/showcaseTones';
+import { SHOWCASE_FEATURES, type ShowcaseAction } from './showcase/showcaseFeatures';
+import { useAppContext } from '@/context/AppContext';
+import LanguageSwitcher from '@/src/components/LanguageSwitcher';
 
 interface AppShowcaseSectionProps {
   onNavigate: (path: string) => void;
 }
-
-/* ─── Route config for each static feature ─── */
-const STATIC_FEATURES = [
-  {
-    titleKey: 'showcase.feature_aiSearch_title',
-    descKey: 'showcase.feature_aiSearch_desc',
-    tone: 'blue' as ShowcaseTone,
-    route: { view: 'search', path: '/search' },
-    icon: 'sparkles' as SoftIconName,
-  },
-  {
-    titleKey: 'showcase.feature_3dMap_title',
-    descKey: 'showcase.feature_3dMap_desc',
-    tone: 'emerald' as ShowcaseTone,
-    route: { view: 'search', path: '/search?view=map' },
-    icon: 'mapGrid' as SoftIconName,
-  },
-  {
-    titleKey: 'showcase.feature_messaging_title',
-    descKey: 'showcase.feature_messaging_desc',
-    tone: 'violet' as ShowcaseTone,
-    route: { view: 'messages', path: '/messages' },
-    icon: 'chat' as SoftIconName,
-  },
-  {
-    titleKey: 'showcase.feature_valuation_title',
-    descKey: 'showcase.feature_valuation_desc',
-    tone: 'amber' as ShowcaseTone,
-    route: { view: 'search', path: '/search' },
-    icon: 'chart' as SoftIconName,
-  },
-  {
-    titleKey: 'showcase.feature_calculators_title',
-    descKey: 'showcase.feature_calculators_desc',
-    tone: 'rose' as ShowcaseTone,
-    route: { view: 'how-it-works', path: '/how-it-works' },
-    icon: 'calculator' as SoftIconName,
-  },
-  {
-    titleKey: 'showcase.feature_promotions_title',
-    descKey: 'showcase.feature_promotions_desc',
-    tone: 'indigo' as ShowcaseTone,
-    route: { view: 'create-listing', path: '/create-listing' },
-    icon: 'star' as SoftIconName,
-  },
-  {
-    titleKey: 'showcase.feature_languages_title',
-    descKey: 'showcase.feature_languages_desc',
-    tone: 'sky' as ShowcaseTone,
-    route: { view: 'settings', path: '/settings' },
-    icon: 'globe' as SoftIconName,
-  },
-  {
-    titleKey: 'showcase.feature_profiles_title',
-    descKey: 'showcase.feature_profiles_desc',
-    tone: 'teal' as ShowcaseTone,
-    route: { view: 'agents', path: '/agents' },
-    icon: 'users' as SoftIconName,
-  },
-];
 
 /* ─── Subsection tabs ─── */
 const TABS = [
@@ -220,9 +162,12 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
     ? content
     : content.filter((item) => item.subsection === activeTab);
 
-  const handleFeatureClick = useCallback((route: { view: string; path: string }) => {
-    onNavigate(route.path);
-  }, [onNavigate]);
+  const { updateSearchPageState } = useAppContext();
+  // Opens the page that has the feature, set up to show it (AI search open, the map showing).
+  const handleFeatureClick = useCallback((action: Extract<ShowcaseAction, { kind: 'page' }>) => {
+    if (action.search) updateSearchPageState(action.search);
+    onNavigate(action.path);
+  }, [onNavigate, updateSearchPageState]);
 
   const handleCMSClick = useCallback(() => {
     onNavigate('/how-it-works');
@@ -268,7 +213,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
         {/* Simulated app UI inside the tablet */}
         <div className="h-full w-full bg-white md:rounded-xl overflow-y-auto overscroll-contain pb-4">
           {/* App header bar */}
-          <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-sm border-b border-neutral-100 px-4 md:px-6 py-3 flex items-center justify-between">
+          <div className="sticky top-0 z-10 bg-white border-b border-neutral-100 px-4 md:px-6 py-3 flex items-center justify-between">
             <BrandWordmark className="text-sm md:text-base" iconClassName="w-6 h-6 md:w-7 md:h-7" />
             <motion.button
               whileHover={{ x: 3 }}
@@ -346,15 +291,17 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
                 </h3>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
-                {STATIC_FEATURES.map((feature) => (
+                {SHOWCASE_FEATURES.map(({ id, icon, tone, action }) => (
                   <ShowcaseFeatureTile
-                    key={feature.titleKey}
-                    icon={feature.icon}
-                    tone={feature.tone}
-                    title={t(`home:${feature.titleKey}`)}
-                    description={t(`home:${feature.descKey}`)}
-                    onOpen={() => handleFeatureClick(feature.route)}
-                  />
+                    key={id}
+                    icon={icon}
+                    tone={tone}
+                    title={t(`home:showcase.feature_${id}_title`)}
+                    description={t(`home:showcase.feature_${id}_desc`)}
+                    onOpen={action.kind === 'page' ? () => handleFeatureClick(action) : undefined}
+                  >
+                    {action.kind === 'language' && <LanguageSwitcher variant="compact" />}
+                  </ShowcaseFeatureTile>
                 ))}
               </div>
             </div>
@@ -362,7 +309,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
             {/* How it works steps */}
             <div className="mt-5 pt-5 border-t border-neutral-100">
               <h3 className="text-xs md:text-sm font-semibold text-slate-800 mb-3">{t('home:howItWorks.title')}</h3>
-              <ShowcaseSteps />
+              <ShowcaseSteps onOpen={onNavigate} />
             </div>
 
             {/* CTA inside tablet */}
