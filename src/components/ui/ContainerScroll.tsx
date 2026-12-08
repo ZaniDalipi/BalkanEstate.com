@@ -33,7 +33,8 @@ export const ContainerScroll: React.FC<{
     return isMobile ? [0.7, 0.9] : [1.05, 1];
   };
 
-  const rotate = useTransform(scrollYProgress, [0, 1], [20, 0]);
+  // tilted back as it comes up, flat by the time it is in view
+  const rotate = useTransform(scrollYProgress, [0, 0.3], [20, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], scaleDimensions());
   const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
@@ -56,13 +57,14 @@ export const ContainerScroll: React.FC<{
     mouseY.set(0);
   }, [mouseX, mouseY]);
 
-  // Map mouse to subtle rotation (±5°)
-  const tiltY = useSpring(useTransform(mouseX, [-1, 1], [-5, 5]), { stiffness: 100, damping: 30 });
-  const tiltX = useSpring(useTransform(mouseY, [-1, 1], [3, -3]), { stiffness: 100, damping: 30 });
+  // Map mouse to a barely-there rotation (±1.5°): the screen stays straight enough to use
+  const tiltY = useSpring(useTransform(mouseX, [-1, 1], [-1.5, 1.5]), { stiffness: 100, damping: 30 });
+  const tiltX = useSpring(useTransform(mouseY, [-1, 1], [1, -1]), { stiffness: 100, damping: 30 });
 
   // Phone parallax
   const phoneY = useTransform(scrollYProgress, [0, 0.5, 1], [60, 20, -40]);
-  const phoneOpacity = useTransform(scrollYProgress, [0, 0.3, 1], [0, 1, 1]);
+  // solid well before it overlaps the tablet's content, so nothing shows through it
+  const phoneOpacity = useTransform(scrollYProgress, [0, 0.15, 1], [0, 1, 1]);
   const phoneScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.85, 1, 1]);
 
   return (

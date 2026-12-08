@@ -264,7 +264,7 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
           rather than sitting across either. */}
       <AdSlot page="home" placement="in-content" className="w-full px-3 sm:px-4 lg:px-6 my-6" showPlaceholder />
 
-      <AppShowcaseSection onNavigate={handleNavigate} />
+      <AppShowcaseSection onNavigate={handleNavigate} onPropertyClick={handlePropertyClick} />
 
       {isAuthenticated && currentUser && (
         <QuickAccessSection
