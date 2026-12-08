@@ -57,9 +57,9 @@ export const ContainerScroll: React.FC<{
     mouseY.set(0);
   }, [mouseX, mouseY]);
 
-  // Map mouse to subtle rotation (±5°)
-  const tiltY = useSpring(useTransform(mouseX, [-1, 1], [-5, 5]), { stiffness: 100, damping: 30 });
-  const tiltX = useSpring(useTransform(mouseY, [-1, 1], [3, -3]), { stiffness: 100, damping: 30 });
+  // Map mouse to a clear rotation (±10° sideways, ±6° up and down)
+  const tiltY = useSpring(useTransform(mouseX, [-1, 1], [-10, 10]), { stiffness: 100, damping: 30 });
+  const tiltX = useSpring(useTransform(mouseY, [-1, 1], [6, -6]), { stiffness: 100, damping: 30 });
 
   // Phone parallax
   const phoneY = useTransform(scrollYProgress, [0, 0.5, 1], [60, 20, -40]);
