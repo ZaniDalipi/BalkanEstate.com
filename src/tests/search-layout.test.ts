@@ -13,7 +13,7 @@ function fakeWindow(width: number, height: number, matchMediaThrows = false): Wi
         innerHeight: height,
         matchMedia: (q: string) => {
             if (matchMediaThrows) throw new Error('no matchMedia');
-            const matches = q === SHORT_LANDSCAPE_QUERY && width > height && height <= 500;
+            const matches = q === SHORT_LANDSCAPE_QUERY && width > height && height <= 500 && width >= 568;
             return { matches } as MediaQueryList;
         },
     } as unknown as Window;
