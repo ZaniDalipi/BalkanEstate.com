@@ -211,7 +211,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
         }
       >
         {/* Simulated app UI inside the tablet */}
-        <div className="h-full w-full bg-white md:rounded-xl overflow-y-auto overscroll-contain pb-4">
+        <div className="tablet-screen h-full w-full bg-white md:rounded-xl overflow-y-auto pb-4">
           {/* App header bar */}
           <div className="sticky top-0 z-10 bg-white border-b border-neutral-100 px-4 md:px-6 py-3 flex items-center justify-between">
             <BrandWordmark className="text-sm md:text-base" iconClassName="w-6 h-6 md:w-7 md:h-7" />

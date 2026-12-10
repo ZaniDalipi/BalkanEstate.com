@@ -5,7 +5,9 @@ import { TabletCard } from './TabletCard';
 /**
  * The tablet for phones and touch screens: flat, no scroll-linked motion
  * (Safari on iOS updates scroll positions in jumps, so a tilt tied to the
- * scroll stutters). It rises in once when it comes into view.
+ * scroll stutters). It rises in once when it comes into view, and grows to
+ * fit its screen: a scroll box inside the page would catch the finger and
+ * stop the page from scrolling.
  */
 export const StillTablet: React.FC<{ titleComponent: React.ReactNode; children: React.ReactNode }> = ({ titleComponent, children }) => {
   const reduceMotion = useReducedMotion();
@@ -18,7 +20,7 @@ export const StillTablet: React.FC<{ titleComponent: React.ReactNode; children: 
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <TabletCard shadow="short" className="-mt-6 h-[34rem] sm:h-[40rem]">{children}</TabletCard>
+        <TabletCard shadow="short" className="-mt-6 [&_.tablet-screen]:h-auto [&_.tablet-screen]:overflow-visible">{children}</TabletCard>
       </motion.div>
     </div>
   );
