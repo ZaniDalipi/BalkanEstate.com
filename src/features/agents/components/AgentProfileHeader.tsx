@@ -16,6 +16,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import NotificationCenter from '@/shared/components/NotificationCenter';
 import { AgentStats } from './useAgentProfile';
+import { isAgentVerified } from '../utils/agentVerification';
 import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
@@ -358,10 +359,17 @@ const AgentProfileHeader: React.FC<AgentProfileHeaderProps> = ({
                                     <DefaultAvatar gender={agent.gender} seed={agent.userId || agent.agentId || agent.name} avatarOptions={agent.avatarOptions} show3d />
                                 )}
                             </div>
-                            {/* Verified Badge */}
-                            <div className="absolute -bottom-1 -right-1 sm:-bottom-2 sm:-right-2 bg-white p-0.5 sm:p-1 rounded-full shadow-lg border-2 border-white">
-                                <SoftIcon name="shield" className="w-7 h-7 sm:w-8 sm:h-8" />
-                            </div>
+                            {/* Verified Badge — only for agents with an approved licence */}
+                            {isAgentVerified(agent) && (
+                                <div
+                                    className="absolute -bottom-1 -right-1 sm:-bottom-2 sm:-right-2 bg-white p-0.5 sm:p-1 rounded-full shadow-lg border-2 border-white"
+                                    role="img"
+                                    aria-label={t('agents:profile.verified', 'Verified Agent')}
+                                    title={t('agents:profile.verified', 'Verified Agent')}
+                                >
+                                    <SoftIcon name="shield" className="w-7 h-7 sm:w-8 sm:h-8" />
+                                </div>
+                            )}
                         </div>
 
                         {/* Agent Info */}
