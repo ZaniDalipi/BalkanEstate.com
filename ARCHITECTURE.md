@@ -378,6 +378,25 @@ Key decisions:
   history and links to the other cities. The route sits in a
   `QueryErrorBoundary`.
 
+### Official price sources
+
+Every "Source" link next to a city or country price comes from one registry,
+`backend/src/config/officialPriceSources.ts` (`citedSourceUrl(country)`): the
+FRED copy of the BIS series where the BIS publishes one, otherwise the
+statistics office's own property/dwelling price page. The valuation page's
+list (`src/features/valuation/data/officialMarketData.ts`) uses the same pages.
+
+- **BIS covers six of our countries**: BG, GR, HR, MK, RO, RS. Albania,
+  Bosnia and Herzegovina, Montenegro and Kosovo have no BIS series, so their
+  sources never say "BIS". FRED IDs are the nominal series `Q{ISO2}N628BIS`.
+- **Links are checked by opening them** (status, final address, page title;
+  a real browser for sites that block scripts). A link that only reaches a
+  homepage is replaced by the page that has the prices. Last checked
+  2026-12-10: insse.ro (Romania) and stat.si (Slovenia) could not be reached
+  from the check, the Bank of Greece blocks automated visits.
+- `official-price-sources.test.ts` and `valuation-official-sources.test.ts`
+  pin the registry; change them together with the links.
+
 ### Saved places — following a city
 
 ```

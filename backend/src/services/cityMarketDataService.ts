@@ -5,6 +5,7 @@ import Property from '../models/Property';
 import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../utils/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
+import { citedSourceUrl } from '../config/officialPriceSources';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';
 import { recordCityPriceSample } from './cityPriceQuarterService';
 
@@ -344,9 +345,7 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
   return {
     avgPricePerSqm: staticPrice,
     officialSourceName: sourceInfo.name,
-    officialSourceUrl: sourceInfo.bisSeriesId
-      ? `https://fred.stlouisfed.org/series/${sourceInfo.bisSeriesId}`
-      : sourceInfo.url,
+    officialSourceUrl: citedSourceUrl(country) ?? '',
     basis: 'research',
   };
 }

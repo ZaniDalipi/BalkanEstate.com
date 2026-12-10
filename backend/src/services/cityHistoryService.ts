@@ -11,6 +11,7 @@
 import axios from 'axios';
 import { apiLogger } from '../utils/logger';
 import CityMarketData from '../models/CityMarketData';
+import { fredSeriesUrl, getOfficialPriceSource } from '../config/officialPriceSources';
 import { getRecordedQuarters } from './cityPriceQuarterService';
 import { mergeCityPriceHistory, QuarterlyPricePoint, RecordedQuarter } from '../utils/mergeCityPriceHistory';
 
@@ -29,32 +30,6 @@ export interface CityPriceHistory {
   fredUrl: string | null;
   lastUpdated: string;
 }
-
-/** ISO3 codes used by BIS for residential property prices */
-const COUNTRY_BIS_CODE: Record<string, string> = {
-  'North Macedonia': 'MKD',
-  Serbia: 'SRB',
-  Croatia: 'HRV',
-  'Bosnia and Herzegovina': 'BIH',
-  Greece: 'GRC',
-  Bulgaria: 'BGR',
-  Romania: 'ROU',
-  Albania: 'ALB',
-  Montenegro: 'MNE',
-};
-
-/** FRED URLs for user-facing citations */
-const FRED_URL_BY_COUNTRY: Record<string, string> = {
-  'North Macedonia': 'https://fred.stlouisfed.org/series/QMKN628BIS',
-  Serbia: 'https://fred.stlouisfed.org/series/QRSD628BIS',
-  Croatia: 'https://fred.stlouisfed.org/series/QHRD628BIS',
-  'Bosnia and Herzegovina': 'https://fred.stlouisfed.org/series/QBAD628BIS',
-  Greece: 'https://fred.stlouisfed.org/series/QGRD628BIS',
-  Bulgaria: 'https://fred.stlouisfed.org/series/QBGD628BIS',
-  Romania: 'https://fred.stlouisfed.org/series/QROD628BIS',
-  Albania: 'https://fred.stlouisfed.org/series/QABD628BIS',
-  Montenegro: 'https://fred.stlouisfed.org/series/QMND628BIS',
-};
 
 /** Baseline prices (EUR/m²) when DB lookup fails */
 const FALLBACK_PRICE_BY_COUNTRY: Record<string, number> = {
@@ -193,7 +168,8 @@ export async function getCityPriceHistory(city: string, country: string): Promis
     cityDoc.avgPricePerSqm > 0 ? cityDoc.avgPricePerSqm : FALLBACK_PRICE_BY_COUNTRY[country] ?? 1000;
   const countryCode = cityDoc.countryCode;
 
-  const bisCode = COUNTRY_BIS_CODE[country];
+  const bis = getOfficialPriceSource(country)?.bis ?? null;
+  const bisCode = bis?.iso3;
   let indexHistory: Array<{ period: string; value: number }> = [];
   let dataSource: 'bis' | 'estimated' = 'estimated';
 
@@ -229,8 +205,8 @@ export async function getCityPriceHistory(city: string, country: string): Promis
     history,
     dataSource,
     recordedQuarters: history.filter((p) => p.recorded).length,
-    bisSeriesId: bisCode ? `Q:${bisCode}:N:628:A` : null,
-    fredUrl: FRED_URL_BY_COUNTRY[country] ?? null,
+    bisSeriesId: bis ? `Q.${bis.refArea}.N.628` : null,
+    fredUrl: bis ? fredSeriesUrl(bis.fredSeriesId) : null,
     lastUpdated: new Date().toISOString(),
   };
   return { ok: true, value };
