@@ -1,0 +1,70 @@
+/*
+ * The desktop showcase tablet, driven by the scroll itself rather than by
+ * script: the browser runs these on its compositor, in step with the scroll,
+ * where Safari's threaded scrolling leaves script-driven motion trailing it.
+ * The range runs from the stage's top reaching the top of the scroller to its
+ * bottom reaching the bottom, the same span the script fallback uses.
+ */
+@supports (animation-timeline: view()) {
+  .tablet-stage {
+    view-timeline-name: --tablet-stage;
+  }
+  .tablet-scroll-tilt,
+  .tablet-scroll-rise {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --tablet-stage;
+    animation-range: contain 0% contain 100%;
+  }
+  .tablet-scroll-tilt {
+    animation-name: tablet-tilt;
+  }
+  /* WebKit redraws a layer that changes scale, so it only tilts. */
+  html:not(.is-webkit) .tablet-scroll-tilt {
+    animation-name: tablet-tilt-scale;
+  }
+  .tablet-scroll-rise {
+    animation-name: tablet-rise;
+  }
+  /* Phones: the tablet is drawn smaller, growing from 0.7 to 0.9 (held at 0.9 on WebKit). */
+  @media (max-width: 768px) {
+    .tablet-scroll-tilt {
+      animation-name: tablet-tilt-small;
+    }
+    html:not(.is-webkit) .tablet-scroll-tilt {
+      animation-name: tablet-tilt-scale-small;
+    }
+  }
+}
+
+@keyframes tablet-tilt {
+  from { transform: rotateX(20deg); }
+  to { transform: rotateX(0deg); }
+}
+@keyframes tablet-tilt-scale {
+  from { transform: rotateX(20deg) scale(1.05); }
+  to { transform: rotateX(0deg) scale(1); }
+}
+@keyframes tablet-tilt-small {
+  from { transform: rotateX(20deg) scale(0.9); }
+  to { transform: rotateX(0deg) scale(0.9); }
+}
+@keyframes tablet-tilt-scale-small {
+  from { transform: rotateX(20deg) scale(0.7); }
+  to { transform: rotateX(0deg) scale(0.9); }
+}
+@keyframes tablet-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tablet-scroll-tilt,
+  .tablet-scroll-rise {
+    animation: none;
+  }
+}
+html.reduce-motion .tablet-scroll-tilt,
+html.reduce-motion .tablet-scroll-rise {
+  animation: none;
+}
