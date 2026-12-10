@@ -36,7 +36,13 @@ export interface PlotScene {
   plotRadius: number;
   /** The top of the house's roof, for the label (null without a best spot). */
   labelAnchor: THREE.Vector3 | null;
-  setStretch: (exaggeration: number) => void;
+  /**
+   * Stretch the land. While `settled` is false (a frame of the stretch
+   * animation) the buildings are hidden rather than rebuilt and the shading
+   * is left as it was: redoing them every frame froze phones, for a second
+   * or more in a town.
+   */
+  setStretch: (exaggeration: number, settled?: boolean) => void;
   setSurface: (layers: SceneLayers) => void;
   /** Show these buildings round the plot (null: none). */
   setBuildings: (buildings: Building[] | null) => void;
@@ -54,9 +60,20 @@ function geometry(m: MeshData): THREE.BufferGeometry {
   return g;
 }
 
-function reshape(mesh: THREE.Mesh, m: MeshData): void {
-  (mesh.geometry.getAttribute('position') as THREE.BufferAttribute).copyArray(m.positions).needsUpdate = true;
-  mesh.geometry.computeVertexNormals();
+/** Each vertex's height at no stretch: heights scale with the stretch, so a new one is a multiply, not a rebuilt mesh. */
+function flatHeights(m: MeshData): Float32Array {
+  const ys = new Float32Array(m.positions.length / 3);
+  for (let i = 0; i < ys.length; i++) ys[i] = m.positions[i * 3 + 1];
+  return ys;
+}
+
+/** Shading (normals) is redone only once the stretch has settled: mid-animation it was most of each frame's work. */
+function reshape(mesh: THREE.Mesh, flat: Float32Array, stretch: number, lift: number, settled: boolean): void {
+  const position = mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
+  const xyz = position.array as Float32Array;
+  for (let i = 0; i < flat.length; i++) xyz[i * 3 + 1] = flat[i] * stretch + lift;
+  position.needsUpdate = true;
+  if (settled) mesh.geometry.computeVertexNormals();
   mesh.geometry.computeBoundingSphere();
 }
 
@@ -73,6 +90,7 @@ export function createPlotScene(
   layers: SceneLayers,
   exaggeration: number,
   anisotropy: number,
+  shadowPx = 2048,
 ): PlotScene {
   const { grid: plotGrid, buildSpot } = analysis;
   const terrain = plotTerrain(ground);
@@ -87,7 +105,7 @@ export function createPlotScene(
   scene.add(new THREE.HemisphereLight('#ffffff', '#d9d3c7', 1.3));
   const sun = new THREE.DirectionalLight('#ffffff', 2.3);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(shadowPx, shadowPx);
   // Shadows where they matter: over the plot and a little round it.
   const reach = plotRadius * 1.4;
   Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0.01, far: reach * 8 + MODEL_SIZE });
@@ -133,13 +151,15 @@ export function createPlotScene(
   const labelAnchor = house ? new THREE.Vector3() : null;
   const target = new THREE.Vector3();
 
+  const surfaceFlat = flatHeights(surfaceMesh(terrain, 1));
+  const sheetFlat = flatHeights(drapeMesh(terrain, sheetBox, SHEET_SEGMENTS, 1, 0));
   const buildings = createBuildingsLayer(terrain, ground, exaggeration, anisotropy);
   scene.add(buildings.mesh);
 
-  const setStretch = (stretch: number) => {
-    reshape(surface, surfaceMesh(terrain, stretch));
-    reshape(sheet, drapeMesh(terrain, sheetBox, SHEET_SEGMENTS, stretch, lift));
-    buildings.stretch(stretch);
+  const setStretch = (stretch: number, settled = true) => {
+    reshape(surface, surfaceFlat, stretch, 0, settled);
+    reshape(sheet, sheetFlat, stretch, lift, settled);
+    if (settled) buildings.stretch(stretch); else buildings.mesh.visible = false;
     target.set(centre.x, surfaceAt(terrain, centre.x, centre.z, stretch), centre.z);
     sun.target.position.copy(target);
     sun.position.copy(target).addScaledVector(SUN, reach * 4);

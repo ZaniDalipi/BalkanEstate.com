@@ -27,6 +27,14 @@ export interface PlotModelOptions {
 
 const STRETCH_MS = 450;
 const FOV = 35;
+/**
+ * Phones get a lighter picture: their GPU memory is small and the browser
+ * closes the page when it runs out. A 3× screen drawn at 2× with a 2048
+ * shadow map needs several times the memory of this.
+ */
+const PHONE_MAX_PIXEL_RATIO = 1.5;
+const PHONE_SHADOW_PX = 1024;
+const isTouchScreen = () => typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
 /** On wide screens the picture moves up by this share of its height, clear of the controls along the bottom. */
 const LIFT = 0.08;
 
@@ -63,7 +71,8 @@ export function usePlotModel(container: React.RefObject<HTMLDivElement>, label: 
       setStatus('failed');
       return undefined;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const phone = isTouchScreen();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? PHONE_MAX_PIXEL_RATIO : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -72,7 +81,7 @@ export function usePlotModel(container: React.RefObject<HTMLDivElement>, label: 
     renderer.domElement.style.display = 'block';
     host.replaceChildren(renderer.domElement);
 
-    const plot = createPlotScene(ground, analysis, layers, exaggeration, renderer.capabilities.getMaxAnisotropy());
+    const plot = createPlotScene(ground, analysis, layers, exaggeration, renderer.capabilities.getMaxAnisotropy(), phone ? PHONE_SHADOW_PX : undefined);
     const view = new THREE.PerspectiveCamera(FOV, 1, MODEL_SIZE / 2000, MODEL_SIZE * 10);
     const controls = new OrbitControls(view, renderer.domElement);
     controls.target.copy(plot.target);
@@ -143,6 +152,8 @@ export function usePlotModel(container: React.RefObject<HTMLDivElement>, label: 
       controls.dispose();
       plot.dispose();
       renderer.dispose();
+      // Give the GPU context back now: browsers keep only ~16 alive and then drop the oldest — often the map's own.
+      renderer.forceContextLoss();
       renderer.domElement.remove();
       parts.current = null;
       setStatus('loading');
@@ -167,21 +178,25 @@ export function usePlotModel(container: React.RefObject<HTMLDivElement>, label: 
     const from = stretch.current;
     const to = o.exaggeration;
     if (from === to) return undefined;
-    const apply = (value: number) => {
+    const apply = (value: number, settled: boolean) => {
       stretch.current = value;
-      p.plot.setStretch(value);
+      p.plot.setStretch(value, settled);
       p.controls.target.copy(p.plot.target);
     };
-    if (o.reduceMotion) { apply(to); return undefined; }
+    if (o.reduceMotion) { apply(to, true); return undefined; }
     let frame = 0;
     const started = performance.now();
     const step = (now: number) => {
       const t = Math.min(1, (now - started) / STRETCH_MS);
-      apply(from + (to - from) * easeInOut(t));
+      apply(from + (to - from) * easeInOut(t), t >= 1);
       if (t < 1) frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      // Cut short (another height was picked): leave the buildings standing on the ground as it is now.
+      if (parts.current === p && stretch.current !== to) p.plot.setStretch(stretch.current, true);
+    };
   }, [o.exaggeration, o.reduceMotion, status]);
 
   return { status, satelliteReady: o.pictures.satellite !== null, camera };
