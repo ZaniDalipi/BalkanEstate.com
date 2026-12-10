@@ -56,23 +56,28 @@ describe('quarter maths', () => {
 describe('mergeSample', () => {
   it('adds readings in time order', () => {
     const merged = mergeSample([sample(2000, '2026-10-15T01:00:00Z')], sample(1900, '2026-10-01T01:00:00Z'));
-    expect(merged?.map((s) => s.pricePerSqm)).toEqual([1900, 2000]);
+    expect(merged.ok && merged.value.map((s) => s.pricePerSqm)).toEqual([1900, 2000]);
   });
 
   it('keeps one reading per day, the later one', () => {
     const morning = sample(2000, '2026-10-01T01:00:00Z');
     const evening = sample(2100, '2026-10-01T18:00:00Z');
-    expect(mergeSample([morning], evening)?.map((s) => s.pricePerSqm)).toEqual([2100]);
-    expect(mergeSample([evening], morning)).toBeNull();
-    expect(mergeSample([evening], evening)).toBeNull();
+    const later = mergeSample([morning], evening);
+    expect(later.ok && later.value.map((s) => s.pricePerSqm)).toEqual([2100]);
+    expect(mergeSample([evening], morning)).toEqual({ ok: false, error: 'unchanged' });
+    expect(mergeSample([evening], evening)).toEqual({ ok: false, error: 'unchanged' });
   });
 
   it('rejects corrupt prices and readings from another quarter', () => {
-    expect(mergeSample([], sample(0, '2026-10-01T01:00:00Z'))).toBeNull();
-    expect(mergeSample([], sample(Number.NaN, '2026-10-01T01:00:00Z'))).toBeNull();
-    expect(mergeSample([], sample(999_999, '2026-10-01T01:00:00Z'))).toBeNull();
-    expect(mergeSample([], sample(2000, '2026-10-01T01:00:00Z', { rentalYield: -1 }))).toBeNull();
-    expect(mergeSample([sample(2000, '2026-10-01T01:00:00Z')], sample(2000, '2026-07-01T01:00:00Z'))).toBeNull();
+    const invalid = { ok: false, error: 'invalid' };
+    expect(mergeSample([], sample(0, '2026-10-01T01:00:00Z'))).toEqual(invalid);
+    expect(mergeSample([], sample(Number.NaN, '2026-10-01T01:00:00Z'))).toEqual(invalid);
+    expect(mergeSample([], sample(999_999, '2026-10-01T01:00:00Z'))).toEqual(invalid);
+    expect(mergeSample([], sample(2000, '2026-10-01T01:00:00Z', { rentalYield: -1 }))).toEqual(invalid);
+    expect(mergeSample([sample(2000, '2026-10-01T01:00:00Z')], sample(2000, '2026-07-01T01:00:00Z'))).toEqual({
+      ok: false,
+      error: 'other-quarter',
+    });
   });
 });
 

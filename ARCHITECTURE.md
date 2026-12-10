@@ -330,6 +330,41 @@ Two triggers and two audiences:
 | `monthly` | cron `0 9 2 * *` | ≥ 25 days since the last **delivered** whole-audience digest | everyone |
 | `manual` | `POST /api/cities/market-digest/run` (admin) | none — but an empty digest is still never sent | everyone |
 
+### Quarterly price history — kept for good
+
+`CityMarketData` holds only today's price and snapshots expire after two
+years, so each city's price is also **recorded by quarter and never deleted**.
+
+```
+updateAllCityMarketData()  (refresh job: 1st & 15th)
+  └── recordCityPriceSample()          services/cityPriceQuarterService.ts
+        ├── mergeSample · summarizeSamples   utils/cityPriceQuarters.ts (pure)
+        └── CityPriceQuarter                 one row per city per quarter (UTC)
+              avg · median · min · max · closing €/m², avg rental yield, readings
+backfillCityPriceQuartersIfEmpty()     once, on a deployment with no rows yet:
+                                       seeds past quarters from CityMarketSnapshot
+
+GET /api/cities/history/:city/:country      getCityPriceHistory (cityHistoryService)
+  └── mergeCityPriceHistory(estimated, recorded)   utils/mergeCityPriceHistory.ts
+        recorded quarters win; older quarters are the BIS index or the synthetic
+        curve, rescaled to meet the first recorded quarter → last 32 quarters
+
+CityDashboard → price-history/PriceHistorySection
+  └── PriceHistoryChart → Header · Plot (+ Tooltip) · Footer
+        maths in src/features/cities/utils/priceHistoryChart.ts
+```
+
+Key decisions:
+- **One reading per city per day** (the later wins): a manual refresh, a
+  restart or a second backfill never over-weights a quarter.
+- **Each reading keeps its basis**: `live` (official source fetched now),
+  `research` (the stored research figure) or `unknown` (backfilled snapshot).
+- **Recorded quarters are marked, not blended in silently.** Each point says
+  `recorded`; the chart draws a dot for it (hollow while the quarter is still
+  running) and the tooltip says "Recorded by BalkanEstate" or "Estimated".
+- **"Official BIS" figures leave recorded quarters out**
+  (`officialPriceSummary`), so our own readings are never labelled BIS.
+
 ### Saved places — following a city
 
 ```

@@ -244,7 +244,12 @@
       "recordedQuarter": "Regjistruar nga BalkanEstate",
       "readings": "Lexime: {{count}}",
       "estimatedQuarter": "Vlerësuar",
-      "quartersRecorded": "Tremujorë të regjistruar: {{count}}"
+      "quartersRecorded": "Tremujorë të regjistruar: {{count}}",
+      "chartLabel": "Çmimi tremujor për m² në {{city}}",
+      "approxTransactions": "Transaksione: ~{{count}}",
+      "loadError": "Nuk arritëm të ngarkojmë historikun e çmimeve.",
+      "retry": "Provo përsëri",
+      "retrying": "Duke provuar përsëri…"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Konteksti ekonomik —",

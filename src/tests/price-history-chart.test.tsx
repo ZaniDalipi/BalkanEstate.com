@@ -17,7 +17,8 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en' },
   }),
 }));
-import PriceHistoryChart from '../features/cities/components/PriceHistoryChart';
+import PriceHistoryChart from '../features/cities/components/price-history/PriceHistoryChart';
+import PriceHistorySection from '../features/cities/components/price-history/PriceHistorySection';
 import type { QuarterlyPricePoint } from '../shared/types/cityInsights.types';
 
 const point = (period: string, pricePerSqm: number, extra: Partial<QuarterlyPricePoint> = {}): QuarterlyPricePoint => {
@@ -71,5 +72,33 @@ describe('PriceHistoryChart', () => {
     render(<PriceHistoryChart history={estimatedOnly} dataSource="estimated" fredUrl={null} city="Tirana" />);
     expect(screen.queryAllByTestId('recorded-quarter')).toHaveLength(0);
     expect(screen.queryByText(/Quarters recorded/)).not.toBeInTheDocument();
+  });
+});
+
+describe('PriceHistorySection', () => {
+  const data = {
+    city: 'Tirana', country: 'Albania', countryCode: 'AL', history, dataSource: 'bis' as const,
+    recordedQuarters: 2, bisSeriesId: null, fredUrl: null, lastUpdated: '2026-12-10T00:00:00Z',
+  };
+  const base = { city: 'Tirana', data: undefined, isLoading: false, isError: false, isRetrying: false, onRetry: () => {} };
+
+  it('shows a placeholder shaped like the chart while loading', () => {
+    render(<PriceHistorySection {...base} isLoading />);
+    expect(screen.getByTestId('price-history-skeleton')).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
+  it('shows the chart once loaded', () => {
+    render(<PriceHistorySection {...base} data={data} />);
+    expect(screen.getByRole('img', { name: 'Quarterly price per m² for Tirana' })).toBeInTheDocument();
+    expect(screen.getAllByTestId('recorded-quarter')).toHaveLength(2);
+  });
+
+  it('offers a retry when loading failed', () => {
+    const onRetry = vi.fn();
+    render(<PriceHistorySection {...base} isError onRetry={onRetry} />);
+    expect(screen.getByRole('alert')).toHaveTextContent("We couldn't load the price history.");
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

@@ -244,7 +244,12 @@
       "recordedQuarter": "Înregistrat de BalkanEstate",
       "readings": "Citiri: {{count}}",
       "estimatedQuarter": "Estimat",
-      "quartersRecorded": "Trimestre înregistrate: {{count}}"
+      "quartersRecorded": "Trimestre înregistrate: {{count}}",
+      "chartLabel": "Prețul trimestrial pe m² pentru {{city}}",
+      "approxTransactions": "Tranzacții: ~{{count}}",
+      "loadError": "Nu am putut încărca istoricul prețurilor.",
+      "retry": "Încearcă din nou",
+      "retrying": "Se reîncearcă…"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Context economic —",

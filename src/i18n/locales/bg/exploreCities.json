@@ -244,7 +244,12 @@
       "recordedQuarter": "Записано от BalkanEstate",
       "readings": "Измервания: {{count}}",
       "estimatedQuarter": "Оценено",
-      "quartersRecorded": "Записани тримесечия: {{count}}"
+      "quartersRecorded": "Записани тримесечия: {{count}}",
+      "chartLabel": "Тримесечна цена на m² за {{city}}",
+      "approxTransactions": "Сделки: ~{{count}}",
+      "loadError": "Не успяхме да заредим историята на цените.",
+      "retry": "Опитайте отново",
+      "retrying": "Повторен опит…"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Икономически контекст —",

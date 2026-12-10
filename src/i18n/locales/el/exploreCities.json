@@ -244,7 +244,12 @@
       "recordedQuarter": "Καταγράφηκε από το BalkanEstate",
       "readings": "Μετρήσεις: {{count}}",
       "estimatedQuarter": "Εκτίμηση",
-      "quartersRecorded": "Καταγεγραμμένα τρίμηνα: {{count}}"
+      "quartersRecorded": "Καταγεγραμμένα τρίμηνα: {{count}}",
+      "chartLabel": "Τριμηνιαία τιμή ανά m² για {{city}}",
+      "approxTransactions": "Συναλλαγές: ~{{count}}",
+      "loadError": "Δεν ήταν δυνατή η φόρτωση του ιστορικού τιμών.",
+      "retry": "Δοκιμάστε ξανά",
+      "retrying": "Νέα προσπάθεια…"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Οικονομικό πλαίσιο —",

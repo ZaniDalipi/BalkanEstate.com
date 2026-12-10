@@ -259,7 +259,12 @@
       "recordedQuarter": "Recorded by BalkanEstate",
       "readings": "Readings: {{count}}",
       "estimatedQuarter": "Estimated",
-      "quartersRecorded": "Quarters recorded: {{count}}"
+      "quartersRecorded": "Quarters recorded: {{count}}",
+      "chartLabel": "Quarterly price per m² for {{city}}",
+      "approxTransactions": "Transactions: ~{{count}}",
+      "loadError": "We couldn't load the price history.",
+      "retry": "Try again",
+      "retrying": "Retrying…"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Economic Context —",

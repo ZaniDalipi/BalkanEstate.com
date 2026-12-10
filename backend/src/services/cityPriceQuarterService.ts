@@ -48,8 +48,9 @@ async function writeSample(input: CityPriceSampleInput, sampledAt: Date): Promis
     ...(typeof input.rentalYield === 'number' ? { rentalYield: input.rentalYield } : {}),
     ...(input.source ? { source: input.source } : {}),
   };
-  const samples = mergeSample((existing?.samples ?? []) as QuarterSample[], sample);
-  if (!samples) return 'skipped';
+  const merged = mergeSample((existing?.samples ?? []) as QuarterSample[], sample);
+  if (merged.ok === false) return 'skipped';
+  const samples = merged.value;
 
   await CityPriceQuarter.findOneAndUpdate(
     filter,

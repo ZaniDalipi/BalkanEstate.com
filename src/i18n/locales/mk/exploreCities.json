@@ -244,7 +244,12 @@
       "recordedQuarter": "Забележано од BalkanEstate",
       "readings": "Мерења: {{count}}",
       "estimatedQuarter": "Проценето",
-      "quartersRecorded": "Забележани квартали: {{count}}"
+      "quartersRecorded": "Забележани квартали: {{count}}",
+      "chartLabel": "Квартална цена по m² за {{city}}",
+      "approxTransactions": "Трансакции: ~{{count}}",
+      "loadError": "Не успеавме да ја вчитаме историјата на цени.",
+      "retry": "Обиди се повторно",
+      "retrying": "Повторен обид…"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Економски контекст —",

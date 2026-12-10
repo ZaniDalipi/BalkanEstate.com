@@ -71,27 +71,31 @@ export function isValidSample(sample: QuarterSample): boolean {
 
 const utcDay = (d: Date): string => d.toISOString().slice(0, 10);
 
+export type MergeSampleError = 'invalid' | 'other-quarter' | 'unchanged';
+export type MergeSampleResult = { ok: true; value: QuarterSample[] } | { ok: false; error: MergeSampleError };
+
 /**
  * Add a reading to a quarter's readings.
  *
  * At most one reading per UTC day is kept (the later one wins), so a manual
  * re-run of the refresh — or re-running the snapshot backfill — never
- * over-weights a day. Returns null when the reading is invalid, belongs to
- * another quarter than the existing readings, or changes nothing.
+ * over-weights a day. Fails when the reading is invalid, belongs to another
+ * quarter than the existing readings, or changes nothing.
  */
-export function mergeSample(existing: QuarterSample[], sample: QuarterSample): QuarterSample[] | null {
-  if (!isValidSample(sample)) return null;
+export function mergeSample(existing: QuarterSample[], sample: QuarterSample): MergeSampleResult {
+  if (!isValidSample(sample)) return { ok: false, error: 'invalid' };
   if (existing.length > 0 && quarterOf(existing[0].sampledAt).period !== quarterOf(sample.sampledAt).period) {
-    return null;
+    return { ok: false, error: 'other-quarter' };
   }
 
   const day = utcDay(sample.sampledAt);
   const sameDay = existing.find((s) => utcDay(s.sampledAt) === day);
-  if (sameDay && sameDay.sampledAt.getTime() >= sample.sampledAt.getTime()) return null;
+  if (sameDay && sameDay.sampledAt.getTime() >= sample.sampledAt.getTime()) return { ok: false, error: 'unchanged' };
 
-  return [...existing.filter((s) => s !== sameDay), sample].sort(
+  const value = [...existing.filter((s) => s !== sameDay), sample].sort(
     (a, b) => a.sampledAt.getTime() - b.sampledAt.getTime(),
   );
+  return { ok: true, value };
 }
 
 function median(values: number[]): number {
