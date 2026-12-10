@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { scrollTimelineReachesScroller } from '@/src/shared/utils/scrollParent';
 import { StillTablet } from './container-scroll/StillTablet';
 import { CssScrollingTablet, supportsScrollTimeline } from './container-scroll/CssScrollingTablet';
 import { JsScrollingTablet } from './container-scroll/JsScrollingTablet';
@@ -18,9 +19,15 @@ const useStillTablet = (): boolean => {
 };
 
 type Props = { titleComponent: React.ReactNode; children: React.ReactNode };
+/** The browser runs the tilt when it can and the scroll reaches it; script runs it otherwise. */
 const ScrollingTablet: React.FC<Props> = (props) => {
-  const [cssDriven] = useState(supportsScrollTimeline);
-  return cssDriven ? <CssScrollingTablet {...props} /> : <JsScrollingTablet {...props} />;
+  const ref = useRef<HTMLDivElement>(null);
+  const [cssDriven, setCssDriven] = useState(supportsScrollTimeline);
+  // Before the first paint: a wrapper that is its own scroll box would freeze a CSS-run tilt.
+  useLayoutEffect(() => {
+    if (cssDriven && !scrollTimelineReachesScroller(ref.current)) setCssDriven(false);
+  }, [cssDriven]);
+  return <div ref={ref}>{cssDriven ? <CssScrollingTablet {...props} /> : <JsScrollingTablet {...props} />}</div>;
 };
 
 /**

@@ -174,7 +174,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
   }, [onNavigate]);
 
   return (
-    <section className="bg-white overflow-hidden">
+    <section className="bg-white overflow-clip">
       <ContainerScroll
         titleComponent={
           <div className="mb-16">
