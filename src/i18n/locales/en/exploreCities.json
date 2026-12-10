@@ -261,10 +261,11 @@
       "estimatedQuarter": "Estimated",
       "quartersRecorded": "Quarters recorded: {{count}}",
       "chartLabel": "Quarterly price per m² for {{city}}",
-      "approxTransactions": "Transactions: ~{{count}}",
       "loadError": "We couldn't load the price history.",
       "retry": "Try again",
-      "retrying": "Retrying…"
+      "retrying": "Retrying…",
+      "notTracked": "We don't have price history for {{city}} yet.",
+      "browseCities": "Browse other cities"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Economic Context —",

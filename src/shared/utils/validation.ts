@@ -3,6 +3,7 @@
 // country/city gazetteer along with it.
 import { normalizePlaceName } from '@/shared/geo/normalize';
 import type { FloorplanSpot } from '@/shared/types/property.types';
+import type { CityPriceHistory, QuarterlyPricePoint } from '@/shared/types/cityInsights.types';
 import {
   COMPLETION_YEAR_HORIZON,
   MIN_COMPLETION_YEAR,
@@ -1011,4 +1012,75 @@ export function validateDockApp(app: { id?: unknown; name?: unknown; icon?: unkn
     return { isValid: false, error: `Dock item "${app.id}" needs an icon` };
   }
   return { isValid: true };
+}
+
+const PRICE_HISTORY_SOURCES: ReadonlyArray<CityPriceHistory['dataSource']> = ['bis', 'estimated'];
+const PERIOD_PATTERN = /^(\d{4})-Q([1-4])$/;
+
+/**
+ * The shape of a city price history response (`GET /cities/history/:city/:country`).
+ * Checked at the API-ingestion boundary; individual points are cleaned by
+ * `sanitizeCityPriceHistory`.
+ */
+export function validateCityPriceHistory(data: unknown): ValidationResult {
+  if (!data || typeof data !== 'object') return { isValid: false, error: 'Price history must be an object' };
+  const { city, country, dataSource, history } = data as Record<string, unknown>;
+  if (typeof city !== 'string' || typeof country !== 'string') {
+    return { isValid: false, error: 'Price history is missing its city' };
+  }
+  if (!PRICE_HISTORY_SOURCES.includes(dataSource as CityPriceHistory['dataSource'])) {
+    return { isValid: false, error: 'Price history has an unknown source' };
+  }
+  if (!Array.isArray(history)) return { isValid: false, error: 'Price history has no quarters' };
+  return { isValid: true };
+}
+
+/** One quarter from the API, or undefined when it isn't a usable price point. */
+export function sanitizeQuarterlyPricePoint(point: unknown): QuarterlyPricePoint | undefined {
+  if (!point || typeof point !== 'object') return undefined;
+  const { period, pricePerSqm, indexValue, recorded, sampleCount, complete } = point as Record<string, unknown>;
+  const match = typeof period === 'string' ? PERIOD_PATTERN.exec(period) : null;
+  if (!match) return undefined;
+  if (typeof pricePerSqm !== 'number' || !Number.isFinite(pricePerSqm) || pricePerSqm <= 0) return undefined;
+  return {
+    period: period as string,
+    year: Number(match[1]),
+    quarter: Number(match[2]),
+    pricePerSqm,
+    indexValue: typeof indexValue === 'number' && Number.isFinite(indexValue) ? indexValue : 0,
+    recorded: recorded === true,
+    ...(typeof sampleCount === 'number' && Number.isInteger(sampleCount) && sampleCount > 0 ? { sampleCount } : {}),
+    ...(typeof complete === 'boolean' ? { complete } : {}),
+  };
+}
+
+/**
+ * A price history response made safe to render: unusable quarters dropped,
+ * one point per quarter in time order, the recorded count recomputed from the
+ * points, and the source link kept only when it is an https URL. Returns null
+ * when the response isn't a price history at all.
+ */
+export function sanitizeCityPriceHistory(data: unknown): CityPriceHistory | null {
+  if (!validateCityPriceHistory(data).isValid) return null;
+  const raw = data as Record<string, unknown> & { history: unknown[] };
+
+  const byPeriod = new Map<string, QuarterlyPricePoint>();
+  for (const item of raw.history) {
+    const point = sanitizeQuarterlyPricePoint(item);
+    if (point) byPeriod.set(point.period, point);
+  }
+  const history = [...byPeriod.values()].sort((a, b) => a.year - b.year || a.quarter - b.quarter);
+  const fredUrl = typeof raw.fredUrl === 'string' && validateUrl(raw.fredUrl, ['https']).isValid ? raw.fredUrl : null;
+
+  return {
+    city: raw.city as string,
+    country: raw.country as string,
+    countryCode: typeof raw.countryCode === 'string' ? raw.countryCode : '',
+    history,
+    dataSource: raw.dataSource as CityPriceHistory['dataSource'],
+    recordedQuarters: history.filter((p) => p.recorded).length,
+    bisSeriesId: typeof raw.bisSeriesId === 'string' ? raw.bisSeriesId : null,
+    fredUrl,
+    lastUpdated: typeof raw.lastUpdated === 'string' ? raw.lastUpdated : '',
+  };
 }

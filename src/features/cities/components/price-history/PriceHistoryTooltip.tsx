@@ -34,14 +34,7 @@ const PriceHistoryTooltip: React.FC<PriceHistoryTooltipProps> = ({ point, leftPe
           )}
         </p>
       ) : (
-        <>
-          <p className="text-[10px] text-neutral-300 mt-0.5">{t(`${p}.estimatedQuarter`, 'Estimated')}</p>
-          {point.transactionVolume != null && (
-            <p className="text-[10px] text-neutral-300">
-              {t(`${p}.approxTransactions`, 'Transactions: ~{{count}}', { count: point.transactionVolume })}
-            </p>
-          )}
-        </>
+        <p className="text-[10px] text-neutral-300 mt-0.5">{t(`${p}.estimatedQuarter`, 'Estimated')}</p>
       )}
     </div>
   );

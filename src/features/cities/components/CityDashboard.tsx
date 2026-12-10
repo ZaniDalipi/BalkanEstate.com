@@ -5,6 +5,7 @@ import { useSuburbData, useCityImages, useCityGeoData } from '../hooks/useSuburb
 import DataFreshness from './DataFreshness';
 import { useCityPriceHistory, useEconomicIndicators } from '../hooks/useCityInsights';
 import { officialPriceSummary } from '../utils/priceHistoryChart';
+import { isNotFoundError } from '@/src/shared/api';
 import PriceHistorySection from './price-history/PriceHistorySection';
 import EconomicIndicatorsPanel from './EconomicIndicatorsPanel';
 import { formatPrice } from '@/utils/currency';
@@ -860,6 +861,7 @@ const CityDashboard: React.FC = () => {
           data={priceHistory}
           isLoading={historyQuery.isLoading}
           isError={historyQuery.isError}
+          isNotFound={isNotFoundError(historyQuery.error)}
           isRetrying={historyQuery.isFetching}
           onRetry={() => { void historyQuery.refetch(); }}
         />

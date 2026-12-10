@@ -13,7 +13,6 @@ export interface QuarterlyPricePoint {
   quarter: number;
   pricePerSqm: number;
   indexValue: number;
-  transactionVolume?: number;
   /** True when the price was recorded by our own refreshes during that quarter. */
   recorded: boolean;
   /** Number of readings behind a recorded quarter. */

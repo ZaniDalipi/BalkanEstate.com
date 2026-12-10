@@ -17,6 +17,10 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en' },
   }),
 }));
+
+const navigateMock = vi.fn();
+vi.mock('@/src/app/router/navigation', () => ({ navigate: (...args: unknown[]) => navigateMock(...args) }));
+
 import PriceHistoryChart from '../features/cities/components/price-history/PriceHistoryChart';
 import PriceHistorySection from '../features/cities/components/price-history/PriceHistorySection';
 import type { QuarterlyPricePoint } from '../shared/types/cityInsights.types';
@@ -27,8 +31,8 @@ const point = (period: string, pricePerSqm: number, extra: Partial<QuarterlyPric
 };
 
 const history: QuarterlyPricePoint[] = [
-  point('2026-Q1', 2000, { recorded: false, transactionVolume: 90 }),
-  point('2026-Q2', 2100, { recorded: false, transactionVolume: 95 }),
+  point('2026-Q1', 2000, { recorded: false }),
+  point('2026-Q2', 2100, { recorded: false }),
   point('2026-Q3', 2200, { recorded: true, sampleCount: 6, complete: true }),
   point('2026-Q4', 2300, { recorded: true, sampleCount: 2, complete: false }),
 ];
@@ -80,7 +84,7 @@ describe('PriceHistorySection', () => {
     city: 'Tirana', country: 'Albania', countryCode: 'AL', history, dataSource: 'bis' as const,
     recordedQuarters: 2, bisSeriesId: null, fredUrl: null, lastUpdated: '2026-12-10T00:00:00Z',
   };
-  const base = { city: 'Tirana', data: undefined, isLoading: false, isError: false, isRetrying: false, onRetry: () => {} };
+  const base = { city: 'Tirana', data: undefined, isLoading: false, isError: false, isNotFound: false, isRetrying: false, onRetry: () => {} };
 
   it('shows a placeholder shaped like the chart while loading', () => {
     render(<PriceHistorySection {...base} isLoading />);
@@ -100,5 +104,13 @@ describe('PriceHistorySection', () => {
     expect(screen.getByRole('alert')).toHaveTextContent("We couldn't load the price history.");
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('points to other cities, without a retry, when the city has no history', () => {
+    render(<PriceHistorySection {...base} isError isNotFound />);
+    expect(screen.getByText("We don't have price history for Tirana yet.")).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Browse other cities' }));
+    expect(navigateMock).toHaveBeenCalledWith('/explore-cities');
   });
 });

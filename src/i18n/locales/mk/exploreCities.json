@@ -246,10 +246,11 @@
       "estimatedQuarter": "Проценето",
       "quartersRecorded": "Забележани квартали: {{count}}",
       "chartLabel": "Квартална цена по m² за {{city}}",
-      "approxTransactions": "Трансакции: ~{{count}}",
       "loadError": "Не успеавме да ја вчитаме историјата на цени.",
       "retry": "Обиди се повторно",
-      "retrying": "Повторен обид…"
+      "retrying": "Повторен обид…",
+      "notTracked": "Сè уште немаме историја на цени за {{city}}.",
+      "browseCities": "Разгледај други градови"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Економски контекст —",

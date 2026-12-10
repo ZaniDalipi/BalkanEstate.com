@@ -364,6 +364,19 @@ Key decisions:
   running) and the tooltip says "Recorded by BalkanEstate" or "Estimated".
 - **"Official BIS" figures leave recorded quarters out**
   (`officialPriceSummary`), so our own readings are never labelled BIS.
+- **No invented history, no invented numbers.** `city`/`country` must be place
+  names (`getPlaceParam`, 400 otherwise); a city missing from `CityMarketData`
+  is a 404, not a made-up curve. Points carry no transaction counts — we have
+  none.
+- **Checked where it enters the app.** `getCityPriceHistory` (frontend api)
+  passes the response through `sanitizeCityPriceHistory`
+  (`src/shared/utils/validation.ts`): bad quarters are dropped, the recorded
+  count is recomputed, only an https source link is kept; a response that is
+  not a price history becomes an error.
+- **Never a dead end.** `PriceHistorySection` shimmers while loading; a failed
+  request shows "Try again" (`role="alert"`), a 404 says the city has no
+  history and links to the other cities. The route sits in a
+  `QueryErrorBoundary`.
 
 ### Saved places — following a city
 

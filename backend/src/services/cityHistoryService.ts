@@ -171,29 +171,27 @@ function buildHistoryPoints(
       pricePerSqm: Math.round(pt.value * scale),
       indexValue: parseFloat(pt.value.toFixed(2)),
       recorded: false,
-      transactionVolume: Math.round(80 + Math.sin(quarter * 1.5 + year) * 40 + Math.random() * 60),
     };
   });
 }
 
-/**
- * Get 8 years of quarterly price history for a city.
- * Tries BIS official data first (5s deadline), then falls back to synthetic.
- * Always returns data — never throws.
- */
-export async function getCityPriceHistory(city: string, country: string): Promise<CityPriceHistory> {
-  let currentPrice = FALLBACK_PRICE_BY_COUNTRY[country] ?? 1000;
-  let countryCode = 'XK';
+export type CityPriceHistoryResult =
+  | { ok: true; value: CityPriceHistory }
+  | { ok: false; error: 'not-found' };
 
-  try {
-    const cityDoc = await CityMarketData.findOne({ city, country }).lean();
-    if (cityDoc) {
-      if (cityDoc.avgPricePerSqm > 0) currentPrice = cityDoc.avgPricePerSqm;
-      countryCode = cityDoc.countryCode;
-    }
-  } catch (err) {
-    apiLogger.warn(`getCityPriceHistory: DB lookup failed for ${city}/${country}`, err);
-  }
+/**
+ * Get 8 years of quarterly price history for a city we track.
+ * Recorded quarters first; older ones from BIS (5s deadline), else synthetic.
+ * A city that is not in CityMarketData is not found — no history is invented
+ * for it. Database errors are thrown to the caller.
+ */
+export async function getCityPriceHistory(city: string, country: string): Promise<CityPriceHistoryResult> {
+  const cityDoc = await CityMarketData.findOne({ city, country }).select('avgPricePerSqm countryCode').lean();
+  if (!cityDoc) return { ok: false, error: 'not-found' };
+
+  const currentPrice =
+    cityDoc.avgPricePerSqm > 0 ? cityDoc.avgPricePerSqm : FALLBACK_PRICE_BY_COUNTRY[country] ?? 1000;
+  const countryCode = cityDoc.countryCode;
 
   const bisCode = COUNTRY_BIS_CODE[country];
   let indexHistory: Array<{ period: string; value: number }> = [];
@@ -224,7 +222,7 @@ export async function getCityPriceHistory(city: string, country: string): Promis
 
   const history = mergeCityPriceHistory(buildHistoryPoints(indexHistory, currentPrice), recorded);
 
-  return {
+  const value: CityPriceHistory = {
     city,
     country,
     countryCode,
@@ -235,4 +233,5 @@ export async function getCityPriceHistory(city: string, country: string): Promis
     fredUrl: FRED_URL_BY_COUNTRY[country] ?? null,
     lastUpdated: new Date().toISOString(),
   };
+  return { ok: true, value };
 }

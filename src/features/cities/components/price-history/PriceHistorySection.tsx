@@ -1,30 +1,29 @@
 /**
  * PriceHistorySection — the city dashboard's price history card.
- * Shimmers while loading, fades the chart in, and on failure offers a retry
- * instead of a dead end.
+ * Shimmers while loading, fades the chart in, and otherwise says why there is
+ * no chart with a next step (retry, or other cities) — never a dead end.
  */
 
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
-import { SoftIcon } from '@/src/shared/illustrations';
 import type { CityPriceHistory } from '@/src/shared/types/cityInsights.types';
 import PriceHistoryChart from './PriceHistoryChart';
 import PriceHistorySkeleton from './PriceHistorySkeleton';
+import PriceHistoryUnavailable, { PriceHistoryUnavailableReason } from './PriceHistoryUnavailable';
 
 export interface PriceHistorySectionProps {
   city: string;
   data: CityPriceHistory | undefined;
   isLoading: boolean;
   isError: boolean;
+  /** The server has no price history for this city (404): nothing to retry. */
+  isNotFound: boolean;
   isRetrying: boolean;
   onRetry: () => void;
 }
 
-const PriceHistorySection: React.FC<PriceHistorySectionProps> = ({ city, data, isLoading, isError, isRetrying, onRetry }) => {
-  const { t } = useTranslation();
+const PriceHistorySection: React.FC<PriceHistorySectionProps> = ({ city, data, isLoading, isError, isNotFound, isRetrying, onRetry }) => {
   const reduceMotion = useReducedMotion();
-  const p = 'exploreCities:ui';
 
   let body: React.ReactNode;
   if (isLoading) {
@@ -46,28 +45,8 @@ const PriceHistorySection: React.FC<PriceHistorySectionProps> = ({ city, data, i
       </motion.div>
     );
   } else {
-    body = (
-      <div className="text-center py-10 text-neutral-400 text-sm">
-        <SoftIcon name="chart" className="block w-12 h-12 mx-auto mb-2" />
-        {isError ? (
-          <div role="alert" className="flex flex-col items-center gap-2">
-            <p>{t(`${p}.priceHistoryChart.loadError`, "We couldn't load the price history.")}</p>
-            <button
-              type="button"
-              onClick={onRetry}
-              disabled={isRetrying}
-              className="min-h-[44px] px-4 text-sm font-semibold text-primary hover:underline disabled:opacity-60"
-            >
-              {isRetrying ? t(`${p}.priceHistoryChart.retrying`, 'Retrying…') : t(`${p}.priceHistoryChart.retry`, 'Try again')}
-            </button>
-          </div>
-        ) : (
-          <>
-            {t(`${p}.cityDashboard.priceHistoryIsBeingPrepared`, 'Price history is being prepared for')} {city}.
-          </>
-        )}
-      </div>
-    );
+    const reason: PriceHistoryUnavailableReason = isNotFound ? 'not-found' : isError ? 'failed' : 'empty';
+    body = <PriceHistoryUnavailable city={city} reason={reason} isRetrying={isRetrying} onRetry={onRetry} />;
   }
 
   return <div className="bg-white rounded-xl shadow-md border border-blue-100 p-5 sm:p-6 mb-6">{body}</div>;

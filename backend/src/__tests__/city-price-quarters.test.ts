@@ -11,6 +11,8 @@ import express from 'express';
 import axios from 'axios';
 import CityPriceQuarter from '../models/CityPriceQuarter';
 import CityMarketSnapshot from '../models/CityMarketSnapshot';
+import CityMarketData from '../models/CityMarketData';
+import { isValidPlaceName } from '../utils/validateParams';
 import {
   QuarterSample,
   isQuarterComplete,
@@ -109,7 +111,7 @@ describe('summarizeSamples', () => {
 describe('mergeCityPriceHistory', () => {
   const est = (period: string, price: number): QuarterlyPricePoint => {
     const [y, q] = period.split('-Q').map(Number);
-    return { period, year: y, quarter: q, pricePerSqm: price, indexValue: price / 10, recorded: false, transactionVolume: 90 };
+    return { period, year: y, quarter: q, pricePerSqm: price, indexValue: price / 10, recorded: false };
   };
   const estimated = [est('2026-Q1', 1000), est('2026-Q2', 1100), est('2026-Q3', 1200)];
 
@@ -129,7 +131,6 @@ describe('mergeCityPriceHistory', () => {
       ['2026-Q4', 2500, true],
     ]);
     expect(merged[1]).toMatchObject({ sampleCount: 6, complete: true, indexValue: 110 });
-    expect(merged[1].transactionVolume).toBeUndefined();
   });
 
   it('keeps only the newest quarters', () => {
@@ -190,12 +191,48 @@ describe('cityPriceQuarterService', () => {
   });
 });
 
+describe('isValidPlaceName', () => {
+  it('accepts real city and country names in any script', () => {
+    for (const name of ['Tirana', 'Herceg Novi', 'Bosnia and Herzegovina', 'Shkodër', 'Београд', 'Αθήνα', "Sveti Stefan", 'Cluj-Napoca']) {
+      expect(isValidPlaceName(name)).toBe(true);
+    }
+  });
+
+  it('rejects empty, overlong and non-name input', () => {
+    for (const name of ['', '   ', 'a'.repeat(81), '<script>', 'Tirana; DROP', '$where', '123', ' Tirana']) {
+      expect(isValidPlaceName(name)).toBe(false);
+    }
+    expect(isValidPlaceName(undefined)).toBe(false);
+  });
+});
+
 describe('GET /api/cities/history/:city/:country', () => {
   const app = express();
   app.get('/api/cities/history/:city/:country', getCityHistoryController);
 
-  beforeEach(() => {
+  beforeEach(async () => {
     mockedAxios.get.mockRejectedValue(new Error('network disabled in tests'));
+    await CityMarketData.create({
+      ...tirana, avgPricePerSqm: 2400, medianPrice: 168000, priceGrowthYoY: 9, priceGrowthMoM: 0.7,
+      averageDaysOnMarket: 38, listingsCount: 120, soldLastMonth: 8, demandScore: 82, rentalYield: 5.4,
+      investmentScore: 78, topNeighborhoods: ['Blloku'], marketTrend: 'rising', highlights: ['Strong demand'],
+      featured: true, displayOrder: 0,
+    });
+  });
+
+  it('rejects a malformed city name', async () => {
+    const res = await request(app).get(`/api/cities/history/${encodeURIComponent('<script>')}/Albania`).expect(400);
+    expect(res.body).toEqual({ success: false, message: 'Invalid city' });
+  });
+
+  it('answers 404 for a city we do not track instead of inventing history', async () => {
+    const res = await request(app).get('/api/cities/history/Atlantis/Albania').expect(404);
+    expect(res.body.success).toBe(false);
+  });
+
+  it('never sends made-up transaction counts', async () => {
+    const res = await request(app).get('/api/cities/history/Tirana/Albania').expect(200);
+    expect(res.body.history.some((p: Record<string, unknown>) => 'transactionVolume' in p)).toBe(false);
   });
 
   it('marks recorded quarters and counts them', async () => {

@@ -246,10 +246,11 @@
       "estimatedQuarter": "Procijenjeno",
       "quartersRecorded": "Zabilježena tromjesečja: {{count}}",
       "chartLabel": "Tromjesečna cijena po m² za {{city}}",
-      "approxTransactions": "Transakcije: ~{{count}}",
       "loadError": "Nismo mogli učitati povijest cijena.",
       "retry": "Pokušaj ponovno",
-      "retrying": "Ponovni pokušaj…"
+      "retrying": "Ponovni pokušaj…",
+      "notTracked": "Još nemamo povijest cijena za {{city}}.",
+      "browseCities": "Pogledaj druge gradove"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Gospodarski kontekst —",

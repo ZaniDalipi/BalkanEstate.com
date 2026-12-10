@@ -9,7 +9,6 @@ export interface QuarterlyPricePoint {
   quarter: number;
   pricePerSqm: number;
   indexValue: number;
-  transactionVolume?: number;
   /** True when BalkanEstate recorded this quarter's price itself; false when estimated. */
   recorded?: boolean;
   /** Number of price readings behind a recorded quarter. */

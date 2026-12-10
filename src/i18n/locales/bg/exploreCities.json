@@ -246,10 +246,11 @@
       "estimatedQuarter": "Оценено",
       "quartersRecorded": "Записани тримесечия: {{count}}",
       "chartLabel": "Тримесечна цена на m² за {{city}}",
-      "approxTransactions": "Сделки: ~{{count}}",
       "loadError": "Не успяхме да заредим историята на цените.",
       "retry": "Опитайте отново",
-      "retrying": "Повторен опит…"
+      "retrying": "Повторен опит…",
+      "notTracked": "Все още нямаме история на цените за {{city}}.",
+      "browseCities": "Разгледайте други градове"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Икономически контекст —",

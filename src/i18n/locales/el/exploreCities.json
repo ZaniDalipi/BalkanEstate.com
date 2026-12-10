@@ -246,10 +246,11 @@
       "estimatedQuarter": "Εκτίμηση",
       "quartersRecorded": "Καταγεγραμμένα τρίμηνα: {{count}}",
       "chartLabel": "Τριμηνιαία τιμή ανά m² για {{city}}",
-      "approxTransactions": "Συναλλαγές: ~{{count}}",
       "loadError": "Δεν ήταν δυνατή η φόρτωση του ιστορικού τιμών.",
       "retry": "Δοκιμάστε ξανά",
-      "retrying": "Νέα προσπάθεια…"
+      "retrying": "Νέα προσπάθεια…",
+      "notTracked": "Δεν έχουμε ακόμη ιστορικό τιμών για {{city}}.",
+      "browseCities": "Δείτε άλλες πόλεις"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Οικονομικό πλαίσιο —",
