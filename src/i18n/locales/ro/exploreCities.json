@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Randament puternic + cerere mare",
       "solidInvestmentProfile": "Profil investițional solid",
       "moderateInvestmentCase": "Potențial investițional moderat",
-      "belowAverageMetrics": "Indicatori sub medie"
+      "belowAverageMetrics": "Indicatori sub medie",
+      "aboutThisNeighbourhood": "Despre acest cartier"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Nu există istoric de prețuri",
@@ -270,7 +271,9 @@
       "approxDistricts": "◇ Districte aproximative",
       "noData": "Fără date",
       "districts": "Districte",
-      "approxDistricts2": "Districte aproximative"
+      "approxDistricts2": "Districte aproximative",
+      "osmNeighbourhoods": "Cartiere din OSM",
+      "dashedEdgesEstimated": "Marginile punctate sunt estimate după locurile din apropiere"
     }
   }
 }

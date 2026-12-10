@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Ισχυρή απόδοση + υψηλή ζήτηση",
       "solidInvestmentProfile": "Σταθερό επενδυτικό προφίλ",
       "moderateInvestmentCase": "Μέτρια επενδυτική ευκαιρία",
-      "belowAverageMetrics": "Δείκτες κάτω του μέσου όρου"
+      "belowAverageMetrics": "Δείκτες κάτω του μέσου όρου",
+      "aboutThisNeighbourhood": "Σχετικά με αυτή τη γειτονιά"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Δεν υπάρχει διαθέσιμο ιστορικό τιμών",
@@ -270,7 +271,9 @@
       "approxDistricts": "◇ Κατά προσέγγιση περιοχές",
       "noData": "Χωρίς δεδομένα",
       "districts": "Περιοχές",
-      "approxDistricts2": "Κατά προσέγγιση περιοχές"
+      "approxDistricts2": "Κατά προσέγγιση περιοχές",
+      "osmNeighbourhoods": "Γειτονιές από το OSM",
+      "dashedEdgesEstimated": "Τα διακεκομμένα όρια εκτιμώνται από κοντινά σημεία"
     }
   }
 }

@@ -240,7 +240,8 @@
       "strongYieldHighDemand": "Strong yield + high demand",
       "solidInvestmentProfile": "Solid investment profile",
       "moderateInvestmentCase": "Moderate investment case",
-      "belowAverageMetrics": "Below-average metrics"
+      "belowAverageMetrics": "Below-average metrics",
+      "aboutThisNeighbourhood": "About this neighbourhood"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "No price history available",
@@ -285,7 +286,9 @@
       "approxDistricts": "◇ Approx. districts",
       "noData": "No data",
       "districts": "Districts",
-      "approxDistricts2": "Approx. districts"
+      "approxDistricts2": "Approx. districts",
+      "osmNeighbourhoods": "OSM neighbourhoods",
+      "dashedEdgesEstimated": "Dashed edges are estimated from nearby places"
     }
   }
 }

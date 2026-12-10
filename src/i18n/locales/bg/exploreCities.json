@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Висока доходност + силно търсене",
       "solidInvestmentProfile": "Солиден инвестиционен профил",
       "moderateInvestmentCase": "Умерен инвестиционен потенциал",
-      "belowAverageMetrics": "Показатели под средното"
+      "belowAverageMetrics": "Показатели под средното",
+      "aboutThisNeighbourhood": "За този квартал"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Няма налична история на цените",
@@ -270,7 +271,9 @@
       "approxDistricts": "◇ Приблизителни райони",
       "noData": "Няма данни",
       "districts": "Райони",
-      "approxDistricts2": "Приблизителни райони"
+      "approxDistricts2": "Приблизителни райони",
+      "osmNeighbourhoods": "Квартали от OSM",
+      "dashedEdgesEstimated": "Пунктираните граници са приблизителни според близките места"
     }
   }
 }

@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Rendiment i fortë + kërkesë e lartë",
       "solidInvestmentProfile": "Profil i fortë investimi",
       "moderateInvestmentCase": "Rast investimi mesatar",
-      "belowAverageMetrics": "Tregues nën mesataren"
+      "belowAverageMetrics": "Tregues nën mesataren",
+      "aboutThisNeighbourhood": "Rreth kësaj lagjeje"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Nuk ka historik çmimesh",
@@ -270,7 +271,9 @@
       "approxDistricts": "◇ Rrethe të përafërta",
       "noData": "Nuk ka të dhëna",
       "districts": "Rrethet",
-      "approxDistricts2": "Rrethe të përafërta"
+      "approxDistricts2": "Rrethe të përafërta",
+      "osmNeighbourhoods": "Lagje nga OSM",
+      "dashedEdgesEstimated": "Kufijtë me vija janë vlerësuar nga vendet përreth"
     }
   }
 }

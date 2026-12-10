@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Јак принос + висока потражња",
       "solidInvestmentProfile": "Солидан инвестициони профил",
       "moderateInvestmentCase": "Умерена инвестициона прилика",
-      "belowAverageMetrics": "Показатељи испод просека"
+      "belowAverageMetrics": "Показатељи испод просека",
+      "aboutThisNeighbourhood": "О овом насељу"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Нема доступне историје цена",
@@ -270,7 +271,9 @@
       "approxDistricts": "◇ Приближни квартови",
       "noData": "Нема података",
       "districts": "Квартови",
-      "approxDistricts2": "Приближни квартови"
+      "approxDistricts2": "Приближни квартови",
+      "osmNeighbourhoods": "Насеља из OSM-а",
+      "dashedEdgesEstimated": "Испрекидане границе су процењене према околним местима"
     }
   }
 }

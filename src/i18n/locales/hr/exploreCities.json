@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Jak prinos + visoka potražnja",
       "solidInvestmentProfile": "Solidan investicijski profil",
       "moderateInvestmentCase": "Umjerena investicijska prilika",
-      "belowAverageMetrics": "Pokazatelji ispod prosjeka"
+      "belowAverageMetrics": "Pokazatelji ispod prosjeka",
+      "aboutThisNeighbourhood": "O ovoj četvrti"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Nema dostupne povijesti cijena",
@@ -270,7 +271,9 @@
       "approxDistricts": "◇ Približne četvrti",
       "noData": "Nema podataka",
       "districts": "Četvrti",
-      "approxDistricts2": "Približne četvrti"
+      "approxDistricts2": "Približne četvrti",
+      "osmNeighbourhoods": "Četvrti iz OSM-a",
+      "dashedEdgesEstimated": "Isprekidani rubovi procijenjeni su prema okolnim mjestima"
     }
   }
 }

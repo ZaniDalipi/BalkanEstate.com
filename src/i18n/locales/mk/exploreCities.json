@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Силен принос + висока побарувачка",
       "solidInvestmentProfile": "Солиден инвестициски профил",
       "moderateInvestmentCase": "Умерена инвестициска можност",
-      "belowAverageMetrics": "Показатели под просекот"
+      "belowAverageMetrics": "Показатели под просекот",
+      "aboutThisNeighbourhood": "За оваа населба"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Нема достапна историја на цени",
@@ -270,7 +271,9 @@
       "approxDistricts": "◇ Приближни области",
       "noData": "Нема податоци",
       "districts": "Области",
-      "approxDistricts2": "Приближни области"
+      "approxDistricts2": "Приближни области",
+      "osmNeighbourhoods": "Населби од OSM",
+      "dashedEdgesEstimated": "Испрекинатите граници се проценети според околните места"
     }
   }
 }

@@ -20,6 +20,10 @@ export interface SuburbEntry {
   polygon: { type: 'Polygon'; coordinates: number[][][] };
   stats: SuburbStats;
   rank: number; // 1 = most expensive / premium
+  /** A page tied to this neighbourhood: its Wikipedia article, Wikidata item or OpenStreetMap object. */
+  sourceUrl?: string;
+  /** True when OpenStreetMap has only a point and the outline was derived. */
+  approximate?: boolean;
 }
 
 export interface SuburbData {
@@ -31,6 +35,8 @@ export interface SuburbData {
   cityAvgPricePerSqm: number;
   lastUpdated: string;
   dataSource: 'gemini' | 'fallback' | 'research';
+  /** Where the neighbourhood names and centres came from. */
+  neighbourhoodSource?: 'osm' | 'curated';
   officialSourceName?: string;
   officialSourceUrl?: string;
 }
