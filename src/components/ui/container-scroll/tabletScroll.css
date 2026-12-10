@@ -9,6 +9,9 @@
   .tablet-stage {
     view-timeline-name: --tablet-stage;
   }
+  .tablet-anchor {
+    view-timeline-name: --tablet-anchor;
+  }
   .tablet-scroll-tilt,
   .tablet-scroll-rise {
     animation-timing-function: linear;
@@ -26,10 +29,21 @@
   .tablet-scroll-rise {
     animation-name: tablet-rise;
   }
-  /* Phones: the tablet is drawn smaller, growing from 0.7 to 0.9 (held at 0.9 on WebKit). */
+  /*
+   * Phones: the stage is barely taller than the screen, so its span would run
+   * the whole tilt in a flick of the thumb. Follow the tablet itself instead,
+   * from appearing at the bottom of the screen to its middle reaching the
+   * middle, and keep the title still. Drawn smaller, growing from 0.7 to 0.9
+   * (held at 0.9 on WebKit).
+   */
   @media (max-width: 768px) {
     .tablet-scroll-tilt {
       animation-name: tablet-tilt-small;
+      animation-timeline: --tablet-anchor;
+      animation-range: cover 0% cover 50%;
+    }
+    .tablet-scroll-rise {
+      animation: none;
     }
     html:not(.is-webkit) .tablet-scroll-tilt {
       animation-name: tablet-tilt-scale-small;

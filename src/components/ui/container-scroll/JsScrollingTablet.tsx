@@ -19,12 +19,19 @@ export const JsScrollingTablet: React.FC<{
   small: boolean;
 }> = ({ titleComponent, children, small }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   // The page scrolls <main>, not the window: follow whichever really scrolls.
   const scroller = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     scroller.current = findScrollParent(containerRef.current) ?? document.documentElement;
   }, []);
-  const { scrollYProgress: rawProgress } = useScroll({ target: containerRef, container: scroller, offset: ['start start', 'end end'] });
+  // Phones: the stage is barely taller than the screen, so follow the tablet
+  // itself, from appearing at the bottom to its top nearing the top.
+  const { scrollYProgress: rawProgress } = useScroll(
+    small
+      ? { target: cardRef, container: scroller, offset: ['start end', 'start 0.15'] }
+      : { target: containerRef, container: scroller, offset: ['start start', 'end end'] },
+  );
   // Safari hands script the scroll position in jumps while a swipe coasts: glide
   // between them there instead of copying each jump. Elsewhere follow it exactly.
   const [webKit] = useState(isWebKitPage);
@@ -38,21 +45,24 @@ export const JsScrollingTablet: React.FC<{
   const scaleRange: [number, number] = small ? [0.7, 0.9] : [1.05, 1];
   // WebKit redraws a layer whose scale changes, so it keeps the final size.
   const scale = useTransform(scrollYProgress, [0, 1], reduceMotion || webKit ? [scaleRange[1], scaleRange[1]] : scaleRange);
-  const translate = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [0, -100]);
+  // the title rises on desktops only: on a phone it would slide away from the tablet
+  const translate = useTransform(scrollYProgress, [0, 1], reduceMotion || small ? [0, 0] : [0, -100]);
   const { tiltX, tiltY, onPointerMove, onPointerLeave } = useTabletTilt(!reduceMotion && onScreen);
 
   return (
     <div
-      className="h-[60rem] md:h-[80rem] flex items-center justify-center relative p-2 md:p-20"
+      className="md:h-[80rem] flex items-center justify-center relative p-2 md:p-20"
       ref={containerRef}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
       <div className="py-10 md:py-40 w-full relative" style={{ perspective: '1000px' }}>
         <Header translate={translate} titleComponent={titleComponent} />
-        <Card rotate={rotate} scale={scale} tiltX={tiltX} tiltY={tiltY} promote={onScreen}>
-          {children}
-        </Card>
+        <div ref={cardRef}>
+          <Card rotate={rotate} scale={scale} tiltX={tiltX} tiltY={tiltY} promote={onScreen}>
+            {children}
+          </Card>
+        </div>
       </div>
     </div>
   );
