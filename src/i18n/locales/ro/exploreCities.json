@@ -239,7 +239,12 @@
       "current": "Actual",
       "quarterlyObservations": "observații trimestriale",
       "source": "Sursă:",
-      "estimatedFromRegionalComparableCities": "estimat din orașe comparabile din regiune"
+      "estimatedFromRegionalComparableCities": "estimat din orașe comparabile din regiune",
+      "inProgress": "în desfășurare",
+      "recordedQuarter": "Înregistrat de BalkanEstate",
+      "readings": "Citiri: {{count}}",
+      "estimatedQuarter": "Estimat",
+      "quartersRecorded": "Trimestre înregistrate: {{count}}"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Context economic —",

@@ -239,7 +239,12 @@
       "current": "Тренутна",
       "quarterlyObservations": "кварталних посматрања",
       "source": "Извор:",
-      "estimatedFromRegionalComparableCities": "процењено на основу упоредивих градова у региону"
+      "estimatedFromRegionalComparableCities": "процењено на основу упоредивих градова у региону",
+      "inProgress": "у току",
+      "recordedQuarter": "Забележио BalkanEstate",
+      "readings": "Очитавања: {{count}}",
+      "estimatedQuarter": "Процењено",
+      "quartersRecorded": "Забележени квартали: {{count}}"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Економски контекст —",

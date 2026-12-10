@@ -239,7 +239,12 @@
       "current": "Τρέχουσα",
       "quarterlyObservations": "τριμηνιαίες παρατηρήσεις",
       "source": "Πηγή:",
-      "estimatedFromRegionalComparableCities": "εκτίμηση από συγκρίσιμες πόλεις της περιοχής"
+      "estimatedFromRegionalComparableCities": "εκτίμηση από συγκρίσιμες πόλεις της περιοχής",
+      "inProgress": "σε εξέλιξη",
+      "recordedQuarter": "Καταγράφηκε από το BalkanEstate",
+      "readings": "Μετρήσεις: {{count}}",
+      "estimatedQuarter": "Εκτίμηση",
+      "quartersRecorded": "Καταγεγραμμένα τρίμηνα: {{count}}"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Οικονομικό πλαίσιο —",

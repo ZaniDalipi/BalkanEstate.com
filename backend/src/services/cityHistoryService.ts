@@ -2,29 +2,29 @@
  * City Price History Service
  *
  * Provides 8 years of quarterly historical price data per city.
- * Tries BIS (Bank for International Settlements) data first with a hard timeout,
- * then falls back to deterministic synthetic history anchored to the city's price.
+ * Quarters we recorded ourselves (see cityPriceQuarterService) always win.
+ * Older quarters are estimated: BIS (Bank for International Settlements) data
+ * first with a hard timeout, then a deterministic synthetic curve anchored to
+ * the city's price.
  */
 
 import axios from 'axios';
 import { apiLogger } from '../utils/logger';
 import CityMarketData from '../models/CityMarketData';
+import { getRecordedQuarters } from './cityPriceQuarterService';
+import { mergeCityPriceHistory, QuarterlyPricePoint, RecordedQuarter } from '../utils/mergeCityPriceHistory';
 
-export interface QuarterlyPricePoint {
-  period: string;
-  year: number;
-  quarter: number;
-  pricePerSqm: number;
-  indexValue: number;
-  transactionVolume?: number;
-}
+export type { QuarterlyPricePoint } from '../utils/mergeCityPriceHistory';
 
 export interface CityPriceHistory {
   city: string;
   country: string;
   countryCode: string;
   history: QuarterlyPricePoint[];
+  /** Source of the estimated (older) quarters. */
   dataSource: 'bis' | 'estimated';
+  /** How many quarters in `history` were recorded by our own refreshes. */
+  recordedQuarters: number;
   bisSeriesId: string | null;
   fredUrl: string | null;
   lastUpdated: string;
@@ -170,6 +170,7 @@ function buildHistoryPoints(
       quarter,
       pricePerSqm: Math.round(pt.value * scale),
       indexValue: parseFloat(pt.value.toFixed(2)),
+      recorded: false,
       transactionVolume: Math.round(80 + Math.sin(quarter * 1.5 + year) * 40 + Math.random() * 60),
     };
   });
@@ -214,7 +215,14 @@ export async function getCityPriceHistory(city: string, country: string): Promis
     indexHistory = generateSyntheticHistory(currentPrice, 8);
   }
 
-  const history = buildHistoryPoints(indexHistory, currentPrice);
+  let recorded: RecordedQuarter[] = [];
+  try {
+    recorded = await getRecordedQuarters(city, country);
+  } catch (err) {
+    apiLogger.warn(`getCityPriceHistory: recorded quarters lookup failed for ${city}/${country}`, err);
+  }
+
+  const history = mergeCityPriceHistory(buildHistoryPoints(indexHistory, currentPrice), recorded);
 
   return {
     city,
@@ -222,6 +230,7 @@ export async function getCityPriceHistory(city: string, country: string): Promis
     countryCode,
     history,
     dataSource,
+    recordedQuarters: history.filter((p) => p.recorded).length,
     bisSeriesId: bisCode ? `Q:${bisCode}:N:628:A` : null,
     fredUrl: FRED_URL_BY_COUNTRY[country] ?? null,
     lastUpdated: new Date().toISOString(),

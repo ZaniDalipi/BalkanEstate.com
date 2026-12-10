@@ -6,6 +6,8 @@
 import React, { useMemo, useState } from 'react';
 import type { QuarterlyPricePoint } from '@/src/shared/types/cityInsights.types';
 import { SoftIcon } from '@/src/shared/illustrations';
+import PriceHistoryTooltip from './PriceHistoryTooltip';
+import PriceHistoryFooter from './PriceHistoryFooter';
 
 import { useTranslation } from 'react-i18next';
 export interface PriceHistoryChartProps {
@@ -13,6 +15,8 @@ export interface PriceHistoryChartProps {
   dataSource: 'bis' | 'estimated';
   fredUrl: string | null;
   city: string;
+  /** Quarters recorded by BalkanEstate; marked with dots on the line. */
+  recordedQuarters?: number;
 }
 
 const WIDTH = 760;
@@ -26,6 +30,7 @@ const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
   dataSource,
   fredUrl,
   city,
+  recordedQuarters = 0,
 }) => {
   const { t } = useTranslation();
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
@@ -182,6 +187,20 @@ const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
           <path d={areaPath} fill="url(#areaGrad)" />
           <path d={linePath} stroke="#3b82f6" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
 
+          {/* Recorded quarters: solid dots; the running quarter is hollow */}
+          {points.filter((p) => p.point.recorded).map((p) => (
+            <circle
+              key={p.point.period}
+              data-testid="recorded-quarter"
+              cx={p.x}
+              cy={p.y}
+              r="3.5"
+              fill={p.point.complete === false ? 'white' : '#3b82f6'}
+              stroke="#3b82f6"
+              strokeWidth="1.5"
+            />
+          ))}
+
           {/* Hover guide line + circle */}
           {hovered && (
             <>
@@ -200,43 +219,10 @@ const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
         </svg>
 
         {/* Hover tooltip */}
-        {hovered && (
-          <div
-            className="absolute pointer-events-none bg-neutral-900 text-white text-xs rounded-lg shadow-lg px-3 py-2"
-            style={{
-              left: `${(hovered.x / WIDTH) * 100}%`,
-              top: 8,
-              transform: 'translateX(-50%)',
-            }}
-          >
-            <p className="font-bold">{hovered.point.period}</p>
-            <p>€{hovered.point.pricePerSqm.toLocaleString()}/m²</p>
-            {hovered.point.transactionVolume != null && (
-              <p className="text-[10px] text-neutral-300 mt-0.5">~{hovered.point.transactionVolume} transactions</p>
-            )}
-          </div>
-        )}
+        {hovered && <PriceHistoryTooltip point={hovered.point} leftPercent={(hovered.x / WIDTH) * 100} />}
       </div>
 
-      {/* Footer with source */}
-      <div className="mt-3 flex items-center justify-between text-[10px] text-neutral-400">
-        <span>{history.length} {t('exploreCities:ui.priceHistoryChart.quarterlyObservations', 'quarterly observations')}</span>
-        <span>
-          {t('exploreCities:ui.priceHistoryChart.source', 'Source:')}{' '}
-          {fredUrl ? (
-            <a
-              href={fredUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              {t('exploreCities:ui.priceHistoryChart.fredBisResidentialPropertyPrice', 'FRED · BIS Residential Property Price Index ↗')}
-            </a>
-          ) : (
-            t('exploreCities:ui.priceHistoryChart.estimatedFromRegionalComparableCities', 'estimated from regional comparable cities')
-          )}
-        </span>
-      </div>
+      <PriceHistoryFooter observations={history.length} recordedQuarters={recordedQuarters} fredUrl={fredUrl} />
     </div>
   );
 };

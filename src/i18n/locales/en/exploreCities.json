@@ -254,7 +254,12 @@
       "quarterlyObservations": "quarterly observations",
       "source": "Source:",
       "fredBisResidentialPropertyPrice": "FRED · BIS Residential Property Price Index ↗",
-      "estimatedFromRegionalComparableCities": "estimated from regional comparable cities"
+      "estimatedFromRegionalComparableCities": "estimated from regional comparable cities",
+      "inProgress": "in progress",
+      "recordedQuarter": "Recorded by BalkanEstate",
+      "readings": "Readings: {{count}}",
+      "estimatedQuarter": "Estimated",
+      "quartersRecorded": "Quarters recorded: {{count}}"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Economic Context —",

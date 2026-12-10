@@ -876,6 +876,7 @@ const CityDashboard: React.FC = () => {
               dataSource={priceHistory.dataSource}
               fredUrl={priceHistory.fredUrl}
               city={city.city}
+              recordedQuarters={priceHistory.recordedQuarters ?? 0}
             />
           ) : (
             <div className="text-center py-10 text-neutral-400 text-sm">

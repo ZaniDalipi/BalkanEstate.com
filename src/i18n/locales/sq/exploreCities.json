@@ -239,7 +239,12 @@
       "current": "Aktuale",
       "quarterlyObservations": "vëzhgime tremujore",
       "source": "Burimi:",
-      "estimatedFromRegionalComparableCities": "vlerësuar nga qytete të krahasueshme rajonale"
+      "estimatedFromRegionalComparableCities": "vlerësuar nga qytete të krahasueshme rajonale",
+      "inProgress": "në vazhdim",
+      "recordedQuarter": "Regjistruar nga BalkanEstate",
+      "readings": "Lexime: {{count}}",
+      "estimatedQuarter": "Vlerësuar",
+      "quartersRecorded": "Tremujorë të regjistruar: {{count}}"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Konteksti ekonomik —",
