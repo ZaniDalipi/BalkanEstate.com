@@ -1,5 +1,5 @@
 import React, { useRef, useState, useLayoutEffect } from 'react';
-import { useScroll, useTransform, useReducedMotion, useInView, motion, type MotionValue } from 'framer-motion';
+import { useScroll, useSpring, useTransform, useReducedMotion, useInView, motion, type MotionValue } from 'framer-motion';
 import { findScrollParent } from '@/src/shared/utils/scrollParent';
 import { isWebKitPage } from '@/src/utils/perfMode';
 import { useTabletTilt } from './useTabletTilt';
@@ -15,22 +15,29 @@ import { TabletCard } from './TabletCard';
 export const JsScrollingTablet: React.FC<{
   titleComponent: React.ReactNode;
   children: React.ReactNode;
-}> = ({ titleComponent, children }) => {
+  /** Phone-sized: the tablet is drawn smaller. */
+  small: boolean;
+}> = ({ titleComponent, children, small }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   // The page scrolls <main>, not the window: follow whichever really scrolls.
   const scroller = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     scroller.current = findScrollParent(containerRef.current) ?? document.documentElement;
   }, []);
-  const { scrollYProgress } = useScroll({ target: containerRef, container: scroller, offset: ['start start', 'end end'] });
+  const { scrollYProgress: rawProgress } = useScroll({ target: containerRef, container: scroller, offset: ['start start', 'end end'] });
+  // Safari hands script the scroll position in jumps while a swipe coasts: glide
+  // between them there instead of copying each jump. Elsewhere follow it exactly.
+  const [webKit] = useState(isWebKitPage);
+  const smoothed = useSpring(rawProgress, { stiffness: 220, damping: 38, restDelta: 0.0005 });
+  const scrollYProgress = webKit ? smoothed : rawProgress;
 
   const reduceMotion = useReducedMotion() ?? false;
   const onScreen = useInView(containerRef, { margin: '200px 0px' });
-  const [staticScale] = useState(isWebKitPage);
 
   const rotate = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [20, 0]);
-  const scaleRange: [number, number] = [1.05, 1];
-  const scale = useTransform(scrollYProgress, [0, 1], reduceMotion || staticScale ? [scaleRange[1], scaleRange[1]] : scaleRange);
+  const scaleRange: [number, number] = small ? [0.7, 0.9] : [1.05, 1];
+  // WebKit redraws a layer whose scale changes, so it keeps the final size.
+  const scale = useTransform(scrollYProgress, [0, 1], reduceMotion || webKit ? [scaleRange[1], scaleRange[1]] : scaleRange);
   const translate = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [0, -100]);
   const { tiltX, tiltY, onPointerMove, onPointerLeave } = useTabletTilt(!reduceMotion && onScreen);
 

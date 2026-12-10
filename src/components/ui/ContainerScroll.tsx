@@ -1,15 +1,14 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { scrollTimelineReachesScroller } from '@/src/shared/utils/scrollParent';
-import { StillTablet } from './container-scroll/StillTablet';
 import { CssScrollingTablet, supportsScrollTimeline } from './container-scroll/CssScrollingTablet';
 import { JsScrollingTablet } from './container-scroll/JsScrollingTablet';
 
-/** Phones and touch screens; follows a media query, not every resize event. */
-const STILL_QUERY = '(max-width: 768px), (pointer: coarse)';
-const useStillTablet = (): boolean => {
-  const [small, setSmall] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(STILL_QUERY).matches === true);
+/** Phone-sized screens; follows a media query, not every resize event. */
+const SMALL_QUERY = '(max-width: 768px)';
+const useSmallScreen = (): boolean => {
+  const [small, setSmall] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(SMALL_QUERY).matches === true);
   useEffect(() => {
-    const mq = window.matchMedia(STILL_QUERY);
+    const mq = window.matchMedia(SMALL_QUERY);
     const update = () => setSmall(mq.matches);
     update();
     mq.addEventListener('change', update);
@@ -27,16 +26,15 @@ const ScrollingTablet: React.FC<Props> = (props) => {
   useLayoutEffect(() => {
     if (cssDriven && !scrollTimelineReachesScroller(ref.current)) setCssDriven(false);
   }, [cssDriven]);
-  return <div ref={ref}>{cssDriven ? <CssScrollingTablet {...props} /> : <JsScrollingTablet {...props} />}</div>;
+  const small = useSmallScreen();
+  return <div ref={ref}>{cssDriven ? <CssScrollingTablet {...props} /> : <JsScrollingTablet {...props} small={small} />}</div>;
 };
 
 /**
- * The showcase tablet: moving with the scroll and the mouse on a desktop
- * (run by the browser where it can, by script elsewhere), still on phones and
- * touch screens.
+ * The showcase tablet: tilted back as it comes up and lying flat as you
+ * scroll through it, on phones as on desktops (run by the browser where it
+ * can, by script elsewhere), leaning toward a mouse where there is one.
  */
-export const ContainerScroll: React.FC<Props> = (props) =>
-  useStillTablet() ? <StillTablet {...props} /> : <ScrollingTablet {...props} />;
+export const ContainerScroll: React.FC<Props> = (props) => <ScrollingTablet {...props} />;
 
 export default ContainerScroll;
-
