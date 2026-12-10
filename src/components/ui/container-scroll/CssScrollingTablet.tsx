@@ -22,13 +22,13 @@ export const CssScrollingTablet: React.FC<{ titleComponent: React.ReactNode; chi
   return (
     <div
       ref={stageRef}
-      className="tablet-stage h-[60rem] md:h-[80rem] flex items-center justify-center relative p-2 md:p-20"
+      className="tablet-stage md:h-[80rem] flex items-center justify-center relative p-2 md:p-20"
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
       <div className="py-10 md:py-40 w-full relative" style={{ perspective: '1000px' }}>
         <div className="tablet-scroll-rise max-w-5xl mx-auto text-center">{titleComponent}</div>
-        <motion.div style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}>
+        <motion.div className="tablet-anchor" style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}>
           <TabletCard
             className="tablet-scroll-tilt -mt-12 h-[30rem] md:h-[40rem]"
             style={{ willChange: onScreen ? 'transform' : 'auto' }}

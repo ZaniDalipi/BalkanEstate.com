@@ -18,7 +18,7 @@ describe('ContainerScroll on a phone', () => {
     try {
       const { container } = render(<ContainerScroll titleComponent={<h2>Title</h2>}><p>App screen</p></ContainerScroll>);
       expect(screen.getByText('App screen')).toBeTruthy();
-      expect(container.querySelector('.h-\\[60rem\\]')).not.toBeNull();
+      expect(container.querySelector('.md\\:h-\\[80rem\\]')).not.toBeNull();
       expect(container.querySelector('.h-\\[30rem\\]')).not.toBeNull();
     } finally {
       window.matchMedia = original;
