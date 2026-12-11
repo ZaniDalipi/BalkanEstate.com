@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useUIStore } from '@/src/app/store/uiStore';
-import { isListCollapsed } from '../../../domain/listCollapse';
+import { isListCollapsed } from '@/src/shared/search/listCollapse';
 
 export interface ListCollapse {
     /** The list is folded away and the map fills the page, right now. */

@@ -11,7 +11,7 @@ export { narrowToMapView } from './domain/mapList';
 export type { OutOfAreaKind } from './domain/outOfArea';
 export { default as ListCollapseTab } from './presentation/components/splitView/ListCollapseTab';
 export { default as MapSearchDock } from './presentation/components/splitView/MapSearchDock';
-export { readCollapsedPreference, SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from './domain/listCollapse';
+export { readCollapsedPreference, SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/shared/search/listCollapse';
 export { useListCollapse } from './presentation/components/splitView/useListCollapse';
 export { default as UniversalSearchBox } from './presentation/components/universal/UniversalSearchBox';
 export { findPlace, searchPlaces } from './domain/places';

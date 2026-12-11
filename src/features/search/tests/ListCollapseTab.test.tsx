@@ -4,7 +4,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { useUIStore } from '@/src/app/store/uiStore';
 import ListCollapseTab from '../presentation/components/splitView/ListCollapseTab';
 import { useListCollapse } from '../presentation/components/splitView/useListCollapse';
-import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '../domain/listCollapse';
+import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/shared/search/listCollapse';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 

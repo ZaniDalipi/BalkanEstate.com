@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { BADGE_DELAY_S, DOCK_DELAY_S, revealTransition, searchDockMotion, seamShadeTransition } from '../presentation/components/splitView/tabMotion';
-import { LIST_CLOSE_MS, LIST_OPEN_MS } from '../domain/listCollapse';
+import { LIST_CLOSE_MS, LIST_OPEN_MS } from '@/src/shared/search/listCollapse';
 
 describe('revealTransition', () => {
     it('grows the "Show list" pill only once the list has nearly docked', () => {

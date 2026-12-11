@@ -5,7 +5,7 @@ import {
     readCollapsedPreference,
     splitListPanelClass,
     splitMapPanelClass,
-} from '../domain/listCollapse';
+} from './listCollapse';
 
 describe('isListCollapsed', () => {
     it('folds the list away only in split view', () => {

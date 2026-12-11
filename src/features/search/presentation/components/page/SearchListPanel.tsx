@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 import type { Filters, Property } from '@/types';
 import type { Coordinates } from '@/shared/geo';
 import type { Suggestion } from '../../../domain/suggestion';
-import { SEARCH_LIST_PANEL_ID, splitListPanelClass } from '../../../domain/listCollapse';
+import { SEARCH_LIST_PANEL_ID, splitListPanelClass } from '@/src/shared/search/listCollapse';
 import PropertyList, { type PropertyListProps } from '../results/PropertyList';
 import ListPendingSkeleton from '../ListPendingSkeleton';
 import PanelFadeIn from '../PanelFadeIn';

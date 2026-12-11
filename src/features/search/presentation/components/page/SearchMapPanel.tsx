@@ -1,6 +1,6 @@
 import React from 'react';
 import { LazyMap as MapComponent, MapLoadingVeil } from '@/src/features/map';
-import { splitMapPanelClass } from '../../../domain/listCollapse';
+import { splitMapPanelClass } from '@/src/shared/search/listCollapse';
 import ListCollapseTab from '../splitView/ListCollapseTab';
 import MapSearchDock from '../splitView/MapSearchDock';
 

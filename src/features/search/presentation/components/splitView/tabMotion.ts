@@ -1,5 +1,5 @@
 import type { Transition } from 'motion/react';
-import { LIST_CLOSE_MS, LIST_OPEN_MS } from '../../../domain/listCollapse';
+import { LIST_CLOSE_MS, LIST_OPEN_MS } from '@/src/shared/search/listCollapse';
 
 /**
  * How the hide/show tab moves (see ListCollapseTab).

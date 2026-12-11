@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, Squares2x2Icon } from '@/constants';
 import { toIntlLocale } from '@/src/shared/utils/intlLocale';
-import { listCountBadge, SEARCH_LIST_PANEL_ID } from '../../../domain/listCollapse';
+import { listCountBadge, SEARCH_LIST_PANEL_ID } from '@/src/shared/search/listCollapse';
 import { BADGE_DELAY_S, DOCK_PULSE_DELAY_S, revealTransition } from './tabMotion';
 import SeamShade from './SeamShade';
 import TabReveal from './TabReveal';
