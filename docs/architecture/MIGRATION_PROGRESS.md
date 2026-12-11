@@ -325,7 +325,7 @@ Agencies files still over 150 lines, left for a later pass (each one job, no cle
 - Not done here: the signed-in manual pass (URL params, filters, map narrowing, AI search, save search); folded into the full E2E and manual pass after B6e.
 - **Found, recorded, not changed:** the search filters are still not written back to the URL (read on mount only); search state still lives in `AppContext` (`searchPageState`, 7 outside writers, B8); root `types.ts` and `src/shared/types` define `Property`/`Filters` separately and have drifted (fields and order), to unify in B9.
 
-**Next: B6d (rental + villas).**
+**B6d in progress (rental + villas).** Done: characterization tests `ab0aa3e53` (useRentalSearch 12, useVillaSearch 10, ScheduleViewingModal 7, VillaBookingModal 5, RentalHistorySection 4; green on the old code). Next: share the two search hooks' common parts with search, layer both features, split the giants (`VillaSearchPage` 1,332, `RentalSearchPage` 738, `ScheduleViewingModal` 736, `useVillaSearch` 717, `useRentalSearch` 666), register, validate, docs.
 
 **Then:** B6–B9 per FRONTEND_MIGRATION_PLAN.md.
 
