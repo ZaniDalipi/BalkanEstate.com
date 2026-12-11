@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { looksLikeListingPath } from '../listingDetectorService';
 import { looksLikeIndexPath } from './htmlScrape/indexPages';
+import { scopeToSearchPath } from './sitemapScope';
 
 const BROWSER_UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
@@ -152,7 +153,8 @@ export const discoverSitemapUrls = async (pageUrl: string): Promise<{
   if (idLike && unique.some(u => u.includes(`/${idLike}/`) || u.includes(`-${idLike}/`) || u.includes(`/${idLike}.`))) {
     filtered = unique.filter(u => u.includes(`/${idLike}/`) || u.includes(`-${idLike}/`) || u.includes(`/${idLike}.`));
   } else {
-    filtered = unique;
+    // A search page (e.g. /pretraga/prodaja-stan-zagreb/): its listings, not the whole site.
+    filtered = scopeToSearchPath(unique, scopedPath);
   }
 
   return { urls: filtered.slice(0, SITEMAP_RETURN_LIMIT), source: usedSitemap };
