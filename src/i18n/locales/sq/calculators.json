@@ -68,15 +68,9 @@
     "step2Desc": "Vendosni këstin fillestar, afatin dhe normën e interesit",
     "step3Title": "Shihni këstin tuaj",
     "step3Desc": "Merrni menjëherë këstin mujor të vlerësuar të kredisë",
-    "rateContext": "Norma tipike për {{country}}: {{min}}%–{{max}}% (mesatarja e tregut {{year}}). Përshtateni me ofertën e bankës suaj.",
     "errors": {
       "rateRequired": "Vendosni një normë interesi",
       "rateRange": "Norma duhet të jetë midis {{min}}% dhe {{max}}%"
-    },
-    "deposit": {
-      "low": "Pagesë e ulët",
-      "fair": "Pagesë mesatare",
-      "strong": "Pagesë e lartë"
     }
   },
   "rentVsBuy": {
@@ -174,5 +168,383 @@
       "yearlyCostComparison": "Krahasimi vjetor i kostove",
       "year1": "Viti 1"
     }
+  },
+  "financing": {
+    "actions": {
+      "copyFailed": "Kopjimi nuk është i mundur në këtë shfletues. Zgjidhni tekstin dhe kopjojeni me dorë.",
+      "copyLink": "Kopjo lidhjen për ndarje",
+      "copySummary": "Kopjo përmbledhjen",
+      "linkCopied": "Lidhja u kopjua. Përmban vetëm çmimin, pjesëmarrjen, afatin dhe normën.",
+      "load": "Ngarko të ruajturat",
+      "loaded": "Supozimet e ruajtura u ngarkuan.",
+      "reset": "Rivendos",
+      "resetDone": "Kalkulatori u rivendos.",
+      "save": "Ruaj në këtë pajisje",
+      "saveFailed": "Nuk u ruajt dot në këtë pajisje.",
+      "saved": "U ruajt në këtë pajisje.",
+      "summaryCopied": "Përmbledhja u kopjua."
+    },
+    "afford": {
+      "afterDebts": "Mbetet pas pagesave të borxheve",
+      "afterLiving": "Mbetet pas shpenzimeve të jetesës dhe kursimeve",
+      "budget": "Buxheti mujor për kredinë sipas kufirit tuaj",
+      "capacity": "Kapaciteti i vlerësuar i financimit",
+      "combined": "Të ardhurat neto mujore të përbashkëta",
+      "costsSeparate": "Kostot shtesë të blerjes nuk përfshihen në buxhetin e pronës.",
+      "currentDebts": "Pagesat aktuale të borxheve",
+      "disclaimer": "Vlerësim ilustrues i përballueshmërisë, vetëm për informim. Nuk është vlerësim krediti dhe nuk tregon nëse një bankë do t'ju japë kredi.",
+      "dti": "Raporti borxh/të ardhura",
+      "exceeds": "Krahasimi me buxhetin mujor: kësti është mbi kufirin që zgjodhët.",
+      "existingLoans": "Këstet mujore të kredive ekzistuese",
+      "fits": "Krahasimi me buxhetin mujor: kësti është brenda kufirit që zgjodhët.",
+      "livingExpenses": "Shpenzimet mujore të vlerësuara të jetesës",
+      "needIncome": "Shkruani të ardhurat mujore të familjes për t'i krahasuar me këstin.",
+      "netIncome": "Të ardhurat neto mujore të familjes",
+      "noRoom": "Borxhet aktuale e përdorin tashmë pjesën që zgjodhët. Provoni një afat më të gjatë, më shumë pjesëmarrje ose një kufi tjetër.",
+      "otherDebts": "Pagesa të tjera mujore borxhi",
+      "otherIncome": "Të ardhura të tjera të qëndrueshme mujore",
+      "ownMoney": "Paratë tuaja në dispozicion",
+      "privacy": "Ajo që shkruani këtu mbetet në këtë faqe. Nuk ruhet, nuk ndahet dhe nuk dërgohet askund.",
+      "propertyBudget": "Buxheti indikativ i pronës (kapaciteti + paratë tuaja)",
+      "ratio": "Pjesa maksimale e të ardhurave për të gjitha pagesat e borxheve",
+      "ratioHint": "Një supozim buxhetor që zgjidhni për këtë simulim, jo rregull i bankës.",
+      "savingsTarget": "Synimi mujor i kursimeve (opsional)",
+      "withMortgage": "Të gjitha pagesat e borxheve me këtë kredi"
+    },
+    "aprc": {
+      "aprc": "Një masë vjetore e kostos së huamarrjes që mund të përfshijë interesin dhe tarifat e detyrueshme. Bankat e deklarojnë për të krahasuar ofertat. Nuk përdoret për llogaritjen e këstit.",
+      "aprcTitle": "NEP (norma efektive vjetore e kostos)",
+      "nominal": "Norma e interesit që përdoret për llogaritjen e këstit tuaj. Ky kalkulator e përdor atë.",
+      "nominalTitle": "Norma nominale e interesit",
+      "note": "NEP-në e deklaruar nga çdo bankë mund ta shkruani te \"Krahasoni ofertat e bankave\". BalkanEstate nuk llogarit NEP rregullatore."
+    },
+    "breakdown": {
+      "financedExpenses": "Shpenzime të shtuara në kredi (të përfshira më sipër)",
+      "interest": "Interesi total",
+      "loan": "Kredia bankare",
+      "own": "Pjesëmarrja juaj",
+      "payment": "Kësti mujor",
+      "price": "Çmimi i pronës",
+      "recurring": "Kostot periodike gjatë kredisë",
+      "repaid": "Totali i paguar bankës",
+      "story_one": "Po blini një pronë me vlerë {{price}}. Ju paguani vetë {{own}} dhe merrni hua {{loan}} nga banka. Gjatë {{count}} viti paguani rreth {{interest}} interes.",
+      "story_other": "Po blini një pronë me vlerë {{price}}. Ju paguani vetë {{own}} dhe merrni hua {{loan}} nga banka. Gjatë {{count}} viteve paguani rreth {{interest}} interes.",
+      "title": "Ndarja e plotë",
+      "total": "Kostoja totale e blerjes me financim",
+      "upfrontExpenses": "Shpenzime të paguara paraprakisht"
+    },
+    "cards": {
+      "borrowed": "Para të marra hua nga banka",
+      "cost": "Kostoja shtesë e huamarrjes",
+      "upfront": "Para që ju duhen paraprakisht"
+    },
+    "chart": {
+      "center": "Kostoja totale me financim"
+    },
+    "compare": {
+      "action": "Veprim",
+      "explain": "Një afat më i gjatë e ul këstin mujor, por zakonisht rrit interesin total që paguani.",
+      "period": "Afati",
+      "selected": "zgjedhja juaj",
+      "title": "Krahasoni afatet e shlyerjes",
+      "use": "Përdor",
+      "useAria": "Përdor {{period}} në kalkulator",
+      "vsSelected": "Kostoja totale ndaj zgjedhjes suaj"
+    },
+    "country": {
+      "any": "Ende pa vendosur",
+      "currency": "Të gjitha shumat shfaqen në euro për krahasim më të lehtë. Banka juaj mund ta japë kredinë ose t'i mbledhë këstet në një monedhë tjetër, si {{currency}}.",
+      "hint": "Shumat janë gjithmonë në euro, cilindo vend që zgjidhni.",
+      "label": "Ku ndodhet prona?",
+      "names": {
+        "AL": "Shqipëri",
+        "BA": "Bosnjë dhe Hercegovinë",
+        "BG": "Bullgari",
+        "GR": "Greqi",
+        "HR": "Kroaci",
+        "ME": "Mal i Zi",
+        "MK": "Maqedonia e Veriut",
+        "RO": "Rumani",
+        "RS": "Serbi",
+        "XK": "Kosovë"
+      },
+      "noRates": "BalkanEstate ende nuk shfaq normë tregu interesi për këtë vend. Shkruani normën vjetore të interesit që ju ofron banka.",
+      "source": "Statistika zyrtare:"
+    },
+    "csv": {
+      "annualRatePct": "Norma vjetore e interesit (%)",
+      "closingBalance": "Bilanci përfundimtar (EUR)",
+      "date": "Data e pagesës",
+      "extraPrincipal": "Principal shtesë (EUR)",
+      "fees": "Tarifa (EUR)",
+      "interest": "Interesi (EUR)",
+      "n": "Numri i pagesës",
+      "openingBalance": "Bilanci fillestar (EUR)",
+      "scheduledPrincipal": "Principali i planifikuar (EUR)",
+      "totalPayment": "Pagesa totale (EUR)"
+    },
+    "disclaimer": "Ky kalkulator jep një vlerësim ilustrues në euro. Këstet, normat e interesit, tarifat, rreziku i kursit të këmbimit dhe pranueshmëria varen nga banka dhe marrëveshja e kredisë. Normat e ardhshme të ndryshueshme nuk janë të garantuara.",
+    "down": {
+      "asAmount": "Shkruaj si shumë në euro",
+      "asPercent": "Shkruaj si përqindje",
+      "hint": "Shuma që paguani vetë, pa marrë hua nga banka.",
+      "label": "Pjesëmarrja juaj (paradhënia)",
+      "noLoan": "Nuk nevojitet kredi bankare.",
+      "quick": "Zgjedhje e shpejtë e pjesëmarrjes",
+      "share": "Ju paguani vetë {{pct}} të çmimit të pronës.",
+      "unit": "Njësia për pjesëmarrjen tuaj",
+      "zero": "Disa banka mund të kërkojnë që të paguani vetë një pjesë të çmimit ose të jepni kolateral shtesë."
+    },
+    "early": {
+      "annual": "Shtesë një herë në vit",
+      "disclaimer": "Shlyerja e parakohshme nuk është falas në çdo kontratë ose në çdo vend. Kontrolloni tarifën dhe kushtet në marrëveshjen e kredisë. Ky është një simulim.",
+      "duration": "{{years}} vj. {{months}} muaj",
+      "extraPaid": "Shuma shtesë të paguara",
+      "feePct": "Tarifa e shlyerjes së parakohshme (% e shumës së shlyer)",
+      "fees": "Tarifat e shlyerjes së parakohshme",
+      "interestSaved": "Interesi i kursyer",
+      "monthly": "Shtesë çdo muaj",
+      "net": "Kursimi neto pas tarifave",
+      "newDuration": "Afati i shlyerjes",
+      "newPayment": "Kësti mujor pas pagesës së parë shtesë",
+      "oneTime": "Shlyerje e njëhershme",
+      "oneTimeYear": "Në vitin",
+      "reducePayment": "Mbaj afatin, paguaj më pak çdo muaj",
+      "reduceTerm": "Mbaj këstin, përfundo më shpejt",
+      "resultsTitle": "Rezultatet e shlyerjes së parakohshme",
+      "strategy": "Pas një pagese shtesë dua të…",
+      "without": "Pa pagesa shtesë: {{duration}}"
+    },
+    "errors": {
+      "downAbovePrice": "Pjesëmarrja nuk mund të jetë më e madhe se çmimi i pronës.",
+      "negative": "Vlera nuk mund të jetë negative.",
+      "notANumber": "Shkruani një numër, p.sh. 3,2 ose 132.000.",
+      "percentAbove100": "Shkruani një përqindje nga 0 deri në 100.",
+      "priceTooHigh": "Shkruani një çmim deri në 1.000.000.000 €.",
+      "priceZero": "Shkruani një çmim prone mbi 0 €.",
+      "rateRange": "Shkruani një normë nga 0% deri në 30%.",
+      "required": "Ju lutemi plotësoni këtë fushë.",
+      "yearsRange": "Shkruani një numër të plotë vitesh nga 1 deri në 40.",
+      "yearsWhole": "Shkruani vite të plota, p.sh. 25."
+    },
+    "expenses": {
+      "amount": "Shuma për {{name}}",
+      "borrowingCost": "Kostoja totale e huamarrjes (interesi dhe tarifat e kredisë)",
+      "intro": "Taksat, TVSH-ja dhe komisionet varen nga vendi dhe transaksioni, prandaj asgjë nuk shtohet automatikisht. Aktivizoni kostot që ju përkasin dhe shkruani shumat nga noteri, agjenti ose banka.",
+      "items": {
+        "agency": "Komisioni i agjencisë",
+        "bankProcessing": "Tarifa e përpunimit nga banka",
+        "legal": "Tarifat ligjore",
+        "lifeInsurance": "Sigurimi i jetës",
+        "mortgageRegistration": "Regjistrimi i hipotekës",
+        "notary": "Tarifat noteriale",
+        "other": "Shpenzime të tjera",
+        "propertyInsurance": "Sigurimi i pronës",
+        "propertyRegistration": "Regjistrimi i pronës",
+        "renovation": "Rinovimi dhe mobilimi",
+        "transferTax": "Taksa e kalimit të pronësisë",
+        "valuation": "Vlerësimi i pronës",
+        "vat": "TVSH, kur aplikohet"
+      },
+      "monthlyHousing": "Kësti mujor me kostot periodike",
+      "percentBase": "Përqindjet e tarifave bankare dhe të sigurimit të jetës llogariten mbi kredinë; të tjerat mbi çmimin e pronës. Shpenzimet e jetesës nuk janë pjesë e kostos së blerjes.",
+      "timing": "Kur paguhet",
+      "timings": {
+        "annual": "Çdo vit",
+        "financed": "Shtohet në kredi",
+        "monthly": "Çdo muaj",
+        "upfront": "Një herë, paraprakisht"
+      },
+      "totalWith": "Kostoja totale e blerjes me financim dhe shpenzime",
+      "upfrontCash": "Paratë totale të nevojshme paraprakisht",
+      "useEur": "Shkruaj në €",
+      "usePct": "Shkruaj në %",
+      "vatIncluded": "TVSH-ja është tashmë e përfshirë në çmimin e pronës",
+      "vatSkipped": "Nuk shtohet: TVSH-ja është e përfshirë në çmim."
+    },
+    "hero": {
+      "every_one": "Çdo muaj për {{count}} vit",
+      "every_other": "Çdo muaj për {{count}} vjet",
+      "exact": "saktësisht {{amount}}",
+      "later": "Nga viti {{year}}: rreth {{amount}} me normën që supozuat",
+      "payments_one": "{{count}} këst mujor",
+      "payments_other": "{{count}} këste mujore",
+      "title": "Kësti juaj mujor i vlerësuar",
+      "withRecurring": "Me kostot periodike që shkruat: {{amount}} në muaj"
+    },
+    "inputs": "Të dhënat e financimit tuaj",
+    "notABank": "BalkanEstate nuk është bankë dhe nuk jep kredi, miratime ose financim.",
+    "offers": {
+      "add": "Shto një ofertë tjetër",
+      "afterFixed": "Kësti i vlerësuar pas periudhës fikse",
+      "aprcNote": "Kolona NEP tregon atë që deklaroi banka. Nuk përdoret për llogaritjen e këstit, i cili përdor normën nominale.",
+      "aprcStated": "NEP e deklaruar nga banka",
+      "bankName": "Emri i bankës",
+      "borrowingCost": "Kostoja totale e vlerësuar e huamarrjes",
+      "earlyTerms": "Kushtet e shlyerjes së parakohshme",
+      "fields": {
+        "annualInsurance": "Sigurimi në vit",
+        "aprc": "NEP e deklaruar nga banka (opsionale)",
+        "fixedYears": "Periudha e interesit fiks (vite)",
+        "initialRate": "Norma nominale fillestare e interesit",
+        "laterRate": "Norma e supozuar pas periudhës fikse (opsionale)",
+        "loanAmount": "Shuma e kredisë",
+        "monthlyFees": "Tarifat mujore",
+        "upfrontFees": "Tarifat paraprake",
+        "years": "Afati i shlyerjes (vite)"
+      },
+      "fixedPeriod": "Periudha e interesit fiks",
+      "increase": "Rritja e mundshme e këstit",
+      "initialPayment": "Kësti mujor fillestar",
+      "intro": "Kopjoni shifrat nga oferta e çdo banke. Këto janë vlera që i shkruani vetë; BalkanEstate nuk i verifikon dhe nuk rekomandon asnjë bankë.",
+      "longestFixed": "Periudha fikse më e gjatë",
+      "lowestCost": "Kostoja totale e vlerësuar më e ulët",
+      "lowestInitial": "Kësti fillestar më i ulët",
+      "metric": "Shifra",
+      "offerN": "Oferta {{n}}",
+      "remove": "Hiq {{name}}",
+      "title": "Krahasoni ofertat e bankave",
+      "upfront": "Pagesa e nevojshme paraprakisht",
+      "userEntered": "shkruar nga ju"
+    },
+    "options": {
+      "afford": {
+        "subtitle": "Krahasoni këstin me buxhetin e familjes.",
+        "title": "A përshtatet ky këst me buxhetin tuaj?"
+      },
+      "aprc": {
+        "subtitle": "Çfarë kuptimi kanë dy përqindjet në një ofertë.",
+        "title": "Norma e interesit apo NEP?"
+      },
+      "compare": {
+        "subtitle": "Shihni dallimin mes 10, 15, 20, 25 dhe 30 vjetëve.",
+        "title": "Krahasoni afatet e shlyerjes"
+      },
+      "costs": {
+        "subtitle": "Taksa, tarifa noteriale, sigurime dhe më shumë.",
+        "title": "Çfarë kostosh të tjera duhet të marr parasysh?"
+      },
+      "early": {
+        "subtitle": "Llogaritni kursimet e mundshme në interes.",
+        "title": "Po sikur ta shlyej kredinë më shpejt?"
+      },
+      "offers": {
+        "subtitle": "Vendosni deri në tri oferta krah për krah.",
+        "title": "Krahasoni ofertat e bankave"
+      },
+      "schedule": {
+        "subtitle": "Shihni ku shkon çdo këst mujor.",
+        "title": "Plani i plotë i shlyerjes"
+      },
+      "stress": {
+        "subtitle": "Kuptoni këstet e mundshme në të ardhmen.",
+        "title": "Çfarë ndodh nëse rriten normat e interesit?"
+      },
+      "structure": {
+        "subtitle": "Fikse, fikse pastaj e ndryshueshme, ose normë reference plus marzh.",
+        "title": "Interes fiks apo i ndryshueshëm?"
+      },
+      "title": "Eksploroni opsionet e financimit"
+    },
+    "price": {
+      "enter": "Shkruani çmimin e pritshëm të pronës.",
+      "fromListing": "Marrë nga njoftimi. Ndryshimi këtu nuk e ndryshon njoftimin.",
+      "label": "Çmimi i pronës",
+      "negotiable": "Çmimi është i negociueshëm ose sipas kërkesës. Shkruani çmimin e pritshëm të pronës.",
+      "nonEur": "Ky njoftim nuk ka çmim në euro. Shkruani çmimin e pritshëm të pronës në euro."
+    },
+    "rate": {
+      "enterBank": "Shkruani normën vjetore të interesit që ju ofron banka.",
+      "hint": "Përqindja vjetore që banka ju ngarkon për huan.",
+      "illustrative": "Normë ilustruese, jo shifër tregu. Shkruani normën vjetore të interesit që ju ofron banka.",
+      "label": "Norma vjetore e interesit të bankës (%)"
+    },
+    "results": {
+      "incomplete": "Plotësoni fushat për të parë këstin tuaj mujor të vlerësuar."
+    },
+    "schedule": {
+      "annual": "Sipas vitit",
+      "balance": "Kredia e mbetur",
+      "chartSummary_one": "Gjatë {{count}} viti kredia bie në zero, ndërsa paguhen gjithsej {{interest}} interes.",
+      "chartSummary_other": "Gjatë {{count}} viteve kredia bie në zero, ndërsa paguhen gjithsej {{interest}} interes.",
+      "count_one": "{{count}} këst mujor",
+      "count_other": "{{count}} këste mujore",
+      "csv": "Shkarko CSV (EUR)",
+      "cumulative": "Interesi i paguar deri tani",
+      "interestPaid": "Interesi i paguar në vit",
+      "monthly": "Sipas muajit",
+      "note": "Shumat janë vlerësime në euro. Pagesa e fundit rregullohet që kredia të mbarojë saktësisht në zero.",
+      "principal": "Principali",
+      "principalPaid": "Principali i paguar në vit",
+      "start": "Pagesa e parë (opsionale)",
+      "title": "Plani i shlyerjes",
+      "view": "Pamja e planit",
+      "withExtras": "përfshirë pagesat tuaja shtesë",
+      "year": "Viti"
+    },
+    "segments": {
+      "expenses": "Shpenzime shtesë",
+      "interest": "Interesi i bankës",
+      "ownMoney": "Pjesëmarrja juaj",
+      "principal": "Para të marra hua"
+    },
+    "stress": {
+      "afterNote_one": "Norma e re zbatohet mbi {{balance}} që mbeten për t'u paguar, gjatë {{count}} vitit të mbetur.",
+      "afterNote_other": "Norma e re zbatohet mbi {{balance}} që mbeten për t'u paguar, gjatë {{count}} viteve të mbetura.",
+      "after_one": "Pas {{count}} viti",
+      "after_other": "Pas {{count}} vjetësh",
+      "annual": "Rritja vjetore",
+      "barNow": "Tani",
+      "barSimulated": "E simuluar",
+      "current": "Norma aktuale",
+      "custom": "E personalizuar",
+      "customLabel": "Rritja e normës në pikë përqindjeje",
+      "disclaimer": "Ky është simulim i ndryshimeve të mundshme të normave, jo parashikim. Normat e ardhshme të ndryshueshme nuk janë të garantuara.",
+      "extraInterest": "Interesi shtesë në këtë simulim",
+      "fromStart": "Nga pagesa e parë",
+      "monthly": "Rritja mujore",
+      "original": "Kësti mujor me normën tuaj",
+      "pp": "p.p.",
+      "scenario": "Skenari i normës",
+      "simulated": "Kësti mujor i simuluar",
+      "when": "Kur zbatohet norma e re?"
+    },
+    "structure": {
+      "apply": "Përdor {{rate}} në kalkulator",
+      "assumption": "Norma pas periudhës fikse është supozimi juaj, jo parashikim. Kësti i ri llogaritet nga kredia e mbetur dhe vitet e mbetura.",
+      "balanceAt_one": "Kredia e mbetur pas {{count}} viti",
+      "balanceAt_other": "Kredia e mbetur pas {{count}} vjetësh",
+      "choose": "Lloji i normës së interesit",
+      "coversAll": "Periudha fikse mbulon gjithë kredinë, prandaj llogaritet si kredi me normë fikse.",
+      "euribor": "EURIBOR {{months}} mujor",
+      "fixed": "Fiks për gjithë periudhën",
+      "fixedFor": "Periudha fillestare fikse",
+      "fixedNote": "Me normë fikse, kësti i principalit dhe interesit mbetet i njëjtë për sa kohë kushtet e kredisë nuk ndryshojnë.",
+      "initialPayment": "Kësti gjatë periudhës fikse",
+      "laterPayment": "Kësti i vlerësuar më pas",
+      "laterRate": "Norma vjetore e supozuar pas periudhës fikse (%)",
+      "margin": "Marzhi fiks i bankës (%)",
+      "mixed": "Fiks, pastaj i ndryshueshëm",
+      "otherRef": "Normë tjetër reference e bankës",
+      "refValue": "Norma e referencës që shkruat (%)",
+      "reference": "Norma e referencës",
+      "resulting": "Norma vjetore që rezulton",
+      "variable": "I ndryshueshëm",
+      "variableNote": "Jo çdo bankë përdor EURIBOR. Norma e referencës këtu është ajo që shkruat, jo vlerë e drejtpërdrejtë, dhe ndryshimet e ardhshme nuk janë të garantuara. Llogaritja supozon se mbetet e njëjtë."
+    },
+    "subtitle": "Kuptoni koston e vërtetë të shtëpisë suaj të ardhshme.",
+    "summary": {
+      "heading": "Vlerësim i financimit të banesës (EUR)"
+    },
+    "term": {
+      "label": "Për sa vjet do ta shlyeni kredinë?",
+      "long": "Afatet mbi 30 vjet shfaqen për simulim. Jo çdo bankë i ofron.",
+      "nYears_one": "{{count}} vit",
+      "nYears_other": "{{count}} vjet",
+      "quick": "Zgjedhje e shpejtë e afatit të shlyerjes",
+      "years": "vjet",
+      "yearsShort": "vj."
+    },
+    "title": "Kalkulatori i kredisë për banesë"
   }
 }

@@ -51,7 +51,7 @@ const viewImporters: Partial<Record<AppView, () => Promise<unknown>>> = {
   blog: () => import('@/features/blog/components/BlogPage'),
   admin: () => import('@/features/admin/components/AdminDashboard'),
   valuation: () => import('@/features/valuation/components/ValuationPage'),
-  'mortgage-calculator': () => import('@/features/calculators/components/MortgageCalculatorPage'),
+  'mortgage-calculator': () => import('@/features/financing/HomeFinancingPage.page'),
   analytics: () => import('@/features/analytics/components/AnalyticsPage'),
   inbox: () => import('@/features/messaging/components/InboxPage'),
   account: () => import('@/components/shared/MyAccountPage'),
