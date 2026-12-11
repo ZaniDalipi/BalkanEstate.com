@@ -62,7 +62,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
         action: {
           label: t('guide.actions.calculate'),
           onClick: () => {
-            document.querySelector('[class*="MortgageCalculator"]')?.scrollIntoView({ behavior: 'smooth' });
+            document.querySelector('[data-section="calculators"]')?.scrollIntoView({ behavior: 'smooth' });
           }
         }
       });

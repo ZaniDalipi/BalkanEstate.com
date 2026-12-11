@@ -68,15 +68,9 @@
       "overYears": "over {{years}} years"
     },
     "disclaimer": "This is an estimate for informational purposes only. Consult with a financial professional for actual rates and payments.",
-    "rateContext": "Typical {{country}} rate: {{min}}%–{{max}}% ({{year}} market average). Adjust for your bank's offer.",
     "errors": {
       "rateRequired": "Enter an interest rate",
       "rateRange": "Rate must be between {{min}}% and {{max}}%"
-    },
-    "deposit": {
-      "low": "Low deposit",
-      "fair": "Fair deposit",
-      "strong": "Strong deposit"
     }
   },
   "rentVsBuy": {
@@ -174,5 +168,383 @@
       "yearlyCostComparison": "Yearly Cost Comparison",
       "year1": "Year 1"
     }
+  },
+  "financing": {
+    "actions": {
+      "copyFailed": "Copying is not available in this browser. Select the text and copy it by hand.",
+      "copyLink": "Copy share link",
+      "copySummary": "Copy summary",
+      "linkCopied": "Link copied. It contains only the price, own money, period and rate.",
+      "load": "Load saved",
+      "loaded": "Saved assumptions loaded.",
+      "reset": "Reset",
+      "resetDone": "Calculator reset.",
+      "save": "Save on this device",
+      "saveFailed": "Could not save on this device.",
+      "saved": "Saved on this device.",
+      "summaryCopied": "Summary copied."
+    },
+    "afford": {
+      "afterDebts": "Left after debt payments",
+      "afterLiving": "Left after living expenses and savings",
+      "budget": "Monthly mortgage budget under your limit",
+      "capacity": "Estimated financing capacity",
+      "combined": "Combined net monthly income",
+      "costsSeparate": "Additional purchase costs are not included in the property budget.",
+      "currentDebts": "Current debt payments",
+      "disclaimer": "Illustrative affordability estimate for education only. It is not a credit assessment and says nothing about whether a bank will lend to you.",
+      "dti": "Debt-to-income ratio",
+      "exceeds": "Monthly budget comparison: the payment is above the limit you chose.",
+      "existingLoans": "Existing loan instalments per month",
+      "fits": "Monthly budget comparison: the payment is within the limit you chose.",
+      "livingExpenses": "Estimated monthly living expenses",
+      "needIncome": "Enter your monthly household income to compare it with the payment.",
+      "netIncome": "Monthly take-home household income",
+      "noRoom": "Your current debts already use the share you chose. Try a longer period, more own money, or a different limit.",
+      "otherDebts": "Other recurring debt payments per month",
+      "otherIncome": "Other reliable monthly income",
+      "ownMoney": "Own money you have available",
+      "privacy": "What you enter here stays on this page. It is not saved, shared or sent anywhere.",
+      "propertyBudget": "Indicative property budget (capacity + own money)",
+      "ratio": "Maximum share of income for all debt payments",
+      "ratioHint": "A budgeting assumption you choose for this simulation, not a bank rule.",
+      "savingsTarget": "Monthly savings target (optional)",
+      "withMortgage": "All debt payments with this mortgage"
+    },
+    "aprc": {
+      "aprc": "An annualized measure of borrowing costs that can include interest and applicable mandatory charges. Banks state it so offers can be compared. It is not used to calculate the installment.",
+      "aprcTitle": "APRC (annual percentage rate of charge)",
+      "nominal": "The interest rate used to calculate your loan installment. This calculator uses it.",
+      "nominalTitle": "Nominal interest rate",
+      "note": "You can enter each bank's stated APRC in \"Compare bank offers\". BalkanEstate does not calculate a regulatory APRC."
+    },
+    "breakdown": {
+      "financedExpenses": "Expenses added to the loan (included above)",
+      "interest": "Total interest",
+      "loan": "Bank loan",
+      "own": "Your own money",
+      "payment": "Monthly payment",
+      "price": "Property price",
+      "recurring": "Recurring costs over the loan",
+      "repaid": "Total repaid to the bank",
+      "story_one": "You are buying a property worth {{price}}. You pay {{own}} yourself and borrow {{loan}} from the bank. Over {{count}} year, you pay about {{interest}} in interest.",
+      "story_other": "You are buying a property worth {{price}}. You pay {{own}} yourself and borrow {{loan}} from the bank. Over {{count}} years, you pay about {{interest}} in interest.",
+      "title": "Full breakdown",
+      "total": "Total purchase cost with financing",
+      "upfrontExpenses": "Expenses paid upfront"
+    },
+    "cards": {
+      "borrowed": "Money borrowed from the bank",
+      "cost": "Extra cost of borrowing",
+      "upfront": "Money you need upfront"
+    },
+    "chart": {
+      "center": "Total cost with financing"
+    },
+    "compare": {
+      "action": "Action",
+      "explain": "Choosing a longer repayment period reduces your monthly payment, but generally increases the total interest you pay.",
+      "period": "Period",
+      "selected": "your choice",
+      "title": "Compare repayment periods",
+      "use": "Use",
+      "useAria": "Use {{period}} in the calculator",
+      "vsSelected": "Total cost vs. your choice"
+    },
+    "country": {
+      "any": "Not decided yet",
+      "currency": "All amounts are shown in euros for easier comparison. Your bank may issue or collect repayments in another currency, such as {{currency}}.",
+      "hint": "Amounts are always in euros, whichever country you choose.",
+      "label": "Where is the property?",
+      "names": {
+        "AL": "Albania",
+        "BA": "Bosnia and Herzegovina",
+        "BG": "Bulgaria",
+        "GR": "Greece",
+        "HR": "Croatia",
+        "ME": "Montenegro",
+        "MK": "North Macedonia",
+        "RO": "Romania",
+        "RS": "Serbia",
+        "XK": "Kosovo"
+      },
+      "noRates": "BalkanEstate does not show a market interest rate for this country yet. Enter the annual interest rate offered by your bank.",
+      "source": "Official statistics:"
+    },
+    "csv": {
+      "annualRatePct": "Annual interest rate (%)",
+      "closingBalance": "Closing balance (EUR)",
+      "date": "Payment date",
+      "extraPrincipal": "Extra principal (EUR)",
+      "fees": "Fees (EUR)",
+      "interest": "Interest (EUR)",
+      "n": "Payment number",
+      "openingBalance": "Opening balance (EUR)",
+      "scheduledPrincipal": "Scheduled principal (EUR)",
+      "totalPayment": "Total payment (EUR)"
+    },
+    "disclaimer": "This calculator provides an illustrative estimate in euros. Actual loan payments, interest rates, fees, exchange-rate exposure and eligibility depend on your bank and loan agreement. Future variable interest rates are not guaranteed.",
+    "down": {
+      "asAmount": "Enter as an amount in euros",
+      "asPercent": "Enter as a percentage",
+      "hint": "The amount you pay yourself, without borrowing from the bank.",
+      "label": "Your own money (down payment)",
+      "noLoan": "No bank loan required.",
+      "quick": "Quick selection of own money",
+      "share": "You pay {{pct}} of the property price yourself.",
+      "unit": "Unit for your own money",
+      "zero": "Some lenders may require you to pay part of the price yourself or to offer additional collateral."
+    },
+    "early": {
+      "annual": "Extra once a year",
+      "disclaimer": "Early repayment is not free under every contract or in every country. Check the fee and conditions in your loan agreement. This is a simulation.",
+      "duration": "{{years}} yrs {{months}} mo",
+      "extraPaid": "Extra amounts paid",
+      "feePct": "Early repayment fee (% of the amount repaid early)",
+      "fees": "Early repayment fees",
+      "interestSaved": "Interest saved",
+      "monthly": "Extra every month",
+      "net": "Net savings after fees",
+      "newDuration": "Repayment period",
+      "newPayment": "Monthly payment after the first extra payment",
+      "oneTime": "One-time repayment",
+      "oneTimeYear": "In year",
+      "reducePayment": "Keep the period, pay less each month",
+      "reduceTerm": "Keep the payment, finish sooner",
+      "resultsTitle": "Early repayment results",
+      "strategy": "After an extra payment, I want to…",
+      "without": "Without extra payments: {{duration}}"
+    },
+    "errors": {
+      "downAbovePrice": "Your own money cannot be more than the property price.",
+      "negative": "The value cannot be negative.",
+      "notANumber": "Enter a number, for example 3,2 or 132.000.",
+      "percentAbove100": "Enter a percentage between 0 and 100.",
+      "priceTooHigh": "Enter a price up to 1.000.000.000 €.",
+      "priceZero": "Enter a property price above 0 €.",
+      "rateRange": "Enter a rate between 0% and 30%.",
+      "required": "Please fill in this field.",
+      "yearsRange": "Enter a whole number of years between 1 and 40.",
+      "yearsWhole": "Enter whole years, for example 25."
+    },
+    "expenses": {
+      "amount": "Amount for {{name}}",
+      "borrowingCost": "Total cost of borrowing (interest and loan fees)",
+      "intro": "Taxes, VAT and commissions depend on the country and the transaction, so nothing is added automatically. Enable the costs that apply to you and enter the amounts from your notary, agent or bank.",
+      "items": {
+        "agency": "Agency commission",
+        "bankProcessing": "Bank processing fee",
+        "legal": "Legal fees",
+        "lifeInsurance": "Life insurance",
+        "mortgageRegistration": "Mortgage registration",
+        "notary": "Notary fees",
+        "other": "Other expenses",
+        "propertyInsurance": "Property insurance",
+        "propertyRegistration": "Property registration",
+        "renovation": "Renovation and furnishing",
+        "transferTax": "Property transfer tax",
+        "valuation": "Property valuation",
+        "vat": "VAT, where applicable"
+      },
+      "monthlyHousing": "Monthly payment with recurring costs",
+      "percentBase": "Percentages of bank fees and life insurance refer to the loan; all others refer to the property price. Living costs are not part of the purchase cost.",
+      "timing": "When it is paid",
+      "timings": {
+        "annual": "Every year",
+        "financed": "Added to the loan",
+        "monthly": "Every month",
+        "upfront": "Paid once, upfront"
+      },
+      "totalWith": "Total purchase cost with financing and expenses",
+      "upfrontCash": "Total cash needed upfront",
+      "useEur": "Enter in €",
+      "usePct": "Enter in %",
+      "vatIncluded": "VAT is already included in the property price",
+      "vatSkipped": "Not added: VAT is included in the price."
+    },
+    "hero": {
+      "every_one": "Every month for {{count}} year",
+      "every_other": "Every month for {{count}} years",
+      "exact": "exactly {{amount}}",
+      "later": "From year {{year}}: about {{amount}} at your assumed rate",
+      "payments_one": "{{count}} monthly payment",
+      "payments_other": "{{count}} monthly payments",
+      "title": "Your estimated monthly payment",
+      "withRecurring": "With the recurring costs you entered: {{amount}} per month"
+    },
+    "inputs": "Your financing details",
+    "notABank": "BalkanEstate is not a bank and does not provide loans, approvals or financing.",
+    "offers": {
+      "add": "Add another offer",
+      "afterFixed": "Estimated payment after the fixed period",
+      "aprcNote": "The APRC column shows what the bank stated. It is not used to calculate the payment, which uses the nominal rate.",
+      "aprcStated": "APRC stated by the bank",
+      "bankName": "Bank name",
+      "borrowingCost": "Total estimated borrowing cost",
+      "earlyTerms": "Early repayment conditions",
+      "fields": {
+        "annualInsurance": "Insurance per year",
+        "aprc": "APRC stated by the bank (optional)",
+        "fixedYears": "Fixed interest period (years)",
+        "initialRate": "Initial nominal interest rate",
+        "laterRate": "Assumed rate after the fixed period (optional)",
+        "loanAmount": "Loan amount",
+        "monthlyFees": "Monthly fees",
+        "upfrontFees": "Upfront fees",
+        "years": "Repayment period (years)"
+      },
+      "fixedPeriod": "Fixed interest period",
+      "increase": "Potential payment increase",
+      "initialPayment": "Initial monthly payment",
+      "intro": "Copy the figures from each bank's offer. These are values you enter yourself; BalkanEstate does not verify them and does not recommend any bank.",
+      "longestFixed": "Longest fixed period",
+      "lowestCost": "Lowest estimated total cost",
+      "lowestInitial": "Lowest initial payment",
+      "metric": "Figure",
+      "offerN": "Offer {{n}}",
+      "remove": "Remove {{name}}",
+      "title": "Compare bank offers",
+      "upfront": "Required upfront payment",
+      "userEntered": "entered by you"
+    },
+    "options": {
+      "afford": {
+        "subtitle": "Compare the payment with your household budget.",
+        "title": "Does this payment fit your budget?"
+      },
+      "aprc": {
+        "subtitle": "What the two percentages in an offer mean.",
+        "title": "Interest rate or APRC?"
+      },
+      "compare": {
+        "subtitle": "See the difference between 10, 15, 20, 25 and 30 years.",
+        "title": "Compare repayment periods"
+      },
+      "costs": {
+        "subtitle": "Taxes, notary fees, insurance and more.",
+        "title": "What other costs should I consider?"
+      },
+      "early": {
+        "subtitle": "Calculate possible interest savings.",
+        "title": "What if I repay the loan faster?"
+      },
+      "offers": {
+        "subtitle": "Put up to three offers side by side.",
+        "title": "Compare bank offers"
+      },
+      "schedule": {
+        "subtitle": "See where every monthly payment goes.",
+        "title": "Full repayment schedule"
+      },
+      "stress": {
+        "subtitle": "Understand possible future monthly payments.",
+        "title": "What happens if interest rates increase?"
+      },
+      "structure": {
+        "subtitle": "Fixed, fixed then variable, or reference rate plus margin.",
+        "title": "Fixed or variable interest?"
+      },
+      "title": "Explore financing options"
+    },
+    "price": {
+      "enter": "Enter the expected property price.",
+      "fromListing": "Taken from the listing. Changing it here does not change the listing.",
+      "label": "Property price",
+      "negotiable": "The price is negotiable or on request. Enter the expected property price.",
+      "nonEur": "This listing is not priced in euros. Enter the expected property price in euros."
+    },
+    "rate": {
+      "enterBank": "Enter the annual interest rate offered by your bank.",
+      "hint": "The annual percentage the bank charges for lending you money.",
+      "illustrative": "Illustrative rate, not a market figure. Enter the annual interest rate offered by your bank.",
+      "label": "Annual bank interest rate (%)"
+    },
+    "results": {
+      "incomplete": "Fill in the fields to see your estimated monthly payment."
+    },
+    "schedule": {
+      "annual": "By year",
+      "balance": "Loan still owed",
+      "chartSummary_one": "Over {{count}} year the loan falls to zero while {{interest}} of interest is paid in total.",
+      "chartSummary_other": "Over {{count}} years the loan falls to zero while {{interest}} of interest is paid in total.",
+      "count_one": "{{count}} monthly payment",
+      "count_other": "{{count}} monthly payments",
+      "csv": "Download CSV (EUR)",
+      "cumulative": "Interest paid so far",
+      "interestPaid": "Interest paid per year",
+      "monthly": "By month",
+      "note": "Amounts are estimates in euros. The last payment is adjusted so the loan ends exactly at zero.",
+      "principal": "Principal",
+      "principalPaid": "Principal paid per year",
+      "start": "First payment (optional)",
+      "title": "Repayment schedule",
+      "view": "Schedule view",
+      "withExtras": "including your extra payments",
+      "year": "Year"
+    },
+    "segments": {
+      "expenses": "Additional expenses",
+      "interest": "Bank interest",
+      "ownMoney": "Your own money",
+      "principal": "Borrowed money"
+    },
+    "stress": {
+      "afterNote_one": "The new rate is applied to the {{balance}} still owed, over the remaining {{count}} year.",
+      "afterNote_other": "The new rate is applied to the {{balance}} still owed, over the remaining {{count}} years.",
+      "after_one": "After {{count}} year",
+      "after_other": "After {{count}} years",
+      "annual": "Yearly increase",
+      "barNow": "Now",
+      "barSimulated": "Simulated",
+      "current": "Current rate",
+      "custom": "Custom",
+      "customLabel": "Rate increase in percentage points",
+      "disclaimer": "This is a simulation of possible rate changes, not a forecast. Future variable interest rates are not guaranteed.",
+      "extraInterest": "Additional interest in this simulation",
+      "fromStart": "From the first payment",
+      "monthly": "Monthly increase",
+      "original": "Monthly payment at your rate",
+      "pp": "pp",
+      "scenario": "Rate scenario",
+      "simulated": "Simulated monthly payment",
+      "when": "When does the new rate apply?"
+    },
+    "structure": {
+      "apply": "Use {{rate}} in the calculator",
+      "assumption": "The rate after the fixed period is your assumption, not a prediction. The new payment is calculated from the loan still owed and the remaining years.",
+      "balanceAt_one": "Loan still owed after {{count}} year",
+      "balanceAt_other": "Loan still owed after {{count}} years",
+      "choose": "Type of interest rate",
+      "coversAll": "The fixed period covers the whole loan, so it is calculated as a fixed-rate loan.",
+      "euribor": "EURIBOR {{months}} months",
+      "fixed": "Fixed for the whole period",
+      "fixedFor": "Initial fixed period",
+      "fixedNote": "With a fixed rate, the principal-and-interest payment stays the same as long as the stated loan conditions do not change.",
+      "initialPayment": "Payment during the fixed period",
+      "laterPayment": "Estimated payment afterwards",
+      "laterRate": "Assumed annual rate after the fixed period (%)",
+      "margin": "Fixed bank margin (%)",
+      "mixed": "Fixed, then variable",
+      "otherRef": "Other bank reference rate",
+      "refValue": "Reference rate you entered (%)",
+      "reference": "Reference rate",
+      "resulting": "Resulting annual rate",
+      "variable": "Variable",
+      "variableNote": "Not every bank uses EURIBOR. The reference rate here is the one you entered, not a live value, and future changes are not guaranteed. The calculation assumes it stays the same."
+    },
+    "subtitle": "Understand the real cost of your future home.",
+    "summary": {
+      "heading": "Home financing estimate (EUR)"
+    },
+    "term": {
+      "label": "How many years will you repay the loan?",
+      "long": "Periods over 30 years are shown for simulation. Not every bank offers them.",
+      "nYears_one": "{{count}} year",
+      "nYears_other": "{{count}} years",
+      "quick": "Quick selection of repayment period",
+      "years": "years",
+      "yearsShort": "yrs"
+    },
+    "title": "Home Financing Calculator"
   }
 }

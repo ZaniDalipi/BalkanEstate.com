@@ -68,15 +68,9 @@
       "overYears": "tokom {{years}} godina"
     },
     "disclaimer": "Ovo je procjena samo u informativne svrhe. Konsultujte se sa finansijskim stručnjakom za stvarne stope i plaćanja.",
-    "rateContext": "Tipična stopa za {{country}}: {{min}}%–{{max}}% (tržišni prosjek {{year}}). Prilagodite ponudi svoje banke.",
     "errors": {
       "rateRequired": "Unesite kamatnu stopu",
       "rateRange": "Stopa mora biti između {{min}}% i {{max}}%"
-    },
-    "deposit": {
-      "low": "Nisko učešće",
-      "fair": "Srednje učešće",
-      "strong": "Visoko učešće"
     }
   },
   "rentVsBuy": {
@@ -174,5 +168,383 @@
       "yearlyCostComparison": "Godišnje poređenje troškova",
       "year1": "Godina 1"
     }
+  },
+  "financing": {
+    "actions": {
+      "copyFailed": "Kopiranje nije dostupno u ovom pretraživaču. Označite tekst i kopirajte ga ručno.",
+      "copyLink": "Kopiraj link za dijeljenje",
+      "copySummary": "Kopiraj sažetak",
+      "linkCopied": "Link je kopiran. Sadrži samo cijenu, vlastito učešće, rok i kamatu.",
+      "load": "Učitaj sačuvano",
+      "loaded": "Sačuvane pretpostavke su učitane.",
+      "reset": "Poništi",
+      "resetDone": "Kalkulator je vraćen na početak.",
+      "save": "Sačuvaj na ovom uređaju",
+      "saveFailed": "Nije moguće sačuvati na ovom uređaju.",
+      "saved": "Sačuvano na ovom uređaju.",
+      "summaryCopied": "Sažetak je kopiran."
+    },
+    "afford": {
+      "afterDebts": "Ostaje nakon otplate dugova",
+      "afterLiving": "Ostaje nakon troškova života i štednje",
+      "budget": "Mjesečni budžet za kredit unutar vaše granice",
+      "capacity": "Procijenjeni kapacitet finansiranja",
+      "combined": "Ukupni neto mjesečni prihod",
+      "costsSeparate": "Dodatni troškovi kupovine nisu uključeni u budžet za nekretninu.",
+      "currentDebts": "Trenutne otplate dugova",
+      "disclaimer": "Ilustrativna procjena priuštivosti, samo u informativne svrhe. Ovo nije kreditna procjena i ne govori da li će vam banka odobriti kredit.",
+      "dti": "Omjer duga i prihoda",
+      "exceeds": "Poređenje s mjesečnim budžetom: rata je iznad granice koju ste odabrali.",
+      "existingLoans": "Mjesečne rate postojećih kredita",
+      "fits": "Poređenje s mjesečnim budžetom: rata je unutar granice koju ste odabrali.",
+      "livingExpenses": "Procijenjeni mjesečni troškovi života",
+      "needIncome": "Unesite mjesečni prihod domaćinstva da biste ga uporedili s ratom.",
+      "netIncome": "Neto mjesečni prihod domaćinstva",
+      "noRoom": "Vaši trenutni dugovi već koriste udio koji ste odabrali. Pokušajte duži rok, veće vlastito učešće ili drugu granicu.",
+      "otherDebts": "Ostale redovne mjesečne otplate dugova",
+      "otherIncome": "Ostali pouzdani mjesečni prihodi",
+      "ownMoney": "Vlastita sredstva kojima raspolažete",
+      "privacy": "Ono što ovdje unesete ostaje na ovoj stranici. Ne čuva se, ne dijeli i ne šalje nigdje.",
+      "propertyBudget": "Okvirni budžet za nekretninu (kapacitet + vlastita sredstva)",
+      "ratio": "Najveći udio prihoda za sve otplate dugova",
+      "ratioHint": "Budžetska pretpostavka koju birate za ovu simulaciju, a ne pravilo banke.",
+      "savingsTarget": "Mjesečni cilj štednje (neobavezno)",
+      "withMortgage": "Sve otplate dugova s ovim kreditom"
+    },
+    "aprc": {
+      "aprc": "Godišnja mjera troškova zaduženja koja može uključivati kamatu i obavezne naknade. Banke je navode radi poređenja ponuda. Ne koristi se za izračun rate.",
+      "aprcTitle": "EKS (efektivna kamatna stopa)",
+      "nominal": "Kamatna stopa po kojoj se izračunava vaša rata. Ovaj kalkulator koristi nju.",
+      "nominalTitle": "Nominalna kamatna stopa",
+      "note": "EKS koju navodi svaka banka možete unijeti u „Uporedite ponude banaka“. BalkanEstate ne izračunava regulatornu EKS."
+    },
+    "breakdown": {
+      "financedExpenses": "Troškovi dodani kreditu (uključeni gore)",
+      "interest": "Ukupna kamata",
+      "loan": "Iznos kredita",
+      "own": "Vlastito učešće",
+      "payment": "Mjesečna rata",
+      "price": "Cijena nekretnine",
+      "recurring": "Redovni troškovi tokom kredita",
+      "repaid": "Ukupno vraćeno banci",
+      "story_one": "Kupujete nekretninu vrijednu {{price}}. Sami plaćate {{own}}, a od banke pozajmljujete {{loan}}. Za rok od {{count}} god. platićete oko {{interest}} kamate.",
+      "story_other": "Kupujete nekretninu vrijednu {{price}}. Sami plaćate {{own}}, a od banke pozajmljujete {{loan}}. Za rok od {{count}} god. platićete oko {{interest}} kamate.",
+      "title": "Potpuni pregled",
+      "total": "Ukupni trošak kupovine s kreditom",
+      "upfrontExpenses": "Troškovi plaćeni unaprijed"
+    },
+    "cards": {
+      "borrowed": "Novac pozajmljen od banke",
+      "cost": "Dodatni trošak zaduženja",
+      "upfront": "Novac potreban unaprijed"
+    },
+    "chart": {
+      "center": "Ukupni trošak s kreditom"
+    },
+    "compare": {
+      "action": "Radnja",
+      "explain": "Duži rok otplate smanjuje mjesečnu ratu, ali uglavnom povećava ukupnu kamatu koju plaćate.",
+      "period": "Rok",
+      "selected": "vaš izbor",
+      "title": "Uporedite rokove otplate",
+      "use": "Koristi",
+      "useAria": "Koristi {{period}} u kalkulatoru",
+      "vsSelected": "Ukupni trošak u odnosu na vaš izbor"
+    },
+    "country": {
+      "any": "Još nije odlučeno",
+      "currency": "Svi iznosi su prikazani u eurima radi lakšeg poređenja. Vaša banka može isplatiti kredit ili naplaćivati rate u drugoj valuti, npr. {{currency}}.",
+      "hint": "Iznosi su uvijek u eurima, koju god zemlju odaberete.",
+      "label": "Gdje se nalazi nekretnina?",
+      "names": {
+        "AL": "Albanija",
+        "BA": "Bosna i Hercegovina",
+        "BG": "Bugarska",
+        "GR": "Grčka",
+        "HR": "Hrvatska",
+        "ME": "Crna Gora",
+        "MK": "Sjeverna Makedonija",
+        "RO": "Rumunija",
+        "RS": "Srbija",
+        "XK": "Kosovo"
+      },
+      "noRates": "BalkanEstate još ne prikazuje tržišnu kamatnu stopu za ovu zemlju. Unesite godišnju kamatnu stopu koju vam nudi banka.",
+      "source": "Zvanična statistika:"
+    },
+    "csv": {
+      "annualRatePct": "Godišnja kamatna stopa (%)",
+      "closingBalance": "Završno stanje (EUR)",
+      "date": "Datum plaćanja",
+      "extraPrincipal": "Dodatna glavnica (EUR)",
+      "fees": "Naknade (EUR)",
+      "interest": "Kamata (EUR)",
+      "n": "Broj rate",
+      "openingBalance": "Početno stanje (EUR)",
+      "scheduledPrincipal": "Planirana glavnica (EUR)",
+      "totalPayment": "Ukupna uplata (EUR)"
+    },
+    "disclaimer": "Ovaj kalkulator daje ilustrativnu procjenu u eurima. Stvarne rate, kamatne stope, naknade, valutni rizik i uslovi za kredit zavise od vaše banke i ugovora o kreditu. Buduće promjenjive kamatne stope nisu zagarantovane.",
+    "down": {
+      "asAmount": "Unesi kao iznos u eurima",
+      "asPercent": "Unesi kao procenat",
+      "hint": "Iznos koji plaćate sami, bez zaduživanja kod banke.",
+      "label": "Vlastito učešće (polog)",
+      "noLoan": "Bankarski kredit nije potreban.",
+      "quick": "Brzi izbor vlastitog učešća",
+      "share": "Sami plaćate {{pct}} cijene nekretnine.",
+      "unit": "Jedinica za vlastito učešće",
+      "zero": "Neke banke mogu tražiti da sami platite dio cijene ili da date dodatno osiguranje."
+    },
+    "early": {
+      "annual": "Dodatno jednom godišnje",
+      "disclaimer": "Prijevremena otplata nije besplatna po svakom ugovoru ni u svakoj zemlji. Provjerite naknadu i uslove u ugovoru o kreditu. Ovo je simulacija.",
+      "duration": "{{years}} god. {{months}} mj.",
+      "extraPaid": "Plaćeni dodatni iznosi",
+      "feePct": "Naknada za prijevremenu otplatu (% prijevremeno vraćenog iznosa)",
+      "fees": "Naknade za prijevremenu otplatu",
+      "interestSaved": "Ušteđena kamata",
+      "monthly": "Dodatno svaki mjesec",
+      "net": "Neto ušteda nakon naknada",
+      "newDuration": "Rok otplate",
+      "newPayment": "Mjesečna rata nakon prve dodatne uplate",
+      "oneTime": "Jednokratna otplata",
+      "oneTimeYear": "U godini",
+      "reducePayment": "Isti rok, manja mjesečna rata",
+      "reduceTerm": "Ista rata, brži završetak",
+      "resultsTitle": "Rezultati prijevremene otplate",
+      "strategy": "Nakon dodatne uplate želim…",
+      "without": "Bez dodatnih uplata: {{duration}}"
+    },
+    "errors": {
+      "downAbovePrice": "Vlastito učešće ne može biti veće od cijene nekretnine.",
+      "negative": "Vrijednost ne može biti negativna.",
+      "notANumber": "Unesite broj, npr. 3,2 ili 132.000.",
+      "percentAbove100": "Unesite procenat od 0 do 100.",
+      "priceTooHigh": "Unesite cijenu do 1.000.000.000 €.",
+      "priceZero": "Unesite cijenu nekretnine veću od 0 €.",
+      "rateRange": "Unesite stopu od 0% do 30%.",
+      "required": "Molimo popunite ovo polje.",
+      "yearsRange": "Unesite cijeli broj godina od 1 do 40.",
+      "yearsWhole": "Unesite cijele godine, npr. 25."
+    },
+    "expenses": {
+      "amount": "Iznos za: {{name}}",
+      "borrowingCost": "Ukupni trošak zaduženja (kamata i naknade za kredit)",
+      "intro": "Porezi, PDV i provizije zavise od zemlje i transakcije, pa se ništa ne dodaje automatski. Uključite troškove koji se odnose na vas i unesite iznose od notara, agenta ili banke.",
+      "items": {
+        "agency": "Provizija agencije",
+        "bankProcessing": "Naknada banke za obradu",
+        "legal": "Pravni troškovi",
+        "lifeInsurance": "Životno osiguranje",
+        "mortgageRegistration": "Upis hipoteke",
+        "notary": "Notarski troškovi",
+        "other": "Ostali troškovi",
+        "propertyInsurance": "Osiguranje nekretnine",
+        "propertyRegistration": "Upis nekretnine",
+        "renovation": "Renoviranje i opremanje",
+        "transferTax": "Porez na promet nekretnina",
+        "valuation": "Procjena nekretnine",
+        "vat": "PDV, gdje se primjenjuje"
+      },
+      "monthlyHousing": "Mjesečna rata s redovnim troškovima",
+      "percentBase": "Procenti bankarskih naknada i životnog osiguranja računaju se od kredita, a ostali od cijene nekretnine. Troškovi života nisu dio troška kupovine.",
+      "timing": "Kada se plaća",
+      "timings": {
+        "annual": "Svake godine",
+        "financed": "Dodaje se kreditu",
+        "monthly": "Svaki mjesec",
+        "upfront": "Jednom, unaprijed"
+      },
+      "totalWith": "Ukupni trošak kupovine s kreditom i troškovima",
+      "upfrontCash": "Ukupno potrebno unaprijed",
+      "useEur": "Unesi u €",
+      "usePct": "Unesi u %",
+      "vatIncluded": "PDV je već uključen u cijenu nekretnine",
+      "vatSkipped": "Nije dodano: PDV je uključen u cijenu."
+    },
+    "hero": {
+      "every_one": "Svaki mjesec, rok otplate: {{count}} god.",
+      "every_other": "Svaki mjesec, rok otplate: {{count}} god.",
+      "exact": "tačno {{amount}}",
+      "later": "Od {{year}}. godine: oko {{amount}} uz pretpostavljenu stopu",
+      "payments_one": "Broj mjesečnih rata: {{count}}",
+      "payments_other": "Broj mjesečnih rata: {{count}}",
+      "title": "Vaša procijenjena mjesečna rata",
+      "withRecurring": "S redovnim troškovima koje ste unijeli: {{amount}} mjesečno"
+    },
+    "inputs": "Podaci o vašem finansiranju",
+    "notABank": "BalkanEstate nije banka i ne daje kredite, odobrenja ni finansiranje.",
+    "offers": {
+      "add": "Dodaj još jednu ponudu",
+      "afterFixed": "Procijenjena rata nakon fiksnog perioda",
+      "aprcNote": "Kolona EKS prikazuje ono što je navela banka. Ne koristi se za izračun rate, koja koristi nominalnu stopu.",
+      "aprcStated": "EKS koju navodi banka",
+      "bankName": "Naziv banke",
+      "borrowingCost": "Ukupni procijenjeni trošak zaduženja",
+      "earlyTerms": "Uslovi prijevremene otplate",
+      "fields": {
+        "annualInsurance": "Osiguranje godišnje",
+        "aprc": "EKS koju navodi banka (neobavezno)",
+        "fixedYears": "Period fiksne kamate (godine)",
+        "initialRate": "Početna nominalna kamatna stopa",
+        "laterRate": "Pretpostavljena stopa nakon fiksnog perioda (neobavezno)",
+        "loanAmount": "Iznos kredita",
+        "monthlyFees": "Mjesečne naknade",
+        "upfrontFees": "Naknade unaprijed",
+        "years": "Rok otplate (godine)"
+      },
+      "fixedPeriod": "Period fiksne kamate",
+      "increase": "Moguće povećanje rate",
+      "initialPayment": "Početna mjesečna rata",
+      "intro": "Prepišite brojke iz ponude svake banke. To su vrijednosti koje unosite sami; BalkanEstate ih ne provjerava i ne preporučuje nijednu banku.",
+      "longestFixed": "Najduži fiksni period",
+      "lowestCost": "Najniži procijenjeni ukupni trošak",
+      "lowestInitial": "Najniža početna rata",
+      "metric": "Podatak",
+      "offerN": "Ponuda {{n}}",
+      "remove": "Ukloni: {{name}}",
+      "title": "Uporedite ponude banaka",
+      "upfront": "Potrebna uplata unaprijed",
+      "userEntered": "unijeli ste vi"
+    },
+    "options": {
+      "afford": {
+        "subtitle": "Uporedite ratu s budžetom domaćinstva.",
+        "title": "Uklapa li se ova rata u vaš budžet?"
+      },
+      "aprc": {
+        "subtitle": "Šta znače dva procenta u ponudi.",
+        "title": "Kamatna stopa ili EKS?"
+      },
+      "compare": {
+        "subtitle": "Pogledajte razliku između 10, 15, 20, 25 i 30 godina.",
+        "title": "Uporedite rokove otplate"
+      },
+      "costs": {
+        "subtitle": "Porezi, notar, osiguranje i drugo.",
+        "title": "Koje još troškove trebam uzeti u obzir?"
+      },
+      "early": {
+        "subtitle": "Izračunajte moguću uštedu na kamati.",
+        "title": "Šta ako kredit otplatim brže?"
+      },
+      "offers": {
+        "subtitle": "Stavite do tri ponude jednu pored druge.",
+        "title": "Uporedite ponude banaka"
+      },
+      "schedule": {
+        "subtitle": "Pogledajte kuda ide svaka mjesečna rata.",
+        "title": "Potpuni plan otplate"
+      },
+      "stress": {
+        "subtitle": "Razumijte moguće buduće mjesečne rate.",
+        "title": "Šta ako kamatne stope porastu?"
+      },
+      "structure": {
+        "subtitle": "Fiksna, fiksna pa promjenjiva, ili referentna stopa plus marža.",
+        "title": "Fiksna ili promjenjiva kamata?"
+      },
+      "title": "Istražite mogućnosti finansiranja"
+    },
+    "price": {
+      "enter": "Unesite očekivanu cijenu nekretnine.",
+      "fromListing": "Preuzeto iz oglasa. Promjena ovdje ne mijenja oglas.",
+      "label": "Cijena nekretnine",
+      "negotiable": "Cijena je po dogovoru ili na upit. Unesite očekivanu cijenu nekretnine.",
+      "nonEur": "Ovaj oglas nema cijenu u eurima. Unesite očekivanu cijenu nekretnine u eurima."
+    },
+    "rate": {
+      "enterBank": "Unesite godišnju kamatnu stopu koju vam nudi banka.",
+      "hint": "Godišnji procenat koji banka naplaćuje za pozajmljivanje novca.",
+      "illustrative": "Ilustrativna stopa, nije tržišni podatak. Unesite godišnju kamatnu stopu koju vam nudi banka.",
+      "label": "Godišnja kamatna stopa banke (%)"
+    },
+    "results": {
+      "incomplete": "Popunite polja da biste vidjeli procijenjenu mjesečnu ratu."
+    },
+    "schedule": {
+      "annual": "Po godinama",
+      "balance": "Preostali dug",
+      "chartSummary_one": "Za rok od {{count}} god. dug pada na nulu, a ukupno se plati {{interest}} kamate.",
+      "chartSummary_other": "Za rok od {{count}} god. dug pada na nulu, a ukupno se plati {{interest}} kamate.",
+      "count_one": "Broj mjesečnih rata: {{count}}",
+      "count_other": "Broj mjesečnih rata: {{count}}",
+      "csv": "Preuzmi CSV (EUR)",
+      "cumulative": "Dosad plaćena kamata",
+      "interestPaid": "Plaćena kamata po godini",
+      "monthly": "Po mjesecima",
+      "note": "Iznosi su procjene u eurima. Posljednja rata se prilagođava kako bi kredit završio tačno na nuli.",
+      "principal": "Glavnica",
+      "principalPaid": "Plaćena glavnica po godini",
+      "start": "Prva rata (neobavezno)",
+      "title": "Plan otplate",
+      "view": "Prikaz plana",
+      "withExtras": "uključujući vaše dodatne uplate",
+      "year": "Godina"
+    },
+    "segments": {
+      "expenses": "Dodatni troškovi",
+      "interest": "Kamata banke",
+      "ownMoney": "Vlastito učešće",
+      "principal": "Pozajmljeni novac"
+    },
+    "stress": {
+      "afterNote_one": "Nova stopa primjenjuje se na preostalih {{balance}}, za preostali rok od {{count}} god.",
+      "afterNote_other": "Nova stopa primjenjuje se na preostalih {{balance}}, za preostali rok od {{count}} god.",
+      "after_one": "Nakon {{count}} god.",
+      "after_other": "Nakon {{count}} god.",
+      "annual": "Godišnje povećanje",
+      "barNow": "Sada",
+      "barSimulated": "Simulirano",
+      "current": "Trenutna stopa",
+      "custom": "Vlastiti iznos",
+      "customLabel": "Rast stope u procentnim poenima",
+      "disclaimer": "Ovo je simulacija mogućih promjena stopa, a ne prognoza. Buduće promjenjive kamatne stope nisu zagarantovane.",
+      "extraInterest": "Dodatna kamata u ovoj simulaciji",
+      "fromStart": "Od prve rate",
+      "monthly": "Mjesečno povećanje",
+      "original": "Mjesečna rata uz vašu stopu",
+      "pp": "p. p.",
+      "scenario": "Scenarij stope",
+      "simulated": "Simulirana mjesečna rata",
+      "when": "Od kada vrijedi nova stopa?"
+    },
+    "structure": {
+      "apply": "Koristi {{rate}} u kalkulatoru",
+      "assumption": "Stopa nakon fiksnog perioda je vaša pretpostavka, a ne prognoza. Nova rata se izračunava iz preostalog duga i preostalih godina.",
+      "balanceAt_one": "Preostali dug nakon {{count}} god.",
+      "balanceAt_other": "Preostali dug nakon {{count}} god.",
+      "choose": "Vrsta kamatne stope",
+      "coversAll": "Fiksni period pokriva cijeli kredit, pa se računa kao kredit s fiksnom stopom.",
+      "euribor": "EURIBOR {{months}} mj.",
+      "fixed": "Fiksna za cijeli period",
+      "fixedFor": "Početni fiksni period",
+      "fixedNote": "Uz fiksnu stopu, rata glavnice i kamate ostaje ista dok se ne promijene uslovi kredita.",
+      "initialPayment": "Rata tokom fiksnog perioda",
+      "laterPayment": "Procijenjena rata nakon toga",
+      "laterRate": "Pretpostavljena godišnja stopa nakon fiksnog perioda (%)",
+      "margin": "Fiksna marža banke (%)",
+      "mixed": "Fiksna, pa promjenjiva",
+      "otherRef": "Druga referentna stopa banke",
+      "refValue": "Referentna stopa koju ste unijeli (%)",
+      "reference": "Referentna stopa",
+      "resulting": "Dobijena godišnja stopa",
+      "variable": "Promjenjiva",
+      "variableNote": "Ne koristi svaka banka EURIBOR. Referentna stopa ovdje je ona koju ste unijeli, a ne trenutna vrijednost, i buduće promjene nisu zagarantovane. Izračun pretpostavlja da ostaje ista."
+    },
+    "subtitle": "Razumijte stvarnu cijenu svog budućeg doma.",
+    "summary": {
+      "heading": "Procjena stambenog kredita (EUR)"
+    },
+    "term": {
+      "label": "Koliko godina ćete otplaćivati kredit?",
+      "long": "Rokovi duži od 30 godina prikazani su za simulaciju. Ne nudi ih svaka banka.",
+      "nYears_one": "{{count}} god.",
+      "nYears_other": "{{count}} god.",
+      "quick": "Brzi izbor roka otplate",
+      "years": "godina",
+      "yearsShort": "god."
+    },
+    "title": "Kalkulator stambenog kredita"
   }
 }

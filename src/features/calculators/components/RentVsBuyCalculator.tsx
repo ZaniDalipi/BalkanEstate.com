@@ -4,6 +4,7 @@ import TouchSlider, { TONE_GOOD, TONE_WARN } from '@/src/components/ui/TouchSlid
 import { formatPrice, getCurrencySymbol } from '@/utils/currency';
 import { ChevronDownIcon, ChevronUpIcon } from '@/constants';
 import { InfoIcon } from 'lucide-react';
+import { annuityPayment, remainingBalance } from '@/src/features/financing';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { ListingTypePicture } from '@/src/shared/illustrations';
 
@@ -276,28 +277,12 @@ const RentVsBuyCalculator: React.FC<RentVsBuyCalculatorProps> = ({ propertyPrice
     // --- BUY CALCULATION ---
     const loanPrincipal = propertyPrice - downPaymentAmount;
 
-    // Mortgage calculation
-    const monthlyRate = (ratePercent / 100) / 12;
+    // Mortgage calculation — the shared financing formulas (EUR, equal monthly payments).
     const numberOfPayments = termYears * 12;
     const paymentsMade = Math.min(years * 12, numberOfPayments);
-
-    let monthlyPayment = 0;
-    if (monthlyRate > 0) {
-      monthlyPayment = loanPrincipal * (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
-                      (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
-    } else {
-      monthlyPayment = loanPrincipal / numberOfPayments;
-    }
-
+    const monthlyPayment = annuityPayment(loanPrincipal, ratePercent, numberOfPayments);
     const totalMortgagePaid = monthlyPayment * paymentsMade;
-
-    // Remaining principal calculation
-    let remainingPrincipal = 0;
-    if (monthlyRate > 0 && paymentsMade < numberOfPayments) {
-      remainingPrincipal = loanPrincipal * 
-        (Math.pow(1 + monthlyRate, numberOfPayments) - Math.pow(1 + monthlyRate, paymentsMade)) / 
-        (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
-    }
+    const remainingPrincipal = remainingBalance(loanPrincipal, ratePercent, numberOfPayments, paymentsMade);
 
     const principalPaid = loanPrincipal - remainingPrincipal;
     const interestPaid = totalMortgagePaid - principalPaid;
