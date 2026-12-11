@@ -240,7 +240,8 @@
       "strongYieldHighDemand": "Strong yield + high demand",
       "solidInvestmentProfile": "Solid investment profile",
       "moderateInvestmentCase": "Moderate investment case",
-      "belowAverageMetrics": "Below-average metrics"
+      "belowAverageMetrics": "Below-average metrics",
+      "aboutThisNeighbourhood": "About this neighbourhood"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "No price history available",
@@ -296,7 +297,29 @@
       "approxDistricts": "◇ Approx. districts",
       "noData": "No data",
       "districts": "Districts",
-      "approxDistricts2": "Approx. districts"
+      "approxDistricts2": "Approx. districts",
+      "osmNeighbourhoods": "OSM neighbourhoods",
+      "dashedEdgesEstimated": "Dashed edges are estimated from nearby places"
+    },
+    "neighbourhoodFacts": {
+      "title": "About the neighbourhood",
+      "photoOf": "Photo of {{name}}",
+      "readOnWikipedia": "Read on Wikipedia",
+      "population": "Population",
+      "area": "Area",
+      "estimatedOutline": "Estimated outline",
+      "education": "Schools",
+      "healthcare": "Health",
+      "groceries": "Groceries",
+      "dining": "Cafés & dining",
+      "parks": "Parks",
+      "transit": "Transit stops",
+      "beaches": "Beaches",
+      "amenitiesUnavailable": "Nearby places are not available right now.",
+      "loadFailed": "Could not load neighbourhood facts.",
+      "tryAgain": "Try again",
+      "noFacts": "No sourced facts for this neighbourhood yet.",
+      "sourceOsm": "Places and area: © OpenStreetMap contributors"
     }
   }
 }

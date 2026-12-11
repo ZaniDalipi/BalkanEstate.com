@@ -133,4 +133,24 @@ describe('tessellateDistricts', () => {
   it('returns nothing for no sites', () => {
     expect(tessellateDistricts([])).toEqual([]);
   });
+
+  it('keeps an edge neighbourhood within reach instead of running to the box edge', () => {
+    // Vlorë-like: the westmost centre sits on the coast, sea to the west.
+    const coast = [
+      site('Lungomare', 40.4500, 19.4850),
+      site('Center', 40.4650, 19.4900),
+      site('Skelë', 40.4400, 19.4900),
+    ];
+    const box = { paddingRatio: 2 };
+    const capped = tessellateDistricts(coast, { ...box, reach: { factor: 1.6, minKm: 0.6, maxKm: 3.5 } });
+    const uncapped = tessellateDistricts(coast, box);
+    const westOfCoast = { lat: 40.45, lng: 19.42 }; // ~5.5 km out to sea
+
+    expect(uncapped.some(c => ringContains(c.ring, westOfCoast))).toBe(true);
+    expect(capped.some(c => ringContains(c.ring, westOfCoast))).toBe(false);
+    for (const cell of capped) {
+      const own = coast.find(s => s.payload === cell.payload)!;
+      expect(ringContains(cell.ring, own.center)).toBe(true);
+    }
+  });
 });

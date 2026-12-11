@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Jak prinos + visoka potražnja",
       "solidInvestmentProfile": "Solidan investicioni profil",
       "moderateInvestmentCase": "Umjerena investiciona prilika",
-      "belowAverageMetrics": "Pokazatelji ispod prosjeka"
+      "belowAverageMetrics": "Pokazatelji ispod prosjeka",
+      "aboutThisNeighbourhood": "O ovom naselju"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Nema dostupne istorije cijena",
@@ -281,7 +282,29 @@
       "approxDistricts": "◇ Približni kvartovi",
       "noData": "Nema podataka",
       "districts": "Kvartovi",
-      "approxDistricts2": "Približni kvartovi"
+      "approxDistricts2": "Približni kvartovi",
+      "osmNeighbourhoods": "Naselja iz OSM-a",
+      "dashedEdgesEstimated": "Isprekidane granice su procijenjene prema okolnim mjestima"
+    },
+    "neighbourhoodFacts": {
+      "title": "O naselju",
+      "photoOf": "Fotografija: {{name}}",
+      "readOnWikipedia": "Pročitaj na Vikipediji",
+      "population": "Stanovništvo",
+      "area": "Površina",
+      "estimatedOutline": "Procijenjene granice",
+      "education": "Škole",
+      "healthcare": "Zdravstvo",
+      "groceries": "Namirnice",
+      "dining": "Kafići i restorani",
+      "parks": "Parkovi",
+      "transit": "Stajališta",
+      "beaches": "Plaže",
+      "amenitiesUnavailable": "Obližnja mjesta trenutno nijesu dostupna.",
+      "loadFailed": "Podaci o naselju nijesu učitani.",
+      "tryAgain": "Pokušaj ponovo",
+      "noFacts": "Još nema podataka s izvorom za ovo naselje.",
+      "sourceOsm": "Mjesta i površina: © saradnici OpenStreetMapa"
     }
   }
 }

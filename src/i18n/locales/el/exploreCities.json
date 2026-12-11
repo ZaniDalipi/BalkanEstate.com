@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Ισχυρή απόδοση + υψηλή ζήτηση",
       "solidInvestmentProfile": "Σταθερό επενδυτικό προφίλ",
       "moderateInvestmentCase": "Μέτρια επενδυτική ευκαιρία",
-      "belowAverageMetrics": "Δείκτες κάτω του μέσου όρου"
+      "belowAverageMetrics": "Δείκτες κάτω του μέσου όρου",
+      "aboutThisNeighbourhood": "Σχετικά με αυτή τη γειτονιά"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Δεν υπάρχει διαθέσιμο ιστορικό τιμών",
@@ -281,7 +282,29 @@
       "approxDistricts": "◇ Κατά προσέγγιση περιοχές",
       "noData": "Χωρίς δεδομένα",
       "districts": "Περιοχές",
-      "approxDistricts2": "Κατά προσέγγιση περιοχές"
+      "approxDistricts2": "Κατά προσέγγιση περιοχές",
+      "osmNeighbourhoods": "Γειτονιές από το OSM",
+      "dashedEdgesEstimated": "Τα διακεκομμένα όρια εκτιμώνται από κοντινά σημεία"
+    },
+    "neighbourhoodFacts": {
+      "title": "Για τη γειτονιά",
+      "photoOf": "Φωτογραφία: {{name}}",
+      "readOnWikipedia": "Διαβάστε στη Βικιπαίδεια",
+      "population": "Πληθυσμός",
+      "area": "Έκταση",
+      "estimatedOutline": "Εκτιμώμενα όρια",
+      "education": "Σχολεία",
+      "healthcare": "Υγεία",
+      "groceries": "Τρόφιμα",
+      "dining": "Καφέ & φαγητό",
+      "parks": "Πάρκα",
+      "transit": "Στάσεις συγκοινωνίας",
+      "beaches": "Παραλίες",
+      "amenitiesUnavailable": "Τα κοντινά σημεία δεν είναι διαθέσιμα αυτή τη στιγμή.",
+      "loadFailed": "Δεν ήταν δυνατή η φόρτωση των στοιχείων της γειτονιάς.",
+      "tryAgain": "Δοκιμάστε ξανά",
+      "noFacts": "Δεν υπάρχουν ακόμη τεκμηριωμένα στοιχεία για αυτή τη γειτονιά.",
+      "sourceOsm": "Σημεία και έκταση: © συντελεστές του OpenStreetMap"
     }
   }
 }

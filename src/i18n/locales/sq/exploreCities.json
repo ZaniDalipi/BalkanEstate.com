@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Rendiment i fortë + kërkesë e lartë",
       "solidInvestmentProfile": "Profil i fortë investimi",
       "moderateInvestmentCase": "Rast investimi mesatar",
-      "belowAverageMetrics": "Tregues nën mesataren"
+      "belowAverageMetrics": "Tregues nën mesataren",
+      "aboutThisNeighbourhood": "Rreth kësaj lagjeje"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Nuk ka historik çmimesh",
@@ -281,7 +282,29 @@
       "approxDistricts": "◇ Rrethe të përafërta",
       "noData": "Nuk ka të dhëna",
       "districts": "Rrethet",
-      "approxDistricts2": "Rrethe të përafërta"
+      "approxDistricts2": "Rrethe të përafërta",
+      "osmNeighbourhoods": "Lagje nga OSM",
+      "dashedEdgesEstimated": "Kufijtë me vija janë vlerësuar nga vendet përreth"
+    },
+    "neighbourhoodFacts": {
+      "title": "Rreth lagjes",
+      "photoOf": "Foto e {{name}}",
+      "readOnWikipedia": "Lexo në Wikipedia",
+      "population": "Popullsia",
+      "area": "Sipërfaqja",
+      "estimatedOutline": "Kufi i vlerësuar",
+      "education": "Shkolla",
+      "healthcare": "Shëndetësi",
+      "groceries": "Ushqimore",
+      "dining": "Kafene & restorante",
+      "parks": "Parqe",
+      "transit": "Stacione transporti",
+      "beaches": "Plazhe",
+      "amenitiesUnavailable": "Vendet përreth nuk janë të disponueshme tani.",
+      "loadFailed": "Të dhënat e lagjes nuk u ngarkuan.",
+      "tryAgain": "Provo përsëri",
+      "noFacts": "Ende nuk ka të dhëna me burim për këtë lagje.",
+      "sourceOsm": "Vendet dhe sipërfaqja: © kontribuuesit e OpenStreetMap"
     }
   }
 }

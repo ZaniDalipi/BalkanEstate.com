@@ -1,8 +1,9 @@
-import SuburbData, { ISuburbData, ISuburbEntry, ISuburbStats } from '../models/SuburbData';
+import SuburbData, { ISuburbData, ISuburbEntry, ISuburbStats, NeighbourhoodSource } from '../models/SuburbData';
 import { SUBURB_CENTERS, CITY_COUNTRY_MAP } from '../data/suburbCenters';
 import { apiLogger } from '../utils/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
-import { citedSourceUrl } from '../config/officialPriceSources';
+import { getCityGeoData } from './geoDataService';
+import { neighbourhoodsFromFeatures } from './neighbourhoods/neighbourhoodList';
 
 /** Cache lifetime: 30 days — research data doesn't change often */
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -230,31 +231,19 @@ function buildResearchStats(
   };
 }
 
-function buildSuburbEntries(
-  researchData: NeighborhoodStats[],
-  city: string,
-  cityAvgPricePerSqm: number
-): ISuburbEntry[] {
-  const centerEntries = SUBURB_CENTERS[city] ?? [];
+/** A neighbourhood to price, listed from the most central/premium to the outermost. */
+interface NeighbourhoodSeed {
+  name: string;
+  nameLocal?: string;
+  center: { lat: number; lng: number };
+  polygon: { type: 'Polygon'; coordinates: number[][][] };
+  sourceUrl?: string;
+  approximate?: boolean;
+}
 
-  const dataMap = new Map<string, NeighborhoodStats>();
-  for (const d of researchData) {
-    dataMap.set(d.name.toLowerCase(), d);
-  }
-
-  const entries: ISuburbEntry[] = centerEntries.map((ce) => {
-    const nData = dataMap.get(ce.name.toLowerCase()) ?? {
-      name: ce.name,
-      avgPricePerSqm: cityAvgPricePerSqm,
-      priceGrowthYoY: 5,
-      rentalYield: 5.5,
-      demandScore: 62,
-      listingsCount: 20,
-      daysOnMarket: 42,
-      propertyMix: { apartments: 60, houses: 30, commercial: 10 },
-      highlights: ['Established residential area', 'Steady market conditions'],
-    };
-
+function buildSuburbEntries(seeds: readonly NeighbourhoodSeed[], cityAvgPricePerSqm: number): ISuburbEntry[] {
+  const entries: ISuburbEntry[] = seeds.map((seed, index) => {
+    const nData = buildResearchStats(seed.name, index, seeds.length, cityAvgPricePerSqm);
     const priceVsCityAvg =
       cityAvgPricePerSqm > 0
         ? Math.round(((nData.avgPricePerSqm - cityAvgPricePerSqm) / cityAvgPricePerSqm) * 100)
@@ -274,10 +263,12 @@ function buildSuburbEntries(
     };
 
     return {
-      name: ce.name,
-      nameLocal: ce.nameLocal,
-      center: { lat: ce.center[0], lng: ce.center[1] },
-      polygon: createCirclePolygon(ce.center, ce.radiusKm),
+      name: seed.name,
+      nameLocal: seed.nameLocal,
+      center: seed.center,
+      polygon: seed.polygon,
+      sourceUrl: seed.sourceUrl,
+      approximate: seed.approximate,
       stats,
       rank: 0,
     };
@@ -285,8 +276,18 @@ function buildSuburbEntries(
 
   entries.sort((a, b) => b.stats.avgPricePerSqm - a.stats.avgPricePerSqm);
   entries.forEach((e, i) => { e.rank = i + 1; });
-
   return entries;
+}
+
+/** The hand-kept list: used only while OpenStreetMap has nothing for the city. */
+function curatedSeeds(city: string): NeighbourhoodSeed[] {
+  const centers = SUBURB_CENTERS[city] ?? [];
+  return centers.map(c => ({
+    name: c.name,
+    nameLocal: c.nameLocal,
+    center: { lat: c.center[0], lng: c.center[1] },
+    polygon: createCirclePolygon(c.center, c.radiusKm),
+  }));
 }
 
 function getResearchPrice(city: string, country: string): number {
@@ -341,137 +342,129 @@ function isCachePriceValid(cityAvgPricePerSqm: number, country: string): boolean
 /**
  * Build suburb data using BIS live price when available, static research as fallback.
  */
-async function buildResearchData(city: string, country: string): Promise<ISuburbData> {
-  const { pricePerSqm: cityAvgPricePerSqm, officialSourceName, officialSourceUrl } =
-    await getOfficialCityPrice(city, country);
-  const countryCode = CITY_COUNTRY_MAP[city] ?? 'XX';
 
-  const centers = SUBURB_CENTERS[city];
-  let researchData: NeighborhoodStats[];
-  if (centers && centers.length > 0) {
-    researchData = centers.map((c, i) => buildResearchStats(c.name, i, centers.length, cityAvgPricePerSqm));
-  } else {
-    const names = ['City Center', 'North District', 'South District'];
-    researchData = names.map((name, i) => buildResearchStats(name, i, names.length, cityAvgPricePerSqm));
+/** How long the list request waits for OpenStreetMap on a city's first visit. */
+const OSM_WAIT_MS = 25_000;
+/** A list built without OSM is retried after a day instead of being kept a month. */
+const CURATED_TTL_MS = 24 * 60 * 60 * 1000;
+
+interface SeedResult {
+  seeds: NeighbourhoodSeed[];
+  source: NeighbourhoodSource;
+}
+
+/**
+ * Every neighbourhood OpenStreetMap knows for the city, ordered from the
+ * centre outwards (the price gradient follows that order). Falls back to the
+ * curated list when OSM has fewer than three or does not answer in time.
+ */
+async function loadSeeds(city: string, country: string): Promise<SeedResult> {
+  const timeout = new Promise<null>(resolve => {
+    const timer = setTimeout(() => resolve(null), OSM_WAIT_MS);
+    timer.unref?.();
+  });
+  try {
+    const geo = await Promise.race([getCityGeoData(city, country), timeout]);
+    if (geo && geo.boundaries.features.length >= 3) {
+      const listed = neighbourhoodsFromFeatures(geo.boundaries.features, geo.center);
+      if (listed.length >= 3) {
+        return {
+          source: 'osm',
+          seeds: listed.map(n => ({
+            name: n.name,
+            nameLocal: n.nameLocal,
+            center: n.center,
+            polygon: { type: 'Polygon', coordinates: [n.outline] },
+            sourceUrl: n.sourceUrl,
+            approximate: n.approximate,
+          })),
+        };
+      }
+    }
+  } catch (err) {
+    apiLogger.warn(`OSM neighbourhoods unavailable for ${city}, ${country}`, err);
   }
 
-  const suburbs = buildSuburbEntries(researchData, city, cityAvgPricePerSqm);
+  // No OSM answer and no curated list: an empty list, which the page shows
+  // as "no neighbourhood data yet" rather than invented districts.
+  return { seeds: curatedSeeds(city), source: 'curated' };
+}
+
+async function composeSuburbData(city: string, country: string): Promise<ISuburbData> {
+  const [{ pricePerSqm: cityAvgPricePerSqm, officialSourceName, officialSourceUrl }, { seeds, source }] =
+    await Promise.all([getOfficialCityPrice(city, country), loadSeeds(city, country)]);
 
   return {
     city,
     country,
-    countryCode,
-    suburbs,
+    countryCode: CITY_COUNTRY_MAP[city] ?? 'XX',
+    suburbs: buildSuburbEntries(seeds, cityAvgPricePerSqm),
     cityAvgPricePerSqm,
     lastUpdated: new Date(),
     dataSource: 'research',
+    neighbourhoodSource: source,
     officialSourceName,
     officialSourceUrl,
   } as unknown as ISuburbData;
 }
 
-/**
- * Persist research/BIS-derived suburb data to MongoDB in the background.
- */
-async function persistInBackground(city: string, country: string): Promise<void> {
-  try {
-    const centers = SUBURB_CENTERS[city];
-    if (!centers || centers.length === 0) return;
+async function persist(data: ISuburbData): Promise<ISuburbData> {
+  const { city, country } = data;
+  const plain = {
+    city, country,
+    countryCode: data.countryCode,
+    suburbs: data.suburbs,
+    cityAvgPricePerSqm: data.cityAvgPricePerSqm,
+    lastUpdated: data.lastUpdated,
+    dataSource: data.dataSource,
+    neighbourhoodSource: data.neighbourhoodSource,
+    officialSourceName: data.officialSourceName,
+    officialSourceUrl: data.officialSourceUrl,
+  };
+  const doc = await SuburbData.findOneAndUpdate({ city, country }, plain, { upsert: true, new: true });
+  return doc ?? data;
+}
 
-    const { pricePerSqm: cityAvgPricePerSqm, officialSourceName, officialSourceUrl } =
-      await getOfficialCityPrice(city, country);
-    const countryCode = CITY_COUNTRY_MAP[city] ?? 'XX';
-    const researchData = centers.map((c, i) =>
-      buildResearchStats(c.name, i, centers.length, cityAvgPricePerSqm)
-    );
-    const suburbs = buildSuburbEntries(researchData, city, cityAvgPricePerSqm);
-
-    await SuburbData.findOneAndUpdate(
-      { city, country },
-      {
-        city, country, countryCode, suburbs, cityAvgPricePerSqm,
-        lastUpdated: new Date(), dataSource: 'research',
-        officialSourceName, officialSourceUrl,
-      },
-      { upsert: true, new: true }
-    );
-    apiLogger.info(`Background: research suburb data persisted for ${city}`);
-  } catch (err) {
-    apiLogger.warn(`Background: suburb persist failed for ${city}`, err);
-  }
+function isCacheFresh(cached: ISuburbData, country: string, expectedPrice: number): boolean {
+  const ageMs = Date.now() - cached.lastUpdated.getTime();
+  const ttl = cached.neighbourhoodSource === 'osm' ? CACHE_TTL_MS : CURATED_TTL_MS;
+  const priceValid = isCachePriceValid(cached.cityAvgPricePerSqm, country);
+  const isWrongPrice = Math.abs(cached.cityAvgPricePerSqm - expectedPrice) / expectedPrice > 0.5;
+  return ageMs < ttl && priceValid && !isWrongPrice && cached.dataSource === 'research';
 }
 
 /**
  * Get suburb data for a city.
  *
- * Strategy:
- *  1. Fresh MongoDB cache with valid prices → return immediately
- *  2. Stale or invalid prices → return new research data, refresh in background
- *  3. No cache → return research data immediately, persist in background
+ *  1. Fresh cache with valid prices → return it
+ *  2. Otherwise build it (OSM neighbourhoods, curated list as fallback),
+ *     store it, and return it
  */
 export async function getSuburbData(city: string, country: string): Promise<ISuburbData> {
-  const expectedPrice = getResearchPrice(city, country);
-
-  // Check MongoDB cache
   try {
     const cached = await SuburbData.findOne({ city, country });
-    if (cached) {
-      const ageMs = Date.now() - cached.lastUpdated.getTime();
-      const priceValid = isCachePriceValid(cached.cityAvgPricePerSqm, country);
-      const isWrongPrice = Math.abs(cached.cityAvgPricePerSqm - expectedPrice) / expectedPrice > 0.5;
-
-      if (ageMs < CACHE_TTL_MS && priceValid && !isWrongPrice && cached.dataSource === 'research') {
-        return cached;
-      }
-      // Stale or wrong prices — return fresh research data, refresh cache
-      persistInBackground(city, country).catch(() => {});
-      return await buildResearchData(city, country);
-    }
+    if (cached && isCacheFresh(cached, country, getResearchPrice(city, country))) return cached;
   } catch (err) {
     apiLogger.warn(`getSuburbData: cache lookup failed for ${city}`, err);
   }
 
-  // No cache — return research data immediately, persist in background
-  persistInBackground(city, country).catch(() => {});
-  return await buildResearchData(city, country);
+  const data = await composeSuburbData(city, country);
+  persist(data).catch(err => apiLogger.warn(`getSuburbData: persist failed for ${city}`, err));
+  return data;
 }
 
 /**
- * Force-regenerate suburb data from research data and persist.
- * Used by the admin refresh endpoint only.
+ * Rebuild a city's suburb data now and store it. Admin refresh endpoint only.
  */
 export async function refreshSuburbData(city: string, country: string): Promise<ISuburbData> {
-  const centers = SUBURB_CENTERS[city];
-  if (!centers || centers.length === 0) {
-    throw new Error(`City not supported for suburb data: ${city}`);
-  }
-
-  const { pricePerSqm: cityAvgPricePerSqm, officialSourceName, officialSourceUrl } =
-    await getOfficialCityPrice(city, country);
-  const countryCode = CITY_COUNTRY_MAP[city] ?? 'XX';
-  const researchData = centers.map((c, i) =>
-    buildResearchStats(c.name, i, centers.length, cityAvgPricePerSqm)
-  );
-  const suburbs = buildSuburbEntries(researchData, city, cityAvgPricePerSqm);
-
+  const data = await composeSuburbData(city, country);
+  if (data.suburbs.length === 0) throw new Error(`City not supported for suburb data: ${city}`);
   try {
-    const doc = await SuburbData.findOneAndUpdate(
-      { city, country },
-      {
-        city, country, countryCode, suburbs, cityAvgPricePerSqm,
-        lastUpdated: new Date(), dataSource: 'research',
-        officialSourceName, officialSourceUrl,
-      },
-      { upsert: true, new: true }
-    );
-    apiLogger.info(`refreshSuburbData: research data persisted for ${city}`);
+    const doc = await persist(data);
+    apiLogger.info(`refreshSuburbData: ${data.neighbourhoodSource} data persisted for ${city}`);
     return doc;
   } catch (err) {
     apiLogger.warn(`refreshSuburbData: DB save failed for ${city}, returning in-memory data`, err);
-    return {
-      city, country, countryCode, suburbs, cityAvgPricePerSqm,
-      lastUpdated: new Date(), dataSource: 'research',
-      officialSourceName, officialSourceUrl,
-    } as unknown as ISuburbData;
+    return data;
   }
 }

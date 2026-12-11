@@ -20,7 +20,14 @@ export interface ISuburbEntry {
   polygon: { type: 'Polygon'; coordinates: number[][][] };
   stats: ISuburbStats;
   rank: number;
+  /** A page tied to this neighbourhood: Wikipedia, Wikidata or its OSM object. */
+  sourceUrl?: string;
+  /** True when OSM has only a point and the outline was derived. */
+  approximate?: boolean;
 }
+
+/** Where the neighbourhood names and centres came from. */
+export type NeighbourhoodSource = 'osm' | 'curated';
 
 export interface ISuburbData extends Document {
   city: string;
@@ -30,6 +37,7 @@ export interface ISuburbData extends Document {
   cityAvgPricePerSqm: number;
   lastUpdated: Date;
   dataSource: 'gemini' | 'fallback' | 'research';
+  neighbourhoodSource?: NeighbourhoodSource;
   officialSourceName?: string;
   officialSourceUrl?: string;
 }
@@ -68,6 +76,8 @@ const SuburbEntrySchema = new Schema<ISuburbEntry>(
     },
     stats: { type: SuburbStatsSchema, required: true },
     rank: { type: Number, required: true },
+    sourceUrl: { type: String },
+    approximate: { type: Boolean },
   },
   { _id: false }
 );
@@ -85,6 +95,7 @@ const SuburbDataSchema = new Schema<ISuburbData>(
       enum: ['gemini', 'fallback', 'research'],
       default: 'research',
     },
+    neighbourhoodSource: { type: String, enum: ['osm', 'curated'] },
     officialSourceName: { type: String },
     officialSourceUrl: { type: String },
   },

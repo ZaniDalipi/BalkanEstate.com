@@ -11,6 +11,8 @@ import type { SuburbEntry } from '@/src/shared/types/suburb.types';
 import { buildApartmentPriceEstimates, formatTypicalSize } from '../utils/priceEstimates';
 import { MapPinIcon } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import NeighbourhoodSourceLink from './NeighbourhoodSourceLink';
+import NeighbourhoodFactsSection from './neighbourhoodFacts/NeighbourhoodFactsSection';
 
 import { useTranslation } from 'react-i18next';
 import i18n from '@/src/i18n';
@@ -19,6 +21,9 @@ export interface SuburbDetailPanelProps {
   cityAvgPricePerSqm: number;
   onClose: () => void;
   onViewListings?: (suburb: SuburbEntry) => void;
+  /** City and country of the map; with them the panel shows sourced neighbourhood facts. */
+  city?: string;
+  country?: string;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -41,11 +46,13 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
   cityAvgPricePerSqm,
   onClose,
   onViewListings,
+  city,
+  country,
 }) => {
   const { t } = useTranslation();
   if (!suburb) return null;
 
-  const { stats, name, nameLocal, rank } = suburb;
+  const { stats, name, nameLocal, rank, sourceUrl } = suburb;
   const vsAvg = stats.priceVsCityAvg;
   const vsAvgLabel = vsAvg > 0 ? `+${vsAvg}% vs avg` : vsAvg < 0 ? `${vsAvg}% vs avg` : 'City average';
   const vsAvgColor = vsAvg > 0 ? 'text-red-500' : vsAvg < 0 ? 'text-green-600' : 'text-neutral-500';
@@ -82,6 +89,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
             {nameLocal && nameLocal !== name && (
               <p className="text-xs text-neutral-400 mt-0.5 ml-6 truncate">{nameLocal}</p>
             )}
+            {sourceUrl && <NeighbourhoodSourceLink url={sourceUrl} />}
             <span className="inline-flex items-center gap-1 ml-6 mt-1 text-[10px] font-semibold text-neutral-500">
               {rankMedal && <SoftIcon name={rankMedal} className="w-4 h-4" />}
               {rankLabel}
@@ -132,6 +140,9 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
             <span className="text-xs text-neutral-600">€{cityAvgPricePerSqm.toLocaleString()}/m²</span>
           </div>
         </div>
+
+        {/* ── Sourced facts (OSM, Wikipedia, Wikidata) ─────── */}
+        {city && country && <NeighbourhoodFactsSection city={city} country={country} name={name} />}
 
         {/* ── 4 key metrics ───────────────────────────────── */}
         <div className="grid grid-cols-2 gap-2">

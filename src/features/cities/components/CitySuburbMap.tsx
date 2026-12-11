@@ -6,11 +6,12 @@
  * • Official toggle: switches to choropleth (low→high price heat scale)
  * • Permanent name + price labels on every polygon (no hover required)
  *
- * Shapes come from OpenStreetMap where the neighbourhood is actually mapped as
- * an area. Many are only a `place` node, so the fallback is a nearest-centre
- * partition of the city (`districtTessellation`) rather than a circle per
- * neighbourhood: contiguous districts read as a map, overlapping bubbles hide
- * each other and their labels. The badge says which of the two is on screen.
+ * Shapes come from OpenStreetMap via the backend: mapped neighbourhood areas
+ * as drawn, and point-only neighbourhoods as the built-up ground nearest to
+ * them (flagged `approximate`, drawn with dashed edges). Only when the backend
+ * has no shapes at all does the map partition the city itself
+ * (`districtTessellation`), each area kept within reach of its centre so it
+ * cannot run out over the sea. The badge says which is on screen.
  */
 
 import React, { useMemo, useCallback, useRef, useState } from 'react';
@@ -50,7 +51,12 @@ interface FeatureProps {
   osmNameEn: string | null;
   pricePerSqm: number | null;
   featureIndex: number;
+  /** Outline derived from neighbouring places, not mapped in OSM. */
+  approximate: boolean;
 }
+
+/** Keep fallback areas near their centre (see districtTessellation). */
+const FALLBACK_REACH = { factor: 1.6, minKm: 0.6, maxKm: 3.5 };
 
 interface SuburbFeatureProps {
   suburb: SuburbEntry;
@@ -109,12 +115,15 @@ function matchSuburb(
   candidates: Array<string | null | undefined>,
   suburbs: SuburbEntry[]
 ): SuburbEntry | undefined {
-  for (const c of candidates.filter(Boolean) as string[]) {
-    const nc = normalizeForMatch(c);
-    const m = suburbs.find(s => {
-      const ns = normalizeForMatch(s.name);
-      return ns === nc || ns.includes(nc) || nc.includes(ns);
-    });
+  const names = (candidates.filter(Boolean) as string[]).map(normalizeForMatch);
+  const suburbNames = (s: SuburbEntry) =>
+    [s.name, s.nameLocal].filter(Boolean).map(n => normalizeForMatch(n as string));
+  // Exact first: with every neighbourhood listed, a loose match would pair
+  // "Center" with "Center East".
+  const exact = suburbs.find(s => suburbNames(s).some(n => names.includes(n)));
+  if (exact) return exact;
+  for (const nc of names) {
+    const m = suburbs.find(s => suburbNames(s).some(ns => ns.includes(nc) || nc.includes(ns)));
     if (m) return m;
   }
 }
@@ -280,6 +289,7 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
             osmNameEn,
             pricePerSqm: matched?.stats.avgPricePerSqm ?? null,
             featureIndex: idx,
+            approximate: f.properties.approximate === true,
           } satisfies FeatureProps,
         };
       }),
@@ -301,13 +311,14 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
   const styleGeoFeature = useCallback(
     (feature?: Feature<Geometry, FeatureProps>): PathOptions => {
       if (!feature) return {};
-      const { pricePerSqm, suburbName, featureIndex } = feature.properties;
+      const { pricePerSqm, suburbName, featureIndex, approximate } = feature.properties;
       const isSelected = selectedSuburb?.name === suburbName;
       return {
         fillColor: fillForGeo(featureIndex, pricePerSqm),
         fillOpacity: isSelected ? 0.92 : 0.7,
         color: isSelected ? '#1a1a1a' : 'rgba(255,255,255,0.85)',
         weight: isSelected ? 3 : 1.5,
+        dashArray: approximate && !isSelected ? '5 4' : undefined,
         opacity: 1,
       };
     },
@@ -365,6 +376,7 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
         center: suburb.center,
         payload: { suburb, featureIndex },
       })),
+      { reach: FALLBACK_REACH },
     );
 
     return {
@@ -427,6 +439,8 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
   }
 
   const usingRealBoundaries = enrichedGeoJSON != null && enrichedGeoJSON.features.length > 0;
+  const hasEstimatedEdges = usingRealBoundaries
+    && enrichedGeoJSON.features.some(f => f.properties.approximate);
 
   return (
     <div
@@ -468,7 +482,11 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
           }`}
         >
           {usingRealBoundaries && <SoftIcon name="pin" className="w-3.5 h-3.5" />}
-          {usingRealBoundaries ? t('exploreCities:ui.citySuburbMap.osmBoundaries', 'OSM boundaries') : t('exploreCities:ui.citySuburbMap.approxDistricts', '◇ Approx. districts')}
+          {!usingRealBoundaries
+            ? t('exploreCities:ui.citySuburbMap.approxDistricts', '◇ Approx. districts')
+            : hasEstimatedEdges
+              ? t('exploreCities:ui.citySuburbMap.osmNeighbourhoods', 'OSM neighbourhoods')
+              : t('exploreCities:ui.citySuburbMap.osmBoundaries', 'OSM boundaries')}
         </span>
       </div>
 
@@ -559,6 +577,14 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
                 <div key={i} className="w-3.5 h-3.5 rounded-sm" style={{ background: c }} />
               ))}
             </div>
+            {hasEstimatedEdges && (
+              <div className="flex items-center gap-1.5 mt-1.5 max-w-[160px]">
+                <div className="w-4 h-3 rounded-sm border border-dashed border-neutral-500 flex-shrink-0" />
+                <span className="text-[9px] leading-tight text-neutral-500">
+                  {t('exploreCities:ui.citySuburbMap.dashedEdgesEstimated', 'Dashed edges are estimated from nearby places')}
+                </span>
+              </div>
+            )}
           </>
         )}
       </div>
