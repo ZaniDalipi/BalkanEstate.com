@@ -5,7 +5,6 @@ import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataSe
 import { citedSourceUrl } from '../config/officialPriceSources';
 import { getCityGeoData } from './geoDataService';
 import { neighbourhoodsFromFeatures } from './neighbourhoods/neighbourhoodList';
-import { citedSourceUrl } from '../config/officialPriceSources';
 
 /** Cache lifetime: 30 days — research data doesn't change often */
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
