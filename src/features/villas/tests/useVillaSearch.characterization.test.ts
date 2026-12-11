@@ -72,6 +72,7 @@ const row = (overrides: Record<string, unknown> = {}) => ({
 let fetchMock: ReturnType<typeof vi.fn>;
 const respond = (properties: unknown[], opts: { ok?: boolean; status?: number; total?: number } = {}) =>
   fetchMock.mockResolvedValue({
+    headers: new Headers({ 'content-type': 'application/json' }),
     ok: opts.ok ?? true, status: opts.status ?? 200,
     json: async () => ({ properties, ...(opts.total !== undefined ? { pagination: { total: opts.total } } : {}) }),
   });

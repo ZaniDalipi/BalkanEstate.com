@@ -83,6 +83,7 @@ beforeEach(() => {
   searchLocation.mockReset().mockResolvedValue([]);
   dispatch.mockReset();
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    headers: new Headers({ 'content-type': 'application/json' }),
     ok: true,
     json: async () => ({ properties: [rental()] }),
   }));
@@ -194,6 +195,7 @@ describe('useRentalSearch — an AI search handed over from the buy page', () =>
 
   it('starts from every filter the AI search set, and keeps an exact bedroom count', async () => {
     vi.mocked(fetch).mockResolvedValue({
+      headers: new Headers({ 'content-type': 'application/json' }),
       ok: true,
       json: async () => ({ properties: [rental({ id: 'two', beds: 2 }), rental({ id: 'three', beds: 3 })] }),
     } as Response);

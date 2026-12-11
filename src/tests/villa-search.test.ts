@@ -92,6 +92,7 @@ beforeEach(() => {
   searchLocation.mockReset().mockResolvedValue([]);
   dispatch.mockReset();
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    headers: new Headers({ 'content-type': 'application/json' }),
     ok: true,
     json: async () => ({ properties: [villa()], pagination: { total: 1 } }),
   }));

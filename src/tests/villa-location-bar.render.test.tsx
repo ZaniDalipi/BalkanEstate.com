@@ -10,7 +10,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
-vi.mock('react-i18next', () => ({
+vi.mock('react-i18next', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
     useTranslation: () => ({
         t: (key: string, fallback?: unknown) =>
             (typeof fallback === 'string' ? fallback : key.split('.').pop() ?? key),

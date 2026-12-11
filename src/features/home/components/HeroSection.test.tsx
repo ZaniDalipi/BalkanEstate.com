@@ -10,7 +10,8 @@ import ro from '@/src/i18n/locales/ro/home.json';
 
 const h = vi.hoisted(() => ({ total: 55 as number | Error }));
 
-vi.mock('react-i18next', () => ({
+vi.mock('react-i18next', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   useTranslation: () => ({
     t: (key: string, opts?: { count?: number }) => (opts?.count === undefined ? key : `${key}:${opts.count}`),
     i18n: { language: 'en' },

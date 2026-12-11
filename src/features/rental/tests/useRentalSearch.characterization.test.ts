@@ -66,7 +66,7 @@ const row = (overrides: Record<string, unknown> = {}) => ({
 
 let fetchMock: ReturnType<typeof vi.fn>;
 const respond = (properties: unknown[], ok = true) =>
-  fetchMock.mockResolvedValue({ ok, json: async () => ({ properties }) });
+  fetchMock.mockResolvedValue({ ok, headers: new Headers({ 'content-type': 'application/json' }), json: async () => ({ properties }) });
 
 beforeEach(() => {
   h.isAuthenticated = false;

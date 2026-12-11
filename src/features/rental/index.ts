@@ -11,4 +11,3 @@ export { default as RentalHistorySection } from './presentation/components/Renta
 export { default as RentalRulesByCountry } from './presentation/components/RentalRulesByCountry';
 export { default as RentalTermsSection } from './presentation/components/RentalTermsSection';
 export { default as ScheduleViewingModal } from './presentation/components/ScheduleViewingModal';
-export { serializeBounds } from './presentation/hooks/useRentalSearch';

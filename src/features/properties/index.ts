@@ -4,7 +4,8 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { getMyListings, getProperties, getPropertiesBySellerId, getProperty } from './data/propertyApi';
+export { getMyListings, getProperties, getPropertiesBySellerId, getProperty, getSearchListings } from './data/propertyApi';
+export type { SearchListingsQuery } from './data/propertyApi';
 export { propertyKeys } from './data/propertyKeys';
 export { transformBackendProperty } from './domain/propertyFromRecord';
 export type { PropertyRecord } from './domain/propertyRecord';

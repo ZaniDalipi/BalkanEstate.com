@@ -19,3 +19,8 @@ export { applyQueryToFilters } from './domain/queryToFilters';
 export { rememberSearch } from './data/recentSearches';
 export type { Suggestion } from './domain/suggestion';
 export { useUniversalSearch } from './presentation/components/universal/useUniversalSearch';
+export { useListingSearchCore, REGION_VIEW } from './presentation/hooks/listing-search/useListingSearchCore';
+export { useListingFilters } from './presentation/hooks/listing-search/useListingFilters';
+export { useLoadedListings } from './presentation/hooks/listing-search/useLoadedListings';
+export { useListingSaveSearch } from './presentation/hooks/listing-search/useListingSaveSearch';
+export type { FlyTarget } from './domain/mapBounds';
