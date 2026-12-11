@@ -13,13 +13,14 @@ const TermField: React.FC<{ form: FinancingForm }> = ({ form }) => {
   const error = form.validation.ok === false ? form.validation.errors.years : undefined;
   const yrs = t('financing.term.yearsShort', { defaultValue: 'yrs' });
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       <NumberField
         label={t('financing.term.label', { defaultValue: 'How many years will you repay the loan?' })}
         value={form.values.years}
         onChange={(v) => form.set({ years: v })}
         error={error}
         inputMode="numeric"
+        icon="calendar"
         suffix={t('financing.term.years', { defaultValue: 'years' })}
       />
       <ChipGroup
@@ -27,6 +28,7 @@ const TermField: React.FC<{ form: FinancingForm }> = ({ form }) => {
         options={QUICK_YEARS.map((y) => ({ value: y, label: `${y} ${yrs}` }))}
         selected={years}
         onSelect={form.setYears}
+        columns="grid-cols-3 @sm:grid-cols-6"
       />
       {years !== null && years > 30 && years <= 40 && (
         <p className="text-xs text-neutral-700">

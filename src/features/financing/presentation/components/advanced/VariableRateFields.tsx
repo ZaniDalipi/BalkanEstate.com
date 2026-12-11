@@ -6,6 +6,7 @@ import { validateRate } from '../../../domain/validation';
 import type { ReferenceRate } from '../../../domain/rateStructure';
 import type { PanelProps } from './panelTypes';
 import type { RateForm } from '../../hooks/useAdvancedSettings';
+import { GLASS_FIELD, GLASS_FIELD_OK } from '../glassStyles';
 
 type Variable = Extract<RateForm, { kind: 'variable' }>;
 const REFERENCES: ReferenceRate[] = ['EURIBOR_3M', 'EURIBOR_6M', 'EURIBOR_12M', 'OTHER'];
@@ -26,7 +27,7 @@ const VariableRateFields: React.FC<PanelProps & { rate: Variable }> = ({ fmt, fo
         <select
           value={rate.reference}
           onChange={(e) => advanced.setRate({ ...rate, reference: e.target.value as ReferenceRate })}
-          className="mt-1 block w-full min-h-[44px] rounded-xl border border-neutral-300 bg-white px-3 text-base text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+          className={`mt-1 block w-full min-h-[44px] ${GLASS_FIELD} ${GLASS_FIELD_OK}`}
         >
           {REFERENCES.map((r) => <option key={r} value={r}>{refLabel(r)}</option>)}
         </select>
@@ -53,7 +54,7 @@ const VariableRateFields: React.FC<PanelProps & { rate: Variable }> = ({ fmt, fo
           <button
             type="button"
             onClick={() => form.set({ rate: fmt.num(total, 4) })}
-            className="min-h-[44px] rounded-full bg-primary px-4 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="min-h-[44px] rounded-2xl bg-gradient-to-b from-[#2f6fe0] to-primary px-4 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(2,82,205,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             {t('financing.structure.apply', { rate: fmt.pct(total), defaultValue: 'Use {{rate}} in the calculator' })}
           </button>

@@ -3,15 +3,17 @@ import { useTranslation } from 'react-i18next';
 import NumberField from './NumberField';
 import type { FieldError } from '../../../domain/validation';
 import type { PriceSource } from '../../../domain/priceSource';
+import type { EurFormatter } from '../../hooks/useEurFormat';
 
 interface PriceFieldProps {
   value: string;
   onChange: (v: string) => void;
   error?: FieldError;
   source: PriceSource;
+  fmt: EurFormatter;
 }
 
-const PriceField: React.FC<PriceFieldProps> = ({ value, onChange, error, source }) => {
+const PriceField: React.FC<PriceFieldProps> = ({ value, onChange, error, source, fmt }) => {
   const { t } = useTranslation('calculators');
   let hint: string;
   if (source.kind === 'listing') {
@@ -32,6 +34,8 @@ const PriceField: React.FC<PriceFieldProps> = ({ value, onChange, error, source 
       error={error}
       suffix="€"
       placeholder="132.000"
+      icon="home"
+      display={fmt.groupedInput}
     />
   );
 };

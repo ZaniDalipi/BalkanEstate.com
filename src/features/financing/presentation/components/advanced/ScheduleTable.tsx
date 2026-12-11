@@ -24,9 +24,9 @@ const ScheduleTable: React.FC<Props> = ({ view, rows, years, start, fmt }) => {
   };
   const label = (k: string, d: string) => t(`financing.csv.${k}`, { defaultValue: d });
   return (
-    <div className="max-h-96 overflow-auto rounded-2xl border border-neutral-200" tabIndex={0} role="region" aria-label={t('financing.schedule.title', { defaultValue: 'Repayment schedule' })}>
+    <div className="max-h-96 overflow-auto rounded-2xl bg-white/55 ring-1 ring-inset ring-slate-900/[0.06]" tabIndex={0} role="region" aria-label={t('financing.schedule.title', { defaultValue: 'Repayment schedule' })}>
       <table className="w-full text-xs sm:text-sm">
-        <thead className="sticky top-0 bg-white text-neutral-600">
+        <thead className="sticky top-0 bg-white/90 text-neutral-600 backdrop-blur">
           {view === 'annual' ? (
             <tr>
               <th scope="col" className="py-2 px-2 text-left font-semibold">{t('financing.schedule.year', { defaultValue: 'Year' })}</th>

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import NumberField from '../inputs/NumberField';
 import type { OfferField, OfferFormValues } from '../../../domain/offerForm';
 import type { FieldError } from '../../../domain/validation';
+import { GLASS_FIELD, GLASS_FIELD_OK } from '../glassStyles';
 
 const NUMBER_FIELDS: Array<{ key: OfferField; label: string; suffix: string }> = [
   { key: 'loanAmount', label: 'Loan amount', suffix: '€' },
@@ -27,9 +28,9 @@ interface OfferFormProps {
 const OfferForm: React.FC<OfferFormProps> = ({ index, values, errors, onChange, onRemove }) => {
   const { t } = useTranslation('calculators');
   const title = t('financing.offers.offerN', { n: index + 1, defaultValue: 'Offer {{n}}' });
-  const textClass = 'mt-1 block w-full min-h-[44px] rounded-xl border border-neutral-300 bg-white px-3 text-base text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30';
+  const textClass = `mt-1 block ${GLASS_FIELD} ${GLASS_FIELD_OK}`;
   return (
-    <fieldset className="space-y-2.5 rounded-2xl border border-neutral-200 bg-white/80 p-3">
+    <fieldset className="space-y-2.5 rounded-2xl bg-white/55 ring-1 ring-inset ring-slate-900/[0.06] p-3">
       <legend className="px-1 text-sm font-bold text-neutral-900">
         {title} <span className="font-normal text-neutral-600">· {t('financing.offers.userEntered', { defaultValue: 'entered by you' })}</span>
       </legend>

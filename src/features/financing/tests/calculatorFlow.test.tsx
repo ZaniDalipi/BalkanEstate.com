@@ -18,7 +18,11 @@ beforeEach(() => { trackEvent.mockClear(); window.localStorage.clear(); });
 describe('ListingFinancing — simple mode', () => {
   it('starts from the listing price and shows the reference result in EUR', () => {
     render(<ListingFinancing listing={listing} />);
+    // Amounts read with grouping while not being edited; the raw digits come back on focus.
+    expect(priceInput().value).toBe('132,000');
+    fireEvent.focus(priceInput());
     expect(priceInput().value).toBe('132000');
+    fireEvent.blur(priceInput());
     expect(screen.getByText('€512')).toBeInTheDocument();
     expect(screen.getByText('€511.82')).toBeInTheDocument();
     for (const v of ['€105,600', '€153,546', '€179,946']) expect(screen.getAllByText(v).length).toBeGreaterThan(0);
@@ -56,7 +60,7 @@ describe('ListingFinancing — simple mode', () => {
   it('keeps % and € in step for the own money', async () => {
     render(<ListingFinancing listing={listing} />);
     fireEvent.click(screen.getByRole('button', { name: 'financing.down.asAmount' }));
-    expect(downInput().value).toBe('26400');
+    expect(downInput().value).toBe('26,400');
     await userEvent.clear(downInput());
     await userEvent.type(downInput(), '66000');
     // The chip and the synced value under the field.
@@ -93,7 +97,7 @@ describe('ListingFinancing — simple mode', () => {
   it('starts again from the new price when the property changes', () => {
     const { rerender } = render(<ListingFinancing listing={listing} />);
     rerender(<ListingFinancing listing={{ ...listing, id: 'p2', price: 250000 }} />);
-    expect(priceInput().value).toBe('250000');
+    expect(priceInput().value).toBe('250,000');
   });
 
   it('keeps EUR whatever the country, with a currency note only outside the euro', () => {

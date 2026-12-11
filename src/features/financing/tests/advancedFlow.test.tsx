@@ -101,7 +101,7 @@ describe('Explore financing options', () => {
 describe('standalone page', () => {
   it('pre-fills from a shared link with non-sensitive values only', () => {
     render(<MemoryRouter initialEntries={['/mortgage-calculator?fp=200000&fd=25&fy=30&fr=4']}><HomeFinancingPage /></MemoryRouter>);
-    expect((screen.getByLabelText('financing.price.label') as HTMLInputElement).value).toBe('200000');
+    expect((screen.getByLabelText('financing.price.label') as HTMLInputElement).value).toBe('200,000');
     expect((screen.getByLabelText('financing.term.label') as HTMLInputElement).value).toBe('30');
   });
   it('lets the user choose a market without changing the currency', () => {

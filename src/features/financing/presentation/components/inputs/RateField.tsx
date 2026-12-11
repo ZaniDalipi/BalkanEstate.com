@@ -18,8 +18,9 @@ const RateField: React.FC<{ form: FinancingForm }> = ({ form }) => {
         onChange={(rate) => form.set({ rate })}
         error={error}
         suffix="%"
+        icon="landmark"
       />
-      <p className="text-xs text-neutral-700">
+      <p className="flex items-start gap-1.5 text-xs leading-relaxed text-neutral-600">
         {isIllustrative
           ? t('financing.rate.illustrative', { defaultValue: 'Illustrative rate, not a market figure. Enter the annual interest rate offered by your bank.' })
           : t('financing.rate.enterBank', { defaultValue: 'Enter the annual interest rate offered by your bank.' })}

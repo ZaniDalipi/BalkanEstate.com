@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import CostDonut from './CostDonut';
 import { SEGMENT_COLOR } from './segmentColors';
+import { GLASS_CARD } from '../glassStyles';
 import { costSegments, type CostSegment, type CostSegmentId } from '../../../domain/costSegments';
 import type { FinancingModel } from '../../hooks/useFinancingModel';
 import type { EurFormatter } from '../../hooks/useEurFormat';
@@ -24,24 +25,22 @@ const CostChart: React.FC<{ model: FinancingModel; fmt: EurFormatter }> = ({ mod
   };
   const describe = (s: CostSegment) => `${labels[s.id]}: ${fmt.eur(s.amount)} (${fmt.pct(s.sharePct)})`;
   return (
-    <figure className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
+    <figure className={`${GLASS_CARD} flex flex-col items-center gap-5 p-4 @2xl:flex-row @2xl:justify-center @2xl:gap-8`}>
       <CostDonut
         segments={segments}
         centerLabel={t('financing.chart.center', { defaultValue: 'Total cost with financing' })}
         centerValue={fmt.eur(total)}
         describe={describe}
       />
-      <figcaption className="w-full sm:w-auto">
-        <ul className="space-y-2">
+      <figcaption className="w-full @2xl:w-auto @2xl:min-w-64">
+        <ul className="space-y-1">
           {segments.map((s) => (
-            <li key={s.id} className="flex items-center justify-between gap-4 text-sm">
-              <span className="flex items-center gap-2 text-neutral-800">
-                <span aria-hidden="true" className="h-3 w-3 rounded-full flex-shrink-0" style={{ backgroundColor: SEGMENT_COLOR[s.id] }} />
-                {labels[s.id]}
-              </span>
+            <li key={s.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 rounded-xl px-2 py-1.5 text-sm">
+              <span aria-hidden="true" className="h-3 w-3 rounded-full ring-2 ring-white" style={{ backgroundColor: SEGMENT_COLOR[s.id] }} />
+              <span className="text-neutral-800">{labels[s.id]}</span>
               <span className="text-right tabular-nums">
-                <span className="font-semibold text-neutral-900">{fmt.eur(s.amount)}</span>
-                <span className="ml-2 text-neutral-600">{fmt.pct(s.sharePct)}</span>
+                <span className="block font-bold text-neutral-900">{fmt.eur(s.amount)}</span>
+                <span className="block text-xs text-neutral-500">{fmt.pct(s.sharePct)}</span>
               </span>
             </li>
           ))}

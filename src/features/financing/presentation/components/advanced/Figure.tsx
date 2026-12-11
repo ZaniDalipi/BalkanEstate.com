@@ -1,4 +1,5 @@
 import React from 'react';
+import { GLASS_INSET } from '../glassStyles';
 
 /** A label/value row used by the panels' result lists. */
 const Figure: React.FC<{ label: string; value: string; strong?: boolean }> = ({ label, value, strong }) => (
@@ -12,5 +13,5 @@ export default Figure;
 
 /** Short note that says a figure is an assumption or estimate. */
 export const Note: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <p className="rounded-xl bg-neutral-50 px-3 py-2 text-xs leading-relaxed text-neutral-700">{children}</p>
+  <p className={`${GLASS_INSET} px-3 py-2.5 text-xs leading-relaxed text-neutral-700`}>{children}</p>
 );

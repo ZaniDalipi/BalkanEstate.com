@@ -2,6 +2,7 @@ import React, { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FINANCING_COUNTRIES, type FinancingCountry } from '../../domain/countries';
 import { COUNTRY_NAMES } from './countryNames';
+import { GLASS_FIELD, GLASS_FIELD_OK } from './glassStyles';
 
 /** Which market the buyer is looking at. It never changes the currency. */
 const CountrySelect: React.FC<{ value: FinancingCountry | null; onChange: (c: FinancingCountry | null) => void }> = ({ value, onChange }) => {
@@ -16,7 +17,7 @@ const CountrySelect: React.FC<{ value: FinancingCountry | null; onChange: (c: Fi
         id={id}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value === '' ? null : (e.target.value as FinancingCountry))}
-        className="mt-1 block w-full min-h-[44px] rounded-xl border border-neutral-300 bg-white px-3 text-base text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+        className={`mt-1 block w-full min-h-[44px] ${GLASS_FIELD} ${GLASS_FIELD_OK}`}
       >
         <option value="">{t('financing.country.any', { defaultValue: 'Not decided yet' })}</option>
         {FINANCING_COUNTRIES.map((c) => (

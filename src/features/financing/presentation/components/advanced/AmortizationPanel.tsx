@@ -9,6 +9,7 @@ import { useSchedule } from '../../hooks/useSchedule';
 import { useCsvDownload } from '../../hooks/useCsvDownload';
 import { useRefreshing } from '@/src/shared/hooks/useRefreshing';
 import type { PanelProps } from './panelTypes';
+import { GLASS_BUTTON, GLASS_FIELD, GLASS_FIELD_OK } from '../glassStyles';
 
 type View = 'annual' | 'monthly';
 
@@ -50,19 +51,19 @@ const AmortizationPanel: React.FC<PanelProps> = ({ model, fmt, advanced }) => {
             type="month"
             value={startText}
             onChange={(e) => setStartText(e.target.value)}
-            className="mt-1 block min-h-[44px] rounded-xl border border-neutral-300 bg-white px-3 text-base text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            className={`mt-1 block min-h-[44px] ${GLASS_FIELD} ${GLASS_FIELD_OK}`}
           />
         </label>
         <button
           type="button"
           onClick={() => download(t)}
-          className="min-h-[44px] rounded-full border border-primary px-4 text-sm font-semibold text-primary hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className={GLASS_BUTTON}
         >
           {t('financing.schedule.csv', { defaultValue: 'Download CSV (EUR)' })}
         </button>
       </div>
       {refreshing
-        ? <div aria-hidden="true" className="h-64 rounded-2xl bg-neutral-200 animate-shimmer" />
+        ? <div aria-hidden="true" className="h-64 rounded-2xl bg-slate-900/[0.07] animate-shimmer" />
         : <ScheduleTable view={view} rows={schedule.rows} years={years} start={start} fmt={fmt} />}
       <Note>{t('financing.schedule.note', { defaultValue: 'Amounts are estimates in euros. The last payment is adjusted so the loan ends exactly at zero.' })}</Note>
     </div>

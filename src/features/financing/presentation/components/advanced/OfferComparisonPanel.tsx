@@ -6,6 +6,7 @@ import { Note } from './Figure';
 import { blankOffer, MAX_OFFERS, offerFromForm, type OfferFormValues } from '../../../domain/offerForm';
 import { evaluateOffer, offerHighlights, type BankOffer } from '../../../domain/offers';
 import type { PanelProps } from './panelTypes';
+import { GLASS_BUTTON } from '../glassStyles';
 
 /** Up to three offers the user copies from bank documents. Nothing is recommended. */
 const OfferComparisonPanel: React.FC<PanelProps> = ({ model, fmt }) => {
@@ -43,7 +44,7 @@ const OfferComparisonPanel: React.FC<PanelProps> = ({ model, fmt }) => {
         })}
       </div>
       {forms.length < MAX_OFFERS && (
-        <button type="button" onClick={add} className="min-h-[44px] rounded-full border border-primary px-4 text-sm font-semibold text-primary hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+        <button type="button" onClick={add} className={GLASS_BUTTON}>
           {t('financing.offers.add', { defaultValue: 'Add another offer' })}
         </button>
       )}

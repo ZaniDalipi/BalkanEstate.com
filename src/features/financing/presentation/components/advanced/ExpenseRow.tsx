@@ -5,6 +5,7 @@ import { EXPENSE_LABELS, TIMING_LABELS } from './expenseLabels';
 import type { ExpenseFormRow } from '../../../domain/advancedForms';
 import type { ExpenseTiming } from '../../../domain/expenses';
 import type { FieldError } from '../../../domain/validation';
+import { GLASS_BUTTON, GLASS_FIELD, GLASS_FIELD_OK } from '../glassStyles';
 
 const TIMINGS: ExpenseTiming[] = ['upfront', 'financed', 'monthly', 'annual'];
 
@@ -45,7 +46,7 @@ const ExpenseRow: React.FC<ExpenseRowProps> = ({ row, onChange, error, disabledR
           <button
             type="button"
             onClick={() => onChange({ ...row, unit: row.unit === 'pct' ? 'eur' : 'pct' })}
-            className="min-h-[44px] rounded-xl border border-neutral-300 px-3 text-sm font-semibold text-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className={`${GLASS_BUTTON} !min-h-[44px] px-3`}
           >
             {row.unit === 'pct'
               ? t('financing.expenses.useEur', { defaultValue: 'Enter in €' })
@@ -56,7 +57,7 @@ const ExpenseRow: React.FC<ExpenseRowProps> = ({ row, onChange, error, disabledR
             id={`${id}-timing`}
             value={row.timing}
             onChange={(e) => onChange({ ...row, timing: e.target.value as ExpenseTiming })}
-            className="min-h-[44px] rounded-xl border border-neutral-300 bg-white px-3 text-sm text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            className={`${GLASS_FIELD} ${GLASS_FIELD_OK} !w-auto !min-h-[44px] px-3 text-sm`}
           >
             {TIMINGS.map((tm) => <option key={tm} value={tm}>{t(`financing.expenses.timings.${tm}`, { defaultValue: TIMING_LABELS[tm] })}</option>)}
           </select>

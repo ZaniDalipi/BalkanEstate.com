@@ -36,7 +36,7 @@ const ExpensesPanel: React.FC<PanelProps> = ({ model, fmt, advanced }) => {
         ))}
       </ul>
       {expenses.any && (
-        <dl className="divide-y divide-neutral-100 rounded-2xl border border-neutral-200 px-3">
+        <dl className="divide-y divide-neutral-100 rounded-2xl bg-white/55 ring-1 ring-inset ring-slate-900/[0.06] px-3">
           <Figure label={t('financing.expenses.upfrontCash', { defaultValue: 'Total cash needed upfront' })} value={fmt.eur(totals.upfrontCashRequired)} strong />
           <Figure label={t('financing.expenses.monthlyHousing', { defaultValue: 'Monthly payment with recurring costs' })} value={fmt.eur2(totals.monthlyHousingPayment)} />
           <Figure label={t('financing.expenses.borrowingCost', { defaultValue: 'Total cost of borrowing (interest and loan fees)' })} value={fmt.eur(totals.totalBorrowingCost)} />

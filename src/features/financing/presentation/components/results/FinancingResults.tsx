@@ -23,7 +23,7 @@ const FinancingResults: React.FC<FinancingResultsProps> = ({ model, fmt, revisio
   const reduceMotion = useReducedMotion();
   if (model === null) {
     return (
-      <p className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-5 text-center text-sm text-neutral-700">
+      <p className="rounded-3xl border border-dashed border-slate-900/15 bg-white/40 p-6 text-center text-sm text-neutral-700">
         {t('financing.results.incomplete', { defaultValue: 'Fill in the fields to see your estimated monthly payment.' })}
       </p>
     );

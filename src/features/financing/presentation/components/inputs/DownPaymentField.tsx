@@ -32,28 +32,28 @@ const DownPaymentField: React.FC<DownPaymentFieldProps> = ({ form, fmt, result }
   } else if (pct !== null) fact = t('financing.down.share', { pct: fmt.pct(pct), defaultValue: 'You pay {{pct}} of the property price yourself.' });
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-start justify-between gap-3">
-        <NumberField
-          className="flex-1 min-w-0"
-          label={t('financing.down.label', { defaultValue: 'Your own money (down payment)' })}
-          hint={t('financing.down.hint', { defaultValue: 'The amount you pay yourself, without borrowing from the bank.' })}
-          value={values.down}
-          onChange={(down) => form.set({ down })}
-          error={error}
-          suffix={values.downBasis === 'percent' ? '%' : '€'}
-        />
-        <BasisToggle basis={values.downBasis} onChange={form.setDownBasis} />
-      </div>
+    <div className="space-y-2.5">
+      <NumberField
+        label={t('financing.down.label', { defaultValue: 'Your own money (down payment)' })}
+        hint={t('financing.down.hint', { defaultValue: 'The amount you pay yourself, without borrowing from the bank.' })}
+        value={values.down}
+        onChange={(down) => form.set({ down })}
+        error={error}
+        suffix={values.downBasis === 'percent' ? '%' : '€'}
+        icon="moneybag"
+        aside={<BasisToggle basis={values.downBasis} onChange={form.setDownBasis} />}
+        display={values.downBasis === 'amount' ? fmt.groupedInput : undefined}
+      />
       <ChipGroup
         label={t('financing.down.quick', { defaultValue: 'Quick selection of own money' })}
         options={QUICK_PCT.map((p) => ({ value: p, label: `${p}%` }))}
         selected={selectedPct}
         onSelect={form.setDownPct}
+        columns="grid-cols-4 @md:grid-cols-8"
       />
       {result && (
-        <p className="text-sm text-neutral-700" aria-live="polite">
-          <span className="font-semibold tabular-nums">
+        <p className="text-sm leading-snug text-neutral-700" aria-live="polite">
+          <span className="font-bold tabular-nums text-neutral-900">
             {values.downBasis === 'percent' ? fmt.eur(result.downPayment) : fmt.pct(result.downPaymentPct)}
           </span>
           {fact && <span> · {fact}</span>}

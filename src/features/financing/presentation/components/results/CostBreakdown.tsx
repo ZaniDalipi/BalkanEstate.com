@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { FinancingModel } from '../../hooks/useFinancingModel';
 import type { EurFormatter } from '../../hooks/useEurFormat';
+import { GLASS_CARD } from '../glassStyles';
 
 /** Every figure, and the same story in one plain sentence. */
 const CostBreakdown: React.FC<{ model: FinancingModel; fmt: EurFormatter }> = ({ model, fmt }) => {
@@ -25,15 +26,15 @@ const CostBreakdown: React.FC<{ model: FinancingModel; fmt: EurFormatter }> = ({
       <h3 id="financing-breakdown-title" className="text-base font-bold text-neutral-900">
         {t('financing.breakdown.title', { defaultValue: 'Full breakdown' })}
       </h3>
-      <dl className="divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white/80">
+      <dl className={`${GLASS_CARD} divide-y divide-slate-900/[0.06] overflow-hidden`}>
         {rows.map(([label, value, strong]) => (
-          <div key={label} className={`flex items-baseline justify-between gap-4 px-4 py-2.5 ${strong ? 'bg-neutral-50' : ''}`}>
-            <dt className={`text-sm ${strong ? 'font-bold text-neutral-900' : 'text-neutral-700'}`}>{label}</dt>
-            <dd className={`text-right tabular-nums ${strong ? 'text-base font-bold' : 'text-sm font-semibold'} text-neutral-900`}>{value}</dd>
+          <div key={label} className={`flex items-baseline justify-between gap-4 px-4 py-3 ${strong ? 'bg-primary/[0.06]' : ''}`}>
+            <dt className={`min-w-0 text-sm ${strong ? 'font-bold text-neutral-900' : 'text-neutral-700'}`}>{label}</dt>
+            <dd className={`whitespace-nowrap text-right tabular-nums ${strong ? 'text-base font-bold text-primary' : 'text-sm font-semibold text-neutral-900'}`}>{value}</dd>
           </div>
         ))}
       </dl>
-      <p className="text-sm leading-relaxed text-neutral-800">
+      <p className="px-1 text-sm leading-relaxed text-neutral-700">
         {t('financing.breakdown.story', {
           price: fmt.eur(result.propertyPrice), own: fmt.eur(result.downPayment), loan: fmt.eur(totals.financedPrincipal),
           count: result.months / 12, interest: fmt.eur(totals.totalInterest),

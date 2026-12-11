@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Home } from 'lucide-react';
+import { SoftIcon } from '@/src/shared/illustrations';
 import PriceField from './inputs/PriceField';
 import DownPaymentField from './inputs/DownPaymentField';
 import TermField from './inputs/TermField';
@@ -10,6 +10,8 @@ import FinancingOptions from './advanced/FinancingOptions';
 import ScenarioActions from './ScenarioActions';
 import CountryContext from './CountryContext';
 import FinancingDisclaimer from './FinancingDisclaimer';
+import GlassWash from './GlassWash';
+import { GLASS_SHELL, ICON_TILE } from './glassStyles';
 import { useEurFormat } from '../hooks/useEurFormat';
 import { useFinancingForm } from '../hooks/useFinancingForm';
 import { useAdvancedSettings } from '../hooks/useAdvancedSettings';
@@ -41,17 +43,18 @@ const FinancingCalculator: React.FC<FinancingCalculatorProps> = ({ priceSource, 
   const track = useFinancingAnalytics(surface, country, model !== null);
   const wide = layout === 'wide';
   return (
-    <section aria-labelledby="financing-title" className="rounded-3xl border border-neutral-200 bg-white/90 p-4 shadow-sm backdrop-blur sm:p-6 space-y-6">
-      <header className="flex items-center gap-3">
-        <span aria-hidden="true" className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Home className="h-6 w-6" /></span>
+    <section aria-labelledby="financing-title" className={`@container ${GLASS_SHELL} space-y-7 p-4 sm:p-6`}>
+      <GlassWash />
+      <header className="flex items-center gap-3.5">
+        <span aria-hidden="true" className={`${ICON_TILE} h-14 w-14`}><SoftIcon name="calculator" className="h-9 w-9" /></span>
         <div className="min-w-0">
-          <h2 id="financing-title" className="text-xl font-bold text-neutral-900">{t('financing.title', { defaultValue: 'Home Financing Calculator' })}</h2>
-          <p className="text-sm text-neutral-700">{t('financing.subtitle', { defaultValue: 'Understand the real cost of your future home.' })}</p>
+          <h2 id="financing-title" className="text-xl font-bold leading-tight tracking-tight text-neutral-900">{t('financing.title', { defaultValue: 'Home Financing Calculator' })}</h2>
+          <p className="mt-0.5 text-sm text-neutral-600">{t('financing.subtitle', { defaultValue: 'Understand the real cost of your future home.' })}</p>
         </div>
       </header>
-      <div className={wide ? 'grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8' : 'space-y-6'}>
-        <form className="space-y-5" onSubmit={(e) => e.preventDefault()} aria-label={t('financing.inputs', { defaultValue: 'Your financing details' })}>
-          <PriceField value={form.values.price} onChange={(price) => form.set({ price })} error={form.validation.ok === false ? form.validation.errors.price : undefined} source={priceSource} />
+      <div className={wide ? 'grid grid-cols-1 gap-7 @4xl:grid-cols-2 @4xl:gap-8' : 'space-y-7'}>
+        <form className="space-y-6" onSubmit={(e) => e.preventDefault()} aria-label={t('financing.inputs', { defaultValue: 'Your financing details' })}>
+          <PriceField value={form.values.price} onChange={(price) => form.set({ price })} error={form.validation.ok === false ? form.validation.errors.price : undefined} source={priceSource} fmt={fmt} />
           <DownPaymentField form={form} fmt={fmt} result={model?.result ?? null} />
           <TermField form={form} />
           <RateField form={form} />

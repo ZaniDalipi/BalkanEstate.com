@@ -1,4 +1,5 @@
 import React from 'react';
+import { SEGMENT_OFF, SEGMENT_ON, SEGMENT_OPTION, SEGMENT_TRACK } from '../glassStyles';
 
 export interface ChipOption<T extends string | number> {
   value: T;
@@ -10,12 +11,14 @@ interface ChipGroupProps<T extends string | number> {
   options: ReadonlyArray<ChipOption<T>>;
   selected: T | null;
   onSelect: (value: T) => void;
+  /** Grid columns, e.g. 'grid-cols-4 @md:grid-cols-8'. Without it the chips wrap. */
+  columns?: string;
 }
 
-/** Quick selections. Selection is shown by colour and by aria-pressed. */
-function ChipGroup<T extends string | number>({ label, options, selected, onSelect }: ChipGroupProps<T>) {
+/** Quick selections on a glass segmented track. Selection is shown by a raised chip and by aria-pressed. */
+function ChipGroup<T extends string | number>({ label, options, selected, onSelect, columns }: ChipGroupProps<T>) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
+    <div role="group" aria-label={label} className={`${SEGMENT_TRACK} ${columns ? `grid gap-1 ${columns}` : 'flex flex-wrap gap-1'}`}>
       {options.map((o) => {
         const active = o.value === selected;
         return (
@@ -24,9 +27,7 @@ function ChipGroup<T extends string | number>({ label, options, selected, onSele
             type="button"
             aria-pressed={active}
             onClick={() => onSelect(o.value)}
-            className={`min-h-[44px] min-w-[44px] rounded-full px-3 text-sm font-semibold tabular-nums transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
-              active ? 'bg-primary text-white shadow-sm' : 'bg-neutral-100 text-neutral-800 hover:bg-neutral-200'
-            }`}
+            className={`${SEGMENT_OPTION} ${columns ? '' : 'px-3'} ${active ? SEGMENT_ON : SEGMENT_OFF}`}
           >
             {o.label}
           </button>

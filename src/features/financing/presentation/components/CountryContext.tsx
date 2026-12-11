@@ -1,5 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { SoftIcon } from '@/src/shared/illustrations';
+import { GLASS_INSET } from './glassStyles';
 import { COUNTRY_FINANCING, usableStatistics, type FinancingCountry } from '../../domain/countries';
 
 /**
@@ -12,7 +14,9 @@ const CountryContext: React.FC<{ country: FinancingCountry | null; today: string
   const info = COUNTRY_FINANCING[country];
   const stats = usableStatistics(info, today);
   return (
-    <aside className="space-y-1.5 rounded-2xl border border-neutral-200 bg-neutral-50 p-3 text-xs leading-relaxed text-neutral-800">
+    <aside className={`${GLASS_INSET} flex gap-3 p-3.5 text-xs leading-relaxed text-neutral-700`}>
+      <SoftIcon name="globe" className="h-7 w-7 flex-shrink-0" />
+      <div className="min-w-0 space-y-1.5">
       {stats.length === 0 && (
         <p>{t('financing.country.noRates', { defaultValue: 'BalkanEstate does not show a market interest rate for this country yet. Enter the annual interest rate offered by your bank.' })}</p>
       )}
@@ -25,6 +29,7 @@ const CountryContext: React.FC<{ country: FinancingCountry | null; today: string
           {info.centralBank.institution}
         </a>
       </p>
+      </div>
     </aside>
   );
 };
