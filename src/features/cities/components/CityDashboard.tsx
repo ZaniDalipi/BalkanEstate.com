@@ -18,6 +18,7 @@ import { findPlace } from '@/src/features/search/universal/places';
 import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
 import SuburbDetailPanel from './SuburbDetailPanel';
+import { SUBURB_MAP_HEIGHT } from './suburbMapSize';
 import type { SuburbEntry } from '@/src/shared/types/suburb.types';
 
 // Lazy-load the map to avoid SSR issues with Leaflet
@@ -953,7 +954,7 @@ const CityDashboard: React.FC = () => {
           {/* Loading skeleton */}
           {suburbLoading && (
             <div className="animate-pulse space-y-3">
-              <div className="h-64 sm:h-80 md:h-[420px] lg:h-[520px] bg-neutral-100 rounded-xl" />
+              <div className={`${SUBURB_MAP_HEIGHT} bg-neutral-100 rounded-xl`} />
               <div className="grid grid-cols-3 gap-3">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="h-20 bg-neutral-100 rounded-lg" />
@@ -978,10 +979,11 @@ const CityDashboard: React.FC = () => {
               {suburbView === 'map' ? (
                 <div className="flex flex-col lg:flex-row gap-4">
                   {/* Map */}
-                  <div className="flex-1 min-w-0">
+                  {/* Phones: the map runs to the card's edges (-mx-5 = the card's p-5). */}
+                  <div className="flex-1 min-w-0 -mx-5 sm:mx-0">
                     <Suspense
                       fallback={
-                        <div className="h-64 sm:h-80 md:h-[420px] lg:h-[520px] bg-neutral-100 rounded-xl animate-pulse" />
+                        <div className={`${SUBURB_MAP_HEIGHT} rounded-xl animate-shimmer`} />
                       }
                     >
                       <CitySuburbMap

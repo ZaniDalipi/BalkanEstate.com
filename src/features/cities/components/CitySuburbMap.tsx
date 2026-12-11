@@ -27,10 +27,12 @@ import type {
   PathOptions,
   Map as LeafletMap,
 } from 'leaflet';
-import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import { geoJSON as leafletGeoJSON } from 'leaflet';
+import type { Feature, FeatureCollection, Geometry, GeoJsonObject } from 'geojson';
 import { getTileLayer } from '@/config/mapStyles';
 import { tessellateDistricts } from '../utils/districtTessellation';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { SUBURB_MAP_HEIGHT } from './suburbMapSize';
 
 import { useTranslation } from 'react-i18next';
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -169,24 +171,11 @@ function FitBounds({ geoData }: { geoData?: { features: unknown[] } }) {
   const map = useMap() as LeafletMap;
   React.useEffect(() => {
     if (!geoData?.features.length) return;
-    try {
-      const LLib = (
-        window as unknown as {
-          L: { geoJSON: (d: unknown) => { getBounds: () => unknown } };
-        }
-      ).L;
-      if (LLib) {
-        const bounds = LLib.geoJSON(geoData).getBounds();
-        if (bounds)
-          (
-            map as unknown as {
-              fitBounds: (b: unknown, o: unknown) => void;
-            }
-          ).fitBounds(bounds, { padding: [24, 24] });
-      }
-    } catch {
-      // ignore
-    }
+    // Imported from leaflet, not read off `window.L`: the ESM build sets no
+    // global, so the old lookup silently skipped the fit and the
+    // neighbourhoods sat small in the middle of the map at zoom 12.
+    const bounds = leafletGeoJSON(geoData as GeoJsonObject).getBounds();
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24] });
   }, [geoData, map]);
   return null;
 }
@@ -432,7 +421,7 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
 
   if (!suburbs.length) {
     return (
-      <div className="h-64 sm:h-80 lg:h-[500px] flex items-center justify-center bg-neutral-100 rounded-xl">
+      <div className={`${SUBURB_MAP_HEIGHT} flex items-center justify-center bg-neutral-100 rounded-xl`}>
         <p className="text-neutral-400 text-sm">{t('exploreCities:ui.citySuburbMap.noSuburbDataAvailable', 'No suburb data available')}</p>
       </div>
     );
@@ -441,10 +430,12 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
   const usingRealBoundaries = enrichedGeoJSON != null && enrichedGeoJSON.features.length > 0;
   const hasEstimatedEdges = usingRealBoundaries
     && enrichedGeoJSON.features.some(f => f.properties.approximate);
+  // Phones keep the legend only when it explains something on the map.
+  const legendOnPhone = (priceMode === 'official' && hasOfficialData) || hasEstimatedEdges;
 
   return (
     <div
-      className="relative rounded-xl overflow-hidden shadow-md border border-neutral-100 h-64 sm:h-80 md:h-[420px] lg:h-[520px]"
+      className={`relative sm:rounded-xl overflow-hidden sm:shadow-md border-y sm:border border-neutral-100 ${SUBURB_MAP_HEIGHT}`}
     >
       {/* Price-mode toggle */}
       {hasOfficialData && (
@@ -493,6 +484,10 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
       <MapContainer
         center={center}
         zoom={12}
+        // Quarter steps: whole zoom levels double the scale, so fitting the
+        // neighbourhoods left up to half of the map empty.
+        zoomSnap={0.25}
+        zoomDelta={0.5}
         style={{ width: '100%', height: '100%' }}
         scrollWheelZoom={true}
         touchZoom={true}
@@ -546,7 +541,8 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
       </MapContainer>
 
       {/* Legend */}
-      <div className="absolute bottom-4 left-4 z-[1000] bg-white/95 backdrop-blur-sm rounded-xl px-4 py-2.5 shadow border border-neutral-200 pointer-events-none">
+      {/* On phones only what explains the map stays (dashed edges, price scale): the colour swatches are decoration and covered a third of it. */}
+      <div className={`absolute bottom-2 left-2 sm:bottom-4 sm:left-4 z-[1000] bg-white/95 backdrop-blur-sm rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2.5 shadow border border-neutral-200 pointer-events-none ${legendOnPhone ? '' : 'hidden sm:block'}`}>
         {priceMode === 'official' && hasOfficialData ? (
           <>
             <div className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5">
@@ -569,16 +565,16 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
           </>
         ) : (
           <>
-            <div className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5">
+            <div className="hidden sm:block text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5">
               {usingRealBoundaries ? t('exploreCities:ui.citySuburbMap.districts', 'Districts') : t('exploreCities:ui.citySuburbMap.approxDistricts2', 'Approx. districts')}
             </div>
-            <div className="flex flex-wrap gap-1" style={{ maxWidth: 120 }}>
+            <div className="hidden sm:flex flex-wrap gap-1" style={{ maxWidth: 120 }}>
               {PALETTE.map((c, i) => (
                 <div key={i} className="w-3.5 h-3.5 rounded-sm" style={{ background: c }} />
               ))}
             </div>
             {hasEstimatedEdges && (
-              <div className="flex items-center gap-1.5 mt-1.5 max-w-[160px]">
+              <div className="flex items-center gap-1.5 sm:mt-1.5 max-w-[160px]">
                 <div className="w-4 h-3 rounded-sm border border-dashed border-neutral-500 flex-shrink-0" />
                 <span className="text-[9px] leading-tight text-neutral-500">
                   {t('exploreCities:ui.citySuburbMap.dashedEdgesEstimated', 'Dashed edges are estimated from nearby places')}
