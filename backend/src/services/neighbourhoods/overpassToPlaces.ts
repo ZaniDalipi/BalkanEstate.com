@@ -14,6 +14,15 @@ function pickName(tags: Record<string, string>): { name: string; nameEn: string 
   return { name, nameEn: tags['name:en'] ?? tags['name:latin'] ?? null };
 }
 
+/** `population=12 500` / `12,500` → 12500; anything else → null. */
+export function parsePopulation(tag: string | undefined): number | null {
+  if (!tag) return null;
+  const digits = tag.replace(/[\s,.\u00a0]/g, '');
+  if (!/^\d{1,8}$/.test(digits)) return null;
+  const value = parseInt(digits, 10);
+  return value > 0 ? value : null;
+}
+
 function featureArea(feature: GeoJSONFeature): AreaGeometry {
   return feature.geometry as AreaGeometry;
 }
@@ -37,6 +46,7 @@ export function overpassToPlaces(elements: readonly OverpassElement[]): Neighbou
       tier,
       wikipedia: tags.wikipedia ?? null,
       wikidata: tags.wikidata ?? null,
+      population: parsePopulation(tags.population),
     };
 
     if (el.type === 'node') {

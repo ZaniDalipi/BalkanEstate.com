@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { getSuburbData, refreshSuburbData } from '../services/suburbDataService';
+import { getNeighbourhoodFacts } from '../services/neighbourhoodFactsService';
 import { apiLogger } from '../utils/logger';
 import { getParam } from '../utils/validateParams';
 
@@ -66,5 +67,29 @@ export const refreshSuburbDataController = async (req: Request, res: Response): 
     }
 
     res.status(500).json({ success: false, message });
+  }
+};
+
+/**
+ * @desc    Facts about every neighbourhood of a city (area, population,
+ *          amenities from OpenStreetMap; description and photo from the
+ *          Wikipedia/Wikidata pages OSM ties to each neighbourhood)
+ * @route   GET /api/cities/neighbourhood-facts/:city/:country
+ * @access  Public
+ */
+export const getNeighbourhoodFactsController = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const city = decodeURIComponent(getParam(req, 'city'));
+    const country = decodeURIComponent(getParam(req, 'country'));
+    if (!city || !country || city.length > 80 || country.length > 80) {
+      res.status(400).json({ success: false, message: 'City and country are required' });
+      return;
+    }
+
+    const facts = await getNeighbourhoodFacts(city, country);
+    res.json({ success: true, facts });
+  } catch (error: unknown) {
+    apiLogger.error('Error fetching neighbourhood facts:', error);
+    res.status(500).json({ success: false, message: 'Error fetching neighbourhood facts' });
   }
 };

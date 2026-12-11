@@ -122,3 +122,15 @@ function segmentDistance(p: Position, a: Position, b: Position): number {
   const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / lengthSq));
   return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
 }
+
+/** Area in km², holes subtracted (equirectangular; fine at city scale). */
+export function areaKm2(area: AreaGeometry): number {
+  const polygons = area.type === 'Polygon' ? [area.coordinates as Ring[]] : (area.coordinates as Ring[][]);
+  let total = 0;
+  for (const [outer, ...holes] of polygons) {
+    if (!outer || outer.length === 0) continue;
+    const scale = Math.cos((outer[0][1] * Math.PI) / 180) * KM_PER_DEG_LAT * KM_PER_DEG_LAT;
+    total += (Math.abs(ringArea(outer)) - holes.reduce((s, h) => s + Math.abs(ringArea(h)), 0)) * scale;
+  }
+  return Math.max(0, total);
+}

@@ -43,6 +43,14 @@ function isLatin(s: string): boolean {
   return !/[^\u0000-ɏḀ-ỿ]/.test(s);
 }
 
+/** The name the list and the map use for a feature: Latin script, local name kept aside. */
+export function listingName(properties: Record<string, unknown>): { name: string; nameLocal?: string } {
+  const local = String(properties.name ?? '').trim();
+  const english = typeof properties.name_en === 'string' && properties.name_en.trim() ? properties.name_en.trim() : null;
+  const name = english && !isLatin(local) ? english : local;
+  return { name, nameLocal: name !== local ? local : undefined };
+}
+
 function featureCenter(feature: GeoJSONFeature): { lat: number; lng: number } {
   const c = feature.properties.center;
   if (Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number') {
@@ -57,13 +65,11 @@ export function neighbourhoodsFromFeatures(
 ): ListedNeighbourhood[] {
   const listed = features.map(feature => {
     const p = feature.properties;
-    const local = String(p.name ?? '').trim();
-    const english = typeof p.name_en === 'string' && p.name_en.trim() ? p.name_en.trim() : null;
-    const name = english && !isLatin(local) ? english : local;
+    const { name, nameLocal } = listingName(p);
     const center = featureCenter(feature);
     return {
       name,
-      nameLocal: name !== local ? local : undefined,
+      nameLocal,
       center,
       outline: largestOuterRing(feature.geometry as AreaGeometry),
       sourceUrl: sourceUrlFor(p),

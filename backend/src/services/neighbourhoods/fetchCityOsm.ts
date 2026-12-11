@@ -45,7 +45,7 @@ export async function fetchCityLocation(city: string, country: string): Promise<
   return { areaId, center: { lat: parseFloat(best.lat), lng: parseFloat(best.lon) } };
 }
 
-async function runOverpass(query: string, timeoutMs: number): Promise<OverpassElement[]> {
+export async function runOverpass(query: string, timeoutMs: number): Promise<OverpassElement[]> {
   const res = await axios.post(OVERPASS_URL, `data=${encodeURIComponent(query)}`, {
     timeout: timeoutMs,
     headers: { ...HTTP_HEADERS, 'Content-Type': 'application/x-www-form-urlencoded' },

@@ -274,6 +274,26 @@
       "approxDistricts2": "Приближни области",
       "osmNeighbourhoods": "Населби од OSM",
       "dashedEdgesEstimated": "Испрекинатите граници се проценети според околните места"
+    },
+    "neighbourhoodFacts": {
+      "title": "За населбата",
+      "photoOf": "Фотографија: {{name}}",
+      "readOnWikipedia": "Прочитај на Википедија",
+      "population": "Население",
+      "area": "Површина",
+      "estimatedOutline": "Проценети граници",
+      "education": "Училишта",
+      "healthcare": "Здравство",
+      "groceries": "Намирници",
+      "dining": "Кафулиња и ресторани",
+      "parks": "Паркови",
+      "transit": "Постојки",
+      "beaches": "Плажи",
+      "amenitiesUnavailable": "Блиските места во моментов не се достапни.",
+      "loadFailed": "Податоците за населбата не се вчитаа.",
+      "tryAgain": "Обиди се повторно",
+      "noFacts": "Сè уште нема податоци со извор за оваа населба.",
+      "sourceOsm": "Места и површина: © соработниците на OpenStreetMap"
     }
   }
 }

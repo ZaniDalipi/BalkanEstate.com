@@ -289,6 +289,26 @@
       "approxDistricts2": "Approx. districts",
       "osmNeighbourhoods": "OSM neighbourhoods",
       "dashedEdgesEstimated": "Dashed edges are estimated from nearby places"
+    },
+    "neighbourhoodFacts": {
+      "title": "About the neighbourhood",
+      "photoOf": "Photo of {{name}}",
+      "readOnWikipedia": "Read on Wikipedia",
+      "population": "Population",
+      "area": "Area",
+      "estimatedOutline": "Estimated outline",
+      "education": "Schools",
+      "healthcare": "Health",
+      "groceries": "Groceries",
+      "dining": "Cafés & dining",
+      "parks": "Parks",
+      "transit": "Transit stops",
+      "beaches": "Beaches",
+      "amenitiesUnavailable": "Nearby places are not available right now.",
+      "loadFailed": "Could not load neighbourhood facts.",
+      "tryAgain": "Try again",
+      "noFacts": "No sourced facts for this neighbourhood yet.",
+      "sourceOsm": "Places and area: © OpenStreetMap contributors"
     }
   }
 }

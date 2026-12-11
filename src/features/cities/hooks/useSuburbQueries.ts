@@ -3,7 +3,7 @@
  */
 
 import { useQuery } from '@tanstack/react-query';
-import { getSuburbData, getCityImages, getCityGeoData } from '../api/suburbApi';
+import { getSuburbData, getCityImages, getCityGeoData, getNeighbourhoodFacts } from '../api/suburbApi';
 
 const no404Retry = (failureCount: number, error: unknown): boolean => {
   if ((error as { statusCode?: number })?.statusCode === 404) return false;
@@ -18,6 +18,8 @@ export const suburbKeys = {
     [...suburbKeys.all, 'images', city, country] as const,
   geodata: (city: string, country: string) =>
     [...suburbKeys.all, 'geodata', city, country] as const,
+  facts: (city: string, country: string) =>
+    [...suburbKeys.all, 'facts', city, country] as const,
 };
 
 export function useSuburbData(city: string | undefined, country: string | undefined) {
@@ -51,6 +53,19 @@ export function useCityGeoData(city: string | undefined, country: string | undef
     enabled: !!city && !!country,
     staleTime: 7 * 24 * 60 * 60 * 1000,
     gcTime: 30 * 24 * 60 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    retry: no404Retry,
+  });
+}
+
+/** Facts for every neighbourhood of the city; one request serves the whole map. */
+export function useNeighbourhoodFacts(city: string | undefined, country: string | undefined) {
+  return useQuery({
+    queryKey: suburbKeys.facts(city!, country!),
+    queryFn: () => getNeighbourhoodFacts(city!, country!),
+    enabled: !!city && !!country,
+    staleTime: 24 * 60 * 60 * 1000,
+    gcTime: 7 * 24 * 60 * 60 * 1000,
     refetchOnWindowFocus: false,
     retry: no404Retry,
   });

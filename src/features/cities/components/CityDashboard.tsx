@@ -1031,6 +1031,8 @@ const CityDashboard: React.FC = () => {
                         cityAvgPricePerSqm={suburbData.cityAvgPricePerSqm}
                         onClose={() => setSelectedSuburb(null)}
                         onViewListings={(s) => handleViewNeighborhoodListings(s)}
+                        city={params?.city}
+                        country={params?.country}
                       />
                     ) : (
                       <div className="hidden lg:flex h-full flex-col items-center justify-center py-10 text-center border-2 border-dashed border-neutral-200 rounded-xl">

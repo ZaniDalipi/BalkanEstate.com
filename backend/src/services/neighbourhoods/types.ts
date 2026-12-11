@@ -32,6 +32,8 @@ export interface NeighbourhoodPlace {
   /** `wikipedia` / `wikidata` tags: pages OSM itself ties to this place. */
   wikipedia: string | null;
   wikidata: string | null;
+  /** OSM `population` tag, when mapped. */
+  population?: number | null;
 }
 
 /** A neighbourhood ready to draw: its shape and whether that shape is mapped or derived. */

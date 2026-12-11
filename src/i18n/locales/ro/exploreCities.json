@@ -274,6 +274,26 @@
       "approxDistricts2": "Districte aproximative",
       "osmNeighbourhoods": "Cartiere din OSM",
       "dashedEdgesEstimated": "Marginile punctate sunt estimate după locurile din apropiere"
+    },
+    "neighbourhoodFacts": {
+      "title": "Despre cartier",
+      "photoOf": "Fotografie: {{name}}",
+      "readOnWikipedia": "Citește pe Wikipedia",
+      "population": "Populație",
+      "area": "Suprafață",
+      "estimatedOutline": "Contur estimat",
+      "education": "Școli",
+      "healthcare": "Sănătate",
+      "groceries": "Alimentare",
+      "dining": "Cafenele și restaurante",
+      "parks": "Parcuri",
+      "transit": "Stații de transport",
+      "beaches": "Plaje",
+      "amenitiesUnavailable": "Locurile din apropiere nu sunt disponibile acum.",
+      "loadFailed": "Datele cartierului nu s-au putut încărca.",
+      "tryAgain": "Încearcă din nou",
+      "noFacts": "Încă nu există date cu sursă pentru acest cartier.",
+      "sourceOsm": "Locuri și suprafață: © contribuitorii OpenStreetMap"
     }
   }
 }

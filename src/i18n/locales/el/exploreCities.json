@@ -274,6 +274,26 @@
       "approxDistricts2": "Κατά προσέγγιση περιοχές",
       "osmNeighbourhoods": "Γειτονιές από το OSM",
       "dashedEdgesEstimated": "Τα διακεκομμένα όρια εκτιμώνται από κοντινά σημεία"
+    },
+    "neighbourhoodFacts": {
+      "title": "Για τη γειτονιά",
+      "photoOf": "Φωτογραφία: {{name}}",
+      "readOnWikipedia": "Διαβάστε στη Βικιπαίδεια",
+      "population": "Πληθυσμός",
+      "area": "Έκταση",
+      "estimatedOutline": "Εκτιμώμενα όρια",
+      "education": "Σχολεία",
+      "healthcare": "Υγεία",
+      "groceries": "Τρόφιμα",
+      "dining": "Καφέ & φαγητό",
+      "parks": "Πάρκα",
+      "transit": "Στάσεις συγκοινωνίας",
+      "beaches": "Παραλίες",
+      "amenitiesUnavailable": "Τα κοντινά σημεία δεν είναι διαθέσιμα αυτή τη στιγμή.",
+      "loadFailed": "Δεν ήταν δυνατή η φόρτωση των στοιχείων της γειτονιάς.",
+      "tryAgain": "Δοκιμάστε ξανά",
+      "noFacts": "Δεν υπάρχουν ακόμη τεκμηριωμένα στοιχεία για αυτή τη γειτονιά.",
+      "sourceOsm": "Σημεία και έκταση: © συντελεστές του OpenStreetMap"
     }
   }
 }

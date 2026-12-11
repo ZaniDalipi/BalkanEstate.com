@@ -40,3 +40,22 @@ export interface SuburbData {
   officialSourceName?: string;
   officialSourceUrl?: string;
 }
+
+export type AmenityCategory =
+  | 'education' | 'healthcare' | 'groceries' | 'dining' | 'parks' | 'transit' | 'beaches';
+
+/** Facts about one neighbourhood, each from a named source (see backend neighbourhoodFactsService). */
+export interface NeighbourhoodFacts {
+  /** Same name as the suburb entry. */
+  name: string;
+  areaKm2: number;
+  /** True when the outline is estimated, so its area is too. */
+  areaIsEstimated: boolean;
+  population: number | null;
+  populationSource: 'osm' | 'wikidata' | null;
+  /** Counts inside the neighbourhood, from OpenStreetMap; null when unavailable. */
+  amenities: Record<AmenityCategory, number> | null;
+  summaries: Array<{ lang: string; text: string; url: string }>;
+  image: { url: string; pageUrl: string } | null;
+  osmUrl: string;
+}

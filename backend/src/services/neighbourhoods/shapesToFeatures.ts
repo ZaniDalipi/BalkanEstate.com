@@ -17,6 +17,7 @@ export function shapesToFeatures(shapes: readonly NeighbourhoodShape[]): GeoJSON
       center: [place.center.lng, place.center.lat],
       wikipedia: place.wikipedia,
       wikidata: place.wikidata,
+      population: place.population ?? null,
     },
     geometry: geometry as GeoJSONFeature['geometry'],
   }));
