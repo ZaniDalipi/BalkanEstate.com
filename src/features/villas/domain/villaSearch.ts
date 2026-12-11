@@ -1,4 +1,4 @@
-import { initialFilters, type Filters } from '@/src/shared/types';
+import { initialFilters, type Filters, type Property } from '@/src/shared/types';
 
 /** The page is luxury villas; the market is the tabs. */
 export const VILLA_DEFAULTS: Partial<Filters> = { listingType: 'rent', propertyType: 'luxury-villa' };
@@ -64,4 +64,42 @@ export function readVillaDeepLink(search: string): VillaDeepLink {
         // A malformed query string: the unfiltered defaults.
     }
     return { destination, focus };
+}
+
+/**
+ * How many filters are set, for the filter button's badge and the Reset
+ * button. The market counts (Reset clears it too, so "For Sale" must not hide
+ * the Reset that undoes it), and so does a non-default status (on touch it
+ * sits in the filter sheet), and each amenity.
+ */
+export function villaActiveFilterCount(filters: Filters, mode: VillaListingMode): number {
+    const flags = filters as Filters & { hasPool?: boolean; hasGarden?: boolean };
+    let count = 0;
+    if (filters.query && filters.query.trim()) count++;
+    if (filters.country && filters.country !== 'any') count++;
+    if (filters.minPrice != null) count++;
+    if (filters.maxPrice != null) count++;
+    if (filters.beds != null) count++;
+    if (filters.baths != null) count++;
+    if (filters.viewType && filters.viewType !== 'any') count++;
+    if (flags.hasPool === true) count++;
+    if (flags.hasGarden === true) count++;
+    if (filters.furnishing && filters.furnishing !== 'any') count++;
+    if (mode !== 'any') count++;
+    if (filters.saleStatus && filters.saleStatus !== 'available') count++;
+    count += ((filters.amenities as string[] | undefined) ?? []).length;
+    return count;
+}
+
+/** The lowest price among the listed villas ("from €X" in the results bar), if any. */
+export function lowestListedPrice(properties: Property[]): number | null {
+    if (properties.length === 0) return null;
+    const prices = properties.map(p => p.price).filter(Boolean);
+    return prices.length > 0 ? Math.min(...prices) : null;
+}
+
+/** The lowest real price in the whole collection (the hero's "from €X"), if any. */
+export function lowestCollectionPrice(properties: Property[]): number | null {
+    const prices = properties.map(p => p.price).filter((n): n is number => typeof n === 'number' && n > 0);
+    return prices.length > 0 ? Math.min(...prices) : null;
 }

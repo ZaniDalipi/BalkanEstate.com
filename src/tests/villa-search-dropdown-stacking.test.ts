@@ -20,15 +20,15 @@ import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 
-const SOURCE = fs.readFileSync(
-    path.resolve(__dirname, '../features/villas/presentation/pages/VillaSearchPage.tsx'),
-    'utf8',
-);
+// The page is split into parts: the header and the results bar each live in their own file.
+const SOURCE = ['VillaDesktopHeader.tsx', 'VillaResultsBar.tsx']
+    .map(file => fs.readFileSync(path.resolve(__dirname, '../features/villas/presentation/components/page', file), 'utf8'))
+    .join('\n');
 
 /** Read a Tailwind z-index off the element carrying `marker`. */
 const zIndexNear = (marker: string): number => {
     const at = SOURCE.indexOf(marker);
-    expect(at, `"${marker}" is no longer in VillaSearchPage`).toBeGreaterThan(-1);
+    expect(at, `"${marker}" is no longer in the villas page`).toBeGreaterThan(-1);
 
     // The rest of the class list the marker sits in, so a z-index further down
     // the file cannot stand in for one this element does not have.

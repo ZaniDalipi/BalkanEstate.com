@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { initialFilters } from '@/src/shared/types';
 import {
-  MAX_DESTINATION_LENGTH, initialVillaFilters, isVillaFormSearchActive, readVillaDeepLink, villaListLocks, villaMarket, villaSaveFilters,
+  MAX_DESTINATION_LENGTH, initialVillaFilters, lowestCollectionPrice, lowestListedPrice, villaActiveFilterCount, isVillaFormSearchActive, readVillaDeepLink, villaListLocks, villaMarket, villaSaveFilters,
 } from '../domain/villaSearch';
 
 describe('readVillaDeepLink', () => {
@@ -40,5 +40,22 @@ describe('villa filters', () => {
     const filters = { ...initialFilters, query: 'Budva', beds: 3 };
     expect(villaSaveFilters(filters, 'sale', false)).toEqual({ ...filters, propertyType: 'luxury-villa', listingType: 'sale' });
     expect(villaSaveFilters(filters, 'any', true)).toEqual({ ...initialFilters, propertyType: 'luxury-villa', listingType: 'any' });
+  });
+});
+
+describe('villa counts and prices', () => {
+  it('counts each set filter, the market, a non-default status and each amenity', () => {
+    const base = initialVillaFilters('');
+    expect(villaActiveFilterCount(base, 'any')).toBe(0);
+    expect(villaActiveFilterCount({ ...base, query: 'Budva', beds: 3, saleStatus: 'all', amenities: ['pool', 'sea_view'] }, 'sale')).toBe(6);
+    expect(villaActiveFilterCount({ ...base, hasPool: true } as typeof base, 'any')).toBe(1);
+  });
+
+  it('reads the lowest price of the list and of the collection', () => {
+    const villas = [{ price: 900 }, { price: 0 }, { price: 450 }] as Parameters<typeof lowestListedPrice>[0];
+    expect(lowestListedPrice(villas)).toBe(450);
+    expect(lowestListedPrice([])).toBeNull();
+    expect(lowestCollectionPrice(villas)).toBe(450);
+    expect(lowestCollectionPrice([{ price: 0 }] as Parameters<typeof lowestCollectionPrice>[0])).toBeNull();
   });
 });
