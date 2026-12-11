@@ -320,6 +320,40 @@
       "tryAgain": "Try again",
       "noFacts": "No sourced facts for this neighbourhood yet.",
       "sourceOsm": "Places and area: © OpenStreetMap contributors"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Neighbourhoods",
+      "viewsLabel": "Neighbourhood views",
+      "loading": "Loading neighbourhoods",
+      "subtitle": "Every neighbourhood of {{city}}, grouped by price",
+      "filterLabel": "Filter neighbourhoods by price",
+      "emptyTier": "No {{tier}} neighbourhoods in this city.",
+      "showAll": "Show all neighbourhoods",
+      "filters": {
+        "all": "All",
+        "premium": "Premium",
+        "midrange": "Mid-range",
+        "affordable": "Affordable"
+      },
+      "stats": {
+        "neighbourhoods": "Neighbourhoods",
+        "cityAvg": "City avg /m²",
+        "priceRange": "Price range /m²",
+        "avgGrowth": "Avg growth"
+      },
+      "card": {
+        "avgPrice": "Avg. price /m²",
+        "yoyGrowth": "YoY growth",
+        "rentalYield": "Rental yield",
+        "daysOnMarket": "Days on market",
+        "demand": "Demand",
+        "demand_high": "High",
+        "demand_medium": "Moderate",
+        "demand_low": "Low",
+        "listings": "{{count}} listings",
+        "showOnMap": "Show {{name}} on the map",
+        "viewListings": "View listings"
+      }
     }
   }
 }

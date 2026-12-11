@@ -305,6 +305,40 @@
       "tryAgain": "Pokušaj ponovo",
       "noFacts": "Još nema podataka s izvorom za ovo naselje.",
       "sourceOsm": "Mjesta i površina: © saradnici OpenStreetMapa"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Naselja",
+      "viewsLabel": "Prikazi naselja",
+      "loading": "Učitavanje naselja",
+      "subtitle": "Sva naselja grada {{city}}, grupisana po cijeni",
+      "filterLabel": "Filtriraj naselja po cijeni",
+      "emptyTier": "Nema naselja u kategoriji {{tier}} u ovom gradu.",
+      "showAll": "Prikaži sva naselja",
+      "filters": {
+        "all": "Sva",
+        "premium": "Premium",
+        "midrange": "Srednja klasa",
+        "affordable": "Pristupačna"
+      },
+      "stats": {
+        "neighbourhoods": "Naselja",
+        "cityAvg": "Prosjek grada /m²",
+        "priceRange": "Raspon cijena /m²",
+        "avgGrowth": "Prosječan rast"
+      },
+      "card": {
+        "avgPrice": "Prosj. cijena /m²",
+        "yoyGrowth": "Godišnji rast",
+        "rentalYield": "Prinos od zakupa",
+        "daysOnMarket": "Dana na tržištu",
+        "demand": "Potražnja",
+        "demand_high": "Visoka",
+        "demand_medium": "Umjerena",
+        "demand_low": "Niska",
+        "listings": "Oglasa: {{count}}",
+        "showOnMap": "Prikaži {{name}} na mapi",
+        "viewListings": "Pogledaj oglase"
+      }
     }
   }
 }

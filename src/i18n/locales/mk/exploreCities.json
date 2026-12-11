@@ -305,6 +305,40 @@
       "tryAgain": "Обиди се повторно",
       "noFacts": "Сè уште нема податоци со извор за оваа населба.",
       "sourceOsm": "Места и површина: © соработниците на OpenStreetMap"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Населби",
+      "viewsLabel": "Прикази на населби",
+      "loading": "Се вчитуваат населбите",
+      "subtitle": "Сите населби во {{city}}, групирани по цена",
+      "filterLabel": "Филтрирај населби по цена",
+      "emptyTier": "Нема населби од категоријата {{tier}} во овој град.",
+      "showAll": "Прикажи ги сите населби",
+      "filters": {
+        "all": "Сите",
+        "premium": "Премиум",
+        "midrange": "Средна класа",
+        "affordable": "Достапни"
+      },
+      "stats": {
+        "neighbourhoods": "Населби",
+        "cityAvg": "Просек на градот /m²",
+        "priceRange": "Распон на цени /m²",
+        "avgGrowth": "Просечен раст"
+      },
+      "card": {
+        "avgPrice": "Прос. цена /m²",
+        "yoyGrowth": "Годишен раст",
+        "rentalYield": "Принос од кирија",
+        "daysOnMarket": "Денови на пазар",
+        "demand": "Побарувачка",
+        "demand_high": "Висока",
+        "demand_medium": "Умерена",
+        "demand_low": "Ниска",
+        "listings": "Огласи: {{count}}",
+        "showOnMap": "Прикажи го {{name}} на мапата",
+        "viewListings": "Види огласи"
+      }
     }
   }
 }

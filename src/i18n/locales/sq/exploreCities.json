@@ -305,6 +305,40 @@
       "tryAgain": "Provo përsëri",
       "noFacts": "Ende nuk ka të dhëna me burim për këtë lagje.",
       "sourceOsm": "Vendet dhe sipërfaqja: © kontribuuesit e OpenStreetMap"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Lagjet",
+      "viewsLabel": "Pamjet e lagjeve",
+      "loading": "Po ngarkohen lagjet",
+      "subtitle": "Të gjitha lagjet e {{city}}, të grupuara sipas çmimit",
+      "filterLabel": "Filtro lagjet sipas çmimit",
+      "emptyTier": "Nuk ka lagje {{tier}} në këtë qytet.",
+      "showAll": "Shfaq të gjitha lagjet",
+      "filters": {
+        "all": "Të gjitha",
+        "premium": "Premium",
+        "midrange": "Mesatare",
+        "affordable": "Të përballueshme"
+      },
+      "stats": {
+        "neighbourhoods": "Lagje",
+        "cityAvg": "Mesatarja e qytetit /m²",
+        "priceRange": "Diapazoni i çmimeve /m²",
+        "avgGrowth": "Rritja mesatare"
+      },
+      "card": {
+        "avgPrice": "Çmimi mes. /m²",
+        "yoyGrowth": "Rritja vjetore",
+        "rentalYield": "Rendimenti i qirasë",
+        "daysOnMarket": "Ditë në treg",
+        "demand": "Kërkesa",
+        "demand_high": "E lartë",
+        "demand_medium": "Mesatare",
+        "demand_low": "E ulët",
+        "listings": "{{count}} njoftime",
+        "showOnMap": "Shfaq {{name}} në hartë",
+        "viewListings": "Shiko njoftimet"
+      }
     }
   }
 }

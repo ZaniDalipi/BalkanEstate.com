@@ -174,7 +174,8 @@ function FitBounds({ geoData }: { geoData?: { features: unknown[] } }) {
     // Imported from leaflet, not read off `window.L`: the ESM build sets no
     // global, so the old lookup silently skipped the fit and the
     // neighbourhoods sat small in the middle of the map at zoom 12.
-    const bounds = leafletGeoJSON(geoData as GeoJsonObject).getBounds();
+    // Our feature collection is plain GeoJSON; its local type is looser than leaflet's.
+    const bounds = leafletGeoJSON(geoData as unknown as GeoJsonObject).getBounds();
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24] });
   }, [geoData, map]);
   return null;

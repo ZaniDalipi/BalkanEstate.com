@@ -1,8 +1,7 @@
-import React, { useEffect, useState, Suspense, lazy } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCityMarketData, useCitiesByCountry } from '../hooks/useCityQueries';
 import { useSuburbData, useCityImages, useCityGeoData } from '../hooks/useSuburbQueries';
-import DataFreshness from './DataFreshness';
 import { useCityPriceHistory, useEconomicIndicators } from '../hooks/useCityInsights';
 import { officialPriceSummary } from '../utils/priceHistoryChart';
 import { isNotFoundError } from '@/src/shared/api';
@@ -17,12 +16,9 @@ import { searchLocation } from '@/services/osmService';
 import { findPlace } from '@/src/features/search/universal/places';
 import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
-import SuburbDetailPanel from './SuburbDetailPanel';
-import { SUBURB_MAP_HEIGHT } from './suburbMapSize';
+import NeighbourhoodsSection from './neighbourhoods/NeighbourhoodsSection';
 import type { SuburbEntry } from '@/src/shared/types/suburb.types';
 
-// Lazy-load the map to avoid SSR issues with Leaflet
-const CitySuburbMap = lazy(() => import('./CitySuburbMap'));
 import {
   MapPinIcon,
   GlobeAltIcon,
@@ -63,8 +59,6 @@ const CityDashboard: React.FC = () => {
   const params = cityParam && countryParam ? { city: cityParam, country: countryParam } : null;
   const [showListingPrice, setShowListingPrice] = useState(false);
   const [showOfficialPrice, setShowOfficialPrice] = useState(false);
-  const [suburbView, setSuburbView] = useState<'map' | 'list'>('map');
-  const [selectedSuburb, setSelectedSuburb] = useState<SuburbEntry | null>(null);
 
   const { data: city, isLoading, error } = useCityMarketData(params?.city, params?.country);
   const { data: countryCities } = useCitiesByCountry(params?.country);
@@ -885,198 +879,19 @@ const CityDashboard: React.FC = () => {
         </div>
 
         {/* ── Explore Neighborhoods ───────────────────────────────────────── */}
-        <div className="bg-white rounded-xl shadow-md border border-neutral-100 p-5 sm:p-6 mb-8">
-          {/* Section header */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
-            <div className="flex flex-col gap-1">
-              <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                <SoftIcon name="pin" className="w-6 h-6 flex-shrink-0" />
-                {t('exploreCities:ui.cityDashboard.exploreNeighborhoods', 'Explore Neighborhoods')}
-              </h3>
-              {suburbData && (
-                <div className="flex flex-col gap-1 items-start">
-                  <span className={`text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full w-fit ${
-                    suburbData.dataSource === 'research'
-                      ? 'bg-blue-50 text-blue-600 border border-blue-200'
-                      : suburbData.dataSource === 'gemini'
-                        ? 'bg-violet-50 text-violet-600 border border-violet-200'
-                        : 'bg-amber-50 text-amber-600 border border-amber-200'
-                  }`}>
-                    {suburbData.dataSource === 'research'
-                      ? t('exploreCities:ui.cityDashboard.marketResearchData', '◈ Market Research Data')
-                      : suburbData.dataSource === 'gemini'
-                        ? t('exploreCities:ui.cityDashboard.balkanestateAiAnalysis2', '✦ BalkanEstate AI Analysis')
-                        : t('exploreCities:ui.cityDashboard.estimatedDataUpdating', 'Estimated data · updating…')}
-                  </span>
-                  {suburbData.officialSourceName && suburbData.officialSourceUrl && (
-                    <a
-                      href={suburbData.officialSourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[11px] text-blue-500 hover:text-blue-700 hover:underline transition-colors"
-                      title={t('exploreCities:ui.cityDashboard.viewOfficialDataSource', 'View official data source')}
-                    >
-                      {t('exploreCities:ui.cityDashboard.dataAnchoredTo', 'Data anchored to')} {suburbData.officialSourceName} ↗
-                    </a>
-                  )}
-                  {/* When these numbers were pulled, so a reader can tell this
-                      week's market from last quarter's. */}
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <DataFreshness fetchedAt={suburbData.lastUpdated} />
-                    {cityGeoData?.fetchedAt && (
-                      <DataFreshness
-                        fetchedAt={cityGeoData.fetchedAt}
-                        sourceLabel="OpenStreetMap"
-                      />
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-            {/* Tab switcher */}
-            <div className="flex gap-1 bg-neutral-100 rounded-xl p-1 w-fit">
-              {(['map', 'list'] as const).map((view) => (
-                <button
-                  key={view}
-                  onClick={() => setSuburbView(view)}
-                  className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
-                    suburbView === view
-                      ? 'bg-white text-primary shadow-sm'
-                      : 'text-neutral-500 hover:text-neutral-700'
-                  }`}
-                >
-                  {view === 'map' ? t('exploreCities:ui.cityDashboard.interactiveMap', 'Interactive Map') : t('exploreCities:ui.cityDashboard.listView', 'List View')}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Loading skeleton */}
-          {suburbLoading && (
-            <div className="animate-pulse space-y-3">
-              <div className={`${SUBURB_MAP_HEIGHT} bg-neutral-100 rounded-xl`} />
-              <div className="grid grid-cols-3 gap-3">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-20 bg-neutral-100 rounded-lg" />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Error state */}
-          {!suburbLoading && suburbError && (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
-              <SoftIcon name="globe" className="w-12 h-12 mb-3 flex-shrink-0" />
-              <p className="text-neutral-500 text-sm">
-                {t('exploreCities:ui.cityDashboard.neighborhoodDataIsBeingPrepared', 'Neighborhood data is being prepared. Check back soon.')}
-              </p>
-            </div>
-          )}
-
-          {/* Content */}
-          {!suburbLoading && !suburbError && suburbData && suburbData.suburbs.length > 0 && (
-            <>
-              {suburbView === 'map' ? (
-                <div className="flex flex-col lg:flex-row gap-4">
-                  {/* Map */}
-                  {/* Phones: the map runs to the card's edges (-mx-5 = the card's p-5). */}
-                  <div className="flex-1 min-w-0 -mx-5 sm:mx-0">
-                    <Suspense
-                      fallback={
-                        <div className={`${SUBURB_MAP_HEIGHT} rounded-xl animate-shimmer`} />
-                      }
-                    >
-                      <CitySuburbMap
-                        suburbs={suburbData.suburbs}
-                        cityAvgPricePerSqm={suburbData.cityAvgPricePerSqm}
-                        selectedSuburb={selectedSuburb}
-                        onSuburbSelect={setSelectedSuburb}
-                        geoData={cityGeoData?.boundaries}
-                        officialAvgPrice={bisLatestPrice ?? undefined}
-                        officialSource={hasBIS ? 'BIS' : undefined}
-                      />
-                    </Suspense>
-                  </div>
-
-                  {/* Mobile hint (shown only when nothing selected) */}
-                  {!selectedSuburb && (
-                    <p className="lg:hidden text-xs text-neutral-400 text-center -mt-1 mb-1 flex items-center justify-center gap-1">
-                      <SoftIcon name="pin" className="w-4 h-4 flex-shrink-0" />
-                      {t('exploreCities:ui.cityDashboard.tapANeighbourhoodOnThe', 'Tap a neighbourhood on the map for details')}
-                    </p>
-                  )}
-
-                  {/* Detail panel */}
-                  <div className="w-full lg:w-72 flex-shrink-0">
-                    {selectedSuburb ? (
-                      <SuburbDetailPanel
-                        suburb={selectedSuburb}
-                        cityAvgPricePerSqm={suburbData.cityAvgPricePerSqm}
-                        onClose={() => setSelectedSuburb(null)}
-                        onViewListings={(s) => handleViewNeighborhoodListings(s)}
-                        city={params?.city}
-                        country={params?.country}
-                      />
-                    ) : (
-                      <div className="hidden lg:flex h-full flex-col items-center justify-center py-10 text-center border-2 border-dashed border-neutral-200 rounded-xl">
-                        <SoftIcon name="pin" className="w-12 h-12 mb-2 flex-shrink-0" />
-                        <p className="text-sm font-medium text-neutral-500">{t('exploreCities:ui.cityDashboard.clickANeighborhood', 'Click a neighborhood')}</p>
-                        <p className="text-xs text-neutral-400 mt-1">{t('exploreCities:ui.cityDashboard.toSeeDetailedStats', 'to see detailed stats')}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                /* List view grid */
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {suburbData.suburbs.map((suburb) => {
-                    const vsAvg = suburb.stats.priceVsCityAvg;
-                    const isSelected = selectedSuburb?.name === suburb.name;
-                    return (
-                      <button
-                        key={suburb.name}
-                        onClick={() => {
-                          setSelectedSuburb(isSelected ? null : suburb);
-                          setSuburbView('map');
-                        }}
-                        className={`text-left p-4 rounded-xl border transition-all ${
-                          isSelected
-                            ? 'border-primary/40 bg-primary/5 shadow-sm'
-                            : 'border-neutral-100 bg-neutral-50 hover:border-primary/20 hover:bg-primary/5'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-bold text-neutral-900 truncate">{suburb.name}</span>
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-neutral-200 text-neutral-600 flex-shrink-0">
-                            #{suburb.rank}
-                          </span>
-                        </div>
-                        <div className="text-base font-black text-neutral-900 mb-1">
-                          €{suburb.stats.avgPricePerSqm.toLocaleString()}/m²
-                        </div>
-                        <div className={`text-[11px] font-semibold mb-2 ${vsAvg > 0 ? 'text-red-500' : vsAvg < 0 ? 'text-green-600' : 'text-neutral-500'}`}>
-                          {vsAvg > 0 ? `+${vsAvg}%` : `${vsAvg}%`} {t('exploreCities:ui.cityDashboard.vsCityAvg', 'vs city avg')}
-                        </div>
-                        <div className="flex items-center justify-between text-[11px] text-neutral-500">
-                          <span>+{suburb.stats.priceGrowthYoY}{t('exploreCities:ui.cityDashboard.yoy', '% YoY')}</span>
-                          <span>{suburb.stats.demandScore}/100 demand</span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          )}
-
-          {/* Empty state (no suburbs for this city) */}
-          {!suburbLoading && !suburbError && (!suburbData || suburbData.suburbs.length === 0) && (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
-              <SoftIcon name="pin" className="w-12 h-12 mb-3 flex-shrink-0" />
-              <p className="text-neutral-500 text-sm">{t('exploreCities:ui.cityDashboard.noNeighborhoodDataAvailableFor', 'No neighborhood data available for')} {city.city} {t('exploreCities:ui.cityDashboard.yet', 'yet.')}</p>
-            </div>
-          )}
-        </div>
+        <NeighbourhoodsSection
+          cityName={city.city}
+          city={params?.city}
+          country={params?.country}
+          suburbData={suburbData}
+          isLoading={suburbLoading}
+          hasError={!!suburbError}
+          geoData={cityGeoData?.boundaries}
+          geoFetchedAt={cityGeoData?.fetchedAt}
+          officialAvgPrice={bisLatestPrice ?? undefined}
+          officialSource={hasBIS ? 'BIS' : undefined}
+          onViewListings={handleViewNeighborhoodListings}
+        />
 
         {/* Price Estimator - What different apartment sizes cost */}
         <div className="bg-white rounded-xl shadow-md border border-neutral-100 p-5 sm:p-6 mb-8">

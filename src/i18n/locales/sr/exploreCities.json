@@ -305,6 +305,40 @@
       "tryAgain": "Покушај поново",
       "noFacts": "Још нема података са извором за ово насеље.",
       "sourceOsm": "Места и површина: © сарадници OpenStreetMap-а"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Насеља",
+      "viewsLabel": "Прикази насеља",
+      "loading": "Учитавање насеља",
+      "subtitle": "Сва насеља града {{city}}, груписана по цени",
+      "filterLabel": "Филтрирај насеља по цени",
+      "emptyTier": "Нема насеља у категорији {{tier}} у овом граду.",
+      "showAll": "Прикажи сва насеља",
+      "filters": {
+        "all": "Сва",
+        "premium": "Премијум",
+        "midrange": "Средња класа",
+        "affordable": "Приступачна"
+      },
+      "stats": {
+        "neighbourhoods": "Насеља",
+        "cityAvg": "Просек града /m²",
+        "priceRange": "Распон цена /m²",
+        "avgGrowth": "Просечан раст"
+      },
+      "card": {
+        "avgPrice": "Прос. цена /m²",
+        "yoyGrowth": "Годишњи раст",
+        "rentalYield": "Принос од закупа",
+        "daysOnMarket": "Дана на тржишту",
+        "demand": "Потражња",
+        "demand_high": "Висока",
+        "demand_medium": "Умерена",
+        "demand_low": "Ниска",
+        "listings": "Огласа: {{count}}",
+        "showOnMap": "Прикажи {{name}} на мапи",
+        "viewListings": "Погледај огласе"
+      }
     }
   }
 }

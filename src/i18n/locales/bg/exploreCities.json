@@ -305,6 +305,40 @@
       "tryAgain": "Опитай отново",
       "noFacts": "Все още няма данни с източник за този квартал.",
       "sourceOsm": "Места и площ: © сътрудниците на OpenStreetMap"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Квартали",
+      "viewsLabel": "Изгледи на кварталите",
+      "loading": "Зареждане на кварталите",
+      "subtitle": "Всички квартали на {{city}}, групирани по цена",
+      "filterLabel": "Филтрирай кварталите по цена",
+      "emptyTier": "Няма квартали от категория {{tier}} в този град.",
+      "showAll": "Покажи всички квартали",
+      "filters": {
+        "all": "Всички",
+        "premium": "Премиум",
+        "midrange": "Среден клас",
+        "affordable": "Достъпни"
+      },
+      "stats": {
+        "neighbourhoods": "Квартали",
+        "cityAvg": "Средно за града /m²",
+        "priceRange": "Ценови диапазон /m²",
+        "avgGrowth": "Среден ръст"
+      },
+      "card": {
+        "avgPrice": "Ср. цена /m²",
+        "yoyGrowth": "Годишен ръст",
+        "rentalYield": "Доходност от наем",
+        "daysOnMarket": "Дни на пазара",
+        "demand": "Търсене",
+        "demand_high": "Високо",
+        "demand_medium": "Умерено",
+        "demand_low": "Ниско",
+        "listings": "Обяви: {{count}}",
+        "showOnMap": "Покажи {{name}} на картата",
+        "viewListings": "Виж обявите"
+      }
     }
   }
 }

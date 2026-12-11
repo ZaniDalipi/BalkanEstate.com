@@ -305,6 +305,40 @@
       "tryAgain": "Pokušaj ponovno",
       "noFacts": "Još nema podataka s izvorom za ovu četvrt.",
       "sourceOsm": "Mjesta i površina: © suradnici OpenStreetMapa"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Četvrti",
+      "viewsLabel": "Prikazi četvrti",
+      "loading": "Učitavanje četvrti",
+      "subtitle": "Sve četvrti grada {{city}}, grupirane po cijeni",
+      "filterLabel": "Filtriraj četvrti po cijeni",
+      "emptyTier": "Nema četvrti u kategoriji {{tier}} u ovom gradu.",
+      "showAll": "Prikaži sve četvrti",
+      "filters": {
+        "all": "Sve",
+        "premium": "Premium",
+        "midrange": "Srednja klasa",
+        "affordable": "Pristupačne"
+      },
+      "stats": {
+        "neighbourhoods": "Četvrti",
+        "cityAvg": "Prosjek grada /m²",
+        "priceRange": "Raspon cijena /m²",
+        "avgGrowth": "Prosječan rast"
+      },
+      "card": {
+        "avgPrice": "Prosj. cijena /m²",
+        "yoyGrowth": "Godišnji rast",
+        "rentalYield": "Prinos od najma",
+        "daysOnMarket": "Dana na tržištu",
+        "demand": "Potražnja",
+        "demand_high": "Visoka",
+        "demand_medium": "Umjerena",
+        "demand_low": "Niska",
+        "listings": "Oglasa: {{count}}",
+        "showOnMap": "Prikaži {{name}} na karti",
+        "viewListings": "Pogledaj oglase"
+      }
     }
   }
 }

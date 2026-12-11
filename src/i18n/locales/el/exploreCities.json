@@ -305,6 +305,40 @@
       "tryAgain": "Δοκιμάστε ξανά",
       "noFacts": "Δεν υπάρχουν ακόμη τεκμηριωμένα στοιχεία για αυτή τη γειτονιά.",
       "sourceOsm": "Σημεία και έκταση: © συντελεστές του OpenStreetMap"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Γειτονιές",
+      "viewsLabel": "Προβολές γειτονιών",
+      "loading": "Φόρτωση γειτονιών",
+      "subtitle": "Όλες οι γειτονιές της πόλης {{city}}, ομαδοποιημένες κατά τιμή",
+      "filterLabel": "Φιλτράρισμα γειτονιών κατά τιμή",
+      "emptyTier": "Δεν υπάρχουν γειτονιές της κατηγορίας {{tier}} σε αυτή την πόλη.",
+      "showAll": "Εμφάνιση όλων των γειτονιών",
+      "filters": {
+        "all": "Όλες",
+        "premium": "Premium",
+        "midrange": "Μεσαίες",
+        "affordable": "Οικονομικές"
+      },
+      "stats": {
+        "neighbourhoods": "Γειτονιές",
+        "cityAvg": "Μ.Ο. πόλης /m²",
+        "priceRange": "Εύρος τιμών /m²",
+        "avgGrowth": "Μέση αύξηση"
+      },
+      "card": {
+        "avgPrice": "Μέση τιμή /m²",
+        "yoyGrowth": "Ετήσια αύξηση",
+        "rentalYield": "Απόδοση ενοικίου",
+        "daysOnMarket": "Ημέρες στην αγορά",
+        "demand": "Ζήτηση",
+        "demand_high": "Υψηλή",
+        "demand_medium": "Μέτρια",
+        "demand_low": "Χαμηλή",
+        "listings": "Αγγελίες: {{count}}",
+        "showOnMap": "Εμφάνιση της περιοχής {{name}} στον χάρτη",
+        "viewListings": "Δείτε αγγελίες"
+      }
     }
   }
 }

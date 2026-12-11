@@ -305,6 +305,40 @@
       "tryAgain": "Încearcă din nou",
       "noFacts": "Încă nu există date cu sursă pentru acest cartier.",
       "sourceOsm": "Locuri și suprafață: © contribuitorii OpenStreetMap"
+    },
+    "neighbourhoodCards": {
+      "viewCards": "Cartiere",
+      "viewsLabel": "Vizualizări cartiere",
+      "loading": "Se încarcă cartierele",
+      "subtitle": "Toate cartierele din {{city}}, grupate după preț",
+      "filterLabel": "Filtrează cartierele după preț",
+      "emptyTier": "Nu există cartiere {{tier}} în acest oraș.",
+      "showAll": "Arată toate cartierele",
+      "filters": {
+        "all": "Toate",
+        "premium": "Premium",
+        "midrange": "Medii",
+        "affordable": "Accesibile"
+      },
+      "stats": {
+        "neighbourhoods": "Cartiere",
+        "cityAvg": "Media orașului /m²",
+        "priceRange": "Interval de prețuri /m²",
+        "avgGrowth": "Creștere medie"
+      },
+      "card": {
+        "avgPrice": "Preț mediu /m²",
+        "yoyGrowth": "Creștere anuală",
+        "rentalYield": "Randament chirie",
+        "daysOnMarket": "Zile pe piață",
+        "demand": "Cerere",
+        "demand_high": "Ridicată",
+        "demand_medium": "Moderată",
+        "demand_low": "Scăzută",
+        "listings": "Anunțuri: {{count}}",
+        "showOnMap": "Arată {{name}} pe hartă",
+        "viewListings": "Vezi anunțurile"
+      }
     }
   }
 }
