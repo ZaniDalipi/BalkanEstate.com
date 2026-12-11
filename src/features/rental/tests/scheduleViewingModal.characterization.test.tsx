@@ -11,10 +11,15 @@ import type { Property } from '@/types';
 
 const h = vi.hoisted(() => ({ apiRequest: vi.fn() }));
 
-vi.mock('@/src/infrastructure/api', async (importOriginal) => ({
-  ...(await importOriginal<Record<string, unknown>>()),
-  apiRequest: (...a: unknown[]) => h.apiRequest(...a),
-}));
+// The availability GET goes through the real client (onto the stubbed fetch); the POST is mocked.
+vi.mock('@/src/infrastructure/api', async (importOriginal) => {
+  const real = await importOriginal<{ apiRequest: (endpoint: string, opts?: { method?: string }) => Promise<unknown> }>();
+  return {
+    ...real,
+    apiRequest: (endpoint: string, opts?: { method?: string }) =>
+      (opts?.method ? h.apiRequest(endpoint, opts) : real.apiRequest(endpoint, opts)),
+  };
+});
 
 const translate = (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key);
 vi.mock('react-i18next', () => ({
@@ -41,7 +46,7 @@ const availability = (overrides: Record<string, unknown> = {}) => ({
 
 beforeEach(() => {
   h.apiRequest.mockReset().mockResolvedValue({});
-  fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => availability() });
+  fetchMock = vi.fn().mockResolvedValue({ ok: true, headers: new Headers({ 'content-type': 'application/json' }), json: async () => availability() });
   vi.stubGlobal('fetch', fetchMock);
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -106,7 +111,7 @@ describe('ScheduleViewingModal', () => {
   });
 
   it('falls back to the listing\'s own visit hours when availability cannot be fetched', async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 500, json: async () => ({}) });
+    fetchMock.mockResolvedValue({ ok: false, status: 500, headers: new Headers({ 'content-type': 'application/json' }), json: async () => ({}) });
     open({ ...property, visitAvailability: { enabled: true, days: [0, 1, 2, 3, 4, 5, 6], startTime: '09:00', endTime: '10:00', slotDurationMinutes: 20 } } as unknown as Property);
     fireEvent.click(await screen.findByText(tomorrowLabel()));
     expect(screen.getAllByRole('button', { name: /AM$/ }).map(b => b.textContent)).toEqual(['9:00 AM', '9:20 AM', '9:40 AM']);
