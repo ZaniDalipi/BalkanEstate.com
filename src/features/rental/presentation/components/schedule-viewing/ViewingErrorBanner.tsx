@@ -4,7 +4,7 @@ import type { ScheduleViewingState } from '../../hooks/schedule-viewing/useSched
 
 /** The error above the content, dismissible. */
 const ViewingErrorBanner: React.FC<{ v: ScheduleViewingState }> = ({ v }) => {
-    const { t, error, setError } = v;
+    const { error, setError } = v;
     return (
             <div className="mx-5 mt-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-2">
                 <SoftIcon name="warning" className="w-5 h-5 flex-shrink-0" />

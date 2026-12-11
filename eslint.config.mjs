@@ -35,9 +35,11 @@ export const MIGRATED = [
   'src/features/open-houses',
   'src/features/properties',
   'src/features/property-details',
+  'src/features/rental',
   'src/features/room-styler',
   'src/features/valuation',
   'src/features/videos',
+  'src/features/villas',
   'src/features/map/measurement',
   'src/infrastructure',
 ];
@@ -83,6 +85,8 @@ const LEGACY_EXCEPTIONS = [
   'services/apiService',
   // search (B6c): listing filter helpers and the AI client; see TRANSITIONAL_LEGACY.
   'utils/bedroomFilter', 'utils/featureMatchRequest', 'services/geminiService',
+  // rental + villas (B6d): the shared glass button; see TRANSITIONAL_LEGACY.
+  'components/ui/liquid-glass-button',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

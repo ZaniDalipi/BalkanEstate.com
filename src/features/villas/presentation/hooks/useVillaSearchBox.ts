@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Filters, Property } from '@/types';
 import type { FlyTarget, Suggestion } from '@/src/features/search';
 import { applyQueryToFilters } from '@/src/features/search';
-import { resolveVillaSearchTarget } from '../../data/villaSearchTarget';
+import { resolveVillaSearchTarget } from '../flows/villaSearchTarget';
 import { VILLA_DEFAULTS, villaMarket, type VillaDeepLink, type VillaListingMode } from '../../domain/villaSearch';
 
 interface VillaSearchBoxInput {

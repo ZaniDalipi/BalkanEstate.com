@@ -5,7 +5,7 @@ import type { ScheduleViewingState } from '../../hooks/schedule-viewing/useSched
 
 /** Step 1: the viewing hours, the owner's notes, a date and a time. */
 const ViewingDateTimeStep: React.FC<{ v: ScheduleViewingState }> = ({ v }) => {
-    const { t, availability, availableDates, selectedDate, setSelectedDate, setSelectedTime, timeSlots, selectedTime, setError } = v;
+    const { t, availability, availableDates, selectedDate, setSelectedDate, setSelectedTime, timeSlots, selectedTime } = v;
     return (
         <div className="space-y-5">
             {/* Availability schedule summary */}

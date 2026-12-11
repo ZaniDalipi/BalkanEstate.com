@@ -97,6 +97,7 @@ const TRANSITIONAL_LEGACY = {
   'config/mapStyles': 'map tile styles, shared with the map feature; moves to src/infrastructure in B9',
   'config/legacyCloudinary': 'URLs of photos still on Cloudinary, moves to src/infrastructure/media in B9',
   'utils/priceUtils': 'price-drop display helpers, shared with src/components/property; move to src/shared in B9',
+  'components/ui/liquid-glass-button': 'shared glass button, moves to src/shared/components in B9',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -155,6 +156,16 @@ const MODULES = [
     'lib/utils', 'components/shared/DefaultAvatar', 'components/shared/AchievementsSection', 'components/shared/StarRating',
     'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Decorative3D',
     'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
+  ]),
+  frontendFeature('rental', [
+    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/slug',
+    'utils/balkanLocations', 'utils/bedroomFilter', 'services/apiService', 'services/geminiService', 'services/osmService',
+    'components/shared/DefaultAvatar', 'components/shared/Footer', 'components/shared/Toast', 'components/ui/liquid-glass-button',
+  ]),
+  frontendFeature('villas', [
+    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/slug',
+    'utils/balkanLocations', 'utils/propertyUtils', 'services/geminiService', 'services/osmService',
+    'components/shared/DefaultAvatar', 'components/shared/Footer', 'components/shared/Toast', 'components/ui/liquid-glass-button',
   ]),
   frontendFeature('credentials', ['constants', 'constants/phoneCountryCodes']),
   frontendFeature('account', [
