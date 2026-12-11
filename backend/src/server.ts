@@ -153,6 +153,7 @@ import { startMonthlyResetWorker } from './workers/monthlyResetWorker';
 import { startTrialManagementJob } from './jobs/trialManagementJob';
 import { startCityMarketDataUpdateJob } from './jobs/updateCityMarketData';
 import { ensureAllFeaturedCitiesExist } from './services/cityMarketDataService';
+import { removeDuplicateCities } from './services/cityDuplicateCleanup';
 import { runScoreBackfill } from './jobs/scoreBackfillJob';
 import { initializePushService } from './services/pushNotificationService';
 
@@ -190,9 +191,11 @@ setupPropertySocket(io);
 connectDB().then(() => {
   // Seed any cities added to FEATURED_CITIES that aren't yet in the DB.
   // Safe to call every startup — skips cities that already exist.
-  ensureAllFeaturedCitiesExist().catch(err =>
-    serverLogger.error('Failed to seed featured cities:', err)
-  );
+  // Duplicates first (and the unique index that keeps them out), then seeding.
+  removeDuplicateCities()
+    .catch(err => serverLogger.error('Failed to remove duplicate cities:', err))
+    .then(() => ensureAllFeaturedCitiesExist())
+    .catch(err => serverLogger.error('Failed to seed featured cities:', err));
   // Cloudinary → R2, once, in the background (only with MEDIA_MIGRATE_ON_START=true).
   void startAutoMediaMigration();
 });
