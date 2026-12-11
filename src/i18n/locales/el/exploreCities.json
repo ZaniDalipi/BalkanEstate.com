@@ -240,7 +240,18 @@
       "current": "Τρέχουσα",
       "quarterlyObservations": "τριμηνιαίες παρατηρήσεις",
       "source": "Πηγή:",
-      "estimatedFromRegionalComparableCities": "εκτίμηση από συγκρίσιμες πόλεις της περιοχής"
+      "estimatedFromRegionalComparableCities": "εκτίμηση από συγκρίσιμες πόλεις της περιοχής",
+      "inProgress": "σε εξέλιξη",
+      "recordedQuarter": "Καταγράφηκε από το BalkanEstate",
+      "readings": "Μετρήσεις: {{count}}",
+      "estimatedQuarter": "Εκτίμηση",
+      "quartersRecorded": "Καταγεγραμμένα τρίμηνα: {{count}}",
+      "chartLabel": "Τριμηνιαία τιμή ανά m² για {{city}}",
+      "loadError": "Δεν ήταν δυνατή η φόρτωση του ιστορικού τιμών.",
+      "retry": "Δοκιμάστε ξανά",
+      "retrying": "Νέα προσπάθεια…",
+      "notTracked": "Δεν έχουμε ακόμη ιστορικό τιμών για {{city}}.",
+      "browseCities": "Δείτε άλλες πόλεις"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Οικονομικό πλαίσιο —",

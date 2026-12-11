@@ -325,9 +325,7 @@ async function getOfficialCityPrice(city: string, country: string): Promise<City
   return {
     pricePerSqm: fallbackPrice,
     officialSourceName: sourceInfo.name,
-    officialSourceUrl: sourceInfo.bisSeriesId
-      ? `https://fred.stlouisfed.org/series/${sourceInfo.bisSeriesId}`
-      : sourceInfo.url,
+    officialSourceUrl: citedSourceUrl(country) ?? '',
   };
 }
 

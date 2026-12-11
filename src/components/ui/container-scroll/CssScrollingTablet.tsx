@@ -26,7 +26,7 @@ export const CssScrollingTablet: React.FC<{ titleComponent: React.ReactNode; chi
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      <div className="py-10 md:py-40 w-full relative" style={{ perspective: '1000px' }}>
+      <div className="pt-10 pb-16 md:py-40 w-full relative" style={{ perspective: '1000px' }}>
         <div className="tablet-scroll-rise max-w-5xl mx-auto text-center">{titleComponent}</div>
         <motion.div className="tablet-anchor" style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}>
           <TabletCard

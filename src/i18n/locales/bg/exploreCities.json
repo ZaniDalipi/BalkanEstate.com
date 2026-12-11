@@ -240,7 +240,18 @@
       "current": "Текуща",
       "quarterlyObservations": "тримесечни наблюдения",
       "source": "Източник:",
-      "estimatedFromRegionalComparableCities": "оценено по сравними градове в региона"
+      "estimatedFromRegionalComparableCities": "оценено по сравними градове в региона",
+      "inProgress": "в ход",
+      "recordedQuarter": "Записано от BalkanEstate",
+      "readings": "Измервания: {{count}}",
+      "estimatedQuarter": "Оценено",
+      "quartersRecorded": "Записани тримесечия: {{count}}",
+      "chartLabel": "Тримесечна цена на m² за {{city}}",
+      "loadError": "Не успяхме да заредим историята на цените.",
+      "retry": "Опитайте отново",
+      "retrying": "Повторен опит…",
+      "notTracked": "Все още нямаме история на цените за {{city}}.",
+      "browseCities": "Разгледайте други градове"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Икономически контекст —",

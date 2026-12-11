@@ -240,7 +240,18 @@
       "current": "Aktuale",
       "quarterlyObservations": "vëzhgime tremujore",
       "source": "Burimi:",
-      "estimatedFromRegionalComparableCities": "vlerësuar nga qytete të krahasueshme rajonale"
+      "estimatedFromRegionalComparableCities": "vlerësuar nga qytete të krahasueshme rajonale",
+      "inProgress": "në vazhdim",
+      "recordedQuarter": "Regjistruar nga BalkanEstate",
+      "readings": "Lexime: {{count}}",
+      "estimatedQuarter": "Vlerësuar",
+      "quartersRecorded": "Tremujorë të regjistruar: {{count}}",
+      "chartLabel": "Çmimi tremujor për m² në {{city}}",
+      "loadError": "Nuk arritëm të ngarkojmë historikun e çmimeve.",
+      "retry": "Provo përsëri",
+      "retrying": "Duke provuar përsëri…",
+      "notTracked": "Nuk kemi ende historik çmimesh për {{city}}.",
+      "browseCities": "Shfleto qytete të tjera"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Konteksti ekonomik —",

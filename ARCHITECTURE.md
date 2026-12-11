@@ -330,6 +330,73 @@ Two triggers and two audiences:
 | `monthly` | cron `0 9 2 * *` | ≥ 25 days since the last **delivered** whole-audience digest | everyone |
 | `manual` | `POST /api/cities/market-digest/run` (admin) | none — but an empty digest is still never sent | everyone |
 
+### Quarterly price history — kept for good
+
+`CityMarketData` holds only today's price and snapshots expire after two
+years, so each city's price is also **recorded by quarter and never deleted**.
+
+```
+updateAllCityMarketData()  (refresh job: 1st & 15th)
+  └── recordCityPriceSample()          services/cityPriceQuarterService.ts
+        ├── mergeSample · summarizeSamples   utils/cityPriceQuarters.ts (pure)
+        └── CityPriceQuarter                 one row per city per quarter (UTC)
+              avg · median · min · max · closing €/m², avg rental yield, readings
+backfillCityPriceQuartersIfEmpty()     once, on a deployment with no rows yet:
+                                       seeds past quarters from CityMarketSnapshot
+
+GET /api/cities/history/:city/:country      getCityPriceHistory (cityHistoryService)
+  └── mergeCityPriceHistory(estimated, recorded)   utils/mergeCityPriceHistory.ts
+        recorded quarters win; older quarters are the BIS index or the synthetic
+        curve, rescaled to meet the first recorded quarter → last 32 quarters
+
+CityDashboard → price-history/PriceHistorySection
+  └── PriceHistoryChart → Header · Plot (+ Tooltip) · Footer
+        maths in src/features/cities/utils/priceHistoryChart.ts
+```
+
+Key decisions:
+- **One reading per city per day** (the later wins): a manual refresh, a
+  restart or a second backfill never over-weights a quarter.
+- **Each reading keeps its basis**: `live` (official source fetched now),
+  `research` (the stored research figure) or `unknown` (backfilled snapshot).
+- **Recorded quarters are marked, not blended in silently.** Each point says
+  `recorded`; the chart draws a dot for it (hollow while the quarter is still
+  running) and the tooltip says "Recorded by BalkanEstate" or "Estimated".
+- **"Official BIS" figures leave recorded quarters out**
+  (`officialPriceSummary`), so our own readings are never labelled BIS.
+- **No invented history, no invented numbers.** `city`/`country` must be place
+  names (`getPlaceParam`, 400 otherwise); a city missing from `CityMarketData`
+  is a 404, not a made-up curve. Points carry no transaction counts — we have
+  none.
+- **Checked where it enters the app.** `getCityPriceHistory` (frontend api)
+  passes the response through `sanitizeCityPriceHistory`
+  (`src/shared/utils/validation.ts`): bad quarters are dropped, the recorded
+  count is recomputed, only an https source link is kept; a response that is
+  not a price history becomes an error.
+- **Never a dead end.** `PriceHistorySection` shimmers while loading; a failed
+  request shows "Try again" (`role="alert"`), a 404 says the city has no
+  history and links to the other cities. The route sits in a
+  `QueryErrorBoundary`.
+
+### Official price sources
+
+Every "Source" link next to a city or country price comes from one registry,
+`backend/src/config/officialPriceSources.ts` (`citedSourceUrl(country)`): the
+FRED copy of the BIS series where the BIS publishes one, otherwise the
+statistics office's own property/dwelling price page. The valuation page's
+list (`src/features/valuation/data/officialMarketData.ts`) uses the same pages.
+
+- **BIS covers six of our countries**: BG, GR, HR, MK, RO, RS. Albania,
+  Bosnia and Herzegovina, Montenegro and Kosovo have no BIS series, so their
+  sources never say "BIS". FRED IDs are the nominal series `Q{ISO2}N628BIS`.
+- **Links are checked by opening them** (status, final address, page title;
+  a real browser for sites that block scripts). A link that only reaches a
+  homepage is replaced by the page that has the prices. Last checked
+  2026-12-10: insse.ro (Romania) and stat.si (Slovenia) could not be reached
+  from the check, the Bank of Greece blocks automated visits.
+- `official-price-sources.test.ts` and `valuation-official-sources.test.ts`
+  pin the registry; change them together with the links.
+
 ### Saved places — following a city
 
 ```

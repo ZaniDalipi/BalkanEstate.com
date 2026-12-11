@@ -56,7 +56,7 @@ export const JsScrollingTablet: React.FC<{
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      <div className="py-10 md:py-40 w-full relative" style={{ perspective: '1000px' }}>
+      <div className="pt-10 pb-16 md:py-40 w-full relative" style={{ perspective: '1000px' }}>
         <Header translate={translate} titleComponent={titleComponent} />
         <div ref={cardRef}>
           <Card rotate={rotate} scale={scale} tiltX={tiltX} tiltY={tiltY} promote={onScreen}>
