@@ -5,7 +5,9 @@ import Property from '../models/Property';
 import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../utils/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
+import { citedSourceUrl } from '../config/officialPriceSources';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';
+import { recordCityPriceSample } from './cityPriceQuarterService';
 
 // Type for lean documents (plain objects without Mongoose methods)
 export type CityMarketDataLean = FlattenMaps<ICityMarketData> & { _id: string };
@@ -320,6 +322,8 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
   avgPricePerSqm: number;
   officialSourceName: string;
   officialSourceUrl: string;
+  /** 'live' when fetched from the official source now, 'research' for the static figure. */
+  basis: 'live' | 'research';
 }> {
   const staticPrice = CITY_RESEARCH_PRICES[city] ?? COUNTRY_FALLBACK_RESEARCH[country] ?? 900;
   const sourceInfo = getOfficialSourceInfo(country);
@@ -331,6 +335,7 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
         avgPricePerSqm: live.pricePerSqm,
         officialSourceName: live.sourceName,
         officialSourceUrl: live.sourceUrl,
+        basis: 'live',
       };
     }
   } catch {
@@ -340,9 +345,8 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
   return {
     avgPricePerSqm: staticPrice,
     officialSourceName: sourceInfo.name,
-    officialSourceUrl: sourceInfo.bisSeriesId
-      ? `https://fred.stlouisfed.org/series/${sourceInfo.bisSeriesId}`
-      : sourceInfo.url,
+    officialSourceUrl: citedSourceUrl(country) ?? '',
+    basis: 'research',
   };
 }
 
@@ -689,7 +693,7 @@ export async function updateAllCityMarketData(): Promise<void> {
           }
 
           // Always override avgPricePerSqm with authoritative research/BIS data — never trust Gemini for prices
-          const { avgPricePerSqm, officialSourceName, officialSourceUrl } =
+          const { avgPricePerSqm, officialSourceName, officialSourceUrl, basis } =
             await getAuthoritativePrice(cityInfo.city, cityInfo.country);
 
           // Merge: Gemini provides market-wide metrics; calculated provides live listing stats.
@@ -722,6 +726,17 @@ export async function updateAllCityMarketData(): Promise<void> {
             marketData,
             { upsert: true, new: true }
           );
+
+          // Add this reading to the city's quarterly price history (never throws).
+          await recordCityPriceSample({
+            city: cityInfo.city,
+            country: cityInfo.country,
+            countryCode: cityInfo.countryCode,
+            pricePerSqm: avgPricePerSqm,
+            rentalYield: typeof marketData.rentalYield === 'number' ? marketData.rentalYield : undefined,
+            basis,
+            source: officialSourceName,
+          });
 
           updatedCount++;
           apiLogger.info(`✅ Updated market data for ${cityInfo.city}, ${cityInfo.country}`);

@@ -254,7 +254,18 @@
       "quarterlyObservations": "quarterly observations",
       "source": "Source:",
       "fredBisResidentialPropertyPrice": "FRED · BIS Residential Property Price Index ↗",
-      "estimatedFromRegionalComparableCities": "estimated from regional comparable cities"
+      "estimatedFromRegionalComparableCities": "estimated from regional comparable cities",
+      "inProgress": "in progress",
+      "recordedQuarter": "Recorded by BalkanEstate",
+      "readings": "Readings: {{count}}",
+      "estimatedQuarter": "Estimated",
+      "quartersRecorded": "Quarters recorded: {{count}}",
+      "chartLabel": "Quarterly price per m² for {{city}}",
+      "loadError": "We couldn't load the price history.",
+      "retry": "Try again",
+      "retrying": "Retrying…",
+      "notTracked": "We don't have price history for {{city}} yet.",
+      "browseCities": "Browse other cities"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Economic Context —",

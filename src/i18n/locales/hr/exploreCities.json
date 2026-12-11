@@ -239,7 +239,18 @@
       "current": "Trenutačna",
       "quarterlyObservations": "tromjesečnih opažanja",
       "source": "Izvor:",
-      "estimatedFromRegionalComparableCities": "procijenjeno na temelju usporedivih gradova u regiji"
+      "estimatedFromRegionalComparableCities": "procijenjeno na temelju usporedivih gradova u regiji",
+      "inProgress": "u tijeku",
+      "recordedQuarter": "Zabilježio BalkanEstate",
+      "readings": "Očitanja: {{count}}",
+      "estimatedQuarter": "Procijenjeno",
+      "quartersRecorded": "Zabilježena tromjesečja: {{count}}",
+      "chartLabel": "Tromjesečna cijena po m² za {{city}}",
+      "loadError": "Nismo mogli učitati povijest cijena.",
+      "retry": "Pokušaj ponovno",
+      "retrying": "Ponovni pokušaj…",
+      "notTracked": "Još nemamo povijest cijena za {{city}}.",
+      "browseCities": "Pogledaj druge gradove"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Gospodarski kontekst —",

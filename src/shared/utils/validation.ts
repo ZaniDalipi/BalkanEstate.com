@@ -3,6 +3,7 @@
 // country/city gazetteer along with it.
 import { normalizePlaceName } from '@/shared/geo/normalize';
 import type { FloorplanSpot } from '@/shared/types/property.types';
+import type { CityPriceHistory, QuarterlyPricePoint } from '@/shared/types/cityInsights.types';
 import {
   COMPLETION_YEAR_HORIZON,
   MIN_COMPLETION_YEAR,
@@ -1013,72 +1014,73 @@ export function validateDockApp(app: { id?: unknown; name?: unknown; icon?: unkn
   return { isValid: true };
 }
 
-// ─── Dates (dd/mm/yyyy) and clock times (hh:mm, 24-hour) ─────────────────────
+const PRICE_HISTORY_SOURCES: ReadonlyArray<CityPriceHistory['dataSource']> = ['bis', 'estimated'];
+const PERIOD_PATTERN = /^(\d{4})-Q([1-4])$/;
 
 /**
- * A field check with a translation key (`common:validation.<code>`) and its
- * values, so a form can show the reason in the visitor's language; `error`
- * is the English text, also the `defaultValue`.
+ * The shape of a city price history response (`GET /cities/history/:city/:country`).
+ * Checked at the API-ingestion boundary; individual points are cleaned by
+ * `sanitizeCityPriceHistory`.
  */
-export interface FieldCheck extends ValidationResult {
-  code?: 'dateIncomplete' | 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'timeInvalid';
-  params?: Record<string, string | number>;
-}
-
-const fail = (code: NonNullable<FieldCheck['code']>, error: string, params?: FieldCheck['params']): FieldCheck =>
-  ({ isValid: false, code, error, ...(params ? { params } : {}) });
-
-const pad2 = (n: number) => String(n).padStart(2, '0');
-const dmyOf = (d: Date) => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
-const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-
-/**
- * A date typed as dd/mm/yyyy: complete, real (no 31/04, no 29/02/2027) and,
- * when given, between `min` and `max` (whole days, local time). Empty is valid
- * — pair it with a "required" check where the date is needed.
- */
-export function validateDmyDate(value: string, range: { min?: Date; max?: Date } = {}): FieldCheck {
-  const v = (value ?? '').trim();
-  if (v === '') return { isValid: true };
-  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
-  if (!m) return fail('dateIncomplete', 'Enter the date as dd/mm/yyyy');
-  const [day, month, year] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const date = new Date(year, month - 1, day);
-  // new Date() rolls 31/04 into May; a real date keeps its day and month.
-  if (month < 1 || month > 12 || date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
-    return fail('dateNotReal', "This date doesn't exist. Check the day and the month.");
+export function validateCityPriceHistory(data: unknown): ValidationResult {
+  if (!data || typeof data !== 'object') return { isValid: false, error: 'Price history must be an object' };
+  const { city, country, dataSource, history } = data as Record<string, unknown>;
+  if (typeof city !== 'string' || typeof country !== 'string') {
+    return { isValid: false, error: 'Price history is missing its city' };
   }
-  if (range.min && date < startOfDay(range.min)) {
-    return fail('dateTooEarly', 'Choose {{date}} or later', { date: dmyOf(range.min) });
+  if (!PRICE_HISTORY_SOURCES.includes(dataSource as CityPriceHistory['dataSource'])) {
+    return { isValid: false, error: 'Price history has an unknown source' };
   }
-  if (range.max && date > startOfDay(range.max)) {
-    return fail('dateTooLate', 'Choose {{date}} or earlier', { date: dmyOf(range.max) });
-  }
+  if (!Array.isArray(history)) return { isValid: false, error: 'Price history has no quarters' };
   return { isValid: true };
 }
 
-/** A clock time hh:mm on a 24-hour clock, 00:00–23:59. Empty is valid. */
-export function validateClockTime(value: string): FieldCheck {
-  const v = (value ?? '').trim();
-  if (v === '') return { isValid: true };
-  return /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? { isValid: true } : fail('timeInvalid', 'Enter the time as hh:mm, from 00:00 to 23:59');
-}
-
-/** Digits only (no minus, no decimal, no "e"), at most `maxDigits` of them. */
-export function digitsOnly(value: string, maxDigits: number): string {
-  return (value ?? '').replace(/\D/g, '').slice(0, maxDigits);
+/** One quarter from the API, or undefined when it isn't a usable price point. */
+export function sanitizeQuarterlyPricePoint(point: unknown): QuarterlyPricePoint | undefined {
+  if (!point || typeof point !== 'object') return undefined;
+  const { period, pricePerSqm, indexValue, recorded, sampleCount, complete } = point as Record<string, unknown>;
+  const match = typeof period === 'string' ? PERIOD_PATTERN.exec(period) : null;
+  if (!match) return undefined;
+  if (typeof pricePerSqm !== 'number' || !Number.isFinite(pricePerSqm) || pricePerSqm <= 0) return undefined;
+  return {
+    period: period as string,
+    year: Number(match[1]),
+    quarter: Number(match[2]),
+    pricePerSqm,
+    indexValue: typeof indexValue === 'number' && Number.isFinite(indexValue) ? indexValue : 0,
+    recorded: recorded === true,
+    ...(typeof sampleCount === 'number' && Number.isInteger(sampleCount) && sampleCount > 0 ? { sampleCount } : {}),
+    ...(typeof complete === 'boolean' ? { complete } : {}),
+  };
 }
 
 /**
- * A typed web address with its scheme filled in: "bank.com/a" →
- * "https://bank.com/a". http(s) is kept; another scheme ("javascript:") is
- * returned as it is so an http(s) check refuses it. Mirrors
- * backend/src/utils/withHttps.ts.
+ * A price history response made safe to render: unusable quarters dropped,
+ * one point per quarter in time order, the recorded count recomputed from the
+ * points, and the source link kept only when it is an https URL. Returns null
+ * when the response isn't a price history at all.
  */
-export function withHttps(raw: string): string {
-  const v = (raw ?? '').trim();
-  if (v === '' || /^https?:\/\//i.test(v)) return v;
-  if (v.startsWith('//')) return `https:${v}`;
-  if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)) return v;
-  return `https://${v}`;
+export function sanitizeCityPriceHistory(data: unknown): CityPriceHistory | null {
+  if (!validateCityPriceHistory(data).isValid) return null;
+  const raw = data as Record<string, unknown> & { history: unknown[] };
+
+  const byPeriod = new Map<string, QuarterlyPricePoint>();
+  for (const item of raw.history) {
+    const point = sanitizeQuarterlyPricePoint(item);
+    if (point) byPeriod.set(point.period, point);
+  }
+  const history = [...byPeriod.values()].sort((a, b) => a.year - b.year || a.quarter - b.quarter);
+  const fredUrl = typeof raw.fredUrl === 'string' && validateUrl(raw.fredUrl, ['https']).isValid ? raw.fredUrl : null;
+
+  return {
+    city: raw.city as string,
+    country: raw.country as string,
+    countryCode: typeof raw.countryCode === 'string' ? raw.countryCode : '',
+    history,
+    dataSource: raw.dataSource as CityPriceHistory['dataSource'],
+    recordedQuarters: history.filter((p) => p.recorded).length,
+    bisSeriesId: typeof raw.bisSeriesId === 'string' ? raw.bisSeriesId : null,
+    fredUrl,
+    lastUpdated: typeof raw.lastUpdated === 'string' ? raw.lastUpdated : '',
+  };
 }

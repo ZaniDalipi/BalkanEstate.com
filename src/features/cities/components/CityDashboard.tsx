@@ -4,7 +4,9 @@ import { useCityMarketData, useCitiesByCountry } from '../hooks/useCityQueries';
 import { useSuburbData, useCityImages, useCityGeoData } from '../hooks/useSuburbQueries';
 import DataFreshness from './DataFreshness';
 import { useCityPriceHistory, useEconomicIndicators } from '../hooks/useCityInsights';
-import PriceHistoryChart from './PriceHistoryChart';
+import { officialPriceSummary } from '../utils/priceHistoryChart';
+import { isNotFoundError } from '@/src/shared/api';
+import PriceHistorySection from './price-history/PriceHistorySection';
 import EconomicIndicatorsPanel from './EconomicIndicatorsPanel';
 import { formatPrice } from '@/utils/currency';
 import { useParams } from 'react-router-dom';
@@ -67,7 +69,8 @@ const CityDashboard: React.FC = () => {
   const { data: countryCities } = useCitiesByCountry(params?.country);
   const { data: suburbData, isLoading: suburbLoading, error: suburbError } = useSuburbData(params?.city, params?.country);
   const { data: cityImagesData } = useCityImages(params?.city, params?.country);
-  const { data: priceHistory, isLoading: historyLoading } = useCityPriceHistory(params?.city, params?.country);
+  const historyQuery = useCityPriceHistory(params?.city, params?.country);
+  const priceHistory = historyQuery.data;
   const { data: economicData } = useEconomicIndicators(params?.country);
   const { data: cityGeoData } = useCityGeoData(params?.city, params?.country);
 
@@ -314,18 +317,8 @@ const CityDashboard: React.FC = () => {
   const demandInfo = getDemandInfo(demandScore);
   const investmentInfo = getInvestmentInfo(investmentScore);
 
-  // Official (BIS) price data — derived from the price history endpoint
-  const bisHistory = priceHistory?.dataSource === 'bis' ? priceHistory.history : null;
-  const bisLatestPrice = bisHistory ? bisHistory[bisHistory.length - 1]?.pricePerSqm ?? null : null;
-  const bisYoY = bisHistory && bisHistory.length >= 5
-    ? parseFloat(
-        (
-          ((bisHistory[bisHistory.length - 1].pricePerSqm - bisHistory[bisHistory.length - 5].pricePerSqm) /
-            bisHistory[bisHistory.length - 5].pricePerSqm) *
-          100
-        ).toFixed(1)
-      )
-    : null;
+  // Official (BIS) price data — derived from the price history endpoint, our recorded quarters left out
+  const { latestPrice: bisLatestPrice, yoy: bisYoY } = officialPriceSummary(priceHistory?.dataSource, priceHistory?.history);
   const bisSourceUrl = priceHistory?.fredUrl ?? null;
   const hasBIS = bisLatestPrice !== null;
 
@@ -863,27 +856,15 @@ const CityDashboard: React.FC = () => {
         </div>
 
         {/* ── 8-Year Price History Chart ──────────────────────────────────── */}
-        <div className="bg-white rounded-xl shadow-md border border-blue-100 p-5 sm:p-6 mb-6">
-          {historyLoading ? (
-            <div className="animate-pulse">
-              <div className="h-6 w-48 bg-neutral-100 rounded mb-2" />
-              <div className="h-3 w-72 bg-neutral-100 rounded mb-5" />
-              <div className="h-64 bg-neutral-50 rounded-xl" />
-            </div>
-          ) : priceHistory && priceHistory.history.length > 0 ? (
-            <PriceHistoryChart
-              history={priceHistory.history}
-              dataSource={priceHistory.dataSource}
-              fredUrl={priceHistory.fredUrl}
-              city={city.city}
-            />
-          ) : (
-            <div className="text-center py-10 text-neutral-400 text-sm">
-              <SoftIcon name="chart" className="block w-12 h-12 mx-auto mb-2" />
-              {t('exploreCities:ui.cityDashboard.priceHistoryIsBeingPrepared', 'Price history is being prepared for')} {city.city}.
-            </div>
-          )}
-        </div>
+        <PriceHistorySection
+          city={city.city}
+          data={priceHistory}
+          isLoading={historyQuery.isLoading}
+          isError={historyQuery.isError}
+          isNotFound={isNotFoundError(historyQuery.error)}
+          isRetrying={historyQuery.isFetching}
+          onRetry={() => { void historyQuery.refetch(); }}
+        />
 
         {/* ── Macroeconomic Indicators (World Bank) ───────────────────────── */}
         {economicData && (

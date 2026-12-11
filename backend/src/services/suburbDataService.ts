@@ -2,6 +2,7 @@ import SuburbData, { ISuburbData, ISuburbEntry, ISuburbStats } from '../models/S
 import { SUBURB_CENTERS, CITY_COUNTRY_MAP } from '../data/suburbCenters';
 import { apiLogger } from '../utils/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
+import { citedSourceUrl } from '../config/officialPriceSources';
 
 /** Cache lifetime: 30 days — research data doesn't change often */
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -323,9 +324,7 @@ async function getOfficialCityPrice(city: string, country: string): Promise<City
   return {
     pricePerSqm: fallbackPrice,
     officialSourceName: sourceInfo.name,
-    officialSourceUrl: sourceInfo.bisSeriesId
-      ? `https://fred.stlouisfed.org/series/${sourceInfo.bisSeriesId}`
-      : sourceInfo.url,
+    officialSourceUrl: citedSourceUrl(country) ?? '',
   };
 }
 

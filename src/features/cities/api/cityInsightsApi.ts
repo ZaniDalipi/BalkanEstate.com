@@ -1,4 +1,5 @@
 import { apiRequest } from '@/src/shared/api';
+import { sanitizeCityPriceHistory } from '@/src/shared/utils/validation';
 import type {
   CityPriceHistory,
   EconomicIndicators,
@@ -8,10 +9,13 @@ export const getCityPriceHistory = async (
   city: string,
   country: string
 ): Promise<CityPriceHistory> => {
-  return apiRequest<CityPriceHistory>(
+  const raw = await apiRequest<unknown>(
     `/cities/history/${encodeURIComponent(city)}/${encodeURIComponent(country)}`,
     { requiresAuth: false }
   );
+  const history = sanitizeCityPriceHistory(raw);
+  if (!history) throw new Error('The price history response was not valid');
+  return history;
 };
 
 export const getEconomicIndicators = async (

@@ -10,7 +10,7 @@ import { seedCityImages } from '../scripts/seedCityImages';
 import { triggerCityMarketDigest } from '../jobs/cityMarketDigestJob';
 import { previewCityMarketDigest } from '../services/cityMarketDigestService';
 import { apiLogger } from '../utils/logger';
-import { getParam } from '../utils/validateParams';
+import { getParam, getPlaceParam } from '../utils/validateParams';
 
 /** Admin gate used by the write endpoints in this controller. */
 const isAdmin = (req: Request): boolean =>
@@ -258,14 +258,17 @@ export const getCityImagesController = async (req: Request, res: Response): Prom
  */
 export const getCityHistoryController = async (req: Request, res: Response): Promise<void> => {
   try {
-    const city = getParam(req, 'city');
-    const country = getParam(req, 'country');
-    if (!city || !country) {
-      res.status(400).json({ success: false, message: 'City and country are required' });
+    const city = getPlaceParam(req, res, 'city');
+    if (city === null) return;
+    const country = getPlaceParam(req, res, 'country');
+    if (country === null) return;
+
+    const result = await getCityPriceHistory(city, country);
+    if (result.ok === false) {
+      res.status(404).json({ success: false, message: 'No price history for this city' });
       return;
     }
-    const history = await getCityPriceHistory(city, country);
-    res.json(history);
+    res.json(result.value);
   } catch (error: unknown) {
     apiLogger.error('Error fetching city price history:', error);
     res.status(500).json({ success: false, message: 'Error fetching price history' });
