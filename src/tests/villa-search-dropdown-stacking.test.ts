@@ -21,7 +21,7 @@ import fs from 'fs';
 import path from 'path';
 
 const SOURCE = fs.readFileSync(
-    path.resolve(__dirname, '../features/villas/components/VillaSearchPage.tsx'),
+    path.resolve(__dirname, '../features/villas/presentation/pages/VillaSearchPage.tsx'),
     'utf8',
 );
 

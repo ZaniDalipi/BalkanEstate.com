@@ -29,7 +29,7 @@ vi.mock('@/src/components/property', () => ({
         <div data-testid="listing">{`${property.title} | ${property.city} | ${property.price}`}</div>
     ),
 }));
-vi.mock('@/src/features/rental/components/RentalTermsSection', () => ({ default: () => null }));
+vi.mock('@/src/features/rental/presentation/components/RentalTermsSection', () => ({ default: () => null }));
 vi.mock('@/src/features/property-details/presentation/components/ImageViewerModal', () => ({ default: () => null }));
 
 const mockEdit = vi.fn();

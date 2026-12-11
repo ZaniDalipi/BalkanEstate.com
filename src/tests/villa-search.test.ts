@@ -64,7 +64,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-const { useVillaSearch } = await import('@/src/features/villas/hooks/useVillaSearch');
+const { useVillaSearch } = await import('@/src/features/villas/presentation/hooks/useVillaSearch');
 
 const villa = (overrides: Record<string, unknown> = {}) => ({
   id: 'v1',

@@ -21,7 +21,7 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: translate, i18n: { language: 'en' } }),
 }));
 
-import ScheduleViewingModal from '../components/ScheduleViewingModal';
+import ScheduleViewingModal from '../presentation/components/ScheduleViewingModal';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
 
 const property = {

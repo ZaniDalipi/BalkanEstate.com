@@ -16,7 +16,7 @@ vi.mock('@/services/apiService', () => ({
   deleteRentalHistoryEntry: (...a: unknown[]) => h.remove(...a),
 }));
 
-import RentalHistorySection from '../components/RentalHistorySection';
+import RentalHistorySection from '../presentation/components/RentalHistorySection';
 
 const at = (iso: string) => new Date(iso).getTime();
 const money = (n: number) => `${getCurrencySymbol('Albania')}${new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 }).format(n)}`;

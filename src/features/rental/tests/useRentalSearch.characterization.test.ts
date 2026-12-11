@@ -56,7 +56,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-const { useRentalSearch } = await import('../hooks/useRentalSearch');
+const { useRentalSearch } = await import('../presentation/hooks/useRentalSearch');
 const { API_CONFIG } = await import('@/src/shared/constants/app.constants');
 
 const row = (overrides: Record<string, unknown> = {}) => ({

@@ -61,7 +61,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-const { useVillaSearch } = await import('../hooks/useVillaSearch');
+const { useVillaSearch } = await import('../presentation/hooks/useVillaSearch');
 const { API_CONFIG } = await import('@/src/shared/constants/app.constants');
 
 const row = (overrides: Record<string, unknown> = {}) => ({

@@ -9,7 +9,7 @@ import { PropertyCard } from '@/src/features/property-details';
 import { PropertyCardSkeleton } from '@/src/features/property-details';
 import { HighlightedPropertiesSection } from '@/src/features/property-details';
 import { interleaveInFeedAds } from '@/features/promo';
-import RentalFilters from './RentalFilters';
+import RentalFilters from '../components/RentalFilters';
 import CollapsibleFilterPanel from '@/src/shared/components/CollapsibleFilterPanel';
 import { useScrollDirection } from '@/src/shared/hooks/useScrollDirection';
 import { useShortLandscape } from '@/src/hooks/useMediaQuery';

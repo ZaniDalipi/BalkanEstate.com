@@ -57,7 +57,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-const { useRentalSearch } = await import('@/src/features/rental/hooks/useRentalSearch');
+const { useRentalSearch } = await import('@/src/features/rental/presentation/hooks/useRentalSearch');
 
 const rental = (overrides: Record<string, unknown> = {}) => ({
   id: 'r1',

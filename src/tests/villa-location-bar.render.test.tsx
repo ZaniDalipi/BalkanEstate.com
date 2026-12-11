@@ -31,7 +31,7 @@ vi.mock('@/src/features/search/presentation/components/universal/useUniversalSea
     }),
 }));
 
-import VillaLocationBar from '@/src/features/villas/components/VillaLocationBar';
+import VillaLocationBar from '@/src/features/villas/presentation/components/VillaLocationBar';
 
 const renderBar = (props: Partial<React.ComponentProps<typeof VillaLocationBar>> = {}) => {
     const onQueryChange = vi.fn();

@@ -25,7 +25,7 @@ const translate = (key: string, fallback?: unknown, opts?: Record<string, unknow
 };
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: translate, i18n: { language: 'en' } }) }));
 
-import VillaBookingModal from '../components/VillaBookingModal';
+import VillaBookingModal from '../presentation/components/VillaBookingModal';
 
 const villa = (overrides: Partial<Property> = {}) => ({
   id: 'v1', propertyId: 'BE-77', title: 'Sea Villa', city: 'Budva', country: 'Montenegro',

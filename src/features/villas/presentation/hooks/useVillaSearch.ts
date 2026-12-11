@@ -16,7 +16,7 @@ import { getCountryData } from '@/constants/countries';
 import { useRealtimeProperties, useClosedProperties } from '@/src/features/properties';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
 import { serializeBounds } from '@/src/features/rental';
-import { resolveVillaSearchTarget } from './villaSearchTarget';
+import { resolveVillaSearchTarget } from '../../data/villaSearchTarget';
 import { getSearchLayout } from '@/src/shared/utils/searchLayout';
 
 const VILLA_DEFAULTS: Partial<Filters> = {
