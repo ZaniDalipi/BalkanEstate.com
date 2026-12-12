@@ -512,7 +512,8 @@
     },
     "viewsFailed": "Imaginea nu a putut fi încărcată.",
     "phoneHint": "Glisați pentru a privi în jur · atingeți o clădire pentru a o explora",
-    "loadingPicture": "Se încarcă imaginea…"
+    "loadingPicture": "Se încarcă imaginea…",
+    "showNames": "Arată numele"
   },
   "feature": {
     "big_terrace": "Cu terasă mare",

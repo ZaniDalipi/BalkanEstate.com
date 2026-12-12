@@ -512,7 +512,8 @@
     },
     "viewsFailed": "Slika se nije mogla učitati.",
     "phoneHint": "Prevucite da razgledate · dodirnite zgradu da je istražite",
-    "loadingPicture": "Učitavanje slike…"
+    "loadingPicture": "Učitavanje slike…",
+    "showNames": "Prikaži nazive"
   },
   "feature": {
     "big_terrace": "Sa velikom terasom",

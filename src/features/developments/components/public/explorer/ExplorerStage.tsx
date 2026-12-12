@@ -15,6 +15,7 @@ import { ExplorerStageControls } from './ExplorerStageControls';
 import { useFloorPreview } from './floors/useFloorPreview';
 import type { ExplorerStageProps } from './explorerStageProps';
 import { StagePlaceholder } from './StagePlaceholder';
+import { hasNameTags } from '../../../utils/nameTags';
 
 export type { ExplorerStageProps };
 
@@ -107,6 +108,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
         onToggleAvailability={p.onToggleAvailability}
         showAvailability={mode === 'availability'}
         onToggleShowAvailability={() => setMode(mode === 'availability' ? 'clean' : 'availability')}
+        showNamesSwitch={!!view && hasNameTags(view.hotspots)}
       />
 
       {showFilters && (

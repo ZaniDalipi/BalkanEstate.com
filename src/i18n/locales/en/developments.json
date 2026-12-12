@@ -485,7 +485,8 @@
     },
     "viewsFailed": "The picture could not be loaded.",
     "phoneHint": "Swipe to look around · tap a building to explore",
-    "loadingPicture": "Loading the picture…"
+    "loadingPicture": "Loading the picture…",
+    "showNames": "Show names"
   },
   "feature": {
     "big_terrace": "With big terrace",

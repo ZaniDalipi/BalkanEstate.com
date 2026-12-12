@@ -1,17 +1,17 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import { cn } from '@/src/lib/utils';
 
-interface AvailabilitySwitchProps {
+interface LegendSwitchProps {
+  /** What it shows, e.g. "Show availability" or "Show names". */
+  label: string;
   on: boolean;
   onToggle: () => void;
   /** `row`: a full-width settings row, label left and switch right (phones, below the picture). */
   layout: 'row' | 'pill';
 }
 
-/** "Show availability": colours every apartment by its availability instead of only on hover. */
-export const AvailabilitySwitch: React.FC<AvailabilitySwitchProps> = ({ on, onToggle, layout }) => {
-  const { t } = useTranslation('developments');
+/** An on/off switch in the explorer legend ("Show availability", "Show names"). */
+export const LegendSwitch: React.FC<LegendSwitchProps> = ({ label, on, onToggle, layout }) => {
   const row = layout === 'row';
   return (
     <button
@@ -25,7 +25,7 @@ export const AvailabilitySwitch: React.FC<AvailabilitySwitchProps> = ({ on, onTo
         on ? 'border-teal-700 bg-teal-700 text-white' : 'border-white/60 bg-white/90 text-slate-700 hover:bg-white'
       )}
     >
-      <span className={cn(row && 'order-first sm:order-last')}>{t('explorer.showAvailability', 'Show availability')}</span>
+      <span className={cn(row && 'order-first sm:order-last')}>{label}</span>
       <span aria-hidden="true" className={cn('relative h-4 w-7 shrink-0 rounded-full transition-colors', row && 'h-5 w-9 sm:order-first sm:h-4 sm:w-7', on ? 'bg-white/40' : 'bg-slate-300')}>
         <span
           className={cn(

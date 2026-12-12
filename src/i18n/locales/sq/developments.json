@@ -509,7 +509,8 @@
     },
     "viewsFailed": "Fotografia nuk mund të ngarkohej.",
     "phoneHint": "Rrëshqit për të parë përreth · prek një ndërtesë për ta eksploruar",
-    "loadingPicture": "Po ngarkohet fotoja…"
+    "loadingPicture": "Po ngarkohet fotoja…",
+    "showNames": "Shfaq emrat"
   },
   "feature": {
     "big_terrace": "Me tarracë të madhe",

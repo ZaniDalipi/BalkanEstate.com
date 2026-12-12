@@ -21,6 +21,8 @@ interface ExplorerStageControlsProps {
   onToggleAvailability: (s: UnitAvailability) => void;
   showAvailability: boolean;
   onToggleShowAvailability: () => void;
+  /** The picture has building name tags: the legend offers "Show names". */
+  showNamesSwitch?: boolean;
 }
 
 /**
@@ -63,6 +65,7 @@ export const ExplorerStageControls: React.FC<ExplorerStageControlsProps> = (p) =
           onToggle={p.onToggleAvailability}
           showAvailability={p.showAvailability}
           onToggleShowAvailability={p.onToggleShowAvailability}
+          showNamesSwitch={p.showNamesSwitch}
           layout={full ? 'inline' : 'grid'}
         />
       </div>

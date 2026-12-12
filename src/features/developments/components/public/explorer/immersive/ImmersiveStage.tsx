@@ -15,6 +15,7 @@ import { useStageControls } from './useStageControls';
 import { OrbitView } from '../orbit/OrbitView';
 import { FloorPicker } from '../floors/FloorPicker';
 import { useFloorPreview } from '../floors/useFloorPreview';
+import { hasNameTags } from '../../../../utils/nameTags';
 
 export interface ImmersiveStageProps extends ExplorerStageProps {
   /** The residence's own bar along the top (back, name, sections, call to action). */
@@ -117,6 +118,7 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
           onToggle={p.onToggleAvailability}
           showAvailability={mode === 'availability'}
           onToggleShowAvailability={() => setMode(mode === 'availability' ? 'clean' : 'availability')}
+          showNamesSwitch={!!view && hasNameTags(view.hotspots)}
         />
       </div>
 

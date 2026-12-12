@@ -126,8 +126,8 @@ export const ExplorerCanvas: React.FC<ExplorerCanvasProps> = ({
             focused={focused}
             bind={bind}
           />
-          <EntranceMarkers hotspots={hotspots} entrancesById={entrancesById} activeId={hover?.id} onHover={showFor} onLeave={(h) => scheduleClose(h.id)} onSelect={activate} />
-          <BuildingLabels hotspots={hotspots} buildingsById={buildingsById} activeId={hover?.id} onHover={showFor} onLeave={(h) => scheduleClose(h.id)} onSelect={activate} />
+          <EntranceMarkers hotspots={hotspots} entrancesById={entrancesById} activeId={hover?.id} zoom={pz.transform.scale} onHover={showFor} onLeave={(h) => scheduleClose(h.id)} onSelect={activate} />
+          <BuildingLabels hotspots={hotspots} buildingsById={buildingsById} activeId={hover?.id} zoom={pz.transform.scale} onHover={showFor} onLeave={(h) => scheduleClose(h.id)} onSelect={activate} />
           <DiveVeil hotspot={dive.veil} phase={dive.phase} imageUrl={view.imageUrl} width={W} height={H} />
         </div>
       </div>
