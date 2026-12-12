@@ -11,7 +11,7 @@ import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
 import { cachedPage } from './cachedPage';
 import { fetchProgress } from './fetchProgress';
-import { addSkip, loadFailureReason, type PageSkips } from './pageSkips';
+import { addSkip, loadFailureReason, MAX_BLOCKED_IN_A_ROW, SiteBlocksBotsError, type PageSkips } from './pageSkips';
 import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 
 interface JsonLdAdapterConfig {
@@ -161,6 +161,7 @@ export class JsonLdAdapter implements SourceAdapter {
     // that turn out not to be listings are reported as skipped, by reason.
     let fetched = 0;
     let skipped: PageSkips = {};
+    let blockedInARow = 0;
     const report = () => {
       const { total, done } = fetchProgress(urls.length, limit, fetched, out.length);
       options.onProgress?.(total, done, skipped);
@@ -177,8 +178,15 @@ export class JsonLdAdapter implements SourceAdapter {
         if (page.blocked) {
           skipped = addSkip(skipped, 'blocked');
           report();
+          // The site is turning us away: stop rather than keep asking. With
+          // nothing read yet that is the fetch's answer; otherwise keep what was.
+          if (++blockedInARow >= MAX_BLOCKED_IN_A_ROW) {
+            if (out.length === 0) throw new SiteBlocksBotsError(url);
+            break;
+          }
           continue;
         }
+        blockedInARow = 0;
         const { jsonLd, detailHtml } = page;
 
         // Build the raw payload. We always include detailHtml so the normalizer's
@@ -205,7 +213,8 @@ export class JsonLdAdapter implements SourceAdapter {
         report();
         if (limit && out.length >= limit) break;
       } catch (err) {
-        if (isJobCancelled(err)) throw err;
+        // A cancelled fetch, or a site that blocks us: stop, don't count it as one bad page.
+        if (isJobCancelled(err) || err instanceof SiteBlocksBotsError) throw err;
         // skip failed page; orchestrator records per-listing failures
         if (!counted) fetched++; // a page that failed to load still counts as read
         skipped = addSkip(skipped, counted ? 'noListingData' : loadFailureReason(err));

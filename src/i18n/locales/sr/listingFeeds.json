@@ -416,5 +416,8 @@
     "importStopped": "{{count}} odobrenih oglasa još nije uvezeno — uvoz je stao pre njih.",
     "fetchRunning": "Preuzimanje ovog izvora još traje.",
     "fetchStopped": "Poslednje preuzimanje stalo je posle {{read}} od {{found}} oglasa. Pročitano je sačuvano — nastavak kreće odatle."
+  },
+  "fetchError": {
+    "siteBlocksBots": "Ovaj sajt na stranice oglasa odgovara proverom za botove (\"potvrdite da ste čovek\"), pa se ne mogu automatski pročitati. Zatražite od sajta XML ili JSON izvoz vaših oglasa i dodajte ga kao feed."
   }
 }

@@ -417,5 +417,8 @@
     "importStopped": "{{count}} approved listings weren't imported yet — the import stopped before them.",
     "fetchRunning": "A fetch of this feed is still running.",
     "fetchStopped": "The last fetch stopped after reading {{read}} of {{found}} listings. What it read is saved — continuing picks up from there."
+  },
+  "fetchError": {
+    "siteBlocksBots": "This site answers its listing pages with a bot check (\"verify you are human\"), so they can't be read automatically. Ask the site for an XML or JSON export of your listings and add that as the feed."
   }
 }

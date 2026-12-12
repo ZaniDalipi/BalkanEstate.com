@@ -61,3 +61,37 @@ describe('JSON-LD fetch progress', () => {
     expect(calls[calls.length - 1]).toEqual([6, 6]);
   });
 });
+
+// The AWS WAF challenge eurovilla.hr answered our fetcher with (HTTP 202, x-amzn-waf-action: challenge).
+const awsWafChallenge = `<!DOCTYPE html><html lang="en"><head><title></title>
+<script type="text/javascript">window.awsWafCookieDomainList = []; window.gokuProps = {"key":"AQID","iv":"CgAH","context":"yP0S"};</script>
+<script src="https://257dc8b93e3d.8f27cc24.eu-central-1.token.awswaf.com/257dc8b93e3d/e62db9d68408/77bfa78dcb84/challenge.js"></script>
+</head><body><div id="challenge-container"></div><script>AwsWafIntegration.saveReferrer();</script>
+<noscript><h1>JavaScript is disabled</h1>In order to continue, we need to verify that you're not a robot.</noscript></body></html>`;
+
+describe('a site that blocks us with a bot check', () => {
+  const blockedSite = (urls: Record<string, string>) =>
+    ({ slug: 'waf', adapterType: 'jsonLd', adapterConfig: { listingUrls: Object.keys(urls), requestDelayMs: 0, respectRobotsTxt: false } }) as unknown as IListingSource;
+
+  it('recognises the AWS WAF challenge page', async () => {
+    const { isBotChallengePage } = await import('../../services/listingAdapters/htmlScrape/indexPages');
+    expect(isBotChallengePage(awsWafChallenge)).toBe(true);
+    expect(isBotChallengePage(listing('a'))).toBe(false);
+  });
+
+  it('stops after 5 blocked pages in a row and says the site blocks automated access', async () => {
+    const urls = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`https://waf.example/${i}`, awsWafChallenge]));
+    (httpGet as jest.Mock).mockImplementation(async (url: string) => ({ data: urls[url] }));
+    await expect(new JsonLdAdapter().fetchListings(blockedSite(urls), { limit: 10 })).rejects.toMatchObject({ code: 'siteBlocksBots' });
+    expect((httpGet as jest.Mock).mock.calls.length).toBe(5);
+  });
+
+  it('keeps the listings it read before the site started blocking', async () => {
+    const urls: Record<string, string> = { 'https://waf.example/ok': listing('ok') };
+    for (let i = 0; i < 10; i++) urls[`https://waf.example/${i}`] = awsWafChallenge;
+    (httpGet as jest.Mock).mockImplementation(async (url: string) => ({ data: urls[url] }));
+    const out = await new JsonLdAdapter().fetchListings(blockedSite(urls), { limit: 10 });
+    expect(out).toHaveLength(1);
+    expect((httpGet as jest.Mock).mock.calls.length).toBe(6);
+  });
+});

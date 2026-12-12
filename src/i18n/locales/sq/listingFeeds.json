@@ -416,5 +416,8 @@
     "importStopped": "{{count}} shpallje të miratuara nuk janë importuar ende — importi u ndal para tyre.",
     "fetchRunning": "Një marrje e këtij burimi është ende në vazhdim.",
     "fetchStopped": "Marrja e fundit u ndal pasi lexoi {{read}} nga {{found}} shpallje. Ajo që u lexua është ruajtur — vazhdimi nis nga aty."
+  },
+  "fetchError": {
+    "siteBlocksBots": "Kjo faqe u përgjigjet faqeve të njoftimeve me një kontroll anti-bot (\"verifiko që je njeri\"), ndaj nuk mund të lexohen automatikisht. Kërkoni nga faqja një eksport XML ose JSON të njoftimeve tuaja dhe shtojeni atë si burim."
   }
 }

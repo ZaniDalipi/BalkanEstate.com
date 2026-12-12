@@ -29,6 +29,27 @@ export const RATE_LIMITED_CODE = 'RATE_LIMITED';
 export const loadFailureReason = (err: unknown): SkipReason =>
   (err as { code?: unknown } | undefined)?.code === RATE_LIMITED_CODE ? 'rateLimited' : 'loadFailed';
 
+/**
+ * A fetch stops when the site answers this many listing pages in a row with
+ * a bot check: it is blocking us, and reading on would only send it more
+ * requests it has said no to.
+ */
+export const MAX_BLOCKED_IN_A_ROW = 5;
+
+/** Marks the error a fetch fails with when the site blocks every listing page with a bot check. */
+export const SITE_BLOCKS_BOTS_CODE = 'siteBlocksBots';
+
+export class SiteBlocksBotsError extends Error {
+  readonly code = SITE_BLOCKS_BOTS_CODE;
+  constructor(readonly url: string) {
+    super(
+      `${new URL(url).hostname} answers its listing pages with a bot check (a "verify you are human" page), ` +
+        'so they cannot be read automatically. Ask the site for an XML or JSON export of the listings instead.'
+    );
+    this.name = 'SiteBlocksBotsError';
+  }
+}
+
 /** Pages left out for any reason. */
 export const skippedTotal = (skips: PageSkips | undefined): number =>
   SKIP_REASONS.reduce((sum, reason) => sum + (skips?.[reason] ?? 0), 0);

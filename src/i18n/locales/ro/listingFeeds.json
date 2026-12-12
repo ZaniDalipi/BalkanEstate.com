@@ -416,5 +416,8 @@
     "importStopped": "{{count}} anunțuri aprobate nu au fost încă importate — importul s-a oprit înaintea lor.",
     "fetchRunning": "O preluare a acestei surse este încă în desfășurare.",
     "fetchStopped": "Ultima preluare s-a oprit după {{read}} din {{found}} anunțuri. Ce a citit este salvat — continuarea pornește de acolo."
+  },
+  "fetchError": {
+    "siteBlocksBots": "Acest site răspunde paginilor de anunțuri cu o verificare anti-bot („confirmați că sunteți om”), așa că nu pot fi citite automat. Cereți site-ului un export XML sau JSON al anunțurilor dvs. și adăugați-l ca sursă."
   }
 }

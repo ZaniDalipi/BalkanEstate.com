@@ -62,3 +62,12 @@ describe('ListingPreviewModal with skipped pages', () => {
     expect(screen.getByText('preview.empty')).toBeInTheDocument();
   });
 });
+
+describe('feedErrorText for a site that blocks automated access', () => {
+  it('shows the translated explanation instead of the server message', async () => {
+    const { feedErrorText } = await import('@/src/features/listing-sources/utils/feedErrorText');
+    const t = (key: string, opts?: { defaultValue?: string }) => `${key}|${opts?.defaultValue ?? ''}`;
+    expect(feedErrorText(t, { message: 'eurovilla.hr answers …', code: 'siteBlocksBots' })).toMatch(/^listingFeeds:fetchError\.siteBlocksBots\|This site answers/);
+    expect(feedErrorText(t, { message: 'boom' })).toBe('boom');
+  });
+});

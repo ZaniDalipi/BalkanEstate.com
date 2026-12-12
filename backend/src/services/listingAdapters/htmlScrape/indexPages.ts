@@ -101,6 +101,8 @@ const CHALLENGE_PATTERNS = [
   /cf-browser-verification|cf_chl_|\/cdn-cgi\/challenge-platform/i,
   /_Incapsula_Resource|incap_ses_/i,
   /px-captcha|sgcaptcha|wsidchk/i,
+  // AWS WAF challenge (HTTP 202, x-amzn-waf-action: challenge): a JS token page.
+  /AwsWafIntegration|\.awswaf\.com\/|window\.gokuProps/i,
 ];
 
 /**
