@@ -102,7 +102,13 @@ export async function applyPurchase(dev: IDevelopment, input: ApplyInput, now = 
     orderId: input.orderId ?? `res_${crypto.randomUUID()}`,
     note: input.note,
   });
-  await recomputeBilling(dev._id as mongoose.Types.ObjectId, now);
+  try {
+    await recomputeBilling(dev._id as mongoose.Types.ObjectId, now);
+  } catch (error) {
+    // Billing didn't take it: don't leave a purchase that a retry would double.
+    await ResidencePurchase.deleteOne({ _id: purchase._id });
+    throw error;
+  }
   return purchase;
 }
 

@@ -88,7 +88,7 @@ export async function setBuildingLimit(developmentId: string, raw: unknown): Pro
   const used = await DevelopmentBuilding.countDocuments({ developmentId: dev._id, deletedAt: { $exists: false } });
   if (raw === null) {
     dev.set('billing.buildingLimit', undefined);
-    await dev.save();
+    await dev.save({ validateModifiedOnly: true }); // billing only; see recomputeBilling
     return { limit: null, used };
   }
   const limit = Number(raw);
@@ -107,6 +107,6 @@ export async function setBuildingLimit(developmentId: string, raw: unknown): Pro
     });
   }
   dev.set('billing.buildingLimit', limit);
-  await dev.save();
+  await dev.save({ validateModifiedOnly: true }); // billing only; see recomputeBilling
   return { limit, used };
 }

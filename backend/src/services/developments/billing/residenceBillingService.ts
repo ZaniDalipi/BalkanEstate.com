@@ -69,7 +69,9 @@ export async function recomputeBilling(developmentId: Id, now = new Date()): Pro
   dev.billing.includedUntil = includedUntil;
   dev.billing.agencyUntil = agencyUntil ?? undefined;
   dev.visibleUntil = residenceAccess(billingFacts(dev), now).visibleUntil ?? undefined;
-  await dev.save();
+  // Check only what billing changed: a stale value elsewhere (e.g. a category
+  // no longer offered) must not block a pass, a grant or a limit.
+  await dev.save({ validateModifiedOnly: true });
   return dev;
 }
 

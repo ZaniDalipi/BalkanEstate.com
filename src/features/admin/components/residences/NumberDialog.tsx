@@ -5,6 +5,8 @@ import { useApiErrorText } from '@/src/features/developments/hooks/useApiErrorTe
 
 interface NumberDialogProps {
   title: string;
+  /** The request field the number is sent as; a refusal naming it shows under the input. */
+  field: string;
   label: string;
   help?: string;
   initial?: string;
@@ -41,9 +43,10 @@ export const NumberDialog: React.FC<NumberDialogProps> = (p) => {
       await action();
       p.onClose();
     } catch (err) {
-      // The dialog has one number: a refusal naming any field but the note belongs under it.
+      // Only a refusal of the number goes under it; any other (the note, or a
+      // field of the residence itself) is shown above the buttons.
       const { text, field } = apiText.describe(err);
-      if (field && field !== 'note') setFieldError(text);
+      if (field === p.field) setFieldError(text);
       else setFormError(text);
     } finally {
       setBusy(false);

@@ -63,6 +63,7 @@ export const AgencyAllowanceCard: React.FC<AgencyAllowanceCardProps> = ({ agency
       )}
       {adding && (
         <NumberDialog
+          field="extra"
           title={t('admin:residences.allowance.dialogTitle', { name: a.agencyName ?? '', defaultValue: 'Add free residences · {{name}}' })}
           label={t('admin:residences.allowance.dialogLabel', 'Extra residences for this subscription year')}
           initial="1"

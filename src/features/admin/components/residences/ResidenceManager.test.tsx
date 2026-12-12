@@ -111,4 +111,22 @@ describe('ResidenceManager', () => {
     expect(alert).toHaveTextContent('Enter a number from 1 to 120.');
     expect(within(dialog).getByRole('spinbutton')).toHaveAttribute('aria-describedby', alert.id);
   });
+
+  it('shows a refusal of another field above the buttons, not under the number', async () => {
+    api.listAdminResidences.mockResolvedValue(list([residence()]));
+    api.grantResidencePass.mockRejectedValue(
+      Object.assign(new Error('Validation failed'), {
+        statusCode: 400,
+        code: 'FIELD_INVALID',
+        details: { code: 'FIELD_INVALID', details: { field: 'category' } },
+      })
+    );
+    renderIt();
+    fireEvent.click((await firstCard()).getByRole('button', { name: 'Give pass' }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Give pass' }));
+    await within(dialog).findByRole('alert');
+    expect(within(dialog).getByRole('spinbutton')).not.toHaveAttribute('aria-invalid', 'true');
+    expect(within(dialog).getByRole('spinbutton')).not.toHaveAttribute('aria-describedby');
+  });
 });

@@ -52,6 +52,20 @@ describe('admin residences', () => {
     expect(list.body.items[0]).toMatchObject({ slug: t.dev.slug, state: 'active' });
   });
 
+  it('grants a pass and sets a limit even when the residence has a stale value elsewhere', async () => {
+    const t = await setupDevelopment({ published: true });
+    // A category no longer offered, stored before the rules changed.
+    await Development.collection.updateOne({ _id: t.dev._id }, { $set: { category: 'resort' } });
+    const token = await adminToken();
+    const grant = await request(app).post(`/api/admin/residences/${t.devEnc}/grant`).set(auth(token)).send({ months: 13 });
+    expect(grant.status).toBe(201);
+    const limit = await request(app).patch(`/api/admin/residences/${t.devEnc}/building-limit`).set(auth(token)).send({ limit: 8 });
+    expect(limit.body).toEqual({ limit: 8, used: 1 });
+    const saved = await Development.findById(t.dev._id).lean();
+    expect(saved?.billing?.paidUntil).toBeTruthy();
+    expect(saved?.category).toBe('resort'); // untouched: billing doesn't rewrite it
+  });
+
   it("shows and raises an agency's free residences for the year", async () => {
     const owner = await makeUser();
     const agency = await Agency.create({
