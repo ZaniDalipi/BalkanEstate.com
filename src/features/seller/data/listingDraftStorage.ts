@@ -9,7 +9,7 @@
  * convenience, never a reason for the form to fail.
  */
 
-import type { ListingData, ImageData, FloorPlanDraft, Mode } from '../components/ListingFormHelpers';
+import type { ListingData, ImageData, FloorPlanDraft, Mode } from '@/src/features/seller/domain/listingForm';
 
 /** How long an unfinished listing is kept */
 export const LISTING_DRAFT_TTL_MS = 3 * 24 * 60 * 60 * 1000;

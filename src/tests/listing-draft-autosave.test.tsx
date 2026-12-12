@@ -48,8 +48,8 @@ vi.mock('@/context/AlertContext', () => ({
     }),
 }));
 
-const { useListingForm } = await import('@/src/features/seller/components/useListingForm');
-const storage = await import('@/src/features/seller/utils/listingDraftStorage');
+const { useListingForm } = await import('@/src/features/seller/presentation/hooks/useListingForm');
+const storage = await import('@/src/features/seller/data/listingDraftStorage');
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>

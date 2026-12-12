@@ -19,7 +19,7 @@ import {
   isPlacesAvailable,
   resolvePlaceDetails,
 } from '@/shared/places';
-import { cityPlaceSuggestions } from '../utils/cityPlaceSuggestions';
+import { cityPlaceSuggestions } from '../flows/cityPlaceSuggestions';
 
 /**
  * Location search for the listing map picker.

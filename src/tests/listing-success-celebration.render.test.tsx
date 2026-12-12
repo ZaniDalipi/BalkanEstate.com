@@ -20,7 +20,7 @@ vi.mock('react-i18next', () => ({
     }),
 }));
 
-import ListingSuccessCelebration from '@/src/features/seller/components/ListingSuccessCelebration';
+import ListingSuccessCelebration from '@/src/features/seller/presentation/components/ListingSuccessCelebration';
 
 const LOCALES = ['en', 'sq', 'bs', 'bg', 'hr', 'el', 'mk', 'me', 'ro', 'sr'];
 const LOCALES_DIR = path.resolve(__dirname, '../i18n/locales');

@@ -58,7 +58,7 @@ vi.mock('@/services/osmService', () => ({
   reverseGeocode: vi.fn().mockResolvedValue({ display_name: 'Крани, Општина Ресен, Северна Македонија' }),
 }));
 
-vi.mock('../features/seller/hooks/useLocationSearch', () => ({
+vi.mock('../features/seller/presentation/hooks/useLocationSearch', () => ({
   MIN_QUERY_LENGTH: 3,
   useLocationSearch: () => ({
     query: '',
@@ -74,7 +74,7 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key) }),
 }));
 
-import MapLocationPicker from '../features/seller/components/MapLocationPicker';
+import MapLocationPicker from '../features/seller/presentation/components/MapLocationPicker';
 
 const renderPicker = (onLocationChange: (lat: number, lng: number) => void) =>
   render(

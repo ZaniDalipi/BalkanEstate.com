@@ -1,8 +1,8 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { listingActionSpan, type ListingAction, type ListingActionId } from '../../utils/listingActions';
+import { listingActionSpan, type ListingAction, type ListingActionId } from '../../../domain/listingActions';
 import type { ListingFeedback } from '../../hooks/useListingTasks';
-import type { ListingTaskId } from '../../utils/listingActionFeedback';
+import type { ListingTaskId } from '../../../domain/listingActionFeedback';
 import { LISTING_ACTION_GRID } from './listingActionStyles';
 import { ListingActionButton } from './ListingActionButton';
 import { ListingActionNotice } from './ListingActionNotice';

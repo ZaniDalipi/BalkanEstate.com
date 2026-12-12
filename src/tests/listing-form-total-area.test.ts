@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import type { ListingData } from '@/src/features/seller/components/ListingFormHelpers';
+import type { ListingData } from '@/src/features/seller/domain/listingForm';
 
 vi.mock('@/services/geminiService', () => ({
     generateDescriptionFromImages: vi.fn(),
@@ -21,8 +21,8 @@ vi.mock('@/context/AlertContext', () => ({ useAlert: vi.fn() }));
 vi.mock('@/services/apiService', () => ({}));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
 
-const { buildPreviewProperty } = await import('@/src/features/seller/components/useListingForm');
-const { initialListingData } = await import('@/src/features/seller/components/ListingFormHelpers');
+const { buildPreviewProperty } = await import('@/src/features/seller/presentation/hooks/useListingForm');
+const { initialListingData } = await import('@/src/features/seller/domain/listingForm');
 
 /** Run form state through the real preview builder and read the area off it. */
 const submittedArea = (overrides: Partial<ListingData>): number =>

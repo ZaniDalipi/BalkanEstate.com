@@ -10,7 +10,7 @@ vi.mock('../../../api/developmentsApi', async (importOriginal) => {
 });
 
 // The Leaflet picker is exercised by its own feature; here a stub reports a pin move.
-vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({
+vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({
   default: ({ onLocationChange }: { onLocationChange: (lat: number, lng: number) => void }) => (
     <button type="button" onClick={() => onLocationChange(41.3301234567, 19.8209876543)}>
       move pin

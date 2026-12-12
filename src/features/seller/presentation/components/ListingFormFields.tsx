@@ -22,13 +22,15 @@ const PARKING_TYPE_FALLBACKS: Record<ParkingType, string> = {
 import MapLocationPicker from './MapLocationPicker';
 import { ResidenceSuggestions } from '@/src/features/developments';
 import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
-import type { ListingData, ImageData, FieldErrors } from './ListingFormHelpers';
+import type { ListingData, ImageData, FieldErrors } from '@/src/features/seller/domain/listingForm';
 import {
     COMPLETION_YEAR_HORIZON,
     MIN_COMPLETION_YEAR,
     readCompletionYearInput,
 } from '@/shared/property/construction';
-import { floatingInputClasses, floatingSelectLabelClasses, inputBaseClasses, labelClasses, selectClasses, errorFieldClasses, errorLabelClasses, fieldAnchorId, FieldError, RequiredMark } from './ListingFormHelpers';
+import { fieldAnchorId } from '@/src/features/seller/domain/listingForm';
+import { floatingInputClasses, floatingSelectLabelClasses, inputBaseClasses, labelClasses, selectClasses, errorFieldClasses, errorLabelClasses } from '@/src/features/seller/presentation/components/form/listingFormStyles';
+import { FieldError, RequiredMark } from '@/src/features/seller/presentation/components/form/ListingFormControls';
 
 const chevronIcon = (
     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">

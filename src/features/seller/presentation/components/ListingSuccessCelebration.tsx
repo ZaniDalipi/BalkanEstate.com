@@ -2,7 +2,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { useReducedMotion } from '@/src/hooks/useMediaQuery';
-import { SUCCESS_REDIRECT_MS } from './ListingFormHelpers';
+import { SUCCESS_REDIRECT_MS } from '@/src/features/seller/domain/listingForm';
 
 /**
  * One accent colour — the success green — in a few opacities, plus a neutral.

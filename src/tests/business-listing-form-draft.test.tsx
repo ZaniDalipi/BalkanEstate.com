@@ -19,7 +19,7 @@ vi.mock('@/src/features/business-directory/presentation/hooks', () => ({
   useUploadBusinessBanner: () => ({ uploadBanner: vi.fn() }),
 }));
 
-vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({ default: () => null }));
+vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({ default: () => null }));
 
 import CreateBusinessListingForm from '../features/business-directory/presentation/components/CreateBusinessListingForm';
 

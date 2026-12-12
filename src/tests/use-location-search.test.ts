@@ -18,7 +18,7 @@ vi.mock('@/services/osmService', () => ({
   reverseGeocode: vi.fn(),
 }));
 
-const { useLocationSearch, getCountryCode } = await import('@/src/features/seller/hooks/useLocationSearch');
+const { useLocationSearch, getCountryCode } = await import('@/src/features/seller/presentation/hooks/useLocationSearch');
 
 const VLORE = { lat: 40.4686, lng: 19.4914 };
 const vloreOptions = { country: 'Albania', city: 'Vlore', cityCentre: VLORE };

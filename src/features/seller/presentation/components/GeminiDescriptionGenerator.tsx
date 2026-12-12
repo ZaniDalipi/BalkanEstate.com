@@ -12,7 +12,7 @@ import RoleSelector from './RoleSelector';
 import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { isPropertyType } from '@/shared/types/property.types';
-import { useListingForm, type ListingPrefill } from './useListingForm';
+import { useListingForm, type ListingPrefill } from '../hooks/useListingForm';
 import ListingFormFields from './ListingFormFields';
 import ListingPropertyFeatures from './ListingPropertyFeatures';
 import ListingImageUpload from './ListingImageUpload';
@@ -29,11 +29,9 @@ import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint
 import { OpenHouseDraftFields } from '@/src/features/open-houses';
 import { AuctionFields } from '@/src/features/auctions';
 import { getCurrencySymbol } from '@/utils/currency';
-import {
-    LANGUAGES, TagListInput,
-    inputBaseClasses, labelClasses, selectClasses,
-    errorFieldClasses, errorLabelClasses, fieldAnchorId, FieldError, RequiredMark, FIELD_ERROR_ORDER,
-} from './ListingFormHelpers';
+import { LANGUAGES, fieldAnchorId, FIELD_ERROR_ORDER } from '@/src/features/seller/domain/listingForm';
+import { inputBaseClasses, labelClasses, selectClasses, errorFieldClasses, errorLabelClasses } from '@/src/features/seller/presentation/components/form/listingFormStyles';
+import { TagListInput, FieldError, RequiredMark } from '@/src/features/seller/presentation/components/form/ListingFormControls';
 
 // --- Main Component ---
 const GeminiDescriptionGenerator: React.FC<{

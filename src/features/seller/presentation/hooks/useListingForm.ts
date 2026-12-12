@@ -20,8 +20,8 @@ import {
     draftKey, draftHasContent, saveListingDraft, loadListingDraft, clearListingDraft,
     toStoredImage, fromStoredImage, fromStoredFloorplan, LISTING_DRAFT_TTL_MS,
     type ListingDraft, type StoredImage,
-} from '../utils/listingDraftStorage';
-import { ListingData, ImageData, FloorPlanDraft, Step, Mode, initialListingData, ALL_VALID_TAGS, FieldErrors, orderedErrorFields, fieldAnchorId, validateListing, SUCCESS_REDIRECT_MS } from './ListingFormHelpers';
+} from '../../data/listingDraftStorage';
+import { ListingData, ImageData, FloorPlanDraft, Step, Mode, initialListingData, ALL_VALID_TAGS, FieldErrors, orderedErrorFields, fieldAnchorId, validateListing, SUCCESS_REDIRECT_MS } from '@/src/features/seller/domain/listingForm';
 import { buildConstructionFields, normalizeConstructionStatus } from '@/shared/property/construction';
 import { stripAttributesForType } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';

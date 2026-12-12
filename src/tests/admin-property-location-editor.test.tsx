@@ -15,7 +15,7 @@ import AdminPropertyLocationEditor, { type AdminPropertyLocation } from '../feat
  * has. This stand-in keeps what the editor depends on: the centre it opens the
  * map at, and the callbacks the pin writes back through.
  */
-vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({
+vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({
   default: ({ lat, lng, onLocationChange, onAddressChange }: {
     lat: number; lng: number;
     onLocationChange: (lat: number, lng: number) => void;

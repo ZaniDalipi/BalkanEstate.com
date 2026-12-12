@@ -6,7 +6,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import RoleSelector from '../features/seller/components/RoleSelector';
+import RoleSelector from '../features/seller/presentation/components/RoleSelector';
 import { User, UserRole } from '@/types';
 
 // Mock AppContext so RoleSelector can access dispatch without a full AppProvider

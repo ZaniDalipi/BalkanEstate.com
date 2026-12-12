@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, userEvent } from '@/src/tests/test-utils';
 
-vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({
+vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({
   default: ({ lat, onLocationChange }: { lat: number; onLocationChange: (lat: number, lng: number) => void }) => (
     <button type="button" data-lat={lat} onClick={() => onLocationChange(42.4635001, 21.4694002)}>
       map pin

@@ -53,7 +53,7 @@ vi.mock('@/context/AppContext', () => ({
 const alerts = { showError: vi.fn(), showWarning: vi.fn(), showSuccess: vi.fn(), showInfo: vi.fn(), closeAlert: vi.fn() };
 vi.mock('@/context/AlertContext', () => ({ useAlert: () => alerts }));
 
-const { useListingForm } = await import('@/src/features/seller/components/useListingForm');
+const { useListingForm } = await import('@/src/features/seller/presentation/hooks/useListingForm');
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>

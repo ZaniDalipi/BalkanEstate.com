@@ -3,11 +3,11 @@
 // result (a short confirmation, or the reason it failed with a way to retry).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { TextRef } from '../utils/listingActions';
+import type { TextRef } from '../../domain/listingActions';
 import {
   isRetryable, listingActionErrorText, listingActionSuccessText, readApiFailure,
   type ApiFailure, type ListingTaskId,
-} from '../utils/listingActionFeedback';
+} from '../../domain/listingActionFeedback';
 
 export interface ListingFeedback {
   kind: 'success' | 'error';

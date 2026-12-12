@@ -18,7 +18,7 @@ vi.mock('../../../api/developmentsApi', () => ({
 }));
 
 // The placer itself is the listing editor's (tested there); here a stub that places photo 2.
-vi.mock('@/src/features/seller/components/FloorPlanPhotoPlacer', () => ({
+vi.mock('@/src/features/seller/presentation/components/FloorPlanPhotoPlacer', () => ({
   default: ({ photos, onSave, onClose }: { photos: { url: string; floorplanSpot?: unknown }[]; onSave: (s: unknown[]) => void; onClose: () => void }) => (
     <button
       type="button"

@@ -51,7 +51,7 @@ vi.mock('@/src/features/listing-sources/api/importReviewApi', () => ({
     getImportDraft: vi.fn(),
 }));
 
-const { useListingForm } = await import('@/src/features/seller/components/useListingForm');
+const { useListingForm } = await import('@/src/features/seller/presentation/hooks/useListingForm');
 const { useImportDraftPrefill } = await import('@/src/features/listing-sources/hooks/useDraftListingForm');
 
 const draftProperty = {

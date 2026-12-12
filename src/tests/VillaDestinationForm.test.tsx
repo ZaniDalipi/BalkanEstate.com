@@ -22,7 +22,7 @@ vi.mock('@/src/infrastructure/api/httpClient', () => ({
  * has. This stand-in keeps what the form actually depends on: where the map
  * was told to open, and the two callbacks it writes coordinates back through.
  */
-vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({
+vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({
     default: ({ lat, lng, zoom, country, onLocationChange, onZoomChange }: {
         lat: number; lng: number; zoom?: number; country?: string;
         onLocationChange: (lat: number, lng: number) => void;

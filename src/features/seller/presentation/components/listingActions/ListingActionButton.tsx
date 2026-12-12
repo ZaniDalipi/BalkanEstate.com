@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import type { ListingAction } from '../../utils/listingActions';
+import type { ListingAction } from '../../../domain/listingActions';
 import {
   LISTING_ACTION_BASE, LISTING_ACTION_BLOCKED, LISTING_ACTION_LABEL, LISTING_ACTION_SPAN,
   LISTING_ACTION_SPINNER, LISTING_ACTION_TONES, LISTING_ACTION_WAITING,

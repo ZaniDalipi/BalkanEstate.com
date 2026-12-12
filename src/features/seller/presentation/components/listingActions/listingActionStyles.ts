@@ -1,7 +1,7 @@
 // Look of each listing-action tone. Every button shares one size and shape
 // (LISTING_ACTION_BASE); only the colours change.
 
-import type { ListingActionTone } from '../../utils/listingActions';
+import type { ListingActionTone } from '../../../domain/listingActions';
 
 /**
  * Shared size and shape. Inside the bar's container: a row (icon beside the

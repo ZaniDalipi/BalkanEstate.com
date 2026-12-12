@@ -1,6 +1,8 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ListingData, TagListInput, TriStateCheckbox, labelClasses, selectClasses, FieldErrors, fieldAnchorId } from './ListingFormHelpers';
+import { ListingData, FieldErrors, fieldAnchorId } from '@/src/features/seller/domain/listingForm';
+import { labelClasses, selectClasses } from '@/src/features/seller/presentation/components/form/listingFormStyles';
+import { TagListInput, TriStateCheckbox } from '@/src/features/seller/presentation/components/form/ListingFormControls';
 import { hasHabitableInterior } from '@/shared/constants/propertyTypes';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 
