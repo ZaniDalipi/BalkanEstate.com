@@ -263,14 +263,14 @@
     }
   },
   "residences": {
-    "title": "Ndërtime të reja",
+    "title": "Projekte & rezidenca",
     "subtitle": "Eksploroni ndërtesa të reja kat pas kati dhe zgjidhni banesën tuaj.",
-    "viewAll": "Të gjitha ndërtimet e reja",
+    "viewAll": "Të gjitha projektet & rezidencat",
     "viewAllCount": "Të gjitha {{n}} projektet",
     "explore": "Eksploro projektin",
     "available": "{{available}} nga {{total}} banesa të lira",
     "builtBy": "Ndërtuar nga {{name}}",
-    "loadFailed": "Ndërtimet e reja nuk mund të ngarkohen tani."
+    "loadFailed": "Projektet & rezidencat nuk mund të ngarkohen tani."
   },
   "businesses": {
     "title": "Drejtoria e bizneseve",

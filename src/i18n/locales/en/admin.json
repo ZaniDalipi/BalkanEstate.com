@@ -54,7 +54,7 @@
     "adBanners": "Ad Banners",
     "emailTemplates": "Email Templates",
     "siteSettings": "Site Settings",
-    "residences": "New builds",
+    "residences": "Developments & residences",
     "archivedListings": "Archived Listings"
   },
   "properties": {
@@ -238,7 +238,7 @@
       "description": "Description",
       "descriptionPlaceholder": "Internal note about this code...",
       "createCode": "Create Code",
-      "residenceHint": "Project unlock codes are easier to make in New builds › Unlock codes (they must name a project product and cover its full price)."
+      "residenceHint": "Project unlock codes are easier to make in Developments & residences › Unlock codes (they must name a project product and cover its full price)."
     },
     "bulk": {
       "numberOfCodes": "Number of Codes",
@@ -2085,7 +2085,7 @@
     }
   },
   "residences": {
-    "title": "New builds",
+    "title": "Developments & residences",
     "subtitle": "Plans, building limits and agencies’ free projects.",
     "search": "Search projects",
     "searchPlaceholder": "Name or city",

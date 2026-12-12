@@ -1,9 +1,9 @@
 {
-  "title": "Novogradnja",
+  "title": "Novogradnja i rezidencije",
   "subtitle": "Izradite stambene projekte i upravljajte njima",
   "nav": {
     "dashboard": "Moji projekti",
-    "explore": "Istraži novogradnju"
+    "explore": "Istraži novogradnju i rezidencije"
   },
   "list": {
     "empty": "Još nemate nijedan projekt.",
@@ -13,12 +13,12 @@
     "open": "Otvori"
   },
   "public": {
-    "title": "Novogradnja",
+    "title": "Novogradnja i rezidencije",
     "empty": "Još nema objavljenih projekata.",
     "available_one": "{{count}} jedinica dostupna",
     "available_other": "{{count}} jedinica dostupno",
     "viewDetails": "Pogledaj detalje",
-    "backToList": "Natrag na novogradnju",
+    "backToList": "Natrag na novogradnju i rezidencije",
     "subtitle": "Istražite nove stambene projekte diljem Balkana."
   },
   "status": {
@@ -1351,7 +1351,7 @@
     }
   },
   "pricingSection": {
-    "title": "Novogradnja",
+    "title": "Novogradnja i rezidencije",
     "subtitle": "Za investitore i agencije koje prodaju novogradnju.",
     "step1": "Postavite besplatno",
     "step1Text": "Zgrade, katovi, stanovi i interaktivni pregled.",
@@ -1637,7 +1637,7 @@
     "headline": "Pronađite svoj dom u {{name}}",
     "priceFrom": "Od {{price}}",
     "hint": "Prijeđite mišem preko zgrade i odaberite stan",
-    "back": "Sva novogradnja",
+    "back": "Sva novogradnja i rezidencije",
     "nav": "Projekt",
     "cta": "Pogledajte stanove"
   },

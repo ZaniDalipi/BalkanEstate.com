@@ -54,7 +54,7 @@
     "adBanners": "Banerët reklamues",
     "emailTemplates": "Shabllonet e email-it",
     "siteSettings": "Cilësimet e faqes",
-    "residences": "Ndërtime të reja",
+    "residences": "Projekte & rezidenca",
     "archivedListings": "Njoftimet e arkivuara"
   },
   "properties": {
@@ -233,7 +233,7 @@
       "description": "Përshkrimi",
       "descriptionPlaceholder": "Shënim i brendshëm për këtë kod...",
       "createCode": "Krijo kod",
-      "residenceHint": "Kodet e zhbllokimit për projektet krijohen më lehtë te Ndërtime të reja › Kodet e zhbllokimit (duhet të emërtojnë një produkt projekti dhe të mbulojnë çmimin e plotë)."
+      "residenceHint": "Kodet e zhbllokimit për projektet krijohen më lehtë te Projekte & rezidenca › Kodet e zhbllokimit (duhet të emërtojnë një produkt projekti dhe të mbulojnë çmimin e plotë)."
     },
     "bulk": {
       "numberOfCodes": "Numri i Kodeve",
@@ -2076,7 +2076,7 @@
     }
   },
   "residences": {
-    "title": "Ndërtime të reja",
+    "title": "Projekte & rezidenca",
     "subtitle": "Planet, kufijtë e ndërtesave dhe projektet falas të agjencive.",
     "search": "Kërko projekte",
     "searchPlaceholder": "Emri ose qyteti",

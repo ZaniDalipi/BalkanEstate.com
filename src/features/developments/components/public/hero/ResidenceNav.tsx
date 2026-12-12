@@ -38,7 +38,7 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
   const { t } = useTranslation('developments');
   const onPicture = tone === 'picture';
   const place = [development.city, development.country].filter(Boolean).join(', ');
-  const back = backLabel ?? t('immersive.back', 'All new builds');
+  const back = backLabel ?? t('immersive.back', 'All developments & residences');
   const ghost = onPicture
     ? 'text-white/85 hover:bg-white/10 hover:text-white focus-visible:ring-white'
     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-primary';

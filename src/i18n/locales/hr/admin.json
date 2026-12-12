@@ -54,7 +54,7 @@
     "adBanners": "Reklamni banneri",
     "emailTemplates": "Predlošci e-pošte",
     "siteSettings": "Postavke stranice",
-    "residences": "Novogradnja",
+    "residences": "Novogradnja i rezidencije",
     "archivedListings": "Arhivirani oglasi"
   },
   "properties": {
@@ -233,7 +233,7 @@
       "description": "Opis",
       "descriptionPlaceholder": "Interna bilješka o ovom kodu...",
       "createCode": "Kreiraj Kod",
-      "residenceHint": "Kodovi za otključavanje projekata lakše se prave u Novogradnja › Kodovi za otključavanje (moraju navesti proizvod za projekte i pokriti punu cijenu)."
+      "residenceHint": "Kodovi za otključavanje projekata lakše se prave u Novogradnja i rezidencije › Kodovi za otključavanje (moraju navesti proizvod za projekte i pokriti punu cijenu)."
     },
     "bulk": {
       "numberOfCodes": "Broj Kodova",
@@ -2068,7 +2068,7 @@
     }
   },
   "residences": {
-    "title": "Novogradnja",
+    "title": "Novogradnja i rezidencije",
     "subtitle": "Planovi, ograničenja zgrada i besplatni projekti agencija.",
     "search": "Pretraži projekte",
     "searchPlaceholder": "Naziv ili grad",

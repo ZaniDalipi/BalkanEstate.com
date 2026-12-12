@@ -1,9 +1,9 @@
 {
-  "title": "Ndërtime të reja",
+  "title": "Projekte & rezidenca",
   "subtitle": "Krijoni dhe menaxhoni projekte rezidenciale",
   "nav": {
     "dashboard": "Projektet e mia",
-    "explore": "Eksploroni ndërtimet e reja"
+    "explore": "Eksploroni projektet & rezidencat"
   },
   "list": {
     "empty": "Nuk keni ende asnjë projekt.",
@@ -13,12 +13,12 @@
     "open": "Hap"
   },
   "public": {
-    "title": "Ndërtime të reja",
+    "title": "Projekte & rezidenca",
     "empty": "Ende nuk ka projekte të publikuara.",
     "available_one": "{{count}} njësi në dispozicion",
     "available_other": "{{count}} njësi në dispozicion",
     "viewDetails": "Shiko detajet",
-    "backToList": "Kthehu te ndërtimet e reja",
+    "backToList": "Kthehu te projektet & rezidencat",
     "subtitle": "Zbuloni projekte të reja rezidenciale në të gjithë Ballkanin."
   },
   "status": {
@@ -1340,7 +1340,7 @@
     }
   },
   "pricingSection": {
-    "title": "Ndërtime të reja",
+    "title": "Projekte & rezidenca",
     "subtitle": "Për zhvillues dhe agjenci që shesin një projekt të ri.",
     "step1": "Krijojeni falas",
     "step1Text": "Ndërtesa, kate, apartamente dhe eksploruesi interaktiv.",
@@ -1625,7 +1625,7 @@
     "headline": "Gjeni shtëpinë tuaj në {{name}}",
     "priceFrom": "Nga {{price}}",
     "hint": "Kaloni mbi ndërtesë dhe zgjidhni një apartament",
-    "back": "Të gjitha ndërtimet e reja",
+    "back": "Të gjitha projektet & rezidencat",
     "nav": "Projekti",
     "cta": "Shiko apartamentet"
   },

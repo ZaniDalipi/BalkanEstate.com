@@ -29,7 +29,7 @@ export const ResidencePricingSection: React.FC = () => {
 
   return (
     <section aria-labelledby="residence-pricing" className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-      <h2 id="residence-pricing" className="text-2xl font-bold text-slate-900">{t('pricingSection.title', 'New builds')}</h2>
+      <h2 id="residence-pricing" className="text-2xl font-bold text-slate-900">{t('pricingSection.title', 'Developments & residences')}</h2>
       <p className="mt-1 text-slate-600">{t('pricingSection.subtitle', 'For developers and agencies selling a new-build project.')}</p>
       <ol className="mt-6 grid gap-4 sm:grid-cols-3">
         {steps.map(({ icon: Icon, title, text }) => (

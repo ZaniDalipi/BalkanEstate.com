@@ -48,7 +48,7 @@ describe('ResidenceNav', () => {
     );
     const bar = screen.getByRole('navigation', { name: 'Project' });
     expect(bar).toHaveTextContent('Aria Residences');
-    fireEvent.click(screen.getByRole('button', { name: 'All new builds' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All developments & residences' }));
     expect(onBack).toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Location' }));
     expect(onSection).toHaveBeenLastCalledWith('location');

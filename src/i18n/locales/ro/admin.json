@@ -54,7 +54,7 @@
     "adBanners": "Bannere publicitare",
     "emailTemplates": "Șabloane de email",
     "siteSettings": "Setările site-ului",
-    "residences": "Construcții noi",
+    "residences": "Proiecte noi & rezidențe",
     "archivedListings": "Anunțuri arhivate"
   },
   "properties": {
@@ -233,7 +233,7 @@
       "description": "Descriere",
       "descriptionPlaceholder": "Notă internă despre acest cod...",
       "createCode": "Creează Cod",
-      "residenceHint": "Codurile de deblocare pentru proiecte se creează mai ușor în Construcții noi › Coduri de deblocare (trebuie să numească un produs pentru proiecte și să acopere prețul întreg)."
+      "residenceHint": "Codurile de deblocare pentru proiecte se creează mai ușor în Proiecte noi & rezidențe › Coduri de deblocare (trebuie să numească un produs pentru proiecte și să acopere prețul întreg)."
     },
     "bulk": {
       "numberOfCodes": "Număr de Coduri",
@@ -2061,7 +2061,7 @@
     }
   },
   "residences": {
-    "title": "Construcții noi",
+    "title": "Proiecte noi & rezidențe",
     "subtitle": "Planuri, limite de clădiri și proiectele gratuite ale agențiilor.",
     "search": "Caută proiecte",
     "searchPlaceholder": "Nume sau oraș",

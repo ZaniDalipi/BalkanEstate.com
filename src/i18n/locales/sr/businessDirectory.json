@@ -240,7 +240,7 @@
       "gestureMac": "Користите ⌘ + скроловање за зумирање",
       "gestureMobile": "Користите два прста за померање мапе"
     },
-    "residences": "Новоградња",
+    "residences": "Новоградња и резиденције",
     "residencesSubtitle": "Станови које {{name}} гради на BalkanEstate"
   },
   "days": {

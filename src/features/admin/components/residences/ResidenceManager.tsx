@@ -29,7 +29,7 @@ export const ResidenceManager: React.FC = () => {
   return (
     <div className="mx-auto w-full max-w-7xl space-y-4 px-4 py-4 sm:px-6">
       <header>
-        <h1 className="text-2xl font-bold text-gray-900">{t('admin:residences.title', 'New builds')}</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('admin:residences.title', 'Developments & residences')}</h1>
         <p className="text-sm text-gray-600">{t('admin:residences.subtitle', 'Plans, building limits and agencies’ free projects.')}</p>
       </header>
       <ResidenceFilters search={search} onSearch={(v) => { setSearch(v); setPage(1); }} filter={filter} onFilter={(f) => { setFilter(f); setPage(1); }} />

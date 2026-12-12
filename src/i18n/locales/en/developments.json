@@ -1,9 +1,9 @@
 {
-  "title": "New builds",
+  "title": "Developments & residences",
   "subtitle": "Create and manage residential developments",
   "nav": {
     "dashboard": "My Developments",
-    "explore": "Explore new builds"
+    "explore": "Explore developments & residences"
   },
   "list": {
     "empty": "You have no developments yet.",
@@ -13,12 +13,12 @@
     "open": "Open"
   },
   "public": {
-    "title": "New builds",
+    "title": "Developments & residences",
     "empty": "No published projects yet.",
     "available_one": "{{count}} unit available",
     "available_other": "{{count}} units available",
     "viewDetails": "View details",
-    "backToList": "Back to new builds",
+    "backToList": "Back to developments & residences",
     "subtitle": "Explore new residential developments across the Balkans."
   },
   "status": {
@@ -1340,7 +1340,7 @@
     }
   },
   "pricingSection": {
-    "title": "New builds",
+    "title": "Developments & residences",
     "subtitle": "For developers and agencies selling a new-build project.",
     "step1": "Set it up for free",
     "step1Text": "Buildings, floors, apartments and the interactive explorer.",
@@ -1625,7 +1625,7 @@
     "headline": "Find your home in {{name}}",
     "priceFrom": "From {{price}}",
     "hint": "Hover the building and choose an apartment",
-    "back": "All new builds",
+    "back": "All developments & residences",
     "nav": "Project",
     "cta": "View apartments"
   },

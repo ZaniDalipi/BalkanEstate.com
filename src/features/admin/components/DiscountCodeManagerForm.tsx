@@ -175,7 +175,7 @@ export const CreateCodeModal: React.FC<CreateCodeModalProps> = ({
               ))}
             </div>
             <p className="text-xs text-gray-500 mt-1">{t('admin:discountCodes.form.leaveUncheckedAllPlans', 'Leave all unchecked to apply to all plans')}</p>
-            <p className="text-xs text-gray-500 mt-1">{t('admin:discountCodes.form.residenceHint', 'Project unlock codes are easier to make in New builds › Unlock codes (they must name a project product and cover its full price).')}</p>
+            <p className="text-xs text-gray-500 mt-1">{t('admin:discountCodes.form.residenceHint', 'Project unlock codes are easier to make in Developments & residences › Unlock codes (they must name a project product and cover its full price).')}</p>
           </div>
 
           <div>
