@@ -105,6 +105,31 @@ describe('zones (resorts and villa projects)', () => {
     expect(payload).not.toHaveProperty('floorId');
   });
 
+  it('saves the storeys typed for each new villa, refusing 0 next to the field first', async () => {
+    unitsOnFloor.mockReturnValue([]);
+    const createUnit = vi.fn().mockResolvedValue({ unit: { id: 'u1' } });
+    const user = userEvent.setup();
+    render(<AddUnitsForm developmentId="d1" buildings={zone} floors={[]} createUnit={createUnit} isCreating={false} onError={vi.fn()} />);
+    const storeys = screen.getByLabelText('inventory.edit.storeys');
+    await user.type(storeys, '0');
+    await user.click(screen.getByRole('button', { name: 'unit.add' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('inventory.edit.errors.storeysRange');
+    expect(createUnit).not.toHaveBeenCalled();
+    await user.clear(storeys);
+    await user.type(storeys, '2');
+    await user.clear(screen.getByLabelText('unit.howMany'));
+    await user.type(screen.getByLabelText('unit.howMany'), '2');
+    await user.click(screen.getByRole('button', { name: 'unit.addMany' }));
+    await waitFor(() => expect(createUnit).toHaveBeenCalledTimes(2));
+    expect(createUnit.mock.calls.map((c) => c[0].storeys)).toEqual([2, 2]);
+  });
+
+  it('does not ask apartments on a floor for storeys', () => {
+    unitsOnFloor.mockReturnValue([]);
+    render(<AddUnitsForm developmentId="d1" buildings={buildings} floors={[floor('f1', 1)]} createUnit={vi.fn()} isCreating={false} onError={vi.fn()} />);
+    expect(screen.queryByLabelText('inventory.edit.storeys')).not.toBeInTheDocument();
+  });
+
   it('asks a resort what is being added and saves a zone by default', async () => {
     const createBuilding = vi.fn().mockResolvedValue({});
     const user = userEvent.setup();

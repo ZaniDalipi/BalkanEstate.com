@@ -143,7 +143,8 @@
     "addMany": "Adaugă unități ({{n}})",
     "numbersHint": "Adaugă {{numbers}}.",
     "byNegotiation": "Preț negociabil",
-    "zoneLevel": "Vile: nu e nevoie de etaj"
+    "zoneLevel": "Vile: nu e nevoie de etaj",
+    "storeysHint": "Pentru fiecare locuință nouă, de ex. 2 pentru o vilă cu două niveluri"
   },
   "attach": {
     "title": "Legați un anunț existent",

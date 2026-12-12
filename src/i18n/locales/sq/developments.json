@@ -143,7 +143,8 @@
     "addMany": "Shto njësitë ({{n}})",
     "numbersHint": "Shton {{numbers}}.",
     "byNegotiation": "Me Negocim",
-    "zoneLevel": "Vila: nuk duhet kat"
+    "zoneLevel": "Vila: nuk duhet kat",
+    "storeysHint": "Për çdo shtëpi të re, p.sh. 2 për një vilë dykatëshe"
   },
   "attach": {
     "title": "Lidhni një njoftim ekzistues",

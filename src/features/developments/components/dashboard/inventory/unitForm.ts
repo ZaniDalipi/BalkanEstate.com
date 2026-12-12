@@ -14,11 +14,9 @@ import type {
   UpdateUnitPayload,
 } from '../../../types';
 import { isUsableTourUrl } from '../../../validation/developmentValidation';
+import { STOREYS_MAX, STOREYS_MIN } from '../../../utils/unitStoreys';
 
 export const INT_FIELDS = ['beds', 'baths', 'livingRooms', 'storeys', 'balconies', 'terraces'] as const;
-/** A home has 1 to 10 storeys (the server checks the same). */
-export const STOREYS_MIN = 1;
-export const STOREYS_MAX = 10;
 export const DECIMAL_FIELDS = ['netArea', 'totalArea', 'externalArea', 'terraceArea', 'price', 'pricePerSqm'] as const;
 export const NULLABLE_TEXT_FIELDS = ['orientation', 'viewType', 'description', 'virtualTourUrl'] as const;
 

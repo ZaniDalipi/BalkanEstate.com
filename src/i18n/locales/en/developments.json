@@ -143,7 +143,8 @@
     "addMany": "Add units ({{n}})",
     "numbersHint": "Adds {{numbers}}.",
     "byNegotiation": "By negotiation",
-    "zoneLevel": "Villas: no floor needed"
+    "zoneLevel": "Villas: no floor needed",
+    "storeysHint": "Each new home, e.g. 2 for a two-storey villa"
   },
   "attach": {
     "title": "Attach existing listing",

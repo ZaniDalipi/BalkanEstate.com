@@ -16,6 +16,8 @@ import { roleCan } from './permissions';
 import { isZone } from '../../../utils/inventoryLayout';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { useUnitTarget } from './useUnitTarget';
+import { StoreysInput } from './StoreysInput';
+import { useStoreysField } from './useStoreysField';
 
 interface AddUnitsFormProps {
   developmentId: string;
@@ -53,6 +55,7 @@ export const AddUnitsForm: React.FC<AddUnitsFormProps> = ({ developmentId, build
 
   const target = useUnitTarget(developmentId, buildings, floors);
   const { buildingId, building, floor, zone } = target;
+  const storeysField = useStoreysField(unitType, zone);
 
   // One listing describes one apartment, so a filled form adds a single unit.
   const count = prefill ? 1 : Math.max(1, Math.min(50, Number.parseInt(countText, 10) || 1));
@@ -67,11 +70,13 @@ export const AddUnitsForm: React.FC<AddUnitsFormProps> = ({ developmentId, build
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!target.ready || numbers.length === 0) return;
+    const storeys = storeysField.check();
+    if (storeys.ok === false) return;
     onError(null);
     setBusy(true);
     try {
       for (const unitNumber of numbers) {
-        const { unit } = await createUnit({ ...(prefill ? fromListing(prefill.fields) : {}), buildingId, ...(floor ? { floorId: floor.id } : {}), unitNumber, unitType: unitType.trim() || 'apartment', features });
+        const { unit } = await createUnit({ ...(prefill ? fromListing(prefill.fields) : {}), buildingId, ...(floor ? { floorId: floor.id } : {}), unitNumber, unitType: unitType.trim() || 'apartment', features, ...(storeys.value ? { storeys: storeys.value } : {}) });
         if (prefill?.link) await attach({ unitId: unit.id, listingId: prefill.listing.id });
       }
       setNumberText(null);
@@ -140,6 +145,7 @@ export const AddUnitsForm: React.FC<AddUnitsFormProps> = ({ developmentId, build
           {t('unit.numbersHint', { numbers: numbers.join(', '), defaultValue: 'Adds {{numbers}}.' })}
         </p>
       )}
+      {storeysField.asked && <StoreysInput value={storeysField.text} error={storeysField.error} onChange={storeysField.change} disabled={!target.ready} />}
       <UnitFeatureToggles value={features} onChange={setFeatures} />
     </form>
   );
