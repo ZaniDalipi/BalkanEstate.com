@@ -27,7 +27,7 @@
 | business-directory | B | P3-B5a | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. One `BusinessListingForm` behind the Create and Edit wrappers; `MyBusinessListings` moved in from `components/shared` (`MyBusinessListings.lazy.ts`). More files, fewer lines per file (156 files / 9,626 LOC, was 105 / 9,537) |
 | agencies, agents, agency-dashboard, credentials | B | P3-B5b | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. One `leaveAgency` (agencies); `useUpdateAgency` moved to agency-dashboard (cycle broken); the raw agency fetches are on the HTTP client. Big pages split (`AgencyDetailPage` 3,691 → ~130 lines, `AgentsPage` 1,063 → 128, `CredentialsSection` 1,150 → 57); `AgentLicenseModal` and the agency dialogs moved in from `components/shared`. agents keeps 2 raw `fetch` calls to Nominatim (third-party, with a lint comment) |
 | account (new: `MyAccountPage`, `ProfileStatistics`, settings) | B | P3-B5c | **Done (B)** | New layered feature, in `MIGRATED` and `MODULES`; `MyAccountPage.page.ts` is the route entry. `MyAccountPage` 2,409 → 68 lines, `ProfileStatistics` 849 → 67, `AvatarCustomizer` 732 → 144 (pickers split out). The 12 + 5 raw fetches are on the HTTP client. The other features' tabs moved to their owners: `MyListings` → seller, `MyPromotions` → promotions, `MyMeasurements` → map, `ViewingRequestsTab` → open-houses (each behind a `*.lazy.ts`) |
-| properties, property-details, rental, seller, search, villas | B (API/keys) | B6 | In progress (properties, property-details, search, rental, villas layered; seller next) | Large hooks split only along clear seams |
+| properties, property-details, rental, seller, search, villas | B | B6 | **Done (B)** | All six layered and in `MIGRATED`/`MODULES`. Seller (B6e): `useListingForm` 1,898 → 255 (12 hooks + 2 flows), `GeminiDescriptionGenerator` 1,023 → 131, `ListingFormFields` 690 → 66, `MyListings` 650 → 91, `MapLocationPicker` 640 → 159, `RoleSelector` 491 → 76, `FloorPlanPhotoPlacer` 479 → 77, `ListingPropertyFeatures` 352 → 66, `useLocationSearch` 332 → 150; `sellerKeys` owns `listingDraftKeys` and `gameRewardKeys` |
 | developments, map, listing-sources | A + targeted B | B7 | Pending | Fix the `developments` 3-file cycle |
 | auth, pricing, subscription, payments, messaging, conversations, analytics, view-stats, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
 
@@ -160,7 +160,7 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `components/shared/FooterCityscape.tsx` | app, feature:agencies, feature:agents, feature:business-directory, feature:calculators, feature:cities, feature:guides, feature:home, feature:legal, feature:market-pages, feature:pricing, feature:property-details, feature:rental, feature:saved, feature:search, feature:seller, feature:valuation, feature:villas | shared |
 | `components/shared/Header.tsx` | app | app shell (src/app) |
 | `components/shared/HowItWorksPage.tsx` | app | app shell (src/app) |
-| `components/shared/ListingCardSkeleton.tsx` | app | app shell (src/app) |
+| ~~`components/shared/ListingCardSkeleton.tsx`~~ | — | moved to `seller` (P3-B6e; only My Listings used it) |
 | `components/shared/ListingLimitWarningModal.tsx` | app | app shell (src/app) |
 | `components/shared/Modal.tsx` | app, feature:agencies, feature:comparison, feature:pricing, feature:property-details, feature:search, feature:seller, feature:subscription | shared |
 | ~~`components/shared/MyAccountPage.tsx`~~ | — | moved to `account` (P3-B5c) |
@@ -168,7 +168,7 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | ~~`components/shared/MyListings.tsx`~~ | — | moved to `seller` (P3-B5c) |
 | ~~`components/shared/MyMeasurements.tsx`~~ | — | moved to `map` (P3-B5c) |
 | ~~`components/shared/MyPromotions.tsx`~~ | — | moved to `promotions` (P3-B5c) |
-| `components/shared/NumberInputWithSteppers.tsx` | feature:seller | features/seller |
+| ~~`components/shared/NumberInputWithSteppers.tsx`~~ | — | moved to `seller` (P3-B6e) |
 | `components/shared/PaymentWindow.tsx` | app, feature:pricing, feature:seller, feature:subscription | shared |
 | ~~`components/shared/ProfileStatistics.tsx`~~ | — | moved to `account` (P3-B5c) |
 | `components/shared/SavedItemsHeroBanner.tsx` | feature:saved | **moved** to `features/saved/presentation/components` (P3-B4) |
@@ -186,7 +186,7 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | `components/shared/upgrade-plan-card/useUpgradeOptions.ts` | app | app shell (src/app) |
 | `components/ui/image-stream-hero.tsx` | feature:home | features/home |
 | `components/ui/liquid-glass-button.tsx` | app, feature:rental, feature:seller, feature:villas | shared |
-| `components/ui/liquid-glass-control.tsx` | feature:seller | features/seller |
+| ~~`components/ui/liquid-glass-control.tsx`~~ | — | moved to `seller` as `form/LiquidGlassControl` (P3-B6e) |
 | `config/cadastreLayers.ts` | feature:map | features/map |
 | `config/galleryImages.ts` | feature:property-details, src-shared | shared |
 | `config/legacyCloudinary.ts` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:analytics, feature:blog, feature:business-directory, feature:cities, feature:comparison, feature:developments, feature:home, feature:inquiries, feature:listing-sources, feature:map, feature:messaging, feature:pricing, feature:promo, feature:promotions, feature:property-details, feature:rental, feature:room-styler, feature:saved, feature:search, feature:seller, feature:villas, functions, src-shared | shared (used by functions/scripts: keep a path they can import) |
