@@ -28,7 +28,7 @@
 | agencies, agents, agency-dashboard, credentials | B | P3-B5b | **Done (B)** | Layered, in `MIGRATED` and `MODULES`. One `leaveAgency` (agencies); `useUpdateAgency` moved to agency-dashboard (cycle broken); the raw agency fetches are on the HTTP client. Big pages split (`AgencyDetailPage` 3,691 → ~130 lines, `AgentsPage` 1,063 → 128, `CredentialsSection` 1,150 → 57); `AgentLicenseModal` and the agency dialogs moved in from `components/shared`. agents keeps 2 raw `fetch` calls to Nominatim (third-party, with a lint comment) |
 | account (new: `MyAccountPage`, `ProfileStatistics`, settings) | B | P3-B5c | **Done (B)** | New layered feature, in `MIGRATED` and `MODULES`; `MyAccountPage.page.ts` is the route entry. `MyAccountPage` 2,409 → 68 lines, `ProfileStatistics` 849 → 67, `AvatarCustomizer` 732 → 144 (pickers split out). The 12 + 5 raw fetches are on the HTTP client. The other features' tabs moved to their owners: `MyListings` → seller, `MyPromotions` → promotions, `MyMeasurements` → map, `ViewingRequestsTab` → open-houses (each behind a `*.lazy.ts`) |
 | properties, property-details, rental, seller, search, villas | B | B6 | **Done (B)** | All six layered and in `MIGRATED`/`MODULES`. Seller (B6e): `useListingForm` 1,898 → 255 (12 hooks + 2 flows), `GeminiDescriptionGenerator` 1,023 → 131, `ListingFormFields` 690 → 66, `MyListings` 650 → 91, `MapLocationPicker` 640 → 159, `RoleSelector` 491 → 76, `FloorPlanPhotoPlacer` 479 → 77, `ListingPropertyFeatures` 352 → 66, `useLocationSearch` 332 → 150; `sellerKeys` owns `listingDraftKeys` and `gameRewardKeys` |
-| developments, map, listing-sources | A + targeted B | B7 | Pending | Fix the `developments` 3-file cycle |
+| developments, map, listing-sources | A + targeted B | B7 | In progress | listing-sources **Done (B)** in B7a: layered, in `MIGRATED`/`MODULES`, one socket (`socketService.onListingIngestProgress`), `AddFeedWizard` 679 → 66, progress window 523 → 96, dock 375 → 114, context 412 → 116. Still to do: map, developments (fix its 3-file cycle) |
 | auth, pricing, subscription, payments, messaging, conversations, analytics, view-stats, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
 
 
@@ -95,7 +95,7 @@ pure files by path, so they are not counted. (Before P3-B2: 393 from code, 210 f
 |---|---|---|
 | `api/` | `httpClient` (`apiRequest`, `uploadRequest`, `blobRequest`), `config`, `tokenService`, `payloadEncryption` | `src/shared/api/` |
 | `monitoring/` | `logger`, `sentry`, `consoleSuppression` | `src/shared/utils/logger.ts`, `src/lib/sentry.ts`, `src/utils/logger.ts` (deleted, merged) |
-| `realtime/` | `socketService`, `useSocket` | `services/socketService.ts`, `src/shared/hooks/useSocket.ts` (the two clients merge in B7) |
+| `realtime/` | `socketService` (the one app socket; `useSocket` deleted in B7a) | `services/socketService.ts`, `src/shared/hooks/useSocket.ts` (merged into `socketService` in B7a) |
 | `storage/` | `safeLocalStorage` | `src/app/store/safeLocalStorage.ts` |
 
 ## Removed in P3-B1

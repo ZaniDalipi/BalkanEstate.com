@@ -37,7 +37,7 @@
 | B4 | Engagement: saved (out of `AppContext`), notifications, inquiries + contact, open-houses, listing-events, auctions | **Done** (saved homes/searches live only in the query cache, seeded at sign-in; full E2E run: no new failure; details in MIGRATION_PROGRESS.md) |
 | B5 | Participants: agencies, agents, agency-dashboard, business-directory, credentials, a new `account` feature | **Done**: B5a (business-directory), B5b (agencies, agents, agency-dashboard, credentials), B5c (the new `account` feature; its other tabs moved to seller, promotions, map and open-houses) |
 | B6 | Core marketplace: properties (+ property-details, rental, comparison), seller, search + villas | **Done**: B6a properties, B6b property-details, B6c search, B6d rental + villas, B6e seller; full E2E after B6: no new failure |
-| B7 | Advanced: developments, map, listing-sources (one socket client) | Pending |
+| B7 | Advanced: developments, map, listing-sources (one socket client) | **In progress**: B7a listing-sources done (one socket client); B7b map, B7c developments next |
 | B8 | Critical: auth, billing (pricing + subscription + payments), messaging + conversations, analytics + view-stats, admin, promotions/promo, cities/market-pages, home | Pending |
 | B9 | Legacy roots emptied, final validation, remaining docs, `CLAUDE.md` | Pending |
 
