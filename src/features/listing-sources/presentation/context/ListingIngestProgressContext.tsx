@@ -1,5 +1,4 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { useSocket } from '@/src/infrastructure/realtime/useSocket';
 import {
   type IngestStats,
   type PreviewListing,
@@ -13,6 +12,7 @@ import {
   resumeMyListingSourceImport,
 } from '../../data/listingSourceApi';
 import { useJobPolling, type JobWatch } from '../hooks/useJobPolling';
+import { useIngestProgressEvents } from '../hooks/useIngestProgressEvents';
 import { sessionFromImportJob } from '../../domain/importJobSession';
 import {
   withProcessedItem,
@@ -67,7 +67,6 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
   const [pendingPreview, setPendingPreview] = useState<PendingPreview | null>(null);
   const [fetchingPreviews, setFetchingPreviews] = useState<Map<string, FetchingPreview>>(new Map());
   const [importHandlers] = useState<Set<(sourceId: string) => void>>(() => new Set());
-  const socket = useSocket();
 
   const registerSync = useCallback((sourceId: string, sourceName: string) => {
     setSessions((prev) => {
@@ -130,32 +129,24 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
 
   const getSession = useCallback((sourceId: string) => sessions.get(sourceId), [sessions]);
 
-  useEffect(() => {
-    if (!socket) return;
+  const handleProgress = useCallback((event: ListingIngestProgressEvent) => {
+    setSessions((prev) => {
+      const existing = prev.get(event.sourceId);
+      if (!existing) return prev; // ignore events for sessions we haven't registered
 
-    const handleProgress = (event: ListingIngestProgressEvent) => {
-      setSessions((prev) => {
-        const existing = prev.get(event.sourceId);
-        if (!existing) return prev; // ignore events for sessions we haven't registered
+      const recentItems = withProcessedItem(existing.recentItems, existing.current, event);
 
-        const recentItems = withProcessedItem(existing.recentItems, existing.current, event);
-
-        const next = new Map(prev);
-        next.set(event.sourceId, {
-          ...existing,
-          current: event,
-          recentItems,
-          isDone: existing.isDone || Boolean(event.done),
-        });
-        return next;
+      const next = new Map(prev);
+      next.set(event.sourceId, {
+        ...existing,
+        current: event,
+        recentItems,
+        isDone: existing.isDone || Boolean(event.done),
       });
-    };
-
-    socket.on('listing:ingestProgress', handleProgress);
-    return () => {
-      socket.off('listing:ingestProgress', handleProgress);
-    };
-  }, [socket]);
+      return next;
+    });
+  }, []);
+  useIngestProgressEvents(handleProgress);
 
   // One pending promise per fetch: startPreview resolves once the review is
   // ready, or rejects with the reason, however long the server takes.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react';
-import { useLatestRef } from '../mapPicker/useLatestRef';
+import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 
 const FOCUSABLE = 'button:not(:disabled), [href], input, [tabindex]:not([tabindex="-1"])';
 

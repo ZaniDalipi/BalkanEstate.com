@@ -11,9 +11,9 @@ const fake = vi.hoisted(() => {
   const handlers = new Set<(event: unknown) => void>();
   return {
     handlers,
-    socket: {
-      on: (_: string, h: (event: unknown) => void) => { handlers.add(h); },
-      off: (_: string, h: (event: unknown) => void) => { handlers.delete(h); },
+    subscribe: (h: (event: unknown) => void) => {
+      handlers.add(h);
+      return () => { handlers.delete(h); };
     },
   };
 });
@@ -24,7 +24,7 @@ const emit = (over: Record<string, unknown>) => act(() => {
   }));
 });
 
-vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => fake.socket }));
+vi.mock('@/src/infrastructure/realtime/socketService', () => ({ socketService: { onListingIngestProgress: fake.subscribe } }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn() }));
 vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   startMyListingSourcePreview: vi.fn(),

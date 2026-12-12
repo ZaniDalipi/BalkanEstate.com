@@ -6,7 +6,7 @@
 import { useEffect } from 'react';
 import L from 'leaflet';
 import { followZoom, pinFollow, popupAddress } from '../../../domain/mapPicker';
-import { useLatestRef } from './useLatestRef';
+import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 
 interface Options {
     mapRef: React.MutableRefObject<L.Map | null>;

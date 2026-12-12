@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { findCityCentre } from '@/shared/geo';
 import { latLngLabel, PICKED_PLACE_FLIGHT, PICKED_PLACE_ZOOM } from '../../domain/mapPicker';
 import { useLocationSearch, type LocationSuggestion } from '../hooks/useLocationSearch';
-import { useLatestRef } from '../hooks/mapPicker/useLatestRef';
+import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 import { usePickerMap } from '../hooks/mapPicker/usePickerMap';
 import { usePinFollow } from '../hooks/mapPicker/usePinFollow';
 import { useGeolocatePin } from '../hooks/mapPicker/useGeolocatePin';

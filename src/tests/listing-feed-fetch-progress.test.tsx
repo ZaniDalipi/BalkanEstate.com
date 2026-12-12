@@ -15,7 +15,6 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en', changeLanguage: vi.fn() },
   }),
 }));
-vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => null }));
 
 const startPreview = vi.fn();
 const getJob = vi.fn();

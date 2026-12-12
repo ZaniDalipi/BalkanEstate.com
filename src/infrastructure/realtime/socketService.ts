@@ -46,6 +46,8 @@ class SocketService {
   private propertyDeletedHandlers: Set<(data: PropertyEvent) => void> = new Set();
   private propertyStatusHandlers: Set<(data: PropertyStatusEvent) => void> = new Set();
   private propertyBulkHandlers: Set<(data: PropertyBulkEvent) => void> = new Set();
+  // Listing feed fetch / import progress (`listing:ingestProgress`, sent to every client)
+  private ingestProgressHandlers: Set<AnyPayloadHandler> = new Set();
 
   connect(token: string, userId?: string) {
     if (this.socket?.connected) {
@@ -171,6 +173,11 @@ class SocketService {
     // Handle bulk property updates
     this.socket.on('property:bulkUpdate', (data: PropertyBulkEvent) => {
       this.propertyBulkHandlers.forEach(handler => handler(data));
+    });
+
+    // Handle listing feed progress (fetch and import of a user's feed)
+    this.socket.on('listing:ingestProgress', (data: unknown) => {
+      this.ingestProgressHandlers.forEach(handler => handler(data));
     });
   }
 
@@ -393,6 +400,16 @@ class SocketService {
     const h = handler as AnyPayloadHandler;
     this.newNotificationHandlers.add(h);
     return () => { this.newNotificationHandlers.delete(h); };
+  }
+
+  /**
+   * Subscribe to listing feed progress events (`listing:ingestProgress`).
+   * The payload's shape belongs to the listing-sources feature. Returns the unsubscribe.
+   */
+  onListingIngestProgress<T>(handler: (data: T) => void) {
+    const h = handler as AnyPayloadHandler;
+    this.ingestProgressHandlers.add(h);
+    return () => { this.ingestProgressHandlers.delete(h); };
   }
 
   /** Subscribe to ALL incoming messages across all conversations */

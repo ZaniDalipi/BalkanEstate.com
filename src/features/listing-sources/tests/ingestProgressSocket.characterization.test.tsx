@@ -12,12 +12,12 @@ const fake = vi.hoisted(() => {
   const handlers = new Map<string, Set<(event: unknown) => void>>();
   return {
     handlers,
-    socket: {
-      on: (name: string, h: (event: unknown) => void) => {
-        if (!handlers.has(name)) handlers.set(name, new Set());
-        handlers.get(name)!.add(h);
-      },
-      off: (name: string, h: (event: unknown) => void) => { handlers.get(name)?.delete(h); },
+    // socketService.onListingIngestProgress, recorded under the event name.
+    subscribe: (h: (event: unknown) => void) => {
+      const name = 'listing:ingestProgress';
+      if (!handlers.has(name)) handlers.set(name, new Set());
+      handlers.get(name)!.add(h);
+      return () => { handlers.get(name)?.delete(h); };
     },
   };
 });
@@ -25,7 +25,7 @@ const emit = (event: Record<string, unknown>) =>
   act(() => { fake.handlers.get('listing:ingestProgress')?.forEach((h: Handler) => h(event)); });
 const listeners = () => fake.handlers.get('listing:ingestProgress')?.size ?? 0;
 
-vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => fake.socket }));
+vi.mock('@/src/infrastructure/realtime/socketService', () => ({ socketService: { onListingIngestProgress: fake.subscribe } }));
 vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   startMyListingSourcePreview: vi.fn(),
   getMyListingSourcePreviewJob: vi.fn(),

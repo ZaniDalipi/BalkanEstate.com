@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/shared/components/ui/Modal';
-import { useSocket } from '@/src/infrastructure/realtime/useSocket';
 import { withProcessedItem, type ListingIngestProgressEvent, type ProcessedItem, type SyncSession } from '../../domain/ingestProgress';
 import type { IngestStats, ListingSource } from '../../data/listingSourceApi';
 import { useOpenImportReview } from '../hooks/useOpenImportReview';
+import { useIngestProgressEvents } from '../hooks/useIngestProgressEvents';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
@@ -241,7 +241,6 @@ const ListingIngestProgressModal: React.FC<Props> = ({
   const { t } = useTranslation(['listingFeeds', 'common']);
   const openReview = useOpenImportReview();
   const feedRef = useRef<HTMLDivElement>(null);
-  const socket = useSocket();
 
   // Direct socket listener — catches events even if the context session lookup
   // misses (e.g. ID mismatch or events arriving before first render).
@@ -249,18 +248,13 @@ const ListingIngestProgressModal: React.FC<Props> = ({
   const [directItems, setDirectItems] = useState<ProcessedItem[]>([]);
   const prevDirectRef = useRef<ListingIngestProgressEvent | null>(null);
 
-  useEffect(() => {
-    if (!socket || !isOpen) return;
-    const handle = (event: ListingIngestProgressEvent) => {
-      if (event.sourceId !== source.id) return;
-      setDirectEvent(event);
-      const prev = prevDirectRef.current;
-      setDirectItems((items) => withProcessedItem(items, prev, event));
-      prevDirectRef.current = event;
-    };
-    socket.on('listing:ingestProgress', handle);
-    return () => { socket.off('listing:ingestProgress', handle); };
-  }, [socket, isOpen, source.id]);
+  useIngestProgressEvents((event) => {
+    if (event.sourceId !== source.id) return;
+    setDirectEvent(event);
+    const prev = prevDirectRef.current;
+    setDirectItems((items) => withProcessedItem(items, prev, event));
+    prevDirectRef.current = event;
+  }, isOpen);
 
   // Reset direct state when modal closes or source changes
   useEffect(() => {

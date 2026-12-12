@@ -6,7 +6,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => null }));
 
 const api = vi.hoisted(() => ({
   list: vi.fn(), del: vi.fn(), bulkDel: vi.fn(), run: vi.fn(), update: vi.fn(), clear: vi.fn(),
