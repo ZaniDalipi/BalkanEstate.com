@@ -106,7 +106,14 @@
     "cancelConfirmYes": "Po, anulo",
     "cancelConfirmNo": "Vazhdo rishikimin",
     "failed": "Marrja e shpalljeve dështoi.",
-    "emptyNewOnly": "Çdo shpallje nga ky burim është importuar tashmë ose është në draftet tuaja."
+    "emptyNewOnly": "Çdo shpallje nga ky burim është importuar tashmë ose është në draftet tuaja.",
+    "skipped": "Faqe të anashkaluara: {{count}}",
+    "skipReason": {
+      "noListingData": "pa të dhëna njoftimi: {{count}}",
+      "otherType": "nuk është lloj njoftimi: {{count}}",
+      "blocked": "bllokuar nga kontrolli anti-bot: {{count}}",
+      "loadFailed": "nuk u ngarkuan: {{count}}"
+    }
   },
   "adapter": {
     "rss": "Burim RSS / Atom",

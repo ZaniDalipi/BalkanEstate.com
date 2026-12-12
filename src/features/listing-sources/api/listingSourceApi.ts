@@ -1,4 +1,5 @@
 import { apiRequest } from '@/src/shared/api';
+import type { PageSkips } from '../utils/pageSkips';
 
 export type ListingAdapterType = 'rss' | 'jsonFeed' | 'xmlFeed' | 'jsonLd' | 'customApi' | 'htmlScrape';
 
@@ -221,8 +222,10 @@ interface PreviewJobBase {
   startedAt: number;
   /** Listings found so far on the source's catalogue pages. */
   found: number;
-  /** Listing pages read so far. */
+  /** Listing pages read so far (with a limit: listings kept so far). */
   detailsFetched: number;
+  /** Pages read but left out, by reason. */
+  skipped?: PageSkips;
 }
 
 /** A feed preview running on the server: poll it until it is done or failed. */

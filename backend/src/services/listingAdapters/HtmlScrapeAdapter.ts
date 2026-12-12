@@ -1,4 +1,5 @@
 import type { IListingSource } from '../../models/ListingSource';
+import { addSkip, type PageSkips } from './pageSkips';
 import { httpGet } from './httpClient';
 import { fetchWithBrowser } from './browserClient';
 import { isValidListingItem } from '../listingNormalizerService';
@@ -93,16 +94,21 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     throwIfCancelled(options.signal);
 
     const out: RawListing[] = [];
+    let skipped: PageSkips = {};
     stubs.forEach((stub, i) => {
       const html = detailHtmls[i];
-      if (typeof html === 'string' && html.length > 0 && !isBotChallengePage(html)) {
+      const loaded = typeof html === 'string' && html.length > 0;
+      if (loaded && !isBotChallengePage(html)) {
         stub.raw.detailHtml = html;
         out.push(stub);
       } else if (isValidListingItem(stub.raw)) {
         // Detail page failed, but the card alone looks like a listing.
         out.push(stub);
+      } else {
+        skipped = addSkip(skipped, loaded ? 'blocked' : 'loadFailed');
       }
     });
+    options.onProgress?.(stubs.length, detailsCompleted, skipped);
     return out;
   }
 

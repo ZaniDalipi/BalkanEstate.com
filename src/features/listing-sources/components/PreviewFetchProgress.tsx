@@ -2,10 +2,11 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { FetchingPreview } from '../context/ListingIngestProgressContext';
 import { previewProgress } from '../utils/previewProgress';
+import SkippedPagesNote from './SkippedPagesNote';
 
 interface PreviewFetchProgressProps {
   /** The running fetch; its counts are refreshed every couple of seconds. */
-  fetching?: Pick<FetchingPreview, 'found' | 'detailsFetched'>;
+  fetching?: Pick<FetchingPreview, 'found' | 'detailsFetched' | 'skipped'>;
   /** Thin bar under a card (dock) or a rounded one inside a banner (feed row). */
   variant?: 'banner' | 'edge';
 }
@@ -13,7 +14,8 @@ interface PreviewFetchProgressProps {
 /**
  * How far a feed fetch is: "Listings found so far: 48" while the catalogue
  * pages are walked, then "Reading listing details: 10 of 48" with a bar that
- * fills up as each listing's page is read.
+ * fills up as each listing's page is read. Pages read but left out are
+ * listed under it with the reason ("Pages skipped: 14 — no listing data: 14").
  */
 const PreviewFetchProgress: React.FC<PreviewFetchProgressProps> = ({ fetching, variant = 'banner' }) => {
   const p = previewProgress(fetching);
@@ -30,6 +32,7 @@ const PreviewFetchProgress: React.FC<PreviewFetchProgressProps> = ({ fetching, v
           {label}
         </span>
       )}
+      {variant === 'banner' && <SkippedPagesNote skipped={fetching?.skipped} className="mt-0.5" />}
       <div
         className={`${track} overflow-hidden relative`}
         role="progressbar"

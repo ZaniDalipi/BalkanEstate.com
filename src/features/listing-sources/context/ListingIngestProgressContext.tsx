@@ -15,6 +15,7 @@ import {
 import { useJobPolling, type JobWatch } from '../hooks/useJobPolling';
 import { sessionFromImportJob } from '../utils/importJobSession';
 import { listingFeedKeys } from '@/src/shared/query/queryKeys';
+import { sameSkips, type PageSkips } from '../utils/pageSkips';
 
 export interface ListingIngestProgressEvent {
   sourceId: string;
@@ -74,6 +75,8 @@ export interface PendingPreview {
   items: PreviewListing[];
   /** The fetch left out listings already imported. */
   newOnly?: boolean;
+  /** Pages the fetch read but left out, by reason: why it found fewer listings. */
+  skipped?: PageSkips;
 }
 
 export interface FetchingPreview {
@@ -84,8 +87,10 @@ export interface FetchingPreview {
   jobId?: string;
   /** Listings found so far on the source's catalogue pages. */
   found: number;
-  /** Listing pages read so far. */
+  /** Listing pages read so far (with a limit: listings kept so far). */
   detailsFetched: number;
+  /** Pages read but left out, by reason. */
+  skipped?: PageSkips;
 }
 
 interface PreviewWaiter {
@@ -262,11 +267,18 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
         setFetchingPreviews((prev) => {
           const existing = prev.get(sourceId);
           if (!existing) return prev;
-          if (existing.jobId === job.jobId && existing.found === job.found && existing.detailsFetched === job.detailsFetched) {
+          if (
+            existing.jobId === job.jobId &&
+            existing.found === job.found &&
+            existing.detailsFetched === job.detailsFetched &&
+            sameSkips(existing.skipped, job.skipped)
+          ) {
             return prev;
           }
           const next = new Map(prev);
-          next.set(sourceId, { ...existing, jobId: job.jobId, found: job.found, detailsFetched: job.detailsFetched });
+          next.set(sourceId, {
+            ...existing, jobId: job.jobId, found: job.found, detailsFetched: job.detailsFetched, skipped: job.skipped,
+          });
           return next;
         });
         return;
@@ -282,6 +294,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
           previewId: job.result.previewId,
           items: job.result.items,
           newOnly: waiter.newOnly,
+          skipped: job.skipped,
         });
         waiter.resolve();
       } else {

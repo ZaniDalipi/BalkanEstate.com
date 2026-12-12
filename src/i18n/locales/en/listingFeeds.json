@@ -154,7 +154,14 @@
     "cancelConfirmYes": "Yes, cancel",
     "cancelConfirmNo": "Keep reviewing",
     "failed": "Fetching the listings failed.",
-    "emptyNewOnly": "Every listing on this source is already imported or in your drafts."
+    "emptyNewOnly": "Every listing on this source is already imported or in your drafts.",
+    "skipped": "Pages skipped: {{count}}",
+    "skipReason": {
+      "noListingData": "no listing data: {{count}}",
+      "otherType": "not a listing type: {{count}}",
+      "blocked": "blocked by a bot check: {{count}}",
+      "loadFailed": "couldn't load: {{count}}"
+    }
   },
   "adapter": {
     "rss": "RSS / Atom feed",

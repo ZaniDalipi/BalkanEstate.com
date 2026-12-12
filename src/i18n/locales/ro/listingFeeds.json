@@ -106,7 +106,14 @@
     "cancelConfirmYes": "Da, anulează",
     "cancelConfirmNo": "Continuă verificarea",
     "failed": "Preluarea anunțurilor nu a reușit.",
-    "emptyNewOnly": "Toate anunțurile din această sursă sunt deja importate sau în ciornele tale."
+    "emptyNewOnly": "Toate anunțurile din această sursă sunt deja importate sau în ciornele tale.",
+    "skipped": "Pagini sărite: {{count}}",
+    "skipReason": {
+      "noListingData": "fără date de anunț: {{count}}",
+      "otherType": "nu este un tip de anunț: {{count}}",
+      "blocked": "blocate de o verificare anti-bot: {{count}}",
+      "loadFailed": "nu s-au încărcat: {{count}}"
+    }
   },
   "adapter": {
     "rss": "Flux RSS / Atom",

@@ -4,6 +4,8 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import type { PreviewListing } from '../api/listingSourceApi';
 import { SoftIcon } from '@/src/shared/illustrations';
+import type { PageSkips } from '../utils/pageSkips';
+import SkippedPagesNote from './SkippedPagesNote';
 
 interface ListingPreviewModalProps {
   sourceName: string;
@@ -11,6 +13,8 @@ interface ListingPreviewModalProps {
   items?: PreviewListing[];
   /** The fetch left out listings already imported (an empty list then means "nothing new"). */
   newOnly?: boolean;
+  /** Pages the fetch read but left out, by reason: shown so a short or empty list is explained. */
+  skipped?: PageSkips;
   onConfirm: (approvedIds: string[]) => void;
   onCancel: () => void;
   isConfirming: boolean;
@@ -93,7 +97,7 @@ const CancelDialog: React.FC<CancelDialogProps> = ({ onConfirmCancel, onKeep }) 
 };
 
 const ListingPreviewModal: React.FC<ListingPreviewModalProps> = ({
-  sourceName, previewId: _previewId, items: itemsProp, newOnly = false, onConfirm, onCancel, isConfirming,
+  sourceName, previewId: _previewId, items: itemsProp, newOnly = false, skipped, onConfirm, onCancel, isConfirming,
 }) => {
   const { t } = useTranslation('listingFeeds');
   const items = useMemo<PreviewListing[]>(() => (Array.isArray(itemsProp) ? itemsProp : []), [itemsProp]);
@@ -173,6 +177,7 @@ const ListingPreviewModal: React.FC<ListingPreviewModalProps> = ({
 
         {/* Item list */}
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-3 space-y-2">
+          <SkippedPagesNote skipped={skipped} className={items.length === 0 ? 'text-center pt-6' : ''} />
           {items.length === 0 ? (
             <p className="text-center py-8 text-gray-500 text-sm">
               {newOnly

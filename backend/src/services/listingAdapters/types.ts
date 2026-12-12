@@ -1,3 +1,4 @@
+import type { PageSkips } from './pageSkips';
 import type { IListingSource, ListingAdapterType } from '../../models/ListingSource';
 
 /**
@@ -40,9 +41,11 @@ export interface FetchOptions {
   /**
    * Called during long-running fetches so the ingest service can emit
    * intermediate socket progress events. `discovered` = total URLs found so
-   * far; `detailsFetched` = how many detail pages have been downloaded.
+   * far (or, for a page-per-listing fetch, the pages / listings it will
+   * read); `detailsFetched` = how far it is towards that; `skipped` = pages
+   * read that were left out, by reason (see PageSkips).
    */
-  onProgress?: (discovered: number, detailsFetched: number) => void;
+  onProgress?: (discovered: number, detailsFetched: number, skipped?: PageSkips) => void;
 }
 
 export interface SourceAdapter {

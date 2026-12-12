@@ -10,7 +10,8 @@ import { discoverSitemapUrls } from './sitemap';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
 import { cachedPage } from './cachedPage';
-import { pagesToRead } from './pagesToRead';
+import { fetchProgress } from './fetchProgress';
+import { addSkip, type PageSkips } from './pageSkips';
 import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 
 interface JsonLdAdapterConfig {
@@ -62,6 +63,11 @@ const resolveUrl = (base: string, href: string): string => {
   }
 };
 
+/** A listing page read: the site's bot check, or the page and its listing JSON-LD (if any). */
+type ParsedPage =
+  | { blocked: true }
+  | { blocked: false; jsonLd: Record<string, unknown> | null; detailHtml: string; hasJsonLd: boolean };
+
 export class JsonLdAdapter implements SourceAdapter {
   readonly type = 'jsonLd' as const;
 
@@ -70,10 +76,10 @@ export class JsonLdAdapter implements SourceAdapter {
     accepted: Set<string>,
     requestOpts: { userAgent?: string; requestDelayMs?: number; respectRobotsTxt?: boolean; signal?: AbortSignal },
     pageCache?: PageCache
-  ): Promise<{ jsonLd: Record<string, unknown> | null; detailHtml: string } | null> {
+  ): Promise<ParsedPage> {
     const fetchHtml = async (u: string) => String((await httpGet<string>(u, { ...requestOpts, responseType: 'text' })).data);
     const html = await cachedPage(url, fetchHtml, pageCache);
-    if (isBotChallengePage(html)) return null;
+    if (isBotChallengePage(html)) return { blocked: true };
     const $ = cheerio.load(html);
     const blocks: unknown[] = [];
     $('script[type="application/ld+json"]').each((_, el) => {
@@ -87,7 +93,7 @@ export class JsonLdAdapter implements SourceAdapter {
     });
     // The listing's own node — not the agency's or the website's on the same page.
     const jsonLd = listingJsonLdNodes(blocks).find((n) => matchesType(n, accepted)) ?? null;
-    return { jsonLd, detailHtml: html };
+    return { blocked: false, jsonLd, detailHtml: html, hasJsonLd: blocks.length > 0 };
   }
 
   async fetchListings(source: IListingSource, options: FetchOptions = {}): Promise<RawListing[]> {
@@ -151,23 +157,29 @@ export class JsonLdAdapter implements SourceAdapter {
 
     // Report the pages this fetch will read before reading any, so the
     // frontend moves from "discovering" to "reading X of N" at once. With a
-    // limit that is about `limit` pages, not every URL in the sitemap.
+    // limit that is `limit` listings, not every URL in the sitemap; pages
+    // that turn out not to be listings are reported as skipped, by reason.
     let fetched = 0;
-    const total = () => pagesToRead(urls.length, limit, fetched, out.length);
-    options.onProgress?.(total(), 0);
+    let skipped: PageSkips = {};
+    const report = () => {
+      const { total, done } = fetchProgress(urls.length, limit, fetched, out.length);
+      options.onProgress?.(total, done, skipped);
+    };
+    report();
 
     for (const url of urls) {
       throwIfCancelled(options.signal);
       let counted = false;
       try {
-        const result = await this.parsePage(url, accepted, requestOpts, options.pageCache);
+        const page = await this.parsePage(url, accepted, requestOpts, options.pageCache);
         fetched++;
         counted = true;
-        if (!result) {
-          options.onProgress?.(total(), fetched);
+        if (page.blocked) {
+          skipped = addSkip(skipped, 'blocked');
+          report();
           continue;
         }
-        const { jsonLd, detailHtml } = result;
+        const { jsonLd, detailHtml } = page;
 
         // Build the raw payload. We always include detailHtml so the normalizer's
         // enricher can extract OpenGraph / microdata / image gallery even when
@@ -181,7 +193,8 @@ export class JsonLdAdapter implements SourceAdapter {
         const ogPriceHit = /<meta[^>]+property=["'](og:price:amount|product:price:amount)["']/i.test(detailHtml);
         const looksLikeListing = hasJsonLd || (ogTitleHit && (ogPriceHit || /price|cijena|cena|preis/i.test(detailHtml)));
         if (!looksLikeListing) {
-          options.onProgress?.(total(), fetched);
+          skipped = addSkip(skipped, page.hasJsonLd ? 'otherType' : 'noListingData');
+          report();
           continue;
         }
 
@@ -189,13 +202,14 @@ export class JsonLdAdapter implements SourceAdapter {
           (jsonLd && (jsonLd['@id'] ?? jsonLd['identifier'] ?? jsonLd['sku'])) ?? url
         );
         out.push({ id, url, raw });
-        options.onProgress?.(total(), fetched);
+        report();
         if (limit && out.length >= limit) break;
       } catch (err) {
         if (isJobCancelled(err)) throw err;
         // skip failed page; orchestrator records per-listing failures
         if (!counted) fetched++; // a page that failed to load still counts as read
-        options.onProgress?.(total(), fetched);
+        skipped = addSkip(skipped, counted ? 'noListingData' : 'loadFailed');
+        report();
       }
     }
 

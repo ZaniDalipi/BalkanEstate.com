@@ -106,7 +106,14 @@
     "cancelConfirmYes": "Да, откажи",
     "cancelConfirmNo": "Настави преглед",
     "failed": "Преузимање огласа није успело.",
-    "emptyNewOnly": "Svi oglasi sa ovog izvora su već uvezeni ili su u vašim nacrtima."
+    "emptyNewOnly": "Svi oglasi sa ovog izvora su već uvezeni ili su u vašim nacrtima.",
+    "skipped": "Preskočene stranice: {{count}}",
+    "skipReason": {
+      "noListingData": "bez podataka o oglasu: {{count}}",
+      "otherType": "nije vrsta oglasa: {{count}}",
+      "blocked": "blokirano proverom za botove: {{count}}",
+      "loadFailed": "nije se učitalo: {{count}}"
+    }
   },
   "adapter": {
     "rss": "RSS / Atom извор",

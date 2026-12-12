@@ -1,6 +1,7 @@
 import type { IListingSource } from '../models/ListingSource';
 import { createJobStore, type JobRecord } from './backgroundJobs';
 import type { FetchOptions } from './listingAdapters/types';
+import type { PageSkips } from './listingAdapters/pageSkips';
 import { beginFetch } from './feedResume/fetchCheckpoint';
 import { rememberFetched } from './feedResume/fetchedListings';
 import { isJobCancelled } from './jobCancellation';
@@ -18,6 +19,8 @@ interface PreviewCounts {
   found: number;
   /** Listing pages read so far (each listing's details). */
   detailsFetched: number;
+  /** Pages read that were left out, by reason: why a feed yields fewer listings than pages. */
+  skipped: PageSkips;
 }
 
 interface JobBase extends PreviewCounts {
@@ -31,7 +34,7 @@ export type PreviewJob =
   | (JobBase & { status: 'done'; result: PreviewResult })
   | (JobBase & { status: 'failed'; error: string; errorCode?: string });
 
-const store = createJobStore<PreviewCounts, PreviewResult>(() => ({ found: 0, detailsFetched: 0 }));
+const store = createJobStore<PreviewCounts, PreviewResult>(() => ({ found: 0, detailsFetched: 0, skipped: {} }));
 
 const toPublic = (job: JobRecord<PreviewCounts, PreviewResult>): PreviewJob => {
   const base: JobBase = { jobId: job.jobId, sourceId: job.sourceId, startedAt: job.startedAt, ...job.progress };
@@ -57,9 +60,9 @@ export const previewWithCheckpoint: PreviewRunner = async (source, plan, onProgr
     const result = await previewSource(
       source,
       plan,
-      (found, read) => {
+      (found, read, skipped) => {
         void checkpoint.progress(found, read);
-        onProgress(found, read);
+        onProgress(found, read, skipped);
       },
       checkpoint.pageCache,
       signal
@@ -90,8 +93,8 @@ export const startPreviewJob = (
 ): PreviewJob =>
   toPublic(
     store.start(String(source._id), userId, (update, signal) =>
-      run(source, plan, (found, detailsFetched) =>
-        update((p) => ({ found: Math.max(p.found, found), detailsFetched })),
+      run(source, plan, (found, detailsFetched, skipped) =>
+        update((p) => ({ found: Math.max(p.found, found), detailsFetched, skipped: skipped ?? p.skipped })),
         signal
       )
     )
