@@ -21,7 +21,7 @@ vi.mock('@/context/AlertContext', () => ({ useAlert: vi.fn() }));
 vi.mock('@/services/apiService', () => ({}));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
 
-const { buildPreviewProperty } = await import('@/src/features/seller/presentation/hooks/useListingForm');
+const { buildPreviewProperty } = await import('@/src/features/seller/domain/listingPayload');
 const { initialListingData } = await import('@/src/features/seller/domain/listingForm');
 
 /** Run form state through the real preview builder and read the area off it. */

@@ -29,7 +29,8 @@ import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint
 import { OpenHouseDraftFields } from '@/src/features/open-houses';
 import { AuctionFields } from '@/src/features/auctions';
 import { getCurrencySymbol } from '@/utils/currency';
-import { LANGUAGES, fieldAnchorId, FIELD_ERROR_ORDER } from '@/src/features/seller/domain/listingForm';
+import { LANGUAGES } from '@/src/features/seller/domain/listingForm';
+import { fieldAnchorId, FIELD_ERROR_ORDER } from '@/src/features/seller/domain/listingValidation';
 import { inputBaseClasses, labelClasses, selectClasses, errorFieldClasses, errorLabelClasses } from '@/src/features/seller/presentation/components/form/listingFormStyles';
 import { TagListInput, FieldError, RequiredMark } from '@/src/features/seller/presentation/components/form/ListingFormControls';
 

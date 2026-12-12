@@ -5,7 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { validateListing, initialListingData, FIELD_ERROR_ORDER } from '@/src/features/seller/domain/listingForm';
+import { initialListingData } from '@/src/features/seller/domain/listingForm';
+import { validateListing, FIELD_ERROR_ORDER } from '@/src/features/seller/domain/listingValidation';
 
 // Messages are irrelevant here - return the fallback so assertions stay readable
 const t = (key: string, fallback?: string) => fallback ?? key;

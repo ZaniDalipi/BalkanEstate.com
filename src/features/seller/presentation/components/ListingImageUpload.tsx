@@ -5,7 +5,8 @@ import FloorPlanPhotoPlacer from './FloorPlanPhotoPlacer';
 import { PhotoSpotsCallout } from '@/src/components/property/PhotoSpotsCallout';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { XMarkIcon } from '@/constants';
-import { ImageData, FloorPlanDraft, ALL_VALID_TAGS, fieldAnchorId } from '@/src/features/seller/domain/listingForm';
+import { ImageData, FloorPlanDraft, ALL_VALID_TAGS } from '@/src/features/seller/domain/listingForm';
+import { fieldAnchorId } from '@/src/features/seller/domain/listingValidation';
 import { ImageTagSelector, FieldError, RequiredMark } from '@/src/features/seller/presentation/components/form/ListingFormControls';
 import { SoftIcon } from '@/src/shared/illustrations';
 

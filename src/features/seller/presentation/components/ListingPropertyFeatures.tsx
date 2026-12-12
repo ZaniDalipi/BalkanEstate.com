@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ListingData, FieldErrors, fieldAnchorId } from '@/src/features/seller/domain/listingForm';
+import { ListingData } from '@/src/features/seller/domain/listingForm';
+import { FieldErrors, fieldAnchorId } from '@/src/features/seller/domain/listingValidation';
 import { labelClasses, selectClasses } from '@/src/features/seller/presentation/components/form/listingFormStyles';
 import { TagListInput, TriStateCheckbox } from '@/src/features/seller/presentation/components/form/ListingFormControls';
 import { hasHabitableInterior } from '@/shared/constants/propertyTypes';

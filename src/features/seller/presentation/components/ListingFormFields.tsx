@@ -22,13 +22,14 @@ const PARKING_TYPE_FALLBACKS: Record<ParkingType, string> = {
 import MapLocationPicker from './MapLocationPicker';
 import { ResidenceSuggestions } from '@/src/features/developments';
 import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
-import type { ListingData, ImageData, FieldErrors } from '@/src/features/seller/domain/listingForm';
+import type { ListingData, ImageData } from '@/src/features/seller/domain/listingForm';
+import type { FieldErrors } from '@/src/features/seller/domain/listingValidation';
 import {
     COMPLETION_YEAR_HORIZON,
     MIN_COMPLETION_YEAR,
     readCompletionYearInput,
 } from '@/shared/property/construction';
-import { fieldAnchorId } from '@/src/features/seller/domain/listingForm';
+import { fieldAnchorId } from '@/src/features/seller/domain/listingValidation';
 import { floatingInputClasses, floatingSelectLabelClasses, inputBaseClasses, labelClasses, selectClasses, errorFieldClasses, errorLabelClasses } from '@/src/features/seller/presentation/components/form/listingFormStyles';
 import { FieldError, RequiredMark } from '@/src/features/seller/presentation/components/form/ListingFormControls';
 
