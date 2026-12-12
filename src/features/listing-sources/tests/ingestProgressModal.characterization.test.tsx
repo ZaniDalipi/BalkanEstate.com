@@ -26,9 +26,9 @@ const listeners = () => fake.handlers.get('listing:ingestProgress')?.size ?? 0;
 vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => fake.socket }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn() }));
 
-import ListingIngestProgressModal from '@/src/features/listing-sources/components/ListingIngestProgressModal';
-import type { SyncSession } from '@/src/features/listing-sources/context/ListingIngestProgressContext';
-import type { ListingSource } from '@/src/features/listing-sources/api/listingSourceApi';
+import ListingIngestProgressModal from '@/src/features/listing-sources/presentation/components/ListingIngestProgressModal';
+import type { SyncSession } from '@/src/features/listing-sources/presentation/context/ListingIngestProgressContext';
+import type { ListingSource } from '@/src/features/listing-sources/data/listingSourceApi';
 
 const source = { id: 'src-1', name: 'Agency feed', baseUrl: 'https://www.agency.example/feed' } as unknown as ListingSource;
 const ev = (over: Record<string, unknown> = {}) => ({

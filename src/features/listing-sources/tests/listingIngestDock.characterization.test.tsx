@@ -26,18 +26,18 @@ const emit = (over: Record<string, unknown>) => act(() => {
 
 vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => fake.socket }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn() }));
-vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
+vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   startMyListingSourcePreview: vi.fn(),
   getMyListingSourcePreviewJob: vi.fn(),
   confirmMyListingSourceImport: vi.fn(),
   getMyListingSourceImportJob: vi.fn(),
 }));
 
-import ListingIngestDock from '@/src/features/listing-sources/components/ListingIngestDock';
+import ListingIngestDock from '@/src/features/listing-sources/presentation/components/ListingIngestDock';
 import {
   ListingIngestProgressProvider,
   useListingIngestProgressContext,
-} from '@/src/features/listing-sources/context/ListingIngestProgressContext';
+} from '@/src/features/listing-sources/presentation/context/ListingIngestProgressContext';
 
 const Controls: React.FC = () => {
   const { registerSync, failSession } = useListingIngestProgressContext();

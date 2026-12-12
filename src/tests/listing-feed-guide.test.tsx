@@ -18,15 +18,15 @@ vi.mock('react-i18next', () => ({
 
 const createListingSource = vi.fn();
 const updateListingSource = vi.fn();
-vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
+vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   createMyListingSource: (...a: unknown[]) => createListingSource(...a),
   updateMyListingSource: (...a: unknown[]) => updateListingSource(...a),
 }));
 
-import FeedFormatGuide from '@/src/features/listing-sources/components/feedGuide/FeedFormatGuide';
-import FeedCoverageList from '@/src/features/listing-sources/components/feedGuide/FeedCoverageList';
-import ListingFeedForm from '@/src/features/listing-sources/components/ListingFeedForm';
-import type { ListingSource } from '@/src/features/listing-sources/api/listingSourceApi';
+import FeedFormatGuide from '@/src/features/listing-sources/presentation/components/feedGuide/FeedFormatGuide';
+import FeedCoverageList from '@/src/features/listing-sources/presentation/components/feedGuide/FeedCoverageList';
+import ListingFeedForm from '@/src/features/listing-sources/presentation/components/ListingFeedForm';
+import type { ListingSource } from '@/src/features/listing-sources/data/listingSourceApi';
 
 describe('FeedFormatGuide', () => {
   const writeText = vi.fn().mockResolvedValue(undefined);

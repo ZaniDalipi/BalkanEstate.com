@@ -30,7 +30,7 @@ vi.mock('@sentry/react', () => {
 });
 
 // Built the way the app builds it: the draft's stored listing through toPreviewProperty.
-const { toPreviewProperty } = await import('@/src/features/listing-sources/utils/draftPreview');
+const { toPreviewProperty } = await import('@/src/features/listing-sources/presentation/draftPreview');
 const draftProperty = toPreviewProperty({
     id: 'draft-1',
     fetchedAt: '2026-09-25T10:00:00.000Z',

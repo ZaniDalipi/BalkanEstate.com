@@ -33,14 +33,14 @@ vi.mock('@/src/features/rental/presentation/components/RentalTermsSection', () =
 vi.mock('@/src/features/property-details/presentation/components/ImageViewerModal', () => ({ default: () => null }));
 
 const mockEdit = vi.fn();
-vi.mock('@/src/features/listing-sources/hooks/useImportReview', () => ({
+vi.mock('@/src/features/listing-sources/presentation/hooks/useImportReview', () => ({
     useImportReviewActions: () => ({ edit: { mutateAsync: mockEdit, isPending: false } }),
 }));
 
-import ImportDraftCard from '@/src/features/listing-sources/components/review/ImportDraftCard';
-import DraftReviewContent from '@/src/features/listing-sources/components/review/DraftReviewContent';
-import { toPreviewProperty } from '@/src/features/listing-sources/utils/draftPreview';
-import type { DraftFields, ImportedDraft, ImportedDraftDetail } from '@/src/features/listing-sources/api/importReviewApi';
+import ImportDraftCard from '@/src/features/listing-sources/presentation/components/review/ImportDraftCard';
+import DraftReviewContent from '@/src/features/listing-sources/presentation/components/review/DraftReviewContent';
+import { toPreviewProperty } from '@/src/features/listing-sources/presentation/draftPreview';
+import type { DraftFields, ImportedDraft, ImportedDraftDetail } from '@/src/features/listing-sources/data/importReviewApi';
 
 const fields = (overrides: Partial<DraftFields> = {}): DraftFields => ({
     title: 'Sea view flat',

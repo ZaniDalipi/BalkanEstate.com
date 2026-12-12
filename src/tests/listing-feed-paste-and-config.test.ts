@@ -3,10 +3,10 @@
  * settings are checked before saving so it can't fail later for want of an address.
  */
 import { describe, it, expect } from 'vitest';
-import { cleanPastedJson, parsePastedJson } from '@/src/features/listing-sources/utils/pastedJson';
-import { feedConfigProblems } from '@/src/features/listing-sources/utils/feedConfigProblems';
-import { feedErrorText } from '@/src/features/listing-sources/utils/feedErrorText';
-import { FEED_TEMPLATES } from '@/src/features/listing-sources/feedTemplate/feedTemplates';
+import { cleanPastedJson, parsePastedJson } from '@/src/features/listing-sources/domain/pastedJson';
+import { feedConfigProblems } from '@/src/features/listing-sources/domain/feedConfigProblems';
+import { feedErrorText } from '@/src/features/listing-sources/domain/feedErrorText';
+import { FEED_TEMPLATES } from '@/src/features/listing-sources/presentation/feedTemplate/feedTemplates';
 
 const NBSP = String.fromCharCode(0xa0);
 const ZWSP = String.fromCharCode(0x200b);

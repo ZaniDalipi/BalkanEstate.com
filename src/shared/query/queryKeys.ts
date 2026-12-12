@@ -341,21 +341,6 @@ export const adBannerKeys = {
 };
 
 // ============================================================================
-// Imported Listing Review Query Keys
-// Used by: ImportReviewQueue, MyAccountPage (pending badge)
-// ============================================================================
-
-export const importReviewKeys = {
-  all: ['importReview'] as const,
-  lists: () => [...importReviewKeys.all, 'list'] as const,
-  list: (filters: { status: string; sourceId?: string; page: number }) =>
-    [...importReviewKeys.lists(), filters] as const,
-  count: () => [...importReviewKeys.all, 'count'] as const,
-  sources: () => [...importReviewKeys.all, 'sources'] as const,
-  detail: (id: string) => [...importReviewKeys.all, 'detail', id] as const,
-};
-
-// ============================================================================
 // Terrain Query Keys
 // Used by: map terrain (slope) tool — heights grid for a drawn area's box
 // ============================================================================
@@ -368,17 +353,6 @@ export const terrainKeys = {
     [...terrainKeys.all, 'satellite', bounds.south, bounds.west, bounds.north, bounds.east] as const,
   buildings: (bounds: { south: number; west: number; north: number; east: number }) =>
     [...terrainKeys.all, 'buildings', bounds.south, bounds.west, bounds.north, bounds.east] as const,
-};
-
-// ============================================================================
-// Listing Feed Query Keys
-// Used by: ListingIngestProgressContext (polling a feed fetch's and an import's progress)
-// ============================================================================
-
-export const listingFeedKeys = {
-  all: ['listingFeeds'] as const,
-  previewJob: (sourceId: string, jobId: string) => [...listingFeedKeys.all, 'previewJob', sourceId, jobId] as const,
-  importJob: (sourceId: string, jobId: string) => [...listingFeedKeys.all, 'importJob', sourceId, jobId] as const,
 };
 
 // ============================================================================

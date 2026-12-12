@@ -46,13 +46,13 @@ vi.mock('@/context/AlertContext', () => ({
 }));
 
 const mockLink = vi.fn();
-vi.mock('@/src/features/listing-sources/api/importReviewApi', () => ({
+vi.mock('@/src/features/listing-sources/data/importReviewApi', () => ({
     linkImportDraft: (...args: unknown[]) => mockLink(...args),
     getImportDraft: vi.fn(),
 }));
 
 const { useListingForm } = await import('@/src/features/seller/presentation/hooks/useListingForm');
-const { useImportDraftPrefill } = await import('@/src/features/listing-sources/hooks/useDraftListingForm');
+const { useImportDraftPrefill } = await import('@/src/features/listing-sources/presentation/hooks/useDraftListingForm');
 
 const draftProperty = {
     id: 'draft-1',

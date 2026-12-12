@@ -6,12 +6,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const api = vi.hoisted(() => ({ detect: vi.fn(), create: vi.fn() }));
-vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
+vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   detectFeed: (...a: unknown[]) => api.detect(...a),
   createMyListingSource: (...a: unknown[]) => api.create(...a),
 }));
 
-import AddFeedWizard from '@/src/features/listing-sources/components/AddFeedWizard';
+import AddFeedWizard from '@/src/features/listing-sources/presentation/components/AddFeedWizard';
 
 const detected = (over: Record<string, unknown> = {}) => ({
   adapterType: 'jsonApi', adapterConfig: { url: 'https://detected.example/api', inlineJson: 'x', endpoint: 'y' },

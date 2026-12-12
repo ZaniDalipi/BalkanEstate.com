@@ -26,7 +26,7 @@ const emit = (event: Record<string, unknown>) =>
 const listeners = () => fake.handlers.get('listing:ingestProgress')?.size ?? 0;
 
 vi.mock('@/src/infrastructure/realtime/useSocket', () => ({ useSocket: () => fake.socket }));
-vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
+vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   startMyListingSourcePreview: vi.fn(),
   getMyListingSourcePreviewJob: vi.fn(),
   confirmMyListingSourceImport: vi.fn(),
@@ -36,7 +36,7 @@ vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
 import {
   ListingIngestProgressProvider,
   useListingIngestProgressContext,
-} from '@/src/features/listing-sources/context/ListingIngestProgressContext';
+} from '@/src/features/listing-sources/presentation/context/ListingIngestProgressContext';
 
 const ev = (over: Record<string, unknown> = {}) => ({
   sourceId: 'src-1', fetched: 5, processed: 0, imported: 0, updated: 0, failed: 0, deferred: 0,

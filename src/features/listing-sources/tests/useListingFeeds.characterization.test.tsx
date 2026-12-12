@@ -12,7 +12,7 @@ const api = vi.hoisted(() => ({
   list: vi.fn(), del: vi.fn(), bulkDel: vi.fn(), run: vi.fn(), update: vi.fn(), clear: vi.fn(),
   startPreview: vi.fn(),
 }));
-vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
+vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   listMyListingSources: (...a: unknown[]) => api.list(...a),
   deleteMyListingSource: (...a: unknown[]) => api.del(...a),
   bulkDeleteMyListingSources: (...a: unknown[]) => api.bulkDel(...a),
@@ -25,9 +25,9 @@ vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
   getMyListingSourceImportJob: vi.fn(),
 }));
 
-import { useListingFeeds } from '@/src/features/listing-sources/hooks/useListingFeeds';
-import { ListingIngestProgressProvider } from '@/src/features/listing-sources/context/ListingIngestProgressContext';
-import type { ListingSource } from '@/src/features/listing-sources/api/listingSourceApi';
+import { useListingFeeds } from '@/src/features/listing-sources/presentation/hooks/useListingFeeds';
+import { ListingIngestProgressProvider } from '@/src/features/listing-sources/presentation/context/ListingIngestProgressContext';
+import type { ListingSource } from '@/src/features/listing-sources/data/listingSourceApi';
 
 const feed = (id: string, over: Partial<ListingSource> = {}) =>
   ({ id, name: `Feed ${id}`, enabled: true, baseUrl: `https://${id}.example/feed`, ...over }) as ListingSource;
