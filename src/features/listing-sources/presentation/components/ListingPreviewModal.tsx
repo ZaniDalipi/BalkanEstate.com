@@ -109,7 +109,12 @@ const ListingPreviewModal: React.FC<ListingPreviewModalProps> = ({
   const isSomeSelected = selected.size > 0 && selected.size < items.length;
 
   const toggleItem = useCallback((rawId: string) => {
-    setSelected((prev) => { const next = new Set(prev); next.has(rawId) ? next.delete(rawId) : next.add(rawId); return next; });
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(rawId)) next.delete(rawId);
+      else next.add(rawId);
+      return next;
+    });
   }, []);
 
   const toggleAll = useCallback(() => {

@@ -126,6 +126,7 @@ const MODULES = [
   frontendFeature('auctions'),
   frontendFeature('open-houses', ['config/mediaConfig']),
   frontendFeature('listing-events', ['types', 'utils/currency']),
+  frontendFeature('listing-sources', ['config/mediaConfig', 'types']),
   frontendFeature('contact', ['context/AppContext']),
   frontendFeature('notifications', ['context/AppContext']),
   frontendFeature('saved', [

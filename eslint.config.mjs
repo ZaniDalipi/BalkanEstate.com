@@ -29,6 +29,7 @@ export const MIGRATED = [
   'src/features/inquiries',
   'src/features/legal',
   'src/features/listing-events',
+  'src/features/listing-sources',
   'src/features/notifications',
   'src/features/saved',
   'src/features/search',
