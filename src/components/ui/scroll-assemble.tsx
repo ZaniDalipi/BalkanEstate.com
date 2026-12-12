@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useMemo, useRef } from 're
 import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/src/hooks/useIsMobile';
+import { isWebKitPage } from '@/src/utils/perfMode';
 
 /**
  * "Scatter then assemble" row, tied to live scroll position — the same
@@ -108,7 +109,10 @@ export const ScrollAssemble: React.FC<ScrollAssembleProps> = ({ count, className
     const ref = useRef<HTMLDivElement>(null);
     const reduced = useReducedMotion();
     const isMobile = useIsMobile(DESKTOP_MIN_WIDTH_PX);
-    const still = !!reduced || isMobile;
+    // Safari too: every tile's scale is written from script on each scroll
+    // frame, and WebKit redraws a layer whose scale changes that way instead of
+    // only re-compositing it, so the page hitched while these rows went by.
+    const still = !!reduced || isMobile || isWebKitPage();
     const progress = useMotionValue(0);
 
     /*

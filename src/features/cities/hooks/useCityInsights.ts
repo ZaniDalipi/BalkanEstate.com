@@ -1,18 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
+import { isNotFoundError } from '@/src/shared/api';
+import { cityInsightsKeys } from '@/src/shared/query/queryKeys';
 import { getCityPriceHistory, getEconomicIndicators } from '../api/cityInsightsApi';
 
-const no404Retry = (failureCount: number, error: unknown): boolean => {
-  if ((error as { statusCode?: number })?.statusCode === 404) return false;
-  return failureCount < 1;
-};
-
-export const cityInsightsKeys = {
-  all: ['cityInsights'] as const,
-  history: (city: string, country: string) =>
-    [...cityInsightsKeys.all, 'history', city, country] as const,
-  economic: (country: string) =>
-    [...cityInsightsKeys.all, 'economic', country] as const,
-};
+const no404Retry = (failureCount: number, error: unknown): boolean =>
+  !isNotFoundError(error) && failureCount < 1;
 
 export function useCityPriceHistory(city: string | undefined, country: string | undefined) {
   return useQuery({

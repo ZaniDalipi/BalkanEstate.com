@@ -541,6 +541,107 @@ export const addDisclaimerCaption = async (buffer: Buffer): Promise<Buffer> => {
 };
 
 /**
+ * Why a restyle failed, so the controller can answer with the right status:
+ * `no_image` — the model answered but gave no picture (the photo didn't suit the
+ * style, or a safety block); `unavailable` — no image model could be reached.
+ */
+export type RestyleFailureReason = 'quota' | 'auth' | 'model_gone' | 'overloaded';
+
+export class RestyleError extends Error {
+  constructor(
+    public readonly kind: 'no_image' | 'unavailable',
+    message: string,
+    public readonly reason?: RestyleFailureReason
+  ) {
+    super(message);
+    this.name = 'RestyleError';
+  }
+}
+
+/**
+ * Image models to try, in order. Google retires image models on short notice;
+ * when one is gone (404 / "not found" / "not supported") the next is tried, so a
+ * retirement doesn't take the room styler down. GEMINI_IMAGE_MODEL puts a model
+ * of your choice first without a deploy of code.
+ */
+const RESTYLE_IMAGE_MODELS = [
+  process.env.GEMINI_IMAGE_MODEL,
+  'gemini-2.5-flash-image',
+  'gemini-3.1-flash-image-preview',
+  'gemini-3-pro-image-preview',
+].filter((m, i, all): m is string => !!m && all.indexOf(m) === i);
+
+const errorText = (e: any): string =>
+  `${e?.status ?? ''} ${e?.message ?? String(e)}`.toLowerCase();
+
+const isModelGone = (e: any): boolean => {
+  const text = errorText(e);
+  return e?.status === 404 || text.includes('not found') || text.includes('not supported') ||
+    text.includes('deprecated') || text.includes('no longer available');
+};
+
+const isAspectRatioRejected = (e: any): boolean => {
+  const text = errorText(e);
+  return text.includes('aspect') || text.includes('imageconfig') || text.includes('image_config');
+};
+
+const RESTYLE_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> = {
+  quota: 'The AI image quota is used up (the Gemini API key has no image-generation quota or billing left). Please try again later.',
+  auth: 'The AI image service refused our API key. Please try again later.',
+  model_gone: 'The AI image model is no longer available. Please try again later.',
+  overloaded: 'The AI image service is busy right now. Please try again in a minute.',
+};
+
+/** Sort a Gemini error into a reason we can show; undefined when it's none of them. */
+export const restyleFailureReason = (e: unknown): RestyleFailureReason | undefined => {
+  const text = errorText(e);
+  if ((e as any)?.status === 429 || text.includes('429') || text.includes('quota') || text.includes('resource_exhausted')) return 'quota';
+  if ((e as any)?.status === 401 || (e as any)?.status === 403 || text.includes('api key') || text.includes('permission')) return 'auth';
+  if (isModelGone(e)) return 'model_gone';
+  if (text.includes('503') || text.includes('overloaded') || text.includes('unavailable')) return 'overloaded';
+  return undefined;
+};
+
+/**
+ * Ask the image models in turn until one answers. A model that rejects the
+ * aspect-ratio option is asked once more without it.
+ */
+const generateRestyleImage = async (
+  prompt: string,
+  imageBase64: string,
+  mimeType: string,
+  aspectRatio: string | undefined
+) => {
+  let lastError: unknown;
+  for (const model of RESTYLE_IMAGE_MODELS) {
+    const call = (ratio: string | undefined) =>
+      retryWithBackoff(() =>
+        getAI().models.generateContent({
+          model,
+          contents: { parts: [{ text: prompt }, { inlineData: { data: imageBase64, mimeType } }] },
+          ...(ratio ? { config: { imageConfig: { aspectRatio: ratio } } } : {}),
+        })
+      );
+    try {
+      try {
+        return await call(aspectRatio);
+      } catch (e) {
+        if (!aspectRatio || !isAspectRatioRejected(e) || isModelGone(e)) throw e;
+        apiLogger.warn(`Image model ${model} rejected aspectRatio ${aspectRatio}; retrying without it`);
+        return await call(undefined);
+      }
+    } catch (e: any) {
+      lastError = e;
+      apiLogger.error(`Room restyle with ${model} failed: status=${e?.status ?? '-'} ${e?.message ?? String(e)}`);
+      if (!isModelGone(e)) break;
+    }
+  }
+  const reason = restyleFailureReason(lastError);
+  if (reason) throw new RestyleError('unavailable', RESTYLE_UNAVAILABLE_MESSAGES[reason], reason);
+  throw lastError;
+};
+
+/**
  * Restyle (or empty) a room photo in a chosen interior design style.
  * Uses Gemini's image model ("Nano Banana") to re-render the SAME space while
  * preserving the architecture, camera angle and proportions. A disclaimer caption
@@ -633,27 +734,26 @@ Output only the edited photograph.`;
     apiLogger.warn(`Could not read source image dimensions, letting the model pick the aspect ratio: ${e instanceof Error ? e.message : String(e)}`);
   }
 
-  const result = await retryWithBackoff(() =>
-    getAI().models.generateContent({
-      model: 'gemini-2.5-flash-image',
-      contents: {
-        parts: [
-          { text: prompt },
-          { inlineData: { data: imageBase64, mimeType: mimeType || 'image/jpeg' } },
-        ],
-      },
-      ...(aspectRatio ? { config: { imageConfig: { aspectRatio } } } : {}),
-    })
-  );
+  const result = await generateRestyleImage(prompt, imageBase64, mimeType || 'image/jpeg', aspectRatio);
 
-  const parts = result.candidates?.[0]?.content?.parts ?? [];
+  const candidate = result.candidates?.[0];
+  const parts = candidate?.content?.parts ?? [];
   const imagePart = parts.find((p: any) => p.inlineData?.data);
 
   if (!imagePart?.inlineData?.data) {
-    // No image returned — likely a safety block or a text-only response.
+    // No image returned — a safety block, or a text-only answer (often when the
+    // photo doesn't fit the task, e.g. "empty the room" on a building exterior).
     const textPart = parts.find((p: any) => typeof p.text === 'string')?.text;
-    apiLogger.warn(`Room restyle returned no image. Text response: ${textPart || '(none)'}`);
-    throw new Error('The AI did not return a styled image. Please try a different photo or style.');
+    apiLogger.warn(
+      `Room restyle returned no image. finishReason=${candidate?.finishReason ?? '(none)'} ` +
+      `blockReason=${(result as any).promptFeedback?.blockReason ?? '(none)'} text=${textPart || '(none)'}`
+    );
+    throw new RestyleError(
+      'no_image',
+      isExterior || styleId.startsWith('ext-')
+        ? 'The AI could not restyle this photo. Please try a different photo or style.'
+        : 'The AI could not restyle this photo. If it shows a building from outside, switch to the Exterior tab, or try a different photo.'
+    );
   }
 
   const rawBuffer = Buffer.from(imagePart.inlineData.data, 'base64');

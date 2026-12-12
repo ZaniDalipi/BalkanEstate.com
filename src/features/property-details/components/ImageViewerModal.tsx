@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from '@/constants';
 import { optimizeImageUrl, isMediaCdnUrl } from '@/config/mediaConfig';
@@ -401,7 +402,9 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
 
     const isZoomed = zoom > 1;
 
-    return (
+    // Portalled to <body>: the pages that open the viewer can sit in their own
+    // stacking context, which would leave the z-50 sidebar rail painted on top.
+    return createPortal(
         <div className="fixed inset-0 bg-black z-[6000] flex flex-col" role="dialog" aria-modal="true">
 
             {/* ── Top bar ─────────────────────────────────────────────────── */}
@@ -734,7 +737,8 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
                     <RoomStylerModal imageUrl={currentUrl} onClose={() => setShowStyler(false)} />
                 </Suspense>
             )}
-        </div>
+        </div>,
+        document.body,
     );
 };
 

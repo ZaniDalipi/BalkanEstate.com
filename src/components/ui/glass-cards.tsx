@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
 import { formatCityPlace } from '@/shared/geo';
 import { resolveConstruction } from '@/shared/property/construction';
@@ -9,8 +7,7 @@ import { statsForType, type StatKey } from '@/shared/property/typeAttributes';
 import { resolveDisplayArea } from '@/shared/property/area';
 import type { TFunction } from 'i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useStackShrink } from './useStackShrink';
 
 function useIsMobile(breakpoint = 768) {
     const [isMobile, setIsMobile] = useState(
@@ -170,37 +167,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
         return `${symbol}${price.toLocaleString()}`;
     };
 
-    useEffect(() => {
-        const card = cardRef.current;
-        const container = containerRef.current;
-        if (!card || !container) return;
-
-        const targetScale = 1 - (totalCards - index) * 0.04;
-
-        gsap.set(card, {
-            scale: 1,
-            transformOrigin: "center top",
-            willChange: 'transform',
-        });
-
-        const trigger = ScrollTrigger.create({
-            trigger: container,
-            start: "top center",
-            end: "bottom center",
-            scrub: 0.4,
-            onUpdate: (self) => {
-                const scale = gsap.utils.interpolate(1, targetScale, self.progress);
-                gsap.set(card, {
-                    scale: Math.max(scale, targetScale),
-                    transformOrigin: "center top",
-                });
-            }
-        });
-
-        return () => {
-            trigger.kill();
-        };
-    }, [index, totalCards]);
+    useStackShrink(containerRef, cardRef, index, totalCards);
 
     return (
         <div
@@ -275,9 +242,9 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                     borderRadius: isMobile ? '20px' : '28px',
                     background: `linear-gradient(
                         145deg,
-                        rgba(255, 255, 255, 0.97),
-                        rgba(255, 255, 255, 0.93) 40%,
-                        rgba(248, 250, 252, 0.95) 100%
+                        #ffffff,
+                        #fdfdfe 40%,
+                        #f8fafc 100%
                     )`,
                     border: '1px solid rgba(255, 255, 255, 0.6)',
                     boxShadow: `

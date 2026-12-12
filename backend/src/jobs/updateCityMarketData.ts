@@ -2,6 +2,7 @@ import cron, { ScheduledTask } from 'node-cron';
 import { updateAllCityMarketData } from '../services/cityMarketDataService';
 import { refreshAllCityImages, seedMissingCityImages } from '../services/cityImageService';
 import { runSourceUpdateCityMarketDigest } from './cityMarketDigestJob';
+import { backfillCityPriceQuartersIfEmpty } from '../services/cityPriceQuarterService';
 import { cronLogger } from '../utils/logger';
 
 /**
@@ -74,6 +75,13 @@ export function startCityMarketDataUpdateJob(): void {
       cronLogger.error('❌ Auto-seed city images failed:', error);
     });
   }, 10_000); // 10s delay to let DB fully connect
+
+  // Seed the quarterly price history from existing snapshots on a fresh deployment.
+  setTimeout(() => {
+    backfillCityPriceQuartersIfEmpty().catch(error => {
+      cronLogger.error('❌ City price quarter backfill failed:', error);
+    });
+  }, 15_000);
 }
 
 export function stopCityMarketDataUpdateJob(): void {

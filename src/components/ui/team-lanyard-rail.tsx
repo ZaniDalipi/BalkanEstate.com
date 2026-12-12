@@ -11,6 +11,13 @@
  *   plain role line under the name);
  * - the back lays name / bio / two tags out in a box that stops above the
  *   links and QR code, so long text can never run into them.
+ * - `paused` stops autoplay and the spring loop (the page passes it while the
+ *   rail is off screen), so nothing animates where nobody can see it;
+ * - the drop shadow is blurred on the shadow itself, not on a wrapper around
+ *   it: a wrapper's blur is redrawn every frame the shadow moves, which is
+ *   what made Safari stutter, while a blur on the moving layer is drawn once;
+ * - paint() only writes a style that changed, so badges at rest cost nothing
+ *   while a neighbour swings.
  * Colours come from the shadcn tokens in src/index.css (@theme):
  * background, foreground, card, muted, border, ring and chart-1…5.
  */
@@ -64,6 +71,8 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
   autoplay?: boolean;
   /** Milliseconds a badge shows its back during autoplay. */
   interval?: number;
+  /** Stops autoplay and motion, e.g. while the rail is scrolled out of view. Badges rest where they belong. */
+  paused?: boolean;
   /** Badge facing the front (controlled). */
   active?: number | null;
   onActiveChange?: (index: number | null) => void;
@@ -407,6 +416,7 @@ export function TeamLanyardRail({
   action,
   autoplay = false,
   interval = 2800,
+  paused = false,
   active: activeProp,
   onActiveChange,
   flipped: flippedProp,
@@ -440,8 +450,8 @@ export function TeamLanyardRail({
   const active = valid(activeProp !== undefined ? activeProp : innerActive);
   const flipped = valid(flippedProp !== undefined ? flippedProp : innerFlipped);
   const geo = React.useMemo(() => geometry(size.W, items), [size.W, items]);
-  const live = React.useRef({ active, flipped, size, geo, reduced, count, carouselIndex: 0, cyclic: false, activeControlled: false, flippedControlled: false });
-  live.current = { ...live.current, active, flipped, size, geo, reduced, count, activeControlled: activeProp !== undefined, flippedControlled: flippedProp !== undefined };
+  const live = React.useRef({ active, flipped, size, geo, reduced, paused, count, carouselIndex: 0, cyclic: false, activeControlled: false, flippedControlled: false });
+  live.current = { ...live.current, active, flipped, size, geo, reduced, paused, count, activeControlled: activeProp !== undefined, flippedControlled: flippedProp !== undefined };
   const callbacks = React.useRef({ onActiveChange, onFlippedChange });
   callbacks.current = { onActiveChange, onFlippedChange };
 
@@ -491,36 +501,47 @@ export function TeamLanyardRail({
     return () => observer.disconnect();
   }, [count]);
 
+  // last value written per element and property: a write that changes nothing is skipped
+  const written = React.useRef(new WeakMap<HTMLElement, Record<string, string>>());
+  // a render may rewrite these styles from its props: forget what was written, the next paint writes it all once
+  written.current = new WeakMap();
+  const put = React.useCallback((el: HTMLElement | null | undefined, prop: string, value: string) => {
+    if (!el) return;
+    let seen = written.current.get(el);
+    if (!seen) { seen = {}; written.current.set(el, seen); }
+    if (seen[prop] === value) return;
+    seen[prop] = value;
+    if (prop.startsWith("--")) el.style.setProperty(prop, value);
+    else (el.style as unknown as Record<string, string>)[prop] = value;
+  }, []);
+
   const paint = React.useCallback((i: number) => {
     const s = sim.current;
     const g = live.current.geo;
     const slot = slots.current[i];
     if (!slot) return;
-    slot.style.transform = `translate3d(${((s.x[i] ?? 0) - g.W / 2).toFixed(2)}px,0,0)`;
+    put(slot, "transform", `translate3d(${((s.x[i] ?? 0) - g.W / 2).toFixed(2)}px,0,0)`);
     const sw = s.sw[i] ?? 0;
-    const swing = swings.current[i];
-    if (swing) swing.style.transform = `rotate(${sw.toFixed(3)}deg)`;
+    put(swings.current[i], "transform", `rotate(${sw.toFixed(3)}deg)`);
     const st = s.st[i] ?? 0;
-    straps.current[i]?.style.setProperty("--stretch", `${st.toFixed(2)}px`);
-    const cord = cords.current[i];
-    if (cord) cord.style.transform = `scaleY(${Math.max(0.12, (g.cordRest + st) / g.cordRest).toFixed(4)})`;
+    put(straps.current[i], "--stretch", `${st.toFixed(2)}px`);
+    put(cords.current[i], "transform", `scaleY(${Math.max(0.12, (g.cordRest + st) / g.cordRest).toFixed(4)})`);
     const lift = s.lift[i] ?? 0;
     const pop = s.pop[i] ?? 0;
-    const hang = hangs.current[i];
-    if (hang) hang.style.transform = `translate3d(0,${(st - 4 * lift).toFixed(2)}px,0) rotate(${((s.beta[i] ?? 0) - sw + (s.rz[i] ?? 0)).toFixed(3)}deg) scale(${(1 + 0.08 * pop).toFixed(4)})`;
+    put(hangs.current[i], "transform", `translate3d(0,${(st - 4 * lift).toFixed(2)}px,0) rotate(${((s.beta[i] ?? 0) - sw + (s.rz[i] ?? 0)).toFixed(3)}deg) scale(${(1 + 0.08 * pop).toFixed(4)})`);
     const ry = s.ry[i] ?? 0;
     const flip = flips.current[i];
     const facing = Math.abs(Math.cos((ry * Math.PI) / 180));
     if (flip) {
-      flip.style.transform = `perspective(${PERSPECTIVE}px) rotateY(${ry.toFixed(2)}deg)`;
-      flip.style.setProperty("--shade", ((1 - facing) * 0.45).toFixed(3));
+      put(flip, "transform", `perspective(${PERSPECTIVE}px) rotateY(${ry.toFixed(2)}deg)`);
+      put(flip, "--shade", ((1 - facing) * 0.45).toFixed(3));
       const phi = ((((ry + 90) % 180) + 180) % 180) - 90;
-      flip.style.setProperty("--gx", `${(phi * 0.9).toFixed(1)}%`);
+      put(flip, "--gx", `${(phi * 0.9).toFixed(1)}%`);
     }
     const shadow = shadows.current[i];
     if (shadow) {
-      shadow.style.transform = `translate3d(${(g.W * 0.045 + lift * 3 * g.u).toFixed(2)}px,${(g.H * 0.03 + lift * 7 * g.u).toFixed(2)}px,0) scale(${(Math.max(0.12, facing) * (1 + 0.03 * lift + 0.05 * pop)).toFixed(3)},${(1 + 0.03 * lift + 0.05 * pop).toFixed(3)})`;
-      shadow.style.opacity = (0.72 + 0.28 * lift).toFixed(3);
+      put(shadow, "transform", `translate3d(${(g.W * 0.045 + lift * 3 * g.u).toFixed(2)}px,${(g.H * 0.03 + lift * 7 * g.u).toFixed(2)}px,0) scale(${(Math.max(0.12, facing) * (1 + 0.03 * lift + 0.05 * pop)).toFixed(3)},${(1 + 0.03 * lift + 0.05 * pop).toFixed(3)})`);
+      put(shadow, "opacity", (0.72 + 0.28 * lift).toFixed(3));
     }
     const layer = linkLayers.current[i];
     // shown from 9° off the back, kept through the spring overshoot (±24°) so focused links never blink out
@@ -529,8 +550,8 @@ export function TeamLanyardRail({
       layer.style.opacity = on ? "1" : "0";
       layer.style.visibility = on ? "visible" : "hidden";
     }
-    flip?.style.setProperty("--drawn", on ? "0" : "1");
-  }, []);
+    put(flip, "--drawn", on ? "0" : "1");
+  }, [put]);
 
   const step = React.useCallback((now: number) => {
     const s = sim.current;
@@ -672,20 +693,20 @@ export function TeamLanyardRail({
 
   const kick = React.useCallback(() => {
     const s = sim.current;
-    if (live.current.reduced) { cancelAnimationFrame(s.raf); s.raf = 0; snap(); return; }
+    if (live.current.reduced || live.current.paused) { cancelAnimationFrame(s.raf); s.raf = 0; snap(); return; }
     if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(step); }
   }, [snap, step]);
 
   const impulse = React.useCallback((i: number, amount: number) => {
     const s = sim.current;
-    if (live.current.reduced || i < 0 || i >= live.current.count) return;
+    if (live.current.reduced || live.current.paused || i < 0 || i >= live.current.count) return;
     s.vsw[i] = (s.vsw[i] ?? 0) + amount;
     kick();
   }, [kick]);
 
   const tug = React.useCallback((i: number, amount: number) => {
     const s = sim.current;
-    if (live.current.reduced || i < 0 || i >= live.current.count) return;
+    if (live.current.reduced || live.current.paused || i < 0 || i >= live.current.count) return;
     s.vst[i] = (s.vst[i] ?? 0) + amount;
     kick();
   }, [kick]);
@@ -722,16 +743,16 @@ export function TeamLanyardRail({
     kick();
   }, [size, active, flipped, count, paint, kick]);
 
-  React.useEffect(() => { if (reduced) kick(); }, [reduced, kick]);
+  React.useEffect(() => { if (reduced || paused) kick(); }, [reduced, paused, kick]);
 
   const swayed = React.useRef(false);
   const ready = size.width > 0;
   React.useEffect(() => {
-    if (!ready || reduced || swayed.current) return;
+    if (!ready || reduced || paused || swayed.current) return;
     const timers = Array.from({ length: count }, (_, i) => window.setTimeout(() => impulse(i, (i % 2 ? -1 : 1) * (30 - (i % 4) * 3)), 60 + i * 70));
     const done = window.setTimeout(() => { swayed.current = true; }, 80 + count * 70);
     return () => { timers.forEach((t) => window.clearTimeout(t)); window.clearTimeout(done); };
-  }, [ready, reduced, count, impulse]);
+  }, [ready, reduced, paused, count, impulse]);
 
   React.useEffect(() => () => { cancelAnimationFrame(sim.current.raf); sim.current.raf = 0; }, []);
 
@@ -753,7 +774,7 @@ export function TeamLanyardRail({
   const stop = React.useCallback(() => setPlaying(false), []);
 
   React.useEffect(() => {
-    if (!playing || reduced || count === 0 || !ready) return;
+    if (!playing || reduced || paused || count === 0 || !ready) return;
     let timer = 0;
     function front(index: number) {
       setActive(index);
@@ -766,7 +787,7 @@ export function TeamLanyardRail({
     const current = live.current.active;
     timer = current === null ? window.setTimeout(() => front(0), FIRST_DELAY) : window.setTimeout(() => flip(current), FLIP_DELAY);
     return () => window.clearTimeout(timer);
-  }, [playing, reduced, count, ready, interval, setActive, setFlipped]);
+  }, [playing, reduced, paused, count, ready, interval, setActive, setFlipped]);
 
   React.useEffect(() => {
     if (flipped === null) return;
@@ -1079,8 +1100,8 @@ export function TeamLanyardRail({
                   <span ref={(node) => { cords.current[i] = node; }} className="absolute block w-[1.5px] bg-foreground/60" style={{ left: W / 2 - 0.75, top: reelTop + g.reel * 0.82, height: g.cordRest, transformOrigin: "50% 0" }} />
                 </span>
                 <span ref={(node) => { hangs.current[i] = node; }} data-hang className="absolute left-0 block" style={{ top: clipTop, width: W, height: cardOffset + g.H, transformOrigin: `${W / 2}px 0px` }}>
-                  <span aria-hidden="true" className="absolute left-0 block" style={{ top: cardOffset, width: W, height: g.H, filter: `blur(${Math.max(4, 8 * g.u).toFixed(1)}px)` }}>
-                    <span ref={(node) => { shadows.current[i] = node; }} data-shadow className="absolute inset-0 block rounded-[10px] bg-black/25 dark:bg-black/70" />
+                  <span aria-hidden="true" className="absolute left-0 block" style={{ top: cardOffset, width: W, height: g.H }}>
+                    <span ref={(node) => { shadows.current[i] = node; }} data-shadow className="absolute inset-0 block rounded-[10px] bg-black/25 will-change-transform dark:bg-black/70" style={{ filter: `blur(${Math.max(4, 8 * g.u).toFixed(1)}px)` }} />
                   </span>
                   <button
                     ref={(node) => { buttons.current[i] = node; }}

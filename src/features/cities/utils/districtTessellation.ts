@@ -37,6 +37,12 @@ export interface TessellationOptions {
   paddingRatio?: number;
   /** Minimum span (degrees) of the clip box, so a single site still gets area. */
   minSpanDeg?: number;
+  /**
+   * Keep each area within reach of its centre: `factor` × the distance to the
+   * nearest other centre, clamped to [minKm, maxKm]. Without it an edge
+   * neighbourhood takes everything up to the box — on a coast, the sea.
+   */
+  reach?: { factor: number; minKm: number; maxKm: number };
 }
 
 interface Point {
@@ -44,10 +50,34 @@ interface Point {
   y: number;
 }
 
-const DEFAULTS: Required<TessellationOptions> = {
+const DEFAULTS = {
   paddingRatio: 0.35,
   minSpanDeg: 0.04,
 };
+
+const KM_PER_DEG = 111.32;
+const REACH_SIDES = 24;
+
+/** Distance (plane units = degrees of latitude) to the nearest other site. */
+function nearestOther(sites: readonly Point[], i: number): number {
+  let best = Infinity;
+  for (let j = 0; j < sites.length; j++) {
+    if (j === i) continue;
+    best = Math.min(best, Math.hypot(sites[j].x - sites[i].x, sites[j].y - sites[i].y));
+  }
+  return best;
+}
+
+/** Cut a cell down to a regular polygon of `radius` around `centre` (convex, so half-planes suffice). */
+function clipToReach(cell: Point[], centre: Point, radius: number): Point[] {
+  let out = cell;
+  for (let k = 0; k < REACH_SIDES && out.length > 0; k++) {
+    const angle = (k / REACH_SIDES) * 2 * Math.PI;
+    const normal = { x: Math.cos(angle), y: Math.sin(angle) };
+    out = clipHalfPlane(out, { x: centre.x + radius * normal.x, y: centre.y + radius * normal.y }, normal);
+  }
+  return out;
+}
 
 /**
  * Longitude degrees shrink towards the poles; scaling x by cos(lat) keeps the
@@ -185,6 +215,13 @@ export function tessellateDistricts<T>(
         continue;
       }
       cell = clipHalfPlane(cell, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, { x: dx, y: dy });
+    }
+
+    if (cell.length > 0 && options.reach) {
+      const { factor, minKm, maxKm } = options.reach;
+      const nearestKm = nearestOther(planarSites, i) * KM_PER_DEG;
+      const reachKm = Math.min(maxKm, Math.max(minKm, Number.isFinite(nearestKm) ? nearestKm * factor : maxKm));
+      cell = clipToReach(cell, a, reachKm / KM_PER_DEG);
     }
 
     if (cell.length < 3) continue;

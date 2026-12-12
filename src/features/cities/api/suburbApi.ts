@@ -1,7 +1,7 @@
 // Suburb, image, and geo-boundary API module
 
 import { apiRequest } from '@/src/shared/api';
-import type { SuburbData } from '@/src/shared/types/suburb.types';
+import type { NeighbourhoodFacts, SuburbData } from '@/src/shared/types/suburb.types';
 
 export interface GeoJSONFeatureCollection {
   type: 'FeatureCollection';
@@ -85,4 +85,16 @@ export const getCityGeoData = async (
     source: response.source ?? null,
     fetchedAt: response.fetchedAt ?? null,
   };
+};
+
+/** Area, population, amenities and linked Wikipedia pages for every neighbourhood of a city. */
+export const getNeighbourhoodFacts = async (
+  city: string,
+  country: string
+): Promise<NeighbourhoodFacts[]> => {
+  const response = await apiRequest<{ success: boolean; facts?: NeighbourhoodFacts[] }>(
+    `/cities/neighbourhood-facts/${encodeURIComponent(city)}/${encodeURIComponent(country)}`,
+    { requiresAuth: false }
+  );
+  return Array.isArray(response.facts) ? response.facts : [];
 };

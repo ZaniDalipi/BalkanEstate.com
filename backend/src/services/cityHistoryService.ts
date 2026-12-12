@@ -2,59 +2,34 @@
  * City Price History Service
  *
  * Provides 8 years of quarterly historical price data per city.
- * Tries BIS (Bank for International Settlements) data first with a hard timeout,
- * then falls back to deterministic synthetic history anchored to the city's price.
+ * Quarters we recorded ourselves (see cityPriceQuarterService) always win.
+ * Older quarters are estimated: BIS (Bank for International Settlements) data
+ * first with a hard timeout, then a deterministic synthetic curve anchored to
+ * the city's price.
  */
 
 import axios from 'axios';
 import { apiLogger } from '../utils/logger';
 import CityMarketData from '../models/CityMarketData';
+import { fredSeriesUrl, getOfficialPriceSource } from '../config/officialPriceSources';
+import { getRecordedQuarters } from './cityPriceQuarterService';
+import { mergeCityPriceHistory, QuarterlyPricePoint, RecordedQuarter } from '../utils/mergeCityPriceHistory';
 
-export interface QuarterlyPricePoint {
-  period: string;
-  year: number;
-  quarter: number;
-  pricePerSqm: number;
-  indexValue: number;
-  transactionVolume?: number;
-}
+export type { QuarterlyPricePoint } from '../utils/mergeCityPriceHistory';
 
 export interface CityPriceHistory {
   city: string;
   country: string;
   countryCode: string;
   history: QuarterlyPricePoint[];
+  /** Source of the estimated (older) quarters. */
   dataSource: 'bis' | 'estimated';
+  /** How many quarters in `history` were recorded by our own refreshes. */
+  recordedQuarters: number;
   bisSeriesId: string | null;
   fredUrl: string | null;
   lastUpdated: string;
 }
-
-/** ISO3 codes used by BIS for residential property prices */
-const COUNTRY_BIS_CODE: Record<string, string> = {
-  'North Macedonia': 'MKD',
-  Serbia: 'SRB',
-  Croatia: 'HRV',
-  'Bosnia and Herzegovina': 'BIH',
-  Greece: 'GRC',
-  Bulgaria: 'BGR',
-  Romania: 'ROU',
-  Albania: 'ALB',
-  Montenegro: 'MNE',
-};
-
-/** FRED URLs for user-facing citations */
-const FRED_URL_BY_COUNTRY: Record<string, string> = {
-  'North Macedonia': 'https://fred.stlouisfed.org/series/QMKN628BIS',
-  Serbia: 'https://fred.stlouisfed.org/series/QRSD628BIS',
-  Croatia: 'https://fred.stlouisfed.org/series/QHRD628BIS',
-  'Bosnia and Herzegovina': 'https://fred.stlouisfed.org/series/QBAD628BIS',
-  Greece: 'https://fred.stlouisfed.org/series/QGRD628BIS',
-  Bulgaria: 'https://fred.stlouisfed.org/series/QBGD628BIS',
-  Romania: 'https://fred.stlouisfed.org/series/QROD628BIS',
-  Albania: 'https://fred.stlouisfed.org/series/QABD628BIS',
-  Montenegro: 'https://fred.stlouisfed.org/series/QMND628BIS',
-};
 
 /** Baseline prices (EUR/m²) when DB lookup fails */
 const FALLBACK_PRICE_BY_COUNTRY: Record<string, number> = {
@@ -170,31 +145,31 @@ function buildHistoryPoints(
       quarter,
       pricePerSqm: Math.round(pt.value * scale),
       indexValue: parseFloat(pt.value.toFixed(2)),
-      transactionVolume: Math.round(80 + Math.sin(quarter * 1.5 + year) * 40 + Math.random() * 60),
+      recorded: false,
     };
   });
 }
 
+export type CityPriceHistoryResult =
+  | { ok: true; value: CityPriceHistory }
+  | { ok: false; error: 'not-found' };
+
 /**
- * Get 8 years of quarterly price history for a city.
- * Tries BIS official data first (5s deadline), then falls back to synthetic.
- * Always returns data — never throws.
+ * Get 8 years of quarterly price history for a city we track.
+ * Recorded quarters first; older ones from BIS (5s deadline), else synthetic.
+ * A city that is not in CityMarketData is not found — no history is invented
+ * for it. Database errors are thrown to the caller.
  */
-export async function getCityPriceHistory(city: string, country: string): Promise<CityPriceHistory> {
-  let currentPrice = FALLBACK_PRICE_BY_COUNTRY[country] ?? 1000;
-  let countryCode = 'XK';
+export async function getCityPriceHistory(city: string, country: string): Promise<CityPriceHistoryResult> {
+  const cityDoc = await CityMarketData.findOne({ city, country }).select('avgPricePerSqm countryCode').lean();
+  if (!cityDoc) return { ok: false, error: 'not-found' };
 
-  try {
-    const cityDoc = await CityMarketData.findOne({ city, country }).lean();
-    if (cityDoc) {
-      if (cityDoc.avgPricePerSqm > 0) currentPrice = cityDoc.avgPricePerSqm;
-      countryCode = cityDoc.countryCode;
-    }
-  } catch (err) {
-    apiLogger.warn(`getCityPriceHistory: DB lookup failed for ${city}/${country}`, err);
-  }
+  const currentPrice =
+    cityDoc.avgPricePerSqm > 0 ? cityDoc.avgPricePerSqm : FALLBACK_PRICE_BY_COUNTRY[country] ?? 1000;
+  const countryCode = cityDoc.countryCode;
 
-  const bisCode = COUNTRY_BIS_CODE[country];
+  const bis = getOfficialPriceSource(country)?.bis ?? null;
+  const bisCode = bis?.iso3;
   let indexHistory: Array<{ period: string; value: number }> = [];
   let dataSource: 'bis' | 'estimated' = 'estimated';
 
@@ -214,16 +189,25 @@ export async function getCityPriceHistory(city: string, country: string): Promis
     indexHistory = generateSyntheticHistory(currentPrice, 8);
   }
 
-  const history = buildHistoryPoints(indexHistory, currentPrice);
+  let recorded: RecordedQuarter[] = [];
+  try {
+    recorded = await getRecordedQuarters(city, country);
+  } catch (err) {
+    apiLogger.warn(`getCityPriceHistory: recorded quarters lookup failed for ${city}/${country}`, err);
+  }
 
-  return {
+  const history = mergeCityPriceHistory(buildHistoryPoints(indexHistory, currentPrice), recorded);
+
+  const value: CityPriceHistory = {
     city,
     country,
     countryCode,
     history,
     dataSource,
-    bisSeriesId: bisCode ? `Q:${bisCode}:N:628:A` : null,
-    fredUrl: FRED_URL_BY_COUNTRY[country] ?? null,
+    recordedQuarters: history.filter((p) => p.recorded).length,
+    bisSeriesId: bis ? `Q.${bis.refArea}.N.628` : null,
+    fredUrl: bis ? fredSeriesUrl(bis.fredSeriesId) : null,
     lastUpdated: new Date().toISOString(),
   };
+  return { ok: true, value };
 }

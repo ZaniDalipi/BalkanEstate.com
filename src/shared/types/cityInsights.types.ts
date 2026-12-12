@@ -9,7 +9,12 @@ export interface QuarterlyPricePoint {
   quarter: number;
   pricePerSqm: number;
   indexValue: number;
-  transactionVolume?: number;
+  /** True when BalkanEstate recorded this quarter's price itself; false when estimated. */
+  recorded?: boolean;
+  /** Number of price readings behind a recorded quarter. */
+  sampleCount?: number;
+  /** False while a recorded quarter is still running. */
+  complete?: boolean;
 }
 
 export interface CityPriceHistory {
@@ -18,6 +23,8 @@ export interface CityPriceHistory {
   countryCode: string;
   history: QuarterlyPricePoint[];
   dataSource: 'bis' | 'estimated';
+  /** How many quarters in `history` were recorded by BalkanEstate. */
+  recordedQuarters?: number;
   bisSeriesId: string | null;
   fredUrl: string | null;
   lastUpdated: string;
