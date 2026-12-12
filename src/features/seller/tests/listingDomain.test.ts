@@ -108,7 +108,7 @@ describe('photo rules', () => {
         expect(moved.tags).toEqual([{ index: 0, tag: 'other' }, { index: 1, tag: 'bedroom' }, { index: 2, tag: 'kitchen' }]);
     });
     it('spots: removing floor 1 drops its spots and moves later floors down', () => {
-        const spot = (floor?: number) => ({ x: 1, y: 2, ...(floor ? { floor } : {}) });
+        const spot = (floor?: number) => ({ x: 1, y: 2, angle: 0, ...(floor ? { floor } : {}) });
         const out = remapPhotoSpots([
             { ...img('a'), floorplanSpot: spot() }, { ...img('b'), floorplanSpot: spot(1) }, { ...img('c'), floorplanSpot: spot(2) }, img('d'),
         ], floorAfterRemoving(1));
