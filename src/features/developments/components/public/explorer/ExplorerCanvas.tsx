@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useIsPresent } from 'framer-motion';
 import { cn } from '@/src/lib/utils';
 import type { DevelopmentBuilding, DevelopmentEntrance, Hotspot, PublicSceneView, PublicUnit } from '../../../types';
@@ -45,6 +45,8 @@ export interface ExplorerCanvasProps {
   openUnitId?: string | null;
   /** Homes to light up together (the floor pointed at in the floor picker). */
   litUnitIds?: Set<string>;
+  /** Called when the buyer zooms in or back out (the hero steps its headline aside meanwhile). */
+  onZoomedChange?: (zoomed: boolean) => void;
   className?: string;
 }
 
@@ -70,9 +72,14 @@ export const ExplorerCanvas: React.FC<ExplorerCanvasProps> = ({
   onFocusArrive,
   openUnitId,
   litUnitIds,
+  onZoomedChange,
   className,
 }) => {
   const pz = usePanZoom({ wheelAlwaysZooms: fullscreen });
+  // The latest callback, so a new function each render does not re-run the effect.
+  const zoomedChange = useRef(onZoomedChange);
+  zoomedChange.current = onZoomedChange;
+  useEffect(() => zoomedChange.current?.(pz.isZoomed), [pz.isZoomed]);
   const hotspots = useMemo(() => [...view.hotspots].sort((a, b) => (a.z ?? 0) - (b.z ?? 0)), [view.hotspots]);
   const dive = useApartmentDive(hotspots, openUnitId, pz, onActivate);
   const { hover, bind, activate, dismiss, cardHandlers, showFor, scheduleClose } = useHotspotInteraction(pz.consumeDrag, dive.activate);

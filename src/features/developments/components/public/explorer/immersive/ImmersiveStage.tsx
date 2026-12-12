@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/config/mediaConfig';
@@ -16,6 +16,7 @@ import { OrbitView } from '../orbit/OrbitView';
 import { FloorPicker } from '../floors/FloorPicker';
 import { useFloorPreview } from '../floors/useFloorPreview';
 import { hasNameTags } from '../../../../utils/nameTags';
+import { HeroIntroPanel } from './HeroIntroPanel';
 
 export interface ImmersiveStageProps extends ExplorerStageProps {
   /** The residence's own bar along the top (back, name, sections, call to action). */
@@ -41,6 +42,7 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
   const { fs, showFilters, setShowFilters, mode, setMode, onKeyDown, orbit } = useStageControls(p.views, p.viewIndex, p.onViewIndex, targetKey, level);
   const preview = useFloorPreview(p.unitsById, p.onPointFloor);
   const view = p.views[p.viewIndex];
+  const [zoomed, setZoomed] = useState(false);
   const full = fs.isFullscreen;
   // At the residence itself the bar and headline already name it; the trail appears once inside a building.
   const crumbs = p.crumbs.length > 1 ? p.crumbs : [];
@@ -78,12 +80,12 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
             onFocusArrive={p.onFocusArrive}
             openUnitId={p.openUnitId}
             litUnitIds={preview.litUnitIds}
+            onZoomedChange={setZoomed}
           />
         </OrbitView>
       )}
 
       <div className={cn(SCRIMS, 'inset-x-0 top-0 h-44 bg-gradient-to-b from-black/60 via-black/25 to-transparent', HIDE_WHEN_IMMERSED)} />
-      <div className={cn(SCRIMS, 'inset-y-0 left-0 w-1/2 bg-gradient-to-r from-black/50 via-black/15 to-transparent landscape:hidden', HIDE_WHEN_IMMERSED)} />
       <div className={cn(SCRIMS, 'inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/50 to-transparent', HIDE_WHEN_IMMERSED)} />
 
       <div className={cn('absolute inset-x-0 top-0 z-30', HIDE_WHEN_IMMERSED)}>{p.nav}</div>
@@ -101,15 +103,12 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
         />
       </div>
 
-      {/* On a floor its picture is a plan to read: the headline steps aside. */}
-      <div className={cn('pointer-events-none absolute left-8 top-1/2 z-10 w-[min(30rem,42%)] -translate-y-1/2 xl:left-12 landscape:hidden', HIDE_WHEN_IMMERSED, level !== undefined && 'invisible opacity-0')}>
-        {p.intro}
-        {p.buildings.length > 1 && (
-          <div className="pointer-events-auto mt-7">
-            <BuildingChips buildings={p.buildings} activeId={p.activeBuildingId} onSelect={p.onBuilding} />
-          </div>
-        )}
-      </div>
+      {/* On a floor its picture is a plan to read, and zoomed in the buyer is looking at it: the headline steps aside. */}
+      <HeroIntroPanel
+        intro={p.intro}
+        chips={p.buildings.length > 1 ? <BuildingChips buildings={p.buildings} activeId={p.activeBuildingId} onSelect={p.onBuilding} /> : undefined}
+        stepAside={level !== undefined || zoomed}
+      />
 
       <div className={cn('absolute bottom-6 left-8 z-10 max-w-[40%] xl:left-12', HIDE_WHEN_IMMERSED)}>
         <ExplorerLegend

@@ -1640,7 +1640,9 @@
     "hint": "Pređite mišem preko zgrade i izaberite stan",
     "back": "Sva novogradnja i rezidencije",
     "nav": "Projekat",
-    "cta": "Pogledajte stanove"
+    "cta": "Pogledajte stanove",
+    "hideIntro": "Sakrij tekst",
+    "showIntro": "Prikaži podatke o projektu"
   },
   "builderBusiness": {
     "title": "Kompanija u Imeniku firmi",

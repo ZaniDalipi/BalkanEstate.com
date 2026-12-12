@@ -1640,7 +1640,9 @@
     "hint": "Treceți peste clădire și alegeți un apartament",
     "back": "Toate proiectele noi & rezidențele",
     "nav": "Proiect",
-    "cta": "Vedeți apartamentele"
+    "cta": "Vedeți apartamentele",
+    "hideIntro": "Ascunde textul",
+    "showIntro": "Arată detaliile proiectului"
   },
   "builderBusiness": {
     "title": "Compania din Catalogul de firme",

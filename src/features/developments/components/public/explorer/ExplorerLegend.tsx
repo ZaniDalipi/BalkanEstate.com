@@ -6,7 +6,7 @@ import { AVAILABILITY_META } from '../../../utils/availability';
 import { useAvailabilityLabel } from '../../shared/Badges';
 import { motif } from './AvailabilityPatterns';
 import { LegendSwitch } from './LegendSwitch';
-import { useNameTagsPrefs } from './nameTagsStore';
+import { useOverlayPrefs } from './overlayPrefsStore';
 
 interface ExplorerLegendProps {
   counts: Array<{ state: UnitAvailability; count: number }>;
@@ -32,7 +32,7 @@ interface ExplorerLegendProps {
 export const ExplorerLegend: React.FC<ExplorerLegendProps> = ({ counts, selected, onToggle, showAvailability, onToggleShowAvailability, showNamesSwitch, layout = 'inline' }) => {
   const { t } = useTranslation('developments');
   const label = useAvailabilityLabel();
-  const { showNames, toggleNames } = useNameTagsPrefs();
+  const { showNames, toggleNames } = useOverlayPrefs();
   if (counts.length === 0) return null;
   const grid = layout === 'grid';
   return (

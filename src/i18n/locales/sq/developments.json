@@ -1628,7 +1628,9 @@
     "hint": "Kaloni mbi ndërtesë dhe zgjidhni një apartament",
     "back": "Të gjitha projektet & rezidencat",
     "nav": "Projekti",
-    "cta": "Shiko apartamentet"
+    "cta": "Shiko apartamentet",
+    "hideIntro": "Fshih tekstin",
+    "showIntro": "Shfaq informacionin e projektit"
   },
   "builderBusiness": {
     "title": "Kompania në Drejtorinë e Bizneseve",

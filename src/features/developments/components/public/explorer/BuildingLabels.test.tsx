@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import type { DevelopmentBuilding, Hotspot } from '../../../types';
 import { BuildingLabels } from './BuildingLabels';
-import { useNameTagsPrefs } from './nameTagsStore';
+import { useOverlayPrefs } from './overlayPrefsStore';
 
 const villa: Hotspot = {
   id: 'h1',
@@ -17,7 +17,7 @@ const draw = (zoom?: number) =>
   render(<BuildingLabels hotspots={[villa]} buildingsById={buildings} zoom={zoom} onHover={vi.fn()} onLeave={vi.fn()} onSelect={vi.fn()} />);
 
 describe('BuildingLabels', () => {
-  beforeEach(() => useNameTagsPrefs.setState({ showNames: true }));
+  beforeEach(() => useOverlayPrefs.setState({ showNames: true }));
 
   it('keeps a name its normal size on screen when the picture is zoomed in', () => {
     draw(4);
@@ -31,9 +31,9 @@ describe('BuildingLabels', () => {
 
   it('hides every name when the buyer switches names off, and brings them back', () => {
     draw();
-    act(() => useNameTagsPrefs.getState().toggleNames());
+    act(() => useOverlayPrefs.getState().toggleNames());
     expect(screen.queryByText('villa 5')).not.toBeInTheDocument();
-    act(() => useNameTagsPrefs.getState().toggleNames());
+    act(() => useOverlayPrefs.getState().toggleNames());
     expect(screen.getByText('villa 5')).toBeInTheDocument();
   });
 });

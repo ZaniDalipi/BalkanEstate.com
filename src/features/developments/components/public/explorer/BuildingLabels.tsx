@@ -1,9 +1,9 @@
-import React from "react";
-import { cn } from "@/src/lib/utils";
-import type { DevelopmentBuilding, Hotspot } from "../../../types";
-import { toPolygon, type Point } from "../../../utils/polygonGeometry";
-import { tagScale } from "../../../utils/nameTags";
-import { useNameTagsPrefs } from "./nameTagsStore";
+import React from 'react';
+import { cn } from '@/src/lib/utils';
+import type { DevelopmentBuilding, Hotspot } from '../../../types';
+import { toPolygon, type Point } from '../../../utils/polygonGeometry';
+import { tagScale } from '../../../utils/nameTags';
+import { useOverlayPrefs } from './overlayPrefsStore';
 
 interface BuildingLabelsProps {
   hotspots: Hotspot[];
@@ -23,22 +23,14 @@ interface BuildingLabelsProps {
  * inside the pan/zoom layer, so they stay glued to their building, and shrunk
  * by the zoom so they don't grow over it. The buyer can hide them ("Show names").
  */
-export const BuildingLabels: React.FC<BuildingLabelsProps> = ({
-  hotspots,
-  buildingsById,
-  activeId,
-  zoom = 1,
-  onHover,
-  onLeave,
-  onSelect,
-}) => {
-  const showNames = useNameTagsPrefs((s) => s.showNames);
+export const BuildingLabels: React.FC<BuildingLabelsProps> = ({ hotspots, buildingsById, activeId, zoom = 1, onHover, onLeave, onSelect }) => {
+  const showNames = useOverlayPrefs((s) => s.showNames);
   if (!showNames) return null;
   const scale = tagScale(zoom);
   return (
     <>
       {hotspots
-        .filter((h) => h.linkType === "building")
+        .filter((h) => h.linkType === 'building')
         .map((h) => {
           const pts = toPolygon(h.shape, h.points as Point[]);
           if (pts.length === 0) return null;
@@ -56,9 +48,7 @@ export const BuildingLabels: React.FC<BuildingLabelsProps> = ({
               type="button"
               tabIndex={-1}
               aria-hidden="true"
-              onPointerEnter={(e) =>
-                e.pointerType === "mouse" && onHover(h, e.currentTarget)
-              }
+              onPointerEnter={(e) => e.pointerType === 'mouse' && onHover(h, e.currentTarget)}
               onPointerLeave={() => onLeave(h)}
               onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => {
@@ -66,18 +56,11 @@ export const BuildingLabels: React.FC<BuildingLabelsProps> = ({
                 onSelect(h);
               }}
               className={cn(
-                "absolute z-[1] -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-bold shadow-lg transition-colors sm:text-base",
-                on
-                  ? "bg-teal-700 text-white"
-                  : "bg-white text-teal-700 hover:bg-teal-700 hover:text-white",
+                'absolute z-[1] -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-bold shadow-lg transition-colors sm:text-base',
+                on ? 'bg-teal-700 text-white' : 'bg-white text-teal-700 hover:bg-teal-700 hover:text-white'
               )}
               // Scaled from its anchor point (top left before the translate), so it stays over its building.
-              style={{
-                left: `${cx * 100}%`,
-                top: `${bottom * 100}%`,
-                scale: String(scale),
-                transformOrigin: "top left",
-              }}
+              style={{ left: `${cx * 100}%`, top: `${bottom * 100}%`, scale: String(scale), transformOrigin: 'top left' }}
             >
               {text}
             </button>

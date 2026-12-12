@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { ExplorerLegend } from './ExplorerLegend';
-import { useNameTagsPrefs } from './nameTagsStore';
+import { useOverlayPrefs } from './overlayPrefsStore';
 
 vi.mock('react-i18next', async () => (await import('./__tests__/i18nMock')).default);
 
@@ -54,12 +54,12 @@ describe('ExplorerLegend', () => {
   });
 
   it('offers "Show names" when the picture has building names, and remembers the choice', () => {
-    useNameTagsPrefs.setState({ showNames: true });
+    useOverlayPrefs.setState({ showNames: true });
     render(<ExplorerLegend counts={counts} selected={[]} onToggle={vi.fn()} showAvailability={false} onToggleShowAvailability={vi.fn()} showNamesSwitch />);
     const names = screen.getByRole('switch', { name: 'Show names' });
     expect(names).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(names);
-    expect(useNameTagsPrefs.getState().showNames).toBe(false);
+    expect(useOverlayPrefs.getState().showNames).toBe(false);
     expect(names).toHaveAttribute('aria-checked', 'false');
   });
 

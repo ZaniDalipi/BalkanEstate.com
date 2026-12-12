@@ -1628,7 +1628,9 @@
     "hint": "Hover the building and choose an apartment",
     "back": "All developments & residences",
     "nav": "Project",
-    "cta": "View apartments"
+    "cta": "View apartments",
+    "hideIntro": "Hide text",
+    "showIntro": "Show project info"
   },
   "builderBusiness": {
     "title": "Company in the Business Directory",
