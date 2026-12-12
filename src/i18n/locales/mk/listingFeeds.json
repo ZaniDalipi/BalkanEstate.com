@@ -112,6 +112,7 @@
       "noListingData": "без податоци за оглас: {{count}}",
       "otherType": "не е вид оглас: {{count}}",
       "blocked": "блокирано од проверка за ботови: {{count}}",
+      "rateLimited": "сајтот го ограничи бројот на барања: {{count}}",
       "loadFailed": "не се вчита: {{count}}"
     }
   },

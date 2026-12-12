@@ -91,7 +91,10 @@ describe('httpGet', () => {
   it('gives up on the page when the site keeps answering 429', async () => {
     const robotsFor = robots('full.example', '');
     get.mockImplementation((url: string) => robotsFor(url) ?? Promise.reject(tooMany('0.05')));
-    await expect(httpGet('https://full.example/a', { requestDelayMs: 0 })).rejects.toThrow(/429/);
+    await expect(httpGet('https://full.example/a', { requestDelayMs: 0 })).rejects.toMatchObject({
+      message: expect.stringMatching(/429/),
+      code: 'RATE_LIMITED',
+    });
     expect(get.mock.calls.filter(([u]) => u === 'https://full.example/a')).toHaveLength(3);
   });
 });

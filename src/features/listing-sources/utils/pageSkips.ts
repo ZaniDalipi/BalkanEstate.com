@@ -1,9 +1,9 @@
 /**
  * Why listing pages a feed fetch read were left out (mirrors the server's
  * PageSkips): couldn't load, a bot check, schema.org data of another type,
- * or no listing data at all.
+ * or no listing data at all — or the site rate-limited us (429).
  */
-export const SKIP_REASONS = ['noListingData', 'otherType', 'blocked', 'loadFailed'] as const;
+export const SKIP_REASONS = ['noListingData', 'otherType', 'blocked', 'rateLimited', 'loadFailed'] as const;
 
 export type SkipReason = (typeof SKIP_REASONS)[number];
 

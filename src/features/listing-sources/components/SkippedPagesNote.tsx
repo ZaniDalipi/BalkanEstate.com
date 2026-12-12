@@ -11,6 +11,7 @@ const REASON_DEFAULTS: Record<SkipReason, string> = {
   noListingData: 'no listing data: {{count}}',
   otherType: 'not a listing type: {{count}}',
   blocked: 'blocked by a bot check: {{count}}',
+  rateLimited: 'rate-limited by the site: {{count}}',
   loadFailed: "couldn't load: {{count}}",
 };
 

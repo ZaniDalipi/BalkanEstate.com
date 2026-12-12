@@ -11,7 +11,7 @@ import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
 import { cachedPage } from './cachedPage';
 import { fetchProgress } from './fetchProgress';
-import { addSkip, type PageSkips } from './pageSkips';
+import { addSkip, loadFailureReason, type PageSkips } from './pageSkips';
 import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 
 interface JsonLdAdapterConfig {
@@ -208,7 +208,7 @@ export class JsonLdAdapter implements SourceAdapter {
         if (isJobCancelled(err)) throw err;
         // skip failed page; orchestrator records per-listing failures
         if (!counted) fetched++; // a page that failed to load still counts as read
-        skipped = addSkip(skipped, counted ? 'noListingData' : 'loadFailed');
+        skipped = addSkip(skipped, counted ? 'noListingData' : loadFailureReason(err));
         report();
       }
     }

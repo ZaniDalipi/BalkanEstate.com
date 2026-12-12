@@ -112,6 +112,7 @@
       "noListingData": "fără date de anunț: {{count}}",
       "otherType": "nu este un tip de anunț: {{count}}",
       "blocked": "blocate de o verificare anti-bot: {{count}}",
+      "rateLimited": "site-ul a limitat numărul de cereri: {{count}}",
       "loadFailed": "nu s-au încărcat: {{count}}"
     }
   },

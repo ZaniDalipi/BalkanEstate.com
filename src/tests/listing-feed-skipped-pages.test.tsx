@@ -25,6 +25,9 @@ describe('skipSummary', () => {
       total: 104,
       reasons: [{ reason: 'noListingData', count: 102 }, { reason: 'loadFailed', count: 2 }],
     });
+    expect(skipSummary({ rateLimited: 3, loadFailed: 1 }).reasons).toEqual([
+      { reason: 'rateLimited', count: 3 }, { reason: 'loadFailed', count: 1 },
+    ]);
     expect(skipSummary(undefined)).toEqual({ total: 0, reasons: [] });
     expect(skipSummary({ blocked: 0 })).toEqual({ total: 0, reasons: [] });
   });

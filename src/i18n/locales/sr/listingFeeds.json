@@ -112,6 +112,7 @@
       "noListingData": "bez podataka o oglasu: {{count}}",
       "otherType": "nije vrsta oglasa: {{count}}",
       "blocked": "blokirano proverom za botove: {{count}}",
+      "rateLimited": "sajt je ograničio broj zahteva: {{count}}",
       "loadFailed": "nije se učitalo: {{count}}"
     }
   },

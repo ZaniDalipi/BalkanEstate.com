@@ -1,5 +1,5 @@
 import type { IListingSource } from '../../models/ListingSource';
-import { addSkip, type PageSkips } from './pageSkips';
+import { addSkip, loadFailureReason, type PageSkips, type SkipReason } from './pageSkips';
 import { httpGet } from './httpClient';
 import { fetchWithBrowser } from './browserClient';
 import { isValidListingItem } from '../listingNormalizerService';
@@ -80,13 +80,20 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     // polite delay still holds.
     const concurrency = usePlaywright ? 1 : Math.max(1, cfg.detailConcurrency ?? DEFAULT_DETAIL_CONCURRENCY);
     let detailsCompleted = 0;
+    // Why each detail page that failed to load failed (pMap turns failures into gaps).
+    const loadFailures = new Map<number, SkipReason>();
     const detailHtmls = await pMap(
       stubs,
-      async (stub) => {
+      async (stub, i) => {
         throwIfCancelled(options.signal);
-        const html = await cachedPage(stub.url ?? '', fetchHtml, options.pageCache);
-        options.onProgress?.(stubs.length, ++detailsCompleted);
-        return html;
+        try {
+          const html = await cachedPage(stub.url ?? '', fetchHtml, options.pageCache);
+          options.onProgress?.(stubs.length, ++detailsCompleted);
+          return html;
+        } catch (err) {
+          loadFailures.set(i, loadFailureReason(err));
+          throw err;
+        }
       },
       concurrency
     );
@@ -105,7 +112,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
         // Detail page failed, but the card alone looks like a listing.
         out.push(stub);
       } else {
-        skipped = addSkip(skipped, loaded ? 'blocked' : 'loadFailed');
+        skipped = addSkip(skipped, loaded ? 'blocked' : loadFailures.get(i) ?? 'loadFailed');
       }
     });
     options.onProgress?.(stubs.length, detailsCompleted, skipped);

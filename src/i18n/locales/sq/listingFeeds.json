@@ -112,6 +112,7 @@
       "noListingData": "pa të dhëna njoftimi: {{count}}",
       "otherType": "nuk është lloj njoftimi: {{count}}",
       "blocked": "bllokuar nga kontrolli anti-bot: {{count}}",
+      "rateLimited": "kufizuar nga faqja për shkak të shumë kërkesave: {{count}}",
       "loadFailed": "nuk u ngarkuan: {{count}}"
     }
   },

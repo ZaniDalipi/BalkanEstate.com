@@ -24,6 +24,7 @@ const pages: Record<string, string | Error> = {
   'https://x.example/news': article,
   'https://x.example/about': plain,
   'https://x.example/gone': new Error('404'),
+  'https://x.example/busy': Object.assign(new Error('429'), { code: 'RATE_LIMITED' }),
   'https://x.example/b': listing('b'),
 };
 
@@ -50,13 +51,13 @@ describe('JSON-LD fetch progress', () => {
 
     expect(out.map((r) => r.url)).toEqual(['https://x.example/a', 'https://x.example/b']);
     expect(calls.every(([total]) => total === 2)).toBe(true);
-    expect(calls.map(([, done]) => done)).toEqual([0, 1, 1, 1, 1, 2]);
-    expect(calls[calls.length - 1][2]).toEqual({ otherType: 1, noListingData: 1, loadFailed: 1 });
+    expect(calls.map(([, done]) => done)).toEqual([0, 1, 1, 1, 1, 1, 2]);
+    expect(calls[calls.length - 1][2]).toEqual({ otherType: 1, noListingData: 1, loadFailed: 1, rateLimited: 1 });
   });
 
   it('counts pages read of every page when there is no limit', async () => {
     const calls: number[][] = [];
     await new JsonLdAdapter().fetchListings(source, { onProgress: (total, done) => calls.push([total, done]) });
-    expect(calls[calls.length - 1]).toEqual([5, 5]);
+    expect(calls[calls.length - 1]).toEqual([6, 6]);
   });
 });

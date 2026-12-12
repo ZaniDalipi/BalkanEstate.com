@@ -3,6 +3,7 @@ import { throwIfCancelled } from '../jobCancellation';
 import robotsParser from 'robots-parser';
 import { cronLogger } from '../../utils/logger';
 import { crawlDelayMs, MAX_RETRY_AFTER_MS, retryAfterMs } from './politeness';
+import { RATE_LIMITED_CODE } from './pageSkips';
 
 // Realistic browser User-Agent — many Balkan portals (njuskalo.hr, halooglasi.com,
 // imot.bg) block obvious bot UAs with 403/Cloudflare challenges. Identifying as a
@@ -208,8 +209,10 @@ const describeFailure = (url: string, err: unknown, timeout: number | undefined)
       return new Error(`${url} returned 404 — the page does not exist. Double-check the URL.`);
     }
     if (status === 429) {
-      return new Error(
-        `${url} returned 429 — rate-limited, even after waiting as the site asked. Try again later.`
+      // Coded, so the fetch can report the page as rate-limited rather than just "couldn't load".
+      return Object.assign(
+        new Error(`${url} returned 429 — rate-limited, even after waiting as the site asked. Try again later.`),
+        { code: RATE_LIMITED_CODE }
       );
     }
     if (status && status >= 500) {
