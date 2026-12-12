@@ -1,0 +1,30 @@
+import type { LanguageLabels } from './types';
+
+/** Slovenian. */
+export const SL_LABELS: LanguageLabels = {
+  price: ['Cena'],
+  sqft: ['Površina', 'Uporabna površina'],
+  plotSqm: ['Zemljišče', 'Velikost zemljišča'],
+  rooms: ['Število sob', 'Sobe'],
+  beds: ['Spalnice', 'Število spalnic'],
+  baths: ['Kopalnice', 'Kopalnica'],
+  livingRooms: ['Dnevna soba'],
+  city: ['Kraj', 'Lokacija', 'Mesto', 'Občina'],
+  address: ['Naslov'],
+  country: ['Država'],
+  propertyType: ['Vrsta nepremičnine', 'Tip'],
+  listingType: ['Vrsta posla'],
+  yearBuilt: ['Leto izgradnje'],
+  floor: ['Nadstropje'],
+  totalFloors: ['Število nadstropij'],
+  parking: ['Parkirišče', 'Garaža'],
+  furnishing: ['Opremljenost'],
+  heatingType: ['Ogrevanje', 'Vrsta ogrevanja', 'Sistem ogrevanja'],
+  condition: ['Stanje'],
+  viewType: ['Pogled'],
+  energyRating: ['Energijski razred'],
+  orientation: ['Orientacija'],
+  distanceToSea: ['Oddaljenost od morja', 'Morje'],
+  distanceToCenter: ['Oddaljenost od centra', 'Center'],
+  propertyId: ['Šifra'],
+};

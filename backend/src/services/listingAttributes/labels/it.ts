@@ -1,0 +1,30 @@
+import type { LanguageLabels } from './types';
+
+/** Italian. */
+export const IT_LABELS: LanguageLabels = {
+  price: ['Prezzo', 'Prezzo di vendita', 'Affitto', 'Canone', 'Prezzo vendita'],
+  sqft: ['Superficie', 'Superficie abitabile', 'Superficie utile', 'Superficie commerciale', 'Metri quadri', 'Mq'],
+  plotSqm: ['Superficie terreno', 'Terreno'],
+  rooms: ['Locali', 'Vani', 'Numero locali', 'Stanze'],
+  beds: ['Camere da letto', 'Camera da letto'],
+  baths: ['Bagni', 'Bagno'],
+  livingRooms: ['Soggiorno', 'Salone'],
+  city: ['Località', 'Città', 'Comune', 'Zona', 'Posizione'],
+  address: ['Indirizzo', 'Via'],
+  country: ['Paese', 'Nazione'],
+  propertyType: ['Tipologia', 'Tipo immobile', 'Tipo', 'Categoria'],
+  listingType: ['Contratto', 'Tipo contratto'],
+  yearBuilt: ['Anno di costruzione', 'Anno costruzione'],
+  floor: ['Piano'],
+  totalFloors: ['Piani', 'Piani edificio', 'Totale piani'],
+  parking: ['Posto auto', 'Box auto', 'Garage', 'Parcheggio'],
+  furnishing: ['Arredato', 'Arredamento'],
+  heatingType: ['Riscaldamento', 'Tipo di riscaldamento'],
+  condition: ['Stato', 'Condizioni', 'Stato immobile', 'Condizione'],
+  viewType: ['Vista'],
+  energyRating: ['Classe energetica', 'Certificazione energetica'],
+  orientation: ['Esposizione'],
+  distanceToSea: ['Distanza dal mare'],
+  distanceToCenter: ['Distanza dal centro', 'Centro'],
+  propertyId: ['Riferimento', 'Codice', 'Codice immobile', 'Rif.'],
+};

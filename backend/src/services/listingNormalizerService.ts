@@ -1,4 +1,7 @@
 import { JSONPath } from 'jsonpath-plus';
+import { LISTING_TYPE_WORDS } from './listingAttributes/valueWords/dealWords';
+import { matchWord } from './listingAttributes/valueWords/matchWord';
+import { PROPERTY_TYPE_WORDS } from './listingAttributes/valueWords/propertyTypeWords';
 import { Types } from 'mongoose';
 import type { IListingSource } from '../models/ListingSource';
 import type { IProperty, IPropertyImage } from '../models/Property';
@@ -33,64 +36,6 @@ export const getExternalSellerId = async (): Promise<Types.ObjectId> => {
   }
   cachedExternalSellerId = user._id as Types.ObjectId;
   return cachedExternalSellerId;
-};
-
-/**
- * Property type lookup table covering Balkan vernacular.
- * Map external strings → IProperty.propertyType.
- */
-const PROPERTY_TYPE_MAP: Record<string, IProperty['propertyType']> = {
-  apartment: 'apartment', stan: 'apartment', apartman: 'apartment', diamerisma: 'apartment',
-  flat: 'apartment', appartement: 'apartment', wohnung: 'apartment',
-  studio: 'apartment', garsonjera: 'apartment', garsonijera: 'apartment',
-  jednosoban: 'apartment', dvosoban: 'apartment', trosoban: 'apartment',
-  penthouse: 'villa', attic: 'villa',
-  house: 'house', kuca: 'house', kuća: 'house', vivienda: 'house', maison: 'house', haus: 'house',
-  bungalow: 'house', chalet: 'house', cottage: 'house', farmhouse: 'house',
-  villa: 'villa', vila: 'villa', vil: 'villa', mansion: 'villa',
-  land: 'land', zemljiste: 'land', zemljište: 'land', plac: 'land', plot: 'land', terreno: 'land',
-  parcel: 'land', parcela: 'land', teren: 'land', njiva: 'land',
-  commercial: 'other', poslovni: 'other', office: 'other', store: 'other',
-  lokal: 'other', poslovni_prostor: 'other', retail: 'other', warehouse: 'other',
-  garage: 'other', garaza: 'other', garaža: 'other',
-  room: 'other', soba: 'other', kamer: 'other',
-};
-
-const LISTING_TYPE_MAP: Record<string, IProperty['listingType']> = {
-  // English
-  sale: 'sale', forsale: 'sale', for_sale: 'sale',
-  // Croatian / Bosnian / Serbian
-  prodaja: 'sale', prodaje: 'sale', kupoprodaja: 'sale',
-  // Romanian
-  vanzare: 'sale', devanzare: 'sale',
-  // Albanian
-  shitje: 'sale',
-  // Greek
-  πωληση: 'sale', πωλειται: 'sale',
-  // Hungarian
-  elado: 'sale', eladas: 'sale',
-  // German
-  kauf: 'sale', kaufen: 'sale', verkauf: 'sale',
-  // Bulgarian / Macedonian (Cyrillic)
-  продажба: 'sale', продажа: 'sale',
-  // Rent / English
-  rent: 'rent', rental: 'rent', rentals: 'rent', forrent: 'rent', for_rent: 'rent', lease: 'rent',
-  // schema.org / GoodRelations businessFunction: …#Sell, …#LeaseOut
-  sell: 'sale',
-  // Croatian / Bosnian / Serbian
-  najam: 'rent', iznajmljivanje: 'rent', zakup: 'rent',
-  // Romanian
-  inchiriere: 'rent', chirii: 'rent',
-  // Albanian
-  qira: 'rent',
-  // Greek
-  ενοικιο: 'rent', ενοικιαση: 'rent',
-  // Hungarian
-  kiado: 'rent', berlet: 'rent',
-  // German
-  miete: 'rent', vermieten: 'rent', mietung: 'rent',
-  // Bulgarian / Macedonian
-  наем: 'rent', 'под наем': 'rent', кирија: 'rent',
 };
 
 const RENT_PRICE_HINTS = /(\/\s*mo|\/\s*month|month\b|mes\.|mesec|mjesec|m(jese|ese)čno|monatlich|monat\b|μήνα|po mesecu|par\s+mois|al\s+mes|affitto|loyer|aluguel|kira\b|bérlet)/i;
@@ -361,50 +306,34 @@ const extractSqftFromText = (text: unknown): number | null => {
   return null;
 };
 
-const mapPropertyType = (raw: unknown): IProperty['propertyType'] | undefined => {
-  if (!raw) return undefined;
-  const key = String(raw).toLowerCase().trim();
-  if (PROPERTY_TYPE_MAP[key]) return PROPERTY_TYPE_MAP[key];
-  for (const [needle, val] of Object.entries(PROPERTY_TYPE_MAP)) {
-    if (key.includes(needle)) return val;
-  }
-  return undefined;
-};
+/** What a listing is, from a type value in any language ("Stan", "Shtëpi", "Διαμέρισμα", "Poslovni prostor"). */
+const mapPropertyType = (raw: unknown): IProperty['propertyType'] | undefined =>
+  raw ? matchWord(String(raw), PROPERTY_TYPE_WORDS) : undefined;
 
-/** Plural and Albanian / Romanian / Greek forms that appear in listing titles. */
-const TITLE_TYPE_WORDS: Record<string, IProperty['propertyType']> = {
-  apartments: 'apartment', apartmani: 'apartment', apartamente: 'apartment', apartament: 'apartment',
-  apartamentet: 'apartment', stanovi: 'apartment', banese: 'apartment', banesa: 'apartment', studios: 'apartment',
-  flats: 'apartment', diamerismata: 'apartment', penthouses: 'villa',
-  houses: 'house', kuce: 'house', kuca: 'house', shtepi: 'house', shtepia: 'house', casa: 'house', spiti: 'house',
-  villas: 'villa', vile: 'villa', vila: 'villa', villa: 'villa',
-  plots: 'land', lands: 'land', toka: 'land', truall: 'land', zemljiste: 'land', zemljista: 'land', teren: 'land', imanje: 'land',
-};
+/** Types a description may suggest: a dwelling or land, never premises or a garage it merely mentions. */
+const DWELLING_TYPES = new Set<IProperty['propertyType']>(['apartment', 'luxury-villa', 'villa', 'house', 'land']);
 
 /**
- * Property type named by a whole word in a title or description
- * ("VILA S BAZENOM", "Apartments for sale in…", "Banjole kuća"). Whole words
- * only — "stan" must not match "stanje" or "Istanbul".
+ * Property type named by a word in a title or description ("VILA S BAZENOM",
+ * "Apartments for sale in…", "Banjole kuća", "Shtëpi në shitje"). Words are
+ * matched at their start only — "stan" is not in "stanje" or "Istanbul".
+ * With `dwellingOnly` (descriptions), "close to shops" doesn't make a flat
+ * a shop.
  */
-export const propertyTypeFromText = (text: unknown): IProperty['propertyType'] | undefined => {
+export const propertyTypeFromText = (
+  text: unknown,
+  { dwellingOnly = false }: { dwellingOnly?: boolean } = {}
+): IProperty['propertyType'] | undefined => {
   if (typeof text !== 'string' || !text) return undefined;
-  const words = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}]+/u);
-  for (const w of words) {
-    const hit = TITLE_TYPE_WORDS[w] ?? PROPERTY_TYPE_MAP[w];
-    if (hit && hit !== 'other') return hit;
-  }
-  return undefined;
+  const hit = matchWord(text, dwellingOnly ? DWELLING_TYPE_WORDS : PROPERTY_TYPE_WORDS);
+  return hit && hit !== 'other' ? hit : undefined;
 };
 
-const mapListingType = (raw: unknown): IProperty['listingType'] | undefined => {
-  if (!raw) return undefined;
-  const key = String(raw).toLowerCase().replace(/\s+/g, '');
-  if (LISTING_TYPE_MAP[key]) return LISTING_TYPE_MAP[key];
-  for (const [needle, val] of Object.entries(LISTING_TYPE_MAP)) {
-    if (key.includes(needle)) return val;
-  }
-  return undefined;
-};
+const DWELLING_TYPE_WORDS = PROPERTY_TYPE_WORDS.filter(([type]) => DWELLING_TYPES.has(type));
+
+/** Sale or rent, from a value, title or description in any language. */
+const mapListingType = (raw: unknown): IProperty['listingType'] | undefined =>
+  raw ? matchWord(String(raw), LISTING_TYPE_WORDS) : undefined;
 
 /** Amenities as names: plain strings, or schema.org amenityFeature objects ({ name, value }). */
 const amenityNames = (value: unknown): string[] =>
@@ -571,7 +500,7 @@ export const resolvePropertyType = (mapped: Record<string, unknown>): IProperty[
   // schema.org may give several types: ["RealEstateListing", "Apartment"].
   [mapped.propertyType].flat().map(mapPropertyType).find(Boolean)
   ?? propertyTypeFromText(mapped.title)
-  ?? propertyTypeFromText(typeof mapped.description === 'string' ? mapped.description.slice(0, 300) : undefined);
+  ?? propertyTypeFromText(typeof mapped.description === 'string' ? mapped.description.slice(0, 300) : undefined, { dwellingOnly: true });
 
 /** Sale or rent when the source says so (not the default the import falls back on). */
 export const explicitListingType = (mapped: Record<string, unknown>): IProperty['listingType'] | undefined =>

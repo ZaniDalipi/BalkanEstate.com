@@ -1,0 +1,30 @@
+import type { LanguageLabels } from './types';
+
+/** German (common on Croatian and Montenegrin coast agency sites). */
+export const DE_LABELS: LanguageLabels = {
+  price: ['Preis', 'Kaufpreis', 'Verkaufspreis', 'Mietpreis', 'Kaltmiete', 'Warmmiete', 'Miete'],
+  sqft: ['Fläche', 'Wohnfläche', 'Nutzfläche', 'Gesamtfläche'],
+  plotSqm: ['Grundstücksfläche', 'Grundstück', 'Grundfläche'],
+  rooms: ['Zimmer', 'Zimmeranzahl', 'Anzahl Zimmer'],
+  beds: ['Schlafzimmer', 'Anzahl Schlafzimmer'],
+  baths: ['Badezimmer', 'Bäder', 'Bad'],
+  livingRooms: ['Wohnzimmer', 'Wohnraum'],
+  city: ['Lage', 'Ort', 'Stadt', 'Standort', 'Region'],
+  address: ['Adresse', 'Straße'],
+  country: ['Land'],
+  propertyType: ['Immobilienart', 'Objektart', 'Objekttyp', 'Typ', 'Kategorie'],
+  listingType: ['Angebotsart', 'Vermarktungsart', 'Transaktionsart'],
+  yearBuilt: ['Baujahr'],
+  floor: ['Etage', 'Stockwerk', 'Geschoss', 'Obergeschoss'],
+  totalFloors: ['Etagen', 'Anzahl Etagen', 'Geschosse', 'Gesamtstockwerke', 'Anzahl Stockwerke'],
+  parking: ['Stellplatz', 'Stellplätze', 'Garage', 'Tiefgarage', 'Parkplatz', 'Garagenstellplatz'],
+  furnishing: ['Möbliert', 'Möblierung', 'Einrichtung', 'Moebliert'],
+  heatingType: ['Heizung', 'Heizungsart', 'Heizart', 'Heizungstyp'],
+  condition: ['Zustand', 'Objektzustand'],
+  viewType: ['Aussicht', 'Ausblick', 'Blick'],
+  energyRating: ['Energieklasse', 'Energieeffizienzklasse', 'Energieausweis', 'Effizienzklasse'],
+  orientation: ['Ausrichtung', 'Himmelsrichtung'],
+  distanceToSea: ['Entfernung zum Meer', 'Entfernung zum Strand', 'Meer', 'Strand', 'Meeresnähe'],
+  distanceToCenter: ['Entfernung zum Zentrum', 'Zentrum', 'Distanz zum Zentrum'],
+  propertyId: ['Objektnummer', 'Objekt-ID', 'Referenznummer', 'Kennung', 'Immobilien-ID'],
+};

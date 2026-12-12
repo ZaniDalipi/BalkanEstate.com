@@ -26,7 +26,9 @@ describe('fieldForFeedKey', () => {
   });
 
   it('keeps page labels to exact dictionary matches', () => {
-    expect(fieldForLabel('Broj soba')).toBe('beds');
+    // "Broj soba" is every room of the flat (living room included), not bedrooms.
+    expect(fieldForLabel('Broj soba')).toBe('rooms');
+    expect(fieldForLabel('Broj spavaćih soba')).toBe('beds');
     expect(fieldForLabel('num_bathrooms')).toBeUndefined();
   });
 });

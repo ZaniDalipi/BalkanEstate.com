@@ -1,0 +1,30 @@
+import type { LanguageLabels } from './types';
+
+/** French. */
+export const FR_LABELS: LanguageLabels = {
+  price: ['Prix', 'Prix de vente', 'Loyer', "Prix d'achat"],
+  sqft: ['Surface', 'Surface habitable', 'Superficie habitable'],
+  plotSqm: ['Surface du terrain', 'Terrain'],
+  rooms: ['Pièces', 'Nombre de pièces'],
+  beds: ['Chambres', 'Chambre', 'Nombre de chambres', 'Chambres à coucher'],
+  baths: ['Salle de bain', 'Salles de bain', 'Salles de bains', "Salle d'eau", 'Salle de bains'],
+  livingRooms: ['Séjour'],
+  city: ['Ville', 'Localisation', 'Emplacement', 'Commune'],
+  address: ['Adresse'],
+  country: ['Pays'],
+  propertyType: ['Type de bien', 'Type'],
+  listingType: ['Type de transaction', 'Transaction'],
+  yearBuilt: ['Année de construction'],
+  floor: ['Étage'],
+  totalFloors: ["Nombre d'étages", 'Étages'],
+  parking: ['Parking', 'Garage', 'Place de parking'],
+  furnishing: ['Meublé', 'Ameublement'],
+  heatingType: ['Chauffage', 'Type de chauffage'],
+  condition: ['État', 'État du bien'],
+  viewType: ['Vue'],
+  energyRating: ['Classe énergétique', 'DPE'],
+  orientation: ['Exposition', 'Orientation'],
+  distanceToSea: ['Distance de la mer', 'Mer'],
+  distanceToCenter: ['Distance du centre', 'Centre'],
+  propertyId: ['Référence', 'Réf.', 'Référence du bien'],
+};

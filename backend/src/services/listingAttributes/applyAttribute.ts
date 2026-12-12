@@ -7,8 +7,17 @@ import {
   parseDistanceValue,
 } from './attributeValues';
 import { fieldForLabel, type AttributeField } from './labelMap';
+import { LISTING_TYPE_WORDS } from './valueWords/dealWords';
+import { matchWord } from './valueWords/matchWord';
+import { bedsFromRooms } from './valueWords/roomLayout';
 
 export type MappedListing = Record<string, unknown>;
+
+/**
+ * Listings whose bedrooms were worked out from a rooms count ("Trosoban" →
+ * 2): an explicit bedrooms value read later still replaces them.
+ */
+const bedsFromRoomCount = new WeakSet<MappedListing>();
 
 /**
  * Write one attribute value into `target` under its canonical field, parsing
@@ -49,9 +58,18 @@ export const applyAttribute = (target: MappedListing, field: AttributeField, val
       const n = parseFloat(stripped);
       if (n >= 1 && n <= 500_000) target.plotSqm = n;
     }
-  } else if (field === 'beds' && !target.beds) {
+  } else if (field === 'rooms' && !target.beds) {
+    const beds = bedsFromRooms(v);
+    if (beds != null) {
+      target.beds = beds;
+      bedsFromRoomCount.add(target);
+    }
+  } else if (field === 'beds' && (!target.beds || bedsFromRoomCount.has(target))) {
     const n = parseInt(v, 10);
-    if (n >= 1 && n <= 20) target.beds = n;
+    if (n >= 1 && n <= 20) {
+      target.beds = n;
+      bedsFromRoomCount.delete(target);
+    }
   } else if (field === 'baths' && !target.baths) {
     const n = parseInt(v, 10);
     if (n >= 1 && n <= 10) target.baths = n;
@@ -97,9 +115,8 @@ export const applyAttribute = (target: MappedListing, field: AttributeField, val
     // Store the external listing ID if it looks reasonable (not a long URL/hash).
     if (v.length <= 50 && !/^https?:\/\//.test(v)) target.propertyId = v;
   } else if (field === 'listingType' && !target.listingType) {
-    const lv = v.toLowerCase();
-    if (/\b(sale|sell|prodaj|shitj|vanzar|πωλ|eladó|verkauf|kauf|продаж)\b/i.test(lv)) target.listingType = 'sale';
-    else if (/\b(rent|lease|leaseout|month|monthly|najam|qira|chirie|ενοικ|kiadó|miete|наем|кирија)\b/i.test(lv)) target.listingType = 'rent';
+    const deal = matchWord(v, LISTING_TYPE_WORDS) ?? (/\b(month|monthly)\b/i.test(v) ? 'rent' : undefined);
+    if (deal) target.listingType = deal;
   } else if (field === 'address' && !target.address) {
     target.address = v;
   } else if (field === 'country' && !target.country) {
