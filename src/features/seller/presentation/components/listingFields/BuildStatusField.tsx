@@ -1,7 +1,7 @@
 /** Ready or under construction, then the year built or the expected completion year. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
+import NumberInputWithSteppers from '../form/NumberInputWithSteppers';
 import {
     COMPLETION_YEAR_HORIZON,
     MIN_COMPLETION_YEAR,

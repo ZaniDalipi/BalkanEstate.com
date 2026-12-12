@@ -3,7 +3,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { SoftIcon } from '@/src/shared/illustrations';
-import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
+import NumberInputWithSteppers from '../form/NumberInputWithSteppers';
 import { fieldAnchorId } from '../../../domain/listingValidation';
 import { floatingInputClasses, floatingSelectLabelClasses, labelClasses, selectClasses } from '../form/listingFormStyles';
 import { SelectChevron } from '../form/ListingFormControls';

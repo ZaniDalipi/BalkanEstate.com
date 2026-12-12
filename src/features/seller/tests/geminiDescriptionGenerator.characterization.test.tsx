@@ -80,7 +80,7 @@ vi.mock('@/src/shared/components/ui/Modal', () => ({
 vi.mock('@/src/features/open-houses', () => ({ OpenHouseDraftFields: () => <div data-testid="open-house-fields" /> }));
 vi.mock('@/src/features/auctions', () => ({ AuctionFields: () => <div data-testid="auction-fields" /> }));
 vi.mock('@/src/shared/components/forms/FormLeaveGuard', () => ({ default: () => <div data-testid="leave-guard" /> }));
-vi.mock('@/components/ui/liquid-glass-control', () => ({
+vi.mock('@/src/features/seller/presentation/components/form/LiquidGlassControl', () => ({
     LiquidGlassControl: (p: { options: { value: string; label: string }[]; value: string; onChange: (v: string) => void }) => (
         <div role="group">
             {p.options.map((o) => (
@@ -91,7 +91,7 @@ vi.mock('@/components/ui/liquid-glass-control', () => ({
         </div>
     ),
 }));
-vi.mock('@/components/shared/NumberInputWithSteppers', () => ({
+vi.mock('@/src/features/seller/presentation/components/form/NumberInputWithSteppers', () => ({
     default: (p: { label: string; max: number; value: number; onChange: (v: number) => void }) => (
         <button type="button" data-testid="stepper" onClick={() => p.onChange(p.value + 1)}>
             {`${p.label}|${p.max}`}

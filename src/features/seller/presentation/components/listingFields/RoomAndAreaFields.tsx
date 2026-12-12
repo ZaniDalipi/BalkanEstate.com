@@ -3,7 +3,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PARKING_TYPES, typeHasAttribute, type ParkingType, type TypeAttribute } from '@/shared/property/typeAttributes';
 import { typeHasMeasuredBreakdown } from '@/shared/property/area';
-import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
+import NumberInputWithSteppers from '../form/NumberInputWithSteppers';
 import { fieldAnchorId } from '../../../domain/listingValidation';
 import { inputBaseClasses, labelClasses, errorFieldClasses, errorLabelClasses } from '../form/listingFormStyles';
 import { FieldError } from '../form/ListingFormControls';

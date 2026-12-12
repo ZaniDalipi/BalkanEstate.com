@@ -32,6 +32,7 @@ export const MIGRATED = [
   'src/features/notifications',
   'src/features/saved',
   'src/features/search',
+  'src/features/seller',
   'src/features/open-houses',
   'src/features/properties',
   'src/features/property-details',
@@ -87,6 +88,8 @@ const LEGACY_EXCEPTIONS = [
   'utils/bedroomFilter', 'utils/featureMatchRequest', 'services/geminiService',
   // rental + villas (B6d): the shared glass button; see TRANSITIONAL_LEGACY.
   'components/ui/liquid-glass-button',
+  // seller (B6e): the app-wide alert provider; see TRANSITIONAL_LEGACY.
+  'context/AlertContext',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

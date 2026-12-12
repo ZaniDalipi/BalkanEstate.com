@@ -47,6 +47,8 @@ const PURE_SHARED = [
   'src/shared/property/amenityMatch',
   // The illustration name unions (type-only).
   'src/shared/illustrations/types',
+  // Floor-plan helpers, the plan listing limits and the property type rules: pure, checked in B6e.
+  'src/shared/utils/floorplans', 'src/shared/utils/subscriptionHelpers', 'src/shared/constants/propertyTypes',
 ];
 
 /** The layers of a migrated frontend feature (the blog's layout). */
@@ -98,6 +100,7 @@ const TRANSITIONAL_LEGACY = {
   'config/legacyCloudinary': 'URLs of photos still on Cloudinary, moves to src/infrastructure/media in B9',
   'utils/priceUtils': 'price-drop display helpers, shared with src/components/property; move to src/shared in B9',
   'components/ui/liquid-glass-button': 'shared glass button, moves to src/shared/components in B9',
+  'context/AlertContext': 'the app-wide alert provider (App.tsx), moves to src/app in B9',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -166,6 +169,11 @@ const MODULES = [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/slug',
     'utils/balkanLocations', 'utils/propertyUtils', 'services/geminiService', 'services/osmService',
     'components/shared/DefaultAvatar', 'components/shared/Footer', 'components/shared/Toast', 'components/ui/liquid-glass-button',
+  ]),
+  frontendFeature('seller', [
+    'context/AppContext', 'context/AlertContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency',
+    'utils/balkanLocations', 'services/apiService', 'services/geminiService', 'services/osmService',
+    'components/shared/Modal', 'components/shared/Footer', 'components/ui/liquid-glass-button',
   ]),
   frontendFeature('credentials', ['constants', 'constants/phoneCountryCodes']),
   frontendFeature('account', [

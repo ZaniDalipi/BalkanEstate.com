@@ -2,7 +2,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { LiquidGlassControl } from '@/components/ui/liquid-glass-control';
+import { LiquidGlassControl } from '../form/LiquidGlassControl';
 import type { Mode } from '../../../domain/listingForm';
 import { LISTING_NS, type ListingFormState } from './listingFormState';
 

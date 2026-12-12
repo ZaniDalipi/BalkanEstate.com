@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildListingActions, isPromotionLive, listingActionSpan, type ListingActionInput } from '../listingActions';
+import { buildListingActions, isPromotionLive, listingActionSpan, type ListingActionInput } from '@/src/features/seller/domain/listingActions';
 
 const NOW = Date.UTC(2026, 10, 15);
 const base: ListingActionInput = {

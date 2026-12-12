@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { isRetryable, listingActionErrorText, listingActionSuccessText, readApiFailure } from '../listingActionFeedback';
-import { renewalStatusOf } from '../listingActions';
+import { isRetryable, listingActionErrorText, listingActionSuccessText, readApiFailure } from '@/src/features/seller/domain/listingActionFeedback';
+import { renewalStatusOf } from '@/src/features/seller/domain/listingActions';
 
 const apiError = (statusCode: number, details: Record<string, unknown> = {}) =>
   Object.assign(new Error('x'), { statusCode, code: details.code ?? null, details });

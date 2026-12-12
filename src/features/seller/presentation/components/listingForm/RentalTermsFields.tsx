@@ -1,7 +1,7 @@
 /** A rental's period, deposit, stay limits, start date and occupants. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
+import NumberInputWithSteppers from '../form/NumberInputWithSteppers';
 import type { ListingData } from '../../../domain/listingForm';
 import { inputBaseClasses, labelClasses, selectClasses } from '../form/listingFormStyles';
 import { SelectChevron } from '../form/ListingFormControls';

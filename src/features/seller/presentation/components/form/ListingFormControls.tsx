@@ -156,16 +156,6 @@ export const TriStateCheckbox: React.FC<{
     anchorId?: string;
 }> = memo(({ label, value, onChange, error, anchorId }) => {
     const { t } = useTranslation(['seller']);
-    const handleClick = () => {
-        if (value === undefined) {
-            onChange(true); // undefined -> Yes (true)
-        } else if (value === true) {
-            onChange(false); // Yes -> No (false)
-        } else {
-            onChange(undefined); // No -> Any (undefined)
-        }
-    };
-
     return (
         <div className="flex flex-col gap-2" id={anchorId}>
             <label className={`block text-sm font-medium ${error ? 'text-red-600' : 'text-gray-500'}`}>{label}</label>

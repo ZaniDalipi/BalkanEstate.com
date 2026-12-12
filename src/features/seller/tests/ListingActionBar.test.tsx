@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ListingActionBar } from '../ListingActionBar';
-import { buildListingActions, type ListingActionInput } from '../../../../domain/listingActions';
+import { ListingActionBar } from '@/src/features/seller/presentation/components/listingActions/ListingActionBar';
+import { buildListingActions, type ListingActionInput } from '@/src/features/seller/domain/listingActions';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/seller/tests/i18nMock')).default);
 
 const base: ListingActionInput = {
   status: 'active', listingType: 'sale', createdAsRole: 'private_seller',

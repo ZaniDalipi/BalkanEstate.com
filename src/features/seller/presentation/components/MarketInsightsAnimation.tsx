@@ -20,8 +20,6 @@ interface InsightCard {
 
 const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({
     city,
-    country,
-    propertyType = 'apartment'
 }) => {
   const { t } = useTranslation();
     const [currentCardIndex, setCurrentCardIndex] = useState(0);
@@ -58,8 +56,8 @@ const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({
                 const randomCity = topCities[Math.floor(Math.random() * topCities.length)];
                 setCityData(randomCity);
                 setLoading(false);
-            } catch (error) {
-                // Error removed
+            } catch {
+                // The cards fall back to their placeholders.
                 setLoading(false);
             }
         };

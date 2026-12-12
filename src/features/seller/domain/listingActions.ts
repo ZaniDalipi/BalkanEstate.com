@@ -1,7 +1,7 @@
 // Which action buttons a "My listings" card shows, in which order, and why one
 // can't be used right now. Pure, so the rules are tested without rendering.
 
-import type { SoftIconName } from '@/src/shared/illustrations';
+import type { SoftIconName } from '@/src/shared/illustrations/types';
 
 export type ListingActionId =
   | 'promote' | 'extendPromotion' | 'video' | 'renew'

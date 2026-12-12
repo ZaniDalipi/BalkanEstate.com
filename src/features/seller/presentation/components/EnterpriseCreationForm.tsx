@@ -14,7 +14,7 @@ const EnterpriseCreationForm: React.FC<EnterpriseCreationFormProps> = ({ isOpen,
   const { t } = useTranslation();
   const { dispatch } = useAppContext();
 
-  const handleAgencyCreated = (agencyId: string) => {
+  const handleAgencyCreated = () => {
     onClose();
     dispatch({
       type: 'SHOW_ALERT',
