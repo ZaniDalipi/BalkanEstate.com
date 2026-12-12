@@ -61,7 +61,7 @@ export default PreviewFetchProgress;
  * details: 10 of 48", or before anything is found the row's / dock's own text.
  */
 export const usePreviewFetchLabel = (
-  fetching: Pick<FetchingPreview, 'found' | 'detailsFetched'> | undefined,
+  fetching: Pick<FetchingPreview, 'found' | 'detailsFetched' | 'skipped'> | undefined,
   where: 'row' | 'dock'
 ): string => {
   const { t } = useTranslation(['listingFeeds']);

@@ -46,6 +46,12 @@ describe('PreviewFetchProgress with skipped pages', () => {
     expect(screen.getByText(/skipped 104/)).toHaveTextContent('preview.skipped 104 — preview.skipReason.noListingData 102 · preview.skipReason.loadFailed 2');
   });
 
+  it('reads "0 of 25", not "25 found", while every page so far was skipped', () => {
+    render(<PreviewFetchProgress fetching={{ found: 25, detailsFetched: 0, skipped: { blocked: 4 } }} />);
+    expect(screen.getByRole('status')).toHaveTextContent('progressReading 0/25');
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+  });
+
   it('says nothing about skips when every page was a listing', () => {
     render(<PreviewFetchProgress fetching={{ found: 25, detailsFetched: 5, skipped: {} }} />);
     expect(screen.queryByText(/skipped/)).toBeNull();
