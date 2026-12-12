@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Hotspot, UnitAvailability } from '../../../types';
-import { toPolygon, type Point } from '../../../utils/polygonGeometry';
+import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { availabilityPatternId } from '../../../utils/availability';
 import { regionPaint, type RegionDisplayMode } from './regionPaint';
 

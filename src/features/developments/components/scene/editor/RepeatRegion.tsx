@@ -4,7 +4,7 @@ import { CopyPlus } from 'lucide-react';
 import { Button } from '@/src/components/ui/button';
 import type { Hotspot } from '../../../types';
 import type { PolygonEditor } from '../../../hooks/usePolygonEditor';
-import type { Point } from '../../../utils/polygonGeometry';
+import type { Point } from '@/src/shared/geo/polygonGeometry';
 import { MAX_REPEAT_COPIES, MAX_REPEAT_STEP_PCT, MIN_REPEAT_STEP_PCT, defaultStepPct, isVertical, repeatPoints, validateRepeat, type RepeatDirection } from '../../../utils/regionRepeat';
 
 const DIRECTIONS: RepeatDirection[] = ['down', 'up', 'right', 'left'];

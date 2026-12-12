@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import EventIcon from './EventIcon';
 import { daysLeft, type ListingOwner } from '../../domain/announcementRules';
 import { useEventsAnnouncementStore } from '../hooks/announcementStore';

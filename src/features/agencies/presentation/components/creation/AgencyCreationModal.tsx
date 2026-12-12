@@ -2,7 +2,7 @@ import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import PaymentWindow from '@/components/shared/PaymentWindow';
 import { useAppContext } from '@/context/AppContext';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import ConfirmationModal from '@/src/shared/components/ui/ConfirmationModal';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAgencyCreationDialog, type AgencyCreationDialog } from '../../hooks/creation/useAgencyCreationDialog';

@@ -3,10 +3,10 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from 'framer-motion';
 import { cn } from '@/src/lib/utils';
 import { useIsDesktop } from '../../hooks/useIsDesktop';
-import { useEscapeLayer } from '../public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { SheetCloseButton } from '../public/explorer/drawer/SheetCloseButton';
-import { shouldDismissSheet } from '../../utils/sheetDismiss';
-import { useSheetFocus } from './useSheetFocus';
+import { shouldDismissSheet } from '@/src/shared/interaction/sheetDismiss';
+import { useSheetFocus } from '@/src/shared/hooks/useSheetFocus';
 
 interface GlassSheetProps {
   open: boolean;

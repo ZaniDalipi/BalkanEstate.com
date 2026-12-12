@@ -8,7 +8,7 @@
  */
 import type { Hotspot, UnitAvailability } from '../../../types';
 import { AVAILABILITY_META, NEUTRAL_FILL, NEUTRAL_FILL_STRONG } from '../../../utils/availability';
-import type { Point } from '../../../utils/polygonGeometry';
+import type { Point } from '@/src/shared/geo/polygonGeometry';
 
 export const PRIMARY = '#0252CD';
 export const ISSUE_STROKE = '#dc2626';

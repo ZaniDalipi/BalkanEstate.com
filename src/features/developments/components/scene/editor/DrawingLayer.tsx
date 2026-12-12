@@ -1,5 +1,5 @@
 import React from 'react';
-import { rectToPolygon, type Point } from '../../../utils/polygonGeometry';
+import { rectToPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { PRIMARY, toSvgPoints } from './canvasUtils';
 
 interface DrawingLayerProps {

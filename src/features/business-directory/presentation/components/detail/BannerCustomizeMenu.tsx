@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Pencil } from 'lucide-react';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 
 interface BannerCustomizeMenuProps {
   hasBanner: boolean;

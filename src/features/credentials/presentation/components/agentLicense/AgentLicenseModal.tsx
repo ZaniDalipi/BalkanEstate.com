@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertCircle } from 'lucide-react';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import type { AgentLicenseData } from '../../../domain/agentLicenseForm';
 import { useAgentLicenseForm } from '../../hooks/useAgentLicenseForm';
 import LicenseModalHeader from './LicenseModalHeader';

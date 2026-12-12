@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-
 import { useTranslation } from 'react-i18next';
 import type { DevelopmentFloor, PublicUnit } from '../../../../types';
 import { useFocusTrap } from './useFocusTrap';
-import { useEscapeLayer } from '../useEscapeLayer';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { revealAboveSheet } from '../../../../utils/revealAboveSheet';
 import { SHEET_SHARE } from '../../../../utils/sheetSnap';
 import { useSheetMotion } from '../../../../hooks/useSheetMotion';

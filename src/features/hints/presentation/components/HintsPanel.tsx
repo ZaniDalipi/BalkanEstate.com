@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { useRouteView } from '@/src/app/router/useRouteView';
 import { useHintsStore } from '../hooks/hintsStore';
 import { hintPageFor } from '../../domain/hintPage';

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Hotspot } from '../../../types';
-import { toPolygon, type Point } from '../../../utils/polygonGeometry';
+import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 
 interface FocusPulseProps {
   hotspot: Hotspot;

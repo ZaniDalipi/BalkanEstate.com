@@ -1,7 +1,7 @@
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/constants';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 
 interface Props {
   title: string;

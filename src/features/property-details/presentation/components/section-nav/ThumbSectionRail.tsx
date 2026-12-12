@@ -6,7 +6,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import ThumbRailHandle from './ThumbRailHandle';
 import ThumbRailPanel from './ThumbRailPanel';
 import { readRailGeometry } from '../../../domain/railGeometry';

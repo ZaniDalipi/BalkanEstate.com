@@ -8,7 +8,7 @@
 import { useCallback, useRef, useState } from 'react';
 import type React from 'react';
 import type { HotspotLinkType } from '../../../types';
-import { clampPoint, distance, type Point } from '../../../utils/polygonGeometry';
+import { clampPoint, distance, type Point } from '@/src/shared/geo/polygonGeometry';
 import { snapPoint, type PolygonEditor } from '../../../hooks/usePolygonEditor';
 import { SNAP_PX } from './canvasUtils';
 

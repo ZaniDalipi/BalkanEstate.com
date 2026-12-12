@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/src/shared/components/ui/Input';
 import { FormSelect } from '../../shared/FormSelect';
-import { ToggleSwitch } from '../../shared/ToggleSwitch';
+import { ToggleSwitch } from '@/src/shared/components/ui/ToggleSwitch';
 import { FormSheet, FormSheetGroup } from '../../shared/FormSheet';
 import { useEntranceKindLabel } from '../../shared/entranceKind';
 import { ENTRANCE_KINDS, type DevelopmentEntrance, type EntranceKind } from '../../../types';

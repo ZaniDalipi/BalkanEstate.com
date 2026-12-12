@@ -1,7 +1,7 @@
 import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Hotspot } from '../../../../types';
-import { toPolygon, type Point } from '../../../../utils/polygonGeometry';
+import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { ViewPicture } from '../ViewPicture';
 import { DIVE_PAPER, GHOST_FILTER } from './diveStyle';
 import type { DivePhase } from './diveTimeline';

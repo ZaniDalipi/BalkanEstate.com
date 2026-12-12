@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import type { Hotspot } from '../../../../types';
 import { fitBox, type PanZoomTransform } from '../../../../hooks/usePanZoom';
-import { polygonBounds, toPolygon, type Point } from '../../../../utils/polygonGeometry';
+import { polygonBounds, toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { DIVE, DIVE_ZOOM, type DivePhase } from './diveTimeline';
 import { flightPath } from './flightPath';
 

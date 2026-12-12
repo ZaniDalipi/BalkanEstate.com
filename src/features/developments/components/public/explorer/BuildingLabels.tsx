@@ -1,7 +1,7 @@
 import React from 'react';
 import { cn } from '@/src/lib/utils';
 import type { DevelopmentBuilding, Hotspot } from '../../../types';
-import { toPolygon, type Point } from '../../../utils/polygonGeometry';
+import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 
 interface BuildingLabelsProps {
   hotspots: Hotspot[];

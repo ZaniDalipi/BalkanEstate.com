@@ -4,9 +4,9 @@ import { motion, useDragControls, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useMediaQuery } from '@/src/hooks/useMediaQuery';
 import { Button } from '@/src/components/ui/button';
-import { useEscapeLayer } from '../public/explorer/useEscapeLayer';
-import { shouldDismissSheet } from '../../utils/sheetDismiss';
-import { useSheetFocus } from './useSheetFocus';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
+import { shouldDismissSheet } from '@/src/shared/interaction/sheetDismiss';
+import { useSheetFocus } from '@/src/shared/hooks/useSheetFocus';
 
 interface FormSheetProps {
   title: string;

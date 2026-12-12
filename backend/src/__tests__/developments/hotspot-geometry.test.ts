@@ -26,7 +26,7 @@ interface Case {
   expected: { isValid: boolean; error?: string };
 }
 
-const CLIENT_DIR = path.resolve(__dirname, '../../../../src/features/developments/utils');
+const CLIENT_DIR = path.resolve(__dirname, '../../../../src/shared/geo');
 const fixture = JSON.parse(
   fs.readFileSync(path.join(CLIENT_DIR, '__fixtures__/polygon-cases.json'), 'utf8')
 ) as { cases: Case[] };

@@ -1,5 +1,5 @@
 import type { Hotspot, PublicSceneView } from '../../../../../types';
-import { polygonArea, toPolygon, type Point } from '../../../../../utils/polygonGeometry';
+import { polygonArea, toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { unitHotspot } from '../../dive/useApartmentDive';
 
 /** The apartment on its floor: the floor's picture and, when it is marked there, its outline (0–1 of the picture). */

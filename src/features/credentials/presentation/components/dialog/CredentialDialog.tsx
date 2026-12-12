@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircleIcon, PlusIcon, XMarkIcon } from '@/constants';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import type { CredentialEditor } from '../../hooks/useCredentialEditor';
 import CredentialForm from './CredentialForm';
 

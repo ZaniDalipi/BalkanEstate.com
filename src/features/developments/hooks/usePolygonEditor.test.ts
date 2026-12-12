@@ -10,7 +10,7 @@ import {
   type PolygonEditorState,
 } from './usePolygonEditor';
 import { MAX_HOTSPOTS_PER_SCENE, type Hotspot } from '../types';
-import type { Point } from '../utils/polygonGeometry';
+import type { Point } from '@/src/shared/geo/polygonGeometry';
 
 const square = (id: string, x = 0.1, y = 0.1, s = 0.2, linkId = 'u1'): Hotspot => ({
   id,

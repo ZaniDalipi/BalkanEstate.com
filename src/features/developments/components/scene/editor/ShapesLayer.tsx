@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import type { Hotspot, UnitAvailability } from '../../../types';
 import { AVAILABILITY_META, availabilityPatternId } from '../../../utils/availability';
-import { polygonCentroid } from '../../../utils/polygonGeometry';
+import { polygonCentroid } from '@/src/shared/geo/polygonGeometry';
 import { outlineOf } from '../../../hooks/usePolygonEditor';
 import { ISSUE_STROKE, PRIMARY, toSvgPoints, type RegionPaint } from './canvasUtils';
 

@@ -28,7 +28,7 @@ import {
   validateHotspotGeometry,
   type HotspotGeometryError,
   type Point,
-} from '../utils/polygonGeometry';
+} from '@/src/shared/geo/polygonGeometry';
 
 export type EditorTool = 'select' | 'rect' | 'polygon';
 export type EditorIssueCode = HotspotGeometryError | 'missing_link';

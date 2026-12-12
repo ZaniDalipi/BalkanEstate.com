@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type React from 'react';
-import type { Bounds } from '../utils/polygonGeometry';
+import type { Bounds } from '@/src/shared/geo/polygonGeometry';
 
 export interface PanZoomTransform {
   scale: number;

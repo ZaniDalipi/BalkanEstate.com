@@ -6,7 +6,7 @@
  * the normalised 0–1 coordinates.
  */
 import type { Hotspot } from '../types';
-import { polygonBounds, type Point } from './polygonGeometry';
+import { polygonBounds, type Point } from '@/src/shared/geo/polygonGeometry';
 
 export interface TransferOptions {
   /** Mirror left ↔ right across the picture (the opposite side of a symmetrical building). */

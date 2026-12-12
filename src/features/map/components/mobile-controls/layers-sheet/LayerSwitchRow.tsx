@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { ToggleSwitch } from '@/src/features/developments';
+import { ToggleSwitch } from '@/src/shared/components/ui/ToggleSwitch';
 import { tapHaptic } from '@/shared/utils/haptics';
 
 interface LayerSwitchRowProps {

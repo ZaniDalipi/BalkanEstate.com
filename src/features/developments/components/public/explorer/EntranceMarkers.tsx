@@ -2,7 +2,7 @@ import React from 'react';
 import { Accessibility } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
 import type { DevelopmentEntrance, Hotspot } from '../../../types';
-import { toPolygon, type Point } from '../../../utils/polygonGeometry';
+import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { ENTRANCE_KIND_STYLE } from '../../shared/entranceKind';
 
 interface EntranceMarkersProps {

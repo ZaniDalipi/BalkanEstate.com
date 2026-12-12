@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useMediaQuery } from '@/src/hooks/useMediaQuery';
 import type { Hotspot } from '../../../types';
 import { FLY_MS } from '../../../hooks/usePanZoom';
-import { polygonBounds, toPolygon, type Bounds, type Point } from '../../../utils/polygonGeometry';
+import { polygonBounds, toPolygon, type Bounds, type Point } from '@/src/shared/geo/polygonGeometry';
 
 /** Where the budget helper is taking the buyer: one region; `nonce` re-runs the same one. */
 export interface ExplorerFocus {

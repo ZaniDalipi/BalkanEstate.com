@@ -117,7 +117,7 @@ API, the dashboard and the CSV export all use it.
 
 **Geometry.** Polygon validation is implemented twice, once on each side, and both
 copies are tested against the same fixture
-(`src/features/developments/utils/__fixtures__/polygon-cases.json`):
+(`src/shared/geo/__fixtures__/polygon-cases.json`):
 
 - client: `utils/polygonGeometry.ts`
 - server: `services/developments/hotspotGeometry.ts`

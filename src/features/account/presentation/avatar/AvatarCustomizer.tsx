@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/constants';
 import ConfirmationModal from '@/src/shared/components/ui/ConfirmationModal';
-import { useEscapeLayer } from '@/src/features/developments';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { adaptAvatarToGender, randomAvatarOptions } from '../../domain/avatarChoices';
 import { getDefaultAvatarOptions, type AvatarOptions } from '../../domain/avatarOptions';
 import type { Gender } from '../../domain/accountUser';

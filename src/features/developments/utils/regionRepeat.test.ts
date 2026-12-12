@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_REPEAT_COPIES, defaultStepPct, repeatPoints, stepVector, validateRepeat } from './regionRepeat';
-import type { Point } from './polygonGeometry';
+import type { Point } from '@/src/shared/geo/polygonGeometry';
 
 // The apartment outline on the facade: 0.15 wide, 0.09 tall, near the top-left.
 const rect: Point[] = [[0.1, 0.1], [0.25, 0.19]];

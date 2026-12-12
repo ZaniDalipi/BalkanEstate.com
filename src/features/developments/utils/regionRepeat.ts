@@ -3,7 +3,7 @@
  * floor, or along a row). Pure geometry on the normalised 0–1 picture
  * coordinates, so the editor, its form and the tests share one set of rules.
  */
-import { polygonBounds, type Point } from './polygonGeometry';
+import { polygonBounds, type Point } from '@/src/shared/geo/polygonGeometry';
 
 export type RepeatDirection = 'down' | 'up' | 'right' | 'left';
 
