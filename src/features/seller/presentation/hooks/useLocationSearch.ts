@@ -1,24 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { searchLocation } from '@/services/osmService';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { getCountryCode, searchLocalities, type Coordinates } from '@/shared/geo';
+import { createSessionToken, isPlacesAvailable } from '@/shared/places';
 import {
-  canonicalPlaceName,
-  formatGeocodedPlace,
-  formatPlace,
-  formatPlaceLabel,
-  getCountryCode,
-  haversineDistanceKm,
-  isSupportedCountryCode,
-  normalizePlaceName,
-  searchLocalities,
-  type Coordinates,
-} from '@/shared/geo';
-import {
-  createSessionToken,
-  fetchPlacePredictions,
-  isPlacesAvailable,
-  resolvePlaceDetails,
-} from '@/shared/places';
+  DEBOUNCE_MS,
+  MIN_QUERY_LENGTH,
+  finalSuggestions,
+  fromLocality,
+  labelContext,
+  needsGeocoder,
+  storedLocation,
+  suggestionAddress,
+  type LocationSuggestion,
+  type ResolvedLocation,
+} from '../../domain/locationSuggestions';
+import { geocoderSuggestions, googleSuggestions, placeCoordinates } from '../../data/locationSuggestionsApi';
 import { cityPlaceSuggestions } from '../flows/cityPlaceSuggestions';
 
 /**
@@ -32,32 +27,12 @@ import { cityPlaceSuggestions } from '../flows/cityPlaceSuggestions';
  *   2. Google Places autocomplete — broad coverage, biased to the chosen city;
  *   3. the Nominatim proxy — the fallback when no Places key is configured.
  *
- * Sources 2 and 3 are unreliable by nature (quota, network, missing key), so
- * every one of them resolves to `[]` on failure and the merge simply carries
- * on with whatever came back.
+ * The labels, the merge and the stored address live in
+ * `domain/locationSuggestions`; the remote calls in `data/locationSuggestionsApi`.
  */
 
-export type SuggestionSource = 'local' | 'google' | 'osm';
-
-export interface LocationSuggestion {
-  id: string;
-  /** Primary line — the place name. */
-  title: string;
-  /** Secondary line — administrative context. */
-  subtitle: string;
-  source: SuggestionSource;
-  /** Known up front for local and OSM results; resolved on demand for Google. */
-  lat?: number;
-  lng?: number;
-  placeId?: string;
-  distanceKm?: number;
-}
-
-export interface ResolvedLocation {
-  lat: number;
-  lng: number;
-  address: string;
-}
+export type { SuggestionSource, LocationSuggestion, ResolvedLocation } from '../../domain/locationSuggestions';
+export { MIN_QUERY_LENGTH };
 
 export interface UseLocationSearchOptions {
   country?: string;
@@ -66,74 +41,8 @@ export interface UseLocationSearchOptions {
   cityCentre?: Coordinates | null;
 }
 
-export const MIN_QUERY_LENGTH = 2;
-/** Nominatim rejects anything shorter, so it only joins in from 3 characters. */
-const MIN_OSM_QUERY_LENGTH = 3;
-const DEBOUNCE_MS = 250;
-const MAX_SUGGESTIONS = 8;
-/** Below this many hits, bring in the slower fallback source. */
-const THIN_RESULTS_THRESHOLD = 4;
-
-/**
- * How far around the selected city the geocoders are told to look first.
- *
- * A bias, never a limit: results outside it still come back and are still
- * selectable. It exists only so that typing "Riviera" while listing in Vlorë
- * surfaces the Albanian coast before a same-named street elsewhere.
- */
-const SEARCH_BIAS_RADIUS_KM = 100;
-
 /** Moved to the shared geo module (P3-B6c); re-exported so the seller's API stays the same. */
 export { getCountryCode };
-
-/**
- * Two same-named places closer together than this are the same settlement seen
- * through two sources; further apart they are genuinely different places (Zaton
- * near Dubrovnik and Zaton near Šibenik, for instance).
- */
-const NEAR_DUPLICATE_KM = 5;
-
-/**
- * Collapse the same place arriving from more than one source.
- *
- * Sources are appended best-first, so the survivor of each collision is the
- * curated entry over a Google prediction over a raw geocoder row. A Google
- * prediction carries no coordinates, so a name collision with something already
- * kept is always treated as a duplicate — which is the common case and keeps
- * the better-labelled entry.
- */
-const dedupe = (suggestions: LocationSuggestion[]): LocationSuggestion[] => {
-  const keptByName = new Map<string, LocationSuggestion[]>();
-  const result: LocationSuggestion[] = [];
-
-  for (const suggestion of suggestions) {
-    const key = normalizePlaceName(suggestion.title);
-    const kept = keptByName.get(key);
-
-    if (kept?.length) {
-      const hasCoordinates = Number.isFinite(suggestion.lat) && Number.isFinite(suggestion.lng);
-      const isDistinctPlace =
-        hasCoordinates &&
-        kept.every((other) => {
-          if (!Number.isFinite(other.lat) || !Number.isFinite(other.lng)) return false;
-          const distanceKm = haversineDistanceKm(
-            { lat: other.lat as number, lng: other.lng as number },
-            { lat: suggestion.lat as number, lng: suggestion.lng as number }
-          );
-          return distanceKm > NEAR_DUPLICATE_KM;
-        });
-
-      if (!isDistinctPlace) continue;
-      kept.push(suggestion);
-    } else {
-      keptByName.set(key, [suggestion]);
-    }
-
-    result.push(suggestion);
-  }
-
-  return result;
-};
 
 export const useLocationSearch = ({
   country,
@@ -163,106 +72,26 @@ export const useLocationSearch = ({
 
   const gather = useCallback(
     async (trimmedQuery: string): Promise<LocationSuggestion[]> => {
-      const localMatches = searchLocalities(trimmedQuery, {
-        country,
-        city,
-        near: centre,
-        maxResults: 5,
-      });
-
-      // Every suggestion is written against the city the seller picked, so a
-      // village 45km down the coast still reads "Himarë, Vlorë, Albania" —
-      // the address agrees with the city the listing is filed under.
-      // An empty name is no city at all: it must not blank out the place's
-      // own city or country in the label.
-      const context = { city: city || undefined, country: country || undefined };
+      const context = labelContext(city, country);
+      const remote = { countryCode, centre, context };
 
       // A city outranks a village of the same name, as in the search box.
-      const cityMatches: LocationSuggestion[] = cityPlaceSuggestions(trimmedQuery, {
-        country,
-        near: centre,
-        limit: 3,
-      }).map((place) => ({ ...place, source: 'local' }));
-
-      const results: LocationSuggestion[] = [...cityMatches, ...localMatches.map((match) => ({
-        id: `local:${match.country}:${match.city}:${match.name}`,
-        title: canonicalPlaceName(match.name),
-        subtitle: formatPlace(match, { context }).secondary,
-        source: 'local' as const,
-        lat: match.lat,
-        lng: match.lng,
-        distanceKm: match.distanceKm,
-      }))];
+      const cityMatches: LocationSuggestion[] = cityPlaceSuggestions(trimmedQuery, { country, near: centre, limit: 3 })
+        .map((place) => ({ ...place, source: 'local' }));
+      const localMatches = searchLocalities(trimmedQuery, { country, city, near: centre, maxResults: 5 })
+        .map((match) => fromLocality(match, context));
+      const results: LocationSuggestion[] = [...cityMatches, ...localMatches];
 
       if (isPlacesAvailable()) {
         if (!sessionTokenRef.current) sessionTokenRef.current = createSessionToken();
-
-        const predictions = await fetchPlacePredictions(trimmedQuery, {
-          countryCode,
-          origin: centre,
-          biasRadiusKm: SEARCH_BIAS_RADIUS_KM,
-          sessionToken: sessionTokenRef.current,
-        });
-
-        for (const prediction of predictions) {
-          // Restricted at the request by ISO code, so nothing to re-check.
-          // Google's own "<city>, <country>" line names the place when the
-          // caller has no city of its own to file it under; a caller that
-          // does still gets every label written against that city.
-          const [placeCity, ...rest] = prediction.subtitle.split(',').map((part) => part.trim());
-          const label = formatPlaceLabel(
-            {
-              name: prediction.title,
-              city: placeCity || undefined,
-              country: rest.length > 0 ? rest[rest.length - 1] : undefined,
-            },
-            { context }
-          );
-          results.push({
-            id: `google:${prediction.placeId}`,
-            title: label.primary,
-            subtitle: label.secondary,
-            source: 'google',
-            placeId: prediction.placeId,
-            distanceKm: prediction.distanceKm,
-          });
-        }
+        results.push(...await googleSuggestions(trimmedQuery, remote, sessionTokenRef.current));
       }
 
-      if (results.length < THIN_RESULTS_THRESHOLD && trimmedQuery.length >= MIN_OSM_QUERY_LENGTH) {
-        const osmResults = await searchLocation(trimmedQuery, countryCode, {
-          near: centre,
-          radiusKm: SEARCH_BIAS_RADIUS_KM,
-        });
-
-        for (const result of osmResults) {
-          const lat = parseFloat(result.lat);
-          const lng = parseFloat(result.lon);
-          if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
-
-          const distanceKm = centre ? haversineDistanceKm(centre, { lat, lng }) : undefined;
-
-          // Named the same way as every other place in the app: local
-          // spelling, no postcode, no repeated municipality.
-          // A seller cannot file a listing outside the covered countries, so
-          // a pin outside them is a dead end. Read from the geocoder's own
-          // country code, not from the name it prints.
-          if (!isSupportedCountryCode(result.address?.country_code)) continue;
-
-          const label = formatGeocodedPlace(result, { context });
-          results.push({
-            id: `osm:${result.place_id}`,
-            title: label.primary,
-            subtitle: label.secondary,
-            source: 'osm',
-            lat,
-            lng,
-            distanceKm,
-          });
-        }
+      if (needsGeocoder(results.length, trimmedQuery)) {
+        results.push(...await geocoderSuggestions(trimmedQuery, remote));
       }
 
-      return dedupe(results).slice(0, MAX_SUGGESTIONS);
+      return finalSuggestions(results);
     },
     [country, city, centre, countryCode]
   );
@@ -292,32 +121,21 @@ export const useLocationSearch = ({
 
   /**
    * Turn a suggestion into concrete coordinates and the address to store.
-   *
-   * The address is the suggestion's own label — "Himarë, Vlorë, Albania" —
-   * and not the provider's formatted address, which arrives in whatever shape
-   * that provider prefers (Google's own, with a postcode and a county). One
-   * shape everywhere is the point: what the seller read in the list is what
-   * the listing is filed under.
-   *
    * Google predictions carry no geometry, so they are resolved here; local and
    * OSM suggestions already have theirs and resolve without a round trip.
    */
   const resolveSuggestion = useCallback(
     async (suggestion: LocationSuggestion): Promise<ResolvedLocation | null> => {
-      const address = [suggestion.title, suggestion.subtitle].filter(Boolean).join(', ');
-
       if (suggestion.placeId) {
-        const place = await resolvePlaceDetails(suggestion.placeId, sessionTokenRef.current);
+        const place = await placeCoordinates(suggestion.placeId, sessionTokenRef.current);
         // The token is spent once a detail lookup uses it; the next keystroke
         // starts a new session.
         sessionTokenRef.current = undefined;
 
-        if (place) return { lat: place.lat, lng: place.lng, address };
+        if (place) return { lat: place.lat, lng: place.lng, address: suggestionAddress(suggestion) };
         // Detail lookup failed — fall through to any stored geometry below.
       }
-
-      if (!Number.isFinite(suggestion.lat) || !Number.isFinite(suggestion.lng)) return null;
-      return { lat: suggestion.lat as number, lng: suggestion.lng as number, address };
+      return storedLocation(suggestion);
     },
     []
   );
