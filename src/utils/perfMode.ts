@@ -123,3 +123,14 @@ export function decorativeMotionEnabled(): boolean {
   const root = document.documentElement;
   return !root.classList.contains(REDUCE_MOTION) && !root.classList.contains(SAVE_POWER);
 }
+
+/**
+ * Whether the page runs on WebKit (`html.is-webkit`, set before first paint).
+ * For JS effects WebKit renders far more expensively than Blink: a transform
+ * scale written from script every scroll frame makes WebKit redraw the whole
+ * layer at the new scale, where Blink only re-composites it.
+ */
+export function isWebKitPage(): boolean {
+  if (typeof document === 'undefined') return false;
+  return document.documentElement.classList.contains(IS_WEBKIT);
+}

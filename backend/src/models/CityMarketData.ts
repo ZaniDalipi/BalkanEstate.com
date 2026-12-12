@@ -175,6 +175,9 @@ const CityMarketDataSchema = new Schema<ICityMarketData>({
 
 // Compound index for efficient querying
 CityMarketDataSchema.index({ country: 1, featured: -1, displayOrder: 1 });
+// One record per city. Existing duplicates are removed at start-up
+// (cityDuplicateCleanup) before this index is built.
+CityMarketDataSchema.index({ city: 1, country: 1 }, { unique: true });
 CityMarketDataSchema.index({ lastUpdated: -1 });
 
 const CityMarketData = mongoose.model<ICityMarketData>('CityMarketData', CityMarketDataSchema);

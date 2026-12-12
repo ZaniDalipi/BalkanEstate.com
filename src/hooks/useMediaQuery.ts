@@ -61,8 +61,12 @@ export function useCoarsePointer(): boolean {
  * A phone (or small tablet) turned sideways: wide enough for the desktop
  * layout, but only ~400px tall. Same query as the `landscape:` Tailwind
  * variant in src/index.css — keep the two in step.
+ *
+ * `min-width: 568px` (the narrowest phone held sideways) keeps a portrait
+ * phone out: opening its keyboard shrinks the viewport to ~430×400, which is
+ * "landscape" and short, and would flip forms into the two-column layout.
  */
-export const SHORT_LANDSCAPE_QUERY = '(orientation: landscape) and (max-height: 500px)';
+export const SHORT_LANDSCAPE_QUERY = '(orientation: landscape) and (max-height: 500px) and (min-width: 568px)';
 
 /** True on a short landscape viewport (see SHORT_LANDSCAPE_QUERY). */
 export function useShortLandscape(): boolean {

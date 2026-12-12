@@ -649,7 +649,7 @@ html[data-zoom] {
 
    Form fields follow it too; maximum-scale=1 in the viewport meta keeps iOS
    from zooming in when a small field is focused. */
-@media (orientation: landscape) and (max-height: 500px) {
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 568px) {
   html {
     --fluid-root: clamp(75%, 3.1dvh, 87.5%);
     font-size: var(--fluid-root);
@@ -1264,7 +1264,7 @@ html[data-zoom] {
 /* Custom Media Query Variants for landscape modes */
 /* `landscape:` = a phone turned sideways (wide but ~400px tall). The JS twin is
    SHORT_LANDSCAPE_QUERY in src/hooks/useMediaQuery.ts — keep them in step. */
-@custom-variant landscape (@media (orientation: landscape) and (max-height: 500px));
+@custom-variant landscape (@media (orientation: landscape) and (max-height: 500px) and (min-width: 568px));
 @custom-variant tablet-landscape (@media (orientation: landscape) and (min-width: 768px) and (max-width: 1024px));
 
 /* Leaflet Map Popup Styling */
@@ -1502,7 +1502,7 @@ html[data-zoom] {
 }
 
 /* Landscape compact mode for bottom nav items */
-@media (orientation: landscape) and (max-height: 500px) {
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 568px) {
   /* Bottom nav items: smaller and label-less in landscape */
   .bottom-nav-label {
     display: none;
@@ -1626,7 +1626,7 @@ html[data-zoom] {
 
 /* Phone held sideways: ~400px tall, so the 6rem drop would push the search
    box below the fold. Just enough to clear the floating header (~3.25rem). */
-@media (orientation: landscape) and (max-height: 500px) {
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 568px) {
   .hero-top-pad {
     padding-top: max(3.75rem, calc(env(safe-area-inset-top, 0px) + 3.25rem));
   }
@@ -2596,7 +2596,7 @@ html.reduce-motion .celebration-bar {
    ============================================================================ */
 /* Below 1024px, and on any phone held sideways (getSearchLayout() in
    src/shared/utils/searchLayout.ts treats those as tablets too). */
-@media (max-width: 1023.98px), (orientation: landscape) and (max-height: 500px) {
+@media (max-width: 1023.98px), (orientation: landscape) and (max-height: 500px) and (min-width: 568px) {
   .search-list-panel,
   .search-map-stage {
     --view-switch-ease: cubic-bezier(0.32, 0.72, 0, 1);
@@ -2651,7 +2651,7 @@ html.reduce-motion .celebration-bar {
 }
 
 @media (max-width: 1023.98px) and (prefers-reduced-motion: reduce),
-       (orientation: landscape) and (max-height: 500px) and (prefers-reduced-motion: reduce) {
+       (orientation: landscape) and (max-height: 500px) and (min-width: 568px) and (prefers-reduced-motion: reduce) {
   .search-list-panel,
   .search-map-stage {
     transition: opacity 150ms linear, visibility 0s linear 0s;

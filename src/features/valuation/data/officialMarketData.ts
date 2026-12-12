@@ -41,54 +41,58 @@ export interface CountryMarketReference {
   period: string;
 }
 
-/** Every benchmark below is EUR/m², reference year 2025. */
+/**
+ * Every benchmark below is EUR/m², reference year 2025. Source links point at
+ * each statistics office's property / dwelling price page and were checked on
+ * 2026-12-10 — the same pages as backend/src/config/officialPriceSources.ts.
+ */
 export const COUNTRY_MARKET_REFERENCES: Record<string, CountryMarketReference> = {
   MK: {
     code: 'MK', name: 'North Macedonia', countryAvgPerSqm: 1300,
     capital: { city: 'Skopje', centerPerSqm: 1850 },
     cities: [{ city: 'Ohrid', centerPerSqm: 1400 }, { city: 'Bitola', centerPerSqm: 1000 }],
-    source: { name: 'State Statistical Office (MAKStat)', url: 'https://www.stat.gov.mk/' },
+    source: { name: 'State Statistical Office (MAKStat)', url: 'https://www.stat.gov.mk/OblastOpsto_en.aspx?id=20' },
     period: '2025',
   },
   AL: {
     code: 'AL', name: 'Albania', countryAvgPerSqm: 1300,
     capital: { city: 'Tirana', centerPerSqm: 2600 },
     cities: [{ city: 'Durrës', centerPerSqm: 1300 }, { city: 'Vlorë', centerPerSqm: 1400 }],
-    source: { name: 'INSTAT — Institute of Statistics', url: 'https://www.instat.gov.al/' },
+    source: { name: 'INSTAT — Institute of Statistics', url: 'https://www.instat.gov.al/en/' },
     period: '2025',
   },
   RS: {
     code: 'RS', name: 'Serbia', countryAvgPerSqm: 1600,
     capital: { city: 'Belgrade', centerPerSqm: 2500 },
     cities: [{ city: 'Novi Sad', centerPerSqm: 2250 }, { city: 'Niš', centerPerSqm: 1200 }],
-    source: { name: 'Statistical Office of the Republic of Serbia', url: 'https://www.stat.gov.rs/en-us/' },
+    source: { name: 'Statistical Office of the Republic of Serbia', url: 'https://www.stat.gov.rs/en-us/oblasti/gradjevinarstvo/stanovi/' },
     period: '2025',
   },
   XK: {
     code: 'XK', name: 'Kosovo', countryAvgPerSqm: 1200,
     capital: { city: 'Pristina', centerPerSqm: 2000 },
-    source: { name: 'Kosovo Agency of Statistics', url: 'https://ask.rks-gov.net/en/' },
+    source: { name: 'Kosovo Agency of Statistics', url: 'https://ask.rks-gov.net/' },
     period: '2025',
   },
   ME: {
     code: 'ME', name: 'Montenegro', countryAvgPerSqm: 2000,
     capital: { city: 'Podgorica', centerPerSqm: 2150 },
     cities: [{ city: 'Budva', centerPerSqm: 3200 }, { city: 'Kotor', centerPerSqm: 3000 }],
-    source: { name: 'MONSTAT — Statistical Office of Montenegro', url: 'https://www.monstat.org/en/' },
+    source: { name: 'MONSTAT — Statistical Office of Montenegro', url: 'https://www.monstat.org/eng/page.php?id=320&page_id=320' },
     period: '2025',
   },
   BA: {
     code: 'BA', name: 'Bosnia and Herzegovina', countryAvgPerSqm: 1500,
     capital: { city: 'Sarajevo', centerPerSqm: 1900 },
     cities: [{ city: 'Banja Luka', centerPerSqm: 1500 }, { city: 'Mostar', centerPerSqm: 1500 }],
-    source: { name: 'Agency for Statistics of Bosnia and Herzegovina', url: 'https://bhas.gov.ba/?lang=en' },
+    source: { name: 'Agency for Statistics of Bosnia and Herzegovina', url: 'https://bhas.gov.ba/Calendar/Category/17?lang=en' },
     period: '2025',
   },
   HR: {
     code: 'HR', name: 'Croatia', countryAvgPerSqm: 2600,
     capital: { city: 'Zagreb', centerPerSqm: 3780 },
     cities: [{ city: 'Split', centerPerSqm: 4000 }, { city: 'Dubrovnik', centerPerSqm: 5000 }],
-    source: { name: 'Croatian Bureau of Statistics (DZS)', url: 'https://dzs.gov.hr/en' },
+    source: { name: 'Croatian Bureau of Statistics (DZS)', url: 'https://podaci.dzs.hr/en/statistics/prices/' },
     period: '2025',
   },
   SI: {
@@ -102,14 +106,14 @@ export const COUNTRY_MARKET_REFERENCES: Record<string, CountryMarketReference> =
     code: 'BG', name: 'Bulgaria', countryAvgPerSqm: 1500,
     capital: { city: 'Sofia', centerPerSqm: 2370 },
     cities: [{ city: 'Plovdiv', centerPerSqm: 1400 }, { city: 'Varna', centerPerSqm: 1500 }],
-    source: { name: 'National Statistical Institute (NSI)', url: 'https://www.nsi.bg/en' },
+    source: { name: 'National Statistical Institute (NSI)', url: 'https://www.nsi.bg/en/statistical-data/90' },
     period: '2025',
   },
   GR: {
     code: 'GR', name: 'Greece', countryAvgPerSqm: 2000,
     capital: { city: 'Athens', centerPerSqm: 2500 },
     cities: [{ city: 'Thessaloniki', centerPerSqm: 2100 }],
-    source: { name: 'Bank of Greece / ELSTAT', url: 'https://www.bankofgreece.gr/en/statistics' },
+    source: { name: 'Bank of Greece residential property prices (via BIS)', url: 'https://fred.stlouisfed.org/series/QGRN628BIS' },
     period: '2025',
   },
   RO: {

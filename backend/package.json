@@ -123,6 +123,7 @@
     "passport-apple": "^2.0.2",
     "passport-google-oauth20": "^2.0.0",
     "pbf": "^3.3.0",
+    "polygon-clipping": "^0.15.7",
     "qrcode": "^1.5.4",
     "react-leaflet-cluster": "^4.0.0",
     "resend": "^6.6.0",

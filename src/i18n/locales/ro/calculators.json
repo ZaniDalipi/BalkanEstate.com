@@ -68,15 +68,9 @@
     "step2Desc": "Setează avansul, durata și dobânda",
     "step3Title": "Vezi rata ta",
     "step3Desc": "Obține instant rata lunară estimată",
-    "rateContext": "Rată tipică pentru {{country}}: {{min}}%–{{max}}% (media pieței {{year}}). Ajustați în funcție de oferta băncii dvs.",
     "errors": {
       "rateRequired": "Introduceți o rată a dobânzii",
       "rateRange": "Rata trebuie să fie între {{min}}% și {{max}}%"
-    },
-    "deposit": {
-      "low": "Avans mic",
-      "fair": "Avans rezonabil",
-      "strong": "Avans solid"
     }
   },
   "rentVsBuy": {
@@ -174,5 +168,392 @@
       "yearlyCostComparison": "Comparația anuală a costurilor",
       "year1": "Anul 1"
     }
+  },
+  "financing": {
+    "actions": {
+      "copyFailed": "Copierea nu este disponibilă în acest browser. Selectați textul și copiați-l manual.",
+      "copyLink": "Copiază linkul de partajare",
+      "copySummary": "Copiază rezumatul",
+      "linkCopied": "Linkul a fost copiat. Conține doar prețul, avansul, perioada și dobânda.",
+      "load": "Încarcă salvarea",
+      "loaded": "Ipotezele salvate au fost încărcate.",
+      "reset": "Resetează",
+      "resetDone": "Calculatorul a fost resetat.",
+      "save": "Salvează pe acest dispozitiv",
+      "saveFailed": "Nu s-a putut salva pe acest dispozitiv.",
+      "saved": "Salvat pe acest dispozitiv.",
+      "summaryCopied": "Rezumatul a fost copiat."
+    },
+    "afford": {
+      "afterDebts": "Rămâne după ratele datoriilor",
+      "afterLiving": "Rămâne după cheltuielile de trai și economii",
+      "budget": "Buget lunar pentru credit în limita aleasă",
+      "capacity": "Capacitate estimată de finanțare",
+      "combined": "Venit net lunar total",
+      "costsSeparate": "Costurile suplimentare de achiziție nu sunt incluse în bugetul pentru proprietate.",
+      "currentDebts": "Rate actuale la datorii",
+      "disclaimer": "Estimare ilustrativă a accesibilității, doar în scop informativ. Nu este o evaluare a creditului și nu arată dacă o bancă vă va acorda un împrumut.",
+      "dti": "Grad de îndatorare",
+      "exceeds": "Comparație cu bugetul lunar: rata depășește limita aleasă.",
+      "existingLoans": "Rate lunare la creditele existente",
+      "fits": "Comparație cu bugetul lunar: rata se încadrează în limita aleasă.",
+      "livingExpenses": "Cheltuieli lunare de trai estimate",
+      "needIncome": "Introduceți venitul lunar al gospodăriei pentru a-l compara cu rata.",
+      "netIncome": "Venit net lunar al gospodăriei",
+      "noRoom": "Datoriile actuale folosesc deja ponderea aleasă. Încercați o perioadă mai lungă, un avans mai mare sau o altă limită.",
+      "otherDebts": "Alte plăți lunare recurente pentru datorii",
+      "otherIncome": "Alte venituri lunare sigure",
+      "ownMoney": "Banii proprii de care dispuneți",
+      "privacy": "Ce introduceți aici rămâne pe această pagină. Nu se salvează, nu se partajează și nu se trimite nicăieri.",
+      "propertyBudget": "Buget orientativ pentru proprietate (capacitate + bani proprii)",
+      "ratio": "Pondere maximă din venit pentru toate ratele",
+      "ratioHint": "O ipoteză de buget aleasă pentru această simulare, nu o regulă a băncii.",
+      "savingsTarget": "Obiectiv lunar de economisire (opțional)",
+      "withMortgage": "Toate ratele, inclusiv acest credit"
+    },
+    "aprc": {
+      "aprc": "O măsură anuală a costului creditului care poate include dobânda și comisioanele obligatorii. Băncile o afișează pentru a putea compara ofertele. Nu se folosește la calculul ratei.",
+      "aprcTitle": "DAE (dobânda anuală efectivă)",
+      "nominal": "Rata dobânzii folosită pentru calculul ratei lunare. Acest calculator o folosește.",
+      "nominalTitle": "Rata nominală a dobânzii",
+      "note": "DAE declarată de fiecare bancă o puteți introduce în „Comparați ofertele băncilor”. BalkanEstate nu calculează o DAE reglementată."
+    },
+    "breakdown": {
+      "financedExpenses": "Cheltuieli adăugate la credit (incluse mai sus)",
+      "interest": "Dobândă totală",
+      "loan": "Valoarea creditului",
+      "own": "Avansul dvs.",
+      "payment": "Rată lunară",
+      "price": "Prețul proprietății",
+      "recurring": "Costuri recurente pe durata creditului",
+      "repaid": "Total rambursat băncii",
+      "story_few": "Cumpărați o proprietate de {{price}}. Plătiți singur {{own}} și împrumutați {{loan}} de la bancă. În {{count}} ani plătiți aproximativ {{interest}} dobândă.",
+      "story_one": "Cumpărați o proprietate de {{price}}. Plătiți singur {{own}} și împrumutați {{loan}} de la bancă. În {{count}} an plătiți aproximativ {{interest}} dobândă.",
+      "story_other": "Cumpărați o proprietate de {{price}}. Plătiți singur {{own}} și împrumutați {{loan}} de la bancă. În {{count}} de ani plătiți aproximativ {{interest}} dobândă.",
+      "title": "Defalcare completă",
+      "total": "Costul total al achiziției cu finanțare",
+      "upfrontExpenses": "Cheltuieli plătite în avans"
+    },
+    "cards": {
+      "borrowed": "Bani împrumutați de la bancă",
+      "cost": "Costul suplimentar al împrumutului",
+      "upfront": "Bani necesari de la început"
+    },
+    "chart": {
+      "center": "Cost total cu finanțare"
+    },
+    "compare": {
+      "action": "Acțiune",
+      "explain": "O perioadă de rambursare mai lungă reduce rata lunară, dar de obicei crește dobânda totală plătită.",
+      "period": "Perioadă",
+      "selected": "alegerea dvs.",
+      "title": "Comparați perioadele de rambursare",
+      "use": "Folosește",
+      "useAria": "Folosește {{period}} în calculator",
+      "vsSelected": "Cost total față de alegerea dvs."
+    },
+    "country": {
+      "any": "Nu am decis încă",
+      "currency": "Toate sumele sunt afișate în euro pentru o comparație mai ușoară. Banca dvs. poate acorda creditul sau încasa ratele în altă monedă, de exemplu {{currency}}.",
+      "hint": "Sumele sunt întotdeauna în euro, indiferent de țara aleasă.",
+      "label": "Unde se află proprietatea?",
+      "names": {
+        "AL": "Albania",
+        "BA": "Bosnia și Herțegovina",
+        "BG": "Bulgaria",
+        "GR": "Grecia",
+        "HR": "Croația",
+        "ME": "Muntenegru",
+        "MK": "Macedonia de Nord",
+        "RO": "România",
+        "RS": "Serbia",
+        "XK": "Kosovo"
+      },
+      "noRates": "BalkanEstate nu afișează încă o rată a dobânzii de piață pentru această țară. Introduceți rata anuală a dobânzii oferită de banca dvs.",
+      "source": "Statistici oficiale:"
+    },
+    "csv": {
+      "annualRatePct": "Rata anuală a dobânzii (%)",
+      "closingBalance": "Sold final (EUR)",
+      "date": "Data plății",
+      "extraPrincipal": "Principal suplimentar (EUR)",
+      "fees": "Comisioane (EUR)",
+      "interest": "Dobândă (EUR)",
+      "n": "Numărul ratei",
+      "openingBalance": "Sold inițial (EUR)",
+      "scheduledPrincipal": "Principal planificat (EUR)",
+      "totalPayment": "Plată totală (EUR)"
+    },
+    "disclaimer": "Acest calculator oferă o estimare ilustrativă în euro. Ratele efective, dobânzile, comisioanele, riscul valutar și eligibilitatea depind de banca și de contractul dvs. de credit. Dobânzile variabile viitoare nu sunt garantate.",
+    "down": {
+      "asAmount": "Introduceți ca sumă în euro",
+      "asPercent": "Introduceți ca procent",
+      "hint": "Suma pe care o plătiți singur, fără împrumut de la bancă.",
+      "label": "Banii dvs. (avansul)",
+      "noLoan": "Nu este necesar un credit bancar.",
+      "quick": "Alegere rapidă a avansului",
+      "share": "Plătiți singur {{pct}} din prețul proprietății.",
+      "unit": "Unitatea pentru avans",
+      "zero": "Unele bănci pot cere să plătiți singur o parte din preț sau să oferiți garanții suplimentare."
+    },
+    "early": {
+      "annual": "Suplimentar o dată pe an",
+      "disclaimer": "Rambursarea anticipată nu este gratuită în orice contract sau în orice țară. Verificați comisionul și condițiile din contractul de credit. Aceasta este o simulare.",
+      "duration": "{{years}} ani {{months}} luni",
+      "extraPaid": "Sume suplimentare plătite",
+      "feePct": "Comision de rambursare anticipată (% din suma rambursată anticipat)",
+      "fees": "Comisioane de rambursare anticipată",
+      "interestSaved": "Dobândă economisită",
+      "monthly": "Suplimentar în fiecare lună",
+      "net": "Economie netă după comisioane",
+      "newDuration": "Perioada de rambursare",
+      "newPayment": "Rata lunară după prima plată suplimentară",
+      "oneTime": "Rambursare unică",
+      "oneTimeYear": "În anul",
+      "reducePayment": "Aceeași perioadă, rată lunară mai mică",
+      "reduceTerm": "Aceeași rată, terminați mai repede",
+      "resultsTitle": "Rezultatele rambursării anticipate",
+      "strategy": "După o plată suplimentară vreau să…",
+      "without": "Fără plăți suplimentare: {{duration}}"
+    },
+    "errors": {
+      "downAbovePrice": "Avansul nu poate depăși prețul proprietății.",
+      "negative": "Valoarea nu poate fi negativă.",
+      "notANumber": "Introduceți un număr, de exemplu 3,2 sau 132.000.",
+      "percentAbove100": "Introduceți un procent între 0 și 100.",
+      "priceTooHigh": "Introduceți un preț de până la 1.000.000.000 €.",
+      "priceZero": "Introduceți un preț al proprietății peste 0 €.",
+      "rateRange": "Introduceți o rată între 0% și 30%.",
+      "required": "Completați acest câmp.",
+      "yearsRange": "Introduceți un număr întreg de ani între 1 și 40.",
+      "yearsWhole": "Introduceți ani întregi, de exemplu 25."
+    },
+    "expenses": {
+      "amount": "Suma pentru {{name}}",
+      "borrowingCost": "Costul total al creditului (dobândă și comisioane)",
+      "intro": "Taxele, TVA-ul și comisioanele depind de țară și de tranzacție, de aceea nimic nu se adaugă automat. Activați costurile care vi se aplică și introduceți sumele de la notar, agent sau bancă.",
+      "items": {
+        "agency": "Comisionul agenției",
+        "bankProcessing": "Comision bancar de analiză",
+        "legal": "Onorarii juridice",
+        "lifeInsurance": "Asigurare de viață",
+        "mortgageRegistration": "Înscrierea ipotecii",
+        "notary": "Taxe notariale",
+        "other": "Alte cheltuieli",
+        "propertyInsurance": "Asigurarea locuinței",
+        "propertyRegistration": "Intabularea proprietății",
+        "renovation": "Renovare și mobilare",
+        "transferTax": "Impozit pe transferul proprietății",
+        "valuation": "Evaluarea proprietății",
+        "vat": "TVA, acolo unde se aplică"
+      },
+      "monthlyHousing": "Rata lunară cu costurile recurente",
+      "percentBase": "Procentele pentru comisioanele bancare și asigurarea de viață se aplică la credit; celelalte la prețul proprietății. Cheltuielile de trai nu fac parte din costul achiziției.",
+      "timing": "Când se plătește",
+      "timings": {
+        "annual": "În fiecare an",
+        "financed": "Adăugat la credit",
+        "monthly": "În fiecare lună",
+        "upfront": "O singură dată, în avans"
+      },
+      "totalWith": "Cost total al achiziției cu finanțare și cheltuieli",
+      "upfrontCash": "Total bani necesari de la început",
+      "useEur": "Introduceți în €",
+      "usePct": "Introduceți în %",
+      "vatIncluded": "TVA-ul este deja inclus în prețul proprietății",
+      "vatSkipped": "Nu se adaugă: TVA-ul este inclus în preț."
+    },
+    "hero": {
+      "every_few": "În fiecare lună, timp de {{count}} ani",
+      "every_one": "În fiecare lună, timp de {{count}} an",
+      "every_other": "În fiecare lună, timp de {{count}} de ani",
+      "exact": "exact {{amount}}",
+      "later": "Din anul {{year}}: aproximativ {{amount}} la rata presupusă",
+      "payments_few": "{{count}} rate lunare",
+      "payments_one": "{{count}} rată lunară",
+      "payments_other": "{{count}} de rate lunare",
+      "title": "Rata lunară estimată",
+      "withRecurring": "Cu costurile recurente introduse: {{amount}} pe lună"
+    },
+    "inputs": "Datele finanțării dvs.",
+    "notABank": "BalkanEstate nu este o bancă și nu oferă credite, aprobări sau finanțare.",
+    "offers": {
+      "add": "Adaugă încă o ofertă",
+      "afterFixed": "Rata estimată după perioada fixă",
+      "aprcNote": "Coloana DAE arată ce a declarat banca. Nu se folosește pentru calculul ratei, care folosește rata nominală.",
+      "aprcStated": "DAE declarată de bancă",
+      "bankName": "Numele băncii",
+      "borrowingCost": "Cost total estimat al creditului",
+      "earlyTerms": "Condiții de rambursare anticipată",
+      "fields": {
+        "annualInsurance": "Asigurare pe an",
+        "aprc": "DAE declarată de bancă (opțional)",
+        "fixedYears": "Perioada cu dobândă fixă (ani)",
+        "initialRate": "Rata nominală inițială a dobânzii",
+        "laterRate": "Rata presupusă după perioada fixă (opțional)",
+        "loanAmount": "Valoarea creditului",
+        "monthlyFees": "Comisioane lunare",
+        "upfrontFees": "Comisioane inițiale",
+        "years": "Perioada de rambursare (ani)"
+      },
+      "fixedPeriod": "Perioada cu dobândă fixă",
+      "increase": "Posibilă creștere a ratei",
+      "initialPayment": "Rata lunară inițială",
+      "intro": "Copiați cifrele din oferta fiecărei bănci. Sunt valori introduse de dvs.; BalkanEstate nu le verifică și nu recomandă nicio bancă.",
+      "longestFixed": "Cea mai lungă perioadă fixă",
+      "lowestCost": "Cel mai mic cost total estimat",
+      "lowestInitial": "Cea mai mică rată inițială",
+      "metric": "Indicator",
+      "offerN": "Oferta {{n}}",
+      "remove": "Elimină {{name}}",
+      "title": "Comparați ofertele băncilor",
+      "upfront": "Plată inițială necesară",
+      "userEntered": "introdusă de dvs."
+    },
+    "options": {
+      "afford": {
+        "subtitle": "Comparați rata cu bugetul gospodăriei.",
+        "title": "Se încadrează această rată în bugetul dvs.?"
+      },
+      "aprc": {
+        "subtitle": "Ce înseamnă cele două procente dintr-o ofertă.",
+        "title": "Rata dobânzii sau DAE?"
+      },
+      "compare": {
+        "subtitle": "Vedeți diferența dintre 10, 15, 20, 25 și 30 de ani.",
+        "title": "Comparați perioadele de rambursare"
+      },
+      "costs": {
+        "subtitle": "Taxe, notar, asigurări și altele.",
+        "title": "Ce alte costuri ar trebui să iau în calcul?"
+      },
+      "early": {
+        "subtitle": "Calculați posibilele economii la dobândă.",
+        "title": "Ce se întâmplă dacă rambursez creditul mai repede?"
+      },
+      "offers": {
+        "subtitle": "Puneți până la trei oferte una lângă alta.",
+        "title": "Comparați ofertele băncilor"
+      },
+      "schedule": {
+        "subtitle": "Vedeți unde merge fiecare rată lunară.",
+        "title": "Graficul complet de rambursare"
+      },
+      "stress": {
+        "subtitle": "Înțelegeți posibilele rate lunare viitoare.",
+        "title": "Ce se întâmplă dacă dobânzile cresc?"
+      },
+      "structure": {
+        "subtitle": "Fixă, fixă apoi variabilă, sau indice de referință plus marjă.",
+        "title": "Dobândă fixă sau variabilă?"
+      },
+      "title": "Explorați opțiunile de finanțare"
+    },
+    "price": {
+      "enter": "Introduceți prețul estimat al proprietății.",
+      "fromListing": "Preluat din anunț. Modificarea aici nu schimbă anunțul.",
+      "label": "Prețul proprietății",
+      "negotiable": "Prețul este negociabil sau la cerere. Introduceți prețul estimat al proprietății.",
+      "nonEur": "Acest anunț nu are prețul în euro. Introduceți prețul estimat al proprietății în euro."
+    },
+    "rate": {
+      "enterBank": "Introduceți rata anuală a dobânzii oferită de banca dvs.",
+      "hint": "Procentul anual pe care banca îl percepe pentru a vă împrumuta bani.",
+      "illustrative": "Rată ilustrativă, nu o valoare de piață. Introduceți rata anuală a dobânzii oferită de banca dvs.",
+      "label": "Rata anuală a dobânzii băncii (%)"
+    },
+    "results": {
+      "incomplete": "Completați câmpurile pentru a vedea rata lunară estimată."
+    },
+    "schedule": {
+      "annual": "Pe ani",
+      "balance": "Sold rămas",
+      "chartSummary_few": "În {{count}} ani soldul ajunge la zero, iar în total se plătește dobândă de {{interest}}.",
+      "chartSummary_one": "În {{count}} an soldul ajunge la zero, iar în total se plătește dobândă de {{interest}}.",
+      "chartSummary_other": "În {{count}} de ani soldul ajunge la zero, iar în total se plătește dobândă de {{interest}}.",
+      "count_few": "{{count}} rate lunare",
+      "count_one": "{{count}} rată lunară",
+      "count_other": "{{count}} de rate lunare",
+      "csv": "Descarcă CSV (EUR)",
+      "cumulative": "Dobândă plătită până acum",
+      "interestPaid": "Dobândă plătită pe an",
+      "monthly": "Pe luni",
+      "note": "Sumele sunt estimări în euro. Ultima rată se ajustează astfel încât creditul să se încheie exact la zero.",
+      "principal": "Principal",
+      "principalPaid": "Principal plătit pe an",
+      "start": "Prima rată (opțional)",
+      "title": "Grafic de rambursare",
+      "view": "Vizualizare grafic",
+      "withExtras": "inclusiv plățile suplimentare",
+      "year": "An"
+    },
+    "segments": {
+      "expenses": "Cheltuieli suplimentare",
+      "interest": "Dobânda băncii",
+      "ownMoney": "Avansul dvs.",
+      "principal": "Bani împrumutați"
+    },
+    "stress": {
+      "afterNote_few": "Noua rată se aplică celor {{balance}} rămași de plată, pentru cei {{count}} ani rămași.",
+      "afterNote_one": "Noua rată se aplică celor {{balance}} rămași de plată, pentru {{count}} an rămas.",
+      "afterNote_other": "Noua rată se aplică celor {{balance}} rămași de plată, pentru cei {{count}} de ani rămași.",
+      "after_few": "După {{count}} ani",
+      "after_one": "După {{count}} an",
+      "after_other": "După {{count}} de ani",
+      "annual": "Creștere anuală",
+      "barNow": "Acum",
+      "barSimulated": "Simulat",
+      "current": "Rata actuală",
+      "custom": "Personalizat",
+      "customLabel": "Creșterea ratei în puncte procentuale",
+      "disclaimer": "Aceasta este o simulare a unor posibile schimbări ale dobânzii, nu o prognoză. Dobânzile variabile viitoare nu sunt garantate.",
+      "extraInterest": "Dobândă suplimentară în această simulare",
+      "fromStart": "De la prima rată",
+      "monthly": "Creștere lunară",
+      "original": "Rata lunară la dobânda dvs.",
+      "pp": "p.p.",
+      "scenario": "Scenariul dobânzii",
+      "simulated": "Rata lunară simulată",
+      "when": "Când se aplică noua rată?"
+    },
+    "structure": {
+      "apply": "Folosește {{rate}} în calculator",
+      "assumption": "Rata după perioada fixă este ipoteza dvs., nu o prognoză. Noua rată lunară se calculează din soldul rămas și anii rămași.",
+      "balanceAt_few": "Sold rămas după {{count}} ani",
+      "balanceAt_one": "Sold rămas după {{count}} an",
+      "balanceAt_other": "Sold rămas după {{count}} de ani",
+      "choose": "Tipul dobânzii",
+      "coversAll": "Perioada fixă acoperă tot creditul, deci se calculează ca un credit cu dobândă fixă.",
+      "euribor": "EURIBOR la {{months}} luni",
+      "fixed": "Fixă pe toată perioada",
+      "fixedFor": "Perioada fixă inițială",
+      "fixedNote": "Cu dobândă fixă, rata de principal și dobândă rămâne aceeași cât timp condițiile creditului nu se schimbă.",
+      "initialPayment": "Rata în perioada fixă",
+      "laterPayment": "Rata estimată ulterior",
+      "laterRate": "Rata anuală presupusă după perioada fixă (%)",
+      "margin": "Marja fixă a băncii (%)",
+      "mixed": "Fixă, apoi variabilă",
+      "otherRef": "Alt indice de referință al băncii",
+      "refValue": "Indicele de referință introdus (%)",
+      "reference": "Indice de referință",
+      "resulting": "Rata anuală rezultată",
+      "variable": "Variabilă",
+      "variableNote": "Nu toate băncile folosesc EURIBOR. Indicele de referință de aici este cel introdus de dvs., nu o valoare actuală, iar schimbările viitoare nu sunt garantate. Calculul presupune că rămâne la fel."
+    },
+    "subtitle": "Înțelegeți costul real al viitoarei dvs. locuințe.",
+    "summary": {
+      "heading": "Estimare finanțare locuință (EUR)"
+    },
+    "term": {
+      "label": "În câți ani veți rambursa creditul?",
+      "long": "Perioadele de peste 30 de ani sunt afișate pentru simulare. Nu toate băncile le oferă.",
+      "nYears_few": "{{count}} ani",
+      "nYears_one": "{{count}} an",
+      "nYears_other": "{{count}} de ani",
+      "quick": "Alegere rapidă a perioadei de rambursare",
+      "years": "ani",
+      "yearsShort": "ani"
+    },
+    "title": "Calculator credit pentru locuință"
   }
 }

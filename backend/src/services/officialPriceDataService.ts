@@ -1,3 +1,4 @@
+import { OFFICIAL_PRICE_SOURCES, citedSourceUrl } from '../config/officialPriceSources';
 import axios from 'axios';
 import { apiLogger } from '../utils/logger';
 
@@ -26,21 +27,15 @@ const axiosInstance = axios.create({
 // ── BIS API ───────────────────────────────────────────────────────────────────
 
 /**
- * ISO3 → BIS series config.
- * bisSeriesId is the FRED mirror series ID (used as officialSourceUrl reference).
+ * Countries the BIS publishes a residential property price series for, from
+ * the official source registry (config/officialPriceSources.ts).
  */
-const BIS_COUNTRY_CONFIG: Record<string, { iso3: string; bisSeriesId: string | null }> = {
-  'North Macedonia': { iso3: 'MKD', bisSeriesId: 'QMKN628BIS' },
-  Serbia:            { iso3: 'SRB', bisSeriesId: 'QRSD628BIS' },
-  Croatia:           { iso3: 'HRV', bisSeriesId: 'QHRD628BIS' },
-  'Bosnia and Herzegovina': { iso3: 'BIH', bisSeriesId: 'QBAD628BIS' },
-  Greece:            { iso3: 'GRC', bisSeriesId: 'QGRD628BIS' },
-  Bulgaria:          { iso3: 'BGR', bisSeriesId: 'QBGD628BIS' },
-  Romania:           { iso3: 'ROU', bisSeriesId: 'QROD628BIS' },
-  Albania:           { iso3: 'ALB', bisSeriesId: 'QABD628BIS' },
-  Montenegro:        { iso3: 'MNE', bisSeriesId: 'QMND628BIS' },
-  Kosovo:            { iso3: 'XKX', bisSeriesId: null },
-};
+const BIS_COUNTRY_CONFIG: Record<string, { iso3: string; bisSeriesId: string | null }> = Object.fromEntries(
+  Object.entries(OFFICIAL_PRICE_SOURCES).map(([country, source]) => [
+    country,
+    { iso3: source.bis?.iso3 ?? '', bisSeriesId: source.bis?.fredSeriesId ?? null },
+  ]),
+);
 
 interface BISResult {
   latestIndex: number;
@@ -137,9 +132,9 @@ function hpiToEurPerSqm(hpiValue: number | null, countryKey: string): number {
   return Math.round(base * (hpiValue / 100));
 }
 
-/** Build FRED reference URL for a given series ID */
-function fredUrl(seriesId: string): string {
-  return `https://fred.stlouisfed.org/series/${seriesId}`;
+/** The source link cited for a country (FRED series where BIS has one, else the statistics office). */
+function citedLink(country: string): string {
+  return citedSourceUrl(country) ?? '';
 }
 
 // ── Country adapters ──────────────────────────────────────────────────────────
@@ -159,7 +154,7 @@ async function fetchNorthMacedoniaData(city: string): Promise<OfficialPriceData>
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QMKN628BIS'),
+      officialSourceUrl: citedLink('North Macedonia'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -240,7 +235,7 @@ async function fetchSerbiaData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QRSD628BIS'),
+      officialSourceUrl: citedLink('Serbia'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -313,7 +308,7 @@ async function fetchCroatiaData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QHRD628BIS'),
+      officialSourceUrl: citedLink('Croatia'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -355,7 +350,7 @@ async function fetchCroatiaData(city: string): Promise<OfficialPriceData> {
     avgPricePerSqm: hpiToEurPerSqm(hpi, 'Croatia'),
     priceGrowthYoY: hpi !== null ? 8 : 7,
     dataSource: sourceInfo.name,
-    officialSourceUrl: fredUrl('QHRD628BIS'),
+    officialSourceUrl: citedLink('Croatia'),
     lastUpdated: new Date().toISOString(),
     confidence: 'medium',
   };
@@ -375,7 +370,7 @@ async function fetchGreeceData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QGRD628BIS'),
+      officialSourceUrl: citedLink('Greece'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -423,7 +418,7 @@ async function fetchBulgariaData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QBGD628BIS'),
+      officialSourceUrl: citedLink('Bulgaria'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -470,7 +465,7 @@ async function fetchRomaniaData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QROD628BIS'),
+      officialSourceUrl: citedLink('Romania'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -517,7 +512,7 @@ async function fetchBosniaData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QBAD628BIS'),
+      officialSourceUrl: citedLink('Bosnia and Herzegovina'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -561,7 +556,7 @@ async function fetchAlbaniaData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QABD628BIS'),
+      officialSourceUrl: citedLink('Albania'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -633,7 +628,7 @@ async function fetchMontenegroData(city: string): Promise<OfficialPriceData> {
       avgPricePerSqm: estimatedPrice,
       priceGrowthYoY: bis.growthYoY,
       dataSource: sourceInfo.name,
-      officialSourceUrl: fredUrl('QMND628BIS'),
+      officialSourceUrl: citedLink('Montenegro'),
       lastUpdated: new Date().toISOString(),
       confidence: 'high',
     };
@@ -681,58 +676,12 @@ interface OfficialSourceInfo {
   bisSeriesId: string | null;
 }
 
-const OFFICIAL_SOURCES: Record<string, OfficialSourceInfo> = {
-  'North Macedonia': {
-    name: 'State Statistical Office of North Macedonia + BIS',
-    url: 'https://www.stat.gov.mk/',
-    bisSeriesId: 'QMKN628BIS',
-  },
-  Serbia: {
-    name: 'Statistical Office of Serbia (RZS) + BIS',
-    url: 'https://www.stat.gov.rs/en-US/oblasti/cene/cene-nekretnina',
-    bisSeriesId: 'QRSD628BIS',
-  },
-  Croatia: {
-    name: 'Croatian Bureau of Statistics (DZS) + BIS',
-    url: 'https://www.dzs.hr/dbHomepage.aspx?rpt=BS_EN_Retail_property_prices',
-    bisSeriesId: 'QHRD628BIS',
-  },
-  'Bosnia and Herzegovina': {
-    name: 'Agency for Statistics of BiH + BIS',
-    url: 'https://bhas.gov.ba/?lang=en',
-    bisSeriesId: 'QBAD628BIS',
-  },
-  Greece: {
-    name: 'Hellenic Statistical Authority (ELSTAT) + BIS',
-    url: 'https://www.statistics.gr/en/statistics/-/publication/SHO30/-',
-    bisSeriesId: 'QGRD628BIS',
-  },
-  Bulgaria: {
-    name: 'National Statistical Institute Bulgaria (NSI) + BIS',
-    url: 'https://www.nsi.bg/en/node/3756/',
-    bisSeriesId: 'QBGD628BIS',
-  },
-  Romania: {
-    name: 'National Institute of Statistics Romania (INS) + BIS',
-    url: 'https://insse.ro/cms/en',
-    bisSeriesId: 'QROD628BIS',
-  },
-  Albania: {
-    name: 'Institute of Statistics Albania (INSTAT) + BIS',
-    url: 'https://www.instat.gov.al/en/',
-    bisSeriesId: 'QABD628BIS',
-  },
-  Montenegro: {
-    name: 'Statistical Office of Montenegro (MONSTAT) + BIS',
-    url: 'https://www.monstat.org/eng/',
-    bisSeriesId: 'QMND628BIS',
-  },
-  Kosovo: {
-    name: 'Kosovo Agency of Statistics (KAS)',
-    url: 'https://ask.rks-gov.net/en/kosovo-agency-of-statistics',
-    bisSeriesId: null,
-  },
-};
+const OFFICIAL_SOURCES: Record<string, OfficialSourceInfo> = Object.fromEntries(
+  Object.entries(OFFICIAL_PRICE_SOURCES).map(([country, source]) => [
+    country,
+    { name: source.name, url: source.url, bisSeriesId: source.bis?.fredSeriesId ?? null },
+  ]),
+);
 
 // ── Public API ────────────────────────────────────────────────────────────────
 
@@ -741,7 +690,7 @@ const OFFICIAL_SOURCES: Record<string, OfficialSourceInfo> = {
  * Used for UI citation display.
  */
 export function getOfficialSourceInfo(country: string): OfficialSourceInfo {
-  return OFFICIAL_SOURCES[country] ?? { name: 'Official Government Data', url: '#', bisSeriesId: null };
+  return OFFICIAL_SOURCES[country] ?? { name: 'Official Government Data', url: '', bisSeriesId: null };
 }
 
 /**
@@ -816,7 +765,7 @@ export async function fetchLiveCityPrice(
 
   const source = OFFICIAL_SOURCES[country] ?? {
     name: 'Official Government Data',
-    url: '#',
+    url: '',
     bisSeriesId: null,
   };
 
@@ -836,7 +785,7 @@ export async function fetchLiveCityPrice(
     return {
       pricePerSqm,
       sourceName: source.name,
-      sourceUrl: `https://fred.stlouisfed.org/series/${config.bisSeriesId}`,
+      sourceUrl: citedLink(country),
       bisIndexUsed: true,
     };
   } catch {

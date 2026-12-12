@@ -44,6 +44,12 @@ export interface IListingSource extends Document {
   listingsUpdated: number;
   listingsFailed: number;
   lastFetch?: ListingSourceLastFetch;
+  /**
+   * Ids and page URLs of the listings earlier fetches brought for review,
+   * imported or not, so the next batch continues after them. Not loaded
+   * unless asked for (`+fetchedListingKeys`).
+   */
+  fetchedListingKeys?: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -94,6 +100,7 @@ const ListingSourceSchema = new Schema<IListingSource>(
         { _id: false }
       ),
     },
+    fetchedListingKeys: { type: [String], default: undefined, select: false },
   },
   { timestamps: true }
 );

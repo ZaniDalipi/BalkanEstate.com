@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Ισχυρή απόδοση + υψηλή ζήτηση",
       "solidInvestmentProfile": "Σταθερό επενδυτικό προφίλ",
       "moderateInvestmentCase": "Μέτρια επενδυτική ευκαιρία",
-      "belowAverageMetrics": "Δείκτες κάτω του μέσου όρου"
+      "belowAverageMetrics": "Δείκτες κάτω του μέσου όρου",
+      "aboutThisNeighbourhood": "Σχετικά με αυτή τη γειτονιά"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Δεν υπάρχει διαθέσιμο ιστορικό τιμών",
@@ -239,7 +240,18 @@
       "current": "Τρέχουσα",
       "quarterlyObservations": "τριμηνιαίες παρατηρήσεις",
       "source": "Πηγή:",
-      "estimatedFromRegionalComparableCities": "εκτίμηση από συγκρίσιμες πόλεις της περιοχής"
+      "estimatedFromRegionalComparableCities": "εκτίμηση από συγκρίσιμες πόλεις της περιοχής",
+      "inProgress": "σε εξέλιξη",
+      "recordedQuarter": "Καταγράφηκε από το BalkanEstate",
+      "readings": "Μετρήσεις: {{count}}",
+      "estimatedQuarter": "Εκτίμηση",
+      "quartersRecorded": "Καταγεγραμμένα τρίμηνα: {{count}}",
+      "chartLabel": "Τριμηνιαία τιμή ανά m² για {{city}}",
+      "loadError": "Δεν ήταν δυνατή η φόρτωση του ιστορικού τιμών.",
+      "retry": "Δοκιμάστε ξανά",
+      "retrying": "Νέα προσπάθεια…",
+      "notTracked": "Δεν έχουμε ακόμη ιστορικό τιμών για {{city}}.",
+      "browseCities": "Δείτε άλλες πόλεις"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Οικονομικό πλαίσιο —",
@@ -270,7 +282,29 @@
       "approxDistricts": "◇ Κατά προσέγγιση περιοχές",
       "noData": "Χωρίς δεδομένα",
       "districts": "Περιοχές",
-      "approxDistricts2": "Κατά προσέγγιση περιοχές"
+      "approxDistricts2": "Κατά προσέγγιση περιοχές",
+      "osmNeighbourhoods": "Γειτονιές από το OSM",
+      "dashedEdgesEstimated": "Τα διακεκομμένα όρια εκτιμώνται από κοντινά σημεία"
+    },
+    "neighbourhoodFacts": {
+      "title": "Για τη γειτονιά",
+      "photoOf": "Φωτογραφία: {{name}}",
+      "readOnWikipedia": "Διαβάστε στη Βικιπαίδεια",
+      "population": "Πληθυσμός",
+      "area": "Έκταση",
+      "estimatedOutline": "Εκτιμώμενα όρια",
+      "education": "Σχολεία",
+      "healthcare": "Υγεία",
+      "groceries": "Τρόφιμα",
+      "dining": "Καφέ & φαγητό",
+      "parks": "Πάρκα",
+      "transit": "Στάσεις συγκοινωνίας",
+      "beaches": "Παραλίες",
+      "amenitiesUnavailable": "Τα κοντινά σημεία δεν είναι διαθέσιμα αυτή τη στιγμή.",
+      "loadFailed": "Δεν ήταν δυνατή η φόρτωση των στοιχείων της γειτονιάς.",
+      "tryAgain": "Δοκιμάστε ξανά",
+      "noFacts": "Δεν υπάρχουν ακόμη τεκμηριωμένα στοιχεία για αυτή τη γειτονιά.",
+      "sourceOsm": "Σημεία και έκταση: © συντελεστές του OpenStreetMap"
     }
   }
 }

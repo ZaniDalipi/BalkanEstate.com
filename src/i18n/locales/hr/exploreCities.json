@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Jak prinos + visoka potražnja",
       "solidInvestmentProfile": "Solidan investicijski profil",
       "moderateInvestmentCase": "Umjerena investicijska prilika",
-      "belowAverageMetrics": "Pokazatelji ispod prosjeka"
+      "belowAverageMetrics": "Pokazatelji ispod prosjeka",
+      "aboutThisNeighbourhood": "O ovoj četvrti"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Nema dostupne povijesti cijena",
@@ -239,7 +240,18 @@
       "current": "Trenutačna",
       "quarterlyObservations": "tromjesečnih opažanja",
       "source": "Izvor:",
-      "estimatedFromRegionalComparableCities": "procijenjeno na temelju usporedivih gradova u regiji"
+      "estimatedFromRegionalComparableCities": "procijenjeno na temelju usporedivih gradova u regiji",
+      "inProgress": "u tijeku",
+      "recordedQuarter": "Zabilježio BalkanEstate",
+      "readings": "Očitanja: {{count}}",
+      "estimatedQuarter": "Procijenjeno",
+      "quartersRecorded": "Zabilježena tromjesečja: {{count}}",
+      "chartLabel": "Tromjesečna cijena po m² za {{city}}",
+      "loadError": "Nismo mogli učitati povijest cijena.",
+      "retry": "Pokušaj ponovno",
+      "retrying": "Ponovni pokušaj…",
+      "notTracked": "Još nemamo povijest cijena za {{city}}.",
+      "browseCities": "Pogledaj druge gradove"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Gospodarski kontekst —",
@@ -270,7 +282,29 @@
       "approxDistricts": "◇ Približne četvrti",
       "noData": "Nema podataka",
       "districts": "Četvrti",
-      "approxDistricts2": "Približne četvrti"
+      "approxDistricts2": "Približne četvrti",
+      "osmNeighbourhoods": "Četvrti iz OSM-a",
+      "dashedEdgesEstimated": "Isprekidani rubovi procijenjeni su prema okolnim mjestima"
+    },
+    "neighbourhoodFacts": {
+      "title": "O četvrti",
+      "photoOf": "Fotografija: {{name}}",
+      "readOnWikipedia": "Pročitaj na Wikipediji",
+      "population": "Stanovništvo",
+      "area": "Površina",
+      "estimatedOutline": "Procijenjene granice",
+      "education": "Škole",
+      "healthcare": "Zdravstvo",
+      "groceries": "Namirnice",
+      "dining": "Kafići i restorani",
+      "parks": "Parkovi",
+      "transit": "Stajališta",
+      "beaches": "Plaže",
+      "amenitiesUnavailable": "Obližnja mjesta trenutačno nisu dostupna.",
+      "loadFailed": "Podaci o četvrti nisu učitani.",
+      "tryAgain": "Pokušaj ponovno",
+      "noFacts": "Još nema podataka s izvorom za ovu četvrt.",
+      "sourceOsm": "Mjesta i površina: © suradnici OpenStreetMapa"
     }
   }
 }

@@ -226,7 +226,8 @@
       "strongYieldHighDemand": "Висока доходност + силно търсене",
       "solidInvestmentProfile": "Солиден инвестиционен профил",
       "moderateInvestmentCase": "Умерен инвестиционен потенциал",
-      "belowAverageMetrics": "Показатели под средното"
+      "belowAverageMetrics": "Показатели под средното",
+      "aboutThisNeighbourhood": "За този квартал"
     },
     "priceHistoryChart": {
       "noPriceHistoryAvailable": "Няма налична история на цените",
@@ -239,7 +240,18 @@
       "current": "Текуща",
       "quarterlyObservations": "тримесечни наблюдения",
       "source": "Източник:",
-      "estimatedFromRegionalComparableCities": "оценено по сравними градове в региона"
+      "estimatedFromRegionalComparableCities": "оценено по сравними градове в региона",
+      "inProgress": "в ход",
+      "recordedQuarter": "Записано от BalkanEstate",
+      "readings": "Измервания: {{count}}",
+      "estimatedQuarter": "Оценено",
+      "quartersRecorded": "Записани тримесечия: {{count}}",
+      "chartLabel": "Тримесечна цена на m² за {{city}}",
+      "loadError": "Не успяхме да заредим историята на цените.",
+      "retry": "Опитайте отново",
+      "retrying": "Повторен опит…",
+      "notTracked": "Все още нямаме история на цените за {{city}}.",
+      "browseCities": "Разгледайте други градове"
     },
     "economicIndicatorsPanel": {
       "economicContext": "Икономически контекст —",
@@ -270,7 +282,29 @@
       "approxDistricts": "◇ Приблизителни райони",
       "noData": "Няма данни",
       "districts": "Райони",
-      "approxDistricts2": "Приблизителни райони"
+      "approxDistricts2": "Приблизителни райони",
+      "osmNeighbourhoods": "Квартали от OSM",
+      "dashedEdgesEstimated": "Пунктираните граници са приблизителни според близките места"
+    },
+    "neighbourhoodFacts": {
+      "title": "За квартала",
+      "photoOf": "Снимка: {{name}}",
+      "readOnWikipedia": "Прочети в Уикипедия",
+      "population": "Население",
+      "area": "Площ",
+      "estimatedOutline": "Приблизителни граници",
+      "education": "Училища",
+      "healthcare": "Здраве",
+      "groceries": "Хранителни магазини",
+      "dining": "Кафенета и ресторанти",
+      "parks": "Паркове",
+      "transit": "Спирки",
+      "beaches": "Плажове",
+      "amenitiesUnavailable": "Близките места не са достъпни в момента.",
+      "loadFailed": "Данните за квартала не се заредиха.",
+      "tryAgain": "Опитай отново",
+      "noFacts": "Все още няма данни с източник за този квартал.",
+      "sourceOsm": "Места и площ: © сътрудниците на OpenStreetMap"
     }
   }
 }

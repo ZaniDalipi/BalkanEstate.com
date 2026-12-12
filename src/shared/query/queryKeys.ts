@@ -330,6 +330,16 @@ export const cityPhotoKeys = {
 };
 
 /**
+ * City dashboard insights — the quarterly price history and the country's
+ * economic indicators (see `useCityInsights`).
+ */
+export const cityInsightsKeys = {
+  all: ['cityInsights'] as const,
+  history: (city: string, country: string) => [...cityInsightsKeys.all, 'history', city, country] as const,
+  economic: (country: string) => [...cityInsightsKeys.all, 'economic', country] as const,
+};
+
+/**
  * Get all discount-related keys that should be invalidated when discounts change
  */
 export function getDiscountInvalidationKeys() {

@@ -1534,10 +1534,14 @@ router.post('/cities', logAdminAction('ENSURE_CITY_DIRECTORY_ENTRY'), async (req
 
     const CityMarketData = (await import('../models/CityMarketData')).default;
 
-    const existing = await CityMarketData.findOne({
-      city: new RegExp(`^${escapeRegex(city)}$`, 'i'),
-      country: new RegExp(`^${escapeRegex(country)}$`, 'i'),
-    });
+    // Same city whatever the case or accents: "Vlorë" is the seeded "Vlore".
+    const { cityKey } = await import('../utils/cityDedupe');
+    const wanted = cityKey(city, country);
+    const inCountry = await CityMarketData.find(
+      { country: new RegExp(`^${escapeRegex(country)}$`, 'i') },
+      { city: 1, country: 1 },
+    ).lean();
+    const existing = inCountry.find(c => cityKey(c.city, c.country) === wanted) ?? null;
     if (existing) { res.json({ city: { city: existing.city, country: existing.country }, created: false }); return; }
 
     const created = await CityMarketData.create({

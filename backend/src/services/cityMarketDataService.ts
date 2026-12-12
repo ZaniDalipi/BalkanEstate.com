@@ -1,11 +1,14 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { escapeRegex } from '../utils/escapeRegex';
+import { dedupeCities } from '../utils/cityDedupe';
 import CityMarketData, { ICityMarketData } from '../models/CityMarketData';
 import Property from '../models/Property';
 import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../utils/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
+import { citedSourceUrl } from '../config/officialPriceSources';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';
+import { recordCityPriceSample } from './cityPriceQuarterService';
 
 // Type for lean documents (plain objects without Mongoose methods)
 export type CityMarketDataLean = FlattenMaps<ICityMarketData> & { _id: string };
@@ -320,6 +323,8 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
   avgPricePerSqm: number;
   officialSourceName: string;
   officialSourceUrl: string;
+  /** 'live' when fetched from the official source now, 'research' for the static figure. */
+  basis: 'live' | 'research';
 }> {
   const staticPrice = CITY_RESEARCH_PRICES[city] ?? COUNTRY_FALLBACK_RESEARCH[country] ?? 900;
   const sourceInfo = getOfficialSourceInfo(country);
@@ -331,6 +336,7 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
         avgPricePerSqm: live.pricePerSqm,
         officialSourceName: live.sourceName,
         officialSourceUrl: live.sourceUrl,
+        basis: 'live',
       };
     }
   } catch {
@@ -340,9 +346,8 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
   return {
     avgPricePerSqm: staticPrice,
     officialSourceName: sourceInfo.name,
-    officialSourceUrl: sourceInfo.bisSeriesId
-      ? `https://fred.stlouisfed.org/series/${sourceInfo.bisSeriesId}`
-      : sourceInfo.url,
+    officialSourceUrl: citedSourceUrl(country) ?? '',
+    basis: 'research',
   };
 }
 
@@ -689,7 +694,7 @@ export async function updateAllCityMarketData(): Promise<void> {
           }
 
           // Always override avgPricePerSqm with authoritative research/BIS data — never trust Gemini for prices
-          const { avgPricePerSqm, officialSourceName, officialSourceUrl } =
+          const { avgPricePerSqm, officialSourceName, officialSourceUrl, basis } =
             await getAuthoritativePrice(cityInfo.city, cityInfo.country);
 
           // Merge: Gemini provides market-wide metrics; calculated provides live listing stats.
@@ -723,6 +728,17 @@ export async function updateAllCityMarketData(): Promise<void> {
             { upsert: true, new: true }
           );
 
+          // Add this reading to the city's quarterly price history (never throws).
+          await recordCityPriceSample({
+            city: cityInfo.city,
+            country: cityInfo.country,
+            countryCode: cityInfo.countryCode,
+            pricePerSqm: avgPricePerSqm,
+            rentalYield: typeof marketData.rentalYield === 'number' ? marketData.rentalYield : undefined,
+            basis,
+            source: officialSourceName,
+          });
+
           updatedCount++;
           apiLogger.info(`✅ Updated market data for ${cityInfo.city}, ${cityInfo.country}`);
         } catch (error) {
@@ -752,30 +768,53 @@ export async function updateAllCityMarketData(): Promise<void> {
  * Missing ones are seeded with fallback data so the landing page
  * always shows a diverse mix of countries.
  */
-export async function ensureAllFeaturedCitiesExist(): Promise<void> {
+let seedingRun: Promise<void> | null = null;
+
+/**
+ * Seed every city in FEATURED_CITIES that is missing. One run at a time:
+ * start-up, the init routine and page requests all call this, and before it
+ * was single-flight two of them could create the same city twice.
+ */
+export function ensureAllFeaturedCitiesExist(): Promise<void> {
+  if (!seedingRun) {
+    seedingRun = seedMissingFeaturedCities().finally(() => { seedingRun = null; });
+  }
+  return seedingRun;
+}
+
+async function seedMissingFeaturedCities(): Promise<void> {
   let seeded = 0;
   for (let i = 0; i < FEATURED_CITIES.length; i++) {
     const cityInfo = FEATURED_CITIES[i];
-    const exists = await CityMarketData.findOne({ city: cityInfo.city, country: cityInfo.country });
+    const exists = await CityMarketData.exists({ city: cityInfo.city, country: cityInfo.country });
     if (exists) continue;
 
     const fallback = generateFallbackCityData(cityInfo);
     const { avgPricePerSqm, officialSourceName, officialSourceUrl } =
       await getAuthoritativePrice(cityInfo.city, cityInfo.country);
-    await CityMarketData.create({
-      ...fallback,
-      avgPricePerSqm,
-      officialSourceName,
-      officialSourceUrl,
-      listingsCount: 0,
-      soldLastMonth: 0,
-      priceGrowthMoM: +(fallback.priceGrowthYoY / 12).toFixed(1),
-      lastUpdated: new Date(),
-      dataSource: 'manual',
-      featured: true,
-      displayOrder: i,
-    });
-    seeded++;
+    // Upsert with $setOnInsert: atomic, so a record created meanwhile is left as it is.
+    const result = await CityMarketData.updateOne(
+      { city: cityInfo.city, country: cityInfo.country },
+      {
+        $setOnInsert: {
+          ...fallback,
+          city: cityInfo.city,
+          country: cityInfo.country,
+          avgPricePerSqm,
+          officialSourceName,
+          officialSourceUrl,
+          listingsCount: 0,
+          soldLastMonth: 0,
+          priceGrowthMoM: +(fallback.priceGrowthYoY / 12).toFixed(1),
+          lastUpdated: new Date(),
+          dataSource: 'manual',
+          featured: true,
+          displayOrder: i,
+        },
+      },
+      { upsert: true },
+    );
+    if (result.upsertedCount > 0) seeded++;
   }
   if (seeded > 0) {
     apiLogger.info(`🌱 Seeded ${seeded} missing featured cities with fallback data`);
@@ -787,14 +826,18 @@ export async function ensureAllFeaturedCitiesExist(): Promise<void> {
  */
 export async function getFeaturedCities(limit: number = 12): Promise<CityMarketDataResponse[]> {
   try {
-    const cities = await CityMarketData.find({ featured: true })
-      .sort({ displayOrder: 1 })
-      .limit(limit)
-      .lean<CityMarketDataLean[]>();
+    const cities = dedupeCities(
+      await CityMarketData.find({ featured: true })
+        .sort({ displayOrder: 1 })
+        .limit(limit)
+        .lean<CityMarketDataLean[]>(),
+    );
 
-    // If the DB has fewer cities than the canonical list, seed missing ones in the
-    // background so the next request gets the full set (self-healing, fire-and-forget).
-    if (cities.length < FEATURED_CITIES.length) {
+    // If the DB has fewer featured cities than the canonical list, seed the
+    // missing ones in the background (self-healing). Counted in the DB, not
+    // in this page: a page of 12 is always "fewer than 89".
+    const featuredCount = await CityMarketData.countDocuments({ featured: true });
+    if (featuredCount < FEATURED_CITIES.length) {
       ensureAllFeaturedCitiesExist().catch(err =>
         apiLogger.error('Background city seed failed:', err)
       );
@@ -833,9 +876,11 @@ export async function getFeaturedCities(limit: number = 12): Promise<CityMarketD
  */
 export async function getCitiesByCountry(country: string): Promise<CityMarketDataResponse[]> {
   try {
-    const cities = await CityMarketData.find({ country })
-      .sort({ demandScore: -1, avgPricePerSqm: 1 })
-      .lean<CityMarketDataLean[]>();
+    const cities = dedupeCities(
+      await CityMarketData.find({ country })
+        .sort({ demandScore: -1, avgPricePerSqm: 1 })
+        .lean<CityMarketDataLean[]>(),
+    );
 
     // Enrich each city with live stats and override avgPricePerSqm with authoritative data
     const enrichedCities = await Promise.all(
