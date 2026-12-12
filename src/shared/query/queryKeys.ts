@@ -356,26 +356,6 @@ export const importReviewKeys = {
 };
 
 // ============================================================================
-// Unfinished Listing Draft Query Keys (kept on the device, see listingDraftStorage)
-// Used by: MyListings (unfinished listing banner)
-// ============================================================================
-
-export const listingDraftKeys = {
-  all: ['listingDrafts'] as const,
-  forUser: (userId: string) => [...listingDraftKeys.all, userId] as const,
-};
-
-// ============================================================================
-// Discount Game Query Keys
-// Used by: ListingLimitWarningModal (eligibility), DiscountGameModal (invalidate after claim)
-// ============================================================================
-
-export const gameRewardKeys = {
-  all: ['gameRewards'] as const,
-  status: () => [...gameRewardKeys.all, 'status'] as const,
-};
-
-// ============================================================================
 // Terrain Query Keys
 // Used by: map terrain (slope) tool — heights grid for a drawn area's box
 // ============================================================================

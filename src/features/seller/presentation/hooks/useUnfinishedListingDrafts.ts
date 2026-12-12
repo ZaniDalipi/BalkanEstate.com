@@ -3,7 +3,7 @@
 
 import { useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { listingDraftKeys } from '@/src/shared/query/queryKeys';
+import { listingDraftKeys } from '../../data/sellerKeys';
 import {
     clearListingDraft,
     draftKey,
