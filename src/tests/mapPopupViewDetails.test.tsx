@@ -12,7 +12,7 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import GoogleMapPropertyPopup from '@/src/features/map/components/GoogleMapPropertyPopup';
+import GoogleMapPropertyPopup from '@/src/features/map/presentation/components/GoogleMapPropertyPopup';
 import type { Property } from '@/types';
 
 vi.mock('react-i18next', () => ({

@@ -20,7 +20,7 @@ vi.mock('@/shared/places', () => ({
   createSessionToken: () => 'token',
 }));
 
-vi.mock('@/src/features/map/hooks/useGoogleMapLoader', () => ({
+vi.mock('@/src/features/map/presentation/hooks/useGoogleMapLoader', () => ({
   useGoogleMapLoader: () => ({ isLoaded: true, loadError: undefined }),
   GOOGLE_MAPS_MAP_ID: undefined,
 }));

@@ -23,7 +23,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 const { default: GoogleMapPropertyPopup } = await import(
-  '@/src/features/map/components/GoogleMapPropertyPopup'
+  '@/src/features/map/presentation/components/GoogleMapPropertyPopup'
 );
 
 /** A row exactly as the API sends it: a breakdown, and a total nobody filled in. */

@@ -6,7 +6,7 @@ import type { EventSource } from '../domain/listingEvent';
 import { eventSearchParams } from '../domain/eventSearchParams';
 import { listingEvents, matchesEventFilters, nextEventTime, nextListingEvent, auctionIsLive } from '../domain/listingEvents';
 import { countdownParts, directionsUrl, safeHttpUrl } from '../domain/eventFormat';
-import { markerEventTag } from '@/src/features/map/utils/markerEventTag';
+import { markerEventTag } from '@/src/features/map/presentation/dom/markerEventTag';
 import { draftAuction, auctionToForm, EMPTY_AUCTION_FORM } from '@/src/features/auctions/domain/auctionDraft';
 
 // Wednesday 18 Nov 2026, 10:00 local

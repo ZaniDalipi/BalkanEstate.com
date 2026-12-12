@@ -11,7 +11,7 @@ const h = vi.hoisted(() => ({ update: vi.fn(), tile: vi.fn() }));
 vi.mock('../../../hooks/useDevelopmentMutations', () => ({
   useUpdateDevelopment: () => ({ update: (...a: unknown[]) => h.update(...a), isLoading: false }),
 }));
-vi.mock('@/src/features/map/poi/poiApi', () => ({ fetchPoiTile: (...a: unknown[]) => h.tile(...a) }));
+vi.mock('@/src/features/map/data/poi/poiApi', () => ({ fetchPoiTile: (...a: unknown[]) => h.tile(...a) }));
 
 const dev = { id: 'd1', name: 'Vardar', slug: 'vardar', lat: 41.9981, lng: 21.4254 } as Development;
 const mount = (ui: React.ReactElement) => render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);

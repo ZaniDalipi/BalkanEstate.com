@@ -18,7 +18,7 @@ import {
   unprojectFromWorld,
   spiderLayout,
   WORLD_SIZE,
-} from '../features/map/utils/clusterCamera';
+} from '../features/map/domain/clusterCamera';
 
 const VIEWPORT = { width: 900, height: 700 };
 

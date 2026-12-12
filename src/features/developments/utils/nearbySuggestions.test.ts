@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Poi } from '@/src/features/map/poi/poiTypes';
+import type { Poi } from '@/src/features/map/domain/poi/poiTypes';
 import { distanceKm, searchBounds, suggestNearby, travelEstimate } from './nearbySuggestions';
 
 const home = { lat: 41.9981, lng: 21.4254 };

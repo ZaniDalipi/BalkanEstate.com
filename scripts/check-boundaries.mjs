@@ -97,6 +97,7 @@ const TRANSITIONAL_LEGACY = {
   'components/shared/SubscriptionManagement': 'the account\'s plans tab, moves to the billing feature in B8',
   'config/galleryImages': 'photo gallery sources and cache warm-up, shared with src/components/property; moves to src/infrastructure/media in B9',
   'config/mapStyles': 'map tile styles, shared with the map feature; moves to src/infrastructure in B9',
+  'config/cadastreLayers': 'cadastre WMS layer table, shared with the legacy property map; moves to src/infrastructure in B9',
   'config/legacyCloudinary': 'URLs of photos still on Cloudinary, moves to src/infrastructure/media in B9',
   'utils/priceUtils': 'price-drop display helpers, shared with src/components/property; move to src/shared in B9',
   'components/ui/liquid-glass-button': 'shared glass button, moves to src/shared/components in B9',
@@ -127,6 +128,10 @@ const MODULES = [
   frontendFeature('open-houses', ['config/mediaConfig']),
   frontendFeature('listing-events', ['types', 'utils/currency']),
   frontendFeature('listing-sources', ['config/mediaConfig', 'types']),
+  frontendFeature('map', [
+    'types', 'constants', 'context/AppContext', 'config/mediaConfig', 'config/mapStyles', 'config/cadastreLayers',
+    'utils/currency', 'services/osmService',
+  ]),
   frontendFeature('contact', ['context/AppContext']),
   frontendFeature('notifications', ['context/AppContext']),
   frontendFeature('saved', [
