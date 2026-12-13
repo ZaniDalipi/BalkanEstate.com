@@ -49,6 +49,8 @@ const PURE_SHARED = [
   'src/shared/illustrations/types',
   // Floor-plan helpers, the plan listing limits and the property type rules: pure, checked in B6e.
   'src/shared/utils/floorplans', 'src/shared/utils/subscriptionHelpers', 'src/shared/constants/propertyTypes',
+  // Loan maths and 24h clock times (from main, merged after B7): pure, no imports.
+  'src/shared/finance', 'src/shared/utils/clockTime',
 ];
 
 /** The layers of a migrated frontend feature (the blog's layout). */
@@ -116,6 +118,7 @@ const frontendFeature = (feature, legacy = []) => ({
 const MODULES = [
   frontendFeature('blog', ['components/shared/UserAvatar']),
   frontendFeature('calculators', ['components/shared/Footer', 'utils/currency', 'constants']),
+  frontendFeature('financing', ['components/shared/Footer']),
   frontendFeature('valuation', ['components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService']),
   frontendFeature('room-styler', ['constants', 'config/mediaConfig', 'context/AppContext']),
   frontendFeature('videos', ['types']),
@@ -126,7 +129,7 @@ const MODULES = [
   frontendFeature('achievements'),
   frontendFeature('auctions'),
   frontendFeature('open-houses', ['config/mediaConfig']),
-  frontendFeature('listing-events', ['types', 'utils/currency']),
+  frontendFeature('listing-events', ['types', 'utils/currency', 'config/mediaConfig']),
   frontendFeature('listing-sources', ['config/mediaConfig', 'types']),
   frontendFeature('map', [
     'types', 'constants', 'context/AppContext', 'config/mediaConfig', 'config/mapStyles', 'config/cadastreLayers',

@@ -1,14 +1,19 @@
 /** Fields only a daily rental has: check-in and -out, cleaning fee, cancellation policy. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { ClockTimeInput } from '@/src/shared/components/forms/ClockTimeInput';
 import type { ListingData } from '../../../domain/listingForm';
+import type { FieldErrors } from '../../../domain/listingValidation';
 import { inputBaseClasses, labelClasses, selectClasses } from '../form/listingFormStyles';
 import { SelectChevron } from '../form/ListingFormControls';
 import { fieldSetter, LISTING_NS, type SetListingData } from './listingFormState';
 
-const DailyStayFields: React.FC<{ listingData: ListingData; setListingData: SetListingData; currencySymbol: string }> = ({
-    listingData, setListingData, currencySymbol,
-}) => {
+const DailyStayFields: React.FC<{
+    listingData: ListingData;
+    setListingData: SetListingData;
+    currencySymbol: string;
+    fieldErrors: FieldErrors;
+}> = ({ listingData, setListingData, currencySymbol, fieldErrors }) => {
     const { t } = useTranslation(LISTING_NS);
     const set = fieldSetter(setListingData);
     return (
@@ -16,11 +21,11 @@ const DailyStayFields: React.FC<{ listingData: ListingData; setListingData: SetL
             {/* Check-in Time */}
             <div>
                 <label htmlFor="checkInTime" className={`${labelClasses} !text-blue-500`}>{t('rental:form.checkInTime', 'Check-in Time')}</label>
-                <input
-                    type="time"
+                <ClockTimeInput
                     id="checkInTime"
+                    error={fieldErrors.checkInTime}
                     value={listingData.checkInTime}
-                    onChange={(e) => set('checkInTime', e.target.value)}
+                    onChange={(v) => set('checkInTime', v)}
                     className={inputBaseClasses}
                 />
             </div>
@@ -28,11 +33,11 @@ const DailyStayFields: React.FC<{ listingData: ListingData; setListingData: SetL
             {/* Check-out Time */}
             <div>
                 <label htmlFor="checkOutTime" className={`${labelClasses} !text-blue-500`}>{t('rental:form.checkOutTime', 'Check-out Time')}</label>
-                <input
-                    type="time"
+                <ClockTimeInput
                     id="checkOutTime"
+                    error={fieldErrors.checkOutTime}
                     value={listingData.checkOutTime}
-                    onChange={(e) => set('checkOutTime', e.target.value)}
+                    onChange={(v) => set('checkOutTime', v)}
                     className={inputBaseClasses}
                 />
             </div>

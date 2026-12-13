@@ -10,6 +10,7 @@ import { discoverSitemapUrls } from './sitemap';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
 import { cachedPage } from './cachedPage';
+import { pagesToRead } from './pagesToRead';
 import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 
 interface JsonLdAdapterConfig {
@@ -148,17 +149,24 @@ export class JsonLdAdapter implements SourceAdapter {
       urls = urls.filter((u) => !skip.has(u));
     }
 
-    // Report total URL count before starting individual page fetches so the
-    // frontend transitions from "discovering" to "syncing N/total" immediately.
-    options.onProgress?.(urls.length, 0);
-
+    // Report the pages this fetch will read before reading any, so the
+    // frontend moves from "discovering" to "reading X of N" at once. With a
+    // limit that is about `limit` pages, not every URL in the sitemap.
     let fetched = 0;
+    const total = () => pagesToRead(urls.length, limit, fetched, out.length);
+    options.onProgress?.(total(), 0);
+
     for (const url of urls) {
       throwIfCancelled(options.signal);
+      let counted = false;
       try {
         const result = await this.parsePage(url, accepted, requestOpts, options.pageCache);
-        options.onProgress?.(urls.length, ++fetched);
-        if (!result) continue;
+        fetched++;
+        counted = true;
+        if (!result) {
+          options.onProgress?.(total(), fetched);
+          continue;
+        }
         const { jsonLd, detailHtml } = result;
 
         // Build the raw payload. We always include detailHtml so the normalizer's
@@ -172,17 +180,22 @@ export class JsonLdAdapter implements SourceAdapter {
         const ogTitleHit = /<meta[^>]+property=["']og:title["']/i.test(detailHtml);
         const ogPriceHit = /<meta[^>]+property=["'](og:price:amount|product:price:amount)["']/i.test(detailHtml);
         const looksLikeListing = hasJsonLd || (ogTitleHit && (ogPriceHit || /price|cijena|cena|preis/i.test(detailHtml)));
-        if (!looksLikeListing) continue;
+        if (!looksLikeListing) {
+          options.onProgress?.(total(), fetched);
+          continue;
+        }
 
         const id = String(
           (jsonLd && (jsonLd['@id'] ?? jsonLd['identifier'] ?? jsonLd['sku'])) ?? url
         );
         out.push({ id, url, raw });
+        options.onProgress?.(total(), fetched);
         if (limit && out.length >= limit) break;
       } catch (err) {
         if (isJobCancelled(err)) throw err;
         // skip failed page; orchestrator records per-listing failures
-        options.onProgress?.(urls.length, ++fetched);
+        if (!counted) fetched++; // a page that failed to load still counts as read
+        options.onProgress?.(total(), fetched);
       }
     }
 

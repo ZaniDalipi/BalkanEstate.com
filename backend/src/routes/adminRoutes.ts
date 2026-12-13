@@ -775,7 +775,7 @@ router.post(
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
 
-      const { uploadImage } = await import('../services/mediaService');
+      const { uploadMedia } = await import('../services/mediaService');
       // Portrait: the corridor card is 18:25 and a card fills a large part of
       // the frame as it exits, so a small upload would visibly soften there.
       //
@@ -786,9 +786,7 @@ router.post(
       // reached the screen. 2200 matches what the frontend will now ask for at
       // most, and `preserveQuality` stops the master being re-compressed on
       // the way in — it is compressed again on every delivery anyway.
-      const result = await uploadImage(req.file.buffer, {
-        userId: (req as any).user._id.toString(),
-        type: 'listing' as any,
+      const result = await uploadMedia(req.file.buffer, 'destination', {}, {
         maxWidth: 2200,
         maxHeight: 3056, // 2200 / (18/25), so a portrait upload is never squeezed
         preserveQuality: true,
@@ -982,15 +980,13 @@ router.post(
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
 
-      const { uploadImage } = await import('../services/mediaService');
+      const { uploadMedia } = await import('../services/mediaService');
       // Portrait master: the gallery panel is a tall column — roughly 4:5 when
       // expanded on a desktop and far narrower when collapsed — and it is
       // always `object-cover`, so a landscape master would lose its sides. The
       // ceiling covers an expanded panel on a high-DPI screen without storing
       // more than the largest delivery ever asks for.
-      const result = await uploadImage(req.file.buffer, {
-        userId: (req as any).user._id.toString(),
-        type: 'listing' as any,
+      const result = await uploadMedia(req.file.buffer, 'city', {}, {
         maxWidth: 1600,
         maxHeight: 2000, // 4:5, so a portrait upload is never squeezed
         preserveQuality: true,
@@ -1074,13 +1070,11 @@ router.post(
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
 
-      const { uploadImage } = await import('../services/mediaService');
+      const { uploadMedia } = await import('../services/mediaService');
       // Landscape master: these appear as a wide hero (1200x500) and as card
       // headers (800x400), always `object-cover`, so a portrait upload would
       // lose its top and bottom.
-      const result = await uploadImage(req.file.buffer, {
-        userId: (req as any).user._id.toString(),
-        type: 'listing' as any,
+      const result = await uploadMedia(req.file.buffer, 'city', {}, {
         maxWidth: 2000,
         maxHeight: 1250, // 16:10, so a landscape upload is never squeezed
         preserveQuality: true,
@@ -1252,10 +1246,14 @@ router.post('/cities', logAdminAction('ENSURE_CITY_DIRECTORY_ENTRY'), async (req
 
     const CityMarketData = (await import('../models/CityMarketData')).default;
 
-    const existing = await CityMarketData.findOne({
-      city: new RegExp(`^${escapeRegex(city)}$`, 'i'),
-      country: new RegExp(`^${escapeRegex(country)}$`, 'i'),
-    });
+    // Same city whatever the case or accents: "Vlorë" is the seeded "Vlore".
+    const { cityKey } = await import('../utils/cityDedupe');
+    const wanted = cityKey(city, country);
+    const inCountry = await CityMarketData.find(
+      { country: new RegExp(`^${escapeRegex(country)}$`, 'i') },
+      { city: 1, country: 1 },
+    ).lean();
+    const existing = inCountry.find(c => cityKey(c.city, c.country) === wanted) ?? null;
     if (existing) { res.json({ city: { city: existing.city, country: existing.country }, created: false }); return; }
 
     const created = await CityMarketData.create({

@@ -27,17 +27,17 @@ export const UnlockBuildingNotice: React.FC<UnlockBuildingNoticeProps> = ({ deve
       <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
       <p className="min-w-0 flex-1">
         {needPass
-          ? t('billing.limit.needPass', { limit: billing.buildings.limit, defaultValue: 'This residence has its {{limit}} buildings. More buildings are added to a Residence Pass.' })
-          : t('billing.limit.reached', { limit: billing.buildings.limit, defaultValue: 'This residence has all {{limit}} of its buildings.' })}
+          ? t('billing.limit.needPass', { limit: billing.buildings.limit, defaultValue: 'This project has its {{limit}} buildings. More buildings are added to a Project Pass.' })
+          : t('billing.limit.reached', { limit: billing.buildings.limit, defaultValue: 'This project has all {{limit}} of its buildings.' })}
       </p>
       {canBuy ? (
         <Button className="min-h-[44px]" onClick={() => setBuying(needPass ? 'pass' : 'extra_building')}>
           {needPass
-            ? t('billing.buyPass', 'Buy Residence Pass')
+            ? t('billing.buyPass', 'Buy Project Pass')
             : t('billing.unlockOne', { price: formatCharge(billing.prices.extraBuilding.unitPrice), defaultValue: 'Unlock 1 more building · {{price}}' })}
         </Button>
       ) : (
-        <span className="text-amber-800">{t('billing.askOwnerBuildings', 'Ask the residence owner to unlock more buildings.')}</span>
+        <span className="text-amber-800">{t('billing.askOwnerBuildings', 'Ask the project owner to unlock more buildings.')}</span>
       )}
       {buying && <BuyResidenceDialog developmentId={developmentId} kind={buying} billing={billing} onClose={() => setBuying(null)} />}
     </div>

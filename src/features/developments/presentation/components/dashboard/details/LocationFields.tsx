@@ -90,7 +90,7 @@ export const LocationFields: React.FC<LocationFieldsProps> = ({ value, onChange,
             disabled={disabled}
           />
           <p className="text-sm text-slate-600 sm:col-span-2">
-            {t('details.coordinatesHelper', 'Filled in from the city. Drag the pin on the map, or type them, to place the residence exactly.')}
+            {t('details.coordinatesHelper', 'Filled in from the city. Drag the pin on the map, or type them, to place the project exactly.')}
           </p>
         </div>
       )}

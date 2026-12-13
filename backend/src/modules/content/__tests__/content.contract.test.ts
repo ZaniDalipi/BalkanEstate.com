@@ -333,13 +333,13 @@ describe('admin articles API', () => {
     expect(none.status).toBe(400);
     expect(none.body).toEqual({ message: 'No image file provided' });
 
-    const upload = jest.spyOn(mediaService, 'uploadImage')
+    const upload = jest.spyOn(mediaService, 'uploadMedia')
       .mockResolvedValue({ url: 'https://media.example/a.webp', publicId: 'articles/a' } as never);
     const ok = await asAdmin(request(app).post('/api/admin/articles/upload-image'))
       .attach('image', Buffer.from('fake-png'), { filename: 'a.png', contentType: 'image/png' });
     expect(ok.status).toBe(200);
     expect(ok.body).toEqual({ url: 'https://media.example/a.webp', publicId: 'articles/a' });
-    expect(upload).toHaveBeenCalledWith(expect.any(Buffer), expect.objectContaining({ type: 'listing', maxWidth: 1920, maxHeight: 1080 }));
+    expect(upload).toHaveBeenCalledWith(expect.any(Buffer), 'site-content', {}, { maxWidth: 1920, maxHeight: 1080 });
   });
 });
 

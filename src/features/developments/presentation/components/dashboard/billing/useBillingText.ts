@@ -13,8 +13,8 @@ export const COUPON_REASON_TEXT: Record<string, string> = {
   usedUp: 'This code has been used up.',
   alreadyUsed: 'You have already used this code.',
   minimum: 'This code needs a purchase of at least {{min}}.',
-  otherPlan: 'This code is for another plan, not for residences.',
-  notResidence: 'This code is not valid for residences.',
+  otherPlan: 'This code is for another plan, not for new-build projects.',
+  notResidence: 'This code is not valid for new-build projects.',
 };
 
 /** Wording for the Residence Pass: state names, the countdown line and refusals. */
@@ -30,7 +30,7 @@ export function useBillingText() {
       ({
         none: t('billing.state.none', 'Not published yet'),
         trial: t('billing.state.trial', 'Free trial'),
-        active: t('billing.state.active', 'Residence Pass'),
+        active: t('billing.state.active', 'Project Pass'),
         included: t('billing.state.included', 'Included in your plan'),
         agency: t('billing.state.agency', 'Free with your agency plan'),
         expired: t('billing.state.expired', 'Trial ended'),
@@ -45,11 +45,11 @@ export function useBillingText() {
         case 'none':
           // No trial left for this one (another is on trial, or all are used): don't promise it.
           if (b.publish.allowed && b.publish.usesAgencyFree) {
-            return t('billing.hint.agencyFree', { left: b.agency?.left ?? 1, defaultValue: 'Publishing uses one of your agency’s free residences this year ({{left}} left).' });
+            return t('billing.hint.agencyFree', { left: b.agency?.left ?? 1, defaultValue: 'Publishing uses one of your agency’s free projects this year ({{left}} left).' });
           }
           return b.publish.allowed
             ? t('billing.hint.none', { days: b.terms.trialDays, defaultValue: 'Publishing starts a free {{days}}-day trial.' })
-            : t('billing.hint.noTrial', 'Publishing this residence needs a Residence Pass.');
+            : t('billing.hint.noTrial', 'Publishing this project needs a Project Pass.');
         case 'trial':
           return t('billing.hint.trial', {
             count: b.daysLeft ?? 0,
@@ -65,7 +65,7 @@ export function useBillingText() {
             ? t('billing.hint.agencyGrace', { date: day(b.agencyUntil ?? null), defaultValue: 'Your agency subscription has ended. Public until {{date}}; renew to keep it online.' })
             : t('billing.hint.agency', 'Free while your agency subscription is active.');
         default:
-          return t('billing.hint.expired', 'Buyers can’t see this residence. Buy a pass to put it back online.');
+          return t('billing.hint.expired', 'Buyers can’t see this project. Buy a pass to put it back online.');
       }
     },
     [t, day]
@@ -75,13 +75,13 @@ export function useBillingText() {
     (r: BillingRefusal) => {
       switch (r.code) {
         case 'PASS_REQUIRED':
-          return t('billing.refusal.passRequired', 'The free trial has ended. Buy a Residence Pass to publish.');
+          return t('billing.refusal.passRequired', 'The free trial has ended. Buy a Project Pass to publish.');
         case 'TRIAL_IN_PROGRESS':
-          return t('billing.refusal.trialInProgress', 'Another of your residences is on its free trial. Buy a pass to publish this one now.');
+          return t('billing.refusal.trialInProgress', 'Another of your projects is on its free trial. Buy a pass to publish this one now.');
         case 'TRIAL_LIMIT':
           return t('billing.refusal.trialLimit', 'You have used all your free trials. Buy a pass to publish.');
         case 'BUILDING_LIMIT':
-          return t('billing.refusal.buildingLimit', { limit: r.limit ?? 5, defaultValue: 'This residence can have {{limit}} buildings. Unlock more to add another.' });
+          return t('billing.refusal.buildingLimit', { limit: r.limit ?? 5, defaultValue: 'This project can have {{limit}} buildings. Unlock more to add another.' });
         case 'PAYMENT_NOT_CONFIGURED':
           return r.amount
             ? t('billing.refusal.paymentSoonAmount', { amount: formatCharge(r.amount), defaultValue: '{{amount}} is still due. Payment is agreed with us directly; enter a code that covers it.' })
@@ -89,9 +89,9 @@ export function useBillingText() {
         case 'COUPON_INVALID':
           return r.reason && COUPON_REASON_TEXT[r.reason]
             ? t(`billing.refusal.coupon.${r.reason}`, { min: r.min !== undefined ? formatCharge(r.min) : '', defaultValue: COUPON_REASON_TEXT[r.reason] })
-            : t('billing.refusal.couponInvalid', 'This code is not valid for residences.');
+            : t('billing.refusal.couponInvalid', 'This code is not valid for new-build projects.');
         default:
-          return t('billing.refusal.couponInvalid', 'This code is not valid for residences.');
+          return t('billing.refusal.couponInvalid', 'This code is not valid for new-build projects.');
       }
     },
     [t]

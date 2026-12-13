@@ -6,7 +6,7 @@ import type { ResidenceCodeDiscountType, ResidenceCodeFilter, ResidenceCodeKind,
 export function useResidenceCodeText() {
   const { t, i18n } = useTranslation(['admin']);
   const kindLabel = useCallback(
-    (k: ResidenceCodeKind) => (k === 'pass' ? t('admin:residenceCodes.kind.pass', 'Residence Pass') : t('admin:residenceCodes.kind.extra_building', 'Extra buildings')),
+    (k: ResidenceCodeKind) => (k === 'pass' ? t('admin:residenceCodes.kind.pass', 'Project Pass') : t('admin:residenceCodes.kind.extra_building', 'Extra buildings')),
     [t]
   );
   const statusLabel = useCallback(

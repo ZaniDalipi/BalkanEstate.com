@@ -3,10 +3,14 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { Button } from '@/components/ui/liquid-glass-button';
+import { ClockTimeInput } from '@/src/shared/components/forms/ClockTimeInput';
+import { fieldAnchorId } from '../../../domain/listingValidation';
 import { LISTING_NS, type ListingFormState } from './listingFormState';
 
 type Props = Pick<ListingFormState, 'handleVisitAvailabilityChange' | 'handleVisitDayToggle'> & {
     availability: ListingFormState['listingData']['visitAvailability'];
+    /** The hours are not real 24-hour times or end before they start. */
+    error?: string;
 };
 
 /** Monday first; the value is the JS weekday (Sunday = 0). */
@@ -22,7 +26,7 @@ const WEEK = [
 
 const SLOT_MINUTES = [15, 30, 45, 60] as const;
 
-const VisitAvailabilityFields: React.FC<Props> = ({ availability, handleVisitAvailabilityChange, handleVisitDayToggle }) => {
+const VisitAvailabilityFields: React.FC<Props> = ({ availability, handleVisitAvailabilityChange, handleVisitDayToggle, error }) => {
     const { t } = useTranslation(LISTING_NS);
     return (
         <fieldset className="space-y-4 glass-fieldset border-amber-200">
@@ -68,22 +72,23 @@ const VisitAvailabilityFields: React.FC<Props> = ({ availability, handleVisitAva
                     </div>
 
                     {/* Time Range */}
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div id={fieldAnchorId('visitAvailability')} className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                         <div>
-                            <label className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.startTime', 'Start Time')}</label>
-                            <input
-                                type="time"
+                            <label htmlFor="visit-startTime" className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.startTime', 'Start Time')}</label>
+                            <ClockTimeInput
+                                id="visit-startTime"
                                 value={availability.startTime}
-                                onChange={(e) => handleVisitAvailabilityChange({ startTime: e.target.value })}
+                                onChange={(v) => handleVisitAvailabilityChange({ startTime: v })}
                                 className="glass-input w-full px-3 py-2 text-sm"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.endTime', 'End Time')}</label>
-                            <input
-                                type="time"
+                            <label htmlFor="visit-endTime" className="block text-xs font-medium text-gray-400 mb-1">{t('seller:createListing.visitAvailability.endTime', 'End Time')}</label>
+                            <ClockTimeInput
+                                id="visit-endTime"
                                 value={availability.endTime}
-                                onChange={(e) => handleVisitAvailabilityChange({ endTime: e.target.value })}
+                                onChange={(v) => handleVisitAvailabilityChange({ endTime: v })}
+                                error={error}
                                 className="glass-input w-full px-3 py-2 text-sm"
                             />
                         </div>

@@ -15,3 +15,5 @@ export { usePublicDevelopments } from './presentation/hooks/useDevelopments';
 export type { Development } from './domain/types';
 export { residencePhotos } from './domain/residencePhotos';
 export { residenceUpPath } from './domain/residenceUpPath';
+export { refreshResidenceViews } from './presentation/hooks/refreshResidenceViews';
+export { formatPrice } from './domain/format';

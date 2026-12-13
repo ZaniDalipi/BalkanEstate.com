@@ -270,7 +270,7 @@ export const PRODUCTS = [
       'Unlimited generate insights for all agents',
       'Dedicated account manager',
       'Team dashboard & analytics',
-      '{residencesPerYear} free residence per year',
+      '{residencesPerYear} free new-build project per year',
     ],
     // Residences: free residences per subscription year (edit here or in the admin pricing screen)
     residencesPerYear: 1,
@@ -406,8 +406,8 @@ export const PRODUCTS = [
   // ============================================================================
   {
     productId: 'residence_pass_yearly',
-    name: 'Residence Pass',
-    description: 'Keeps one residence public for 12 months, with 5 buildings included.',
+    name: 'Project Pass',
+    description: 'Keeps one new-build project public for 12 months, with 5 buildings included.',
     type: 'non_consumable' as const,
     tier: 'residence' as const,
     price: 149,
@@ -439,14 +439,14 @@ export const PRODUCTS = [
   {
     productId: 'residence_extra_building_yearly',
     name: 'Extra Building',
-    description: 'One more building in a residence, for the rest of its pass period.',
+    description: 'One more building in a project, for the rest of its pass period.',
     type: 'non_consumable' as const,
     tier: 'residence' as const,
     price: 29,
     currency: 'EUR',
     billingPeriod: 'yearly' as const,
     durationDays: 365,
-    features: ['One more building', 'Renews with the Residence Pass'],
+    features: ['One more building', 'Renews with the Project Pass'],
     targetRole: 'all' as const,
     displayOrder: 51,
     highlighted: false,

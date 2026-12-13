@@ -1268,7 +1268,8 @@
       "auctionUrlRequired": "Shtoni lidhjen ku njerëzit mund të ofertojnë online",
       "auctionPrice": "Shkruani çmimin fillestar si numër, ose lëreni bosh",
       "auctionServer": "Të dhënat e ankandit nuk mund të ruhen kështu. Kontrollojini dhe publikoni përsëri.",
-      "auctionDateInvalid": "Shkruani datën si dd/mm/vvvv"
+      "auctionDateInvalid": "Shkruani datën si dd/mm/vvvv",
+      "auctionServerSave": "Të dhënat e ankandit nuk mund të ruhen kështu. Kontrolloji dhe provo përsëri."
     },
     "announce": {
       "close": "Mbyll këtë mesazh",
@@ -1281,6 +1282,22 @@
       "never": "Mos e shfaq më"
     },
     "homeWeekTitle": "Ditë të hapura këtë javë",
-    "homeWeekSubtitle": "{{range}} · ejani, pa takim paraprak."
+    "homeWeekSubtitle": "{{range}} · ejani, pa takim paraprak.",
+    "saveAuction": "Ruaj ankandin",
+    "savingAuction": "Po ruhet…",
+    "auctionSaved": "Ankandi u ruajt. Blerësit e shohin në shpallje, në kërkim dhe në hartë.",
+    "auctionRemoved": "Ankandi u hoq nga shpallja.",
+    "retry": "Provo përsëri",
+    "homeAuctionsTitle": "Ankande të ardhshme",
+    "homeAuctionsSubtitle": "Shtëpi që dalin në ankand në {{count}} ditët e ardhshme, më të afërtat së pari.",
+    "nearby": {
+      "close": "Mbyll",
+      "openHouseBadge": "Ditë e hapur pranë teje",
+      "auctionBadge": "Ankand pranë teje",
+      "openHouseBody": "E hapur për vizitë {{day}}, {{time}}. Eja, pa takim paraprak. {{place}} · {{distance}} km larg teje.",
+      "auctionBody": "Del në ankand {{day}} në orën {{time}}. {{place}} · {{distance}} km larg teje.",
+      "seeHome": "Shiko shtëpinë",
+      "notNow": "Jo tani"
+    }
   }
 }

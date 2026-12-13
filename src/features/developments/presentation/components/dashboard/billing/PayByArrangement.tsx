@@ -23,7 +23,7 @@ export const PayByArrangement: React.FC<PayByArrangementProps> = ({ developmentI
   const email = CONTACT_CONFIG.email.sales;
   const link = typeof window === 'undefined' ? '' : `${window.location.origin}${paths.developmentManage(developmentId)}`;
   const subject = `${item} · BalkanEstate`;
-  const body = t('billing.arrange.mailBody', { item, price, link, defaultValue: 'Hello,\n\nI would like to buy: {{item}} ({{price}}).\nResidence: {{link}}\n\nThank you.' });
+  const body = t('billing.arrange.mailBody', { item, price, link, defaultValue: 'Hello,\n\nI would like to buy: {{item}} ({{price}}).\nProject: {{link}}\n\nThank you.' });
   const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const [copy, setCopy] = useState<'idle' | 'done' | 'failed'>('idle');
   const copyAddress = async () => {

@@ -25,7 +25,7 @@ export const ActivityPanel: React.FC<ActivityPanelProps> = ({ developmentId }) =
     <section aria-labelledby="activity-heading" className="space-y-4">
       <div>
         <h2 id="activity-heading" className="text-base font-semibold text-slate-900">{t('activity.title', 'Activity')}</h2>
-        <p className="mt-1 text-sm text-slate-600">{t('activity.subtitle', 'Every change your team made to this residence, newest first.')}</p>
+        <p className="mt-1 text-sm text-slate-600">{t('activity.subtitle', 'Every change your team made to this project, newest first.')}</p>
       </div>
       <ActivityFilterChips value={family} onChange={setFamily} />
       {log.isLoading ? (

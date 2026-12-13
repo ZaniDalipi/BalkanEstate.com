@@ -115,5 +115,5 @@ export const articleService = {
     await article.deleteOne();
   },
 
-  uploadImage: (buffer: Buffer, userId: string) => mediaGateway.uploadArticleImage(buffer, userId),
+  uploadImage: (buffer: Buffer) => mediaGateway.uploadArticleImage(buffer),
 };

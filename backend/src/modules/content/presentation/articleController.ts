@@ -77,5 +77,5 @@ export const adminUploadImage = handle(async (req, res) => {
     res.status(400).json({ message: 'No image file provided' });
     return;
   }
-  res.json(await articleService.uploadImage(req.file.buffer, userId(req).toString()));
-}, 'Failed to upload image', { exposeError: true });
+  res.json(await articleService.uploadImage(req.file.buffer));
+}, 'Failed to upload image');

@@ -32,6 +32,7 @@ backend/.env.staging
 backend/.env.production
 backend/.env.secrets
 
+.har
 # Generated secret files (NEVER commit these!)
 secrets-*.txt
 *.secrets

@@ -38,7 +38,7 @@ const SidebarLinks: React.FC<SidebarLinksProps> = ({ collapsed, onCollapsedChang
     <div className="border-t border-gray-800 p-3 space-y-1">
       <SidebarLink
         collapsed={collapsed}
-        label={t('agencyDashboard:sidebar.residences', 'Residences')}
+        label={t('agencyDashboard:sidebar.residences', 'Developments & residences')}
         icon={<SoftIcon name="building" className="w-6 h-6" />}
         tone="text-indigo-300 hover:bg-indigo-900/30 hover:text-indigo-200"
         onClick={() => navigate(paths.developmentsDashboard())}

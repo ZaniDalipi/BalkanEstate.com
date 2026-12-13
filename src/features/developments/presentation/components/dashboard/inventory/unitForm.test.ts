@@ -19,6 +19,18 @@ const UNIT = {
 } as DevelopmentUnit;
 
 describe('unitForm', () => {
+  it('saves a villa’s storeys as a whole number from 1 to 10, and clears them with null', () => {
+    const f = unitToForm({ ...UNIT, storeys: 2 });
+    expect(f.storeys).toBe('2');
+    expect(diffUnitForm(f, { ...f, storeys: '3' })).toEqual({ storeys: 3 });
+    expect(diffUnitForm(f, { ...f, storeys: '' })).toEqual({ storeys: null });
+    expect(validateUnitForm({ ...f, storeys: '0' }).storeys).toBe('storeysRange');
+    expect(validateUnitForm({ ...f, storeys: '11' }).storeys).toBe('storeysRange');
+    expect(validateUnitForm({ ...f, storeys: '1.5' }).storeys).toBe('integer');
+    expect(validateUnitForm({ ...f, storeys: '10' }).storeys).toBeUndefined();
+    expect(validateUnitForm({ ...f, storeys: '' }).storeys).toBeUndefined();
+  });
+
   it('produces an empty patch for an untouched form', () => {
     const f = unitToForm(UNIT);
     expect(diffUnitForm(f, { ...f })).toEqual({});

@@ -34,6 +34,7 @@ import {
   type UnitAvailability,
 } from '../../config/developments';
 import { recomputeDevelopmentStats, ValidationError } from './developmentService';
+import { checkUnitStoreys } from './unitStoreys';
 import { AuthorizationError, NotFoundError } from './developmentListingService';
 import { requireRefInDevelopment, toObjectId } from './developmentRefs';
 import { recordDevelopmentAudit, diffFields } from './developmentAudit';
@@ -45,6 +46,8 @@ import { assertTypeChangeKeepsLinks, resolveLinkedUnits, unlinkEverywhere, UnitL
 import { applyToLinkedUnits, linkedIdsOf, parseAlsoLinked } from './linkedAvailability';
 import { tourUrlProblem } from './unitTour';
 import { assertUnitPhotoSpots } from './unitPhotoSpots';
+import { isGalleryPermutation } from './residenceGallery';
+import { checkKindChange } from './buildingKind';
 
 const log = createLogger('UnitAdminService');
 
@@ -328,6 +331,7 @@ const UPDATABLE_FIELDS = [
   'floorId',
   'entranceId',
   ...NUMBER_FIELDS,
+  'storeys',
   'orientation',
   'viewType',
   'description',
@@ -386,7 +390,10 @@ export const updateUnit = async (params: UpdateUnitParams): Promise<DashboardUni
 
   for (const field of touched) {
     const value = body[field];
-    if ((NUMBER_FIELDS as readonly string[]).includes(field)) {
+    if (field === 'storeys') {
+      if (value === null) $unset.storeys = '';
+      else $set.storeys = checkUnitStoreys(value);
+    } else if ((NUMBER_FIELDS as readonly string[]).includes(field)) {
       if (value === null) $unset[field] = '';
       else if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
         throw new ValidationError(`${field} must be a non-negative number or null`, { code: 'FIELD_NOT_NUMBER', field });
@@ -899,7 +906,7 @@ const finiteNumber = (value: unknown, field: string): number => {
   return value;
 };
 
-const BUILDING_FIELDS = ['name', 'code', 'description', 'totalFloors', 'basementLevels', 'order'] as const;
+const BUILDING_FIELDS = ['name', 'code', 'kind', 'description', 'totalFloors', 'basementLevels', 'order'] as const;
 
 export const MAX_UNIT_GALLERY = 30;
 
@@ -1003,6 +1010,45 @@ export const removeUnitGalleryImage = async (params: {
     targetType: 'unit',
     targetId: updated._id as mongoose.Types.ObjectId,
     metadata: { gallery: { removed: 1 } },
+  });
+  return toDashboardUnit(developmentId, updated);
+};
+
+/**
+ * Put the unit's gallery in a new order: `urls` lists every photo once.
+ * Each photo keeps everything it has (its place on the plan included). The
+ * write is guarded on the gallery as it was read, so a photo added or removed
+ * meanwhile turns it into a refusal to reload instead of a lost photo.
+ */
+export const reorderUnitGallery = async (params: {
+  development: IDevelopment;
+  actorId: Id;
+  unitId: unknown;
+  urls: unknown;
+}): Promise<DashboardUnitJSON> => {
+  const { development, actorId, urls } = params;
+  const developmentId = development._id as mongoose.Types.ObjectId;
+  const unit = await requireRefInDevelopment(DevelopmentUnit, params.unitId, developmentId, 'unitId');
+  const gallery = unit.gallery ?? [];
+  if (!isGalleryPermutation(urls, gallery)) {
+    throw new ValidationError('The order must list every photo of the unit once', { code: 'GALLERY_ORDER_INVALID', field: 'urls' });
+  }
+  if (urls.every((u, i) => u === gallery[i].url)) return toDashboardUnit(developmentId, unit);
+  const plain = (unit.toObject().gallery ?? []) as Array<{ url: string }>;
+  const byUrl = new Map(plain.map((g) => [g.url, g]));
+  const updated = await DevelopmentUnit.findOneAndUpdate(
+    { _id: unit._id, developmentId, deletedAt: LIVE, 'gallery.url': { $all: urls }, gallery: { $size: gallery.length } },
+    { $set: { gallery: urls.map((u) => byUrl.get(u)) } },
+    { new: true, runValidators: true }
+  );
+  if (!updated) throw new ValidationError('The photos changed meanwhile; reload and try again', { code: 'GALLERY_ORDER_INVALID', field: 'urls' });
+  await recordDevelopmentAudit({
+    developmentId,
+    action: 'unit.update',
+    actorId,
+    targetType: 'unit',
+    targetId: updated._id as mongoose.Types.ObjectId,
+    metadata: { gallery: { reordered: true } },
   });
   return toDashboardUnit(developmentId, updated);
 };
@@ -1113,6 +1159,7 @@ export const updateBuilding = async (params: {
     else if (f === 'description') optString(v, f, 5000, $set, $unset);
     else if (f === 'totalFloors' || f === 'basementLevels') optCount(v, f, $set, $unset);
     else if (f === 'order') $set.order = finiteNumber(v, 'order');
+    else if (f === 'kind') $set.kind = await checkKindChange(building, v);
   }
   const update: mongoose.UpdateQuery<IDevelopmentBuilding> = {};
   if (Object.keys($set).length) update.$set = $set;

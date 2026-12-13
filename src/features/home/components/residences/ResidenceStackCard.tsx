@@ -5,7 +5,7 @@ import { imageSrcSet, optimizeImageUrl } from '@/config/mediaConfig';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import type { Development } from '@/src/features/developments';
-import { residencePhotos } from '@/src/features/developments';
+import { formatPrice, residencePhotos } from '@/src/features/developments';
 
 /**
  * A residence as a big photo card for the home page stack: its cover (or
@@ -50,6 +50,7 @@ export const ResidenceStackCard: React.FC<{ development: Development }> = ({ dev
           <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
           {[d.city, d.country].filter(Boolean).join(', ')}
           {d.builder?.name && <span className="text-white/70"> · {t('home:residences.builtBy', { name: d.builder.name, defaultValue: 'Built by {{name}}' })}</span>}
+          {d.priceFrom ? <span className="text-white/70"> · {t('developments:immersive.priceFrom', { price: formatPrice(d.priceFrom), defaultValue: 'From {{price}}' })}</span> : null}
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           {units > 0 && (
@@ -58,7 +59,7 @@ export const ResidenceStackCard: React.FC<{ development: Development }> = ({ dev
             </span>
           )}
           <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-lg transition-transform group-hover:translate-x-0.5">
-            {t('home:residences.explore', 'Explore residence')}
+            {t('home:residences.explore', 'Explore project')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </div>

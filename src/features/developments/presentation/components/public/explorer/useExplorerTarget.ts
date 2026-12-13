@@ -38,7 +38,7 @@ export function useExplorerTarget({ slug, residenceName, nav, buildings, floors 
   const viewIndex = Math.max(0, views.findIndex((v) => v.viewKey === nav.view));
 
   const crumbs: Crumb[] = [];
-  if (!rootEmpty) crumbs.push({ key: 'residence', label: residenceName || t('explorer.residence', 'Residence') });
+  if (!rootEmpty) crumbs.push({ key: 'residence', label: residenceName || t('explorer.residence', 'Project') });
   if (buildingId) crumbs.push({ key: `b:${buildingId}`, label: building?.name ?? t('scene.linkTypes.building', 'Building') });
   if (nav.floor) crumbs.push({ key: `f:${nav.floor}`, label: floor?.label ?? t('scene.linkTypes.floor', 'Floor') });
 

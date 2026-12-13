@@ -13,7 +13,7 @@ export function useBudgetText() {
       if (!pick.bargain || pick.belowPct === null || !ref) return null;
       return ref.kind === 'location' && ref.place
         ? t('budget.bargainLocation', { pct: pick.belowPct, place: ref.place, defaultValue: '{{pct}}% below the {{place}} average per m²' })
-        : t('budget.bargainResidence', { pct: pick.belowPct, defaultValue: '{{pct}}% below this residence’s average per m²' });
+        : t('budget.bargainResidence', { pct: pick.belowPct, defaultValue: '{{pct}}% below this project’s average per m²' });
     },
     [t]
   );

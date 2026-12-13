@@ -46,7 +46,7 @@ export const LocationPinMap: React.FC<LocationPinMapProps> = ({ value, onChange,
           city={value.city}
           cityLat={city?.lat}
           cityLng={city?.lng}
-          title={t('details.pinTitle', 'Pin the residence on the map')}
+          title={t('details.pinTitle', 'Pin the project on the map')}
           onLocationChange={(nextLat, nextLng) => onChange({ lat: formatCoordinate(nextLat), lng: formatCoordinate(nextLng) })}
           // Fill the address from the pin only while it is empty or still the city default.
           onAddressChange={(address) => {

@@ -17,7 +17,7 @@ interface MilestonePhotoPickerProps {
 export const MilestonePhotoPicker: React.FC<MilestonePhotoPickerProps> = ({ photos, value, onChange, error, index }) => {
   const { t } = useTranslation('developments');
   if (photos.length === 0) {
-    return <p className="text-xs text-slate-500">{t('profile.milestones.noPhotos', 'Add photos to the residence gallery to show them here.')}</p>;
+    return <p className="text-xs text-slate-500">{t('profile.milestones.noPhotos', 'Add photos to the project gallery to show them here.')}</p>;
   }
   const option = (url: string, i: number) => (
     <button

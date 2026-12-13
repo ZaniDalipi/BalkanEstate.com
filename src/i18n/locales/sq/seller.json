@@ -343,7 +343,10 @@
       "endTime": "Ora e mbarimit",
       "slotDuration": "Kohëzgjatja e terminit",
       "notes": "Shënime për vizitorët",
-      "notesPlaceholder": "p.sh., Bini ziles te porta, ka parkim..."
+      "notesPlaceholder": "p.sh., Bini ziles te porta, ka parkim...",
+      "endBeforeStart": "Ora e mbarimit duhet të jetë pas orës së fillimit",
+      "noRoomForSlot": "Lër vend për të paktën një vizitë midis orës së fillimit dhe mbarimit",
+      "pickDay": "Zgjidh të paktën një ditë për vizita"
     },
     "imageTags": {
       "exterior": "Jashtë",

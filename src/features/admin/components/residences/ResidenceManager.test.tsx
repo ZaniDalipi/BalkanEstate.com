@@ -52,7 +52,7 @@ describe('ResidenceManager', () => {
     const card = await firstCard();
     expect(card.getByText('Aurora Residence')).toBeInTheDocument();
     expect(card.getAllByText('Agency free').length).toBeGreaterThan(0);
-    expect(card.getByRole('button', { name: 'Agency residences' })).toBeInTheDocument();
+    expect(card.getByRole('button', { name: 'Agency projects' })).toBeInTheDocument();
   });
 
   it('shows an error with a retry when the list fails', async () => {
@@ -60,7 +60,7 @@ describe('ResidenceManager', () => {
     renderIt();
     const alert = await screen.findByRole('alert');
     fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }));
-    expect(await screen.findByText('No residences match.')).toBeInTheDocument();
+    expect(await screen.findByText('No projects match.')).toBeInTheDocument();
   });
 
   it('refuses a building limit below the buildings already there, then saves a valid one', async () => {
@@ -90,7 +90,7 @@ describe('ResidenceManager', () => {
     fireEvent.click((await firstCard()).getByRole('button', { name: 'Give pass' }));
     const dialog = await screen.findByRole('dialog');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Give pass' }));
-    expect(await within(dialog).findByRole('alert')).toHaveTextContent('This residence no longer exists. Reload the page.');
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('This project no longer exists. Reload the page.');
     expect(api.grantResidencePass).toHaveBeenCalledWith('r1', { months: 12, note: undefined });
   });
 

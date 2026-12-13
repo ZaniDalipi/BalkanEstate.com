@@ -3,6 +3,7 @@
  * elsewhere (bank, notary, auction house); we only show when and how.
  */
 import type { RuleResult } from '../openHouse/openHouseRules';
+import { withHttps } from '../../utils/withHttps';
 
 export const AUCTION_MAX_LEAD_MS = 366 * 24 * 60 * 60 * 1000;
 export const AUCTION_MAX_LENGTH_MS = 14 * 24 * 60 * 60 * 1000;
@@ -73,7 +74,9 @@ export function parseAuction(raw: unknown, now: Date, existingStartsAt?: Date): 
   }
 
   const location = text(input.location, 300);
-  const url = text(input.url, 500);
+  const typedUrl = text(input.url, 500);
+  // A link typed without its scheme gets https:// in front.
+  const url = typedUrl ? withHttps(typedUrl) : typedUrl;
   const depositNote = text(input.depositNote, 500);
   if (location === null || url === null || depositNote === null) return { ok: false, error: 'Auction details must be text' };
   if (url && !isHttpUrl(url)) return { ok: false, error: 'The auction link must start with http:// or https://' };

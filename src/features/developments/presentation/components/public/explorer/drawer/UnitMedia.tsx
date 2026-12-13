@@ -68,7 +68,8 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
         </div>
       )}
       {(thumbs.length > 0 || unit.floorplan?.url) && (
-        <div className="flex gap-2 overflow-x-auto px-4 pb-1 pt-3">
+        <div className="-mb-5 flex gap-2 overflow-x-auto px-4 pb-6 pt-3">
+          {/* A scrolling row clips what spills out of it: room below for the pills' shadow (it reaches ~18px), taken back with the negative margin. */}
           {thumbs.map((url, i) => (
             <button key={url} type="button" onClick={() => open({ kind: 'photos', index: i + 1 })} className="shrink-0 overflow-hidden rounded-2xl ring-1 ring-slate-900/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label={`${t('explorer.drawer.photo', 'Photo')} ${i + 2}`}>
               <img src={optimizeImageUrl(url, { width: 160 })} alt="" className="h-14 w-20 object-cover" loading="lazy" />
@@ -95,7 +96,7 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
             {viewer.kind === 'photos' ? (
               <ImageViewerModal images={photos.map((url) => ({ url, tag: 'other' }))} startIndex={viewer.index} onClose={close} propertyId={unit.primaryListingId} />
             ) : (
-              <FloorPlanViewerModal floors={[{ url: unit.floorplan!.url, label: t('explorer.drawer.floorplan', 'Floor plan') }]} photos={planViewerPhotos(all)} onClose={close} title={`${t('explorer.apt', 'Apt')} ${unit.unitNumber}`} />
+              <FloorPlanViewerModal floors={unit.floorplans?.length ? unit.floorplans : [{ url: unit.floorplan!.url, label: t('explorer.drawer.floorplan', 'Floor plan') }]} photos={planViewerPhotos(all)} onClose={close} title={`${t('explorer.apt', 'Apt')} ${unit.unitNumber}`} />
             )}
           </Suspense>,
           document.body

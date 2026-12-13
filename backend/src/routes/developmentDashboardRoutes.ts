@@ -35,6 +35,7 @@ import {
   uploadUnitGallery,
   deleteUnitGalleryImage,
   updateUnitGallerySpots,
+  reorderUnitGallery,
   listAudit,
   structureDeleteImpact,
   deleteStructureHandler,
@@ -343,6 +344,14 @@ router.patch(
   developmentAuth,
   requireDevelopmentPermission('media.upload'),
   updateUnitGallerySpots
+);
+router.patch(
+  '/:developmentId/units/:unitId/gallery/order',
+  protect,
+  mutationRateLimiter,
+  developmentAuth,
+  requireDevelopmentPermission('media.upload'),
+  reorderUnitGallery
 );
 router.delete(
   '/:developmentId/units/:unitId/gallery/:index',

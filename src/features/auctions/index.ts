@@ -7,3 +7,4 @@
 export { default as AuctionFields } from './presentation/components/AuctionFields';
 export { auctionToForm, draftAuction } from './domain/auctionDraft';
 export type { AuctionError, AuctionFormValues } from './domain/auctionDraft';
+export { default as ManageAuction } from './presentation/components/ManageAuction';

@@ -15,3 +15,4 @@ export { formatOpenHouseWindow, openHouseWhen } from './domain/openHouseFormat';
 export type { OpenHouseWhen } from './domain/openHouseFormat';
 export { buildOpenHouseIcs } from './domain/openHouseIcs';
 export { downloadIcs } from './presentation/dom/downloadIcs';
+export { default as ClockTimeField } from './presentation/components/ClockTimeField';

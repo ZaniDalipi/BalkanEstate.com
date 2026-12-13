@@ -44,6 +44,8 @@ export interface IDevelopmentUnit extends Document {
   beds?: number;
   baths?: number;
   livingRooms?: number;
+  /** Storeys of the home itself (a two-storey villa is 2); unset for a flat. */
+  storeys?: number;
   /** Outdoor area that is not a terrace (garden, yard), m². */
   externalArea?: number;
   /** Terrace area, m². `netArea` is the internal area; `totalArea` the sum. */
@@ -132,6 +134,12 @@ const DevelopmentUnitSchema: Schema = new Schema(
     beds: { type: Number, min: 0 },
     baths: { type: Number, min: 0 },
     livingRooms: { type: Number, min: 0 },
+    storeys: {
+      type: Number,
+      min: 1,
+      max: 10,
+      validate: { validator: (v: number) => v == null || Number.isInteger(v), message: 'storeys must be a whole number' },
+    },
     externalArea: { type: Number, min: 0 },
     terraceArea: { type: Number, min: 0 },
     balconies: { type: Number, min: 0 },

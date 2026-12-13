@@ -311,7 +311,7 @@ const DevelopmentSchema: Schema = new Schema(
       default: [],
       validate: {
         validator: (v: unknown[]) => v.length <= DEVELOPMENT_GALLERY_MAX,
-        message: `A residence gallery holds at most ${DEVELOPMENT_GALLERY_MAX} photos`,
+        message: `A project gallery holds at most ${DEVELOPMENT_GALLERY_MAX} photos`,
       },
     },
     status: {

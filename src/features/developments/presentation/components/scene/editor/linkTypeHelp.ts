@@ -7,14 +7,14 @@ export const linkTypeHelp = (t: TFunction, lt: HotspotLinkType): string => {
     case 'building':
       return t(
         'editor.linkHelp.building',
-        'Opens that building. Use on the residence picture: buyers click a building to see its own pictures (or its apartments floor by floor).'
+        'Opens that building. Use on the project picture: buyers click a building to see its own pictures (or its apartments floor by floor).'
       );
     case 'floor':
       return t('editor.linkHelp.floor', 'Opens that floor’s picture, e.g. a floor plan where each apartment is clickable.');
     case 'unit':
       return t(
         'editor.linkHelp.unit',
-        'An apartment from your Inventory. The card shows its number, floor, m², bedrooms, price and live status; clicking opens its details. Use this for apartments you sell in this residence.'
+        'An apartment from your Inventory. The card shows its number, floor, m², bedrooms, price and live status; clicking opens its details. Use this for apartments you sell in this project.'
       );
     case 'listing':
       return t(

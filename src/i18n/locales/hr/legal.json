@@ -121,6 +121,16 @@
       "title": "Kontaktirajte nas",
       "text": "Ako imate pitanja o ovoj Politici privatnosti ili našim praksama s podacima, kontaktirajte nas:",
       "address": "Adresa: Skopje, Sjeverna Makedonija"
+    },
+    "location": {
+      "title": "Vaša lokacija i obližnji dani otvorenih vrata i dražbe",
+      "text": "Kako bismo vas obavijestili o danima otvorenih vrata i dražbama u vašoj blizini, približno utvrđujemo gdje se nalazite:",
+      "device": "Lokacija uređaja: samo ako ste ovoj stranici već dopustili korištenje vaše lokacije u pregledniku. Nikada je ne tražimo samo zbog ovoga.",
+      "ip": "Inače, procjena na temelju vaše IP adrese: naš pružatelj hostinga, Cloudflare, daje procjenu na razini grada kada je stranica zatraži.",
+      "rounded": "U oba slučaja položaj se zaokružuje na oko 1 km, koristi se samo za pronalazak oglasa u vašoj blizini te se ne pohranjuje, ne bilježi i ne povezuje s vašim računom.",
+      "seen": "Koje ste prijedloge već vidjeli ili zatvorili pamti se samo u vašem pregledniku, kako isti ne biste vidjeli dvaput.",
+      "directions": "Kada dodirnete \"Upute za put\", adresa nekretnine ili dražbe otvara se u Google Mapsu, koji tada koristi vašu lokaciju prema Googleovoj politici privatnosti.",
+      "basis": "To činimo na temelju našeg legitimnog interesa da vam prikažemo relevantne nekretnine. Pristup lokaciji za ovu stranicu možete u bilo kojem trenutku isključiti u postavkama preglednika, a prijedlog zatvoriti: neće se ponovno pojaviti tijekom vašeg posjeta."
     }
   },
   "terms": {

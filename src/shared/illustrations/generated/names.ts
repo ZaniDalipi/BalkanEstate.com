@@ -144,4 +144,6 @@ export const SOFT_ICONS = [
   'link',
   'filter',
   'plus',
+  'openHouse',
+  'gavel',
 ] as const;

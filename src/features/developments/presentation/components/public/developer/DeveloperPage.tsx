@@ -56,7 +56,7 @@ const DeveloperPage: React.FC = () => {
         {!builder ? (
           // A link to a residence that has not named its builder: say so and lead back.
           <div role="status" className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center">
-            <p className="text-base text-slate-700">{t('builderPublic.noProfile', 'This residence has not introduced its builder yet.')}</p>
+            <p className="text-base text-slate-700">{t('builderPublic.noProfile', 'This project has not introduced its builder yet.')}</p>
             <button type="button" onClick={() => navigate(residence)} className={`${LINK} mt-4 bg-slate-900 text-white hover:bg-slate-800`}>
               {t('builderPublic.backTo', { name: development.name, defaultValue: 'Back to {{name}}' })}
             </button>

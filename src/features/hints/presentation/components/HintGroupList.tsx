@@ -8,7 +8,7 @@ const HintGroupList: React.FC<{ group: HintGroup }> = ({ group }) => {
   const { t } = useTranslation('common');
   const titles: Record<HintPage, string> = {
     property: t('hints.groups.property', 'On a listing'),
-    residence: t('hints.groups.residence', 'On a residence'),
+    residence: t('hints.groups.residence', 'On a new-build project'),
     search: t('hints.groups.search', 'In search'),
     global: t('hints.groups.global', 'Everywhere'),
   };

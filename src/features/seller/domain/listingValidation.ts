@@ -5,6 +5,7 @@
 import { validateConstruction, validateTypeAttributes } from '@/src/shared/utils/validation';
 import { hasHabitableInterior } from '@/src/shared/constants/propertyTypes';
 import type { ListingData } from './listingForm';
+import { validateListingTimes } from './listingTimes';
 
 /** Validation messages for the listing form, keyed by field name. */
 export type FieldErrors = Record<string, string>;
@@ -22,6 +23,7 @@ export const FIELD_ERROR_ORDER = [
     'parkingType', 'parking_spots',
     'totalFloors', 'floorNumber', 'hasElevator',
     'expectedCompletionYear',
+    'checkInTime', 'checkOutTime', 'visitAvailability',
     'description', 'images',
 ] as const;
 
@@ -206,6 +208,9 @@ export const validateListing = (
         // dialog came up naming nothing at all.
         errors[ATTRIBUTE_FIELDS[attributes.attribute ?? ''] ?? 'propertyType'] = message;
     }
+
+    // Check-in / check-out and viewing hours: real 24-hour times, in order.
+    Object.assign(errors, validateListingTimes(listingData, t));
 
     return errors;
 };

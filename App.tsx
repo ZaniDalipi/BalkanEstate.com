@@ -65,6 +65,7 @@ const DiscountGameModal = lazy(() => import('./components/shared/DiscountGameMod
 const StickyAdBanner = lazy(() => import('./src/features/promo/StickyBar.lazy'));
 const HintsHost = lazy(() => import('./src/features/hints/HintsHost.lazy').then(m => ({ default: m.HintsHost })));
 const EventsAnnouncementDialog = lazy(() => import('./src/features/listing-events/EventsAnnouncementDialog.lazy'));
+const NearbyEventDialog = lazy(() => import('./src/features/listing-events/NearbyEventDialog.lazy'));
 const AdPreviewIndicator = lazy(() => import('./src/features/promo/PreviewIndicator.lazy'));
 
 // Google Maps API is deferred - only loads when map pages are visited (see MapComponent.tsx)
@@ -472,6 +473,10 @@ const MainLayout: React.FC = () => {
             <EventsAnnouncementDialog user={state.currentUser} />
           </Suspense>
         )}
+        {/* An open house or auction coming up near the visitor (only if they already share location) */}
+        <Suspense fallback={null}>
+          <NearbyEventDialog />
+        </Suspense>
 
 
         {/* Mobile floating hamburger for home page — rendered outside all scroll/overflow containers

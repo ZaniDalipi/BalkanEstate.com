@@ -2,13 +2,14 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import { ClockTimeInput } from '@/src/shared/components/forms/ClockTimeInput';
 import { inputBaseClasses, labelClasses, selectClasses } from '../form/listingFormStyles';
 import { SelectChevron } from '../form/ListingFormControls';
 import { LISTING_FIELDS_NS, type ListingFormFieldsProps } from './listingFieldsProps';
 
-type Props = Pick<ListingFormFieldsProps, 'listingData' | 'setListingData' | 'handleInputChange'>;
+type Props = Pick<ListingFormFieldsProps, 'listingData' | 'setListingData' | 'handleInputChange' | 'fieldErrors'>;
 
-const LuxuryDailyRentalFields: React.FC<Props> = ({ listingData, setListingData, handleInputChange }) => {
+const LuxuryDailyRentalFields: React.FC<Props> = ({ listingData, setListingData, handleInputChange, fieldErrors }) => {
     const { t } = useTranslation(LISTING_FIELDS_NS);
     return (
         <fieldset className="space-y-4 p-4 rounded-2xl border border-[#FFA500]/30 bg-[#FFA500]/5">
@@ -23,12 +24,11 @@ const LuxuryDailyRentalFields: React.FC<Props> = ({ listingData, setListingData,
                     <label htmlFor="checkInTime" className={labelClasses}>
                         {t('seller:createListing.dailyRental.checkIn', 'Check-in Time')}
                     </label>
-                    <input
-                        type="time"
+                    <ClockTimeInput
                         id="checkInTime"
-                        name="checkInTime"
+                        error={fieldErrors.checkInTime}
                         value={listingData.checkInTime}
-                        onChange={handleInputChange}
+                        onChange={(v) => setListingData(p => ({ ...p, checkInTime: v }))}
                         className={inputBaseClasses}
                     />
                 </div>
@@ -36,12 +36,11 @@ const LuxuryDailyRentalFields: React.FC<Props> = ({ listingData, setListingData,
                     <label htmlFor="checkOutTime" className={labelClasses}>
                         {t('seller:createListing.dailyRental.checkOut', 'Check-out Time')}
                     </label>
-                    <input
-                        type="time"
+                    <ClockTimeInput
                         id="checkOutTime"
-                        name="checkOutTime"
+                        error={fieldErrors.checkOutTime}
                         value={listingData.checkOutTime}
-                        onChange={handleInputChange}
+                        onChange={(v) => setListingData(p => ({ ...p, checkOutTime: v }))}
                         className={inputBaseClasses}
                     />
                 </div>

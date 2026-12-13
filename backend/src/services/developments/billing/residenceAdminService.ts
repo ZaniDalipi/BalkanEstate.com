@@ -84,7 +84,7 @@ export async function listResidences(params: { search?: unknown; filter?: unknow
 /** Set (or clear, with null) a residence's building limit; never below the buildings it has. */
 export async function setBuildingLimit(developmentId: string, raw: unknown): Promise<{ limit: number | null; used: number }> {
   const dev = await Development.findOne({ _id: developmentId, deletedAt: { $exists: false } });
-  if (!dev) throw Object.assign(new Error('Residence not found'), { statusCode: 404, code: 'RESIDENCE_NOT_FOUND' });
+  if (!dev) throw Object.assign(new Error('Project not found'), { statusCode: 404, code: 'RESIDENCE_NOT_FOUND' });
   const used = await DevelopmentBuilding.countDocuments({ developmentId: dev._id, deletedAt: { $exists: false } });
   if (raw === null) {
     dev.set('billing.buildingLimit', undefined);
@@ -100,7 +100,7 @@ export async function setBuildingLimit(developmentId: string, raw: unknown): Pro
     });
   }
   if (limit < used) {
-    throw new ValidationError(`This residence already has ${used} buildings; the limit can't be lower`, {
+    throw new ValidationError(`This project already has ${used} buildings; the limit can't be lower`, {
       code: 'LIMIT_BELOW_USED',
       field: 'limit',
       params: { used },

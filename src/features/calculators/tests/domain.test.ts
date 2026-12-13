@@ -1,42 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { amountStepFor, loanBreakdown, monthlyRepayment } from '../domain/mortgageMath';
 import {
   ADVANCED_DEFAULTS, compareRentAndBuy, parseRentVsBuyInputs, rentVsBuyVerdict, suggestedRentFor,
 } from '../domain/rentVsBuy';
-import { getMortgageProfile, DEFAULT_MORTGAGE_PROFILE } from '../domain/mortgageProfiles';
-
-describe('monthlyRepayment', () => {
-  it('matches the standard annuity formula', () => {
-    expect(monthlyRepayment(100000, 5, 30)).toBeCloseTo(536.82, 2);
-    expect(monthlyRepayment(200000, 3.5, 25)).toBeCloseTo(1001.25, 2);
-  });
-  it('is 0 with nothing to repay, no rate or no term', () => {
-    expect(monthlyRepayment(0, 5, 30)).toBe(0);
-    expect(monthlyRepayment(-10, 5, 30)).toBe(0);
-    expect(monthlyRepayment(100000, 0, 30)).toBe(0);
-    expect(monthlyRepayment(100000, 5, 0)).toBe(0);
-  });
-});
-
-describe('loanBreakdown', () => {
-  it('splits what is repaid into principal and interest', () => {
-    const payment = monthlyRepayment(80000, 5, 30);
-    const b = loanBreakdown(100000, 20000, payment, 30);
-    expect(b.loanAmount).toBe(80000);
-    expect(b.totalPayment).toBeCloseTo(payment * 360, 6);
-    expect(b.totalInterest).toBeCloseTo(b.totalPayment - 80000, 6);
-    expect(b.principalPct).toBeCloseTo(80000 / b.totalPayment, 6);
-  });
-  it('never goes negative and has no principal share without payments', () => {
-    expect(loanBreakdown(100000, 150000, 0, 30)).toEqual({ loanAmount: 0, totalPayment: 0, totalInterest: 0, principalPct: 0 });
-  });
-});
-
-describe('amountStepFor', () => {
-  it.each([[0, 1], [-5, 1], [100000, 500], [250000, 1000], [480000, 2000], [1200000, 5000], [50, 1]])('%i → %i', (price, step) => {
-    expect(amountStepFor(price)).toBe(step);
-  });
-});
 
 describe('rent vs buy', () => {
   const inputs = parseRentVsBuyInputs('', suggestedRentFor(200000), 8, ADVANCED_DEFAULTS);
@@ -70,11 +35,5 @@ describe('rent vs buy', () => {
   it('says buy only when buying is strictly cheaper', () => {
     expect(rentVsBuyVerdict({ totalRentCost: 100, netBuyCost: 80, yearlyBreakdown: [], breakEvenYear: 3 })).toEqual({ decision: 'Buy', savings: 20, breakEvenYear: 3 });
     expect(rentVsBuyVerdict({ totalRentCost: 100, netBuyCost: 100, yearlyBreakdown: [] })).toEqual({ decision: 'Rent', savings: 0, breakEvenYear: undefined });
-  });
-});
-
-describe('mortgage profiles', () => {
-  it('falls back to the default market for an unknown country', () => {
-    expect(getMortgageProfile('ZZ')).toBe(DEFAULT_MORTGAGE_PROFILE);
   });
 });

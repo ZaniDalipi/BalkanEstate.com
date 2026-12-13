@@ -330,6 +330,73 @@ Two triggers and two audiences:
 | `monthly` | cron `0 9 2 * *` | ≥ 25 days since the last **delivered** whole-audience digest | everyone |
 | `manual` | `POST /api/cities/market-digest/run` (admin) | none — but an empty digest is still never sent | everyone |
 
+### Quarterly price history — kept for good
+
+`CityMarketData` holds only today's price and snapshots expire after two
+years, so each city's price is also **recorded by quarter and never deleted**.
+
+```
+updateAllCityMarketData()  (refresh job: 1st & 15th)
+  └── recordCityPriceSample()          services/cityPriceQuarterService.ts
+        ├── mergeSample · summarizeSamples   utils/cityPriceQuarters.ts (pure)
+        └── CityPriceQuarter                 one row per city per quarter (UTC)
+              avg · median · min · max · closing €/m², avg rental yield, readings
+backfillCityPriceQuartersIfEmpty()     once, on a deployment with no rows yet:
+                                       seeds past quarters from CityMarketSnapshot
+
+GET /api/cities/history/:city/:country      getCityPriceHistory (cityHistoryService)
+  └── mergeCityPriceHistory(estimated, recorded)   utils/mergeCityPriceHistory.ts
+        recorded quarters win; older quarters are the BIS index or the synthetic
+        curve, rescaled to meet the first recorded quarter → last 32 quarters
+
+CityDashboard → price-history/PriceHistorySection
+  └── PriceHistoryChart → Header · Plot (+ Tooltip) · Footer
+        maths in src/features/cities/utils/priceHistoryChart.ts
+```
+
+Key decisions:
+- **One reading per city per day** (the later wins): a manual refresh, a
+  restart or a second backfill never over-weights a quarter.
+- **Each reading keeps its basis**: `live` (official source fetched now),
+  `research` (the stored research figure) or `unknown` (backfilled snapshot).
+- **Recorded quarters are marked, not blended in silently.** Each point says
+  `recorded`; the chart draws a dot for it (hollow while the quarter is still
+  running) and the tooltip says "Recorded by BalkanEstate" or "Estimated".
+- **"Official BIS" figures leave recorded quarters out**
+  (`officialPriceSummary`), so our own readings are never labelled BIS.
+- **No invented history, no invented numbers.** `city`/`country` must be place
+  names (`getPlaceParam`, 400 otherwise); a city missing from `CityMarketData`
+  is a 404, not a made-up curve. Points carry no transaction counts — we have
+  none.
+- **Checked where it enters the app.** `getCityPriceHistory` (frontend api)
+  passes the response through `sanitizeCityPriceHistory`
+  (`src/shared/utils/validation.ts`): bad quarters are dropped, the recorded
+  count is recomputed, only an https source link is kept; a response that is
+  not a price history becomes an error.
+- **Never a dead end.** `PriceHistorySection` shimmers while loading; a failed
+  request shows "Try again" (`role="alert"`), a 404 says the city has no
+  history and links to the other cities. The route sits in a
+  `QueryErrorBoundary`.
+
+### Official price sources
+
+Every "Source" link next to a city or country price comes from one registry,
+`backend/src/config/officialPriceSources.ts` (`citedSourceUrl(country)`): the
+FRED copy of the BIS series where the BIS publishes one, otherwise the
+statistics office's own property/dwelling price page. The valuation page's
+list (`src/features/valuation/data/officialMarketData.ts`) uses the same pages.
+
+- **BIS covers six of our countries**: BG, GR, HR, MK, RO, RS. Albania,
+  Bosnia and Herzegovina, Montenegro and Kosovo have no BIS series, so their
+  sources never say "BIS". FRED IDs are the nominal series `Q{ISO2}N628BIS`.
+- **Links are checked by opening them** (status, final address, page title;
+  a real browser for sites that block scripts). A link that only reaches a
+  homepage is replaced by the page that has the prices. Last checked
+  2026-12-10: insse.ro (Romania) and stat.si (Slovenia) could not be reached
+  from the check, the Bank of Greece blocks automated visits.
+- `official-price-sources.test.ts` and `valuation-official-sources.test.ts`
+  pin the registry; change them together with the links.
+
 ### Saved places — following a city
 
 ```
@@ -1948,7 +2015,7 @@ behaves exactly as before (no empty boxes, no badges, nothing extra sent).
 |---|---|---|
 | What | Time windows anyone may drop by; visitors RSVP | Information only — date, online or in person, place or link, starting price, deposit note. Bidding happens elsewhere (bank, notary, auction house) |
 | Stored in | `OpenHouse` collection (with `rsvps[]`) | `Property.auction` subdocument |
-| Set by the owner | Listing form (new listings) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings); `null` removes it |
+| Set by the owner | Listing form (new listings; a live edited listing gets the live manager) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings) and My Listings → "Auction" (`PUT /properties/:id` with only `{ auction }`); `null` removes it |
 | Rules | `backend/src/services/openHouse/openHouseRules.ts` | `backend/src/services/auction/auctionRules.ts` |
 | Client mirror | `features/open-houses/utils/openHouseDraft.ts` | `features/auctions/utils/auctionDraft.ts` |
 
@@ -1958,7 +2025,7 @@ OpenHouse / Property.auction ──► listingEventDates.refreshEventDates()
 GET /api/properties
   ├─ hasOpenHouse · openHouseFrom/To (visitor's weekend) · hasAuction · auctionWithinDays
   ├─ sortBy=events-soonest (skips the promotion re-sort)
-  └─ each card: nextOpenHouse + auction essentials (sanitizer strips internals)
+  └─ each card: nextOpenHouse + auction essentials incl. its link (sanitizer strips internals)
 ```
 
 - **Search runs in the browser too.** `utils/propertyUtils.ts` applies
@@ -1971,13 +2038,52 @@ GET /api/properties
   popup), `markerEventTag` (Google and Leaflet pins: "Open Sat", "Auction Fri"),
   `EventFilterChips` (open house this week / this weekend / any, auctions / this
   week), `ListingEventBanner` (listing page: countdown, calendar file,
-  directions or the auction link), `HomeEventsSection` (landing page: open houses
-  from now to the end of this Sunday, soonest first; hidden when there are none).
+  directions or the auction link), `HomeEventsSection` (landing page, two
+  `HomeEventRow`s: open houses from now to the end of this Sunday, and auctions in
+  the next 60 days, soonest first; shimmering cards while loading, a row hides
+  when it has none).
+- **Near you.** `listing-events/nearby/NearbyEventDialog` (mounted once in
+  `App.tsx`) tells a visitor about the nearest open house or auction coming up
+  (next 30 days) within 40 km. Location: the browser's own position when the
+  visitor already granted it to this site (`useVisitorLocation` locates
+  quietly; the page never prompts), otherwise Cloudflare's IP estimate for the
+  request from the Pages Function `GET /visitor-location`
+  (`functions/_visitor-location.ts`: rounded to ~1 km, `private, no-store`,
+  nothing logged or stored; in local dev it isn't there and the answer is
+  "unknown"). An IP estimate is city-level, so the dialog then says "≈ 17 km".
+  The privacy policy says so (`legal/components/PrivacyLocationSection`).
+- **Directions.** The listing's event banner sends Google Maps to the in-person
+  auction venue, else the home's street address with its city and country,
+  else its pin — never the city alone (`directionsDestination` in
+  `eventFormat.ts`).
+  Either position is rounded to ~1 km (`roundPosition`) and goes to
+  `GET /api/properties/events/nearby?lat&lng[&radiusKm≤50]`
+  (`nearbyEventRules.ts` validates and keeps the circle, `nearbyEvents.ts`
+  queries by `nextEventAt` and a lat/lng box; nothing is stored). It shows on
+  the home and search pages only (not on a listing, not in forms), after the
+  page settles and never over another dialog, once per event
+  (`nearbyStore`, remembered per browser) and at most once per visit.
 - **Dates.** Stored as UTC instants. Screens use the viewer's clock; emails and
   push use the listing's zone (`openHouseTime.ts`). Dates are always written
   dd/mm/yyyy (`src/shared/utils/dmyDate.ts`, with a short weekday in front), and
   typed that way too (`DmyDateField`), instead of the browser's date picker whose
   order follows the device's locale.
+- **Typed dates and times are checked as they are typed.** `autoFormatDate`
+  (`dmyDate.ts`) refuses a digit that can't make a real date — day 01–31, month
+  01–12, no 31/04 or 30/02, years 1900–2099 — and `autoFormatTime`
+  (`clockTime.ts`) does the same for hh:mm on a 24-hour clock (00:00–23:59; no
+  minus, no AM/PM). `useDmyDateInput` / `useClockTimeInput`
+  (`src/shared/components/forms`) wire that into any input and show the reason
+  at once (`validateDmyDate` with the allowed range, `validateClockTime`, both in
+  `validation.ts`, messages in `common:validation.*`). Use `DmyDateField` /
+  `ClockTimeField` in feature forms and `ClockTimeInput` where a form has its
+  own styling (listing form: check-in/out, viewing hours). Counts and prices are
+  digits only (`digitsOnly`). The drafts and the server still check everything.
+- **Listing clock times on the server.** `backend/src/utils/clockTime.ts`:
+  `checkInTime`, `checkOutTime` and `visitAvailability.startTime/endTime` must be
+  real times (end after start), `slotDurationMinutes` 10–240 and `days` 0–6
+  (Mongoose validators → 400 with the field). `viewingSlots()` returns no slots
+  for bad input — a 0-minute slot used to loop forever.
 - **People who saved the home** (`Favorite`, alerts on, never the owner) are told
   about a new open house or auction and reminded the day before
   (`savedHomeEventAlerts.ts`, `listingEventReminderJob.ts`, every 15 minutes in
@@ -1986,6 +2092,9 @@ GET /api/properties
   claimed with a flag before it is sent, so two runs never send it twice.
 - **Privacy.** Visitors never see who else is coming; a guest cancels only their
   own sign-up (by its id); only http(s) auction links are rendered.
+- **Auction links** get `https://` filled in when typed without it (`withHttps`,
+  client and `backend/src/utils/withHttps.ts`); the home page's auction row shows
+  each card's link under it.
 - **Telling sellers.** `listing-events/announcement/EventsAnnouncementDialog`
   (mounted once in `App.tsx`) opens when a signed-in user with listings
   (`subscription.activeListingsCount` / `listingsCount`) opens the app, during

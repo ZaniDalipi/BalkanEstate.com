@@ -32,9 +32,48 @@ export const toISODate = (dmy: string): string => {
   return `${year}-${pad(month)}-${pad(day)}`;
 };
 
-/** Typing help: digits only, slashes added → "21/11/2026". */
+/** Days in a month when the year is not known yet (February may be a leap one). */
+const MAX_DAY_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+/**
+ * The digits to append for `digit` typed at position `digits.length` of
+ * ddmmyyyy, or null when no real date can start that way. A first digit that
+ * can only begin one number (day 4–9, month 2–9) gets its leading 0.
+ * Years run 1900–2099.
+ */
+function acceptDateDigit(digits: string, digit: string): string | null {
+  const n = Number(digit);
+  switch (digits.length) {
+    case 0: return n <= 3 ? digit : `0${digit}`;
+    case 1: {
+      const day = Number(digits[0]) * 10 + n;
+      return day >= 1 && day <= 31 ? digit : null;
+    }
+    case 2: return n <= 1 ? digit : `0${digit}`;
+    case 3: {
+      const month = Number(digits[2]) * 10 + n;
+      if (month < 1 || month > 12) return null;
+      return Number(digits.slice(0, 2)) <= MAX_DAY_IN_MONTH[month - 1] ? digit : null;
+    }
+    case 4: return n === 1 || n === 2 ? digit : null;
+    case 5: return (digits[4] === '1' && n === 9) || (digits[4] === '2' && n === 0) ? digit : null;
+    default: return digits.length < 8 ? digit : null;
+  }
+}
+
+/**
+ * Typing help: digits only, slashes added → "21/11/2026". A digit that would
+ * make an impossible date (day 45, month 13, 31/04, year 0123) is refused,
+ * and so is everything typed or pasted after it.
+ */
 export const autoFormatDate = (value: string): string => {
-  const digits = value.replace(/\D/g, '').slice(0, 8);
+  let digits = '';
+  for (const ch of (value ?? '').replace(/\D/g, '')) {
+    const next = acceptDateDigit(digits, ch);
+    if (next === null) break;
+    digits = (digits + next).slice(0, 8);
+    if (digits.length === 8) break;
+  }
   if (digits.length > 4) return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
   if (digits.length > 2) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
   return digits;

@@ -118,7 +118,8 @@ describe('GET /:slug/units', () => {
     expect(a1.primaryListingId).toBe(encodeId(String(t.pending._id)));
     expect(a1.hasListing).toBe(true);
     expect(a1.priceOnRequest).toBe(false);
-    expect(a1.price).toBe(150000);
+    // Its linked listing's sale price (100 000) replaces the unit's own 150 000.
+    expect(a1.price).toBe(100000);
     expect(a1.floorLabel).toBe('Floor 1');
     expect(a1.buildingName).toBe('Block A');
 
@@ -138,7 +139,7 @@ describe('GET /:slug/units', () => {
     }
     expect(JSON.stringify(res.body)).not.toContain('999999');
 
-    expect(res.body.summary).toEqual({ total: 2, available: 1, priceMin: 150000, priceMax: 150000, currency: 'EUR' });
+    expect(res.body.summary).toEqual({ total: 2, available: 1, priceMin: 100000, priceMax: 100000, currency: 'EUR' });
   });
 });
 
@@ -194,6 +195,88 @@ describe('GET /:slug/units/:unitId', () => {
       { url: 'https://cdn.test/b.jpg' },
       { url: 'https://cdn.test/c.jpg' },
     ]);
+  });
+
+  it('shows the linked listing\'s cover, every floor plan and up to 35 of its photos on a unit with none of its own', async () => {
+    const t = await setupPublic();
+    const photos = Array.from({ length: 40 }, (_, i) => ({ url: `https://cdn.test/${i}.jpg`, tag: 'other', floorplanSpot: { x: i, y: i, angle: 0, floor: i % 2 } }));
+    await Property.updateOne(
+      { _id: t.pending._id },
+      { $set: { images: photos, imageUrl: 'https://cdn.test/cover.jpg', floorplans: [{ url: 'https://cdn.test/f1.png', label: 'Floor 1' }, { url: 'https://cdn.test/f2.png' }] } }
+    );
+
+    const list = await request(app).get(`${PUB}/${t.dev.slug}/units`);
+    const a1 = list.body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    expect(a1.coverUrl).toBe('https://cdn.test/cover.jpg');
+    expect(a1.floorplan).toEqual({ url: 'https://cdn.test/f1.png' });
+    expect(a1.floorplanSource).toBe('listing');
+    expect(a1).not.toHaveProperty('floorplans');
+
+    const res = await request(app).get(`${PUB}/${t.dev.slug}/units/${encodeId(String(t.unit._id))}`);
+    expect(res.body.unit.floorplans).toEqual([{ url: 'https://cdn.test/f1.png', label: 'Floor 1' }, { url: 'https://cdn.test/f2.png' }]);
+    const listing = res.body.listings[0];
+    expect(listing.images).toHaveLength(35);
+    expect(listing.images[1]).toEqual({ url: 'https://cdn.test/1.jpg', tag: 'other', floorplanSpot: { x: 1, y: 1, angle: 0, floor: 1 } });
+  });
+
+  it('shows the linked listing\'s beds, baths, area and sale price on the unit', async () => {
+    const t = await setupPublic();
+    await DevelopmentUnit.updateOne(
+      { _id: t.unit._id },
+      { $set: { beds: 1, baths: 1, totalArea: 112, netArea: 105, price: 150000, priceVisibility: 'on_request' } }
+    );
+    await Property.updateOne({ _id: t.pending._id }, { $set: { beds: 2, baths: 2, sqft: 100, price: 250000 } });
+
+    const list = await request(app).get(`${PUB}/${t.dev.slug}/units`);
+    const a1 = list.body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    expect(a1).toMatchObject({ beds: 2, baths: 2, totalArea: 100, price: 250000, pricePerSqm: 2500, currency: 'EUR', priceOnRequest: false, factsSource: 'listing' });
+    // The unit's own net area would contradict the listing's 100 m².
+    expect(a1).not.toHaveProperty('netArea');
+
+    const detail = await request(app).get(`${PUB}/${t.dev.slug}/units/${encodeId(String(t.unit._id))}`);
+    expect(detail.body.unit).toMatchObject({ beds: 2, baths: 2, totalArea: 100, price: 250000 });
+  });
+
+  it('says "price on request" while its linked listing is by negotiation, and shows the price again after', async () => {
+    const t = await setupPublic();
+    await DevelopmentUnit.updateOne({ _id: t.unit._id }, { $set: { price: 150000, priceVisibility: 'public' } });
+    await Property.updateOne({ _id: t.pending._id }, { $set: { price: 1500000, isNegotiable: true } });
+    const a1 = async () => (await request(app).get(`${PUB}/${t.dev.slug}/units`)).body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    const negotiable = await a1();
+    expect(negotiable.priceOnRequest).toBe(true);
+    expect(negotiable.priceNegotiable).toBe(true);
+    expect(negotiable).not.toHaveProperty('price');
+    expect(negotiable).not.toHaveProperty('pricePerSqm');
+
+    await Property.updateOne({ _id: t.pending._id }, { $set: { isNegotiable: false } });
+    const priced = await a1();
+    expect(priced).toMatchObject({ priceOnRequest: false, price: 1500000 });
+    expect(priced).not.toHaveProperty('priceNegotiable');
+  });
+
+  it('never shows a rent as the unit\'s price', async () => {
+    const t = await setupPublic();
+    await DevelopmentUnit.updateOne({ _id: t.unit._id }, { $set: { price: 150000, priceVisibility: 'on_request' } });
+    await Property.updateOne({ _id: t.pending._id }, { $set: { listingType: 'rent', price: 900 } });
+    const list = await request(app).get(`${PUB}/${t.dev.slug}/units`);
+    const a1 = list.body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    expect(a1.priceOnRequest).toBe(true);
+    expect(a1).not.toHaveProperty('price');
+    expect(a1.beds).toBe(2);
+  });
+
+  it('keeps the unit\'s own plan and first photo ahead of its listing\'s', async () => {
+    const t = await setupPublic();
+    await Property.updateOne({ _id: t.pending._id }, { $set: { floorplans: [{ url: 'https://cdn.test/listing-plan.png' }] } });
+    await DevelopmentUnit.updateOne(
+      { _id: t.unit._id },
+      { $set: { floorplan: { url: 'https://cdn.test/own-plan.png' }, gallery: [{ url: 'https://cdn.test/own.jpg' }] } }
+    );
+    const list = await request(app).get(`${PUB}/${t.dev.slug}/units`);
+    const a1 = list.body.units.find((u: { unitNumber: string }) => u.unitNumber === 'A1');
+    expect(a1.coverUrl).toBe('https://cdn.test/own.jpg');
+    expect(a1.floorplan).toEqual({ url: 'https://cdn.test/own-plan.png' });
+    expect(a1.floorplanSource).toBe('unit');
   });
 
   it('hides the on-request price on the detail too', async () => {

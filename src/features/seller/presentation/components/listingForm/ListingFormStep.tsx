@@ -1,7 +1,7 @@
 /** The listing form itself (manual entry, or after the AI filled it in). */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { OpenHouseDraftFields } from '@/src/features/open-houses';
+import { ManageOpenHouses, OpenHouseDraftFields } from '@/src/features/open-houses';
 import { AuctionFields } from '@/src/features/auctions';
 import { getCurrencySymbol } from '@/utils/currency';
 import { fieldAnchorId } from '../../../domain/listingValidation';
@@ -18,7 +18,13 @@ import ValidationSummary from './ValidationSummary';
 import ListingFormActions from './ListingFormActions';
 import { LISTING_NS, type ListingFormState } from './listingFormState';
 
-const ListingFormStep: React.FC<{ form: ListingFormState; isEditing: boolean; listingId?: string }> = ({ form, isEditing, listingId }) => {
+const ListingFormStep: React.FC<{
+    form: ListingFormState;
+    isEditing: boolean;
+    listingId?: string;
+    /** The listing being edited is published (open houses are managed live then). */
+    isPublished?: boolean;
+}> = ({ form, isEditing, listingId, isPublished = false }) => {
     const { t } = useTranslation(LISTING_NS);
     const { listingData, setListingData, fieldErrors, handleInputChange } = form;
     return (
@@ -54,6 +60,7 @@ const ListingFormStep: React.FC<{ form: ListingFormState; isEditing: boolean; li
                     listingData={listingData}
                     setListingData={setListingData}
                     currencySymbol={getCurrencySymbol(form.selectedCountry)}
+                    fieldErrors={fieldErrors}
                 />
             )}
 
@@ -62,6 +69,7 @@ const ListingFormStep: React.FC<{ form: ListingFormState; isEditing: boolean; li
                 availability={listingData.visitAvailability}
                 handleVisitAvailabilityChange={form.handleVisitAvailabilityChange}
                 handleVisitDayToggle={form.handleVisitDayToggle}
+                error={fieldErrors.visitAvailability}
             />
 
             {/* ===== Auction (optional, new and edited listings) ===== */}
@@ -72,13 +80,17 @@ const ListingFormStep: React.FC<{ form: ListingFormState; isEditing: boolean; li
                 serverError={fieldErrors.auction}
             />
 
-            {/* ===== Open house (optional, new listings only; later ones from My Listings) ===== */}
-            {!isEditing && (
+            {/* ===== Open house (optional): planned with the new listing, or managed live on a published one ===== */}
+            {!isEditing ? (
                 <OpenHouseDraftFields
                     value={form.openHouseDrafts}
                     onChange={form.setOpenHouseDrafts}
                     error={fieldErrors.openHouses}
                 />
+            ) : isPublished && listingId && (
+                <div className="rounded-xl border border-neutral-200 bg-white px-4 pb-2 [&>div]:border-t-0">
+                    <ManageOpenHouses propertyId={listingId} />
+                </div>
             )}
 
             {/* Description */}

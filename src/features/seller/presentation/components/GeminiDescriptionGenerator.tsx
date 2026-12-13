@@ -104,7 +104,7 @@ const GeminiDescriptionGenerator: React.FC<{
                 {mode === 'ai' && step === 'init' && <AiInitStep form={form} />}
 
                 {(mode === 'manual' || (mode === 'ai' && step === 'form')) && (
-                    <ListingFormStep form={form} isEditing={isEditing} listingId={propertyToEdit?.id} />
+                    <ListingFormStep form={form} isEditing={isEditing} listingId={propertyToEdit?.id} isPublished={propertyToEdit?.status === 'active'} />
                 )}
             </form>
 

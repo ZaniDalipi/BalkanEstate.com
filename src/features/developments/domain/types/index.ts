@@ -9,8 +9,9 @@
 export const DEVELOPMENT_CATEGORIES = [
   'apartment_building',
   'residential_towers',
-  'gated_community',
+  'resort',
   'villa_complex',
+  'gated_community',
   'mixed_use',
   'apartment_hotel',
 ] as const;
@@ -84,6 +85,8 @@ export interface Development {
   coverImage?: string;
   /** Lists only: the cover, else the first gallery photo, else the first published explorer picture. */
   previewImage?: string;
+  /** Lists only: the lowest price a buyer sees on its homes (a linked sale listing's price included), when any is shown. */
+  priceFrom?: number;
   /** More photos of the residence, in the owner's order (at most 15). */
   gallery?: DevelopmentPhoto[];
   /** Whether buyers may send an inquiry about a unit that has no linked listing. */
@@ -152,12 +155,18 @@ export interface DevelopmentPhoto {
   height?: number;
 }
 
+/** 'building' has floors; 'zone' (villas of a resort) keeps its homes on one level. Mirrors backend BUILDING_KINDS. */
+export const BUILDING_KINDS = ['building', 'zone'] as const;
+export type BuildingKind = (typeof BUILDING_KINDS)[number];
+
 export interface DevelopmentBuilding {
   id: string;
   developmentId: string;
   name: string;
   code?: string;
   slug: string;
+  /** Missing on records saved before zones existed: a building. */
+  kind?: BuildingKind;
   description?: string;
   totalFloors?: number;
   basementLevels?: number;
@@ -221,6 +230,8 @@ export interface DevelopmentUnit {
   beds?: number;
   baths?: number;
   livingRooms?: number;
+  /** Storeys of the home itself (a two-storey villa is 2), 1–10; unset for a flat. */
+  storeys?: number;
   /** Outdoor area that is not a terrace, m². `netArea` is the internal area. */
   externalArea?: number;
   terraceArea?: number;
@@ -384,6 +395,7 @@ export type UpdateDevelopmentPayload = Partial<Omit<CreateDevelopmentPayload, 'l
 export interface CreateBuildingPayload {
   name: string;
   code?: string;
+  kind?: BuildingKind;
   description?: string;
   totalFloors?: number;
   basementLevels?: number;
@@ -401,7 +413,8 @@ export interface CreateFloorPayload {
 
 export interface CreateUnitPayload {
   buildingId: string;
-  floorId: string;
+  /** Left out for a zone: the server keeps its homes on the zone's one level. */
+  floorId?: string;
   entranceId?: string;
   unitNumber: string;
   unitType: string;
@@ -411,6 +424,7 @@ export interface CreateUnitPayload {
   beds?: number;
   baths?: number;
   livingRooms?: number;
+  storeys?: number;
   balconies?: number;
   orientation?: string;
   viewType?: string;
@@ -468,12 +482,22 @@ export interface PublicUnit extends DevelopmentUnit {
   availabilitySource?: AvailabilitySource;
   /** Price withheld publicly; `price`/`pricePerSqm` are absent. */
   priceOnRequest?: boolean;
+  /** With `priceOnRequest`: its linked listing is "by negotiation", so the unit says so too. */
+  priceNegotiable?: boolean;
   /** Whether a published listing is attached (`primaryListingId` is then set). */
   hasListing?: boolean;
   /** Where `virtualTourUrl` comes from: the unit itself or its linked listing. */
   tourSource?: 'unit' | 'listing';
   /** For a parking spot / storage room: the units it is sold with. */
   soldWithUnitIds?: string[];
+  /** `listing`: beds, baths, area and (for a sale) price come from its linked listing, which is authoritative. */
+  factsSource?: 'listing';
+  /** The card's photo: its own first photo, else its linked listing's cover. */
+  coverUrl?: string;
+  /** Whose plan `floorplan` is: the unit's own, or its linked listing's (when it has none). */
+  floorplanSource?: 'unit' | 'listing';
+  /** Detail only, with a listing's plan: every floor of it (Floor 1, Floor 2…), in order. */
+  floorplans?: { url: string; label?: string }[];
 }
 
 /** A unit sold together with the one shown: what it comes with, or what it is sold with. */
@@ -496,7 +520,7 @@ export interface LinkedListing {
   title?: string;
   imageUrl?: string;
   /** `tag` is the listing's room tag for the photo (living_room, kitchen, …), when it has one. */
-  images?: { url: string; tag?: string }[];
+  images?: { url: string; tag?: string; floorplanSpot?: UnitPhotoSpot }[];
   price?: number;
   listingType?: 'sale' | 'rent';
   beds?: number;
@@ -712,6 +736,8 @@ export interface UnitPhotoSpot {
   x: number;
   y: number;
   angle: number;
+  /** A listing's plans only: which floor's plan (0 = the first). */
+  floor?: number;
 }
 
 /** One photo placed on (or, with null, taken off) the unit's floor plan. */
@@ -775,6 +801,7 @@ export interface UpdateUnitPayload {
   beds?: number | null;
   baths?: number | null;
   livingRooms?: number | null;
+  storeys?: number | null;
   totalArea?: number | null;
   netArea?: number | null;
   grossArea?: number | null;
@@ -810,6 +837,7 @@ export interface BulkUnitUpdatePayload {
 export interface UpdateBuildingPayload {
   name?: string;
   code?: string;
+  kind?: BuildingKind;
   description?: string;
   totalFloors?: number;
   basementLevels?: number;

@@ -62,10 +62,10 @@ export const PublishSection: React.FC<PublishSectionProps> = ({ development, bil
         <StatusPill status={development.status} />
         <span className="text-sm text-slate-600">
           {isPublished && billing && !billing.publicNow
-            ? t('billing.publishedOffline', 'Published, but offline until a Residence Pass is bought.')
+            ? t('billing.publishedOffline', 'Published, but offline until a Project Pass is bought.')
             : isPublished
-              ? t('manage.overview.publishedHint', 'Buyers can find this residence.')
-              : t('manage.overview.draftHint', 'Only your team can see this residence.')}
+              ? t('manage.overview.publishedHint', 'Buyers can find this project.')
+              : t('manage.overview.draftHint', 'Only your team can see this project.')}
         </span>
       </div>
       {blocked && <p className="mt-2 text-sm text-amber-800">{refusalText({ code: blocked, message: '' })}</p>}

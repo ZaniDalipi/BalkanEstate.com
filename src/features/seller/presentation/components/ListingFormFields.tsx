@@ -35,7 +35,7 @@ const ListingFormFields: React.FC<ListingFormFieldsProps> = memo((props) => {
 
             {/* Daily Rental Details — only for a Luxury Villa listed for rent */}
             {listingData.propertyType === 'luxury-villa' && listingData.listingType === 'rent' && (
-                <LuxuryDailyRentalFields listingData={listingData} setListingData={setListingData} handleInputChange={handleInputChange} />
+                <LuxuryDailyRentalFields listingData={listingData} setListingData={setListingData} handleInputChange={handleInputChange} fieldErrors={fieldErrors} />
             )}
 
             {/* Property Details - hide some fields for land */}

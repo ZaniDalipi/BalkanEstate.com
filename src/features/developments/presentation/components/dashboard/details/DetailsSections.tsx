@@ -33,7 +33,7 @@ export const Fieldset: React.FC<{
 export const AboutSection: React.FC<SectionProps> = ({ draft, set, errors, disabled }) => {
   const { t } = useTranslation('developments');
   return (
-    <Fieldset legend={t('details.about', 'About the residence')}>
+    <Fieldset legend={t('details.about', 'About the project')}>
       <Input
         label={t('wizard.name')}
         value={draft.name}
@@ -99,7 +99,7 @@ export const ContactSection: React.FC<SectionProps> = ({ draft, set, errors, dis
   return (
     <Fieldset legend={t('details.contact', 'Sales contact')}>
       <p className="text-sm text-slate-600">
-        {t('details.contactHelper', 'Who handles sales questions about this residence. All fields are optional.')}
+        {t('details.contactHelper', 'Who handles sales questions about this project. All fields are optional.')}
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input

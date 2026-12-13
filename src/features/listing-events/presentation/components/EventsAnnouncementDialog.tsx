@@ -76,8 +76,8 @@ const EventsAnnouncementDialog: React.FC<{ user: ListingOwner | null | undefined
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
             <div className="mb-3 flex gap-2" aria-hidden="true">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><EventIcon kind="openHouse" className="h-6 w-6" /></span>
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-50 text-amber-600"><EventIcon kind="auction" className="h-6 w-6" /></span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><EventIcon kind="openHouse" className="h-7 w-7" /></span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-50 text-amber-600"><EventIcon kind="auction" className="h-7 w-7" /></span>
             </div>
             <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">
               {t('listingEvents.announce.badge', { defaultValue: 'New for your listings' })}

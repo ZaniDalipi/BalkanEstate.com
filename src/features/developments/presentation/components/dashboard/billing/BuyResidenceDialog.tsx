@@ -28,14 +28,14 @@ export const BuyResidenceDialog: React.FC<BuyResidenceDialogProps> = ({ developm
   const notify = useNotification();
   const form = useCheckout(developmentId, kind, () => {
     void notify.success(
-      kind === 'pass' ? t('billing.done.pass', 'Residence Pass active') : t('billing.done.extra', 'Buildings unlocked'),
+      kind === 'pass' ? t('billing.done.pass', 'Project Pass active') : t('billing.done.extra', 'Buildings unlocked'),
       kind === 'pass'
-        ? t('billing.done.passMessage', 'Your residence is public again.')
+        ? t('billing.done.passMessage', 'Your project is public again.')
         : t('billing.done.extraMessage', 'You can add more buildings now.')
     );
     onClose();
   });
-  const title = kind === 'pass' ? t('billing.buyPass', 'Buy Residence Pass') : t('billing.unlockBuildings', 'Unlock more buildings');
+  const title = kind === 'pass' ? t('billing.buyPass', 'Buy Project Pass') : t('billing.unlockBuildings', 'Unlock more buildings');
 
   return (
     <Modal isOpen onClose={onClose} title={title} size="md">
@@ -55,7 +55,7 @@ export const BuyResidenceDialog: React.FC<BuyResidenceDialogProps> = ({ developm
           <PayByArrangement
             developmentId={developmentId}
             item={[
-              kind === 'pass' ? t('billing.arrange.passItem', 'Residence Pass') : t('billing.arrange.extraItem', { n: form.quantity > 0 ? form.quantity : 1, defaultValue: 'Extra buildings: {{n}}' }),
+              kind === 'pass' ? t('billing.arrange.passItem', 'Project Pass') : t('billing.arrange.extraItem', { n: form.quantity > 0 ? form.quantity : 1, defaultValue: 'Extra buildings: {{n}}' }),
               form.applied ? t('billing.arrange.withCode', { code: form.applied.code, defaultValue: 'with code {{code}}' }) : null,
             ].filter(Boolean).join(', ')}
             price={formatCharge(form.applied ? form.applied.amount : (kind === 'pass' ? billing.prices.pass.unitPrice : billing.prices.extraBuilding.unitPrice) * (kind === 'pass' ? 1 : Math.max(1, form.quantity)))}

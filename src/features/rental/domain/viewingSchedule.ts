@@ -1,3 +1,4 @@
+import { viewingSlots } from '@/src/shared/utils/clockTime';
 import type { Property, VisitAvailability } from '@/src/shared/types';
 
 /** What the server says about a listing's viewing hours (or what the listing itself says). */
@@ -23,21 +24,11 @@ export function formatTime12h(time: string): string {
     return `${h12}:${String(m).padStart(2, '0')} ${period}`;
 }
 
-/** Generate time slots from start/end time and duration (mirrors backend logic) */
-export function generateTimeSlotsFromConfig(startTime: string, endTime: string, durationMinutes: number): string[] {
-    const slots: string[] = [];
-    const [startH, startM] = startTime.split(':').map(Number);
-    const [endH, endM] = endTime.split(':').map(Number);
-    if (isNaN(startH) || isNaN(startM) || isNaN(endH) || isNaN(endM)) return slots;
-    const startMinutes = startH * 60 + startM;
-    const endMinutes = endH * 60 + endM;
-    for (let m = startMinutes; m + durationMinutes <= endMinutes; m += durationMinutes) {
-        const h = Math.floor(m / 60);
-        const min = m % 60;
-        slots.push(`${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`);
-    }
-    return slots;
-}
+/**
+ * Time slots from start/end time and duration: the shared `viewingSlots`
+ * (mirrors the backend; bad input or a duration outside 10–240 minutes gives none).
+ */
+export const generateTimeSlotsFromConfig = viewingSlots;
 
 /**
  * The listing's own visit hours, used when the server cannot be asked (no

@@ -7,6 +7,7 @@ import {
   deleteUnitFloorplan,
   deleteUnitGalleryImage,
   setUnitGallerySpots,
+  reorderUnitGallery,
   downloadUnitsCsv,
   updateUnit,
   uploadUnitFloorplan,
@@ -71,6 +72,10 @@ export function useUnitAdmin(developmentId: string) {
     mutationFn: (vars: { unitId: string; index: number }) => deleteUnitGalleryImage(developmentId, vars.unitId, vars.index),
     onSuccess: invalidate,
   });
+  const galleryOrder = useMutation({
+    mutationFn: (vars: { unitId: string; urls: string[] }) => reorderUnitGallery(developmentId, vars.unitId, vars.urls),
+    onSuccess: invalidate,
+  });
   const gallerySpots = useMutation({
     mutationFn: (vars: { unitId: string; spots: UnitPhotoSpotChange[] }) => setUnitGallerySpots(developmentId, vars.unitId, vars.spots),
     onSuccess: invalidate,
@@ -97,6 +102,8 @@ export function useUnitAdmin(developmentId: string) {
     isUploadingGallery: addGallery.isPending,
     removeGalleryImage: removeGallery.mutateAsync,
     isRemovingGalleryImage: removeGallery.isPending,
+    reorderGallery: galleryOrder.mutateAsync,
+    isReorderingGallery: galleryOrder.isPending,
     placeGalleryPhotos: gallerySpots.mutateAsync,
     isPlacingGalleryPhotos: gallerySpots.isPending,
     exportCsv: exportCsv.mutateAsync,

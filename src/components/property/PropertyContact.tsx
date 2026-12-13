@@ -9,7 +9,7 @@ import { PhoneIcon, BuildingOfficeIcon, ChevronRightIcon } from '../../../consta
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAppContext } from '../../../context/AppContext';
 import * as api from '../../../services/apiService';
-import { MortgageCalculator } from '@/src/features/calculators';
+import { ListingFinancing } from '@/src/features/financing';
 import { RentVsBuyCalculator } from '@/src/features/calculators';
 import { PropertyInquiryModal } from '@/src/features/inquiries';
 import { RentAffordabilityCalculator } from '@/src/features/rental';
@@ -517,8 +517,8 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
           </>
         ) : (
           <>
-            {/* Mortgage Calculator */}
-            <MortgageCalculator propertyPrice={property.price} country={property.country} />
+            {/* Home financing calculator (EUR) */}
+            <ListingFinancing listing={property} />
 
             {/* Rent vs Buy Calculator */}
             <RentVsBuyCalculator propertyPrice={property.price} country={property.country} />

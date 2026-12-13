@@ -3,12 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import LegalFooter from '../components/LegalFooter';
 import LegalPageHeader from '../components/LegalPageHeader';
+import PrivacyLocationSection from '../components/PrivacyLocationSection';
 import { SEO } from '@/src/components/seo';
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t } = useTranslation(['legal', 'common']);
 
-  const lastUpdated = 'October 11, 2026';
+  const lastUpdated = 'December 7, 2026';
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -83,6 +84,8 @@ const PrivacyPolicyPage: React.FC = () => {
               <li>{t('legal:privacy.use.legal', 'To comply with legal obligations')}</li>
             </ul>
           </section>
+
+          <PrivacyLocationSection />
 
           {/* Sharing Your Information */}
           <section>

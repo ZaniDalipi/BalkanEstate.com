@@ -30,14 +30,14 @@ export const PlanBanner: React.FC<PlanBannerProps> = ({ developmentId, status, c
       {offline ? <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" /> : <Clock className="h-5 w-5 shrink-0" aria-hidden="true" />}
       <p className="min-w-0 flex-1">
         {offline
-          ? t('billing.banner.offline', 'This residence is offline: its free trial ended. Buyers can’t see it until you buy a Residence Pass.')
+          ? t('billing.banner.offline', 'This project is offline: its free trial ended. Buyers can’t see it until you buy a Project Pass.')
           : kind === 'agencyGrace'
-            ? t('billing.banner.agencyGrace', { count: billing.daysLeft ?? 0, defaultValue: 'Your agency subscription has ended. This residence goes offline in {{count}} days unless you renew.' })
-            : t('billing.banner.endingSoon', { count: billing.daysLeft ?? 0, defaultValue: 'The free trial ends in {{count}} days. Buy a Residence Pass to keep this residence online.' })}
+            ? t('billing.banner.agencyGrace', { count: billing.daysLeft ?? 0, defaultValue: 'Your agency subscription has ended. This project goes offline in {{count}} days unless you renew.' })
+            : t('billing.banner.endingSoon', { count: billing.daysLeft ?? 0, defaultValue: 'The free trial ends in {{count}} days. Buy a Project Pass to keep this project online.' })}
       </p>
       {canBuy && kind !== 'agencyGrace' && (
         <Button className="min-h-[44px]" onClick={() => setBuying(true)}>
-          {t('billing.buyPass', 'Buy Residence Pass')}
+          {t('billing.buyPass', 'Buy Project Pass')}
         </Button>
       )}
       {buying && <BuyResidenceDialog developmentId={developmentId} kind="pass" billing={billing} onClose={() => setBuying(false)} />}

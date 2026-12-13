@@ -223,6 +223,20 @@ describe('UnitEditDialog', () => {
     expect(screen.getAllByText(/inventory\.edit\.errors\./).length).toBeGreaterThan(0);
   });
 
+  it('saves how many storeys the home has, and refuses 0 next to the field', async () => {
+    renderDialog();
+    const storeys = field('inventory.edit.storeys');
+    await userEvent.type(storeys, '0');
+    await userEvent.click(screen.getByRole('button', { name: 'inventory.edit.save' }));
+    await waitFor(() => expect(storeys).toHaveAttribute('aria-invalid', 'true'));
+    expect(document.getElementById(storeys.getAttribute('aria-describedby') ?? '')).toHaveTextContent('inventory.edit.errors.storeysRange');
+    expect(api.updateUnit).not.toHaveBeenCalled();
+    await userEvent.clear(storeys);
+    await userEvent.type(storeys, '2');
+    await userEvent.click(screen.getByRole('button', { name: 'inventory.edit.save' }));
+    await waitFor(() => expect(api.updateUnit).toHaveBeenCalledWith('dev1', 'u1', { storeys: 2 }));
+  });
+
   it('offers fixed choices for type, orientation and view', () => {
     renderDialog();
     const options = (label: string) => Array.from((field(label) as unknown as HTMLSelectElement).options).map((o) => o.value);

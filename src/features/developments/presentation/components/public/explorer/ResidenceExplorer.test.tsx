@@ -42,7 +42,7 @@ const Harness: React.FC<{ onOpen?: (id: string) => void; immersive?: boolean; fl
         slug="res" residenceName="East Gate" buildings={buildings} floors={floors} units={units}
         criteria={EMPTY_CRITERIA} onCriteriaChange={() => undefined} nav={nav} onNavChange={setNav}
         onOpenUnit={onOpen} fallback={<p>cover-hero</p>} header={<p>title-strip</p>}
-        immersive={immersive ? { nav: <nav aria-label="Residence">residence-bar</nav>, intro: <h1>Find your home in East Gate</h1> } : undefined}
+        immersive={immersive ? { nav: <nav aria-label="Project">residence-bar</nav>, intro: <h1>Find your home in East Gate</h1> } : undefined}
       />
     </QueryClientProvider>
   );
@@ -77,7 +77,7 @@ describe('ResidenceExplorer', () => {
     expect(await screen.findByText('View front', { selector: 'span' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Next view' }));
     expect(await screen.findByText('View back', { selector: 'span' })).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByRole('region', { name: 'Interactive residence explorer' }), { key: 'ArrowRight' });
+    fireEvent.keyDown(screen.getByRole('region', { name: 'Interactive project explorer' }), { key: 'ArrowRight' });
     expect(await screen.findByText('View front', { selector: 'span' })).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: 'East Gate' })[0]);
     expect(await screen.findByRole('button', { name: 'B2 · 3 available' })).toBeInTheDocument();
@@ -88,7 +88,7 @@ describe('ResidenceExplorer', () => {
     views.byTarget['building:b2'] = [view('front', []), view('back', [])];
     render(<Harness immersive />);
     const stage = await screen.findByTestId('immersive-stage');
-    expect(stage).toContainElement(screen.getByRole('navigation', { name: 'Residence' }));
+    expect(stage).toContainElement(screen.getByRole('navigation', { name: 'Project' }));
     expect(stage).toContainElement(screen.getByRole('heading', { name: 'Find your home in East Gate' }));
     expect(screen.queryByText('title-strip')).not.toBeInTheDocument();
     // The picture covers the stage (not a letterboxed box sized to the picture).
@@ -108,10 +108,10 @@ describe('ResidenceExplorer', () => {
   it('keeps the full-screen controls clear of the status bar and home indicator', async () => {
     views.byTarget['building:b1'] = [view('east', [])];
     render(<Harness />);
-    const stage = await screen.findByRole('region', { name: 'Interactive residence explorer' });
+    const stage = await screen.findByRole('region', { name: 'Interactive project explorer' });
     expect(stage).not.toHaveClass('explorer-stage-full');
     fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
-    const full = screen.getByRole('region', { name: 'Interactive residence explorer' });
+    const full = screen.getByRole('region', { name: 'Interactive project explorer' });
     expect(full).toHaveClass('explorer-stage-full');
     const bar = screen.getByRole('button', { name: 'Exit full screen' }).closest('.absolute');
     expect(bar?.className).toContain('top-[calc(var(--stage-safe-top,0px)+0.75rem)]');

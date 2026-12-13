@@ -28,12 +28,12 @@ export const DeveloperResidences: React.FC<DeveloperResidencesProps> = ({ builde
   return (
     <section aria-labelledby="developer-residences-heading" className="mt-12">
       <h2 id="developer-residences-heading" className="text-xl font-bold tracking-tight text-slate-900">
-        {t('builderPublic.residencesHeading', { name: builderName, defaultValue: 'Residences by {{name}}' })}
+        {t('builderPublic.residencesHeading', { name: builderName, defaultValue: 'Projects by {{name}}' })}
       </h2>
       <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <li className="relative">
           <span className="absolute left-3 top-3 z-10 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white shadow">
-            {t('builderPublic.thisResidence', 'This residence')}
+            {t('builderPublic.thisResidence', 'This project')}
           </span>
           <DevelopmentCard development={here} onOpen={() => onOpen(current.slug)} />
         </li>
@@ -47,10 +47,10 @@ export const DeveloperResidences: React.FC<DeveloperResidencesProps> = ({ builde
             <li key={`skeleton-${i}`} aria-hidden="true" className="h-72 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none" />
           ))}
       </ul>
-      {isLoading && <p className="sr-only" aria-live="polite">{t('builderPublic.residencesLoading', 'Loading their other residences…')}</p>}
+      {isLoading && <p className="sr-only" aria-live="polite">{t('builderPublic.residencesLoading', 'Loading their other projects…')}</p>}
       {failed && (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-slate-50 p-4 text-sm text-slate-700">
-          {t('builderPublic.residencesError', 'Their other residences could not be loaded.')}
+          {t('builderPublic.residencesError', 'Their other projects could not be loaded.')}
           <button
             type="button"
             onClick={onRetry}

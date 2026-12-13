@@ -121,6 +121,16 @@
       "title": "Na Kontaktoni",
       "text": "Nëse keni pyetje rreth kësaj Politike të Privatësisë ose praktikave tona të të dhënave, ju lutemi na kontaktoni:",
       "address": "Adresa: Shkup, Maqedonia e Veriut"
+    },
+    "location": {
+      "title": "Vendndodhja juaj dhe shtëpitë e hapura e ankandet afër jush",
+      "text": "Për t'ju njoftuar për shtëpi të hapura dhe ankande që po vijnë afër jush, përcaktojmë përafërsisht se ku ndodheni:",
+      "device": "Vendndodhja e pajisjes: vetëm nëse e keni lejuar tashmë këtë faqe të përdorë vendndodhjen tuaj në shfletues. Nuk e kërkojmë kurrë vetëm për këtë.",
+      "ip": "Përndryshe, një vlerësim nga adresa juaj IP: ofruesi ynë i hostimit, Cloudflare, jep një vlerësim në nivel qyteti kur faqja e kërkon.",
+      "rounded": "Në çdo rast, pozicioni rrumbullakohet në rreth 1 km, përdoret vetëm për të gjetur shpallje afër jush dhe nuk ruhet, nuk regjistrohet dhe nuk lidhet me llogarinë tuaj.",
+      "seen": "Cilat sugjerime keni parë ose mbyllur mbahen mend vetëm në shfletuesin tuaj, që të mos shihni të njëjtin dy herë.",
+      "directions": "Kur shtypni \"Udhëzime\", adresa e shtëpisë ose e ankandit hapet në Google Maps, i cili më pas përdor vendndodhjen tuaj sipas politikës së privatësisë së Google.",
+      "basis": "Këtë e bëjmë në bazë të interesit tonë legjitim për t'ju treguar prona të përshtatshme. Mund ta çaktivizoni qasjen në vendndodhje për këtë faqe në cilësimet e shfletuesit në çdo kohë, dhe ta mbyllni sugjerimin: nuk do të shfaqet më gjatë vizitës suaj."
     }
   },
   "terms": {

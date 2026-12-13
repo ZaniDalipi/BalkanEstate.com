@@ -14,8 +14,9 @@ import type {
   UpdateUnitPayload,
 } from '../../../../domain/types';
 import { isUsableTourUrl } from '../../../../domain/validation/developmentValidation';
+import { STOREYS_MAX, STOREYS_MIN } from '../../../../domain/unitStoreys';
 
-export const INT_FIELDS = ['beds', 'baths', 'livingRooms', 'balconies', 'terraces'] as const;
+export const INT_FIELDS = ['beds', 'baths', 'livingRooms', 'storeys', 'balconies', 'terraces'] as const;
 export const DECIMAL_FIELDS = ['netArea', 'totalArea', 'externalArea', 'terraceArea', 'price', 'pricePerSqm'] as const;
 export const NULLABLE_TEXT_FIELDS = ['orientation', 'viewType', 'description', 'virtualTourUrl'] as const;
 
@@ -56,6 +57,7 @@ export const unitToForm = (u: DevelopmentUnit): UnitFormState => ({
   beds: str(u.beds),
   baths: str(u.baths),
   livingRooms: str(u.livingRooms),
+  storeys: str(u.storeys),
   balconies: str(u.balconies),
   terraces: str(u.terraces),
   netArea: str(u.netArea),
@@ -96,6 +98,7 @@ export const validateUnitForm = (f: UnitFormState, original?: UnitFormState): Un
     const n = Number(raw);
     if (!Number.isFinite(n) || n < 0) errors[k] = 'nonNegative';
     else if ((INT_FIELDS as readonly string[]).includes(k) && !Number.isInteger(n)) errors[k] = 'integer';
+    else if (k === 'storeys' && (n < STOREYS_MIN || n > STOREYS_MAX)) errors[k] = 'storeysRange';
   }
   if (f.orientation && f.orientation !== original?.orientation && !inList(UNIT_ORIENTATIONS, f.orientation)) errors.orientation = 'choice';
   if (f.viewType && f.viewType !== original?.viewType && !inList(UNIT_VIEWS, f.viewType)) errors.viewType = 'choice';

@@ -40,7 +40,7 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({ id, title, intro, canE
         {canEdit && (
           <div className="mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
             <span role="status" className="mr-auto text-sm text-slate-600">
-              {dirty ? t('details.unsaved', 'You have unsaved changes.') : saved ? t('profile.saved', 'Saved. Buyers see it on the residence page.') : null}
+              {dirty ? t('details.unsaved', 'You have unsaved changes.') : saved ? t('profile.saved', 'Saved. Buyers see it on the project page.') : null}
             </span>
             <Button type="button" variant="ghost" disabled={!dirty || saving} onClick={onDiscard}>
               {t('details.discard', 'Discard')}

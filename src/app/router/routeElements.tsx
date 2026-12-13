@@ -161,19 +161,31 @@ const RouteLoadError: React.FC<{ onRetry: () => void; retrying?: boolean }> = ({
 /** `/create-listing`, `/create-rental`, `/edit-listing/:propertyId`. */
 export const ListingEditorRoute: React.FC<{ kind: 'sale' | 'rent' | 'edit' }> = ({ kind }) => {
   const { propertyId } = useParams();
-  const { property: passed, importDraft } = useRouteState();
-  const usePassed = kind === 'edit' && !!passed && passed.id === propertyId;
-  const { data, isError } = useQuery({
+  const { importDraft } = useRouteState();
+  // The form starts from the full, fresh listing. A card's copy (passed in
+  // route state) is a search-list shape without the auction venue, link and
+  // terms, so editing from it and saving again would erase them.
+  const { data, isError, isFetchedAfterMount } = useQuery({
     queryKey: propertyKeys.detail(propertyId ?? ''),
     queryFn: () => getProperty(propertyId!),
-    enabled: kind === 'edit' && !usePassed && !!propertyId,
+    enabled: kind === 'edit' && !!propertyId,
     placeholderData: undefined,
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
+
+  // The form edits the listing as it was when the page opened. Saving refreshes
+  // the cached listing; handing that new copy to the form re-seeded it and put
+  // the editor back over the success screen until the redirect fired (and a
+  // background refetch mid-edit would wipe the seller's changes).
+  const [opened, setOpened] = useState<{ for: string; property: Property } | undefined>(undefined);
+  const fresh = kind === 'edit' && isFetchedAfterMount ? data : undefined;
+  if (fresh && propertyId && opened?.for !== propertyId) setOpened({ for: propertyId, property: fresh });
 
   if (kind === 'edit') {
     // A listing that cannot be loaded cannot be edited: back to the search.
-    if (isError) return <Redirect to={paths.search()} keepQuery={false} />;
-    const property = usePassed ? passed : data;
+    const property = opened?.for === propertyId ? opened.property : undefined;
+    if (isError && !property) return <Redirect to={paths.search()} keepQuery={false} />;
     if (!property) return <PageLoader />;
     return <SellerDashboard key={property.id} propertyToEdit={property} />;
   }

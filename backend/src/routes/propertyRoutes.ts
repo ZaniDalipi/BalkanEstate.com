@@ -27,6 +27,7 @@ import { validatePropertyId } from '../middleware/propertyValidation';
 import { withUploadErrors } from '../middleware/uploadErrors';
 import { MAX_PROPERTY_IMAGES, MAX_PROPERTY_IMAGE_SIZE_BYTES } from '../config/uploadLimits';
 import { indexNowOnSuccess } from '../middleware/indexNowOnSuccess';
+import { getNearbyListingEvents } from '../controllers/nearbyEventsController';
 
 const router = express.Router();
 
@@ -106,6 +107,9 @@ router.get('/', getProperties);
 // Which listings have every requested feature, read from the full listing text.
 // Registered before '/:id' so the path is not taken for a property id.
 router.get('/feature-matches', getFeatureMatches);
+
+// Open houses and auctions coming up near the visitor (before '/:id' too).
+router.get('/events/nearby', getNearbyListingEvents);
 
 /**
  * @swagger

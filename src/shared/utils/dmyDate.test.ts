@@ -21,4 +21,23 @@ describe('dd/mm/yyyy dates', () => {
     expect(autoFormatDate('21112026')).toBe('21/11/2026');
     expect(autoFormatDate('21a11-2026999')).toBe('21/11/2026');
   });
+  it('refuses digits that cannot make a real date', () => {
+    // The reported case, typed key by key: "82/20/272" can't happen — 8 can
+    // only be day 08 and 2 only month 02, so the same keys give a real date.
+    expect(autoFormatDate('8220272')).toBe('08/02/2027');
+    expect(autoFormatDate('82')).toBe('08/02');
+    expect(autoFormatDate('45')).toBe('04/05');
+    expect(autoFormatDate('3215')).toBe('3');
+    expect(autoFormatDate('0012')).toBe('0');
+    expect(autoFormatDate('1213')).toBe('12/1');
+    expect(autoFormatDate('3104')).toBe('31/0');
+    expect(autoFormatDate('3002')).toBe('30/0');
+    expect(autoFormatDate('29022028')).toBe('29/02/2028');
+    expect(autoFormatDate('01010272')).toBe('01/01');
+    expect(autoFormatDate('-1/-1/2026')).toBe('11/02');
+  });
+  it('pads a first digit that can only start one day or month', () => {
+    expect(autoFormatDate('5')).toBe('05');
+    expect(autoFormatDate('053')).toBe('05/03');
+  });
 });

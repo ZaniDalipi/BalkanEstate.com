@@ -46,7 +46,7 @@ export const ListingResidenceBadge: React.FC<ListingResidenceBadgeProps> = ({ li
         <span className="block truncate text-xs text-slate-600">{place}</span>
       </span>
       <span className="flex shrink-0 items-center gap-0.5 text-sm font-medium text-primary">
-        {unit ? t('listingResidence.viewApartment', 'See it in the residence') : t('listingResidence.viewResidence', 'View residence')}
+        {unit ? t('listingResidence.viewApartment', 'See it in the project') : t('listingResidence.viewResidence', 'View project')}
         <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </span>
     </a>

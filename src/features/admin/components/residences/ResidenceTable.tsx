@@ -21,7 +21,7 @@ export const ResidenceTable: React.FC<ResidenceTableProps> = ({ items, onAction 
       <table className="min-w-full divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>
-            <th scope="col" className={th}>{t('admin:residences.col.residence', 'Residence')}</th>
+            <th scope="col" className={th}>{t('admin:residences.col.residence', 'Project')}</th>
             <th scope="col" className={th}>{t('admin:residences.col.owner', 'Owner / agency')}</th>
             <th scope="col" className={th}>{t('admin:residences.col.plan', 'Plan')}</th>
             <th scope="col" className={th}>{t('admin:residences.col.publicUntil', 'Public until')}</th>

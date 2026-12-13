@@ -1269,7 +1269,8 @@
       "auctionUrlRequired": "Dodajte link na kojem se može licitirati online",
       "auctionPrice": "Unesite početnu cijenu kao broj ili ostavite prazno",
       "auctionServer": "Podaci o aukciji ne mogu se sačuvati ovakvi. Provjerite ih i ponovo objavite.",
-      "auctionDateInvalid": "Unesite datum kao dd/mm/gggg"
+      "auctionDateInvalid": "Unesite datum kao dd/mm/gggg",
+      "auctionServerSave": "Podaci o aukciji ne mogu se sačuvati ovakvi. Provjerite ih i pokušajte ponovo."
     },
     "announce": {
       "close": "Zatvori ovu poruku",
@@ -1282,6 +1283,22 @@
       "never": "Ne prikazuj ponovo"
     },
     "homeWeekTitle": "Dani otvorenih vrata ove sedmice",
-    "homeWeekSubtitle": "{{range}} · svratite, bez zakazivanja termina."
+    "homeWeekSubtitle": "{{range}} · svratite, bez zakazivanja termina.",
+    "saveAuction": "Sačuvaj aukciju",
+    "savingAuction": "Čuvanje…",
+    "auctionSaved": "Aukcija je sačuvana. Kupci je vide na oglasu, u pretrazi i na mapi.",
+    "auctionRemoved": "Aukcija je uklonjena s oglasa.",
+    "retry": "Pokušaj ponovo",
+    "homeAuctionsTitle": "Predstojeće aukcije",
+    "homeAuctionsSubtitle": "Nekretnine na aukciji u narednih {{count}} dana, najranije prve.",
+    "nearby": {
+      "close": "Zatvori",
+      "openHouseBadge": "Dan otvorenih vrata u vašoj blizini",
+      "auctionBadge": "Aukcija u vašoj blizini",
+      "openHouseBody": "Otvoreno za posjetu {{day}}, {{time}}. Svratite, bez najave. {{place}} · {{distance}} km od vas.",
+      "auctionBody": "Ide na aukciju {{day}} u {{time}}. {{place}} · {{distance}} km od vas.",
+      "seeHome": "Pogledaj nekretninu",
+      "notNow": "Ne sada"
+    }
   }
 }

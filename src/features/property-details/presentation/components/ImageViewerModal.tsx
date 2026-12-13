@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { isMediaCdnUrl } from '@/config/mediaConfig';
 import { isCloudinaryPhotoUrl } from '@/config/legacyCloudinary';
 import { getGallerySources, warmGallery, VIEWER_SIZES } from '@/config/galleryImages';
@@ -80,7 +81,9 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
 
     const isZoomed = zoomPan.zoom > 1;
 
-    return (
+    // Portalled to <body>: the pages that open the viewer can sit in their own
+    // stacking context, which would leave the z-50 sidebar rail painted on top.
+    return createPortal(
         <div className="fixed inset-0 bg-black z-[6000] flex flex-col" role="dialog" aria-modal="true">
             <ViewerTopBar
                 zoom={zoomPan.zoom}
@@ -142,7 +145,8 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
                     <RoomStylerModal imageUrl={currentUrl} onClose={() => setShowStyler(false)} />
                 </Suspense>
             )}
-        </div>
+        </div>,
+        document.body,
     );
 };
 

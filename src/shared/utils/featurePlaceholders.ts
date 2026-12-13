@@ -58,8 +58,8 @@ export const availablePlaceholders = [
   { key: '{price}', label: 'Price', description: 'Product price', example: '29' },
   { key: '{durationDays}', label: 'Duration Days', description: 'Subscription duration in days', example: '30' },
   { key: '{durationMonths}', label: 'Duration Months', description: 'Duration in whole months (from the days)', example: '12' },
-  { key: '{includedBuildings}', label: 'Included Buildings', description: 'Residence Pass: buildings included per residence', example: '5' },
-  { key: '{residencesPerYear}', label: 'Residences / Year', description: 'Agency plan: free residences per subscription year', example: '1' },
+  { key: '{includedBuildings}', label: 'Included Buildings', description: 'Project Pass: buildings included per project', example: '5' },
+  { key: '{residencesPerYear}', label: 'Projects / Year', description: 'Agency plan: free projects per subscription year', example: '1' },
 ];
 
 /**

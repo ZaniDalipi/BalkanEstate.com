@@ -20,7 +20,7 @@ export const ResidenceFilters: React.FC<ResidenceFiltersProps> = ({ search, onSe
   return (
     <div className="space-y-3">
       <label className="relative block">
-        <span className="sr-only">{t('admin:residences.search', 'Search residences')}</span>
+        <span className="sr-only">{t('admin:residences.search', 'Search projects')}</span>
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
         <input
           type="search"

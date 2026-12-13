@@ -34,6 +34,7 @@ describe('development create validation', () => {
   it('rejects an unknown category', () => {
     expect(validateCategory('spaceship').isValid).toBe(false);
     expect(validateCategory('villa_complex').isValid).toBe(true);
+    expect(validateCategory('resort').isValid).toBe(true);
   });
 
   it('trims-whitespace-only values as empty', () => {

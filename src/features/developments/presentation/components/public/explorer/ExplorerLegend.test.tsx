@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { ExplorerLegend } from './ExplorerLegend';
+import { useOverlayPrefs } from './overlayPrefsStore';
 
 vi.mock('react-i18next', async () => (await import('./__tests__/i18nMock')).default);
 
@@ -50,5 +51,20 @@ describe('ExplorerLegend', () => {
     expect(group.className).toMatch(/\bflex\b/);
     expect(group.className).not.toMatch(/\bgrid\b/);
     expect(within(group).getByRole('switch').className).not.toMatch(/col-span-full/);
+  });
+
+  it('offers "Show names" when the picture has building names, and remembers the choice', () => {
+    useOverlayPrefs.setState({ showNames: true });
+    render(<ExplorerLegend counts={counts} selected={[]} onToggle={vi.fn()} showAvailability={false} onToggleShowAvailability={vi.fn()} showNamesSwitch />);
+    const names = screen.getByRole('switch', { name: 'Show names' });
+    expect(names).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(names);
+    expect(useOverlayPrefs.getState().showNames).toBe(false);
+    expect(names).toHaveAttribute('aria-checked', 'false');
+  });
+
+  it('does not offer "Show names" for a picture without names', () => {
+    setup();
+    expect(screen.queryByRole('switch', { name: 'Show names' })).not.toBeInTheDocument();
   });
 });

@@ -121,6 +121,16 @@
       "title": "Kontaktirajte Nas",
       "text": "Ako imate pitanja o ovoj Politici Privatnosti ili našim praksama zaštite podataka, molimo kontaktirajte nas:",
       "address": "Adresa: Skoplje, Sjeverna Makedonija"
+    },
+    "location": {
+      "title": "Vaša lokacija i obližnji otvoreni dani i aukcije",
+      "text": "Da bismo vas obavijestili o otvorenim danima i aukcijama u vašoj blizini, približno utvrđujemo gdje se nalazite:",
+      "device": "Lokacija uređaja: samo ako ste ovoj stranici već dozvolili da koristi vašu lokaciju u pregledaču. Nikada je ne tražimo samo zbog ovoga.",
+      "ip": "U suprotnom, procjena na osnovu vaše IP adrese: naš hosting provajder, Cloudflare, daje procjenu na nivou grada kada je stranica zatraži.",
+      "rounded": "U oba slučaja pozicija se zaokružuje na oko 1 km, koristi se samo za pronalaženje oglasa u vašoj blizini i ne čuva se, ne bilježi niti povezuje s vašim nalogom.",
+      "seen": "Koje ste predloge već vidjeli ili zatvorili pamti se samo u vašem pregledaču, kako isti ne biste vidjeli dvaput.",
+      "directions": "Kada dodirnete \"Uputstvo za put\", adresa nekretnine ili aukcije otvara se u Google Maps, koji tada koristi vašu lokaciju prema Googleovoj politici privatnosti.",
+      "basis": "Ovo radimo na osnovu našeg legitimnog interesa da vam prikažemo relevantne nekretnine. Pristup lokaciji za ovu stranicu možete isključiti u podešavanjima pregledača u bilo kom trenutku, a predlog zatvoriti: neće se ponovo pojaviti tokom vaše posjete."
     }
   },
   "terms": {

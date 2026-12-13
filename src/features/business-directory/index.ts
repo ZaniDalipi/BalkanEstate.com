@@ -12,3 +12,5 @@ export { useBusinessDrafts } from './presentation/hooks/useBusinessDrafts';
 export { useDeleteBusinessListing, useMyBusinessListings } from './presentation/hooks';
 export { useBusinessListings } from './presentation/hooks/useBusinessListings';
 export { MAX_LANYARDS } from './presentation/components/lanyardMembers';
+export { useVisitorLocation } from './presentation/hooks/useVisitorLocation';
+export type { VisitorLocation } from './presentation/hooks/useVisitorLocation';

@@ -52,7 +52,7 @@ export const ResidenceCodeRow: React.FC<ResidenceCodeRowProps> = ({ code, copied
                     {u.residence.name} ({day(u.at)})
                   </button>
                 ) : (
-                  <span key={i}>{t('admin:residenceCodes.removedResidence', 'a removed residence')} ({day(u.at)})</span>
+                  <span key={i}>{t('admin:residenceCodes.removedResidence', 'a removed project')} ({day(u.at)})</span>
                 )
               )}
             </p>

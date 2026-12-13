@@ -46,7 +46,7 @@ export const grantResidenceAdmin = async (req: Request, res: Response): Promise<
     if (!id) return;
     const dev = await Development.findOne({ _id: id, deletedAt: { $exists: false } });
     if (!dev) {
-      res.status(404).json({ message: 'Residence not found', code: 'RESIDENCE_NOT_FOUND' });
+      res.status(404).json({ message: 'Project not found', code: 'RESIDENCE_NOT_FOUND' });
       return;
     }
     const purchases = await grant(dev, admin(req)._id, req.body ?? {});
@@ -95,7 +95,7 @@ export const addAgencyExtraAdmin = async (req: Request, res: Response): Promise<
     const note = typeof req.body?.note === 'string' ? req.body.note.slice(0, 500) : undefined;
     const now = new Date();
     if (!(await addAgencyExtra(agencyId, extra, note, admin(req)._id, now))) {
-      res.status(409).json({ message: 'This agency has no active subscription, so it has no free residences to add to', code: 'AGENCY_NOT_SUBSCRIBED' });
+      res.status(409).json({ message: 'This agency has no active subscription, so it has no free projects to add to', code: 'AGENCY_NOT_SUBSCRIBED' });
       return;
     }
     await recomputeAgencyResidences(agencyId, now);

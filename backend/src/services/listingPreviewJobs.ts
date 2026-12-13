@@ -2,6 +2,7 @@ import type { IListingSource } from '../models/ListingSource';
 import { createJobStore, type JobRecord } from './backgroundJobs';
 import type { FetchOptions } from './listingAdapters/types';
 import { beginFetch } from './feedResume/fetchCheckpoint';
+import { rememberFetched } from './feedResume/fetchedListings';
 import { isJobCancelled } from './jobCancellation';
 import { previewSource, type PreviewPlan, type PreviewResult } from './listingPreviewService';
 
@@ -64,6 +65,8 @@ export const previewWithCheckpoint: PreviewRunner = async (source, plan, onProgr
       signal
     );
     await checkpoint.finish({ ok: true });
+    // The next "skip listings I already have" batch continues after these.
+    await rememberFetched(source._id, result.items).catch(() => undefined);
     return result;
   } catch (err) {
     if (isJobCancelled(err)) throw err; // the feed is gone: nothing to record

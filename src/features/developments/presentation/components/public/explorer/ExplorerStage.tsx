@@ -15,6 +15,7 @@ import { ExplorerStageControls } from './ExplorerStageControls';
 import { useFloorPreview } from './floors/useFloorPreview';
 import type { ExplorerStageProps } from './explorerStageProps';
 import { StagePlaceholder } from './StagePlaceholder';
+import { hasNameTags } from '../../../../domain/nameTags';
 
 export type { ExplorerStageProps };
 
@@ -38,7 +39,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
   const stage = (
     <section
       ref={fs.stageRef}
-      aria-label={t('explorer.heading', 'Interactive residence explorer')}
+      aria-label={t('explorer.heading', 'Interactive project explorer')}
       onKeyDown={onKeyDown}
       style={full ? { zIndex: 4000 } : undefined}
       className={cn(
@@ -107,6 +108,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
         onToggleAvailability={p.onToggleAvailability}
         showAvailability={mode === 'availability'}
         onToggleShowAvailability={() => setMode(mode === 'availability' ? 'clean' : 'availability')}
+        showNamesSwitch={!!view && hasNameTags(view.hotspots)}
       />
 
       {showFilters && (

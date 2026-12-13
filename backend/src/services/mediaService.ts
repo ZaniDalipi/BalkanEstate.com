@@ -7,6 +7,7 @@ import { isR2Enabled, missingR2Vars } from '../config/r2';
 import MediaAsset, { type MediaAssetKind } from '../models/MediaAsset';
 import {
   storeImage,
+  storeClip,
   deleteKeys,
   deleteWhere,
   moveAsset,
@@ -162,6 +163,21 @@ export const uploadMedia = async (
 ): Promise<MediaUploadResult> => {
   assertStorage();
   return toUploadResult(await storeImage(buffer, { kind, context: keyContextOf(context), master }));
+};
+
+/**
+ * Store a short video as uploaded (no re-encoding) — the home-page tablet
+ * demo. The caller checks what the file is first (`sniffVideo`).
+ */
+export const uploadClip = async (
+  buffer: Buffer,
+  kind: MediaAssetKind,
+  context: MediaKeyContext,
+  file: { name: string; contentType: string }
+): Promise<{ url: string; publicId: string; bytes: number }> => {
+  assertStorage();
+  const stored = await storeClip(buffer, { kind, context, file: file.name, contentType: file.contentType });
+  return { url: stored.url, publicId: stored.key, bytes: stored.bytes };
 };
 
 /**

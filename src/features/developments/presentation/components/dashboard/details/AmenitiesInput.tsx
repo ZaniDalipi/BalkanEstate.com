@@ -89,7 +89,7 @@ export const AmenitiesInput: React.FC<AmenitiesInputProps> = ({ value, onChange,
               max: MAX_AMENITIES,
               defaultValue: 'You can list up to {{max}} amenities.',
             })
-          : t('details.amenitiesHelper', 'Shown on the residence page. Press Enter after each one.')}
+          : t('details.amenitiesHelper', 'Shown on the project page. Press Enter after each one.')}
       </p>
     </div>
   );

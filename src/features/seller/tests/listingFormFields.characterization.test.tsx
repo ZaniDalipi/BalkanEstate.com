@@ -210,14 +210,17 @@ describe('luxury villa for rent', () => {
         expect(screen.getByText('Daily Rental Details')).toBeTruthy();
     });
 
-    it('passes times, fee and policy to the input handler and toggles inclusions', () => {
+    // Since the merge of main: the times are 24-hour ClockTimeInputs that write
+    // listingData themselves; fee and policy still go through the input handler.
+    it('writes the times to the listing, passes fee and policy to the input handler and toggles inclusions', () => {
         const { props, latest } = setUp({ propertyType: 'luxury-villa', listingType: 'rent' });
         fireEvent.change(screen.getByLabelText('Check-in Time'), { target: { value: '16:30' } });
+        expect(latest().checkInTime).toBe('16:30');
         fireEvent.change(screen.getByLabelText('Cleaning Fee (€)'), { target: { value: '30' } });
         const policy = screen.getByLabelText('Cancellation Policy') as HTMLSelectElement;
         expect(Array.from(policy.options).map((o) => o.value)).toEqual(['', 'flexible', 'moderate', 'strict', 'non-refundable']);
         fireEvent.change(policy, { target: { value: 'strict' } });
-        expect(props.handleInputChange).toHaveBeenCalledTimes(3);
+        expect(props.handleInputChange).toHaveBeenCalledTimes(2);
         fireEvent.click(screen.getByRole('button', { name: 'Towels & Linen' }));
         expect(latest().towelsIncluded).toBe(true);
     });

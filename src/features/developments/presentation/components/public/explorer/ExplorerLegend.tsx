@@ -5,7 +5,8 @@ import type { UnitAvailability } from '../../../../domain/types';
 import { AVAILABILITY_META } from '../../../../domain/availability';
 import { useAvailabilityLabel } from '../../shared/Badges';
 import { motif } from './AvailabilityPatterns';
-import { AvailabilitySwitch } from './AvailabilitySwitch';
+import { LegendSwitch } from './LegendSwitch';
+import { useOverlayPrefs } from './overlayPrefsStore';
 
 interface ExplorerLegendProps {
   counts: Array<{ state: UnitAvailability; count: number }>;
@@ -14,6 +15,8 @@ interface ExplorerLegendProps {
   /** Whether every apartment is coloured by availability (vs. only on hover). */
   showAvailability: boolean;
   onToggleShowAvailability: () => void;
+  /** Offer "Show names" (the picture has building name tags), which hides or shows them. */
+  showNamesSwitch?: boolean;
   /**
    * `grid` (phones, in the band below the picture): the switch as a full-width row and the states in an
    * even grid (two columns, one when large text leaves no room for two). `inline` (over the picture): compact pills. From tablet up both are pills.
@@ -26,9 +29,10 @@ interface ExplorerLegendProps {
  * it filters to (or releases) that state. Swatches repeat the polygon pattern
  * motif so the legend decodes the map without colour.
  */
-export const ExplorerLegend: React.FC<ExplorerLegendProps> = ({ counts, selected, onToggle, showAvailability, onToggleShowAvailability, layout = 'inline' }) => {
+export const ExplorerLegend: React.FC<ExplorerLegendProps> = ({ counts, selected, onToggle, showAvailability, onToggleShowAvailability, showNamesSwitch, layout = 'inline' }) => {
   const { t } = useTranslation('developments');
   const label = useAvailabilityLabel();
+  const { showNames, toggleNames } = useOverlayPrefs();
   if (counts.length === 0) return null;
   const grid = layout === 'grid';
   return (
@@ -39,7 +43,8 @@ export const ExplorerLegend: React.FC<ExplorerLegendProps> = ({ counts, selected
       onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
     >
-      <AvailabilitySwitch on={showAvailability} onToggle={onToggleShowAvailability} layout={grid ? 'row' : 'pill'} />
+      <LegendSwitch label={t('explorer.showAvailability', 'Show availability')} on={showAvailability} onToggle={onToggleShowAvailability} layout={grid ? 'row' : 'pill'} />
+      {showNamesSwitch && <LegendSwitch label={t('explorer.showNames', 'Show names')} on={showNames} onToggle={toggleNames} layout={grid ? 'row' : 'pill'} />}
       {counts.map(({ state, count }) => {
         const on = selected.includes(state);
         const meta = AVAILABILITY_META[state];

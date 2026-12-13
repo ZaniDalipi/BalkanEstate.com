@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { clockMinutes, isOptionalClockTime, CLOCK_TIME_MESSAGE, MIN_SLOT_MINUTES, MAX_SLOT_MINUTES } from '../utils/clockTime';
 import { PROPERTY_TYPES, type PropertyType } from '../config/propertyTypes';
 import {
   PARKING_TYPES,
@@ -788,8 +789,8 @@ const PropertySchema: Schema = new Schema(
       },
     ],
     // Daily rental fields (short-stay / luxury villa)
-    checkInTime: { type: String },
-    checkOutTime: { type: String },
+    checkInTime: { type: String, validate: { validator: isOptionalClockTime, message: CLOCK_TIME_MESSAGE } },
+    checkOutTime: { type: String, validate: { validator: isOptionalClockTime, message: CLOCK_TIME_MESSAGE } },
     cleaningFee: { type: Number, min: 0 },
     cancellationPolicy: {
       type: String,
@@ -801,10 +802,32 @@ const PropertySchema: Schema = new Schema(
     // Visit/viewing availability
     visitAvailability: {
       enabled: { type: Boolean, default: false },
-      days: { type: [Number], default: [1, 2, 3, 4, 5] }, // Mon-Fri
-      startTime: { type: String, default: '09:00' },
-      endTime: { type: String, default: '18:00' },
-      slotDurationMinutes: { type: Number, default: 30 },
+      days: {
+        type: [Number],
+        default: [1, 2, 3, 4, 5], // Mon-Fri
+        validate: {
+          validator: (days: unknown[]) => days.every((d) => Number.isInteger(d) && (d as number) >= 0 && (d as number) <= 6),
+          message: 'Viewing days must be weekdays 0 (Sunday) to 6 (Saturday)',
+        },
+      },
+      startTime: { type: String, default: '09:00', validate: { validator: isOptionalClockTime, message: CLOCK_TIME_MESSAGE } },
+      endTime: {
+        type: String,
+        default: '18:00',
+        validate: [
+          { validator: isOptionalClockTime, message: CLOCK_TIME_MESSAGE },
+          {
+            // Checked against the start time saved with it.
+            validator(this: { visitAvailability?: { startTime?: string } } | undefined, end: string) {
+              const start = clockMinutes(this?.visitAvailability?.startTime);
+              const finish = clockMinutes(end);
+              return start === null || finish === null || finish > start;
+            },
+            message: 'The end time must be after the start time',
+          },
+        ],
+      },
+      slotDurationMinutes: { type: Number, default: 30, min: MIN_SLOT_MINUTES, max: MAX_SLOT_MINUTES },
       notes: { type: String },
     },
     // Optional auction details — information only, the bidding happens elsewhere

@@ -42,7 +42,7 @@ describe('AccentTitle', () => {
 describe('ResidenceFigures', () => {
   it('shows the whole starting price, wrapping instead of cutting it off', () => {
     render(<ResidenceFigures figures={residenceFigures(units, [{ totalFloors: 9 }])} />);
-    const list = screen.getByRole('list', { name: 'The residence in numbers' });
+    const list = screen.getByRole('list', { name: 'The project in numbers' });
     const price = within(list).getByText((text) => text.startsWith('72.000'));
     expect(price.className).not.toMatch(/\btruncate\b/);
     expect(price.className).toMatch(/break-words/);

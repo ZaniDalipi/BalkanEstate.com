@@ -4,11 +4,14 @@ import { cn } from '@/src/lib/utils';
 import type { DevelopmentEntrance, Hotspot } from '../../../../domain/types';
 import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { ENTRANCE_KIND_STYLE } from '../../shared/entranceKind';
+import { tagScale } from '../../../../domain/nameTags';
 
 interface EntranceMarkersProps {
   hotspots: Hotspot[];
   entrancesById?: Map<string, DevelopmentEntrance>;
   activeId?: string;
+  /** The picture's zoom: pins are drawn at 1 ÷ zoom so they keep their size on screen. */
+  zoom?: number;
   onHover: (h: Hotspot, el: HTMLElement) => void;
   onLeave: (h: Hotspot) => void;
   onSelect: (h: Hotspot) => void;
@@ -35,7 +38,7 @@ export const entranceAnchor = (h: Pick<Hotspot, 'shape' | 'points'>): { x: numbe
  * building tags they live inside the pan/zoom layer; the region itself stays
  * the keyboard-focusable control, so the pins are aria-hidden.
  */
-export const EntranceMarkers: React.FC<EntranceMarkersProps> = ({ hotspots, entrancesById, activeId, onHover, onLeave, onSelect }) => (
+export const EntranceMarkers: React.FC<EntranceMarkersProps> = ({ hotspots, entrancesById, activeId, zoom = 1, onHover, onLeave, onSelect }) => (
   <>
     {hotspots
       .filter((h) => h.linkType === 'entrance')
@@ -68,7 +71,7 @@ export const EntranceMarkers: React.FC<EntranceMarkersProps> = ({ hotspots, entr
               on ? 'scale-125' : 'hover:scale-110'
             )}
             // Inline: the page-wide touch rule (index.html, min-height 44px on every button) would stretch the round pin into a pill.
-            style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%`, minHeight: 0, minWidth: 0 }}
+            style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%`, minHeight: 0, minWidth: 0, scale: String(tagScale(zoom)), transformOrigin: 'top left' }}
           >
             <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             {e.accessible && (

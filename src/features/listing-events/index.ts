@@ -10,3 +10,6 @@ export { default as ListingEventBanner } from './presentation/components/Listing
 export type { EventSource } from './domain/listingEvent';
 export { eventSearchParams } from './domain/eventSearchParams';
 export { matchesEventFilters, nextEventTime, nextListingEvent } from './domain/listingEvents';
+export { default as EventIcon } from './presentation/components/EventIcon';
+export { formatEventMoment } from './domain/eventFormat';
+export { listingEventKeys } from './data/listingEventKeys';

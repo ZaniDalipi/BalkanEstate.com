@@ -27,7 +27,7 @@ export const NearbyEditor: React.FC<{ development: Development; canEdit: boolean
     <ProfileCard
       id="profile-nearby"
       title={t('profile.nearby.title', "What's nearby")}
-      intro={t('profile.nearby.intro', 'Schools, shops, the centre, the beach… and how long it takes to get there. Shown next to the map on the residence page.')}
+      intro={t('profile.nearby.intro', 'Schools, shops, the centre, the beach… and how long it takes to get there. Shown next to the map on the project page.')}
       canEdit={canEdit}
       dirty={s.dirty}
       saved={s.saved}

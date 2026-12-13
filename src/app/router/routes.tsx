@@ -56,7 +56,7 @@ const VerifyEmailPage = lazyWithRetry(() => import('@/src/features/auth/VerifyEm
 const AnalyticsPage = lazy(() => import('@/src/features/analytics/AnalyticsPage.page'));
 const HowItWorksPage = lazy(() => import('@/components/shared/HowItWorksPage'));
 const ValuationPage = lazy(() => import('@/src/features/valuation/ValuationPage.page'));
-const MortgageCalculatorPage = lazy(() => import('@/src/features/calculators/MortgageCalculatorPage.page'));
+const MortgageCalculatorPage = lazy(() => import('@/src/features/financing/HomeFinancingPage.page'));
 const PricingPage = lazy(() => import('@/src/features/pricing/PricingPage.page'));
 const PrivacyPolicyPage = lazy(() => import('@/src/features/legal/PrivacyPolicyPage.page'));
 const TermsOfServicePage = lazy(() => import('@/src/features/legal/TermsOfServicePage.page'));
@@ -120,8 +120,8 @@ const pageRoutes: AppRoute[] = [
   ...aliases(['rentals', 'rent'], { view: 'rentals' }, guarded(<WithSidebar page={RentalSearchPage} />)),
   ...aliases(['villas', 'luxury-villas'], { view: 'villas' }, guarded(<WithSidebar page={VillaSearchPage} />)),
   page('property/:propertyId', { view: 'search', detail: 'property', pageParams: ['propertyId'] }, <PropertyRoute />),
-  page('explore-cities', { view: 'explore-cities' }, <CityRecommendations />),
-  page('explore-cities/:city/:country', { view: 'city-dashboard', pageParams: ['city', 'country'] }, <CityDashboard />),
+  page('explore-cities', { view: 'explore-cities' }, guarded(<CityRecommendations />)),
+  page('explore-cities/:city/:country', { view: 'city-dashboard', pageParams: ['city', 'country'] }, guarded(<CityDashboard />)),
   // "Property for sale / for rent in {country | city}" landing pages
   ...(['sale', 'rent'] as const).flatMap((deal) => {
     const segment = MARKET_SEGMENT[deal];
