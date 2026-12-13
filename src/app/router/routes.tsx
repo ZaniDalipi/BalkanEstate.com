@@ -22,6 +22,7 @@ import { useOpenSidebar } from './layoutContext';
 import { lazyWithRetry } from './lazyWithRetry';
 import { paths, type BusinessDirectoryTab } from './paths';
 import { registerRouter } from './navigation';
+import RouteErrorPage from './RouteErrorPage';
 import { businessIdFromSlug } from '@/utils/slug';
 import {
   AdminRoute,
@@ -222,6 +223,7 @@ export function appRoutes(shell: React.ReactNode): RouteObject[] {
     {
       path: '/',
       element: shell,
+      errorElement: <RouteErrorPage />,
       children: [
         { index: true, element: <LanguageRedirect /> },
         { path: ':lang', element: <LanguageGate />, children: pageRoutes },

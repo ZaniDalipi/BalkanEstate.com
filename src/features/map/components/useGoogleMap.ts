@@ -81,6 +81,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { CLOSED_MARKER_COLOR, closedMarkerLabel, isClosedListing } from '@/src/shared/map/closedListing';
 import { appendMarkerEventTag, markerEventTag } from '../utils/markerEventTag';
+import { detachMarker, detachMarkers, safeTeardown } from '../utils/detachMarker';
 import { softIconHtml } from '@/src/shared/illustrations';
 
 /** A tiny drawn area still shows streets around it rather than a single roof. */
@@ -712,15 +713,16 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
     cancelMarkerBuildRef.current = null;
     clusterActivationRef.current?.reset();
     clusterActivationRef.current = null;
-    if (clustererRef.current) {
-      clustererRef.current.clearMarkers();
-    }
+    // The map's container is already leaving the document here, so the SDK
+    // can throw while detaching markers — never let that crash the page.
+    const clusterer = clustererRef.current;
+    if (clusterer) safeTeardown(() => clusterer.clearMarkers());
     markersRef.current.clear();
     markerDivsRef.current.clear();
-    if (userLocationMarkerRef.current) {
-      userLocationMarkerRef.current.map = null;
-      userLocationMarkerRef.current = null;
-    }
+    detachMarkers(promotedMarkersRef.current);
+    promotedMarkersRef.current = [];
+    detachMarker(userLocationMarkerRef.current);
+    userLocationMarkerRef.current = null;
     mapInstanceRef.current = null;
     setMap(null);
   }, []);
@@ -2075,10 +2077,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
     }
 
     return () => {
-      openMeteoMarkersRef.current.forEach(m => {
-        if (m instanceof google.maps.Circle) m.setMap(null);
-        else if ('map' in m) m.map = null;
-      });
+      detachMarkers(openMeteoMarkersRef.current);
       openMeteoMarkersRef.current = [];
     };
   }, [map, isLoaded, markersReady, openMeteoData, openMeteoDataType]);
