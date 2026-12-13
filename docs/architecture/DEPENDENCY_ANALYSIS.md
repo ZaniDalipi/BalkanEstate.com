@@ -102,7 +102,7 @@ flowchart LR
 | `admin/components/AdminSidebar.tsx` ↔ `admin/components/AdminLayout.tsx` | Types only |
 | `map/components/GoogleMapControls.tsx` ↔ `map/components/mobile-controls/MobileMapControls.tsx` | Types only |
 | `listing-sources/context/ListingIngestProgressContext.tsx` ↔ `listing-sources/utils/importJobSession.ts` | One side imports types only |
-| `developments/components/scene/editor/useLinkOptions.ts` → `UnitTargetPicker.tsx` → `RegionInspector.tsx` → back | Runtime cycle |
+| ~~`developments/components/scene/editor/useLinkOptions.ts` → `UnitTargetPicker.tsx` → `RegionInspector.tsx` → back~~ | Fixed in P3-B7c: `LinkOptions` moved into `useLinkOptions` (it was a type-only import) |
 
 None of these is severe. The type-only cycles disappear when the types move to a `types.ts` that neither file depends on.
 

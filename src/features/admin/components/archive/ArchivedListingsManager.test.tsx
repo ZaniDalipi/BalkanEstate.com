@@ -5,7 +5,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { ArchivedListing, ArchivedListingPage } from '../../api/archivedListingsAdminApi';
 import { ArchivedListingsManager } from './ArchivedListingsManager';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const api = vi.hoisted(() => ({ listArchivedListings: vi.fn() }));
 vi.mock('../../api/archivedListingsAdminApi', () => api);

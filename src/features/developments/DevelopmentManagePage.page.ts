@@ -1,2 +1,2 @@
 /** Lazy page entry (router and route preloading). */
-export { default } from './components/dashboard/DevelopmentManagePage';
+export { default } from './presentation/components/dashboard/DevelopmentManagePage';

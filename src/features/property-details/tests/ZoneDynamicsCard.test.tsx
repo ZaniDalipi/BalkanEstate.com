@@ -4,7 +4,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import ZoneDynamicsCard from '../presentation/components/area-insights/ZoneDynamicsCard';
 import type { ZoneDynamics } from '../domain/areaPrices';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const hook = vi.hoisted(() => ({ useAreaPrices: vi.fn() }));
 vi.mock('../presentation/hooks/useAreaPrices', () => hook);

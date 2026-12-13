@@ -7,7 +7,7 @@ import MapSearchDock from '../presentation/components/splitView/MapSearchDock';
 import { useListCollapse } from '../presentation/components/splitView/useListCollapse';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/shared/search/listCollapse';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 /** The page wiring: a search box in the list's header, and the same search on the map while the list is folded. */
 function Page({ split = true }: { split?: boolean }) {

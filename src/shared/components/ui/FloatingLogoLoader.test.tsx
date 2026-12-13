@@ -5,7 +5,7 @@ import { DESKTOP_POINTER_QUERY } from '@/src/hooks/useMediaQuery';
 import { LogoLoader } from './LogoLoader';
 import { FloatingLogoLoader, OFFICIAL_LOGO_SRC } from './FloatingLogoLoader';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const realMatchMedia = window.matchMedia;
 

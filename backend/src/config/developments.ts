@@ -5,7 +5,7 @@
  * of the Developments feature: the Mongoose enums, every controller that
  * validates a client-supplied value, and the resource-scoped authorization
  * middleware all read from here. The frontend mirrors these lists in
- * `src/features/developments/types` — the two are the same contract seen from
+ * `src/features/developments/domain/types` — the two are the same contract seen from
  * either side of the API.
  *
  * Nothing here touches billing, subscriptions, or existing listing behaviour.

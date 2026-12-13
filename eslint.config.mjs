@@ -24,6 +24,7 @@ export const MIGRATED = [
   'src/features/comparison',
   'src/features/contact',
   'src/features/credentials',
+  'src/features/developments',
   'src/features/guides',
   'src/features/hints',
   'src/features/inquiries',

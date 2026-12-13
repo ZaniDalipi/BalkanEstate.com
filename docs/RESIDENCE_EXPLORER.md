@@ -1215,7 +1215,7 @@ added it.
 - **Contract:** every refusal is `{ message, code, details: { field?, params? } }`.
   The English `message` is never shown.
   - Codes are listed, with their English text, in
-    `src/features/developments/utils/apiErrorText.ts`.
+    `src/features/developments/domain/apiErrorText.ts`.
   - Coupon refusals add `details.reason`: `unknown`, `inactive`, `notYetValid`,
     `expired`, `usedUp`, `alreadyUsed`, `minimum` (+ `min`), `otherPlan` or
     `notResidence`.

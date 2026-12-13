@@ -5,7 +5,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { AdminAlertSettings } from '../../api/adminAlertSettingsApi';
 import { AdminAlertEmailsCard } from './AdminAlertEmailsCard';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const api = vi.hoisted(() => ({ getAdminAlertSettings: vi.fn(), saveAdminAlertEmails: vi.fn(), sendTestAdminAlert: vi.fn() }));
 vi.mock('../../api/adminAlertSettingsApi', () => api);

@@ -7,7 +7,7 @@ import { registerRouter } from '@/src/app/router/navigation';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 import { PageStage } from './PageStage';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 vi.mock('@/src/infrastructure/monitoring/sentry', () => ({ captureError: vi.fn(), addBreadcrumb: vi.fn() }));
 
 /** A route whose code arrives only when the test says so, like a lazy chunk on a slow phone network. */

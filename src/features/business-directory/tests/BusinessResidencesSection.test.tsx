@@ -6,7 +6,7 @@ import { BusinessResidencesSection } from '../presentation/components/detail/Bus
 
 const h = vi.hoisted(() => ({ navigate: vi.fn(), residences: [] as unknown[] }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate }));
-vi.mock('@/src/features/developments/hooks/useBusinessResidences', () => ({ useBusinessResidences: () => ({ residences: h.residences }) }));
+vi.mock('@/src/features/developments/presentation/hooks/useBusinessResidences', () => ({ useBusinessResidences: () => ({ residences: h.residences }) }));
 
 const listing = { id: 'b1', slug: 'aria-build-group', name: 'Aria Build Group' } as BusinessListing;
 

@@ -6,7 +6,7 @@ import ListCollapseTab from '../presentation/components/splitView/ListCollapseTa
 import { useListCollapse } from '../presentation/components/splitView/useListCollapse';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/shared/search/listCollapse';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 /** The page wiring as Search, Rentals and Villas do it: list panel, map panel, tab on the map's edge. */
 function Page({ split = true, count = 12 }: { split?: boolean; count?: number | null }) {

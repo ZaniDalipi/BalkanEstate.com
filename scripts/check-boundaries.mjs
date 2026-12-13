@@ -132,6 +132,9 @@ const MODULES = [
     'types', 'constants', 'context/AppContext', 'config/mediaConfig', 'config/mapStyles', 'config/cadastreLayers',
     'utils/currency', 'services/osmService',
   ]),
+  frontendFeature('developments', [
+    'context/AppContext', 'types', 'config/mediaConfig', 'utils/balkanLocations', 'constants/phoneCountryCodes',
+  ]),
   frontendFeature('contact', ['context/AppContext']),
   frontendFeature('notifications', ['context/AppContext']),
   frontendFeature('saved', [

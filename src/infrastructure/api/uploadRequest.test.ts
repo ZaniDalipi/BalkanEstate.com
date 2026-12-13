@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { uploadRequest } from './httpClient';
 import { tokenService } from './tokenService';
-import { readApiError } from '@/src/features/developments/utils/apiError';
+import { readApiError } from '@/src/features/developments/domain/apiError';
 
 const respond = (status: number, body: unknown, type = 'application/json') =>
   new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { 'content-type': type } });

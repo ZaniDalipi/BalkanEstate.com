@@ -6,7 +6,7 @@ import { MAX_PENDING_POLLS, PENDING_POLL_MS } from '../presentation/hooks/useSur
 import NoiseCard from '../presentation/components/area-insights/NoiseCard';
 import TrafficCard from '../presentation/components/area-insights/TrafficCard';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 // Leaflet cannot draw in jsdom; the stub shows which day and hour it was given.
 vi.mock('../presentation/components/area-insights/traffic/TypicalTrafficMap', () => ({
   default: ({ day, hour, interactive }: { day: string; hour: number; interactive: boolean }) => (
