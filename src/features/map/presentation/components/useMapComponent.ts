@@ -200,7 +200,7 @@ export function useMapComponent(props: MapComponentProps) {
   const [mapType, setMapType] = useState<TileLayerType>('street' as TileLayerType);
   const [isLegendOpen, setIsLegendOpen] = useState(false); // Legend closed by default, user can open it
   const [showCadastre, setShowCadastre] = useState(false);
-  const [showHeatMap, setShowHeatMap] = useState(false);
+  const [showHeatMap] = useState(false);
   const [showLandmarks, setShowLandmarks] = useState(false); // Landmarks off by default
   const [show3DBuildings, setShow3DBuildings] = useState(false); // Toggle for 3D buildings
   const [shadowDateTime, setShadowDateTime] = useState<Date>(new Date());

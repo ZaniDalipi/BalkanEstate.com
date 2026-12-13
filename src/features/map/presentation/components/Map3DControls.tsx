@@ -78,7 +78,6 @@ const Map3DControls: React.FC<Map3DControlsProps> = ({
   floorNumber,
   totalFloors,
   virtualTour360Url,
-  propertyType,
   showPOI,
   toggle3DMode,
   setShowShadows,

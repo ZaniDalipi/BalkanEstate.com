@@ -5,6 +5,7 @@ import L from 'leaflet';
 import { measurementApiClient as api, type MeasurementDTO as SavedMeasurement } from '../../data/measurement/measurementApi';
 import 'leaflet/dist/leaflet.css';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 
 interface MyMeasurementsProps {
   userId: string;
@@ -85,7 +86,7 @@ const FitBoundsToMeasurements: React.FC<{ measurements: SavedMeasurement[], sele
   return null;
 };
 
-const MyMeasurements: React.FC<MyMeasurementsProps> = ({ userId }) => {
+const MyMeasurements: React.FC<MyMeasurementsProps> = () => {
   const { t } = useTranslation(['common', 'account']);
 
   const [measurements, setMeasurements] = useState<SavedMeasurement[]>([]);
@@ -105,7 +106,8 @@ const MyMeasurements: React.FC<MyMeasurementsProps> = ({ userId }) => {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Fetch measurements
+  // Fetch measurements (the error text in the current language, without refetching on a language change)
+  const tRef = useLatestRef(t);
   const fetchMeasurements = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -114,12 +116,12 @@ const MyMeasurements: React.FC<MyMeasurementsProps> = ({ userId }) => {
       setMeasurements(response.measurements || []);
       setMaxAllowed(response.maxAllowed);
       setIsPro(response.isPro);
-    } catch (err: any) {
-      setError(err.message || t('common:measurements.errors.loadFailed'));
+    } catch (err) {
+      setError((err as Error).message || tRef.current('common:measurements.errors.loadFailed'));
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [tRef]);
 
   useEffect(() => {
     fetchMeasurements();
@@ -152,8 +154,8 @@ const MyMeasurements: React.FC<MyMeasurementsProps> = ({ userId }) => {
       });
       setEditingId(null);
       fetchMeasurements();
-    } catch (err: any) {
-      setError(err.message || t('common:measurements.errors.updateFailed'));
+    } catch (err) {
+      setError((err as Error).message || t('common:measurements.errors.updateFailed'));
     }
   };
 
@@ -173,8 +175,8 @@ const MyMeasurements: React.FC<MyMeasurementsProps> = ({ userId }) => {
       setDeletingId(null);
       if (selectedMeasurement === id) setSelectedMeasurement(null);
       fetchMeasurements();
-    } catch (err: any) {
-      setError(err.message || t('common:measurements.errors.deleteFailed'));
+    } catch (err) {
+      setError((err as Error).message || t('common:measurements.errors.deleteFailed'));
     } finally {
       setIsDeleting(false);
     }

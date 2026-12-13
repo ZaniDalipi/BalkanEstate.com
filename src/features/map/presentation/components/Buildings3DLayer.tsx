@@ -2,7 +2,7 @@
 // Adds 3D building extrusions with realistic time-based shadows and dynamic theming
 // Enhanced with OSM Buildings for detailed 3D visualization
 
-import { useEffect, useRef, useCallback, useState } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { softIconHtml } from '@/src/shared/illustrations';
@@ -25,12 +25,31 @@ interface BuildingInfo {
   name?: string;
 }
 
-// Declare OSMBuildings on window
+/** A building as the OSM Buildings plugin hands it to `each`. */
+interface OsmBuildingsFeature {
+  id?: string | number;
+  wallColor?: string;
+  roofColor?: string;
+}
+
+/** The parts of the OSM Buildings (classic, Leaflet) layer this component uses. */
+interface OsmBuildingsLayer extends L.Layer {
+  load(url: string): OsmBuildingsLayer;
+  style(style: object): OsmBuildingsLayer;
+  date(date: Date): OsmBuildingsLayer;
+  click(handler: (info: BuildingInfo) => void): OsmBuildingsLayer;
+  each(handler: (feature: OsmBuildingsFeature) => boolean): OsmBuildingsLayer;
+}
+
+// Declare OSMBuildings on window (set by the plugin's script from the CDN)
 declare global {
   interface Window {
-    OSMBuildings: any;
+    OSMBuildings?: new (map: L.Map) => OsmBuildingsLayer;
   }
 }
+
+/** The canvas prototype, marked once patched. */
+type PatchedCanvas = HTMLCanvasElement & { _willReadFrequentlyPatched?: boolean };
 
 // OSM Buildings data sources - primary and fallbacks
 const OSM_BUILDINGS_DATA_SOURCES = [
@@ -48,13 +67,13 @@ const _canvasPatch = (() => {
   if (typeof window === 'undefined' || typeof HTMLCanvasElement === 'undefined') return;
 
   // Check if already patched
-  if ((HTMLCanvasElement.prototype as any)._willReadFrequentlyPatched) return;
-  (HTMLCanvasElement.prototype as any)._willReadFrequentlyPatched = true;
+  if ((HTMLCanvasElement.prototype as PatchedCanvas)._willReadFrequentlyPatched) return;
+  (HTMLCanvasElement.prototype as PatchedCanvas)._willReadFrequentlyPatched = true;
 
   const originalGetContext = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function(
     contextId: string,
-    options?: any
+    options?: Record<string, unknown>
   ): RenderingContext | null {
     if (contextId === '2d') {
       options = { ...options, willReadFrequently: true };
@@ -166,7 +185,7 @@ const Buildings3DLayer: React.FC<Buildings3DLayerProps> = ({
   showBuildingInfo = true,
 }) => {
   const map = useMap();
-  const osmBuildingsRef = useRef<any>(null);
+  const osmBuildingsRef = useRef<OsmBuildingsLayer | null>(null);
   const scriptLoadedRef = useRef(false);
   const lastHourRef = useRef<number>(-1);
   const popupRef = useRef<L.Popup | null>(null);
@@ -220,7 +239,7 @@ const Buildings3DLayer: React.FC<Buildings3DLayerProps> = ({
       if (osmBuildingsRef.current) {
         try {
           map.removeLayer(osmBuildingsRef.current);
-        } catch (e) {
+        } catch {
           // Layer might already be removed
         }
         osmBuildingsRef.current = null;
@@ -293,7 +312,7 @@ const Buildings3DLayer: React.FC<Buildings3DLayerProps> = ({
 
         // Custom feature styling - highlight specific buildings
         if (highlightedBuilding) {
-          osmb.each((feature: any) => {
+          osmb.each((feature) => {
             if (feature.id === highlightedBuilding) {
               feature.wallColor = 'rgba(2, 82, 205, 0.95)'; // Primary blue
               feature.roofColor = 'rgba(59, 130, 246, 0.9)';
@@ -303,7 +322,7 @@ const Buildings3DLayer: React.FC<Buildings3DLayerProps> = ({
         }
 
         osmBuildingsRef.current = osmb;
-      } catch (e) {
+      } catch {
         // Warning removed
         // Try fallback data source
         if (dataSourceIndexRef.current < OSM_BUILDINGS_DATA_SOURCES.length - 1) {
@@ -319,7 +338,7 @@ const Buildings3DLayer: React.FC<Buildings3DLayerProps> = ({
       if (osmBuildingsRef.current) {
         try {
           map.removeLayer(osmBuildingsRef.current);
-        } catch (e) {
+        } catch {
           // Cleanup error - ignore
         }
         osmBuildingsRef.current = null;
@@ -348,7 +367,7 @@ const Buildings3DLayer: React.FC<Buildings3DLayerProps> = ({
           osmBuildingsRef.current.style(colors);
           lastHourRef.current = hour;
         }
-      } catch (e) {
+      } catch {
         // Update error - ignore
       }
     }

@@ -7,24 +7,9 @@
  * @see https://www.rainviewer.com/api.html
  */
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { fetchLatestRadarFramePath } from '../../data/weatherApi';
 
-const RAINVIEWER_API = 'https://api.rainviewer.com/public/weather-maps.json';
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
-
-interface RainViewerFrame {
-  time: number;
-  path: string;
-}
-
-interface RainViewerResponse {
-  version: string;
-  generated: number;
-  host: string;
-  radar: {
-    past: RainViewerFrame[];
-    nowcast: RainViewerFrame[];
-  };
-}
 
 /**
  * Build a RainViewer XYZ tile URL from a frame path.
@@ -44,19 +29,9 @@ export function useRainViewer(enabled: boolean) {
     try {
       setIsLoading(true);
       setError(null);
-      const res = await fetch(RAINVIEWER_API);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data: RainViewerResponse = await res.json();
-
-      const past = data.radar?.past;
-      if (past && past.length > 0) {
-        // Use the most recent actual radar frame
-        setFramePath(past[past.length - 1].path);
-      } else {
-        throw new Error('No radar frames available');
-      }
-    } catch (err: any) {
-      setError(err.message || 'Failed to load precipitation data');
+      setFramePath(await fetchLatestRadarFramePath());
+    } catch (err) {
+      setError((err as Error).message || 'Failed to load precipitation data');
     } finally {
       setIsLoading(false);
     }

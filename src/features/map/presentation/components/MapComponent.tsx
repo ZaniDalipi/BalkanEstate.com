@@ -27,7 +27,7 @@ import { useDrawLoginGate } from './draw-gate/useDrawLoginGate';
 import i18n from '@/src/i18n';
 import { SoftIcon } from '@/src/shared/illustrations';
 // Fix for default icon issue with bundlers
-let DefaultIcon = L.icon({
+const DefaultIcon = L.icon({
   iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
   shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
   iconSize: [25, 41],
@@ -151,32 +151,6 @@ const ZoomSnapAdjuster: React.FC<{ currentZoom: number }> = ({ currentZoom }) =>
       map.options.zoomDelta = newZoomDelta;
     }
   }, [currentZoom, map]);
-
-  return null;
-};
-
-/**
- * ZoomAdjuster Component - adjusts zoom when switching map types
- * Ensures zoom level doesn't exceed the new layer's max zoom
- */
-const ZoomAdjuster: React.FC<{ mapType: keyof typeof TILE_LAYERS; currentZoom: number }> = ({ mapType, currentZoom }) => {
-  const map = useMap();
-  const prevMapTypeRef = useRef(mapType);
-
-  useEffect(() => {
-    // Only act when mapType actually changes
-    if (prevMapTypeRef.current !== mapType) {
-      const maxZoom = TILE_LAYERS[mapType]?.maxZoom || 21;
-      const currentMapZoom = map.getZoom();
-
-      // If current zoom exceeds new layer's max, adjust it
-      if (currentMapZoom > maxZoom) {
-        map.setZoom(maxZoom, { animate: true, duration: 0.6 });
-      }
-
-      prevMapTypeRef.current = mapType;
-    }
-  }, [mapType, map]);
 
   return null;
 };
@@ -336,7 +310,6 @@ const MapComponent: React.FC<MapComponentProps> = (props) => {
           <FlyToController target={flyToTarget} onComplete={onFlyComplete} />
           <MapEvents onMove={hook.handleMapMoveWithCenter} mapBounds={mapBounds} searchMode={searchMode} />
           <ZoomTracker onZoomChange={hook.setCurrentZoom} />
-          {/* <ZoomAdjuster mapType={hook.mapType} currentZoom={hook.currentZoom} /> */}
           <ZoomSnapAdjuster currentZoom={hook.currentZoom} />
           <FitBoundsHandler drawnBounds={drawnBounds} />
           <MapDrawEvents isDrawing={isDrawing} onDrawComplete={onDrawComplete} />

@@ -150,7 +150,7 @@ const prefersReducedMotion = (): boolean =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const contentOf = (marker: Marker | undefined): HTMLElement | null => {
-  const content = (marker as any)?.content;
+  const content = (marker as { content?: unknown } | undefined)?.content;
   return content instanceof HTMLElement ? content : null;
 };
 

@@ -9,7 +9,12 @@ import { useShadowTimelapse } from '../hooks/useShadowTimelapse';
 import { mapLogger } from '@/src/infrastructure/monitoring/logger';
 import type { Map3DBuildingsProps } from './Map3DConstants';
 import { TIME_LIGHTING } from './Map3DConstants';
-import { softIconHtml, type SoftIconName } from '@/src/shared/illustrations';
+import { softIconHtml } from '@/src/shared/illustrations';
+import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
+import { cardinalKey, cardinalShortKey, orientationToBearing } from '../../domain/compass';
+import { fetchOverpassElements } from '../../data/overpassApi';
+import { nearbyPoiQuery, nearbyPoisFrom } from '../../domain/nearbyPois';
+import { nearbyPoiMarkerElement } from '../dom/nearbyPoiMarker';
 import { BuildingShadowLayer, collectBuildingCasters, type ShadowLayerStatus } from './BuildingShadowLayer';
 import {
   currentHourInZone,
@@ -18,10 +23,6 @@ import {
   guessBalkanTimeZone,
   zonedDateAtHour,
 } from '../../domain/solarPosition';
-
-/** Escape HTML special characters to prevent XSS in innerHTML templates */
-const escapeHtml = (str: string): string =>
-  str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 // One simulated hour per real second at 1x: a whole day plays in ~15s, slow
 // enough to follow each shadow sweeping round its building.
@@ -34,7 +35,6 @@ export function use3DMap(props: Map3DBuildingsProps) {
     zoom = 16,
     pitch = 60,
     bearing: bearingProp = -17,
-    enableShadowTimelapse = true,
     floorNumber,
     totalFloors,
     propertyType,
@@ -90,9 +90,6 @@ export function use3DMap(props: Map3DBuildingsProps) {
   // values would otherwise still show a "Floor 1/1" indicator.
   const hasFloorInfo = propertyType !== 'land' && floorNumber != null && totalFloors != null && totalFloors > 0;
   const has360Tour = !!virtualTour360Url;
-  const floorHeightMeters = 3; // Average floor height
-  const buildingHeightMeters = hasFloorInfo ? totalFloors * floorHeightMeters : 0;
-  const floorPositionPercent = hasFloorInfo ? ((floorNumber - 0.5) / totalFloors) * 100 : 0;
 
   // Sun & shadow simulation. Times on the slider are the property's local
   // clock time, so a viewer abroad still sees what 3pm looks like there.
@@ -111,153 +108,19 @@ export function use3DMap(props: Map3DBuildingsProps) {
   const poiMarkersRef = useRef<maplibregl.Marker[]>([]);
   const [showPOI, setShowPOI] = useState(!isPhone);
 
-  // POI category styling
-  const POI_CATEGORIES: Record<string, { icon: SoftIconName; color: string; label: string }> = {
-    university: { icon: 'gradCap', color: '#7c3aed', label: 'University' },
-    school: { icon: 'gradCap', color: '#2563eb', label: 'School' },
-    hospital: { icon: 'plus', color: '#dc2626', label: 'Hospital' },
-    clinic: { icon: 'plus', color: '#ef4444', label: 'Clinic' },
-    pharmacy: { icon: 'heart', color: '#10b981', label: 'Pharmacy' },
-    supermarket: { icon: 'store', color: '#f59e0b', label: 'Supermarket' },
-    mall: { icon: 'store', color: '#ec4899', label: 'Shopping Mall' },
-    marketplace: { icon: 'store', color: '#f97316', label: 'Market' },
-    restaurant: { icon: 'kitchen', color: '#ea580c', label: 'Restaurant' },
-    cafe: { icon: 'kitchen', color: '#92400e', label: 'Café' },
-    bank: { icon: 'landmark', color: '#1d4ed8', label: 'Bank' },
-    atm: { icon: 'creditCard', color: '#3b82f6', label: 'ATM' },
-    bus_station: { icon: 'car', color: '#059669', label: 'Bus Station' },
-    train_station: { icon: 'ticket', color: '#0891b2', label: 'Train Station' },
-    parking: { icon: 'car', color: '#6366f1', label: 'Parking' },
-    park: { icon: 'tree', color: '#16a34a', label: 'Park' },
-    gym: { icon: 'bolt', color: '#9333ea', label: 'Gym' },
-    place_of_worship: { icon: 'landmark', color: '#78716c', label: 'Place of Worship' },
-    kindergarten: { icon: 'users', color: '#f472b6', label: 'Kindergarten' },
-    police: { icon: 'shield', color: '#1e3a5f', label: 'Police' },
-  };
-
   // Fetch nearby POIs from Overpass API
   const fetchAndDisplayPOI = useCallback(async (mapInstance: maplibregl.Map, latitude: number, longitude: number) => {
-    const radius = 800; // 800m radius
-    const query = `
-      [out:json][timeout:25];
-      (
-        node["amenity"~"university|school|hospital|clinic|pharmacy|restaurant|cafe|bank|place_of_worship|kindergarten|police"](around:${radius},${latitude},${longitude});
-        node["shop"~"supermarket|mall|marketplace"](around:${radius},${latitude},${longitude});
-        node["leisure"~"park|fitness_centre"](around:${radius},${latitude},${longitude});
-        node["public_transport"~"station|stop_position"](around:${radius},${latitude},${longitude});
-        node["railway"="station"](around:${radius},${latitude},${longitude});
-        node["amenity"="bus_station"](around:${radius},${latitude},${longitude});
-        node["amenity"="parking"](around:${radius},${latitude},${longitude});
-        way["amenity"~"university|school|hospital"](around:${radius},${latitude},${longitude});
-        way["shop"~"supermarket|mall"](around:${radius},${latitude},${longitude});
-        way["leisure"="park"](around:${radius},${latitude},${longitude});
-      );
-      out center 50;
-    `;
-
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 30000);
-      const response = await fetch('https://overpass-api.de/api/interpreter', {
-        method: 'POST',
-        body: `data=${encodeURIComponent(query)}`,
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-      if (!response.ok) return;
-      const data = await response.json();
+      const elements = await fetchOverpassElements(nearbyPoiQuery(latitude, longitude));
+      if (!elements) return;
 
       // Clear existing POI markers
       poiMarkersRef.current.forEach(m => m.remove());
       poiMarkersRef.current = [];
 
-      const elements = data.elements || [];
-      const seen = new Set<string>(); // Avoid duplicates
-
-      for (const el of elements) {
-        const elLat = el.lat || el.center?.lat;
-        const elLng = el.lon || el.center?.lon;
-        if (!elLat || !elLng) continue;
-
-        const name = el.tags?.name ? escapeHtml(String(el.tags.name)) : '';
-        if (!name) continue; // Skip unnamed POIs
-
-        // Deduplicate by name+approximate location
-        const key = `${name}-${Math.round(elLat * 1000)}-${Math.round(elLng * 1000)}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-
-        // Determine category
-        let category = '';
-        const amenity = el.tags?.amenity;
-        const shop = el.tags?.shop;
-        const leisure = el.tags?.leisure;
-        const transport = el.tags?.public_transport;
-        const railway = el.tags?.railway;
-
-        if (amenity === 'university') category = 'university';
-        else if (amenity === 'school') category = 'school';
-        else if (amenity === 'hospital') category = 'hospital';
-        else if (amenity === 'clinic' || amenity === 'doctors') category = 'clinic';
-        else if (amenity === 'pharmacy') category = 'pharmacy';
-        else if (amenity === 'restaurant') category = 'restaurant';
-        else if (amenity === 'cafe') category = 'cafe';
-        else if (amenity === 'bank') category = 'bank';
-        else if (amenity === 'bus_station') category = 'bus_station';
-        else if (amenity === 'parking') category = 'parking';
-        else if (amenity === 'place_of_worship') category = 'place_of_worship';
-        else if (amenity === 'kindergarten') category = 'kindergarten';
-        else if (amenity === 'police') category = 'police';
-        else if (shop === 'supermarket') category = 'supermarket';
-        else if (shop === 'mall') category = 'mall';
-        else if (shop === 'marketplace') category = 'marketplace';
-        else if (leisure === 'park') category = 'park';
-        else if (leisure === 'fitness_centre') category = 'gym';
-        else if (transport === 'station' || railway === 'station') category = 'train_station';
-        else if (transport === 'stop_position') category = 'bus_station';
-
-        if (!category || !POI_CATEGORIES[category]) continue;
-
-        const cat = POI_CATEGORIES[category];
-
-        // Calculate distance
-        const dLat = (elLat - latitude) * 111320;
-        const dLng = (elLng - longitude) * 111320 * Math.cos(latitude * Math.PI / 180);
-        const dist = Math.round(Math.sqrt(dLat * dLat + dLng * dLng));
-
-        const markerEl = document.createElement('div');
-        markerEl.style.cssText = 'cursor: pointer;';
-        markerEl.innerHTML = `
-          <div class="poi-inner" style="
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            background: white;
-            padding: 3px 8px 3px 4px;
-            border-radius: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-            border: 2px solid ${cat.color}30;
-            font-size: 11px;
-            white-space: nowrap;
-            max-width: 180px;
-            transition: transform 0.2s, box-shadow 0.2s;
-          ">
-            ${softIconHtml(cat.icon, 18, 'vertical-align:middle;flex-shrink:0;')}
-            <div style="overflow: hidden;">
-              <div style="font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; font-size: 10px;">
-                ${escapeHtml(name)}
-              </div>
-              <div style="font-size: 9px; color: #94a3b8;">${escapeHtml(String(dist))}m</div>
-            </div>
-          </div>
-        `;
-        const innerEl = markerEl.querySelector('.poi-inner') as HTMLElement;
-        markerEl.addEventListener('mouseenter', () => { if (innerEl) { innerEl.style.transform = 'scale(1.15)'; innerEl.style.boxShadow = '0 4px 12px rgba(0,0,0,0.25)'; } markerEl.style.zIndex = '100'; });
-        markerEl.addEventListener('mouseleave', () => { if (innerEl) { innerEl.style.transform = 'scale(1)'; innerEl.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)'; } markerEl.style.zIndex = '1'; });
-
-        const marker = new maplibregl.Marker({ element: markerEl, anchor: 'center' })
-          .setLngLat([elLng, elLat])
+      for (const poi of nearbyPoisFrom(elements, latitude, longitude)) {
+        const marker = new maplibregl.Marker({ element: nearbyPoiMarkerElement(poi), anchor: 'center' })
+          .setLngLat([poi.lng, poi.lat])
           .addTo(mapInstance);
 
         poiMarkersRef.current.push(marker);
@@ -267,71 +130,18 @@ export function use3DMap(props: Map3DBuildingsProps) {
     }
   }, []);
 
-  // Determine the facing direction of a building from its footprint
-  // Returns the compass bearing (0-360) of the longest edge (building front)
-  const getBuildingFacing = useCallback((mapInstance: maplibregl.Map, latitude: number, longitude: number): number | null => {
-    if (!mapInstance.getLayer('3d-buildings')) return null;
+  // Cardinal direction labels, in the current language even inside the map
+  // handlers bound once at load.
+  const tRef = useLatestRef(t);
+  const getCardinalLabel = useCallback((bearing: number): string => {
+    const key = cardinalKey(bearing);
+    return tRef.current(`property:map3d.cardinalDirections.${key}`, key);
+  }, [tRef]);
 
-    const point = mapInstance.project([longitude, latitude]);
-    const buffer = 30;
-    const features = mapInstance.queryRenderedFeatures(
-      [
-        [point.x - buffer, point.y - buffer],
-        [point.x + buffer, point.y + buffer]
-      ],
-      { layers: ['3d-buildings'] }
-    );
-
-    if (features.length === 0) return null;
-
-    let coords: number[][] = [];
-    const geom = features[0].geometry;
-    if (geom.type === 'Polygon') {
-      coords = (geom as GeoJSON.Polygon).coordinates[0];
-    } else if (geom.type === 'MultiPolygon') {
-      coords = (geom as GeoJSON.MultiPolygon).coordinates[0][0];
-    }
-    if (coords.length < 3) return null;
-
-    // Find the longest edge - that's typically the building's front face
-    let maxLen = 0;
-    let facingBearing = 0;
-    for (let i = 0; i < coords.length - 1; i++) {
-      const dx = coords[i + 1][0] - coords[i][0];
-      const dy = coords[i + 1][1] - coords[i][1];
-      const len = Math.sqrt(dx * dx + dy * dy);
-      if (len > maxLen) {
-        maxLen = len;
-        // Bearing perpendicular to the edge = the direction the wall faces outward
-        const edgeBearing = Math.atan2(dx, dy) * (180 / Math.PI);
-        // Perpendicular (outward-facing normal)
-        facingBearing = (edgeBearing + 90 + 360) % 360;
-      }
-    }
-    return facingBearing;
-  }, []);
-
-  // Get cardinal direction label from bearing
-  const getCardinalLabel = (bearing: number): string => {
-    const keys = ['North', 'Northeast', 'East', 'Southeast', 'South', 'Southwest', 'West', 'Northwest'];
-    const key = keys[Math.round(bearing / 45) % 8];
-    return t(`property:map3d.cardinalDirections.${key}`, key);
-  };
-
-  const getCardinalShort = (bearing: number): string => {
-    const keys = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-    const key = keys[Math.round(bearing / 45) % 8];
-    return t(`property:map3d.cardinalDirections.${key}`, key);
-  };
-
-  // Convert orientation key to compass bearing (degrees)
-  const orientationToBearing = (orient: string): number => {
-    const map: Record<string, number> = {
-      north: 0, northEast: 45, east: 90, southEast: 135,
-      south: 180, southWest: 225, west: 270, northWest: 315,
-    };
-    return map[orient] ?? 0;
-  };
+  const getCardinalShort = useCallback((bearing: number): string => {
+    const key = cardinalShortKey(bearing);
+    return tRef.current(`property:map3d.cardinalDirections.${key}`, key);
+  }, [tRef]);
 
   // Add property marker - always shows a blue dot at the property location
   // Also adds a facing direction compass indicator
@@ -417,7 +227,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
             text-align: center;
             white-space: nowrap;
           ">
-            <div class="facing-label" style="${compactFacing ? 'display: none; ' : ''}font-size: 8px; color: #94a3b8; font-weight: 500;">${t('property:map3d.facing', 'Facing')}</div>
+            <div class="facing-label" style="${compactFacing ? 'display: none; ' : ''}font-size: 8px; color: #94a3b8; font-weight: 500;">${tRef.current('property:map3d.facing', 'Facing')}</div>
             <div style="display: flex; align-items: center; gap: 3px; justify-content: center;">
               <div class="facing-arrow" style="
                 width: 16px; height: 16px;
@@ -431,7 +241,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
               </div>
               <span class="facing-cardinal" style="font-size: 11px; font-weight: 700; color: #60a5fa;">${cardinal}</span>
             </div>
-            <div class="facing-direction-label" style="${compactFacing ? 'display: none; ' : ''}font-size: 8px; color: #64748b;">${t('property:map3d.facingDirection', '{{direction}}-facing', { direction: cardinalFull })}</div>
+            <div class="facing-direction-label" style="${compactFacing ? 'display: none; ' : ''}font-size: 8px; color: #64748b;">${tRef.current('property:map3d.facingDirection', '{{direction}}-facing', { direction: cardinalFull })}</div>
           </div>
         </div>
       `;
@@ -457,7 +267,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
       };
       mapInstance.on('rotate', updateFacingArrow);
     }, 1500);
-  }, [getBuildingFacing]);
+  }, [getCardinalLabel, getCardinalShort, tRef]);
 
   // Add custom 3D building cube with floor slices for apartments
   // Uses the actual building geometry from the map data
@@ -504,7 +314,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
     const buildingExtrusionLayerIds = (mapInstance.getStyle().layers || [])
       .filter((l) =>
         l.type === 'fill-extrusion' &&
-        (l.id === '3d-buildings' || ('source-layer' in l && (l as any)['source-layer'] === 'building'))
+        (l.id === '3d-buildings' || ('source-layer' in l && (l as { 'source-layer'?: string })['source-layer'] === 'building'))
       )
       .map((l) => l.id)
       .filter((id) => !id.startsWith('building-floor') && id !== 'building-core' && id !== 'building-floor-highlight-glow');
@@ -561,7 +371,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
         { layers: queryBuildingLayers }
       ));
       const sourceIds = new Set(
-        queryBuildingLayers.map((id) => (mapInstance.getLayer(id) as any)?.source).filter(Boolean)
+        queryBuildingLayers.map((id) => mapInstance.getLayer(id)?.source).filter(Boolean)
       );
       for (const sourceId of sourceIds) {
         try {
@@ -1191,7 +1001,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
         const layers = mapInstance.getStyle().layers;
         let labelLayerId: string | undefined;
         for (const layer of layers || []) {
-          if (layer.type === 'symbol' && (layer as any).layout?.['text-field']) {
+          if (layer.type === 'symbol' && layer.layout?.['text-field']) {
             labelLayerId = layer.id;
             break;
           }
@@ -1203,13 +1013,10 @@ export function use3DMap(props: Map3DBuildingsProps) {
         const sources = style?.sources || {};
         let buildingSource = 'openmaptiles'; // Default
 
-        // Look for vector source with building data
-        const sourceNames = Object.keys(sources);
-
         // Check common source names used by different tile providers
         const possibleSources = ['openmaptiles', 'composite', 'mapbox', 'osm', 'vectorTiles'];
         for (const sourceName of possibleSources) {
-          if (sources[sourceName] && (sources[sourceName] as any).type === 'vector') {
+          if (sources[sourceName] && sources[sourceName].type === 'vector') {
             buildingSource = sourceName;
             break;
           }
@@ -1218,7 +1025,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
         // If no known source found, use the first vector source
         if (!sources[buildingSource]) {
           for (const [name, source] of Object.entries(sources)) {
-            if ((source as any).type === 'vector') {
+            if (source.type === 'vector') {
               buildingSource = name;
               break;
             }
@@ -1259,7 +1066,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
             },
             labelLayerId
           );
-          } catch (error) {
+          } catch {
             // Error removed
           }
         } // end if (getSource)

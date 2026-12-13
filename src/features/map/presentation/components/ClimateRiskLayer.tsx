@@ -9,7 +9,7 @@
  *   - Heat:  OWM tiles if key set, otherwise Open-Meteo grid via leaflet.heat (free)
  */
 
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TileLayer, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet.heat';
@@ -196,7 +196,7 @@ const WMSFireLayer: React.FC<{ opacity: number }> = ({ opacity }) => {
       );
     } else {
       // EFFIS Fire Weather Index (free, no key, always has data)
-      wmsLayer = L.tileLayer.wms(EFFIS_WMS_URL, {
+      const effisOptions: L.WMSOptions & { time: string } = {
         layers: 'ecmwf007.fwi',
         format: 'image/png',
         transparent: true,
@@ -204,7 +204,8 @@ const WMSFireLayer: React.FC<{ opacity: number }> = ({ opacity }) => {
         attribution: '&copy; <a href="https://effis.jrc.ec.europa.eu/">EFFIS Copernicus</a>',
         version: '1.1.1',
         time: today,
-      } as any);
+      };
+      wmsLayer = L.tileLayer.wms(EFFIS_WMS_URL, effisOptions);
     }
 
     wmsLayer.addTo(map);
@@ -216,7 +217,7 @@ const WMSFireLayer: React.FC<{ opacity: number }> = ({ opacity }) => {
         layerRef.current = null;
       }
     };
-  }, [map, opacity]);
+  }, [map, opacity, firms]);
 
   return null;
 };

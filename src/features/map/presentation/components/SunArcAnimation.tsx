@@ -102,7 +102,7 @@ const getMaxSunAltitude = (latitude: number, dayOfYear: number): number => {
 const calculateLocalSolarTime = (longitude: number): number => {
   const now = new Date();
   const utcHours = now.getUTCHours() + now.getUTCMinutes() / 60;
-  let localSolarTime = utcHours + (longitude / 15);
+  const localSolarTime = utcHours + (longitude / 15);
 
   // Normalize to 0-24 range
   return ((localSolarTime % 24) + 24) % 24;
@@ -176,7 +176,6 @@ MoonCraters.displayName = 'MoonCraters';
 const SunArcAnimation: React.FC<SunArcAnimationProps> = ({
   hour,
   enabled,
-  isNightMode,
   longitude = 23,
   latitude = 40,
   useRealTime = true,
@@ -265,7 +264,7 @@ const SunArcAnimation: React.FC<SunArcAnimationProps> = ({
       scale: 0.9,
       isGoldenHour: false,
     };
-  }, [effectiveHour, latitude, dayOfYear]);
+  }, [effectiveHour, latitude, dayOfYear, sunInfo]);
 
   if (!enabled) return null;
 

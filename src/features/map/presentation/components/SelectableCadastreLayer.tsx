@@ -2,12 +2,26 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM, type CadastreLayerConfig } from '@/config/cadastreLayers';
+import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
+import { parcelFields, type CadastreFeature, type CadastreProps } from '../../domain/cadastreParcel';
+import { fetchWfsParcels, fetchWmsFeatureInfo } from '../../data/cadastreApi';
+
+/** What a parcel click hands to `onParcelSelect`. */
+export interface ParcelSelection {
+  properties: CadastreProps | null | undefined;
+  geometry: unknown;
+  bounds?: L.LatLngBounds;
+  clickLatLng?: L.LatLng;
+}
+
+/** A parcel's polygon on the map, with the feature it was drawn from. */
+type ParcelPath = L.Path & { feature?: CadastreFeature };
 
 export interface SelectableCadastreLayerProps {
   enabled: boolean;
   opacity?: number;
   minZoom?: number;
-  onParcelSelect?: (parcelData: any) => void;
+  onParcelSelect?: (parcelData: ParcelSelection) => void;
 }
 
 /**
@@ -23,7 +37,7 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
   const map = useMap();
   const [currentZoom, setCurrentZoom] = useState(map.getZoom());
   const [currentLayer, setCurrentLayer] = useState<CadastreLayerConfig | undefined>(undefined);
-  const [selectedParcel, setSelectedParcel] = useState<any>(null);
+  const [selectedParcel, setSelectedParcel] = useState<CadastreFeature | null>(null);
   const parcelsLayerRef = useRef<L.GeoJSON | null>(null);
   const wmsLayerRef = useRef<L.TileLayer.WMS | null>(null);
 
@@ -43,94 +57,11 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
     },
   });
 
-  const updateCurrentLayer = () => {
+  const updateCurrentLayer = useCallback(() => {
     const center = map.getCenter();
     const layer = getCadastreLayerForLocation(center.lat, center.lng);
     setCurrentLayer(layer);
-  };
-
-  const loadParcelsForBounds = useCallback(async () => {
-    if (!currentLayer?.wfsUrl || !enabled) {
-      createWMSLayer();
-      return;
-    }
-
-    try {
-      const bounds = map.getBounds();
-      // INSPIRE WFS uses lat,lon order for EPSG:4326
-      const bbox = `${bounds.getSouth()},${bounds.getWest()},${bounds.getNorth()},${bounds.getEast()},EPSG:4326`;
-
-      // Try different WFS parameter combinations for INSPIRE compatibility
-      const wfsParams = new URLSearchParams({
-        service: 'WFS',
-        version: '2.0.0',
-        request: 'GetFeature',
-        typeNames: currentLayer.layers, // INSPIRE uses typeNames (plural)
-        outputFormat: 'application/json',
-        srsName: 'EPSG:4326',
-        bbox: bbox,
-        count: '100', // INSPIRE uses count instead of maxFeatures
-      });
-
-      // Also add typeName for backwards compatibility
-      wfsParams.append('typeName', currentLayer.layers);
-
-      const response = await fetch(`${currentLayer.wfsUrl}?${wfsParams}`, {
-        headers: {
-          'Accept': 'application/json, application/geo+json, */*',
-        },
-      });
-
-      if (!response.ok) throw new Error(`WFS request failed: ${response.status}`);
-
-      const geojson = await response.json();
-      
-      // Clear existing parcels layer
-      if (parcelsLayerRef.current) {
-        map.removeLayer(parcelsLayerRef.current);
-      }
-
-      // Create interactive GeoJSON layer
-      const parcelsLayer = L.geoJSON(geojson, {
-        style: {
-          color: '#0252CD',
-          weight: 2,
-          opacity: 0.8,
-          fillColor: '#0252CD',
-          fillOpacity: 0.1,
-        },
-        onEachFeature: (feature, layer) => {
-          layer.on('click', (e) => {
-            e.originalEvent.stopPropagation();
-            handleParcelSelect(feature, layer);
-          });
-
-          layer.on('mouseover', () => {
-            (layer as any).setStyle({
-              weight: 3,
-              fillOpacity: 0.2,
-            });
-          });
-
-          layer.on('mouseout', () => {
-            if (selectedParcel?.properties?.id !== feature.properties?.id) {
-              (layer as any).setStyle({
-                weight: 2,
-                fillOpacity: 0.1,
-              });
-            }
-          });
-        },
-      });
-
-      parcelsLayer.addTo(map);
-      parcelsLayerRef.current = parcelsLayer;
-
-    } catch (error) {
-      // Warning removed
-      createWMSLayer();
-    }
-  }, [currentLayer, enabled, map, selectedParcel]);
+  }, [map]);
 
   const createWMSLayer = useCallback(() => {
     if (!currentLayer || !enabled) return;
@@ -157,14 +88,15 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
     wmsLayerRef.current = wmsLayer;
   }, [currentLayer, enabled, map, opacity]);
 
-  const handleParcelSelect = (feature: any, layer: L.Layer) => {
+  const handleParcelSelect = (feature: CadastreFeature, layer: L.Layer) => {
     setSelectedParcel(feature);
     
     // Highlight selected parcel
     if (parcelsLayerRef.current) {
-      parcelsLayerRef.current.eachLayer((parcelLayer: any) => {
+      parcelsLayerRef.current.eachLayer((l) => {
+        const parcelLayer = l as ParcelPath;
         const parcelFeature = parcelLayer.feature;
-        if (parcelFeature.properties.id === feature.properties.id) {
+        if (parcelFeature?.properties?.id === feature.properties?.id) {
           parcelLayer.setStyle({
             color: '#FF0000',
             weight: 3,
@@ -185,20 +117,99 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
     onParcelSelect?.({
       properties: feature.properties,
       geometry: feature.geometry,
-      bounds: (layer as any).getBounds(),
+      bounds: (layer as L.Polygon).getBounds(),
     });
 
     const popupContent = createParcelPopup(feature);
     layer.bindPopup(popupContent).openPopup();
   };
 
+  // Called from the parcel layer's handlers and the WFS fallback: always this render's versions.
+  const createWMSLayerRef = useLatestRef(createWMSLayer);
+  const handleParcelSelectRef = useLatestRef(handleParcelSelect);
+
+  const loadParcelsForBounds = useCallback(async () => {
+    if (!currentLayer?.wfsUrl || !enabled) {
+      createWMSLayerRef.current();
+      return;
+    }
+
+    try {
+      const bounds = map.getBounds();
+      // INSPIRE WFS uses lat,lon order for EPSG:4326
+      const bbox = `${bounds.getSouth()},${bounds.getWest()},${bounds.getNorth()},${bounds.getEast()},EPSG:4326`;
+
+      // Try different WFS parameter combinations for INSPIRE compatibility
+      const wfsParams = new URLSearchParams({
+        service: 'WFS',
+        version: '2.0.0',
+        request: 'GetFeature',
+        typeNames: currentLayer.layers, // INSPIRE uses typeNames (plural)
+        outputFormat: 'application/json',
+        srsName: 'EPSG:4326',
+        bbox: bbox,
+        count: '100', // INSPIRE uses count instead of maxFeatures
+      });
+
+      // Also add typeName for backwards compatibility
+      wfsParams.append('typeName', currentLayer.layers);
+
+      const geojson = await fetchWfsParcels(currentLayer.wfsUrl, wfsParams);
+
+      // Clear existing parcels layer
+      if (parcelsLayerRef.current) {
+        map.removeLayer(parcelsLayerRef.current);
+      }
+
+      // Create interactive GeoJSON layer
+      const parcelsLayer = L.geoJSON(geojson as GeoJSON.GeoJsonObject, {
+        style: {
+          color: '#0252CD',
+          weight: 2,
+          opacity: 0.8,
+          fillColor: '#0252CD',
+          fillOpacity: 0.1,
+        },
+        onEachFeature: (feature, layer) => {
+          layer.on('click', (e) => {
+            e.originalEvent.stopPropagation();
+            handleParcelSelectRef.current(feature, layer);
+          });
+
+          layer.on('mouseover', () => {
+            (layer as L.Path).setStyle({
+              weight: 3,
+              fillOpacity: 0.2,
+            });
+          });
+
+          layer.on('mouseout', () => {
+            if (selectedParcel?.properties?.id !== feature.properties?.id) {
+              (layer as L.Path).setStyle({
+                weight: 2,
+                fillOpacity: 0.1,
+              });
+            }
+          });
+        },
+      });
+
+      parcelsLayer.addTo(map);
+      parcelsLayerRef.current = parcelsLayer;
+
+    } catch {
+      // Warning removed
+      createWMSLayerRef.current();
+    }
+  }, [currentLayer, enabled, map, selectedParcel, createWMSLayerRef, handleParcelSelectRef]);
+
   const handleMapClick = async (e: L.LeafletMouseEvent) => {
     // If we have WFS parcels, just deselect
     if (parcelsLayerRef.current) {
       if (selectedParcel) {
         setSelectedParcel(null);
-        parcelsLayerRef.current.eachLayer((layer: any) => {
-          layer.setStyle({
+        parcelsLayerRef.current.eachLayer((layer) => {
+          (layer as L.Path).setStyle({
             color: '#0252CD',
             weight: 2,
             fillColor: '#0252CD',
@@ -233,16 +244,13 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
           bbox: `${bounds.getSouth()},${bounds.getWest()},${bounds.getNorth()},${bounds.getEast()}`,
         });
 
-        const response = await fetch(`${currentLayer.wmsUrl}?${params}`);
-        if (!response.ok) throw new Error('GetFeatureInfo failed');
-
-        const data = await response.json();
+        const data = await fetchWmsFeatureInfo(currentLayer.wmsUrl, params);
 
         if (data.features && data.features.length > 0) {
           const feature = data.features[0];
 
           // Create a temporary marker/popup for the selected parcel
-          const popup = L.popup()
+          L.popup()
             .setLatLng(e.latlng)
             .setContent(createParcelPopup(feature))
             .openOn(map);
@@ -254,20 +262,19 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
             clickLatLng: e.latlng,
           });
         }
-      } catch (error) {
+      } catch {
         // Warning removed
       }
     }
   };
 
-  const createParcelPopup = (feature: any) => {
+  const createParcelPopup = (feature: CadastreFeature) => {
     const props = feature.properties || {};
 
     // INSPIRE and various cadastre systems use different property names
-    const parcelId = props.nationalCadastralReference || props.inspireId || props.id || props.ID || props.gml_id || props.PARCEL_ID || props.parcel_id || 'N/A';
-    const area = props.areaValue || props.area || props.AREA || props.Area || props.surface || props.SURFACE;
-    const label = props.label || props.LABEL || props.name || props.NAME;
-    const municipality = props.administrativeUnit || props.municipality || props.MUNICIPALITY || props.KO_NAME || props.cadastralZoning;
+    const fields = parcelFields(props);
+    const parcelId = fields.parcelId || 'N/A';
+    const { area, label, municipality } = fields;
 
     // Format area if available
     const areaStr = area ? `${Number(area).toLocaleString()} m²` : null;
@@ -294,7 +301,7 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
   // Initialize
   useEffect(() => {
     updateCurrentLayer();
-  }, []);
+  }, [updateCurrentLayer]);
 
   // Load parcels when dependencies change
   useEffect(() => {

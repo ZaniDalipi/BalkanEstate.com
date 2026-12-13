@@ -5,8 +5,6 @@
  */
 
 import React from 'react';
-import L from 'leaflet';
-import { type MapStyleType, type ClimateRiskType } from './googleMapConstants';
 import { Legend, ClimateRiskLegend } from './GoogleMapLegend';
 import DesktopMapControls from './desktop-controls/DesktopMapControls';
 import MobileMapControls from './mobile-controls/MobileMapControls';

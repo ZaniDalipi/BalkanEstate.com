@@ -48,6 +48,24 @@ const COINCIDENT_SPAN_PX = 48;
 /** The clusterer supports both marker generations; so does everything here. */
 type AnyMarker = google.maps.Marker | google.maps.marker.AdvancedMarkerElement;
 
+/**
+ * What the two marker kinds share, read duck-typed: legacy markers have
+ * setters, advanced ones plain properties, and positions come back as a
+ * LatLng (methods) or a literal (numbers).
+ */
+interface MarkerShape {
+  position?: { lat: number | (() => number); lng: number | (() => number) } | null;
+  content?: unknown;
+  setPosition?: (position: LatLngLiteral) => void;
+  map?: google.maps.Map | null;
+  setMap?: (map: google.maps.Map | null) => void;
+}
+const shapeOf = (marker: AnyMarker | undefined | null): MarkerShape | undefined =>
+  (marker ?? undefined) as MarkerShape | undefined;
+
+/** Map methods that older Maps versions (and test doubles) may lack. */
+type MapExtras = Partial<{ getRenderingType: () => unknown; moveCamera: (camera: google.maps.CameraOptions) => void }>;
+
 interface ClusterLike {
   markers?: AnyMarker[];
   marker?: AnyMarker;
@@ -61,7 +79,7 @@ const prefersReducedMotion = (): boolean =>
 
 /** AdvancedMarkerElement positions come back as LatLng or a plain literal. */
 export function positionOf(marker: AnyMarker | undefined | null): LatLngLiteral | null {
-  const position = (marker as any)?.position;
+  const position = shapeOf(marker)?.position;
   if (!position) return null;
   const lat = typeof position.lat === 'function' ? position.lat() : position.lat;
   const lng = typeof position.lng === 'function' ? position.lng() : position.lng;
@@ -70,21 +88,23 @@ export function positionOf(marker: AnyMarker | undefined | null): LatLngLiteral 
 }
 
 const contentOf = (marker: AnyMarker | undefined | null): HTMLElement | null => {
-  const content = (marker as any)?.content;
+  const content = shapeOf(marker)?.content;
   return content instanceof HTMLElement ? content : null;
 };
 
 /** Legacy markers move through setters; advanced ones through properties. */
 const setMarkerPosition = (marker: AnyMarker, position: LatLngLiteral) => {
-  const setPosition = (marker as any).setPosition;
+  const shape = shapeOf(marker) as MarkerShape;
+  const setPosition = shape.setPosition;
   if (typeof setPosition === 'function') setPosition.call(marker, position);
-  else (marker as any).position = position;
+  else shape.position = position;
 };
 
 const setMarkerMap = (marker: AnyMarker, map: google.maps.Map | null) => {
-  const setMap = (marker as any).setMap;
+  const shape = shapeOf(marker) as MarkerShape;
+  const setMap = shape.setMap;
   if (typeof setMap === 'function') setMap.call(marker, map);
-  else (marker as any).map = map;
+  else shape.map = map;
 };
 
 export const viewportOf = (map: google.maps.Map): { width: number; height: number } => {
@@ -97,7 +117,7 @@ export const viewportOf = (map: google.maps.Map): { width: number; height: numbe
 
 /** Vector maps render fractional zoom; raster ones snap, so we quantise there. */
 const rendersFractionalZoom = (map: google.maps.Map): boolean => {
-  const getRenderingType = (map as any).getRenderingType;
+  const getRenderingType = (map as MapExtras).getRenderingType;
   if (typeof getRenderingType !== 'function') return false;
   try {
     return String(getRenderingType.call(map)) === 'VECTOR';
@@ -107,7 +127,7 @@ const rendersFractionalZoom = (map: google.maps.Map): boolean => {
 };
 
 const applyCamera = (map: google.maps.Map, camera: CameraTarget) => {
-  const moveCamera = (map as any).moveCamera;
+  const moveCamera = (map as MapExtras).moveCamera;
   if (typeof moveCamera === 'function') {
     moveCamera.call(map, { center: camera.center, zoom: camera.zoom });
     return;

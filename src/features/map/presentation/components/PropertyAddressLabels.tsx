@@ -133,7 +133,7 @@ const PropertyAddressLabels: React.FC<PropertyAddressLabelsProps> = ({
     markersRef.current.forEach((marker) => {
       try {
         map.removeLayer(marker);
-      } catch (e) {
+      } catch {
         // Ignore cleanup errors
       }
     });
@@ -168,7 +168,7 @@ const PropertyAddressLabels: React.FC<PropertyAddressLabelsProps> = ({
       markersRef.current.forEach((marker) => {
         try {
           map.removeLayer(marker);
-        } catch (e) {
+        } catch {
           // Ignore cleanup errors
         }
       });

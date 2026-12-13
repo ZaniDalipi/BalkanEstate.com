@@ -6,22 +6,16 @@
 
 import { useState, useEffect } from 'react';
 import { API_URL } from '@/src/infrastructure/api/config';
+import { fetchMapServices, NO_MAP_SERVICES as DEFAULT, type MapServices } from '../../data/mapServicesApi';
 
-export interface MapServices {
-  owm: boolean;
-  firms: boolean;
-}
-
-const DEFAULT: MapServices = { owm: false, firms: false };
+export type { MapServices };
 
 let cached: MapServices | null = null;
 let fetchPromise: Promise<MapServices> | null = null;
 
 function fetchServices(): Promise<MapServices> {
   if (!fetchPromise) {
-    fetchPromise = fetch(`${API_URL}/map/available`)
-      .then(r => (r.ok ? r.json() : DEFAULT))
-      .catch(() => DEFAULT);
+    fetchPromise = fetchMapServices();
     fetchPromise.then(result => {
       cached = result;
     });

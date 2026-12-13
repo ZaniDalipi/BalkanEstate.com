@@ -45,6 +45,7 @@ import {
   type LocalMeasurement,
 } from '../../domain/measureMath';
 import { useGoogleMapLoader, GOOGLE_MAPS_MAP_ID } from '../hooks/useGoogleMapLoader';
+import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 import {
   injectUserLocationMarkerStyles,
   createUserLocationMarkerElement,
@@ -80,7 +81,8 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { CLOSED_MARKER_COLOR, closedMarkerLabel, isClosedListing } from '@/src/shared/map/closedListing';
 import { appendMarkerEventTag, markerEventTag } from '../dom/markerEventTag';
-import { softIconHtml } from '@/src/shared/illustrations';
+import { fetchFeatureInfoViaProxy } from '../../data/cadastreApi';
+import { cadastreInfoHtml } from '../dom/cadastreInfoHtml';
 
 /** A tiny drawn area still shows streets around it rather than a single roof. */
 const DRAWN_AREA_MAX_ZOOM = 17;
@@ -160,6 +162,10 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
   } = props;
 
   const { t, i18n } = useTranslation(['search', 'property']);
+  // Read by callbacks built once (map load, pin building): always this render's values.
+  const tRef = useLatestRef(t);
+  const languageRef = useLatestRef(i18n.language);
+  const onMapMoveRef = useLatestRef(onMapMove);
 
   // Map state
   const [map, setMap] = useState<google.maps.Map | null>(null);
@@ -369,7 +375,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
         setMeasurementMaxAllowed(result.maxAllowed);
         setMeasurementIsPro(result.isPro);
         setIsAtMeasurementLimit(result.isAtLimit);
-      } catch (error) {
+      } catch {
         // Error removed
       }
     };
@@ -666,7 +672,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
           [ne.lat(), ne.lng()]
         );
         const leafletCenter = L.latLng(center.lat(), center.lng());
-        onMapMove(leafletBounds, leafletCenter);
+        onMapMoveRef.current(leafletBounds, leafletCenter);
       }
     };
 
@@ -703,7 +709,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
       }
     };
     poll();
-  }, [createClusterer]);
+  }, [createClusterer, onMapMoveRef]);
 
   // Handle map unmount
   const onUnmount = useCallback(() => {
@@ -916,7 +922,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
       setMeasurementPoints([]);
       setShowSaveModal(false);
       setPendingMeasurement(null);
-    } catch (error: any) {
+    } catch (error) {
       // Error removed
 
       // Handle specific error types
@@ -1130,10 +1136,10 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
       if (!isLuxuryVilla) {
         markerDiv.textContent = price;
         // "Open Sat" / "Auction Fri" when the owner planned one
-        const eventTag = isClosedListing(property) ? null : markerEventTag(property, new Date(), i18n.language, {
-          openHouse: t('search:map.eventTag.openHouse', 'Open'),
-          auction: t('search:map.eventTag.auction', 'Auction'),
-          today: t('search:map.eventTag.today', 'today'),
+        const eventTag = isClosedListing(property) ? null : markerEventTag(property, new Date(), languageRef.current, {
+          openHouse: tRef.current('search:map.eventTag.openHouse', 'Open'),
+          auction: tRef.current('search:map.eventTag.auction', 'Auction'),
+          today: tRef.current('search:map.eventTag.today', 'today'),
         });
         if (eventTag) appendMarkerEventTag(markerDiv, eventTag);
       }
@@ -1260,8 +1266,9 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
         },
       });
 
-      if ((window as any).__balkanestateSplashDone) {
-        setTimeout(() => { delete (window as any).__balkanestateSplashDone; }, 3500);
+      const splashWindow = window as Window & { __balkanestateSplashDone?: unknown };
+      if (splashWindow.__balkanestateSplashDone) {
+        setTimeout(() => { delete splashWindow.__balkanestateSplashDone; }, 3500);
       }
       return;
     }
@@ -1319,7 +1326,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
     } else if (staleRegular.length > 0) {
       clustererRef.current.render(); // only removals happened — force cluster refresh
     }
-  }, [colocatedOffsets]);
+  }, [colocatedOffsets, tRef, languageRef]);
 
   // Only the listings around the view get a pin; the rest are still listed,
   // searched and focusable, they just have no DOM node until the map nears them.
@@ -1735,76 +1742,10 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
 
       try {
         // Use backend proxy to avoid CORS issues with government WMS servers
-        const wmsUrl = `${cadastreConfig.wmsUrl}?${params.toString()}`;
-        const proxyUrl = `/api/cadastre/feature-info?url=${encodeURIComponent(wmsUrl)}`;
-        const response = await fetch(proxyUrl);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        const contentType = response.headers.get('content-type') || '';
-        let features: any[] = [];
-
-        if (contentType.includes('json')) {
-          const data = await response.json();
-          features = data.features || [];
-        } else {
-          const text = await response.text();
-          if (text.includes('numberReturned="0"')) {
-            features = [];
-          } else {
-            // Attempt basic extraction from GML/XML responses
-            const idMatch = text.match(/(?:nationalCadastralReference|inspireId|gml:id|PARCEL_ID|fid)(?:>|=")([^<"]+)/);
-            const areaMatch = text.match(/(?:areaValue|area|AREA|surface)>([^<]+)/);
-            const labelMatch = text.match(/(?:label|LABEL|name|NAME)>([^<]+)/);
-            const municMatch = text.match(/(?:administrativeUnit|municipality|MUNICIPALITY|KO_NAME)>([^<]+)/);
-            if (idMatch || areaMatch) {
-              features = [{
-                properties: {
-                  ...(idMatch ? { id: idMatch[1] } : {}),
-                  ...(areaMatch ? { area: areaMatch[1] } : {}),
-                  ...(labelMatch ? { label: labelMatch[1] } : {}),
-                  ...(municMatch ? { municipality: municMatch[1] } : {}),
-                }
-              }];
-            }
-          }
-        }
-
-        if (features.length > 0) {
-          const props = features[0].properties || {};
-          const parcelId = props.nationalCadastralReference || props.inspireId || props.id || props.ID || props.gml_id || props.PARCEL_ID || props.parcel_id || props.fid || '';
-          const area = props.areaValue || props.area || props.AREA || props.Area || props.surface || props.SURFACE || '';
-          const label = props.label || props.LABEL || props.name || props.NAME || '';
-          const municipality = props.administrativeUnit || props.municipality || props.MUNICIPALITY || props.KO_NAME || props.cadastralZoning || '';
-
-          const areaStr = area ? `${Number(area).toLocaleString()} m²` : '';
-          const rows = [
-            parcelId && `<tr><td style="color:#888;padding:2px 8px 2px 0;white-space:nowrap;">Parcel ID</td><td style="font-weight:600;">${parcelId}</td></tr>`,
-            areaStr && `<tr><td style="color:#888;padding:2px 8px 2px 0;white-space:nowrap;">Area</td><td style="font-weight:600;">${areaStr}</td></tr>`,
-            label && `<tr><td style="color:#888;padding:2px 8px 2px 0;white-space:nowrap;">Label</td><td style="font-weight:600;">${label}</td></tr>`,
-            municipality && `<tr><td style="color:#888;padding:2px 8px 2px 0;white-space:nowrap;">Municipality</td><td style="font-weight:600;">${municipality}</td></tr>`,
-          ].filter(Boolean);
-
-          // Show all other properties the user might find useful
-          const shownKeys = new Set(['nationalCadastralReference', 'inspireId', 'id', 'ID', 'gml_id', 'PARCEL_ID', 'parcel_id', 'fid', 'areaValue', 'area', 'AREA', 'Area', 'surface', 'SURFACE', 'label', 'LABEL', 'name', 'NAME', 'administrativeUnit', 'municipality', 'MUNICIPALITY', 'KO_NAME', 'cadastralZoning', 'bbox', 'geometry']);
-          const extraRows = Object.entries(props)
-            .filter(([key]) => !shownKeys.has(key))
-            .slice(0, 6)
-            .map(([key, val]) => `<tr><td style="color:#888;padding:2px 8px 2px 0;white-space:nowrap;text-transform:capitalize;">${key.replace(/_/g, ' ')}</td><td style="font-weight:600;">${val}</td></tr>`);
-
-          const allRows = [...rows, ...extraRows];
-
-          const html = `
-            <div style="font-family:system-ui,-apple-system,sans-serif;font-size:13px;min-width:200px;">
-              <div style="font-weight:700;font-size:15px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #e5720e;color:#333;">
-                ${softIconHtml('clipboard', 18, 'vertical-align:-4px;margin-right:4px;')}Cadastre Parcel
-              </div>
-              ${allRows.length > 0 ? `<table style="border-collapse:collapse;">${allRows.join('')}</table>` : '<div style="color:#888;">No details available for this location</div>'}
-              <div style="margin-top:8px;font-size:11px;color:#999;">${cadastreConfig.attribution}</div>
-            </div>`;
-          infoWindow.setContent(html);
-        } else {
-          infoWindow.close();
-        }
+        const features = await fetchFeatureInfoViaProxy(`${cadastreConfig.wmsUrl}?${params.toString()}`);
+        const html = cadastreInfoHtml(features, cadastreConfig.attribution);
+        if (html) infoWindow.setContent(html);
+        else infoWindow.close();
       } catch {
         infoWindow.close();
       }
@@ -2133,7 +2074,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
         east: ne.lng,
         west: sw.lng,
       };
-    } catch (e) {
+    } catch {
       // Error removed
       return null;
     }

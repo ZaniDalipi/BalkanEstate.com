@@ -300,7 +300,7 @@ export function useShadowTimelapse(
       setCurrentTime(effectiveStart);
     }
     setIsPlaying(true);
-  }, [isAtEnd, effectiveStart]);
+  }, [isAtEnd, effectiveStart, setCurrentTime]);
 
   const pause = useCallback(() => {
     setIsPlaying(false);
@@ -317,12 +317,12 @@ export function useShadowTimelapse(
   const reset = useCallback(() => {
     setIsPlaying(false);
     setCurrentTime(effectiveStart);
-  }, [effectiveStart]);
+  }, [effectiveStart, setCurrentTime]);
 
   const seekTo = useCallback((hour: number) => {
     const clamped = Math.max(effectiveStart, Math.min(effectiveEnd, hour));
     setCurrentTime(clamped);
-  }, [effectiveStart, effectiveEnd]);
+  }, [effectiveStart, effectiveEnd, setCurrentTime]);
 
   const seekToProgress = useCallback((progressPercent: number) => {
     const range = effectiveEnd - effectiveStart;

@@ -218,7 +218,7 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
               replaceQueryString(params);
             }
           })
-          .catch((err) => {
+          .catch(() => {
             // Failed to fetch measurement from backend
           });
       }
@@ -302,7 +302,7 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
       map.off('mousemove', handleMouseMove);
       map.getContainer().style.cursor = '';
     };
-  }, [enabled, map, points, isPolygonClosed, getCloseThreshold]);
+  }, [enabled, map, points, isPolygonClosed, isViewMode, getCloseThreshold]);
 
   // Handle closing polygon manually
   const handleClosePolygon = useCallback(() => {
@@ -384,8 +384,8 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
         setMeasurementName('');
         setAddress('');
         setNotes('');
-      } catch (error: any) {
-        setSaveError(error.message || 'Failed to save measurement');
+      } catch (error) {
+        setSaveError((error as Error).message || 'Failed to save measurement');
       } finally {
         setIsSaving(false);
       }

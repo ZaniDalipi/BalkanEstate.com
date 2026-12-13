@@ -38,7 +38,6 @@ const MapPropertyMarkers: React.FC<MapPropertyMarkersProps> = ({
   shadowDateTime,
   showLandmarks,
   showCadastre,
-  mapType,
   selectedClimateRisk,
   showMeasurement,
   onMeasurementClose,

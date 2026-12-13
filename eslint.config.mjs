@@ -42,7 +42,7 @@ export const MIGRATED = [
   'src/features/valuation',
   'src/features/videos',
   'src/features/villas',
-  'src/features/map/measurement',
+  'src/features/map',
   'src/infrastructure',
 ];
 
@@ -91,6 +91,8 @@ const LEGACY_EXCEPTIONS = [
   'components/ui/liquid-glass-button',
   // seller (B6e): the app-wide alert provider; see TRANSITIONAL_LEGACY.
   'context/AlertContext',
+  // map (B7b): the cadastre WMS layer table; see TRANSITIONAL_LEGACY.
+  'config/cadastreLayers',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

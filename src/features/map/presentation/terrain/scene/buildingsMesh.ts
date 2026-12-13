@@ -9,7 +9,7 @@
  */
 import earcut from 'earcut';
 import { Color } from 'three';
-import type { ElevationGrid, GridBounds } from '../../../domain/terrain/types';
+import type { ElevationGrid } from '../../../domain/terrain/types';
 import type { Building } from '../../../domain/terrain/buildingFootprints';
 import { boxCorners, buildingForm, type OrientedBox, type XZ } from '../../../domain/terrain/buildingForm';
 import { buildingSeed, roofColour, wallColour } from '../../../domain/terrain/buildingLook';
