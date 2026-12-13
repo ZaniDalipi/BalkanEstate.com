@@ -35,6 +35,7 @@ pnpm-debug.log*
 *.log
 .DS_Store
 uploads/
+.har
 
 # Media migration / check reports (scripts/migrateCloudinaryToR2.ts, checkMediaLinks.ts)
 media-migration-report-*.json
