@@ -133,6 +133,34 @@ const ATTRIBUTES_BY_TYPE: Record<PropertyType, readonly TypeAttribute[]> = {
 export const attributesForType = (type: unknown): readonly TypeAttribute[] =>
   ATTRIBUTES_BY_TYPE[type as PropertyType] ?? ATTRIBUTES_BY_TYPE.other;
 
+/**
+ * The attributes a listing of this type must not carry. A write that does not
+ * go through the model (an import's `$set`) unsets these, so a listing whose
+ * type changed stops advertising the old type's rooms.
+ */
+export const attributesNotOfType = (type: unknown): readonly TypeAttribute[] => {
+  const kept = new Set<string>(attributesForType(type));
+  return TYPE_ATTRIBUTES.filter((attribute) => !kept.has(attribute));
+};
+
+/**
+ * A `$set` update kept to the listing's type, for writes that do not go
+ * through the model's save hooks (imports, accepted import reviews). The
+ * attributes the type does not have are dropped from the `$set` and unset,
+ * so a listing whose type changed stops advertising the old type's rooms.
+ */
+export const typeSafeUpdate = (
+  type: unknown,
+  set: Record<string, unknown>,
+): { $set: Record<string, unknown>; $unset?: Record<string, ''> } => {
+  const stale = attributesNotOfType(type);
+  const kept = { ...set };
+  for (const attribute of stale) delete kept[attribute];
+  return stale.length
+    ? { $set: kept, $unset: Object.fromEntries(stale.map((attribute) => [attribute, ''])) }
+    : { $set: kept };
+};
+
 export interface AttributeNormalization {
   ok: boolean;
   /** The attributes to store, with everything the type does not have removed. */

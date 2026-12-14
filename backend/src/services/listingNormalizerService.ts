@@ -13,7 +13,8 @@ import { canonicalCity, canonicalCountry } from './listingAttributes/location';
 import { resolveLocation } from './listingAttributes/resolveLocation';
 import { enrichFromDetailHtml } from './listingHtmlEnricher';
 import { readExtraSpaces } from './listingAttributes/extraSpaces';
-import { normalizeTypeAttributes } from '../config/typeAttributes';
+import { nonResidentialTypeIn, wordsOf } from './listingAttributes/nonResidentialType';
+import { TYPE_ATTRIBUTES, normalizeTypeAttributes } from '../config/typeAttributes';
 import User from '../models/User';
 import { cronLogger } from '../utils/logger';
 
@@ -55,10 +56,8 @@ const PROPERTY_TYPE_MAP: Record<string, IProperty['propertyType']> = {
   land: 'land', zemljiste: 'land', zemljište: 'land', plac: 'land', plot: 'land', terreno: 'land',
   parcel: 'land', parcela: 'land', teren: 'land', njiva: 'land',
   zemljišta: 'land', zemljista: 'land', oranica: 'land', oranice: 'land', voćnjak: 'land', vocnjak: 'land',
-  commercial: 'other', poslovni: 'other', office: 'other', store: 'other',
-  lokal: 'other', poslovni_prostor: 'other', retail: 'other', warehouse: 'other',
-  poslovne: 'other', poslovna: 'other', ured: 'other', uredi: 'other',
-  garage: 'other', garaza: 'other', garaža: 'other',
+  // Garages and business premises have their own types; their words live in
+  // `nonResidentialType` and are tried only after every word above.
   room: 'other', soba: 'other', kamer: 'other',
 };
 
@@ -371,6 +370,12 @@ const mapPropertyType = (raw: unknown): IProperty['propertyType'] | undefined =>
   if (!raw) return undefined;
   const key = String(raw).toLowerCase().trim();
   if (PROPERTY_TYPE_MAP[key]) return PROPERTY_TYPE_MAP[key];
+  // Whole words first, homes and plots before garages and premises: "Stan sa
+  // garažom" is a flat, and "Parking place" a garage rather than the plot its
+  // "plac" would make it below.
+  const named = residentialTypeFromWords(key) ?? nonResidentialTypeIn(key);
+  if (named) return named;
+  // Then parts of words, for compounds such as "Eigentumswohnung".
   for (const [needle, val] of Object.entries(PROPERTY_TYPE_MAP)) {
     if (key.includes(needle)) return val;
   }
@@ -392,10 +397,15 @@ const TITLE_TYPE_WORDS: Record<string, IProperty['propertyType']> = {
  * ("VILA S BAZENOM", "Apartments for sale in…", "Banjole kuća"). Whole words
  * only — "stan" must not match "stanje" or "Istanbul".
  */
-export const propertyTypeFromText = (text: unknown): IProperty['propertyType'] | undefined => {
+export const propertyTypeFromText = (text: unknown): IProperty['propertyType'] | undefined =>
+  // Garages and premises only once no home or plot is named: "Novogradnja,
+  // garaža, stan 65m2" is a flat.
+  residentialTypeFromWords(text) ?? nonResidentialTypeIn(text);
+
+/** The first home or plot named by a whole word, if any. */
+const residentialTypeFromWords = (text: unknown): IProperty['propertyType'] | undefined => {
   if (typeof text !== 'string' || !text) return undefined;
-  const words = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}]+/u);
-  for (const w of words) {
+  for (const w of wordsOf(text)) {
     const hit = TITLE_TYPE_WORDS[w] ?? PROPERTY_TYPE_MAP[w];
     if (hit && hit !== 'other') return hit;
   }
@@ -1027,11 +1037,8 @@ export const normalize = async (
   }
 
   // ── Balconies, terraces, basement ────────────────────────────────────────
-  // Imports are written with `$set`, which skips the model's save hooks, so
-  // the type rules run here: a terrace on a parking space is dropped, as it is
-  // when a seller saves one. Only values that pass are written.
-  const spaces = normalizeTypeAttributes(propertyType, readExtraSpaces(mapped, fullText));
-  const extraSpaces = spaces.ok ? spaces.fields : {};
+  // Kept to the listing's type with everything else in `applyTypeRules`.
+  const extraSpaces = readExtraSpaces(mapped, fullText);
 
   // ── Optional enum fields ─────────────────────────────────────────────────
   const floorNumber = parseInt0(mapped.floor ?? mapped.floorNumber);
@@ -1081,8 +1088,6 @@ export const normalize = async (
     yearBuilt: parseInt0(mapped.yearBuilt) ?? 0,
     parking: parking ?? 0,
     ...extraSpaces,
-    // Keeps the balcony search filter in step with the count, as saving does.
-    ...(Number(extraSpaces.balconies) > 0 && { hasBalcony: true }),
     ...(floorNumber != null && floorNumber >= 0 && floorNumber <= 100 && { floorNumber }),
     ...(totalFloors != null && totalFloors >= 1 && totalFloors <= 100 && { totalFloors }),
     ...(furnishing && { furnishing }),
@@ -1119,5 +1124,30 @@ export const normalize = async (
     sourceMetadata,
   };
 
-  return property;
+  return applyTypeRules(property);
+};
+
+/**
+ * Keep an imported listing to the attributes its type has, as saving does.
+ *
+ * Imports are written with `$set`, which skips the model's save hooks, so the
+ * rules run here: a garage carries no bedrooms or terrace, a plot no
+ * balconies. The values were range-checked above; should one still fail the
+ * type's check, the listing is imported as it was rather than lost.
+ *
+ * Also keeps the balcony search flag in step with the count, as saving does.
+ */
+const applyTypeRules = (property: Partial<IProperty>): Partial<IProperty> => {
+  const record = property as Record<string, unknown>;
+  const supplied = Object.fromEntries(
+    TYPE_ATTRIBUTES.filter((attribute) => attribute in record).map((attribute) => [attribute, record[attribute]]),
+  );
+  const result = normalizeTypeAttributes(property.propertyType, supplied);
+  if (!result.ok) return property;
+
+  const kept: Record<string, unknown> = { ...record };
+  for (const attribute of TYPE_ATTRIBUTES) delete kept[attribute];
+  Object.assign(kept, result.fields);
+  if (Number(result.fields.balconies) > 0) kept.hasBalcony = true;
+  return kept as Partial<IProperty>;
 };
