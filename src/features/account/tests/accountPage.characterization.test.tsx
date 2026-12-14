@@ -64,7 +64,7 @@ vi.mock('@/components/shared/DefaultAvatar', () => ({ default: () => <span>defau
 vi.mock('@/src/features/seller/MyListings.lazy', () => ({ default: () => <p>tab:listings</p> }));
 vi.mock('@/src/features/promotions/MyPromotions.lazy', () => ({ default: () => <p>tab:promotions</p> }));
 vi.mock('@/src/features/map/MyMeasurements.lazy', () => ({ default: () => <p>tab:measurements</p> }));
-vi.mock('@/components/shared/SubscriptionManagement', () => ({ default: () => <p>tab:subscription</p> }));
+vi.mock('@/src/features/subscription/SubscriptionManagement.lazy', () => ({ default: () => <p>tab:subscription</p> }));
 vi.mock('@/src/features/account/presentation/stats/ProfileStatistics', () => ({ default: () => <p>tab:performance</p> }));
 vi.mock('@/src/features/open-houses/ViewingRequestsTab.lazy', () => ({ default: () => <p>tab:viewings</p> }));
 vi.mock('@/src/features/account/presentation/profile/UserListingsSuggestions', () => ({ default: () => <p>suggestions</p> }));

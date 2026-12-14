@@ -35,6 +35,7 @@ export const MIGRATED = [
   'src/features/listing-sources',
   'src/features/notifications',
   'src/features/payments',
+  'src/features/subscription',
   'src/features/saved',
   'src/features/search',
   'src/features/seller',
@@ -76,14 +77,10 @@ const LEGACY_EXCEPTIONS = [
   'utils/balkanLocations',
   // agencies (B5b): the awards list agents and agencies show; moves to achievements in B9.
   'components/shared/AchievementsSection',
-  // agencies (B5b): the checkout dialog; moves to billing in B8.
-  'components/shared/PaymentWindow',
   // agents (B5b): the country table, the page hero and the review form; see TRANSITIONAL_LEGACY.
   'constants/countries', 'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
   // credentials (B5b): the phone country codes of the become-an-agent form; see TRANSITIONAL_LEGACY.
   'constants/phoneCountryCodes',
-  // account (B5c): the plans tab; moves to billing in B8.
-  'components/shared/SubscriptionManagement',
   // property-details (B6b): the gallery sources, map tile styles, old Cloudinary photos and
   // price-drop helpers; see TRANSITIONAL_LEGACY.
   'config/galleryImages', 'config/mapStyles', 'config/legacyCloudinary', 'utils/priceUtils',

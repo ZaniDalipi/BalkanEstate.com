@@ -1,12 +1,12 @@
 import React, { lazy, Suspense } from 'react';
 import type { User } from '@/types';
-import SubscriptionManagement from '@/components/shared/SubscriptionManagement';
 import { NotificationSettingsSection } from '@/src/features/notifications';
 import { SELLER_RENDERED_TABS, type AccountTab } from '../../domain/accountTabs';
 import ProfileSettings from '../profile/ProfileSettings';
 import SecuritySettings from '../security/SecuritySettings';
 import ProfileStatistics from '../stats/ProfileStatistics';
 
+const SubscriptionManagement = lazy(() => import('@/src/features/subscription/SubscriptionManagement.lazy'));
 const MyListings = lazy(() => import('@/src/features/seller/MyListings.lazy'));
 const MyPromotions = lazy(() => import('@/src/features/promotions/MyPromotions.lazy'));
 const MyMeasurements = lazy(() => import('@/src/features/map/MyMeasurements.lazy'));

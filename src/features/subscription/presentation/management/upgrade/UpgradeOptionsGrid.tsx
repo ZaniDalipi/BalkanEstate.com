@@ -2,23 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import UpgradePlanCard from './UpgradePlanCard';
 import { SoftIcon } from '@/src/shared/illustrations';
-
-// Types
-interface UpgradeOption {
-  key: string;
-  planName: string;
-  description?: string;
-  price: number;
-  period: 'month' | 'year';
-  badge?: string;
-  isEnterprise?: boolean;
-  isHighlighted?: boolean;
-  listingsLimit: number;
-  promoCoupons: number;
-  features: string[];
-  savings?: string;
-  originalPrice?: number;
-}
+import type { UpgradeOption } from '../../../domain/upgradeCards';
 
 interface UpgradeOptionsGridProps {
   options: UpgradeOption[];

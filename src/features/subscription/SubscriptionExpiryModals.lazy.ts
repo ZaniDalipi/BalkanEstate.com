@@ -1,2 +1,2 @@
 /** Lazy entry: loaded on demand by other features. */
-export { default } from './components/SubscriptionExpiryModals';
+export { default } from './presentation/expiry/SubscriptionExpiryModals';

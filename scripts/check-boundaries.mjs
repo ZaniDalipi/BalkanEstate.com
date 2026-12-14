@@ -51,6 +51,8 @@ const PURE_SHARED = [
   'src/shared/utils/floorplans', 'src/shared/utils/subscriptionHelpers', 'src/shared/constants/propertyTypes',
   // Loan maths and 24h clock times (from main, merged after B7): pure, no imports.
   'src/shared/finance', 'src/shared/utils/clockTime',
+  // Plan feature placeholders ("{listingsLimit} listings"): pure, no imports, checked in B8b.
+  'src/shared/utils/featurePlaceholders',
 ];
 
 /** The layers of a migrated frontend feature (the blog's layout). */
@@ -95,7 +97,6 @@ const TRANSITIONAL_LEGACY = {
   'components/shared/AgentReviewForm': 'review form for agents, moves into the agents feature in B9',
   'constants/phoneCountryCodes': 'phone country codes and formatting, moves to src/shared in B9',
   'lib/utils': 'class-name helper (cn), moves to src/shared in B9',
-  'components/shared/SubscriptionManagement': 'the account\'s plans tab, moves to the billing feature in B8',
   'config/galleryImages': 'photo gallery sources and cache warm-up, shared with src/components/property; moves to src/infrastructure/media in B9',
   'config/mapStyles': 'map tile styles, shared with the map feature; moves to src/infrastructure in B9',
   'config/cadastreLayers': 'cadastre WMS layer table, shared with the legacy property map; moves to src/infrastructure in B9',
@@ -119,6 +120,7 @@ const MODULES = [
   frontendFeature('calculators', ['components/shared/Footer', 'utils/currency', 'constants']),
   frontendFeature('financing', ['components/shared/Footer']),
   frontendFeature('payments', ['context/AppContext', 'constants', 'components/shared/Modal']),
+  frontendFeature('subscription', ['context/AppContext', 'constants', 'types']),
   frontendFeature('analytics', ['context/AppContext', 'constants', 'utils/currency', 'config/mediaConfig']),
   frontendFeature('valuation', ['components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService']),
   frontendFeature('room-styler', ['constants', 'config/mediaConfig', 'context/AppContext']),
@@ -191,7 +193,7 @@ const MODULES = [
   frontendFeature('credentials', ['constants', 'constants/phoneCountryCodes']),
   frontendFeature('account', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
-    'components/shared/Footer', 'components/shared/DefaultAvatar', 'components/shared/SubscriptionManagement',
+    'components/shared/Footer', 'components/shared/DefaultAvatar',
   ]),
   frontendFeature('agency-dashboard', ['context/AppContext', 'types', 'constants', 'components/shared/UserAvatar']),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),

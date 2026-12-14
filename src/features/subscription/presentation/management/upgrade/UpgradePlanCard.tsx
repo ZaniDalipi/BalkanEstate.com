@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon } from '../../../constants';
+import { CheckCircleIcon } from '@/constants';
 
 interface UpgradePlanCardProps {
   planKey: string;
@@ -14,6 +14,7 @@ interface UpgradePlanCardProps {
   listingsLimit: number;
   promoCoupons: number;
   features: string[];
+  /** Passed with the offer, not shown on the card. */
   savings?: string;
   originalPrice?: number;
   onUpgradeClick: (planKey: string) => void;
@@ -32,7 +33,6 @@ const UpgradePlanCard: React.FC<UpgradePlanCardProps> = ({
   listingsLimit,
   promoCoupons,
   features,
-  savings,
   originalPrice,
   onUpgradeClick,
   isDisabled = false,

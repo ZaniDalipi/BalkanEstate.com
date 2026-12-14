@@ -1,0 +1,73 @@
+import type { UpgradeOptionRaw } from './upgrades';
+import type { ProductData } from './subscriptionTypes';
+
+/** An upgrade offer as its card shows it. */
+export interface UpgradeOption {
+  key: string;
+  planName: string;
+  description?: string;
+  price: number;
+  period: 'month' | 'year';
+  badge?: string;
+  isEnterprise?: boolean;
+  isHighlighted?: boolean;
+  listingsLimit: number;
+  promoCoupons: number;
+  features: string[];
+  savings?: string;
+  originalPrice?: number;
+}
+
+type ProductLimits = Pick<ProductData, 'productId' | 'listingsLimit' | 'promotionCoupons' | 'description'>;
+
+const DEFAULT_ENTERPRISE_LISTINGS = 750;
+const DEFAULT_ENTERPRISE_COUPONS = 5;
+
+function enterpriseFeatures(product: ProductLimits | undefined, owner: ProductLimits | null | undefined): string[] {
+  return [
+    `${product?.listingsLimit ?? owner?.listingsLimit ?? DEFAULT_ENTERPRISE_LISTINGS} Active Listings`,
+    'Create Your Own Agency',
+    `${product?.promotionCoupons ?? owner?.promotionCoupons ?? DEFAULT_ENTERPRISE_COUPONS} Agent Invitation Coupons`,
+    'Unlimited Saved Searches',
+    'Full Analytics Dashboard',
+    'Priority Support',
+    'Monthly Promotion Coupons',
+    'Team Management Tools',
+  ];
+}
+
+/**
+ * The upgrade cards: the plan with its pro-rated price and the product's limits.
+ * Offers with a missing key, a negative price or no pricing are left out.
+ * Enterprise cards list the agency features instead of the plan's own.
+ */
+export function toUpgradeCards(
+  raw: UpgradeOptionRaw[],
+  products: ProductLimits[],
+  agencyOwnerProduct: ProductLimits | null | undefined,
+): UpgradeOption[] {
+  return raw.flatMap(({ key, plan, pricing }): UpgradeOption[] => {
+    if (!key || !plan || typeof plan.price !== 'number' || plan.price < 0) return [];
+    if (!pricing || typeof pricing.finalPrice !== 'number' || pricing.finalPrice < 0) return [];
+    const product = products.find((p) => p?.productId === key);
+    const isEnterprise = key.includes('enterprise') || key.includes('agency_yearly');
+    const features = (isEnterprise ? enterpriseFeatures(product, agencyOwnerProduct) : Array.isArray(plan.features) ? plan.features : [])
+      .filter((f) => typeof f === 'string' && f.length > 0)
+      .slice(0, 10);
+    return [{
+      key,
+      planName: String(plan.name || 'Plan'),
+      description: product?.description,
+      price: Math.max(0, pricing.finalPrice),
+      period: plan.period === 'year' ? 'year' : 'month',
+      badge: plan.badge,
+      isEnterprise,
+      isHighlighted: plan.highlighted || isEnterprise,
+      listingsLimit: Math.max(0, product?.listingsLimit ?? plan.listingLimit ?? 0),
+      promoCoupons: Math.max(0, product?.promotionCoupons ?? 0),
+      features,
+      savings: pricing.savings || undefined,
+      originalPrice: pricing.originalPrice && pricing.originalPrice > pricing.finalPrice ? pricing.originalPrice : undefined,
+    }];
+  });
+}
