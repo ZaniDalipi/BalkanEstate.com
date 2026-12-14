@@ -160,7 +160,10 @@
       "diningRooms": "Трпезарије",
       "toilets": "Тоалети (WC)",
       "storageRooms": "Оставе",
-      "offices": "Канцеларија / радна соба"
+      "offices": "Канцеларија / радна соба",
+      "hasParking": "Parking",
+      "parkingNone": "Bez parkinga",
+      "parkingAvailable": "Ima parking"
     },
     "propertyFeatures": {
       "title": "Карактеристике Некретнине",

@@ -160,7 +160,10 @@
       "diningRooms": "Sufragerii",
       "toilets": "Toalete (WC)",
       "storageRooms": "Debarale",
-      "offices": "Birou / cameră de studiu"
+      "offices": "Birou / cameră de studiu",
+      "hasParking": "Parcare",
+      "parkingNone": "Fără parcare",
+      "parkingAvailable": "Are parcare"
     },
     "propertyFeatures": {
       "title": "Caracteristici Proprietate",

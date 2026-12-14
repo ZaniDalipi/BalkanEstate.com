@@ -164,7 +164,10 @@
       "netArea": "Net area (m²)",
       "parkingType": "Parking type",
       "parkingSpaces": "Spaces",
-      "officeRooms": "Offices"
+      "officeRooms": "Offices",
+      "hasParking": "Parking",
+      "parkingNone": "No parking",
+      "parkingAvailable": "Has parking"
     },
     "propertyFeatures": {
       "title": "Property Features",

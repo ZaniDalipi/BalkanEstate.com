@@ -98,9 +98,14 @@ interface TypeProfile {
   color: string;
 }
 
+/**
+ * A home's parking spots are part of what is sold with it — "2-bed flat with
+ * one underground spot" — so every dwelling carries the count. Zero means it
+ * has none and is never printed (see `attributeEntries`).
+ */
 const RESIDENTIAL_ATTRIBUTES = [
   'beds', 'baths', 'livingRooms', 'kitchens', 'diningRooms',
-  'toilets', 'storageRooms', 'offices', 'totalFloors',
+  'toilets', 'storageRooms', 'offices', 'totalFloors', 'parking',
 ] as const satisfies readonly TypeAttribute[];
 
 const RESIDENTIAL_STATS = ['beds', 'baths', 'livingRooms', 'sqft'] as const satisfies readonly StatKey[];
@@ -139,7 +144,9 @@ const PROFILES: Record<PropertyType, TypeProfile> = {
   // in: how many offices, how much of it is open plan, whether there is a
   // kitchen, and how many WCs.
   commercial: {
-    attributes: ['offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors'],
+    // Customer and staff parking is a large part of what a shop or office is
+    // worth, so premises carry the same count a home does.
+    attributes: ['offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors', 'parking'],
     stats: ['sqft', 'offices', 'openPlanArea'],
     color: '#E11D48', // Rose — business premises
   },

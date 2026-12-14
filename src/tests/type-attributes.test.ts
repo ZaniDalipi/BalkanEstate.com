@@ -3,6 +3,7 @@ import {
   ALL_PROPERTY_TYPES,
   PARKING_TYPES,
   TYPE_ATTRIBUTES,
+  attributeEntries,
   attributesForType,
   colorForType,
   isParkingType,
@@ -170,3 +171,22 @@ describe('validateTypeAttributes', () => {
     expect(isParkingType(undefined)).toBe(false);
   });
 });
+
+describe('parking spots that come with a home', () => {
+  it.each(['house', 'apartment', 'villa', 'luxury-villa', 'commercial'] as const)(
+    'asks a %s how many parking spots it has',
+    (type) => expect(typeHasAttribute(type, 'parking')).toBe(true),
+  );
+
+  it('keeps an apartment\'s parking spots on the way to the API', () => {
+    expect(stripAttributesForType('apartment', { parking: 2 })).toEqual({ parking: 2 });
+  });
+
+  it('shows the spots on the listing, and nothing when there are none', () => {
+    const shown = (parking: number) =>
+      attributeEntries({ propertyType: 'apartment', parking }).map((e) => e.attribute);
+    expect(shown(2)).toContain('parking');
+    expect(shown(0)).not.toContain('parking');
+  });
+});
+

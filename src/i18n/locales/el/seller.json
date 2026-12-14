@@ -160,7 +160,10 @@
       "diningRooms": "Τραπεζαρίες",
       "toilets": "Τουαλέτες (WC)",
       "storageRooms": "Αποθήκες",
-      "offices": "Γραφείο / μελετητήριο"
+      "offices": "Γραφείο / μελετητήριο",
+      "hasParking": "Στάθμευση",
+      "parkingNone": "Χωρίς στάθμευση",
+      "parkingAvailable": "Με στάθμευση"
     },
     "propertyFeatures": {
       "title": "Χαρακτηριστικά Ακινήτου",

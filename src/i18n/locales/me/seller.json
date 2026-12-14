@@ -160,7 +160,10 @@
       "diningRooms": "Trpezarije",
       "toilets": "Toaleti (WC)",
       "storageRooms": "Ostave",
-      "offices": "Kancelarija / radna soba"
+      "offices": "Kancelarija / radna soba",
+      "hasParking": "Parking",
+      "parkingNone": "Bez parkinga",
+      "parkingAvailable": "Ima parking"
     },
     "propertyFeatures": {
       "title": "Karakteristike Nekretnine",

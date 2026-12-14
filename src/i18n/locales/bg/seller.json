@@ -160,7 +160,10 @@
       "diningRooms": "Трапезарии",
       "toilets": "Тоалетни (WC)",
       "storageRooms": "Складове",
-      "offices": "Кабинет / офис"
+      "offices": "Кабинет / офис",
+      "hasParking": "Паркинг",
+      "parkingNone": "Без паркинг",
+      "parkingAvailable": "Има паркинг"
     },
     "propertyFeatures": {
       "title": "Характеристики на имота",

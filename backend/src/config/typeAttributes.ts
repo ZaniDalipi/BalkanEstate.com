@@ -69,9 +69,10 @@ export const MEASURED_ATTRIBUTES = new Set<string>([
   'openPlanArea', 'landArea', 'buildingArea', 'grossArea', 'netArea',
 ]);
 
+/** A dwelling's included parking spots are part of what is sold with it. */
 const RESIDENTIAL_ATTRIBUTES: readonly TypeAttribute[] = [
   'beds', 'baths', 'livingRooms', 'kitchens', 'diningRooms',
-  'toilets', 'storageRooms', 'offices', 'totalFloors',
+  'toilets', 'storageRooms', 'offices', 'totalFloors', 'parking',
 ];
 
 /**
@@ -90,7 +91,7 @@ const ATTRIBUTES_BY_TYPE: Record<PropertyType, readonly TypeAttribute[]> = {
   apartment: ['grossArea', 'netArea', ...RESIDENTIAL_ATTRIBUTES, 'floorNumber'],
   villa: PLOTTED_HOME_ATTRIBUTES,
   'luxury-villa': PLOTTED_HOME_ATTRIBUTES,
-  commercial: ['offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors'],
+  commercial: ['offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors', 'parking'],
   parking: ['parking', 'parkingType', 'floorNumber'],
   land: [],
   // The escape hatch keeps everything: we do not know what it is, so we do

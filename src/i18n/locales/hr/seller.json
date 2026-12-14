@@ -160,7 +160,10 @@
       "diningRooms": "Blagovaonice",
       "toilets": "Zahodi (WC)",
       "storageRooms": "Spremišta",
-      "offices": "Ured / radna soba"
+      "offices": "Ured / radna soba",
+      "hasParking": "Parkiralište",
+      "parkingNone": "Bez parkirališta",
+      "parkingAvailable": "Ima parkiralište"
     },
     "propertyFeatures": {
       "title": "Značajke nekretnine",

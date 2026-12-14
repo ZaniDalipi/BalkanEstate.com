@@ -165,3 +165,30 @@ describe('areas may be fractional, counts may not', () => {
     expect(doc.get('parkingType')).toBe('underground');
   });
 });
+
+describe('a home keeps the parking spots that come with it', () => {
+  it.each(['apartment', 'house', 'villa', 'luxury-villa', 'commercial'])(
+    'stores the parking spots of a %s',
+    (type) => {
+      const result = normalizeTypeAttributes(type, { parking: 2 });
+      expect(result.ok).toBe(true);
+      expect(result.fields.parking).toBe(2);
+      expect(result.dropped).not.toContain('parking');
+    },
+  );
+
+  it('still has no parking count on a plot of land', () => {
+    expect(normalizeTypeAttributes('land', { parking: 2 }).fields).not.toHaveProperty('parking');
+  });
+
+  it('refuses a fractional or negative spot count', () => {
+    expect(normalizeTypeAttributes('apartment', { parking: 1.5 }).ok).toBe(false);
+    expect(normalizeTypeAttributes('apartment', { parking: -1 }).ok).toBe(false);
+  });
+
+  it('saves an apartment with its parking spots intact', async () => {
+    const doc = listing({ propertyType: 'apartment', beds: 2, baths: 1, livingRooms: 1, parking: 2 });
+    expect(await failedPaths(doc)).toEqual([]);
+    expect(doc.get('parking')).toBe(2);
+  });
+});

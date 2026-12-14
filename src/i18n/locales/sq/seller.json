@@ -160,7 +160,10 @@
       "diningRooms": "Dhoma ngrënieje",
       "toilets": "Tualete (WC)",
       "storageRooms": "Depo",
-      "offices": "Zyrë / studio"
+      "offices": "Zyrë / studio",
+      "hasParking": "Parkimi",
+      "parkingNone": "Pa parkim",
+      "parkingAvailable": "Ka parkim"
     },
     "propertyFeatures": {
       "title": "Veçoritë e Pronës",

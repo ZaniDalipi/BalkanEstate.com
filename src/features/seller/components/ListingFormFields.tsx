@@ -21,6 +21,7 @@ const PARKING_TYPE_FALLBACKS: Record<ParkingType, string> = {
     outdoor: 'Outdoor',
 };
 import MapLocationPicker from './MapLocationPicker';
+import { ParkingSpotsField } from '../presentation/components/ParkingSpotsField';
 import { ResidenceSuggestions } from '@/src/features/developments/components/public/ResidenceSuggestions';
 import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
 import type { ListingData, ImageData, FieldErrors } from './ListingFormHelpers';
@@ -649,19 +650,12 @@ const ListingFormFields: React.FC<ListingFormFieldsProps> = memo(({
                         )}
                     </div>
                 )}
-                {has('parking') && (
-                    <NumberInputWithSteppers
-                        // On a parking listing this is the thing being sold, so it
-                        // is named for that rather than for a dwelling's included spots.
-                        label={listingData.propertyType === 'parking'
-                            ? t('seller:createListing.fields.parkingSpaces', 'Spaces')
-                            : t('seller:createListing.fields.parkingSpots')}
-                        value={listingData.parking_spots}
-                        onChange={(val) => setListingData(p => ({ ...p, parking_spots: val }))}
-                        error={fieldErrors.parking_spots}
-                        anchorId={fieldAnchorId('parking_spots')}
-                    />
-                )}
+                <ParkingSpotsField
+                    propertyType={listingData.propertyType}
+                    spots={listingData.parking_spots}
+                    onChange={(val) => setListingData(p => ({ ...p, parking_spots: val }))}
+                    error={fieldErrors.parking_spots}
+                />
             </fieldset>
         </>
     );
