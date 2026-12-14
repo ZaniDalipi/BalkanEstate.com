@@ -107,6 +107,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 | Merge of `origin/main` (80 commits) into the branch | — | (merge commit) | 638 files from main | type-check 0; lint clean; boundaries OK (33 layered modules, `financing` added); vitest 594 files / 4,664 tests, 0 failing; backend content jest 58/58; build OK (entry 217,058 B, up-front 1,849,747 B vs main alone 206,045 / 1,925,608 B; 285 prerendered, 152 sitemap URLs, no re-export warnings); 59-route smoke 0 errors | main's new code placed in the layers (see below) |
 | P3-B8a Analytics + view-stats, Tier B | 3 | `7b0b398ed` (tests), (refactor), (docs) | ~60 | type-check 0; lint clean; boundaries OK (34 layered modules); vitest 595 files / 4,683 tests, 0 failing; build OK (entry +49 B, up-front +58 B vs the merge); 59-route smoke 0 errors | view-stats merged into analytics (cycle gone); `AnalyticsPage` 836 → 80; `PropertyRow` 251 → 135 |
 | P3-B8b-1 Payments (+ checkout window), Tier B | 4 | `41b6e9f94`, `e47a7a274` (tests), `5bf2ec00e`, (docs) | ~2,700 (old: 1,612 + 563 + 383 + 430 dead config) | type-check 0; lint clean; boundaries OK (35 layered modules); vitest 598 files / 4,740 tests, 0 failing; build OK (entry +71 B, up-front +246 B vs B8a; 285 prerendered, 152 sitemap URLs; no payments code in the eager chunks); 59-route smoke 0 errors | `PaymentWindow` moved in and split (largest file 124 lines); return pages split; dead payment API and `config/paymentConfig.ts` deleted |
+| P3-B8b-2 Subscription (+ `SubscriptionManagement`, upgrade cards, expiry dialogs), Tier B | 3 | `d4c7e05e2` (tests), (refactor), (docs) | ~3,100 (old: 2,302 + 400 upgrade cards + 430 expiry) | type-check 0; lint clean; boundaries OK (36 layered modules); vitest 601 files / 4,811 tests, 0 failing; build OK (entry 216,849 B, −329 B; up-front 1,849,704 B, −347 B vs B8b-1; 285 prerendered, 152 sitemap URLs); 59-route smoke 0 errors | `SubscriptionManagement` 2,302 → 77 plus hooks, views and domain; the subscription tab is a lazy chunk |
 
 ## Phase 3 — current state (resume here)
 
@@ -131,6 +132,19 @@ The pilot updated every consumer directly, so no re-export shims were needed.
   - the back and CSV buttons get names (`common:back`, `analytics:report.exportCsv`, existing keys).
 - Open item (pinned by a test, not changed): the page asks for the dashboard and listing stats before it checks for a user, so a visitor sends two requests that answer 401.
 
+**B8b-2 — subscription (2026-12-14).**
+- `d4c7e05e2`: 55 characterization tests (36 for `SubscriptionManagement`: loading, no-subscription offer, plan card, usage, pending/cancelled notices, cancel/restore, request more listings, upgrade confirm and checkout, agency team codes and email; 19 for the expiry hook and dialogs: warning window, dismissal storage, expired dialog phases, reactivate and fallback checkout). All pass after the refactor; two edits are path only (the management test imports `SubscriptionManagement.lazy`; the account test's mock follows the same entry).
+- Refactor:
+  - `domain/`: `subscriptionTypes`, `plans`, `subscriptionDetails`, `upgrades`, `upgradeCards`, `listingUsage`, `noSubscriptionOffer`, `agencyTeam`, `expiryReminders`, `productLabels` (16 new unit tests).
+  - `data/`: `subscriptionApi` (on `apiRequest`, same paths and bodies; `unlessRefused` keeps the old "a refusal continues, a network error stops" rule), `expiryCheckApi`, `expiredDialogStorage`, `expiryWarningStorage` (same keys). The last three are split off so the eager expiry hook does not pull the management API into the entry.
+  - `presentation/management`: the page, 8 hooks and the views sliced from the old JSX unchanged; `upgrade/` takes `UpgradeOptionsGrid`/`UpgradePlanCard` (moved with `git mv`). `presentation/expiry`: `useSubscriptionExpiry`, `useReactivation`, both dialogs.
+  - Entries: `SubscriptionManagement.lazy` (new; the account tab imports it lazily), `SubscriptionExpiryModals.lazy`.
+  - Deleted: `components/shared/SubscriptionManagement.tsx`, `upgrade-plan-card/{index,useUpgradeOptions}` (with the unused `validateUpgradeOption`/`sanitizeUpgradeOption`), the old expiry hook and modals.
+  - `src/shared/utils/featurePlaceholders` added to `PURE_SHARED` (no imports). Stale lint entries for `PaymentWindow` and `SubscriptionManagement` removed.
+- Intended changes: the raw fetches use the HTTP client (401 refresh, CSRF); the copy (2 s), email-sent (3 s) and request-more close (2 s) timers stop on unmount; a late agency response for an earlier agency is ignored; the plan details and upgrade list recompute when `isEnterpriseTier` or the agency change; the subscription tab is its own lazy chunk; the products request runs per role (a refusal still gives an empty list).
+- Open items (pinned, not changed): the usage card never reads `listingsPerMonth`; "Renew now" also counts as dismissing the expired dialog; the loads are effects, not TanStack queries yet; `/auth/me` is called through a local copy until auth (B8g); `UpgradePlanCard` (186 lines) and `PlanFeatures` (159) are still above ~150; the `userId` prop is unused. Not checked signed-in in a browser.
+- Next: B8b-3 pricing.
+
 **B8b-1 — payments + the checkout window (2026-12-14).**
 - `41b6e9f94`: 28 characterization tests for `PaymentWindow` (sign-in check, conflict views, the "coming soon" card with coupons and free activation, and the paid checkout behind the launch switch: popup, dev-mode note, polling for both providers, popup-blocked redirect, errors). To reach the paid checkout, the `PAYMENTS_COMING_SOON` and dev-mode switches moved into `payments/domain/paymentsLaunch` (same values). `e47a7a274`: 12 tests for `PaymentSuccess`/`PaymentCancel`. All 40 pass unchanged after the refactor (the window's test imports the new entry, path only).
 - `5bf2ec00e` refactor:
@@ -141,7 +155,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
   - `serverMessage` moved from account to `src/infrastructure/api/apiErrors` and shared.
 - Intended changes: the checkout's raw fetches use the HTTP client (401 refresh, CSRF); the polling sees the popup and current state (it captured a stale null), so the "window closed" messages and the time-out error appear (behind the launch switch, not visible today); the popup watcher and copy timer stop on unmount.
 - Open items (pinned, not changed): the coupon box stays expanded across a close; `userRole`, `userEmail` and `onEnterpriseSelected` are passed by callers but not used; the upgrade cards (`components/shared/upgrade-plan-card`) are used only by `SubscriptionManagement` and move with it in B8b-2.
-- Next: B8b-2 subscription (`SubscriptionManagement` 2,302 lines + upgrade cards + expiry modals), then B8b-3 pricing.
+- Next: B8b-2 subscription, then B8b-3 pricing.
 
 **Done (B1):**
 - `tsconfig.json` scoped; `npm run type-check` reports 0 errors.

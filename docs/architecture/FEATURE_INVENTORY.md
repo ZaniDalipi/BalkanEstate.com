@@ -31,7 +31,8 @@
 | developments, map, listing-sources | A + targeted B | B7 | **Done (B)** | listing-sources **Done (B)** in B7a: layered, in `MIGRATED`/`MODULES`, one socket (`socketService.onListingIngestProgress`), `AddFeedWizard` 679 → 66, progress window 523 → 96, dock 375 → 114, context 412 → 116. map **Done (B)** in B7b: layered, in `MIGRATED`/`MODULES`, third-party requests in `data/`, 11 dead files deleted, the shared sheet/Escape/polygon helpers moved from developments to `src/shared` (no map ↔ developments cycle); `useGoogleMap` and `use3DMap` still unsplit. developments **Done (targeted B)** in B7c: layered, in `MIGRATED`/`MODULES`, its 3-file cycle gone, the editor and pan/zoom rules in `domain/`, `usePolygonEditor` 451 → 31, `FollowCard` 233 → 75 |
 | analytics (+ view-stats, merged in) | B | P3-B8a | Done | view-stats merged into analytics; page split |
 | payments (+ `components/shared/PaymentWindow`) | B | P3-B8b | Done | checkout window moved in and split; dead payment API and `config/paymentConfig.ts` deleted |
-| auth, pricing, subscription, messaging, conversations, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
+| subscription (+ `components/shared/SubscriptionManagement`, `upgrade-plan-card`) | B | P3-B8b | Done | management page and expiry dialogs split; the tab loads lazily |
+| auth, pricing, messaging, conversations, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
 
 
 ## Measured inventory (2026-12-05, after P3-B5c)
@@ -171,21 +172,21 @@ move to `src/app`. Totals: 15 one feature, 46 shared, 21 app shell, 0 unused.
 | ~~`components/shared/MyMeasurements.tsx`~~ | — | moved to `map` (P3-B5c) |
 | ~~`components/shared/MyPromotions.tsx`~~ | — | moved to `promotions` (P3-B5c) |
 | ~~`components/shared/NumberInputWithSteppers.tsx`~~ | — | moved to `seller` (P3-B6e) |
-| `components/shared/PaymentWindow.tsx` | app, feature:pricing, feature:seller, feature:subscription | shared |
+| `components/shared/PaymentWindow.tsx` | app, feature:pricing, feature:seller, feature:subscription | **moved** to `features/payments` (P3-B8b) |
 | ~~`components/shared/ProfileStatistics.tsx`~~ | — | moved to `account` (P3-B5c) |
 | `components/shared/SavedItemsHeroBanner.tsx` | feature:saved | **moved** to `features/saved/presentation/components` (P3-B4) |
 | `components/shared/SavedSearchesHeroBanner.tsx` | feature:saved | **moved** to `features/saved/presentation/components` (P3-B4) |
 | `components/shared/Sidebar.tsx` | app | app shell (src/app) |
 | `components/shared/StarRating.tsx` | feature:agents, feature:saved | shared |
-| `components/shared/SubscriptionManagement.tsx` | app | app shell (src/app) |
+| `components/shared/SubscriptionManagement.tsx` | app | **moved** to `features/subscription`, split (P3-B8b) |
 | `components/shared/Toast.tsx` | feature:rental, feature:saved, feature:search, feature:villas | shared |
 | `components/shared/UserAvatar.tsx` | app, feature:admin, feature:agencies, feature:agency-dashboard, feature:agents, feature:blog, feature:business-directory, feature:home, feature:inquiries, feature:messaging, src-shared | shared |
 | ~~`components/shared/UserListingsSuggestions.tsx`~~ | — | moved to `account` (P3-B5c) |
 | ~~`components/shared/ViewingRequestsTab.tsx`~~ | — | moved to `open-houses` (P3-B5c) |
-| `components/shared/upgrade-plan-card/UpgradeOptionsGrid.tsx` | app | app shell (src/app) |
-| `components/shared/upgrade-plan-card/UpgradePlanCard.tsx` | app | app shell (src/app) |
-| `components/shared/upgrade-plan-card/index.ts` | app | app shell (src/app) |
-| `components/shared/upgrade-plan-card/useUpgradeOptions.ts` | app | app shell (src/app) |
+| `components/shared/upgrade-plan-card/UpgradeOptionsGrid.tsx` | app | **moved** to `features/subscription/presentation/management/upgrade` (P3-B8b) |
+| `components/shared/upgrade-plan-card/UpgradePlanCard.tsx` | app | **moved** to `features/subscription/presentation/management/upgrade` (P3-B8b) |
+| `components/shared/upgrade-plan-card/index.ts` | app | **deleted** (P3-B8b; replaced by `domain/upgradeCards`) |
+| `components/shared/upgrade-plan-card/useUpgradeOptions.ts` | app | **deleted** (P3-B8b; replaced by `domain/upgradeCards`) |
 | `components/ui/image-stream-hero.tsx` | feature:home | features/home |
 | `components/ui/liquid-glass-button.tsx` | app, feature:rental, feature:seller, feature:villas | shared |
 | ~~`components/ui/liquid-glass-control.tsx`~~ | — | moved to `seller` as `form/LiquidGlassControl` (P3-B6e) |
