@@ -55,6 +55,7 @@ const scalarOf = (v: unknown): string | undefined => {
 /** Booleans mean something for a few fields: `parking: true`, `furnished: false`. */
 const booleanValue = (field: AttributeField, v: boolean): string | undefined => {
   if (field === 'parking') return v ? '1' : undefined;
+  if (field === 'balcony' || field === 'terrace' || field === 'basement') return v ? 'yes' : 'no';
   if (field === 'furnishing') return v ? 'furnished' : 'unfurnished';
   return undefined;
 };

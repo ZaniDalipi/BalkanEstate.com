@@ -12,6 +12,8 @@ import { splitJoinedList, splitJoinedUrls, taxonomyTerms } from './listingAttrib
 import { canonicalCity, canonicalCountry } from './listingAttributes/location';
 import { resolveLocation } from './listingAttributes/resolveLocation';
 import { enrichFromDetailHtml } from './listingHtmlEnricher';
+import { readExtraSpaces } from './listingAttributes/extraSpaces';
+import { normalizeTypeAttributes } from '../config/typeAttributes';
 import User from '../models/User';
 import { cronLogger } from '../utils/logger';
 
@@ -613,6 +615,7 @@ const knownPropertyKeys = new Set<string>([
   'distanceToSchool', 'distanceToHospital', 'specialFeatures', 'materials', 'floorplanUrl',
   'minimumLeaseDuration', 'maximumLeaseDuration', 'availableFrom', 'utilitiesIncluded',
   'internetIncluded', 'tenantRequirements', 'maxOccupants', 'propertyId',
+  'balconies', 'balconyArea', 'terraces', 'terraceArea', 'basementRooms', 'basementArea', 'parkingArea',
 ]);
 
 /**
@@ -1023,6 +1026,13 @@ export const normalize = async (
     }
   }
 
+  // ── Balconies, terraces, basement ────────────────────────────────────────
+  // Imports are written with `$set`, which skips the model's save hooks, so
+  // the type rules run here: a terrace on a parking space is dropped, as it is
+  // when a seller saves one. Only values that pass are written.
+  const spaces = normalizeTypeAttributes(propertyType, readExtraSpaces(mapped, fullText));
+  const extraSpaces = spaces.ok ? spaces.fields : {};
+
   // ── Optional enum fields ─────────────────────────────────────────────────
   const floorNumber = parseInt0(mapped.floor ?? mapped.floorNumber);
   const totalFloors = parseInt0(mapped.totalFloors);
@@ -1070,6 +1080,9 @@ export const normalize = async (
     sqft: sqft ?? 0,
     yearBuilt: parseInt0(mapped.yearBuilt) ?? 0,
     parking: parking ?? 0,
+    ...extraSpaces,
+    // Keeps the balcony search filter in step with the count, as saving does.
+    ...(Number(extraSpaces.balconies) > 0 && { hasBalcony: true }),
     ...(floorNumber != null && floorNumber >= 0 && floorNumber <= 100 && { floorNumber }),
     ...(totalFloors != null && totalFloors >= 1 && totalFloors <= 100 && { totalFloors }),
     ...(furnishing && { furnishing }),
