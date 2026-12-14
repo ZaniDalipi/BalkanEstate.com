@@ -15,6 +15,7 @@ import { validatePaymentRedirectUrl } from '../../src/utils/security';
 import { tokenService } from '../../src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { PAYMENTS_COMING_SOON, PAYMENTS_DEV_MODE } from '@/src/features/payments/domain/paymentsLaunch';
 
 // ====== Encrypted Session Storage ======
 // AES-256-GCM encryption for payment data stored in sessionStorage.
@@ -145,14 +146,8 @@ const detectUserCountry = (userProfileCountry?: string): string => {
   return 'GR';
 };
 
-// ============================================
-// COMING SOON FLAG - Set to false when ready to launch payments
-// ============================================
-const PAYMENTS_COMING_SOON = true;
-// ============================================
+// Launch switches (coming soon, dev mode) live in the payments feature.
 
-// Check if we're in development mode - disable aggressive polling
-const IS_DEVELOPMENT = import.meta.env.DEV || window.location.hostname === 'localhost';
 
 // Helper to check if user already has an active subscription for this plan
 const checkExistingSubscription = (
@@ -320,9 +315,9 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
   // Start polling for payment verification
   // In development: skip polling entirely to avoid rate limiting
   // In production: poll every 6 seconds with max 30 attempts
-  const startPaymentPolling = (sessionId: string, maxAttempts = IS_DEVELOPMENT ? 3 : 30, provider = 'paysera') => {
+  const startPaymentPolling = (sessionId: string, maxAttempts = PAYMENTS_DEV_MODE ? 3 : 30, provider = 'paysera') => {
     // In development, don't poll aggressively - just show success message
-    if (IS_DEVELOPMENT) {
+    if (PAYMENTS_DEV_MODE) {
       setIsPolling(true);
       setPollingMessage(t('payment:polling.devMode'));
       // Just do a few quick checks then stop
