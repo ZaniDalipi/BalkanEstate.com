@@ -163,7 +163,8 @@
       "offices": "Kancelarija / radna soba",
       "hasParking": "Parking",
       "parkingNone": "Bez parkinga",
-      "parkingAvailable": "Ima parking"
+      "parkingAvailable": "Ima parking",
+      "hallways": "Hodnici"
     },
     "propertyFeatures": {
       "title": "Karakteristike Nekretnine",
@@ -436,6 +437,29 @@
     },
     "ai": {
       "locationHint": "Dodavanje lokacije pomaže AI da napravi preciznije opise specifične za lokaciju"
+    },
+    "spaces": {
+      "title": "Balkoni, terasa, podrum i parking",
+      "hint": "Unesite koliko ih ima i njihovu ukupnu površinu u m².",
+      "areaLabel": "Ukupna površina (m²)",
+      "balcony": {
+        "label": "Balkon",
+        "none": "Bez balkona",
+        "has": "Ima balkone",
+        "count": "Balkoni"
+      },
+      "terrace": {
+        "label": "Terasa",
+        "none": "Bez terase",
+        "has": "Ima terasu",
+        "count": "Terase"
+      },
+      "basement": {
+        "label": "Podrum",
+        "none": "Bez podruma",
+        "has": "Ima podrum",
+        "count": "Podrumske prostorije"
+      }
     }
   },
   "myListings": {

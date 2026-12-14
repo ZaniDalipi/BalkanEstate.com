@@ -1,4 +1,5 @@
 import { typeHasAttribute } from '@/shared/property/typeAttributes';
+import { countAfterToggle } from './extraSpaces';
 
 /**
  * How a listing's parking count is asked for.
@@ -6,7 +7,7 @@ import { typeHasAttribute } from '@/shared/property/typeAttributes';
  * - `sold`: the listing *is* parking (a garage, a space); the count is how
  *   many spaces are for sale, and it is always asked.
  * - `included`: a home or premises that may come with spots; the seller first
- *   says whether it has any, then how many.
+ *   says whether it has any, then how many and how big.
  * - `none`: the type has no parking count (land).
  */
 export type ParkingSpotsMode = 'sold' | 'included' | 'none';
@@ -30,15 +31,8 @@ export const hasParkingSpots = (spots: unknown): boolean =>
   typeof spots === 'number' && Number.isFinite(spots) && spots > 0;
 
 /**
- * The count after the seller answers "does it have parking?".
- *
- * Turning parking on keeps a count already entered (switching back and forth
- * must not lose "3"), and otherwise starts at one spot. Turning it off stores
- * zero, which the API keeps and the listing page does not print.
+ * The count after the seller answers "does it have parking?": keeps a count
+ * already entered, otherwise starts at one spot; off stores zero.
  */
-export const spotsAfterToggle = (hasParking: boolean, currentSpots: unknown): number => {
-  if (!hasParking) return 0;
-  return hasParkingSpots(currentSpots)
-    ? Math.min(Math.trunc(currentSpots as number), MAX_INCLUDED_PARKING_SPOTS)
-    : DEFAULT_INCLUDED_PARKING_SPOTS;
-};
+export const spotsAfterToggle = (hasParking: boolean, currentSpots: unknown): number =>
+  countAfterToggle(hasParking, currentSpots, MAX_INCLUDED_PARKING_SPOTS);

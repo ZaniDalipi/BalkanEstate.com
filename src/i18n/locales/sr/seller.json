@@ -161,9 +161,10 @@
       "toilets": "Тоалети (WC)",
       "storageRooms": "Оставе",
       "offices": "Канцеларија / радна соба",
-      "hasParking": "Parking",
-      "parkingNone": "Bez parkinga",
-      "parkingAvailable": "Ima parking"
+      "hasParking": "Паркинг",
+      "parkingNone": "Без паркинга",
+      "parkingAvailable": "Има паркинг",
+      "hallways": "Ходници"
     },
     "propertyFeatures": {
       "title": "Карактеристике Некретнине",
@@ -436,6 +437,29 @@
     },
     "ai": {
       "locationHint": "Додавање локације помаже AI да направи прецизније описе специфичне за локацију"
+    },
+    "spaces": {
+      "title": "Балкони, тераса, подрум и паркинг",
+      "hint": "Унесите колико их има и њихову укупну површину у m².",
+      "areaLabel": "Укупна површина (m²)",
+      "balcony": {
+        "label": "Балкон",
+        "none": "Без балкона",
+        "has": "Има балконе",
+        "count": "Балкони"
+      },
+      "terrace": {
+        "label": "Тераса",
+        "none": "Без терасе",
+        "has": "Има терасу",
+        "count": "Терасе"
+      },
+      "basement": {
+        "label": "Подрум",
+        "none": "Без подрума",
+        "has": "Има подрум",
+        "count": "Подрумске просторије"
+      }
     }
   },
   "myListings": {

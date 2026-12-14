@@ -34,6 +34,14 @@ export const TYPE_ATTRIBUTES = [
   'parkingType',
   'floorNumber',
   'totalFloors',
+  'hallways',
+  'balconies',
+  'balconyArea',
+  'terraces',
+  'terraceArea',
+  'basementRooms',
+  'basementArea',
+  'parkingArea',
 ] as const;
 
 export type TypeAttribute = (typeof TYPE_ATTRIBUTES)[number];
@@ -69,10 +77,29 @@ export const MEASURED_ATTRIBUTES = new Set<string>([
   'openPlanArea', 'landArea', 'buildingArea', 'grossArea', 'netArea',
 ]);
 
-/** A dwelling's included parking spots are part of what is sold with it. */
+/**
+ * The size of a space that comes with the listing — balcony, terrace,
+ * basement, parking. Fractional and bounded like an area, but not in
+ * `MEASURED_ATTRIBUTES`: that set is what `sqft` is resolved from, and a
+ * basement is not the size of the flat.
+ */
+export const SPACE_AREA_ATTRIBUTES = new Set<string>([
+  'balconyArea', 'terraceArea', 'basementArea', 'parkingArea',
+]);
+
+const isAreaAttribute = (key: string): boolean =>
+  MEASURED_ATTRIBUTES.has(key) || SPACE_AREA_ATTRIBUTES.has(key);
+
+/** What comes with a home besides its rooms, each counted and measured. */
+const HOME_EXTRA_SPACES: readonly TypeAttribute[] = [
+  'balconies', 'balconyArea', 'terraces', 'terraceArea',
+  'basementRooms', 'basementArea', 'parking', 'parkingArea',
+];
+
 const RESIDENTIAL_ATTRIBUTES: readonly TypeAttribute[] = [
   'beds', 'baths', 'livingRooms', 'kitchens', 'diningRooms',
-  'toilets', 'storageRooms', 'offices', 'totalFloors', 'parking',
+  'toilets', 'storageRooms', 'offices', 'hallways', 'totalFloors',
+  ...HOME_EXTRA_SPACES,
 ];
 
 /**
@@ -91,7 +118,10 @@ const ATTRIBUTES_BY_TYPE: Record<PropertyType, readonly TypeAttribute[]> = {
   apartment: ['grossArea', 'netArea', ...RESIDENTIAL_ATTRIBUTES, 'floorNumber'],
   villa: PLOTTED_HOME_ATTRIBUTES,
   'luxury-villa': PLOTTED_HOME_ATTRIBUTES,
-  commercial: ['offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors', 'parking'],
+  commercial: [
+    'offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors',
+    'terraces', 'terraceArea', 'basementRooms', 'basementArea', 'parking', 'parkingArea',
+  ],
   parking: ['parking', 'parkingType', 'floorNumber'],
   land: [],
   // The escape hatch keeps everything: we do not know what it is, so we do
@@ -152,7 +182,7 @@ export function normalizeTypeAttributes(
     }
 
     const measured = typeof value === 'string' ? Number(value.trim()) : value;
-    const mustBeWhole = !MEASURED_ATTRIBUTES.has(key);
+    const mustBeWhole = !isAreaAttribute(key);
     const max = mustBeWhole ? MAX_ATTRIBUTE_COUNT : MAX_ATTRIBUTE_AREA;
     if (
       typeof measured !== 'number'

@@ -163,7 +163,8 @@
       "offices": "Birou / cameră de studiu",
       "hasParking": "Parcare",
       "parkingNone": "Fără parcare",
-      "parkingAvailable": "Are parcare"
+      "parkingAvailable": "Are parcare",
+      "hallways": "Holuri"
     },
     "propertyFeatures": {
       "title": "Caracteristici Proprietate",
@@ -436,6 +437,29 @@
     },
     "ai": {
       "locationHint": "Adăugarea locației ajută AI-ul să genereze descrieri mai precise, specifice zonei"
+    },
+    "spaces": {
+      "title": "Balcoane, terasă, subsol și parcare",
+      "hint": "Adăugați câte sunt și suprafața lor totală în m².",
+      "areaLabel": "Suprafață totală (m²)",
+      "balcony": {
+        "label": "Balcon",
+        "none": "Fără balcon",
+        "has": "Are balcoane",
+        "count": "Balcoane"
+      },
+      "terrace": {
+        "label": "Terasă",
+        "none": "Fără terasă",
+        "has": "Are terasă",
+        "count": "Terase"
+      },
+      "basement": {
+        "label": "Subsol",
+        "none": "Fără subsol",
+        "has": "Are subsol",
+        "count": "Camere la subsol"
+      }
     }
   },
   "myListings": {

@@ -1,36 +1,30 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import NumberInputWithSteppers from '@/components/shared/NumberInputWithSteppers';
-import { FieldError, fieldAnchorId, labelClasses } from '../../components/ListingFormHelpers';
-import {
-  MAX_INCLUDED_PARKING_SPOTS,
-  hasParkingSpots,
-  parkingSpotsMode,
-  spotsAfterToggle,
-} from '../../domain/parkingSpots';
+import { fieldAnchorId } from '../../components/ListingFormHelpers';
+import { MAX_INCLUDED_PARKING_SPOTS, parkingSpotsMode, spotsAfterToggle } from '../../domain/parkingSpots';
+import { SpaceField } from './SpaceField';
 
 interface ParkingSpotsFieldProps {
   propertyType: unknown;
   spots: number;
-  onChange: (spots: number) => void;
+  /** Combined area of the spots in m²; asked only when parking comes with a home. */
+  area: number;
+  onChange: (next: { spots: number; area: number }) => void;
   error?: string;
+  areaError?: string;
 }
 
-const choiceClasses = (selected: boolean) =>
-  `min-h-[44px] flex-1 rounded-lg border px-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-    selected
-      ? 'border-primary bg-primary/10 text-primary'
-      : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
-  }`;
-
 /**
- * The listing's parking spots.
+ * The listing's parking.
  *
- * A parking listing is asked how many spaces it sells. A home or premises is
- * first asked whether it has parking at all, so "none" is an answer rather
- * than a zero left in a stepper, and then how many spots come with it.
+ * A parking listing is asked how many spaces it sells (its size is the
+ * listing's own area). A home or premises is first asked whether it has
+ * parking at all, then how many spots come with it and how big they are.
  */
-export const ParkingSpotsField: React.FC<ParkingSpotsFieldProps> = ({ propertyType, spots, onChange, error }) => {
+export const ParkingSpotsField: React.FC<ParkingSpotsFieldProps> = ({
+  propertyType, spots, area, onChange, error, areaError,
+}) => {
   const { t } = useTranslation(['seller']);
   const mode = parkingSpotsMode(propertyType);
   const anchorId = fieldAnchorId('parking_spots');
@@ -42,54 +36,29 @@ export const ParkingSpotsField: React.FC<ParkingSpotsFieldProps> = ({ propertyTy
       <NumberInputWithSteppers
         label={t('seller:createListing.fields.parkingSpaces', 'Spaces')}
         value={spots}
-        onChange={onChange}
+        onChange={(next) => onChange({ spots: next, area })}
         error={error}
         anchorId={anchorId}
       />
     );
   }
 
-  const hasParking = hasParkingSpots(spots);
-  const groupLabel = t('seller:createListing.fields.hasParking', 'Parking');
-
   return (
-    <div id={anchorId} className="min-w-0">
-      <span id="parking-choice-label" className={labelClasses}>{groupLabel}</span>
-      <div role="radiogroup" aria-labelledby="parking-choice-label" className="flex gap-2">
-        <button
-          type="button"
-          role="radio"
-          aria-checked={!hasParking}
-          className={choiceClasses(!hasParking)}
-          onClick={() => onChange(spotsAfterToggle(false, spots))}
-        >
-          {t('seller:createListing.fields.parkingNone', 'No parking')}
-        </button>
-        <button
-          type="button"
-          role="radio"
-          aria-checked={hasParking}
-          className={choiceClasses(hasParking)}
-          onClick={() => onChange(spotsAfterToggle(true, spots))}
-        >
-          {t('seller:createListing.fields.parkingAvailable', 'Has parking')}
-        </button>
-      </div>
-      {hasParking ? (
-        <div className="mt-3">
-          <NumberInputWithSteppers
-            label={t('seller:createListing.fields.parkingSpots', 'Parking Spots')}
-            value={spots}
-            min={1}
-            max={MAX_INCLUDED_PARKING_SPOTS}
-            onChange={onChange}
-            error={error}
-          />
-        </div>
-      ) : (
-        <FieldError message={error} />
-      )}
-    </div>
+    <SpaceField
+      label={t('seller:createListing.fields.hasParking', 'Parking')}
+      noneLabel={t('seller:createListing.fields.parkingNone', 'No parking')}
+      hasLabel={t('seller:createListing.fields.parkingAvailable', 'Has parking')}
+      countLabel={t('seller:createListing.fields.parkingSpots', 'Parking Spots')}
+      areaLabel={t('seller:createListing.spaces.areaLabel', 'Total area (m²)')}
+      count={spots}
+      area={area}
+      maxCount={MAX_INCLUDED_PARKING_SPOTS}
+      onChange={(next) => onChange({ spots: next.count, area: next.area })}
+      onToggle={(on) => onChange({ spots: spotsAfterToggle(on, spots), area: on ? area : 0 })}
+      countError={error}
+      areaError={areaError}
+      anchorId={anchorId}
+    />
   );
 };
 

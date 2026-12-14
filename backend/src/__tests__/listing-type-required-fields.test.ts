@@ -192,3 +192,48 @@ describe('a home keeps the parking spots that come with it', () => {
     expect(doc.get('parking')).toBe(2);
   });
 });
+
+describe('balconies, terraces and basement are stored with their areas', () => {
+  it('stores them on an apartment, areas fractional', () => {
+    const result = normalizeTypeAttributes('apartment', {
+      balconies: 2, balconyArea: 8.5, terraces: 1, terraceArea: 24.5,
+      basementRooms: 1, basementArea: 12, parkingArea: 14, hallways: 1,
+    });
+    expect(result.ok).toBe(true);
+    expect(result.fields).toEqual({
+      balconies: 2, balconyArea: 8.5, terraces: 1, terraceArea: 24.5,
+      basementRooms: 1, basementArea: 12, parkingArea: 14, hallways: 1,
+    });
+  });
+
+  it('refuses half a balcony', () => {
+    expect(normalizeTypeAttributes('apartment', { balconies: 1.5 }).ok).toBe(false);
+  });
+
+  it('does not give premises balconies', () => {
+    const result = normalizeTypeAttributes('commercial', { balconies: 2, terraceArea: 30 });
+    expect(result.fields).toEqual({ terraceArea: 30 });
+    expect(result.dropped).toEqual(['balconies']);
+  });
+
+  it('saves an apartment with them, marks it as having a balcony, and keeps its size', async () => {
+    const doc = listing({
+      propertyType: 'apartment', beds: 3, baths: 1, livingRooms: 1, sqft: 0, netArea: 85,
+      balconies: 2, balconyArea: 9, basementRooms: 2, basementArea: 120, parking: 2, parkingArea: 28,
+    });
+    expect(await failedPaths(doc)).toEqual([]);
+    expect(doc.get('balconies')).toBe(2);
+    expect(doc.get('basementArea')).toBe(120);
+    expect(doc.get('parkingArea')).toBe(28);
+    expect(doc.get('hasBalcony')).toBe(true);
+    // A 120 m² basement is not the size of an 85 m² flat.
+    expect(doc.get('sqft')).toBe(85);
+  });
+
+  it('drops them when the listing becomes a parking space', async () => {
+    const doc = listing({ propertyType: 'parking', parking: 1, terraces: 1, terraceArea: 20 });
+    expect(await failedPaths(doc)).toEqual([]);
+    expect(doc.get('terraces')).toBeUndefined();
+    expect(doc.get('terraceArea')).toBeUndefined();
+  });
+});

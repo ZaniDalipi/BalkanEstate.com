@@ -8,6 +8,12 @@ import type { ParkingType } from '@/shared/property/typeAttributes';
 import { Button } from '@/components/ui/liquid-glass-button';
 import { hasHabitableInterior } from '@/shared/constants/propertyTypes';
 import { validateListingTimes } from '../utils/listingTimes';
+import {
+    EMPTY_EXTRA_SPACES,
+    EXTRA_SPACE_FIELDS,
+    pickExtraSpaces,
+    type ExtraSpaceValues,
+} from '../domain/extraSpaces';
 
 // --- Types ---
 
@@ -21,7 +27,11 @@ export type Step = 'init' | 'loading' | 'form' | 'preview' | 'floorplan' | 'paym
 export const SUCCESS_REDIRECT_MS = 4500;
 export type Mode = 'ai' | 'manual';
 
-export interface ListingData {
+/**
+ * Balconies, terraces, basement, hallways and the parking area are held under
+ * the API's own names (see `extraSpaces`), so they need no renaming anywhere.
+ */
+export interface ListingData extends ExtraSpaceValues {
     propertyId: string;
     title: string;
     listingType: ListingType;
@@ -115,6 +125,7 @@ export interface FloorPlanDraft extends ImageData {
 }
 
 export const initialListingData: ListingData = {
+    ...EMPTY_EXTRA_SPACES,
     propertyId: '',
     title: '',
     listingType: 'sale',
@@ -231,7 +242,9 @@ export const FIELD_ERROR_ORDER = [
     'landArea', 'buildingArea', 'grossArea', 'netArea',
     'bedrooms', 'bathrooms', 'livingRooms', 'kitchens', 'diningRooms',
     'toilets', 'storageRooms', 'offices', 'openPlanArea',
-    'parkingType', 'parking_spots',
+    'hallways', 'parkingType',
+    'balconies', 'balconyArea', 'terraces', 'terraceArea',
+    'basementRooms', 'basementArea', 'parking_spots', 'parkingArea',
     'totalFloors', 'floorNumber', 'hasElevator',
     'expectedCompletionYear',
     'checkInTime', 'checkOutTime', 'visitAvailability',
@@ -263,6 +276,8 @@ export const ATTRIBUTE_FIELDS: Record<string, string> = {
     parkingType: 'parkingType',
     floorNumber: 'floorNumber',
     totalFloors: 'totalFloors',
+    // Held under their API names, so each is its own form field.
+    ...Object.fromEntries(EXTRA_SPACE_FIELDS.map((field) => [field, field])),
 };
 
 /**
@@ -407,6 +422,7 @@ export const validateListing = (
         parkingType: listingData.parkingType,
         floorNumber: listingData.floorNumber,
         totalFloors: listingData.totalFloors,
+        ...pickExtraSpaces(listingData),
     });
     if (!attributes.isValid) {
         const message = attributes.error ?? t(

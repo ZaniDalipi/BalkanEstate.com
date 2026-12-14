@@ -167,7 +167,8 @@
       "officeRooms": "Offices",
       "hasParking": "Parking",
       "parkingNone": "No parking",
-      "parkingAvailable": "Has parking"
+      "parkingAvailable": "Has parking",
+      "hallways": "Hallways"
     },
     "propertyFeatures": {
       "title": "Property Features",
@@ -440,6 +441,29 @@
     },
     "ai": {
       "locationHint": "Adding location helps AI generate more accurate, location-specific descriptions"
+    },
+    "spaces": {
+      "title": "Balconies, terrace, basement & parking",
+      "hint": "Add how many there are and their total area in m².",
+      "areaLabel": "Total area (m²)",
+      "balcony": {
+        "label": "Balcony",
+        "none": "No balcony",
+        "has": "Has balconies",
+        "count": "Balconies"
+      },
+      "terrace": {
+        "label": "Terrace",
+        "none": "No terrace",
+        "has": "Has a terrace",
+        "count": "Terraces"
+      },
+      "basement": {
+        "label": "Basement",
+        "none": "No basement",
+        "has": "Has a basement",
+        "count": "Basement rooms"
+      }
     }
   },
   "myListings": {
