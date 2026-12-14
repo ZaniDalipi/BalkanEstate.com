@@ -328,17 +328,24 @@ export const getCorsConfig = () => {
 };
 
 /**
- * General API rate limiter
- * Permissive limit for browsing, searching, and reading data
- * Active in all environments (relaxed limits in development)
+ * General API rate limiter — only there to stop scrapers and runaway scripts.
+ *
+ * Normal use must never hit it: panning and zooming the map fires a burst of
+ * requests (listings in view, clusters, counts, nearby places) on every move,
+ * so a few minutes of exploring easily used up the old 1000 per 15 minutes.
+ * Now 3000 per 5 minutes per visitor (~10 a second sustained), and the
+ * shorter window means anyone who does hit it is back within minutes, not a
+ * quarter of an hour. Login, payments, AI, uploads and messaging keep their
+ * own stricter limiters.
  */
+export const GENERAL_RATE_LIMIT = { windowMs: 5 * 60 * 1000, max: 3000 } as const;
+
 export const generalRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 1000, // Generous for normal browsing/searching
+  ...GENERAL_RATE_LIMIT,
   message: {
     error: 'Too many requests',
-    message: 'You have exceeded the rate limit. Please try again later.',
-    retryAfter: 15,
+    message: "You're moving a little fast — please wait a moment and try again.",
+    retryAfter: 5,
   },
   standardHeaders: !isProduction, // Hide rate limit config from production responses
   legacyHeaders: false,
