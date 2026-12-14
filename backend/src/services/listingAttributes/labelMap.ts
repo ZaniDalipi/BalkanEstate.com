@@ -493,6 +493,10 @@ export const FEED_KEY_MAP: Readonly<Record<string, AttributeField>> = {
   street: 'address', streetaddress: 'address', address1: 'address', fulladdress: 'address',
   country: 'country', countrycode: 'country', addresscountry: 'country', drzava: 'country', zemlja: 'country',
   lat: 'lat', latitude: 'lat', geolat: 'lat', lng: 'lng', lon: 'lng', long: 'lng', longitude: 'lng', geolng: 'lng',
+  geolocationlat: 'lat', geolocationlong: 'lng', geolocationlng: 'lng',
+  // WordPress taxonomies, as WP All Export names them
+  propertylocations: 'city', propertycity: 'city', propertycities: 'city',
+  propertytypes: 'propertyType', propertystatus: 'listingType', propertystatuses: 'listingType',
   // Building
   floornumber: 'floor', floorlevel: 'floor', level: 'floor', etaz: 'floor',
   floors: 'totalFloors', buildingfloors: 'totalFloors', storeys: 'totalFloors',
@@ -530,6 +534,19 @@ export const fieldForLabel = (label: string): AttributeField | undefined => {
 export const fieldForFeedKey = (name: string): AttributeField | undefined => {
   const key = normLabel(name);
   if (!key || key.length > 40) return undefined;
+  return fieldForFeedStem(key) ?? fieldForFeedStem(key.replace(WP_THEME_PREFIX_RE, ''));
+};
+
+/**
+ * WordPress real-estate themes store a listing's details as post meta named
+ * after the theme: REAL_HOMES_property_price (RealHomes), fave_property_bedrooms
+ * (Houzez), wpcf-price (Toolset), ere_property_size (Essential Real Estate).
+ * A WP All Export feed carries those names as they are.
+ */
+const WP_THEME_PREFIX_RE = /^(?:realhomes|inspiry|fave|houzez|wpcf|wpresidence|estatik|propertyhive|myhome|(?:ere|epl|wpl|es)(?=property))/;
+
+const fieldForFeedStem = (key: string): AttributeField | undefined => {
+  if (!key) return undefined;
   const exact = lookupFeedKey(key);
   if (exact) return exact;
   const stems = [key];

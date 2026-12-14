@@ -8,6 +8,7 @@ import { geocodeListing } from './listingAttributes/geocodeListing';
 import { uploadFromUrl } from './mediaService';
 import { fillFromRecordAttributes } from './listingAttributes/recordAttributes';
 import { selectListingPhotos } from './listingAttributes/listingPhotos';
+import { splitJoinedList, splitJoinedUrls, taxonomyTerms } from './listingAttributes/joinedValues';
 import { canonicalCity, canonicalCountry } from './listingAttributes/location';
 import { resolveLocation } from './listingAttributes/resolveLocation';
 import { enrichFromDetailHtml } from './listingHtmlEnricher';
@@ -47,11 +48,14 @@ const PROPERTY_TYPE_MAP: Record<string, IProperty['propertyType']> = {
   penthouse: 'villa', attic: 'villa',
   house: 'house', kuca: 'house', kuća: 'house', vivienda: 'house', maison: 'house', haus: 'house',
   bungalow: 'house', chalet: 'house', cottage: 'house', farmhouse: 'house',
+  kuće: 'house', kuce: 'house', vikendica: 'house', vikendice: 'house', prizemnica: 'house',
   villa: 'villa', vila: 'villa', vil: 'villa', mansion: 'villa',
   land: 'land', zemljiste: 'land', zemljište: 'land', plac: 'land', plot: 'land', terreno: 'land',
   parcel: 'land', parcela: 'land', teren: 'land', njiva: 'land',
+  zemljišta: 'land', zemljista: 'land', oranica: 'land', oranice: 'land', voćnjak: 'land', vocnjak: 'land',
   commercial: 'other', poslovni: 'other', office: 'other', store: 'other',
   lokal: 'other', poslovni_prostor: 'other', retail: 'other', warehouse: 'other',
+  poslovne: 'other', poslovna: 'other', ured: 'other', uredi: 'other',
   garage: 'other', garaza: 'other', garaža: 'other',
   room: 'other', soba: 'other', kamer: 'other',
 };
@@ -408,7 +412,7 @@ const mapListingType = (raw: unknown): IProperty['listingType'] | undefined => {
 
 /** Amenities as names: plain strings, or schema.org amenityFeature objects ({ name, value }). */
 const amenityNames = (value: unknown): string[] =>
-  (Array.isArray(value) ? value : []).flatMap((a): string[] => {
+  (Array.isArray(value) ? value : typeof value === 'string' ? splitJoinedList(value) : []).flatMap((a): string[] => {
     if (typeof a === 'string') return [a];
     if (a && typeof a === 'object') {
       const o = a as { name?: unknown; value?: unknown };
@@ -568,8 +572,9 @@ export const parsePriceAmount = (input: unknown): number | undefined => parsePri
 
 /** The kind of property: the source's own type, else a type word in the title or description. */
 export const resolvePropertyType = (mapped: Record<string, unknown>): IProperty['propertyType'] | undefined =>
-  // schema.org may give several types: ["RealEstateListing", "Apartment"].
-  [mapped.propertyType].flat().map(mapPropertyType).find(Boolean)
+  // schema.org may give several types: ["RealEstateListing", "Apartment"];
+  // a WordPress export gives its categories: "Stambeni prostori>Stanovi|…".
+  [mapped.propertyType].flat().flatMap((t) => (typeof t === 'string' ? taxonomyTerms(t) : [t])).map(mapPropertyType).find(Boolean)
   ?? propertyTypeFromText(mapped.title)
   ?? propertyTypeFromText(typeof mapped.description === 'string' ? mapped.description.slice(0, 300) : undefined);
 
@@ -583,7 +588,7 @@ interface NormalizeOptions {
 
 /** Photo URLs in a value: a URL, an { url | src | href } object, or a list of either. */
 const photoUrlsIn = (value: unknown): string[] => {
-  if (typeof value === 'string') return [value];
+  if (typeof value === 'string') return splitJoinedUrls(value);
   if (Array.isArray(value)) return value.flatMap(photoUrlsIn);
   if (value && typeof value === 'object') {
     const o = value as { url?: unknown; src?: unknown; href?: unknown; _?: unknown };

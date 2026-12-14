@@ -7,6 +7,7 @@ import {
   parseDistanceValue,
 } from './attributeValues';
 import { fieldForLabel, type AttributeField } from './labelMap';
+import { coordinatePairOf, splitJoinedList } from './joinedValues';
 
 export type MappedListing = Record<string, unknown>;
 
@@ -19,6 +20,16 @@ export type MappedListing = Record<string, unknown>;
 export const applyAttribute = (target: MappedListing, field: AttributeField, valueRaw: string): void => {
   const v = valueRaw.trim();
   if (!v) return;
+
+  // A "location" that is a map position ("45.66,18.77,12"), not a place name.
+  const coords = (field === 'city' || field === 'address') ? coordinatePairOf(v) : undefined;
+  if (coords) {
+    if (target.lat == null && target.lng == null) {
+      target.lat = coords.lat;
+      target.lng = coords.lng;
+    }
+    return;
+  }
 
   if (field === 'price') {
     // Override if no price yet, OR if the existing value is a bare integer < 1000
@@ -56,8 +67,10 @@ export const applyAttribute = (target: MappedListing, field: AttributeField, val
     const n = parseInt(v, 10);
     if (n >= 1 && n <= 10) target.baths = n;
   } else if (field === 'city' && !target.city) {
-    target.city = v.split(/[,/]/)[0].trim();
-    if (!target.address) target.address = v;
+    // "Osijek>Gornji grad" is a category path: city, then district.
+    const place = v.includes('>') ? splitJoinedList(v)[0].split('>').map((s) => s.trim()).reverse().join(', ') : v;
+    target.city = v.split(/[,/>|]/)[0].trim();
+    if (!target.address) target.address = place;
   } else if (field === 'propertyType' && !target.propertyType) {
     target.propertyType = v;
   } else if (field === 'yearBuilt' && !target.yearBuilt) {
@@ -98,8 +111,9 @@ export const applyAttribute = (target: MappedListing, field: AttributeField, val
     if (v.length <= 50 && !/^https?:\/\//.test(v)) target.propertyId = v;
   } else if (field === 'listingType' && !target.listingType) {
     const lv = v.toLowerCase();
-    if (/\b(sale|sell|prodaj|shitj|vanzar|πωλ|eladó|verkauf|kauf|продаж)\b/i.test(lv)) target.listingType = 'sale';
-    else if (/\b(rent|lease|leaseout|month|monthly|najam|qira|chirie|ενοικ|kiadó|miete|наем|кирија)\b/i.test(lv)) target.listingType = 'rent';
+    // Word stems: "prodaja", "prodaje", "shitje", "vânzare", "zakup", "najam"…
+    if (/(?:^|[^\p{L}])(sale|sell|prodaj|shitj|vanzar|vânzar|πωλ|eladó|verkauf|kauf|продаж)/iu.test(lv)) target.listingType = 'sale';
+    else if (/(?:^|[^\p{L}])(rent|lease|month|najam|najm|zakup|iznajm|qira|chiri|ενοικ|kiadó|miete|наем|кирија)/iu.test(lv)) target.listingType = 'rent';
   } else if (field === 'address' && !target.address) {
     target.address = v;
   } else if (field === 'country' && !target.country) {
