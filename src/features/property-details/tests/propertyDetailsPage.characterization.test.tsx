@@ -39,7 +39,7 @@ vi.mock('@/src/features/properties', () => ({
 vi.mock('@/services/apiService', () => ({ markPropertyAsRented: h.api.rented, markPropertyAsAvailable: h.api.available }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.nav.navigate, goBack: h.nav.goBack, localizePath: (p: string) => p }));
 vi.mock('@/src/app/router/AppLink', () => ({ AppLink: ({ children }: { children?: React.ReactNode }) => <a>{children}</a> }));
-vi.mock('@/src/features/view-stats', () => ({ useTrackView: vi.fn() }));
+vi.mock('@/src/features/analytics/presentation/hooks/useTrackView', () => ({ useTrackView: vi.fn() }));
 vi.mock('@/src/hooks/useRecentlyViewed', () => ({ useRecentlyViewed: () => ({ trackView: vi.fn() }) }));
 vi.mock('@/src/shared/hooks/useNotification', () => ({ useNotification: () => ({ error: h.notify.error }) }));
 vi.mock('@/src/components/seo', () => ({

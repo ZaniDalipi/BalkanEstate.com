@@ -25,7 +25,7 @@ vi.mock('@/context/AppContext', () => ({
 }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: vi.fn(), goBack: vi.fn() }));
 vi.mock('@/src/infrastructure/realtime/socketService', () => ({ socketService: { onAgencyUpdate: () => () => undefined } }));
-vi.mock('@/src/features/view-stats', async (orig) => ({ ...(await orig<object>()), useTrackView: () => undefined }));
+vi.mock('@/src/features/analytics/presentation/hooks/useTrackView', () => ({ useTrackView: () => undefined }));
 vi.mock('@/src/features/notifications', async (orig) => ({ ...(await orig<object>()), NotificationCenter: () => null }));
 vi.mock('@/src/components/seo', async (orig) => ({ ...(await orig<object>()), SEO: () => null, Breadcrumbs: () => null }));
 vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({ confirm: h.confirm }) }));

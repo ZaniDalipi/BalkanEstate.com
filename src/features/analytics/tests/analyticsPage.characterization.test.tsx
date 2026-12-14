@@ -12,7 +12,7 @@ import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { API_URL } from '@/src/infrastructure/api/config';
 import { paths } from '@/src/app/router/paths';
 import AnalyticsPage from '@/src/features/analytics/AnalyticsPage.page';
-import { useTrackView } from '@/src/features/view-stats';
+import { useTrackView } from '@/src/features/analytics';
 
 const h = vi.hoisted(() => ({
   user: { id: 'u1', name: 'Ana', role: 'agent' } as Record<string, unknown> | null,
@@ -209,7 +209,7 @@ describe('useTrackView', () => {
   const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={client()}>{children}</QueryClientProvider>;
 
   it('records one view, then sends the time spent when the page closes', async () => {
-    const beacon = vi.fn(() => true);
+    const beacon = vi.fn((_url: string, _data?: BodyInit) => true);
     Object.defineProperty(navigator, 'sendBeacon', { value: beacon, configurable: true });
     const { unmount } = renderHook(() => useTrackView({ entityType: 'property', entityId: 'p1' }), { wrapper });
     await waitFor(() => expect(asked('POST', '/view-stats/track')).toBe(1));

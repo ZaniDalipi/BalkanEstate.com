@@ -14,6 +14,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 export const MIGRATED = [
   'src/features/account',
   'src/features/achievements',
+  'src/features/analytics',
   'src/features/agencies',
   'src/features/agency-dashboard',
   'src/features/agents',

@@ -105,6 +105,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 | P3-B7c Developments, targeted Tier B | 5 | `dd11f7f73`, `71f70da2e`, `d4b74509b` (tests), `5abc975ce`, (docs) | ~600 (mostly moves) | type-check 0; lint clean; boundaries OK (32 layered modules); vitest 548 files / 4,414 tests, 0 failing; build OK (entry −3 B, up-front −3 B); 59-route smoke 0 errors | developments layered and registered; its 3-file cycle gone; pure editor/pan-zoom rules in `domain/`; `FollowCard` split |
 
 | Merge of `origin/main` (80 commits) into the branch | — | (merge commit) | 638 files from main | type-check 0; lint clean; boundaries OK (33 layered modules, `financing` added); vitest 594 files / 4,664 tests, 0 failing; backend content jest 58/58; build OK (entry 217,058 B, up-front 1,849,747 B vs main alone 206,045 / 1,925,608 B; 285 prerendered, 152 sitemap URLs, no re-export warnings); 59-route smoke 0 errors | main's new code placed in the layers (see below) |
+| P3-B8a Analytics + view-stats, Tier B | 3 | `7b0b398ed` (tests), (refactor), (docs) | ~60 | type-check 0; lint clean; boundaries OK (34 layered modules); vitest 595 files / 4,683 tests, 0 failing; build OK (entry +49 B, up-front +58 B vs the merge); 59-route smoke 0 errors | view-stats merged into analytics (cycle gone); `AnalyticsPage` 836 → 80; `PropertyRow` 251 → 135 |
 
 ## Phase 3 — current state (resume here)
 
@@ -115,6 +116,19 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 - Loan maths moved to `src/shared/finance/loanMath` (financing re-exports it) so calculators' domain stays feature-free; `src/shared/finance` and `src/shared/utils/clockTime` added to `PURE_SHARED`. `financing` (main's new feature, already layered) registered in `MIGRATED`/`MODULES`.
 - Main's intended behaviour changes carried over: the mortgage calculator is replaced by financing (old calculator, its tests and snapshots removed); rent-vs-buy and viewing slots use the shared loan maths / clock-time functions; article image upload goes to `site-content` via `uploadMedia` (contract test updated); time fields are 24-hour `ClockTimeInput`s (the luxury-villa characterization test now expects the check-in time in `listingData`); the privacy page has the location section (snapshot updated).
 - Lint fixes in main's code: a literal BOM and non-breaking spaces written as `\uFEFF`/`\u00A0` escapes (same strings).
+
+**B8a — analytics + view-stats (2026-12-14).**
+- `7b0b398ed`: characterization tests for the page and `useTrackView` (10), written against the old code and unchanged after (one type annotation added on the beacon mock, harness only).
+- Refactor:
+  - `view-stats` is merged into `analytics` (its hooks wrap the analytics API, and the page used the hooks: a cycle). `useTrackView` and the stats hooks are exported from the analytics index; agencies, agents and property-details import it there; their test mocks follow (path only).
+  - `domain/`: `viewStats` (the API shapes), `periods`, `dashboardView` (error key from the status, retry rule and back-off, chart fallbacks, max views), `propertyRow`, `analyticsFormat` (+ `notLiveStatus`).
+  - `data/`: `viewStatsApi` as plain functions (same paths and bodies), `viewSession` (the per-tab id), `analyticsKeys` (same shapes). The CSV save moved to `presentation/dom/downloadBlob`.
+  - `AnalyticsPage` 836 → 80: `useAnalyticsDashboard`, `useAnimatedCounter`, `dashboard/` (backdrop, signed-out card, hero, quick stat, error, stats grid, insights, listing section and its states), `sidebar/` (top performers, Pro charts, needs attention, plan card). `PropertyRow` 251 → 135 (`row/RowPhoto`, `RowEngagement`, `RowViews`). Dead `Header` and the barrels deleted; unused `PremiumUpgradeBanner.onUpgradeClick`, `QuickStat.color` and `HourlyHeatmap.quietHours` removed.
+- Intended changes:
+  - the stats retry and the error text read the HTTP status, not the message (`statusCode`): a 500 now says "server error" where the old text match fell back to "load failed";
+  - the rental figures use `useMyListings` (same request, shared cache; it gains an `enabled` option, default on) instead of an effect;
+  - the back and CSV buttons get names (`common:back`, `analytics:report.exportCsv`, existing keys).
+- Open item (pinned by a test, not changed): the page asks for the dashboard and listing stats before it checks for a user, so a visitor sends two requests that answer 401.
 
 **Done (B1):**
 - `tsconfig.json` scoped; `npm run type-check` reports 0 errors.

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAppContext } from '@/context/AppContext';
-import { useTrackView } from '@/src/features/view-stats';
+import { useTrackView } from '@/src/features/analytics';
 import { getAgencyPermissions, type AgencyViewer } from '../../../domain/agencyPermissions';
 import { hasMapPosition, salesStats, splitByStatus, withCoordinates } from '../../../domain/agencyStats';
 import type { AgencyDetail } from '../../../domain/agencyTypes';

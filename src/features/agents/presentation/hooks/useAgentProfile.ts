@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import type { Agent } from '@/types';
-import { useTrackView } from '@/src/features/view-stats';
+import { useTrackView } from '@/src/features/analytics';
 import { getPublicAgency } from '@/src/features/agencies';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
