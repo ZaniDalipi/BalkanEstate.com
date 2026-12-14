@@ -4,7 +4,7 @@ import { CheckCircleIcon, XCircleIcon } from '../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAppContext } from '../../context/AppContext';
 import { User } from '../../types';
-import PaymentWindow from './PaymentWindow';
+import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
 import { RoomStylerUsageCard } from '../../src/features/room-styler';
 import { replacePlaceholders, ProductValues } from '../../src/shared/utils/featurePlaceholders';

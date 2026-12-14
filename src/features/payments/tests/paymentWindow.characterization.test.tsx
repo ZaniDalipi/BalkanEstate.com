@@ -14,7 +14,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import PaymentWindow from '@/components/shared/PaymentWindow';
+import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
 
 type TestUser = { id: string; subscriptionPlan?: string; subscriptionStatus?: string; country?: string };
 

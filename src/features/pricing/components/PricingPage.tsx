@@ -1,5 +1,5 @@
 import React from 'react';
-import PaymentWindow from '@/components/shared/PaymentWindow';
+import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
 import Footer from '@/components/shared/Footer';
 import {
   FloatingSphere,

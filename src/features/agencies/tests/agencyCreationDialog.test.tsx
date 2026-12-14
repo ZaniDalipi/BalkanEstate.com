@@ -18,7 +18,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 vi.mock('@/src/features/seller', async (orig) => ({ ...(await orig<object>()), MapLocationPicker: () => null }));
-vi.mock('@/components/shared/PaymentWindow', () => ({ default: () => null }));
+vi.mock('@/src/features/payments/PaymentWindow.lazy', () => ({ default: () => null }));
 
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ products: [] }), {

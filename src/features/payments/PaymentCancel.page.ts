@@ -1,2 +1,2 @@
 /** Lazy page entry (router and route preloading). */
-export { default } from './components/PaymentCancel';
+export { default } from './presentation/return/pages/PaymentCancel';

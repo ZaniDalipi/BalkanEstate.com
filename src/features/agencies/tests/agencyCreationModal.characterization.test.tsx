@@ -27,7 +27,7 @@ vi.mock('@/context/AppContext', () => ({
 }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate }));
 vi.mock('@/src/features/seller', async (orig) => ({ ...(await orig<object>()), MapLocationPicker: () => null }));
-vi.mock('@/components/shared/PaymentWindow', () => ({
+vi.mock('@/src/features/payments/PaymentWindow.lazy', () => ({
   default: (p: { isOpen: boolean; planName: string }) => (p.isOpen ? <div>payment-window:{p.planName}</div> : null),
 }));
 

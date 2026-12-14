@@ -90,7 +90,6 @@ const TRANSITIONAL_LEGACY = {
   'utils/slug': 'listing URL slugs, move to src/shared in B9',
   'utils/balkanLocations': 'Balkan country and city lists, move to src/shared in B9',
   'components/shared/AchievementsSection': 'awards list for agents and agencies, moves to the achievements feature in B9',
-  'components/shared/PaymentWindow': 'checkout dialog, moves to the billing feature in B8',
   'constants/countries': 'Balkan country table, moves to src/shared in B9',
   'components/shared/AgentsHeroBanner': 'agents page hero, moves into the agents feature in B9',
   'components/shared/AgentReviewForm': 'review form for agents, moves into the agents feature in B9',
@@ -119,6 +118,7 @@ const MODULES = [
   frontendFeature('blog', ['components/shared/UserAvatar']),
   frontendFeature('calculators', ['components/shared/Footer', 'utils/currency', 'constants']),
   frontendFeature('financing', ['components/shared/Footer']),
+  frontendFeature('payments', ['context/AppContext', 'constants', 'components/shared/Modal']),
   frontendFeature('analytics', ['context/AppContext', 'constants', 'utils/currency', 'config/mediaConfig']),
   frontendFeature('valuation', ['components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService']),
   frontendFeature('room-styler', ['constants', 'config/mediaConfig', 'context/AppContext']),
@@ -165,7 +165,7 @@ const MODULES = [
   frontendFeature('agencies', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
     'services/osmService', 'components/shared/Footer', 'components/shared/Modal', 'components/shared/UserAvatar',
-    'components/shared/Decorative3D', 'components/shared/AchievementsSection', 'components/shared/PaymentWindow',
+    'components/shared/Decorative3D', 'components/shared/AchievementsSection',
   ]),
   frontendFeature('agents', [
     'context/AppContext', 'types', 'constants', 'constants/countries', 'config/mediaConfig', 'utils/currency', 'utils/slug',
