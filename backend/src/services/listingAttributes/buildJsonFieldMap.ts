@@ -79,7 +79,8 @@ export const buildJsonFieldMap = (sample: Record<string, unknown>): Record<strin
 
     // Links
     [/^(url|link|permalink|href|listing_url|property_url|source_url)$/i, 'sourceUrl'],
-    [/^(virtual_tour|tour_url|3d_tour|video_url|video)$/i, 'virtualTour360Url'],
+    [/^(virtual_tour|tour_url|3d_tour|(real_homes_)?360_virtual_tour|virtual_tour_url)$/i, 'virtualTour360Url'],
+    [/^(video_url|video|videos|(inspiry_|fave_)?video_group|(fave_)?video_url)$/i, 'videoUrl'],
 
     // Identifiers
     [/^(id|_id|uid|identifier|listing_id|property_id)$/i, 'id'],

@@ -16,6 +16,15 @@ export const splitJoinedUrls = (text: string): string[] => {
   return t.split(/\s*[|,;\s]\s*(?=https?:\/\/)/i).map((u) => u.trim()).filter(Boolean);
 };
 
+/**
+ * The first web link in a value: a plain URL, or one inside a serialized
+ * WordPress option ('a:1:{…s:28:"https://youtu.be/z87lcdaLQZQ";}').
+ */
+export const firstUrlIn = (value: unknown): string | undefined => {
+  if (typeof value !== 'string') return undefined;
+  return value.match(/https?:\/\/[^\s"'<>|]+/i)?.[0];
+};
+
 /** Terms joined by | ("Balkon|Lift"); one term when nothing is joined. */
 export const splitJoinedList = (text: string): string[] =>
   text.split('|').map((s) => s.trim()).filter(Boolean);

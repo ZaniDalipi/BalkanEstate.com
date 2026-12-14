@@ -8,7 +8,8 @@ import { geocodeListing } from './listingAttributes/geocodeListing';
 import { uploadFromUrl } from './mediaService';
 import { fillFromRecordAttributes } from './listingAttributes/recordAttributes';
 import { selectListingPhotos } from './listingAttributes/listingPhotos';
-import { splitJoinedList, splitJoinedUrls, taxonomyTerms } from './listingAttributes/joinedValues';
+import { firstUrlIn, splitJoinedList, splitJoinedUrls, taxonomyTerms } from './listingAttributes/joinedValues';
+import { listingAreas, plotFromText } from './listingAttributes/listingAreas';
 import { canonicalCity, canonicalCountry } from './listingAttributes/location';
 import { resolveLocation } from './listingAttributes/resolveLocation';
 import { enrichFromDetailHtml } from './listingHtmlEnricher';
@@ -53,9 +54,9 @@ const PROPERTY_TYPE_MAP: Record<string, IProperty['propertyType']> = {
   land: 'land', zemljiste: 'land', zemljište: 'land', plac: 'land', plot: 'land', terreno: 'land',
   parcel: 'land', parcela: 'land', teren: 'land', njiva: 'land',
   zemljišta: 'land', zemljista: 'land', oranica: 'land', oranice: 'land', voćnjak: 'land', vocnjak: 'land',
-  commercial: 'other', poslovni: 'other', office: 'other', store: 'other',
-  lokal: 'other', poslovni_prostor: 'other', retail: 'other', warehouse: 'other',
-  poslovne: 'other', poslovna: 'other', ured: 'other', uredi: 'other',
+  commercial: 'commercial', poslovni: 'commercial', office: 'commercial', store: 'commercial',
+  lokal: 'commercial', poslovni_prostor: 'commercial', retail: 'commercial', warehouse: 'commercial',
+  poslovne: 'commercial', poslovna: 'commercial', ured: 'commercial', uredi: 'commercial',
   garage: 'other', garaza: 'other', garaža: 'other',
   room: 'other', soba: 'other', kamer: 'other',
 };
@@ -1049,6 +1050,11 @@ export const normalize = async (
   const distanceToSchool = parseFloatLoose(mapped.distanceToSchool);
   const distanceToHospital = parseFloatLoose(mapped.distanceToHospital);
 
+  // The home's size and its plot, where this type of listing keeps them.
+  const areas = listingAreas(propertyType, sqft, parseFloatLoose(mapped.plotSqm) ?? plotFromText(fullText));
+  const virtualTour360Url = firstUrlIn(mapped.virtualTour360Url);
+  const videoUrl = firstUrlIn(mapped.videoUrl);
+
   // If price is 0 (couldn't extract), mark as negotiable so it shows "Contact for price"
   const finalPrice = parsedPrice?.price ?? 0;
   const property: Partial<IProperty> = {
@@ -1067,7 +1073,7 @@ export const normalize = async (
     beds: beds ?? 0,
     baths: baths ?? 0,
     livingRooms: livingRooms ?? 0,
-    sqft: sqft ?? 0,
+    sqft: areas.sqft ?? 0,
     yearBuilt: parseInt0(mapped.yearBuilt) ?? 0,
     parking: parking ?? 0,
     ...(floorNumber != null && floorNumber >= 0 && floorNumber <= 100 && { floorNumber }),
@@ -1082,6 +1088,10 @@ export const normalize = async (
     ...(distanceToCenter != null && distanceToCenter > 0 && { distanceToCenter }),
     ...(distanceToSchool != null && distanceToSchool > 0 && { distanceToSchool }),
     ...(distanceToHospital != null && distanceToHospital > 0 && { distanceToHospital }),
+    ...(areas.landArea !== undefined && { landArea: areas.landArea }),
+    ...(areas.buildingArea !== undefined && { buildingArea: areas.buildingArea }),
+    ...(virtualTour360Url && { virtualTour360Url }),
+    ...(videoUrl && { videoUrl }),
     description,
     specialFeatures: Array.isArray(mapped.specialFeatures) ? (mapped.specialFeatures as string[]) : [],
     materials: Array.isArray(mapped.materials) ? (mapped.materials as string[]) : [],
@@ -1091,7 +1101,7 @@ export const normalize = async (
     lat: lat ?? 0,
     lng: lng ?? 0,
     propertyType,
-    hasVirtualTour360: typeof mapped.virtualTour360Url === 'string',
+    hasVirtualTour360: Boolean(virtualTour360Url),
     hasGeneratedVideo: false,
     isPromoted: false,
     views: 0,
