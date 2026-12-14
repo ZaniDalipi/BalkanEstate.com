@@ -106,6 +106,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 
 | Merge of `origin/main` (80 commits) into the branch | — | (merge commit) | 638 files from main | type-check 0; lint clean; boundaries OK (33 layered modules, `financing` added); vitest 594 files / 4,664 tests, 0 failing; backend content jest 58/58; build OK (entry 217,058 B, up-front 1,849,747 B vs main alone 206,045 / 1,925,608 B; 285 prerendered, 152 sitemap URLs, no re-export warnings); 59-route smoke 0 errors | main's new code placed in the layers (see below) |
 | P3-B8a Analytics + view-stats, Tier B | 3 | `7b0b398ed` (tests), (refactor), (docs) | ~60 | type-check 0; lint clean; boundaries OK (34 layered modules); vitest 595 files / 4,683 tests, 0 failing; build OK (entry +49 B, up-front +58 B vs the merge); 59-route smoke 0 errors | view-stats merged into analytics (cycle gone); `AnalyticsPage` 836 → 80; `PropertyRow` 251 → 135 |
+| P3-B8b-1 Payments (+ checkout window), Tier B | 4 | `41b6e9f94`, `e47a7a274` (tests), `5bf2ec00e`, (docs) | ~2,700 (old: 1,612 + 563 + 383 + 430 dead config) | type-check 0; lint clean; boundaries OK (35 layered modules); vitest 598 files / 4,740 tests, 0 failing; build OK (entry +71 B, up-front +246 B vs B8a; 285 prerendered, 152 sitemap URLs; no payments code in the eager chunks); 59-route smoke 0 errors | `PaymentWindow` moved in and split (largest file 124 lines); return pages split; dead payment API and `config/paymentConfig.ts` deleted |
 
 ## Phase 3 — current state (resume here)
 
@@ -129,6 +130,18 @@ The pilot updated every consumer directly, so no re-export shims were needed.
   - the rental figures use `useMyListings` (same request, shared cache; it gains an `enabled` option, default on) instead of an effect;
   - the back and CSV buttons get names (`common:back`, `analytics:report.exportCsv`, existing keys).
 - Open item (pinned by a test, not changed): the page asks for the dashboard and listing stats before it checks for a user, so a visitor sends two requests that answer 401.
+
+**B8b-1 — payments + the checkout window (2026-12-14).**
+- `41b6e9f94`: 28 characterization tests for `PaymentWindow` (sign-in check, conflict views, the "coming soon" card with coupons and free activation, and the paid checkout behind the launch switch: popup, dev-mode note, polling for both providers, popup-blocked redirect, errors). To reach the paid checkout, the `PAYMENTS_COMING_SOON` and dev-mode switches moved into `payments/domain/paymentsLaunch` (same values). `e47a7a274`: 12 tests for `PaymentSuccess`/`PaymentCancel`. All 40 pass unchanged after the refactor (the window's test imports the new entry, path only).
+- `5bf2ec00e` refactor:
+  - `domain/`: `checkout`, `paymentCountry`, `paymentReturn`, `paymentsLaunch`; `data/`: `paymentApi` (on `apiRequest`, same paths and bodies, code still encrypted), `pendingPaymentStorage`.
+  - `presentation/checkout`: `PaymentWindow` + `usePaymentWindow`, `useDiscountCode`, `useCheckoutSubmit`, `usePaymentPolling`, and the views, sliced from the old JSX unchanged. `presentation/return`: `PaymentSuccess` (`usePaymentReturn`, `useAgencyAfterPayment`, `useCopiedIndex`, cards) and `PaymentCancel`.
+  - Entry `PaymentWindow.lazy`; agencies, pricing, subscription and `SubscriptionManagement` import it (mocks follow, path only).
+  - Deleted (no callers): ten functions of the old `paymentApi`, `config/paymentConfig.ts`.
+  - `serverMessage` moved from account to `src/infrastructure/api/apiErrors` and shared.
+- Intended changes: the checkout's raw fetches use the HTTP client (401 refresh, CSRF); the polling sees the popup and current state (it captured a stale null), so the "window closed" messages and the time-out error appear (behind the launch switch, not visible today); the popup watcher and copy timer stop on unmount.
+- Open items (pinned, not changed): the coupon box stays expanded across a close; `userRole`, `userEmail` and `onEnterpriseSelected` are passed by callers but not used; the upgrade cards (`components/shared/upgrade-plan-card`) are used only by `SubscriptionManagement` and move with it in B8b-2.
+- Next: B8b-2 subscription (`SubscriptionManagement` 2,302 lines + upgrade cards + expiry modals), then B8b-3 pricing.
 
 **Done (B1):**
 - `tsconfig.json` scoped; `npm run type-check` reports 0 errors.
