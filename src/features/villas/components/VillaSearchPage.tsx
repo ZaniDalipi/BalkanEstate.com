@@ -31,6 +31,7 @@ import { paths } from '@/src/app/router/paths';
 import { SoftIcon, NavPicture } from '@/src/shared/illustrations';
 import ListCollapseTab from '@/src/features/search/splitView/ListCollapseTab';
 import MapSearchDock from '@/src/features/search/splitView/MapSearchDock';
+import QuickFilterBar from '@/src/features/search/quickFilters/QuickFilterBar';
 import { useListCollapse } from '@/src/features/search/splitView/useListCollapse';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/features/search/splitView/listCollapse';
 
@@ -493,6 +494,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
         toggleDrawing,
         handleDrawComplete,
         handleFilterChange,
+        handleFiltersPatch,
         handleSearch,
         handleResetFilters,
         handleSortChange,
@@ -1084,7 +1086,11 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                     {!showViewToggle && (
                         <>
                             {/* The search box is in the list's header: folded away, the map gets its own. */}
-                            <MapSearchDock shown={listCollapse.collapsed} onReset={handleResetFilters}>
+                            <MapSearchDock
+                                shown={listCollapse.collapsed}
+                                onReset={handleResetFilters}
+                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onMoreFilters={listCollapse.toggle} propertyTypes={null} />}
+                            >
                                 <div className="flex-1 min-w-0">
                                     <VillaLocationBar
                                         query={filters.query}

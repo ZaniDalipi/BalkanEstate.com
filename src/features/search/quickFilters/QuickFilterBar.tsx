@@ -17,6 +17,11 @@ interface QuickFilterBarProps {
   onFiltersChange: (patch: Partial<Filters>) => void;
   /** Bring back the full filter panel (the list folded away holds it). */
   onMoreFilters: () => void;
+  /**
+   * The property types this page lists (rentals offer a few), every type when
+   * left out, or null to leave the chip out where the type is fixed (villas).
+   */
+  propertyTypes?: readonly Filters['propertyType'][] | null;
 }
 
 /**
@@ -24,7 +29,7 @@ interface QuickFilterBarProps {
  * beds & baths and property type, each a glass chip that names what is chosen.
  * One panel is open at a time; everything else is one tap away in More filters.
  */
-const QuickFilterBar: React.FC<QuickFilterBarProps> = ({ filters, onFiltersChange, onMoreFilters }) => {
+const QuickFilterBar: React.FC<QuickFilterBarProps> = ({ filters, onFiltersChange, onMoreFilters, propertyTypes }) => {
   const { t } = useTranslation('search');
   const [open, setOpen] = useState<QuickFilter | null>(null);
   const chip = (id: QuickFilter) => ({
@@ -52,9 +57,11 @@ const QuickFilterBar: React.FC<QuickFilterBarProps> = ({ filters, onFiltersChang
           onBathsChange={(baths) => onFiltersChange({ baths })}
         />
       </QuickFilterChip>
-      <QuickFilterChip label={t('filters.propertyType', 'Property Type')} summary={propertyTypeSummary(filters, t)} {...chip('propertyType')}>
-        <PropertyTypeQuickPanel value={filters.propertyType} onChange={(type) => onFiltersChange({ propertyType: type })} />
-      </QuickFilterChip>
+      {propertyTypes !== null && (
+        <QuickFilterChip label={t('filters.propertyType', 'Property Type')} summary={propertyTypeSummary(filters, t)} {...chip('propertyType')}>
+          <PropertyTypeQuickPanel types={propertyTypes} value={filters.propertyType} onChange={(type) => onFiltersChange({ propertyType: type })} />
+        </QuickFilterChip>
+      )}
       <button
         type="button"
         onClick={onMoreFilters}

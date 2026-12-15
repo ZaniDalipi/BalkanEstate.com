@@ -7,9 +7,16 @@ import QuickFilterBar from './QuickFilterBar';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 
-function Harness({ onMore = () => undefined }: { onMore?: () => void }) {
+function Harness({ onMore = () => undefined, propertyTypes }: { onMore?: () => void; propertyTypes?: readonly Filters['propertyType'][] | null }) {
   const [filters, setFilters] = useState<Filters>(initialFilters);
-  return <QuickFilterBar filters={filters} onFiltersChange={(patch) => setFilters((f) => applyFilterPatch(f, patch))} onMoreFilters={onMore} />;
+  return (
+    <QuickFilterBar
+      filters={filters}
+      onFiltersChange={(patch) => setFilters((f) => applyFilterPatch(f, patch))}
+      onMoreFilters={onMore}
+      propertyTypes={propertyTypes}
+    />
+  );
 }
 
 const chip = (name: RegExp) => screen.getByRole('button', { name });
@@ -63,5 +70,18 @@ describe('QuickFilterBar', () => {
     render(<Harness onMore={onMore} />);
     fireEvent.click(screen.getByRole('button', { name: /More Filters/ }));
     expect(onMore).toHaveBeenCalledOnce();
+  });
+
+  it('offers only the types a page lists (rentals)', () => {
+    render(<Harness propertyTypes={['apartment', 'house']} />);
+    fireEvent.click(chip(/^Property Type$/));
+    expect(screen.getByRole('button', { name: 'House' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Land' })).toBeNull();
+  });
+
+  it('leaves the type chip out where the type is fixed (villas)', () => {
+    render(<Harness propertyTypes={null} />);
+    expect(screen.queryByRole('button', { name: /Property Type/ })).toBeNull();
+    expect(chip(/^Price$/)).toBeTruthy();
   });
 });

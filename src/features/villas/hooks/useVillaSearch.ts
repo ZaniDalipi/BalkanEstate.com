@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { readMapView } from '@/src/features/map/mapViewMemory';
 import { useAppContext } from '@/context/AppContext';
 import { Property, Filters, initialFilters, SavedSearch } from '@/types';
+import { applyFilterPatch } from '@/utils/bedroomFilter';
 import type { Suggestion } from '@/src/features/search/universal/types';
 import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
 import L from 'leaflet';
@@ -409,6 +410,14 @@ export function useVillaSearch() {
         applyFilters(next);
     }, [filters, applyFilters]);
 
+    /** Several filters changed together (a price range), run as one search; the locked fields stay put. */
+    const handleFiltersPatch = useCallback((patch: Partial<Filters>) => {
+        const allowed = Object.fromEntries(
+            Object.entries(patch).filter(([key]) => key !== 'propertyType' && key !== 'listingType'),
+        ) as Partial<Filters>;
+        applyFilters(applyFilterPatch(filters, allowed));
+    }, [filters, applyFilters]);
+
     const handleListingModeChange = useCallback((mode: VillaListingMode) => {
         setListingMode(mode);
     }, []);
@@ -699,6 +708,7 @@ export function useVillaSearch() {
         toggleDrawing,
         handleDrawComplete,
         handleFilterChange,
+        handleFiltersPatch,
         handleSearch,
         handleResetFilters,
         handleSortChange,
