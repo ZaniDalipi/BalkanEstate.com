@@ -183,7 +183,8 @@
     "basementRooms": "Помещения в мазето",
     "basementArea": "Площ на мазето",
     "parkingArea": "Площ на паркинга",
-    "spaceItems": "Балкони, тераси, мазе и паркинг"
+    "spaceItems": "Балкони, тераси, мазе и паркинг",
+    "spaceTotal": "Общо {{area}} m²"
   },
   "distances": {
     "title": "Разстояния",

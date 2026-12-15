@@ -183,7 +183,8 @@
     "basementRooms": "Camere la subsol",
     "basementArea": "Suprafața subsolului",
     "parkingArea": "Suprafața parcării",
-    "spaceItems": "Balcoane, terase, subsol și parcare"
+    "spaceItems": "Balcoane, terase, subsol și parcare",
+    "spaceTotal": "{{area}} m² în total"
   },
   "distances": {
     "title": "Distanțe",

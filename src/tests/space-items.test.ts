@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { MAX_SPACE_NAME_LENGTH, readSpaceItems, spaceItemName } from '@/shared/property/spaceItems';
+import {
+  MAX_SPACE_NAME_LENGTH, attributesShownBySpaceGroups, groupSpaceItems, readSpaceItems, spaceItemName,
+} from '@/shared/property/spaceItems';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
 import { validateSpaceItem } from '@/shared/utils/validation';
 
@@ -42,5 +44,31 @@ describe('copyTypeAttributes', () => {
   it('carries the named spaces along with the counts', () => {
     const items = [{ kind: 'terrace', name: 'Rooftop' }];
     expect(copyTypeAttributes({ terraces: 1, spaceItems: items })).toMatchObject({ terraces: 1, spaceItems: items });
+  });
+});
+
+describe('groupSpaceItems', () => {
+  it('groups by kind in display order with each group\'s total area', () => {
+    const groups = groupSpaceItems([
+      { kind: 'parking', area: 6 },
+      { kind: 'balcony', area: 10 },
+      { kind: 'balcony', area: 5.255 },
+    ]);
+    expect(groups.map(({ kind, items, totalArea }) => [kind, items.length, totalArea])).toEqual([
+      ['balcony', 2, 15.26],
+      ['parking', 1, 6],
+    ]);
+  });
+});
+
+describe('attributesShownBySpaceGroups', () => {
+  it('names the counts and areas the cards give, so the grid can leave them out', () => {
+    expect(attributesShownBySpaceGroups([{ kind: 'terrace', name: 'Up', area: 12 }, { kind: 'parking', name: 'Front' }]))
+      .toEqual(new Set(['terraces', 'terraceArea', 'parking']));
+  });
+
+  it('hides nothing when no card is shown', () => {
+    expect(attributesShownBySpaceGroups([{ kind: 'balcony' }])).toEqual(new Set());
+    expect(attributesShownBySpaceGroups(undefined)).toEqual(new Set());
   });
 });

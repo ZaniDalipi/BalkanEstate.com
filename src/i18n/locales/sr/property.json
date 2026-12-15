@@ -183,7 +183,8 @@
     "basementRooms": "Подрумске просторије",
     "basementArea": "Површина подрума",
     "parkingArea": "Површина паркинга",
-    "spaceItems": "Балкони, терасе, подрум и паркинг"
+    "spaceItems": "Балкони, терасе, подрум и паркинг",
+    "spaceTotal": "Укупно {{area}} m²"
   },
   "distances": {
     "title": "Удаљености",

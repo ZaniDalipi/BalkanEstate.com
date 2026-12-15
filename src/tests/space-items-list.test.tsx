@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@/src/tests/test-utils';
+import { render, screen, within } from '@/src/tests/test-utils';
 import { SpaceItemsList } from '@/src/components/property/SpaceItemsList';
 
 vi.mock('react-i18next', () => {
@@ -13,18 +13,25 @@ vi.mock('react-i18next', () => {
 });
 
 describe('SpaceItemsList', () => {
-  it('shows each space by its name or its number, with its size', () => {
+  it('groups the spaces by kind, each card with its count, total and named or numbered spaces', () => {
     render(
       <SpaceItemsList
         items={[
+          { kind: 'parking', name: 'Behind', area: 5 },
           { kind: 'terrace', name: 'Rooftop', area: 30 },
           { kind: 'terrace', area: 12 },
-          { kind: 'parking', name: 'Garage' },
         ]}
       />,
     );
-    const items = screen.getAllByRole('listitem').map((item) => item.textContent);
-    expect(items).toEqual(['Rooftop· 30 m²', 'Terrace 2· 12 m²', 'Garage']);
+    const cards = screen.getAllByRole('listitem').filter((item) => item.parentElement?.tagName === 'UL' && item.querySelector('ul'));
+    expect(cards).toHaveLength(2);
+
+    const [terraces, parking] = cards;
+    expect(terraces).toHaveTextContent('Terraces');
+    expect(terraces).toHaveTextContent('42 m² in total');
+    expect(within(terraces).getAllByRole('listitem').map((row) => row.textContent)).toEqual(['Rooftop30 m²', 'Terrace 212 m²']);
+    expect(parking).toHaveTextContent('Parking');
+    expect(within(parking).getAllByRole('listitem').map((row) => row.textContent)).toEqual(['Behind5 m²']);
   });
 
   it('shows nothing when the items say no more than the counts do', () => {

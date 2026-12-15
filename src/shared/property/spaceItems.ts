@@ -67,3 +67,38 @@ export const spaceItemName = (
   indexInKind: number,
   defaultName: (n: number) => string,
 ): string => item.name?.trim() || defaultName(indexInKind + 1);
+
+/** True when the items say more than the per-kind counts do: a name or a size. */
+export const spaceItemsSayMore = (items: readonly SpaceItem[] | undefined): items is readonly SpaceItem[] =>
+  Array.isArray(items) && items.some((item) => item.name || item.area);
+
+export interface SpaceGroup {
+  kind: SpaceItemKind;
+  items: SpaceItem[];
+  /** Sum of the sizes given, in m², rounded to 2 decimals; 0 when none were. */
+  totalArea: number;
+}
+
+/** The items by kind, in display order, leaving out kinds with none. */
+export const groupSpaceItems = (items: readonly SpaceItem[]): SpaceGroup[] =>
+  SPACE_ITEM_KINDS.flatMap((kind) => {
+    const ofKind = itemsOfKind(items, kind);
+    if (ofKind.length === 0) return [];
+    const total = ofKind.reduce((sum, item) => sum + (item.area ?? 0), 0);
+    return [{ kind, items: ofKind, totalArea: Math.round(total * 100) / 100 }];
+  });
+
+/**
+ * The count and total-area attributes the grouped list already shows, so a
+ * details grid can leave them out instead of saying the same thing twice.
+ */
+export const attributesShownBySpaceGroups = (items: readonly SpaceItem[] | undefined): Set<string> => {
+  if (!spaceItemsSayMore(items)) return new Set();
+  return new Set(
+    // The total area only when the card can give it; otherwise the stored
+    // total stays in the grid rather than vanish.
+    groupSpaceItems(items).flatMap(({ kind, totalArea }) =>
+      totalArea > 0 ? [SPACE_ITEM_FIELDS[kind].count, SPACE_ITEM_FIELDS[kind].area] : [SPACE_ITEM_FIELDS[kind].count],
+    ),
+  );
+};
