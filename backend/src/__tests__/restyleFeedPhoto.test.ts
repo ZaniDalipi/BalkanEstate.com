@@ -87,11 +87,20 @@ describe('restyleRoom with an external feed photo', () => {
     expect(mockGenerate).toHaveBeenCalled();
   });
 
-  it('refuses an external photo without a listing id', async () => {
+  it('without a listing id, restyles a photo that belongs to some listing', async () => {
+    const res = makeRes();
+    await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian' }), res);
+    expect(mockExists).toHaveBeenCalledWith({ 'images.url': FEED_URL });
+    expect(mockFetch).toHaveBeenCalledWith(FEED_URL);
+    expect(mockGenerate).toHaveBeenCalled();
+  });
+
+  it('without a listing id, refuses a photo no listing has', async () => {
+    mockExists.mockResolvedValue(null);
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian' }), res);
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ reason: 'missing_owner' }));
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ reason: 'not_owned' }));
     expect(mockFetch).not.toHaveBeenCalled();
     expect(mockGenerate).not.toHaveBeenCalled();
   });
@@ -131,6 +140,7 @@ describe('restyleRoom with an external feed photo', () => {
 
   it('refuses a draft photo when nobody is signed in, and another account\'s draft', async () => {
     const mockDraft = (ImportedListingDraft as any).exists as jest.Mock;
+    mockExists.mockResolvedValue(null); // a draft's photo is not on any published listing
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian', draftId: PROPERTY_ID }), res);
     expect(res.status).toHaveBeenCalledWith(400);
