@@ -93,11 +93,13 @@ export const getRoomStyleUsage = async (): Promise<RoomStyleUsage> => {
  */
 export const restyleRoom = async (
     imageUrl: string,
-    style: string
+    style: string,
+    /** The listing the photo belongs to — required for imported feed photos. */
+    propertyId?: string
 ): Promise<RoomStyleResponse> => {
     return apiRequest<RoomStyleResponse>('/ai/restyle-room', {
         method: 'POST',
-        body: { imageUrl, style },
+        body: { imageUrl, style, ...(propertyId ? { propertyId } : {}) },
         requiresAuth: true,
     });
 };

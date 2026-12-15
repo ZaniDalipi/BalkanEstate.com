@@ -1,0 +1,27 @@
+import { describe, it, expect } from 'vitest';
+import { canReimaginePhoto } from './canReimaginePhoto';
+import { buildImageProxyUrl } from '@/config/mediaConfig';
+
+const FEED = 'https://feeds.example.com/photos/123/living.jpg';
+const LISTING = '64b7f0c2a1b2c3d4e5f60718';
+
+describe('canReimaginePhoto', () => {
+  it('allows our own Cloudinary listing photos without a listing id', () => {
+    expect(canReimaginePhoto('https://res.cloudinary.com/dh8tbq8wy/image/upload/v1/balkan-estate/listings/p1.jpg')).toBe(true);
+  });
+
+  it('allows a feed photo, raw or through our proxy, when the listing is known', () => {
+    expect(canReimaginePhoto(FEED, LISTING)).toBe(true);
+    expect(canReimaginePhoto(buildImageProxyUrl(FEED, 1600), LISTING)).toBe(true);
+  });
+
+  it('refuses a feed photo without a listing id', () => {
+    expect(canReimaginePhoto(FEED)).toBe(false);
+  });
+
+  it('refuses empty, non-http and SVG sources', () => {
+    expect(canReimaginePhoto(undefined, LISTING)).toBe(false);
+    expect(canReimaginePhoto('data:image/png;base64,AAAA', LISTING)).toBe(false);
+    expect(canReimaginePhoto('https://feeds.example.com/logo.svg', LISTING)).toBe(false);
+  });
+});

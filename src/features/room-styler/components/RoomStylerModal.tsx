@@ -16,15 +16,17 @@ import { paths } from '@/src/app/router/paths';
 import { saveImage } from '@/src/shared/utils/pwa';
 
 interface RoomStylerModalProps {
-    /** Full media CDN URL of the room photo to restyle */
+    /** URL of the room photo to restyle: our media CDN, or a feed listing's photo */
     imageUrl: string;
+    /** The listing the photo belongs to; needed for feed photos we don't store */
+    propertyId?: string;
     onClose: () => void;
 }
 
 type Status = 'idle' | 'loading' | 'done' | 'error';
 type Mode = 'interior' | 'exterior';
 
-const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) => {
+const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, propertyId, onClose }) => {
     const { t } = useTranslation(['property']);
     const { state} = useAppContext();
     const queryClient = useQueryClient();
@@ -50,7 +52,8 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
         setErrorMsg(null);
     }, [mode]);
 
-    // Send a high-res version to the AI for a better result (still a media CDN URL).
+    // Send a high-res version to the AI for a better result (a media CDN size,
+    // or our resizing proxy for a feed photo — the server fetches the source).
     const sourceUrl = optimizeImageUrl(imageUrl, { width: 1600, quality: 'auto' }) || imageUrl;
 
     // A thumbnail of the same photo, blurred up behind it to fill whatever the
@@ -69,7 +72,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
         setErrorMsg(null);
         setResultUrl(null);
         try {
-            const { imageDataUrl } = await restyleRoom(sourceUrl, selectedStyle);
+            const { imageDataUrl } = await restyleRoom(sourceUrl, selectedStyle, propertyId);
             setResultUrl(imageDataUrl);
             setStatus('done');
             // Refresh the meter so the bar reflects the just-consumed restyle.
@@ -84,7 +87,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
                 setStatus('error');
             }
         }
-    }, [sourceUrl, selectedStyle, t, queryClient]);
+    }, [sourceUrl, selectedStyle, propertyId, t, queryClient]);
 
     // A plain <a download> with a data: URL does nothing on iOS Safari and
     // opens an error page in the installed PWA, so go through saveImage.

@@ -2,8 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspens
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from '@/constants';
-import { optimizeImageUrl, isMediaCdnUrl } from '@/config/mediaConfig';
-import { isCloudinaryPhotoUrl } from '@/config/legacyCloudinary';
+import { optimizeImageUrl } from '@/config/mediaConfig';
 import { getGallerySources, warmGallery, VIEWER_SIZES } from '@/config/galleryImages';
 import { useAppContext } from '@/context/AppContext';
 import { createConversation, sendMessage, uploadMessageImage } from '../../../../services/apiService';
@@ -11,6 +10,8 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { ViewerMorphLayer } from './ViewerMorphLayer';
+
+import { canReimaginePhoto } from '../../room-styler/utils/canReimaginePhoto';
 
 const RoomStylerModal = lazy(() => import('../../room-styler/components/RoomStylerModal'));
 
@@ -43,10 +44,10 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     const [isSendingToChat, setIsSendingToChat] = useState(false);
     const [showStyler, setShowStyler] = useState(false);
 
-    // The AI Room Styler only works on our own stored listing photos (R2, or
-    // ones still kept on Cloudinary).
+    // The AI Room Styler works on our own stored photos, and on photos of
+    // imported feed listings (fetched on demand, never stored).
     const currentUrl = images[currentIndex]?.url;
-    const canRestyle = !!currentUrl && (isMediaCdnUrl(currentUrl) || isCloudinaryPhotoUrl(currentUrl));
+    const canRestyle = canReimaginePhoto(currentUrl, propertyId);
 
     const openStyler = useCallback(() => {
         if (!state.isAuthenticated) {
@@ -734,7 +735,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
             {/* AI Room Styler overlay */}
             {showStyler && currentUrl && (
                 <Suspense fallback={null}>
-                    <RoomStylerModal imageUrl={currentUrl} onClose={() => setShowStyler(false)} />
+                    <RoomStylerModal imageUrl={currentUrl} propertyId={propertyId} onClose={() => setShowStyler(false)} />
                 </Suspense>
             )}
         </div>,
