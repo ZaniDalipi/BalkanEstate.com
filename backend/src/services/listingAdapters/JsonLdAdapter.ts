@@ -10,7 +10,7 @@ import { discoverSitemapUrls } from './sitemap';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
 import { cachedPage } from './cachedPage';
-import { pagesToRead } from './pagesToRead';
+import { detailProgress } from './detailProgress';
 import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
 
 interface JsonLdAdapterConfig {
@@ -149,12 +149,15 @@ export class JsonLdAdapter implements SourceAdapter {
       urls = urls.filter((u) => !skip.has(u));
     }
 
-    // Report the pages this fetch will read before reading any, so the
-    // frontend moves from "discovering" to "reading X of N" at once. With a
-    // limit that is about `limit` pages, not every URL in the sitemap.
+    // Report the goal before reading any page, so the frontend moves from
+    // "discovering" to "reading X of N" at once. N stays fixed: with a limit
+    // it is the limit ("6 of 25" listings), not every URL in the sitemap.
     let fetched = 0;
-    const total = () => pagesToRead(urls.length, limit, fetched, out.length);
-    options.onProgress?.(total(), 0);
+    const report = () => {
+      const { total, done } = detailProgress(urls.length, limit, fetched, out.length);
+      options.onProgress?.(total, done);
+    };
+    report();
 
     for (const url of urls) {
       throwIfCancelled(options.signal);
@@ -164,7 +167,7 @@ export class JsonLdAdapter implements SourceAdapter {
         fetched++;
         counted = true;
         if (!result) {
-          options.onProgress?.(total(), fetched);
+          report();
           continue;
         }
         const { jsonLd, detailHtml } = result;
@@ -181,7 +184,7 @@ export class JsonLdAdapter implements SourceAdapter {
         const ogPriceHit = /<meta[^>]+property=["'](og:price:amount|product:price:amount)["']/i.test(detailHtml);
         const looksLikeListing = hasJsonLd || (ogTitleHit && (ogPriceHit || /price|cijena|cena|preis/i.test(detailHtml)));
         if (!looksLikeListing) {
-          options.onProgress?.(total(), fetched);
+          report();
           continue;
         }
 
@@ -189,13 +192,13 @@ export class JsonLdAdapter implements SourceAdapter {
           (jsonLd && (jsonLd['@id'] ?? jsonLd['identifier'] ?? jsonLd['sku'])) ?? url
         );
         out.push({ id, url, raw });
-        options.onProgress?.(total(), fetched);
+        report();
         if (limit && out.length >= limit) break;
       } catch (err) {
         if (isJobCancelled(err)) throw err;
         // skip failed page; orchestrator records per-listing failures
         if (!counted) fetched++; // a page that failed to load still counts as read
-        options.onProgress?.(total(), fetched);
+        report();
       }
     }
 
