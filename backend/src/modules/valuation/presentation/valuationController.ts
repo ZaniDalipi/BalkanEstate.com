@@ -60,6 +60,6 @@ export const trend = handle(async (req, res) => {
 
 export const sellerRequest = handle(async (req, res) => {
   const user = currentUser(req);
-  const result = await createSellerRequest(param(req, 'id'), user.id, req.body, req.get('idempotency-key'));
+  const result = await createSellerRequest(param(req, 'id'), user.id, req.body, req.get('idempotency-key'), new Date(), requester(req).accessToken);
   res.status(result.duplicate ? 200 : 201).json({ success: true, data: result });
 }, 'Failed to send consultation request');

@@ -8,11 +8,15 @@
  * the server-backed history (see mergeHistories) — the server remains the
  * source of truth across devices; this is the offline/guest layer.
  *
- * Only non-sensitive valuation output is stored (address text, size, estimate);
- * no auth tokens or credentials ever go here, per the app's storage policy.
+ * Only non-identifying valuation output is stored (city, size, estimate). The
+ * street address and coordinates are never written here: a shared device must
+ * not show one person's address to the next account. Entries saved by older
+ * versions are cleaned the next time they are read.
+ * No auth tokens or credentials ever go here, per the app's storage policy.
  */
 
 import type { PropertyValuation } from '../types';
+import { withoutLocationDetail } from '../domain/localHistory';
 
 const STORAGE_KEY = 'be:valuation-history:v1';
 const MAX_ITEMS = 25;
@@ -27,7 +31,7 @@ const hasStorage = (): boolean => {
 
 /** A stable identity for de-duplication (server id if present, else a composite). */
 export const valuationKey = (v: PropertyValuation): string =>
-  v._id || `${v.address}|${v.city}|${v.country}|${v.sqft}|${v.estimatedValue}`;
+  v._id || `${v.city}|${v.country}|${v.sqft}|${v.estimatedValue}|${v.createdAt ?? ''}`;
 
 /** Read the local history, newest first. Never throws. */
 export function readHistory(): PropertyValuation[] {
@@ -36,7 +40,7 @@ export function readHistory(): PropertyValuation[] {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as PropertyValuation[]) : [];
+    return Array.isArray(parsed) ? (parsed as PropertyValuation[]).map((v) => withoutLocationDetail(v)) : [];
   } catch {
     return [];
   }
@@ -45,7 +49,8 @@ export function readHistory(): PropertyValuation[] {
 function writeHistory(items: PropertyValuation[]): void {
   if (!hasStorage()) return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, MAX_ITEMS)));
+    const safe = items.slice(0, MAX_ITEMS).map((v) => withoutLocationDetail(v));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(safe));
   } catch {
     // Quota or serialization failure — history is best-effort, so ignore.
   }

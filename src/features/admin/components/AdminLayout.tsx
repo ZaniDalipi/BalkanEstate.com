@@ -47,7 +47,8 @@ export type AdminView =
   | 'villaDestinations'
   | 'cityShowcase'
   | 'adBanners'
-  | 'cityPhotos';
+  | 'cityPhotos'
+  | 'valuationIntelligence';
 
 interface AdminLayoutProps {
   children: React.ReactNode;

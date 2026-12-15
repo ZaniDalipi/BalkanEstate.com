@@ -113,6 +113,21 @@ export async function loadOwned(id: string, requester: Requester): Promise<IValu
   throw AppError.notFound('Valuation not found');
 }
 
+/**
+ * A valuation made before signing in belongs to its one-time token. When the
+ * same person signs in and proves the token, the run moves to their account
+ * and the token stops working.
+ */
+export async function loadOwnedClaiming(id: string, requester: Requester): Promise<IValuationRunV2> {
+  const run = await loadOwned(id, requester);
+  if (!run.userId && requester.userId) {
+    run.userId = new mongoose.Types.ObjectId(requester.userId);
+    run.accessTokenHash = undefined;
+    await run.save();
+  }
+  return run;
+}
+
 export async function getValuation(id: string, requester: Requester) {
   return ownerView(await loadOwned(id, requester));
 }

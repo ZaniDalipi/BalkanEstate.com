@@ -482,3 +482,27 @@ export const marketPageKeys = {
     [...marketPageKeys.all, deal, country, city ?? null] as const,
   prices: () => [...marketPageKeys.all, 'prices'] as const,
 };
+
+// ============================================================================
+// Property Valuation V2 / Seller referrals
+// Used by: features/valuation (wizard, result, agents, opportunities, admin)
+// ============================================================================
+
+export const valuationV2Keys = {
+  all: ['valuationV2'] as const,
+  config: () => [...valuationV2Keys.all, 'config'] as const,
+  detail: (id: string) => [...valuationV2Keys.all, 'detail', id] as const,
+  history: () => [...valuationV2Keys.all, 'history'] as const,
+  agents: (id: string, lang: string) => [...valuationV2Keys.all, 'agents', id, lang] as const,
+  trend: (id: string) => [...valuationV2Keys.all, 'trend', id] as const,
+  myRequests: () => [...valuationV2Keys.all, 'seller-requests'] as const,
+};
+
+export const referralKeys = {
+  all: ['referrals'] as const,
+  agentInbox: () => [...referralKeys.all, 'agent'] as const,
+  agency: (agencyId: string) => [...referralKeys.all, 'agency', agencyId] as const,
+  participation: () => [...referralKeys.all, 'participation'] as const,
+  contributions: () => [...referralKeys.all, 'transactions'] as const,
+  admin: (section: string) => [...referralKeys.all, 'admin', section] as const,
+};

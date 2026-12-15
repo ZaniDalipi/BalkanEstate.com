@@ -182,6 +182,7 @@ export const ADMIN_SECTIONS = [
   'articles',
   'city-showcase',
   'city-photos',
+  'valuation-intelligence',
 ] as const;
 
 /**
@@ -203,6 +204,7 @@ export const AGENCY_DASHBOARD_SECTIONS = [
   'agents',
   'properties',
   'leads',
+  'opportunities',
   'analytics',
   'financial',
   'profile',

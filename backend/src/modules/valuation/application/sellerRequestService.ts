@@ -18,7 +18,7 @@ import SellerRequest from '../infrastructure/models/SellerRequest';
 import { audit } from './audit';
 import { recommendForValuation } from './agentMatchingService';
 import { marketSettings } from './marketSettings';
-import { loadOwned } from './valuationService';
+import { loadOwnedClaiming } from './valuationService';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?[0-9 ()-]{6,20}$/;
@@ -40,12 +40,12 @@ const pick = <T extends string>(o: Obj, k: string, allowed: readonly T[]): T => 
   return v as T;
 };
 
-export async function createSellerRequest(valuationId: string, userId: string, body: unknown, idempotencyKey: string | undefined, now = new Date()) {
+export async function createSellerRequest(valuationId: string, userId: string, body: unknown, idempotencyKey: string | undefined, now = new Date(), accessToken?: string) {
   const b = (body && typeof body === 'object' ? body : {}) as Obj;
   if (b.website) throw AppError.badRequest('INVALID_INPUT', 'Request rejected'); // honeypot field, never shown to people
   if (!idempotencyKey || idempotencyKey.length > 100) throw AppError.badRequest('INVALID_INPUT', 'Missing idempotency key');
 
-  const run = await loadOwned(valuationId, { userId });
+  const run = await loadOwnedClaiming(valuationId, { userId, accessToken });
   const settings = await marketSettings(run.countryCode as CountryCode);
   if (!settings.flags.sellerReferrals) throw AppError.forbidden('FEATURE_DISABLED', 'Consultation requests are not available in this market yet');
 

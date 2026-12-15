@@ -34,6 +34,7 @@ import BusinessListingManager from './BusinessListingManager';
 import ArticleManager from './ArticleManager';
 import AdBannerManager from './AdBannerManager';
 import type { AdminSection } from '@/types';
+import { ValuationIntelligencePanel } from '@/src/features/valuation/ValuationIntelligence.lazy';
 import { tokenService } from '@/src/shared/api/tokenService';
 import { SoftIcon } from '@/src/shared/illustrations';
 
@@ -64,6 +65,7 @@ const urlToAdminView: Record<AdminSection, AdminView> = {
   'villa-destinations': 'villaDestinations',
   'city-showcase': 'cityShowcase',
   'city-photos': 'cityPhotos',
+  'valuation-intelligence': 'valuationIntelligence',
 };
 
 // Map AdminView to URL sections
@@ -93,6 +95,7 @@ const adminViewToUrl: Record<AdminView, string> = {
   'villaDestinations': 'villa-destinations',
   'cityShowcase': 'city-showcase',
   'cityPhotos': 'city-photos',
+  'valuationIntelligence': 'valuation-intelligence',
 };
 
 const AdminDashboard: React.FC = () => {
@@ -239,6 +242,12 @@ const AdminDashboard: React.FC = () => {
         return <CityShowcaseManager />;
       case 'cityPhotos':
         return <CityPhotosManager />;
+      case 'valuationIntelligence':
+        return (
+          <React.Suspense fallback={<div className="h-64 animate-shimmer rounded-2xl" />}>
+            <ValuationIntelligencePanel />
+          </React.Suspense>
+        );
       case 'properties':
         return <PropertyManager />;
       case 'archivedListings':

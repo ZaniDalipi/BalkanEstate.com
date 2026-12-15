@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import { useParams } from 'react-router-dom';
@@ -18,6 +18,7 @@ import AnalyticsReportsSection from './analytics/AnalyticsReportsSection';
 import FinancialBillingSection from './financial/FinancialBillingSection';
 import AgencyProfileSection from './profile/AgencyProfileSection';
 import TeamCommunicationSection from './team/TeamCommunicationSection';
+import { SellerOpportunitiesSection } from '@/src/features/valuation/SellerOpportunities.lazy';
 
 const AgencyDashboardPage: React.FC = () => {
   const { t } = useTranslation(['agencyDashboard', 'common']);
@@ -123,6 +124,12 @@ const AgencyDashboardPage: React.FC = () => {
         return <PropertyManagementSection agencyId={agencyId} />;
       case 'leads':
         return <LeadsInquiriesSection agencyId={agencyId} />;
+      case 'opportunities':
+        return (
+          <Suspense fallback={<div className="h-64 animate-shimmer rounded-2xl" />}>
+            <SellerOpportunitiesSection agencyId={agencyId} />
+          </Suspense>
+        );
       case 'analytics':
         return <AnalyticsReportsSection agencyId={agencyId} />;
       case 'financial':
