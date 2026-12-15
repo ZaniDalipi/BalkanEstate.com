@@ -146,7 +146,9 @@
   },
   "amenities": {
     "title": "Facilități",
-    "balcony": "Balcon/Terasă",
+    "balcony": "Balcon",
+    "terrace": "Terasă",
+    "basement": "Subsol",
     "garden": "Grădină/Curte",
     "elevator": "Lift",
     "security": "Sistem de Securitate",

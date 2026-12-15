@@ -17,7 +17,7 @@ const TAG_FIELDS = ['amenities', 'specialFeatures', 'materials'] as const;
 const PROSE_FIELDS = ['title', 'description'] as const;
 
 export const FEATURE_FLAGS = [
-  'hasBalcony', 'hasGarden', 'hasElevator', 'hasSecurity',
+  'hasBalcony', 'hasTerrace', 'hasBasement', 'hasGarden', 'hasElevator', 'hasSecurity',
   'hasAirConditioning', 'hasPool', 'petsAllowed',
 ] as const;
 export type FeatureFlag = (typeof FEATURE_FLAGS)[number];
@@ -28,7 +28,10 @@ export type FeatureFlag = (typeof FEATURE_FLAGS)[number];
  * none is a piece of a common unrelated word ("roje" is in "projekt").
  */
 export const FLAG_TERMS: Record<FeatureFlag, readonly string[]> = {
-  hasBalcony: ['balcon', 'balkon', 'ballkon', 'terrace', 'terasa', 'tarrac', 'балкон', 'тераса', 'μπαλκον', 'βεραντα'],
+  hasBalcony: ['balcon', 'balkon', 'ballkon', 'балкон', 'μπαλκον'],
+  hasTerrace: ['terrace', 'terras', 'teras', 'tarrac', 'терас', 'βεραντ', 'ταρατσ'],
+  // Not "pivnic": in Serbian that is also a beer hall.
+  hasBasement: ['basement', 'cellar', 'podrum', 'bodrum', 'qilar', 'подрум', 'мазе', 'υπογει', 'subsol'],
   hasGarden: ['garden', 'yard', 'kopsht', 'oborr', 'bašt', 'dvorišt', 'градина', 'двор', 'κηπο', 'gradin'],
   hasElevator: ['elevator', 'lift', 'ashensor', 'ashensori', 'liftom', 'лифт', 'асансьор', 'ασανσερ', 'ανελκυστηρ'],
   hasSecurity: ['security', 'guarded', 'sigurim', 'obezbeđ', 'čuvar', 'zaštitar', 'обезбедув', 'охрана', 'φυλαξη', 'ασφαλεια', 'securitate'],
@@ -89,11 +92,37 @@ export const parseFeatureMatchRequest = (query: Record<string, unknown>): Featur
 };
 
 /**
+ * What the listing itself stores for a feature: the ticked box, or for the
+ * spaces a count above zero. Terraces and basements have no box, only a count.
+ */
+const STORED: Record<FeatureFlag, Record<string, unknown>[]> = {
+  hasBalcony: [{ hasBalcony: true }, { balconies: { $gt: 0 } }],
+  hasTerrace: [{ terraces: { $gt: 0 } }],
+  hasBasement: [{ basementRooms: { $gt: 0 } }],
+  hasGarden: [{ hasGarden: true }],
+  hasElevator: [{ hasElevator: true }],
+  hasSecurity: [{ hasSecurity: true }],
+  hasAirConditioning: [{ hasAirConditioning: true }],
+  hasPool: [{ hasPool: true }],
+  petsAllowed: [{ petsAllowed: true }],
+};
+
+/**
+ * Text is trusted unless the seller answered "no" with a box. A count of 0 is
+ * not such an answer: the listing form stores 0 for "none stated".
+ */
+const proseClause = (flag: FeatureFlag): Record<string, unknown> => {
+  const prose = { $or: anyFieldMatches(PROSE_FIELDS, FLAG_TERMS[flag]) };
+  return flag === 'hasTerrace' || flag === 'hasBasement' ? prose : { [flag]: { $ne: false }, ...prose };
+};
+
+/**
  * The query clauses, one per requirement, all of which must hold.
  *
- * A yes/no feature holds when its box is ticked, when it is listed as a tag,
- * or when the title or description mentions it — the last only if the seller
- * did not answer "no", so "no elevator" in a listing that said no is not a hit.
+ * A yes/no feature holds when the listing stores it (box ticked or counted),
+ * when it is listed as a tag, or when the title or description mentions it —
+ * the last only if the seller did not answer "no", so "no elevator" in a
+ * listing that said no is not a hit.
  */
 export const buildFeatureMatchClauses = ({ features, flags }: FeatureMatchRequest): Record<string, unknown>[] => [
   ...features.map((alternatives) => ({
@@ -101,9 +130,9 @@ export const buildFeatureMatchClauses = ({ features, flags }: FeatureMatchReques
   })),
   ...flags.map((flag) => ({
     $or: [
-      { [flag]: true },
+      ...STORED[flag],
       ...anyFieldMatches(TAG_FIELDS, FLAG_TERMS[flag]),
-      { [flag]: { $ne: false }, $or: anyFieldMatches(PROSE_FIELDS, FLAG_TERMS[flag]) },
+      proseClause(flag),
     ],
   })),
 ];

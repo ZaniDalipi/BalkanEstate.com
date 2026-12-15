@@ -394,6 +394,19 @@ export interface Property {
     propertyType: 'house' | 'apartment' | 'villa' | 'luxury-villa' | 'commercial' | 'parking' | 'land' | 'other';
     /** Commercial: how much of the floor area is open plan. */
     openPlanArea?: number;
+    /** Homes: hallways / corridors. Absent on listings saved before they were asked. */
+    hallways?: number;
+    /** Homes: balconies, and their combined area in m². */
+    balconies?: number;
+    balconyArea?: number;
+    /** Homes and premises: terraces, and their combined area in m². */
+    terraces?: number;
+    terraceArea?: number;
+    /** Homes and premises: basement / cellar rooms, and their combined area in m². */
+    basementRooms?: number;
+    basementArea?: number;
+    /** Homes and premises: combined area of the included parking spots, in m². */
+    parkingArea?: number;
     /** Villa / luxury villa: the plot the building stands on, in m². */
     landArea?: number;
     /** Villa / luxury villa: how much of that plot is built over, in m². */
@@ -567,6 +580,9 @@ export interface Filters {
     viewType: ViewType;
     energyRating: EnergyRating;
     hasBalcony: boolean | null;
+    /** Absent on searches saved before it existed: read as null. */
+    hasTerrace?: boolean | null;
+    hasBasement?: boolean | null;
     hasGarden: boolean | null;
     hasElevator: boolean | null;
     hasSecurity: boolean | null;
@@ -628,6 +644,8 @@ export const initialFilters: Filters = {
     viewType: 'any',
     energyRating: 'any',
     hasBalcony: null,
+    hasTerrace: null,
+    hasBasement: null,
     hasGarden: null,
     hasElevator: null,
     hasSecurity: null,
@@ -712,6 +730,8 @@ export interface AiSearchQuery {
     energyRating?: Exclude<EnergyRating, 'any'>;
     orientation?: Exclude<Orientation, 'any'>;
     hasBalcony?: boolean;
+    hasTerrace?: boolean;
+    hasBasement?: boolean;
     hasGarden?: boolean;
     hasElevator?: boolean;
     hasSecurity?: boolean;

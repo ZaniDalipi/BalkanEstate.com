@@ -162,7 +162,9 @@
   },
   "amenities": {
     "title": "Amenities",
-    "balcony": "Balcony/Terrace",
+    "balcony": "Balcony",
+    "terrace": "Terrace",
+    "basement": "Basement",
     "garden": "Garden/Yard",
     "elevator": "Elevator",
     "security": "Security System",
