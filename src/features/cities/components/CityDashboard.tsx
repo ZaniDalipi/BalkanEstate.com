@@ -22,6 +22,7 @@ import type { SuburbEntry } from '@/src/shared/types/suburb.types';
 
 // Lazy-load the map to avoid SSR issues with Leaflet
 const CitySuburbMap = lazy(() => import('./CitySuburbMap'));
+import { SUBURB_MAP_HEIGHT } from './suburbMapHeight';
 import {
   MapPinIcon,
   GlobeAltIcon,
@@ -953,7 +954,7 @@ const CityDashboard: React.FC = () => {
           {/* Loading skeleton */}
           {suburbLoading && (
             <div className="animate-pulse space-y-3">
-              <div className="h-64 sm:h-80 md:h-[420px] lg:h-[520px] bg-neutral-100 rounded-xl" />
+              <div className={`${SUBURB_MAP_HEIGHT} -mx-3 sm:mx-0 bg-neutral-100 rounded-xl`} />
               <div className="grid grid-cols-3 gap-3">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="h-20 bg-neutral-100 rounded-lg" />
@@ -977,11 +978,11 @@ const CityDashboard: React.FC = () => {
             <>
               {suburbView === 'map' ? (
                 <div className="flex flex-col lg:flex-row gap-4">
-                  {/* Map */}
-                  <div className="flex-1 min-w-0">
+                  {/* Map — bleeds into the card padding on phones for more width */}
+                  <div className="flex-1 min-w-0 -mx-3 sm:mx-0">
                     <Suspense
                       fallback={
-                        <div className="h-64 sm:h-80 md:h-[420px] lg:h-[520px] bg-neutral-100 rounded-xl animate-pulse" />
+                        <div className={`${SUBURB_MAP_HEIGHT} bg-neutral-100 rounded-xl animate-pulse`} />
                       }
                     >
                       <CitySuburbMap
