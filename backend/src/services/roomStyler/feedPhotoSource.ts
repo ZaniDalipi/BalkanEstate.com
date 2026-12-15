@@ -17,7 +17,7 @@ import { fetchExternalImage, ImageProxyError } from '../imageProxy/imageProxySer
 
 export type FeedPhotoResult =
   | { ok: true; buffer: Buffer }
-  | { ok: false; status: number; message: string };
+  | { ok: false; status: number; message: string; reason: 'bad_url' | 'not_owned' | 'too_large' | 'fetch_failed' };
 
 /** The source behind our resizing-proxy URL (`…/image-proxy?url=…`), else the URL itself. */
 export const unwrapImageProxyUrl = (rawUrl: string): string => {
@@ -78,17 +78,17 @@ export const photoBelongsTo = async (owner: PhotoOwner, url: string): Promise<bo
 export const fetchFeedPhoto = async (imageUrl: string, owner: PhotoOwner): Promise<FeedPhotoResult> => {
   const sourceUrl = unwrapImageProxyUrl(imageUrl);
   if (!/^https?:\/\//i.test(sourceUrl)) {
-    return { ok: false, status: 400, message: 'imageUrl must be a listing photo URL.' };
+    return { ok: false, status: 400, message: 'This photo address could not be read.', reason: 'bad_url' };
   }
   if (!(await photoBelongsTo(owner, sourceUrl))) {
-    return { ok: false, status: 400, message: 'imageUrl must be a photo of this listing.' };
+    return { ok: false, status: 400, message: 'This photo is not part of this listing.', reason: 'not_owned' };
   }
   try {
     return { ok: true, buffer: await fetchExternalImage(sourceUrl) };
   } catch (error) {
     if (error instanceof ImageProxyError && error.status === 413) {
-      return { ok: false, status: 400, message: 'Source image is too large.' };
+      return { ok: false, status: 400, message: 'Source image is too large.', reason: 'too_large' };
     }
-    return { ok: false, status: 400, message: 'Could not fetch the source image.' };
+    return { ok: false, status: 502, message: 'Could not fetch the photo from the source site. Please try again.', reason: 'fetch_failed' };
   }
 };

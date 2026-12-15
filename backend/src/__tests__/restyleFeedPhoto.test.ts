@@ -91,6 +91,7 @@ describe('restyleRoom with an external feed photo', () => {
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian' }), res);
     expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ reason: 'missing_owner' }));
     expect(mockFetch).not.toHaveBeenCalled();
     expect(mockGenerate).not.toHaveBeenCalled();
   });
@@ -100,6 +101,7 @@ describe('restyleRoom with an external feed photo', () => {
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: 'https://evil.example.com/x.jpg', style: 'scandinavian', propertyId: PROPERTY_ID }), res);
     expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ reason: 'not_owned' }));
     expect(mockFetch).not.toHaveBeenCalled();
     expect(mockGenerate).not.toHaveBeenCalled();
   });
@@ -142,11 +144,11 @@ describe('restyleRoom with an external feed photo', () => {
     expect(mockGenerate).not.toHaveBeenCalled();
   });
 
-  it('returns 400 and counts nothing when the source site cannot be reached', async () => {
+  it('returns 502 and counts nothing when the source site cannot be reached', async () => {
     mockFetch.mockRejectedValue(new Error('down'));
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian', propertyId: PROPERTY_ID }), res);
-    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.status).toHaveBeenCalledWith(502);
     expect(mockGenerate).not.toHaveBeenCalled();
     expect((User as any).findByIdAndUpdate).not.toHaveBeenCalled();
   });

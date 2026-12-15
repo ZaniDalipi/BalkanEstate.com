@@ -287,6 +287,15 @@ export const aiChat = async (req: Request, res: Response): Promise<void> => {
 const MAX_RESTYLE_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
 const RESTYLE_MAX_EDGE = 1600;
 
+/** Host of a URL for logs (never the full URL), or '?' */
+const safeHost = (url: string): string => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return '?';
+  }
+};
+
 type OwnPhotoResult = { ok: true; buffer: Buffer } | { ok: false; message: string };
 
 /** Fetch one of our own stored photos (R2 / Cloudinary original). */
@@ -359,7 +368,11 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
         ? { kind: 'external' as const, owner: photoOwner }
         : null;
     if (!source) {
-      res.status(400).json({ message: 'imageUrl must be a listing photo URL.' });
+      apiLogger.warn(`Restyle refused: external photo without a listing/development/draft id (host ${safeHost(imageUrl)})`);
+      res.status(400).json({
+        message: 'This photo can only be reimagined from its listing page.',
+        reason: 'missing_owner',
+      });
       return;
     }
 
@@ -401,7 +414,8 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
       // An imported feed listing's photo: fetched from the source site, never stored.
       const feed = await fetchFeedPhoto(imageUrl, source.owner);
       if (feed.ok === false) {
-        res.status(feed.status).json({ message: feed.message });
+        apiLogger.warn(`Restyle refused (${feed.reason}) for ${source.owner.kind} ${source.owner.id} (host ${safeHost(imageUrl)})`);
+        res.status(feed.status).json({ message: feed.message, reason: feed.reason });
         return;
       }
       sourceBuffer = feed.buffer;
