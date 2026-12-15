@@ -146,7 +146,9 @@
   },
   "amenities": {
     "title": "Погодности",
-    "balcony": "Балкон/Тераса",
+    "balcony": "Балкон",
+    "terrace": "Тераса",
+    "basement": "Подрум",
     "garden": "Градина/Двор",
     "elevator": "Лифт",
     "security": "Безбедносен Систем",

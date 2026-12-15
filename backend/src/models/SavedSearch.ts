@@ -25,6 +25,8 @@ export interface IFilters {
   viewType: string;
   energyRating: string;
   hasBalcony: boolean | null;
+  hasTerrace?: boolean | null;
+  hasBasement?: boolean | null;
   hasGarden: boolean | null;
   hasElevator: boolean | null;
   hasSecurity: boolean | null;

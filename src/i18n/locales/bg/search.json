@@ -146,7 +146,9 @@
   },
   "amenities": {
     "title": "Удобства",
-    "balcony": "Балкон/Тераса",
+    "balcony": "Балкон",
+    "terrace": "Тераса",
+    "basement": "Мазе",
     "garden": "Градина/Двор",
     "elevator": "Асансьор",
     "security": "Система за сигурност",

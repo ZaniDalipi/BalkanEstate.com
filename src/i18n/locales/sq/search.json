@@ -146,7 +146,9 @@
   },
   "amenities": {
     "title": "Komoditetet",
-    "balcony": "Ballkon/Tarracë",
+    "balcony": "Ballkon",
+    "terrace": "Tarracë",
+    "basement": "Bodrum",
     "garden": "Kopsht/Oborr",
     "elevator": "Ashensor",
     "security": "Sistem Sigurie",

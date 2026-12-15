@@ -20,6 +20,8 @@ import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
 import { SoftIcon, ListingTypePicture, type SoftIconName } from '@/src/shared/illustrations';
 import { useShortLandscape } from '@/src/hooks/useMediaQuery';
+import { AmenityToggle } from './filters/AmenityToggle';
+import { SpaceFilterToggles } from './filters/SpaceFilterToggles';
 
 interface PropertyListProps {
   properties: Property[];
@@ -151,43 +153,7 @@ const FilterButtonGroup = <T extends string | number | null>({
   </div>
 );
 
-const ToggleSwitch: React.FC<{
-  label: string;
-  icon?: SoftIconName;
-  value: boolean | null;
-  onChange: (value: boolean | null) => void;
-  t: (key: string) => string;
-}> = ({ label, icon, value, onChange, t }) => (
-  <div className="flex items-center justify-between">
-    <FilterLabel icon={icon} className="">{label}</FilterLabel>
-    <div className="flex items-center gap-1">
-      <button
-        onClick={() => onChange(false)}
-        className={`px-2 py-1 text-xs rounded transition-colors ${
-          value === false ? 'bg-red-500 text-white' : 'bg-neutral-200 text-neutral-600'
-        }`}
-      >
-        {t('search:options.no')}
-      </button>
-      <button
-        onClick={() => onChange(null)}
-        className={`px-2 py-1 text-xs rounded transition-colors ${
-          value === null ? 'bg-neutral-400 text-white' : 'bg-neutral-200 text-neutral-600'
-        }`}
-      >
-        {t('search:options.any')}
-      </button>
-      <button
-        onClick={() => onChange(true)}
-        className={`px-2 py-1 text-xs rounded transition-colors ${
-          value === true ? 'bg-green-500 text-white' : 'bg-neutral-200 text-neutral-600'
-        }`}
-      >
-        {t('search:options.yes')}
-      </button>
-    </div>
-  </div>
-);
+const ToggleSwitch = AmenityToggle;
 
 const FilterControls: React.FC<Omit<PropertyListProps, 'properties' | 'showList' | 'aiChatHistory' | 'onAiChatHistoryChange'>> = ({
     filters, onFilterChange, onSearchClick, onResetFilters, onSaveSearch, isSaving, isMobile, isAreaDrawn, onDrawStart, isDrawing, onSelectSuggestion
@@ -620,13 +586,7 @@ const FilterControls: React.FC<Omit<PropertyListProps, 'properties' | 'showList'
                         {/* Amenities Toggle Switches */}
                         <div className="space-y-2 p-3 bg-neutral-50 rounded-lg">
                             <h4 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 mb-2"><SoftIcon name="sparkles" className="w-5 h-5" />{t('search:amenities.title')}</h4>
-                            <ToggleSwitch
-                                label={t('search:amenities.balcony')}
-                                icon="balcony"
-                                value={filters.hasBalcony}
-                                onChange={(value) => onFilterChange('hasBalcony', value)}
-                                t={t}
-                            />
+                            <SpaceFilterToggles filters={filters} onFilterChange={onFilterChange} />
                             <ToggleSwitch
                                 label={t('search:amenities.garden')}
                                 icon="leaf"

@@ -2,6 +2,7 @@ import { Property, Filters } from '../types';
 import { BALKAN_COUNTRIES } from '../constants/countries';
 import { createPropertyMatcher, rankProperties } from '../src/shared/search';
 import { normalizeConstructionStatus } from '../src/shared/property/construction';
+import { listingHasBalcony, spaceFilterMatches } from '../src/shared/property/extraSpaceMatch';
 import { listingHasAmenity } from './amenityMatch';
 import { bedsWithinRange } from './bedroomFilter';
 import { hasFeatureRequest } from './featureMatchRequest';
@@ -111,13 +112,15 @@ export const filterProperties = (properties: Property[], filters: Filters, optio
             if (wanted === true && options.featureMatches) return true;
             return has === wanted;
         };
-        // A listing records a balcony either as a yes/no or as a count of them.
-        const hasBalconyMatch = flagMatch(filters.hasBalcony, p.hasBalcony || (p.balconies ?? 0) > 0);
-        // Terraces and basements are counted on the listing; there is no yes/no to fall back on.
-        const spaceMatch = (wanted: boolean | null | undefined, count: number | undefined): boolean =>
-            wanted == null ? true : ((count ?? 0) > 0) === wanted;
-        const hasTerraceMatch = spaceMatch(filters.hasTerrace, p.terraces);
-        const hasBasementMatch = spaceMatch(filters.hasBasement, p.basementRooms);
+        // A balcony counted in the listing's spaces is a balcony even when the
+        // box was never ticked; terraces and basements are only ever counted.
+        const hasBalconyMatch = filters.hasBalcony === true
+            ? Boolean(options.featureMatches) || listingHasBalcony(p)
+            : flagMatch(filters.hasBalcony, p.hasBalcony);
+        const hasTerraceMatch = (filters.hasTerrace === true && Boolean(options.featureMatches))
+            || spaceFilterMatches(filters.hasTerrace, 'terrace', p);
+        const hasBasementMatch = (filters.hasBasement === true && Boolean(options.featureMatches))
+            || spaceFilterMatches(filters.hasBasement, 'basement', p);
         const hasGardenMatch = flagMatch(filters.hasGarden, p.hasGarden);
         const hasElevatorMatch = flagMatch(filters.hasElevator, p.hasElevator);
         const hasSecurityMatch = flagMatch(filters.hasSecurity, p.hasSecurity);

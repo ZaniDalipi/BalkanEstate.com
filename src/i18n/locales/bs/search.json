@@ -146,7 +146,9 @@
   },
   "amenities": {
     "title": "Sadržaji",
-    "balcony": "Balkon/Terasa",
+    "balcony": "Balkon",
+    "terrace": "Terasa",
+    "basement": "Podrum",
     "garden": "Vrt/Dvorište",
     "elevator": "Lift",
     "security": "Sigurnosni sistem",

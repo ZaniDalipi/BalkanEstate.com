@@ -370,6 +370,9 @@ export interface Filters {
   viewType: ViewType;
   energyRating: EnergyRating;
   hasBalcony: boolean | null;
+  /** Absent on searches saved before it existed: read as null. */
+  hasTerrace?: boolean | null;
+  hasBasement?: boolean | null;
   hasGarden: boolean | null;
   hasElevator: boolean | null;
   hasSecurity: boolean | null;
@@ -436,6 +439,8 @@ export const initialFilters: Filters = {
   viewType: 'any',
   energyRating: 'any',
   hasBalcony: null,
+  hasTerrace: null,
+  hasBasement: null,
   hasGarden: null,
   hasElevator: null,
   hasSecurity: null,
