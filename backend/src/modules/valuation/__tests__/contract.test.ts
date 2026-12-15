@@ -199,6 +199,20 @@ describe('agent matching, seller requests and referrals', () => {
     expect(res.body.code).toBe('EXPIRED');
   });
 
+  it('an anonymous estimate can be claimed after sign-in with its token, and only with it', async () => {
+    const { seller, agent } = await setup();
+    const anon = await request(app).post('/api/valuations/v2').send(body());
+    const id = anon.body.data.id as string;
+    const without = await request(app).post(`/api/valuations/v2/${id}/seller-requests`).set('Authorization', token(seller._id)).set('Idempotency-Key', 'k-claim-0').send(lead(agent._id.toString()));
+    expect(without.status).toBe(404);
+    const ok = await request(app).post(`/api/valuations/v2/${id}/seller-requests`).set('Authorization', token(seller._id)).set('x-valuation-token', anon.body.accessToken)
+      .set('Idempotency-Key', 'k-claim-1').send(lead(agent._id.toString()));
+    expect(ok.status).toBe(201);
+    const stranger = await makeUser();
+    const other = await request(app).get(`/api/valuations/v2/${id}`).set('Authorization', token(stranger._id)).set('x-valuation-token', anon.body.accessToken);
+    expect(other.status).toBe(404);
+  });
+
   it('an unverified email cannot send a request', async () => {
     const { agent } = await setup();
     const unverified = await makeUser({ isEmailVerified: false });
