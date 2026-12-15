@@ -1,6 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
+import { Button } from '@/components/ui/liquid-glass-button';
+import { CircleSpinner } from '@/src/shared/components/ui/CircleSpinner';
 import ListingSection from './ListingSection';
 import SizeSection from './SizeSection';
 import BuildingSection from './BuildingSection';
@@ -36,23 +38,26 @@ const MoreFiltersPanel: React.FC<MoreFiltersPanelProps> = ({ filters, onFiltersC
         <DistanceSection filters={filters} onFiltersChange={onFiltersChange} />
         <KeywordsField keywords={filters.amenities ?? []} onChange={(amenities) => onFiltersChange({ amenities })} />
       </div>
-      <div className="flex items-center gap-3 border-t border-neutral-200/80 p-4">
-        <button type="button" onClick={onResetAll} className="min-h-11 rounded-full px-3 text-sm font-semibold text-primary hover:bg-primary/5">
+      <div className="flex items-center gap-3 border-t border-white/60 bg-white/40 p-4 backdrop-blur-xl">
+        <Button variant="glass" type="button" onClick={onResetAll} className="min-h-11 !rounded-full px-4 text-sm font-semibold text-primary">
           {t('mapQuickFilters.resetAll', 'Reset all filters')}
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="cool"
           type="button"
           onClick={onDone}
           aria-busy={resultCount === null}
-          className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-dark"
+          className="min-h-11 flex-1 !rounded-full px-4 text-sm font-semibold"
         >
           {resultCount === null ? (
-            <span aria-hidden="true" className="h-3 w-24 rounded-full bg-white/40 animate-shimmer motion-reduce:animate-none" />
+            <>
+              <CircleSpinner size="xs" tone="onPrimary" label={t('mapQuickFilters.counting', 'Counting results')} />
+              <span aria-hidden="true">{t('mapQuickFilters.counting', 'Counting results')}</span>
+            </>
           ) : (
             t('mapQuickFilters.seeResults', { count: resultCount, defaultValue: 'See {{count}} results' })
           )}
-          {resultCount === null && <span className="sr-only">{t('mapQuickFilters.counting', 'Counting results')}</span>}
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/liquid-glass-button';
 import { checkRange, parseWholeNumber } from './quickFilterSummary';
 
 interface PriceQuickPanelProps {
@@ -59,16 +60,12 @@ const PriceQuickPanel: React.FC<PriceQuickPanelProps> = ({ minPrice, maxPrice, o
       </div>
       {error && <p role="alert" className="text-xs font-medium text-red-600">{error}</p>}
       <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={() => onApply(null, null)}
-          className="min-h-11 flex-1 rounded-full border border-neutral-200 bg-white text-sm font-semibold text-neutral-700 hover:bg-neutral-50"
-        >
+        <Button variant="glass" type="button" onClick={() => onApply(null, null)} className="min-h-11 flex-1 !rounded-full text-sm font-semibold text-neutral-700">
           {t('mapQuickFilters.clear', 'Clear')}
-        </button>
-        <button type="submit" className="min-h-11 flex-1 rounded-full bg-primary text-sm font-semibold text-white hover:bg-primary-dark">
+        </Button>
+        <Button variant="cool" type="submit" className="min-h-11 flex-1 !rounded-full text-sm font-semibold">
           {t('mapQuickFilters.apply', 'Apply')}
-        </button>
+        </Button>
       </div>
     </form>
   );
