@@ -801,5 +801,17 @@
     "showCount_one": "Прикажи листу, {{count}} резултат",
     "showCount_few": "Прикажи листу, {{count}} резултата",
     "showCount_other": "Прикажи листу, {{count}} резултата"
+  },
+  "mapQuickFilters": {
+    "label": "Брзи филтери",
+    "price": "Цена",
+    "bedsBaths": "Спаваће собе и купатила",
+    "apply": "Примени",
+    "clear": "Обриши",
+    "atLeast": "{{value}}+",
+    "upTo": "До {{value}}",
+    "bedsShort": "{{count}}+ сп.",
+    "bathsShort": "{{count}}+ куп.",
+    "minAboveMax": "Најнижа цена је већа од највише."
   }
 }

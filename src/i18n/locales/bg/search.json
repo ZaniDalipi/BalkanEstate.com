@@ -811,5 +811,17 @@
     "contactAgent": "Свържете се с агента",
     "scheduleViewing": "Запазете оглед",
     "shareProperty": "Сподели имота"
+  },
+  "mapQuickFilters": {
+    "label": "Бързи филтри",
+    "price": "Цена",
+    "bedsBaths": "Спални и бани",
+    "apply": "Приложи",
+    "clear": "Изчисти",
+    "atLeast": "{{value}}+",
+    "upTo": "До {{value}}",
+    "bedsShort": "{{count}}+ сп.",
+    "bathsShort": "{{count}}+ бани",
+    "minAboveMax": "Минималната цена е по-висока от максималната."
   }
 }

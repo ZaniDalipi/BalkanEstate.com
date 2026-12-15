@@ -800,5 +800,17 @@
     "mapSearch": "Αναζήτηση στον χάρτη",
     "showCount_one": "Εμφάνιση λίστας, {{count}} αποτέλεσμα",
     "showCount_other": "Εμφάνιση λίστας, {{count}} αποτελέσματα"
+  },
+  "mapQuickFilters": {
+    "label": "Γρήγορα φίλτρα",
+    "price": "Τιμή",
+    "bedsBaths": "Υπνοδωμάτια & μπάνια",
+    "apply": "Εφαρμογή",
+    "clear": "Καθαρισμός",
+    "atLeast": "{{value}}+",
+    "upTo": "Έως {{value}}",
+    "bedsShort": "{{count}}+ υπν.",
+    "bathsShort": "{{count}}+ μπ.",
+    "minAboveMax": "Η ελάχιστη τιμή είναι μεγαλύτερη από τη μέγιστη."
   }
 }

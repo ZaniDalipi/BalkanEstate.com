@@ -10,7 +10,7 @@ import { outOfAreaFallback, type OutOfAreaKind } from '../outOfArea';
 import { filterAndSortProperties, filterProperties, mergeById } from '@/utils/propertyUtils';
 import { useFeatureMatches } from '@/src/features/search/hooks/useFeatureMatches';
 import { aiQueryToFilters, countryKeyFromAi } from '../ai/aiQueryToFilters';
-import { applyFilterChange } from '@/utils/bedroomFilter';
+import { applyFilterChange, applyFilterPatch } from '@/utils/bedroomFilter';
 import { rentHandoffState } from '../ai/rentHandoff';
 import { rankProperties } from '@/shared/search';
 import { BALKAN_COUNTRIES, normalizeCountryKey } from '@/constants/countries';
@@ -594,6 +594,12 @@ export function useSearchPage() {
         updateSearchPageState({ filters: newFilters, activeFilters: newFilters });
     }, [filters, updateSearchPageState]);
 
+    /** Several filters changed together (a price range), run as one search. */
+    const handleFiltersPatch = useCallback((patch: Partial<Filters>) => {
+        const newFilters = applyFilterPatch(filters, patch);
+        updateSearchPageState({ filters: newFilters, activeFilters: newFilters });
+    }, [filters, updateSearchPageState]);
+
     /**
      * Fly to a searched place, framed so the listings it found are on screen.
      *
@@ -1046,6 +1052,7 @@ export function useSearchPage() {
         handleClearDrawnArea,
         handleDrawComplete,
         handleFilterChange,
+        handleFiltersPatch,
         handleSearch,
         handleLocalFilterChange,
         handleResetFilters,

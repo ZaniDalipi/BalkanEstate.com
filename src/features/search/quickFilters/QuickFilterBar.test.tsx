@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { initialFilters, type Filters } from '@/types';
+import { applyFilterPatch } from '@/utils/bedroomFilter';
+import QuickFilterBar from './QuickFilterBar';
+
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+
+function Harness({ onMore = () => undefined }: { onMore?: () => void }) {
+  const [filters, setFilters] = useState<Filters>(initialFilters);
+  return <QuickFilterBar filters={filters} onFiltersChange={(patch) => setFilters((f) => applyFilterPatch(f, patch))} onMoreFilters={onMore} />;
+}
+
+const chip = (name: RegExp) => screen.getByRole('button', { name });
+
+describe('QuickFilterBar', () => {
+  it('applies a price range once, and the chip then names it', async () => {
+    render(<Harness />);
+    fireEvent.click(chip(/^Price$/));
+    fireEvent.change(screen.getByPlaceholderText('Min Price'), { target: { value: '100000' } });
+    fireEvent.change(screen.getByPlaceholderText('Max Price'), { target: { value: '300000' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Price' })).toBeNull());
+    expect(chip(/Price: €100k–€300k/)).toBeTruthy();
+  });
+
+  it('explains a minimum above the maximum and keeps the panel open', () => {
+    render(<Harness />);
+    fireEvent.click(chip(/^Price$/));
+    fireEvent.change(screen.getByPlaceholderText('Min Price'), { target: { value: '500000' } });
+    fireEvent.change(screen.getByPlaceholderText('Max Price'), { target: { value: '100000' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(screen.getByRole('alert').textContent).toMatch(/minimum price is above/);
+    expect(screen.getByRole('dialog', { name: 'Price' })).toBeTruthy();
+  });
+
+  it('picks beds, baths and a property type at once', () => {
+    render(<Harness />);
+    fireEvent.click(chip(/^Beds & baths$/));
+    const [beds2, baths2] = screen.getAllByRole('button', { name: '2+' });
+    fireEvent.click(beds2);
+    fireEvent.click(baths2);
+    expect(chip(/Beds & baths: 2\+ bd · 2\+ ba/)).toBeTruthy();
+
+    fireEvent.click(chip(/^Property Type$/));
+    fireEvent.click(screen.getByRole('button', { name: 'Villa' }));
+    expect(chip(/Property Type: Villa/)).toBeTruthy();
+  });
+
+  it('keeps one panel open at a time and closes on Esc', async () => {
+    render(<Harness />);
+    fireEvent.click(chip(/^Price$/));
+    fireEvent.click(chip(/^Property Type$/));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Price' })).toBeNull());
+    expect(screen.getByRole('dialog', { name: 'Property Type' })).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('brings back the full filters', () => {
+    const onMore = vi.fn();
+    render(<Harness onMore={onMore} />);
+    fireEvent.click(screen.getByRole('button', { name: /More Filters/ }));
+    expect(onMore).toHaveBeenCalledOnce();
+  });
+});

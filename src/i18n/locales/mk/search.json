@@ -800,5 +800,17 @@
     "mapSearch": "Пребарај на мапата",
     "showCount_one": "Прикажи ја листата, {{count}} резултат",
     "showCount_other": "Прикажи ја листата, {{count}} резултати"
+  },
+  "mapQuickFilters": {
+    "label": "Брзи филтри",
+    "price": "Цена",
+    "bedsBaths": "Спални и бањи",
+    "apply": "Примени",
+    "clear": "Исчисти",
+    "atLeast": "{{value}}+",
+    "upTo": "До {{value}}",
+    "bedsShort": "{{count}}+ сп.",
+    "bathsShort": "{{count}}+ бањи",
+    "minAboveMax": "Најниската цена е повисока од највисоката."
   }
 }

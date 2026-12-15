@@ -810,5 +810,17 @@
     "mapSearch": "Search on the map",
     "showCount_one": "Show list, {{count}} result",
     "showCount_other": "Show list, {{count}} results"
+  },
+  "mapQuickFilters": {
+    "label": "Quick filters",
+    "price": "Price",
+    "bedsBaths": "Beds & baths",
+    "apply": "Apply",
+    "clear": "Clear",
+    "atLeast": "{{value}}+",
+    "upTo": "Up to {{value}}",
+    "bedsShort": "{{count}}+ bd",
+    "bathsShort": "{{count}}+ ba",
+    "minAboveMax": "The minimum price is above the maximum."
   }
 }

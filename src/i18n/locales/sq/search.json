@@ -800,5 +800,17 @@
     "mapSearch": "Kërko në hartë",
     "showCount_one": "Shfaq listën, {{count}} rezultat",
     "showCount_other": "Shfaq listën, {{count}} rezultate"
+  },
+  "mapQuickFilters": {
+    "label": "Filtra të shpejtë",
+    "price": "Çmimi",
+    "bedsBaths": "Dhoma gjumi & banjo",
+    "apply": "Apliko",
+    "clear": "Pastro",
+    "atLeast": "{{value}}+",
+    "upTo": "Deri në {{value}}",
+    "bedsShort": "{{count}}+ dh.",
+    "bathsShort": "{{count}}+ b.",
+    "minAboveMax": "Çmimi minimal është më i lartë se maksimali."
   }
 }
