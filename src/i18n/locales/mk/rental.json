@@ -41,6 +41,8 @@
     "furnishing": "Наместеност",
     "petsAllowed": "Миленици дозволени",
     "hasBalcony": "Балкон",
+    "hasTerrace": "Тераса",
+    "hasBasement": "Подрум",
     "airConditioning": "Клима уред",
     "hasElevator": "Лифт",
     "sortBy": "Подреди по",
