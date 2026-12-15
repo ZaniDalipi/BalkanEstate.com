@@ -12,6 +12,8 @@ interface ResidenceGalleryProps {
   /** Cover first, then the gallery (see residencePhotos). */
   photos: string[];
   index: string;
+  /** The development, so its external photos can be reimagined. */
+  developmentId?: string;
 }
 
 /** Tiles shown on wide screens; the last one says how many more there are. */
@@ -30,7 +32,7 @@ const MOSAIC: Record<number, { grid: string; tiles: string[] }> = {
  * the last); on phones a row to swipe. Every photo opens the full-screen
  * viewer at that photo.
  */
-export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, index }) => {
+export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, index, developmentId }) => {
   const { t } = useTranslation('developments');
   const [open, setOpen] = useState<number | null>(null);
   if (photos.length < 2) return null;
@@ -91,7 +93,7 @@ export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, inde
         })}
       </Reveal>
 
-      {open !== null && <ResidencePhotoViewer photos={photos} start={open} onClose={() => setOpen(null)} />}
+      {open !== null && <ResidencePhotoViewer photos={photos} developmentId={developmentId} start={open} onClose={() => setOpen(null)} />}
     </section>
   );
 };

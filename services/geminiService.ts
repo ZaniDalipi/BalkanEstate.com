@@ -4,6 +4,7 @@
 import { Property, PropertyImageTag, ChatMessage, AiSearchQuery, Filters } from '../types';
 import { apiRequest, uploadRequest } from '@/src/shared/api';
 import type { LatLngBounds } from 'leaflet';
+import { photoOwnerBody, type PhotoOwner } from '@/src/features/room-styler/types/photoOwner';
 
 export interface ImageTag {
     index: number;
@@ -93,11 +94,13 @@ export const getRoomStyleUsage = async (): Promise<RoomStyleUsage> => {
  */
 export const restyleRoom = async (
     imageUrl: string,
-    style: string
+    style: string,
+    /** What the photo belongs to — required for external (feed) photos. */
+    owner?: PhotoOwner
 ): Promise<RoomStyleResponse> => {
     return apiRequest<RoomStyleResponse>('/ai/restyle-room', {
         method: 'POST',
-        body: { imageUrl, style },
+        body: { imageUrl, style, ...photoOwnerBody(owner) },
         requiresAuth: true,
     });
 };

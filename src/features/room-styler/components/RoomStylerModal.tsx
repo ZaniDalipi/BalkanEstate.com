@@ -10,21 +10,24 @@ import { restyleRoom } from '../../../../services/geminiService';
 import { ROOM_STYLE_OPTIONS, EXTERIOR_STYLE_OPTIONS } from '../data/styles';
 import { useImageAspect } from '../hooks/useImageAspect';
 import { useRoomStylerUsage } from '../hooks/useRoomStylerUsage';
+import type { PhotoOwner } from '../types/photoOwner';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { saveImage } from '@/src/shared/utils/pwa';
 
 interface RoomStylerModalProps {
-    /** Full media CDN URL of the room photo to restyle */
+    /** URL of the room photo to restyle: our media CDN, or a feed listing's photo */
     imageUrl: string;
+    /** What the photo belongs to; needed for external photos we don't store */
+    owner?: PhotoOwner;
     onClose: () => void;
 }
 
 type Status = 'idle' | 'loading' | 'done' | 'error';
 type Mode = 'interior' | 'exterior';
 
-const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) => {
+const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onClose }) => {
     const { t } = useTranslation(['property']);
     const { state} = useAppContext();
     const queryClient = useQueryClient();
@@ -50,7 +53,8 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
         setErrorMsg(null);
     }, [mode]);
 
-    // Send a high-res version to the AI for a better result (still a media CDN URL).
+    // Send a high-res version to the AI for a better result (a media CDN size,
+    // or our resizing proxy for a feed photo — the server fetches the source).
     const sourceUrl = optimizeImageUrl(imageUrl, { width: 1600, quality: 'auto' }) || imageUrl;
 
     // A thumbnail of the same photo, blurred up behind it to fill whatever the
@@ -69,7 +73,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
         setErrorMsg(null);
         setResultUrl(null);
         try {
-            const { imageDataUrl } = await restyleRoom(sourceUrl, selectedStyle);
+            const { imageDataUrl } = await restyleRoom(sourceUrl, selectedStyle, owner);
             setResultUrl(imageDataUrl);
             setStatus('done');
             // Refresh the meter so the bar reflects the just-consumed restyle.
@@ -84,7 +88,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
                 setStatus('error');
             }
         }
-    }, [sourceUrl, selectedStyle, t, queryClient]);
+    }, [sourceUrl, selectedStyle, owner, t, queryClient]);
 
     // A plain <a download> with a data: URL does nothing on iOS Safari and
     // opens an error page in the installed PWA, so go through saveImage.
