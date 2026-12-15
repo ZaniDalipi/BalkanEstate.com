@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/liquid-glass-button';
-import { checkRange, parseWholeNumber } from './quickFilterSummary';
+import { checkRange, parseWholeNumber } from '../../../domain/quickFilterSummary';
 
 interface PriceQuickPanelProps {
   minPrice: number | null;

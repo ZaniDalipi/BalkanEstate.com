@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { t } from '@/src/features/developments/components/public/explorer/__tests__/i18nMock';
 import {
   bedsBathsSummary, checkRange, compactPrice, parseWholeNumber, priceSummary, propertyTypeSummary,
-} from './quickFilterSummary';
+} from '../domain/quickFilterSummary';
 
 describe('compactPrice', () => {
   it('shortens thousands and millions', () => {

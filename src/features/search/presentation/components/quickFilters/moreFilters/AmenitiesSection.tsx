@@ -5,7 +5,7 @@ import { ChevronDownIcon } from '@/constants';
 import FeatureTile from './FeatureTile';
 import FilterCheckbox from './FilterCheckbox';
 import SectionTitle from './SectionTitle';
-import { AMENITIES_SHOWN, AMENITY_FIELDS, TOUR_360_FIELD, VIEW_CHOICES } from './moreFilterFields';
+import { AMENITIES_SHOWN, AMENITY_FIELDS, TOUR_360_FIELD, VIEW_CHOICES } from '../../../../domain/moreFilterFields';
 
 interface AmenitiesSectionProps {
   filters: Filters;

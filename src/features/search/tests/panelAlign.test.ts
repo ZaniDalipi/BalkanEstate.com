@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { opensLeftward } from './panelAlign';
+import { opensLeftward } from '../domain/panelAlign';
 
 describe('opensLeftward', () => {
   it('opens rightwards when the panel fits', () => {

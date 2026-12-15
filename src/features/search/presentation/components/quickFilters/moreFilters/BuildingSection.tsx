@@ -1,11 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EnergyRating, Filters, FurnishingStatus, HeatingType, Orientation, PropertyCondition } from '@/types';
-import { ORIENTATION_OPTIONS } from '../../filters/orientationOptions';
+import { ORIENTATION_OPTIONS } from '../../../../domain/filterOptions';
 import FilterSelect from './FilterSelect';
 import RangeFields from './RangeFields';
 import SectionTitle from './SectionTitle';
-import { PARKING_CHOICES } from './moreFilterFields';
+import { PARKING_CHOICES } from '../../../../domain/moreFilterFields';
 
 interface BuildingSectionProps {
   filters: Filters;

@@ -29,8 +29,7 @@ import { paths } from '@/src/app/router/paths';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import ListCollapseTab from '@/src/features/search/splitView/ListCollapseTab';
 import MapSearchDock from '@/src/features/search/splitView/MapSearchDock';
-import QuickFilterBar from '@/src/features/search/quickFilters/QuickFilterBar';
-import { RENTAL_QUICK_TYPES } from '@/src/features/search/quickFilters/quickFilterTypes';
+import { QuickFilterBar, RENTAL_QUICK_TYPES } from '@/src/features/search';
 import { useListCollapse } from '@/src/features/search/splitView/useListCollapse';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/features/search/splitView/listCollapse';
 

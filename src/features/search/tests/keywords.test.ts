@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addKeywords, MAX_KEYWORDS } from './keywords';
+import { addKeywords, MAX_KEYWORDS } from '../domain/keywords';
 
 describe('addKeywords', () => {
   it('adds each comma-separated word, trimmed', () => {

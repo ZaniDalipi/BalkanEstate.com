@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/constants';
 import SectionTitle from './SectionTitle';
-import { addKeywords } from './keywords';
+import { addKeywords } from '../../../../domain/keywords';
 
 interface KeywordsFieldProps {
   keywords: string[];

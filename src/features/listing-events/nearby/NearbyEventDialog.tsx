@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { decodeHtmlEntities } from '@/src/shared/utils/sanitize';
 import EventIcon from '../components/EventIcon';
 import { eventWhen } from '../utils/eventFormat';

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
 import FilterSelect from './FilterSelect';
 import SectionTitle from './SectionTitle';
-import { DISTANCE_FIELDS, DISTANCE_KM } from './moreFilterFields';
+import { DISTANCE_FIELDS, DISTANCE_KM } from '../../../../domain/moreFilterFields';
 
 interface DistanceSectionProps {
   filters: Filters;

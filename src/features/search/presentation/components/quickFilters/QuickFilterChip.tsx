@@ -1,9 +1,9 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronDownIcon } from '@/constants';
-import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { GLASS_SURFACE } from './quickFilterStyles';
-import { opensLeftward } from './panelAlign';
+import { opensLeftward } from '../../../domain/panelAlign';
 
 interface QuickFilterChipProps {
   /** The filter's name, shown while nothing is chosen ("Price"). */

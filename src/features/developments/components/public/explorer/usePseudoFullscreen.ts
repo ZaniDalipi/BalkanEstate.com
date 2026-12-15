@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useEscapeLayer } from './useEscapeLayer';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 
 /**
  * "Full screen" without the Fullscreen API: the stage becomes `fixed inset-0`

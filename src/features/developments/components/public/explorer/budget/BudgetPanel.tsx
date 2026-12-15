@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import type { PublicUnit } from '../../../../types';
 import { matchBudget, type PriceReference } from '../../../../utils/budgetMatch';
-import { useEscapeLayer } from '../useEscapeLayer';
+import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { BudgetForm } from './BudgetForm';
 import { BudgetResults } from './BudgetResults';
 

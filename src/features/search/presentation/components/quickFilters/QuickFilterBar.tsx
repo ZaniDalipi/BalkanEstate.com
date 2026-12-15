@@ -6,9 +6,9 @@ import QuickFilterChip from './QuickFilterChip';
 import PriceQuickPanel from './PriceQuickPanel';
 import BedsBathsQuickPanel from './BedsBathsQuickPanel';
 import PropertyTypeQuickPanel from './PropertyTypeQuickPanel';
-import { bedsBathsSummary, priceSummary, propertyTypeSummary } from './quickFilterSummary';
+import { bedsBathsSummary, priceSummary, propertyTypeSummary } from '../../../domain/quickFilterSummary';
 import MoreFiltersPanel from './moreFilters/MoreFiltersPanel';
-import { countMoreFilters } from './moreFilters/moreFilterFields';
+import { countMoreFilters } from '../../../domain/moreFilterFields';
 
 type QuickFilter = 'price' | 'bedsBaths' | 'propertyType' | 'more';
 

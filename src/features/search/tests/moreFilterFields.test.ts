@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { initialFilters } from '@/types';
-import { countMoreFilters } from './moreFilterFields';
-import { SALE_QUICK_TYPES } from '../quickFilterTypes';
+import { countMoreFilters } from '../domain/moreFilterFields';
+import { SALE_QUICK_TYPES } from '../domain/quickFilterTypes';
 
 describe('countMoreFilters', () => {
   it('is zero for untouched filters', () => {

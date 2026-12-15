@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Property, ChatMessage, AiSearchQuery, Filters, SellerType, FurnishingStatus, HeatingType, PropertyCondition, ViewType, EnergyRating, Orientation } from '@/types';
 import { amenityAlternatives, amenityLabel } from '@/utils/amenityMatch';
 import { bedroomOptionLabel } from '@/utils/bedroomFilter';
-import { ORIENTATION_OPTIONS } from '../filters/orientationOptions';
+import { ORIENTATION_OPTIONS } from '../domain/filterOptions';
 import PropertyCard from '@/src/features/property-details/components/PropertyCard';
 import HighlightedPropertiesSection from '@/src/features/property-details/components/HighlightedPropertiesSection';
 import { SearchIcon, XMarkIcon, BellIcon, ChevronUpIcon, ChevronDownIcon, PencilIcon, XCircleIcon, MapPinIcon, SpinnerIcon } from '@/constants';

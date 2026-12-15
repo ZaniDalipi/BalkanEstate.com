@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { checkRange, parseWholeNumber } from '../quickFilterSummary';
+import { checkRange, parseWholeNumber } from '../../../../domain/quickFilterSummary';
 
 interface RangeFieldsProps {
   title: string;

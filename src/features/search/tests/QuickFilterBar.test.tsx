@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { initialFilters, type Filters } from '@/types';
 import { applyFilterPatch } from '@/utils/bedroomFilter';
-import QuickFilterBar from './QuickFilterBar';
+import QuickFilterBar from '../presentation/components/quickFilters/QuickFilterBar';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 

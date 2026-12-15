@@ -5,7 +5,7 @@ import { choiceClass } from '../quickFilterStyles';
 import FilterCheckbox from './FilterCheckbox';
 import FilterSelect from './FilterSelect';
 import SectionTitle from './SectionTitle';
-import { LISTED_WITHIN, PRICE_INCREASED_FIELD, PRICE_REDUCED_FIELD } from './moreFilterFields';
+import { LISTED_WITHIN, PRICE_INCREASED_FIELD, PRICE_REDUCED_FIELD } from '../../../../domain/moreFilterFields';
 
 interface ListingSectionProps {
   filters: Filters;

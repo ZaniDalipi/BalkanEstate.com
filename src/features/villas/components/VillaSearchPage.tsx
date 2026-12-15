@@ -31,7 +31,7 @@ import { paths } from '@/src/app/router/paths';
 import { SoftIcon, NavPicture } from '@/src/shared/illustrations';
 import ListCollapseTab from '@/src/features/search/splitView/ListCollapseTab';
 import MapSearchDock from '@/src/features/search/splitView/MapSearchDock';
-import QuickFilterBar from '@/src/features/search/quickFilters/QuickFilterBar';
+import { QuickFilterBar } from '@/src/features/search';
 import { useListCollapse } from '@/src/features/search/splitView/useListCollapse';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/features/search/splitView/listCollapse';
 
