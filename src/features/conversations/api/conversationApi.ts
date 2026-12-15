@@ -1,9 +1,9 @@
 // Conversations API module
 // Handles all messaging/conversation-related API calls
 
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 import type { Conversation, Message, Property } from '@/src/shared/types';
-import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { transformBackendProperty } from '@/src/features/properties';
 
 // --- Transformers ---
 

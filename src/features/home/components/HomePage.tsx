@@ -1,13 +1,14 @@
 import React, { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
+import { useSavedHomes, useSavedSearches } from '@/src/features/saved';
 import { SEO } from '@/src/components/seo';
 import { Property } from '@/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getProperties } from '@/src/features/properties/api/propertyApi';
-import { getAllAgents } from '@/src/features/agents/api/agentApi';
-import { getAgencies } from '@/src/features/agencies/api/agencyApi';
-import { getFeaturedCities } from '@/src/features/cities/api/cityApi';
+import { getProperties } from '@/src/features/properties';
+import { getAllAgents } from '@/src/features/agents';
+import { getAgencies } from '@/src/features/agencies';
+import { getFeaturedCities } from '@/src/features/cities';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
 import { generatePropertySlug } from '@/utils/slug';
 import HeroSection from './HeroSection';
@@ -24,7 +25,7 @@ import { navigate, localizePath } from '@/src/app/router/navigation';
 const StackedCards = lazy(() => import('@/src/components/ui/glass-cards').then(m => ({ default: m.StackedCards })));
 const HomeSpecialOffersSection = lazy(() => import('./HomeSpecialOffersSection'));
 const RecentlyViewedSection = lazy(() => import('./RecentlyViewedSection'));
-const HomeEventsSection = lazy(() => import('@/src/features/listing-events/components/HomeEventsSection'));
+const HomeEventsSection = lazy(() => import('@/src/features/listing-events/HomeEventsSection.lazy'));
 const TopAgentsSection = lazy(() => import('./TopAgentsSection'));
 const TopAgenciesSection = lazy(() => import('./TopAgenciesSection'));
 const CategoriesSection = lazy(() => import('./CategoriesSection'));
@@ -51,6 +52,8 @@ interface HomePageProps {
 const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
   const { t } = useTranslation(['home', 'common']);
   const { state, dispatch } = useAppContext();
+  const savedHomes = useSavedHomes();
+  const savedSearches = useSavedSearches();
   const [searchQuery, setSearchQuery] = useState('');
   const searchQueryRef = useRef(searchQuery);
 
@@ -270,8 +273,8 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
         <QuickAccessSection
           user={currentUser}
           onNavigate={handleNavigate}
-          savedSearchesCount={state.savedSearches.length}
-          savedHomesCount={state.savedHomes.length}
+          savedSearchesCount={savedSearches.length}
+          savedHomesCount={savedHomes.length}
           unreadMessagesCount={state.conversations.reduce(
             (acc, c) => acc + (c.buyerUnreadCount || 0) + (c.sellerUnreadCount || 0),
             0

@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export interface RecomputeResult {
   message: string;

@@ -10,11 +10,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const full = { id: 'p1', title: 'Full', auction: { startsAt: '2026-12-12T11:00:00.000Z', mode: 'in_person', location: 'Notary office, Skopje' } };
 const getProperty = vi.fn(async (_id: string) => full);
-vi.mock('@/src/features/properties/api', () => ({
+vi.mock('@/src/features/properties/data/propertyApi', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
   getProperty: (id: string) => getProperty(id),
-  propertyKeys: { detail: (id: string) => ['properties', 'detail', id] },
 }));
-vi.mock('@/src/features/seller/components/SellerDashboard', () => ({
+vi.mock('@/src/features/seller/presentation/pages/SellerDashboard', () => ({
   __esModule: true,
   default: ({ propertyToEdit }: { propertyToEdit?: { auction?: { location?: string } } }) => (
     <p>editing: {propertyToEdit?.auction?.location ?? 'no venue'}</p>

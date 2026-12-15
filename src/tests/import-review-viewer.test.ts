@@ -5,8 +5,8 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { useDraftViewer } from '@/src/features/listing-sources/hooks/useDraftViewer';
-import type { ImportedDraft } from '@/src/features/listing-sources/api/importReviewApi';
+import { useDraftViewer } from '@/src/features/listing-sources/presentation/hooks/useDraftViewer';
+import type { ImportedDraft } from '@/src/features/listing-sources/data/importReviewApi';
 
 const d = (id: string) => ({ id } as ImportedDraft);
 

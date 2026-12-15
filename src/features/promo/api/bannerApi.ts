@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { AdBanner, AdPage, AdPlacement } from '../types';
 
 interface PublicBannersResponse {

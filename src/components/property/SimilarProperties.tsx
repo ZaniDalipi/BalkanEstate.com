@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Property } from '@/types';
 import { useAppContext } from '@/context/AppContext';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
+import { PropertyCard } from '@/src/features/property-details';
 import { useTranslation } from 'react-i18next';
 
 interface SimilarPropertiesProps {

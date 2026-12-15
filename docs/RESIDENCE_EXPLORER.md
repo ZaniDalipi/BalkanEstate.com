@@ -117,7 +117,7 @@ API, the dashboard and the CSV export all use it.
 
 **Geometry.** Polygon validation is implemented twice, once on each side, and both
 copies are tested against the same fixture
-(`src/features/developments/utils/__fixtures__/polygon-cases.json`):
+(`src/shared/geo/__fixtures__/polygon-cases.json`):
 
 - client: `utils/polygonGeometry.ts`
 - server: `services/developments/hotspotGeometry.ts`
@@ -1215,7 +1215,7 @@ added it.
 - **Contract:** every refusal is `{ message, code, details: { field?, params? } }`.
   The English `message` is never shown.
   - Codes are listed, with their English text, in
-    `src/features/developments/utils/apiErrorText.ts`.
+    `src/features/developments/domain/apiErrorText.ts`.
   - Coupon refusals add `details.reason`: `unknown`, `inactive`, `notYetValid`,
     `expired`, `usedUp`, `alreadyUsed`, `minimum` (+ `min`), `otherPlan` or
     `notResidence`.

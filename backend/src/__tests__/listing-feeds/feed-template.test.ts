@@ -26,7 +26,7 @@ import { resolveLocation } from '../../services/listingAttributes/resolveLocatio
 import { feedCoverage } from '../../services/listingAttributes/feedCoverage';
 import type { IListingSource } from '../../models/ListingSource';
 
-const TEMPLATES = join(__dirname, '../../../../src/features/listing-sources/feedTemplate');
+const TEMPLATES = join(__dirname, '../../../../src/features/listing-sources/presentation/feedTemplate');
 const jsonTemplate = readFileSync(join(TEMPLATES, 'listings-template.json'), 'utf8');
 const xmlTemplate = readFileSync(join(TEMPLATES, 'listings-template.xml'), 'utf8');
 

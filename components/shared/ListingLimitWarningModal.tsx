@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from './Modal';
-import { useGameRewardStatus, type GameRewardCode } from '@/src/features/seller/hooks/useGameRewardStatus';
+import { useGameRewardStatus, type GameRewardCode } from '@/src/features/seller';
 
 // Game controller icon for play
 const GameIcon: React.FC<{ className?: string }> = ({ className }) => (

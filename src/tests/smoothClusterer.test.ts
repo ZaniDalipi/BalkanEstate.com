@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SuperClusterViewportAlgorithm, type AlgorithmInput } from '@googlemaps/markerclusterer';
-import { planClusterTransition, ViewportClusterAlgorithm } from '../features/map/utils/smoothClusterer';
+import { planClusterTransition, ViewportClusterAlgorithm } from '../features/map/presentation/dom/smoothClusterer';
 
 const c = (...members: string[]) => ({ members });
 

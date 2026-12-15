@@ -56,7 +56,7 @@ describe('interleaveInFeedAds', () => {
       node => React.isValidElement(node) && !String(node.key).includes('in-feed-ad'),
     );
     expect(keptCards).toHaveLength(30);
-    expect(keptCards.map(n => (React.isValidElement(n) ? n.props.children : null))).toEqual(
+    expect(keptCards.map(n => (React.isValidElement<{ children?: React.ReactNode }>(n) ? n.props.children : null))).toEqual(
       input.map(n => (React.isValidElement(n) ? n.props.children : null)),
     );
   });

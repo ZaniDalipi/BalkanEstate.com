@@ -1,0 +1,196 @@
+/* The villas page's card animations and luxury card styling (villa classes only). */
+/* ── Card entrance ── */
+@keyframes villaSlideUp {
+  0%   { opacity: 0; transform: translateY(30px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+.villa-card-fly {
+  opacity: 0;
+  animation: villaSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--card-delay, 0ms);
+}
+
+/* ── 3D magnetic tilt card with a persistent gilded-glow border ── */
+.villa-tilt-card {
+  transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition: transform 0.14s ease-out, box-shadow 0.4s ease;
+  will-change: transform;
+  /* resting state: fine gold hairline + soft warm glow */
+  box-shadow:
+    0 0 0 1px rgba(232,184,32,0.55),
+    0 10px 28px rgba(0,0,0,0.20),
+    0 0 22px rgba(232,184,32,0.16);
+}
+@keyframes villaGoldBreath {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(232,184,32,0.50), 0 10px 28px rgba(0,0,0,0.20), 0 0 20px rgba(232,184,32,0.14); }
+  50%      { box-shadow: 0 0 0 1px rgba(232,184,32,0.70), 0 10px 30px rgba(0,0,0,0.22), 0 0 30px rgba(232,184,32,0.26); }
+}
+.villa-tilt-card { animation: villaGoldBreath 4.2s ease-in-out infinite; }
+.luxury-villa-card:hover.villa-tilt-card,
+.luxury-villa-card:hover .villa-tilt-card {
+  animation: none;
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.40),
+    0 0 0 1.5px rgba(232,184,32,0.95),
+    0 0 44px rgba(232,184,32,0.42),
+    0 0 80px rgba(232,184,32,0.22);
+}
+
+/* ── Media clip ──
+   The card is a 3D-transformed element (.villa-tilt-card), and WebKit does
+   not clip transformed descendants to a transformed ancestor's rounded
+   overflow box. That let the parallax layer — and PropertyImage's blurred
+   scale(1.5) backdrop — paint outside the card on iOS. clip-path is
+   honoured in that situation, so the media gets its own clip that matches
+   the card's 1rem radius. */
+.villa-img-clip {
+  clip-path: inset(0 round 1rem);
+  -webkit-clip-path: inset(0 round 1rem);
+}
+
+/* ── Image cross-fade layers ── */
+.villa-img-layer {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ── Opting the card's small controls out of the global touch-target rule ──
+   index.html sets button { min-height: 44px } under (pointer: coarse).
+   That rule is unlayered, so it beats every Tailwind utility — those live
+   in @layer utilities, and layered styles always lose to unlayered ones no
+   matter how specific they are. min-h-0 in the markup therefore does
+   nothing, and on phones the indicators stretched into tall white bars and
+   the heart into an oval. These selectors are unlayered too, and a class
+   out-specifies a bare element, so they win. Only the floor is lifted here
+   — the elements' own sizes stay in the markup. */
+.villa-dots button,
+.villa-nav-arrow,
+.villa-fav-btn {
+  min-height: 0;
+}
+
+/* Arrows reveal on hover, which touch devices never fire. Rather than
+   leaving them invisible-but-tappable there, they are shown permanently and
+   sized up to a proper thumb target: on a phone the dots and a swipe were
+   otherwise the only way through the gallery. Unlayered, so these win over
+   the opacity/size utilities in the markup without !important. */
+@media (hover: none), (pointer: coarse) {
+  .villa-nav-arrow {
+    opacity: 1;
+    width: 36px;
+    height: 36px;
+    background: rgba(0,0,0,0.45);
+  }
+  .villa-nav-arrow svg { width: 16px; height: 16px; }
+  /* Clear of the 24px dot row above and the CTA in the middle. */
+  .villa-nav-arrow-prev { left: 8px; }
+  .villa-nav-arrow-next { right: 8px; }
+}
+
+/* ── Parallax image layer ── */
+.villa-img-wrap {
+  transform: translate(var(--imgX,0px), var(--imgY,0px)) scale(1.0);
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.luxury-villa-card:hover .villa-img-wrap {
+  transform: translate(var(--imgX,0px), var(--imgY,0px)) scale(1.09);
+}
+
+/* ── Cursor specular highlight ── */
+.villa-specular {
+  background: radial-gradient(
+    ellipse 55% 55% at var(--mx,50%) var(--my,50%),
+    rgba(255,215,80,0.13) 0%,
+    rgba(255,165,0,0.05) 40%,
+    transparent 65%
+  );
+  transition: background 0.08s linear;
+  mix-blend-mode: screen;
+}
+
+/* ── SVG gold border trace ── */
+@keyframes borderTrace {
+  0%   { stroke-dashoffset: 1; opacity: 0; }
+  8%   { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.villa-border-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.luxury-villa-card:hover .villa-border-trace {
+  animation: borderTrace 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ── Price tag ── */
+.villa-price-tag {
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,165,0,0.2);
+}
+
+/* ── "Reserve" CTA — solid & high-contrast so the label is always legible ── */
+.villa-cta-btn {
+  background: rgba(20,16,9,0.9) !important;
+  color: #ffffff;
+  border-color: rgba(255,231,166,0.65) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.2s ease;
+}
+.villa-cta-btn:hover {
+  background: rgba(20,16,9,0.98) !important;
+}
+
+/* ── Chip reveal ── */
+.luxury-chip {
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* The CTA and chips are hidden until hover only where hovering is possible.
+   On touch there is no hover, so they must be visible and tappable — they
+   used to be opacity:0 forever, making "Request to Book" unreachable. */
+@media (hover: hover) and (pointer: fine) {
+  .villa-cta-btn {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  .luxury-villa-card:hover .villa-cta-btn,
+  .luxury-villa-card:focus-within .villa-cta-btn {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .luxury-chip {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .luxury-villa-card:hover .luxury-chip,
+  .luxury-villa-card:focus-within .luxury-chip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ── Respect the OS "reduce motion" setting ──
+   The card carries a permanent breathing glow plus parallax, specular and
+   fly-in animations; all of them are decorative. */
+@media (prefers-reduced-motion: reduce) {
+  .villa-card-fly,
+  .villa-tilt-card,
+  .villa-border-trace,
+  .villa-img-wrap,
+  .villa-img-layer,
+  .villa-cta-btn,
+  .luxury-chip {
+    animation: none !important;
+    /* !important also overrides the per-layer inline fade timing */
+    transition: none !important;
+  }
+  .villa-card-fly { opacity: 1; }
+  .villa-tilt-card { transform: none; }
+  .luxury-villa-card:hover .villa-img-wrap { transform: none; }
+  .villa-specular { display: none; }
+}

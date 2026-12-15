@@ -47,6 +47,8 @@ export type SellerType = 'any' | 'agent' | 'private';
 // --- Data Models ---
 
 export interface Seller {
+    /** The seller's user id, when the API includes it. */
+    id?: string;
     type: 'agent' | 'private';
     name: string;
     avatarUrl?: string;
@@ -96,7 +98,7 @@ export interface User {
     lng?: number;
     agencyName?: string;
     agentId?: string;
-    agencyId?: string; // Agency ID for agents
+    agencyId?: string | null; // Agency ID for agents; null right after leaving an agency
     licenseNumber?: string;
     licenseVerified?: boolean;
     licenseVerificationDate?: Date;
@@ -228,6 +230,8 @@ export interface Agent extends User {
 
 export interface Agency {
     _id: string;
+    /** Obfuscated id from the API's toJSON (most responses send both). */
+    id?: string;
     slug?: string;
     name: string;
     description?: string;
@@ -911,8 +915,6 @@ export interface AppState {
     isAuthenticated: boolean;
     isLoadingUserData: boolean;
     currentUser: User | null;
-    savedSearches: SavedSearch[];
-    savedHomes: Property[];
     comparisonList: string[]; // array of property IDs
     conversations: Conversation[];
     activeConversationId: string | null;
@@ -955,11 +957,7 @@ export type AppAction =
     | { type: 'PROPERTIES_SUCCESS', payload: Property[] }
     | { type: 'PROPERTIES_ERROR', payload: string }
     | { type: 'USER_DATA_LOADING' }
-    | { type: 'USER_DATA_SUCCESS', payload: { savedHomes: Property[], savedSearches: SavedSearch[], conversations: Conversation[] } }
-    | { type: 'ADD_SAVED_SEARCH', payload: SavedSearch }
-    | { type: 'UPDATE_SAVED_SEARCH', payload: SavedSearch }
-    | { type: 'REMOVE_SAVED_SEARCH', payload: string }
-    | { type: 'TOGGLE_SAVED_HOME', payload: Property }
+    | { type: 'USER_DATA_SUCCESS', payload: { conversations: Conversation[] } }
     | { type: 'ADD_TO_COMPARISON', payload: string }
     | { type: 'REMOVE_FROM_COMPARISON', payload: string }
     | { type: 'CLEAR_COMPARISON' }
@@ -986,12 +984,10 @@ export type AppAction =
     | { type: 'SET_ACTIVE_DISCOUNT', payload: { proYearly: number; proMonthly: number; enterprise: number; code?: string; validUntil?: string; } | null }
     | { type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: boolean }
     | { type: 'TOGGLE_DISCOUNT_GAME', payload: boolean }
-    | { type: 'UPDATE_SAVED_SEARCH_ACCESS_TIME', payload: { searchId: string; seenPropertyIds?: string[] } }
     | { type: 'SET_PENDING_REDIRECT', payload: AppView | null }
     | { type: 'SET_PENDING_EMAIL_VERIFICATION', payload: string | null }
     | { type: 'SHOW_ALERT', payload: { type: 'error' | 'warning' | 'success' | 'info'; title: string; message: string } }
     | { type: 'HIDE_ALERT' }
-    | { type: 'CLEAR_ALL_SAVED_SEARCHES' }
     | { type: 'SET_CURRENT_USER', payload: User }
     | { type: 'SESSION_EXPIRED' }
     | { type: 'HIDE_SESSION_EXPIRED_MODAL' };

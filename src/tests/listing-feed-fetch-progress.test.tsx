@@ -15,11 +15,10 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en', changeLanguage: vi.fn() },
   }),
 }));
-vi.mock('@/shared/hooks/useSocket', () => ({ useSocket: () => null }));
 
 const startPreview = vi.fn();
 const getJob = vi.fn();
-vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
+vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   startMyListingSourcePreview: (...args: unknown[]) => startPreview(...args),
   getMyListingSourcePreviewJob: (...args: unknown[]) => getJob(...args),
   confirmMyListingSourceImport: vi.fn(),
@@ -29,9 +28,9 @@ vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
 import {
   ListingIngestProgressProvider,
   useListingIngestProgressContext,
-} from '@/src/features/listing-sources/context/ListingIngestProgressContext';
-import PreviewFetchProgress from '@/src/features/listing-sources/components/PreviewFetchProgress';
-import { previewProgress } from '@/src/features/listing-sources/utils/previewProgress';
+} from '@/src/features/listing-sources/presentation/context/ListingIngestProgressContext';
+import PreviewFetchProgress from '@/src/features/listing-sources/presentation/components/PreviewFetchProgress';
+import { previewProgress } from '@/src/features/listing-sources/domain/previewProgress';
 
 const base = { jobId: 'job-1', sourceId: 'src-1', startedAt: 0 };
 

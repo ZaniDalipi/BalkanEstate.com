@@ -6,7 +6,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import type { ResidenceCode } from '../../../api/residenceCodeAdminApi';
 import { ResidencesAdmin } from '../ResidencesAdmin';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const api = vi.hoisted(() => ({
   listResidenceCodes: vi.fn(),

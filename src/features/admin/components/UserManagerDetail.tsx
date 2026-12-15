@@ -7,7 +7,7 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { User, UserEditForm } from './useUserManager';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { approveLicense, rejectLicense } from '../api/adminApi';
 import { useUpdateUserListingCounter, useUpdateUserListingLimit } from '../hooks/useAdminData';

@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type { MarketDeal, MarketHub, MarketPageResult, PriceTable } from '../types';
 import { isMarketHub, isMarketPageData, isPriceTable, notFoundResult } from '../utils/marketApiResult';
 

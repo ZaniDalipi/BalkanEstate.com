@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`notification center > lists the notifications when opened 1`] = `"3common:notificationscommon:markAllReadPrice dropFlat is cheapercommon:time.minutesAgoViewWelcomeHellocommon:time.daysAgocommon:viewAll"`;
+
+exports[`notification center > loads the unread count and the recent check on mount 1`] = `
+[
+  [
+    "/notifications/unread-count",
+    {
+      "encryptResponse": true,
+      "requiresAuth": true,
+    },
+  ],
+  [
+    "/notifications?limit=5",
+    {
+      "encryptResponse": true,
+      "requiresAuth": true,
+    },
+  ],
+]
+`;

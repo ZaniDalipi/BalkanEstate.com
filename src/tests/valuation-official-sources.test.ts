@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { COUNTRY_MARKET_REFERENCES } from '../features/valuation/data/officialMarketData';
+import { COUNTRY_MARKET_REFERENCES } from '../features/valuation/domain/marketReference';
 
 describe('valuation official sources', () => {
   it('links only to https pages', () => {

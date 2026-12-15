@@ -2,10 +2,10 @@
  * Server-side hotspot geometry validation for the interactive building
  * explorer. The last word on what polygon gets stored.
  *
- * A mirror of `src/features/developments/utils/polygonGeometry.ts` on the
+ * A mirror of `src/shared/geo/polygonGeometry.ts` on the
  * client — the backend compiles from its own rootDir and cannot import it.
  * Both copies run the cases in
- * `src/features/developments/utils/__fixtures__/polygon-cases.json`, so a rule
+ * `src/shared/geo/__fixtures__/polygon-cases.json`, so a rule
  * changed on one side and not the other fails a test instead of letting the
  * editor save shapes the server rejects (or worse, accept shapes the client
  * refuses to draw).

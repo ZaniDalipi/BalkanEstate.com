@@ -1,5 +1,5 @@
 /** Claiming the site's first super admin role from the admin panel. */
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export interface SuperAdminStatus {
   superAdminCount: number;

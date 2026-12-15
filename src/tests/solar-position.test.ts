@@ -4,7 +4,7 @@ import {
   getLocalSunTimes,
   guessBalkanTimeZone,
   zonedDateAtHour,
-} from '../features/map/utils/solarPosition';
+} from '../features/map/domain/solarPosition';
 
 // Belgrade, reference values from timeanddate.com / NOAA
 const BELGRADE = { lat: 44.8125, lng: 20.4612 };

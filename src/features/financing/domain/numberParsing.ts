@@ -9,7 +9,7 @@
  */
 export type NumberKind = 'amount' | 'rate' | 'integer';
 
-const STRIP = /[\s  '’€]|eur/gi;
+const STRIP = /[\s\u00A0\u202F'\u2019\u20AC]|eur/gi;
 
 export function parseLocaleNumber(raw: string, kind: NumberKind = 'amount'): number | null {
   const text = raw.replace(STRIP, '');

@@ -20,7 +20,8 @@ import {
     MEASURED_ATTRIBUTES,
 } from '@/shared/property/typeAttributes';
 import { validateTypeAttributes, MAX_ATTRIBUTE_AREA } from '@/shared/utils/validation';
-import { transformBackendProperty, transformToBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { transformBackendProperty } from '@/src/features/properties/domain/propertyFromRecord';
+import { transformToBackendProperty } from '@/src/features/properties/domain/propertyToRecord';
 import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/controllers/propertyController';
 import { normalizeTypeAttributes } from '@/backend/src/config/typeAttributes';
 import { sanitizeProperty } from '@/backend/src/utils/responseSanitizer';
@@ -38,7 +39,7 @@ const commonFields = {
 
 /** Run one listing through form → API → database → API → page. */
 const walkTheChain = (formState: Record<string, unknown>) => {
-    const submitted = stripAttributesForType(formState.propertyType, { ...commonFields, ...formState });
+    const submitted = stripAttributesForType(formState.propertyType, { ...commonFields, ...formState } as Record<string, unknown>);
     const requestBody = transformToBackendProperty(submitted as unknown as Property);
 
     const sanitizedBody: Record<string, unknown> = {};

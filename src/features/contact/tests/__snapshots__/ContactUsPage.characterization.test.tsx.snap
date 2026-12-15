@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`contact page > goes home from the back button and to help pages from quick help 1`] = `
+[
+  [
+    "/",
+  ],
+  [
+    "/how-it-works",
+  ],
+  [
+    "/privacy",
+  ],
+]
+`;
+
+exports[`contact page > shows the same text and links > links 1`] = `
+[
+  "mailto:contact@balkanestateai.com",
+  "tel:+38971967915",
+  "https://wa.me/38971967915",
+  "viber://chat?number=38971967915",
+  "/en/about",
+  "/en/privacy",
+  "/en/terms",
+  "/en/cookies",
+  "/en/refund",
+  "/en/contact",
+  "mailto:contact@balkanestateai.com",
+]
+`;
+
+exports[`contact page > shows the same text and links 1`] = `"common:backcontact:titlecontact:subtitlecontact:form.headingcontact:form.name *contact:form.email *contact:form.phone🇽🇰 +383🇦🇱 +355🇷🇸 +381🇲🇰 +389🇧🇦 +387🇲🇪 +382🇭🇷 +385🇸🇮 +386🇧🇬 +359🇷🇴 +40🇬🇷 +30──────────🇦🇫 +93🇦🇷 +54🇦🇺 +61🇦🇹 +43🇧🇭 +973🇧🇩 +880🇧🇾 +375🇧🇪 +32🇧🇷 +55🇨🇦 +1🇨🇱 +56🇨🇳 +86🇨🇴 +57🇨🇷 +506🇨🇾 +357🇨🇿 +420🇩🇰 +45🇪🇬 +20🇪🇪 +372🇫🇮 +358🇫🇷 +33🇩🇪 +49🇬🇭 +233🇭🇰 +852🇭🇺 +36🇮🇸 +354🇮🇳 +91🇮🇩 +62🇮🇷 +98🇮🇶 +964🇮🇪 +353🇮🇱 +972🇮🇹 +39🇯🇵 +81🇯🇴 +962🇰🇿 +7🇰🇪 +254🇰🇷 +82🇰🇼 +965🇱🇻 +371🇱🇧 +961🇱🇹 +370🇱🇺 +352🇲🇾 +60🇲🇹 +356🇲🇽 +52🇲🇩 +373🇲🇦 +212🇳🇱 +31🇳🇿 +64🇳🇬 +234🇳🇴 +47🇴🇲 +968🇵🇰 +92🇵🇪 +51🇵🇭 +63🇵🇱 +48🇵🇹 +351🇶🇦 +974🇷🇺 +7🇸🇦 +966🇸🇬 +65🇸🇰 +421🇿🇦 +27🇪🇸 +34🇸🇪 +46🇨🇭 +41🇹🇭 +66🇹🇷 +90🇺🇦 +380🇦🇪 +971🇬🇧 +44🇺🇸 +1🇻🇪 +58🇻🇳 +84contact:subjects.generalcontact:subjects.buyingcontact:subjects.sellingcontact:subjects.agencycontact:subjects.supportcontact:subjects.partnershipcontact:subjects.advertisingcontact:form.subject *contact:form.message *0/2000contact:form.submitformSubmit.shortcutPrefix Ctrl + Entercontact:form.privacyNotecontact:info.headingcontact:info.emailcontact@balkanestateai.comcontact:info.phone+389 71 967 915contact:info.locationcontact:info.locationValuecontact:info.hourscontact:info.hoursValuecontact:quickHelp.heading•contact:quickHelp.howItWorks•contact:quickHelp.pricing•contact:quickHelp.findAgent•contact:quickHelp.privacycontact:whatsapp.titlecontact:whatsapp.subtitlecontact:viber.titlecontact:viber.subtitleBalkanEstate AIfooter:links.aboutfooter:legal.privacyPolicyfooter:legal.termsOfServicefooter:legal.cookiePolicyfooter:legal.refundPolicyfooter:links.contactUscontact@balkanestateai.com© 2026 BalkanEstate AI. footer:legal.allRightsReserved"`;

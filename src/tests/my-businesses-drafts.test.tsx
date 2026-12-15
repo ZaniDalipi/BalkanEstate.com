@@ -11,7 +11,7 @@ import {
   businessEditDraftKey,
   readBusinessCreateDraft,
   readBusinessEditDrafts,
-} from '../features/business-directory/utils/businessDrafts';
+} from '../features/business-directory/presentation/components/drafts/businessDrafts';
 
 const navigate = vi.fn();
 const confirm = vi.fn();
@@ -21,12 +21,12 @@ vi.mock('@/src/app/router/navigation', () => ({ navigate: (...a: unknown[]) => n
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: { id: 'u1' } }, dispatch: vi.fn() }) }));
 vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({ confirm }) }));
 vi.mock('@/src/shared/hooks/useNotification', () => ({ useNotification: () => ({ success: vi.fn(), error: vi.fn() }) }));
-vi.mock('@/src/features/business-directory/hooks', () => ({
+vi.mock('@/src/features/business-directory/presentation/hooks', () => ({
   useMyBusinessListings: () => ({ listings, isLoading: false, error: null, refetch: vi.fn() }),
   useDeleteBusinessListing: () => ({ deleteListing: vi.fn() }),
 }));
 
-import MyBusinessListings from '../../components/shared/MyBusinessListings';
+import MyBusinessListings from '@/src/features/business-directory/MyBusinessListings.lazy';
 
 class MemoryStorage implements Storage {
   private items = new Map<string, string>();

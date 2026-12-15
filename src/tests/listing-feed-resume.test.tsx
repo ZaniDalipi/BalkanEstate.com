@@ -16,8 +16,8 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-import { resumeOffers } from '@/src/features/listing-sources/utils/resumeOffers';
-import ResumeBanner from '@/src/features/listing-sources/components/ResumeBanner';
+import { resumeOffers } from '@/src/features/listing-sources/domain/resumeOffers';
+import ResumeBanner from '@/src/features/listing-sources/presentation/components/ResumeBanner';
 
 const interrupted = { status: 'interrupted' as const, found: 872, read: 340, limit: 100, newOnly: true };
 

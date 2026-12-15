@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { useDebouncedValue } from '@/src/features/developments/hooks/useDebouncedValue';
-import { useApiErrorText } from '@/src/features/developments/hooks/useApiErrorText';
+import { useDebouncedValue } from '@/src/features/developments';
+import { useApiErrorText } from '@/src/features/developments';
 import type { CreatedResidenceCodes, ResidenceCodeFilter } from '../../../api/residenceCodeAdminApi';
 import { useResidenceCodeActions, useResidenceCodes } from '../../../hooks/useResidenceCodes';
 import { CreateCodesForm } from './CreateCodesForm';

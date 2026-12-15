@@ -14,7 +14,7 @@ import { optimizeImageUrl, imageSrcSet, getPropertyImagePlaceholder } from '../.
 import PhotoSpotMarker, { PHOTO_SPOT_SIZE } from './PhotoSpotMarker';
 import { getFloorPlans, spotFloor } from '@/shared/utils/floorplans';
 import { getGallerySources, warmGallery, shouldCoverFrame, GALLERY_QUALITY } from '../../../config/galleryImages';
-import AdSlot from '@/src/features/promo/components/Slot';
+import { Slot as AdSlot } from '@/src/features/promo';
 import { LiquidGlassSwitch } from '../ui/LiquidGlassSwitch';
 import { useMediaQuery } from '@/src/hooks/useMediaQuery';
 import { buildGalleryImages, groupGalleryImagesByTag, IMAGE_TAG_ICONS } from '@/shared/property/galleryImages';

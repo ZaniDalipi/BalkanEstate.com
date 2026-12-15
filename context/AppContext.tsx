@@ -1,6 +1,6 @@
 import React, { createContext, useReducer, useContext, Dispatch, useCallback, useEffect, useRef, useMemo } from 'react';
 import { returnAfterSignIn } from '@/src/app/router/returnAfterSignIn';
-import { User, Property, SavedSearch, Conversation, AppState, AppAction, Filters, Message, AuthModalView, initialFilters, SearchPageState } from '../types';
+import { User, Property, Conversation, AppState, AppAction, Filters, Message, AuthModalView, initialFilters, SearchPageState } from '../types';
 import {
   checkAuth as apiCheckAuth,
   getMyData as apiGetMyData,
@@ -12,25 +12,23 @@ import {
   resetPassword as apiResetPassword,
   loginWithSocial as apiLoginWithSocial,
   getProperties as apiGetProperties,
-  toggleSavedHome as apiToggleSavedHome,
-  addSavedSearch as apiAddSavedSearch,
   createConversation as apiCreateConversation,
   deleteConversation as apiDeleteConversation,
   sendMessage as apiSendMessage,
   createListing as apiCreateListing,
   updateListing as apiUpdateListing,
-  updateUser as apiUpdateUser,
-  updateSavedSearchAccessTime as apiUpdateSavedSearchAccessTime
+  updateUser as apiUpdateUser
 } from '../services/apiService';
 import { MUNICIPALITY_DATA } from '../services/propertyService';
-import { socketService } from '../services/socketService';
-import { notificationService } from '../services/notificationService';
-import { tokenService, hasLikelyValidSession } from '../src/shared/api/tokenService';
+import { socketService } from '../src/infrastructure/realtime/socketService';
+import { notificationService } from '../src/features/notifications';
+import { tokenService, hasLikelyValidSession } from '../src/infrastructure/api/tokenService';
 import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';
 import { queryClient } from '../src/app/config/queryClient';
-import { refreshResidenceViews } from '../src/features/developments/api/refreshResidenceViews';
-import { propertyKeys } from '../src/features/properties/api/propertyKeys';
+import { propertyKeys } from '../src/features/properties';
+import { seedSavedLists, clearSavedLists } from '../src/features/saved';
+import { refreshResidenceViews } from '../src/features/developments';
 
 const initialSearchPageState: SearchPageState = {
     filters: initialFilters,
@@ -76,8 +74,6 @@ const initialState: AppState = {
   isAuthenticated: false,
   isLoadingUserData: false,
   currentUser: null,
-  savedSearches: [],
-  savedHomes: [],
   comparisonList: [],
   conversations: [],
   activeConversationId: null,
@@ -137,17 +133,6 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         return { ...state, isLoadingUserData: true };
     case 'USER_DATA_SUCCESS':
         return { ...state, ...action.payload, isLoadingUserData: false };
-    case 'ADD_SAVED_SEARCH':
-      return { ...state, savedSearches: [action.payload, ...state.savedSearches] };
-    case 'UPDATE_SAVED_SEARCH':
-      return { ...state, savedSearches: state.savedSearches.map(s => s.id === action.payload.id ? action.payload : s) };
-    case 'REMOVE_SAVED_SEARCH':
-      return { ...state, savedSearches: state.savedSearches.filter(s => s.id !== action.payload) };
-    case 'CLEAR_ALL_SAVED_SEARCHES':
-      return { ...state, savedSearches: [] };
-    case 'TOGGLE_SAVED_HOME':
-        const isSaved = state.savedHomes.some(p => p.id === action.payload.id);
-        return { ...state, savedHomes: isSaved ? state.savedHomes.filter(p => p.id !== action.payload.id) : [action.payload, ...state.savedHomes] };
     case 'ADD_TO_COMPARISON':
         if (state.comparisonList.length < 5 && !state.comparisonList.includes(action.payload)) return { ...state, comparisonList: [...state.comparisonList, action.payload] };
         return state;
@@ -157,7 +142,7 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         return { ...state, comparisonList: [] };
     case 'SET_AUTH_STATE':
         if (!action.payload.isAuthenticated) { // logging out
-            return { ...state, isAuthenticated: false, currentUser: null, savedHomes: [], savedSearches: [], conversations: [] };
+            return { ...state, isAuthenticated: false, currentUser: null, conversations: [] };
         }
         // logging in
         return { ...state, isAuthenticated: true, currentUser: action.payload.user, onboardingComplete: true, isLoadingUserData: true };
@@ -320,17 +305,6 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         return { ...state, isListingLimitWarningOpen: action.payload };
     case 'TOGGLE_DISCOUNT_GAME':
         return { ...state, isDiscountGameOpen: action.payload };
-    case 'UPDATE_SAVED_SEARCH_ACCESS_TIME':
-        return {
-            ...state,
-            savedSearches: state.savedSearches.map(s =>
-                s.id === action.payload.searchId ? {
-                    ...s,
-                    lastAccessed: Date.now(),
-                    seenPropertyIds: action.payload.seenPropertyIds || s.seenPropertyIds || []
-                } : s
-            ),
-        };
     case 'SET_PENDING_REDIRECT':
         return { ...state, pendingRedirect: action.payload };
     case 'SET_PENDING_EMAIL_VERIFICATION':
@@ -376,8 +350,6 @@ interface AppContextType {
     loginWithSocial: (provider: 'google' | 'apple') => void;
     handleOAuthCallback: (token: string, refreshToken?: string) => void;
     fetchProperties: (filters?: Filters) => Promise<void>;
-    toggleSavedHome: (property: Property) => Promise<void>;
-    addSavedSearch: (search: SavedSearch) => Promise<void>;
     createConversation: (propertyIdOrOptions: string | { propertyId?: string; sellerId?: string }) => Promise<Conversation>;
     deleteConversation: (conversationId: string) => Promise<void>;
     sendMessage: (conversationId: string, message: Message) => Promise<void>;
@@ -385,7 +357,6 @@ interface AppContextType {
     updateListing: (property: Property) => Promise<Property>;
     updateUser: (userData: Partial<User>) => Promise<User>;
     updateSearchPageState: (newState: Partial<SearchPageState>) => void;
-    updateSavedSearchAccessTime: (searchId: string, seenPropertyIds?: string[]) => Promise<void>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -393,6 +364,18 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
+
+  // The saved homes and searches come with the user's data and live in the
+  // query cache (the saved feature); conversations stay here for now.
+  const applyUserData = useCallback((userData: Awaited<ReturnType<typeof apiGetMyData>>) => {
+    seedSavedLists(queryClient, userData);
+    dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: userData.conversations } });
+  }, []);
+
+  // Signed out (sign-out, session expiry, a failed social sign-in): forget them.
+  useEffect(() => {
+    if (!state.isAuthenticated) clearSavedLists(queryClient);
+  }, [state.isAuthenticated]);
 
   const checkAuthStatus = useCallback(async () => {
     const hasSession = hasLikelyValidSession();
@@ -420,7 +403,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (user) {
         dispatch({ type: 'USER_DATA_LOADING' });
         const userData = await apiGetMyData();
-        dispatch({ type: 'USER_DATA_SUCCESS', payload: userData });
+        applyUserData(userData);
 
         // Connect to WebSocket with user ID
         const token = tokenService.getAccessToken();
@@ -439,7 +422,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
     dispatch({ type: 'USER_DATA_LOADING' });
     const userData = await apiGetMyData();
-    dispatch({ type: 'USER_DATA_SUCCESS', payload: userData });
+    applyUserData(userData);
 
     // Connect to WebSocket for real-time chat
     const token = tokenService.getAccessToken();
@@ -489,7 +472,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const user = await apiSignup(email, pass, options);
     sessionStorage.setItem('balkanestate_just_authed', 'true');
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
-    dispatch({ type: 'USER_DATA_SUCCESS', payload: { savedHomes: [], savedSearches: [], conversations: [] } });
+    clearSavedLists(queryClient);
+    dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: [] } });
 
     // Connect to WebSocket for real-time chat
     const token = tokenService.getAccessToken();
@@ -549,7 +533,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
     dispatch({ type: 'USER_DATA_LOADING' });
     const userData = await apiGetMyData();
-    dispatch({ type: 'USER_DATA_SUCCESS', payload: userData });
+    applyUserData(userData);
     return user;
   }, []);
 
@@ -585,7 +569,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
         // Fetch additional user data
         const userData = await apiGetMyData();
-        dispatch({ type: 'USER_DATA_SUCCESS', payload: userData });
+        applyUserData(userData);
 
         // Back to the page the sign-in window was opened over.
         returnAfterSignIn();
@@ -598,7 +582,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       tokenService.clearTokens();
       dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
       dispatch({ type: 'AUTH_CHECK_COMPLETE', payload: { isAuthenticated: false, user: null } });
-      dispatch({ type: 'USER_DATA_SUCCESS', payload: { savedHomes: [], savedSearches: [], conversations: [] } });
+      clearSavedLists(queryClient);
+      dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: [] } });
     }
   }, []);
 
@@ -610,30 +595,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } catch (e: any) {
           dispatch({ type: 'PROPERTIES_ERROR', payload: e.message || 'Failed to fetch properties.'});
       }
-  }, []);
-
-  // Use a ref to read savedHomes without making toggleSavedHome depend on it.
-  // This keeps toggleSavedHome stable across renders, preventing the entire context
-  // value from being recreated when savedHomes changes (which would cause all
-  // context subscribers to re-render).
-  const savedHomesRef = useRef(state.savedHomes);
-  savedHomesRef.current = state.savedHomes;
-
-  const toggleSavedHome = useCallback(async (property: Property) => {
-    const isSaved = savedHomesRef.current.some(p => p.id === property.id);
-    // Optimistic update: update UI immediately before API call
-    dispatch({ type: 'TOGGLE_SAVED_HOME', payload: property });
-    try {
-      await apiToggleSavedHome(property.id, isSaved);
-    } catch {
-      // Revert on API failure
-      dispatch({ type: 'TOGGLE_SAVED_HOME', payload: property });
-    }
-  }, []);
-
-  const addSavedSearch = useCallback(async (search: SavedSearch) => {
-    const newSearch = await apiAddSavedSearch(search);
-    dispatch({ type: 'ADD_SAVED_SEARCH', payload: newSearch });
   }, []);
 
   const createConversation = useCallback(async (propertyIdOrOptions: string | { propertyId?: string; sellerId?: string }) => {
@@ -695,11 +656,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const updateSearchPageState = useCallback((newState: Partial<SearchPageState>) => {
     dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload: newState });
-  }, []);
-
-  const updateSavedSearchAccessTime = useCallback(async (searchId: string, seenPropertyIds?: string[]) => {
-    await apiUpdateSavedSearchAccessTime(searchId, seenPropertyIds);
-    dispatch({ type: 'UPDATE_SAVED_SEARCH_ACCESS_TIME', payload: { searchId, seenPropertyIds } });
   }, []);
 
   // Set up session expired callback for proactive token refresh
@@ -809,8 +765,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Memoize context value to prevent unnecessary re-renders.
   // All callbacks are already useCallback-stable, so the value only changes when state changes.
   const value = useMemo(() => ({
-    state, dispatch, checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, toggleSavedHome, addSavedSearch, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState, updateSavedSearchAccessTime
-  }), [state, dispatch, checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, toggleSavedHome, addSavedSearch, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState, updateSavedSearchAccessTime]);
+    state, dispatch, checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState
+  }), [state, dispatch, checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState]);
 
   return (
     <AppContext.Provider value={value}>

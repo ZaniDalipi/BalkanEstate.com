@@ -6,8 +6,8 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import ContactForm from '../features/contact/components/ContactForm';
-import ContactSuccess from '../features/contact/components/ContactSuccess';
+import ContactForm from '../features/contact/presentation/components/ContactForm';
+import ContactSuccess from '../features/contact/presentation/components/ContactSuccess';
 
 // Mock AppContext
 vi.mock('@/context/AppContext', () => ({

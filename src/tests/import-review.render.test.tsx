@@ -10,6 +10,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
 vi.mock('react-i18next', () => ({
+  // Read when src/i18n loads (reached through a feature's public index).
+  initReactI18next: { type: '3rdParty', init: vi.fn() },
     useTranslation: () => ({
         t: (key: string) => key.split(':').pop() ?? key,
         i18n: { language: 'en', changeLanguage: vi.fn() },
@@ -27,18 +29,18 @@ vi.mock('@/src/components/property', () => ({
         <div data-testid="listing">{`${property.title} | ${property.city} | ${property.price}`}</div>
     ),
 }));
-vi.mock('@/src/features/rental/components/RentalTermsSection', () => ({ default: () => null }));
-vi.mock('@/src/features/property-details/components/ImageViewerModal', () => ({ default: () => null }));
+vi.mock('@/src/features/rental/presentation/components/RentalTermsSection', () => ({ default: () => null }));
+vi.mock('@/src/features/property-details/presentation/components/ImageViewerModal', () => ({ default: () => null }));
 
 const mockEdit = vi.fn();
-vi.mock('@/src/features/listing-sources/hooks/useImportReview', () => ({
+vi.mock('@/src/features/listing-sources/presentation/hooks/useImportReview', () => ({
     useImportReviewActions: () => ({ edit: { mutateAsync: mockEdit, isPending: false } }),
 }));
 
-import ImportDraftCard from '@/src/features/listing-sources/components/review/ImportDraftCard';
-import DraftReviewContent from '@/src/features/listing-sources/components/review/DraftReviewContent';
-import { toPreviewProperty } from '@/src/features/listing-sources/utils/draftPreview';
-import type { DraftFields, ImportedDraft, ImportedDraftDetail } from '@/src/features/listing-sources/api/importReviewApi';
+import ImportDraftCard from '@/src/features/listing-sources/presentation/components/review/ImportDraftCard';
+import DraftReviewContent from '@/src/features/listing-sources/presentation/components/review/DraftReviewContent';
+import { toPreviewProperty } from '@/src/features/listing-sources/presentation/draftPreview';
+import type { DraftFields, ImportedDraft, ImportedDraftDetail } from '@/src/features/listing-sources/data/importReviewApi';
 
 const fields = (overrides: Partial<DraftFields> = {}): DraftFields => ({
     title: 'Sea view flat',

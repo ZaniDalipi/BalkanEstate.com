@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { isNotFoundError } from '@/src/shared/api';
+import { isNotFoundError } from '@/src/infrastructure/api';
 import { cityInsightsKeys } from '@/src/shared/query/queryKeys';
 import { getCityPriceHistory, getEconomicIndicators } from '../api/cityInsightsApi';
 

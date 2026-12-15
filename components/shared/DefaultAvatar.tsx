@@ -1,5 +1,5 @@
 import React from 'react';
-import { buildAvatarUrl, getDefaultAvatarOptions, parseAvatarOptions, type AvatarOptions } from './AvatarCustomizer';
+import { buildAvatarUrl, getDefaultAvatarOptions, parseAvatarOptions, type AvatarOptions } from '../../src/features/account';
 
 import { useTranslation } from 'react-i18next';
 interface DefaultAvatarProps {

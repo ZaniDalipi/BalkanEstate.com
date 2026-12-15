@@ -1,19 +1,13 @@
 /**
- * @deprecated This file is deprecated. Import from feature-specific API modules instead:
- *
- * - Auth: import { login, signup, logout, ... } from '@/src/features/auth/api'
- * - Properties: import { getProperties, createProperty, ... } from '@/src/features/properties/api'
- * - Agencies: import { getAgencies, getAgency, ... } from '@/src/features/agencies/api'
- * - Agents: import { getAllAgents, getAgent, ... } from '@/src/features/agents/api'
- * - Conversations: import { getConversations, sendMessage, ... } from '@/src/features/conversations/api'
- * - Saved: import { getFavorites, getSavedSearches, ... } from '@/src/features/saved/api'
- * - Promotions: import { getPromotionTiers, purchasePromotion, ... } from '@/src/features/promotions/api'
- * - Cities: import { getFeaturedCities, getCityMarketData, ... } from '@/src/features/cities/api'
- * - Admin: import { getAdminAnalytics, ... } from '@/src/features/admin/api'
+ * @deprecated This file is deprecated. Use the feature's own API functions instead:
+ * inside a feature, its `api/` (or `data/`) module; from other code, the feature's
+ * public `src/features/<feature>/index.ts` (add the export there if it is missing).
+ * Features: auth, properties, agencies, agents, conversations, saved, promotions,
+ * cities, admin.
  *
  * Core utilities:
- * - HTTP Client: import { apiRequest } from '@/src/shared/api'
- * - Token Service: import { tokenService } from '@/src/shared/api'
+ * - HTTP Client: import { apiRequest } from '../src/infrastructure/api'
+ * - Token Service: import { tokenService } from '../src/infrastructure/api'
  *
  * This file is maintained for backward compatibility only.
  */
@@ -25,8 +19,8 @@ import {
   decryptResponse,
   invalidatePublicKey,
   type ResponseKeyInfo,
-} from '@/src/shared/api/payloadEncryption';
-import { tokenService } from '@/src/shared/api/tokenService';
+} from '../src/infrastructure/api/payloadEncryption';
+import { tokenService } from '../src/infrastructure/api/tokenService';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';
@@ -596,93 +590,6 @@ export const resendVerificationEmail = async (email: string): Promise<{ success:
   return response;
 };
 
-// Inquiry Functions
-export interface InquiryParams {
-  buyerName: string;
-  buyerEmail: string;
-  buyerPhone?: string;
-  message: string;
-}
-
-export interface PropertyInquiryParams extends InquiryParams {
-  propertyId: string;
-}
-
-export interface AgentInquiryParams extends InquiryParams {
-  agentId: string;
-}
-
-export interface AreaSearchInquiryParams extends InquiryParams {
-  location: string;
-  propertyType?: string;
-  budget?: number;
-}
-
-export const sendPropertyInquiry = async (params: PropertyInquiryParams): Promise<{ message: string; recipient: string }> => {
-  const response = await apiRequest<{ message: string; recipient: string }>('/inquiries/property', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
-export const sendAgentInquiry = async (params: AgentInquiryParams): Promise<{ message: string; recipient: string }> => {
-  const response = await apiRequest<{ message: string; recipient: string }>('/inquiries/agent', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
-export const sendAreaSearchInquiry = async (params: AreaSearchInquiryParams): Promise<{ message: string; agentCount: number }> => {
-  const response = await apiRequest<{ message: string; agentCount: number }>('/inquiries/area-search', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
-export interface ContactInquiryParams {
-  name: string;
-  email: string;
-  phone?: string;
-  subject: string;
-  message: string;
-  // Advertising requests only:
-  adPage?: string;
-  adPlacement?: string;
-  attachmentUrl?: string;
-}
-
-export const sendContactInquiry = async (params: ContactInquiryParams): Promise<{ message: string; inquiryId: string }> => {
-  const response = await apiRequest<{ message: string; inquiryId: string }>('/inquiries/contact', {
-    method: 'POST',
-    body: params,
-  });
-  return response;
-};
-
-/** Upload an advertising creative for an advertising contact request. Returns the hosted URL. */
-export const uploadAdvertisingImage = async (file: File): Promise<{ url: string }> => {
-  const form = new FormData();
-  form.append('image', file);
-  // Public visitors may not have the __csrf cookie yet; bootstrap it, then send
-  // it back in the header (double-submit) or the backend rejects with 403.
-  await ensureCsrfToken();
-  const csrfToken = getCsrfToken();
-  const res = await fetch(`${API_URL}/inquiries/advertising-image`, {
-    method: 'POST',
-    body: form,
-    credentials: 'include',
-    headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {},
-  });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error((data as { message?: string }).message || 'Failed to upload image');
-  }
-  return res.json();
-};
-
 export const updateUser = async (userData: Partial<User>): Promise<User> => {
   const response = await apiRequest<{ user: User }>('/auth/profile', {
     method: 'PUT',
@@ -947,16 +854,6 @@ export const uploadPropertyImages = async (
 
 // --- FAVORITES API ---
 
-export const toggleSavedHome = async (propertyId: string, isSaved: boolean): Promise<{ success: true }> => {
-  await apiRequest('/favorites/toggle', {
-    method: 'POST',
-    body: { propertyId },
-    requiresAuth: true,
-  });
-
-  return { success: true };
-};
-
 export const getFavorites = async (): Promise<Property[]> => {
   const response = await apiRequest<{ favorites: any[] }>('/favorites', {
     requiresAuth: true,
@@ -969,75 +866,12 @@ export const getFavorites = async (): Promise<Property[]> => {
 
 // --- SAVED SEARCHES API ---
 
-export const addSavedSearch = async (search: SavedSearch): Promise<SavedSearch> => {
-  const response = await apiRequest<{ savedSearch: any }>('/saved-searches', {
-    method: 'POST',
-    body: {
-      name: search.name,
-      filters: search.filters,
-      drawnBoundsJSON: search.drawnBoundsJSON,
-    },
-    requiresAuth: true,
-  });
-
-  return transformBackendSavedSearch(response.savedSearch);
-};
-
 export const getSavedSearches = async (): Promise<SavedSearch[]> => {
   const response = await apiRequest<{ savedSearches: any[] }>('/saved-searches', {
     requiresAuth: true,
   });
 
   return response.savedSearches.map(transformBackendSavedSearch);
-};
-
-export const updateSavedSearchAccessTime = async (searchId: string, seenPropertyIds?: string[]): Promise<{ success: true }> => {
-  await apiRequest(`/saved-searches/${searchId}/access`, {
-    method: 'PATCH',
-    requiresAuth: true,
-    body: seenPropertyIds ? { seenPropertyIds } : undefined,
-  });
-
-  return { success: true };
-};
-
-export const updateSavedSearch = async (searchId: string, name: string): Promise<SavedSearch> => {
-  const response = await apiRequest<{ savedSearch: any }>(`/saved-searches/${searchId}`, {
-    method: 'PUT',
-    requiresAuth: true,
-    body: { name },
-  });
-
-  return transformBackendSavedSearch(response.savedSearch);
-};
-
-export const updateSavedSearchAlerts = async (
-  searchId: string,
-  alertsEnabled: boolean,
-  alertFrequency: 'instant' | 'daily' | 'weekly'
-): Promise<SavedSearch> => {
-  const response = await apiRequest<{ savedSearch: any }>(`/saved-searches/${searchId}/alerts`, {
-    method: 'PATCH',
-    requiresAuth: true,
-    body: { alertsEnabled, alertFrequency },
-  });
-
-  return transformBackendSavedSearch(response.savedSearch);
-};
-
-export const deleteSavedSearch = async (searchId: string): Promise<void> => {
-  await apiRequest(`/saved-searches/${searchId}`, {
-    method: 'DELETE',
-    requiresAuth: true,
-  });
-};
-
-export const deleteAllSavedSearches = async (): Promise<{ message: string }> => {
-  const response = await apiRequest<{ message: string }>('/saved-searches/all', {
-    method: 'DELETE',
-    requiresAuth: true,
-  });
-  return response;
 };
 
 // --- CONVERSATIONS/MESSAGING API ---

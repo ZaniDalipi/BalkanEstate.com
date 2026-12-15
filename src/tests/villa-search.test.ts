@@ -30,8 +30,10 @@ vi.mock('@/services/geminiService', () => ({
 // Sold and let villas, as the server would hand them over once asked for.
 const closed = vi.hoisted(() => ({ villas: [] as unknown[], askedFor: [] as boolean[] }));
 
-vi.mock('@/src/features/properties/hooks', () => ({
+vi.mock('@/src/features/properties/presentation/hooks/useRealtimeProperties', () => ({
   useRealtimeProperties: () => {},
+}));
+vi.mock('@/src/features/properties/presentation/hooks/useClosedProperties', () => ({
   useClosedProperties: (enabled: boolean) => {
     closed.askedFor.push(enabled);
     return { closedProperties: enabled ? closed.villas : [], isLoadingClosed: false };
@@ -62,7 +64,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-const { useVillaSearch } = await import('@/src/features/villas/hooks/useVillaSearch');
+const { useVillaSearch } = await import('@/src/features/villas/presentation/hooks/useVillaSearch');
 
 const villa = (overrides: Record<string, unknown> = {}) => ({
   id: 'v1',
@@ -90,6 +92,7 @@ beforeEach(() => {
   searchLocation.mockReset().mockResolvedValue([]);
   dispatch.mockReset();
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    headers: new Headers({ 'content-type': 'application/json' }),
     ok: true,
     json: async () => ({ properties: [villa()], pagination: { total: 1 } }),
   }));

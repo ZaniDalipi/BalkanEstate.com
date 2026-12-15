@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 
 const captureError = vi.fn();
-vi.mock('@/src/lib/sentry', () => ({ captureError: (...a: unknown[]) => captureError(...a), addBreadcrumb: vi.fn() }));
+vi.mock('@/src/infrastructure/monitoring/sentry', () => ({ captureError: (...a: unknown[]) => captureError(...a), addBreadcrumb: vi.fn() }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
 
 import RouteErrorPage from '../RouteErrorPage';

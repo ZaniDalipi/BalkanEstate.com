@@ -1,13 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { TYPE_ATTRIBUTES, attributesForType, copyTypeAttributes } from '@/shared/property/typeAttributes';
 import { validateTypeAttributes, MAX_ATTRIBUTE_AREA } from '@/shared/utils/validation';
-import {
-    ATTRIBUTE_FIELDS,
-    FIELD_ERROR_ORDER,
-    initialListingData,
-    orderedErrorFields,
-    validateListing,
-} from '@/src/features/seller/components/ListingFormHelpers';
+import { initialListingData } from '@/src/features/seller/domain/listingForm';
+import { ATTRIBUTE_FIELDS, FIELD_ERROR_ORDER, orderedErrorFields, validateListing } from '@/src/features/seller/domain/listingValidation';
 
 const t = (_key: string, fallback?: string) => fallback ?? _key;
 

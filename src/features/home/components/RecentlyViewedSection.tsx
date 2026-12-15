@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
 import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
+import { PropertyCard } from '@/src/features/property-details';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface Props {

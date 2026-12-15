@@ -1,4 +1,4 @@
-import { typeHasAttribute, type TypeAttribute } from '@/shared/property/typeAttributes';
+import { typeHasAttribute, type TypeAttribute } from '@/src/shared/property/typeAttributes';
 
 /**
  * Spaces that come with a listing besides its rooms — balconies, terraces, a

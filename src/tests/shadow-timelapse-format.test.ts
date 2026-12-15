@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatTime } from '../features/map/hooks/useShadowTimelapse';
+import { formatTime } from '../features/map/presentation/hooks/useShadowTimelapse';
 
 describe('formatTime', () => {
   it('carries rounded minutes into the hour instead of printing ":60"', () => {

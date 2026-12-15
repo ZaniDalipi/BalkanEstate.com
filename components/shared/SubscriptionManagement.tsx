@@ -4,13 +4,13 @@ import { CheckCircleIcon, XCircleIcon } from '../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAppContext } from '../../context/AppContext';
 import { User } from '../../types';
-import PaymentWindow from './PaymentWindow';
+import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
 import { RoomStylerUsageCard } from '../../src/features/room-styler';
 import { replacePlaceholders, ProductValues } from '../../src/shared/utils/featurePlaceholders';
-import { API_URL } from '../../src/shared/api/config';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
-import { tokenService } from '../../src/shared/api/tokenService';
+import { API_URL } from '../../src/infrastructure/api/config';
+import { csrfHeaders, ensureCsrfToken } from '../../src/infrastructure/api/httpClient';
+import { tokenService } from '../../src/infrastructure/api/tokenService';
 
 interface SubscriptionManagementProps {
   userId: string;

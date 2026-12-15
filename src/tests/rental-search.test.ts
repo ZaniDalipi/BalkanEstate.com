@@ -4,7 +4,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createTestQueryClient } from '@/src/tests/test-utils';
 import { initialFilters } from '@/types';
-import { rentHandoffState } from '@/src/features/search/ai/rentHandoff';
+import { rentHandoffState } from '@/src/features/search/domain/rentHandoff';
 
 /**
  * Searching the rent page.
@@ -29,7 +29,7 @@ vi.mock('@/services/geminiService', () => ({
   generateSearchNameFromCoords: vi.fn().mockResolvedValue('Area'),
 }));
 
-vi.mock('@/src/features/properties/hooks', () => ({
+vi.mock('@/src/features/properties/presentation/hooks/useRealtimeProperties', () => ({
   useRealtimeProperties: () => {},
 }));
 
@@ -57,7 +57,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-const { useRentalSearch } = await import('@/src/features/rental/hooks/useRentalSearch');
+const { useRentalSearch } = await import('@/src/features/rental/presentation/hooks/useRentalSearch');
 
 const rental = (overrides: Record<string, unknown> = {}) => ({
   id: 'r1',
@@ -83,6 +83,7 @@ beforeEach(() => {
   searchLocation.mockReset().mockResolvedValue([]);
   dispatch.mockReset();
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    headers: new Headers({ 'content-type': 'application/json' }),
     ok: true,
     json: async () => ({ properties: [rental()] }),
   }));
@@ -194,6 +195,7 @@ describe('useRentalSearch — an AI search handed over from the buy page', () =>
 
   it('starts from every filter the AI search set, and keeps an exact bedroom count', async () => {
     vi.mocked(fetch).mockResolvedValue({
+      headers: new Headers({ 'content-type': 'application/json' }),
       ok: true,
       json: async () => ({ properties: [rental({ id: 'two', beds: 2 }), rental({ id: 'three', beds: 3 })] }),
     } as Response);

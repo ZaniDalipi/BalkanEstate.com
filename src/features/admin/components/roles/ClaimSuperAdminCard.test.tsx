@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ClaimSuperAdminCard } from './ClaimSuperAdminCard';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const ctx = vi.hoisted(() => ({ role: 'admin', dispatch: vi.fn() }));
 vi.mock('@/context/AppContext', () => ({

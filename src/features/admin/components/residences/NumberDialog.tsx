@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/src/shared/components/ui/Modal';
-import { useApiErrorText } from '@/src/features/developments/hooks/useApiErrorText';
+import { useApiErrorText } from '@/src/features/developments';
 
 interface NumberDialogProps {
   title: string;

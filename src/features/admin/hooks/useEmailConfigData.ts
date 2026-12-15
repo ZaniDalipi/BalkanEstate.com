@@ -5,7 +5,7 @@
  */
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '@/src/shared/api/httpClient';
+import { apiRequest } from '@/src/infrastructure/api/httpClient';
 
 // ============================================================================
 // Types

@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
-import { getFeaturedCities } from '@/src/features/cities/api/cityApi';
+import { getFeaturedCities } from '@/src/features/cities';
 import type { CityMarketData } from '@/src/shared/types';
 
 interface PopularCitiesSectionProps {

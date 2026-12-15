@@ -1,5 +1,9 @@
 # Component Refactoring Plan
 
+> **⚠️ Superseded (2026-12-01).** This plan (2025-11) for splitting large components was barely carried out; e.g. `PropertyDetailsPage.tsx` has grown from 1,230 to 1,489 lines.
+> For the current state see [CURRENT_ARCHITECTURE.md](CURRENT_ARCHITECTURE.md) and [ARCHITECTURE_AUDIT.md](ARCHITECTURE_AUDIT.md); for the plan see [TARGET_ARCHITECTURE.md](TARGET_ARCHITECTURE.md) and [MIGRATION_PLAN.md](MIGRATION_PLAN.md).
+> Kept for history; scheduled for removal in Phase 6 after approval.
+
 ## Overview
 
 This document outlines the plan to decompose large components (>200 lines) into smaller, maintainable components following the Single Responsibility Principle.

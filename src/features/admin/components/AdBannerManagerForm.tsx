@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon, PhotoIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import type { AdBannerAdmin } from '@/src/features/promo/types';
+import type { AdBannerAdmin } from '@/src/features/promo';
 import { AdBannerFormData, PLACEMENT_OPTIONS, PAGE_OPTIONS } from './useAdBannerManager';
 import AdLocationPreview, { buildAdPreviewUrl } from './AdLocationPreview';
 

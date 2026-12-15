@@ -3,7 +3,7 @@ import type { Property, Filters } from '@/types';
 import { initialFilters } from '@/types';
 import { createPropertyMatcher, rankProperties, sortByRelevance } from '@/shared/search';
 import { filterAndSortProperties, filterProperties } from '@/utils/propertyUtils';
-import { applyQueryToFilters } from '@/src/features/search/universal/queryToFilters';
+import { applyQueryToFilters } from '@/src/features/search/domain/queryToFilters';
 
 const property = (overrides: Partial<Property>): Property => ({
   id: 'p1',

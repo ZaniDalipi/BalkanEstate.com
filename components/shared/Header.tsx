@@ -11,7 +11,7 @@ import { useShortLandscape } from '@/src/hooks/useMediaQuery';
 import { useHideOnScroll } from '@/src/shared/hooks/useHideOnScroll';
 
 // Lazy load NotificationCenter - only needed for authenticated users
-const NotificationCenter = lazy(() => import('@/src/shared/components/NotificationCenter'));
+const NotificationCenter = lazy(() => import('../../src/features/notifications/NotificationCenter.lazy'));
 
 interface HeaderProps {
     onToggleSidebar: () => void;

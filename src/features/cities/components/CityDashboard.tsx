@@ -5,7 +5,7 @@ import { useSuburbData, useCityImages, useCityGeoData } from '../hooks/useSuburb
 import DataFreshness from './DataFreshness';
 import { useCityPriceHistory, useEconomicIndicators } from '../hooks/useCityInsights';
 import { officialPriceSummary } from '../utils/priceHistoryChart';
-import { isNotFoundError } from '@/src/shared/api';
+import { isNotFoundError } from '@/src/infrastructure/api';
 import PriceHistorySection from './price-history/PriceHistorySection';
 import EconomicIndicatorsPanel from './EconomicIndicatorsPanel';
 import { formatPrice } from '@/utils/currency';
@@ -14,7 +14,7 @@ import { getCityFallbackGradient } from '@/config/mediaConfig';
 import { cityImageSources } from '../utils/cityImage';
 import { useAppContext } from '@/context/AppContext';
 import { searchLocation } from '@/services/osmService';
-import { findPlace } from '@/src/features/search/universal/places';
+import { findPlace } from '@/src/features/search';
 import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
 import SuburbDetailPanel from './SuburbDetailPanel';

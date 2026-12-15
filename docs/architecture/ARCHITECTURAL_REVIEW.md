@@ -1,4 +1,8 @@
 # Balkan Estate - Comprehensive Architectural Review & Refactoring Plan
+
+> **⚠️ Superseded (2026-12-01).** This document describes an earlier plan (`src/domain` / `src/data` / `src/presentation`) that was only partly carried out and no longer matches the code.
+> For the current state see [CURRENT_ARCHITECTURE.md](CURRENT_ARCHITECTURE.md) and [ARCHITECTURE_AUDIT.md](ARCHITECTURE_AUDIT.md); for the plan see [TARGET_ARCHITECTURE.md](TARGET_ARCHITECTURE.md) and [MIGRATION_PLAN.md](MIGRATION_PLAN.md).
+> Kept for history; scheduled for removal in Phase 6 after approval.
 ## Senior Frontend Architect Analysis
 
 ---

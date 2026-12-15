@@ -29,7 +29,7 @@ vi.mock('@/src/components/ui/morph-gallery/morphGl', async (importOriginal) => {
   return { ...actual, loadTextureImage: (src: string) => loadTextureImage(src) };
 });
 
-import ImageViewerModal from '../features/property-details/components/ImageViewerModal';
+import ImageViewerModal from '../features/property-details/presentation/components/ImageViewerModal';
 
 /** Enough of a WebGL context for the program to "compile": every call succeeds. */
 const fakeGl = () =>

@@ -12,11 +12,11 @@ import {
   isNavigationNeeded,
   resolveRoute,
 } from '@/app/navigation/sidebarNavigation';
-import { createLogger } from '@/shared/utils/logger';
+import { createLogger } from '../../src/infrastructure/monitoring/logger';
 import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '../../constants';
 import LanguageSwitcher from '../../src/components/LanguageSwitcher';
 import UserAvatar from './UserAvatar';
-import { useHintsStore } from '@/src/features/hints/hooks/hintsStore';
+import { useHintsStore } from '@/src/features/hints';
 import { SoftIcon, NavPicture, type NavPictureName } from '@/src/shared/illustrations';
 
 const navLogger = createLogger('SidebarNav');

@@ -3,7 +3,7 @@ import { SEO } from '@/src/components/seo';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import { AdSlot } from '@/src/features/promo';
-import { COUNTRY_GUIDES } from '@/src/features/guides/data/countryGuides';
+import { COUNTRY_GUIDES } from '@/src/features/guides';
 import type { MarketPageData } from '../types';
 import { countryLabel, marketHeadText, marketIntro, placeLabel } from '../utils/marketPageText';
 import { marketBreadcrumbJsonLd, marketCollectionJsonLd } from '../utils/marketJsonLd';

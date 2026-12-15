@@ -1,5 +1,5 @@
 // API Base URL - imported from shared config
-import { API_URL as API_BASE_URL } from '../src/shared/api/config';
+import { API_URL as API_BASE_URL } from '../src/infrastructure/api/config';
 
 // Types
 export interface Product {
@@ -12,6 +12,10 @@ export interface Product {
   billingPeriod?: string;
   trialPeriodDays?: number;
   features: string[];
+  /** Plan limits, as stored on the backend Product model. */
+  listingsLimit?: number;
+  promotionCoupons?: number;
+  teamMembersLimit?: number;
   targetRole: 'buyer' | 'seller' | 'agent' | 'all';
   displayOrder: number;
   badge?: string;

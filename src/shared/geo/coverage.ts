@@ -1,4 +1,4 @@
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from './balkanLocations';
 
 /**
  * Where this app covers.

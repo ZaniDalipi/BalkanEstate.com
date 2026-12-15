@@ -20,7 +20,7 @@ import { getVillaMarkerPalette, buildLuxuryVillaMarkerHTML } from '@/shared/map/
 import { formatCityPlace } from '@/shared/geo';
 import { typeHasAttribute } from '@/shared/property/typeAttributes';
 import { useProgressiveList } from '@/src/shared/hooks/useProgressiveList';
-import { markerEventTag, markerEventTagHtml } from '@/src/features/map/utils/markerEventTag';
+import { markerEventTag, markerEventTagHtml } from '@/src/features/map';
 
 /**
  * A property is mappable only when it carries coordinates that are real

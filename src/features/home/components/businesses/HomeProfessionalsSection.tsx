@@ -2,9 +2,9 @@ import React, { useCallback } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { useBusinessListings } from '@/src/features/business-directory/hooks/useBusinessListings';
-import FeaturedProfessionalsRail from '@/src/features/business-directory/components/FeaturedProfessionalsRail';
-import { MAX_LANYARDS } from '@/src/features/business-directory/utils/lanyardMembers';
+import { useBusinessListings } from '@/src/features/business-directory';
+import { FeaturedProfessionalsRail } from '@/src/features/business-directory';
+import { MAX_LANYARDS } from '@/src/features/business-directory';
 
 /**
  * Featured professionals on the home page, right after the business

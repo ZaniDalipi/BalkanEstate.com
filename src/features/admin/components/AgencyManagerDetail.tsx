@@ -5,11 +5,11 @@ import { XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { Agency } from '@/types';
 import { AgencyEditForm } from './useAgencyManager';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { AgencyAllowanceCard } from './residences/AgencyAllowanceCard';
 
-const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
+const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
 
 const subscriptionStatusStyles: Record<string, string> = {
   active: 'bg-green-100 text-green-800',
@@ -653,7 +653,7 @@ function AgencyListingLimitOverride({ agency }: { agency: Agency }) {
     setErr('');
     setResult('');
     try {
-      const res = await apiRequest(`/admin/agencies/${agency._id}/listing-limit`, {
+      const res = await apiRequest<{ message?: string }>(`/admin/agencies/${agency._id}/listing-limit`, {
         method: 'PATCH',
         body: { listingsLimit: val, reason: 'Admin manual override' },
         requiresAuth: true,

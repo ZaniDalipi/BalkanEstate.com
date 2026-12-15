@@ -4,7 +4,7 @@ import { findCityCentre } from '@/shared/geo';
 
 // Leaflet plus the tile layers is a heavy import for a modal most admin edits
 // never open, so it is only fetched once the map is actually revealed.
-const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
+const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
 
 export interface AdminPropertyLocation {
   lat: number;

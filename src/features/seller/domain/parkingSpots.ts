@@ -1,4 +1,4 @@
-import { typeHasAttribute } from '@/shared/property/typeAttributes';
+import { typeHasAttribute } from '@/src/shared/property/typeAttributes';
 import { countAfterToggle } from './extraSpaces';
 
 /**

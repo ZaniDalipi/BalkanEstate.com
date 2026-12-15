@@ -10,7 +10,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
-vi.mock('react-i18next', () => ({
+vi.mock('react-i18next', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
     useTranslation: () => ({
         t: (key: string, fallback?: unknown) =>
             (typeof fallback === 'string' ? fallback : key.split('.').pop() ?? key),
@@ -21,7 +22,7 @@ vi.mock('react-i18next', () => ({
 
 // The engine is exercised by its own tests; here it only has to stay quiet so
 // the bar can be rendered without reaching for a gazetteer or Google Places.
-vi.mock('@/src/features/search/universal/useUniversalSearch', () => ({
+vi.mock('@/src/features/search/presentation/components/universal/useUniversalSearch', () => ({
     useUniversalSearch: () => ({
         groups: [],
         suggestions: [],
@@ -31,7 +32,7 @@ vi.mock('@/src/features/search/universal/useUniversalSearch', () => ({
     }),
 }));
 
-import VillaLocationBar from '@/src/features/villas/components/VillaLocationBar';
+import VillaLocationBar from '@/src/features/villas/presentation/components/VillaLocationBar';
 
 const renderBar = (props: Partial<React.ComponentProps<typeof VillaLocationBar>> = {}) => {
     const onQueryChange = vi.fn();

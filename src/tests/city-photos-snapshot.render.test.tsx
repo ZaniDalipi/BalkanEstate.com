@@ -15,7 +15,7 @@ import fs from 'node:fs';
 
 const apiRequest = vi.fn();
 
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
     apiRequest: (...args: unknown[]) => apiRequest(...args),
     uploadRequest: vi.fn(),
 }));

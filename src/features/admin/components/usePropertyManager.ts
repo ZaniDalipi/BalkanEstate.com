@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export interface PropertyImage {
   url: string;
@@ -34,6 +34,8 @@ export interface Property {
   parking?: number;
   description?: string;
   isPromoted?: boolean;
+  /** Set while promoted ("standard" when promoted from the admin table). */
+  promotionTier?: string;
   views?: number;
   imageUrl?: string;
   images?: PropertyImage[];

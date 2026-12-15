@@ -1,8 +1,8 @@
 import React, { useState, useCallback } from 'react';
-import PaymentWindow from '../../../../components/shared/PaymentWindow';
+import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
 import { useAppContext } from '../../../../context/AppContext';
-import { API_URL } from '../../../shared/api/config';
-import { tokenService } from '../../../shared/api/tokenService';
+import { API_URL } from '../../../infrastructure/api/config';
+import { tokenService } from '../../../infrastructure/api/tokenService';
 import {
   ExpiryCheckResult,
   hasUserDismissedWarning,

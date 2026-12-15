@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { CircleSpinner } from './CircleSpinner';
 import { LogoLoader } from './LogoLoader';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 describe('CircleSpinner', () => {
   it('is announced as a loading status', () => {

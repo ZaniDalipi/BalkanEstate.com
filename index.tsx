@@ -34,7 +34,7 @@ import App from './App';
 import './src/index.css';
 
 // Initialize Sentry for error monitoring (deferred to avoid blocking LCP)
-import { initSentry } from './src/lib/sentry';
+import { initSentry } from './src/infrastructure/monitoring/sentry';
 if ('requestIdleCallback' in window) {
   requestIdleCallback(() => initSentry());
 } else {
@@ -46,7 +46,7 @@ import { pruneExpiredFormDrafts } from './src/shared/utils/formDraftStorage';
 setTimeout(() => pruneExpiredFormDrafts(), 5000);
 
 // Suppress console logs in production for security
-import { suppressConsoleLogs } from './src/utils/logger';
+import { suppressConsoleLogs } from './src/infrastructure/monitoring/consoleSuppression';
 suppressConsoleLogs();
 
 // Initialize security measures
@@ -54,7 +54,7 @@ import { initSecurity } from './src/utils/security';
 initSecurity();
 
 // Dev-only: exposes __adsenseDebug() for checking the AdSense connection.
-import { installAdsenseDebug } from './src/features/promo/debug';
+import { installAdsenseDebug } from './src/features/promo';
 installAdsenseDebug();
 
 // Initialize the performance / power governor. Sets classes on <html> that CSS
@@ -100,7 +100,7 @@ import { recoverFromStaleChunk } from './src/utils/chunkRecovery';
  * the boot path just to ask a question about a string.
  */
 import { queryClient } from './src/app/config/queryClient';
-import { showcaseCitiesQuery } from './src/features/home/hooks/useShowcaseCities';
+import { showcaseCitiesQuery } from './src/features/home';
 if (/^\/(?:[a-z]{2}\/?)?$/.test(window.location.pathname)) {
   queryClient.prefetchQuery(showcaseCitiesQuery).catch(() => { /* the hook owns retry and error state */ });
 }

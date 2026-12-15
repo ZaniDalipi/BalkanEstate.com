@@ -1,4 +1,4 @@
-import { i18nLogger } from '../shared/utils/logger';
+import { i18nLogger } from '../infrastructure/monitoring/logger';
 
 /**
  * i18n Configuration

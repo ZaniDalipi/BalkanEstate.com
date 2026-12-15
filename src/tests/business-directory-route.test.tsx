@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { matchRoutes, MemoryRouter, Routes, Route } from 'react-router-dom';
 
 // The directory page is replaced by a probe that shows the props the route hands it.
-vi.mock('@/src/features/business-directory/components/BusinessDirectoryPage', () => ({
+vi.mock('@/src/features/business-directory/presentation/pages/BusinessDirectoryPage', () => ({
   default: (props: { creating?: boolean; initialTab?: string; selectedListingId?: string | null }) => (
     <div data-testid="directory">
       {props.creating ? 'create-form' : 'directory-list'}

@@ -1,0 +1,239 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`agency score (golden values) > empty 1`] = `
+{
+  "badge": null,
+  "breakdown": {
+    "experience": 0,
+    "featured": 0,
+    "listings": 0,
+    "team": 0,
+    "total": 0,
+  },
+  "score": 0,
+}
+`;
+
+exports[`agency score (golden values) > established 1`] = `
+{
+  "badge": "Established",
+  "breakdown": {
+    "experience": 24,
+    "featured": 0,
+    "listings": 3,
+    "team": 5,
+    "total": 32,
+  },
+  "score": 32,
+}
+`;
+
+exports[`agency score (golden values) > featured 1`] = `
+{
+  "badge": "Featured Agency",
+  "breakdown": {
+    "experience": 0,
+    "featured": 20,
+    "listings": 3,
+    "team": 0,
+    "total": 23,
+  },
+  "score": 23,
+}
+`;
+
+exports[`agency score (golden values) > growing 1`] = `
+{
+  "badge": "Growing Fast",
+  "breakdown": {
+    "experience": 0,
+    "featured": 0,
+    "listings": 18,
+    "team": 15,
+    "total": 33,
+  },
+  "score": 33,
+}
+`;
+
+exports[`agency score (golden values) > large 1`] = `
+{
+  "badge": "Market Leader",
+  "breakdown": {
+    "experience": 30,
+    "featured": 20,
+    "listings": 60,
+    "team": 50,
+    "total": 160,
+  },
+  "score": 160,
+}
+`;
+
+exports[`agency score (golden values) > negative 1`] = `
+{
+  "badge": null,
+  "breakdown": {
+    "experience": 0,
+    "featured": 0,
+    "listings": 0,
+    "team": 5,
+    "total": 5,
+  },
+  "score": 5,
+}
+`;
+
+exports[`agency score (golden values) > small 1`] = `
+{
+  "badge": null,
+  "breakdown": {
+    "experience": 2,
+    "featured": 0,
+    "listings": 12,
+    "team": 10,
+    "total": 24,
+  },
+  "score": 24,
+}
+`;
+
+exports[`agency score (golden values) > storedScore 1`] = `
+{
+  "badge": "Market Leader",
+  "breakdown": {
+    "experience": 0,
+    "featured": 0,
+    "listings": 60,
+    "team": 0,
+    "total": 60,
+  },
+  "score": 99,
+}
+`;
+
+exports[`agency score (golden values) > topTeam 1`] = `
+{
+  "badge": "Top Team",
+  "breakdown": {
+    "experience": 0,
+    "featured": 0,
+    "listings": 6,
+    "team": 45,
+    "total": 51,
+  },
+  "score": 51,
+}
+`;
+
+exports[`agent score (golden values) > empty 1`] = `
+{
+  "badge": null,
+  "breakdown": {
+    "active": 0,
+    "rating": 0,
+    "reviews": 0,
+    "sales": 0,
+    "total": 0,
+  },
+  "score": 0,
+}
+`;
+
+exports[`agent score (golden values) > mostActive 1`] = `
+{
+  "badge": "Most Active",
+  "breakdown": {
+    "active": 20,
+    "rating": 60,
+    "reviews": 0,
+    "sales": 0,
+    "total": 80,
+  },
+  "score": 80,
+}
+`;
+
+exports[`agent score (golden values) > mostReviewed 1`] = `
+{
+  "badge": "Most Reviewed",
+  "breakdown": {
+    "active": 0,
+    "rating": 80,
+    "reviews": 7,
+    "sales": 0,
+    "total": 87,
+  },
+  "score": 87,
+}
+`;
+
+exports[`agent score (golden values) > risingStar 1`] = `
+{
+  "badge": "Rising Star",
+  "breakdown": {
+    "active": 8,
+    "rating": 72,
+    "reviews": 0,
+    "sales": 0,
+    "total": 80,
+  },
+  "score": 80,
+}
+`;
+
+exports[`agent score (golden values) > starter 1`] = `
+{
+  "badge": null,
+  "breakdown": {
+    "active": 0,
+    "rating": 60,
+    "reviews": 0,
+    "sales": 5,
+    "total": 65,
+  },
+  "score": 65,
+}
+`;
+
+exports[`agent score (golden values) > storedScore 1`] = `
+{
+  "badge": null,
+  "breakdown": {
+    "active": 0,
+    "rating": 100,
+    "reviews": 0,
+    "sales": 0,
+    "total": 100,
+  },
+  "score": 42,
+}
+`;
+
+exports[`agent score (golden values) > topRated 1`] = `
+{
+  "badge": "Top Rated",
+  "breakdown": {
+    "active": 0,
+    "rating": 94,
+    "reviews": 4,
+    "sales": 0,
+    "total": 98,
+  },
+  "score": 98,
+}
+`;
+
+exports[`agent score (golden values) > veteran 1`] = `
+{
+  "badge": "Top Seller",
+  "breakdown": {
+    "active": 20,
+    "rating": 100,
+    "reviews": 10,
+    "sales": 50,
+    "total": 180,
+  },
+  "score": 180,
+}
+`;

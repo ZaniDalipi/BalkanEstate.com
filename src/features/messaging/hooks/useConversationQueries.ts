@@ -4,7 +4,7 @@
  */
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { conversationApiClient } from '@/src/data/api/ConversationApiClient';
+import { conversationApiClient } from '../data/conversationApi';
 
 // ============================================================================
 // QUERY KEYS

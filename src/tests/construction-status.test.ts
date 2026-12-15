@@ -18,7 +18,8 @@ import {
 } from '../shared/property/construction';
 import { validateCompletionYear, validateConstruction } from '../shared/utils/validation';
 import { readCompletionYearInput } from '../shared/property/construction';
-import { validateListing, initialListingData } from '../features/seller/components/ListingFormHelpers';
+import { initialListingData } from '@/src/features/seller/domain/listingForm';
+import { validateListing } from '@/src/features/seller/domain/listingValidation';
 
 const NOW = new Date('2026-06-15T00:00:00Z');
 const YEAR = NOW.getFullYear();

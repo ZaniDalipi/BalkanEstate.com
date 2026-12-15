@@ -1,0 +1,16 @@
+/* The rentals page's card entrance (rental class only). */
+@keyframes rentalCardSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.rental-card-entrance-fly {
+  opacity: 0;
+  animation: rentalCardSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--card-delay, 0ms);
+}

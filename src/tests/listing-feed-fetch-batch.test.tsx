@@ -16,9 +16,9 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-import { fetchPlanQuery, type FetchPlan } from '@/src/features/listing-sources/api/listingSourceApi';
-import { batchChoice, withBatchChoice } from '@/src/features/listing-sources/utils/fetchBatch';
-import FetchBatchPicker from '@/src/features/listing-sources/components/FetchBatchPicker';
+import { fetchPlanQuery, type FetchPlan } from '@/src/features/listing-sources/data/listingSourceApi';
+import { batchChoice, withBatchChoice } from '@/src/features/listing-sources/domain/fetchBatch';
+import FetchBatchPicker from '@/src/features/listing-sources/presentation/components/FetchBatchPicker';
 
 describe('fetch plan', () => {
   it('asks the server for the whole feed, a batch, or the next batch of new listings', () => {

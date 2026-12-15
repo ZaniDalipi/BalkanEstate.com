@@ -13,11 +13,11 @@ import { pickShowcaseCities } from '../features/home/utils/pickShowcaseCities';
 import type { ShowcaseCity } from '../features/home/api/cityShowcaseApi';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
     apiRequest: vi.fn(),
 }));
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { getShowcaseCities } from '../features/home/api/cityShowcaseApi';
 
 const mockApiRequest = vi.mocked(apiRequest);

@@ -3,7 +3,7 @@
  * Centralized configuration values used throughout the app
  */
 
-import { API_URL } from '@/src/shared/api/config';
+import { API_URL } from '@/src/infrastructure/api/config';
 import type { SoftIconName } from '@/src/shared/illustrations';
 
 /**

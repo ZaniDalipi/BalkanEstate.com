@@ -1,7 +1,7 @@
 // Promotions API module
 // Handles all promotion-related API calls
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import type {
   PromotionTiersResponse,
   AgencyAllocation,

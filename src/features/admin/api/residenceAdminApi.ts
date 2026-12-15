@@ -1,5 +1,5 @@
 /** Admin residence endpoints (list, building limit, pass grant, agency free residences). */
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 export type AdminResidenceFilter = 'all' | 'public' | 'offline' | 'draft' | 'trial' | 'pass' | 'agency';
 export type AdminResidenceState = 'none' | 'trial' | 'active' | 'included' | 'agency' | 'expired';

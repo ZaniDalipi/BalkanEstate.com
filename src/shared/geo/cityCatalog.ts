@@ -1,4 +1,4 @@
-import { BALKAN_LOCATIONS, type CityData } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS, type CityData } from './balkanLocations';
 import { normalizePlaceName } from './normalize';
 import type { Coordinates } from './distance';
 

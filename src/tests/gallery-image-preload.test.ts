@@ -10,7 +10,7 @@
  * watched a blurred placeholder for seconds.
  */
 
-import { API_URL } from '../shared/api/config';
+import { API_URL } from '../infrastructure/api/config';
 import { snapImageWidth } from '../../config/mediaConfig';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {

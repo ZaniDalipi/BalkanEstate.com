@@ -26,3 +26,4 @@ export {
   type PlaceLabel,
 } from './placeNames';
 export { SUPPORTED_COUNTRY_CODES, isSupportedCountryCode } from './coverage';
+export { getCountryCode } from './countryCode';

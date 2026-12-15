@@ -3,7 +3,7 @@
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { captureError, addBreadcrumb } from '@/src/lib/sentry';
+import { captureError, addBreadcrumb } from '@/src/infrastructure/monitoring/sentry';
 import { isChunkLoadError, recoverFromStaleChunk } from '@/src/utils/chunkRecovery';
 
 interface Props {

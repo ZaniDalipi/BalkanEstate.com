@@ -4,14 +4,14 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { toggleAgencyFavorite, checkAgencyFavorite } from '../features/saved/api/savedApi';
+import { toggleAgencyFavorite, checkAgencyFavorite } from '../features/saved/data/savedApi';
 
 // Mock the shared API module
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: vi.fn(),
 }));
 
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 const mockApiRequest = vi.mocked(apiRequest);
 

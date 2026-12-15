@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 
 /** A city panel, validated and ready to render. */
 export interface ShowcaseCity {

@@ -2,10 +2,10 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import HomeResidencesSection from './HomeResidencesSection';
-import type { Development } from '@/src/features/developments/types';
+import type { Development } from '@/src/features/developments/domain/types';
 
 const h = vi.hoisted(() => ({ state: { developments: [] as unknown[], total: 0, isLoading: false, error: null as unknown } }));
-vi.mock('@/src/features/developments/hooks/useDevelopments', () => ({ usePublicDevelopments: () => h.state }));
+vi.mock('@/src/features/developments/presentation/hooks/useDevelopments', () => ({ usePublicDevelopments: () => h.state }));
 
 const dev = (over: Partial<Development>) =>
   ({ id: 'd1', slug: 'plaza', name: 'Plaza Tirana', city: 'Tirana', country: 'Albania', category: 'mixed_use', constructionStatus: 'under_construction', ...over }) as Development;

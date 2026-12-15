@@ -8,12 +8,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-vi.mock('@/shared/hooks/useSocket', () => ({ useSocket: () => null }));
 
 const startPreview = vi.fn();
 const confirmImport = vi.fn();
 const getImportJob = vi.fn();
-vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
+vi.mock('@/src/features/listing-sources/data/listingSourceApi', () => ({
   startMyListingSourcePreview: (...args: unknown[]) => startPreview(...args),
   getMyListingSourcePreviewJob: vi.fn(),
   confirmMyListingSourceImport: (...args: unknown[]) => confirmImport(...args),
@@ -24,9 +23,9 @@ import {
   ListingIngestProgressProvider,
   useListingIngestProgressContext,
   type SyncSession,
-} from '@/src/features/listing-sources/context/ListingIngestProgressContext';
-import { sessionFromImportJob } from '@/src/features/listing-sources/utils/importJobSession';
-import type { ImportJob } from '@/src/features/listing-sources/api/listingSourceApi';
+} from '@/src/features/listing-sources/presentation/context/ListingIngestProgressContext';
+import { sessionFromImportJob } from '@/src/features/listing-sources/domain/importJobSession';
+import type { ImportJob } from '@/src/features/listing-sources/data/listingSourceApi';
 
 const base = { jobId: 'job-9', sourceId: 'src-1', startedAt: 0 };
 const counts = (processed: number, imported: number, failed = 0) => ({ fetched: 3, processed, imported, updated: 0, failed, deferred: 0, reviewMode: true });

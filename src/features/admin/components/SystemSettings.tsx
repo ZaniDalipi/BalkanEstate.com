@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { ArrowPathIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AdminAlertEmailsCard } from './settings/AdminAlertEmailsCard';

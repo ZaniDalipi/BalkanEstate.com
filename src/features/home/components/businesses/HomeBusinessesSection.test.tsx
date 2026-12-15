@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import HomeBusinessesSection from './HomeBusinessesSection';
 
 const h = vi.hoisted(() => ({ state: { listings: [] as unknown[], total: 0, isLoading: false, error: null as unknown } }));
-vi.mock('@/src/features/business-directory/hooks/useBusinessListings', () => ({ useBusinessListings: () => h.state }));
+vi.mock('@/src/features/business-directory/presentation/hooks/useBusinessListings', () => ({ useBusinessListings: () => h.state }));
 
 const listing = (over: Record<string, unknown>) => ({ id: 'b1', slug: 'nota-notary', name: 'Nota Notary', category: 'notary', city: 'Tirana', country: 'Albania', services: [], contactPhone: '1', owner: {}, listingType: 'business', ...over });
 

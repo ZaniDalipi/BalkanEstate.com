@@ -13,7 +13,7 @@ const HEADERS: Record<CsvColumn, string> = {
 export function useCsvDownload(rows: ScheduleRow[], start: { year: number; month: number } | null) {
   return useCallback((t: TFunction) => {
     const headers = Object.fromEntries(CSV_COLUMNS.map((c) => [c, t(`financing.csv.${c}`, { defaultValue: HEADERS[c] })])) as Record<CsvColumn, string>;
-    const blob = new Blob([`﻿${scheduleCsv(rows, headers, start)}`], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob([`\uFEFF${scheduleCsv(rows, headers, start)}`], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

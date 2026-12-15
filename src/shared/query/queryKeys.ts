@@ -31,16 +31,6 @@ export const productKeys = {
 };
 
 // ============================================================================
-// Room Styler Query Keys
-// Used by: RoomStylerModal usage meter, MyAccountPage AI usage meter
-// ============================================================================
-
-export const roomStylerKeys = {
-  all: ['roomStyler'] as const,
-  usage: () => [...roomStylerKeys.all, 'usage'] as const,
-};
-
-// ============================================================================
 // Discount Codes Query Keys
 // Used by: Admin DiscountCodeManager, Payment validation
 // ============================================================================
@@ -157,21 +147,6 @@ export const featuredKeys = {
   admin: () => [...featuredKeys.all, 'admin'] as const,
   adminList: (params?: { status?: string; page?: number; limit?: number }) =>
     [...featuredKeys.admin(), 'list', params] as const,
-};
-
-// ============================================================================
-// Agency Query Keys
-// Used by: Admin AgencyManager, agency pages
-// ============================================================================
-
-export const agencyKeys = {
-  all: ['agencies'] as const,
-
-  admin: () => [...agencyKeys.all, 'admin'] as const,
-  adminList: () => [...agencyKeys.admin(), 'list'] as const,
-
-  public: () => [...agencyKeys.all, 'public'] as const,
-  publicAgency: (agencyId: string) => [...agencyKeys.public(), agencyId] as const,
 };
 
 // ============================================================================
@@ -373,101 +348,6 @@ export const adBannerKeys = {
 
   // Admin endpoint (all banners)
   admin: () => [...adBannerKeys.all, 'admin'] as const,
-};
-
-// ============================================================================
-// Imported Listing Review Query Keys
-// Used by: ImportReviewQueue, MyAccountPage (pending badge)
-// ============================================================================
-
-export const importReviewKeys = {
-  all: ['importReview'] as const,
-  lists: () => [...importReviewKeys.all, 'list'] as const,
-  list: (filters: { status: string; sourceId?: string; page: number }) =>
-    [...importReviewKeys.lists(), filters] as const,
-  count: () => [...importReviewKeys.all, 'count'] as const,
-  sources: () => [...importReviewKeys.all, 'sources'] as const,
-  detail: (id: string) => [...importReviewKeys.all, 'detail', id] as const,
-};
-
-// ============================================================================
-// Unfinished Listing Draft Query Keys (kept on the device, see listingDraftStorage)
-// Used by: MyListings (unfinished listing banner)
-// ============================================================================
-
-export const listingDraftKeys = {
-  all: ['listingDrafts'] as const,
-  forUser: (userId: string) => [...listingDraftKeys.all, userId] as const,
-};
-
-// ============================================================================
-// Discount Game Query Keys
-// Used by: ListingLimitWarningModal (eligibility), DiscountGameModal (invalidate after claim)
-// ============================================================================
-
-export const gameRewardKeys = {
-  all: ['gameRewards'] as const,
-  status: () => [...gameRewardKeys.all, 'status'] as const,
-};
-
-// ============================================================================
-// Terrain Query Keys
-// Used by: map terrain (slope) tool — heights grid for a drawn area's box
-// ============================================================================
-
-export const terrainKeys = {
-  all: ['terrain'] as const,
-  grid: (bounds: { south: number; west: number; north: number; east: number }) =>
-    [...terrainKeys.all, 'grid', bounds.south, bounds.west, bounds.north, bounds.east] as const,
-  satellite: (bounds: { south: number; west: number; north: number; east: number }) =>
-    [...terrainKeys.all, 'satellite', bounds.south, bounds.west, bounds.north, bounds.east] as const,
-  buildings: (bounds: { south: number; west: number; north: number; east: number }) =>
-    [...terrainKeys.all, 'buildings', bounds.south, bounds.west, bounds.north, bounds.east] as const,
-};
-
-// ============================================================================
-// Listing Feed Query Keys
-// Used by: ListingIngestProgressContext (polling a feed fetch's and an import's progress)
-// ============================================================================
-
-export const listingFeedKeys = {
-  all: ['listingFeeds'] as const,
-  previewJob: (sourceId: string, jobId: string) => [...listingFeedKeys.all, 'previewJob', sourceId, jobId] as const,
-  importJob: (sourceId: string, jobId: string) => [...listingFeedKeys.all, 'importJob', sourceId, jobId] as const,
-};
-
-// ============================================================================
-// Places of interest on the search map
-// Used by: features/map/poi/usePoiTiles
-// ============================================================================
-
-export const poiKeys = {
-  all: ['pois'] as const,
-  tile: (x: number, y: number) => [...poiKeys.all, 'tile', x, y] as const,
-};
-
-// ============================================================================
-// Open houses (optional, per listing)
-// Used by: features/open-houses
-// ============================================================================
-
-export const openHouseKeys = {
-  all: ['openHouses'] as const,
-  property: (propertyId: string) => [...openHouseKeys.all, 'property', propertyId] as const,
-  mine: (propertyId?: string) => [...openHouseKeys.all, 'mine', propertyId ?? 'all'] as const,
-};
-
-// ============================================================================
-// Listing events (open houses & auctions together)
-// Used by: features/listing-events (home page feed)
-// ============================================================================
-
-export const listingEventKeys = {
-  all: ['listingEvents'] as const,
-  feed: (country: string, limit: number, weekEnd: string) => [...listingEventKeys.all, 'feed', country, limit, weekEnd] as const,
-  auctions: (country: string, limit: number, days: number) => [...listingEventKeys.all, 'auctions', country, limit, days] as const,
-  nearby: (lat: number, lng: number) => [...listingEventKeys.all, 'nearby', lat, lng] as const,
-  approximateLocation: () => [...listingEventKeys.all, 'approximate-location'] as const,
 };
 
 // ============================================================================

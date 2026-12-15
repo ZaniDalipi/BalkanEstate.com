@@ -15,7 +15,7 @@ vi.mock('react-i18next', () => ({
 vi.mock('@/services/geminiService', () => ({ generateDescriptionFromImages: vi.fn(), calculatePropertyDistances: vi.fn() }));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
 vi.mock('@/services/apiService', () => ({}));
-vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({ default: () => <div data-testid="map" /> }));
+vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({ default: () => <div data-testid="map" /> }));
 vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
 vi.mock('@sentry/react', () => {
     const passthrough = ({ children }: { children?: React.ReactNode }) => children;
@@ -30,7 +30,7 @@ vi.mock('@sentry/react', () => {
 });
 
 // Built the way the app builds it: the draft's stored listing through toPreviewProperty.
-const { toPreviewProperty } = await import('@/src/features/listing-sources/utils/draftPreview');
+const { toPreviewProperty } = await import('@/src/features/listing-sources/presentation/draftPreview');
 const draftProperty = toPreviewProperty({
     id: 'draft-1',
     fetchedAt: '2026-09-25T10:00:00.000Z',
@@ -53,7 +53,7 @@ vi.mock('@/context/AlertContext', () => ({
     useAlert: () => ({ showError: vi.fn(), showWarning: vi.fn(), showSuccess: vi.fn(), showInfo: vi.fn(), closeAlert: vi.fn() }),
 }));
 
-const { default: CreateListingPage } = await import('@/src/features/seller/components/SellerDashboard');
+const { default: CreateListingPage } = await import('@/src/features/seller/presentation/pages/SellerDashboard');
 
 describe('editing an imported draft', () => {
     it('opens the create-listing form filled with the draft', async () => {

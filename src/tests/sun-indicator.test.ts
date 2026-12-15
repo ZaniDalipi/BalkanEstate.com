@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { screenFraction } from '../features/map/components/SunIndicator';
+import { screenFraction } from '../features/map/presentation/components/SunIndicator';
 
 // 0 = left edge of the sun's track, 1 = right edge
 describe('SunIndicator screenFraction', () => {

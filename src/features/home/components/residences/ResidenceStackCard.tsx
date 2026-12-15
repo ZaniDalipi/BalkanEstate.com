@@ -4,9 +4,8 @@ import { ArrowRight, Building2, MapPin } from 'lucide-react';
 import { imageSrcSet, optimizeImageUrl } from '@/config/mediaConfig';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
-import type { Development } from '@/src/features/developments/types';
-import { residencePhotos } from '@/src/features/developments/utils/residencePhotos';
-import { formatPrice } from '@/src/features/developments/utils/format';
+import type { Development } from '@/src/features/developments';
+import { formatPrice, residencePhotos } from '@/src/features/developments';
 
 /**
  * A residence as a big photo card for the home page stack: its cover (or

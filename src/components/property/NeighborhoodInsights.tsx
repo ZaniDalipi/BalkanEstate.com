@@ -9,7 +9,7 @@ import { SparklesIcon } from '../../../constants';
 import { parseMarkdown } from '../../utils/markdown';
 import { createSanitizedMarkup } from '../../shared/utils/sanitize';
 import { validateCoordinates } from '../../shared/utils/validation';
-import { apiRequest } from '../../shared/api';
+import { apiRequest } from '../../infrastructure/api';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 // Map language codes to full language names for AI prompt

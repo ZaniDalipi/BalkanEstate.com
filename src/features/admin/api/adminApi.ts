@@ -1,7 +1,7 @@
 // Admin API module
 // Handles all admin-related API calls
 
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 
 // --- Admin Featured Subscriptions ---
 

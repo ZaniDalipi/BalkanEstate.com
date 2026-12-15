@@ -179,6 +179,11 @@ export interface Property {
   beds?: number;
   baths?: number;
   livingRooms?: number;
+  kitchens?: number;
+  diningRooms?: number;
+  toilets?: number;
+  storageRooms?: number;
+  offices?: number;
   sqft: number;
   /**
    * The year the building was finished. On an under-construction listing this

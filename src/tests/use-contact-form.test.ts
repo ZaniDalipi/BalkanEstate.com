@@ -5,7 +5,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useContactForm } from '../features/contact/hooks/use-contact-form';
+import { useContactForm } from '../features/contact/presentation/hooks/useContactForm';
 
 describe('useContactForm', () => {
   it('should initialize with empty form data', () => {

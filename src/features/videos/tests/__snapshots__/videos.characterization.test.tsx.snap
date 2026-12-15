@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`video generator > asks for a preview with the default options and lists them 1`] = `"seller:ui.videoGenerator.videoGeneratorseller:ui.videoGenerator.createAStunningVideoReelseller:ui.videoGenerator.videoFormatseller:ui.videoGenerator.format.vertical.labelseller:ui.videoGenerator.format.vertical.descriptionseller:ui.videoGenerator.format.horizontal.labelseller:ui.videoGenerator.format.horizontal.descriptionseller:ui.videoGenerator.format.square.labelseller:ui.videoGenerator.format.square.descriptionseller:ui.videoGenerator.videoQualityseller:ui.videoGenerator.quality.mobile.labelseller:ui.videoGenerator.quality.mobile.descriptionseller:ui.videoGenerator.quality.standard.labelseller:ui.videoGenerator.quality.standard.descriptionseller:ui.videoGenerator.backgroundStyleseller:ui.videoGenerator.background.elegant.labelseller:ui.videoGenerator.background.elegant.descriptionseller:ui.videoGenerator.background.gradient.labelseller:ui.videoGenerator.background.gradient.descriptionseller:ui.videoGenerator.background.dark.labelseller:ui.videoGenerator.background.dark.descriptionseller:ui.videoGenerator.background.blur.labelseller:ui.videoGenerator.background.blur.descriptionseller:ui.videoGenerator.durationPerImage 3sseller:ui.videoGenerator.n2sQuickseller:ui.videoGenerator.n10sSlowseller:ui.videoGenerator.backgroundMusicseller:ui.videoGenerator.music.elegant.labelseller:ui.videoGenerator.music.elegant.descriptionseller:ui.videoGenerator.music.upbeat.labelseller:ui.videoGenerator.music.upbeat.descriptionseller:ui.videoGenerator.music.calm.labelseller:ui.videoGenerator.music.calm.descriptionseller:ui.videoGenerator.music.modern.labelseller:ui.videoGenerator.music.modern.descriptionseller:ui.videoGenerator.includeBalkanestateaiWatermarkseller:ui.videoGenerator.addsBrandingToYourVideoseller:ui.videoGenerator.videoPreview3seller:ui.videoGenerator.images9sseller:ui.videoGenerator.duration~4.2MBseller:ui.videoGenerator.sizeseller:ui.videoGenerator.generateVideoseller:ui.videoGenerator.videoGenerationMayTake1"`;
+
+exports[`video generator > asks for photos when the listing has none 1`] = `"seller:ui.videoGenerator.videoGeneratorseller:ui.videoGenerator.createAStunningVideoReelseller:ui.videoGenerator.noImagesAvailableseller:ui.videoGenerator.uploadPropertyImagesFirstTo"`;
+
+exports[`video generator > renders the video with the chosen options and offers the download > ready 1`] = `"seller:ui.videoGenerator.videoGeneratorseller:ui.videoGenerator.createAStunningVideoReelseller:ui.videoGenerator.yourVideoIsReady9seller:ui.videoGenerator.sVideoDownloadItPostseller:ui.videoGenerator.downloadVideoseller:ui.videoGenerator.createAnotherseller:ui.videoGenerator.postItThenAddTheseller:ui.videoGenerator.uploadTheDownloadedFileToInstagramTikTokYouTubeFacebook"`;
+
+exports[`video generator > renders the video with the chosen options and offers the download > request body 1`] = `
+{
+  "backgroundStyle": "elegant",
+  "duration": 3,
+  "format": "vertical",
+  "includeWatermark": true,
+  "musicStyle": "elegant",
+  "quality": "mobile",
+}
+`;

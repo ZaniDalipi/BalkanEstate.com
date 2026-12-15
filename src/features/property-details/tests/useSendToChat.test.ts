@@ -1,0 +1,86 @@
+/**
+ * The photo viewer's "send to chat": the requests it sends (start a conversation when the
+ * listing has none, upload the annotated image, send it as a message), then the inbox.
+ * jsdom has no canvas, so the annotated canvas is a stub whose `toBlob` hands back a blob.
+ */
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const h = vi.hoisted(() => ({
+  state: { conversations: [] as { id: string; property?: { id: string } }[], currentUser: { id: 'u1' } },
+  dispatch: vi.fn(),
+  navigate: vi.fn(),
+  createConversation: vi.fn(),
+  uploadMessageImage: vi.fn(),
+  sendMessage: vi.fn(),
+}));
+vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: h.dispatch }) }));
+vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate }));
+vi.mock('@/services/apiService', () => ({
+  createConversation: h.createConversation,
+  uploadMessageImage: h.uploadMessageImage,
+  sendMessage: h.sendMessage,
+}));
+
+import { useSendToChat } from '../presentation/components/image-viewer/useSendToChat';
+
+const canvas = (blob: Blob | null = new Blob(['x'], { type: 'image/png' })) =>
+  ({ toBlob: (cb: (b: Blob | null) => void) => cb(blob) }) as unknown as HTMLCanvasElement;
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  h.state.conversations = [];
+  h.createConversation.mockResolvedValue({ id: 'c-new' });
+  h.uploadMessageImage.mockResolvedValue('https://cdn/img.png');
+  h.sendMessage.mockResolvedValue({ message: {} });
+});
+
+describe('useSendToChat', () => {
+  it('starts a conversation when the listing has none, uploads, sends and opens the inbox', async () => {
+    const onClose = vi.fn();
+    const { result } = renderHook(() => useSendToChat('p1', () => canvas(), onClose));
+    await act(async () => { await result.current.send(); });
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+
+    expect(h.createConversation).toHaveBeenCalledWith('p1');
+    expect(h.dispatch).toHaveBeenCalledWith({ type: 'CREATE_CONVERSATION', payload: { id: 'c-new' } });
+    const [convId, file] = h.uploadMessageImage.mock.calls[0];
+    expect(convId).toBe('c-new');
+    expect((file as File).name).toBe('annotated-property.png');
+    expect((file as File).type).toBe('image/png');
+    expect(h.sendMessage).toHaveBeenCalledWith('c-new', expect.objectContaining({
+      text: '', imageUrl: 'https://cdn/img.png', senderId: 'u1', isRead: false,
+    }));
+    expect(h.dispatch).toHaveBeenCalledWith({ type: 'SET_ACTIVE_CONVERSATION', payload: 'c-new' });
+    expect(h.navigate).toHaveBeenCalledTimes(1);
+  });
+
+  it("reuses the listing's conversation", async () => {
+    h.state.conversations = [{ id: 'c-old', property: { id: 'p1' } }];
+    const onClose = vi.fn();
+    const { result } = renderHook(() => useSendToChat('p1', () => canvas(), onClose));
+    await act(async () => { await result.current.send(); });
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(h.createConversation).not.toHaveBeenCalled();
+    expect(h.uploadMessageImage.mock.calls[0][0]).toBe('c-old');
+  });
+
+  it('shows an error alert and stays open when a request fails', async () => {
+    h.uploadMessageImage.mockRejectedValue(new Error('down'));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const onClose = vi.fn();
+    const { result } = renderHook(() => useSendToChat('p1', () => canvas(), onClose));
+    await act(async () => { await result.current.send(); });
+    await waitFor(() => expect(h.dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'SHOW_ALERT' })));
+    expect(result.current.isSending).toBe(false);
+    expect(onClose).not.toHaveBeenCalled();
+    expect(h.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('sends nothing without a listing', async () => {
+    const { result } = renderHook(() => useSendToChat(undefined, () => canvas(), vi.fn()));
+    await act(async () => { await result.current.send(); });
+    expect(h.createConversation).not.toHaveBeenCalled();
+    expect(h.uploadMessageImage).not.toHaveBeenCalled();
+  });
+});

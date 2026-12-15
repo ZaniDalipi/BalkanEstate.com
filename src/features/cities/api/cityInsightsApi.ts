@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { sanitizeCityPriceHistory } from '@/src/shared/utils/validation';
 import type {
   CityPriceHistory,

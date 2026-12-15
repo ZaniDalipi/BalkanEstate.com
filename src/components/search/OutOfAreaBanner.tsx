@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { XCircleIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { validateSearchQuery } from '@/shared/utils/validation';
-import type { OutOfAreaKind } from '@/src/features/search/outOfArea';
+import type { OutOfAreaKind } from '@/src/features/search';
 
 interface OutOfAreaBannerProps {
   /** Which rule chose the listings shown below the banner. */

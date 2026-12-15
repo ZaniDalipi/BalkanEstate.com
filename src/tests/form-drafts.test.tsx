@@ -15,7 +15,7 @@ import {
 } from '../shared/utils/formDraftStorage';
 import { useFormDraft, useDraftAutosave } from '../shared/hooks/useFormDraft';
 import { useSubmitGuard } from '../shared/hooks/useSubmitGuard';
-import { useContactForm } from '../features/contact/hooks/use-contact-form';
+import { useContactForm } from '../features/contact/presentation/hooks/useContactForm';
 
 /** The shared test setup stubs localStorage out; these tests need one that stores. */
 class MemoryStorage implements Storage {

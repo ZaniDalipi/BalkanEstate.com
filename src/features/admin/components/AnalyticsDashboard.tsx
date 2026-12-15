@@ -6,8 +6,8 @@ import {
   ArrowTrendingDownIcon,
 } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { API_URL } from '@/src/shared/api/config';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { API_URL } from '@/src/infrastructure/api/config';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
 import UserAvatar from '@/components/shared/UserAvatar';
 
 interface AdminStats {

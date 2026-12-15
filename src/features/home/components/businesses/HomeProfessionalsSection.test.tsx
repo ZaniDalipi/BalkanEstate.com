@@ -10,7 +10,7 @@ const h = vi.hoisted(() => ({
   navigate: vi.fn(),
   filters: undefined as unknown,
 }));
-vi.mock('@/src/features/business-directory/hooks/useBusinessListings', () => ({
+vi.mock('@/src/features/business-directory/presentation/hooks/useBusinessListings', () => ({
   useBusinessListings: (filters: unknown) => { h.filters = filters; return h.state; },
 }));
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: h.user }, dispatch: h.dispatch }) }));

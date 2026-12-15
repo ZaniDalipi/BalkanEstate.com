@@ -13,7 +13,7 @@ import type { Property } from '@/types';
 const searchPlaces = vi.fn();
 const searchLocation = vi.fn();
 
-vi.mock('@/src/features/search/universal/places', () => ({
+vi.mock('@/src/features/search/domain/places', () => ({
     searchPlaces: (...args: unknown[]) => searchPlaces(...args),
 }));
 
@@ -23,7 +23,7 @@ vi.mock('@/services/osmService', async () => {
     return { ...actual, searchLocation: (...args: unknown[]) => searchLocation(...args) };
 });
 
-import { resolveVillaSearchTarget } from '@/src/features/villas/hooks/villaSearchTarget';
+import { resolveVillaSearchTarget } from '@/src/features/villas/presentation/flows/villaSearchTarget';
 
 const villa = (over: Partial<Property>): Property => ({
     id: 'v1', title: 'A villa', city: 'Tirana', country: 'Albania',

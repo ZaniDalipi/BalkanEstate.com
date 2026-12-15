@@ -1,15 +1,16 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest } from '@/src/infrastructure/api';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { TrashIcon, MagnifyingGlassIcon, ChevronLeftIcon, ChevronRightIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 
-interface AdminBusinessListing extends BusinessListing {
+/** A listing as the admin API returns it: owner may be missing and includes the email. */
+interface AdminBusinessListing extends Omit<BusinessListing, 'owner'> {
   _id: string;
-  owner?: { name: string; email: string; avatarUrl?: string };
+  owner?: BusinessListing['owner'] & { email?: string };
 }
 
 const BusinessListingManager: React.FC = () => {

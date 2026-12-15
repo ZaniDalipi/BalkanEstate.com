@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@/src/tests/test-utils';
-import { ParkingSpotsField } from '../presentation/components/ParkingSpotsField';
+import { ParkingSpotsField } from '../presentation/components/listingFields/ParkingSpotsField';
 
 const NONE = /parkingNone|No parking/;
 const HAS = /parkingAvailable|Has parking/;

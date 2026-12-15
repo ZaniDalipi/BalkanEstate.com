@@ -1,5 +1,5 @@
 import React from 'react';
-import PaymentWindow from '@/components/shared/PaymentWindow';
+import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
 import Footer from '@/components/shared/Footer';
 import {
   FloatingSphere,
@@ -24,7 +24,7 @@ import BuyerPlansSection from './BuyerPlansSection';
 import ListingPromotionSection from './ListingPromotionSection';
 import AgencyFeatureSection from './AgencyFeatureSection';
 import SpecialOffersSection from './SpecialOffersSection';
-import { ResidencePricingSection } from '@/src/features/developments/components/public/pricing/ResidencePricingSection';
+import { ResidencePricingSection } from '@/src/features/developments';
 
 const PricingPage: React.FC = () => {
   const {
@@ -371,7 +371,6 @@ const PricingPage: React.FC = () => {
           {/* Special Offers */}
           {specialOffers.length > 0 && activeTab === 'listing' && (
             <SpecialOffersSection
-              t={t}
               dispatch={dispatch}
               isAuthenticated={state.isAuthenticated}
               specialOffers={specialOffers}

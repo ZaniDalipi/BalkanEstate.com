@@ -1,8 +1,24 @@
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/**
+ * A feature's public `index.ts` only re-exports (lint-enforced). Marking it
+ * side-effect free lets Rollup drop the re-exported modules an importer does
+ * not use; without this, importing one hook from a feature would pull every
+ * module the index re-exports (and their libraries) into the importer's chunk.
+ */
+const featureIndexesSideEffectFree = (): Plugin => ({
+  name: 'feature-indexes-side-effect-free',
+  transform(code, id) {
+    if (/[\\/]src[\\/]features[\\/][^\\/]+[\\/]index\.ts$/.test(id)) {
+      return { code, map: null, moduleSideEffects: false };
+    }
+    return null;
+  },
+});
 
 export default defineConfig(({ mode }) => {
     // Load env file based on `mode` in the current working directory.
@@ -58,6 +74,7 @@ export default defineConfig(({ mode }) => {
         } : undefined, // No proxy in staging/production (direct API calls)
       },
       plugins: [
+        featureIndexesSideEffectFree(),
         tailwindcss(),
         react(),
         VitePWA({
@@ -331,11 +348,8 @@ export default defineConfig(({ mode }) => {
           '@/features': path.resolve(__dirname, 'src/features'),
           '@/hooks': path.resolve(__dirname, 'src/hooks'),
           '@/lib': path.resolve(__dirname, 'src/lib'),
-          '@/domain': path.resolve(__dirname, 'src/domain'),
           '@/app': path.resolve(__dirname, 'src/app'),
-          '@/data': path.resolve(__dirname, 'src/data'),
           '@/i18n': path.resolve(__dirname, 'src/i18n'),
-          '@/presentation': path.resolve(__dirname, 'src/presentation'),
           // Folders at root level (most utils, context, components are here)
           '@/utils': path.resolve(__dirname, 'utils'),
           '@/context': path.resolve(__dirname, 'context'),
@@ -357,7 +371,9 @@ export default defineConfig(({ mode }) => {
           output: {
             // Use content-based hash for cache busting
             entryFileNames: `assets/[name].[hash].js`,
-            chunkFileNames: `assets/[name].[hash].js`,
+            // A lazy page or component loads through its feature's `<X>.page.ts` /
+            // `<X>.lazy.ts` entry; name the chunk after X, as before the entries.
+            chunkFileNames: chunk => `assets/${chunk.name.replace(/\.(page|lazy)$/, '')}.[hash].js`,
             assetFileNames: `assets/[name].[hash].[ext]`,
             manualChunks(id) {
               // Absolute, so a `constants/` folder inside a feature is not
@@ -509,23 +525,13 @@ export default defineConfig(({ mode }) => {
               // produce that. The auth screens are lazy imports, so they still
               // arrive as chunks of their own — just ones it is allowed to
               // arrange safely.
-              // Legal pages - each page separate for better code splitting
-              if (id.includes('/features/legal/components/PrivacyPolicyPage')) {
-                return 'legal-privacy';
-              }
-              if (id.includes('/features/legal/components/TermsOfServicePage')) {
-                return 'legal-terms';
-              }
-              if (id.includes('/features/legal/components/CookiePolicyPage')) {
-                return 'legal-cookies';
-              }
-              if (id.includes('/features/legal/components/RefundPolicyPage')) {
-                return 'legal-refund';
-              }
-              // Onboarding (standalone)
-              if (id.includes('/features/onboarding/')) {
-                return 'onboarding';
-              }
+              // Legal pages are not manual chunks either. Rollup moves a manual
+              // chunk's unassigned dependencies into it, so `legal-privacy` took in
+              // the app-wide SEO components, AppLink, the slug helpers and the
+              // contact config, and the entry preloaded the whole privacy policy
+              // to reach them. Like AboutPage, each legal page is now its own
+              // lazy chunk (named after its `*.page.ts` entry), fetched only when
+              // its route is visited.
               // Homepage below-fold sections (lazy-loaded)
               if (id.includes('/features/home/components/CategoriesSection') ||
                   id.includes('/features/home/components/PopularCitiesSection') ||

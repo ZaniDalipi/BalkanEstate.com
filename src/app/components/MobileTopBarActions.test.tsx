@@ -3,13 +3,13 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MobileTopBarActions } from './MobileTopBarActions';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const nav = vi.hoisted(() => ({ navigate: vi.fn() }));
 vi.mock('@/src/app/router/navigation', () => nav);
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: true, currentUser: { _id: 'u1' } } }) }));
-vi.mock('@/services/socketService', () => ({ socketService: { onNewNotification: () => () => undefined } }));
-vi.mock('@/services/notificationService', () => ({ notificationService: { showNotification: vi.fn() } }));
+vi.mock('@/src/infrastructure/realtime/socketService', () => ({ socketService: { onNewNotification: () => () => undefined } }));
+vi.mock('@/src/features/notifications/presentation/dom/notificationService', () => ({ notificationService: { showNotification: vi.fn() } }));
 
 const notification = {
   _id: 'n1',
@@ -21,7 +21,7 @@ const notification = {
   data: { actionUrl: '/developments/aurora?unit=u9' },
 };
 const api = vi.hoisted(() => ({ apiRequest: vi.fn() }));
-vi.mock('@/src/shared/api', () => api);
+vi.mock('@/src/infrastructure/api', () => api);
 
 beforeEach(() => {
   nav.navigate.mockReset();

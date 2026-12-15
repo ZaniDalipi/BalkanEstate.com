@@ -4,8 +4,8 @@ import { initialFilters } from '@/types';
 import { filterProperties } from '@/utils/propertyUtils';
 import { featureMatchRequest } from '@/utils/featureMatchRequest';
 import { parseSearchQuery } from '@/shared/search';
-import { applyQueryToFilters } from '@/src/features/search/universal/queryToFilters';
-import { aiQueryToFilters } from '@/src/features/search/ai/aiQueryToFilters';
+import { applyQueryToFilters } from '@/src/features/search/domain/queryToFilters';
+import { aiQueryToFilters } from '@/src/features/search/domain/aiQueryToFilters';
 import {
   listingHasBalcony,
   listingHasTerrace,

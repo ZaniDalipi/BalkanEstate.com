@@ -2,13 +2,17 @@ import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { UNRENDERED_LISTING_FIELDS, listingDataEqual } from
-  '@/src/features/seller/components/ListingFormFields';
-import { initialListingData } from '@/src/features/seller/components/ListingFormHelpers';
+  '@/src/features/seller/presentation/components/ListingFormFields';
+import { initialListingData } from '@/src/features/seller/domain/listingForm';
 
-const SOURCE = fs.readFileSync(
-  path.resolve(__dirname, '../features/seller/components/ListingFormFields.tsx'),
-  'utf8',
-);
+// The component and the sections it renders (./listingFields): every field
+// any of them reads is something the memo must compare.
+const COMPONENTS = path.resolve(__dirname, '../features/seller/presentation/components');
+const SECTIONS = path.join(COMPONENTS, 'listingFields');
+const SOURCE = [
+  path.join(COMPONENTS, 'ListingFormFields.tsx'),
+  ...fs.readdirSync(SECTIONS).filter((f) => f.endsWith('.tsx')).map((f) => path.join(SECTIONS, f)),
+].map((file) => fs.readFileSync(file, 'utf8')).join('\n');
 
 /** Every `listingData.x` the component reads. */
 const readFields = new Set(

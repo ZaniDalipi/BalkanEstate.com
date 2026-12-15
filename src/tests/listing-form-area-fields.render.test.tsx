@@ -26,19 +26,18 @@ vi.mock('react-i18next', () => ({
         i18n: { language: 'en', changeLanguage: vi.fn() },
     }),
     Trans: ({ children }: { children?: React.ReactNode }) => children,
-    // Imported by the app's i18n setup, which the form now reaches through
-    // shared modules; the plugin is never initialised in this test.
-    initReactI18next: { type: '3rdParty', init: () => {} },
+    // Imported by the i18n setup the form pulls in; a no-op plugin is enough here.
+    initReactI18next: { type: '3rdParty', init: vi.fn() },
 }));
 
 // The map picker pulls in the Google Maps loader, which has nothing to do
 // with which number boxes are on screen.
-vi.mock('@/src/features/seller/components/MapLocationPicker', () => ({
+vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({
     default: () => <div data-testid="map-picker" />,
 }));
 
-const { default: ListingFormFields } = await import('@/src/features/seller/components/ListingFormFields');
-const { initialListingData } = await import('@/src/features/seller/components/ListingFormHelpers');
+const { default: ListingFormFields } = await import('@/src/features/seller/presentation/components/ListingFormFields');
+const { initialListingData } = await import('@/src/features/seller/domain/listingForm');
 
 /** Render the real form for one type, as the create-listing page mounts it. */
 const renderFormFor = (propertyType: PropertyType) => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDebouncedValue } from '@/src/features/developments/hooks/useDebouncedValue';
+import { useDebouncedValue } from '@/src/features/developments';
 import type { AdminResidence, AdminResidenceFilter } from '../../api/residenceAdminApi';
 import { useAdminResidences } from '../../hooks/useResidenceAdmin';
 import type { ResidenceAction } from './ResidenceActions';

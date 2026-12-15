@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { usePromotionPlans, type PromotionPlan } from '@/src/features/pricing/hooks/usePricingData';
+import { usePromotionPlans, type PromotionPlan } from '@/src/features/pricing';
 import { SoftIcon, SOFT_ICONS, type SoftIconName } from '@/src/shared/illustrations';
 
 /** Plan icons are admin data; older plans stored an emoji there. Only a

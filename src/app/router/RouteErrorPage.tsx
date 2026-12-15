@@ -8,7 +8,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 import { ErrorFallback } from '@/src/app/components/ErrorBoundary';
-import { captureError } from '@/src/lib/sentry';
+import { captureError } from '@/src/infrastructure/monitoring/sentry';
 import { isChunkLoadError, recoverFromStaleChunk } from '@/src/utils/chunkRecovery';
 
 function toError(value: unknown): Error {

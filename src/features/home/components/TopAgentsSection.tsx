@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { getTopAgents } from '@/src/features/agents/api/agentApi';
+import { getTopAgents } from '@/src/features/agents';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import type { Agent } from '@/src/shared/types';
-import { calcScore, getAchievementBadge, SCORING_METRIC_DEFS } from '@/src/features/agents/utils/agentScoring';
+import { calcScore, getAchievementBadge, SCORING_METRIC_DEFS } from '@/src/features/agents';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';

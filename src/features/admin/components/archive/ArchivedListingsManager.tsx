@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDebouncedValue } from '@/src/features/developments/hooks/useDebouncedValue';
+import { useDebouncedValue } from '@/src/features/developments';
 import type { ArchiveDeletedBy, ArchiveReason } from '../../api/archivedListingsAdminApi';
 import { useArchivedListings } from '../../hooks/useArchivedListings';
 import { ArchiveFilters } from './ArchiveFilters';

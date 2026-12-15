@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent, within } from '@/src/tests/test-utils';
-import { ExtraSpacesSection } from '../presentation/components/ExtraSpacesSection';
-import { initialListingData, type ListingData } from '../components/ListingFormHelpers';
+import { ExtraSpacesSection } from '../presentation/components/listingFields/ExtraSpacesSection';
+import { initialListingData, type ListingData } from '../domain/listingForm';
 
 let latest: ListingData = initialListingData;
 

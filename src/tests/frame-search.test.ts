@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Property } from '@/types';
-import { frameSearchTarget } from '@/src/features/search/frameSearch';
+import { frameSearchTarget } from '@/src/features/search/domain/frameSearch';
 
 /**
  * Framing a searched place around the listings it found.

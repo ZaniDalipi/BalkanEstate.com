@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { initialFilters, type Filters } from '@/types';
-import RentalFilters from '../components/RentalFilters';
+import RentalFilters from '../presentation/components/RentalFilters';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

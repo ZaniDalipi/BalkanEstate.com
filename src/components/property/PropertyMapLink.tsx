@@ -8,7 +8,7 @@ import { resolveMapDestination } from '@/shared/map/mapDestination';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 // Lazy load the 3D map component for better initial page load
-const loadMap3D = () => import('@/features/map/components/Map3DBuildings');
+const loadMap3D = () => import('@/features/map/Map3DBuildings.lazy');
 const Map3DBuildings = lazy(loadMap3D);
 
 /**

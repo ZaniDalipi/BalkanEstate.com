@@ -10,19 +10,20 @@ import ro from '@/src/i18n/locales/ro/home.json';
 
 const h = vi.hoisted(() => ({ total: 55 as number | Error }));
 
-vi.mock('react-i18next', () => ({
+vi.mock('react-i18next', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   useTranslation: () => ({
     t: (key: string, opts?: { count?: number }) => (opts?.count === undefined ? key : `${key}:${opts.count}`),
     i18n: { language: 'en' },
   }),
 }));
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (url: string) => {
     if (h.total instanceof Error) return Promise.reject(h.total);
     return Promise.resolve(url.startsWith('/properties') ? { pagination: { total: h.total } } : { total: 3 });
   },
 }));
-vi.mock('@/src/features/search/universal/useUniversalSearch', () => ({
+vi.mock('@/src/features/search/presentation/components/universal/useUniversalSearch', () => ({
   useUniversalSearch: () => ({ groups: [], suggestions: [], isSearching: false, resolvePlace: vi.fn() }),
 }));
 vi.mock('@/src/components/ui/typewriter', () => ({ Typewriter: () => null }));

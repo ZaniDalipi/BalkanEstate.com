@@ -15,7 +15,7 @@ const apiRequest = vi.fn();
 const getFeaturedCities = vi.fn();
 const appState = { isAuthenticated: true, currentUser: { id: 'u1', name: 'Ana' } };
 
-vi.mock('@/src/shared/api', () => ({
+vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (...args: unknown[]) => apiRequest(...args),
 }));
 

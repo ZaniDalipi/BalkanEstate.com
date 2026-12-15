@@ -3,7 +3,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { RoleSelect } from './RoleSelect';
 
-vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
+vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const me = vi.hoisted(() => ({ current: { id: 'me', role: 'super_admin' } as { id: string; role: string } }));
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: me.current } }) }));

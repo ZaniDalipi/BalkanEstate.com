@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`room styler modal > loads the usage, sends the photo and style, shows the result and refreshes the usage > before 1`] = `"property:roomStyler.titleproperty:roomStyler.subtitleproperty:roomStyler.disclaimerproperty:roomStyler.interiorproperty:roomStyler.exteriorproperty:roomStyler.chooseStyleNo FurnitureEmpty the room — remove all furnitureScandinavianLight woods, whites & cozy minimalismModernClean lines & neutral simplicityContemporaryCurrent, sleek & sophisticatedMinimalistOnly the essentials, calm & airyMid-Century ModernRetro 50s–60s warmth & curvesIndustrialBrick, metal & raw warehouse edgeBohemianLayered, earthy & plant-filledModern FarmhouseCozy, rustic & welcomingRusticReclaimed wood, stone & naturalCoastalBreezy whites, blues & linenTraditionalTimeless, rich & refinedTransitionalClassic meets modern balanceArt DecoGlamorous geometry & jewel tonesMediterraneanTerracotta, arches & warm tileArts & CraftsCraftsman woodwork & artisan detailBiophilicGreens, plants & nature-connectedCottagecoreNostalgic florals & cozy charmJapandiJapanese + Scandi calm minimalismMaximalismBold layers, patterns & colorShabby ChicDistressed vintage & soft romanceSouthwesternDesert tones, adobe & woven rugsMemphisPlayful 80s shapes & bright popsHollywood RegencyGlam velvet, gold & mirrors1970s RevivalRetro greens, oranges & rattanproperty:roomStyler.generate"`;
+
+exports[`room styler modal > loads the usage, sends the photo and style, shows the result and refreshes the usage > request body 1`] = `
+{
+  "imageUrl": "http://localhost:5001/api/image-proxy?url=https%3A%2F%2Fmedia.example.com%2Fp%2F1%2Fw1920.webp&w=1920",
+  "style": "no-furniture",
+}
+`;
+
+exports[`room styler usage card > shows the monthly usage 1`] = `"property:roomStyler.meterLabelproperty:roomStyler.meterSubtitleproperty:roomStyler.meterUsageLabelcommon:usageMeter.usedOfLimitcommon:usageMeter.resetsOn"`;

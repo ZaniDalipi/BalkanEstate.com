@@ -39,11 +39,38 @@ Three layers — pick the right one:
 | Page | React Router | which page, ids, tabs — never duplicated in state |
 | Local state | `useState` | Component-only ephemeral state |
 
-### Feature-Sliced Design
-Each feature owns its slice: `src/features/[feature]/{api,components,hooks,types}`.
-Shared UI goes in `src/components/`, shared utilities in `src/shared/`.
+### Feature modules (modular architecture, Phase 2)
+The migration to feature modules is under way: see `docs/architecture/` (plan, rules, progress).
+**Reference implementation:** the blog, `src/features/blog/` + `backend/src/modules/content/`.
+Follow `docs/architecture/FEATURE_MODULE_GUIDE.md` for new and migrated code:
 
-Query keys are centralised in `src/shared/query/queryKeys.ts` — always use that file instead of inline strings.
+```
+src/features/<f>/
+  index.ts              public API (hooks, API functions, types); no pages
+  <Page>.page.ts        one lazy entry per routed page (router + routePreload import it)
+  domain/               pure rules + types: no React, no fetch
+  data/                 API calls via src/shared/api/httpClient + <f>Keys.ts (query keys)
+  presentation/         pages/, components/, hooks/ (queries, mutations, flows)
+  tests/
+backend/src/modules/<m>/
+  index.ts              routers + job functions
+  domain/  application/  infrastructure/ (only place touching models/axios)  presentation/
+  __tests__/            contract tests (supertest + normalised snapshots), unit tests
+```
+
+- Other code imports a migrated feature/module **only** through `index.ts` or a `*.page.ts`
+  entry. Run `npm run check:boundaries` after changing a migrated module.
+- No raw `fetch` to our API: use `apiRequest`/`uploadRequest` (`signal` is supported).
+- Errors: read `statusCode`, never match on message text.
+- Backend controllers: `handle(fn, 'Failed to …')` + `AppError` from `backend/src/shared/http`.
+- Migrating a feature: write characterization/contract tests against the old code first and
+  keep them passing; change a test only for an intended behaviour change, and say so.
+- Not yet migrated features keep the older layout `src/features/[feature]/{api,components,hooks,types}`;
+  shared UI in `src/components/`, shared utilities in `src/shared/`. Don't add new code to the
+  legacy root folders (`components/`, `context/`, `services/`, `utils/`, `config/`, `types.ts`).
+
+Query keys: a migrated feature owns its keys in `data/<f>Keys.ts` (keep existing key shapes when
+moving). Elsewhere use `src/shared/query/queryKeys.ts` — never inline strings.
 
 ### Routing
 React Router 7; the URL alone decides the page. See `src/app/router/` and
@@ -178,7 +205,8 @@ holds the detailed React/TypeScript guidance.
 - **Tailwind** for styling, light theme only. **framer-motion** for
   enter/exit animation, always respecting `useReducedMotion()`.
 - **Express + Mongoose:** thin controllers, logic in services; validate input
-  on the server even when the client already did.
+  on the server even when the client already did. New and migrated backend code goes into
+  `backend/src/modules/<m>/` (see Feature modules above).
 
 ## Every change
 
