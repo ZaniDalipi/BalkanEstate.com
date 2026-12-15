@@ -57,6 +57,14 @@ export const ATTRIBUTE_DISPLAY: Record<TypeAttribute, AttributeDisplay> = {
   },
   floorNumber: { key: 'features.floor', fallback: 'Floor', icon: 'building', illustration: 'floors' },
   totalFloors: { key: 'features.floors', fallback: 'Floors', icon: 'elevator', illustration: 'floors' },
+  hallways: { key: 'details.hallways', fallback: 'Hallways', icon: 'area', illustration: 'floors' },
+  balconies: { key: 'details.balconies', fallback: 'Balconies', icon: 'balcony', illustration: 'balcony' },
+  balconyArea: { key: 'details.balconyArea', fallback: 'Balcony area', icon: 'balcony', illustration: 'balcony', unit: 'm²' },
+  terraces: { key: 'details.terraces', fallback: 'Terraces', icon: 'sun', illustration: 'balcony' },
+  terraceArea: { key: 'details.terraceArea', fallback: 'Terrace area', icon: 'sun', illustration: 'balcony', unit: 'm²' },
+  basementRooms: { key: 'details.basementRooms', fallback: 'Basement rooms', icon: 'cube', illustration: 'storage' },
+  basementArea: { key: 'details.basementArea', fallback: 'Basement area', icon: 'cube', illustration: 'storage', unit: 'm²' },
+  parkingArea: { key: 'details.parkingArea', fallback: 'Parking area', icon: 'car', illustration: 'garage', unit: 'm²' },
 };
 
 /** English names for the parking arrangements, used as translation fallbacks. */

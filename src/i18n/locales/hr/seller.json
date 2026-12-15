@@ -160,7 +160,11 @@
       "diningRooms": "Blagovaonice",
       "toilets": "Zahodi (WC)",
       "storageRooms": "Spremišta",
-      "offices": "Ured / radna soba"
+      "offices": "Ured / radna soba",
+      "hasParking": "Parkiralište",
+      "parkingNone": "Bez parkirališta",
+      "parkingAvailable": "Ima parkiralište",
+      "hallways": "Hodnici"
     },
     "propertyFeatures": {
       "title": "Značajke nekretnine",
@@ -433,6 +437,29 @@
     },
     "ai": {
       "locationHint": "Dodavanje lokacije pomaže AI-ju izraditi preciznije opise specifične za lokaciju"
+    },
+    "spaces": {
+      "title": "Balkoni, terasa, podrum i parkiralište",
+      "hint": "Unesite koliko ih ima i njihovu ukupnu površinu u m².",
+      "areaLabel": "Ukupna površina (m²)",
+      "balcony": {
+        "label": "Balkon",
+        "none": "Bez balkona",
+        "has": "Ima balkone",
+        "count": "Balkoni"
+      },
+      "terrace": {
+        "label": "Terasa",
+        "none": "Bez terase",
+        "has": "Ima terasu",
+        "count": "Terase"
+      },
+      "basement": {
+        "label": "Podrum",
+        "none": "Bez podruma",
+        "has": "Ima podrum",
+        "count": "Podrumske prostorije"
+      }
     }
   },
   "myListings": {

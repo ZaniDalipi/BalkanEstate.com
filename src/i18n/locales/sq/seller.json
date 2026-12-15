@@ -160,7 +160,11 @@
       "diningRooms": "Dhoma ngrënieje",
       "toilets": "Tualete (WC)",
       "storageRooms": "Depo",
-      "offices": "Zyrë / studio"
+      "offices": "Zyrë / studio",
+      "hasParking": "Parkimi",
+      "parkingNone": "Pa parkim",
+      "parkingAvailable": "Ka parkim",
+      "hallways": "Korridore"
     },
     "propertyFeatures": {
       "title": "Veçoritë e Pronës",
@@ -433,6 +437,29 @@
     },
     "ai": {
       "locationHint": "Shtimi i vendndodhjes ndihmon AI të krijojë përshkrime më të sakta dhe specifike për zonën"
+    },
+    "spaces": {
+      "title": "Ballkone, tarracë, bodrum dhe parkim",
+      "hint": "Shtoni sa janë dhe sipërfaqen e tyre totale në m².",
+      "areaLabel": "Sipërfaqja totale (m²)",
+      "balcony": {
+        "label": "Ballkon",
+        "none": "Pa ballkon",
+        "has": "Ka ballkone",
+        "count": "Ballkone"
+      },
+      "terrace": {
+        "label": "Tarracë",
+        "none": "Pa tarracë",
+        "has": "Ka tarracë",
+        "count": "Tarraca"
+      },
+      "basement": {
+        "label": "Bodrum",
+        "none": "Pa bodrum",
+        "has": "Ka bodrum",
+        "count": "Dhoma në bodrum"
+      }
     }
   },
   "propertyTypes": {

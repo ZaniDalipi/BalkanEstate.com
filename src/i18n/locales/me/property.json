@@ -174,7 +174,15 @@
     "spaces": "Mjesta",
     "listingType": "Oglas",
     "forRent": "Za izdavanje",
-    "forSale": "Na prodaju"
+    "forSale": "Na prodaju",
+    "hallways": "Hodnici",
+    "balconies": "Balkoni",
+    "balconyArea": "Površina balkona",
+    "terraces": "Terase",
+    "terraceArea": "Površina terase",
+    "basementRooms": "Podrumske prostorije",
+    "basementArea": "Površina podruma",
+    "parkingArea": "Površina parkinga"
   },
   "distances": {
     "title": "Udaljenosti",

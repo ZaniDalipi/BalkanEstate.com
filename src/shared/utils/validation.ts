@@ -10,9 +10,9 @@ import {
   normalizeConstructionStatus,
 } from '@/shared/property/construction';
 import {
-  MEASURED_ATTRIBUTES,
   PARKING_TYPES,
   attributesForType,
+  isAreaAttribute,
   isParkingType,
 } from '@/shared/property/typeAttributes';
 
@@ -765,13 +765,13 @@ export function validateTypeAttributes(
     // Areas are measured, counts are counted. Only the counts have to be whole:
     // an open-plan floor really can be 102.5 m², and rejecting that told the
     // seller "please fix the errors" while naming nothing they could fix.
-    if (!MEASURED_ATTRIBUTES.has(attribute) && !Number.isInteger(measured)) {
+    if (!isAreaAttribute(attribute) && !Number.isInteger(measured)) {
       return { isValid: false, attribute, error: `${attribute} must be a whole number` };
     }
     if (measured < 0) {
       return { isValid: false, attribute, error: `${attribute} cannot be negative` };
     }
-    const max = MEASURED_ATTRIBUTES.has(attribute) ? MAX_ATTRIBUTE_AREA : MAX_ATTRIBUTE_COUNT;
+    const max = isAreaAttribute(attribute) ? MAX_ATTRIBUTE_AREA : MAX_ATTRIBUTE_COUNT;
     if (measured > max) {
       return { isValid: false, attribute, error: `${attribute} cannot be more than ${max}` };
     }

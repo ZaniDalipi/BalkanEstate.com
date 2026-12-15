@@ -174,7 +174,15 @@
     "spaces": "Vende",
     "listingType": "Shpallja",
     "forRent": "Me qira",
-    "forSale": "Në shitje"
+    "forSale": "Në shitje",
+    "hallways": "Korridore",
+    "balconies": "Ballkone",
+    "balconyArea": "Sipërfaqja e ballkonit",
+    "terraces": "Tarraca",
+    "terraceArea": "Sipërfaqja e tarracës",
+    "basementRooms": "Dhoma në bodrum",
+    "basementArea": "Sipërfaqja e bodrumit",
+    "parkingArea": "Sipërfaqja e parkimit"
   },
   "distances": {
     "title": "Distancat",

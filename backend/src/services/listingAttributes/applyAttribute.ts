@@ -8,6 +8,7 @@ import {
 } from './attributeValues';
 import { fieldForLabel, type AttributeField } from './labelMap';
 import { coordinatePairOf, splitJoinedList } from './joinedValues';
+import { SPACE_LABEL_FIELDS, applySpaceAttribute, type SpaceLabelField } from './extraSpaces';
 
 export type MappedListing = Record<string, unknown>;
 
@@ -20,6 +21,13 @@ export type MappedListing = Record<string, unknown>;
 export const applyAttribute = (target: MappedListing, field: AttributeField, valueRaw: string): void => {
   const v = valueRaw.trim();
   if (!v) return;
+
+  // Balcony, terrace, basement and their areas say "yes", a count, an area or
+  // all three in one value; they have their own reader.
+  if (SPACE_LABEL_FIELDS.has(field)) {
+    applySpaceAttribute(target, field as SpaceLabelField, v);
+    return;
+  }
 
   // A "location" that is a map position ("45.66,18.77,12"), not a place name.
   const coords = (field === 'city' || field === 'address') ? coordinatePairOf(v) : undefined;

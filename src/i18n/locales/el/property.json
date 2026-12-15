@@ -174,7 +174,15 @@
     "spaces": "Θέσεις",
     "listingType": "Αγγελία",
     "forRent": "Προς ενοικίαση",
-    "forSale": "Προς πώληση"
+    "forSale": "Προς πώληση",
+    "hallways": "Διάδρομοι",
+    "balconies": "Μπαλκόνια",
+    "balconyArea": "Επιφάνεια μπαλκονιού",
+    "terraces": "Βεράντες",
+    "terraceArea": "Επιφάνεια βεράντας",
+    "basementRooms": "Χώροι υπογείου",
+    "basementArea": "Επιφάνεια υπογείου",
+    "parkingArea": "Επιφάνεια στάθμευσης"
   },
   "distances": {
     "title": "Αποστάσεις",

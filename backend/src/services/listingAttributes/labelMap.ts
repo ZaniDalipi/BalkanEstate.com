@@ -14,7 +14,10 @@ export type AttributeField =
   | 'address' | 'propertyType' | 'yearBuilt' | 'floor' | 'totalFloors' | 'parking'
   | 'furnishing' | 'heatingType' | 'condition' | 'viewType' | 'energyRating'
   | 'orientation' | 'distanceToSea' | 'distanceToCenter' | 'propertyId' | 'listingType'
-  | 'lat' | 'lng' | 'country';
+  | 'lat' | 'lng' | 'country'
+  // Spaces that come with the listing; their values are read by `extraSpaces`.
+  | 'balcony' | 'terrace' | 'basement' | 'outdoorSpaces'
+  | 'balconyArea' | 'terraceArea' | 'basementArea' | 'parkingArea';
 
 /** Strip separators and non-letter/digit chars; keeps every Unicode script. */
 export const normLabel = (s: string): string =>
@@ -286,6 +289,59 @@ export const LABEL_MAP: Readonly<Record<string, AttributeField>> = {
   'stellplatz': 'parking', 'garagenstellplatz': 'parking', 'tiefgarage': 'parking',
   // EN
   'parkingspaces': 'parking', 'parkingspots': 'parking', 'garageplaces': 'parking',
+
+  // ── Balcony ───────────────────────────────────────────────────────────
+  // HR/BA/SR/ME Latin (lođa is a recessed balcony, sold as one)
+  'balkon': 'balcony', 'balkoni': 'balcony', 'balkona': 'balcony', 'brojbalkona': 'balcony',
+  'lođa': 'balcony', 'loda': 'balcony', 'lodja': 'balcony', 'lođe': 'balcony', 'lodje': 'balcony',
+  // SR/MK/BG Cyrillic
+  'балкон': 'balcony', 'балкони': 'balcony', 'бројбалкона': 'balcony', 'лоџа': 'balcony',
+  // AL
+  'ballkon': 'balcony', 'ballkoni': 'balcony', 'ballkone': 'balcony',
+  // GR
+  'μπαλκόνι': 'balcony', 'μπαλκονι': 'balcony', 'μπαλκόνια': 'balcony', 'μπαλκονια': 'balcony',
+  // RO
+  'balcon': 'balcony', 'balcoane': 'balcony',
+  // EN / DE / IT
+  'balcony': 'balcony', 'balconies': 'balcony', 'loggia': 'balcony', 'balkone': 'balcony',
+
+  // ── Terrace ───────────────────────────────────────────────────────────
+  'terasa': 'terrace', 'terase': 'terrace', 'brojterasa': 'terrace',
+  'тераса': 'terrace', 'тераси': 'terrace', 'терасе': 'terrace',
+  'tarracë': 'terrace', 'tarrace': 'terrace', 'tarraca': 'terrace', 'tarracat': 'terrace',
+  'βεράντα': 'terrace', 'βεραντα': 'terrace', 'ταράτσα': 'terrace', 'ταρατσα': 'terrace',
+  'terasă': 'terrace',
+  'terrace': 'terrace', 'terraces': 'terrace', 'terrasse': 'terrace', 'terrazza': 'terrace',
+  'veranda': 'terrace', 'roofterrace': 'terrace', 'dachterrasse': 'terrace',
+
+  // ── Basement / cellar ─────────────────────────────────────────────────
+  'podrum': 'basement', 'podrumi': 'basement', 'podrumskaprostorija': 'basement',
+  'podrumskeprostorije': 'basement',
+  'подрум': 'basement', 'подруми': 'basement', 'мазе': 'basement',
+  'bodrum': 'basement', 'bodrumi': 'basement',
+  'υπόγειο': 'basement', 'υπογειο': 'basement',
+  'subsol': 'basement', 'pivniță': 'basement', 'pivnita': 'basement',
+  'basement': 'basement', 'cellar': 'basement', 'keller': 'basement', 'cantina': 'basement',
+
+  // ── Outdoor spaces listed together ("Balkon/Lođa/Terasa: Balkon, Terasa")
+  'balkonlođaterasa': 'outdoorSpaces', 'balkonlodaterasa': 'outdoorSpaces', 'balkonterasa': 'outdoorSpaces',
+  'balkoniterasa': 'outdoorSpaces', 'terasabalkon': 'outdoorSpaces', 'балконтераса': 'outdoorSpaces',
+  'balconyterrace': 'outdoorSpaces', 'ballkontarracë': 'outdoorSpaces', 'ballkontarrace': 'outdoorSpaces',
+
+  // ── Their areas ──────────────────────────────────────────────────────
+  'površinabalkona': 'balconyArea', 'povrsinabalkona': 'balconyArea', 'kvadraturabalkona': 'balconyArea',
+  'површинабалкона': 'balconyArea', 'sipërfaqjaeballkonit': 'balconyArea', 'siperfaqjaeballkonit': 'balconyArea',
+  'balconyarea': 'balconyArea', 'balconysize': 'balconyArea', 'suprafatabalcon': 'balconyArea',
+  'površinaterase': 'terraceArea', 'povrsinaterase': 'terraceArea', 'kvadraturaterase': 'terraceArea',
+  'површинатерасе': 'terraceArea', 'sipërfaqjaetarracës': 'terraceArea', 'siperfaqjaetarraces': 'terraceArea',
+  'terracearea': 'terraceArea', 'terracesize': 'terraceArea', 'suprafataterasa': 'terraceArea',
+  'površinapodruma': 'basementArea', 'povrsinapodruma': 'basementArea', 'kvadraturapodruma': 'basementArea',
+  'површинаподрума': 'basementArea', 'sipërfaqjaebodrumit': 'basementArea', 'siperfaqjaebodrumit': 'basementArea',
+  'basementarea': 'basementArea', 'basementsize': 'basementArea', 'cellararea': 'basementArea',
+  'kellerfläche': 'basementArea', 'kellerflache': 'basementArea',
+  'površinagaraže': 'parkingArea', 'povrsinagaraze': 'parkingArea', 'površinaparkinga': 'parkingArea',
+  'povrsinaparkinga': 'parkingArea', 'површинагараже': 'parkingArea', 'површинапаркинга': 'parkingArea',
+  'garagearea': 'parkingArea', 'garagesize': 'parkingArea', 'parkingarea': 'parkingArea',
 
   // ── Furnishing ────────────────────────────────────────────────────────
   // HR/BA/SR Latin
