@@ -43,6 +43,8 @@
     "furnishing": "Furnishing",
     "petsAllowed": "Pets Allowed",
     "hasBalcony": "Balcony",
+    "hasTerrace": "Terrace",
+    "hasBasement": "Basement",
     "airConditioning": "Air Conditioning",
     "hasElevator": "Elevator",
     "sortBy": "Sort by",

@@ -6,6 +6,7 @@ import { getCurrencySymbol } from '@/utils/currency';
 import { Button } from '@/components/ui/liquid-glass-button';
 import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { RENTAL_FLAGS } from './rentalFlags';
 import { bedroomOptionLabel } from '@/utils/bedroomFilter';
 
 interface RentalFiltersProps {
@@ -122,23 +123,18 @@ const RentalFilters: React.FC<RentalFiltersProps> = ({ filters, onFilterChange, 
                 />
 
                 {/* Row 4: Checkboxes + Actions */}
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        {[
-                            { key: 'petsAllowed' as keyof Filters, label: t('rental:filters.petsAllowed'), icon: 'paw' as const },
-                            { key: 'hasBalcony' as keyof Filters, label: t('rental:filters.hasBalcony'), icon: 'balcony' as const },
-                            { key: 'hasAirConditioning' as keyof Filters, label: t('rental:filters.acShort'), icon: 'snowflake' as const },
-                            { key: 'hasElevator' as keyof Filters, label: t('rental:filters.hasElevator'), icon: 'elevator' as const },
-                        ].map(({ key, label, icon }) => (
+                <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {RENTAL_FLAGS.map(({ key, labelKey, shortKey, defaultValue, icon }) => (
                             <label key={key} className="flex items-center gap-1 text-[11px] text-gray-400 cursor-pointer whitespace-nowrap">
                                 <input
                                     type="checkbox"
-                                    checked={(filters as any)[key] === true}
+                                    checked={filters[key] === true}
                                     onChange={(e) => onFilterChange(key, e.target.checked ? true : null)}
                                     className="rounded text-blue-500 focus:ring-blue-500/30 w-3 h-3 bg-gray-100/60 border-gray-300"
                                 />
                                 <SoftIcon name={icon} className="w-3.5 h-3.5" />
-                                {label}
+                                {t(shortKey ?? labelKey, { defaultValue })}
                             </label>
                         ))}
                     </div>
@@ -237,26 +233,13 @@ const RentalFilters: React.FC<RentalFiltersProps> = ({ filters, onFilterChange, 
 
             {/* Boolean Filters */}
             <div className="flex flex-wrap gap-2">
-                <label className="flex items-center gap-1.5 text-xs text-gray-400 cursor-pointer">
-                    <input type="checkbox" checked={filters.petsAllowed === true} onChange={(e) => onFilterChange('petsAllowed', e.target.checked ? true : null)} className="rounded text-blue-500 focus:ring-blue-500/30 bg-gray-100/60 border-gray-300" />
-                    <SoftIcon name="paw" className="w-4 h-4" />
-                    {t('rental:filters.petsAllowed')}
-                </label>
-                <label className="flex items-center gap-1.5 text-xs text-gray-400 cursor-pointer">
-                    <input type="checkbox" checked={filters.hasBalcony === true} onChange={(e) => onFilterChange('hasBalcony', e.target.checked ? true : null)} className="rounded text-blue-500 focus:ring-blue-500/30 bg-gray-100/60 border-gray-300" />
-                    <SoftIcon name="balcony" className="w-4 h-4" />
-                    {t('rental:filters.hasBalcony')}
-                </label>
-                <label className="flex items-center gap-1.5 text-xs text-gray-400 cursor-pointer">
-                    <input type="checkbox" checked={filters.hasAirConditioning === true} onChange={(e) => onFilterChange('hasAirConditioning', e.target.checked ? true : null)} className="rounded text-blue-500 focus:ring-blue-500/30 bg-gray-100/60 border-gray-300" />
-                    <SoftIcon name="snowflake" className="w-4 h-4" />
-                    {t('rental:filters.airConditioning')}
-                </label>
-                <label className="flex items-center gap-1.5 text-xs text-gray-400 cursor-pointer">
-                    <input type="checkbox" checked={filters.hasElevator === true} onChange={(e) => onFilterChange('hasElevator', e.target.checked ? true : null)} className="rounded text-blue-500 focus:ring-blue-500/30 bg-gray-100/60 border-gray-300" />
-                    <SoftIcon name="elevator" className="w-4 h-4" />
-                    {t('rental:filters.hasElevator')}
-                </label>
+                {RENTAL_FLAGS.map(({ key, labelKey, defaultValue, icon }) => (
+                    <label key={key} className="flex items-center gap-1.5 text-xs text-gray-400 cursor-pointer">
+                        <input type="checkbox" checked={filters[key] === true} onChange={(e) => onFilterChange(key, e.target.checked ? true : null)} className="rounded text-blue-500 focus:ring-blue-500/30 bg-gray-100/60 border-gray-300" />
+                        <SoftIcon name={icon} className="w-4 h-4" />
+                        {t(labelKey, { defaultValue })}
+                    </label>
+                ))}
             </div>
 
             {/* Available / rented */}
