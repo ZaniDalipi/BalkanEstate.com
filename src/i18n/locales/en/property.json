@@ -189,7 +189,8 @@
     "terraceArea": "Terrace area",
     "basementRooms": "Basement rooms",
     "basementArea": "Basement area",
-    "parkingArea": "Parking area"
+    "parkingArea": "Parking area",
+    "spaceItems": "Balconies, terraces, basement & parking"
   },
   "distances": {
     "title": "Distances",

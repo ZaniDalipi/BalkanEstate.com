@@ -14,6 +14,14 @@ import {
     pickExtraSpaces,
     type ExtraSpaceValues,
 } from '../domain/extraSpaces';
+import { validateSpaceItem } from '@/shared/utils/validation';
+import {
+    rowsForKind,
+    spaceItemErrorKey,
+    spaceKindsForType,
+    SPACE_FORM_FIELDS,
+    type SpaceFormItem,
+} from '../domain/spaceItems';
 
 // --- Types ---
 
@@ -63,6 +71,8 @@ export interface ListingData extends ExtraSpaceValues {
     /** 0 = not chosen yet; only read when under construction. */
     expected_completion_year: number;
     parking_spots: number;
+    /** Each balcony, terrace, basement room and parking spot, optionally named. */
+    spaceItems: SpaceFormItem[];
     specialFeatures: string[];
     materials: string[];
     amenities: string[];
@@ -151,6 +161,7 @@ export const initialListingData: ListingData = {
     constructionStatus: 'ready',
     expected_completion_year: 0,
     parking_spots: 0,
+    spaceItems: [],
     specialFeatures: [],
     materials: [],
     amenities: [],
@@ -434,6 +445,20 @@ export const validateListing = (
         // — since `propertyType` is not in `FIELD_ERROR_ORDER` — the summary
         // dialog came up naming nothing at all.
         errors[ATTRIBUTE_FIELDS[attributes.attribute ?? ''] ?? 'propertyType'] = message;
+    }
+
+    // Each named balcony, terrace, basement room or parking spot.
+    for (const kind of spaceKindsForType(listingData.propertyType)) {
+        const { count, area } = SPACE_FORM_FIELDS[kind];
+        rowsForKind(listingData.spaceItems, kind, listingData[count], listingData[area]).forEach((row, index) => {
+            const check = validateSpaceItem(row);
+            if (!check.isValid) {
+                errors[spaceItemErrorKey(kind, index)] = t(
+                    `seller:createListing.spaces.errors.${check.code}`,
+                    check.error ?? 'Please check this space.',
+                );
+            }
+        });
     }
 
     // Check-in / check-out and viewing hours: real 24-hour times, in order.

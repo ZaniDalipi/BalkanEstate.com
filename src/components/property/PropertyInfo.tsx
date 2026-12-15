@@ -14,6 +14,7 @@ import { optimizeImageUrl } from '../../../config/mediaConfig';
 import { formatPrice } from '../../../utils/currency';
 import { getPriceReductionInfo } from '../../../utils/priceUtils';
 import { DetailItem } from './PropertyCommon';
+import { SpaceItemsList } from './SpaceItemsList';
 import { SpecIllustration, SoftIcon, NavPicture, type SpecIllustrationName, type SoftIconName } from '@/src/shared/illustrations';
 import { useAppContext } from '../../../context/AppContext';
 import { BALKAN_COUNTRIES } from '../../../constants/countries';
@@ -645,6 +646,8 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
             </div>
           )}
         </div>
+
+        <SpaceItemsList items={property.spaceItems} />
 
         {/* Special Features & Materials */}
         {((Array.isArray(property.specialFeatures) && property.specialFeatures.length > 0) ||

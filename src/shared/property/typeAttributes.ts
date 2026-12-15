@@ -275,6 +275,8 @@ export const copyTypeAttributes = (source: Record<string, unknown> | null | unde
   for (const attribute of TYPE_ATTRIBUTES) {
     if (source[attribute] !== undefined) copied[attribute] = source[attribute];
   }
+  // The named balconies, terraces, basements and spots travel with the counts.
+  if (Array.isArray(source.spaceItems)) copied.spaceItems = source.spaceItems;
 
   return copied;
 };

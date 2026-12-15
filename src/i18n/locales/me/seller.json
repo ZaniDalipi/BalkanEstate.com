@@ -446,19 +446,42 @@
         "label": "Balkon",
         "none": "Bez balkona",
         "has": "Ima balkone",
-        "count": "Balkoni"
+        "count": "Balkoni",
+        "add": "Dodaj balkon",
+        "item": "Balkon {{n}}"
       },
       "terrace": {
         "label": "Terasa",
         "none": "Bez terase",
         "has": "Ima terasu",
-        "count": "Terase"
+        "count": "Terase",
+        "add": "Dodaj terasu",
+        "item": "Terasa {{n}}"
       },
       "basement": {
         "label": "Podrum",
         "none": "Bez podruma",
         "has": "Ima podrum",
-        "count": "Podrumske prostorije"
+        "count": "Podrumske prostorije",
+        "add": "Dodaj podrumsku prostoriju",
+        "item": "Podrum {{n}}"
+      },
+      "nameLabel": "Naziv (neobavezno)",
+      "itemAreaLabel": "Površina (m²)",
+      "remove": "Ukloni {{name}}",
+      "full": "Možete dodati najviše {{max}}.",
+      "itemsHint": "Dodajte svaki posebno. Dajte mu naziv ako želite; u suprotnom se numeriše (Terasa 1, Terasa 2…).",
+      "errors": {
+        "nameTooLong": "Koristite najviše 40 znakova.",
+        "nameInvalid": "Koristite slova, brojeve i uobičajene interpunkcijske znakove.",
+        "areaInvalid": "Unesite površinu između 0 i 2000 m²."
+      },
+      "parking": {
+        "label": "Parking",
+        "none": "Bez parkinga",
+        "has": "Ima parking",
+        "add": "Dodaj parking mjesto",
+        "item": "Parking mjesto {{n}}"
       }
     }
   },

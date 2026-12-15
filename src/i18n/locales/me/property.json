@@ -182,7 +182,8 @@
     "terraceArea": "Površina terase",
     "basementRooms": "Podrumske prostorije",
     "basementArea": "Površina podruma",
-    "parkingArea": "Površina parkinga"
+    "parkingArea": "Površina parkinga",
+    "spaceItems": "Balkoni, terase, podrum i parking"
   },
   "distances": {
     "title": "Udaljenosti",

@@ -182,7 +182,8 @@
     "terraceArea": "Sipërfaqja e tarracës",
     "basementRooms": "Dhoma në bodrum",
     "basementArea": "Sipërfaqja e bodrumit",
-    "parkingArea": "Sipërfaqja e parkimit"
+    "parkingArea": "Sipërfaqja e parkimit",
+    "spaceItems": "Ballkone, tarraca, bodrum dhe parkim"
   },
   "distances": {
     "title": "Distancat",

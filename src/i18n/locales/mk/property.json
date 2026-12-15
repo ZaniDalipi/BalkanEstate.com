@@ -182,7 +182,8 @@
     "terraceArea": "Површина на тераса",
     "basementRooms": "Подрумски простории",
     "basementArea": "Површина на подрум",
-    "parkingArea": "Површина на паркинг"
+    "parkingArea": "Површина на паркинг",
+    "spaceItems": "Балкони, тераси, подрум и паркинг"
   },
   "distances": {
     "title": "Растојанија",

@@ -182,7 +182,8 @@
     "terraceArea": "Suprafața terasei",
     "basementRooms": "Camere la subsol",
     "basementArea": "Suprafața subsolului",
-    "parkingArea": "Suprafața parcării"
+    "parkingArea": "Suprafața parcării",
+    "spaceItems": "Balcoane, terase, subsol și parcare"
   },
   "distances": {
     "title": "Distanțe",

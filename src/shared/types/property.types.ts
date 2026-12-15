@@ -1,3 +1,4 @@
+import type { SpaceItem } from '@/shared/property/spaceItems';
 import type { ParkingType } from '@/shared/property/typeAttributes';
 // Property domain types
 
@@ -242,6 +243,8 @@ export interface Property {
   basementArea?: number;
   /** Homes and premises: combined area of the included parking spots, in m². */
   parkingArea?: number;
+  /** Each balcony, terrace, basement room and parking spot, optionally named. */
+  spaceItems?: SpaceItem[];
   floorNumber?: number;
   totalFloors?: number;
   floorplanUrl?: string;
