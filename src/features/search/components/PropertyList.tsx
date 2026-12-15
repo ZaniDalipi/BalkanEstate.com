@@ -132,17 +132,20 @@ const FilterButtonGroup = <T extends string | number | null>({
   icon,
   options,
   selectedValue,
-  onChange
+  onChange,
+  layout = 'row',
 }: {
   label: string;
   icon?: FilterIcon;
   options: { value: T; label: string }[];
   selectedValue: T;
   onChange: (value: T) => void;
+  /** `grid` lays many options out in even columns instead of one wrapping row. */
+  layout?: 'row' | 'grid';
 }) => (
   <div>
     <FilterLabel icon={icon}>{label}</FilterLabel>
-    <div className="flex flex-wrap items-center gap-1 bg-neutral-100 p-1 rounded-3xl border border-neutral-200">
+    <div className={`${layout === 'grid' ? 'grid grid-cols-3 rounded-2xl' : 'flex flex-wrap items-center rounded-3xl'} gap-1 bg-neutral-100 p-1 border border-neutral-200`}>
       {options.map(({ value, label: optionLabel }) => (
         <FilterButton
           key={optionLabel}
@@ -420,6 +423,7 @@ const FilterControls: React.FC<Omit<PropertyListProps, 'properties' | 'showList'
                             <FilterButtonGroup
                                 label={t('search:filters.propertyType')}
                                 icon="home"
+                                layout="grid"
                                 options={[
                                     { value: 'any', label: t('search:propertyTypes.any') },
                                     ...PROPERTY_TYPE_OPTIONS.map(option => ({
