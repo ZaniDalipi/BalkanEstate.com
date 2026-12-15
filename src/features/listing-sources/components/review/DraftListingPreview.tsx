@@ -47,7 +47,12 @@ const DraftListingPreview: React.FC<DraftListingPreviewProps> = ({ property }) =
   return (
     <div className="space-y-6 sm:space-y-8">
       {viewerOpen && (
-        <ImageViewerModal images={visibleImages} startIndex={safeIndex} onClose={() => setViewerOpen(false)} />
+        <ImageViewerModal
+          images={visibleImages}
+          startIndex={safeIndex}
+          onClose={() => setViewerOpen(false)}
+          photoOwner={{ kind: 'draft', id: property.id }}
+        />
       )}
 
       {allImages.length > 0 && (

@@ -12,6 +12,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { ViewerMorphLayer } from './ViewerMorphLayer';
 
 import { canReimaginePhoto } from '../../room-styler/utils/canReimaginePhoto';
+import type { PhotoOwner } from '../../room-styler/types/photoOwner';
 
 const RoomStylerModal = lazy(() => import('../../room-styler/components/RoomStylerModal'));
 
@@ -20,6 +21,11 @@ interface ImageViewerModalProps {
     startIndex: number;
     onClose: () => void;
     propertyId?: string;
+    /**
+     * What the photos belong to, for the AI Room Styler on external photos.
+     * Defaults to the listing `propertyId`.
+     */
+    photoOwner?: PhotoOwner;
     /** Called when the user moves to another photo (e.g. to put it in the URL). */
     onIndexChange?: (index: number) => void;
 }
@@ -35,7 +41,7 @@ const DOUBLE_TAP_MS = 300;
 const COLORS = ['#EF4444', '#F97316', '#EAB308', '#22C55E', '#3B82F6', '#A855F7', '#FFFFFF', '#111827'];
 const WIDTHS = [3, 7, 14];
 
-const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex, onClose, propertyId, onIndexChange }) => {
+const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex, onClose, propertyId, photoOwner, onIndexChange }) => {
     const { t } = useTranslation(['property']);
     const { state, dispatch } = useAppContext();
     const [currentIndex, setCurrentIndex] = useState(startIndex);
@@ -44,10 +50,14 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     const [isSendingToChat, setIsSendingToChat] = useState(false);
     const [showStyler, setShowStyler] = useState(false);
 
-    // The AI Room Styler works on our own stored photos, and on photos of
-    // imported feed listings (fetched on demand, never stored).
+    // The AI Room Styler works on our own stored photos, and on external
+    // photos of a known listing, development or draft (fetched on demand, never stored).
+    const owner = useMemo<PhotoOwner | undefined>(
+        () => photoOwner ?? (propertyId ? { kind: 'property', id: propertyId } : undefined),
+        [photoOwner, propertyId],
+    );
     const currentUrl = images[currentIndex]?.url;
-    const canRestyle = canReimaginePhoto(currentUrl, propertyId);
+    const canRestyle = canReimaginePhoto(currentUrl, owner);
 
     const openStyler = useCallback(() => {
         if (!state.isAuthenticated) {
@@ -735,7 +745,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
             {/* AI Room Styler overlay */}
             {showStyler && currentUrl && (
                 <Suspense fallback={null}>
-                    <RoomStylerModal imageUrl={currentUrl} propertyId={propertyId} onClose={() => setShowStyler(false)} />
+                    <RoomStylerModal imageUrl={currentUrl} owner={owner} onClose={() => setShowStyler(false)} />
                 </Suspense>
             )}
         </div>,

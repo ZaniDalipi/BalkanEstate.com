@@ -47,6 +47,17 @@ describe('Reimagine button', () => {
     expect(screen.getByRole('button', { name: 'Reimagine this room' })).toBeTruthy();
   });
 
+  it('shows for an external photo of a development or an import draft', () => {
+    const url = 'https://feeds.example.com/photos/123/living.jpg';
+    const { unmount } = render(
+      <ImageViewerModal images={[{ url, tag: 'other' }]} startIndex={0} onClose={() => undefined} photoOwner={{ kind: 'development', id: 'dev1' }} />
+    );
+    expect(screen.getByRole('button', { name: 'Reimagine this room' })).toBeTruthy();
+    unmount();
+    render(<ImageViewerModal images={[{ url, tag: 'other' }]} startIndex={0} onClose={() => undefined} photoOwner={{ kind: 'draft', id: 'draft1' }} />);
+    expect(screen.getByRole('button', { name: 'Reimagine this room' })).toBeTruthy();
+  });
+
   it('does not show for an external photo outside a listing, even with our folder layout', () => {
     show('https://feeds.example.com/users/a/listings/b/photos/c/original.jpg');
     expect(screen.queryByRole('button', { name: 'Reimagine this room' })).toBeNull();

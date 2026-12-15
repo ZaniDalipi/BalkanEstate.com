@@ -15,8 +15,7 @@ import {
 import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
 import { getRoomStyle } from '../data/roomStyles';
 import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
-import { fetchFeedPhoto } from '../services/roomStyler/feedPhotoSource';
-import { isValidObjectId } from '../utils/validateParams';
+import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedPhotoSource';
 
 function getNextMonthStart(): Date {
   const d = new Date();
@@ -279,10 +278,11 @@ export const aiChat = async (req: Request, res: Response): Promise<void> => {
 /**
  * POST /api/ai/restyle-room
  * Restyle a listing's room photo into a chosen interior design style.
- * Expects JSON body { imageUrl, style, propertyId? }. The image is fetched
+ * Expects JSON body { imageUrl, style, propertyId? | developmentId? | draftId? }. The image is fetched
  * server-side and sent to Gemini's image model: our own stored photos (R2 or
- * Cloudinary), or a photo of an imported feed listing (`propertyId` required),
- * fetched on demand and never stored.
+ * Cloudinary), or an external photo of a listing (`propertyId`), development
+ * (`developmentId`) or the user's import draft (`draftId`), fetched on demand
+ * and never stored.
  */
 const MAX_RESTYLE_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
 const RESTYLE_MAX_EDGE = 1600;
@@ -326,7 +326,7 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
       return;
     }
 
-    const { imageUrl, style, propertyId } = req.body;
+    const { imageUrl, style } = req.body;
 
     if (!imageUrl || typeof imageUrl !== 'string') {
       res.status(400).json({ message: 'imageUrl is required.' });
@@ -349,9 +349,16 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
     const originalUrl = imageUrl.startsWith('https://')
       ? originalMediaUrl(imageUrl) ?? originalR2PhotoUrl(imageUrl) ?? cloudinaryOriginalUrl(imageUrl)
       : null;
-    // Anything else must be a photo of an imported feed listing — checked
-    // against that listing below, so a listing id is required.
-    if (!originalUrl && (typeof propertyId !== 'string' || !isValidObjectId(propertyId))) {
+    // Anything else must be an external photo of a listing, development or
+    // the user's own import draft — checked against it below, so its id is required.
+    const userId = (req.user as any)?._id;
+    const photoOwner = originalUrl ? null : photoOwnerFromBody(req.body, userId ? String(userId) : undefined);
+    const source = originalUrl
+      ? { kind: 'own' as const, url: originalUrl }
+      : photoOwner
+        ? { kind: 'external' as const, owner: photoOwner }
+        : null;
+    if (!source) {
       res.status(400).json({ message: 'imageUrl must be a listing photo URL.' });
       return;
     }
@@ -360,7 +367,6 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
     // account status (agency/pro/buyer via embedded subscription, Subscription
     // doc, proSubscription, or the isSubscribed flag) — not just `isSubscribed`,
     // so paying/agency users are never wrongly capped at the free tier.
-    const userId = (req.user as any)?._id;
     let resolvedLimit: number = FREE_TIER_LIMITS.ROOM_STYLES;
     if (userId) {
       const user = await User.findById(userId);
@@ -384,8 +390,8 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
 
     // Fetch the source image server-side.
     let sourceBuffer: Buffer;
-    if (originalUrl) {
-      const own = await fetchOwnPhoto(originalUrl);
+    if (source.kind === 'own') {
+      const own = await fetchOwnPhoto(source.url);
       if (own.ok === false) {
         res.status(400).json({ message: own.message });
         return;
@@ -393,7 +399,7 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
       sourceBuffer = own.buffer;
     } else {
       // An imported feed listing's photo: fetched from the source site, never stored.
-      const feed = await fetchFeedPhoto(imageUrl, propertyId);
+      const feed = await fetchFeedPhoto(imageUrl, source.owner);
       if (feed.ok === false) {
         res.status(feed.status).json({ message: feed.message });
         return;

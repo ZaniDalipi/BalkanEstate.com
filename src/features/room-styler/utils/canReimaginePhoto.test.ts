@@ -3,7 +3,7 @@ import { canReimaginePhoto } from './canReimaginePhoto';
 import { buildImageProxyUrl } from '@/config/mediaConfig';
 
 const FEED = 'https://feeds.example.com/photos/123/living.jpg';
-const LISTING = '64b7f0c2a1b2c3d4e5f60718';
+const LISTING = { kind: 'property', id: '64b7f0c2a1b2c3d4e5f60718' } as const;
 
 describe('canReimaginePhoto', () => {
   it('allows our own Cloudinary listing photos without a listing id', () => {
@@ -15,7 +15,12 @@ describe('canReimaginePhoto', () => {
     expect(canReimaginePhoto(buildImageProxyUrl(FEED, 1600), LISTING)).toBe(true);
   });
 
-  it('refuses a feed photo without a listing id', () => {
+  it('allows a feed photo of a development or an import draft', () => {
+    expect(canReimaginePhoto(FEED, { kind: 'development', id: 'd1' })).toBe(true);
+    expect(canReimaginePhoto(FEED, { kind: 'draft', id: 'x1' })).toBe(true);
+  });
+
+  it('refuses a feed photo without an owner', () => {
     expect(canReimaginePhoto(FEED)).toBe(false);
   });
 

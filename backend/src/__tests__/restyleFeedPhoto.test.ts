@@ -14,6 +14,8 @@ jest.mock('../models/User', () => ({
   default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
 }));
 jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn() } }));
+jest.mock('../models/Development', () => ({ __esModule: true, default: { exists: jest.fn() } }));
+jest.mock('../models/ImportedListingDraft', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../services/imageProxy/imageProxyService', () => ({
   fetchExternalImage: jest.fn(),
   ImageProxyError: class ImageProxyError extends Error {
@@ -24,6 +26,8 @@ jest.mock('../services/imageProxy/imageProxyService', () => ({
 import * as geminiService from '../services/geminiService';
 import User from '../models/User';
 import Property from '../models/Property';
+import Development from '../models/Development';
+import ImportedListingDraft from '../models/ImportedListingDraft';
 import { fetchExternalImage } from '../services/imageProxy/imageProxyService';
 import { restyleRoom } from '../controllers/aiController';
 import { unwrapImageProxyUrl } from '../services/roomStyler/feedPhotoSource';
@@ -42,7 +46,7 @@ const makeRes = () => {
   res.json = jest.fn().mockReturnValue(res) as any;
   return res as Response;
 };
-const makeReq = (body: unknown): Request => ({ body, user: undefined } as unknown as Request);
+const makeReq = (body: unknown, user?: unknown): Request => ({ body, user } as unknown as Request);
 
 describe('restyleRoom with an external feed photo', () => {
   const mockGenerate = geminiService.restyleRoomImage as jest.Mock;
@@ -96,6 +100,44 @@ describe('restyleRoom with an external feed photo', () => {
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: 'https://evil.example.com/x.jpg', style: 'scandinavian', propertyId: PROPERTY_ID }), res);
     expect(res.status).toHaveBeenCalledWith(400);
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(mockGenerate).not.toHaveBeenCalled();
+  });
+
+  it('restyles an external photo of a development', async () => {
+    const mockDev = (Development as any).exists as jest.Mock;
+    mockDev.mockResolvedValue({ _id: PROPERTY_ID });
+    const res = makeRes();
+    await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian', developmentId: PROPERTY_ID }), res);
+    expect(mockDev).toHaveBeenCalledWith({
+      _id: PROPERTY_ID,
+      $or: [{ coverImage: FEED_URL }, { 'gallery.url': FEED_URL }, { 'milestones.photoUrl': FEED_URL }],
+    });
+    expect(mockFetch).toHaveBeenCalledWith(FEED_URL);
+    expect(mockGenerate).toHaveBeenCalled();
+  });
+
+  it("restyles a photo of the signed-in user's own import draft", async () => {
+    const mockDraft = (ImportedListingDraft as any).exists as jest.Mock;
+    mockDraft.mockResolvedValue({ _id: PROPERTY_ID });
+    const res = makeRes();
+    await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian', draftId: PROPERTY_ID }, { _id: 'user-7' }), res);
+    expect(mockDraft).toHaveBeenCalledWith(expect.objectContaining({ _id: PROPERTY_ID, userId: 'user-7' }));
+    expect(mockFetch).toHaveBeenCalledWith(FEED_URL);
+    expect(mockGenerate).toHaveBeenCalled();
+  });
+
+  it('refuses a draft photo when nobody is signed in, and another account\'s draft', async () => {
+    const mockDraft = (ImportedListingDraft as any).exists as jest.Mock;
+    const res = makeRes();
+    await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian', draftId: PROPERTY_ID }), res);
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(mockDraft).not.toHaveBeenCalled();
+
+    mockDraft.mockResolvedValue(null); // the draft belongs to someone else
+    const res2 = makeRes();
+    await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian', draftId: PROPERTY_ID }, { _id: 'user-8' }), res2);
+    expect(res2.status).toHaveBeenCalledWith(400);
     expect(mockFetch).not.toHaveBeenCalled();
     expect(mockGenerate).not.toHaveBeenCalled();
   });
