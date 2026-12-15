@@ -23,14 +23,11 @@ export async function joinProgramme(userId: string, body: { agreementVersion?: u
   const capacity = Number.isInteger(body.capacity) && (body.capacity as number) > 0 && (body.capacity as number) <= 200 ? (body.capacity as number) : 10;
   const existing = await ReferralParticipant.findOne({ agentId: agent._id });
   if (existing?.status === 'suspended') throw AppError.forbidden('SUSPENDED', 'Your participation is suspended');
+  // An approved member re-signing stays approved; anyone else (new or opted out) goes to review.
+  const status = existing?.status === 'approved' ? 'approved' : 'pending';
   const doc = await ReferralParticipant.findOneAndUpdate(
     { agentId: agent._id },
-    {
-      $set: { userId, agencyId: agent.agencyId, agreementVersion: DEFAULT_AGREEMENT_VERSION, acceptedAt: new Date(), acceptedAttributionTerms: true, capacity },
-      // Re-joining after opting out goes back to review; an approved member keeps approval on a re-sign.
-      ...(existing?.status === 'approved' ? {} : { $setOnInsert: {} }),
-      ...(existing && existing.status !== 'approved' ? { $set: { status: 'pending', userId, agencyId: agent.agencyId, agreementVersion: DEFAULT_AGREEMENT_VERSION, acceptedAt: new Date(), acceptedAttributionTerms: true, capacity } } : {}),
-    },
+    { $set: { userId, agencyId: agent.agencyId, agreementVersion: DEFAULT_AGREEMENT_VERSION, acceptedAt: new Date(), acceptedAttributionTerms: true, capacity, status } },
     { upsert: true, new: true },
   );
   await audit('participant', doc._id.toString(), 'joined', { userId, role: 'agent' }, { agreementVersion: DEFAULT_AGREEMENT_VERSION });
