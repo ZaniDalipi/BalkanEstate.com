@@ -1019,6 +1019,8 @@ PropertySchema.pre('validate', function (next) {
 
 // Compound index for location-based queries
 PropertySchema.index({ lat: 1, lng: 1 });
+// AI room styler: is this external photo one of a listing's photos?
+PropertySchema.index({ 'images.url': 1 });
 // Developments: all listings in a development, filtered by status
 PropertySchema.index({ developmentId: 1, status: 1 });
 // Index for price range queries

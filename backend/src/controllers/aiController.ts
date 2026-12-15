@@ -359,22 +359,12 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
       ? originalMediaUrl(imageUrl) ?? originalR2PhotoUrl(imageUrl) ?? cloudinaryOriginalUrl(imageUrl)
       : null;
     // Anything else must be an external photo of a listing, development or
-    // the user's own import draft — checked against it below, so its id is required.
+    // the user's own import draft — checked below against the one named in
+    // the request, or against every listing when none is named.
     const userId = (req.user as any)?._id;
-    const photoOwner = originalUrl ? null : photoOwnerFromBody(req.body, userId ? String(userId) : undefined);
     const source = originalUrl
       ? { kind: 'own' as const, url: originalUrl }
-      : photoOwner
-        ? { kind: 'external' as const, owner: photoOwner }
-        : null;
-    if (!source) {
-      apiLogger.warn(`Restyle refused: external photo without a listing/development/draft id (host ${safeHost(imageUrl)})`);
-      res.status(400).json({
-        message: 'This photo can only be reimagined from its listing page.',
-        reason: 'missing_owner',
-      });
-      return;
-    }
+      : { kind: 'external' as const, owner: photoOwnerFromBody(req.body, userId ? String(userId) : undefined) };
 
     // Enforce roomStyle monthly limit. Resolve the limit from the user's REAL
     // account status (agency/pro/buyer via embedded subscription, Subscription
@@ -414,7 +404,7 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
       // An imported feed listing's photo: fetched from the source site, never stored.
       const feed = await fetchFeedPhoto(imageUrl, source.owner);
       if (feed.ok === false) {
-        apiLogger.warn(`Restyle refused (${feed.reason}) for ${source.owner.kind} ${source.owner.id} (host ${safeHost(imageUrl)})`);
+        apiLogger.warn(`Restyle refused (${feed.reason}) for ${source.owner.kind}${'id' in source.owner ? ` ${source.owner.id}` : ''} (host ${safeHost(imageUrl)})`);
         res.status(feed.status).json({ message: feed.message, reason: feed.reason });
         return;
       }

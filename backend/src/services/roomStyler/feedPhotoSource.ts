@@ -35,26 +35,35 @@ export const unwrapImageProxyUrl = (rawUrl: string): string => {
 export type PhotoOwner =
   | { kind: 'property'; id: string }
   | { kind: 'development'; id: string }
-  | { kind: 'draft'; id: string; userId: string };
+  | { kind: 'draft'; id: string; userId: string }
+  /**
+   * No owner was sent (an older app, or a viewer that doesn't know its
+   * listing): the photo must then be a photo of some published listing.
+   */
+  | { kind: 'anyListing' };
 
 /**
- * The owner named in a restyle request body, or null. A draft is private to
- * the account that imported it, so it needs the signed-in user's id.
+ * The owner named in a restyle request body; `anyListing` when none is. A
+ * draft is private to the account that imported it, so it needs the
+ * signed-in user's id.
  */
 export const photoOwnerFromBody = (
   body: { propertyId?: unknown; developmentId?: unknown; draftId?: unknown },
   userId: string | undefined
-): PhotoOwner | null => {
+): PhotoOwner => {
   const valid = (id: unknown): id is string => typeof id === 'string' && isValidObjectId(id);
   if (valid(body.propertyId)) return { kind: 'property', id: body.propertyId };
   if (valid(body.developmentId)) return { kind: 'development', id: body.developmentId };
   if (valid(body.draftId) && userId) return { kind: 'draft', id: body.draftId, userId };
-  return null;
+  return { kind: 'anyListing' };
 };
 
 /** True when `url` is one of the owner's photos. */
 export const photoBelongsTo = async (owner: PhotoOwner, url: string): Promise<boolean> => {
   switch (owner.kind) {
+    case 'anyListing':
+      // `images` holds every photo, the cover included (indexed).
+      return !!(await Property.exists({ 'images.url': url }));
     case 'property':
       return !!(await Property.exists({ _id: owner.id, $or: [{ imageUrl: url }, { 'images.url': url }] }));
     case 'development':

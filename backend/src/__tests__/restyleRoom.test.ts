@@ -16,6 +16,8 @@ jest.mock('../models/User', () => ({
   __esModule: true,
   default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
 }));
+// An unrecognised photo is checked against the listings' photos; none match here.
+jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn().mockResolvedValue(null) } }));
 jest.mock('../models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
 jest.mock('../models/Subscription', () => ({
   __esModule: true,
