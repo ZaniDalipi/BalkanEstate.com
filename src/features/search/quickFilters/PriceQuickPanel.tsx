@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { checkPriceRange, parsePriceInput } from './quickFilterSummary';
+import { checkRange, parseWholeNumber } from './quickFilterSummary';
 
 interface PriceQuickPanelProps {
   minPrice: number | null;
@@ -33,7 +33,7 @@ const PriceQuickPanel: React.FC<PriceQuickPanelProps> = ({ minPrice, maxPrice, o
         value={value}
         placeholder={label}
         aria-invalid={error !== null}
-        onChange={(e) => { setError(null); onChange(show(parsePriceInput(e.target.value))); }}
+        onChange={(e) => { setError(null); onChange(show(parseWholeNumber(e.target.value))); }}
         className={inputClass}
       />
     </label>
@@ -41,8 +41,8 @@ const PriceQuickPanel: React.FC<PriceQuickPanelProps> = ({ minPrice, maxPrice, o
 
   const apply = (e: React.FormEvent) => {
     e.preventDefault();
-    const range = { min: parsePriceInput(min), max: parsePriceInput(max) };
-    if (checkPriceRange(range.min, range.max).ok === false) {
+    const range = { min: parseWholeNumber(min), max: parseWholeNumber(max) };
+    if (checkRange(range.min, range.max).ok === false) {
       setError(t('mapQuickFilters.minAboveMax', 'The minimum price is above the maximum.'));
       return;
     }

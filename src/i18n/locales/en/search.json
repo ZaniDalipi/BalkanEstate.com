@@ -821,6 +821,15 @@
     "upTo": "Up to {{value}}",
     "bedsShort": "{{count}}+ bd",
     "bathsShort": "{{count}}+ ba",
-    "minAboveMax": "The minimum price is above the maximum."
+    "minAboveMax": "The minimum price is above the maximum.",
+    "listing": "Listing",
+    "tours": "Tours",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "resetAll": "Reset all filters",
+    "counting": "Counting results",
+    "rangeReversed": "The minimum is above the maximum.",
+    "seeResults_one": "See {{count}} result",
+    "seeResults_other": "See {{count}} results"
   }
 }

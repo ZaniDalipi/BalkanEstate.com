@@ -811,6 +811,15 @@
     "upTo": "Deri në {{value}}",
     "bedsShort": "{{count}}+ dh.",
     "bathsShort": "{{count}}+ b.",
-    "minAboveMax": "Çmimi minimal është më i lartë se maksimali."
+    "minAboveMax": "Çmimi minimal është më i lartë se maksimali.",
+    "listing": "Njoftimi",
+    "tours": "Turet",
+    "showMore": "Shfaq më shumë",
+    "showLess": "Shfaq më pak",
+    "resetAll": "Rivendos të gjitha filtrat",
+    "counting": "Duke numëruar rezultatet",
+    "rangeReversed": "Minimumi është mbi maksimumin.",
+    "seeResults_one": "Shiko {{count}} rezultat",
+    "seeResults_other": "Shiko {{count}} rezultate"
   }
 }

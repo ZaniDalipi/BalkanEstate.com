@@ -7,16 +7,19 @@ import PriceQuickPanel from './PriceQuickPanel';
 import BedsBathsQuickPanel from './BedsBathsQuickPanel';
 import PropertyTypeQuickPanel from './PropertyTypeQuickPanel';
 import { bedsBathsSummary, priceSummary, propertyTypeSummary } from './quickFilterSummary';
-import { GLASS_SURFACE } from './quickFilterStyles';
+import MoreFiltersPanel from './moreFilters/MoreFiltersPanel';
+import { countMoreFilters } from './moreFilters/moreFilterFields';
 
-type QuickFilter = 'price' | 'bedsBaths' | 'propertyType';
+type QuickFilter = 'price' | 'bedsBaths' | 'propertyType' | 'more';
 
 interface QuickFilterBarProps {
   filters: Filters;
   /** Change one or more filters as a single search (a price range is two fields). */
   onFiltersChange: (patch: Partial<Filters>) => void;
-  /** Bring back the full filter panel (the list folded away holds it). */
-  onMoreFilters: () => void;
+  /** Listings matching right now, or null while they load (More filters' "See N results"). */
+  resultCount: number | null;
+  /** The page's own Reset Filters. */
+  onResetAll: () => void;
   /**
    * The property types this page lists (rentals offer a few), every type when
    * left out, or null to leave the chip out where the type is fixed (villas).
@@ -27,11 +30,13 @@ interface QuickFilterBarProps {
 /**
  * The filters people reach for most, on the map beside its search pill: price,
  * beds & baths and property type, each a glass chip that names what is chosen.
- * One panel is open at a time; everything else is one tap away in More filters.
+ * One panel is open at a time; everything else is in the More filters panel.
  */
-const QuickFilterBar: React.FC<QuickFilterBarProps> = ({ filters, onFiltersChange, onMoreFilters, propertyTypes }) => {
+const QuickFilterBar: React.FC<QuickFilterBarProps> = ({ filters, onFiltersChange, resultCount, onResetAll, propertyTypes }) => {
   const { t } = useTranslation('search');
   const [open, setOpen] = useState<QuickFilter | null>(null);
+  const moreLabel = t('filters.moreFilters', 'More Filters');
+  const moreCount = countMoreFilters(filters);
   const chip = (id: QuickFilter) => ({
     open: open === id,
     onOpenChange: (next: boolean) => setOpen(next ? id : null),
@@ -62,14 +67,21 @@ const QuickFilterBar: React.FC<QuickFilterBarProps> = ({ filters, onFiltersChang
           <PropertyTypeQuickPanel types={propertyTypes} value={filters.propertyType} onChange={(type) => onFiltersChange({ propertyType: type })} />
         </QuickFilterChip>
       )}
-      <button
-        type="button"
-        onClick={onMoreFilters}
-        className={`${GLASS_SURFACE} pointer-events-auto flex min-h-12 items-center gap-1.5 rounded-full px-4 text-sm font-semibold whitespace-nowrap text-neutral-700 transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50`}
+      <QuickFilterChip
+        label={moreLabel}
+        summary={moreCount > 0 ? `${moreLabel} · ${moreCount}` : null}
+        icon={<AdjustmentsHorizontalIcon className="h-4 w-4 flex-shrink-0" />}
+        panelClassName="w-[min(28rem,calc(100vw-2rem))] overflow-hidden"
+        {...chip('more')}
       >
-        <AdjustmentsHorizontalIcon className="h-4 w-4" />
-        {t('filters.moreFilters', 'More Filters')}
-      </button>
+        <MoreFiltersPanel
+          filters={filters}
+          onFiltersChange={onFiltersChange}
+          resultCount={resultCount}
+          onResetAll={onResetAll}
+          onDone={() => setOpen(null)}
+        />
+      </QuickFilterChip>
     </div>
   );
 };

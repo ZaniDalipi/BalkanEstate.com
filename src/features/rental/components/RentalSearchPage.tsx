@@ -30,13 +30,11 @@ import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import ListCollapseTab from '@/src/features/search/splitView/ListCollapseTab';
 import MapSearchDock from '@/src/features/search/splitView/MapSearchDock';
 import QuickFilterBar from '@/src/features/search/quickFilters/QuickFilterBar';
+import { RENTAL_QUICK_TYPES } from '@/src/features/search/quickFilters/quickFilterTypes';
 import { useListCollapse } from '@/src/features/search/splitView/useListCollapse';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '@/src/features/search/splitView/listCollapse';
 
 const ITEMS_PER_PAGE = 20;
-
-/** The types the rentals list offers (see RentalFilters), for the map's quick filter. */
-const RENTAL_QUICK_TYPES = ['apartment', 'house', 'villa', 'other'] as const;
 
 // Animated property card — staggered fly-in entrance (matches buy page)
 const AnimatedPropertyCard = memo<{
@@ -600,7 +598,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                             <MapSearchDock
                                 shown={listCollapse.collapsed}
                                 onReset={handleResetFilters}
-                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onMoreFilters={listCollapse.toggle} propertyTypes={RENTAL_QUICK_TYPES} />}
+                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={RENTAL_QUICK_TYPES} />}
                             >
                                 <UniversalSearchBox
                                     value={filters.query}

@@ -1089,7 +1089,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                             <MapSearchDock
                                 shown={listCollapse.collapsed}
                                 onReset={handleResetFilters}
-                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onMoreFilters={listCollapse.toggle} propertyTypes={null} />}
+                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={null} />}
                             >
                                 <div className="flex-1 min-w-0">
                                     <VillaLocationBar

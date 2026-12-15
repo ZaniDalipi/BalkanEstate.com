@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { t } from '@/src/features/developments/components/public/explorer/__tests__/i18nMock';
 import {
-  bedsBathsSummary, checkPriceRange, compactPrice, parsePriceInput, priceSummary, propertyTypeSummary,
+  bedsBathsSummary, checkRange, compactPrice, parseWholeNumber, priceSummary, propertyTypeSummary,
 } from './quickFilterSummary';
 
 describe('compactPrice', () => {
@@ -37,19 +37,19 @@ describe('propertyTypeSummary', () => {
   });
 });
 
-describe('parsePriceInput', () => {
+describe('parseWholeNumber', () => {
   it('reads digits whatever the separators, and empty or zero as no limit', () => {
-    expect(parsePriceInput('120.000')).toBe(120_000);
-    expect(parsePriceInput('120 000 €')).toBe(120_000);
-    expect(parsePriceInput('')).toBeNull();
-    expect(parsePriceInput('0')).toBeNull();
+    expect(parseWholeNumber('120.000')).toBe(120_000);
+    expect(parseWholeNumber('120 000 €')).toBe(120_000);
+    expect(parseWholeNumber('')).toBeNull();
+    expect(parseWholeNumber('0')).toBeNull();
   });
 });
 
-describe('checkPriceRange', () => {
+describe('checkRange', () => {
   it('refuses a minimum above the maximum', () => {
-    expect(checkPriceRange(300, 100)).toEqual({ ok: false, error: 'minAboveMax' });
-    expect(checkPriceRange(100, 300)).toEqual({ ok: true });
-    expect(checkPriceRange(null, 100)).toEqual({ ok: true });
+    expect(checkRange(300, 100)).toEqual({ ok: false, error: 'minAboveMax' });
+    expect(checkRange(100, 300)).toEqual({ ok: true });
+    expect(checkRange(null, 100)).toEqual({ ok: true });
   });
 });

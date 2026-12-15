@@ -811,6 +811,15 @@
     "upTo": "До {{value}}",
     "bedsShort": "{{count}}+ сп.",
     "bathsShort": "{{count}}+ бањи",
-    "minAboveMax": "Најниската цена е повисока од највисоката."
+    "minAboveMax": "Најниската цена е повисока од највисоката.",
+    "listing": "Оглас",
+    "tours": "Тури",
+    "showMore": "Прикажи повеќе",
+    "showLess": "Прикажи помалку",
+    "resetAll": "Ресетирај ги сите филтри",
+    "counting": "Се бројат резултатите",
+    "rangeReversed": "Минимумот е поголем од максимумот.",
+    "seeResults_one": "Види {{count}} резултат",
+    "seeResults_other": "Види {{count}} резултати"
   }
 }

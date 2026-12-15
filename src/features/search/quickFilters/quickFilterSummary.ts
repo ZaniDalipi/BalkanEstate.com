@@ -36,17 +36,17 @@ export function propertyTypeSummary(filters: Pick<Filters, 'propertyType'>, t: T
   return option ? t(`search:${option.labelKey}`, { defaultValue: option.fallback }) : null;
 }
 
-/** A typed price: digits only, so "120.000" and "120 000" both read 120000; empty is no limit. */
-export function parsePriceInput(text: string): number | null {
+/** A typed number (a price, an area, a year): digits only, so "120.000" and "120 000" both read 120000; empty is no limit. */
+export function parseWholeNumber(text: string): number | null {
   const digits = text.replace(/\D/g, '');
   if (digits === '') return null;
   const value = Number.parseInt(digits, 10);
   return value > 0 ? value : null;
 }
 
-export type PriceRangeCheck = { ok: true } | { ok: false; error: 'minAboveMax' };
+export type RangeCheck = { ok: true } | { ok: false; error: 'minAboveMax' };
 
-/** A price range the search can run: the minimum may not exceed the maximum. */
-export function checkPriceRange(min: number | null, max: number | null): PriceRangeCheck {
+/** A range the search can run: the minimum may not exceed the maximum. */
+export function checkRange(min: number | null, max: number | null): RangeCheck {
   return min !== null && max !== null && min > max ? { ok: false, error: 'minAboveMax' } : { ok: true };
 }

@@ -812,6 +812,16 @@
     "upTo": "Până la {{value}}",
     "bedsShort": "{{count}}+ dorm.",
     "bathsShort": "{{count}}+ băi",
-    "minAboveMax": "Prețul minim este mai mare decât cel maxim."
+    "minAboveMax": "Prețul minim este mai mare decât cel maxim.",
+    "listing": "Anunț",
+    "tours": "Tururi",
+    "showMore": "Arată mai mult",
+    "showLess": "Arată mai puțin",
+    "resetAll": "Resetează toate filtrele",
+    "counting": "Se numără rezultatele",
+    "rangeReversed": "Minimul este peste maxim.",
+    "seeResults_one": "Vezi {{count}} rezultat",
+    "seeResults_few": "Vezi {{count}} rezultate",
+    "seeResults_other": "Vezi {{count}} de rezultate"
   }
 }

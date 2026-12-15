@@ -812,6 +812,16 @@
     "upTo": "До {{value}}",
     "bedsShort": "{{count}}+ сп.",
     "bathsShort": "{{count}}+ куп.",
-    "minAboveMax": "Најнижа цена је већа од највише."
+    "minAboveMax": "Најнижа цена је већа од највише.",
+    "listing": "Оглас",
+    "tours": "Туре",
+    "showMore": "Прикажи више",
+    "showLess": "Прикажи мање",
+    "resetAll": "Поништи све филтере",
+    "counting": "Бројање резултата",
+    "rangeReversed": "Најмања вредност је већа од највеће.",
+    "seeResults_one": "Прикажи {{count}} резултат",
+    "seeResults_few": "Прикажи {{count}} резултата",
+    "seeResults_other": "Прикажи {{count}} резултата"
   }
 }

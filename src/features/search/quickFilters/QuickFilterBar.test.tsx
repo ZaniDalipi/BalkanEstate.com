@@ -7,13 +7,18 @@ import QuickFilterBar from './QuickFilterBar';
 
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/components/public/explorer/__tests__/i18nMock')).default);
 
-function Harness({ onMore = () => undefined, propertyTypes }: { onMore?: () => void; propertyTypes?: readonly Filters['propertyType'][] | null }) {
+function Harness({ onReset = () => undefined, propertyTypes, resultCount = 12 }: {
+  onReset?: () => void;
+  propertyTypes?: readonly Filters['propertyType'][] | null;
+  resultCount?: number | null;
+}) {
   const [filters, setFilters] = useState<Filters>(initialFilters);
   return (
     <QuickFilterBar
       filters={filters}
       onFiltersChange={(patch) => setFilters((f) => applyFilterPatch(f, patch))}
-      onMoreFilters={onMore}
+      onResetAll={onReset}
+      resultCount={resultCount}
       propertyTypes={propertyTypes}
     />
   );
@@ -65,11 +70,36 @@ describe('QuickFilterBar', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
-  it('brings back the full filters', () => {
-    const onMore = vi.fn();
-    render(<Harness onMore={onMore} />);
-    fireEvent.click(screen.getByRole('button', { name: /More Filters/ }));
-    expect(onMore).toHaveBeenCalledOnce();
+  it('applies More filters as they are chosen and counts them on the chip', async () => {
+    const onReset = vi.fn();
+    render(<Harness onReset={onReset} />);
+    fireEvent.click(chip(/^More Filters$/));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Balcony/Terrace' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Agent' }));
+    expect(chip(/More Filters · 2/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset all filters' }));
+    expect(onReset).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole('button', { name: 'See 12 results' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('explains a reversed size range and does not apply it', () => {
+    render(<Harness />);
+    fireEvent.click(chip(/^More Filters$/));
+    const [min, max] = screen.getAllByPlaceholderText(/^Min$|^Max$/).slice(0, 2);
+    fireEvent.change(min, { target: { value: '200' } });
+    fireEvent.change(max, { target: { value: '50' } });
+    fireEvent.blur(max);
+    expect(screen.getByRole('alert').textContent).toMatch(/minimum is above/);
+    expect(chip(/^More Filters$/)).toBeTruthy();
+  });
+
+  it('shows a placeholder instead of a count while results load', () => {
+    render(<Harness resultCount={null} />);
+    fireEvent.click(chip(/^More Filters$/));
+    expect(screen.getByText('Counting results')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /See \d+ results/ })).toBeNull();
   });
 
   it('offers only the types a page lists (rentals)', () => {
