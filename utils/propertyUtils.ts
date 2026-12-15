@@ -111,7 +111,13 @@ export const filterProperties = (properties: Property[], filters: Filters, optio
             if (wanted === true && options.featureMatches) return true;
             return has === wanted;
         };
-        const hasBalconyMatch = flagMatch(filters.hasBalcony, p.hasBalcony);
+        // A listing records a balcony either as a yes/no or as a count of them.
+        const hasBalconyMatch = flagMatch(filters.hasBalcony, p.hasBalcony || (p.balconies ?? 0) > 0);
+        // Terraces and basements are counted on the listing; there is no yes/no to fall back on.
+        const spaceMatch = (wanted: boolean | null | undefined, count: number | undefined): boolean =>
+            wanted == null ? true : ((count ?? 0) > 0) === wanted;
+        const hasTerraceMatch = spaceMatch(filters.hasTerrace, p.terraces);
+        const hasBasementMatch = spaceMatch(filters.hasBasement, p.basementRooms);
         const hasGardenMatch = flagMatch(filters.hasGarden, p.hasGarden);
         const hasElevatorMatch = flagMatch(filters.hasElevator, p.hasElevator);
         const hasSecurityMatch = flagMatch(filters.hasSecurity, p.hasSecurity);
@@ -195,6 +201,8 @@ export const filterProperties = (properties: Property[], filters: Filters, optio
                energyRatingMatch &&
                orientationMatch &&
                hasBalconyMatch &&
+               hasTerraceMatch &&
+               hasBasementMatch &&
                hasGardenMatch &&
                hasElevatorMatch &&
                hasSecurityMatch &&

@@ -229,6 +229,19 @@ export interface Property {
   netArea?: number;
   /** Parking: how the space is arranged. Absent on every other type. */
   parkingType?: ParkingType;
+  /** Homes: hallways / corridors. */
+  hallways?: number;
+  /** Homes: balconies, and their combined area in m². */
+  balconies?: number;
+  balconyArea?: number;
+  /** Homes and premises: terraces, and their combined area in m². */
+  terraces?: number;
+  terraceArea?: number;
+  /** Homes and premises: basement / cellar rooms, and their combined area in m². */
+  basementRooms?: number;
+  basementArea?: number;
+  /** Homes and premises: combined area of the included parking spots, in m². */
+  parkingArea?: number;
   floorNumber?: number;
   totalFloors?: number;
   floorplanUrl?: string;

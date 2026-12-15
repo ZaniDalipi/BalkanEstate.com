@@ -153,6 +153,14 @@ export interface IProperty extends Document {
   grossArea?: number;
   netArea?: number;
   parkingType?: ParkingType;
+  hallways?: number;
+  balconies?: number;
+  balconyArea?: number;
+  terraces?: number;
+  terraceArea?: number;
+  basementRooms?: number;
+  basementArea?: number;
+  parkingArea?: number;
   sqft: number;
   /** On an under-construction listing this mirrors `expectedCompletionYear`. */
   yearBuilt: number;
@@ -487,6 +495,21 @@ const PropertySchema: Schema = new Schema(
       type: String,
       enum: PARKING_TYPES,
     },
+    /**
+     * Spaces that come with a home or premises, each a count and a combined
+     * area in m². No defaults: one the seller did not give is absent, not a
+     * zero, and the type-attributes hook below removes them from the types
+     * that do not have them. The areas never feed `sqft` — a basement is not
+     * the size of the flat (see SPACE_AREA_ATTRIBUTES).
+     */
+    hallways: { type: Number, min: 0 },
+    balconies: { type: Number, min: 0 },
+    balconyArea: { type: Number, min: 0 },
+    terraces: { type: Number, min: 0 },
+    terraceArea: { type: Number, min: 0 },
+    basementRooms: { type: Number, min: 0 },
+    basementArea: { type: Number, min: 0 },
+    parkingArea: { type: Number, min: 0 },
     sqft: {
       type: Number,
       required: true,
@@ -949,6 +972,10 @@ PropertySchema.pre('validate', function (next) {
   for (const attribute of TYPE_ATTRIBUTES) {
     document.set(attribute, attribute in result.fields ? result.fields[attribute] : undefined);
   }
+
+  // A listing with balconies has a balcony: keep the yes/no flag the search
+  // filters on in step with the count, so it cannot hide such a listing.
+  if (Number(result.fields.balconies) > 0) document.set('hasBalcony', true);
 
   next();
 });

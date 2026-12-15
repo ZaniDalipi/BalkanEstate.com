@@ -174,7 +174,15 @@
     "spaces": "Места",
     "listingType": "Оглас",
     "forRent": "Под наем",
-    "forSale": "За продажба"
+    "forSale": "За продажба",
+    "hallways": "Ходници",
+    "balconies": "Балкони",
+    "balconyArea": "Површина на балкон",
+    "terraces": "Тераси",
+    "terraceArea": "Површина на тераса",
+    "basementRooms": "Подрумски простории",
+    "basementArea": "Површина на подрум",
+    "parkingArea": "Површина на паркинг"
   },
   "distances": {
     "title": "Растојанија",

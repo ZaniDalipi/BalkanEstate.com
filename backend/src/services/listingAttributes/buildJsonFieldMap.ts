@@ -65,6 +65,13 @@ export const buildJsonFieldMap = (sample: Record<string, unknown>): Record<strin
     [/^(rooms|living_rooms|salon|num_rooms)$/i, 'livingRooms'],
     [/^(year_built|year_constructed|godinu_izgradnje|baujahr)$/i, 'yearBuilt'],
     [/^(parking|parking_spaces|garaza|garagen)$/i, 'parking'],
+    [/^(balconies|balcony|balkon|balkoni|num_balconies)$/i, 'balconies'],
+    [/^(balcony_area|balcony_size|povrsina_balkona)$/i, 'balconyArea'],
+    [/^(terraces|terrace|terasa|terase|num_terraces)$/i, 'terraces'],
+    [/^(terrace_area|terrace_size|povrsina_terase)$/i, 'terraceArea'],
+    [/^(basement|basement_rooms|cellar|podrum|keller)$/i, 'basementRooms'],
+    [/^(basement_area|basement_size|cellar_area|povrsina_podruma)$/i, 'basementArea'],
+    [/^(parking_area|garage_area|garage_size|povrsina_garaze)$/i, 'parkingArea'],
     [/^(floor|floor_number|sprat|etaj)$/i, 'floorNumber'],
     [/^(total_floors|num_floors|ukupno_spratova|stockwerke)$/i, 'totalFloors'],
 

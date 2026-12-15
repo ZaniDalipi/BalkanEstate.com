@@ -404,6 +404,19 @@ export interface Property {
     netArea?: number;
     /** Parking: how the space is arranged. Absent on every other type. */
     parkingType?: ParkingType;
+    /** Homes: hallways / corridors. (Mirrors src/shared/types/property.types.ts.) */
+    hallways?: number;
+    /** Homes: balconies, and their combined area in m². */
+    balconies?: number;
+    balconyArea?: number;
+    /** Homes and premises: terraces, and their combined area in m². */
+    terraces?: number;
+    terraceArea?: number;
+    /** Homes and premises: basement / cellar rooms, and their combined area in m². */
+    basementRooms?: number;
+    basementArea?: number;
+    /** Homes and premises: combined area of the included parking spots, in m². */
+    parkingArea?: number;
     floorNumber?: number;
     totalFloors?: number;
     floorplanUrl?: string;
@@ -573,6 +586,10 @@ export interface Filters {
     hasAirConditioning: boolean | null;
     hasPool: boolean | null;
     petsAllowed: boolean | null;
+    /** Optional: only listings with a terrace. Unset in filters saved before it existed. */
+    hasTerrace?: boolean | null;
+    /** Optional: only listings with a basement / cellar. Unset in filters saved before it existed. */
+    hasBasement?: boolean | null;
     has360Tour: boolean | null; // Filter for properties with 360 virtual tour
     hasDiscount: boolean | null; // Filter for properties with price reduction
     hasPriceIncrease: boolean | null; // Filter for properties with price increase
@@ -633,6 +650,8 @@ export const initialFilters: Filters = {
     hasSecurity: null,
     hasAirConditioning: null,
     hasPool: null,
+    hasTerrace: null,
+    hasBasement: null,
     petsAllowed: null,
     has360Tour: null,
     hasDiscount: null,
