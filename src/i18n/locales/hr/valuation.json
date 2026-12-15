@@ -331,7 +331,13 @@
       "period": "Razdoblje podataka",
       "radius": "Područje pretrage",
       "sales": "Udio provjerenih prodaja",
-      "title": "Kvaliteta dokaza"
+      "title": "Kvaliteta dokaza",
+      "area": {
+        "building": "Ista zgrada",
+        "neighbourhood": "Kvart",
+        "similar-segment": "Slične nekretnine u gradu",
+        "city": "Cijeli grad"
+      }
     },
     "factors": {
       "HAS_ELEVATOR": "Zgrada ima dizalo",

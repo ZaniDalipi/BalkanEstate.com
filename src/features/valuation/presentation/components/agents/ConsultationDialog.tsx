@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
@@ -45,7 +46,8 @@ export const ConsultationDialog: React.FC<Props> = ({ valuationId, recipients, c
     });
   };
 
-  return (
+  // Portalled: a transformed ancestor (page animations) would otherwise trap `fixed` inside the result card.
+  return createPortal(
     <div className="fixed inset-0 z-[5000] flex items-end justify-center bg-slate-900/30 p-0 backdrop-blur-sm sm:items-center sm:p-4">
       <motion.div ref={ref} role="dialog" aria-modal="true" aria-labelledby="v2-lead-title"
         initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.25 }}
@@ -71,6 +73,7 @@ export const ConsultationDialog: React.FC<Props> = ({ valuationId, recipients, c
           </div>
         </form>
       </motion.div>
-    </div>
+    </div>,
+    document.body,
   );
 };

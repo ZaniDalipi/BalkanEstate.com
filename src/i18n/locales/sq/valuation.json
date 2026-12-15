@@ -331,7 +331,13 @@
       "period": "Periudha e të dhënave",
       "radius": "Zona e kërkimit",
       "sales": "Pjesa nga shitje të verifikuara",
-      "title": "Cilësia e provave"
+      "title": "Cilësia e provave",
+      "area": {
+        "building": "E njëjta ndërtesë",
+        "neighbourhood": "Lagjja",
+        "similar-segment": "Shtëpi të ngjashme në qytet",
+        "city": "I gjithë qyteti"
+      }
     },
     "factors": {
       "HAS_ELEVATOR": "Ndërtesa ka ashensor",

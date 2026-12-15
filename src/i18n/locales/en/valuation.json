@@ -331,7 +331,13 @@
       "period": "Evidence dates",
       "radius": "Search area",
       "sales": "Share from verified sales",
-      "title": "Evidence quality"
+      "title": "Evidence quality",
+      "area": {
+        "building": "Same building",
+        "neighbourhood": "Neighbourhood",
+        "similar-segment": "Similar homes in the city",
+        "city": "Whole city"
+      }
     },
     "factors": {
       "HAS_ELEVATOR": "Building has an elevator",

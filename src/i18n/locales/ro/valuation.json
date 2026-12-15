@@ -331,7 +331,13 @@
       "period": "Perioada datelor",
       "radius": "Zona de căutare",
       "sales": "Ponderea vânzărilor verificate",
-      "title": "Calitatea dovezilor"
+      "title": "Calitatea dovezilor",
+      "area": {
+        "building": "Aceeași clădire",
+        "neighbourhood": "Cartier",
+        "similar-segment": "Proprietăți similare în oraș",
+        "city": "Tot orașul"
+      }
     },
     "factors": {
       "HAS_ELEVATOR": "Clădirea are lift",
