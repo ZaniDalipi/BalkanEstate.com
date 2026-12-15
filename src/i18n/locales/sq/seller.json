@@ -446,19 +446,42 @@
         "label": "Ballkon",
         "none": "Pa ballkon",
         "has": "Ka ballkone",
-        "count": "Ballkone"
+        "count": "Ballkone",
+        "add": "Shto ballkon",
+        "item": "Ballkoni {{n}}"
       },
       "terrace": {
         "label": "Tarracë",
         "none": "Pa tarracë",
         "has": "Ka tarracë",
-        "count": "Tarraca"
+        "count": "Tarraca",
+        "add": "Shto tarracë",
+        "item": "Tarraca {{n}}"
       },
       "basement": {
         "label": "Bodrum",
         "none": "Pa bodrum",
         "has": "Ka bodrum",
-        "count": "Dhoma në bodrum"
+        "count": "Dhoma në bodrum",
+        "add": "Shto dhomë bodrumi",
+        "item": "Bodrumi {{n}}"
+      },
+      "nameLabel": "Emri (opsional)",
+      "itemAreaLabel": "Sipërfaqja (m²)",
+      "remove": "Hiq {{name}}",
+      "full": "Mund të shtoni deri në {{max}}.",
+      "itemsHint": "Shtojini një nga një. Jepini një emër nëse dëshironi; përndryshe numërohen (Tarraca 1, Tarraca 2…).",
+      "errors": {
+        "nameTooLong": "Përdorni deri në 40 karaktere.",
+        "nameInvalid": "Përdorni shkronja, numra dhe shenja të zakonshme pikësimi.",
+        "areaInvalid": "Vendosni një sipërfaqe nga 0 deri në 2000 m²."
+      },
+      "parking": {
+        "label": "Parkimi",
+        "none": "Pa parkim",
+        "has": "Ka parkim",
+        "add": "Shto vend parkimi",
+        "item": "Vendi i parkimit {{n}}"
       }
     }
   },

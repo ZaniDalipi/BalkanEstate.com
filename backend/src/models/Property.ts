@@ -10,6 +10,7 @@ import {
   type TypeAttribute,
 } from '../config/typeAttributes';
 import { resolveTotalArea } from '../config/propertyArea';
+import { MAX_SPACE_ITEM_AREA, MAX_SPACE_NAME_LENGTH, SPACE_ITEM_KINDS, spaceItemsForType, type SpaceItem } from '../services/listingAttributes/spaceItems';
 import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../config/propertyImageTags';
 import {
   CONSTRUCTION_STATUSES,
@@ -161,6 +162,8 @@ export interface IProperty extends Document {
   basementRooms?: number;
   basementArea?: number;
   parkingArea?: number;
+  /** Each balcony, terrace, basement room and parking spot, optionally named. */
+  spaceItems?: SpaceItem[];
   sqft: number;
   /** On an under-construction listing this mirrors `expectedCompletionYear`. */
   yearBuilt: number;
@@ -510,6 +513,24 @@ const PropertySchema: Schema = new Schema(
     basementRooms: { type: Number, min: 0 },
     basementArea: { type: Number, min: 0 },
     parkingArea: { type: Number, min: 0 },
+    /**
+     * The same spaces one by one, with the seller's own names ("Rooftop")
+     * and sizes. The counts and areas above are derived from these when a
+     * client sends them (see listingAttributes/spaceItems).
+     */
+    spaceItems: {
+      type: [
+        new Schema(
+          {
+            kind: { type: String, enum: SPACE_ITEM_KINDS, required: true },
+            name: { type: String, trim: true, maxlength: MAX_SPACE_NAME_LENGTH },
+            area: { type: Number, min: 0, max: MAX_SPACE_ITEM_AREA },
+          },
+          { _id: false },
+        ),
+      ],
+      default: undefined,
+    },
     sqft: {
       type: Number,
       required: true,
@@ -976,6 +997,14 @@ PropertySchema.pre('validate', function (next) {
   // A listing with balconies has a balcony: keep the yes/no flag the search
   // filters on in step with the count, so it cannot hide such a listing.
   if (Number(result.fields.balconies) > 0) document.set('hasBalcony', true);
+
+  // Named spaces go with their counts: a type that lost its terraces loses
+  // the named terraces too.
+  const items = document.get('spaceItems') as SpaceItem[] | undefined;
+  if (Array.isArray(items) && items.length > 0) {
+    const kept = spaceItemsForType(items, doc.propertyType, new Set(Object.keys(result.fields)));
+    if (kept.length !== items.length) document.set('spaceItems', kept);
+  }
 
   next();
 });

@@ -1,3 +1,4 @@
+import type { SpaceItem } from './src/shared/property/spaceItems';
 import type { ParkingType } from './src/shared/property/typeAttributes';
 /**
  * @deprecated Import from '@/src/shared/types' instead for better code organization.
@@ -407,6 +408,8 @@ export interface Property {
     basementArea?: number;
     /** Homes and premises: combined area of the included parking spots, in m². */
     parkingArea?: number;
+    /** Each balcony, terrace, basement room and parking spot, optionally named. */
+    spaceItems?: SpaceItem[];
     /** Villa / luxury villa: the plot the building stands on, in m². */
     landArea?: number;
     /** Villa / luxury villa: how much of that plot is built over, in m². */

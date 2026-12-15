@@ -182,7 +182,9 @@
     "terraceArea": "Επιφάνεια βεράντας",
     "basementRooms": "Χώροι υπογείου",
     "basementArea": "Επιφάνεια υπογείου",
-    "parkingArea": "Επιφάνεια στάθμευσης"
+    "parkingArea": "Επιφάνεια στάθμευσης",
+    "spaceItems": "Μπαλκόνια, βεράντες, υπόγειο και στάθμευση",
+    "spaceTotal": "Σύνολο {{area}} m²"
   },
   "distances": {
     "title": "Αποστάσεις",

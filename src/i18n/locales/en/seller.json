@@ -450,19 +450,42 @@
         "label": "Balcony",
         "none": "No balcony",
         "has": "Has balconies",
-        "count": "Balconies"
+        "count": "Balconies",
+        "add": "Add balcony",
+        "item": "Balcony {{n}}"
       },
       "terrace": {
         "label": "Terrace",
         "none": "No terrace",
         "has": "Has a terrace",
-        "count": "Terraces"
+        "count": "Terraces",
+        "add": "Add terrace",
+        "item": "Terrace {{n}}"
       },
       "basement": {
         "label": "Basement",
         "none": "No basement",
         "has": "Has a basement",
-        "count": "Basement rooms"
+        "count": "Basement rooms",
+        "add": "Add basement room",
+        "item": "Basement {{n}}"
+      },
+      "nameLabel": "Name (optional)",
+      "itemAreaLabel": "Area (m²)",
+      "remove": "Remove {{name}}",
+      "full": "You can add up to {{max}}.",
+      "itemsHint": "Add each one separately. Give it a name if you like; otherwise it is numbered (Terrace 1, Terrace 2…).",
+      "errors": {
+        "nameTooLong": "Use at most 40 characters.",
+        "nameInvalid": "Use letters, numbers and ordinary punctuation.",
+        "areaInvalid": "Enter an area between 0 and 2000 m²."
+      },
+      "parking": {
+        "label": "Parking",
+        "none": "No parking",
+        "has": "Has parking",
+        "add": "Add parking spot",
+        "item": "Parking spot {{n}}"
       }
     }
   },

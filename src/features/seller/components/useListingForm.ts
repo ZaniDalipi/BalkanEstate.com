@@ -23,6 +23,7 @@ import {
 } from '../utils/listingDraftStorage';
 import { ListingData, ImageData, FloorPlanDraft, Step, Mode, initialListingData, ALL_VALID_TAGS, FieldErrors, orderedErrorFields, fieldAnchorId, validateListing, SUCCESS_REDIRECT_MS } from './ListingFormHelpers';
 import { balconyFlag, extraSpacesFrom } from '../domain/extraSpaces';
+import { spaceFormItemsFrom, spaceItemsPayload, spaceKindsForType } from '../domain/spaceItems';
 import { buildConstructionFields, normalizeConstructionStatus } from '@/shared/property/construction';
 import { stripAttributesForType } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';
@@ -126,6 +127,7 @@ export function buildPreviewProperty(
         }),
         parking: Number(listingData.parking_spots),
         ...extraSpacesFrom(listingData),
+        spaceItems: spaceItemsPayload(listingData, spaceKindsForType(listingData.propertyType)),
         description: listingData.description,
         specialFeatures: listingData.specialFeatures,
         materials: listingData.materials,
@@ -411,6 +413,7 @@ export const useListingForm = (
                 expected_completion_year: seed.expectedCompletionYear || 0,
                 parking_spots: seed.parking,
                 ...extraSpacesFrom(seed),
+                spaceItems: spaceFormItemsFrom(seed),
                 specialFeatures: seed.specialFeatures || [],
                 materials: seed.materials || [],
                 amenities: seed.amenities || [],
@@ -1419,6 +1422,7 @@ export const useListingForm = (
                     }),
                     parking: Number(listingData.parking_spots),
                     ...extraSpacesFrom(listingData),
+                    spaceItems: spaceItemsPayload(listingData, spaceKindsForType(listingData.propertyType)),
                     description: listingData.description,
                     specialFeatures: listingData.specialFeatures,
                     materials: listingData.materials,

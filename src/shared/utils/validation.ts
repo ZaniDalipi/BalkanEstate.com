@@ -15,6 +15,7 @@ import {
   isAreaAttribute,
   isParkingType,
 } from '@/shared/property/typeAttributes';
+import { MAX_SPACE_ITEM_AREA, MAX_SPACE_NAME_LENGTH } from '@/shared/property/spaceItems';
 
 /**
  * Input Validation Utilities
@@ -1153,4 +1154,36 @@ export function withHttps(raw: string): string {
   if (v.startsWith('//')) return `https:${v}`;
   if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)) return v;
   return `https://${v}`;
+}
+
+/** Why one listed space was turned down, keyed for translation. */
+export interface SpaceItemCheck extends ValidationResult {
+  code?: 'nameTooLong' | 'nameInvalid' | 'areaInvalid';
+}
+
+/**
+ * One balcony, terrace, basement or parking spot as the seller entered it:
+ * an optional name of at most `MAX_SPACE_NAME_LENGTH` characters with no
+ * control characters, and an optional area between 0 and
+ * `MAX_SPACE_ITEM_AREA` m². The server applies the same rule.
+ */
+export function validateSpaceItem(item: { name?: unknown; area?: unknown }): SpaceItemCheck {
+  const name = typeof item.name === 'string' ? item.name.trim() : '';
+  if (item.name !== undefined && typeof item.name !== 'string') {
+    return { isValid: false, code: 'nameInvalid', error: 'The name must be text.' };
+  }
+  if (name.length > MAX_SPACE_NAME_LENGTH) {
+    return { isValid: false, code: 'nameTooLong', error: `Use at most ${MAX_SPACE_NAME_LENGTH} characters.` };
+  }
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f<>]/.test(name)) {
+    return { isValid: false, code: 'nameInvalid', error: 'Use letters, numbers and ordinary punctuation.' };
+  }
+  const area = item.area;
+  if (area !== undefined && area !== null && area !== 0) {
+    if (typeof area !== 'number' || !Number.isFinite(area) || area < 0 || area > MAX_SPACE_ITEM_AREA) {
+      return { isValid: false, code: 'areaInvalid', error: `Enter an area between 0 and ${MAX_SPACE_ITEM_AREA} m².` };
+    }
+  }
+  return { isValid: true };
 }
