@@ -830,6 +830,20 @@
     "counting": "Counting results",
     "rangeReversed": "The minimum is above the maximum.",
     "seeResults_one": "See {{count}} result",
-    "seeResults_other": "See {{count}} results"
+    "seeResults_other": "See {{count}} results",
+    "balcony": "Balcony",
+    "terrace": "Terrace",
+    "basement": "Basement",
+    "popularAmenities": "Popular amenities",
+    "views": "Views",
+    "listingUpdates": "Listing updates",
+    "building": "Building",
+    "distance": "Distance",
+    "withinKm": "Within {{count}} km",
+    "keywords": "Keywords",
+    "keywordsPlaceholder": "Fireplace, sea view, gym…",
+    "removeKeyword": "Remove {{keyword}}",
+    "livingShort": "{{count}}+ living",
+    "kitchensShort": "{{count}}+ kitchen"
   }
 }

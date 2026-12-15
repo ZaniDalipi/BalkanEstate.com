@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { initialFilters, type Filters } from '@/types';
 import { applyFilterPatch } from '@/utils/bedroomFilter';
 import QuickFilterBar from './QuickFilterBar';
@@ -74,7 +74,7 @@ describe('QuickFilterBar', () => {
     const onReset = vi.fn();
     render(<Harness onReset={onReset} />);
     fireEvent.click(chip(/^More Filters$/));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Balcony/Terrace' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Balcony' }));
     fireEvent.click(screen.getByRole('button', { name: 'Agent' }));
     expect(chip(/More Filters · 2/)).toBeTruthy();
 
@@ -113,5 +113,27 @@ describe('QuickFilterBar', () => {
     render(<Harness propertyTypes={null} />);
     expect(screen.queryByRole('button', { name: /Property Type/ })).toBeNull();
     expect(chip(/^Price$/)).toBeTruthy();
+  });
+
+  it('offers terrace and basement tiles, a view, a distance and keywords', () => {
+    render(<Harness />);
+    fireEvent.click(chip(/^More Filters$/));
+    fireEvent.click(screen.getByRole('button', { name: 'Terrace' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Basement' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sea View' }));
+    fireEvent.change(screen.getByLabelText('To Sea/Beach'), { target: { value: '2' } });
+    const keywords = screen.getByRole('textbox', { name: 'Keywords' });
+    fireEvent.change(keywords, { target: { value: 'fireplace, gym' } });
+    fireEvent.keyDown(keywords, { key: 'Enter' });
+    expect(screen.getByRole('button', { name: 'Remove fireplace' })).toBeTruthy();
+    expect(chip(/More Filters · 5/)).toBeTruthy();
+  });
+
+  it('adds living rooms and kitchens to Beds & baths', () => {
+    render(<Harness />);
+    fireEvent.click(chip(/^Beds & baths$/));
+    const living = screen.getByRole('group', { name: 'Living Rooms' });
+    fireEvent.click(within(living).getByRole('button', { name: '2+' }));
+    expect(chip(/Beds & baths: 2\+ living/)).toBeTruthy();
   });
 });

@@ -2,8 +2,11 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
 import ListingSection from './ListingSection';
+import SizeSection from './SizeSection';
+import BuildingSection from './BuildingSection';
 import AmenitiesSection from './AmenitiesSection';
-import RangeFields from './RangeFields';
+import DistanceSection from './DistanceSection';
+import KeywordsField from './KeywordsField';
 
 interface MoreFiltersPanelProps {
   filters: Filters;
@@ -16,34 +19,22 @@ interface MoreFiltersPanelProps {
   onDone: () => void;
 }
 
-const areaText = (value: number) => value.toLocaleString('de-DE');
-
 /**
  * Everything past the quick chips, in one scrolling glass panel: listing,
- * size, year built, amenities and tours. Choices apply as they are made, so
+ * size, amenities and views, the building, distances and keywords. Choices apply as they are made, so
  * the count in the footer is always the one "See results" will show.
  */
 const MoreFiltersPanel: React.FC<MoreFiltersPanelProps> = ({ filters, onFiltersChange, resultCount, onResetAll, onDone }) => {
   const { t } = useTranslation('search');
   return (
-    <div className="flex max-h-[min(70vh,40rem)] flex-col">
-      <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain p-5">
+    <div className="flex max-h-[min(78vh,46rem)] flex-col">
+      <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain p-5">
         <ListingSection filters={filters} onFiltersChange={onFiltersChange} />
-        <RangeFields
-          title={t('filters.areaRange', 'Area (m²)')}
-          unit="m²"
-          format={areaText}
-          min={filters.minSqft}
-          max={filters.maxSqft}
-          onApply={(minSqft, maxSqft) => onFiltersChange({ minSqft, maxSqft })}
-        />
-        <RangeFields
-          title={t('filters.yearBuilt', 'Year Built')}
-          min={filters.minYearBuilt}
-          max={filters.maxYearBuilt}
-          onApply={(minYearBuilt, maxYearBuilt) => onFiltersChange({ minYearBuilt, maxYearBuilt })}
-        />
+        <SizeSection filters={filters} onFiltersChange={onFiltersChange} />
         <AmenitiesSection filters={filters} onFiltersChange={onFiltersChange} />
+        <BuildingSection filters={filters} onFiltersChange={onFiltersChange} />
+        <DistanceSection filters={filters} onFiltersChange={onFiltersChange} />
+        <KeywordsField keywords={filters.amenities ?? []} onChange={(amenities) => onFiltersChange({ amenities })} />
       </div>
       <div className="flex items-center gap-3 border-t border-neutral-200/80 p-4">
         <button type="button" onClick={onResetAll} className="min-h-11 rounded-full px-3 text-sm font-semibold text-primary hover:bg-primary/5">

@@ -820,6 +820,20 @@
     "counting": "Се бројат резултатите",
     "rangeReversed": "Минимумот е поголем од максимумот.",
     "seeResults_one": "Види {{count}} резултат",
-    "seeResults_other": "Види {{count}} резултати"
+    "seeResults_other": "Види {{count}} резултати",
+    "balcony": "Балкон",
+    "terrace": "Тераса",
+    "basement": "Подрум",
+    "popularAmenities": "Популарни содржини",
+    "views": "Поглед",
+    "listingUpdates": "Промени на огласот",
+    "building": "Зграда",
+    "distance": "Оддалеченост",
+    "withinKm": "До {{count}} km",
+    "keywords": "Клучни зборови",
+    "keywordsPlaceholder": "Камин, поглед на море, теретана…",
+    "removeKeyword": "Отстрани {{keyword}}",
+    "livingShort": "{{count}}+ дневна",
+    "kitchensShort": "{{count}}+ кујна"
   }
 }

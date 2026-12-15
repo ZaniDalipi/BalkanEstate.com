@@ -58,8 +58,9 @@ const QuickFilterBar: React.FC<QuickFilterBarProps> = ({ filters, onFiltersChang
         <BedsBathsQuickPanel
           beds={filters.beds}
           baths={filters.baths}
-          onBedsChange={(beds) => onFiltersChange({ beds })}
-          onBathsChange={(baths) => onFiltersChange({ baths })}
+          livingRooms={filters.livingRooms}
+          kitchens={filters.minKitchens ?? null}
+          onChange={onFiltersChange}
         />
       </QuickFilterChip>
       {propertyTypes !== null && (

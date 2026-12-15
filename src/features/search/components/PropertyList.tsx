@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Property, ChatMessage, AiSearchQuery, Filters, SellerType, FurnishingStatus, HeatingType, PropertyCondition, ViewType, EnergyRating, Orientation } from '@/types';
 import { amenityAlternatives, amenityLabel } from '@/utils/amenityMatch';
 import { bedroomOptionLabel } from '@/utils/bedroomFilter';
+import { ORIENTATION_OPTIONS } from '../filters/orientationOptions';
 import PropertyCard from '@/src/features/property-details/components/PropertyCard';
 import HighlightedPropertiesSection from '@/src/features/property-details/components/HighlightedPropertiesSection';
 import { SearchIcon, XMarkIcon, BellIcon, ChevronUpIcon, ChevronDownIcon, PencilIcon, XCircleIcon, MapPinIcon, SpinnerIcon } from '@/constants';
@@ -109,12 +110,6 @@ const FilterButton: React.FC<{
  */
 type FilterIcon = SoftIconName | 'listingType';
 
-const ORIENTATION_OPTIONS: { value: Exclude<Orientation, 'any'>; fallback: string }[] = [
-  { value: 'north', fallback: 'North' }, { value: 'northEast', fallback: 'North-east' },
-  { value: 'east', fallback: 'East' }, { value: 'southEast', fallback: 'South-east' },
-  { value: 'south', fallback: 'South' }, { value: 'southWest', fallback: 'South-west' },
-  { value: 'west', fallback: 'West' }, { value: 'northWest', fallback: 'North-west' },
-];
 const FilterLabel: React.FC<{ icon?: FilterIcon; className?: string; children: React.ReactNode }> = ({ icon, className, children }) => (
   <label className={`flex items-center gap-1.5 text-xs font-medium text-neutral-700 ${className ?? 'mb-1'}`}>
     {icon === 'listingType' ? (

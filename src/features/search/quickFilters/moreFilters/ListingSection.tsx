@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import type { Filters, SellerType } from '@/types';
 import { choiceClass } from '../quickFilterStyles';
 import FilterCheckbox from './FilterCheckbox';
-import { LISTED_WITHIN, PRICE_REDUCED_FIELD } from './moreFilterFields';
+import FilterSelect from './FilterSelect';
+import SectionTitle from './SectionTitle';
+import { LISTED_WITHIN, PRICE_INCREASED_FIELD, PRICE_REDUCED_FIELD } from './moreFilterFields';
 
 interface ListingSectionProps {
   filters: Filters;
@@ -16,44 +18,45 @@ const SELLERS: readonly { value: SellerType; labelKey: string; fallback: string 
   { value: 'private', labelKey: 'sellerTypes.private', fallback: 'Private Seller' },
 ];
 
-/** Who listed it, how recently, and whether its price came down. */
+/** Who listed it and how recently, then how its price has moved. */
 const ListingSection: React.FC<ListingSectionProps> = ({ filters, onFiltersChange }) => {
   const { t } = useTranslation('search');
   return (
-    <section className="space-y-3">
-      <h3 className="text-sm font-semibold text-neutral-800">{t('mapQuickFilters.listing', 'Listing')}</h3>
-      <div role="group" aria-label={t('filters.sellerType', 'Seller Type')} className="grid grid-cols-3 gap-1.5">
-        {SELLERS.map((seller) => (
-          <button
-            key={seller.value}
-            type="button"
-            aria-pressed={filters.sellerType === seller.value}
-            onClick={() => onFiltersChange({ sellerType: seller.value })}
-            className={choiceClass(filters.sellerType === seller.value)}
-          >
-            {t(seller.labelKey, seller.fallback)}
-          </button>
-        ))}
-      </div>
-      <label className="block">
-        <span className="mb-1 block text-xs font-medium text-neutral-600">{t('filters.daysOnMarket', 'Listed within')}</span>
-        <select
-          value={filters.maxDaysListed ?? ''}
-          onChange={(e) => onFiltersChange({ maxDaysListed: e.target.value ? Number(e.target.value) : null })}
-          className="block min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 text-sm text-neutral-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-        >
-          <option value="">{t('options.any', 'Any')}</option>
-          {LISTED_WITHIN.map((option) => (
-            <option key={option.days} value={option.days}>{t(option.labelKey, option.fallback)}</option>
+    <>
+      <section className="space-y-3">
+        <SectionTitle>{t('mapQuickFilters.listing', 'Listing')}</SectionTitle>
+        <div role="group" aria-label={t('filters.sellerType', 'Seller Type')} className="grid grid-cols-3 gap-1.5">
+          {SELLERS.map((seller) => (
+            <button
+              key={seller.value}
+              type="button"
+              aria-pressed={filters.sellerType === seller.value}
+              onClick={() => onFiltersChange({ sellerType: seller.value })}
+              className={choiceClass(filters.sellerType === seller.value)}
+            >
+              {t(seller.labelKey, seller.fallback)}
+            </button>
           ))}
-        </select>
-      </label>
-      <FilterCheckbox
-        label={t(PRICE_REDUCED_FIELD.labelKey, PRICE_REDUCED_FIELD.fallback)}
-        checked={filters.hasDiscount === true}
-        onChange={(on) => onFiltersChange({ hasDiscount: on ? true : null })}
-      />
-    </section>
+        </div>
+        <FilterSelect
+          label={t('filters.daysOnMarket', 'Listed within')}
+          value={filters.maxDaysListed}
+          options={LISTED_WITHIN.map((o) => ({ value: o.value, label: t(o.labelKey, o.fallback) }))}
+          onChange={(maxDaysListed) => onFiltersChange({ maxDaysListed })}
+        />
+      </section>
+      <section>
+        <SectionTitle>{t('mapQuickFilters.listingUpdates', 'Listing updates')}</SectionTitle>
+        {[PRICE_REDUCED_FIELD, PRICE_INCREASED_FIELD].map((field) => (
+          <FilterCheckbox
+            key={field.key}
+            label={t(field.labelKey, field.fallback)}
+            checked={filters[field.key] === true}
+            onChange={(on) => onFiltersChange({ [field.key]: on ? true : null })}
+          />
+        ))}
+      </section>
+    </>
   );
 };
 

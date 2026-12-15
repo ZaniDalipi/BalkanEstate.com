@@ -822,6 +822,20 @@
     "rangeReversed": "Najmanja vrijednost je veća od najveće.",
     "seeResults_one": "Prikaži {{count}} rezultat",
     "seeResults_few": "Prikaži {{count}} rezultata",
-    "seeResults_other": "Prikaži {{count}} rezultata"
+    "seeResults_other": "Prikaži {{count}} rezultata",
+    "balcony": "Balkon",
+    "terrace": "Terasa",
+    "basement": "Podrum",
+    "popularAmenities": "Popularni sadržaji",
+    "views": "Pogled",
+    "listingUpdates": "Promjene oglasa",
+    "building": "Zgrada",
+    "distance": "Udaljenost",
+    "withinKm": "Do {{count}} km",
+    "keywords": "Ključne riječi",
+    "keywordsPlaceholder": "Kamin, pogled na more, teretana…",
+    "removeKeyword": "Ukloni {{keyword}}",
+    "livingShort": "{{count}}+ dnevni",
+    "kitchensShort": "{{count}}+ kuhinja"
   }
 }

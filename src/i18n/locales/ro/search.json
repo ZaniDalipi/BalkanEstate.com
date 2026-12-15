@@ -822,6 +822,20 @@
     "rangeReversed": "Minimul este peste maxim.",
     "seeResults_one": "Vezi {{count}} rezultat",
     "seeResults_few": "Vezi {{count}} rezultate",
-    "seeResults_other": "Vezi {{count}} de rezultate"
+    "seeResults_other": "Vezi {{count}} de rezultate",
+    "balcony": "Balcon",
+    "terrace": "Terasă",
+    "basement": "Subsol",
+    "popularAmenities": "Facilități populare",
+    "views": "Priveliști",
+    "listingUpdates": "Actualizări anunț",
+    "building": "Clădire",
+    "distance": "Distanță",
+    "withinKm": "Până la {{count}} km",
+    "keywords": "Cuvinte cheie",
+    "keywordsPlaceholder": "Șemineu, vedere la mare, sală…",
+    "removeKeyword": "Elimină {{keyword}}",
+    "livingShort": "{{count}}+ living",
+    "kitchensShort": "{{count}}+ bucătărie"
   }
 }

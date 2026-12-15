@@ -820,6 +820,20 @@
     "counting": "Καταμέτρηση αποτελεσμάτων",
     "rangeReversed": "Το ελάχιστο είναι μεγαλύτερο από το μέγιστο.",
     "seeResults_one": "Δείτε {{count}} αποτέλεσμα",
-    "seeResults_other": "Δείτε {{count}} αποτελέσματα"
+    "seeResults_other": "Δείτε {{count}} αποτελέσματα",
+    "balcony": "Μπαλκόνι",
+    "terrace": "Βεράντα",
+    "basement": "Υπόγειο",
+    "popularAmenities": "Δημοφιλείς παροχές",
+    "views": "Θέα",
+    "listingUpdates": "Ενημερώσεις αγγελίας",
+    "building": "Κτίριο",
+    "distance": "Απόσταση",
+    "withinKm": "Έως {{count}} km",
+    "keywords": "Λέξεις-κλειδιά",
+    "keywordsPlaceholder": "Τζάκι, θέα θάλασσα, γυμναστήριο…",
+    "removeKeyword": "Αφαίρεση {{keyword}}",
+    "livingShort": "{{count}}+ σαλόνι",
+    "kitchensShort": "{{count}}+ κουζίνα"
   }
 }

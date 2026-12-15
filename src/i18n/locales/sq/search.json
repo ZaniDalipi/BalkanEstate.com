@@ -820,6 +820,20 @@
     "counting": "Duke numëruar rezultatet",
     "rangeReversed": "Minimumi është mbi maksimumin.",
     "seeResults_one": "Shiko {{count}} rezultat",
-    "seeResults_other": "Shiko {{count}} rezultate"
+    "seeResults_other": "Shiko {{count}} rezultate",
+    "balcony": "Ballkon",
+    "terrace": "Tarracë",
+    "basement": "Bodrum",
+    "popularAmenities": "Komoditete të njohura",
+    "views": "Pamjet",
+    "listingUpdates": "Ndryshime të njoftimit",
+    "building": "Ndërtesa",
+    "distance": "Distanca",
+    "withinKm": "Brenda {{count}} km",
+    "keywords": "Fjalë kyçe",
+    "keywordsPlaceholder": "Oxhak, pamje deti, palestër…",
+    "removeKeyword": "Hiq {{keyword}}",
+    "livingShort": "{{count}}+ ndenje",
+    "kitchensShort": "{{count}}+ kuzhinë"
   }
 }

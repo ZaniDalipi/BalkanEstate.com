@@ -2,35 +2,38 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
 import { ChevronDownIcon } from '@/constants';
+import FeatureTile from './FeatureTile';
 import FilterCheckbox from './FilterCheckbox';
-import { AMENITIES_SHOWN, AMENITY_FIELDS, TOUR_360_FIELD, type ToggleField } from './moreFilterFields';
+import SectionTitle from './SectionTitle';
+import { AMENITIES_SHOWN, AMENITY_FIELDS, TOUR_360_FIELD, VIEW_CHOICES } from './moreFilterFields';
 
 interface AmenitiesSectionProps {
   filters: Filters;
   onFiltersChange: (patch: Partial<Filters>) => void;
 }
 
-/** Amenities (the rest behind "Show more") and tours, each a checkbox that applies at once. */
+/** Must-have amenities and a view as icon tiles, then tours; each applies at once. */
 const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({ filters, onFiltersChange }) => {
   const { t } = useTranslation('search');
-  // A chosen amenity further down keeps the list open, so it is never hidden while on.
+  // A chosen amenity further down keeps the tiles open, so it is never hidden while on.
   const [expanded, setExpanded] = useState(() => AMENITY_FIELDS.slice(AMENITIES_SHOWN).some((f) => filters[f.key] === true));
   const shown = expanded ? AMENITY_FIELDS : AMENITY_FIELDS.slice(0, AMENITIES_SHOWN);
-
-  const box = (field: ToggleField) => (
-    <FilterCheckbox
-      key={field.key}
-      label={t(field.labelKey, field.fallback)}
-      checked={filters[field.key] === true}
-      onChange={(on) => onFiltersChange({ [field.key]: on ? true : null })}
-    />
-  );
 
   return (
     <>
       <section>
-        <h3 className="mb-1 text-sm font-semibold text-neutral-800">{t('amenities.title', 'Amenities')}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2">{shown.map(box)}</div>
+        <SectionTitle>{t('mapQuickFilters.popularAmenities', 'Popular amenities')}</SectionTitle>
+        <div className="grid grid-cols-3 gap-2">
+          {shown.map((field) => (
+            <FeatureTile
+              key={field.key}
+              icon={field.icon}
+              label={t(field.labelKey, field.fallback)}
+              selected={filters[field.key] === true}
+              onToggle={() => onFiltersChange({ [field.key]: filters[field.key] === true ? null : true })}
+            />
+          ))}
+        </div>
         <button
           type="button"
           aria-expanded={expanded}
@@ -42,8 +45,26 @@ const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({ filters, onFiltersC
         </button>
       </section>
       <section>
-        <h3 className="mb-1 text-sm font-semibold text-neutral-800">{t('mapQuickFilters.tours', 'Tours')}</h3>
-        {box(TOUR_360_FIELD)}
+        <SectionTitle>{t('mapQuickFilters.views', 'Views')}</SectionTitle>
+        <div className="grid grid-cols-3 gap-2">
+          {VIEW_CHOICES.map((view) => (
+            <FeatureTile
+              key={view.value}
+              icon={view.icon}
+              label={t(view.labelKey, view.fallback)}
+              selected={filters.viewType === view.value}
+              onToggle={() => onFiltersChange({ viewType: filters.viewType === view.value ? 'any' : view.value })}
+            />
+          ))}
+        </div>
+      </section>
+      <section>
+        <SectionTitle>{t('mapQuickFilters.tours', 'Tours')}</SectionTitle>
+        <FilterCheckbox
+          label={t(TOUR_360_FIELD.labelKey, TOUR_360_FIELD.fallback)}
+          checked={filters.has360Tour === true}
+          onChange={(on) => onFiltersChange({ has360Tour: on ? true : null })}
+        />
       </section>
     </>
   );

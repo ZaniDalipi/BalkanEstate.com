@@ -21,11 +21,13 @@ export function priceSummary(filters: Pick<Filters, 'minPrice' | 'maxPrice'>, t:
   return null;
 }
 
-/** What the Beds & baths chip reads, or null when neither is asked for. */
-export function bedsBathsSummary(filters: Pick<Filters, 'beds' | 'baths'>, t: Translate): string | null {
+/** What the Beds & baths chip reads (rooms included), or null when none is asked for. */
+export function bedsBathsSummary(filters: Pick<Filters, 'beds' | 'baths' | 'livingRooms' | 'minKitchens'>, t: Translate): string | null {
   const parts = [
     filters.beds ? t('search:mapQuickFilters.bedsShort', { count: filters.beds, defaultValue: '{{count}}+ bd' }) : null,
     filters.baths ? t('search:mapQuickFilters.bathsShort', { count: filters.baths, defaultValue: '{{count}}+ ba' }) : null,
+    filters.livingRooms ? t('search:mapQuickFilters.livingShort', { count: filters.livingRooms, defaultValue: '{{count}}+ living' }) : null,
+    filters.minKitchens ? t('search:mapQuickFilters.kitchensShort', { count: filters.minKitchens, defaultValue: '{{count}}+ kitchen' }) : null,
   ].filter((part): part is string => part !== null);
   return parts.length > 0 ? parts.join(' · ') : null;
 }

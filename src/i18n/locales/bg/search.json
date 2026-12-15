@@ -831,6 +831,20 @@
     "counting": "Броене на резултатите",
     "rangeReversed": "Минимумът е над максимума.",
     "seeResults_one": "Виж {{count}} резултат",
-    "seeResults_other": "Виж {{count}} резултата"
+    "seeResults_other": "Виж {{count}} резултата",
+    "balcony": "Балкон",
+    "terrace": "Тераса",
+    "basement": "Мазе",
+    "popularAmenities": "Популярни удобства",
+    "views": "Изглед",
+    "listingUpdates": "Промени в обявата",
+    "building": "Сграда",
+    "distance": "Разстояние",
+    "withinKm": "До {{count}} km",
+    "keywords": "Ключови думи",
+    "keywordsPlaceholder": "Камина, морска гледка, фитнес…",
+    "removeKeyword": "Премахни {{keyword}}",
+    "livingShort": "{{count}}+ дневна",
+    "kitchensShort": "{{count}}+ кухня"
   }
 }

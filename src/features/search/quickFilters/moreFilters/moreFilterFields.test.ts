@@ -14,6 +14,13 @@ describe('countMoreFilters', () => {
     })).toBe(5);
   });
 
+  it('counts the building, views, distances, new spaces and keywords', () => {
+    expect(countMoreFilters({
+      ...initialFilters, hasTerrace: true, hasBasement: true, viewType: 'sea', maxDistanceToSea: 2,
+      condition: 'new', minFloorNumber: 2, amenities: ['gym'],
+    })).toBe(7);
+  });
+
   it('ignores filters the quick chips own', () => {
     expect(countMoreFilters({ ...initialFilters, minPrice: 1, beds: 2, propertyType: 'house' })).toBe(0);
   });

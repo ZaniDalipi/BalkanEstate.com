@@ -24,9 +24,9 @@ describe('priceSummary', () => {
 
 describe('bedsBathsSummary', () => {
   it('names whichever of beds and baths is asked for', () => {
-    expect(bedsBathsSummary({ beds: 2, baths: 1 }, t)).toBe('2+ bd · 1+ ba');
-    expect(bedsBathsSummary({ beds: 3, baths: null }, t)).toBe('3+ bd');
-    expect(bedsBathsSummary({ beds: null, baths: null }, t)).toBeNull();
+    expect(bedsBathsSummary({ beds: 2, baths: 1, livingRooms: null, minKitchens: null }, t)).toBe('2+ bd · 1+ ba');
+    expect(bedsBathsSummary({ beds: 3, baths: null, livingRooms: 1, minKitchens: null }, t)).toBe('3+ bd · 1+ living');
+    expect(bedsBathsSummary({ beds: null, baths: null, livingRooms: null, minKitchens: null }, t)).toBeNull();
   });
 });
 
