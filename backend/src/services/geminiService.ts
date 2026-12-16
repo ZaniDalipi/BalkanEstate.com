@@ -3,6 +3,7 @@ import sharp from 'sharp';
 import fs from 'fs';
 import path from 'path';
 import { apiLogger } from '../utils/logger';
+import { isModelGone, withTextModel } from './geminiModels';
 import { AI_SEARCH_QUERY_SCHEMA, AI_SEARCH_RULES, sanitizeAiSearchQuery } from './aiSearchQuery';
 import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../config/propertyImageTags';
 
@@ -166,12 +167,12 @@ Remember: Write the ENTIRE response in ${language}.
 `;
 
   try {
-    const result = await retryWithBackoff(() =>
+    const result = await withTextModel((model) => retryWithBackoff(() =>
       getAI().models.generateContent({
-        model: 'gemini-2.5-flash',
+        model,
         contents: prompt,
       })
-    );
+    ));
 
     if (!result.text) {
       throw new Error("No text returned from Gemini API");
@@ -340,16 +341,16 @@ export const generateDescriptionFromImages = async (
     required: ['description', 'bedrooms', 'bathrooms', 'living_rooms', 'sq_meters', 'year_built', 'parking_spots', 'amenities', 'key_features', 'materials', 'image_tags', 'property_type'],
   };
 
-  const result = await retryWithBackoff(() =>
+  const result = await withTextModel((model) => retryWithBackoff(() =>
     getAI().models.generateContent({
-      model: 'gemini-2.5-flash',
+      model,
       contents: { parts: [{ text: prompt }, ...imageParts] },
       config: {
         responseMimeType: 'application/json',
         responseSchema: responseSchema,
       },
     })
-  );
+  ));
 
   if (!result.text) {
     throw new Error("No text returned from Gemini API");
@@ -573,12 +574,6 @@ const RESTYLE_IMAGE_MODELS = [
 
 const errorText = (e: any): string =>
   `${e?.status ?? ''} ${e?.message ?? String(e)}`.toLowerCase();
-
-const isModelGone = (e: any): boolean => {
-  const text = errorText(e);
-  return e?.status === 404 || text.includes('not found') || text.includes('not supported') ||
-    text.includes('deprecated') || text.includes('no longer available');
-};
 
 const isAspectRatioRejected = (e: any): boolean => {
   const text = errorText(e);
@@ -854,16 +849,16 @@ If a location type doesn't apply (e.g., sea for landlocked cities), use 999 to i
     required: ['distanceToCenter', 'distanceToSea', 'distanceToSchool', 'distanceToHospital'],
   };
 
-  const result = await retryWithBackoff(() =>
+  const result = await withTextModel((model) => retryWithBackoff(() =>
     getAI().models.generateContent({
-      model: 'gemini-2.5-flash',
+      model,
       contents: { parts: [{ text: prompt }] },
       config: {
         responseMimeType: 'application/json',
         responseSchema: responseSchema,
       },
     })
-  );
+  ));
 
   if (!result.text) {
     throw new Error("No text returned from Gemini API");
@@ -1036,16 +1031,16 @@ export const getAiChatResponse = async (
     required: ['responseMessage', 'searchQuery', 'isFinalQuery'],
   };
 
-  const result = await retryWithBackoff(() =>
+  const result = await withTextModel((model) => retryWithBackoff(() =>
     getAI().models.generateContent({
-      model: 'gemini-2.5-flash',
+      model,
       contents: systemPrompt,
       config: {
         responseMimeType: 'application/json',
         responseSchema: responseSchema,
       },
     })
-  );
+  ));
 
   if (!result.text) {
     throw new Error("No text returned from Gemini API");
@@ -1123,12 +1118,12 @@ export const generateSearchName = async (filters: Record<string, any>): Promise<
         Return only the generated name string, without any markdown or extra text.
     `;
 
-  const result = await retryWithBackoff(() =>
+  const result = await withTextModel((model) => retryWithBackoff(() =>
     getAI().models.generateContent({
-      model: 'gemini-2.5-flash',
+      model,
       contents: prompt,
     })
-  );
+  ));
 
   if (!result.text) {
     throw new Error("No text returned from Gemini API");
@@ -1159,12 +1154,12 @@ export const generateSearchNameFromCoords = async (
         Return only the generated name string, without any markdown or extra text.
     `;
 
-  const result = await retryWithBackoff(() =>
+  const result = await withTextModel((model) => retryWithBackoff(() =>
     getAI().models.generateContent({
-      model: 'gemini-2.5-flash',
+      model,
       contents: prompt,
     })
-  );
+  ));
 
   if (!result.text) {
     throw new Error("No text returned from Gemini API");
