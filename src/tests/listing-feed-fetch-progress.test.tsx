@@ -19,9 +19,11 @@ vi.mock('@/shared/hooks/useSocket', () => ({ useSocket: () => null }));
 
 const startPreview = vi.fn();
 const getJob = vi.fn();
+const stopJob = vi.fn();
 vi.mock('@/src/features/listing-sources/api/listingSourceApi', () => ({
   startMyListingSourcePreview: (...args: unknown[]) => startPreview(...args),
   getMyListingSourcePreviewJob: (...args: unknown[]) => getJob(...args),
+  stopMyListingSourcePreview: (...args: unknown[]) => stopJob(...args),
   confirmMyListingSourceImport: vi.fn(),
   getMyListingSourceImportJob: vi.fn(),
 }));
@@ -56,12 +58,14 @@ const onSettled = vi.fn();
 
 /** Shows what the feeds page and dock read from the context. */
 const Probe: React.FC = () => {
-  const { fetchingPreviews, pendingPreview, startPreview, forgetSource } = useListingIngestProgressContext();
+  const { fetchingPreviews, pendingPreview, startPreview, forgetSource, stopPreview } = useListingIngestProgressContext();
   const f = fetchingPreviews.get('src-1');
   return (
     <div>
       <button onClick={() => void startPreview('src-1', 'Agency').then(() => onSettled('ok'), () => onSettled('error'))}>fetch</button>
       <button onClick={() => forgetSource('src-1')}>deleted</button>
+      <button onClick={() => void stopPreview('src-1').then(() => onSettled('stop ok'), () => onSettled('stop failed'))}>stop</button>
+      {f?.stopping && <p>stopping</p>}
       {f && <PreviewFetchProgress fetching={f} />}
       {pendingPreview && <p>review {pendingPreview.items.length}</p>}
     </div>
@@ -81,6 +85,8 @@ describe('fetching a feed', () => {
   beforeEach(() => {
     startPreview.mockReset();
     getJob.mockReset();
+    stopJob.mockReset();
+    onSettled.mockReset();
   });
 
   it('shows found and read counts while the job runs, then opens the review', async () => {
@@ -119,5 +125,53 @@ describe('fetching a feed', () => {
     act(() => screen.getByText('deleted').click());
     expect(screen.queryByRole('status')).toBeNull();
     await waitFor(() => expect(onSettled).toHaveBeenCalledWith('ok'));
+  });
+
+  it('stops a running fetch: the server is told, progress goes, the fetch settles without an error', async () => {
+    startPreview.mockResolvedValue({ ...base, status: 'running', found: 0, detailsFetched: 0 });
+    getJob.mockResolvedValue({ ...base, status: 'running', found: 350, detailsFetched: 120 });
+    let answer: (v: { stopped: number }) => void = () => undefined;
+    stopJob.mockReturnValue(new Promise((r) => { answer = r; }));
+    renderWithProviders();
+    act(() => screen.getByText('fetch').click());
+    await waitFor(() => expect(screen.getByRole('status')).toBeInTheDocument());
+
+    act(() => screen.getByText('stop').click());
+    expect(stopJob).toHaveBeenCalledWith('src-1');
+    // Until the server confirms, the fetch is shown as stopping.
+    expect(screen.getByText('stopping')).toBeInTheDocument();
+
+    await act(async () => answer({ stopped: 1 }));
+    expect(screen.queryByRole('status')).toBeNull();
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith('ok'));
+    expect(onSettled).toHaveBeenCalledWith('stop ok');
+  });
+
+  it('keeps the fetch going, and says so, when the server could not be told', async () => {
+    startPreview.mockResolvedValue({ ...base, status: 'running', found: 0, detailsFetched: 0 });
+    getJob.mockResolvedValue({ ...base, status: 'running', found: 350, detailsFetched: 120 });
+    stopJob.mockRejectedValue(new Error('offline'));
+    renderWithProviders();
+    act(() => screen.getByText('fetch').click());
+    await waitFor(() => expect(screen.getByRole('status')).toBeInTheDocument());
+
+    act(() => screen.getByText('stop').click());
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith('stop failed'));
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.queryByText('stopping')).toBeNull();
+  });
+
+  it('stops the job the server starts when Stop came before the server answered', async () => {
+    let started: (job: unknown) => void = () => undefined;
+    startPreview.mockReturnValue(new Promise((r) => { started = r; }));
+    stopJob.mockResolvedValue({ stopped: 0 });
+    renderWithProviders();
+    act(() => screen.getByText('fetch').click());
+    await act(async () => { screen.getByText('stop').click(); });
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith('ok'));
+
+    await act(async () => started({ ...base, status: 'running', found: 0, detailsFetched: 0 }));
+    expect(stopJob).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole('status')).toBeNull();
   });
 });

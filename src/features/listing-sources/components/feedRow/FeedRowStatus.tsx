@@ -5,6 +5,7 @@ import type { FetchingPreview } from '../../context/ListingIngestProgressContext
 import type { FeedRowState } from '../../utils/feedRowState';
 import { feedErrorText } from '../../utils/feedErrorText';
 import PreviewFetchProgress from '../PreviewFetchProgress';
+import FetchStopButton from '../FetchStopButton';
 import FeedRunningBanner from './FeedRunningBanner';
 import FeedSpinner from './FeedSpinner';
 
@@ -15,10 +16,11 @@ interface Props {
   previewFetch?: FetchingPreview;
   lastRun?: IngestStats;
   onOpenDetails: () => void;
+  onStopFetch: () => void;
 }
 
 /** The row's notices: last error, a fetch or import in progress, the last result. */
-const FeedRowStatus: React.FC<Props> = ({ source, state, isRunning, previewFetch, lastRun, onOpenDetails }) => {
+const FeedRowStatus: React.FC<Props> = ({ source, state, isRunning, previewFetch, lastRun, onOpenDetails, onStopFetch }) => {
   const { t } = useTranslation('listingFeeds');
 
   return (
@@ -33,6 +35,7 @@ const FeedRowStatus: React.FC<Props> = ({ source, state, isRunning, previewFetch
         <div className="mt-2 flex w-full min-w-0 items-center gap-2 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-violet-700">
           <FeedSpinner />
           <PreviewFetchProgress fetching={previewFetch} />
+          <FetchStopButton sourceName={source.name} stopping={previewFetch?.stopping} onStop={onStopFetch} />
         </div>
       )}
 

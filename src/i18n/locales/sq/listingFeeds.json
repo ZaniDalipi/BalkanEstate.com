@@ -106,7 +106,11 @@
     "cancelConfirmYes": "Po, anulo",
     "cancelConfirmNo": "Vazhdo rishikimin",
     "failed": "Marrja e shpalljeve dështoi.",
-    "emptyNewOnly": "Çdo shpallje nga ky burim është importuar tashmë ose është në draftet tuaja."
+    "emptyNewOnly": "Çdo shpallje nga ky burim është importuar tashmë ose është në draftet tuaja.",
+    "stop": "Ndalo",
+    "stopping": "Po ndalet…",
+    "stopAria": "Ndalo marrjen nga {{name}}",
+    "stopFailed": "Marrja nuk u ndal — ende po vazhdon. Provo përsëri."
   },
   "adapter": {
     "rss": "Burim RSS / Atom",

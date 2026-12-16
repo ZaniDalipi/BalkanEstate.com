@@ -52,6 +52,7 @@ const FeedList: React.FC<Props> = ({ feeds, onAdd, onEdit, onDelete, onClearImpo
           onEdit={() => onEdit(source)}
           onDelete={() => onDelete(source.id)}
           onRun={(plan) => feeds.previewFeed(source.id, plan)}
+          onStopFetch={() => feeds.stopPreviewFeed(source.id)}
           onResumeImport={() => feeds.resumeImport(source.id)}
           onToggleEnabled={() => void feeds.toggleEnabled(source)}
           onClearImports={() => onClearImports(source)}

@@ -48,6 +48,8 @@ export interface UseListingFeedsReturn {
   runFeed: (id: string) => void;
   /** Fetch the feed for review: all of it, or a batch (`plan`). */
   previewFeed: (id: string, plan?: FetchPlan) => void;
+  /** Stop the fetch running for this feed; what it read is kept, to continue later. */
+  stopPreviewFeed: (id: string) => void;
   /** Continue an import that was cut off (the approved listings still waiting). */
   resumeImport: (id: string) => void;
   confirmFeed: (approvedIds: string[]) => void;
@@ -86,6 +88,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     startPreview,
     confirmPreview,
     cancelPreview,
+    stopPreview,
     resumeImport: resumeImportInContext,
     forgetSource,
     onImportConfirmed,
@@ -230,13 +233,20 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     setError(null);
     void startPreview(id, source.name, plan)
       .catch((e: Error & { code?: unknown }) => {
-        // Deleted (e.g. from another tab) while fetching: not an error to show.
-        if (e.code === 'FEED_JOB_CANCELLED') return;
+        // Deleted or stopped (e.g. from another tab) while fetching: not an error to show.
+        if (e.code === 'FEED_JOB_CANCELLED' || e.code === 'FEED_FETCH_STOPPED') return;
         setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
       })
       // How far the fetch got is kept on the server; show the row's new state.
       .finally(() => void reloadQuietly());
   }, [sources, startPreview, t, reloadQuietly]);
+
+  const stopPreviewFeed = useCallback((id: string): void => {
+    setError(null);
+    void stopPreview(id).catch(() => {
+      setError(t('listingFeeds:preview.stopFailed', { defaultValue: "Couldn't stop the fetch — it is still running. Try again." }));
+    });
+  }, [stopPreview, t]);
 
   const resumeImport = useCallback((id: string): void => {
     const source = sources.find((s) => s.id === id);
@@ -357,6 +367,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     deleteFeed,
     runFeed,
     previewFeed,
+    stopPreviewFeed,
     resumeImport,
     confirmFeed,
     cancelPreview,

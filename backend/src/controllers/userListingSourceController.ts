@@ -6,7 +6,7 @@ import Property from '../models/Property';
 import { runSource } from '../services/listingIngestService';
 import { deleteDraftsForSources } from '../services/importReviewService';
 import { getPreviewSession, deletePreviewSession } from '../services/listingPreviewService';
-import { cancelPreviewJobs, getPreviewJob, isPreviewRunning, startPreviewJob } from '../services/listingPreviewJobs';
+import { cancelPreviewJobs, getPreviewJob, isPreviewRunning, startPreviewJob, stopPreviewJobs } from '../services/listingPreviewJobs';
 import { cancelImportJobs, getImportJob, isImportRunning, startImportJob } from '../services/listingRunJobs';
 import { clearImportQueue, enqueueImport, loadImportQueue, queuedImportCounts } from '../services/feedResume/importQueue';
 import { clearPageCaches } from '../services/feedResume/pageCache';
@@ -377,6 +377,26 @@ export const previewStatus = async (req: Request, res: Response): Promise<void> 
     return;
   }
   res.json({ job });
+};
+
+/**
+ * POST /api/listing-sources/:id/preview/stop
+ * Stop the fetch running for this feed. What it read so far is kept, so the
+ * feed then offers to continue it. Answers `{ stopped }`: 0 when no fetch was
+ * running (it had just finished, or runs on another server).
+ */
+export const stopPreview = async (req: Request, res: Response): Promise<void> => {
+  const userId = requireUserId(req, res);
+  if (!userId) return;
+  const id = requireValidId(req, res);
+  if (!id) return;
+
+  const source = await ListingSource.exists({ _id: id, userId });
+  if (!source) {
+    res.status(404).json({ message: 'ListingSource not found' });
+    return;
+  }
+  res.json({ stopped: stopPreviewJobs(String(id)) });
 };
 
 /**

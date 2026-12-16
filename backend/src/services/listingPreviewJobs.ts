@@ -3,7 +3,7 @@ import { createJobStore, type JobRecord } from './backgroundJobs';
 import type { FetchOptions } from './listingAdapters/types';
 import { beginFetch } from './feedResume/fetchCheckpoint';
 import { rememberFetched } from './feedResume/fetchedListings';
-import { isJobCancelled } from './jobCancellation';
+import { cancelReasonOf, isJobCancelled } from './jobCancellation';
 import { previewSource, type PreviewPlan, type PreviewResult } from './listingPreviewService';
 
 /**
@@ -69,7 +69,9 @@ export const previewWithCheckpoint: PreviewRunner = async (source, plan, onProgr
     await rememberFetched(source._id, result.items).catch(() => undefined);
     return result;
   } catch (err) {
-    if (isJobCancelled(err)) throw err; // the feed is gone: nothing to record
+    // Deleted: the feed is gone, nothing to record. Stopped by its owner: record
+    // how far it got, so the feed offers to continue from there.
+    if (isJobCancelled(err) && cancelReasonOf(signal) === 'deleted') throw err;
     await checkpoint.finish({ ok: false, error: (err as Error)?.message || 'The fetch failed' });
     throw err;
   }
@@ -77,6 +79,9 @@ export const previewWithCheckpoint: PreviewRunner = async (source, plan, onProgr
 
 /** Stop the fetch running for this source (its feed was deleted). */
 export const cancelPreviewJobs = (sourceId: string): number => store.cancel(sourceId);
+
+/** Its owner stopped the fetch: what it read is kept, and the feed offers to continue it. */
+export const stopPreviewJobs = (sourceId: string): number => store.cancel(sourceId, 'stopped');
 
 /** A fetch is running for this source on this server. */
 export const isPreviewRunning = (sourceId: string): boolean => store.isRunning(sourceId);

@@ -66,7 +66,7 @@ const source: ListingSource = {
 };
 
 const renderRow = (over: Partial<React.ComponentProps<typeof ListingFeedRow>> = {}) => {
-  const handlers = { onSelect: vi.fn(), onEdit: vi.fn(), onDelete: vi.fn(), onRun: vi.fn(), onResumeImport: vi.fn(), onToggleEnabled: vi.fn(), onClearImports: vi.fn() };
+  const handlers = { onSelect: vi.fn(), onEdit: vi.fn(), onDelete: vi.fn(), onRun: vi.fn(), onStopFetch: vi.fn(), onResumeImport: vi.fn(), onToggleEnabled: vi.fn(), onClearImports: vi.fn() };
   render(
     <ListingFeedRow source={source} selected={false} isRunning={false} isDeleting={false} isToggling={false} isClearing={false} {...handlers} {...over} />
   );
@@ -104,6 +104,26 @@ describe('ListingFeedRow', () => {
     expect(screen.getByRole('button', { name: 'preview.fetchingShort' })).toBeDisabled();
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
     expect(screen.getByRole('combobox')).toBeDisabled();
+  });
+
+  it('can stop a fetch that is running', () => {
+    const fetching = { found: 2000 } as React.ComponentProps<typeof ListingFeedRow>['previewFetch'];
+    const h = renderRow({ isPreviewing: true, previewFetch: fetching });
+    fireEvent.click(screen.getByRole('button', { name: 'preview.stopAria' }));
+    expect(h.onStopFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('while stopping, the Stop button waits for the server', () => {
+    const stopping = { found: 2000, stopping: true } as React.ComponentProps<typeof ListingFeedRow>['previewFetch'];
+    renderRow({ isPreviewing: true, previewFetch: stopping });
+    const stop = screen.getByRole('button', { name: 'preview.stopAria' });
+    expect(stop).toBeDisabled();
+    expect(stop).toHaveTextContent('preview.stopping');
+  });
+
+  it('shows no Stop when nothing is being fetched', () => {
+    renderRow();
+    expect(screen.queryByRole('button', { name: 'preview.stopAria' })).toBeNull();
   });
 
   it('offers clearing once the feed has imported listings', () => {

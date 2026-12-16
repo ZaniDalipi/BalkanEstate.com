@@ -28,6 +28,8 @@ interface Props {
   onDelete: () => void;
   /** Fetch the feed for review: all of it, or the batch picked on the row. */
   onRun: (plan: FetchPlan) => void;
+  /** Stop the fetch that is running (what it read is kept, to continue). */
+  onStopFetch: () => void;
   /** Continue an import that was cut off. */
   onResumeImport: () => void;
   onToggleEnabled: () => void;
@@ -85,6 +87,7 @@ const ListingFeedRow: React.FC<Props> = (props) => {
               previewFetch={previewFetch}
               lastRun={lastRun}
               onOpenDetails={() => setModalOpen(true)}
+              onStopFetch={props.onStopFetch}
             />
           </div>
 
