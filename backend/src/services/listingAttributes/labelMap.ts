@@ -79,6 +79,12 @@ export const LABEL_MAP: Readonly<Record<string, AttributeField>> = {
   'area': 'sqft', 'floorarea': 'sqft', 'livingarea': 'sqft', 'internalarea': 'sqft',
   'grossarea': 'sqft', 'interiorarea': 'sqft', 'usablearea': 'sqft', 'netarea': 'sqft',
   'size': 'sqft', 'propertysize': 'sqft', 'interiorsize': 'sqft',
+  'livingspace': 'sqft', 'livingsurface': 'sqft', 'netlivingarea': 'sqft', 'surfacearea': 'sqft',
+  'builtarea': 'sqft', 'builtsurface': 'sqft', 'constructedarea': 'sqft', 'totalarea': 'sqft',
+  'housesize': 'sqft', 'housearea': 'sqft', 'apartmentsize': 'sqft', 'usablesurface': 'sqft', 'habitablearea': 'sqft',
+  'stambeniprostor': 'sqft', 'površinakuće': 'sqft', 'povrsinakuce': 'sqft', 'površinastana': 'sqft', 'povrsinastana': 'sqft',
+  'veličinakuće': 'sqft', 'velicinakuce': 'sqft', 'veličinastana': 'sqft', 'velicinastana': 'sqft',
+  'brutopovršina': 'sqft', 'brutopovrsina': 'sqft',
 
   // ── Plot / Land area ──────────────────────────────────────────────────
   // HR/BA/SR Latin
@@ -95,6 +101,11 @@ export const LABEL_MAP: Readonly<Record<string, AttributeField>> = {
   // EN
   'plotarea': 'plotSqm', 'landarea': 'plotSqm', 'plotsize': 'plotSqm',
   'lotsize': 'plotSqm', 'groundarea': 'plotSqm', 'yardsize': 'plotSqm',
+  'plot': 'plotSqm', 'land': 'plotSqm', 'lot': 'plotSqm', 'landsize': 'plotSqm', 'landsurface': 'plotSqm',
+  'plotsurface': 'plotSqm', 'sizeofplot': 'plotSqm', 'sizeofland': 'plotSqm', 'landplot': 'plotSqm', 'totallandarea': 'plotSqm',
+  'zemljište': 'plotSqm', 'zemljiste': 'plotSqm', 'zemljišta': 'plotSqm', 'zemljista': 'plotSqm',
+  'veličinazemljišta': 'plotSqm', 'velicinazemljista': 'plotSqm', 'veličinaparcele': 'plotSqm', 'velicinaparcele': 'plotSqm',
+  'veličinaokućnice': 'plotSqm', 'velicinaokucnice': 'plotSqm', 'parcela': 'plotSqm', 'povrsinaparcele': 'plotSqm',
 
   // ── Bedrooms ──────────────────────────────────────────────────────────
   // HR/BA/SR Latin
@@ -522,8 +533,13 @@ const lookupFeedKey = (key: string): AttributeField | undefined => LABEL_MAP[key
  */
 export const fieldForLabel = (label: string): AttributeField | undefined => {
   const key = normLabel(label);
-  return key ? LABEL_MAP[key] : undefined;
+  if (!key) return undefined;
+  // "Land area (m²)", "Living area m2", "Stambena površina (m2)": the unit is not part of the name.
+  return LABEL_MAP[key] ?? LABEL_MAP[key.replace(UNIT_SUFFIX_RE, '')];
 };
+
+/** A unit written after a label, as normLabel leaves it: "m2", "m" (from m²), "sqm", "kvm". */
+const UNIT_SUFFIX_RE = /(?:m2|sqm|sqft|kvm|m)$/;
 
 /**
  * Canonical field for a key in a structured feed record (JSON or XML).

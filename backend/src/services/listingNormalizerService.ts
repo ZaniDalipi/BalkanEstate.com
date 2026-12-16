@@ -882,11 +882,11 @@ export const normalize = async (
   const propertyType = resolvePropertyType(mapped) ?? 'other';
 
   // City / country / street / coordinates, matched to the places our app knows.
-  const location = resolveLocation(mapped, raw.url);
+  let location = resolveLocation(mapped, raw.url);
   let lat = location.lat ?? null;
   let lng = location.lng ?? null;
-  const city = location.city;
-  const country = location.country;
+  let city = location.city;
+  let country = location.country;
 
   // Build the address string. Clear it if it only contains city/country names so
   // we don't store "Tirana, Albania" as a street address.
@@ -911,6 +911,17 @@ export const normalize = async (
     if (geo) {
       lat = lat ?? geo.lat;
       lng = lng ?? geo.lng;
+      // The page named a place the catalogue doesn't know ("Sveti Petar u
+      // Šumi"): now that it is on the map, file it under the nearest city.
+      if (location.approxLat === undefined) {
+        const placed = resolveLocation({ ...mapped, lat, lng }, raw.url);
+        if (placed.approxLat !== undefined) {
+          location = placed;
+          city = placed.city;
+          country = placed.country;
+          address = cleanAddressString(placed.address) ?? address;
+        }
+      }
     } else if (location.approxLat !== undefined && location.approxLng !== undefined) {
       // Last resort: the centre of the village / city the listing is in.
       lat = location.approxLat;

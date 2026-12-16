@@ -1,4 +1,4 @@
-import { canonicalCountry, findPlaceInText, fixSwappedCoordinates, isPlausiblePlaceName, locationSlug } from './location';
+import { canonicalCountry, findPlaceInText, fixSwappedCoordinates, isPlausiblePlaceName, isRegionName, locationSlug, placeParts } from './location';
 import {
   type CataloguePlace,
   catalogueCountry,
@@ -72,10 +72,13 @@ const withPlace = (address: string | undefined, place: string | undefined): stri
  * A village or district the site named is kept in the address.
  */
 export const resolveLocation = (mapped: Record<string, unknown>, url?: string): ResolvedLocation => {
-  const rawCity = text(mapped.city);
+  // "Istria, Sveti Petar u Šumi" names a region, then the place: keep the place.
+  const cityText = text(mapped.city);
+  const cityPlaces = cityText ? placeParts(cityText).filter((p) => !isRegionName(p)) : [];
+  const rawCity = cityPlaces.length ? cityPlaces.join(', ') : undefined;
   const rawAddress = cleanListingAddress(text(mapped.address));
   const rawCountry = text(mapped.country);
-  const sources = [rawCity, rawAddress, text(mapped.region), text(mapped.title), urlPath(url), text(mapped.description)?.slice(0, 400)]
+  const sources = [rawCity, cityText, rawAddress, text(mapped.region), text(mapped.title), urlPath(url), text(mapped.description)?.slice(0, 400)]
     .filter((s): s is string => !!s);
 
   // Country first — it decides which "Novi" or "Bar" a name means.

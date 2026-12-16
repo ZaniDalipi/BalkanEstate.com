@@ -1,4 +1,4 @@
-import { isPlausiblePlaceName } from './location';
+import { isPlausiblePlaceName, isRegionName } from './location';
 
 export interface GeocodeHit { lat: number; lng: number }
 
@@ -21,8 +21,9 @@ export interface ListingPlace {
  * "Medulin - Ševe, poljoprivredno zemljište" — when it reads like a place name.
  */
 export const placeAtStartOfTitle = (title: string | undefined): string | undefined => {
-  const first = title?.split(/\s*[,|–—:-]\s*/)[0]?.trim();
-  return first && isPlausiblePlaceName(first) && first.split(/\s+/).length <= 3 ? first : undefined;
+  // "Istria, Sveti Petar u Šumi - house with pool": skip the region, take the place.
+  const first = title?.split(/\s*[,|–—:-]\s*/).map((p) => p.trim()).find((p) => p && !isRegionName(p));
+  return first && isPlausiblePlaceName(first) && first.split(/\s+/).length <= 4 ? first : undefined;
 };
 
 /**

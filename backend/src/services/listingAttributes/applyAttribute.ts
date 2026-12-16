@@ -8,6 +8,7 @@ import {
 } from './attributeValues';
 import { fieldForLabel, type AttributeField } from './labelMap';
 import { coordinatePairOf, splitJoinedList } from './joinedValues';
+import { placeParts } from './location';
 
 export type MappedListing = Record<string, unknown>;
 
@@ -69,7 +70,8 @@ export const applyAttribute = (target: MappedListing, field: AttributeField, val
   } else if (field === 'city' && !target.city) {
     // "Osijek>Gornji grad" is a category path: city, then district.
     const place = v.includes('>') ? splitJoinedList(v)[0].split('>').map((s) => s.trim()).reverse().join(', ') : v;
-    target.city = v.split(/[,/>|]/)[0].trim();
+    // "Istria, Sveti Petar u Šumi": the place, not the region before it.
+    target.city = placeParts(v)[0];
     if (!target.address) target.address = place;
   } else if (field === 'propertyType' && !target.propertyType) {
     target.propertyType = v;

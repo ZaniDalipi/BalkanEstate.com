@@ -153,3 +153,26 @@ export const countryFromPageSignals = (html: string, url?: string): string | und
   const top = [...codes.entries()].sort((a, b) => b[1] - a[1])[0];
   return top ? PHONE_COUNTRY[top[0]] : undefined;
 };
+
+/**
+ * Regions, counties and coasts — what listings name before the place itself
+ * ("Istria, Sveti Petar u Šumi", "Dalmacija - Split"). Never a city.
+ */
+const REGION_RE = new RegExp(
+  '^(?:' + [
+    'istr(?:a|ia|ien|ie)', 'istarska(?: županija| zupanija)?', 'kvarner', 'dalmac(?:ija|ia)', 'dalmatia', 'dalmatien',
+    '(?:srednja|južna|juzna|sjeverna|central|south(?:ern)?|north(?:ern)?)\\s+dalmac(?:ija|ia)|(?:central|south(?:ern)?|north(?:ern)?)\\s+dalmatia',
+    'slavonij?a', 'baranja', 'zagorje', 'lika', 'gorski kotar', 'primorje', 'hrvatsko primorje', 'podravina', 'posavina', 'međimurje', 'medimurje',
+    '[\\p{L} -]+ (?:županija|zupanija|county|region|regija|qark|oblast|periferia)',
+  ].join('|') + ')$',
+  'iu'
+);
+
+export const isRegionName = (text: string): boolean => REGION_RE.test(text.trim());
+
+/** The parts of "Istria, Sveti Petar u Šumi" that name a place, not a region. */
+export const placeParts = (text: string): string[] => {
+  const parts = text.split(/\s*[,/>|]\s*/).map((p) => p.trim()).filter(Boolean);
+  const places = parts.filter((p) => !isRegionName(p));
+  return places.length ? places : parts;
+};
