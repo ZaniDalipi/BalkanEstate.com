@@ -28,7 +28,7 @@ export const ValuationWizard: React.FC<Props> = ({ markets, submitting, submitEr
   };
 
   return (
-    <form className={`${GLASS_SHELL} space-y-6 p-5 sm:p-8`} aria-label={t('v2.wizard.label', 'Property valuation')}
+    <form className={`${GLASS_SHELL} space-y-5 p-4 sm:space-y-6 sm:p-8`} aria-label={t('v2.wizard.label', 'Property valuation')}
       onSubmit={(e) => { e.preventDefault(); primary(); }} noValidate>
       <WizardStepper index={w.index} onGoTo={w.goTo} />
       <AnimatePresence mode="wait" initial={false}>
@@ -41,11 +41,11 @@ export const ValuationWizard: React.FC<Props> = ({ markets, submitting, submitEr
         </motion.div>
       </AnimatePresence>
       {submitError && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200">{submitError}</p>}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         {w.index > 0 ? (
-          <button type="button" onClick={w.back} className={GLASS_BUTTON}>{t('v2.wizard.back', 'Back')}</button>
-        ) : <span />}
-        <button type="submit" disabled={submitting} className={PRIMARY_BUTTON} aria-busy={submitting}>
+          <button type="button" onClick={w.back} className={`${GLASS_BUTTON} w-full sm:w-auto`}>{t('v2.wizard.back', 'Back')}</button>
+        ) : null}
+        <button type="submit" disabled={submitting} className={`${PRIMARY_BUTTON} w-full sm:ml-auto sm:w-auto`} aria-busy={submitting}>
           {w.isLast
             ? (submitting ? t('v2.wizard.calculating', 'Calculating…') : t('v2.wizard.submit', 'See my estimate'))
             : t('v2.wizard.next', 'Continue')}

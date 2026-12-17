@@ -38,13 +38,13 @@ export const TextField: React.FC<TextFieldProps> = ({ label, value, onChange, hi
   </FieldShell>
 );
 
-interface SelectFieldProps { label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; error?: string | null; hint?: string }
+interface SelectFieldProps { label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; error?: string | null; hint?: string; disabled?: boolean }
 
-export const SelectField: React.FC<SelectFieldProps> = ({ label, value, onChange, options, error, hint }) => (
+export const SelectField: React.FC<SelectFieldProps> = ({ label, value, onChange, options, error, hint, disabled }) => (
   <FieldShell label={label} error={error} hint={hint}>
     {(id, describedBy) => (
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={describedBy}
-        className={`${GLASS_FIELD} ${error ? GLASS_FIELD_ERROR : GLASS_FIELD_OK}`}>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={describedBy} disabled={disabled}
+        className={`${GLASS_FIELD} ${error ? GLASS_FIELD_ERROR : GLASS_FIELD_OK} disabled:cursor-not-allowed disabled:opacity-60`}>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     )}

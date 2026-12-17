@@ -488,7 +488,8 @@
       "neighbourhoodLoading": "Po ngarkohen lagjet… herën e parë për një qytet mund të zgjasë deri në gjysmë minute.",
       "neighbourhoodError": "Nuk e ngarkuam dot listën e lagjeve.",
       "neighbourhoodNone": "Nuk kemi ende listë lagjesh për këtë qytet, kështu që mund ta shkruani vetë.",
-      "neighbourhoodRetry": "Provo përsëri"
+      "neighbourhoodRetry": "Provo përsëri",
+      "chooseCityFirst": "Zgjidhni fillimisht qytetin"
     },
     "marketing": {
       "badge": "Vlerësim falas",

@@ -488,7 +488,8 @@
       "neighbourhoodLoading": "Se încarcă cartierele… prima dată pentru un oraș poate dura până la jumătate de minut.",
       "neighbourhoodError": "Nu am putut încărca lista de cartiere.",
       "neighbourhoodNone": "Nu avem încă o listă de cartiere pentru acest oraș, așa că o puteți scrie.",
-      "neighbourhoodRetry": "Încearcă din nou"
+      "neighbourhoodRetry": "Încearcă din nou",
+      "chooseCityFirst": "Alegeți mai întâi orașul"
     },
     "marketing": {
       "badge": "Estimare gratuită",

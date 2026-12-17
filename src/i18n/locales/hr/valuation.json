@@ -488,7 +488,8 @@
       "neighbourhoodLoading": "Učitavanje četvrti… prvi put za grad može potrajati i do pola minute.",
       "neighbourhoodError": "Nismo mogli učitati popis četvrti.",
       "neighbourhoodNone": "Još nemamo popis četvrti za ovaj grad, pa ga možete upisati.",
-      "neighbourhoodRetry": "Pokušaj ponovno"
+      "neighbourhoodRetry": "Pokušaj ponovno",
+      "chooseCityFirst": "Prvo odaberite grad"
     },
     "marketing": {
       "badge": "Besplatna procjena",

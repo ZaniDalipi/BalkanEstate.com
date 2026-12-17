@@ -488,7 +488,8 @@
       "neighbourhoodLoading": "Loading neighbourhoods… the first time for a city this can take up to half a minute.",
       "neighbourhoodError": "We could not load the neighbourhood list.",
       "neighbourhoodNone": "We have no neighbourhood list for this city yet, so you can type it.",
-      "neighbourhoodRetry": "Try again"
+      "neighbourhoodRetry": "Try again",
+      "chooseCityFirst": "Choose a city first"
     },
     "marketing": {
       "badge": "Free estimate",

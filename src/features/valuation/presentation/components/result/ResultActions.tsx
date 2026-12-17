@@ -19,13 +19,13 @@ export const ResultActions: React.FC<Props> = ({ valuationId, signedIn, recalcul
   const alert = useValuationAlert(valuationId);
   return (
     <section className="space-y-3 print:hidden" aria-label={t('v2.actions.label', 'Actions')}>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <button type="button" className={GLASS_BUTTON} onClick={onPrint}><SoftIcon name="download" className="h-5 w-5" />{t('v2.actions.pdf', 'Download PDF')}</button>
-        <button type="button" className={GLASS_BUTTON} onClick={onRecalculate} disabled={recalculating} aria-busy={recalculating}>
-          <SoftIcon name="refresh" className="h-5 w-5" />{t('v2.actions.recalculate', 'Recalculate')}
+      <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+        <button type="button" className={`${GLASS_BUTTON} py-2 text-center leading-tight`} onClick={onPrint}><SoftIcon name="download" className="h-5 w-5 shrink-0" />{t('v2.actions.pdf', 'Download PDF')}</button>
+        <button type="button" className={`${GLASS_BUTTON} py-2 text-center leading-tight`} onClick={onRecalculate} disabled={recalculating} aria-busy={recalculating}>
+          <SoftIcon name="refresh" className="h-5 w-5 shrink-0" />{t('v2.actions.recalculate', 'Recalculate')}
         </button>
-        <button type="button" className={GLASS_BUTTON} onClick={onNew}><SoftIcon name="plus" className="h-5 w-5" />{t('v2.actions.new', 'New valuation')}</button>
-        <button type="button" className={GLASS_BUTTON} onClick={onDelete}><SoftIcon name="trash" className="h-5 w-5" />{t('v2.actions.delete', 'Delete')}</button>
+        <button type="button" className={`${GLASS_BUTTON} py-2 text-center leading-tight`} onClick={onNew}><SoftIcon name="plus" className="h-5 w-5 shrink-0" />{t('v2.actions.new', 'New valuation')}</button>
+        <button type="button" className={`${GLASS_BUTTON} py-2 text-center leading-tight`} onClick={onDelete}><SoftIcon name="trash" className="h-5 w-5 shrink-0" />{t('v2.actions.delete', 'Delete')}</button>
       </div>
       {signedIn ? (
         <div className="flex flex-wrap items-center gap-3 text-sm text-neutral-600">

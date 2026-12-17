@@ -488,7 +488,8 @@
       "neighbourhoodLoading": "Učitavanje naselja… prvi put za grad može potrajati i do pola minute.",
       "neighbourhoodError": "Nismo mogli učitati listu naselja.",
       "neighbourhoodNone": "Još nemamo listu naselja za ovaj grad, pa je možete upisati.",
-      "neighbourhoodRetry": "Pokušaj ponovo"
+      "neighbourhoodRetry": "Pokušaj ponovo",
+      "chooseCityFirst": "Prvo odaberite grad"
     },
     "marketing": {
       "badge": "Besplatna procjena",

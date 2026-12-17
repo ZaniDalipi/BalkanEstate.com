@@ -18,6 +18,13 @@ export const NeighbourhoodField: React.FC<Props> = ({ draft, countryName, update
   const [typing, setTyping] = useState(false);
   const label = t('v2.location.neighbourhood', 'Neighbourhood (optional)');
 
+  if (!draft.city) {
+    return (
+      <SelectField label={label} value="" disabled onChange={() => undefined}
+        options={[{ value: '', label: t('v2.location.chooseCityFirst', 'Choose a city first') }]} />
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="space-y-1.5" aria-busy="true">
@@ -36,9 +43,8 @@ export const NeighbourhoodField: React.FC<Props> = ({ draft, countryName, update
     return (
       <div className="space-y-2">
         {freeText}
-        <p role="status" className="text-xs text-neutral-500">
-          {isError ? t('v2.location.neighbourhoodError', 'We could not load the neighbourhood list.') : t('v2.location.neighbourhoodNone', 'We have no neighbourhood list for this city yet, so you can type it.')}
-          {' '}
+        <p role="status" className="flex flex-wrap items-center gap-x-2 text-xs text-neutral-500">
+          <span>{isError ? t('v2.location.neighbourhoodError', 'We could not load the neighbourhood list.') : t('v2.location.neighbourhoodNone', 'We have no neighbourhood list for this city yet, so you can type it.')}</span>
           <button type="button" onClick={retry} className="min-h-[44px] font-semibold text-primary underline">{t('v2.location.neighbourhoodRetry', 'Try again')}</button>
         </p>
       </div>

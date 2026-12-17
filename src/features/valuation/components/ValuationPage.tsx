@@ -7,6 +7,7 @@ import MarketReferencePanel from './MarketReferencePanel';
 import LegacyValuationSection from './LegacyValuationSection';
 import { useValuationConfig } from '../presentation/hooks/useValuationConfig';
 import { ValuationSeo } from '../presentation/components/page/ValuationSeo';
+import { GlassBackdrop } from '../presentation/components/page/GlassBackdrop';
 import { ValuationHero } from '../presentation/components/page/ValuationHero';
 import { ValuationInfoSections } from '../presentation/components/page/ValuationInfoSections';
 import { ResultSkeleton } from '../presentation/components/result/ResultSkeleton';
@@ -30,10 +31,11 @@ const ValuationPage: React.FC = () => {
   const showingResult = v2 ? !!params.get('id') : legacyResult;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 via-white to-neutral-50">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-gradient-to-b from-sky-50 via-white to-indigo-50/60">
       <ValuationSeo />
       <ValuationHero showTrust={!showingResult} />
-      <div className="mx-auto -mt-6 max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="relative isolate mx-auto -mt-6 w-full max-w-2xl px-3 py-6 sm:px-6 sm:py-12">
+        <GlassBackdrop />
         {config.isLoading ? <ResultSkeleton /> : v2 ? (
           <Suspense fallback={<ResultSkeleton />}>
             <ValuationV2Flow markets={config.enabledMarkets} consentVersion={config.consentVersion}
