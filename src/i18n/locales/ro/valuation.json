@@ -484,7 +484,11 @@
       "neighbourhoodOther": "Cartierul dvs.",
       "chooseNeighbourhood": "Alegeți un cartier",
       "notListed": "Nu este în listă — scrieți-l",
-      "neighbourhoodCentred": "Vom compara cu locuințe din jurul centrului cartierului {{name}}. Marcați locul exact mai jos pentru o comparație mai apropiată."
+      "neighbourhoodCentred": "Vom compara cu locuințe din jurul centrului cartierului {{name}}. Marcați locul exact mai jos pentru o comparație mai apropiată.",
+      "neighbourhoodLoading": "Se încarcă cartierele… prima dată pentru un oraș poate dura până la jumătate de minut.",
+      "neighbourhoodError": "Nu am putut încărca lista de cartiere.",
+      "neighbourhoodNone": "Nu avem încă o listă de cartiere pentru acest oraș, așa că o puteți scrie.",
+      "neighbourhoodRetry": "Încearcă din nou"
     },
     "marketing": {
       "badge": "Estimare gratuită",

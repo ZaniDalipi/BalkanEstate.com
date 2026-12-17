@@ -484,7 +484,11 @@
       "neighbourhoodOther": "Vaše naselje",
       "chooseNeighbourhood": "Odaberite naselje",
       "notListed": "Nije na spisku — upišite ga",
-      "neighbourhoodCentred": "Uporedićemo s nekretninama oko centra naselja {{name}}. Označite tačno mjesto ispod za bližu uporedbu."
+      "neighbourhoodCentred": "Uporedićemo s nekretninama oko centra naselja {{name}}. Označite tačno mjesto ispod za bližu uporedbu.",
+      "neighbourhoodLoading": "Učitavanje naselja… prvi put za grad može potrajati i do pola minuta.",
+      "neighbourhoodError": "Nijesmo mogli učitati listu naselja.",
+      "neighbourhoodNone": "Još nemamo listu naselja za ovaj grad, pa je možete upisati.",
+      "neighbourhoodRetry": "Pokušaj ponovo"
     },
     "marketing": {
       "badge": "Besplatna procjena",

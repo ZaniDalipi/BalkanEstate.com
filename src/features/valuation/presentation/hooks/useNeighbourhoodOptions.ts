@@ -6,5 +6,5 @@ import { neighbourhoodOptions, type NeighbourhoodOption } from '../../domain/nei
 export function useNeighbourhoodOptions(city: string | undefined, countryName: string | undefined, locale: string) {
   const q = useSuburbData(city || undefined, countryName || undefined);
   const options: NeighbourhoodOption[] = useMemo(() => neighbourhoodOptions(q.data?.suburbs ?? [], locale), [q.data, locale]);
-  return { options, isLoading: q.isLoading && !!city, isError: q.isError };
+  return { options, isLoading: q.isLoading && !!city, isError: q.isError, retry: () => { void q.refetch(); } };
 }

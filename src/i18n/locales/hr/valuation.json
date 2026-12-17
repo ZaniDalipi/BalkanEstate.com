@@ -484,7 +484,11 @@
       "neighbourhoodOther": "Vaš kvart",
       "chooseNeighbourhood": "Odaberite kvart",
       "notListed": "Nije na popisu — upišite ga",
-      "neighbourhoodCentred": "Usporedit ćemo s nekretninama oko središta četvrti {{name}}. Označite točno mjesto ispod za bližu usporedbu."
+      "neighbourhoodCentred": "Usporedit ćemo s nekretninama oko središta četvrti {{name}}. Označite točno mjesto ispod za bližu usporedbu.",
+      "neighbourhoodLoading": "Učitavanje četvrti… prvi put za grad može potrajati i do pola minute.",
+      "neighbourhoodError": "Nismo mogli učitati popis četvrti.",
+      "neighbourhoodNone": "Još nemamo popis četvrti za ovaj grad, pa ga možete upisati.",
+      "neighbourhoodRetry": "Pokušaj ponovno"
     },
     "marketing": {
       "badge": "Besplatna procjena",

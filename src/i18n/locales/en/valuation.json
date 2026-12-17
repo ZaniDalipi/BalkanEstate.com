@@ -484,7 +484,11 @@
       "neighbourhoodOther": "Your neighbourhood",
       "chooseNeighbourhood": "Choose a neighbourhood",
       "notListed": "Not listed — type it",
-      "neighbourhoodCentred": "We will compare with homes around the centre of {{name}}. Pin the exact spot below for a closer match."
+      "neighbourhoodCentred": "We will compare with homes around the centre of {{name}}. Pin the exact spot below for a closer match.",
+      "neighbourhoodLoading": "Loading neighbourhoods… the first time for a city this can take up to half a minute.",
+      "neighbourhoodError": "We could not load the neighbourhood list.",
+      "neighbourhoodNone": "We have no neighbourhood list for this city yet, so you can type it.",
+      "neighbourhoodRetry": "Try again"
     },
     "marketing": {
       "badge": "Free estimate",

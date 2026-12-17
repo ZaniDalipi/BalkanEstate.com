@@ -13,7 +13,7 @@ interface Props { draft: WizardDraft; countryName: string | undefined; update: (
 /** Pick the neighbourhood from the city's list (as in Explore cities), or type one that is not listed. */
 export const NeighbourhoodField: React.FC<Props> = ({ draft, countryName, update }) => {
   const { t, i18n } = useTranslation('valuation');
-  const { options, isLoading } = useNeighbourhoodOptions(draft.city, countryName, i18n.language);
+  const { options, isLoading, isError, retry } = useNeighbourhoodOptions(draft.city, countryName, i18n.language);
   const listed = options.find((o) => o.name === draft.neighbourhood);
   const [typing, setTyping] = useState(false);
   const label = t('v2.location.neighbourhood', 'Neighbourhood (optional)');
@@ -23,6 +23,7 @@ export const NeighbourhoodField: React.FC<Props> = ({ draft, countryName, update
       <div className="space-y-1.5" aria-busy="true">
         <span className="block text-sm font-semibold text-neutral-800">{label}</span>
         <div className={`h-12 ${SHIMMER}`} />
+        <p role="status" className="text-xs text-neutral-500">{t('v2.location.neighbourhoodLoading', 'Loading neighbourhoods… the first time for a city this can take up to half a minute.')}</p>
       </div>
     );
   }
@@ -31,7 +32,18 @@ export const NeighbourhoodField: React.FC<Props> = ({ draft, countryName, update
     <TextField label={options.length ? t('v2.location.neighbourhoodOther', 'Your neighbourhood') : label} value={draft.neighbourhood}
       onChange={(v) => update({ neighbourhood: v, precision: draft.lat === null ? (v.trim() ? 'neighbourhood' : 'city') : draft.precision })} />
   );
-  if (!options.length) return freeText;
+  if (!options.length) {
+    return (
+      <div className="space-y-2">
+        {freeText}
+        <p role="status" className="text-xs text-neutral-500">
+          {isError ? t('v2.location.neighbourhoodError', 'We could not load the neighbourhood list.') : t('v2.location.neighbourhoodNone', 'We have no neighbourhood list for this city yet, so you can type it.')}
+          {' '}
+          <button type="button" onClick={retry} className="min-h-[44px] font-semibold text-primary underline">{t('v2.location.neighbourhoodRetry', 'Try again')}</button>
+        </p>
+      </div>
+    );
+  }
 
   const selectValue = listed ? listed.name : typing || draft.neighbourhood ? OTHER : '';
   return (

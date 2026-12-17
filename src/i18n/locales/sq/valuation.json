@@ -484,7 +484,11 @@
       "neighbourhoodOther": "Lagjja juaj",
       "chooseNeighbourhood": "Zgjidhni një lagje",
       "notListed": "Nuk është në listë — shkruajeni",
-      "neighbourhoodCentred": "Do ta krahasojmë me shtëpitë rreth qendrës së {{name}}. Vendosni pikën e saktë më poshtë për një krahasim më të afërt."
+      "neighbourhoodCentred": "Do ta krahasojmë me shtëpitë rreth qendrës së {{name}}. Vendosni pikën e saktë më poshtë për një krahasim më të afërt.",
+      "neighbourhoodLoading": "Po ngarkohen lagjet… herën e parë për një qytet mund të zgjasë deri në gjysmë minute.",
+      "neighbourhoodError": "Nuk e ngarkuam dot listën e lagjeve.",
+      "neighbourhoodNone": "Nuk kemi ende listë lagjesh për këtë qytet, kështu që mund ta shkruani vetë.",
+      "neighbourhoodRetry": "Provo përsëri"
     },
     "marketing": {
       "badge": "Vlerësim falas",
