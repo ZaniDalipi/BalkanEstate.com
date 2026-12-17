@@ -39,3 +39,16 @@ export function toPayload(values: ActionValues): Record<string, string> {
   for (const [k, v] of Object.entries(values)) if (v && v.trim()) out[k] = k === 'salePrice' ? v.trim().replace(',', '.') : v.trim();
   return out;
 }
+
+const FORWARD = ['ACCEPTED', 'CONTACTED', 'CONSULTATION_SCHEDULED', 'CONSULTATION_COMPLETED', 'LISTING_AGREEMENT_SIGNED', 'PROPERTY_LISTED', 'UNDER_OFFER', 'SOLD_REPORTED'];
+
+/**
+ * Which steps to show as buttons: the next step forward (and Decline beside Accept),
+ * everything else tucked under "More steps" so the card stays readable.
+ */
+export function splitActions(actions: readonly string[]): { primary: string | null; secondary: string[]; more: string[] } {
+  const primary = FORWARD.find((a) => actions.includes(a)) ?? null;
+  const secondary = primary === 'ACCEPTED' && actions.includes('DECLINED') ? ['DECLINED'] : [];
+  const more = actions.filter((a) => a !== primary && !secondary.includes(a));
+  return { primary, secondary, more };
+}

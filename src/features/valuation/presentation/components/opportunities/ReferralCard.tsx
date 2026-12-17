@@ -8,10 +8,16 @@ import { TYPE_LABELS } from '../wizard/TypeStep';
 import { INTENT_LABELS } from '../wizard/IntentStep';
 import { GLASS_CARD } from '../styles';
 import { ActionForm } from './ActionForm';
-import { ACTION_LABELS, STATUS_LABELS } from './statusLabels';
+import { ReferralActions } from './ReferralActions';
+import { STATUS_LABELS } from './statusLabels';
 import { ContactBlock } from './ContactBlock';
 
 const newKey = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+
+const MODEL_LABELS: Record<string, string> = {
+  FREE: 'Free', PAY_PER_QUALIFIED_LEAD: 'Pay per qualified lead', PAY_PER_ACCEPTED_LEAD: 'Pay per accepted lead',
+  PAY_PER_CONFIRMED_APPOINTMENT: 'Pay per confirmed appointment', SUCCESS_FEE: 'Success fee', HYBRID: 'Hybrid',
+};
 
 /** One seller opportunity: an anonymous preview until accepted, then contact and pipeline steps. */
 export const ReferralCard: React.FC<{ referral: ReferralView }> = ({ referral: r }) => {
@@ -45,17 +51,9 @@ export const ReferralCard: React.FC<{ referral: ReferralView }> = ({ referral: r
       {r.contact ? <ContactBlock contact={r.contact} /> : r.status === 'SENT_TO_AGENT' && (
         <p className="mt-2 text-xs text-neutral-500">{t('v2.opportunities.hidden', 'Contact details are shown after you accept. Accepting confirms you will contact the seller.')}</p>
       )}
-      {r.terms && <p className="mt-2 text-xs text-neutral-500">{t('v2.opportunities.terms', 'Terms: {{model}} (agreement {{version}})', { model: r.terms.model, version: r.terms.agreementVersion ?? '—' })}</p>}
+      {r.terms && <p className="mt-2 text-xs text-neutral-500">{t('v2.opportunities.terms', 'Terms: {{model}} (agreement {{version}})', { model: t(`v2.opportunities.models.${r.terms.model}`, MODEL_LABELS[r.terms.model] ?? r.terms.model), version: r.terms.agreementVersion ?? '—' })}</p>}
       {actions.length > 0 && !pending && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {actions.map((a) => (
-            <button key={a} type="button" disabled={move.isPending}
-              onClick={() => (ACTION_FIELDS[a] ? setPending(a) : run(a))}
-              className={`min-h-[44px] rounded-xl px-3 text-sm font-semibold ring-1 ${a === 'ACCEPTED' ? 'bg-primary text-white ring-primary' : 'bg-white/70 text-neutral-800 ring-slate-900/10 hover:bg-white'}`}>
-              {t(`v2.opportunities.actions.${a}`, ACTION_LABELS[a] ?? a)}
-            </button>
-          ))}
-        </div>
+        <ReferralActions actions={actions} busy={move.isPending} onPick={(a) => (ACTION_FIELDS[a] ? setPending(a) : run(a))} />
       )}
       {pending && <ActionForm action={pending} busy={move.isPending} onCancel={() => setPending(null)} onSubmit={(payload) => run(pending, payload)} />}
       {move.isError && <p role="alert" className="mt-2 text-sm text-red-700">{t('v2.opportunities.errors.transition', 'This step could not be recorded. Refresh and try again.')}</p>}

@@ -51,7 +51,7 @@ export const AgentRecommendationsSection: React.FC<Props> = ({ valuation: v, con
       {!recs.isLoading && agents.length > 0 && (
         <ul className="grid gap-3 sm:grid-cols-2">
           {agents.map((a) => (
-            <AgentCard key={a.agentId} agent={a} selectable={canConsult && a.consultationAvailable && !sentTo} selected={selected.includes(a.agentId)}
+            <AgentCard key={a.agentId} agent={a} selectable={canConsult && a.consultationAvailable && !sentTo} unavailable={canConsult && !a.consultationAvailable && !sentTo} selected={selected.includes(a.agentId)}
               onToggle={() => toggle(a.agentId)}
               onOpenProfile={() => { track('agent_profile_opened', { countryCode: v.countryCode }); navigate(paths.agent(a.agentId)); }} />
           ))}

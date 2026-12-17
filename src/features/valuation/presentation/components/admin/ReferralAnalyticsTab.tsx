@@ -4,13 +4,15 @@ import { useAdminSection } from './useAdminSection';
 import type { MoneyBucket, ReferralAnalytics } from './adminTypes';
 import { StatGrid } from './StatGrid';
 import { SHIMMER } from '../styles';
+import { useAdminLabels } from './useAdminLabels';
 
-const money = (b: MoneyBucket[]) => (b.length ? b.map((x) => `${(x.minor / 100).toLocaleString()} ${x._id ?? 'EUR'}`).join(' · ') : '0');
 const pct = (n: number | null | undefined) => (n === null || n === undefined ? '—' : `${Math.round(n * 1000) / 10}%`);
 
 /** Collected and projected revenue are shown apart and never added up. */
 export const ReferralAnalyticsTab: React.FC = () => {
   const { t } = useTranslation('valuation');
+  const l = useAdminLabels();
+  const money = (b: MoneyBucket[]) => (b.length ? b.map((x) => l.money(x.minor, x._id ?? 'EUR')).join(' · ') : l.money(0));
   const q = useAdminSection<ReferralAnalytics>('referrals');
   if (q.isLoading) return <div className={`h-48 ${SHIMMER}`} />;
   if (!q.data) return <p role="alert" className="text-sm text-red-700">{t('v2.admin.loadError', 'Could not load this section.')}</p>;

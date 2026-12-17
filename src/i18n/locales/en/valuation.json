@@ -253,7 +253,20 @@
       "title": "Valuation & Referral Intelligence",
       "total": "Valuations",
       "users": "Signed-in users",
-      "verify": "Verify"
+      "verify": "Verify",
+      "participantStatus": {
+        "pending": "Waiting for approval",
+        "approved": "Approved",
+        "suspended": "Suspended",
+        "opted_out": "Left the programme"
+      },
+      "methods": {
+        "notarial_deed": "Notarial deed",
+        "cadastre_record": "Cadastre record",
+        "sale_contract": "Sale contract",
+        "bank_statement": "Bank statement",
+        "other_document": "Other document"
+      }
     },
     "agents": {
       "cta": "Request a free consultation",
@@ -275,7 +288,8 @@
       "selected": "Selected",
       "subtitle": "Connect with a local real estate professional who understands your neighbourhood and discover what your property could sell for.",
       "title": "Thinking about selling?",
-      "verified": "Verified"
+      "verified": "Verified",
+      "notTaking": "Not taking consultation requests through BalkanEstate yet. You can still contact them from their profile."
     },
     "categories": {
       "ACTIVE_LISTING": "Asking price (active listing)",
@@ -466,7 +480,11 @@
       "neighbourhood": "Neighbourhood (optional)",
       "pin": "Pin the property on the map (optional)",
       "precision": "How precise is this location?",
-      "precisionHelp": "A precise location lets us compare with the closest similar homes. A less precise one widens the search area, so the estimate range will usually be wider."
+      "precisionHelp": "A precise location lets us compare with the closest similar homes. A less precise one widens the search area, so the estimate range will usually be wider.",
+      "neighbourhoodOther": "Your neighbourhood",
+      "chooseNeighbourhood": "Choose a neighbourhood",
+      "notListed": "Not listed — type it",
+      "neighbourhoodCentred": "We will compare with homes around the centre of {{name}}. Pin the exact spot below for a closer match."
     },
     "marketing": {
       "badge": "Free estimate",
@@ -574,7 +592,16 @@
       "subtitle": "Consultation requests from homeowners who valued their property and chose you.",
       "terms": "Terms: {{model}} (agreement {{version}})",
       "timeframe": "Timeframe",
-      "title": "Seller opportunities"
+      "title": "Seller opportunities",
+      "more": "More steps",
+      "models": {
+        "FREE": "Free",
+        "PAY_PER_QUALIFIED_LEAD": "Pay per qualified lead",
+        "PAY_PER_ACCEPTED_LEAD": "Pay per accepted lead",
+        "PAY_PER_CONFIRMED_APPOINTMENT": "Pay per confirmed appointment",
+        "SUCCESS_FEE": "Success fee",
+        "HYBRID": "Hybrid"
+      }
     },
     "precision": {
       "city": "City only",
@@ -596,7 +623,8 @@
       "notFoundHelp": "It may have been deleted, or it was made in another browser session without signing in.",
       "perSqm": "{{value}} per m²",
       "range": "Range",
-      "rangeMeaning": "The range shows how prices of the comparable properties are spread. It is not a guarantee that the sale price will fall inside it."
+      "rangeMeaning": "The range shows how prices of the comparable properties are spread. It is not a guarantee that the sale price will fall inside it.",
+      "rangeAria": "Likely range from {{low}} to {{high}}"
     },
     "status": {
       "ASKING_PRICE_ESTIMATE": "Based on asking prices",

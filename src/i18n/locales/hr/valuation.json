@@ -253,7 +253,20 @@
       "title": "Analitika procjena i preporuka",
       "total": "Procjene",
       "users": "Prijavljeni korisnici",
-      "verify": "Potvrdi"
+      "verify": "Potvrdi",
+      "participantStatus": {
+        "pending": "Čeka odobrenje",
+        "approved": "Odobreno",
+        "suspended": "Suspendirano",
+        "opted_out": "Napustio program"
+      },
+      "methods": {
+        "notarial_deed": "Javnobilježnički akt",
+        "cadastre_record": "Zemljišnoknjižni izvadak",
+        "sale_contract": "Kupoprodajni ugovor",
+        "bank_statement": "Bankovni izvod",
+        "other_document": "Drugi dokument"
+      }
     },
     "agents": {
       "cta": "Zatraži besplatne konzultacije",
@@ -275,7 +288,8 @@
       "selected": "Odabrano",
       "subtitle": "Povežite se s lokalnim stručnjakom za nekretnine koji poznaje vaše susjedstvo i saznajte za koliko bi se vaša nekretnina mogla prodati.",
       "title": "Razmišljate o prodaji?",
-      "verified": "Provjereno"
+      "verified": "Provjereno",
+      "notTaking": "Još ne prima zahtjeve za konzultacije putem BalkanEstatea. Možete ga kontaktirati preko profila."
     },
     "categories": {
       "ACTIVE_LISTING": "Tražena cijena (aktivni oglas)",
@@ -466,7 +480,11 @@
       "neighbourhood": "Četvrt (neobavezno)",
       "pin": "Označite nekretninu na karti (neobavezno)",
       "precision": "Koliko je ova lokacija precizna?",
-      "precisionHelp": "Precizna lokacija omogućuje usporedbu s najbližim sličnim domovima. Manje precizna širi područje pretrage pa je raspon procjene obično širi."
+      "precisionHelp": "Precizna lokacija omogućuje usporedbu s najbližim sličnim domovima. Manje precizna širi područje pretrage pa je raspon procjene obično širi.",
+      "neighbourhoodOther": "Vaš kvart",
+      "chooseNeighbourhood": "Odaberite kvart",
+      "notListed": "Nije na popisu — upišite ga",
+      "neighbourhoodCentred": "Usporedit ćemo s nekretninama oko središta četvrti {{name}}. Označite točno mjesto ispod za bližu usporedbu."
     },
     "marketing": {
       "badge": "Besplatna procjena",
@@ -574,7 +592,16 @@
       "subtitle": "Zahtjevi za konzultacije vlasnika koji su procijenili svoju nekretninu i odabrali vas.",
       "terms": "Uvjeti: {{model}} (ugovor {{version}})",
       "timeframe": "Rok",
-      "title": "Prilike od prodavatelja"
+      "title": "Prilike od prodavatelja",
+      "more": "Više koraka",
+      "models": {
+        "FREE": "Besplatno",
+        "PAY_PER_QUALIFIED_LEAD": "Plaćanje po kvalificiranom kontaktu",
+        "PAY_PER_ACCEPTED_LEAD": "Plaćanje po prihvaćenom kontaktu",
+        "PAY_PER_CONFIRMED_APPOINTMENT": "Plaćanje po potvrđenom sastanku",
+        "SUCCESS_FEE": "Naknada za uspjeh",
+        "HYBRID": "Hibridno"
+      }
     },
     "precision": {
       "city": "Samo grad",
@@ -596,7 +623,8 @@
       "notFoundHelp": "Možda je izbrisana ili je napravljena u drugoj sesiji preglednika bez prijave.",
       "perSqm": "{{value}} po m²",
       "range": "Raspon",
-      "rangeMeaning": "Raspon pokazuje koliko se razlikuju cijene usporedivih nekretnina. Nije jamstvo da će prodajna cijena biti unutar njega."
+      "rangeMeaning": "Raspon pokazuje koliko se razlikuju cijene usporedivih nekretnina. Nije jamstvo da će prodajna cijena biti unutar njega.",
+      "rangeAria": "Vjerojatni raspon od {{low}} do {{high}}"
     },
     "status": {
       "ASKING_PRICE_ESTIMATE": "Na temelju traženih cijena",

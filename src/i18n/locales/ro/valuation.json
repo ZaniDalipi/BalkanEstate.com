@@ -253,7 +253,20 @@
       "title": "Analiza evaluărilor și recomandărilor",
       "total": "Evaluări",
       "users": "Utilizatori conectați",
-      "verify": "Verifică"
+      "verify": "Verifică",
+      "participantStatus": {
+        "pending": "Așteaptă aprobare",
+        "approved": "Aprobat",
+        "suspended": "Suspendat",
+        "opted_out": "A părăsit programul"
+      },
+      "methods": {
+        "notarial_deed": "Act notarial",
+        "cadastre_record": "Extras de carte funciară",
+        "sale_contract": "Contract de vânzare",
+        "bank_statement": "Extras bancar",
+        "other_document": "Alt document"
+      }
     },
     "agents": {
       "cta": "Solicitați o consultație gratuită",
@@ -275,7 +288,8 @@
       "selected": "Ales",
       "subtitle": "Conectați-vă cu un profesionist imobiliar local care vă cunoaște cartierul și aflați cu cât s-ar putea vinde proprietatea dvs.",
       "title": "Vă gândiți să vindeți?",
-      "verified": "Verificat"
+      "verified": "Verificat",
+      "notTaking": "Nu primește încă cereri de consultanță prin BalkanEstate. Îl puteți contacta din profil."
     },
     "categories": {
       "ACTIVE_LISTING": "Preț cerut (anunț activ)",
@@ -466,7 +480,11 @@
       "neighbourhood": "Cartier (opțional)",
       "pin": "Marcați proprietatea pe hartă (opțional)",
       "precision": "Cât de precisă este această locație?",
-      "precisionHelp": "O locație precisă ne permite să comparăm cu cele mai apropiate locuințe similare. Una mai puțin precisă lărgește căutarea, deci intervalul estimării este de obicei mai larg."
+      "precisionHelp": "O locație precisă ne permite să comparăm cu cele mai apropiate locuințe similare. Una mai puțin precisă lărgește căutarea, deci intervalul estimării este de obicei mai larg.",
+      "neighbourhoodOther": "Cartierul dvs.",
+      "chooseNeighbourhood": "Alegeți un cartier",
+      "notListed": "Nu este în listă — scrieți-l",
+      "neighbourhoodCentred": "Vom compara cu locuințe din jurul centrului cartierului {{name}}. Marcați locul exact mai jos pentru o comparație mai apropiată."
     },
     "marketing": {
       "badge": "Estimare gratuită",
@@ -574,7 +592,16 @@
       "subtitle": "Cereri de consultație de la proprietari care și-au evaluat proprietatea și v-au ales.",
       "terms": "Condiții: {{model}} (acord {{version}})",
       "timeframe": "Orizont",
-      "title": "Oportunități de la vânzători"
+      "title": "Oportunități de la vânzători",
+      "more": "Mai mulți pași",
+      "models": {
+        "FREE": "Gratuit",
+        "PAY_PER_QUALIFIED_LEAD": "Plată per contact calificat",
+        "PAY_PER_ACCEPTED_LEAD": "Plată per contact acceptat",
+        "PAY_PER_CONFIRMED_APPOINTMENT": "Plată per întâlnire confirmată",
+        "SUCCESS_FEE": "Comision de succes",
+        "HYBRID": "Hibrid"
+      }
     },
     "precision": {
       "city": "Doar orașul",
@@ -596,7 +623,8 @@
       "notFoundHelp": "Este posibil să fi fost ștearsă sau să fi fost făcută într-o altă sesiune de browser fără autentificare.",
       "perSqm": "{{value}} pe m²",
       "range": "Interval",
-      "rangeMeaning": "Intervalul arată cât de mult variază prețurile proprietăților comparabile. Nu garantează că prețul de vânzare se va încadra în el."
+      "rangeMeaning": "Intervalul arată cât de mult variază prețurile proprietăților comparabile. Nu garantează că prețul de vânzare se va încadra în el.",
+      "rangeAria": "Interval probabil între {{low}} și {{high}}"
     },
     "status": {
       "ASKING_PRICE_ESTIMATE": "Pe baza prețurilor cerute",

@@ -4,10 +4,12 @@ import { useAdminSection } from './useAdminSection';
 import type { ValuationAnalytics } from './adminTypes';
 import { BucketList, StatGrid } from './StatGrid';
 import { SHIMMER } from '../styles';
+import { useAdminLabels } from './useAdminLabels';
 
 export const ValuationAnalyticsTab: React.FC = () => {
   const { t } = useTranslation('valuation');
   const q = useAdminSection<ValuationAnalytics>('valuations');
+  const l = useAdminLabels();
   if (q.isLoading) return <div className={`h-48 ${SHIMMER}`} />;
   if (!q.data) return <p role="alert" className="text-sm text-red-700">{t('v2.admin.loadError', 'Could not load this section.')}</p>;
   const d = q.data;
@@ -27,10 +29,10 @@ export const ValuationAnalyticsTab: React.FC = () => {
         )}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <BucketList title={t('v2.admin.byCountry', 'By country')} items={d.byCountry} />
-        <BucketList title={t('v2.admin.byStatus', 'By status')} items={d.byStatus} />
-        <BucketList title={t('v2.admin.byQuality', 'By evidence quality')} items={d.byQuality} />
-        <BucketList title={t('v2.admin.feedback', 'Owner feedback')} items={d.feedback} />
+        <BucketList title={t('v2.admin.byCountry', 'By country')} items={d.byCountry} label={l.country} />
+        <BucketList title={t('v2.admin.byStatus', 'By status')} items={d.byStatus} label={l.status} />
+        <BucketList title={t('v2.admin.byQuality', 'By evidence quality')} items={d.byQuality} label={l.quality} />
+        <BucketList title={t('v2.admin.feedback', 'Owner feedback')} items={d.feedback} label={l.verdict} />
         <BucketList title={t('v2.admin.gaps', 'Where data is missing')} items={d.insufficientLocations} />
       </div>
     </div>

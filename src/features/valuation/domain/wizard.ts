@@ -18,6 +18,8 @@ export interface WizardDraft {
   address: string;
   lat: number | null;
   lng: number | null;
+  /** True once the user placed the pin themselves (a picked neighbourhood only moves it to its centre). */
+  pinned: boolean;
   precision: LocationPrecision;
   propertyType: SubjectType | null;
   areaSqm: string;
@@ -39,7 +41,7 @@ export interface WizardDraft {
 }
 
 export const EMPTY_DRAFT: WizardDraft = {
-  countryCode: '', city: '', neighbourhood: '', address: '', lat: null, lng: null, precision: 'city',
+  countryCode: '', city: '', neighbourhood: '', address: '', lat: null, lng: null, pinned: false, precision: 'city',
   propertyType: null, areaSqm: '', landAreaSqm: '', bedrooms: '', bathrooms: '', floor: '', totalFloors: '',
   yearBuilt: '', renovationYear: '', condition: '', hasElevator: null, hasParking: null, hasBalcony: null,
   hasGarden: null, hasPool: null, views: null, sellingIntent: '',

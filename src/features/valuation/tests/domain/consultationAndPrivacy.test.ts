@@ -61,3 +61,13 @@ describe('referral step details', () => {
     expect(validateAction('ACCEPTED', {}, now)).toBeNull();
   });
 });
+
+describe('referral card steps', () => {
+  it('shows the next step forward, keeps Decline next to Accept, and folds the rest away', async () => {
+    const { splitActions } = await import('../../domain/referralActions');
+    expect(splitActions(['ACCEPTED', 'DECLINED'])).toEqual({ primary: 'ACCEPTED', secondary: ['DECLINED'], more: [] });
+    expect(splitActions(['CONTACTED', 'LOST', 'DISPUTED', 'SOLD_REPORTED', 'CONSULTATION_SCHEDULED']))
+      .toEqual({ primary: 'CONTACTED', secondary: [], more: ['LOST', 'DISPUTED', 'SOLD_REPORTED', 'CONSULTATION_SCHEDULED'] });
+    expect(splitActions(['LOST'])).toEqual({ primary: null, secondary: [], more: ['LOST'] });
+  });
+});

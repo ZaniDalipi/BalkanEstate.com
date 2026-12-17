@@ -5,6 +5,13 @@ import userEvent from '@testing-library/user-event';
 
 // The map picker needs Leaflet; the flow only needs to know it is offered.
 vi.mock('@/src/features/seller', () => ({ MapLocationPicker: () => <div data-testid="map-picker" /> }));
+// Neighbourhoods come from the Explore cities data.
+vi.mock('@/src/features/cities', () => ({
+  useSuburbData: (city?: string) => ({
+    isLoading: false, isError: false,
+    data: city ? { suburbs: [{ name: 'Karpoš', center: { lat: 42.0, lng: 21.39 } }, { name: 'Centar', center: { lat: 41.996, lng: 21.433 } }] } : undefined,
+  }),
+}));
 
 import { ValuationWizard } from '../../presentation/components/wizard/ValuationWizard';
 import { NoEstimateCard } from '../../presentation/components/result/NoEstimateCard';
@@ -24,6 +31,7 @@ describe('valuation wizard', () => {
 
     await user.selectOptions(screen.getByLabelText('v2.location.city'), 'Skopje');
     expect(screen.getByTestId('map-picker')).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('v2.location.neighbourhood'), 'Centar');
     await user.click(screen.getByRole('button', { name: 'v2.wizard.next' }));
 
     await user.click(await screen.findByRole('button', { name: 'v2.types.apartment' }));
@@ -40,6 +48,7 @@ describe('valuation wizard', () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
     const draft = onSubmit.mock.calls[0][0];
     expect(draft).toMatchObject({ countryCode: 'MK', city: 'Skopje', propertyType: 'apartment', areaSqm: '68', hasParking: null });
+    expect(draft).toMatchObject({ neighbourhood: 'Centar', lat: 41.996, lng: 21.433, precision: 'neighbourhood', pinned: false });
   });
 });
 

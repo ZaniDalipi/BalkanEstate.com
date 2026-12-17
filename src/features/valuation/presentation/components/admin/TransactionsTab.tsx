@@ -6,11 +6,14 @@ import { reviewTransaction } from '../../../data/referralApi';
 import { useAdminSection } from './useAdminSection';
 import type { TransactionRow } from './adminTypes';
 import { SHIMMER } from '../styles';
+import { TYPE_LABELS } from '../wizard/TypeStep';
+import { useAdminLabels } from './useAdminLabels';
 
 /** Contributed sales waiting for document review. The contributor can never verify their own. */
 export const TransactionsTab: React.FC = () => {
   const { t } = useTranslation('valuation');
   const qc = useQueryClient();
+  const l = useAdminLabels();
   const q = useAdminSection<TransactionRow[]>('transactions');
   const review = useMutation({
     mutationFn: ({ id, decision }: { id: string; decision: 'verified' | 'rejected' }) => reviewTransaction(id, decision, ''),
@@ -24,8 +27,8 @@ export const TransactionsTab: React.FC = () => {
       {q.data.map((x) => (
         <li key={x._id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-3 ring-1 ring-slate-900/5">
           <div className="text-sm">
-            <p className="font-semibold tabular-nums">{(x.salePriceMinor / 100).toLocaleString()} {x.currency} · {x.areaSqm} m² · {x.propertyType}</p>
-            <p className="text-xs text-neutral-500">{x.countryCode} · {x.transactionDate.slice(0, 10)} · {x.verificationMethod} · {x.contributorUserId?.name ?? '—'}</p>
+            <p className="font-semibold tabular-nums">{l.money(x.salePriceMinor, x.currency)} · {x.areaSqm} m² · {t(`v2.types.${x.propertyType}`, TYPE_LABELS[x.propertyType as keyof typeof TYPE_LABELS] ?? x.propertyType)}</p>
+            <p className="text-xs text-neutral-500">{l.country(x.countryCode)} · {l.date(x.transactionDate)} · {l.method(x.verificationMethod)} · {x.contributorUserId?.name ?? '—'}</p>
           </div>
           <div className="flex gap-2">
             <button type="button" disabled={review.isPending} onClick={() => review.mutate({ id: x._id, decision: 'verified' })} className="min-h-[44px] rounded-xl bg-primary px-3 text-sm font-semibold text-white">{t('v2.admin.verify', 'Verify')}</button>
