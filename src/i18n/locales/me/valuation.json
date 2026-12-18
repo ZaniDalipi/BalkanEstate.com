@@ -191,5 +191,503 @@
     "valuationForm": {
       "multiSelect": "(višestruki izbor)"
     }
+  },
+  "v2": {
+    "actions": {
+      "delete": "Izbriši",
+      "label": "Radnje",
+      "new": "Nova procjena",
+      "notify": "Obavijesti me kad se procjena promijeni",
+      "notifyError": "Obavještenja nije moguće uključiti.",
+      "notifyOn": "Obavijestit ćemo vas kad se procjena promijeni",
+      "pdf": "Preuzmi PDF",
+      "recalculate": "Izračunaj ponovo",
+      "saved": "Sačuvano na vaš račun.",
+      "signInToSave": "Prijavite se kako biste sačuvali ovu procjenu na svom računu i dobivali obavještenja o promjenama."
+    },
+    "admin": {
+      "acceptance": "Stopa prihvaćanja",
+      "accuracyUnverified": "Tačnost na stvarnim prodajama nije provjerena",
+      "accuracyVerified": "Tačnost izmjerena na provjerenim prodajama",
+      "approve": "Odobri",
+      "avgComparables": "Prosj. neovisnih uporedivih",
+      "byCountry": "Po državi",
+      "byQuality": "Po kvaliteti dokaza",
+      "byStatus": "Po statusu",
+      "capacity": "kapacitet {{n}}",
+      "collected": "Naplaćeni prihod",
+      "contactRate": "Stopa kontakta",
+      "conversion": "Konverzija u prodaju",
+      "disputes": "Otvoreni sporovi",
+      "feedback": "Povratne informacije vlasnika",
+      "flagBilling": "Naplata",
+      "flagMatching": "Preporuka agenata",
+      "flagReferrals": "Konzultacije",
+      "flagValuation": "Procjena V2",
+      "funnelPaid": "Plaćeno",
+      "gaps": "Gdje nedostaju podaci",
+      "insufficient": "Lokacije bez dovoljno podataka",
+      "legal": "Pravno odobrenje",
+      "licenceUnverified": "licenca nije provjerena",
+      "listingRate": "Pribavljanje oglasa",
+      "loadError": "Ovaj odjeljak nije moguće učitati.",
+      "market": "Tržište",
+      "noParticipants": "Nijedan agent se još nije uključio u program.",
+      "noTransactions": "Nema prodaja koje čekaju provjeru.",
+      "projected": "Projektovano (potvrđeno, još nije plaćeno)",
+      "referrals": "Preporuke",
+      "reject": "Odbij",
+      "requests": "Zahtjevi za konzultacije",
+      "revenueNote": "Naplaćeno = plaćeni računi. Projektovano = potvrđene naknade koje još nisu plaćene. Nikad se ne sabiraju.",
+      "reviewError": "Pregled nije sačuvan (ne možete pregledati vlastiti doprinos).",
+      "saveError": "Čuvanje nije uspjelo. Pokušajte ponovo.",
+      "subtitle": "Pokrivenost, kvaliteta dokaza, tok preporuka i prihod. Ništa ovdje nije projekcija osim ako tako piše.",
+      "suspend": "Suspenduj",
+      "tabs": {
+        "markets": "Tržišta",
+        "participants": "Agenti",
+        "referrals": "Preporuke",
+        "transactions": "Prodaje za provjeru",
+        "valuations": "Procjene"
+      },
+      "title": "Analitika procjena i preporuka",
+      "total": "Procjene",
+      "users": "Prijavljeni korisnici",
+      "verify": "Potvrdi",
+      "participantStatus": {
+        "pending": "Čeka odobrenje",
+        "approved": "Odobreno",
+        "suspended": "Suspendovano",
+        "opted_out": "Napustio program"
+      },
+      "methods": {
+        "notarial_deed": "Notarski akt",
+        "cadastre_record": "Katastarski izvod",
+        "sale_contract": "Kupoprodajni ugovor",
+        "bank_statement": "Bankovni izvod",
+        "other_document": "Drugi dokument"
+      }
+    },
+    "agents": {
+      "cta": "Zatraži besplatne konzultacije",
+      "error": "Trenutno ne možemo učitati lokalne stručnjake.",
+      "explore": "Pregledaj lokalne agente",
+      "none": "Za ovo područje još nemamo odgovarajućeg stručnjaka.",
+      "notify": "Obavijesti me kad neko bude dostupan",
+      "notifyOn": "Javit ćemo vam",
+      "profile": "Pogledaj profil",
+      "reasons": {
+        "language": "Govori vaš jezik",
+        "office": "Kancelarija udaljena {{km}} km",
+        "sales": "{{count}} provjerenih prodaja u blizini",
+        "serves": "Radi na ovom području",
+        "similar": "{{count}} sličnih nekretnina oglašeno u blizini"
+      },
+      "reviews": "{{rating}} iz {{count}} provjerenih recenzija",
+      "select": "Odaberi za konzultacije",
+      "selected": "Odabrano",
+      "subtitle": "Povežite se s lokalnim stručnjakom za nekretnine koji poznaje vaše susjedstvo i saznajte za koliko bi se vaša nekretnina mogla prodati.",
+      "title": "Razmišljate o prodaji?",
+      "verified": "Provjereno",
+      "notTaking": "Još ne prima zahtjeve za konsultacije preko BalkanEstate-a. Možete ga kontaktirati preko profila."
+    },
+    "categories": {
+      "ACTIVE_LISTING": "Tražena cijena (aktivni oglas)",
+      "AGENCY_CONFIRMED_TRANSACTION": "Prodaja potvrđena od agencije",
+      "AUTHORIZED_TRANSACTION": "Ovlašteni zapis o prodaji",
+      "HISTORICAL_LISTING": "Tražena cijena (raniji oglas)",
+      "OFFICIAL_MARKET_INDEX": "Službeni indeks",
+      "REGIONAL_REFERENCE": "Regionalna referenca",
+      "VERIFIED_TRANSACTION": "Provjerena prodaja"
+    },
+    "common": {
+      "cancel": "Otkaži",
+      "no": "Ne",
+      "unknown": "Ne znam",
+      "yes": "Da"
+    },
+    "comparables": {
+      "beds": "{{count}} spavaće sobe",
+      "map": "Mapa uporedivih nekretnina",
+      "privacy": "Položaji su približni radi zaštite privatnosti vlasnika. Tražene cijene nisu prodajne cijene.",
+      "title": "Uporedive nekretnine",
+      "weight": "Utjecaj na procjenu"
+    },
+    "conditions": {
+      "excellent": "Odlično",
+      "fair": "Zadovoljavajuće",
+      "good": "Dobro",
+      "needs-renovation": "Potrebna obnova",
+      "new": "Novo"
+    },
+    "details": {
+      "unknownHint": "Obavezna je samo površina. Ostavite prazno sve u što niste sigurni ili odgovorite „Ne znam” — reći ćemo vam što bi to promijenilo."
+    },
+    "disclaimer": "Ovo je automatska procjena temeljena na tržišnim podacima koji su nam dostupni. Nije ovjerena procjena vještaka i ne smije se koristiti za kredite, pravne ili porezne svrhe. Stvarna prodajna cijena ovisi o stanju, pregovorima i trenutku na tržištu.",
+    "errors": {
+      "area": "Unesite površinu u m²",
+      "areaUnit": "To je vrlo velik stan — je li površina u m²?",
+      "city": "Odaberite grad",
+      "country": "Odaberite državu",
+      "floor": "Sprat ne može biti iznad najvišeg sprata",
+      "generic": "Nismo mogli izračunati procjenu. Pokušajte ponovo.",
+      "invalid": "Neki podaci izgledaju pogrešno. Provjerite ih i pokušajte ponovo.",
+      "renovation": "Obnova mora biti nakon gradnje",
+      "tooMany": "Nedavno ste napravili mnogo procjena. Pokušajte ponovo kasnije.",
+      "type": "Odaberite vrstu nekretnine",
+      "year": "Unesite ispravnu godinu"
+    },
+    "evidence": {
+      "calculated": "Izračunato",
+      "comparables": "Neovisne uporedive nekretnine",
+      "mainSource": "Glavni izvor",
+      "model": "Verzija metode {{version}}",
+      "period": "Razdoblje podataka",
+      "radius": "Područje pretrage",
+      "sales": "Udio provjerenih prodaja",
+      "title": "Kvaliteta dokaza",
+      "area": {
+        "building": "Ista zgrada",
+        "neighbourhood": "Naselje",
+        "similar-segment": "Slične nekretnine u gradu",
+        "city": "Cijeli grad"
+      }
+    },
+    "factors": {
+      "HAS_ELEVATOR": "Zgrada ima lift",
+      "HAS_PARKING": "Ima parkirno mjesto",
+      "HAS_SEAVIEW": "Pogled na more",
+      "LACKS_ELEVATOR": "Bez lifta",
+      "LACKS_PARKING": "Bez parkirnog mjesta",
+      "LACKS_SEAVIEW": "Bez pogleda na more"
+    },
+    "feedback": {
+      "about_right": "Otprilike tačno",
+      "error": "Odgovor nije poslan. Pokušajte ponovo.",
+      "thanks": "Hvala — to nam pomaže da budemo bolji.",
+      "title": "Je li vam ova procjena korisna?",
+      "too_high": "Previsoko",
+      "too_low": "Prenisko",
+      "unsure": "Nisam siguran/na"
+    },
+    "fields": {
+      "areaSqm": "Stambena površina",
+      "bathrooms": "Kupatila",
+      "bedrooms": "Spavaće sobe",
+      "condition": "Stanje",
+      "floor": "Sprat",
+      "hasBalcony": "Balkon ili terasa",
+      "hasElevator": "Lift",
+      "hasGarden": "Bašta",
+      "hasParking": "Parkirno mjesto",
+      "hasPool": "Bazen",
+      "landAreaSqm": "Površina parcele",
+      "renovationYear": "Posljednja obnova",
+      "totalFloors": "Broj spratova zgrade",
+      "views": "Pogled",
+      "yearBuilt": "Godina izgradnje"
+    },
+    "intent": {
+      "noEffect": "Vaš odgovor ne mijenja procjenu, a rezultat ćete vidjeti bez ostavljanja kontakt podataka.",
+      "question": "Razmišljate li o prodaji? (neobavezno)"
+    },
+    "intents": {
+      "considering": "Razmišljam o prodaji",
+      "curious": "Samo me zanima",
+      "professional-valuation": "Trebam stručnu procjenu",
+      "ready": "Spreman/na sam prodati sada",
+      "within-12-months": "Prodaja u roku od 12 mjeseci",
+      "within-3-months": "Prodaja u roku od 3 mjeseca",
+      "within-6-months": "Prodaja u roku od 6 mjeseci"
+    },
+    "lead": {
+      "chooseTimeframe": "Odaberite…",
+      "consent": {
+        "marketing": "Šaljite mi novosti BalkanEstatea i tržišna obavještenja (neobavezno, odvojeno od ovog zahtjeva).",
+        "shareContact": "Podijeli moje ime i kontakt podatke s njima kad prihvate moj zahtjev (obavezno).",
+        "shareExactAddress": "Podijeli i moju tačnu adresu (neobavezno).",
+        "shareProperty": "Podijeli podatke o nekretnini i ovu procjenu sa stručnjacima koje sam odabrao/la (obavezno)."
+      },
+      "consentTitle": "Vaša dozvole",
+      "email": "E-mail",
+      "errors": {
+        "agents": "Odaberite jednog do tri stručnjaka",
+        "disabled": "Zahtjevi za konzultacije još nisu dostupni na ovom tržištu.",
+        "duplicate": "Već ste poslali zahtjev za ovu nekretninu.",
+        "email": "Unesite ispravnu adresu e-maila",
+        "emailNotVerified": "Najprije potvrdite svoju adresu e-maila, a zatim pošaljite zahtjev.",
+        "generic": "Zahtjev nije poslan. Pokušajte ponovo.",
+        "invalid": "Provjerite označeno polje.",
+        "message": "Poruka je preduga",
+        "name": "Unesite svoje ime",
+        "phone": "Unesite ispravan broj telefona",
+        "phoneNeeded": "Za ovaj način kontakta potreban je broj telefona",
+        "shareContact": "Dozvolite dijeljenje kontakt podataka za nastavak",
+        "shareProperty": "Dozvolite dijeljenje podataka o nekretnini za nastavak",
+        "timeframe": "Odaberite rok prodaje",
+        "tooMany": "Previše zahtjeva. Pokušajte ponovo kasnije."
+      },
+      "message": "Poruka (neobavezno)",
+      "method": "Željeni način kontakta",
+      "methods": {
+        "email": "E-mail",
+        "phone": "Telefonski poziv",
+        "viber": "Viber",
+        "whatsapp": "WhatsApp"
+      },
+      "name": "Ime i prezime",
+      "noAuto": "Ništa se ne šalje dok ne pritisnete Pošalji. Kontakt podatke vide tek nakon što prihvate.",
+      "phone": "Telefon (neobavezno)",
+      "recipients": "Vaš zahtjev ide samo kod:",
+      "send": "Pošalji zahtjev",
+      "sending": "Slanje…",
+      "sent": "Vaš zahtjev poslan je: {{names}}.",
+      "sentNext": "Vaše kontakt podatke vidjet će tek nakon prihvaćanja. Većina odgovori u roku od nekoliko dana.",
+      "time": "Najbolje vrijeme za kontakt",
+      "timeframe": "Kada razmišljate o prodaji?",
+      "times": {
+        "afternoon": "Popodne",
+        "any": "Bilo kada",
+        "evening": "Uveče",
+        "morning": "Ujutro"
+      },
+      "title": "Zatražite besplatne konzultacije",
+      "withdraw": "Povuci moj zahtjev",
+      "withdrawError": "Povlačenje nije uspjelo. Pokušajte ponovo.",
+      "withdrawNote": "Zahtjev možete povući u bilo kojem trenutku; tada prestajemo dijeliti vaše podatke i brišemo kontakt podatke iz njega.",
+      "withdrawn": "Zahtjev je povučen. Vaši kontakt podaci uklonjeni su iz njega."
+    },
+    "limitations": {
+      "ADJUSTMENT_NOT_SUPPORTED_BY_EVIDENCE": "Neke značajke nisu mogle biti vrednovane jer je lokalnih podataka premalo.",
+      "APPROXIMATE_LOCATION": "Lokacija je približna pa je područje pretrage šire.",
+      "ASKING_PRICES_ONLY": "Temelji se na traženim cijenama, koje su obično više od konačnih prodajnih cijena.",
+      "FEW_COMPARABLES": "Pronađeno je samo nekoliko uporedivih nekretnina.",
+      "HIGH_PRICE_DISPERSION": "Cijene uporedivih nekretnina jako se razlikuju.",
+      "NO_TIME_ADJUSTMENT": "Starije cijene nisu prilagođene promjenama tržišta; novije imaju veću težinu.",
+      "NO_VERIFIED_TRANSACTIONS": "U blizini nije bilo provjerenih prodaja.",
+      "RANGE_NOT_CALIBRATED": "Raspon još nije provjeren na stvarnim ishodima prodaja.",
+      "SEGMENT_CROSSED": "Neke uporedive nekretnine nalaze se na drugom mikrotržištu (npr. dalje od obale).",
+      "SINGLE_SOURCE_CAPPED": "Mnogo uporedivih nekretnina došlo je iz jednog izvora pa je njihov utjecaj ograničen.",
+      "WIDE_SEARCH_RADIUS": "Morali smo pretražiti široko područje da pronađemo dovoljno uporedivih nekretnina."
+    },
+    "location": {
+      "address": "Adresa (neobavezno)",
+      "addressPrivacy": "Adresu vidite samo vi. Nikome se ne prikazuje bez vašeg dozvole.",
+      "chooseCity": "Odaberite grad",
+      "chooseCountry": "Odaberite državu",
+      "city": "Grad ili mjesto",
+      "country": "Država",
+      "neighbourhood": "Naselje (neobavezno)",
+      "pin": "Označite nekretninu na mapi (neobavezno)",
+      "precision": "Koliko je ova lokacija precizna?",
+      "precisionHelp": "Precizna lokacija omogućuje poređenje s najbližim sličnim domovima. Manje precizna širi područje pretrage pa je raspon procjene obično širi.",
+      "neighbourhoodOther": "Vaše naselje",
+      "chooseNeighbourhood": "Odaberite naselje",
+      "notListed": "Nije na spisku — upišite ga",
+      "neighbourhoodCentred": "Uporedićemo s nekretninama oko centra naselja {{name}}. Označite tačno mjesto ispod za bližu uporedbu.",
+      "neighbourhoodLoading": "Učitavanje naselja… prvi put za grad može potrajati i do pola minuta.",
+      "neighbourhoodError": "Nijesmo mogli učitati listu naselja.",
+      "neighbourhoodNone": "Još nemamo listu naselja za ovaj grad, pa je možete upisati.",
+      "neighbourhoodRetry": "Pokušaj ponovo",
+      "chooseCityFirst": "Prvo odaberite grad"
+    },
+    "marketing": {
+      "badge": "Besplatna procjena",
+      "methodText": "Svaka procjena prikazuje uporedive nekretnine, koliko su pouzdane i što ograničava rezultat.",
+      "methodTitle": "Transparentna metoda",
+      "seoDescription": "Besplatna automatska procjena vrijednosti domova i građevinskog zemljišta u 10 balkanskih zemalja, temeljena na uporedivim nekretninama u blizini. Prikazuje dokaze iza svake brojke i kaže kad podataka nema dovoljno.",
+      "seoTitle": "Besplatna procjena vrijednosti nekretnine - domovi i zemljišta na Balkanu",
+      "step2Text": "Upoređujemo je sa sličnim nekretninama u blizini, dajući najveću težinu najbližim i najpouzdanijim podacima.",
+      "step2Title": "Uporedna analiza",
+      "subtitle": "Trenutna procjena na temelju uporedivih nekretnina u vašoj blizini — s dokazima iza nje i iskrenim odgovorom kad podataka nema dovoljno.",
+      "trustEvidence": "Dokazi uz svaku brojku",
+      "useClassic": "Nekretnina u drugoj državi? Koristite klasičnu procjenu",
+      "useNew": "Nazad na novu procjenu"
+    },
+    "missing": {
+      "bedrooms": "Spavaće sobe",
+      "condition": "Stanje",
+      "floor": "Sprat",
+      "hasElevator": "Lift",
+      "hasParking": "Parking",
+      "landAreaSqm": "Površina parcele",
+      "views": "Pogled",
+      "yearBuilt": "Godina izgradnje"
+    },
+    "none": {
+      "insufficient": "Još nemamo dovoljno pouzdanih tržišnih podataka za tačnu automatsku procjenu na ovoj lokaciji. Lokalni stručnjak za nekretnine može vam pomoći razumjeti potencijalnu tržišnu vrijednost vaše nekretnine.",
+      "title": "Nema dovoljno pouzdanih tržišnih podataka",
+      "unsupported": "Ovakve nekretnine procjenjuju se prema prihodu, namjeni ili korištenju, a za to ovdje nemamo pouzdane podatke. Lokalni stručnjak može ih ispravno procijeniti.",
+      "unsupportedTitle": "Automatska procjena još nije dostupna za ovu vrstu nekretnine"
+    },
+    "opportunities": {
+      "actions": {
+        "ACCEPTED": "Prihvati",
+        "CONSULTATION_COMPLETED": "Konzultacije obavljene",
+        "CONSULTATION_SCHEDULED": "Zakaži konzultacije",
+        "CONTACTED": "Zabilježi kontakt",
+        "DECLINED": "Odbij",
+        "DISPUTED": "Otvori spor",
+        "LISTING_AGREEMENT_SIGNED": "Ugovor potpisan",
+        "LOST": "Označi kao izgubljeno",
+        "PROPERTY_LISTED": "Poveži oglas",
+        "SOLD_REPORTED": "Prijavi prodaju",
+        "UNDER_OFFER": "Ima ponudu"
+      },
+      "address": "Adresa",
+      "agency": "Cijela agencija",
+      "agree": "Pročitao/la sam i prihvaćam ugovor o partnerstvu za preporuke (verzija {{version}}), uključujući uvjete atribucije od 180 dana.",
+      "empty": "Još nema zahtjeva. Kad vas vlasnik odabere, zahtjev će se pojaviti ovdje.",
+      "errors": {
+        "date": "Unesite ispravan datum",
+        "future": "Datum prodaje ne može biti u budućnosti",
+        "join": "Uključivanje nije uspjelo. Vaša licenca najprije mora biti provjerena.",
+        "listing": "Unesite ID oglasa sa stranice vašeg oglasa",
+        "load": "Zahtjeve nije moguće učitati. Pokušajte ponovo.",
+        "price": "Unesite cijenu u eurima, npr. 150000",
+        "required": "Ovo je obavezno",
+        "transition": "Ovaj korak nije zabilježen. Osvježite stranicu i pokušajte ponovo."
+      },
+      "fields": {
+        "consultationAt": "Datum i vrijeme (GGGG-MM-DD SS:MM)",
+        "listingId": "ID oglasa",
+        "method": "Kako ste ih kontaktirali? (neobavezno)",
+        "reason": "U čemu je problem?",
+        "saleDate": "Datum prodaje (GGGG-MM-DD)",
+        "salePrice": "Prodajna cijena (€)"
+      },
+      "hidden": "Kontakt podaci prikazuju se nakon prihvaćanja. Prihvaćanjem potvrđujete da ćete kontaktirati prodavca.",
+      "join": "Uključi se u program",
+      "leave": "Napusti program",
+      "mine": "Dodijeljeno meni",
+      "participation": {
+        "approved": "Aktivno",
+        "opted_out": "Ne sudjeluje",
+        "pending": "U pregledu",
+        "suspended": "Suspendovano"
+      },
+      "programme": "Program konzultacija za prodavce",
+      "programmeText": "Vlasnici koji nakon procjene zatraže konzultacije mogu odabrati vas. Sudjelovanje je dobrovoljno, odvojeno od vaše pretplate i možete izaći u bilo kojem trenutku.",
+      "range": "Raspon procjene",
+      "respondBy": "Odgovorite do",
+      "status": {
+        "ACCEPTED": "Prihvaćeno",
+        "CANCELLED": "Otkazao prodavac",
+        "COMMISSION_CONFIRMED": "Provizija potvrđena",
+        "CONSULTATION_COMPLETED": "Konzultacije obavljene",
+        "CONSULTATION_SCHEDULED": "Konzultacije zakazane",
+        "CONTACTED": "Kontaktirano",
+        "CREATED": "Kreirano",
+        "DECLINED": "Odbijeno",
+        "DISPUTED": "U sporu",
+        "EXPIRED": "Isteklo",
+        "INVOICE_CREATED": "Račun izdan",
+        "LISTING_AGREEMENT_SIGNED": "Ugovor o posredovanju potpisan",
+        "LOST": "Izgubljeno",
+        "MATCHED": "Upareno",
+        "PAID": "Plaćeno",
+        "PENDING_VERIFICATION": "Čeka provjeru",
+        "PROPERTY_LISTED": "Nekretnina oglašena",
+        "REFUNDED": "Refundirano",
+        "SALE_VERIFIED": "Prodaja potvrđena",
+        "SENT_TO_AGENT": "Novi zahtjev",
+        "SOLD_REPORTED": "Prodaja prijavljena",
+        "UNDER_OFFER": "Ima ponudu"
+      },
+      "subtitle": "Zahtjevi za konzultacije vlasnika koji su procijenili svoju nekretninu i odabrali vas.",
+      "terms": "Uvjeti: {{model}} (ugovor {{version}})",
+      "timeframe": "Rok",
+      "title": "Prilike od prodavca",
+      "more": "Više koraka",
+      "models": {
+        "FREE": "Besplatno",
+        "PAY_PER_QUALIFIED_LEAD": "Plaćanje po kvalifikovanom kontaktu",
+        "PAY_PER_ACCEPTED_LEAD": "Plaćanje po prihvaćenom kontaktu",
+        "PAY_PER_CONFIRMED_APPOINTMENT": "Plaćanje po potvrđenom sastanku",
+        "SUCCESS_FEE": "Naknada za uspjeh",
+        "HYBRID": "Hibridno"
+      }
+    },
+    "precision": {
+      "city": "Samo grad",
+      "exact": "Tačna zgrada",
+      "neighbourhood": "Naselje",
+      "street": "Ulica"
+    },
+    "quality": {
+      "insufficient": "Nedovoljna",
+      "limited": "Ograničena",
+      "moderate": "Umjerena",
+      "strong": "Jaka"
+    },
+    "result": {
+      "estimatedValue": "Procijenjena tržišna vrijednost",
+      "likelyRange": "Vjerovatni raspon cijena",
+      "loading": "Izračunavamo vašu procjenu",
+      "notFound": "Ova procjena nije dostupna.",
+      "notFoundHelp": "Možda je izbrisana ili je napravljena u drugoj sesiji preglednika bez prijave.",
+      "perSqm": "{{value}} po m²",
+      "range": "Raspon",
+      "rangeMeaning": "Raspon pokazuje koliko se razlikuju cijene uporedivih nekretnina. Nije jamstvo da će prodajna cijena biti unutar njega.",
+      "rangeAria": "Vjerovatni raspon od {{low}} do {{high}}"
+    },
+    "status": {
+      "ASKING_PRICE_ESTIMATE": "Na temelju traženih cijena",
+      "INSUFFICIENT_DATA": "Nema dovoljno podataka",
+      "LIMITED_MARKET_EVIDENCE": "Ograničeni tržišni dokazi",
+      "TRANSACTION_BASED_ESTIMATE": "Na temelju provjerenih prodaja",
+      "UNSUPPORTED_PROPERTY_TYPE": "Nije dostupno za ovu vrstu"
+    },
+    "steps": {
+      "details": "Detalji",
+      "intent": "Vaši planovi",
+      "location": "Lokacija",
+      "type": "Vrsta nekretnine"
+    },
+    "trend": {
+      "basis": "Medijan traženih cijena oglasa u ovom gradu. Tražene cijene nisu prodajne cijene.",
+      "summary": "Od {{from}} po m² u {{start}} do {{to}} po m² u {{end}}",
+      "title": "Lokalni trend traženih cijena"
+    },
+    "type": {
+      "notAutomated": "Ovu vrstu još ne možemo automatski procijeniti dovoljno pouzdano. Možete nastaviti: objasnit ćemo zašto i pomoći vam pronaći lokalnog stručnjaka.",
+      "question": "Koja je vrsta nekretnine?"
+    },
+    "types": {
+      "agricultural-land": "Poljoprivredno zemljište",
+      "apartment": "Stan",
+      "commercial": "Poslovni prostor",
+      "house": "Kuća",
+      "luxury-villa": "Luksuzna vila",
+      "office": "Kancelarija",
+      "residential-land": "Građevinsko zemljište",
+      "retail": "Trgovina",
+      "villa": "Vila",
+      "warehouse": "Skladište"
+    },
+    "views": {
+      "city": "Grad",
+      "lake": "Jezero",
+      "mountain": "Planine",
+      "none": "Bez posebnog pogleda",
+      "park": "Park",
+      "river": "Rijeka",
+      "sea": "More"
+    },
+    "why": {
+      "factors": "Značajke izmjerene na ovom lokalnom tržištu",
+      "limitations": "Ograničenja",
+      "method": "Uporedili smo vašu nekretninu sa sličnima u blizini, dajući veću težinu onima koje su bliže, sličnije po vrsti i veličini, pouzdanije kao dokaz i novije. Neuobičajene cijene provjerene su i ograničene, a ne prešutno uklonjene.",
+      "missing": "Ovi podaci mogli bi procjenu učiniti preciznijom",
+      "title": "Kako smo došli do ovoga"
+    },
+    "wizard": {
+      "back": "Nazad",
+      "calculating": "Izračunavanje…",
+      "label": "Procjena nekretnine",
+      "next": "Nastavi",
+      "progress": "Koraci procjene",
+      "submit": "Prikaži moju procjenu"
+    }
   }
 }

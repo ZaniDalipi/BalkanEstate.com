@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import { protect } from '../middleware/auth';
 import { checkAdminRole, logAdminAction } from '../middleware/adminAuth';
+import { valuationAdminRouter } from '../modules/valuation';
 import { invalidateCache } from '../middleware/cache';
 import { getObjectIdParam } from '../utils/validateParams';
 import { escapeRegex } from '../utils/escapeRegex';
@@ -149,6 +150,9 @@ const router = express.Router();
 // All admin routes require: authentication + admin role
 router.use(protect);
 router.use(checkAdminRole);
+
+// ===== Valuation & Referral Intelligence =====
+router.use(valuationAdminRouter);
 
 // ===== Dashboard & Statistics =====
 router.get('/stats', getAdminStats);

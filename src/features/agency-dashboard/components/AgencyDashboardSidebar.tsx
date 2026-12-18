@@ -87,6 +87,11 @@ const AgencyDashboardSidebar: React.FC<AgencyDashboardSidebarProps> = ({
           badge: overview?.inquiriesThisMonth,
           badgeColor: overview?.inquiriesThisMonth ? 'bg-red-500' : undefined,
         },
+        {
+          id: 'opportunities',
+          label: t('valuation:v2.opportunities.title', 'Seller opportunities'),
+          icon: <SoftIcon name="key" className="w-6 h-6" />,
+        },
       ],
     },
     {

@@ -96,7 +96,7 @@ describe('validateListing', () => {
         expect(errors).toEqual({});
     });
 
-    it('requires floors and elevator info for apartments', () => {
+    it('requires floors but not elevator info for apartments', () => {
         const errors = validateListing({
             ...completeListing,
             listingData: {
@@ -108,7 +108,7 @@ describe('validateListing', () => {
         }, t);
         expect(errors.totalFloors).toBeDefined();
         expect(errors.floorNumber).toBeDefined();
-        expect(errors.hasElevator).toBeDefined();
+        expect(errors.hasElevator).toBeUndefined();
     });
 
     it('rejects a floor above the building height', () => {
