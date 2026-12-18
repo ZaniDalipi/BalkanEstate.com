@@ -386,11 +386,6 @@ export const validateListing = (
                 errors.totalFloors = t('newListing:validation.apartmentTotalFloors', 'For apartments, please enter the total number of floors (1 or greater).');
             }
         }
-        if (listingData.propertyType === 'apartment' && listingData.hasElevator === undefined) {
-            // Asked of apartments only: a commercial unit is as often a street-level
-            // shopfront as a floor in an office block, so "lift or not" has no answer to force.
-            errors.hasElevator = t('newListing:validation.apartmentElevator', 'For apartments, please specify whether there is a lift/elevator (Yes or No).');
-        }
         if (STANDALONE_TYPES.has(listingData.propertyType)
             && (!listingData.totalFloors || listingData.totalFloors < 1)) {
             errors.totalFloors = t('newListing:validation.houseTotalFloors', 'For houses and villas, please enter the total number of floors (1 or greater).');
