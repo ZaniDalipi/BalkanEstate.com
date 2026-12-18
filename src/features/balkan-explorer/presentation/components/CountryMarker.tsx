@@ -57,10 +57,8 @@ export const CountryMarker: React.FC<Props> = ({
         className="group relative grid h-9 w-9 place-items-center rounded-full outline-none sm:h-11 sm:w-11 focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)]"
       >
         {pulse && (
-          <motion.span
-            aria-hidden="true" className="absolute h-4 w-4 rounded-full bg-[var(--bx-marker)]"
-            animate={{ scale: [1, 2.8], opacity: [0.45, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
-          />
+          // A CSS animation of transform and opacity: it runs on the compositor, with no script per frame.
+          <span aria-hidden="true" className="bx-pulse absolute h-4 w-4 rounded-full bg-[var(--bx-marker)]" />
         )}
         <motion.span
           aria-hidden="true"

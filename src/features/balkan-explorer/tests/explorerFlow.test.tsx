@@ -255,11 +255,11 @@ describe('Balkan explorer section', () => {
 describe('motion preferences', () => {
   it('pauses the travelling lights while off screen and resumes them on return; the section view is counted once', () => {
     renderSection();
-    expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('.bx-streak').length).toBeGreaterThan(0);
     act(() => h.io.forEach((cb) => cb([{ isIntersecting: false }])));
-    expect(document.querySelectorAll('animate')).toHaveLength(0);
+    expect(document.querySelectorAll('.bx-streak')).toHaveLength(0);
     act(() => h.io.forEach((cb) => cb([{ isIntersecting: true }])));
-    expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('.bx-streak').length).toBeGreaterThan(0);
     expect(h.track.mock.calls.filter(([name]) => name === 'explorer_section_viewed')).toHaveLength(1);
   });
 
@@ -268,12 +268,12 @@ describe('motion preferences', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout'] });
     try {
       renderSection();
-      expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
+      expect(document.querySelectorAll('.bx-streak').length).toBeGreaterThan(0);
       await act(async () => { await vi.advanceTimersByTimeAsync(13_000); });
-      expect(document.querySelectorAll('animate')).toHaveLength(0);
+      expect(document.querySelectorAll('.bx-streak')).toHaveLength(0);
       const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       await user.click(chips().getByRole('button', { name: /Albania/ }));
-      expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
+      expect(document.querySelectorAll('.bx-streak').length).toBeGreaterThan(0);
     } finally {
       vi.useRealTimers();
     }
@@ -281,11 +281,11 @@ describe('motion preferences', () => {
 
   it('draws the travelling lights only when motion is allowed', () => {
     const full = renderSection();
-    expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('.bx-streak').length).toBeGreaterThan(0);
     full.unmount();
     h.reduce = true;
     renderSection();
-    expect(document.querySelectorAll('animate')).toHaveLength(0);
+    expect(document.querySelectorAll('.bx-streak')).toHaveLength(0);
     expect(document.querySelectorAll('button[aria-label]').length).toBeGreaterThanOrEqual(10);
   });
 

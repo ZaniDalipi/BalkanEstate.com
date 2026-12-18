@@ -11,7 +11,6 @@ interface Props {
   country: string;
   selectedCity: string;
   hoveredCity: string | null;
-  travelling: boolean;
   reduceMotion: boolean;
   /** Map units per screen unit: sizes are multiplied by it so dots and names stay the same size on screen as the map zooms. */
   k: number;
@@ -26,7 +25,7 @@ interface Props {
  * Cities with listings are filled and named; the others are named on hover
  * or focus.
  */
-export const CityLayer: React.FC<Props> = ({ nodes, links, country, selectedCity, hoveredCity, travelling, reduceMotion, k, onHover, onSelect }) => {
+export const CityLayer: React.FC<Props> = ({ nodes, links, country, selectedCity, hoveredCity, reduceMotion, k, onHover, onSelect }) => {
   const { t } = useTranslation('home');
   const [tabAt, setTabAt] = useState(0);
   const [focusedAt, setFocusedAt] = useState<number | null>(null);
@@ -54,11 +53,6 @@ export const CityLayer: React.FC<Props> = ({ nodes, links, country, selectedCity
               initial={{ pathLength: reduceMotion ? 1 : 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.9 }}
               transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.2 + i * 0.12 }}
             />
-            {travelling && i < 3 && (
-              <circle r={1.8 * k} fill="var(--bx-particle)">
-                <animateMotion dur="3.5s" begin={`${0.8 + i * 0.12}s`} repeatCount="indefinite" path={l.d} />
-              </circle>
-            )}
           </g>
         ))}
       </g>

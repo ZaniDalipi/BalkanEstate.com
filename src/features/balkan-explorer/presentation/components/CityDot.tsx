@@ -29,7 +29,7 @@ export const CityDot = forwardRef<SVGGElement, Props>(({
   const listed = n.listings > 0;
   return (
     <g
-      ref={ref} transform={`translate(${n.point.x} ${n.point.y})`} style={{ cursor: 'pointer', outline: 'none' }}
+      ref={ref} transform={`translate(${n.point.x} ${n.point.y})`} style={{ cursor: 'pointer', outline: 'none', pointerEvents: 'all' }}
       role="button" tabIndex={tabbable ? 0 : -1} aria-label={label}
       onPointerEnter={(e) => { if (e.pointerType !== 'touch') onHover(n.name); }} onPointerLeave={() => onHover(null)}
       onClick={(e) => { e.stopPropagation(); onSelect(n.name); }}

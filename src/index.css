@@ -3056,6 +3056,24 @@ html {
 }
 
 /* One-shot pop-in for the city dots: transform and opacity only, nothing runs afterwards. */
+/* A travelling light on a coverage link: a short dash that runs along the curve (a CSS animation, which
+   Chrome updates for the one path only; SMIL re-ran style for the whole page on every frame). */
+@keyframes bx-streak {
+  from { stroke-dashoffset: 0.1; }
+  to { stroke-dashoffset: -0.9; }
+}
+.bx-scope .bx-streak {
+  stroke-dashoffset: 0.1;
+  animation: bx-streak 3s linear infinite backwards;
+}
+
+/* The ring that pulses around the chosen country's marker. */
+@keyframes bx-pulse {
+  from { transform: scale(1); opacity: 0.45; }
+  to { transform: scale(2.8); opacity: 0; }
+}
+.bx-scope .bx-pulse { animation: bx-pulse 1.8s ease-out infinite; }
+
 @keyframes bx-pop {
   from { opacity: 0; transform: scale(0); }
   to { opacity: 1; transform: scale(1); }
@@ -3066,7 +3084,7 @@ html {
   animation: bx-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .bx-scope .bx-pop { animation: none; }
+  .bx-scope .bx-pop, .bx-scope .bx-streak, .bx-scope .bx-pulse { animation: none; }
 }
 
 /* Native select, liquid glass: the browser's own picker and keyboard behaviour, a drawn chevron that sits

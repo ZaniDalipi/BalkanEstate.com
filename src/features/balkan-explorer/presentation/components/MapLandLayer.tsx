@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CONTEXT_OUTLINE, MAP_STEP, countryGeometry, dotsFor } from '../../data/balkanMap';
 import type { ExplorerCountry } from '../../domain/explorerTypes';
@@ -28,6 +28,8 @@ interface Props {
  */
 const MapLandLayerBase: React.FC<Props> = ({ countries, selectedKey, hoveredKey, revealFrom, revealed, reduceMotion, maskId, k, onHover, onSelect }) => {
   const focusKey = hoveredKey ?? selectedKey;
+  // Once the dots have spread over the map the reveal mask is dropped: masks are costly to redraw on phones.
+  const [revealDone, setRevealDone] = useState(reduceMotion);
   return (
     <>
       <defs>
@@ -37,6 +39,7 @@ const MapLandLayerBase: React.FC<Props> = ({ countries, selectedKey, hoveredKey,
             initial={{ r: reduceMotion ? 1500 : 0 }}
             animate={{ r: revealed ? 1500 : 0 }}
             transition={{ duration: reduceMotion ? 0 : 1.3, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+            onAnimationComplete={() => { if (revealed) setRevealDone(true); }}
           />
         </mask>
         {/* Finer, fainter dots between the main ones: a tiled pattern, so the denser land costs no extra geometry. */}
@@ -48,7 +51,7 @@ const MapLandLayerBase: React.FC<Props> = ({ countries, selectedKey, hoveredKey,
         <path d={CONTEXT_OUTLINE} fill="var(--bx-ctx-fill)" />
         <path d={dotsFor('ctx')} fill="none" stroke="var(--bx-ctx-dot)" strokeWidth={2.6 * k} strokeLinecap="round" />
       </motion.g>
-      <g mask={`url(#${maskId})`}>
+      <g mask={revealDone ? undefined : `url(#${maskId})`}>
         {countries.map((c) => {
           const geo = countryGeometry(c.code);
           if (!geo) return null;

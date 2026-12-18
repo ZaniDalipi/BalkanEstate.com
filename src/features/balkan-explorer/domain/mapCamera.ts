@@ -53,3 +53,43 @@ export function screenToMap(view: ViewBox, rect: { left: number; top: number; wi
 
 /** Whether the visitor has zoomed in from `base` (so a one-finger drag should pan the map, not the page). */
 export const isZoomedIn = (view: ViewBox, base: ViewBox) => view.w < base.w * 0.98;
+
+/**
+ * The CSS transform that makes a picture drawn for view `drawn` show view
+ * `wanted` instead (with `transform-origin: 0 0`): what a pinch shows on the
+ * compositor until the map is redrawn for the new view. Translations are in
+ * percent of the element's own size.
+ */
+export function layerTransform(drawn: ViewBox, wanted: ViewBox): { tx: number; ty: number; scale: number } {
+  return {
+    tx: ((drawn.x - wanted.x) / wanted.w) * 100,
+    ty: ((drawn.y - wanted.y) / wanted.h) * 100,
+    scale: drawn.w / wanted.w,
+  };
+}
+
+/**
+ * The smallest view, in `aspect`, that contains both `a` and `b`: the picture
+ * drawn for a camera flight from one to the other, so every frame of the
+ * flight is a crop of it (sharp when zooming out, briefly soft when zooming in).
+ */
+export function enclosingView(a: ViewBox, b: ViewBox, aspect: number): ViewBox {
+  const x0 = Math.min(a.x, b.x);
+  const y0 = Math.min(a.y, b.y);
+  const x1 = Math.max(a.x + a.w, b.x + b.w);
+  const y1 = Math.max(a.y + a.h, b.y + b.h);
+  const w = Math.max(x1 - x0, (y1 - y0) * aspect);
+  const h = w / aspect;
+  return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
+}
+
+/**
+ * Whether a picture drawn for `drawn`, moved and scaled to show `wanted`,
+ * has become too soft (magnified past 1.4×) or shows too much blank edge
+ * (zoomed out past 0.85× or slid more than 12% of the frame): then the map
+ * is redrawn mid-gesture.
+ */
+export function pictureIsStale(drawn: ViewBox, wanted: ViewBox): boolean {
+  const t = layerTransform(drawn, wanted);
+  return t.scale > 1.4 || t.scale < 0.85 || Math.abs(t.tx) > 12 || Math.abs(t.ty) > 12;
+}

@@ -1,10 +1,15 @@
-import { useEffect, useRef, type RefObject } from 'react';
-import { clampView, panView, screenToMap, zoomView } from '../../domain/mapCamera';
+import { useCallback, useEffect, useRef, type RefObject } from 'react';
+import { clampView, panView, pictureIsStale, screenToMap, zoomView } from '../../domain/mapCamera';
 import type { Point, ViewBox } from '../../domain/mapProjection';
+import type { MapView } from './useMapView';
 import type { MapCamera } from './useMapCamera';
 
 /** Pixels a press may move and still count as a click. */
 const DRAG_SLOP = 5;
+/** While a gesture runs the map is redrawn at most this often, and only once its picture is stale. */
+const REDRAW_MS = 200;
+/** A wheel zoom has no end event: it ends this long after the last wheel turn. */
+const WHEEL_END_MS = 160;
 
 interface Pinch { view: ViewBox; anchor: Point; distance: number }
 interface Drag { x: number; y: number; moved: boolean }
@@ -26,12 +31,46 @@ function placeAnchor(view: ViewBox, anchor: Point, at: { x: number; y: number },
  * Pan and zoom by hand: two fingers pinch and pan, one finger pans once zoomed
  * in, a mouse drags, and ctrl/⌘ + wheel (a trackpad pinch) zooms at the
  * cursor. A drag never turns into a click on what it started over.
+ *
+ * Phones cannot redraw thousands of map dots on every finger move, so moves
+ * go to the live view (the drawn map moved and scaled on the GPU), and the
+ * camera commits a view (the map redraws) only when that picture has become
+ * too soft or shows too much blank edge, and when the gesture ends.
  */
-export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCamera) {
+export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCamera, live: MapView) {
+  // Latest camera and view, read by the listeners: they are attached once and must survive redraws mid-gesture.
   const cam = useRef(camera);
   cam.current = camera;
+  const mv = useRef(live);
+  mv.current = live;
   const drag = useRef<Drag | null>(null);
   const swallowClick = useRef(false);
+  const session = useRef<{ view: ViewBox | null; drawn: ViewBox | null; drawnAt: number; wheelTimer: ReturnType<typeof setTimeout> | null }>(
+    { view: null, drawn: null, drawnAt: 0, wheelTimer: null },
+  );
+
+  /** Where the gesture is now: its last view, or the view on screen when it starts (even mid-animation). */
+  const current = useCallback(() => session.current.view ?? mv.current.get(), []);
+  const move = useCallback((next: ViewBox) => {
+    const s = session.current;
+    if (!s.drawn) s.drawn = mv.current.drawn;
+    s.view = next;
+    mv.current.show(next);
+    const now = performance.now();
+    if (now - s.drawnAt >= REDRAW_MS && pictureIsStale(s.drawn, next)) {
+      s.drawnAt = now;
+      s.drawn = next;
+      cam.current.moveTo(next, true);
+    }
+  }, []);
+  const end = useCallback(() => {
+    const s = session.current;
+    if (s.view) cam.current.moveTo(s.view, true);
+    s.view = null;
+    s.drawn = null;
+    s.drawnAt = 0;
+    mv.current.release();
+  }, []);
 
   useEffect(() => {
     const el = frameRef.current;
@@ -39,7 +78,7 @@ export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCame
     let pinch: Pinch | null = null;
     let pan: { x: number; y: number } | null = null;
     const rect = () => el.getBoundingClientRect();
-    const view = () => cam.current.latest.current.view;
+    const view = current;
 
     const startPinch = (t: TouchList) => {
       const r = rect();
@@ -55,27 +94,30 @@ export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCame
       if (pinch && e.touches.length >= 2) {
         if (e.cancelable) e.preventDefault();
         const factor = distance(e.touches[0], e.touches[1]) / pinch.distance;
-        cam.current.moveTo(placeAnchor(pinch.view, pinch.anchor, midpoint(e.touches[0], e.touches[1]), rect(), factor), true);
+        move(placeAnchor(pinch.view, pinch.anchor, midpoint(e.touches[0], e.touches[1]), rect(), factor));
       } else if (pan && e.touches.length === 1) {
         if (e.cancelable) e.preventDefault();
         const t = e.touches[0];
         const r = rect();
         if (r.width === 0 || r.height === 0) return;
         const v = view();
-        cam.current.moveTo(panView(v, -(t.clientX - pan.x) * (v.w / r.width), -(t.clientY - pan.y) * (v.h / r.height)), true);
+        move(panView(v, -(t.clientX - pan.x) * (v.w / r.width), -(t.clientY - pan.y) * (v.h / r.height)));
         pan = { x: t.clientX, y: t.clientY };
       }
     };
     const onTouchEnd = (e: TouchEvent) => {
       if (e.touches.length >= 2) startPinch(e.touches);
       else if (e.touches.length === 1 && (pinch || cam.current.zoomedIn)) { pinch = null; pan = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }
-      else { pinch = null; pan = null; }
+      else { pinch = null; pan = null; end(); }
     };
     const onWheel = (e: WheelEvent) => {
       if (!e.ctrlKey && !e.metaKey) return; // a plain wheel scrolls the page
       e.preventDefault();
       const r = rect();
-      cam.current.moveTo(zoomView(view(), Math.exp(-e.deltaY * 0.01), screenToMap(view(), r, e.clientX, e.clientY)), true);
+      move(zoomView(view(), Math.exp(-e.deltaY * 0.01), screenToMap(view(), r, e.clientX, e.clientY)));
+      const s = session.current;
+      if (s.wheelTimer) clearTimeout(s.wheelTimer);
+      s.wheelTimer = setTimeout(() => { s.wheelTimer = null; end(); }, WHEEL_END_MS);
     };
 
     el.addEventListener('touchstart', onTouchStart, { passive: false });
@@ -84,13 +126,15 @@ export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCame
     el.addEventListener('touchcancel', onTouchEnd);
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => {
+      const timer = session.current.wheelTimer;
+      if (timer) clearTimeout(timer);
       el.removeEventListener('touchstart', onTouchStart);
       el.removeEventListener('touchmove', onTouchMove);
       el.removeEventListener('touchend', onTouchEnd);
       el.removeEventListener('touchcancel', onTouchEnd);
       el.removeEventListener('wheel', onWheel);
     };
-  }, [frameRef]);
+  }, [frameRef, current, move, end]);
 
   // Mouse and pen drags (touch is handled above, so a tap stays a tap).
   return {
@@ -109,8 +153,8 @@ export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCame
       }
       const r = e.currentTarget.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return;
-      const v = cam.current.latest.current.view;
-      cam.current.moveTo(panView(v, -(e.clientX - d.x) * (v.w / r.width), -(e.clientY - d.y) * (v.h / r.height)), true);
+      const v = current();
+      move(panView(v, -(e.clientX - d.x) * (v.w / r.width), -(e.clientY - d.y) * (v.h / r.height)));
       d.x = e.clientX;
       d.y = e.clientY;
     },
@@ -118,10 +162,11 @@ export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCame
       if (drag.current?.moved) {
         swallowClick.current = true;
         e.currentTarget.releasePointerCapture?.(e.pointerId);
+        end();
       }
       drag.current = null;
     },
-    onPointerCancel: () => { drag.current = null; },
+    onPointerCancel: () => { if (drag.current?.moved) end(); drag.current = null; },
     onClickCapture: (e: React.MouseEvent<HTMLElement>) => {
       if (!swallowClick.current) return;
       swallowClick.current = false;

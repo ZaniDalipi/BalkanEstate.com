@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MIN_VIEW_WIDTH, clampView, isZoomedIn, maxViewWidth, panView, screenToMap, zoomView } from '../../domain/mapCamera';
+import { MIN_VIEW_WIDTH, clampView, enclosingView, isZoomedIn, layerTransform, pictureIsStale, maxViewWidth, panView, screenToMap, zoomView } from '../../domain/mapCamera';
 import { FULL_VIEW, MAP_HEIGHT, MAP_WIDTH, WIDE_VIEW } from '../../domain/mapProjection';
 
 const ratio = (v: { w: number; h: number }) => v.w / v.h;
@@ -63,5 +63,46 @@ describe('mapCamera', () => {
   it('tells a zoomed-in view from the starting one', () => {
     expect(isZoomedIn(FULL_VIEW, FULL_VIEW)).toBe(false);
     expect(isZoomedIn(zoomView(FULL_VIEW, 1.5), FULL_VIEW)).toBe(true);
+  });
+
+  it('transforms a picture of one view into another: a map point lands where the new view puts it', () => {
+    const drawn = { x: 100, y: 200, w: 400, h: 300 };
+    const wanted = zoomView(drawn, 2, { x: 250, y: 260 });
+    const { tx, ty, scale } = layerTransform(drawn, wanted);
+    for (const p of [{ x: 250, y: 260 }, { x: 120, y: 450 }]) {
+      // Fraction across the element, before (in the drawn view) and after the transform.
+      const before = { x: (p.x - drawn.x) / drawn.w, y: (p.y - drawn.y) / drawn.h };
+      const after = { x: before.x * scale + tx / 100, y: before.y * scale + ty / 100 };
+      expect(after.x).toBeCloseTo((p.x - wanted.x) / wanted.w);
+      expect(after.y).toBeCloseTo((p.y - wanted.y) / wanted.h);
+    }
+  });
+
+  it('is the identity when the two views are the same', () => {
+    expect(layerTransform(FULL_VIEW, FULL_VIEW)).toEqual({ tx: 0, ty: 0, scale: 1 });
+  });
+
+  it('encloses both ends of a flight in one view of the given aspect', () => {
+    const a = { x: 0, y: 0, w: 1000, h: 1108 };
+    const b = { x: 400, y: 600, w: 300, h: 332 };
+    const v = enclosingView(a, b, a.w / a.h);
+    for (const r of [a, b]) {
+      expect(v.x).toBeLessThanOrEqual(r.x + 1e-9);
+      expect(v.y).toBeLessThanOrEqual(r.y + 1e-9);
+      expect(v.x + v.w).toBeGreaterThanOrEqual(r.x + r.w - 1e-9);
+      expect(v.y + v.h).toBeGreaterThanOrEqual(r.y + r.h - 1e-9);
+    }
+    expect(ratio(v)).toBeCloseTo(ratio(a));
+    expect(enclosingView(a, a, ratio(a))).toEqual(a);
+  });
+
+  it('calls a picture stale once it is magnified, shrunk or slid too far', () => {
+    expect(pictureIsStale(FULL_VIEW, FULL_VIEW)).toBe(false);
+    expect(pictureIsStale(FULL_VIEW, zoomView(FULL_VIEW, 1.2))).toBe(false);
+    expect(pictureIsStale(FULL_VIEW, zoomView(FULL_VIEW, 1.6))).toBe(true);
+    const near = zoomView(FULL_VIEW, 3);
+    expect(pictureIsStale(near, zoomView(near, 0.7))).toBe(true);
+    expect(pictureIsStale(near, panView(near, near.w * 0.05, 0))).toBe(false);
+    expect(pictureIsStale(near, panView(near, near.w * 0.2, 0))).toBe(true);
   });
 });
