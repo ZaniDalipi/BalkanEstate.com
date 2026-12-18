@@ -39,6 +39,7 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
   const focusKey = explorer.hoveredKey ?? explorer.selected?.key ?? null;
   const focusCode = explorer.countries.find((c) => c.key === focusKey)?.code ?? null;
   const calm = reduceMotion || !active;
+  const k = explorer.view.w / MAP_WIDTH;
 
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
   const { selected, stats } = explorer;
@@ -51,6 +52,7 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
   }, [selected, stats]);
 
   return (
+    <div className="relative">
     <div
       className="relative w-full overflow-hidden bx-map-blend aspect-[1000/1108] lg:aspect-[1000/667]"
       style={{ touchAction: 'pan-y' }}
@@ -61,13 +63,13 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
       >
         <MapLandLayer
           countries={explorer.countries} selectedKey={explorer.selected?.key ?? null} hoveredKey={explorer.hoveredKey}
-          revealFrom={hub} revealed={revealed} reduceMotion={reduceMotion} maskId={maskId}
+          revealFrom={hub} revealed={revealed} reduceMotion={reduceMotion} maskId={maskId} k={k}
           onHover={explorer.setHoveredKey} onSelect={explorer.selectCountry}
         />
-        <AnimatedConnections anchors={anchors} focusCode={focusCode} drawn={revealed} travelling={!calm} reduceMotion={reduceMotion} />
+        <AnimatedConnections anchors={anchors} focusCode={focusCode} drawn={revealed} travelling={!calm} reduceMotion={reduceMotion} k={k} />
         {cities && (
           <CityLayer key={selected?.key} nodes={cities.nodes} links={cities.links} selectedCity={explorer.filters.city} hoveredCity={hoveredCity}
-            travelling={!calm} reduceMotion={reduceMotion} k={explorer.view.w / MAP_WIDTH} onHover={setHoveredCity} onSelect={explorer.selectCity} />
+            travelling={!calm} reduceMotion={reduceMotion} k={k} onHover={setHoveredCity} onSelect={explorer.selectCity} />
         )}
       </motion.svg>
       {explorer.countries.map((c, i) => anchors[c.code] && (
@@ -78,6 +80,16 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
           tooltipLabel={t('explorer.properties', 'Properties')} onHover={explorer.setHoveredKey} onSelect={explorer.selectCountry}
         />
       ))}
+    </div>
+    {explorer.selected && (
+      <button
+        type="button" onClick={explorer.reset}
+        className="absolute right-3 top-3 z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] px-4 text-sm font-semibold text-[var(--bx-accent-ink)] shadow-[var(--bx-shadow)] backdrop-blur-xl outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)]"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
+        {t('explorer.reset', 'Reset map view')}
+      </button>
+    )}
     </div>
   );
 };

@@ -119,7 +119,10 @@ describe('Balkan explorer section', () => {
     expect(stat('For rent')).toContain('10');
     expect(screen.getByRole('button', { name: /Skopje/ })).toBeTruthy();
 
-    await user.click(screen.getByRole('button', { name: 'Reset map view' }));
+    // One on the map itself and one in the details card: both reset.
+    const resets = screen.getAllByRole('button', { name: 'Reset map view' });
+    expect(resets).toHaveLength(2);
+    await user.click(resets[0]);
     expect((screen.getByLabelText('Country', { exact: true }) as HTMLSelectElement).value).toBe('');
     expect(chips().getByRole('button', { name: /North Macedonia/ }).getAttribute('aria-pressed')).toBe('false');
   });

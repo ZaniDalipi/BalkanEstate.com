@@ -2986,6 +2986,7 @@ html {
   --bx-land: #e9f1ff;
   --bx-land-active: #cfe1ff;
   --bx-dot: rgba(2, 82, 205, 0.24);
+  --bx-dot-fine: rgba(2, 82, 205, 0.13);
   --bx-outline: rgba(2, 82, 205, 0.55);
   --bx-ctx-fill: rgba(190, 201, 218, 0.28);
   --bx-ctx-dot: rgba(140, 156, 182, 0.28);
@@ -3027,6 +3028,7 @@ html {
   --bx-land: #16284d;
   --bx-land-active: #23407a;
   --bx-dot: rgba(120, 175, 255, 0.6);
+  --bx-dot-fine: rgba(120, 175, 255, 0.3);
   --bx-outline: rgba(130, 180, 255, 0.7);
   --bx-ctx-fill: rgba(70, 90, 130, 0.25);
   --bx-ctx-dot: rgba(120, 140, 175, 0.4);

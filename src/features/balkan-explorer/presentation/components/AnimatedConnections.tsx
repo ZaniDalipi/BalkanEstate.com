@@ -11,6 +11,8 @@ interface Props {
   /** False while the section is off screen or motion is reduced: the particles are not drawn. */
   travelling: boolean;
   reduceMotion: boolean;
+  /** The camera's zoom (view width / map width): keeps line widths and lights the same size on screen. */
+  k: number;
 }
 
 /** Launch-style arcs: every curve leans toward the middle of the map, so the links rise inward like trajectories. */
@@ -30,7 +32,7 @@ function leaningArc(from: Point, to: Point, bow: number): string {
  * SMIL `animateMotion`: they run on the compositor with no JS per frame and
  * are not rendered at all when paused or when motion is reduced.
  */
-const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, travelling, reduceMotion }) => {
+const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, travelling, reduceMotion, k }) => {
   const links = useMemo(() => COVERAGE_LINKS.flatMap(([a, b], i) => {
     const from = anchors[a];
     const to = anchors[b];
@@ -49,7 +51,7 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
         return (
           <g key={l.id} style={{ opacity: lit ? 1 : 0.18, transition: 'opacity 300ms ease' }}>
             <motion.path
-              d={l.d} stroke="url(#bx-link)" strokeWidth={lit && focusCode ? 2.4 : 1.6} strokeLinecap="round"
+              d={l.d} stroke="url(#bx-link)" strokeWidth={(lit && focusCode ? 2.4 : 1.6) * k} strokeLinecap="round"
               initial={{ pathLength: reduceMotion ? 1 : 0, opacity: reduceMotion ? 1 : 0 }}
               animate={{ pathLength: drawn ? 1 : 0, opacity: drawn ? 1 : 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : l.delay, ease: 'easeInOut' }}
@@ -57,10 +59,10 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
             {travelling && drawn && lit && (
               <>
                 {/* The streak: a short lit stretch of the curve that shoots along it. */}
-                <path d={l.d} pathLength={1} stroke="var(--bx-particle)" strokeWidth={focusCode ? 3.4 : 2.6} strokeLinecap="round" strokeDasharray="0.1 0.9" opacity={0.85}>
+                <path d={l.d} pathLength={1} stroke="var(--bx-particle)" strokeWidth={(focusCode ? 3.4 : 2.6) * k} strokeLinecap="round" strokeDasharray="0.1 0.9" opacity={0.85}>
                   <animate attributeName="stroke-dashoffset" from="0.1" to="-0.9" dur={`${3 + (l.id.length % 3)}s`} begin={`${l.delay + 0.9}s`} repeatCount="indefinite" />
                 </path>
-                <circle r={focusCode ? 4 : 3.4} fill="var(--bx-particle)">
+                <circle r={(focusCode ? 4 : 3.4) * k} fill="var(--bx-particle)">
                   <animateMotion dur={`${3 + (l.id.length % 3)}s`} begin={`${l.delay + 0.9}s`} repeatCount="indefinite" path={l.d} />
                 </circle>
               </>
