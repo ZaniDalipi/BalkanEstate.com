@@ -2985,10 +2985,10 @@ html {
   --bx-sea: radial-gradient(120% 90% at 20% 0%, #f6faff 0%, #e6f0ff 55%, #dbe8ff 100%);
   --bx-land: #e9f1ff;
   --bx-land-active: #cfe1ff;
-  --bx-dot: rgba(2, 82, 205, 0.5);
+  --bx-dot: rgba(2, 82, 205, 0.24);
   --bx-outline: rgba(2, 82, 205, 0.55);
   --bx-ctx-fill: rgba(190, 201, 218, 0.28);
-  --bx-ctx-dot: rgba(140, 156, 182, 0.55);
+  --bx-ctx-dot: rgba(140, 156, 182, 0.28);
   --bx-link-a: rgba(2, 82, 205, 0.15);
   --bx-link-b: rgba(2, 82, 205, 0.85);
   --bx-particle: #66a3ff;
