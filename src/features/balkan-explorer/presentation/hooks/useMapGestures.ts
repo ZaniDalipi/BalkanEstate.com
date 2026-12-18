@@ -7,7 +7,7 @@ import type { MapCamera } from './useMapCamera';
 /** Pixels a press may move and still count as a click. */
 const DRAG_SLOP = 5;
 /** While a gesture runs the map is redrawn at most this often, and only once its picture is stale. */
-const REDRAW_MS = 200;
+const REDRAW_MS = 350;
 /** A wheel zoom has no end event: it ends this long after the last wheel turn. */
 const WHEEL_END_MS = 160;
 

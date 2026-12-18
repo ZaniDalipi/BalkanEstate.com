@@ -85,11 +85,12 @@ export function enclosingView(a: ViewBox, b: ViewBox, aspect: number): ViewBox {
 
 /**
  * Whether a picture drawn for `drawn`, moved and scaled to show `wanted`,
- * has become too soft (magnified past 1.4×) or shows too much blank edge
- * (zoomed out past 0.85× or slid more than 12% of the frame): then the map
- * is redrawn mid-gesture.
+ * has become too soft (magnified past 2×) or leaves too much of the frame
+ * blank (more than 15% of its width or height falls outside the picture):
+ * then the map is redrawn mid-gesture.
  */
 export function pictureIsStale(drawn: ViewBox, wanted: ViewBox): boolean {
-  const t = layerTransform(drawn, wanted);
-  return t.scale > 1.4 || t.scale < 0.85 || Math.abs(t.tx) > 12 || Math.abs(t.ty) > 12;
+  const blankX = Math.max(0, drawn.x - wanted.x) + Math.max(0, wanted.x + wanted.w - (drawn.x + drawn.w));
+  const blankY = Math.max(0, drawn.y - wanted.y) + Math.max(0, wanted.y + wanted.h - (drawn.y + drawn.h));
+  return drawn.w / wanted.w > 2 || blankX / wanted.w > 0.15 || blankY / wanted.h > 0.15;
 }

@@ -96,13 +96,14 @@ describe('mapCamera', () => {
     expect(enclosingView(a, a, ratio(a))).toEqual(a);
   });
 
-  it('calls a picture stale once it is magnified, shrunk or slid too far', () => {
+  it('calls a picture stale once it is magnified 2× or leaves 15% of the frame blank', () => {
     expect(pictureIsStale(FULL_VIEW, FULL_VIEW)).toBe(false);
-    expect(pictureIsStale(FULL_VIEW, zoomView(FULL_VIEW, 1.2))).toBe(false);
-    expect(pictureIsStale(FULL_VIEW, zoomView(FULL_VIEW, 1.6))).toBe(true);
+    expect(pictureIsStale(FULL_VIEW, zoomView(FULL_VIEW, 1.8))).toBe(false);
+    expect(pictureIsStale(FULL_VIEW, zoomView(FULL_VIEW, 2.2))).toBe(true);
     const near = zoomView(FULL_VIEW, 3);
+    expect(pictureIsStale(near, zoomView(near, 0.9))).toBe(false);
     expect(pictureIsStale(near, zoomView(near, 0.7))).toBe(true);
-    expect(pictureIsStale(near, panView(near, near.w * 0.05, 0))).toBe(false);
+    expect(pictureIsStale(near, panView(near, near.w * 0.1, 0))).toBe(false);
     expect(pictureIsStale(near, panView(near, near.w * 0.2, 0))).toBe(true);
   });
 });
