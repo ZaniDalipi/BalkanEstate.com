@@ -3028,3 +3028,13 @@ html {
     radial-gradient(60% 50% at 15% 0%, rgba(80, 140, 255, 0.12), transparent 70%),
     radial-gradient(50% 40% at 90% 100%, rgba(80, 140, 255, 0.08), transparent 70%);
 }
+
+/* The explorer map has no card: the sea is transparent and the edges dissolve into the page. */
+.bx-scope .bx-map-blend {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}

@@ -24,7 +24,7 @@ export const ExplorerFallback: React.FC = () => {
     <ExplorerLayout
       sectionProps={{ 'aria-busy': true }}
       wrap={(slot, node) => <div data-slot={slot} {...({ inert: '' } as object)}>{node}</div>}
-      map={<div className="relative w-full overflow-hidden rounded-[28px] border border-[var(--bx-border)] bg-[var(--bx-sea)] shadow-[var(--bx-shadow)]" style={MAP_FRAME_STYLE}>
+      map={<div className="relative w-full overflow-hidden bx-map-blend" style={MAP_FRAME_STYLE}>
         <nav aria-label={t('home:explorer.countriesLabel', 'Choose a country')} className="sr-only">
           <ul>
             {EXPLORER_COUNTRIES.map((c) => (

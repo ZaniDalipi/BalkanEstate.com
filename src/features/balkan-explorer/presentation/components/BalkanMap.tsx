@@ -52,7 +52,7 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[28px] border border-[var(--bx-border)] bg-[var(--bx-sea)] shadow-[var(--bx-shadow)]"
+      className="relative w-full overflow-hidden bx-map-blend"
       style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}`, touchAction: 'pan-y' }}
     >
       <motion.svg
