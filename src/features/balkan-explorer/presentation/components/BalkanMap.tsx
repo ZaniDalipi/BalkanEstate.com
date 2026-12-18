@@ -1,4 +1,4 @@
-import React, { useId, useMemo } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { countryGeometry } from '../../data/balkanMap';
@@ -8,7 +8,10 @@ import { MAP_HEIGHT, MAP_WIDTH } from '../../domain/mapProjection';
 import type { BalkanExplorer } from '../hooks/useBalkanExplorer';
 import { useAnimatedView } from '../hooks/useAnimatedView';
 import { useCountryName } from '../hooks/useCountryName';
+import { catalogueNames, cityNodes, featuredCities, northSouthLinks } from '../../domain/explorerCities';
+import { normalizePlaceName } from '@/src/shared/geo';
 import { AnimatedConnections } from './AnimatedConnections';
+import { CityLayer } from './CityLayer';
 import { CountryMarker } from './CountryMarker';
 import { MapLandLayer } from './MapLandLayer';
 
@@ -37,6 +40,16 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
   const focusCode = explorer.countries.find((c) => c.key === focusKey)?.code ?? null;
   const calm = reduceMotion || !active;
 
+  const [hoveredCity, setHoveredCity] = useState<string | null>(null);
+  const { selected, stats } = explorer;
+  const cities = useMemo(() => {
+    if (!selected) return null;
+    const counts = new Map<string, number>();
+    if (stats.status === 'ready') for (const c of stats.byCode[selected.code]?.cities ?? []) counts.set(normalizePlaceName(c.name), c.count);
+    const nodes = cityNodes(selected.name, counts);
+    return { nodes, links: northSouthLinks(featuredCities(nodes, catalogueNames(selected.name))) };
+  }, [selected, stats]);
+
   return (
     <div
       className="relative w-full overflow-hidden rounded-[28px] border border-[var(--bx-border)] bg-[var(--bx-sea)] shadow-[var(--bx-shadow)]"
@@ -52,6 +65,10 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
           onHover={explorer.setHoveredKey} onSelect={explorer.selectCountry}
         />
         <AnimatedConnections anchors={anchors} focusCode={focusCode} drawn={revealed} travelling={!calm} reduceMotion={reduceMotion} />
+        {cities && (
+          <CityLayer key={selected?.key} nodes={cities.nodes} links={cities.links} selectedCity={explorer.filters.city} hoveredCity={hoveredCity}
+            travelling={!calm} reduceMotion={reduceMotion} k={explorer.view.w / MAP_WIDTH} onHover={setHoveredCity} onSelect={explorer.selectCity} />
+        )}
       </motion.svg>
       {explorer.countries.map((c, i) => anchors[c.code] && (
         <CountryMarker

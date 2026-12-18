@@ -34,4 +34,6 @@ export const HUB_COUNTRY_CODE = 'MK';
  */
 export const COVERAGE_LINKS: ReadonlyArray<readonly [string, string]> = [
   ['MK', 'AL'], ['MK', 'XK'], ['MK', 'GR'], ['MK', 'BG'], ['MK', 'RS'], ['RS', 'RO'], ['RS', 'HR'],
+  // North to south chains: Romania down to Greece, Croatia down to Albania.
+  ['RO', 'BG'], ['BG', 'GR'], ['HR', 'BA'], ['BA', 'ME'], ['ME', 'AL'], ['AL', 'GR'],
 ];

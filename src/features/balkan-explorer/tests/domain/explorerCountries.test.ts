@@ -28,7 +28,7 @@ describe('explorer countries', () => {
 
   it('link only supported countries, with North Macedonia as the hub', () => {
     expect(HUB_COUNTRY_CODE).toBe('MK');
-    expect(COVERAGE_LINKS.length).toBeLessThanOrEqual(8);
+    expect(COVERAGE_LINKS.length).toBeLessThanOrEqual(14);
     for (const [a, b] of COVERAGE_LINKS) { expect(TEN).toContain(a); expect(TEN).toContain(b); }
     expect(COVERAGE_LINKS.filter(([a]) => a === 'MK').length).toBeGreaterThanOrEqual(4);
   });
