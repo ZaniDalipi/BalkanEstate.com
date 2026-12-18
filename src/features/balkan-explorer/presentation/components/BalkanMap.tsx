@@ -52,8 +52,8 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
 
   return (
     <div
-      className="relative w-full overflow-hidden bx-map-blend"
-      style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}`, touchAction: 'pan-y' }}
+      className="relative w-full overflow-hidden bx-map-blend aspect-[1000/1108] lg:aspect-[1000/800]"
+      style={{ touchAction: 'pan-y' }}
     >
       <motion.svg
         viewBox={view.viewBox} className="absolute inset-0 h-full w-full" role="img" aria-label={t('explorer.mapLabel', 'Map of the ten Balkan countries BalkanEstate covers')}

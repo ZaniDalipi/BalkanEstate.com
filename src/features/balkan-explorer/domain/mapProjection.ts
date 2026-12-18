@@ -23,6 +23,9 @@ const Y_TOP = mercatorY(REGION.north);
 export const MAP_HEIGHT = Math.round((Y_TOP - mercatorY(REGION.south)) * SCALE);
 export const FULL_VIEW: ViewBox = { x: 0, y: 0, w: MAP_WIDTH, h: MAP_HEIGHT };
 const ASPECT = MAP_WIDTH / MAP_HEIGHT;
+/** The wide frame used from `lg` up: the map's full width, cropped top and bottom (the edges fade out). */
+export const WIDE_ASPECT = 1.25;
+export const WIDE_VIEW: ViewBox = { x: 0, y: 90, w: MAP_WIDTH, h: MAP_WIDTH / WIDE_ASPECT };
 
 export function projectLngLat(lng: number, lat: number): Point {
   return { x: (lng - REGION.west) * RAD * SCALE, y: (Y_TOP - mercatorY(lat)) * SCALE };
@@ -45,11 +48,11 @@ export function boundsToRect(bounds: Bounds): ViewBox {
  * The view that frames `rect` with breathing room, in the map's own aspect
  * ratio (so percentages of the view stay linear) and never outside the map.
  */
-export function focusView(rect: ViewBox, { padding = 0.28, minWidth = 300 } = {}): ViewBox {
+export function focusView(rect: ViewBox, { padding = 0.28, minWidth = 300, aspect = ASPECT } = {}): ViewBox {
   const cx = rect.x + rect.w / 2;
   const cy = rect.y + rect.h / 2;
-  const w = Math.min(MAP_WIDTH, Math.max(minWidth, rect.w * (1 + padding), rect.h * (1 + padding) * ASPECT));
-  const h = w / ASPECT;
+  const w = Math.min(MAP_WIDTH, Math.max(minWidth, rect.w * (1 + padding), rect.h * (1 + padding) * aspect));
+  const h = w / aspect;
   return {
     x: Math.min(Math.max(cx - w / 2, 0), MAP_WIDTH - w),
     y: Math.min(Math.max(cy - h / 2, 0), MAP_HEIGHT - h),

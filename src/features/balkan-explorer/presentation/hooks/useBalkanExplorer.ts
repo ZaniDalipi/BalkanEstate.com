@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { EXPLORER_COUNTRIES, findExplorerCountry } from '../../domain/explorerCountries';
 import { explorerSearchPath } from '../../domain/explorerSearch';
-import { FULL_VIEW, boundsToRect, focusView } from '../../domain/mapProjection';
+import { FULL_VIEW, WIDE_ASPECT, WIDE_VIEW, boundsToRect, focusView } from '../../domain/mapProjection';
+import { useMediaQuery } from '@/src/hooks/useMediaQuery';
 import type { ExplorerFilters } from '../../domain/explorerTypes';
 import { useCountryStatistics } from './useCountryStatistics';
 import { useExplorerAnalytics } from './useExplorerAnalytics';
@@ -26,7 +27,11 @@ export function useBalkanExplorer(inView: boolean, onNavigate: (path: string, op
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   const selected = findExplorerCountry(f.filters.countryKey);
-  const view = useMemo(() => (selected ? focusView(boundsToRect(selected.bounds)) : FULL_VIEW), [selected]);
+  const wide = useMediaQuery('(min-width: 1024px)');
+  const view = useMemo(
+    () => (selected ? focusView(boundsToRect(selected.bounds), wide ? { aspect: WIDE_ASPECT } : {}) : wide ? WIDE_VIEW : FULL_VIEW),
+    [selected, wide],
+  );
 
   const selectCountry = useCallback((key: string | null) => {
     f.selectCountry(key);

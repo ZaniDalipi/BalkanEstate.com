@@ -6,7 +6,7 @@ import { EXPLORER_COUNTRIES } from '../../domain/explorerCountries';
 import { STATIC_EXPLORER } from '../staticExplorer';
 import { CountryDetailsCard } from './CountryDetailsCard';
 import { CountrySelector } from './CountrySelector';
-import { ExplorerLayout, MAP_FRAME_STYLE } from './ExplorerLayout';
+import { ExplorerLayout } from './ExplorerLayout';
 import { ExplorerSearchBar } from './ExplorerSearchBar';
 
 /**
@@ -24,7 +24,7 @@ export const ExplorerFallback: React.FC = () => {
     <ExplorerLayout
       sectionProps={{ 'aria-busy': true }}
       wrap={(slot, node) => <div data-slot={slot} {...({ inert: '' } as object)}>{node}</div>}
-      map={<div className="relative w-full overflow-hidden bx-map-blend" style={MAP_FRAME_STYLE}>
+      map={<div className="relative w-full overflow-hidden bx-map-blend aspect-[1000/1108] lg:aspect-[1000/800]" style={{ touchAction: 'pan-y' }}>
         <nav aria-label={t('home:explorer.countriesLabel', 'Choose a country')} className="sr-only">
           <ul>
             {EXPLORER_COUNTRIES.map((c) => (
