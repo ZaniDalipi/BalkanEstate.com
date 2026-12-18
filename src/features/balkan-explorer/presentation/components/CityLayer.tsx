@@ -21,7 +21,9 @@ interface Props {
  * listings are filled and named; the others appear on hover. Pressing a city
  * fills the search's city field, which stays the keyboard route to the same.
  */
-export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hoveredCity, travelling, reduceMotion, k, onHover, onSelect }) => (
+export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hoveredCity, travelling, reduceMotion, k, onHover, onSelect }) => {
+  const hovered = nodes.find((n) => n.name === hoveredCity);
+  return (
   <g>
     <g fill="none" pointerEvents="none" aria-hidden="true">
       {links.map((l, i) => (
@@ -41,7 +43,7 @@ export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hovered
     </g>
     {nodes.map((n, index) => {
       const active = n.name === selectedCity || n.name === hoveredCity;
-      const showName = active || n.listings > 0;
+      const showName = n.listings > 0 && n.name !== hoveredCity;
       return (
         <g key={n.name} transform={`translate(${n.point.x} ${n.point.y})`} style={{ cursor: 'pointer' }}
           onPointerEnter={(e) => { if (e.pointerType !== 'touch') onHover(n.name); }} onPointerLeave={() => onHover(null)}
@@ -50,12 +52,19 @@ export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hovered
           <circle className={reduceMotion ? undefined : 'bx-pop'} style={{ animationDelay: `${Math.min(index, 20) * 40}ms` }} r={(active ? 4.6 : n.listings > 0 ? 3.4 : 2.2) * k} fill={n.listings > 0 || active ? 'var(--bx-marker)' : 'var(--bx-surface-strong)'}
             stroke={n.listings > 0 || active ? 'white' : 'var(--bx-outline)'} strokeWidth={1.2 * k} />
           {showName && (
-            <text x={7 * k} y={3 * k} fontSize={9 * k} fontWeight={600} fill="var(--bx-ink)" stroke="var(--bx-surface-strong)" strokeWidth={3 * k} paintOrder="stroke" pointerEvents="none">
+            <text x={8 * k} y={4 * k} fontSize={9 * k} fontWeight={600} fill="var(--bx-ink)" stroke="var(--bx-surface-strong)" strokeWidth={3 * k} strokeLinejoin="round" paintOrder="stroke" pointerEvents="none">
               {n.name}
             </text>
           )}
         </g>
       );
     })}
+    {hovered && (
+      <text x={hovered.point.x + 9 * k} y={hovered.point.y + 4.5 * k} fontSize={13 * k} fontWeight={700} fill="var(--bx-ink)" stroke="var(--bx-surface-strong)"
+        strokeWidth={4.5 * k} strokeLinejoin="round" paintOrder="stroke" pointerEvents="none" aria-hidden="true">
+        {hovered.name}
+      </text>
+    )}
   </g>
-);
+  );
+};
