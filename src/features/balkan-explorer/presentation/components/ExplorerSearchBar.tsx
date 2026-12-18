@@ -5,7 +5,7 @@ import { EXPLORER_PROPERTY_TYPES, isExplorerPropertyType } from '../../domain/ex
 import type { BalkanExplorer } from '../hooks/useBalkanExplorer';
 import { useCountryName } from '../hooks/useCountryName';
 
-const FIELD = 'min-h-[44px] w-full rounded-xl border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] px-2.5 text-sm text-[var(--bx-ink)] outline-none sm:px-3 focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)] disabled:opacity-55';
+const FIELD = 'glass-select-native min-h-[44px] w-full rounded-xl pl-3 text-sm text-[var(--bx-ink)]';
 const LABEL = 'mb-1 block text-xs font-medium text-[var(--bx-ink-soft)]';
 
 /** A labelled field; the label names only itself (not the options inside the select). */
