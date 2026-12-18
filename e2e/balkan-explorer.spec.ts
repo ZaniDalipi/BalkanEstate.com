@@ -38,6 +38,9 @@ async function openExplorer(page: Page, path = '/en') {
 }
 
 test.describe('Balkan explorer', () => {
+  // The explorer is for tablets and desktops; the phone project checks that it stays out (below).
+  test.beforeEach(({}, testInfo) => { test.skip(testInfo.project.name === 'mobile-chrome', 'not shown on phones'); });
+
   test('selecting a country shows its real numbers and Search opens a shareable URL', async ({ page }) => {
     const section = await openExplorer(page);
     await expect(section.getByRole('group', { name: 'Choose a country' }).getByRole('button')).toHaveCount(10);
@@ -70,17 +73,13 @@ test.describe('Balkan explorer', () => {
     await expect(section.getByLabel('Country', { exact: true })).toHaveValue('');
   });
 
-  test('has no horizontal overflow at 320px, and the country chips wrap instead of scrolling', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
+  test('has no horizontal overflow at the smallest width it is shown at (768px), and the chips wrap', async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
     const section = await openExplorer(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const group = section.getByRole('group', { name: 'Choose a country' });
     await expect(group).not.toHaveCSS('overflow-x', 'auto');
     expect(await group.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-    for (const chip of await group.getByRole('button').all()) {
-      const box = await chip.boundingBox();
-      expect(box && box.x >= 0 && box.x + box.width <= 320).toBe(true);
-    }
   });
 
   test('a city dot is reachable by keyboard, its dialog shows the typical price, and focus comes back', async ({ page }) => {
@@ -112,8 +111,7 @@ test.describe('Balkan explorer', () => {
     await expect(shared).toBeInViewport();
   });
 
-  test('zooms with the buttons and the wheel pinch, and Reset brings the whole map back', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'the pinch has its own phone test');
+  test('zooms with the buttons and the wheel pinch, and Reset brings the whole map back', async ({ page }) => {
     const section = await openExplorer(page);
     const [, , startW] = await viewBox(page);
     await section.getByRole('button', { name: 'Zoom in' }).click();
@@ -128,12 +126,16 @@ test.describe('Balkan explorer', () => {
     await section.getByRole('button', { name: 'Reset map view' }).click();
     await expect.poll(async () => (await viewBox(page))[2]).toBeCloseTo(startW, 0);
   });
+});
 
-  test('pinches to zoom and drags with one finger once zoomed, on a phone', async ({ page, isMobile }) => {
-    test.skip(!isMobile, 'touch only');
+test.describe('Balkan explorer on a touch tablet', () => {
+  test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
+  test.beforeEach(({}, testInfo) => { test.skip(testInfo.project.name === 'mobile-chrome', 'runs once, in the tablet viewport above'); });
+
+  test('pinches to zoom and drags with one finger once zoomed', async ({ page }) => {
     const section = await openExplorer(page);
     const map = section.locator(MAP);
-    // The cookie banner sits over the lower half of a phone screen: answer it, then centre the map.
+    // The cookie banner can sit over the map: answer it, then centre the map.
     const reject = page.getByRole('button', { name: 'Reject All' });
     if (await reject.isVisible().catch(() => false)) await reject.click();
     await map.evaluate((svg) => svg.scrollIntoView({ block: 'center' }));
@@ -152,7 +154,7 @@ test.describe('Balkan explorer', () => {
     }, { timeout: 15000 }).toBe(true);
     const { x: cx, y: cy } = await centre();
     const cdp = await page.context().newCDPSession(page);
-    const touch = (type: string, points: Array<[number, number]>) =>
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: Array<[number, number]>) =>
       cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
     const [, , startW] = await viewBox(page);
     await touch('touchStart', [[cx - 30, cy], [cx + 30, cy]]);
@@ -169,3 +171,18 @@ test.describe('Balkan explorer', () => {
   });
 });
 
+test.describe('Balkan explorer on phones', () => {
+  for (const viewport of [{ width: 320, height: 640 }, { width: 393, height: 851 }, { width: 844, height: 390 }]) {
+    test(`is not shown at ${viewport.width}×${viewport.height}, and its numbers are not fetched`, async ({ page }) => {
+      const hubRequests: string[] = [];
+      await page.route('**/api/market-pages/*', (route) => { hubRequests.push(route.request().url()); return route.fulfill({ json: HUBS.sale }); });
+      await page.setViewportSize(viewport);
+      await page.goto('/en');
+      await page.getByRole('heading', { level: 1 }).first().waitFor({ timeout: 30000 });
+      await page.waitForTimeout(3000);
+      await expect(page.locator('section[aria-labelledby="balkan-explorer-title"]')).toHaveCount(0);
+      expect(hubRequests).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    });
+  }
+});

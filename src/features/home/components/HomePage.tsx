@@ -20,7 +20,7 @@ import { AdSlot, SideRailAds } from '@/src/features/promo';
 import { paths } from '@/src/app/router/paths';
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { useDeferredMount } from '@/src/shared/hooks/useDeferredMount';
-import { ExplorerFallback, type ExplorerNavigateOptions } from '@/src/features/balkan-explorer';
+import { ExplorerFallback, useExplorerShown, type ExplorerNavigateOptions } from '@/src/features/balkan-explorer';
 
 // Lazy-load below-fold sections to reduce initial bundle
 const StackedCards = lazy(() => import('@/src/components/ui/glass-cards').then(m => ({ default: m.StackedCards })));
@@ -60,6 +60,8 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
   const queryClient = useQueryClient();
   // The map's code is fetched once the page has settled, not while the hero is still painting.
   const showExplorer = useDeferredMount(true);
+  // Tablets and desktops only: phones skip the map entirely (not even its code is fetched).
+  const explorerShown = useExplorerShown();
 
   const { data: featuredProperties = [] } = useQuery<Property[]>({
     queryKey: ['featuredProperties'],
@@ -286,12 +288,12 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
 
       {/* "Explore the Balkans": the regional map and a compact search, straight
           under the hero's own search. Its fallback is the same height as the
-          live section and already lists the ten countries as links. */}
-      {showExplorer ? (
+          live section and already lists the ten countries as links. Not on phones. */}
+      {explorerShown && (showExplorer ? (
         <Suspense fallback={<ExplorerFallback />}>
           <BalkanExplorerSection onNavigate={handleExplorerNavigate} />
         </Suspense>
-      ) : <ExplorerFallback />}
+      ) : <ExplorerFallback />)}
 
       {/* Ad — horizontal leaderboard between the hero's stats strip and the
           showcase, on a row of its own so it separates the two sections

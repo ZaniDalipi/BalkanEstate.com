@@ -20,6 +20,7 @@ const h = vi.hoisted(() => ({
   hero: null as null | { onSearch: (q?: string) => void; onNavigate: (p: string) => void },
   categories: null as null | { onCategoryClick: (type: string, listing?: string) => void },
   authed: false,
+  explorerShown: true,
   explorer: null as null | { onNavigate: (path: string, o: { mapFirst?: boolean; filters: unknown }) => void },
 }));
 
@@ -66,7 +67,10 @@ vi.mock('./businesses/HomeBusinessesSection', () => ({ default: () => <div data-
 vi.mock('./businesses/HomeProfessionalsSection', () => ({ default: () => <div data-testid="professionals" /> }));
 vi.mock('@/src/features/listing-events/components/HomeEventsSection', () => ({ default: () => <div data-testid="events" /> }));
 
-vi.mock('@/src/features/balkan-explorer', () => ({ ExplorerFallback: () => <div data-testid="explorer-fallback" /> }));
+vi.mock('@/src/features/balkan-explorer', () => ({
+  ExplorerFallback: () => <div data-testid="explorer-fallback" />,
+  useExplorerShown: () => h.explorerShown,
+}));
 vi.mock('@/src/features/balkan-explorer/BalkanExplorerSection.lazy', () => ({
   default: (props: NonNullable<typeof h.explorer>) => { h.explorer = props; return <div data-testid="explorer" />; },
 }));
@@ -83,6 +87,7 @@ const renderHome = async () => {
 beforeEach(() => {
   vi.clearAllMocks();
   h.authed = false;
+  h.explorerShown = true;
   h.getProperties.mockResolvedValue([]);
 });
 
@@ -161,6 +166,16 @@ describe('HomePage with the Balkan explorer', () => {
       }),
     });
     expect(h.navigate).toHaveBeenLastCalledWith('/search?country=albania&city=Tirana', { direction: 'forward' });
+  });
+
+  it('leaves the explorer out on phones: neither the section nor its stand-in is rendered', async () => {
+    h.explorerShown = false;
+    const { container } = await renderHome();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByTestId('explorer')).toBeNull();
+    expect(screen.queryByTestId('explorer-fallback')).toBeNull();
+    const order = [...container.querySelectorAll('[data-testid]')].map((el) => el.getAttribute('data-testid'));
+    expect(order.indexOf('ad-slot')).toBeGreaterThan(order.indexOf('hero'));
   });
 
   it('does not make the explorer\'s requests itself: the home page still asks for its 20 listings once', async () => {

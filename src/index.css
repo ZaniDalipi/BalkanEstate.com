@@ -3067,6 +3067,16 @@ html {
   animation: bx-streak 3s linear infinite backwards;
 }
 
+/* "Explore the Balkans" is for tablets and desktops: hidden on phones, portrait or held sideways (the
+   same rule as useExplorerShown, which also skips mounting it; this covers the prerendered page). */
+.bx-desktop-only { display: none; }
+@media (min-width: 768px) {
+  .bx-desktop-only { display: block; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 568px) {
+  .bx-desktop-only { display: none; }
+}
+
 /* The ring that pulses around the chosen country's marker. */
 @keyframes bx-pulse {
   from { transform: scale(1); opacity: 0.45; }
