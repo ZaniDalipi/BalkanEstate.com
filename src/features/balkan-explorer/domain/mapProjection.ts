@@ -24,8 +24,8 @@ export const MAP_HEIGHT = Math.round((Y_TOP - mercatorY(REGION.south)) * SCALE);
 export const FULL_VIEW: ViewBox = { x: 0, y: 0, w: MAP_WIDTH, h: MAP_HEIGHT };
 const ASPECT = MAP_WIDTH / MAP_HEIGHT;
 /** The wide frame used from `lg` up: the map's full width, cropped top and bottom (the edges fade out). */
-export const WIDE_ASPECT = 1.25;
-export const WIDE_VIEW: ViewBox = { x: 0, y: 90, w: MAP_WIDTH, h: MAP_WIDTH / WIDE_ASPECT };
+export const WIDE_ASPECT = 1.5;
+export const WIDE_VIEW: ViewBox = { x: 0, y: 120, w: MAP_WIDTH, h: MAP_WIDTH / WIDE_ASPECT };
 
 export function projectLngLat(lng: number, lat: number): Point {
   return { x: (lng - REGION.west) * RAD * SCALE, y: (Y_TOP - mercatorY(lat)) * SCALE };

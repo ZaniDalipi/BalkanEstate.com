@@ -1,7 +1,7 @@
 import React, { memo, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { COVERAGE_LINKS } from '../../domain/explorerCountries';
-import { arcPath, type Point } from '../../domain/mapProjection';
+import { MAP_HEIGHT, MAP_WIDTH, arcPath, type Point } from '../../domain/mapProjection';
 
 interface Props {
   anchors: Readonly<Record<string, Point>>;
@@ -11,6 +11,17 @@ interface Props {
   /** False while the section is off screen or motion is reduced: the particles are not drawn. */
   travelling: boolean;
   reduceMotion: boolean;
+}
+
+/** Launch-style arcs: every curve leans toward the middle of the map, so the links rise inward like trajectories. */
+function leaningArc(from: Point, to: Point, bow: number): string {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const mx = (from.x + to.x) / 2 - MAP_WIDTH / 2;
+  const my = (from.y + to.y) / 2 - MAP_HEIGHT / 2;
+  // The control point is offset by (-dy, dx) * bow: pick the sign that moves it toward the centre.
+  const toward = -(-dy * mx + dx * my) >= 0 ? 1 : -1;
+  return arcPath(from, to, Math.abs(bow) * toward);
 }
 
 /**
@@ -23,7 +34,7 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
   const links = useMemo(() => COVERAGE_LINKS.flatMap(([a, b], i) => {
     const from = anchors[a];
     const to = anchors[b];
-    return from && to ? [{ id: `${a}-${b}`, a, b, d: arcPath(from, to, i % 2 ? 0.2 : -0.2), delay: 0.9 + i * 0.12 }] : [];
+    return from && to ? [{ id: `${a}-${b}`, a, b, d: leaningArc(from, to, 0.3), delay: 0.9 + i * 0.12 }] : [];
   }), [anchors]);
 
   return (
@@ -44,9 +55,15 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
               transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : l.delay, ease: 'easeInOut' }}
             />
             {travelling && drawn && lit && (
-              <circle r={focusCode ? 3.6 : 3} fill="var(--bx-particle)">
-                <animateMotion dur={`${4 + (l.id.length % 3)}s`} begin={`${l.delay + 0.9}s`} repeatCount="indefinite" path={l.d} />
-              </circle>
+              <>
+                {/* The streak: a short lit stretch of the curve that shoots along it. */}
+                <path d={l.d} pathLength={1} stroke="var(--bx-particle)" strokeWidth={focusCode ? 3.4 : 2.6} strokeLinecap="round" strokeDasharray="0.1 0.9" opacity={0.85}>
+                  <animate attributeName="stroke-dashoffset" from="0.1" to="-0.9" dur={`${3 + (l.id.length % 3)}s`} begin={`${l.delay + 0.9}s`} repeatCount="indefinite" />
+                </path>
+                <circle r={focusCode ? 4 : 3.4} fill="var(--bx-particle)">
+                  <animateMotion dur={`${3 + (l.id.length % 3)}s`} begin={`${l.delay + 0.9}s`} repeatCount="indefinite" path={l.d} />
+                </circle>
+              </>
             )}
           </g>
         );

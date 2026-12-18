@@ -2996,9 +2996,23 @@ html {
   --bx-marker-active: #003a96;
   --bx-focus: #0252cd;
   --bx-shimmer: rgba(2, 82, 205, 0.14);
-  background-image:
+  isolation: isolate;
+  --bx-wash:
     radial-gradient(60% 50% at 15% 0%, rgba(2, 82, 205, 0.07), transparent 70%),
     radial-gradient(50% 40% at 90% 100%, rgba(2, 82, 205, 0.06), transparent 70%);
+  --bx-wash-base: transparent;
+}
+/* The section's wash fades out at its top and bottom, so it never shows an edge against the page. */
+.bx-scope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bx-wash-base);
+  background-image: var(--bx-wash);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
 }
 .dark .bx-scope, [data-theme='dark'] .bx-scope {
   --bx-accent-ink: #9cc4ff;
@@ -3023,8 +3037,8 @@ html {
   --bx-marker-active: #9cc4ff;
   --bx-focus: #9cc4ff;
   --bx-shimmer: rgba(160, 200, 255, 0.18);
-  background-color: #0a1226;
-  background-image:
+  --bx-wash-base: #0a1226;
+  --bx-wash:
     radial-gradient(60% 50% at 15% 0%, rgba(80, 140, 255, 0.12), transparent 70%),
     radial-gradient(50% 40% at 90% 100%, rgba(80, 140, 255, 0.08), transparent 70%);
 }
