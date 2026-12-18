@@ -44,7 +44,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({ label, value, onChange
   <FieldShell label={label} error={error} hint={hint}>
     {(id, describedBy) => (
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={describedBy} disabled={disabled}
-        className={`${GLASS_FIELD} ${error ? GLASS_FIELD_ERROR : GLASS_FIELD_OK} disabled:cursor-not-allowed disabled:opacity-60`}>
+        className={`select-chevron ${GLASS_FIELD} ${error ? GLASS_FIELD_ERROR : GLASS_FIELD_OK}`}>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     )}

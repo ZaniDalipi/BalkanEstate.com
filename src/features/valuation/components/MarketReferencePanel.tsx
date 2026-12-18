@@ -122,7 +122,7 @@ const MarketReferencePanel: React.FC<MarketReferencePanelProps> = ({
           <select
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value)}
-            className="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm text-neutral-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+            className="select-chevron w-full px-3 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm text-neutral-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
           >
             {MARKET_REFERENCE_COUNTRIES.map((c) => (
               <option key={c.code} value={c.code}>{c.name}</option>
