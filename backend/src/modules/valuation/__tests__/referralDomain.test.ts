@@ -116,8 +116,11 @@ describe('consent', () => {
 });
 
 describe('feature flags', () => {
-  it('is all off by default', () => {
-    expect(resolveMarketFlags({}, undefined, 'MK')).toEqual({ valuationV2: false, agentMatching: false, sellerReferrals: false, referralBilling: false });
+  it('turns V2 and agent matching on by default, and keeps referrals and billing off', () => {
+    expect(resolveMarketFlags({}, undefined, 'MK')).toEqual({ valuationV2: true, agentMatching: true, sellerReferrals: false, referralBilling: false });
+  });
+  it('can be switched off to fall back to V1', () => {
+    expect(resolveMarketFlags({ VALUATION_V2_ENABLED: 'false' }, undefined, 'MK')).toEqual({ valuationV2: false, agentMatching: false, sellerReferrals: false, referralBilling: false });
   });
   it('billing needs the global switch, market approval, a legal reference and an entity', () => {
     const env = { VALUATION_V2_ENABLED: 'true', AGENT_MATCHING_ENABLED: 'true', SELLER_REFERRALS_ENABLED: 'true', REFERRAL_BILLING_ENABLED: 'true' };
