@@ -96,7 +96,7 @@ Notable indexes: `one_referral_per_agent_per_request`, `seller_request_idempoten
 
 | Env | Effect |
 |---|---|
-| `VALUATION_V2_ENABLED` | turn V2 on at all |
+| `VALUATION_V2_ENABLED` | on by default; set `false` to fall back to V1 |
 | `VALUATION_V2_MARKETS` | comma list, e.g. `MK,AL` |
 | `AGENT_MATCHING_ENABLED` | recommendations |
 | `SELLER_REFERRALS_ENABLED` | consultation requests (plus the market's `sellerReferralsEnabled`, default false) |
@@ -112,7 +112,7 @@ the admin panel; billing needs the legal approval fields.
 1. Deploy with every flag off (no behaviour change).
 2. Enable `VALUATION_V2_ENABLED` for one market; compare backtest and feedback.
 3. Enable agent matching, then seller referrals per market.
-4. Rollback: unset `VALUATION_V2_ENABLED` (or remove the market). The page falls back to V1; stored V2 data stays.
+4. Rollback: set `VALUATION_V2_ENABLED=false` (or remove the market from `VALUATION_V2_MARKETS`). The page falls back to V1; stored V2 data stays.
 
 ## 10. Not done / unverified
 
@@ -121,4 +121,4 @@ the admin panel; billing needs the legal approval fields.
 - Agency-admin assignment UI: API exists (`/api/referrals/:id/assign`), no screen yet.
 - No real emails are sent; notifications are stored as alerts only.
 
-> Branch: `balkanestateai-zd-/property-valuation-v2`. To see V2 locally set `VALUATION_V2_ENABLED=true` in `backend/.env` and restart.
+> Branch: `balkanestateai-zd-/property-valuation-v2`. V2 and agent matching are on by default; seller referrals and billing stay off.
