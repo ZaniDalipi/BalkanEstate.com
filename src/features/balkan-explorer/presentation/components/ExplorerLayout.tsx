@@ -23,7 +23,7 @@ export const ExplorerLayout: React.FC<Props> = ({ map, search, countries, card, 
     <ExplorerHeader />
     <div className="mx-auto mt-8 grid w-full max-w-[1500px] gap-4 lg:grid-cols-3 lg:gap-x-6">
       <div className="lg:col-start-1 lg:row-start-2">{wrap('search', <div className={PANEL}>{search}</div>)}</div>
-      <div className="mx-auto w-full max-w-[680px] lg:col-span-3 lg:row-start-1 lg:max-w-none">{map}</div>
+      <div className="bx-map-stage mx-auto w-full max-w-[680px] lg:col-span-3 lg:row-start-1 lg:max-w-none">{map}</div>
       <div className="min-w-0 lg:col-start-2 lg:row-start-2">{wrap('countries', countries)}</div>
       <div className="lg:col-start-3 lg:row-start-2">{wrap('card', card)}</div>
     </div>

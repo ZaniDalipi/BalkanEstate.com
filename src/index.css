@@ -3052,3 +3052,16 @@ html {
     linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
   mask-composite: intersect;
 }
+
+/* From lg the map leans back in 3D: the top edge recedes, the bottom stays full width. */
+@media (min-width: 1024px) {
+  .bx-scope .bx-map-stage { perspective: 1400px; perspective-origin: 50% 100%; }
+  .bx-scope .bx-map-tilt {
+    transform-origin: 50% 100%;
+    transform: rotateX(32deg) scale(1.1);
+    margin-top: -20%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-scope .bx-map-tilt { transform: rotateX(32deg) scale(1.1); }
+}
