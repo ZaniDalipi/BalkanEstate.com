@@ -1,3 +1,4 @@
+import type { SpaceItem } from './src/shared/property/spaceItems';
 import type { ParkingType } from './src/shared/property/typeAttributes';
 /**
  * @deprecated Import from '@/src/shared/types' instead for better code organization.
@@ -394,6 +395,21 @@ export interface Property {
     propertyType: 'house' | 'apartment' | 'villa' | 'luxury-villa' | 'commercial' | 'parking' | 'land' | 'other';
     /** Commercial: how much of the floor area is open plan. */
     openPlanArea?: number;
+    /** Homes: hallways / corridors. Absent on listings saved before they were asked. */
+    hallways?: number;
+    /** Homes: balconies, and their combined area in m². */
+    balconies?: number;
+    balconyArea?: number;
+    /** Homes and premises: terraces, and their combined area in m². */
+    terraces?: number;
+    terraceArea?: number;
+    /** Homes and premises: basement / cellar rooms, and their combined area in m². */
+    basementRooms?: number;
+    basementArea?: number;
+    /** Homes and premises: combined area of the included parking spots, in m². */
+    parkingArea?: number;
+    /** Each balcony, terrace, basement room and parking spot, optionally named. */
+    spaceItems?: SpaceItem[];
     /** Villa / luxury villa: the plot the building stands on, in m². */
     landArea?: number;
     /** Villa / luxury villa: how much of that plot is built over, in m². */
@@ -404,6 +420,19 @@ export interface Property {
     netArea?: number;
     /** Parking: how the space is arranged. Absent on every other type. */
     parkingType?: ParkingType;
+    /** Homes: hallways / corridors. (Mirrors src/shared/types/property.types.ts.) */
+    hallways?: number;
+    /** Homes: balconies, and their combined area in m². */
+    balconies?: number;
+    balconyArea?: number;
+    /** Homes and premises: terraces, and their combined area in m². */
+    terraces?: number;
+    terraceArea?: number;
+    /** Homes and premises: basement / cellar rooms, and their combined area in m². */
+    basementRooms?: number;
+    basementArea?: number;
+    /** Homes and premises: combined area of the included parking spots, in m². */
+    parkingArea?: number;
     floorNumber?: number;
     totalFloors?: number;
     floorplanUrl?: string;
@@ -567,12 +596,19 @@ export interface Filters {
     viewType: ViewType;
     energyRating: EnergyRating;
     hasBalcony: boolean | null;
+    /** Absent on searches saved before it existed: read as null. */
+    hasTerrace?: boolean | null;
+    hasBasement?: boolean | null;
     hasGarden: boolean | null;
     hasElevator: boolean | null;
     hasSecurity: boolean | null;
     hasAirConditioning: boolean | null;
     hasPool: boolean | null;
     petsAllowed: boolean | null;
+    /** Optional: only listings with a terrace. Unset in filters saved before it existed. */
+    hasTerrace?: boolean | null;
+    /** Optional: only listings with a basement / cellar. Unset in filters saved before it existed. */
+    hasBasement?: boolean | null;
     has360Tour: boolean | null; // Filter for properties with 360 virtual tour
     hasDiscount: boolean | null; // Filter for properties with price reduction
     hasPriceIncrease: boolean | null; // Filter for properties with price increase
@@ -628,11 +664,15 @@ export const initialFilters: Filters = {
     viewType: 'any',
     energyRating: 'any',
     hasBalcony: null,
+    hasTerrace: null,
+    hasBasement: null,
     hasGarden: null,
     hasElevator: null,
     hasSecurity: null,
     hasAirConditioning: null,
     hasPool: null,
+    hasTerrace: null,
+    hasBasement: null,
     petsAllowed: null,
     has360Tour: null,
     hasDiscount: null,
@@ -712,6 +752,8 @@ export interface AiSearchQuery {
     energyRating?: Exclude<EnergyRating, 'any'>;
     orientation?: Exclude<Orientation, 'any'>;
     hasBalcony?: boolean;
+    hasTerrace?: boolean;
+    hasBasement?: boolean;
     hasGarden?: boolean;
     hasElevator?: boolean;
     hasSecurity?: boolean;

@@ -13,6 +13,13 @@ export const applyFilterChange = <K extends keyof Filters>(filters: Filters, key
     ...(key === 'beds' ? { maxBeds: null } : {}),
 });
 
+/** `filters` with several fields changed at once, each by the rules of `applyFilterChange`. */
+export const applyFilterPatch = (filters: Filters, patch: Partial<Filters>): Filters =>
+    (Object.keys(patch) as (keyof Filters)[]).reduce(
+        (next, key) => applyFilterChange(next, key, patch[key] as Filters[typeof key]),
+        filters,
+    );
+
 /** How a bedroom option reads: "2" when exactly two are asked for, "2–3" for a range, else "2+". */
 export const bedroomOptionLabel = (n: number, filters: Pick<Filters, 'beds' | 'maxBeds'>): string => {
     const max = filters.maxBeds ?? null;

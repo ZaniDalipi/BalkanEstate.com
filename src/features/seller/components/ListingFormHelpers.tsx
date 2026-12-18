@@ -8,6 +8,20 @@ import type { ParkingType } from '@/shared/property/typeAttributes';
 import { Button } from '@/components/ui/liquid-glass-button';
 import { hasHabitableInterior } from '@/shared/constants/propertyTypes';
 import { validateListingTimes } from '../utils/listingTimes';
+import {
+    EMPTY_EXTRA_SPACES,
+    EXTRA_SPACE_FIELDS,
+    pickExtraSpaces,
+    type ExtraSpaceValues,
+} from '../domain/extraSpaces';
+import { validateSpaceItem } from '@/shared/utils/validation';
+import {
+    rowsForKind,
+    spaceItemErrorKey,
+    spaceKindsForType,
+    SPACE_FORM_FIELDS,
+    type SpaceFormItem,
+} from '../domain/spaceItems';
 
 // --- Types ---
 
@@ -21,7 +35,11 @@ export type Step = 'init' | 'loading' | 'form' | 'preview' | 'floorplan' | 'paym
 export const SUCCESS_REDIRECT_MS = 4500;
 export type Mode = 'ai' | 'manual';
 
-export interface ListingData {
+/**
+ * Balconies, terraces, basement, hallways and the parking area are held under
+ * the API's own names (see `extraSpaces`), so they need no renaming anywhere.
+ */
+export interface ListingData extends ExtraSpaceValues {
     propertyId: string;
     title: string;
     listingType: ListingType;
@@ -53,6 +71,8 @@ export interface ListingData {
     /** 0 = not chosen yet; only read when under construction. */
     expected_completion_year: number;
     parking_spots: number;
+    /** Each balcony, terrace, basement room and parking spot, optionally named. */
+    spaceItems: SpaceFormItem[];
     specialFeatures: string[];
     materials: string[];
     amenities: string[];
@@ -115,6 +135,7 @@ export interface FloorPlanDraft extends ImageData {
 }
 
 export const initialListingData: ListingData = {
+    ...EMPTY_EXTRA_SPACES,
     propertyId: '',
     title: '',
     listingType: 'sale',
@@ -140,6 +161,7 @@ export const initialListingData: ListingData = {
     constructionStatus: 'ready',
     expected_completion_year: 0,
     parking_spots: 0,
+    spaceItems: [],
     specialFeatures: [],
     materials: [],
     amenities: [],
@@ -231,7 +253,9 @@ export const FIELD_ERROR_ORDER = [
     'landArea', 'buildingArea', 'grossArea', 'netArea',
     'bedrooms', 'bathrooms', 'livingRooms', 'kitchens', 'diningRooms',
     'toilets', 'storageRooms', 'offices', 'openPlanArea',
-    'parkingType', 'parking_spots',
+    'hallways', 'parkingType',
+    'balconies', 'balconyArea', 'terraces', 'terraceArea',
+    'basementRooms', 'basementArea', 'parking_spots', 'parkingArea',
     'totalFloors', 'floorNumber', 'hasElevator',
     'expectedCompletionYear',
     'checkInTime', 'checkOutTime', 'visitAvailability',
@@ -263,6 +287,8 @@ export const ATTRIBUTE_FIELDS: Record<string, string> = {
     parkingType: 'parkingType',
     floorNumber: 'floorNumber',
     totalFloors: 'totalFloors',
+    // Held under their API names, so each is its own form field.
+    ...Object.fromEntries(EXTRA_SPACE_FIELDS.map((field) => [field, field])),
 };
 
 /**
@@ -360,11 +386,6 @@ export const validateListing = (
                 errors.totalFloors = t('newListing:validation.apartmentTotalFloors', 'For apartments, please enter the total number of floors (1 or greater).');
             }
         }
-        if (listingData.propertyType === 'apartment' && listingData.hasElevator === undefined) {
-            // Asked of apartments only: a commercial unit is as often a street-level
-            // shopfront as a floor in an office block, so "lift or not" has no answer to force.
-            errors.hasElevator = t('newListing:validation.apartmentElevator', 'For apartments, please specify whether there is a lift/elevator (Yes or No).');
-        }
         if (STANDALONE_TYPES.has(listingData.propertyType)
             && (!listingData.totalFloors || listingData.totalFloors < 1)) {
             errors.totalFloors = t('newListing:validation.houseTotalFloors', 'For houses and villas, please enter the total number of floors (1 or greater).');
@@ -407,6 +428,7 @@ export const validateListing = (
         parkingType: listingData.parkingType,
         floorNumber: listingData.floorNumber,
         totalFloors: listingData.totalFloors,
+        ...pickExtraSpaces(listingData),
     });
     if (!attributes.isValid) {
         const message = attributes.error ?? t(
@@ -418,6 +440,20 @@ export const validateListing = (
         // — since `propertyType` is not in `FIELD_ERROR_ORDER` — the summary
         // dialog came up naming nothing at all.
         errors[ATTRIBUTE_FIELDS[attributes.attribute ?? ''] ?? 'propertyType'] = message;
+    }
+
+    // Each named balcony, terrace, basement room or parking spot.
+    for (const kind of spaceKindsForType(listingData.propertyType)) {
+        const { count, area } = SPACE_FORM_FIELDS[kind];
+        rowsForKind(listingData.spaceItems, kind, listingData[count], listingData[area]).forEach((row, index) => {
+            const check = validateSpaceItem(row);
+            if (!check.isValid) {
+                errors[spaceItemErrorKey(kind, index)] = t(
+                    `seller:createListing.spaces.errors.${check.code}`,
+                    check.error ?? 'Please check this space.',
+                );
+            }
+        });
     }
 
     // Check-in / check-out and viewing hours: real 24-hour times, in order.

@@ -106,7 +106,11 @@
     "cancelConfirmYes": "Da, anulează",
     "cancelConfirmNo": "Continuă verificarea",
     "failed": "Preluarea anunțurilor nu a reușit.",
-    "emptyNewOnly": "Toate anunțurile din această sursă sunt deja importate sau în ciornele tale."
+    "emptyNewOnly": "Toate anunțurile din această sursă sunt deja importate sau în ciornele tale.",
+    "stop": "Oprește",
+    "stopping": "Se oprește…",
+    "stopAria": "Oprește preluarea de la {{name}}",
+    "stopFailed": "Preluarea nu a putut fi oprită — încă rulează. Încearcă din nou."
   },
   "adapter": {
     "rss": "Flux RSS / Atom",

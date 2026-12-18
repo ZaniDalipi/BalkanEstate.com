@@ -7,15 +7,16 @@ import {
   deleteFile,
 } from '../controllers/fileController';
 import { protect } from '../middleware/auth';
-import { generalRateLimiter, mutationRateLimiter } from '../middleware/security';
+import { mutationRateLimiter } from '../middleware/security';
 
 const router = express.Router();
 
 // All file access routes require authentication
 router.use(protect);
 
-// Read operations: general rate limit (500 req / 15 min in prod)
-// Write/delete operations: mutation rate limit (100 req / 15 min in prod)
+// Read operations: covered by the general /api limiter (server.ts) — adding it
+// again here would count every request twice.
+// Write/delete operations: mutation rate limit
 
 /**
  * @swagger
@@ -48,7 +49,7 @@ router.use(protect);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.get('/my', generalRateLimiter, getMyFiles);
+router.get('/my', getMyFiles);
 
 /**
  * @swagger
@@ -78,7 +79,7 @@ router.get('/my', generalRateLimiter, getMyFiles);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.post('/signed-urls', generalRateLimiter, getBatchSignedUrls);
+router.post('/signed-urls', getBatchSignedUrls);
 
 /**
  * @swagger
@@ -109,11 +110,11 @@ router.post('/signed-urls', generalRateLimiter, getBatchSignedUrls);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.get('/signed-url/{*publicId}', generalRateLimiter, getSignedUrl);
+router.get('/signed-url/{*publicId}', getSignedUrl);
 
 // Redirects to a short-lived link after the same ownership check. Stored as
 // the URL of R2 private documents, so a plain link opens them.
-router.get('/open/{*publicId}', generalRateLimiter, openFile);
+router.get('/open/{*publicId}', openFile);
 
 /**
  * @swagger

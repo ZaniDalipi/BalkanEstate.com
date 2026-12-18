@@ -16,7 +16,7 @@ const monthLabel = (iso: string, lang: string) => new Date(iso).toLocaleDateStri
  * "Construction timeline": milestones down a line, done ones ticked, the first
  * one still to come marked as next; a milestone's photo opens full screen.
  */
-export const ConstructionTimeline: React.FC<{ milestones: ResidenceMilestone[]; index: string }> = ({ milestones, index }) => {
+export const ConstructionTimeline: React.FC<{ milestones: ResidenceMilestone[]; index: string; developmentId?: string }> = ({ milestones, index, developmentId }) => {
   const { t, i18n } = useTranslation('developments');
   const [photo, setPhoto] = useState<string | null>(null);
   if (milestones.length === 0) return null;
@@ -68,7 +68,7 @@ export const ConstructionTimeline: React.FC<{ milestones: ResidenceMilestone[]; 
           );
         })}
       </ol>
-      {photo && <ResidencePhotoViewer photos={[photo]} start={0} onClose={() => setPhoto(null)} />}
+      {photo && <ResidencePhotoViewer photos={[photo]} developmentId={developmentId} start={0} onClose={() => setPhoto(null)} />}
     </section>
   );
 };

@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { JOB_CANCELLED_CODE, JobCancelledError } from './jobCancellation';
+import { type CancelReason, JobCancelledError } from './jobCancellation';
 
 /**
  * Background jobs for a listing source: work that takes minutes (fetching a
@@ -38,11 +38,12 @@ export interface JobStore<P, R> {
   /** A job is running for this source on this server. */
   isRunning: (sourceId: string) => boolean;
   /**
-   * Stop the job running for this source (its feed was deleted): it is
-   * failed at once with code FEED_JOB_CANCELLED, and its signal is aborted
-   * so the work stops before its next request. Returns how many were stopped.
+   * Stop the job running for this source: it is failed at once (code
+   * FEED_JOB_CANCELLED when the feed was deleted, FEED_FETCH_STOPPED when its
+   * owner stopped it), and its signal is aborted with the reason so the work
+   * stops before its next request. Returns how many were stopped.
    */
-  cancel: (sourceId: string) => number;
+  cancel: (sourceId: string, reason?: CancelReason) => number;
 }
 
 export const createJobStore = <P, R>(initialProgress: () => P): JobStore<P, R> => {
@@ -110,14 +111,14 @@ export const createJobStore = <P, R>(initialProgress: () => P): JobStore<P, R> =
     return false;
   };
 
-  const cancel: JobStore<P, R>['cancel'] = (sourceId) => {
+  const cancel: JobStore<P, R>['cancel'] = (sourceId, why = 'deleted') => {
     let stopped = 0;
     for (const [jobId, job] of jobs) {
       if (job.status !== 'running' || job.sourceId !== sourceId) continue;
-      controllers.get(jobId)?.abort();
+      controllers.get(jobId)?.abort(why);
       controllers.delete(jobId);
-      const reason = new JobCancelledError();
-      jobs.set(jobId, { ...job, status: 'failed', error: reason.message, errorCode: JOB_CANCELLED_CODE, finishedAt: Date.now() });
+      const reason = new JobCancelledError(why);
+      jobs.set(jobId, { ...job, status: 'failed', error: reason.message, errorCode: reason.code, finishedAt: Date.now() });
       stopped++;
     }
     return stopped;

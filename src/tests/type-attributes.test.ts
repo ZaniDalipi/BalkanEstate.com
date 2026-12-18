@@ -3,6 +3,7 @@ import {
   ALL_PROPERTY_TYPES,
   PARKING_TYPES,
   TYPE_ATTRIBUTES,
+  attributeEntries,
   attributesForType,
   colorForType,
   isParkingType,
@@ -12,6 +13,7 @@ import {
 } from '@/shared/property/typeAttributes';
 import { validateTypeAttributes, MAX_ATTRIBUTE_COUNT } from '@/shared/utils/validation';
 import { typeLabel } from '@/shared/constants/propertyTypes';
+import { resolveTotalArea } from '@/shared/property/area';
 
 /** Stand-in for i18next: returns the fallback, which is what a missing key does. */
 const translate = (_key: string, fallback?: string) => fallback ?? _key;
@@ -168,5 +170,62 @@ describe('validateTypeAttributes', () => {
     expect(isParkingType('underground')).toBe(true);
     expect(isParkingType('helipad')).toBe(false);
     expect(isParkingType(undefined)).toBe(false);
+  });
+});
+
+describe('parking spots that come with a home', () => {
+  it.each(['house', 'apartment', 'villa', 'luxury-villa', 'commercial'] as const)(
+    'asks a %s how many parking spots it has',
+    (type) => expect(typeHasAttribute(type, 'parking')).toBe(true),
+  );
+
+  it('keeps an apartment\'s parking spots on the way to the API', () => {
+    expect(stripAttributesForType('apartment', { parking: 2 })).toEqual({ parking: 2 });
+  });
+
+  it('shows the spots on the listing, and nothing when there are none', () => {
+    const shown = (parking: number) =>
+      attributeEntries({ propertyType: 'apartment', parking }).map((e) => e.attribute);
+    expect(shown(2)).toContain('parking');
+    expect(shown(0)).not.toContain('parking');
+  });
+});
+
+
+describe('balconies, terraces, basement and hallways', () => {
+  it('asks a home about each of them, with an area for each space', () => {
+    for (const type of ['house', 'apartment', 'villa', 'luxury-villa'] as const) {
+      for (const attribute of [
+        'hallways', 'balconies', 'balconyArea', 'terraces', 'terraceArea',
+        'basementRooms', 'basementArea', 'parkingArea',
+      ] as const) {
+        expect(typeHasAttribute(type, attribute), `${type}.${attribute}`).toBe(true);
+      }
+    }
+  });
+
+  it('gives premises a terrace and a basement, but no balconies', () => {
+    expect(typeHasAttribute('commercial', 'terraceArea')).toBe(true);
+    expect(typeHasAttribute('commercial', 'basementArea')).toBe(true);
+    expect(typeHasAttribute('commercial', 'balconies')).toBe(false);
+  });
+
+  it('keeps them off a parking space and a plot of land', () => {
+    expect(typeHasAttribute('parking', 'terraces')).toBe(false);
+    expect(typeHasAttribute('parking', 'parkingArea')).toBe(false);
+    expect(typeHasAttribute('land', 'basementArea')).toBe(false);
+  });
+
+  it('accepts a fractional area but only whole counts', () => {
+    expect(validateTypeAttributes('apartment', { terraceArea: 24.5 })).toEqual({ isValid: true });
+    expect(validateTypeAttributes('apartment', { balconies: 1.5 }).isValid).toBe(false);
+  });
+
+  it('bounds a space area by the area limit, not the room-count limit', () => {
+    expect(validateTypeAttributes('house', { basementArea: 1500 })).toEqual({ isValid: true });
+  });
+
+  it('never takes a basement or terrace as the size of the home', () => {
+    expect(resolveTotalArea({ propertyType: 'apartment', netArea: 60, basementArea: 90, terraceArea: 40 })).toBe(60);
   });
 });

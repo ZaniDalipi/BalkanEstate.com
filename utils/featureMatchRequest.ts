@@ -7,7 +7,7 @@ import type { Filters } from '../types';
  */
 
 export const TEXT_BACKED_FLAGS = [
-    'hasBalcony', 'hasGarden', 'hasElevator', 'hasSecurity',
+    'hasBalcony', 'hasTerrace', 'hasBasement', 'hasGarden', 'hasElevator', 'hasSecurity',
     'hasAirConditioning', 'hasPool', 'petsAllowed',
 ] as const;
 

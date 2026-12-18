@@ -26,7 +26,7 @@ const PreviewFetchProgress: React.FC<PreviewFetchProgressProps> = ({ fetching, v
   return (
     <div className="min-w-0 w-full">
       {variant === 'banner' && (
-        <span className="block text-xs text-violet-900 font-medium tabular-nums truncate" role="status">
+        <span className="block text-xs text-violet-900 font-medium tabular-nums break-words" role="status">
           {label}
         </span>
       )}

@@ -310,6 +310,14 @@ const healthHandler = (_req: Request, res: Response) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
+    // Which build is running, so a deploy can be checked from outside.
+    commit: (
+      process.env.RENDER_GIT_COMMIT ||
+      process.env.RAILWAY_GIT_COMMIT_SHA ||
+      process.env.SOURCE_COMMIT ||
+      process.env.GIT_COMMIT ||
+      'unknown'
+    ).slice(0, 7),
   });
 };
 app.get('/health', healthHandler);

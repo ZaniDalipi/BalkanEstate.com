@@ -19,7 +19,8 @@
 import { foldText, tokenizeQuery } from './text';
 
 export type ParsedListingType = 'sale' | 'rent';
-export type ParsedPropertyType = 'house' | 'apartment' | 'villa' | 'luxury-villa' | 'land' | 'other';
+export type ParsedPropertyType =
+  | 'house' | 'apartment' | 'villa' | 'luxury-villa' | 'land' | 'commercial' | 'parking' | 'other';
 
 export interface QueryIntent {
   listingType?: ParsedListingType;
@@ -34,6 +35,8 @@ export interface QueryIntent {
   hasGarden?: boolean;
   hasParking?: boolean;
   hasBalcony?: boolean;
+  hasTerrace?: boolean;
+  hasBasement?: boolean;
   furnished?: boolean;
   seaView?: boolean;
 }
@@ -68,6 +71,21 @@ const PROPERTY_TYPE_WORDS: [RegExp, ParsedPropertyType][] = [
   [/\blands?\b|\bplots?\b|\bparcels?\b|\bterrain\b|\btoka\b|\bzemljiste\b/gi, 'land'],
 ];
 
+/**
+ * Premises are read only when the sentence names no home or land: "apartment
+ * with an office" is still an apartment.
+ */
+const COMMERCIAL_WORDS =
+  /\bcommercial\b|\boffices?\b|\bshops?\b|\bretail\b|\bpremises\b|\blokal\w*\b|\bposlovn\w*\s+prostor\w*\b|\bdyqan\w*\b|\bzyr[eë]\w*/gi;
+
+/**
+ * A garage or parking space is the thing searched for only when the sentence
+ * starts with it ("garage in Tirana", "parking space for sale"); anywhere
+ * else it is a feature of a home ("flat with parking").
+ */
+const PARKING_TYPE_START =
+  /^\s*(?:garages?|garaz\w*|garaž\w*|garazh\w*|parking\s+(?:spaces?|spots?|places?|lots?|mjest\w*|mest\w*|vend\w*)|parking\b|parkim\w*\s+vend\w*)/i;
+
 const LISTING_TYPE_WORDS: [RegExp, ParsedListingType][] = [
   [/\bfor\s+rent\b|\bto\s+rent\b|\brentals?\b|\brenting\b|\bqira\b|\bnajam\b/gi, 'rent'],
   [/\bfor\s+sale\b|\bto\s+buy\b|\bbuying\b|\bshitje\b|\bprodaja\b/gi, 'sale'],
@@ -77,7 +95,9 @@ const FEATURE_WORDS: [RegExp, keyof QueryIntent][] = [
   [/\bpools?\b|\bswimming\s+pool\b|\bpiscina\b|\bbazen\b/gi, 'hasPool'],
   [/\bgardens?\b|\byards?\b|\bkopsht\b|\bdvorist\w*\b/gi, 'hasGarden'],
   [/\bparking\b|\bgarage\b|\bparkim\b/gi, 'hasParking'],
-  [/\bbalcon(?:y|ies)\b|\bterrace\b|\bballkon\b/gi, 'hasBalcony'],
+  [/\bbalcon(?:y|ies)\b|\bballkon\w*|\bbalkon\w*/gi, 'hasBalcony'],
+  [/\bterrac(?:e|es)\b|\bteras[ae]\b|\btarrac[a-zë]*/gi, 'hasTerrace'],
+  [/\bbasements?\b|\bcellars?\b|\bpodrum\w*|\bbodrum\w*/gi, 'hasBasement'],
   [/\bfurnished\b|\bmobiluar\b|\bnamjesten\w*\b/gi, 'furnished'],
   [/\bsea\s*views?\b|\bseafront\b|\bbeachfront\b|\bpamje\s+nga\s+deti\b/gi, 'seaView'],
 ];
@@ -231,7 +251,27 @@ export const parseSearchQuery = (raw: string): ParsedQuery => {
     });
   }
 
+  // Garages and premises: only when nothing else names the type.
+  let parkingIsTheType = false;
+  if (!intent.propertyType) {
+    const start = PARKING_TYPE_START.exec(raw);
+    if (start) {
+      intent.propertyType = 'parking';
+      parkingIsTheType = true;
+      take(start);
+    }
+  }
+  if (!intent.propertyType) {
+    scan(COMMERCIAL_WORDS, () => {
+      intent.propertyType = 'commercial';
+      return true;
+    });
+  }
+
   for (const [pattern, feature] of FEATURE_WORDS) {
+    // A garage searched for is not "a home with parking": some have no
+    // counted spaces at all, and asking for one would hide them.
+    if (feature === 'hasParking' && parkingIsTheType) continue;
     scan(pattern, () => {
       (intent as Record<string, unknown>)[feature] = true;
       return true;

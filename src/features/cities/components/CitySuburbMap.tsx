@@ -33,6 +33,7 @@ import { tessellateDistricts } from '../utils/districtTessellation';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 import { useTranslation } from 'react-i18next';
+import { SUBURB_MAP_HEIGHT } from './suburbMapHeight';
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface CitySuburbMapProps {
@@ -432,7 +433,7 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
 
   if (!suburbs.length) {
     return (
-      <div className="h-64 sm:h-80 lg:h-[500px] flex items-center justify-center bg-neutral-100 rounded-xl">
+      <div className={`${SUBURB_MAP_HEIGHT} flex items-center justify-center bg-neutral-100 rounded-xl`}>
         <p className="text-neutral-400 text-sm">{t('exploreCities:ui.citySuburbMap.noSuburbDataAvailable', 'No suburb data available')}</p>
       </div>
     );
@@ -444,7 +445,7 @@ const CitySuburbMap: React.FC<CitySuburbMapProps> = ({
 
   return (
     <div
-      className="relative rounded-xl overflow-hidden shadow-md border border-neutral-100 h-64 sm:h-80 md:h-[420px] lg:h-[520px]"
+      className={`relative rounded-xl overflow-hidden shadow-md border border-neutral-100 ${SUBURB_MAP_HEIGHT}`}
     >
       {/* Price-mode toggle */}
       {hasOfficialData && (

@@ -31,3 +31,17 @@ describe('applyFilterChange', () => {
         expect(applyFilterChange(exact, 'baths', 2)).toMatchObject({ beds: 2, maxBeds: 2, baths: 2 });
     });
 });
+
+describe('applyFilterPatch', () => {
+    it('changes several fields in one go, so a price range is one search', async () => {
+        const { applyFilterPatch } = await import('@/utils/bedroomFilter');
+        const next = applyFilterPatch({ ...initialFilters, minPrice: 5 }, { minPrice: 100_000, maxPrice: 300_000 });
+        expect(next.minPrice).toBe(100_000);
+        expect(next.maxPrice).toBe(300_000);
+    });
+
+    it('keeps the rule that a hand-picked bedroom count drops any maximum', async () => {
+        const { applyFilterPatch } = await import('@/utils/bedroomFilter');
+        expect(applyFilterPatch({ ...initialFilters, beds: 2, maxBeds: 3 }, { beds: 1 }).maxBeds).toBeNull();
+    });
+});

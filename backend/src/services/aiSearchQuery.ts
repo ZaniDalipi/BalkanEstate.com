@@ -39,7 +39,7 @@ const POSITIVE_KEYS = [
 const NON_NEGATIVE_KEYS = ['minFloorNumber', 'maxFloorNumber'] as const;
 
 const BOOLEAN_KEYS = [
-  'hasBalcony', 'hasGarden', 'hasElevator', 'hasSecurity', 'hasAirConditioning',
+  'hasBalcony', 'hasTerrace', 'hasBasement', 'hasGarden', 'hasElevator', 'hasSecurity', 'hasAirConditioning',
   'hasPool', 'petsAllowed', 'has360Tour', 'hasDiscount', 'hasOpenHouse', 'hasAuction',
 ] as const;
 
@@ -94,7 +94,9 @@ export const AI_SEARCH_QUERY_SCHEMA = {
     viewType: choice('viewType', 'View, when it is one of these.'),
     orientation: choice('orientation', 'Direction the property faces.'),
     energyRating: choice('energyRating', 'Energy rating.'),
-    hasBalcony: bool('Balcony or terrace.'),
+    hasBalcony: bool('Balcony.'),
+    hasTerrace: bool('Terrace or veranda.'),
+    hasBasement: bool('Basement or cellar.'),
     hasGarden: bool('Garden or yard.'),
     hasElevator: bool('Elevator.'),
     hasSecurity: bool('Security / guarded building.'),
@@ -135,7 +137,8 @@ export const AI_SEARCH_RULES = `
         - View: sea/mountain/city/park/garden/street go in viewType. Any other view ("panoramic view", "lake view") goes in amenities.
         - Energy rating "A+" → energyRating "A+".
         - Distances: "less than 500 m from a school" → maxDistanceToSchool 0.5 (always km). "near the sea / walking distance to the beach" → maxDistanceToSea 1. "close to the centre" → maxDistanceToCenter 2.
-        - Yes/no features use their field (hasBalcony, hasGarden, hasElevator, hasSecurity, hasAirConditioning, hasPool, petsAllowed, has360Tour). "no pets" → petsAllowed false.
+        - A garage or parking space as the thing wanted ("garage in Tirana", "parking spot for sale") → propertyType "parking", not minParking. An office, shop or business premises ("poslovni prostor", "lokal", "dyqan") → propertyType "commercial".
+        - Yes/no features use their field (hasBalcony, hasTerrace, hasBasement, hasGarden, hasElevator, hasSecurity, hasAirConditioning, hasPool, petsAllowed, has360Tour). "no pets" → petsAllowed false.
         - "open house", "dita e hapur", "dan otvorenih vrata" → hasOpenHouse true. "auction", "ankand", "aukcija", "licitacija", "търг", "δημοπρασία", "licitație" → hasAuction true. Only set these when asked for.
         - Anything else the listing must have (fireplace, sauna, jacuzzi, gym, storage, wine cellar, panoramic view, floor heating, smart home, duplex, penthouse, sea view from the terrace, ...) → amenities. Each entry is ONE requirement written as "english term|translations" in Albanian, Serbian/Croatian/Bosnian, Macedonian, Bulgarian, Greek and Romanian, separated by "|", so listings written in any of those languages are found. Use short stems that appear in listing text ("ngrohje në dysheme", not a whole sentence).
         - Read the WHOLE message, including every comma-separated item, and map each one. Before answering, check each requirement the user wrote has a home in searchQuery.

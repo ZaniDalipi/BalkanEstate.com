@@ -26,6 +26,9 @@ vi.mock('react-i18next', () => ({
         i18n: { language: 'en', changeLanguage: vi.fn() },
     }),
     Trans: ({ children }: { children?: React.ReactNode }) => children,
+    // Imported by the app's i18n setup, which the form now reaches through
+    // shared modules; the plugin is never initialised in this test.
+    initReactI18next: { type: '3rdParty', init: () => {} },
 }));
 
 // The map picker pulls in the Google Maps loader, which has nothing to do
@@ -135,5 +138,25 @@ describe('every other type asks for its own measurements', () => {
             if (areaBoxes.length > generic.length) expect(generic, propertyType).toEqual([]);
             unmount();
         }
+    });
+});
+
+describe('the spaces that come with a home are asked in their own section', () => {
+    it('asks an apartment about hallways, balcony, terrace, basement and parking', () => {
+        renderFormFor('apartment');
+        expect(screen.getByLabelText('Hallways')).toBeTruthy();
+        for (const question of ['No balcony', 'No terrace', 'No basement', 'No parking']) {
+            expect(screen.getByRole('radio', { name: question })).toBeTruthy();
+        }
+    });
+
+    it('does not add their areas to the boxes a seller must fill before answering', () => {
+        const { areaBoxes } = renderFormFor('house');
+        expect(areaBoxes).toEqual(['Land (m²)', 'Building (m²)']);
+    });
+
+    it('asks a plot of land about none of them', () => {
+        renderFormFor('land');
+        expect(screen.queryByRole('radiogroup')).toBeNull();
     });
 });

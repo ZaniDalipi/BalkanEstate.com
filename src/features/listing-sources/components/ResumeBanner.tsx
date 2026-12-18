@@ -10,7 +10,7 @@ interface Props {
 }
 
 const BUTTON =
-  'min-h-[44px] sm:min-h-0 shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700';
+  'min-h-11 pointer-fine:min-h-0 w-full @md:w-auto shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700';
 
 /** "Stopped at 340 of 872 — Continue": what a cut-off fetch or import left to do. */
 const ResumeBanner: React.FC<Props> = ({ offers, onContinueFetch, onContinueImport }) => {

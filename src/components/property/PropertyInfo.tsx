@@ -14,6 +14,8 @@ import { optimizeImageUrl } from '../../../config/mediaConfig';
 import { formatPrice } from '../../../utils/currency';
 import { getPriceReductionInfo } from '../../../utils/priceUtils';
 import { DetailItem } from './PropertyCommon';
+import { SpaceItemsList } from './SpaceItemsList';
+import { attributesShownBySpaceGroups } from '@/src/shared/property/spaceItems';
 import { SpecIllustration, SoftIcon, NavPicture, type SpecIllustrationName, type SoftIconName } from '@/src/shared/illustrations';
 import { useAppContext } from '../../../context/AppContext';
 import { BALKAN_COUNTRIES } from '../../../constants/countries';
@@ -136,8 +138,10 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
   const detailAttributes = useMemo(
     () => {
       const shownAbove = new Set(headlineStats.map(({ attribute }) => attribute));
+      // Counts and areas the grouped spaces card below already gives.
+      const shownBelow = attributesShownBySpaceGroups(property.spaceItems);
       return attributeEntries(property as unknown as Record<string, unknown>)
-        .filter(({ attribute }) => !shownAbove.has(attribute));
+        .filter(({ attribute }) => !shownAbove.has(attribute) && !shownBelow.has(attribute));
     },
     [property, headlineStats],
   );
@@ -645,6 +649,8 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
             </div>
           )}
         </div>
+
+        <SpaceItemsList items={property.spaceItems} />
 
         {/* Special Features & Materials */}
         {((Array.isArray(property.specialFeatures) && property.specialFeatures.length > 0) ||

@@ -181,7 +181,17 @@
     "floorPlanFloorsHint": "{{count}} floors · photos marked on the plan",
     "listingType": "Listing",
     "forRent": "For Rent",
-    "forSale": "For Sale"
+    "forSale": "For Sale",
+    "hallways": "Hallways",
+    "balconies": "Balconies",
+    "balconyArea": "Balcony area",
+    "terraces": "Terraces",
+    "terraceArea": "Terrace area",
+    "basementRooms": "Basement rooms",
+    "basementArea": "Basement area",
+    "parkingArea": "Parking area",
+    "spaceItems": "Balconies, terraces, basement & parking",
+    "spaceTotal": "{{area}} m² in total"
   },
   "distances": {
     "title": "Distances",

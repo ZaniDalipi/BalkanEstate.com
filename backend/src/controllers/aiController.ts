@@ -15,6 +15,7 @@ import {
 import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
 import { getRoomStyle } from '../data/roomStyles';
 import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
+import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedPhotoSource';
 
 function getNextMonthStart(): Date {
   const d = new Date();
@@ -277,11 +278,55 @@ export const aiChat = async (req: Request, res: Response): Promise<void> => {
 /**
  * POST /api/ai/restyle-room
  * Restyle a listing's room photo into a chosen interior design style.
- * Expects JSON body { imageUrl, style }. The image is fetched server-side
- * (restricted to our own photo hosts) and sent to Gemini's image model.
+ * Expects JSON body { imageUrl, style, propertyId? | developmentId? | draftId? }. The image is fetched
+ * server-side and sent to Gemini's image model: our own stored photos (R2 or
+ * Cloudinary), or an external photo of a listing (`propertyId`), development
+ * (`developmentId`) or the user's import draft (`draftId`), fetched on demand
+ * and never stored.
  */
 const MAX_RESTYLE_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
 const RESTYLE_MAX_EDGE = 1600;
+
+/** Host of a URL for logs (never the full URL), or '?' */
+const safeHost = (url: string): string => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return '?';
+  }
+};
+
+type OwnPhotoResult = { ok: true; buffer: Buffer } | { ok: false; message: string };
+
+/** Fetch one of our own stored photos (R2 / Cloudinary original). */
+const fetchOwnPhoto = async (originalUrl: string): Promise<OwnPhotoResult> => {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15_000);
+    const upstream = await fetch(originalUrl, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'BalkanEstate/1.0 (+https://balkanestateai.com)' },
+    });
+    clearTimeout(timeout);
+
+    if (!upstream.ok) {
+      apiLogger.warn(`Restyle source fetch returned ${upstream.status} for ${originalUrl}`);
+      return { ok: false, message: 'Could not fetch the source image.' };
+    }
+    const mime = (upstream.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    if (!mime.startsWith('image/')) {
+      return { ok: false, message: 'imageUrl does not point to an image.' };
+    }
+    const arrayBuffer = await upstream.arrayBuffer();
+    if (arrayBuffer.byteLength > MAX_RESTYLE_IMAGE_BYTES) {
+      return { ok: false, message: 'Source image is too large (max 10 MB).' };
+    }
+    return { ok: true, buffer: Buffer.from(arrayBuffer) };
+  } catch (fetchErr) {
+    apiLogger.error('Error fetching source image for restyle:', fetchErr instanceof Error ? fetchErr.message : String(fetchErr));
+    return { ok: false, message: 'Could not fetch the source image.' };
+  }
+};
 
 export const restyleRoom = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -307,22 +352,24 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
       return;
     }
 
-    // SSRF guard: only our own stored photos — on R2, or listing photos still
-    // kept on Cloudinary. Fetch the full-size original, not the smaller size
+    // Our own stored photos — on R2, or listing photos still kept on
+    // Cloudinary — are fetched directly. Fetch the full-size original, not the smaller size
     // the browser shows; we resize it ourselves below.
     const originalUrl = imageUrl.startsWith('https://')
       ? originalMediaUrl(imageUrl) ?? originalR2PhotoUrl(imageUrl) ?? cloudinaryOriginalUrl(imageUrl)
       : null;
-    if (!originalUrl) {
-      res.status(400).json({ message: 'imageUrl must be a listing photo URL.' });
-      return;
-    }
+    // Anything else must be an external photo of a listing, development or
+    // the user's own import draft — checked below against the one named in
+    // the request, or against every listing when none is named.
+    const userId = (req.user as any)?._id;
+    const source = originalUrl
+      ? { kind: 'own' as const, url: originalUrl }
+      : { kind: 'external' as const, owner: photoOwnerFromBody(req.body, userId ? String(userId) : undefined) };
 
     // Enforce roomStyle monthly limit. Resolve the limit from the user's REAL
     // account status (agency/pro/buyer via embedded subscription, Subscription
     // doc, proSubscription, or the isSubscribed flag) — not just `isSubscribed`,
     // so paying/agency users are never wrongly capped at the free tier.
-    const userId = (req.user as any)?._id;
     let resolvedLimit: number = FREE_TIER_LIMITS.ROOM_STYLES;
     if (userId) {
       const user = await User.findById(userId);
@@ -345,51 +392,37 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
     }
 
     // Fetch the source image server-side.
+    let sourceBuffer: Buffer;
+    if (source.kind === 'own') {
+      const own = await fetchOwnPhoto(source.url);
+      if (own.ok === false) {
+        res.status(400).json({ message: own.message });
+        return;
+      }
+      sourceBuffer = own.buffer;
+    } else {
+      // An imported feed listing's photo: fetched from the source site, never stored.
+      const feed = await fetchFeedPhoto(imageUrl, source.owner);
+      if (feed.ok === false) {
+        apiLogger.warn(`Restyle refused (${feed.reason}) for ${source.owner.kind}${'id' in source.owner ? ` ${source.owner.id}` : ''} (host ${safeHost(imageUrl)})`);
+        res.status(feed.status).json({ message: feed.message, reason: feed.reason });
+        return;
+      }
+      sourceBuffer = feed.buffer;
+    }
+
+    // 1600px is plenty for the model and keeps the request small.
     let imageBase64: string;
-    let sourceMime: string;
+    const sourceMime = 'image/jpeg';
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15_000);
-      const upstream = await fetch(originalUrl, {
-        signal: controller.signal,
-        headers: { 'User-Agent': 'BalkanEstate/1.0 (+https://balkanestateai.com)' },
-      });
-      clearTimeout(timeout);
-
-      if (!upstream.ok) {
-        apiLogger.warn(`Restyle source fetch returned ${upstream.status} for ${originalUrl}`);
-        res.status(400).json({ message: 'Could not fetch the source image.' });
-        return;
-      }
-
-      sourceMime = (upstream.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-      if (!sourceMime.startsWith('image/')) {
-        res.status(400).json({ message: 'imageUrl does not point to an image.' });
-        return;
-      }
-
-      const arrayBuffer = await upstream.arrayBuffer();
-      if (arrayBuffer.byteLength > MAX_RESTYLE_IMAGE_BYTES) {
-        res.status(400).json({ message: 'Source image is too large (max 10 MB).' });
-        return;
-      }
-
-      // 1600px is plenty for the model and keeps the request small.
-      try {
-        const resized = await sharp(Buffer.from(arrayBuffer), { limitInputPixels: 50_000_000 })
-          .rotate()
-          .resize(RESTYLE_MAX_EDGE, RESTYLE_MAX_EDGE, { fit: 'inside', withoutEnlargement: true })
-          .jpeg({ quality: 88 })
-          .toBuffer();
-        imageBase64 = resized.toString('base64');
-        sourceMime = 'image/jpeg';
-      } catch {
-        res.status(400).json({ message: 'The source image could not be read.' });
-        return;
-      }
-    } catch (fetchErr) {
-      apiLogger.error('Error fetching source image for restyle:', fetchErr instanceof Error ? fetchErr.message : String(fetchErr));
-      res.status(400).json({ message: 'Could not fetch the source image.' });
+      const resized = await sharp(sourceBuffer, { limitInputPixels: 50_000_000 })
+        .rotate()
+        .resize(RESTYLE_MAX_EDGE, RESTYLE_MAX_EDGE, { fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 88 })
+        .toBuffer();
+      imageBase64 = resized.toString('base64');
+    } catch {
+      res.status(400).json({ message: 'The source image could not be read.' });
       return;
     }
 

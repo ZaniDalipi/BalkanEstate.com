@@ -60,11 +60,11 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
         <ResidenceFigures figures={story.figures} currency={currency} loading={unitsLoading} />
       </ResidenceStory>
 
-      {chapters.has('gallery') && <ResidenceGallery index={chapters.get('gallery') ?? ''} photos={story.photos} />}
+      {chapters.has('gallery') && <ResidenceGallery index={chapters.get('gallery') ?? ''} photos={story.photos} developmentId={development.id} />}
       {chapters.has('types') && <UnitMix index={chapters.get('types') ?? ''} rows={story.mix} currency={currency} onPick={pickType} />}
       <ProjectDetails index={chapters.get('details') ?? ''} development={development} buildings={buildings} figures={story.figures} currency={currency} />
       {chapters.has('specs') && <ResidenceSpecs index={chapters.get('specs') ?? ''} specs={development.specifications ?? []} />}
-      {chapters.has('timeline') && <ConstructionTimeline index={chapters.get('timeline') ?? ''} milestones={development.milestones ?? []} />}
+      {chapters.has('timeline') && <ConstructionTimeline index={chapters.get('timeline') ?? ''} milestones={development.milestones ?? []} developmentId={development.id} />}
       {chapters.has('payment') && (
         <PaymentPlanChapter index={chapters.get('payment') ?? ''} plan={development.paymentPlan} priceFrom={story.figures.priceFrom} currency={currency} />
       )}

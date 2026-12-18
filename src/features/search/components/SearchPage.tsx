@@ -30,6 +30,8 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import MapLoadingVeil from '@/src/features/map/components/MapLoadingVeil';
 import ListCollapseTab from '../splitView/ListCollapseTab';
 import MapSearchDock from '../splitView/MapSearchDock';
+import QuickFilterBar from '../quickFilters/QuickFilterBar';
+import { SALE_QUICK_TYPES } from '@/src/features/search/quickFilters/quickFilterTypes';
 import { useListCollapse } from '../splitView/useListCollapse';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass, splitMapPanelClass } from '../splitView/listCollapse';
 
@@ -121,6 +123,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         handleSearch,
         handleLocalFilterChange,
         handleResetFilters,
+        handleFiltersPatch,
         handleSortChange,
         handleSaveSearch,
         handleSaveSearchArea,
@@ -397,7 +400,11 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                     {showSplitView && (
                         <>
                             {/* The search box is in the list's header: folded away, the map gets its own. */}
-                            <MapSearchDock shown={listCollapse.collapsed} onReset={handleResetFilters}>
+                            <MapSearchDock
+                                shown={listCollapse.collapsed}
+                                onReset={handleResetFilters}
+                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoadingProperties ? null : listProperties.length} propertyTypes={SALE_QUICK_TYPES} />}
+                            >
                                 <SearchLocationBar
                                     filters={filters}
                                     properties={properties}

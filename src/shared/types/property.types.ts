@@ -1,3 +1,4 @@
+import type { SpaceItem } from '@/shared/property/spaceItems';
 import type { ParkingType } from '@/shared/property/typeAttributes';
 // Property domain types
 
@@ -229,6 +230,21 @@ export interface Property {
   netArea?: number;
   /** Parking: how the space is arranged. Absent on every other type. */
   parkingType?: ParkingType;
+  /** Homes: hallways / corridors. */
+  hallways?: number;
+  /** Homes: balconies, and their combined area in m². */
+  balconies?: number;
+  balconyArea?: number;
+  /** Homes and premises: terraces, and their combined area in m². */
+  terraces?: number;
+  terraceArea?: number;
+  /** Homes and premises: basement / cellar rooms, and their combined area in m². */
+  basementRooms?: number;
+  basementArea?: number;
+  /** Homes and premises: combined area of the included parking spots, in m². */
+  parkingArea?: number;
+  /** Each balcony, terrace, basement room and parking spot, optionally named. */
+  spaceItems?: SpaceItem[];
   floorNumber?: number;
   totalFloors?: number;
   floorplanUrl?: string;
@@ -357,6 +373,9 @@ export interface Filters {
   viewType: ViewType;
   energyRating: EnergyRating;
   hasBalcony: boolean | null;
+  /** Absent on searches saved before it existed: read as null. */
+  hasTerrace?: boolean | null;
+  hasBasement?: boolean | null;
   hasGarden: boolean | null;
   hasElevator: boolean | null;
   hasSecurity: boolean | null;
@@ -423,6 +442,8 @@ export const initialFilters: Filters = {
   viewType: 'any',
   energyRating: 'any',
   hasBalcony: null,
+  hasTerrace: null,
+  hasBasement: null,
   hasGarden: null,
   hasElevator: null,
   hasSecurity: null,

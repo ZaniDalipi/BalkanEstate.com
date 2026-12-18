@@ -160,7 +160,11 @@
       "diningRooms": "Blagovaonice",
       "toilets": "Zahodi (WC)",
       "storageRooms": "Spremišta",
-      "offices": "Ured / radna soba"
+      "offices": "Ured / radna soba",
+      "hasParking": "Parkiralište",
+      "parkingNone": "Bez parkirališta",
+      "parkingAvailable": "Ima parkiralište",
+      "hallways": "Hodnici"
     },
     "propertyFeatures": {
       "title": "Značajke nekretnine",
@@ -433,6 +437,52 @@
     },
     "ai": {
       "locationHint": "Dodavanje lokacije pomaže AI-ju izraditi preciznije opise specifične za lokaciju"
+    },
+    "spaces": {
+      "title": "Balkoni, terasa, podrum i parkiralište",
+      "hint": "Unesite koliko ih ima i njihovu ukupnu površinu u m².",
+      "areaLabel": "Ukupna površina (m²)",
+      "balcony": {
+        "label": "Balkon",
+        "none": "Bez balkona",
+        "has": "Ima balkone",
+        "count": "Balkoni",
+        "add": "Dodaj balkon",
+        "item": "Balkon {{n}}"
+      },
+      "terrace": {
+        "label": "Terasa",
+        "none": "Bez terase",
+        "has": "Ima terasu",
+        "count": "Terase",
+        "add": "Dodaj terasu",
+        "item": "Terasa {{n}}"
+      },
+      "basement": {
+        "label": "Podrum",
+        "none": "Bez podruma",
+        "has": "Ima podrum",
+        "count": "Podrumske prostorije",
+        "add": "Dodaj podrumsku prostoriju",
+        "item": "Podrum {{n}}"
+      },
+      "nameLabel": "Naziv (neobavezno)",
+      "itemAreaLabel": "Površina (m²)",
+      "remove": "Ukloni {{name}}",
+      "full": "Možete dodati najviše {{max}}.",
+      "itemsHint": "Dodajte svaki zasebno. Dajte mu naziv ako želite; inače se numerira (Terasa 1, Terasa 2…).",
+      "errors": {
+        "nameTooLong": "Koristite najviše 40 znakova.",
+        "nameInvalid": "Koristite slova, brojeve i uobičajene interpunkcijske znakove.",
+        "areaInvalid": "Unesite površinu između 0 i 2000 m²."
+      },
+      "parking": {
+        "label": "Parkiralište",
+        "none": "Bez parkirališta",
+        "has": "Ima parkiralište",
+        "add": "Dodaj parkirno mjesto",
+        "item": "Parkirno mjesto {{n}}"
+      }
     }
   },
   "myListings": {

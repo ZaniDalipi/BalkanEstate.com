@@ -10,6 +10,7 @@ import {
   getMyListingSourceImportJob,
   getMyListingSourcePreviewJob,
   startMyListingSourcePreview,
+  stopMyListingSourcePreview,
   resumeMyListingSourceImport,
 } from '../api/listingSourceApi';
 import { useJobPolling, type JobWatch } from '../hooks/useJobPolling';
@@ -86,6 +87,8 @@ export interface FetchingPreview {
   found: number;
   /** Listing pages read so far. */
   detailsFetched: number;
+  /** The owner asked to stop it; waiting for the server to confirm. */
+  stopping?: boolean;
 }
 
 interface PreviewWaiter {
@@ -111,6 +114,12 @@ interface ContextValue {
   confirmPreview: (approvedIds: string[]) => void;
   /** Close the modal without importing. */
   cancelPreview: () => void;
+  /**
+   * Stop a running fetch. Resolves once the server stopped it (the fetch then
+   * settles quietly, and the feed offers to continue); rejects when the
+   * server could not be told, and the fetch keeps running.
+   */
+  stopPreview: (sourceId: string) => Promise<void>;
   /** Continue a cut-off import: the approved listings still waiting, shown in the dock like any import. */
   resumeImport: (sourceId: string, sourceName: string) => void;
   /**
@@ -246,6 +255,8 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
   // One pending promise per fetch: startPreview resolves once the review is
   // ready, or rejects with the reason, however long the server takes.
   const waiters = useRef(new Map<string, PreviewWaiter>());
+  // Feeds whose owner asked to stop the fetch (the request may still be on its way).
+  const stopRequested = useRef(new Set<string>());
 
   const stopFetching = useCallback((sourceId: string) => {
     setFetchingPreviews((prev) => {
@@ -337,6 +348,11 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
             next.set(sourceId, { ...existing, jobId: job.jobId });
             return next;
           });
+          // Stopped before the server answered: stop the job it just started.
+          if (!waiters.current.has(sourceId) || stopRequested.current.has(sourceId)) {
+            void stopMyListingSourcePreview(sourceId).catch(() => undefined);
+            return;
+          }
           applyJob(sourceId, job);
         })
         .catch((err: unknown) => failFetch(sourceId, err instanceof Error ? err : new Error('Failed to fetch listings')));
@@ -348,6 +364,39 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
   const cancelPreview = useCallback(() => {
     setPendingPreview(null);
   }, []);
+
+  const markStopping = useCallback((sourceId: string, stopping: boolean) => {
+    setFetchingPreviews((prev) => {
+      const existing = prev.get(sourceId);
+      if (!existing || Boolean(existing.stopping) === stopping) return prev;
+      const next = new Map(prev);
+      next.set(sourceId, { ...existing, stopping });
+      return next;
+    });
+  }, []);
+
+  const stopPreview = useCallback(
+    async (sourceId: string): Promise<void> => {
+      if (!waiters.current.has(sourceId)) return;
+      markStopping(sourceId, true);
+      stopRequested.current.add(sourceId);
+      try {
+        await stopMyListingSourcePreview(sourceId);
+      } catch (err) {
+        markStopping(sourceId, false);
+        throw err;
+      } finally {
+        stopRequested.current.delete(sourceId);
+      }
+      // It may have finished meanwhile: then its review is already open.
+      const waiter = waiters.current.get(sourceId);
+      if (!waiter) return;
+      waiters.current.delete(sourceId);
+      stopFetching(sourceId);
+      waiter.resolve();
+    },
+    [markStopping, stopFetching]
+  );
 
   /** Every new state of an import job, from polling. */
   const finishedImports = useRef(new Set<string>());
@@ -463,6 +512,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       startPreview,
       confirmPreview,
       cancelPreview,
+      stopPreview,
       resumeImport,
       forgetSource,
       onImportConfirmed,
@@ -479,6 +529,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       startPreview,
       confirmPreview,
       cancelPreview,
+      stopPreview,
       resumeImport,
       forgetSource,
       onImportConfirmed,

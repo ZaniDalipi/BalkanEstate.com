@@ -10,7 +10,7 @@ import { searchLocation, getZoomFromBoundingBox } from '@/services/osmService';
 import L from 'leaflet';
 import { filterAndSortProperties, filterProperties } from '@/utils/propertyUtils';
 import { useFeatureMatches } from '@/src/features/search/hooks/useFeatureMatches';
-import { applyFilterChange } from '@/utils/bedroomFilter';
+import { applyFilterChange, applyFilterPatch } from '@/utils/bedroomFilter';
 import { readRentHandoff } from '@/src/features/search/ai/rentHandoff';
 import { narrowToMapView } from '@/src/features/search/mapList';
 import { frameSearchTarget } from '@/src/features/search/frameSearch';
@@ -358,6 +358,11 @@ export function useRentalSearch() {
         applyFilters(next);
     }, [filters, applyFilters]);
 
+    /** Several filters changed together (a price range), run as one search. */
+    const handleFiltersPatch = useCallback((patch: Partial<Filters>) => {
+        applyFilters(applyFilterPatch(filters, patch));
+    }, [filters, applyFilters]);
+
     /**
      * Fly to a searched place, framed so the rentals it found are on screen.
      *
@@ -649,6 +654,7 @@ export function useRentalSearch() {
         toggleDrawing,
         handleDrawComplete,
         handleFilterChange,
+        handleFiltersPatch,
         handleSearch,
         handleResetFilters,
         handleSortChange,

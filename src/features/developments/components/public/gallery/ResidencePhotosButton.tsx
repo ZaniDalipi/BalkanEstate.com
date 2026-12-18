@@ -11,6 +11,8 @@ interface ResidencePhotosButtonProps {
   /** `glass` over the cover photo (with small previews on wider screens), `outline` on a white page. */
   variant: 'glass' | 'outline';
   className?: string;
+  /** The development, so its external photos can be reimagined. */
+  developmentId?: string;
 }
 
 /**
@@ -18,7 +20,7 @@ interface ResidencePhotosButtonProps {
  * (swipe, arrows, zoom, Esc to close). Shown only when there is more than the
  * cover to see.
  */
-export const ResidencePhotosButton: React.FC<ResidencePhotosButtonProps> = ({ photos, variant, className }) => {
+export const ResidencePhotosButton: React.FC<ResidencePhotosButtonProps> = ({ photos, variant, className , developmentId }) => {
   const { t } = useTranslation('developments');
   const [open, setOpen] = useState(false);
   if (photos.length < 2) return null;
@@ -47,7 +49,7 @@ export const ResidencePhotosButton: React.FC<ResidencePhotosButtonProps> = ({ ph
         <Images className="h-4 w-4" aria-hidden="true" />
         {label}
       </button>
-      {open && <ResidencePhotoViewer photos={photos} start={0} onClose={() => setOpen(false)} />}
+      {open && <ResidencePhotoViewer photos={photos} developmentId={developmentId} start={0} onClose={() => setOpen(false)} />}
     </>
   );
 };
