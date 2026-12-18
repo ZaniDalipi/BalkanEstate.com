@@ -316,6 +316,18 @@
     "cityDialogTitle": "Të kërkoj në {{city}}?",
     "cityDialogBody": "Shfaq pronat në {{city}}, {{country}}.",
     "cityDialogConfirm": "Kërko në {{city}}",
-    "cityDialogCancel": "Jo tani"
+    "cityDialogCancel": "Jo tani",
+    "cityPriceSale": "Çmimi tipik i kërkuar: {{price}}",
+    "cityPriceRent": "Qiraja tipike: {{price}} në muaj",
+    "cityPricePerSqm": "{{price}}/m²",
+    "citiesIn": "Qytetet në {{country}}",
+    "cityButton": "{{city}}, prona: {{count}}",
+    "zoomControls": "Zmadhimi i hartës",
+    "zoomIn": "Zmadho",
+    "zoomOut": "Zvogëlo",
+    "share": "Shpërndaj",
+    "shareTitle": "Prona në {{country}}",
+    "linkCopied": "Lidhja u kopjua",
+    "shareFailed": "Lidhja nuk mund të kopjohej"
   }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import i18next from 'i18next';
@@ -64,6 +64,8 @@ class FakeIntersectionObserver {
 }
 
 beforeEach(async () => {
+  // The section mirrors the chosen country into the address bar: start each test on a clean URL.
+  window.history.replaceState(null, '', '/');
   h.io = [];
   Object.defineProperty(window, 'IntersectionObserver', { writable: true, configurable: true, value: FakeIntersectionObserver });
   h.reduce = false; h.fail = false; h.requests = []; h.track.mockClear(); setHubs();
@@ -117,7 +119,8 @@ describe('Balkan explorer section', () => {
     const stat = (label: string) => screen.getByText(label).closest('div')!.textContent;
     expect(stat('For sale')).toContain('90');
     expect(stat('For rent')).toContain('10');
-    expect(screen.getByRole('button', { name: /Skopje/ })).toBeTruthy();
+    // Skopje is offered twice: as a chip in the card and as a dot on the map.
+    expect(screen.getAllByRole('button', { name: /Skopje/ })).toHaveLength(2);
 
     // One on the map itself and one in the details card: both reset.
     const resets = screen.getAllByRole('button', { name: 'Reset map view' });
@@ -261,7 +264,8 @@ describe('motion preferences', () => {
   });
 
   it('lets the lights rest after a while, to save energy, and wakes them when the visitor acts', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
+    // Only the timers: faking requestAnimationFrame too would strand framer-motion's frame loop for the tests after this one.
+    vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout'] });
     try {
       renderSection();
       expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
@@ -306,5 +310,119 @@ describe('motion preferences', () => {
     expect(onNavigate).toHaveBeenCalledTimes(1);
     expect(onNavigate.mock.calls[0][0]).toContain('city=Skopje');
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
+
+const PRICE_TABLE = {
+  generatedAt: '2026-12-01T00:00:00Z',
+  minSample: 5,
+  countries: [{
+    slug: 'north-macedonia', name: 'North Macedonia', code: 'MK',
+    sale: { listingCount: 90, pricedCount: 80, priceMedian: 90_000, pricePerSqmMedian: 1200, pricePerSqmCount: 60 },
+    rent: { listingCount: 10, pricedCount: 10, priceMedian: 400, pricePerSqmMedian: null, pricePerSqmCount: 0 },
+    cities: [{
+      slug: 'skopje', name: 'Skopje',
+      sale: { listingCount: 70, pricedCount: 60, priceMedian: 120_000, pricePerSqmMedian: 1500, pricePerSqmCount: 50 },
+      rent: { listingCount: 10, pricedCount: 10, priceMedian: 450, pricePerSqmMedian: null, pricePerSqmCount: 0 },
+    }],
+  }],
+};
+
+const selectMacedonia = async (user: ReturnType<typeof userEvent.setup>) => {
+  await waitFor(() => expect(chips().getByRole('button', { name: /North Macedonia/ }).textContent).toContain('100'));
+  await user.click(chips().getByRole('button', { name: /North Macedonia/ }));
+  return screen.findByRole('group', { name: 'Cities in North Macedonia' });
+};
+
+describe('map interactions', () => {
+  it('fades the other countries\' links further once a country is chosen', async () => {
+    const user = userEvent.setup();
+    renderSection();
+    const faded = () => Array.from(document.querySelectorAll<SVGGElement>('g[style*="opacity"]')).filter((g) => g.style.opacity === '0.05');
+    expect(faded()).toHaveLength(0);
+    await user.click(chips().getByRole('button', { name: /Albania/ }));
+    expect(faded().length).toBeGreaterThan(0);
+  });
+
+  // jsdom cannot focus SVG elements, so this drives the keys directly; the e2e suite checks real focus.
+  it('reaches the city dots by keyboard: one tab stop, arrows move it, Enter asks', async () => {
+    const user = userEvent.setup();
+    renderSection();
+    const cities = await selectMacedonia(user);
+    const dots = within(cities).getAllByRole('button');
+    const tabbable = () => dots.filter((d) => d.getAttribute('tabindex') === '0');
+    expect(dots.length).toBeGreaterThan(1);
+    expect(tabbable()).toEqual([dots[0]]);
+    fireEvent.keyDown(dots[0], { key: 'ArrowDown' });
+    expect(tabbable()).toEqual([dots[1]]);
+    fireEvent.keyDown(dots[1], { key: 'End' });
+    expect(tabbable()).toEqual([dots[dots.length - 1]]);
+    fireEvent.keyDown(within(cities).getByRole('button', { name: /^Skopje, properties: \d+$/ }), { key: 'Enter' });
+    expect(await screen.findByRole('dialog', { name: 'Search in Skopje?' })).toBeTruthy();
+  });
+
+  it('shows the city\'s typical price in the dialog, with placeholders while it loads', async () => {
+    let release: (table: unknown) => void = () => undefined;
+    h.hubs['market-prices'] = new Promise((resolve) => { release = resolve; });
+    const user = userEvent.setup();
+    renderSection();
+    const cities = await selectMacedonia(user);
+    expect(h.requests).not.toContain('/market-prices');
+    await user.click(within(cities).getByRole('button', { name: /^Skopje, properties: \d+$/ }));
+    const dialog = await screen.findByRole('dialog', { name: 'Search in Skopje?' });
+    expect(within(dialog).queryByTestId('bx-city-price-loading')).toBeTruthy();
+    act(() => release(PRICE_TABLE));
+    await waitFor(() => expect(dialog.textContent).toMatch(/Typical asking price: €120,000/));
+    expect(dialog.textContent).toContain('€1,500/m²');
+  });
+
+  it('shows no price when the table has none for the city', async () => {
+    h.hubs['market-prices'] = { ...PRICE_TABLE, countries: [] };
+    const user = userEvent.setup();
+    renderSection();
+    const cities = await selectMacedonia(user);
+    await user.click(within(cities).getByRole('button', { name: /^Skopje, properties: \d+$/ }));
+    const dialog = await screen.findByRole('dialog', { name: 'Search in Skopje?' });
+    await waitFor(() => expect(within(dialog).queryByTestId('bx-city-price-loading')).toBeNull());
+    expect(dialog.textContent).not.toContain('Typical');
+  });
+
+  it('keeps the chosen country in the address bar, and opens on it from a shared link', async () => {
+    const user = userEvent.setup();
+    const first = renderSection();
+    await user.click(chips().getByRole('button', { name: /Albania/ }));
+    expect(window.location.search).toBe('?country=albania');
+    await user.click(screen.getAllByRole('button', { name: 'Reset map view' })[0]);
+    expect(window.location.search).toBe('');
+    first.unmount();
+
+    window.history.replaceState(null, '', '/?ref=mail&country=serbia');
+    renderSection();
+    expect(chips().getByRole('button', { name: /Serbia/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(window.location.search).toBe('?ref=mail&country=serbia');
+  });
+
+  it('copies a link to the chosen country', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderSection();
+    await user.click(chips().getByRole('button', { name: /Greece/ }));
+    await user.click(await screen.findByRole('button', { name: 'Share' }));
+    expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/\?country=greece#explore-balkans$/));
+    expect(await screen.findByRole('button', { name: 'Link copied' })).toBeTruthy();
+  });
+
+  it('zooms with the buttons, and Reset brings back the whole map', async () => {
+    const user = userEvent.setup();
+    renderSection();
+    expect(screen.getByRole('button', { name: 'Zoom out' }).hasAttribute('disabled')).toBe(true);
+    expect(screen.queryByRole('button', { name: 'Reset map view' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Zoom in' }));
+    // jsdom does not paint the camera's viewBox (the e2e suite measures it): check what the controls offer instead.
+    expect(screen.getByRole('button', { name: 'Zoom out' }).hasAttribute('disabled')).toBe(false);
+    await user.click(screen.getByRole('button', { name: 'Reset map view' }));
+    expect(screen.queryByRole('button', { name: 'Reset map view' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Zoom out' }).hasAttribute('disabled')).toBe(true);
   });
 });

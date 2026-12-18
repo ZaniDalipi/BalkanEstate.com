@@ -317,6 +317,18 @@
     "cityDialogTitle": "Pretražiti u gradu {{city}}?",
     "cityDialogBody": "Prikaži nekretnine u gradu {{city}}, {{country}}.",
     "cityDialogConfirm": "Pretraži u gradu {{city}}",
-    "cityDialogCancel": "Ne sada"
+    "cityDialogCancel": "Ne sada",
+    "cityPriceSale": "Tipična tražena cijena: {{price}}",
+    "cityPriceRent": "Tipična najamnina: {{price}} mjesečno",
+    "cityPricePerSqm": "{{price}}/m²",
+    "citiesIn": "Gradovi u zemlji {{country}}",
+    "cityButton": "{{city}}, nekretnine: {{count}}",
+    "zoomControls": "Zumiranje karte",
+    "zoomIn": "Povećaj",
+    "zoomOut": "Smanji",
+    "share": "Podijeli",
+    "shareTitle": "Nekretnine: {{country}}",
+    "linkCopied": "Poveznica je kopirana",
+    "shareFailed": "Poveznicu nije moguće kopirati"
   }
 }

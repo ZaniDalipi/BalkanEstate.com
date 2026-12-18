@@ -317,6 +317,18 @@
     "cityDialogTitle": "Cauți în {{city}}?",
     "cityDialogBody": "Arată proprietățile din {{city}}, {{country}}.",
     "cityDialogConfirm": "Caută în {{city}}",
-    "cityDialogCancel": "Nu acum"
+    "cityDialogCancel": "Nu acum",
+    "cityPriceSale": "Preț cerut tipic: {{price}}",
+    "cityPriceRent": "Chirie tipică: {{price}} pe lună",
+    "cityPricePerSqm": "{{price}}/m²",
+    "citiesIn": "Orașe din {{country}}",
+    "cityButton": "{{city}}, proprietăți: {{count}}",
+    "zoomControls": "Zoom pe hartă",
+    "zoomIn": "Mărește",
+    "zoomOut": "Micșorează",
+    "share": "Distribuie",
+    "shareTitle": "Proprietăți în {{country}}",
+    "linkCopied": "Link copiat",
+    "shareFailed": "Linkul nu a putut fi copiat"
   }
 }

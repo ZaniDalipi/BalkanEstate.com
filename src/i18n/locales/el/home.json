@@ -316,6 +316,18 @@
     "cityDialogTitle": "Αναζήτηση στην περιοχή {{city}};",
     "cityDialogBody": "Εμφάνιση ακινήτων σε {{city}}, {{country}}.",
     "cityDialogConfirm": "Αναζήτηση: {{city}}",
-    "cityDialogCancel": "Όχι τώρα"
+    "cityDialogCancel": "Όχι τώρα",
+    "cityPriceSale": "Τυπική ζητούμενη τιμή: {{price}}",
+    "cityPriceRent": "Τυπικό ενοίκιο: {{price}} τον μήνα",
+    "cityPricePerSqm": "{{price}}/m²",
+    "citiesIn": "Πόλεις: {{country}}",
+    "cityButton": "{{city}}, ακίνητα: {{count}}",
+    "zoomControls": "Ζουμ χάρτη",
+    "zoomIn": "Μεγέθυνση",
+    "zoomOut": "Σμίκρυνση",
+    "share": "Κοινοποίηση",
+    "shareTitle": "Ακίνητα: {{country}}",
+    "linkCopied": "Ο σύνδεσμος αντιγράφηκε",
+    "shareFailed": "Ο σύνδεσμος δεν μπόρεσε να αντιγραφεί"
   }
 }

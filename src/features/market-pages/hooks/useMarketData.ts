@@ -27,8 +27,9 @@ export function useMarketPage(deal: MarketDeal, country: string, city?: string) 
 }
 
 /** The price table: recomputed hourly on the server, so it is fresh for a long while here. */
-export function usePriceTable() {
+export function usePriceTable({ enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
+    enabled,
     queryKey: marketPageKeys.prices(),
     queryFn: fetchPriceTable,
     staleTime: 30 * 60 * 1000,

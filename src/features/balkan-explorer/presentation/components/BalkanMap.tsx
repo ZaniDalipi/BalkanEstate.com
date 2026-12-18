@@ -1,4 +1,4 @@
-import React, { useId, useMemo, useState } from 'react';
+import React, { useCallback, useId, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { countryGeometry } from '../../data/balkanMap';
@@ -7,6 +7,9 @@ import type { Point } from '../../domain/mapProjection';
 import { MAP_HEIGHT, MAP_WIDTH } from '../../domain/mapProjection';
 import type { BalkanExplorer } from '../hooks/useBalkanExplorer';
 import { useAnimatedView } from '../hooks/useAnimatedView';
+import { useMapCamera } from '../hooks/useMapCamera';
+import { useMapGestures } from '../hooks/useMapGestures';
+import { MIN_VIEW_WIDTH, maxViewWidth } from '../../domain/mapCamera';
 import { useMotionBudget } from '../hooks/useMotionBudget';
 import { useCountryName } from '../hooks/useCountryName';
 import { catalogueNames, cityNodes, featuredCities, northSouthLinks } from '../../domain/explorerCities';
@@ -15,6 +18,7 @@ import { AnimatedConnections } from './AnimatedConnections';
 import { CityConfirmDialog } from './CityConfirmDialog';
 import { CityLayer } from './CityLayer';
 import { CountryMarker } from './CountryMarker';
+import { MapControls } from './MapControls';
 import { MapLandLayer } from './MapLandLayer';
 
 interface Props {
@@ -30,7 +34,13 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
   const { t } = useTranslation('home');
   const nameOf = useCountryName();
   const maskId = useId().replace(/:/g, '');
-  const view = useAnimatedView(explorer.view, reduceMotion);
+  const camera = useMapCamera(explorer.view);
+  const view = useAnimatedView(camera.view, reduceMotion, camera.instant);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const gestures = useMapGestures(frameRef, camera);
+  const { clear: clearCamera } = camera;
+  const { reset: resetExplorer } = explorer;
+  const reset = useCallback(() => { clearCamera(); resetExplorer(); }, [clearCamera, resetExplorer]);
 
   const anchors = useMemo(() => {
     const out: Record<string, Point> = {};
@@ -42,7 +52,7 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
   const focusCode = explorer.countries.find((c) => c.key === focusKey)?.code ?? null;
   const awake = useMotionBudget(active, reduceMotion, `${explorer.selected?.key ?? ''}|${explorer.askedCity ?? ''}`);
   const calm = !awake;
-  const k = explorer.view.w / MAP_WIDTH;
+  const k = camera.view.w / MAP_WIDTH;
 
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
   const { selected, stats } = explorer;
@@ -57,21 +67,25 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
   return (
     <div className="relative">
     <div
+      ref={frameRef} {...gestures}
       className="relative w-full overflow-hidden bx-map-blend aspect-[1000/1108] lg:aspect-[1000/667]"
-      style={{ touchAction: 'pan-y' }}
+      style={{ touchAction: camera.zoomedIn ? 'none' : 'pan-y', cursor: camera.canPan ? 'grab' : undefined }}
     >
       <motion.svg
-        viewBox={view.viewBox} className="absolute inset-0 h-full w-full" role="img" aria-label={t('explorer.mapLabel', 'Map of the ten Balkan countries BalkanEstate covers')}
+        viewBox={view.viewBox} className="absolute inset-0 h-full w-full" role="group" aria-label={t('explorer.mapLabel', 'Map of the ten Balkan countries BalkanEstate covers')}
         preserveAspectRatio="xMidYMid meet" focusable="false"
       >
-        <MapLandLayer
-          countries={explorer.countries} selectedKey={explorer.selected?.key ?? null} hoveredKey={explorer.hoveredKey}
-          revealFrom={hub} revealed={revealed} reduceMotion={reduceMotion} maskId={maskId} k={k}
-          onHover={explorer.setHoveredKey} onSelect={explorer.selectCountry}
-        />
-        <AnimatedConnections anchors={anchors} focusCode={focusCode} drawn={revealed} travelling={!calm} reduceMotion={reduceMotion} k={k} />
-        {cities && (
-          <CityLayer key={selected?.key} nodes={cities.nodes} links={cities.links} selectedCity={explorer.askedCity ?? explorer.filters.city} hoveredCity={hoveredCity}
+        {/* Pointer-only: the country chips and the search are the keyboard and screen-reader route to the same choices. */}
+        <g aria-hidden="true">
+          <MapLandLayer
+            countries={explorer.countries} selectedKey={explorer.selected?.key ?? null} hoveredKey={explorer.hoveredKey}
+            revealFrom={hub} revealed={revealed} reduceMotion={reduceMotion} maskId={maskId} k={k}
+            onHover={explorer.setHoveredKey} onSelect={explorer.selectCountry}
+          />
+        </g>
+        <AnimatedConnections anchors={anchors} focusCode={focusCode} zoomed={!!selected} drawn={revealed} travelling={!calm} reduceMotion={reduceMotion} k={k} />
+        {cities && selected && (
+          <CityLayer key={selected?.key} nodes={cities.nodes} links={cities.links} country={nameOf(selected)} selectedCity={explorer.askedCity ?? explorer.filters.city} hoveredCity={hoveredCity}
             travelling={!calm} reduceMotion={reduceMotion} k={k} onHover={setHoveredCity} onSelect={explorer.askCity} />
         )}
       </motion.svg>
@@ -86,19 +100,15 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
     </div>
     {explorer.selected && explorer.askedCity && (
       <CityConfirmDialog
-        city={explorer.askedCity} country={nameOf(explorer.selected)} listings={cities?.nodes.find((n) => n.name === explorer.askedCity)?.listings ?? 0}
+        city={explorer.askedCity} country={nameOf(explorer.selected)} countryCode={explorer.selected.code} deal={explorer.filters.deal} listings={cities?.nodes.find((n) => n.name === explorer.askedCity)?.listings ?? 0}
         reduceMotion={reduceMotion} onConfirm={explorer.confirmCity} onCancel={explorer.dismissCity}
       />
     )}
-    {explorer.selected && (
-      <button
-        type="button" onClick={explorer.reset}
-        className="absolute right-3 top-3 z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] px-4 text-sm font-semibold text-[var(--bx-accent-ink)] shadow-[var(--bx-shadow)] backdrop-blur-xl outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)]"
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
-        {t('explorer.reset', 'Reset map view')}
-      </button>
-    )}
+    <MapControls
+      canReset={!!explorer.selected || camera.moved} canZoomIn={camera.view.w > MIN_VIEW_WIDTH + 0.5}
+      canZoomOut={camera.view.w < maxViewWidth(camera.view.w / camera.view.h) - 0.5}
+      onReset={reset} onZoomIn={camera.zoomIn} onZoomOut={camera.zoomOut}
+    />
     </div>
   );
 };

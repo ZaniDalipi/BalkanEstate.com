@@ -316,6 +316,18 @@
     "cityDialogTitle": "Search in {{city}}?",
     "cityDialogBody": "Show properties in {{city}}, {{country}}.",
     "cityDialogConfirm": "Search in {{city}}",
-    "cityDialogCancel": "Not now"
+    "cityDialogCancel": "Not now",
+    "cityPriceSale": "Typical asking price: {{price}}",
+    "cityPriceRent": "Typical rent: {{price}} a month",
+    "cityPricePerSqm": "{{price}}/m²",
+    "citiesIn": "Cities in {{country}}",
+    "cityButton": "{{city}}, properties: {{count}}",
+    "zoomControls": "Map zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "share": "Share",
+    "shareTitle": "Properties in {{country}}",
+    "linkCopied": "Link copied",
+    "shareFailed": "The link could not be copied"
   }
 }

@@ -316,6 +316,18 @@
     "cityDialogTitle": "Да търсим ли в {{city}}?",
     "cityDialogBody": "Покажи имоти в {{city}}, {{country}}.",
     "cityDialogConfirm": "Търси в {{city}}",
-    "cityDialogCancel": "Не сега"
+    "cityDialogCancel": "Не сега",
+    "cityPriceSale": "Типична искана цена: {{price}}",
+    "cityPriceRent": "Типичен наем: {{price}} на месец",
+    "cityPricePerSqm": "{{price}}/m²",
+    "citiesIn": "Градове в {{country}}",
+    "cityButton": "{{city}}, имоти: {{count}}",
+    "zoomControls": "Мащаб на картата",
+    "zoomIn": "Увеличи",
+    "zoomOut": "Намали",
+    "share": "Сподели",
+    "shareTitle": "Имоти в {{country}}",
+    "linkCopied": "Връзката е копирана",
+    "shareFailed": "Връзката не можа да бъде копирана"
   }
 }

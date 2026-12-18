@@ -8,6 +8,7 @@ import type { CountryStats } from '../../domain/explorerTypes';
 import type { BalkanExplorer } from '../hooks/useBalkanExplorer';
 import { useCountryName } from '../hooks/useCountryName';
 import { CountryCount } from './CountryCount';
+import { ShareCountryButton } from './ShareCountryButton';
 
 const PRIMARY = 'min-h-[44px] rounded-xl bg-[var(--bx-accent)] px-4 text-sm font-semibold text-white shadow-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)] focus-visible:ring-offset-2';
 const SECONDARY = 'min-h-[44px] rounded-xl border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] px-4 text-sm font-semibold text-[var(--bx-accent-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)]';
@@ -81,6 +82,7 @@ export const CountryDetailsCard: React.FC<{ explorer: BalkanExplorer; reduceMoti
               <div className="mt-5 flex flex-wrap gap-2">
                 {!empty && <button type="button" onClick={explorer.exploreProperties} className={PRIMARY}>{t('explorer.exploreProperties', 'Explore properties')}</button>}
                 <button type="button" onClick={explorer.exploreOnMap} className={SECONDARY}>{t('explorer.exploreOnMap', 'Explore on map')}</button>
+                <ShareCountryButton countryKey={selected.key} countryName={nameOf(selected)} className={SECONDARY} />
                 <button type="button" onClick={explorer.reset} className="min-h-[44px] rounded-xl px-3 text-sm font-medium text-[var(--bx-ink-soft)] outline-none underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)]">{t('explorer.reset', 'Reset map view')}</button>
               </div>
             </>

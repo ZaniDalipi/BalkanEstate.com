@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useBalkanExplorer, type ExplorerNavigateOptions } from '../hooks/useBalkanExplorer';
 import { useInViewOnce } from '../hooks/useInViewOnce';
+import { countryFromSearch } from '../../domain/explorerShareLink';
 import { BalkanMap } from './BalkanMap';
 import { CountryDetailsCard } from './CountryDetailsCard';
 import { CountrySelector } from './CountrySelector';
@@ -27,9 +28,19 @@ const BalkanExplorerSection: React.FC<BalkanExplorerSectionProps> = ({ onNavigat
   const { ref, seen, visible } = useInViewOnce<HTMLElement>(0.25);
   const explorer = useBalkanExplorer(seen, onNavigate);
 
+  // Opened from a shared country link: bring the map into view, already on that country.
+  const [linked] = useState(() => countryFromSearch(window.location.search) !== null);
+  useEffect(() => {
+    if (linked) ref.current?.scrollIntoView?.({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }, [linked, ref, reduceMotion]);
+
   return (
     <ExplorerLayout
-      sectionProps={{ ref, onKeyDown: (e) => { if (e.key === 'Escape' && explorer.selected) explorer.reset(); } }}
+      sectionProps={{
+        ref,
+        // Esc steps back one layer: an open city dialog closes itself first (useEscapeLayer), then the country.
+        onKeyDown: (e) => { if (e.key === 'Escape' && !e.defaultPrevented && explorer.selected && !explorer.askedCity) explorer.reset(); },
+      }}
       wrap={(slot, node) => (
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={seen ? { opacity: 1, y: 0 } : undefined}

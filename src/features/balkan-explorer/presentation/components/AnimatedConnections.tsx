@@ -7,6 +7,8 @@ interface Props {
   anchors: Readonly<Record<string, Point>>;
   /** ISO code of the selected country: its links light up, the rest recede. */
   focusCode: string | null;
+  /** A country is chosen (the map is zoomed in on it): the other links all but disappear. */
+  zoomed: boolean;
   drawn: boolean;
   /** False while the section is off screen or motion is reduced: the particles are not drawn. */
   travelling: boolean;
@@ -32,7 +34,7 @@ function leaningArc(from: Point, to: Point, bow: number): string {
  * SMIL `animateMotion`: they run on the compositor with no JS per frame and
  * are not rendered at all when paused or when motion is reduced.
  */
-const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, travelling, reduceMotion, k }) => {
+const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, zoomed, drawn, travelling, reduceMotion, k }) => {
   const links = useMemo(() => COVERAGE_LINKS.flatMap(([a, b], i) => {
     const from = anchors[a];
     const to = anchors[b];
@@ -40,6 +42,7 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
   }), [anchors]);
   // Few lights at a time: the selected country's links, or the first few at rest. Each one is a running animation.
   const MAX_LIGHTS = 5;
+  const unlit = zoomed ? 0.05 : 0.18;
 
   return (
     <g fill="none" pointerEvents="none" aria-hidden="true">
@@ -51,7 +54,7 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
       {links.map((l) => {
         const lit = focusCode ? l.a === focusCode || l.b === focusCode : true;
         return (
-          <g key={l.id} style={{ opacity: lit ? 1 : 0.18, transition: 'opacity 300ms ease' }}>
+          <g key={l.id} style={{ opacity: lit ? 1 : unlit, transition: 'opacity 400ms ease' }}>
             <motion.path
               d={l.d} stroke="url(#bx-link)" strokeWidth={(lit && focusCode ? 2.4 : 1.6) * k} strokeLinecap="round"
               initial={{ pathLength: reduceMotion ? 1 : 0, opacity: reduceMotion ? 1 : 0 }}
