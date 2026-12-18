@@ -19,9 +19,12 @@ import Footer from '@/components/shared/Footer';
 import { AdSlot, SideRailAds } from '@/src/features/promo';
 import { paths } from '@/src/app/router/paths';
 import { navigate, localizePath } from '@/src/app/router/navigation';
+import { useDeferredMount } from '@/src/shared/hooks/useDeferredMount';
+import { ExplorerFallback, type ExplorerNavigateOptions } from '@/src/features/balkan-explorer';
 
 // Lazy-load below-fold sections to reduce initial bundle
 const StackedCards = lazy(() => import('@/src/components/ui/glass-cards').then(m => ({ default: m.StackedCards })));
+const BalkanExplorerSection = lazy(() => import('@/src/features/balkan-explorer/BalkanExplorerSection.lazy'));
 const HomeSpecialOffersSection = lazy(() => import('./HomeSpecialOffersSection'));
 const RecentlyViewedSection = lazy(() => import('./RecentlyViewedSection'));
 const HomeEventsSection = lazy(() => import('@/src/features/listing-events/components/HomeEventsSection'));
@@ -55,6 +58,8 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
   const searchQueryRef = useRef(searchQuery);
 
   const queryClient = useQueryClient();
+  // The map's code is fetched once the page has settled, not while the hero is still painting.
+  const showExplorer = useDeferredMount(true);
 
   const { data: featuredProperties = [] } = useQuery<Property[]>({
     queryKey: ['featuredProperties'],
@@ -195,6 +200,26 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
     navigate(paths.search({ q: query || undefined }), { direction: 'forward' });
   }, [dispatch, state.searchPageState.filters]);
 
+  /**
+   * Open the results the explorer built. The URL carries the whole search, so
+   * the stored search state is reset to match it: a query left from an earlier
+   * search would otherwise be applied on top of the new country.
+   */
+  const handleExplorerNavigate = useCallback((path: string, { mapFirst, filters: choice }: ExplorerNavigateOptions) => {
+    const filters = {
+      ...state.searchPageState.filters,
+      query: choice.city,
+      country: choice.countryKey ?? 'any',
+      propertyType: choice.propertyType,
+      listingType: choice.deal,
+    };
+    dispatch({
+      type: 'UPDATE_SEARCH_PAGE_STATE',
+      payload: { filters, activeFilters: filters, mobileView: mapFirst ? 'map' : 'list', focusMapOnProperty: null },
+    });
+    navigate(path, { direction: 'forward' });
+  }, [dispatch, state.searchPageState.filters]);
+
   const handleNavigate = useCallback((path: string) => {
     navigate(path, { direction: 'forward' });
   }, []);
@@ -258,6 +283,15 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
         onNavigate={handleNavigate}
         belowActions={<CityShowcaseSection onNavigate={handleNavigate} />}
       />
+
+      {/* "Explore the Balkans": the regional map and a compact search, straight
+          under the hero's own search. Its fallback is the same height as the
+          live section and already lists the ten countries as links. */}
+      {showExplorer ? (
+        <Suspense fallback={<ExplorerFallback />}>
+          <BalkanExplorerSection onNavigate={handleExplorerNavigate} />
+        </Suspense>
+      ) : <ExplorerFallback />}
 
       {/* Ad — horizontal leaderboard between the hero's stats strip and the
           showcase, on a row of its own so it separates the two sections

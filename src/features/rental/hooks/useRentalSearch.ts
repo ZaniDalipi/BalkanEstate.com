@@ -22,6 +22,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { rememberOpenedProperty } from '@/src/features/map/mapViewMemory';
 import { paths } from '@/src/app/router/paths';
 import { getSearchLayout } from '@/src/shared/utils/searchLayout';
+import { rentalFiltersFromUrl } from '../utils/rentalUrlFilters';
 
 export const serializeBounds = (bounds: L.LatLngBounds): string => {
     const sw = bounds.getSouthWest();
@@ -50,7 +51,7 @@ export function useRentalSearch() {
 
     // Filters - default to rent listingType.
     //
-    // `?q=` is read once, in the initialiser rather than an effect: the buy
+    // `?q=` (and `?city=`, `?country=`, `?propertyType=`) are read once, in the initialiser rather than an effect: the buy
     // page accepts the same param, and links that arrive here from elsewhere
     // (the home-page city gallery's Rent button, a shared URL) would otherwise
     // land on an unfiltered list. A lazy initialiser means the very first
@@ -61,10 +62,9 @@ export function useRentalSearch() {
     const [filters, setFilters] = useState<Filters>(() => {
         const fromAi = readRentHandoff((window.history.state as { usr?: unknown } | null)?.usr);
         if (fromAi) return fromAi;
-        const query = new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
         return {
             ...RENTAL_DEFAULTS,
-            ...(query ? { query } : {}),
+            ...rentalFiltersFromUrl(window.location.search),
         };
     });
 
