@@ -313,6 +313,10 @@
     "cityDisabled": "Prvo odaberite državu",
     "propertyType": "Vrsta nekretnine",
     "anyType": "Bilo koja vrsta",
-    "search": "Traži"
+    "search": "Traži",
+    "cityDialogTitle": "Pretražiti u gradu {{city}}?",
+    "cityDialogBody": "Prikaži nekretnine u gradu {{city}}, {{country}}.",
+    "cityDialogConfirm": "Pretraži u gradu {{city}}",
+    "cityDialogCancel": "Ne sada"
   }
 }

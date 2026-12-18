@@ -11,6 +11,7 @@ import { useCountryName } from '../hooks/useCountryName';
 import { catalogueNames, cityNodes, featuredCities, northSouthLinks } from '../../domain/explorerCities';
 import { normalizePlaceName } from '@/src/shared/geo';
 import { AnimatedConnections } from './AnimatedConnections';
+import { CityConfirmDialog } from './CityConfirmDialog';
 import { CityLayer } from './CityLayer';
 import { CountryMarker } from './CountryMarker';
 import { MapLandLayer } from './MapLandLayer';
@@ -68,8 +69,8 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
         />
         <AnimatedConnections anchors={anchors} focusCode={focusCode} drawn={revealed} travelling={!calm} reduceMotion={reduceMotion} k={k} />
         {cities && (
-          <CityLayer key={selected?.key} nodes={cities.nodes} links={cities.links} selectedCity={explorer.filters.city} hoveredCity={hoveredCity}
-            travelling={!calm} reduceMotion={reduceMotion} k={k} onHover={setHoveredCity} onSelect={explorer.selectCity} />
+          <CityLayer key={selected?.key} nodes={cities.nodes} links={cities.links} selectedCity={explorer.askedCity ?? explorer.filters.city} hoveredCity={hoveredCity}
+            travelling={!calm} reduceMotion={reduceMotion} k={k} onHover={setHoveredCity} onSelect={explorer.askCity} />
         )}
       </motion.svg>
       {explorer.countries.map((c, i) => anchors[c.code] && (
@@ -81,6 +82,12 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
         />
       ))}
     </div>
+    {explorer.selected && explorer.askedCity && (
+      <CityConfirmDialog
+        city={explorer.askedCity} country={nameOf(explorer.selected)} listings={cities?.nodes.find((n) => n.name === explorer.askedCity)?.listings ?? 0}
+        reduceMotion={reduceMotion} onConfirm={explorer.confirmCity} onCancel={explorer.dismissCity}
+      />
+    )}
     {explorer.selected && (
       <button
         type="button" onClick={explorer.reset}

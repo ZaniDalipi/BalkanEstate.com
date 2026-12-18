@@ -312,6 +312,10 @@
     "cityDisabled": "Първо изберете държава",
     "propertyType": "Тип имот",
     "anyType": "Всякакъв тип",
-    "search": "Търси"
+    "search": "Търси",
+    "cityDialogTitle": "Да търсим ли в {{city}}?",
+    "cityDialogBody": "Покажи имоти в {{city}}, {{country}}.",
+    "cityDialogConfirm": "Търси в {{city}}",
+    "cityDialogCancel": "Не сега"
   }
 }

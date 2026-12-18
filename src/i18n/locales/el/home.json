@@ -312,6 +312,10 @@
     "cityDisabled": "Επιλέξτε πρώτα χώρα",
     "propertyType": "Τύπος ακινήτου",
     "anyType": "Οποιοσδήποτε τύπος",
-    "search": "Αναζήτηση"
+    "search": "Αναζήτηση",
+    "cityDialogTitle": "Αναζήτηση στην περιοχή {{city}};",
+    "cityDialogBody": "Εμφάνιση ακινήτων σε {{city}}, {{country}}.",
+    "cityDialogConfirm": "Αναζήτηση: {{city}}",
+    "cityDialogCancel": "Όχι τώρα"
   }
 }

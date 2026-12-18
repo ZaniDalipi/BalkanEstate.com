@@ -33,7 +33,10 @@ export function useBalkanExplorer(inView: boolean, onNavigate: (path: string, op
     [selected, wide],
   );
 
+  const [askedCity, setAskedCity] = useState<string | null>(null);
+
   const selectCountry = useCallback((key: string | null) => {
+    setAskedCity(null);
     f.selectCountry(key);
     if (key) analytics.countrySelected(key);
   }, [f, analytics]);
@@ -42,6 +45,20 @@ export function useBalkanExplorer(inView: boolean, onNavigate: (path: string, op
     f.setCity(city);
     if (city && f.filters.countryKey) analytics.citySelected(f.filters.countryKey, city);
   }, [f, analytics]);
+
+  /** A city on the map was clicked: ask before leaving the page. */
+  const askCity = useCallback((city: string) => setAskedCity(city || null), []);
+  const dismissCity = useCallback(() => setAskedCity(null), []);
+  const confirmCity = useCallback(() => {
+    if (!askedCity) return;
+    const next = { ...f.filters, city: askedCity };
+    f.setCity(askedCity);
+    if (f.filters.countryKey) analytics.citySelected(f.filters.countryKey, askedCity);
+    setAskedCity(null);
+    onNavigate(explorerSearchPath(next), { filters: next });
+  }, [analytics, askedCity, f, onNavigate]);
+
+  const reset = useCallback(() => { setAskedCity(null); f.reset(); }, [f]);
 
   const submit = useCallback(() => {
     analytics.searchSubmitted(f.filters);
@@ -73,7 +90,11 @@ export function useBalkanExplorer(inView: boolean, onNavigate: (path: string, op
     selectCity,
     setDeal: f.setDeal,
     setPropertyType: f.setPropertyType,
-    reset: f.reset,
+    reset,
+    askedCity,
+    askCity,
+    dismissCity,
+    confirmCity,
     submit,
     exploreProperties,
     exploreOnMap,

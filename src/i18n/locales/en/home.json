@@ -312,6 +312,10 @@
     "cityDisabled": "Choose a country first",
     "propertyType": "Property type",
     "anyType": "Any type",
-    "search": "Search"
+    "search": "Search",
+    "cityDialogTitle": "Search in {{city}}?",
+    "cityDialogBody": "Show properties in {{city}}, {{country}}.",
+    "cityDialogConfirm": "Search in {{city}}",
+    "cityDialogCancel": "Not now"
   }
 }

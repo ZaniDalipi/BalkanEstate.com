@@ -312,6 +312,10 @@
     "cityDisabled": "Zgjidhni fillimisht një shtet",
     "propertyType": "Lloji i pronës",
     "anyType": "Çdo lloj",
-    "search": "Kërko"
+    "search": "Kërko",
+    "cityDialogTitle": "Të kërkoj në {{city}}?",
+    "cityDialogBody": "Shfaq pronat në {{city}}, {{country}}.",
+    "cityDialogConfirm": "Kërko në {{city}}",
+    "cityDialogCancel": "Jo tani"
   }
 }

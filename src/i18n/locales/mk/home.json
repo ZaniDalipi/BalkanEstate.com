@@ -312,6 +312,10 @@
     "cityDisabled": "Прво изберете држава",
     "propertyType": "Вид на недвижност",
     "anyType": "Кој било вид",
-    "search": "Пребарај"
+    "search": "Пребарај",
+    "cityDialogTitle": "Да бараме во {{city}}?",
+    "cityDialogBody": "Прикажи имоти во {{city}}, {{country}}.",
+    "cityDialogConfirm": "Барај во {{city}}",
+    "cityDialogCancel": "Не сега"
   }
 }

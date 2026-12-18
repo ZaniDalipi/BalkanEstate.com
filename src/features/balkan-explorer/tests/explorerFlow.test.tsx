@@ -267,4 +267,27 @@ describe('motion preferences', () => {
     expect(document.querySelectorAll('animateMotion')).toHaveLength(0);
     expect(document.querySelectorAll('button[aria-label]').length).toBeGreaterThanOrEqual(10);
   });
+
+  it('clicking a city on the map asks first; Not now stays, confirming searches that city', async () => {
+    const user = userEvent.setup();
+    const { onNavigate, container } = renderSection();
+    await waitFor(() => expect(chips().getByRole('button', { name: /North Macedonia/ }).textContent).toContain('100'));
+    await user.click(chips().getByRole('button', { name: /North Macedonia/ }));
+    const dot = await waitFor(() => {
+      const label = Array.from(container.querySelectorAll('svg text')).find((t) => t.textContent === 'Skopje');
+      if (!label) throw new Error('no city yet');
+      return label.parentElement as unknown as SVGGElement;
+    });
+    await user.click(dot);
+    expect(await screen.findByRole('dialog', { name: 'Search in Skopje?' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Not now' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(onNavigate).not.toHaveBeenCalled();
+
+    await user.click(dot);
+    await user.click(await screen.findByRole('button', { name: 'Search in Skopje' }));
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(onNavigate.mock.calls[0][0]).toContain('city=Skopje');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
 });

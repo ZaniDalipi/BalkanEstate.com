@@ -313,6 +313,10 @@
     "cityDisabled": "Alege mai întâi o țară",
     "propertyType": "Tip de proprietate",
     "anyType": "Orice tip",
-    "search": "Caută"
+    "search": "Caută",
+    "cityDialogTitle": "Cauți în {{city}}?",
+    "cityDialogBody": "Arată proprietățile din {{city}}, {{country}}.",
+    "cityDialogConfirm": "Caută în {{city}}",
+    "cityDialogCancel": "Nu acum"
   }
 }

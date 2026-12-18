@@ -45,8 +45,8 @@ export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hovered
       return (
         <g key={n.name} transform={`translate(${n.point.x} ${n.point.y})`} style={{ cursor: 'pointer' }}
           onPointerEnter={(e) => { if (e.pointerType !== 'touch') onHover(n.name); }} onPointerLeave={() => onHover(null)}
-          onClick={(e) => { e.stopPropagation(); onSelect(n.name === selectedCity ? '' : n.name); }}>
-          <circle r={11 * k} fill="transparent" />
+          onClick={(e) => { e.stopPropagation(); onSelect(n.name); }}>
+          <circle r={14 * k} fill="transparent" />
           <circle r={(active ? 4.6 : n.listings > 0 ? 3.4 : 2.2) * k} fill={n.listings > 0 || active ? 'var(--bx-marker)' : 'var(--bx-surface-strong)'}
             stroke={n.listings > 0 || active ? 'white' : 'var(--bx-outline)'} strokeWidth={1.2 * k} style={{ transition: 'r 200ms ease' }} />
           {showName && (
