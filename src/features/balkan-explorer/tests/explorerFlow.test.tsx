@@ -229,10 +229,12 @@ describe('Balkan explorer section', () => {
     expect(chips().getByRole('button', { name: /Croatia/ }).getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('keeps map markers from stealing touches on narrow screens, and the country row scrollable', () => {
+  it('keeps the markers tappable on narrow screens, and wraps the country chips instead of scrolling', () => {
     renderSection();
-    expect(document.querySelector('button[aria-label="Albania"]')!.className).toContain('max-sm:pointer-events-none');
-    expect(screen.getByRole('group', { name: 'Choose a country' }).className).toContain('overflow-x-auto');
+    expect(document.querySelector('button[aria-label="Albania"]')!.className).not.toContain('pointer-events-none');
+    const group = screen.getByRole('group', { name: 'Choose a country' });
+    expect(group.className).toContain('flex-wrap');
+    expect(group.className).not.toContain('overflow-x-auto');
   });
 
   it('reports meaningful interactions only', async () => {
@@ -250,21 +252,36 @@ describe('Balkan explorer section', () => {
 describe('motion preferences', () => {
   it('pauses the travelling lights while off screen and resumes them on return; the section view is counted once', () => {
     renderSection();
-    expect(document.querySelectorAll('animateMotion').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
     act(() => h.io.forEach((cb) => cb([{ isIntersecting: false }])));
-    expect(document.querySelectorAll('animateMotion')).toHaveLength(0);
+    expect(document.querySelectorAll('animate')).toHaveLength(0);
     act(() => h.io.forEach((cb) => cb([{ isIntersecting: true }])));
-    expect(document.querySelectorAll('animateMotion').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
     expect(h.track.mock.calls.filter(([name]) => name === 'explorer_section_viewed')).toHaveLength(1);
+  });
+
+  it('lets the lights rest after a while, to save energy, and wakes them when the visitor acts', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      renderSection();
+      expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
+      await act(async () => { await vi.advanceTimersByTimeAsync(13_000); });
+      expect(document.querySelectorAll('animate')).toHaveLength(0);
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      await user.click(chips().getByRole('button', { name: /Albania/ }));
+      expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('draws the travelling lights only when motion is allowed', () => {
     const full = renderSection();
-    expect(document.querySelectorAll('animateMotion').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('animate').length).toBeGreaterThan(0);
     full.unmount();
     h.reduce = true;
     renderSection();
-    expect(document.querySelectorAll('animateMotion')).toHaveLength(0);
+    expect(document.querySelectorAll('animate')).toHaveLength(0);
     expect(document.querySelectorAll('button[aria-label]').length).toBeGreaterThanOrEqual(10);
   });
 

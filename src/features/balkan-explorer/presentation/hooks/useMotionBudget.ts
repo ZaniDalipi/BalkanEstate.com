@@ -18,7 +18,7 @@ function saveDataOn(): boolean {
  */
 export function useMotionBudget(active: boolean, reduceMotion: boolean, nudge: unknown): boolean {
   const [visible, setVisible] = useState(() => typeof document === 'undefined' || document.visibilityState !== 'hidden');
-  const [lively, setLively] = useState(false);
+  const [rested, setRested] = useState(false);
 
   useEffect(() => {
     const onChange = () => setVisible(document.visibilityState !== 'hidden');
@@ -27,11 +27,11 @@ export function useMotionBudget(active: boolean, reduceMotion: boolean, nudge: u
   }, []);
 
   useEffect(() => {
-    if (!active || reduceMotion) { setLively(false); return undefined; }
-    setLively(true);
-    const timer = window.setTimeout(() => setLively(false), LIVELY_MS);
-    return () => window.clearTimeout(timer);
+    setRested(false);
+    if (!active || reduceMotion) return undefined;
+    const timer = setTimeout(() => { setRested(true); }, LIVELY_MS);
+    return () => clearTimeout(timer);
   }, [active, reduceMotion, nudge]);
 
-  return lively && visible && !reduceMotion && !saveDataOn();
+  return active && !rested && visible && !reduceMotion && !saveDataOn();
 }
