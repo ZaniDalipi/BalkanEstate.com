@@ -38,6 +38,8 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
     const to = anchors[b];
     return from && to ? [{ id: `${a}-${b}`, a, b, d: leaningArc(from, to, 0.3), delay: 0.9 + i * 0.12 }] : [];
   }), [anchors]);
+  // Few lights at a time: the selected country's links, or the first few at rest. Each one is a running animation.
+  const MAX_LIGHTS = 5;
 
   return (
     <g fill="none" pointerEvents="none" aria-hidden="true">
@@ -56,15 +58,12 @@ const AnimatedConnectionsBase: React.FC<Props> = ({ anchors, focusCode, drawn, t
               animate={{ pathLength: drawn ? 1 : 0, opacity: drawn ? 1 : 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : l.delay, ease: 'easeInOut' }}
             />
-            {travelling && drawn && lit && (
+            {travelling && drawn && lit && (focusCode || links.indexOf(l) < MAX_LIGHTS) && (
               <>
                 {/* The streak: a short lit stretch of the curve that shoots along it. */}
                 <path d={l.d} pathLength={1} stroke="var(--bx-particle)" strokeWidth={(focusCode ? 3.4 : 2.6) * k} strokeLinecap="round" strokeDasharray="0.1 0.9" opacity={0.85}>
                   <animate attributeName="stroke-dashoffset" from="0.1" to="-0.9" dur={`${3 + (l.id.length % 3)}s`} begin={`${l.delay + 0.9}s`} repeatCount="indefinite" />
                 </path>
-                <circle r={(focusCode ? 4 : 3.4) * k} fill="var(--bx-particle)">
-                  <animateMotion dur={`${3 + (l.id.length % 3)}s`} begin={`${l.delay + 0.9}s`} repeatCount="indefinite" path={l.d} />
-                </circle>
               </>
             )}
           </g>

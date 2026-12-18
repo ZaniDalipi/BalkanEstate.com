@@ -7,6 +7,7 @@ import type { Point } from '../../domain/mapProjection';
 import { MAP_HEIGHT, MAP_WIDTH } from '../../domain/mapProjection';
 import type { BalkanExplorer } from '../hooks/useBalkanExplorer';
 import { useAnimatedView } from '../hooks/useAnimatedView';
+import { useMotionBudget } from '../hooks/useMotionBudget';
 import { useCountryName } from '../hooks/useCountryName';
 import { catalogueNames, cityNodes, featuredCities, northSouthLinks } from '../../domain/explorerCities';
 import { normalizePlaceName } from '@/src/shared/geo';
@@ -39,7 +40,8 @@ export const BalkanMap: React.FC<Props> = ({ explorer, revealed, active, reduceM
   const hub = anchors[HUB_COUNTRY_CODE] ?? { x: MAP_WIDTH / 2, y: MAP_HEIGHT / 2 };
   const focusKey = explorer.hoveredKey ?? explorer.selected?.key ?? null;
   const focusCode = explorer.countries.find((c) => c.key === focusKey)?.code ?? null;
-  const calm = reduceMotion || !active;
+  const awake = useMotionBudget(active, reduceMotion, `${explorer.selected?.key ?? ''}|${explorer.askedCity ?? ''}`);
+  const calm = !awake;
   const k = explorer.view.w / MAP_WIDTH;
 
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);

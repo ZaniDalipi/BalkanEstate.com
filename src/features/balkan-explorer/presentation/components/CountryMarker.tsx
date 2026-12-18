@@ -27,8 +27,9 @@ interface Props {
  * keeps its size while the map zooms and has a 44px target. It is a pointer
  * convenience: the country list is the one control keyboard and screen-reader
  * users meet (so the ten countries are not announced twice, nor tabbed through
- * twice). Under `sm` the dots are decoration only (taps go to the country
- * itself), so neighbouring markers on a 320px phone never fight over touches.
+ * twice). On phones the marker is a little smaller (36px) so neighbouring
+ * markers on a 320px screen overlap as little as possible; they are tappable
+ * there too, and so is the land itself.
  */
 export const CountryMarker: React.FC<Props> = ({
   country, name, anchor, view, stats, selected, hovered, index, revealed, pulse, reduceMotion, tooltipLabel, onHover, onSelect,
@@ -53,7 +54,7 @@ export const CountryMarker: React.FC<Props> = ({
         onClick={() => onSelect(country.key)}
         onPointerEnter={(e) => { if (e.pointerType !== 'touch') onHover(country.key); }}
         onPointerLeave={() => onHover(null)}
-        className="group relative grid h-11 w-11 place-items-center rounded-full outline-none max-sm:pointer-events-none focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)]"
+        className="group relative grid h-9 w-9 place-items-center rounded-full outline-none sm:h-11 sm:w-11 focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)]"
       >
         {pulse && (
           <motion.span
@@ -68,7 +69,7 @@ export const CountryMarker: React.FC<Props> = ({
         />
         <span
           aria-hidden="true"
-          className={`absolute -top-1 left-1/2 hidden -translate-x-1/2 text-[15px] leading-none drop-shadow transition-opacity sm:block ${active ? 'opacity-100' : 'opacity-90'}`}
+          className={`absolute -top-1 left-1/2 -translate-x-1/2 text-[12px] leading-none drop-shadow transition-opacity sm:text-[15px] ${active ? 'opacity-100' : 'opacity-90'}`}
         >
           {country.flag}
         </span>

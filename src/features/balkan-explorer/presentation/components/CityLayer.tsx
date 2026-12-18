@@ -31,7 +31,7 @@ export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hovered
             initial={{ pathLength: reduceMotion ? 1 : 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.9 }}
             transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.2 + i * 0.12 }}
           />
-          {travelling && (
+          {travelling && i < 3 && (
             <circle r={1.8 * k} fill="var(--bx-particle)">
               <animateMotion dur="3.5s" begin={`${0.8 + i * 0.12}s`} repeatCount="indefinite" path={l.d} />
             </circle>
@@ -39,7 +39,7 @@ export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hovered
         </g>
       ))}
     </g>
-    {nodes.map((n) => {
+    {nodes.map((n, index) => {
       const active = n.name === selectedCity || n.name === hoveredCity;
       const showName = active || n.listings > 0;
       return (
@@ -47,8 +47,8 @@ export const CityLayer: React.FC<Props> = ({ nodes, links, selectedCity, hovered
           onPointerEnter={(e) => { if (e.pointerType !== 'touch') onHover(n.name); }} onPointerLeave={() => onHover(null)}
           onClick={(e) => { e.stopPropagation(); onSelect(n.name); }}>
           <circle r={14 * k} fill="transparent" />
-          <circle r={(active ? 4.6 : n.listings > 0 ? 3.4 : 2.2) * k} fill={n.listings > 0 || active ? 'var(--bx-marker)' : 'var(--bx-surface-strong)'}
-            stroke={n.listings > 0 || active ? 'white' : 'var(--bx-outline)'} strokeWidth={1.2 * k} style={{ transition: 'r 200ms ease' }} />
+          <circle className={reduceMotion ? undefined : 'bx-pop'} style={{ animationDelay: `${Math.min(index, 20) * 40}ms` }} r={(active ? 4.6 : n.listings > 0 ? 3.4 : 2.2) * k} fill={n.listings > 0 || active ? 'var(--bx-marker)' : 'var(--bx-surface-strong)'}
+            stroke={n.listings > 0 || active ? 'white' : 'var(--bx-outline)'} strokeWidth={1.2 * k} />
           {showName && (
             <text x={7 * k} y={3 * k} fontSize={9 * k} fontWeight={600} fill="var(--bx-ink)" stroke="var(--bx-surface-strong)" strokeWidth={3 * k} paintOrder="stroke" pointerEvents="none">
               {n.name}

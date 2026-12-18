@@ -57,10 +57,16 @@ test.describe('Balkan explorer', () => {
     await expect(section.getByLabel('Country', { exact: true })).toHaveValue('');
   });
 
-  test('has no horizontal overflow and keeps the country row reachable at 320px', async ({ page }) => {
+  test('has no horizontal overflow at 320px, and the country chips wrap instead of scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     const section = await openExplorer(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await expect(section.getByRole('group', { name: 'Choose a country' })).toHaveCSS('overflow-x', 'auto');
+    const group = section.getByRole('group', { name: 'Choose a country' });
+    await expect(group).not.toHaveCSS('overflow-x', 'auto');
+    expect(await group.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    for (const chip of await group.getByRole('button').all()) {
+      const box = await chip.boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= 320).toBe(true);
+    }
   });
 });
