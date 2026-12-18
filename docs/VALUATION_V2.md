@@ -120,3 +120,5 @@ the admin panel; billing needs the legal approval fields.
 - Photo step: not built (no verified image-analysis infrastructure).
 - Agency-admin assignment UI: API exists (`/api/referrals/:id/assign`), no screen yet.
 - No real emails are sent; notifications are stored as alerts only.
+
+> Branch: `balkanestateai-zd-/property-valuation-v2`. To see V2 locally set `VALUATION_V2_ENABLED=true` in `backend/.env` and restart.
