@@ -191,5 +191,503 @@
     "valuationForm": {
       "multiSelect": "(selecție multiplă)"
     }
+  },
+  "v2": {
+    "actions": {
+      "delete": "Șterge",
+      "label": "Acțiuni",
+      "new": "Evaluare nouă",
+      "notify": "Anunță-mă când se schimbă estimarea",
+      "notifyError": "Notificările nu au putut fi activate.",
+      "notifyOn": "Vă vom anunța când se schimbă estimarea",
+      "pdf": "Descarcă PDF",
+      "recalculate": "Recalculează",
+      "saved": "Salvat în contul dvs.",
+      "signInToSave": "Conectați-vă pentru a păstra această evaluare în cont și a fi anunțat când se schimbă."
+    },
+    "admin": {
+      "acceptance": "Rata de acceptare",
+      "accuracyUnverified": "Acuratețea pe vânzări reale nu este verificată",
+      "accuracyVerified": "Acuratețe măsurată pe vânzări verificate",
+      "approve": "Aprobă",
+      "avgComparables": "Medie comparabile independente",
+      "byCountry": "Pe țară",
+      "byQuality": "Pe calitatea dovezilor",
+      "byStatus": "Pe stare",
+      "capacity": "capacitate {{n}}",
+      "collected": "Venituri încasate",
+      "contactRate": "Rata de contact",
+      "conversion": "Conversie în vânzare",
+      "disputes": "Dispute deschise",
+      "feedback": "Feedback de la proprietari",
+      "flagBilling": "Facturare",
+      "flagMatching": "Recomandare agenți",
+      "flagReferrals": "Consultații",
+      "flagValuation": "Evaluare V2",
+      "funnelPaid": "Plătite",
+      "gaps": "Unde lipsesc date",
+      "insufficient": "Locații fără date suficiente",
+      "legal": "Aprobare juridică",
+      "licenceUnverified": "licență neverificată",
+      "listingRate": "Obținere de anunțuri",
+      "loadError": "Această secțiune nu a putut fi încărcată.",
+      "market": "Piață",
+      "noParticipants": "Niciun agent nu s-a alăturat încă programului.",
+      "noTransactions": "Nicio vânzare nu așteaptă verificare.",
+      "projected": "Estimat (confirmat, încă neplătit)",
+      "referrals": "Recomandări",
+      "reject": "Respinge",
+      "requests": "Cereri de consultație",
+      "revenueNote": "Încasat = facturi plătite. Estimat = comisioane confirmate încă neplătite. Nu se adună niciodată.",
+      "reviewError": "Verificarea nu a fost salvată (nu vă puteți verifica propria contribuție).",
+      "saveError": "Salvarea a eșuat. Încercați din nou.",
+      "subtitle": "Acoperire, calitatea dovezilor, pâlnia de recomandări și venituri. Nicio cifră de aici nu este estimată decât dacă se precizează.",
+      "suspend": "Suspendă",
+      "tabs": {
+        "markets": "Piețe",
+        "participants": "Agenți",
+        "referrals": "Recomandări",
+        "transactions": "Vânzări de verificat",
+        "valuations": "Evaluări"
+      },
+      "title": "Analiza evaluărilor și recomandărilor",
+      "total": "Evaluări",
+      "users": "Utilizatori conectați",
+      "verify": "Verifică",
+      "participantStatus": {
+        "pending": "Așteaptă aprobare",
+        "approved": "Aprobat",
+        "suspended": "Suspendat",
+        "opted_out": "A părăsit programul"
+      },
+      "methods": {
+        "notarial_deed": "Act notarial",
+        "cadastre_record": "Extras de carte funciară",
+        "sale_contract": "Contract de vânzare",
+        "bank_statement": "Extras bancar",
+        "other_document": "Alt document"
+      }
+    },
+    "agents": {
+      "cta": "Solicitați o consultație gratuită",
+      "error": "Nu am putut încărca profesioniștii locali acum.",
+      "explore": "Explorați agenții locali",
+      "none": "Nu avem încă un profesionist potrivit pentru această zonă.",
+      "notify": "Anunță-mă când este disponibil unul",
+      "notifyOn": "Vă vom anunța",
+      "profile": "Vezi profilul",
+      "reasons": {
+        "language": "Vorbește limba dvs.",
+        "office": "Birou la {{km}} km",
+        "sales": "{{count}} vânzări verificate în apropiere",
+        "serves": "Activează în această zonă",
+        "similar": "{{count}} proprietăți similare listate în apropiere"
+      },
+      "reviews": "{{rating}} din {{count}} recenzii verificate",
+      "select": "Alege pentru consultație",
+      "selected": "Ales",
+      "subtitle": "Conectați-vă cu un profesionist imobiliar local care vă cunoaște cartierul și aflați cu cât s-ar putea vinde proprietatea dvs.",
+      "title": "Vă gândiți să vindeți?",
+      "verified": "Verificat",
+      "notTaking": "Nu primește încă cereri de consultanță prin BalkanEstate. Îl puteți contacta din profil."
+    },
+    "categories": {
+      "ACTIVE_LISTING": "Preț cerut (anunț activ)",
+      "AGENCY_CONFIRMED_TRANSACTION": "Vânzare confirmată de agenție",
+      "AUTHORIZED_TRANSACTION": "Înregistrare autorizată de vânzare",
+      "HISTORICAL_LISTING": "Preț cerut (anunț anterior)",
+      "OFFICIAL_MARKET_INDEX": "Indice oficial",
+      "REGIONAL_REFERENCE": "Referință regională",
+      "VERIFIED_TRANSACTION": "Vânzare verificată"
+    },
+    "common": {
+      "cancel": "Anulează",
+      "no": "Nu",
+      "unknown": "Nu știu",
+      "yes": "Da"
+    },
+    "comparables": {
+      "beds": "{{count}} dormitoare",
+      "map": "Harta proprietăților comparabile",
+      "privacy": "Pozițiile sunt aproximative pentru a proteja intimitatea proprietarilor. Prețurile cerute nu sunt prețuri de vânzare.",
+      "title": "Proprietăți comparabile",
+      "weight": "Influența asupra estimării"
+    },
+    "conditions": {
+      "excellent": "Excelentă",
+      "fair": "Acceptabilă",
+      "good": "Bună",
+      "needs-renovation": "Necesită renovare",
+      "new": "Nouă"
+    },
+    "details": {
+      "unknownHint": "Doar suprafața este obligatorie. Lăsați gol orice nu știți sigur sau răspundeți „Nu știu” — vă vom spune ce ar fi schimbat."
+    },
+    "disclaimer": "Aceasta este o estimare automată bazată pe informațiile de piață de care dispunem. Nu este o evaluare certificată și nu trebuie folosită în scopuri de creditare, juridice sau fiscale. Prețul real de vânzare depinde de stare, negociere și momentul pieței.",
+    "errors": {
+      "area": "Introduceți suprafața în m²",
+      "areaUnit": "Este foarte mare pentru un apartament — este în m²?",
+      "city": "Alegeți un oraș",
+      "country": "Alegeți o țară",
+      "floor": "Etajul nu poate fi peste ultimul etaj",
+      "generic": "Nu am putut calcula estimarea. Încercați din nou.",
+      "invalid": "Unele date par greșite. Verificați-le și încercați din nou.",
+      "renovation": "Renovarea trebuie să fie după construcție",
+      "tooMany": "Ați făcut multe evaluări recent. Încercați din nou mai târziu.",
+      "type": "Alegeți tipul proprietății",
+      "year": "Introduceți un an valid"
+    },
+    "evidence": {
+      "calculated": "Calculat",
+      "comparables": "Comparabile independente",
+      "mainSource": "Sursa principală",
+      "model": "Versiunea metodei {{version}}",
+      "period": "Perioada datelor",
+      "radius": "Zona de căutare",
+      "sales": "Ponderea vânzărilor verificate",
+      "title": "Calitatea dovezilor",
+      "area": {
+        "building": "Aceeași clădire",
+        "neighbourhood": "Cartier",
+        "similar-segment": "Proprietăți similare în oraș",
+        "city": "Tot orașul"
+      }
+    },
+    "factors": {
+      "HAS_ELEVATOR": "Clădirea are lift",
+      "HAS_PARKING": "Are loc de parcare",
+      "HAS_SEAVIEW": "Vedere la mare",
+      "LACKS_ELEVATOR": "Fără lift",
+      "LACKS_PARKING": "Fără loc de parcare",
+      "LACKS_SEAVIEW": "Fără vedere la mare"
+    },
+    "feedback": {
+      "about_right": "Aproximativ corectă",
+      "error": "Răspunsul nu a fost trimis. Încercați din nou.",
+      "thanks": "Mulțumim — ne ajută să ne îmbunătățim.",
+      "title": "V-a fost utilă această estimare?",
+      "too_high": "Prea mare",
+      "too_low": "Prea mică",
+      "unsure": "Nu sunt sigur"
+    },
+    "fields": {
+      "areaSqm": "Suprafață locuibilă",
+      "bathrooms": "Băi",
+      "bedrooms": "Dormitoare",
+      "condition": "Stare",
+      "floor": "Etaj",
+      "hasBalcony": "Balcon sau terasă",
+      "hasElevator": "Lift",
+      "hasGarden": "Grădină",
+      "hasParking": "Loc de parcare",
+      "hasPool": "Piscină",
+      "landAreaSqm": "Suprafața terenului",
+      "renovationYear": "Ultima renovare",
+      "totalFloors": "Etaje în clădire",
+      "views": "Vedere",
+      "yearBuilt": "Anul construcției"
+    },
+    "intent": {
+      "noEffect": "Răspunsul dvs. nu schimbă estimarea și veți vedea rezultatul fără să lăsați date de contact.",
+      "question": "Vă gândiți să vindeți? (opțional)"
+    },
+    "intents": {
+      "considering": "Mă gândesc să vând",
+      "curious": "Doar din curiozitate",
+      "professional-valuation": "Am nevoie de o evaluare profesională",
+      "ready": "Gata să vând acum",
+      "within-12-months": "Vânzare în 12 luni",
+      "within-3-months": "Vânzare în 3 luni",
+      "within-6-months": "Vânzare în 6 luni"
+    },
+    "lead": {
+      "chooseTimeframe": "Alegeți…",
+      "consent": {
+        "marketing": "Trimiteți-mi noutăți și actualizări de piață BalkanEstate (opțional, separat de această cerere).",
+        "shareContact": "Partajează numele și datele mele de contact cu ei după ce îmi acceptă cererea (obligatoriu).",
+        "shareExactAddress": "Partajează și adresa mea exactă (opțional).",
+        "shareProperty": "Partajează detaliile proprietății și această estimare cu profesioniștii aleși de mine (obligatoriu)."
+      },
+      "consentTitle": "Permisiunile dvs.",
+      "email": "Email",
+      "errors": {
+        "agents": "Alegeți între unul și trei profesioniști",
+        "disabled": "Cererile de consultație nu sunt încă disponibile pe această piață.",
+        "duplicate": "Ați trimis deja o cerere pentru această proprietate.",
+        "email": "Introduceți o adresă de email validă",
+        "emailNotVerified": "Vă rugăm să vă confirmați mai întâi adresa de email, apoi să trimiteți cererea.",
+        "generic": "Cererea nu a putut fi trimisă. Încercați din nou.",
+        "invalid": "Verificați câmpul marcat.",
+        "message": "Mesajul este prea lung",
+        "name": "Introduceți numele",
+        "phone": "Introduceți un număr de telefon valid",
+        "phoneNeeded": "Pentru această metodă de contact este necesar un număr de telefon",
+        "shareContact": "Permiteți partajarea datelor de contact pentru a continua",
+        "shareProperty": "Permiteți partajarea datelor proprietății pentru a continua",
+        "timeframe": "Alegeți un orizont de vânzare",
+        "tooMany": "Prea multe cereri. Încercați din nou mai târziu."
+      },
+      "message": "Mesaj (opțional)",
+      "method": "Metoda de contact preferată",
+      "methods": {
+        "email": "Email",
+        "phone": "Apel telefonic",
+        "viber": "Viber",
+        "whatsapp": "WhatsApp"
+      },
+      "name": "Nume complet",
+      "noAuto": "Nimic nu se trimite până nu apăsați Trimite. Vă văd datele de contact doar după ce acceptă.",
+      "phone": "Telefon (opțional)",
+      "recipients": "Cererea dvs. ajunge doar la:",
+      "send": "Trimite cererea",
+      "sending": "Se trimite…",
+      "sent": "Cererea dvs. a fost trimisă către {{names}}.",
+      "sentNext": "Vă vor vedea datele de contact doar după ce acceptă. Majoritatea răspund în câteva zile.",
+      "time": "Cel mai bun moment pentru contact",
+      "timeframe": "Când vă gândiți să vindeți?",
+      "times": {
+        "afternoon": "După-amiaza",
+        "any": "Oricând",
+        "evening": "Seara",
+        "morning": "Dimineața"
+      },
+      "title": "Solicitați o consultație gratuită",
+      "withdraw": "Retrage cererea mea",
+      "withdrawError": "Retragerea a eșuat. Încercați din nou.",
+      "withdrawNote": "Vă puteți retrage cererea oricând; atunci nu vă mai partajăm datele și ștergem datele de contact din ea.",
+      "withdrawn": "Cerere retrasă. Datele dvs. de contact au fost eliminate din ea."
+    },
+    "limitations": {
+      "ADJUSTMENT_NOT_SUPPORTED_BY_EVIDENCE": "Unele caracteristici nu au putut fi evaluate deoarece datele locale erau prea puține.",
+      "APPROXIMATE_LOCATION": "Locația este aproximativă, deci zona de căutare este mai largă.",
+      "ASKING_PRICES_ONLY": "Se bazează pe prețuri cerute, care de obicei sunt peste prețurile finale de vânzare.",
+      "FEW_COMPARABLES": "Au fost găsite doar câteva proprietăți comparabile.",
+      "HIGH_PRICE_DISPERSION": "Prețurile proprietăților comparabile variază mult.",
+      "NO_TIME_ADJUSTMENT": "Prețurile mai vechi nu au fost ajustate la schimbările pieței; cele recente contează mai mult.",
+      "NO_VERIFIED_TRANSACTIONS": "Nu au existat vânzări verificate în apropiere.",
+      "RANGE_NOT_CALIBRATED": "Intervalul nu a fost încă verificat cu rezultate reale de vânzare.",
+      "SEGMENT_CROSSED": "Unele comparabile se află pe altă micro-piață (de ex. departe de țărm).",
+      "SINGLE_SOURCE_CAPPED": "Multe comparabile proveneau dintr-o singură sursă, așa că influența lor a fost limitată.",
+      "WIDE_SEARCH_RADIUS": "A trebuit să căutăm într-o zonă largă pentru a găsi suficiente comparabile."
+    },
+    "location": {
+      "address": "Adresa (opțional)",
+      "addressPrivacy": "Doar dvs. vedeți adresa. Nu este arătată nimănui fără permisiunea dvs.",
+      "chooseCity": "Alegeți un oraș",
+      "chooseCountry": "Alegeți o țară",
+      "city": "Oraș sau localitate",
+      "country": "Țară",
+      "neighbourhood": "Cartier (opțional)",
+      "pin": "Marcați proprietatea pe hartă (opțional)",
+      "precision": "Cât de precisă este această locație?",
+      "precisionHelp": "O locație precisă ne permite să comparăm cu cele mai apropiate locuințe similare. Una mai puțin precisă lărgește căutarea, deci intervalul estimării este de obicei mai larg.",
+      "neighbourhoodOther": "Cartierul dvs.",
+      "chooseNeighbourhood": "Alegeți un cartier",
+      "notListed": "Nu este în listă — scrieți-l",
+      "neighbourhoodCentred": "Vom compara cu locuințe din jurul centrului cartierului {{name}}. Marcați locul exact mai jos pentru o comparație mai apropiată.",
+      "neighbourhoodLoading": "Se încarcă cartierele… prima dată pentru un oraș poate dura până la jumătate de minut.",
+      "neighbourhoodError": "Nu am putut încărca lista de cartiere.",
+      "neighbourhoodNone": "Nu avem încă o listă de cartiere pentru acest oraș, așa că o puteți scrie.",
+      "neighbourhoodRetry": "Încearcă din nou",
+      "chooseCityFirst": "Alegeți mai întâi orașul"
+    },
+    "marketing": {
+      "badge": "Estimare gratuită",
+      "methodText": "Fiecare estimare arată proprietățile comparabile, cât de fiabile sunt și ce limitează rezultatul.",
+      "methodTitle": "Metodă transparentă",
+      "seoDescription": "Estimare automată gratuită a valorii locuințelor și terenurilor de construcție în 10 țări balcanice, pe baza proprietăților comparabile din apropiere. Arată dovezile din spatele fiecărei cifre și spune când datele nu sunt suficiente.",
+      "seoTitle": "Estimare gratuită a valorii proprietății - locuințe și terenuri în Balcani",
+      "step2Text": "O comparăm cu proprietăți similare din apropiere, dând cea mai mare pondere celor mai apropiate și mai fiabile dovezi.",
+      "step2Title": "Analiză comparativă",
+      "subtitle": "O estimare instantanee din proprietăți comparabile din apropierea dvs. — cu dovezile din spatele ei și un răspuns sincer când datele sunt prea puține.",
+      "trustEvidence": "Dovezi pentru fiecare cifră",
+      "useClassic": "Proprietate în altă țară? Folosiți estimarea clasică",
+      "useNew": "Înapoi la noua estimare"
+    },
+    "missing": {
+      "bedrooms": "Dormitoare",
+      "condition": "Stare",
+      "floor": "Etaj",
+      "hasElevator": "Lift",
+      "hasParking": "Parcare",
+      "landAreaSqm": "Suprafața terenului",
+      "views": "Vedere",
+      "yearBuilt": "Anul construcției"
+    },
+    "none": {
+      "insufficient": "Nu avem încă suficiente informații de piață fiabile pentru o estimare automată exactă în această locație. Un profesionist imobiliar local vă poate ajuta să înțelegeți valoarea de piață potențială a proprietății dvs.",
+      "title": "Nu există suficiente informații de piață fiabile",
+      "unsupported": "Astfel de proprietăți se evaluează după venit, zonare sau utilizare, iar aici nu avem dovezi fiabile pentru asta. Un profesionist local o poate evalua corect.",
+      "unsupportedTitle": "Evaluarea automată nu este încă disponibilă pentru acest tip de proprietate"
+    },
+    "opportunities": {
+      "actions": {
+        "ACCEPTED": "Acceptă",
+        "CONSULTATION_COMPLETED": "Consultație încheiată",
+        "CONSULTATION_SCHEDULED": "Programează consultația",
+        "CONTACTED": "Înregistrează contactul",
+        "DECLINED": "Refuză",
+        "DISPUTED": "Deschide o dispută",
+        "LISTING_AGREEMENT_SIGNED": "Contract semnat",
+        "LOST": "Marchează ca pierdut",
+        "PROPERTY_LISTED": "Leagă anunțul",
+        "SOLD_REPORTED": "Raportează vânzarea",
+        "UNDER_OFFER": "Are ofertă"
+      },
+      "address": "Adresă",
+      "agency": "Toată agenția",
+      "agree": "Am citit și accept acordul de parteneriat pentru recomandări (versiunea {{version}}), inclusiv condițiile de atribuire de 180 de zile.",
+      "empty": "Încă nu există cereri. Când un proprietar vă alege, cererea apare aici.",
+      "errors": {
+        "date": "Introduceți o dată validă",
+        "future": "Data vânzării nu poate fi în viitor",
+        "join": "Nu v-ați putut alătura. Licența dvs. trebuie mai întâi verificată.",
+        "listing": "Introduceți ID-ul anunțului din pagina anunțului dvs.",
+        "load": "Cererile nu au putut fi încărcate. Încercați din nou.",
+        "price": "Introduceți prețul în euro, de ex. 150000",
+        "required": "Acest câmp este obligatoriu",
+        "transition": "Acest pas nu a fost înregistrat. Reîmprospătați și încercați din nou."
+      },
+      "fields": {
+        "consultationAt": "Data și ora (AAAA-LL-ZZ HH:MM)",
+        "listingId": "ID anunț",
+        "method": "Cum i-ați contactat? (opțional)",
+        "reason": "Care este problema?",
+        "saleDate": "Data vânzării (AAAA-LL-ZZ)",
+        "salePrice": "Preț de vânzare (€)"
+      },
+      "hidden": "Datele de contact sunt afișate după ce acceptați. Acceptând, confirmați că veți contacta vânzătorul.",
+      "join": "Alătură-te programului",
+      "leave": "Părăsește programul",
+      "mine": "Atribuite mie",
+      "participation": {
+        "approved": "Activ",
+        "opted_out": "Nu participă",
+        "pending": "În analiză",
+        "suspended": "Suspendat"
+      },
+      "programme": "Programul de consultații pentru vânzători",
+      "programmeText": "Proprietarii care cer o consultație după o evaluare vă pot alege. Participarea este voluntară, separată de abonamentul dvs. și puteți renunța oricând.",
+      "range": "Intervalul estimării",
+      "respondBy": "Răspundeți până la",
+      "status": {
+        "ACCEPTED": "Acceptată",
+        "CANCELLED": "Anulată de vânzător",
+        "COMMISSION_CONFIRMED": "Comision confirmat",
+        "CONSULTATION_COMPLETED": "Consultație încheiată",
+        "CONSULTATION_SCHEDULED": "Consultație programată",
+        "CONTACTED": "Contactat",
+        "CREATED": "Creată",
+        "DECLINED": "Refuzată",
+        "DISPUTED": "În dispută",
+        "EXPIRED": "Expirată",
+        "INVOICE_CREATED": "Factură emisă",
+        "LISTING_AGREEMENT_SIGNED": "Contract de intermediere semnat",
+        "LOST": "Pierdută",
+        "MATCHED": "Potrivită",
+        "PAID": "Plătită",
+        "PENDING_VERIFICATION": "În așteptarea verificării",
+        "PROPERTY_LISTED": "Proprietate listată",
+        "REFUNDED": "Rambursată",
+        "SALE_VERIFIED": "Vânzare verificată",
+        "SENT_TO_AGENT": "Cerere nouă",
+        "SOLD_REPORTED": "Vânzare raportată",
+        "UNDER_OFFER": "Are ofertă"
+      },
+      "subtitle": "Cereri de consultație de la proprietari care și-au evaluat proprietatea și v-au ales.",
+      "terms": "Condiții: {{model}} (acord {{version}})",
+      "timeframe": "Orizont",
+      "title": "Oportunități de la vânzători",
+      "more": "Mai mulți pași",
+      "models": {
+        "FREE": "Gratuit",
+        "PAY_PER_QUALIFIED_LEAD": "Plată per contact calificat",
+        "PAY_PER_ACCEPTED_LEAD": "Plată per contact acceptat",
+        "PAY_PER_CONFIRMED_APPOINTMENT": "Plată per întâlnire confirmată",
+        "SUCCESS_FEE": "Comision de succes",
+        "HYBRID": "Hibrid"
+      }
+    },
+    "precision": {
+      "city": "Doar orașul",
+      "exact": "Clădirea exactă",
+      "neighbourhood": "Cartier",
+      "street": "Stradă"
+    },
+    "quality": {
+      "insufficient": "Insuficientă",
+      "limited": "Limitată",
+      "moderate": "Moderată",
+      "strong": "Puternică"
+    },
+    "result": {
+      "estimatedValue": "Valoarea de piață estimată",
+      "likelyRange": "Interval de preț probabil",
+      "loading": "Calculăm estimarea dvs.",
+      "notFound": "Această evaluare nu este disponibilă.",
+      "notFoundHelp": "Este posibil să fi fost ștearsă sau să fi fost făcută într-o altă sesiune de browser fără autentificare.",
+      "perSqm": "{{value}} pe m²",
+      "range": "Interval",
+      "rangeMeaning": "Intervalul arată cât de mult variază prețurile proprietăților comparabile. Nu garantează că prețul de vânzare se va încadra în el.",
+      "rangeAria": "Interval probabil între {{low}} și {{high}}"
+    },
+    "status": {
+      "ASKING_PRICE_ESTIMATE": "Pe baza prețurilor cerute",
+      "INSUFFICIENT_DATA": "Date insuficiente",
+      "LIMITED_MARKET_EVIDENCE": "Dovezi de piață limitate",
+      "TRANSACTION_BASED_ESTIMATE": "Pe baza vânzărilor verificate",
+      "UNSUPPORTED_PROPERTY_TYPE": "Indisponibil pentru acest tip"
+    },
+    "steps": {
+      "details": "Detalii",
+      "intent": "Planurile dvs.",
+      "location": "Locație",
+      "type": "Tipul proprietății"
+    },
+    "trend": {
+      "basis": "Mediana prețurilor cerute în anunțurile din acest oraș. Prețurile cerute nu sunt prețuri de vânzare.",
+      "summary": "De la {{from}} pe m² în {{start}} la {{to}} pe m² în {{end}}",
+      "title": "Tendința locală a prețurilor cerute"
+    },
+    "type": {
+      "notAutomated": "Încă nu putem evalua automat acest tip cu suficientă fiabilitate. Puteți continua: vă vom explica de ce și vă vom ajuta să găsiți un profesionist local.",
+      "question": "Ce tip de proprietate este?"
+    },
+    "types": {
+      "agricultural-land": "Teren agricol",
+      "apartment": "Apartament",
+      "commercial": "Spațiu comercial",
+      "house": "Casă",
+      "luxury-villa": "Vilă de lux",
+      "office": "Birou",
+      "residential-land": "Teren de construcție",
+      "retail": "Magazin",
+      "villa": "Vilă",
+      "warehouse": "Depozit"
+    },
+    "views": {
+      "city": "Oraș",
+      "lake": "Lac",
+      "mountain": "Munți",
+      "none": "Fără o vedere anume",
+      "park": "Parc",
+      "river": "Râu",
+      "sea": "Mare"
+    },
+    "why": {
+      "factors": "Caracteristici măsurate pe această piață locală",
+      "limitations": "Limitări",
+      "method": "Am comparat proprietatea dvs. cu proprietăți similare din apropiere, dând mai multă pondere celor mai apropiate, mai asemănătoare ca tip și mărime, mai fiabile ca dovadă și mai recente. Prețurile neobișnuite au fost verificate și limitate, nu eliminate pe tăcute.",
+      "missing": "Adăugarea acestora ar putea face estimarea mai precisă",
+      "title": "Cum am ajuns aici"
+    },
+    "wizard": {
+      "back": "Înapoi",
+      "calculating": "Se calculează…",
+      "label": "Evaluarea proprietății",
+      "next": "Continuă",
+      "progress": "Pașii evaluării",
+      "submit": "Vezi estimarea mea"
+    }
   }
 }

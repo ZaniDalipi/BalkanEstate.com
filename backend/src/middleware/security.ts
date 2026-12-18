@@ -321,6 +321,9 @@ export const getCorsConfig = () => {
       'Origin',
       'X-CSRF-Token',
       'X-Response-Key',
+      // Valuation V2: owner token of an anonymous estimate, and replay protection for seller requests.
+      'X-Valuation-Token',
+      'Idempotency-Key',
     ],
     exposedHeaders: ['X-Total-Count', 'X-Page', 'X-Per-Page'],
     maxAge: 86400, // 24 hours

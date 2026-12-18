@@ -108,6 +108,11 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
           label: t('admin:sidebar.activityLog', 'Activity Log'),
           icon: <ClockIcon className="w-5 h-5" />
         },
+        {
+          id: 'valuationIntelligence',
+          label: t('valuation:v2.admin.title', 'Valuation & Referral Intelligence'),
+          icon: <ChartBarIcon className="w-5 h-5" />
+        },
       ]
     },
     {
