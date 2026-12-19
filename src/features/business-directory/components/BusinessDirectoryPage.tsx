@@ -42,33 +42,6 @@ type TabType = 'all' | 'businesses' | 'individuals' | 'mine';
 const PROFESSIONALS_FILTER = { listingType: 'individual' as const, limit: MAX_LANYARDS };
 type ViewMode = 'grid' | 'map';
 
-const CATEGORY_ICONS: Record<string, SoftIconName> = {
-  construction: 'crane',
-  renovation: 'wrench',
-  cleaning: 'home',
-  moving: 'car',
-  interior_design: 'sofa',
-  architecture: 'ruler',
-  plumbing: 'bath',
-  electrical: 'bolt',
-  landscaping: 'tree',
-  security: 'lock',
-  real_estate_law: 'scales',
-  insurance: 'shield',
-  home_inspection: 'search',
-  pest_control: 'warning',
-  painting: 'pencil',
-  roofing: 'home',
-  hvac: 'snowflake',
-  furniture: 'bed',
-  appliances: 'kitchen',
-  other: 'clipboard',
-};
-
-const CategoryIcon: React.FC<{ category: string; className?: string }> = ({ category, className = 'w-4 h-4' }) => (
-  <SoftIcon name={CATEGORY_ICONS[category] || CATEGORY_ICONS.other} className={className} />
-);
-
 // Framer-motion variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -307,21 +280,8 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
       {/* === PREMIUM HERO SECTION === (its wavy bottom edge is a mask, .bd-hero-wave) */}
       <div className="bd-hero-wave relative overflow-hidden">
         <div className="absolute inset-0 bg-slate-900" />
-        <div className="absolute inset-0 bg-primary/20" />
 
-        {/* Grid pattern overlay */}
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="bd-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#bd-grid)" />
-          </svg>
-        </div>
 
-        {/* Background accents */}
 
         {/* Main hero content */}
         <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 landscape:py-6">
@@ -377,32 +337,16 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                               ? 'bg-red-500 text-white'
                               : 'bg-white/10 text-white/60 hover:bg-white/20 hover:text-white'
                           }`}
-                          whileHover={{ scale: 1.1 }}
                           whileTap={{ scale: 0.9 }}
                           aria-label={isListening ? t('voiceSearch.stop') : t('voiceSearch.start')}
                           title={isListening ? t('voiceSearch.stop') : t('voiceSearch.start')}
                         >
                           <MicrophoneIcon className="w-4 h-4" />
-                          {isListening && (
-                            <>
-                              <motion.span
-                                className="absolute inset-0 rounded-lg border-2 border-red-400"
-                                animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
-                                transition={{ duration: 1, repeat: Infinity }}
-                              />
-                              <motion.span
-                                className="absolute inset-0 rounded-lg border-2 border-red-400"
-                                animate={{ scale: [1, 1.6], opacity: [0.4, 0] }}
-                                transition={{ duration: 1, repeat: Infinity, delay: 0.3 }}
-                              />
-                            </>
-                          )}
                         </motion.button>
                       )}
                       <motion.button
                         type="submit"
                         className="liquid-tint rounded-full px-4 py-2 text-xs font-bold sm:px-6 sm:py-2.5 sm:text-sm"
-                        whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.95 }}
                       >
                         {t('search.button')}
@@ -432,10 +376,9 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.5 + i * 0.05 }}
-                            whileHover={{ scale: 1.05, y: -1 }}
                             whileTap={{ scale: 0.95 }}
                           >
-                            <CategoryIcon category={cat} className="inline-block w-4 h-4 mr-0.5 align-[-3px]" /> {t(`categories.${cat}`)}
+                            {t(`categories.${cat}`)}
                           </motion.button>
                         ))}
                       </div>
@@ -475,8 +418,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                   transition={{ delay: i * 0.1, type: 'spring', stiffness: 200, damping: 20 }}
                 >
                   <div className="flex items-center justify-center gap-1.5 mb-1">
-                    <SoftIcon name={stat.icon} className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0" />
-                    <span className="text-2xl sm:text-3xl font-bold text-neutral-900">
+                                        <span className="text-2xl sm:text-3xl font-bold text-neutral-900">
                       <AnimatedNumber value={stat.value} duration={1200} />
                     </span>
                   </div>
@@ -544,7 +486,6 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                   ? 'liquid-tint'
                   : 'liquid-control text-neutral-700'
               }`}
-              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
               {viewMode === 'map' ? (
@@ -569,7 +510,6 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                 onClick={() => requireAuth(handleSurpriseMe)}
                 disabled={surpriseAnim}
                 className="liquid-tint liquid-tint--amber flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-70 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
-                whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
                 <motion.span
@@ -588,7 +528,6 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               type="button"
               onClick={handleCreateClick}
               className="liquid-tint flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
-              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
               <PlusIcon className="w-4 h-4" />
@@ -657,7 +596,6 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                   type="button"
                   onClick={handleCreateClick}
                   className="liquid-tint inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-semibold"
-                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   <PlusIcon className="w-4 h-4" />
