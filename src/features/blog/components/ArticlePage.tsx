@@ -186,7 +186,7 @@ const HtmlPageRenderer: React.FC<{ content: string }> = ({ content }) => {
 
 // ── Article skeleton ─────────────────────────────────────────────────────────
 const ArticleSkeleton: React.FC = () => (
-  <div className="min-h-screen bg-white animate-pulse">
+  <div className="min-h-screen bg-white ">
     <div className="w-full aspect-[1200/628] bg-neutral-200" />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-4">
       <div className="h-4 w-24 bg-neutral-200 rounded-full" />
@@ -427,7 +427,6 @@ const ArticlePage: React.FC<ArticlePageProps> = ({ slug, onTagClick }) => {
             )}
             {article.isFeatured && (
               <span className="flex items-center gap-1 px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">
-                <SoftIcon name="star" className="w-4 h-4" />
                 {t('blog:ui.articlePage.featured', 'Featured')}
               </span>
             )}

@@ -12,7 +12,7 @@ const VALUE = 'break-words font-display text-[2rem] font-medium leading-none tra
 const Figure: React.FC<{ label: string; children: React.ReactNode; accent?: boolean; delay: number }> = ({ label, children, accent, delay }) => (
   <Reveal as="li" delay={delay} className="flex min-w-0 flex-col justify-between gap-3 border-t border-slate-200 py-5 pr-4 sm:py-6">
     <span className={cn('flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em]', accent ? 'text-emerald-700' : 'text-slate-500')}>
-      {accent && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 motion-reduce:animate-none" aria-hidden="true" />}
+      {accent && <span className="h-1.5 w-1.5  rounded-full bg-emerald-500 motion-reduce:animate-none" aria-hidden="true" />}
       {label}
     </span>
     {children}

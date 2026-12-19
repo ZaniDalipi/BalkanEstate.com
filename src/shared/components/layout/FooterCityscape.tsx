@@ -15,7 +15,7 @@ const FooterCityscape: React.FC = () => {
         {[...Array(20)].map((_, i) => (
           <div
             key={`star-${i}`}
-            className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
+            className="absolute w-1 h-1 bg-white rounded-full "
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 50}%`,

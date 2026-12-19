@@ -175,7 +175,6 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
     <Animated variant="fadeInUp" className="max-w-5xl mx-auto mt-12">
       {/* Section Header */}
       <div className="text-center mb-8">
-        <SoftIcon name="bolt" className="w-16 h-16 mx-auto mb-4" />
         <h3 className="text-2xl font-bold text-gray-900">
           {t('pricing:specialOffers.title', 'Special Offers')}
         </h3>
@@ -325,7 +324,6 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
                 {offer.offerLabel && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                     <span className={`inline-flex items-center gap-1 ${colors.badge} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg`}>
-                      <SoftIcon name="sparkles" className="w-4 h-4" />
                       {offer.offerLabel}
                     </span>
                   </div>
@@ -369,7 +367,6 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
                 {/* Countdown */}
                 {timeLeft !== null && timeLeft > 0 && (
                   <div className={`mt-4 flex items-center gap-1.5 text-xs font-semibold ${colors.countdownText}`}>
-                    <SoftIcon name="bolt" className="w-4 h-4" />
                     {timeLeft === 1
                       ? t('pricing:specialOffers.lastDay', 'Last day!')
                       : t('pricing:specialOffers.daysLeft', '{{days}} days left', { days: timeLeft })}

@@ -454,7 +454,7 @@ const PropertyCardInner = memo<PropertyCardInnerProps>(({
             {/* iOS-style Sold Badge */}
             {isSold && (
               <div className="bg-red-500/85 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+                <span className="w-1.5 h-1.5 bg-white rounded-full " />
                 {t('property:sold').toUpperCase()}
               </div>
             )}
@@ -505,14 +505,14 @@ const PropertyCardInner = memo<PropertyCardInnerProps>(({
             {!isSold && isActivelyPromoted && promotionTier && (
               <div className={`text-white text-[10px] font-semibold px-2 py-[3px] rounded-full flex items-center gap-1 ${
                 promotionTier === 'premium'
-                  ? 'bg-amber-500 animate-pulse'
+                  ? 'bg-amber-500 '
                   : promotionTier === 'highlight'
                   ? 'bg-primary'
                   : promotionTier === 'featured'
                   ? 'bg-primary'
                   : 'bg-neutral-500/85'
               }`}>
-                <SoftIcon name={promotionTier === 'premium' ? 'crown' : promotionTier === 'highlight' ? 'diamond' : promotionTier === 'featured' ? 'star' : 'sparkles'} className="w-4 h-4" />
+                <SoftIcon name={promotionTier === 'premium' ? 'crown' : promotionTier === 'highlight' ? 'diamond' : promotionTier === 'featured' ? 'star' : 'star'} className="w-4 h-4" />
                 {promotionTier === 'premium' && t('property:map.tiers.premium', 'PREMIUM').toUpperCase()}
                 {promotionTier === 'highlight' && t('property:map.tiers.highlight', 'HIGHLIGHT').toUpperCase()}
                 {promotionTier === 'featured' && t('property:map.tiers.featured', 'FEATURED').toUpperCase()}
@@ -522,7 +522,7 @@ const PropertyCardInner = memo<PropertyCardInnerProps>(({
 
             {/* iOS-style Urgent Badge */}
             {!isSold && isActivelyPromoted && property.hasUrgentBadge && (
-              <div className="bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full animate-pulse flex items-center gap-1">
+              <div className="bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full  flex items-center gap-1">
                 <SoftIcon name="flame" className="w-4 h-4" /> {t('property:status.urgent').toUpperCase()}
               </div>
             )}

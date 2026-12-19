@@ -19,7 +19,7 @@ export const IMAGE_TAG_ICONS: Record<PropertyImageTag | 'all', SoftIconName> = {
   wc: 'bath',
   hallway: 'key',
   office: 'desktop',
-  laundry: 'sparkles',
+  laundry: 'star',
   storage: 'cube',
   balcony: 'balcony',
   terrace: 'sun',

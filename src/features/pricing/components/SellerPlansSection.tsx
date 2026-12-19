@@ -65,7 +65,6 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
         {/* Badge - Outside the card */}
         <div className="absolute -top-0 left-1/2 -translate-x-1/2 z-20">
           <span className="inline-flex items-center gap-1.5 bg-red-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
-            <SoftIcon name="sparkles" className="w-4 h-4" />
             {t('pricing:badges.mostPopular', 'MOST POPULAR')}
           </span>
         </div>

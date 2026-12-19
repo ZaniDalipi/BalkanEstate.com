@@ -282,7 +282,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                 {loadingSimilarAgents ? (
                     <div className="space-y-4">
                         {[1, 2, 3].map((i) => (
-                            <div key={i} className="flex items-center gap-3 p-3 animate-pulse">
+                            <div key={i} className="flex items-center gap-3 p-3 ">
                                 <div className="w-12 h-12 rounded-full bg-gray-200" />
                                 <div className="flex-1">
                                     <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
@@ -358,7 +358,6 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                     )}
                     {agent.awards && agent.awards.length > 0 && (
                     <div className="flex items-center gap-3">
-                        <SoftIcon name="trophy" className="w-7 h-7 flex-shrink-0" />
                         <div>
                             <p className="font-medium text-gray-900">{t('profilePage.credentials.awardsRecognition')}</p>
                             <p className="text-sm text-gray-600">{agent.awards.join(', ')}</p>

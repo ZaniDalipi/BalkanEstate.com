@@ -8,7 +8,7 @@ import {
   HomeIcon,
   BuildingOfficeIcon,
   HomeModernIcon,
-  SparklesIcon,
+  StarIcon,
   CurrencyEuroIcon,
   EnvelopeIcon,
   Cog6ToothIcon,
@@ -140,14 +140,14 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {
           id: 'villaApprovals',
           label: t('admin:sidebar.villaApprovals', 'Villa Approvals'),
-          icon: <SparklesIcon className="w-5 h-5" />,
+          icon: <StarIcon className="w-5 h-5" />,
           badge: stats?.pendingVillas,
           badgeColor: 'bg-[#E8B820]'
         },
         {
           id: 'villaDestinations',
           label: t('admin:sidebar.villaDestinations', 'Villa Destinations'),
-          icon: <SparklesIcon className="w-5 h-5" />,
+          icon: <StarIcon className="w-5 h-5" />,
         },
         {
           id: 'cityShowcase',
@@ -183,7 +183,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {
           id: 'articles',
           label: t('admin:sidebar.articles', 'Articles'),
-          icon: <SparklesIcon className="w-5 h-5" />
+          icon: <StarIcon className="w-5 h-5" />
         },
       ]
     },
@@ -209,7 +209,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {
           id: 'promotionCoupons',
           label: t('admin:sidebar.promotionCoupons'),
-          icon: <SparklesIcon className="w-5 h-5" />
+          icon: <StarIcon className="w-5 h-5" />
         },
         {
           id: 'adBanners',

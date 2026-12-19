@@ -84,7 +84,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
     if (property.condition === 'new' || property.condition === 'excellent') {
       messages.push({
         text: t('guide.messages.goodCondition', { condition: property.condition }),
-        icon: 'sparkles'
+        icon: 'star'
       });
     }
 
@@ -473,7 +473,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
 
             {/* Notification badge when bubble is hidden */}
             {!showBubble && (
-              <div className="absolute -top-1 -left-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center animate-pulse shadow-lg">
+              <div className="absolute -top-1 -left-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center  shadow-lg">
                 <span className="text-white text-xs font-bold">{messages.length}</span>
               </div>
             )}

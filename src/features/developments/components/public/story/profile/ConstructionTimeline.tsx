@@ -43,7 +43,7 @@ export const ConstructionTimeline: React.FC<{ milestones: ResidenceMilestone[]; 
                 )}
                 aria-hidden="true"
               >
-                {m.done ? <Check className="h-4 w-4" /> : isNext ? <span className="h-2 w-2 animate-pulse rounded-full bg-white motion-reduce:animate-none" /> : null}
+                {m.done ? <Check className="h-4 w-4" /> : isNext ? <span className="h-2 w-2  rounded-full bg-white motion-reduce:animate-none" /> : null}
               </span>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
                 {monthLabel(m.date, i18n.language)}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ShieldCheck, Building2, KeyRound, Globe, ChevronDown, BadgeCheck, AlertCircle, Phone, MapPin, Sparkles } from 'lucide-react';
+import { X, ShieldCheck, Building2, KeyRound, Globe, ChevronDown, BadgeCheck, AlertCircle, Phone, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getAgencies } from '../../services/apiService';
 import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, formatPhoneNumber, getPhonePlaceholder } from '../../constants/phoneCountryCodes';
@@ -594,7 +594,6 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                 {/* Pro subscription required notice for agency fields */}
                 {!hasProSubscription && !isJoiningAgency && (
                   <div className="flex flex-wrap items-center gap-2 px-3.5 py-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-700 font-medium">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
                     <span>{t('modals:agentLicense.proRequiredForAgency', 'Pro subscription required to join an agency. Upgrade to Pro first, or register as an independent agent.')}</span>
                     {onNavigateToPricing && (
                       <button

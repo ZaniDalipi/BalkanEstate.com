@@ -190,7 +190,7 @@ const MapPropertyPopup: React.FC<MapPropertyPopupProps> = ({ property, onClose, 
             className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8px] font-bold text-white shadow backdrop-blur-sm"
             style={{ backgroundColor: `${PROMOTION_TIER_COLORS[property.promotionTier]}ee` }}
           >
-            <SoftIcon name={PROMOTION_TIER_ICONS[property.promotionTier] ?? 'sparkles'} className="w-4 h-4" />
+            <SoftIcon name={PROMOTION_TIER_ICONS[property.promotionTier] ?? 'star'} className="w-4 h-4" />
           </div>
         )}
 

@@ -123,8 +123,8 @@ const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isFloating }) => {
     transitionTimingFunction: 'cubic-bezier(0.175, 0.885, 0.32, 2.2)',
   };
   const newListingGlassStyle: React.CSSProperties = {
-    background: 'rgba(2,82,205,0.95)',
-    boxShadow: '0 6px 6px rgba(2,82,205,0.25), 0 0 20px rgba(2,82,205,0.1), inset 2px 2px 1px 0 rgba(255,255,255,0.35), inset -1px -1px 1px 1px rgba(255,255,255,0.2)',
+    background: 'rgba(255,149,0,0.95)',
+    boxShadow: '0 6px 6px rgba(255,149,0,0.25), 0 0 20px rgba(255,149,0,0.1), inset 2px 2px 1px 0 rgba(255,255,255,0.35), inset -1px -1px 1px 1px rgba(255,255,255,0.2)',
     transitionTimingFunction: 'cubic-bezier(0.175, 0.885, 0.32, 2.2)',
   };
   const glassButtonClasses = "relative overflow-hidden backdrop-blur-md text-white px-3 py-1.5 sm:px-3.5 sm:py-2 md:px-4 lg:px-5 lg:py-2.5 landscape:px-3 landscape:py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm landscape:text-xs font-semibold transition-all duration-700 hover:-translate-y-px hover:brightness-110 active:brightness-95 whitespace-nowrap border border-white/25";

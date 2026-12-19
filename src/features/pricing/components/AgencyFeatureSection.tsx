@@ -236,7 +236,6 @@ const AgencyFeatureSection: React.FC<AgencyFeatureSectionProps> = ({
                 {plan.badge && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                     <span className={`inline-flex items-center gap-1.5 ${colors.badge} text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg`}>
-                      <SoftIcon name="sparkles" className="w-4 h-4" />
                       {plan.badge.toUpperCase()}
                     </span>
                   </div>

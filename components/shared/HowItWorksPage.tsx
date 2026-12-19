@@ -150,7 +150,7 @@ const HowItWorksPage: React.FC = () => {
 
   const tabs = [
     { id: 'getting-started' as HowItWorksTab, label: t('howItWorks:tabs.gettingStarted'), icon: 'star' as SoftIconName, color: 'cyan' },
-    { id: 'premium-features' as HowItWorksTab, label: t('howItWorks:tabs.premiumFeatures'), icon: 'sparkles' as SoftIconName, color: 'amber' },
+    { id: 'premium-features' as HowItWorksTab, label: t('howItWorks:tabs.premiumFeatures'), icon: 'star' as SoftIconName, color: 'amber' },
     { id: 'agencies' as HowItWorksTab, label: t('howItWorks:tabs.forAgencies'), icon: 'building' as SoftIconName, color: 'orange' },
     { id: 'agents' as HowItWorksTab, label: t('howItWorks:tabs.forAgents'), icon: 'users' as SoftIconName, color: 'purple' },
     { id: 'buyers' as HowItWorksTab, label: t('howItWorks:tabs.forBuyers'), icon: 'search' as SoftIconName, color: 'blue' },
@@ -181,24 +181,12 @@ const HowItWorksPage: React.FC = () => {
         {/* 3D Decorative Elements in Hero */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           {/* Floating sphere - top right */}
-          <div className="absolute -top-8 right-[8%] opacity-20 hidden lg:block">
-            <FloatingSphere size="lg" color="cyan" />
-          </div>
 
           {/* Floating sphere - bottom left */}
-          <div className="absolute bottom-[20%] left-[5%] opacity-15 hidden lg:block">
-            <FloatingSphere size="md" color="pink" animate={false} />
-          </div>
 
           {/* Abstract blob */}
-          <div className="absolute top-[30%] -right-20 opacity-10 hidden xl:block">
-            <AbstractBlob variant={3} color="blue" />
-          </div>
 
           {/* Glossy pill */}
-          <div className="absolute bottom-[25%] right-[10%] opacity-15 hidden lg:block rotate-[20deg]">
-            <GlossyPill orientation="vertical" size="md" color="cyan" />
-          </div>
         </div>
 
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 landscape:py-8 relative">
@@ -375,7 +363,6 @@ const HowItWorksPage: React.FC = () => {
           <div className="animate-fade-in">
             {/* Main Value Prop */}
             <div className="text-center mb-12">
-              <SoftIcon name="star" className="inline-block w-16 h-16 mb-4" />
               <h2 className="text-3xl font-bold text-neutral-800 mb-3">{t('howItWorks:gettingStarted.welcome.title')}</h2>
               <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
                 {t('howItWorks:gettingStarted.welcome.subtitle')}
@@ -523,7 +510,6 @@ const HowItWorksPage: React.FC = () => {
                   </div>
                   <div className="bg-orange-50 rounded-xl p-5 border border-orange-200">
                     <div className="flex items-start gap-3">
-                      <SoftIcon name="star" className="w-7 h-7 flex-shrink-0" />
                       <div>
                         <h4 className="font-semibold text-neutral-800 mb-1">{t('howItWorks:gettingStarted.interactiveMap.filterResults.title')}</h4>
                         <p className="text-sm text-neutral-600">{t('howItWorks:gettingStarted.interactiveMap.filterResults.desc')}</p>
@@ -560,7 +546,6 @@ const HowItWorksPage: React.FC = () => {
                 >
                   <div className="aspect-square bg-red-100 flex items-center justify-center">
                     <div className="text-center p-4">
-                      <SoftIcon name="heart" className="block w-12 h-12 mx-auto mb-2" />
                       <p className="text-red-500 font-semibold">{t('howItWorks:gettingStarted.savingProperties.saveToFavorites.title')}</p>
                     </div>
                   </div>
@@ -834,7 +819,6 @@ const HowItWorksPage: React.FC = () => {
           <div className="animate-fade-in">
             {/* Main Value Prop */}
             <div className="text-center mb-12">
-              <SoftIcon name="sparkles" className="inline-block w-16 h-16 mb-4" />
               <h2 className="text-3xl font-bold text-neutral-800 mb-3">{t('howItWorks:premiumFeatures.title')}</h2>
               <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
                 {t('howItWorks:premiumFeatures.subtitle')}
@@ -870,7 +854,6 @@ const HowItWorksPage: React.FC = () => {
                   <div className="w-full md:w-80 bg-white/20 rounded-2xl p-6">
                     <div className="bg-white rounded-xl p-4 text-neutral-800">
                       <div className="flex items-center gap-2 mb-3">
-                        <SoftIcon name="sparkles" className="w-6 h-6" />
                         <span className="font-medium text-sm">{t('howItWorks:ui.howItWorksPage.aiSearch', 'AI Search')}</span>
                       </div>
                       <div className="bg-neutral-100 rounded-lg p-3 mb-3">
@@ -1628,7 +1611,6 @@ const HowItWorksPage: React.FC = () => {
                   <div className="aspect-video bg-red-100 flex items-center justify-center relative">
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="text-center">
-                        <SoftIcon name="heart" className="block w-16 h-16 mx-auto mb-2" />
                         <p className="text-red-400 font-medium">{t('howItWorks:buyers.seeItInAction.saveDemo.title')}</p>
                         <p className="text-red-300 text-sm">{t('howItWorks:buyers.seeItInAction.saveDemo.coming')}</p>
                       </div>
@@ -1803,7 +1785,6 @@ const HowItWorksPage: React.FC = () => {
                   <div key={promo.title} className="border border-neutral-200 rounded-xl p-5 hover:border-green-300 transition-colors">
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="font-semibold text-neutral-800">{promo.title}</h4>
-                      <SoftIcon name="star" className="w-6 h-6" />
                     </div>
                     <div className="flex items-baseline gap-1 mb-3">
                       <span className="text-2xl font-bold text-neutral-800">{promo.price}</span>
@@ -1869,18 +1850,6 @@ const HowItWorksPage: React.FC = () => {
       <div className="bg-primary py-16 relative overflow-hidden">
         {/* 3D Decorative Elements */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-10 left-[10%] opacity-15 hidden md:block">
-            <FloatingSphere size="lg" color="cyan" />
-          </div>
-          <div className="absolute bottom-[10%] right-[8%] opacity-10 hidden md:block">
-            <FloatingSphere size="md" color="pink" animate={false} />
-          </div>
-          <div className="absolute top-1/2 -right-16 opacity-10 hidden lg:block">
-            <GlassyDonut size="lg" color="blue" />
-          </div>
-          <div className="absolute bottom-0 left-[20%] opacity-15 hidden lg:block">
-            <WaveRibbon color="purple-cyan" />
-          </div>
         </div>
 
         <div className="max-w-4xl mx-auto px-4 text-center text-white relative z-10">

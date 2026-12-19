@@ -235,9 +235,6 @@ const SnapchatMapOverlay: React.FC<SnapchatMapOverlayProps> = ({ enabled }) => {
           }
         }
 
-        . {
-          animation: float linear infinite;
-        }
 
         /* Snapchat-style neon glow for night mode markers */
         .night-mode-marker {

@@ -144,7 +144,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
         {article.coverImageUrl && !imgError ? (
           <>
             {!imgLoaded && (
-              <div className={`absolute inset-0 ${cat.accent} opacity-40 animate-pulse`} />
+              <div className={`absolute inset-0 ${cat.accent} opacity-40 `} />
             )}
             <img
               ref={imgRef}
@@ -189,7 +189,6 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
         </span>
         {article.isFeatured && (
           <span className="absolute bottom-3 left-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400 text-amber-900 text-[10px] font-bold shadow-sm">
-            <SoftIcon name="star" className="w-4 h-4" />
             {t('blog:ui.articleCard.featured', 'Featured')}
           </span>
         )}

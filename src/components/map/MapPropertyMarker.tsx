@@ -732,7 +732,7 @@ const POPUP_TIER_CONFIG: Record<string, { bg: string; border: string; icon: Soft
   premium: { bg: 'bg-amber-500', border: 'border-amber-400', icon: 'crown' },
   highlight: { bg: 'bg-primary', border: 'border-sky-400', icon: 'diamond' },
   featured: { bg: 'bg-primary', border: 'border-violet-500', icon: 'star' },
-  standard: { bg: 'bg-gradient-to-r from-gray-500 to-gray-600', border: 'border-gray-300', icon: 'sparkles' },
+  standard: { bg: 'bg-gradient-to-r from-gray-500 to-gray-600', border: 'border-gray-300', icon: 'star' },
 };
 
 /**
@@ -1266,7 +1266,7 @@ export const Legend: React.FC<LegendProps> = ({ isNightMode = false }) => {
         {/* Urgent Badge indicator */}
         <div className="flex items-center gap-2.5 pt-1 mt-1 border-t border-neutral-200/50">
           <span
-            className="w-3 h-3 rounded-full flex-shrink-0 animate-pulse"
+            className="w-3 h-3 rounded-full flex-shrink-0 "
             style={{ backgroundColor: '#EF4444', boxShadow: '0 0 6px rgba(239, 68, 68, 0.6)' }}
           />
           <span className={`text-xs font-medium whitespace-nowrap ${isNightMode ? 'text-slate-200' : 'text-neutral-700'}`}>

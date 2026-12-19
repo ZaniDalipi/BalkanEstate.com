@@ -425,9 +425,6 @@ const AgentsPage: React.FC = () => {
           <RealEstateOrb size="lg" color="blue" icon="key" animate={false} />
         </div>
         {/* Abstract blob */}
-        <div className="absolute top-[30%] left-[5%] opacity-15 hidden xl:block">
-          <AbstractBlob variant={2} color="pink" />
-        </div>
         {/* Right side pill */}
         <div className="absolute top-[45%] -right-6 opacity-25 hidden lg:block rotate-[-10deg]">
           <GlossyPill orientation="vertical" size="lg" color="purple" />
@@ -441,9 +438,6 @@ const AgentsPage: React.FC = () => {
           <RealEstateOrb size="md" color="peach" icon="pin" />
         </div>
         {/* Heart home */}
-        <div className="absolute bottom-[50%] right-[3%] opacity-20 hidden xl:block">
-          <RealEstateOrb size="sm" color="pink" icon="heart" />
-        </div>
         {/* Door icon */}
         <div className="absolute top-[15%] left-[12%] opacity-25 hidden lg:block">
           <RealEstateOrb size="sm" color="green" icon="door" />
@@ -500,13 +494,7 @@ const AgentsPage: React.FC = () => {
           color: #0252CD;
         }
         
-        . {
-          animation: float 3s ease-in-out infinite;
-        }
         
-        .animate-pulse-glow {
-          animation: pulseGlow 2s ease-in-out infinite;
-        }
         
         .animation-delay-100 {
           animation-delay: 100ms;

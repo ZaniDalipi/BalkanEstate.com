@@ -98,9 +98,6 @@ const PricingPage: React.FC = () => {
         </div>
 
         {/* Abstract blob - top left */}
-        <div className="absolute top-[15%] left-[8%] opacity-20 hidden xl:block">
-          <AbstractBlob variant={2} color="purple" />
-        </div>
 
         {/* Glossy pill - right side */}
         <div className="absolute top-[40%] -right-6 opacity-25 hidden lg:block rotate-[-15deg]">
@@ -157,7 +154,6 @@ const PricingPage: React.FC = () => {
           <div className="text-center mb-8 sm:mb-12">
             <SlideIn direction="down" duration="normal">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-                <SoftIcon name="sparkles" className="w-5 h-5" />
                 <span>{t('pricing:simpleTransparent', 'Simple, transparent pricing')}</span>
               </div>
             </SlideIn>
@@ -412,7 +408,6 @@ const PricingPage: React.FC = () => {
                 <p className="text-sm text-gray-600 mt-1">{t('pricing:benefits.moreViewsDesc', 'Premium listings get more exposure')}</p>
               </Animated>
               <Animated variant="fadeInUp" delay={200} className="flex flex-col items-center text-center p-6 rounded-2xl bg-white/50 backdrop-blur-sm border border-gray-100 hover-lift">
-                <SoftIcon name="bolt" className="w-14 h-14 mb-4" />
                 <h4 className="font-bold text-gray-900">{t('pricing:benefits.instantActivation', 'Instant Activation')}</h4>
                 <p className="text-sm text-gray-600 mt-1">{t('pricing:benefits.instantActivationDesc', 'Start selling immediately')}</p>
               </Animated>

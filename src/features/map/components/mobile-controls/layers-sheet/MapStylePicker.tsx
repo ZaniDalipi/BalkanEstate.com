@@ -7,7 +7,7 @@ import type { MapStyleType } from '../../googleMapConstants';
 import { DESKTOP_MAP_STYLES, planStyleChange, type DesktopMapStyle } from '../../../utils/mapStyleOptions';
 
 const LOOK: Record<DesktopMapStyle, { icon: SoftIconName; tile: string; fallback: string }> = {
-  clean: { icon: 'sparkles', tile: 'from-white to-slate-100', fallback: 'Clean' },
+  clean: { icon: 'star', tile: 'from-white to-slate-100', fallback: 'Clean' },
   color: { icon: 'flower', tile: 'bg-emerald-50', fallback: 'Color' },
   street: { icon: 'city', tile: 'bg-blue-50', fallback: 'Street' },
   satellite: { icon: 'globe', tile: 'from-slate-700 to-slate-900', fallback: 'Satellite' },

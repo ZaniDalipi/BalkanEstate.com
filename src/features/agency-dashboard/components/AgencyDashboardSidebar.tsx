@@ -78,7 +78,7 @@ const AgencyDashboardSidebar: React.FC<AgencyDashboardSidebarProps> = ({
           label: t('agencyDashboard:sidebar.agents', 'Agents'),
           icon: <SoftIcon name="users" className="w-6 h-6" />,
           badge: pendingJoinRequests > 0 ? pendingJoinRequests : overview?.totalAgents,
-          badgeColor: pendingJoinRequests > 0 ? 'bg-red-500 animate-pulse' : undefined,
+          badgeColor: pendingJoinRequests > 0 ? 'bg-red-500 ' : undefined,
         },
         {
           id: 'leads',

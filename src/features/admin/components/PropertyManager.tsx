@@ -6,7 +6,7 @@ import {
   PencilIcon,
   TrashIcon,
   EyeIcon,
-  SparklesIcon,
+  StarIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ArrowPathIcon,
@@ -114,7 +114,6 @@ const PropertyManager: React.FC = () => {
           </div>
           <div className="bg-purple-50 rounded-xl p-4">
             <div className="flex items-center gap-3">
-              <SoftIcon name="sparkles" className="w-9 h-9 flex-shrink-0" />
               <div>
                 <div className="text-2xl font-bold text-gray-900">{stats.promoted}</div>
                 <div className="text-xs text-gray-500">{t('admin:ui.propertyManager.promoted', 'Promoted')}</div>
@@ -229,7 +228,6 @@ const PropertyManager: React.FC = () => {
                           </span>
                           {property.isPromoted && (
                             <span className="text-xs text-purple-600 bg-purple-100 px-2 py-0.5 rounded flex items-center gap-1">
-                              <SoftIcon name="sparkles" className="w-4 h-4 flex-shrink-0" />
                               {t('admin:ui.propertyManager.promoted', 'Promoted')}
                             </span>
                           )}
@@ -310,7 +308,7 @@ const PropertyManager: React.FC = () => {
                         }`}
                         title={property.isPromoted ? t('admin:ui.propertyManager.removePromotion', 'Remove promotion') : t('admin:ui.propertyManager.promoteProperty', 'Promote property')}
                       >
-                        <SparklesIcon className="w-4 h-4" />
+                        <StarIcon className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleEditProperty(property)}

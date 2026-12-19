@@ -33,7 +33,7 @@ const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'
 const CATEGORY_ICONS: Record<string, SoftIconName> = {
   construction: 'crane',
   renovation: 'wrench',
-  cleaning: 'sparkles',
+  cleaning: 'home',
   moving: 'car',
   interior_design: 'sofa',
   architecture: 'ruler',

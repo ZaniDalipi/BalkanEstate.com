@@ -346,7 +346,6 @@ const AgentEditModal: React.FC<AgentEditModalProps> = ({
                     {/* Awards & Achievements */}
                     <section className="border-t border-gray-200 pt-6">
                         <h3 className="text-base font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                            <SoftIcon name="trophy" className="w-6 h-6 flex-shrink-0" />
                             {t('profilePage.editModal.achievements', 'Awards & Achievements')}
                         </h3>
                         <AchievementsSection

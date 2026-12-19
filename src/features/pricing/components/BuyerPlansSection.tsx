@@ -26,7 +26,6 @@ const BuyerPlansSection: React.FC<BuyerPlansSectionProps> = ({
         <div className={`relative rounded-2xl p-8 flex flex-col bg-blue-50 border-2 border-blue-300 shadow-xl ${isPlanDisabled(buyerProduct.productId) && !isActivePlan(buyerProduct.productId) ? 'opacity-40 blur-[1px] pointer-events-none select-none' : 'hover-lift'}`}>
           <div className="absolute -top-4 left-1/2 -translate-x-1/2">
             <span className="inline-flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg">
-              <SoftIcon name="sparkles" className="w-4 h-4" />
               {t('pricing:badges.buyerPro', 'BUYER PRO')}
             </span>
           </div>

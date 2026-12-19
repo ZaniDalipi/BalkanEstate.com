@@ -329,9 +329,6 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
         <div className="relative flex items-center gap-3">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/80 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_8px_rgba(217,119,6,0.15)] flex items-center justify-center">
-            <SoftIcon name="trophy" className="w-7 h-7 sm:w-8 sm:h-8" />
-          </div>
           <div>
             <h2 className="text-base sm:text-lg font-bold text-neutral-900">
               {t('common:achievements.title')}
@@ -529,9 +526,6 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/60 to-transparent" />
 
           <div className="relative">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_4px_12px_rgba(217,119,6,0.1)] flex items-center justify-center">
-              <SoftIcon name="trophy" className="w-10 h-10 sm:w-12 sm:h-12" />
-            </div>
             <p className="text-sm sm:text-base text-neutral-500 max-w-sm mx-auto">
               {isOwner
                 ? t('common:achievements.emptyOwner')

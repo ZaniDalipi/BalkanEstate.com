@@ -75,7 +75,6 @@ const HighlightedPropertiesSection: React.FC<HighlightedPropertiesSectionProps> 
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-4">
         <div className="flex items-center gap-2">
-          <SoftIcon name="sparkles" className="w-8 h-8" />
           <h2 className="text-xl md:text-2xl font-bold text-neutral-800">
             {t('property:sections.highlighted', 'Featured Properties')}
           </h2>

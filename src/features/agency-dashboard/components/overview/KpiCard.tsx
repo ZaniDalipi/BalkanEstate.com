@@ -21,7 +21,7 @@ const KpiCard: React.FC<KpiCardProps> = ({
   if (isLoading) {
     return (
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
-        <div className="animate-pulse">
+        <div className="">
           <div className="flex items-center justify-between mb-4">
             <div className="w-11 h-11 bg-gray-200 rounded-xl" />
             <div className="w-16 h-5 bg-gray-200 rounded-full" />

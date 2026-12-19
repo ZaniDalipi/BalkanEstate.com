@@ -296,7 +296,6 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-medium text-neutral-600 flex items-center gap-1.5">
-                <SoftIcon name="star" className="w-4 h-4" />
                 {t('cityCard.investment')}
               </span>
               <span className={`text-xs font-bold ${investment.color} px-2 py-0.5 rounded-full bg-white border border-current/15`}>

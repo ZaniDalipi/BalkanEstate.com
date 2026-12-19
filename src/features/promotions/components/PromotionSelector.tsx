@@ -116,7 +116,6 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
         <div className={`text-center ${inModal ? 'mb-6' : 'mb-10'}`}>
           {/* Tier Badge */}
           <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${extStyle.headerGradient} text-white text-sm font-semibold mb-4 shadow-lg`}>
-            <SoftIcon name="star" className="w-5 h-5" />
             <span>{extStyle.tierName} {t('common:promotions.promotion')}</span>
           </div>
 
@@ -281,7 +280,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
                     <span className="text-base font-bold text-gray-800">
                       {tiersData.urgentModifier.name}
                     </span>
-                    <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse inline-flex items-center gap-1">
+                    <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full  inline-flex items-center gap-1">
                       <SoftIcon name="flame" className="w-4 h-4" /> {t('common:promotions.urgent')}
                     </span>
                     <span className="text-base font-bold text-red-600">
@@ -300,7 +299,6 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
           <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-semibold text-gray-900 flex items-center gap-2">
-                <SoftIcon name="star" className="w-8 h-8 flex-shrink-0" />
                 {t('common:promotions.upgradeYourPlan')}
               </h3>
               <label className="flex items-center gap-2 cursor-pointer">
@@ -403,7 +401,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
                     <span className="text-sm font-semibold text-gray-800">
                       {tiersData.urgentModifier.name}
                     </span>
-                    <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse inline-flex items-center gap-1">
+                    <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full  inline-flex items-center gap-1">
                       <SoftIcon name="flame" className="w-4 h-4" /> {t('common:promotions.urgent')}
                     </span>
                     <span className="text-sm font-bold text-red-600">

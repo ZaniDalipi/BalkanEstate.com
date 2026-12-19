@@ -1,11 +1,5 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SoftIcon } from '@/src/shared/illustrations';
-import {
-  HeartIcon,
-  HomeIcon,
-  StarIcon
-} from '@/constants';
 
 type TabOption = 'properties' | 'agents' | 'agencies';
 
@@ -35,8 +29,6 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
       {/* Dramatic gradient background */}
       <div className="absolute inset-0 bg-slate-900" />
 
-      {/* Animated gradient overlay */}
-      <div className="absolute inset-0 bg-rose-500/20 animate-pulse" style={{ animationDuration: '4s' }} />
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 opacity-10">
@@ -50,18 +42,7 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
         </svg>
       </div>
 
-      {/* Floating orbs */}
 
-      {/* Floating icons - decorative */}
-      <div className="absolute top-20 left-[5%] opacity-20 hidden lg:block ">
-        <HeartIcon className="w-16 h-16 text-white" />
-      </div>
-      <div className="absolute bottom-20 right-[8%] opacity-15 hidden lg:block " style={{ animationDelay: '1.5s' }}>
-        <HomeIcon className="w-20 h-20 text-white" />
-      </div>
-      <div className="absolute top-32 right-[15%] opacity-10 hidden xl:block " style={{ animationDelay: '2s' }}>
-        <StarIcon className="w-16 h-16 text-white" />
-      </div>
 
       {/* Main content */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 landscape:py-6">
@@ -69,11 +50,9 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
           {/* Badge */}
           <div className="flex justify-center mb-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
-              <SoftIcon name="heart" className="w-5 h-5" />
               <span className="text-white/90 font-semibold text-sm uppercase tracking-wider">
                 {t('saved:favorites.badge')}
               </span>
-              <SoftIcon name="heart" className="w-5 h-5" />
             </div>
           </div>
 
@@ -93,11 +72,7 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
-              <div className="absolute inset-0 bg-rose-500 rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                  <SoftIcon name="home" className="w-8 h-8 sm:w-9 sm:h-9" />
-                </div>
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{savedPropertiesCount}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('saved:favorites.stats.properties')}
@@ -106,11 +81,7 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                  <SoftIcon name="users" className="w-8 h-8 sm:w-9 sm:h-9" />
-                </div>
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{savedAgentsCount}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('saved:favorites.stats.agents')}
@@ -119,11 +90,7 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                  <SoftIcon name="building" className="w-8 h-8 sm:w-9 sm:h-9" />
-                </div>
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{savedAgenciesCount}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('saved:favorites.stats.agencies', 'Agencies')}
@@ -144,7 +111,6 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
                       : 'bg-white/10 text-white/80 hover:bg-white/20 border border-white/20'
                   }`}
                 >
-                  <SoftIcon name="home" className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   <span className="truncate">{t('saved:favorites.tabs.properties')}</span>
                   {savedPropertiesCount > 0 && (
                     <span className={`ml-0.5 sm:ml-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs shrink-0 ${
@@ -163,7 +129,6 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
                       : 'bg-white/10 text-white/80 hover:bg-white/20 border border-white/20'
                   }`}
                 >
-                  <SoftIcon name="users" className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   <span className="truncate">{t('saved:favorites.tabs.agents')}</span>
                   {savedAgentsCount > 0 && (
                     <span className={`ml-0.5 sm:ml-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs shrink-0 ${
@@ -182,7 +147,6 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
                       : 'bg-white/10 text-white/80 hover:bg-white/20 border border-white/20'
                   }`}
                 >
-                  <SoftIcon name="building" className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   <span className="truncate">{t('saved:favorites.tabs.agencies', 'Agencies')}</span>
                   {savedAgenciesCount > 0 && (
                     <span className={`ml-0.5 sm:ml-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs shrink-0 ${
@@ -199,33 +163,20 @@ const SavedItemsHeroBanner: React.FC<SavedItemsHeroBannerProps> = ({
           {/* Trust badges */}
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 mt-8 text-white/50 text-xs sm:text-sm">
             <div className="flex items-center gap-2">
-              <SoftIcon name="heart" className="w-5 h-5" />
               <span>{t('saved:favorites.badges.quickAccess')}</span>
             </div>
             <span className="hidden sm:inline">&bull;</span>
             <div className="flex items-center gap-2">
-              <SoftIcon name="building" className="w-5 h-5" />
               <span>{t('saved:favorites.badges.organized')}</span>
             </div>
             <span className="hidden sm:inline">&bull;</span>
             <div className="flex items-center gap-2">
-              <SoftIcon name="sparkles" className="w-5 h-5" />
               <span>{t('saved:favorites.badges.compare')}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* CSS for floating animation */}
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        . {
-          animation: float 6s ease-in-out infinite;
-        }
-      `}</style>
     </div>
   );
 };

@@ -44,7 +44,7 @@ const AgentAvatar: React.FC<{ agent: Agent }> = ({ agent }) => {
   return (
     <>
       {!loaded && (
-        <div className="absolute inset-0 bg-blue-50 animate-pulse" />
+        <div className="absolute inset-0 bg-blue-50 " />
       )}
       <img
         src={optimizeImageUrl(avatarUrl, { width: 192, quality: 'auto', crop: 'fill' })}
@@ -214,7 +214,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
             </div>
           </div>
           {/* Glow ring on hover */}
-          <div className="absolute inset-0 rounded-full border-2 border-blue-400 opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-500" />
+          <div className="absolute inset-0 rounded-full border-2 border-blue-400 opacity-0 group-hover:opacity-100  transition-all duration-500" />
         </div>
       </div>
 
@@ -297,9 +297,6 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
           <div className="flex items-center gap-1.5 mb-1">
             <SoftIcon name="home" className="w-5 h-5 flex-shrink-0" />
             <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">{t('agents:card.sales')}</span>
-            {agent.propertiesSold > 10 && (
-              <SoftIcon name="trophy" className="w-4 h-4 flex-shrink-0" />
-            )}
           </div>
           <div className="flex items-baseline gap-1">
             <span className="text-lg font-bold text-gray-900">{agent.propertiesSold}</span>
@@ -350,7 +347,6 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
         ) : (
           <div className="rounded-2xl bg-white p-3 shadow-[inset_2px_2px_4px_rgba(0,0,0,0.04),inset_-2px_-2px_4px_rgba(255,255,255,0.8)]">
             <div className="flex items-center gap-1.5 mb-1">
-              <SoftIcon name="bolt" className="w-5 h-5 flex-shrink-0" />
               <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">{t('agents:card.performanceScore')}</span>
             </div>
             <p className="text-xs font-bold text-blue-700">{performanceScore} pts</p>

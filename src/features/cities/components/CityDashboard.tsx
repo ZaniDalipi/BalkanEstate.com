@@ -243,7 +243,7 @@ const CityDashboard: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50">
         <div className="max-w-6xl mx-auto p-4 sm:p-8">
-          <div className="animate-pulse space-y-6">
+          <div className=" space-y-6">
             <div className="h-64 bg-neutral-200 rounded-2xl" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[1, 2, 3].map(i => <div key={i} className="h-32 bg-neutral-200 rounded-xl" />)}
@@ -647,7 +647,6 @@ const CityDashboard: React.FC = () => {
           {/* Rental Yield */}
           <div className="bg-white rounded-xl shadow-md border border-neutral-100 p-4 sm:p-5">
             <div className="flex items-center gap-2 mb-2">
-              <SoftIcon name="star" className="w-8 h-8 flex-shrink-0" />
               <span className="text-xs font-medium text-neutral-500">{t('cityCard.rentalYield')}</span>
             </div>
             <span className="text-2xl sm:text-3xl font-bold text-blue-600">{rentalYield}%</span>
@@ -738,7 +737,6 @@ const CityDashboard: React.FC = () => {
           {/* Demand & Investment Scores */}
           <div className="bg-white rounded-xl shadow-md border border-neutral-100 p-5 sm:p-6">
             <h3 className="text-lg font-bold text-neutral-900 mb-4 flex items-center gap-2">
-              <SoftIcon name="star" className="w-6 h-6 flex-shrink-0" />
               {t('dashboard.investmentOverview', 'Investment Overview')}
             </h3>
             <div className="space-y-6">
@@ -770,7 +768,6 @@ const CityDashboard: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-neutral-700 flex items-center gap-2">
-                    <SoftIcon name="star" className="w-5 h-5 flex-shrink-0" />
                     {t('cityCard.investment')}
                   </span>
                   <span className={`text-sm font-bold ${investmentInfo.color} px-3 py-1 rounded-full bg-white border border-current/15`}>
@@ -953,7 +950,7 @@ const CityDashboard: React.FC = () => {
 
           {/* Loading skeleton */}
           {suburbLoading && (
-            <div className="animate-pulse space-y-3">
+            <div className=" space-y-3">
               <div className={`${SUBURB_MAP_HEIGHT} -mx-3 sm:mx-0 bg-neutral-100 rounded-xl`} />
               <div className="grid grid-cols-3 gap-3">
                 {[1, 2, 3].map((i) => (

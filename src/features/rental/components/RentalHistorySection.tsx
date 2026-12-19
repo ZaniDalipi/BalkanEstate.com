@@ -246,7 +246,7 @@ const RentalHistorySection: React.FC<RentalHistorySectionProps> = ({ property, i
                       }`}
                     >
                       {/* Status indicator */}
-                      <div className={`w-2 h-2 rounded-full flex-shrink-0 ${entry.isCurrent ? 'bg-orange-500 animate-pulse' : 'bg-emerald-500'}`} />
+                      <div className={`w-2 h-2 rounded-full flex-shrink-0 ${entry.isCurrent ? 'bg-orange-500 ' : 'bg-emerald-500'}`} />
 
                       {/* Date range & details */}
                       <div className="flex-1 min-w-0">

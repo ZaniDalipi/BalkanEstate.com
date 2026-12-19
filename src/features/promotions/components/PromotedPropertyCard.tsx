@@ -14,7 +14,7 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 // Tier configuration
 export const TIER_CONFIG: Record<string, { color: string; bg: string; label: string; icon: SoftIconName }> = {
   premium: { color: 'text-amber-700', bg: 'bg-amber-100', label: 'Premium Premiere', icon: 'crown' },
-  highlight: { color: 'text-sky-700', bg: 'bg-sky-100', label: 'Highlight', icon: 'sparkles' },
+  highlight: { color: 'text-sky-700', bg: 'bg-sky-100', label: 'Highlight', icon: 'star' },
   featured: { color: 'text-violet-600', bg: 'bg-violet-50', label: 'Featured', icon: 'star' },
   standard: { color: 'text-gray-700', bg: 'bg-gray-100', label: 'Standard', icon: 'clipboard' },
 };

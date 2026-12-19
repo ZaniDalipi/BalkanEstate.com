@@ -56,8 +56,7 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
       <div className="text-center p-4 sm:p-6">
         {/* Animated icon */}
         <div className="relative w-24 h-24 mx-auto mb-6">
-          <div className="absolute inset-0 bg-primary rounded-full opacity-20 animate-pulse" />
-          <SoftIcon name="sparkles" className="absolute inset-2 w-20 h-20" />
+          <div className="absolute inset-0 bg-primary rounded-full opacity-20 " />
         </div>
 
         {/* Title */}

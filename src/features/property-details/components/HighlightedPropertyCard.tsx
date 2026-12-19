@@ -295,13 +295,13 @@ const HighlightedCardInner = memo<HighlightedCardInnerProps>(({
 
         {/* Promotion Badge - compact iOS pill */}
         <div className={`absolute top-2.5 left-2.5 ${tierStyles.badge} text-white text-[10px] font-semibold px-2 py-[3px] rounded-full flex items-center gap-1 z-10`}>
-          <SoftIcon name={promotionTier === 'premium' ? 'crown' : promotionTier === 'highlight' ? 'diamond' : promotionTier === 'featured' ? 'star' : 'sparkles'} className="w-4 h-4" />
+          <SoftIcon name={promotionTier === 'premium' ? 'crown' : promotionTier === 'highlight' ? 'diamond' : promotionTier === 'featured' ? 'star' : 'star'} className="w-4 h-4" />
           {tierStyles.label}
         </div>
 
         {/* Urgent Badge - iOS compact */}
         {property.hasUrgentBadge && (
-          <div className="absolute top-2.5 right-11 bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full animate-pulse flex items-center gap-1 z-10">
+          <div className="absolute top-2.5 right-11 bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full  flex items-center gap-1 z-10">
             <SoftIcon name="flame" className="w-4 h-4" /> {t('property:status.urgent').toUpperCase()}
           </div>
         )}

@@ -183,7 +183,6 @@ const AgenciesMap: React.FC<AgenciesMapProps> = ({ agencies, onAgencyClick }) =>
                     <h3 className="font-bold text-base text-gray-900 leading-tight">{agency.name}</h3>
                     {agency.isFeatured && (
                       <div className="flex items-center gap-1 mt-1">
-                        <SoftIcon name="star" className="w-4 h-4 flex-shrink-0" />
                         <span className="text-xs font-semibold text-amber-600">{t('agencies.featured')}</span>
                       </div>
                     )}
@@ -288,7 +287,6 @@ const AgenciesMap: React.FC<AgenciesMapProps> = ({ agencies, onAgencyClick }) =>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-white border-2 border-amber-500 flex items-center justify-center relative">
                 <SoftIcon name="building" className="w-4 h-4" />
-                <SoftIcon name="star" className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5" />
               </div>
               <span className="text-xs font-semibold text-gray-700">{t('agencies.map.featuredAgency')}</span>
             </div>

@@ -5,7 +5,7 @@ import { motion, AnimatePresence, PanInfo } from 'framer-motion';
 import { ChatMessage, AiSearchQuery, Property } from '@/types';
 import { generatePropertySlug } from '@/utils/slug';
 import { getAiChatResponse } from '@/services/geminiService';
-import { PaperAirplaneIcon, MicrophoneIcon, StopCircleIcon, SparklesIcon, SpeakerWaveIcon, SpeakerXMarkIcon, HeartIcon, XMarkIcon, EyeIcon } from '@/constants';
+import { PaperAirplaneIcon, MicrophoneIcon, StopCircleIcon, StarIcon, SpeakerWaveIcon, SpeakerXMarkIcon, HeartIcon, XMarkIcon, EyeIcon } from '@/constants';
 import { formatPrice } from '@/utils/currency';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { useAppContext } from '@/context/AppContext';
@@ -108,7 +108,7 @@ const AiOrb: React.FC<{ state: 'idle' | 'listening' | 'thinking' | 'speaking'; s
                         <div className="flex items-center gap-[2px]" style={{ height: size === 'lg' ? 20 : size === 'md' ? 14 : 10 }}>
                             {[...Array(4)].map((_, i) => <div key={i} className="w-[2.5px] bg-white/90 rounded-full anim-speak-bar" style={{ animationDelay: `${i * 0.1}s`, height: '100%' }} />)}
                         </div>
-                    ) : <SparklesIcon className={`${ic} text-white`} />}
+                    ) : <StarIcon className={`${ic} text-white`} />}
                 <div className="absolute inset-0 rounded-full anim-shimmer pointer-events-none" />
             </div>
         </div>
@@ -421,9 +421,6 @@ const SwipeModal: React.FC<{
                                 animate={{ opacity: 1, scale: 1 }}
                                 className="flex flex-col items-center text-center px-6 py-10"
                             >
-                                <div className="w-20 h-20 rounded-full bg-white/95 flex items-center justify-center mb-5 shadow-xl ">
-                                    <SoftIcon name="heart" className="w-14 h-14" />
-                                </div>
                                 <h3 className="text-xl font-extrabold text-white mb-2">
                                     {savedProps.length > 0
                                         ? t('ai.swipeDone', { count: savedProps.length, defaultValue: '{{count}} properties saved!' })

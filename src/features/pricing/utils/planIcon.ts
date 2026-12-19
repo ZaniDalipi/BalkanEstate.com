@@ -6,7 +6,7 @@ import { SOFT_ICONS, type SoftIconName } from '@/src/shared/illustrations';
 const EMOJI_TO_SOFT_ICON: Record<string, SoftIconName> = {
   '⭐': 'star',
   '🌟': 'star',
-  '✨': 'sparkles',
+  '✨': 'star',
   '💎': 'diamond',
   '🏆': 'trophy',
   '👑': 'crown',

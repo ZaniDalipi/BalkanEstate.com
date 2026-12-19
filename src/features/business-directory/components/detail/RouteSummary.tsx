@@ -19,8 +19,8 @@ export const RouteSummary: React.FC<RouteSummaryProps> = ({ straightKm, route, i
     <div className="flex min-h-[64px] items-center gap-4 rounded-2xl bg-primary/[0.06] px-4 py-3" aria-live="polite" aria-busy={isLoading}>
       {isLoading ? (
         <div className="flex w-full items-center gap-3">
-          <div className="h-8 w-20 animate-pulse rounded-lg bg-primary/15" />
-          <div className="h-4 flex-1 animate-pulse rounded bg-primary/10" />
+          <div className="h-8 w-20  rounded-lg bg-primary/15" />
+          <div className="h-4 flex-1  rounded bg-primary/10" />
         </div>
       ) : route && !failed ? (
         <>

@@ -70,7 +70,7 @@ const MapPlaceholder: React.FC<{ heightClassName: string; busy?: boolean }> = ({
   const { t } = useTranslation();
   return (
   <div
-    className={`bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center ${heightClassName} ${busy ? 'animate-pulse' : ''}`}
+    className={`bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center ${heightClassName} ${busy ? '' : ''}`}
   >
     {busy && (
       <div className="text-center">

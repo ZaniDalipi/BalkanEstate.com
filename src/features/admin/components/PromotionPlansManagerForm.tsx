@@ -506,7 +506,6 @@ export const EditPlanModal: React.FC<{
               {/* Display Settings */}
               <div className="bg-blue-50 border border-purple-200 rounded-xl p-4">
                 <h4 className="font-semibold text-purple-900 mb-3 flex items-center gap-2">
-                  <SoftIcon name="star" className="w-6 h-6 flex-shrink-0" />
                   {t('admin:promotionPlans.displaySettings', 'Display Settings')}
                 </h4>
                 <div className="grid grid-cols-2 gap-4">

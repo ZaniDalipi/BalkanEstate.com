@@ -55,7 +55,6 @@ const PaymentComingSoon: React.FC<PaymentComingSoonProps> = ({
               <div className="p-3">
                 <div className="flex justify-between items-start mb-2 sm:mb-3">
                   <div className="w-7 h-4 sm:w-9 sm:h-5 bg-amber-400 rounded-sm"></div>
-                  <SoftIcon name="bolt" className="w-4 h-4 opacity-70" />
                 </div>
                 <div className="flex gap-1 sm:gap-1.5 mb-2">
                   <div className="h-1 w-5 sm:w-7 bg-white/30 rounded"></div>
@@ -120,7 +119,7 @@ const PaymentComingSoon: React.FC<PaymentComingSoonProps> = ({
 
       {/* Badge */}
       <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 text-sm font-medium rounded-full">
-        <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+        <span className="w-2 h-2 bg-amber-500 rounded-full "></span>
         {t('common:comingSoon.badge', 'Seeking payment provider partner')}
       </div>
     </div>

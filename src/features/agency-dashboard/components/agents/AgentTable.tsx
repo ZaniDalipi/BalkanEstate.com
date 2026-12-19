@@ -12,7 +12,7 @@ interface AgentTableProps {
 }
 
 const SkeletonRow: React.FC = () => (
-  <tr className="animate-pulse">
+  <tr className="">
     <td className="px-4 py-3"><div className="flex items-center gap-3"><div className="w-9 h-9 bg-gray-200 rounded-full" /><div className="h-4 bg-gray-200 rounded w-24" /></div></td>
     <td className="px-4 py-3 hidden sm:table-cell"><div className="h-4 bg-gray-200 rounded w-10 mx-auto" /></td>
     <td className="px-4 py-3 hidden md:table-cell"><div className="h-4 bg-gray-200 rounded w-10 mx-auto" /></td>

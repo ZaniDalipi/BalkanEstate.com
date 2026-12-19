@@ -439,7 +439,7 @@ const PropertyMarker: React.FC<{
     html: `
       <div class="relative">
         <div class="absolute -inset-4 bg-blue-500/30 rounded-full "></div>
-        <div class="absolute -inset-2 bg-blue-500/50 rounded-full animate-pulse"></div>
+        <div class="absolute -inset-2 bg-blue-500/50 rounded-full "></div>
         <div class="relative w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg"></div>
       </div>
     `,
@@ -649,9 +649,6 @@ const CinematicPropertyMap: React.FC<CinematicPropertyMapProps> = ({
             transform: scale(2);
             opacity: 0;
           }
-        }
-        . {
-          animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
         }
         .custom-marker-icon {
           background: transparent !important;

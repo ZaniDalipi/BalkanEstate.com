@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BadgeCheck, Building2, Clock, Gift, PauseCircle, Sparkles } from 'lucide-react';
+import { BadgeCheck, Building2, Clock, Gift, PauseCircle, Star } from 'lucide-react';
 import { Button } from '@/src/components/ui/button';
 import { cn } from '@/src/lib/utils';
 import type { ResidenceAccessState, ResidenceBilling } from '../../../types';
@@ -16,7 +16,7 @@ interface ResidencePlanCardProps {
 }
 
 const STATE_STYLE: Record<ResidenceAccessState, { icon: React.ElementType; className: string }> = {
-  none: { icon: Sparkles, className: 'bg-slate-100 text-slate-700' },
+  none: { icon: Star, className: 'bg-slate-100 text-slate-700' },
   trial: { icon: Clock, className: 'bg-amber-50 text-amber-800' },
   active: { icon: BadgeCheck, className: 'bg-emerald-50 text-emerald-800' },
   included: { icon: Gift, className: 'bg-sky-50 text-sky-800' },

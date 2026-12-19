@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon, SparklesIcon } from '@/constants';
+import { CheckCircleIcon, StarIcon } from '@/constants';
 
 interface NoSubscriptionViewProps {
   title?: string;
@@ -40,7 +40,7 @@ const NoSubscriptionView: React.FC<NoSubscriptionViewProps> = ({
         <div className="text-center space-y-6">
           {/* Icon */}
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-2">
-            <SparklesIcon className="w-10 h-10 text-primary" />
+            <StarIcon className="w-10 h-10 text-primary" />
           </div>
 
           {/* Text */}
@@ -71,7 +71,7 @@ const NoSubscriptionView: React.FC<NoSubscriptionViewProps> = ({
             href={subscribeUrl}
             className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-xl transition-all duration-300 mt-4 cursor-pointer"
           >
-            <SparklesIcon className="w-5 h-5" />
+            <StarIcon className="w-5 h-5" />
             {t('subscription:noSubscription.viewPlans', 'View Plans & Pricing')}
           </a>
         </div>

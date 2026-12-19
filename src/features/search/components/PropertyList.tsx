@@ -585,7 +585,7 @@ const FilterControls: React.FC<Omit<PropertyListProps, 'properties' | 'showList'
 
                         {/* Amenities Toggle Switches */}
                         <div className="space-y-2 p-3 bg-neutral-50 rounded-lg">
-                            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 mb-2"><SoftIcon name="sparkles" className="w-5 h-5" />{t('search:amenities.title')}</h4>
+                            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 mb-2">{t('search:amenities.title')}</h4>
                             <SpaceFilterToggles filters={filters} onFilterChange={onFilterChange} />
                             <ToggleSwitch
                                 label={t('search:amenities.garden')}
@@ -691,7 +691,7 @@ const FilterControls: React.FC<Omit<PropertyListProps, 'properties' | 'showList'
 
                         {/* Amenities Filter */}
                         <div className="space-y-2 p-3 bg-neutral-50 rounded-lg">
-                            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 mb-2"><SoftIcon name="sparkles" className="w-5 h-5" />{t('search:amenities.title')}</h4>
+                            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 mb-2">{t('search:amenities.title')}</h4>
                             <div>
                                 <input
                                     type="text"

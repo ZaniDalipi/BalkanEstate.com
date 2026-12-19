@@ -185,7 +185,7 @@ const SocialButton: React.FC<{ icon: React.ReactNode; label: string, onClick: ()
 const ValidationError: React.FC<{ message?: string; show: boolean }> = ({ message, show }) => (
     <div className={`overflow-hidden transition-all duration-300 ease-out ${show && message ? 'max-h-20 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-red-50/80 backdrop-blur-sm border border-red-200/50">
-            <AlertIcon className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5 animate-pulse" />
+            <AlertIcon className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5 " />
             <span className="text-sm text-red-600 font-medium">{message}</span>
         </div>
     </div>
@@ -974,8 +974,8 @@ const AuthPage: React.FC = () => {
                         <div className="flex justify-center items-center mb-6 pt-4 md:pt-0 landscape:mb-3 landscape:pt-0">
                             <div className="relative group">
                                 {/* Outer glow rings */}
-                                <div className="absolute inset-0 rounded-2xl bg-primary/40 blur-xl opacity-60 group-hover:opacity-80 transition-opacity duration-500 animate-pulse" style={{ animationDuration: '3s' }} />
-                                <div className="absolute -inset-1 rounded-2xl bg-primary/20 blur-lg opacity-40 animate-pulse" style={{ animationDuration: '4s', animationDelay: '0.5s' }} />
+                                <div className="absolute inset-0 rounded-2xl bg-primary/40 blur-xl opacity-60 group-hover:opacity-80 transition-opacity duration-500 " style={{ animationDuration: '3s' }} />
+                                <div className="absolute -inset-1 rounded-2xl bg-primary/20 blur-lg opacity-40 " style={{ animationDuration: '4s', animationDelay: '0.5s' }} />
 
                                 {/* Main container with floating animation */}
                                 <div
@@ -987,8 +987,6 @@ const AuthPage: React.FC = () => {
                                     {/* Inner shine effect */}
                                     <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-transparent to-white/40 pointer-events-none rounded-2xl" />
 
-                                    {/* Animated sparkles */}
-                                    <div className="absolute top-2 right-2 w-2 h-2 bg-blue-400 rounded-full opacity-60 " style={{ animationDuration: '2s' }} />
                                     <div className="absolute bottom-3 left-3 w-1.5 h-1.5 bg-primary rounded-full opacity-50 " style={{ animationDuration: '2.5s', animationDelay: '0.5s' }} />
 
                                     {/* Logo SVG - Full size display */}
@@ -997,9 +995,6 @@ const AuthPage: React.FC = () => {
                                     </div>
                                 </div>
 
-                                {/* Floating particles */}
-                                <div className="absolute -top-2 -right-2 w-3 h-3 bg-primary rounded-full opacity-70 animate-bounce" style={{ animationDuration: '2s' }} />
-                                <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-primary rounded-full opacity-60 animate-bounce" style={{ animationDuration: '2.5s', animationDelay: '0.3s' }} />
                             </div>
                         </div>
 

@@ -149,7 +149,7 @@ const ListingSubmitOverlay: React.FC<ListingSubmitOverlayProps> = ({
                         />
                     ) : (
                         <>
-                            <div className="h-full w-2/3 rounded-full bg-primary animate-pulse" />
+                            <div className="h-full w-2/3 rounded-full bg-primary " />
                             {/* Sweeping shimmer for a livelier "working" feel */}
                             <div
                                 className="submit-bar-sweep absolute inset-y-0 left-0 w-1/3"

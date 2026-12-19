@@ -148,7 +148,7 @@ const NeighborhoodPricesBody: React.FC<{ data: AreaPricesResponse }> = ({ data }
 };
 
 export const NeighborhoodPricesSkeleton: React.FC = () => (
-  <section className="bg-white rounded-2xl border border-neutral-200 p-4 sm:p-6 animate-pulse">
+  <section className="bg-white rounded-2xl border border-neutral-200 p-4 sm:p-6 ">
     <div className="h-6 w-56 bg-neutral-100 rounded mb-4" />
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
       {[0, 1, 2, 3].map((i) => <div key={i} className="h-16 bg-neutral-100 rounded-xl" />)}

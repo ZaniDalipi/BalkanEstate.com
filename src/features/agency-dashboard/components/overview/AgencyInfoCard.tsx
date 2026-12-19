@@ -14,7 +14,7 @@ const AgencyInfoCard: React.FC<AgencyInfoCardProps> = ({ agencyId }) => {
   if (isLoading) {
     return (
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-        <div className="animate-pulse space-y-4">
+        <div className=" space-y-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 bg-gray-200 rounded-xl" />
             <div className="space-y-2 flex-1">

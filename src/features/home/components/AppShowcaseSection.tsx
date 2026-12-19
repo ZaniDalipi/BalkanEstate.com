@@ -272,7 +272,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
             {isLoading && (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="rounded-xl border border-neutral-100 overflow-hidden animate-pulse">
+                  <div key={i} className="rounded-xl border border-neutral-100 overflow-hidden ">
                     <div className="aspect-video bg-neutral-100" />
                     <div className="p-3 space-y-2">
                       <div className="h-3 bg-neutral-100 rounded w-3/4" />

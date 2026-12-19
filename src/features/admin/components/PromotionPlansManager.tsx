@@ -73,7 +73,6 @@ const PromotionPlansManager: React.FC = () => {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold flex items-center gap-3">
-              <SoftIcon name="sparkles" className="w-8 h-8 flex-shrink-0" />
               {t('admin:promotionPlans.title', 'Promotion Plans')}
             </h2>
             <p className="text-purple-200 mt-1">{t('admin:promotionPlans.subtitle', 'Manage listing promotion and agency feature pricing')}</p>
@@ -133,7 +132,6 @@ const PromotionPlansManager: React.FC = () => {
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
-            <SoftIcon name="sparkles" className="w-6 h-6 flex-shrink-0" />
             {t('admin:promotionPlans.listingPromotions', 'Listing Promotions')}
             <span className={`ml-1 px-2 py-0.5 text-xs rounded-full ${activeTab === 'listing' ? 'bg-white/20' : 'bg-gray-200'}`}>
               {plans.filter(p => p.category === 'listing' && !p.isSpecialOffer).length}
@@ -161,7 +159,6 @@ const PromotionPlansManager: React.FC = () => {
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
-            <SoftIcon name="bolt" className="w-6 h-6 flex-shrink-0" />
             {t('admin:promotionPlans.specialOffers', 'Special Offers')}
             <span className={`ml-1 px-2 py-0.5 text-xs rounded-full ${activeTab === 'special-offers' ? 'bg-white/20' : 'bg-gray-200'}`}>
               {plans.filter(p => p.isSpecialOffer).length}
@@ -204,7 +201,7 @@ const PromotionPlansManager: React.FC = () => {
         {filteredPlans.length === 0 && (
           <div className="col-span-full bg-white rounded-2xl shadow-lg p-12 text-center">
             <SoftIcon
-              name={activeTab === 'special-offers' ? 'bolt' : activeTab === 'listing' ? 'sparkles' : 'building'}
+              name={activeTab === 'special-offers' ? 'bolt' : activeTab === 'listing' ? 'star' : 'building'}
               className="w-16 h-16 mx-auto mb-4"
             />
             <p className="text-gray-500 text-lg mb-4">

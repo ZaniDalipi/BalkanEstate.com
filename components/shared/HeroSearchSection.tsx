@@ -122,13 +122,13 @@ const HeroSearchSection: React.FC<HeroSearchSectionProps> = ({
 
       {/* Gradient orbs for depth */}
       <div
-        className="absolute top-20 left-1/4 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl mesh-layer animate-pulse-glow"
+        className="absolute top-20 left-1/4 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl mesh-layer "
         style={{
           transform: `translate3d(${mousePosition.x * 0.8}px, ${mousePosition.y * 0.8}px, 0)`,
         }}
       />
       <div
-        className="absolute bottom-20 right-1/4 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl mesh-layer animate-pulse-glow"
+        className="absolute bottom-20 right-1/4 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl mesh-layer "
         style={{
           transform: `translate3d(${-mousePosition.x * 0.6}px, ${-mousePosition.y * 0.6}px, 0)`,
           animationDelay: '2s',

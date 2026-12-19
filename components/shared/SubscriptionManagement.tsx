@@ -1125,7 +1125,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/5 rounded-full blur-3xl -z-10"></div>
 
           <div className="text-center space-y-6">
-            <SoftIcon name="sparkles" className="inline-block w-20 h-20 mb-2" />
 
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-3">
@@ -1151,7 +1150,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
               href="/subscribe"
               className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-xl transition-all duration-300 mt-4 cursor-pointer"
             >
-              <SoftIcon name="sparkles" className="w-6 h-6" />
               {t('management.viewPlans', 'View Plans & Pricing')}
             </a>
           </div>
@@ -1238,7 +1236,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                 className="bg-white h-full rounded-full transition-all duration-500 relative"
                 style={{ width: `${100 - subscriptionDetails.progressPercent}%` }}
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent "></div>
               </div>
             </div>
             <div className="flex justify-between text-xs text-white/70 mt-2">
@@ -1421,7 +1419,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* What's Included in Your Plan - Prominent Feature Breakdown */}
       <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm">
         <h3 className="text-lg font-bold text-neutral-800 mb-4 flex items-center gap-2">
-          <SoftIcon name="sparkles" className="w-6 h-6" />
           {t('management.whatsIncluded.title', { plan: subscriptionDetails.currentPlan.name })}
         </h3>
 
@@ -1557,7 +1554,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                 href="/subscribe"
                 className="px-4 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors flex items-center gap-2"
               >
-                <SoftIcon name="sparkles" className="w-5 h-5" />
                 {t('management.upgradeNow')}
               </a>
             </div>
@@ -1875,7 +1871,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                   href="/subscribe"
                   className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-dark transition-colors"
                 >
-                  <SoftIcon name="sparkles" className="w-5 h-5" />
                   {t('management.resubscribe', 'Resubscribe')}
                 </a>
               </div>

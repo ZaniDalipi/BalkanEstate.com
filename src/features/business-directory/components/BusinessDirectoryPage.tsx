@@ -45,7 +45,7 @@ type ViewMode = 'grid' | 'map';
 const CATEGORY_ICONS: Record<string, SoftIconName> = {
   construction: 'crane',
   renovation: 'wrench',
-  cleaning: 'sparkles',
+  cleaning: 'home',
   moving: 'car',
   interior_design: 'sofa',
   architecture: 'ruler',
@@ -600,7 +600,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
         {/* Featured professionals: ID badges on lanyards. Always shown, on every
             tab and filter (its own query), with an invitation when there are none. */}
         {professionalsLoading ? (
-          <div className="mb-6 h-[26rem] animate-pulse rounded-[28px] bg-white/70 sm:mb-8" aria-hidden="true" />
+          <div className="mb-6 h-[26rem]  rounded-[28px] bg-white/70 sm:mb-8" aria-hidden="true" />
         ) : (
           <FeaturedProfessionalsRail listings={professionals} onListYourself={handleOfferServices} className="mb-6 sm:mb-8" showWhenEmpty />
         )}

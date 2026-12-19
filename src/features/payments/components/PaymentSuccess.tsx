@@ -307,9 +307,9 @@ const PaymentSuccess: React.FC = () => {
           {/* BalkanEstate Logo with subtle breathing animation */}
           <div className="flex flex-col items-center justify-center mb-6">
             <div className="relative">
-              <LogoIcon className="w-20 h-20 animate-pulse" />
+              <LogoIcon className="w-20 h-20 " />
               {/* Subtle glow effect */}
-              <div className="absolute inset-0 w-20 h-20 bg-primary/20 rounded-full blur-xl animate-pulse" />
+              <div className="absolute inset-0 w-20 h-20 bg-primary/20 rounded-full blur-xl " />
             </div>
             <h1 className="text-xl font-bold text-neutral-800 mt-4">
               Balkan<span className="text-primary">Estate</span><sup className="text-primary text-xs font-bold ml-0.5">AI</sup>
@@ -362,9 +362,6 @@ const PaymentSuccess: React.FC = () => {
           <div className="relative mb-6">
             <SoftIcon name="check" className="w-24 h-24 mx-auto animate-bounce" />
             {/* Confetti Effect */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <SoftIcon name="party" className="w-16 h-16 opacity-20" />
-            </div>
           </div>
 
           <h1 className="text-3xl font-bold text-neutral-800 mb-2">{t('success.title')}</h1>

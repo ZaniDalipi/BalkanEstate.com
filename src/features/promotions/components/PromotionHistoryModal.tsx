@@ -43,7 +43,7 @@ const TIER_CONFIG: Record<string, { color: string; bg: string; icon: SoftIconNam
   premium: { color: 'text-amber-700', bg: 'bg-amber-100', icon: 'crown', gradient: 'bg-amber-500' },
   highlight: { color: 'text-sky-700', bg: 'bg-sky-100', icon: 'diamond', gradient: 'bg-primary' },
   featured: { color: 'text-violet-600', bg: 'bg-violet-50', icon: 'star', gradient: 'bg-primary' },
-  standard: { color: 'text-gray-700', bg: 'bg-gray-100', icon: 'sparkles', gradient: 'from-gray-500 to-gray-400' },
+  standard: { color: 'text-gray-700', bg: 'bg-gray-100', icon: 'star', gradient: 'from-gray-500 to-gray-400' },
 };
 
 const PromotionHistoryModal: React.FC<PromotionHistoryModalProps> = ({
@@ -243,7 +243,6 @@ const PromotionHistoryModal: React.FC<PromotionHistoryModalProps> = ({
                               <span>{t('seller:promotionHistory.inquiriesLabel', '{{count}} inquiries', { count: item.performance.inquiries })}</span>
                             </div>
                             <div className="flex items-center gap-1 text-amber-600">
-                              <SoftIcon name="heart" className="w-5 h-5" />
                               <span>{t('seller:promotionHistory.savesLabel', '{{count}} saves', { count: item.performance.saves })}</span>
                             </div>
                           </div>

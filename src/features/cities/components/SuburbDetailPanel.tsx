@@ -158,7 +158,6 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
 
           <div className="p-3 bg-neutral-50 rounded-lg">
             <div className="flex items-center gap-1.5 mb-1">
-              <SoftIcon name="star" className="w-5 h-5 flex-shrink-0" />
               <span className="text-[10px] text-neutral-500 font-medium">{t('exploreCities:ui.suburbDetailPanel.rentalYield', 'Rental Yield')}</span>
             </div>
             <div className="text-xl font-bold text-blue-600">{stats.rentalYield}%</div>

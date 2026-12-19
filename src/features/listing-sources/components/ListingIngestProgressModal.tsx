@@ -345,7 +345,7 @@ const ListingIngestProgressModal: React.FC<Props> = ({
               <span className={`inline-block w-1.5 h-1.5 rounded-full flex-shrink-0 ${
                 phase === 'error' ? 'bg-red-500' :
                 phase === 'finished' ? 'bg-emerald-500' :
-                'bg-emerald-400 animate-pulse'
+                'bg-emerald-400 '
               }`}/>
               <span className="text-xs text-gray-500 truncate">
                 {phase === 'discovering' ? t('phaseDiscovering')
@@ -433,7 +433,7 @@ const ListingIngestProgressModal: React.FC<Props> = ({
             </p>
             {isRunning && phase === 'syncing' && (
               <span className="text-[10px] text-emerald-600 font-mono flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"/>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 "/>
                 {t('liveBadge')}
               </span>
             )}

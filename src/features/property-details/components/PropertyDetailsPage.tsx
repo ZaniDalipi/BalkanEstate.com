@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Property, PropertyImageTag } from '@/types';
 import { useAppContext } from '@/context/AppContext';
 import { useRealtimeProperties, useProperty } from '@/src/features/properties/hooks';
-import { ArrowLeftIcon, SparklesIcon, UserIcon, XMarkIcon } from '@/constants';
+import { ArrowLeftIcon, StarIcon, UserIcon, XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { formatPrice } from '@/utils/currency';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
@@ -951,7 +951,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
                 }`}
                 aria-label={property.isPromoted ? t('property:actions.extendPromotion', 'Extend') : t('property:actions.promote', 'Promote')}
               >
-                <SparklesIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <StarIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">
                   {property.isPromoted
                     ? t('property:actions.extendPromotion', 'Extend')
@@ -1379,7 +1379,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
               />
               <div className="min-w-0 flex-1">
                 <p className="font-bold text-sm text-neutral-900 truncate leading-tight">{sellerDisplay.name}</p>
-                <p className="text-xs text-neutral-500 leading-tight">{t('property:seller.moreFromAgent', 'More listings from this agent')} <SoftIcon name="sparkles" className="inline-block w-4 h-4 align-[-3px]" /></p>
+                <p className="text-xs text-neutral-500 leading-tight">{t('property:seller.moreFromAgent', 'More listings from this agent')} </p>
               </div>
               <button
                 type="button"

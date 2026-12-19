@@ -267,11 +267,11 @@ const AgencyPaymentPage: React.FC = () => {
           style={{ background: '#0f172a' }}
         >
           <div
-            className="absolute rounded-full blur-3xl animate-pulse"
+            className="absolute rounded-full blur-3xl "
             style={{ top: 40, left: '10%', width: 288, height: 288, background: 'rgba(245,158,11,0.18)' }}
           />
           <div
-            className="absolute rounded-full blur-3xl animate-pulse"
+            className="absolute rounded-full blur-3xl "
             style={{ bottom: 40, right: '10%', width: 384, height: 384, background: 'rgba(249,115,22,0.15)', animationDelay: '1s' }}
           />
           <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -557,7 +557,6 @@ const AgencyPaymentPage: React.FC = () => {
           {/* Plan Features */}
           <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-neutral-100">
             <h2 className="text-xl font-bold text-neutral-800 mb-6 flex items-center gap-2">
-              <SoftIcon name="sparkles" className="w-7 h-7 flex-shrink-0" />
               {t('payment.whatsIncluded', "What's Included")}
             </h2>
 

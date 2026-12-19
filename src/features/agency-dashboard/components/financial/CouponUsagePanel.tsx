@@ -172,7 +172,7 @@ const CouponUsagePanel: React.FC<CouponUsagePanelProps> = ({
                   </div>
                 ))}
               </div>
-              <div className="h-2.5 bg-gray-100 rounded-full animate-pulse" />
+              <div className="h-2.5 bg-gray-100 rounded-full " />
             </div>
           ))}
         </div>

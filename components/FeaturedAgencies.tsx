@@ -103,7 +103,6 @@ const FeaturedAgencies: React.FC = () => {
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6">
-            <SoftIcon name="sparkles" className="w-5 h-5 flex-shrink-0" />
             <span className="text-sm font-semibold text-primary">{t('featured.badge')}</span>
           </div>
 
@@ -189,7 +188,6 @@ const FeaturedAgencies: React.FC = () => {
                       {/* Featured Badge - Bottom Right */}
                       <div className="absolute bottom-4 right-4">
                         <div className="flex items-center gap-1.5 bg-amber-400 text-amber-900 px-3 py-1.5 rounded-full shadow-lg">
-                          <SoftIcon name="sparkles" className="w-5 h-5 flex-shrink-0" />
                           <span className="text-sm font-bold">{t('featured.badge')}</span>
                         </div>
                       </div>
@@ -278,7 +276,6 @@ const FeaturedAgencies: React.FC = () => {
               onClick={handleExploreAll}
               className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold text-lg rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 "
             >
-              <SoftIcon name="sparkles" className="w-6 h-6 flex-shrink-0" />
               <span>{t('featured.exploreAll')}</span>
               <ArrowRightIcon className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>

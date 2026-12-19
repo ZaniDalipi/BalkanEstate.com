@@ -179,7 +179,7 @@ const CityRecommendations: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map(i => (
-              <div key={i} className="bg-white rounded-xl border border-neutral-200 p-6 animate-pulse">
+              <div key={i} className="bg-white rounded-xl border border-neutral-200 p-6 ">
                 <div className="h-6 bg-neutral-200 rounded w-3/4 mb-4"></div>
                 <div className="h-4 bg-neutral-200 rounded w-1/2 mb-6"></div>
                 <div className="space-y-3">

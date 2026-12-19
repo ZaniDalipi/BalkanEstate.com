@@ -219,7 +219,6 @@ const AnalyticsPage: React.FC = () => {
           50% { transform: translateY(-10px) translateX(-10px); opacity: 0.6; }
           75% { transform: translateY(-30px) translateX(5px); opacity: 0.9; }
         }
-        . { animation: float 6s ease-in-out infinite; }
         @keyframes shimmer {
           0% { background-position: -200% 0; }
           100% { background-position: 200% 0; }
@@ -233,7 +232,6 @@ const AnalyticsPage: React.FC = () => {
           0%, 100% { opacity: 0.4; transform: scale(1); }
           50% { opacity: 0.7; transform: scale(1.05); }
         }
-        .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
       `}</style>
 
       <div className="max-w-7xl mx-auto px-4 py-6 relative z-10">
@@ -257,15 +255,11 @@ const AnalyticsPage: React.FC = () => {
                 </button>
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 backdrop-blur-sm rounded-xl">
-                      <SoftIcon name="rocket" className="h-7 w-7" />
-                    </div>
                     <h1 className="text-2xl md:text-3xl font-bold text-white">
                       {t('analytics:title')}
                     </h1>
                     {isPremium && (
                       <span className="flex items-center gap-1 px-2.5 py-1 bg-amber-400/90 text-amber-900 text-xs font-bold rounded-full">
-                        <SoftIcon name="star" className="h-4 w-4" />
                         PRO
                       </span>
                     )}
@@ -485,7 +479,7 @@ const QuickStat: React.FC<QuickStatProps> = ({ label, value, change, icon, color
 
   if (loading) {
     return (
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 animate-pulse">
+      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 ">
         <div className="h-4 bg-white/20 rounded w-16 mb-2" />
         <div className="h-6 bg-white/20 rounded w-12" />
       </div>
@@ -712,7 +706,6 @@ const Sidebar: React.FC<SidebarProps> = ({
       {topPerformers && topPerformers.length > 0 && (
         <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-4">
           <h3 className="font-bold text-neutral-900 text-sm mb-3 flex items-center gap-2">
-            <SoftIcon name="trophy" className="h-5 w-5" />
             {t('analytics:sidebar.topPerformers')}
           </h3>
           <div className="space-y-2">
@@ -811,9 +804,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         }`}
       >
         <div className="flex items-center gap-2 mb-2">
-          {isPremium ? (
-            <SoftIcon name="star" className="h-6 w-6" />
-          ) : (
+          {!isPremium && (
             <SoftIcon name="lock" className="h-6 w-6" />
           )}
           <h3 className="font-bold text-sm">{isPremium ? t('analytics:premium.proActive') : t('analytics:premium.freePlan')}</h3>

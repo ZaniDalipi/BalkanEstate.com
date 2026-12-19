@@ -56,7 +56,7 @@ const ShareCardDialog: React.FC<ShareCardDialogProps> = ({ listing, onClose, onC
 
         <div className="liquid-control mx-auto mb-4 aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-2xl p-1.5">
           {state.status === 'ready' && <img src={state.previewUrl} alt={t('shareCard.preview', 'Share card for {{name}}', { name: listing.name })} className="h-full w-full rounded-xl object-cover" />}
-          {state.status === 'making' && <div className="h-full w-full animate-pulse rounded-xl bg-white/60" role="status" aria-label={t('shareCard.making', 'Making the card…')} />}
+          {state.status === 'making' && <div className="h-full w-full  rounded-xl bg-white/60" role="status" aria-label={t('shareCard.making', 'Making the card…')} />}
           {state.status === 'error' && (
             <div role="alert" className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-neutral-600">
               {t('shareCard.failed', 'The card couldn’t be made. You can still share the link below.')}

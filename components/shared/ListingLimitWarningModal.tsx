@@ -55,7 +55,7 @@ const ListingLimitWarningModal: React.FC<ListingLimitWarningModalProps> = ({
             <div className="text-center p-4 sm:p-6">
                 {/* Animated icon container */}
                 <div className="relative w-24 h-24 mx-auto mb-6">
-                    <div className="absolute inset-0 bg-amber-500 rounded-full opacity-20 animate-pulse"></div>
+                    <div className="absolute inset-0 bg-amber-500 rounded-full opacity-20 "></div>
                     <div className="absolute inset-2 bg-amber-500 rounded-full flex items-center justify-center">
                         <GiftIcon className="w-10 h-10 text-white" />
                     </div>

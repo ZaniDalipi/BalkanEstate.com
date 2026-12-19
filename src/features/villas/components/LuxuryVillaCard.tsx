@@ -355,7 +355,7 @@ const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priori
                         </div>
                         {isSold && (
                             <div className="inline-flex items-center gap-1 px-2 py-[3px] rounded-full text-[10px] font-bold bg-red-500/85 backdrop-blur-sm text-white shadow">
-                                <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse inline-block" /> {t('property:sold', 'Sold')}
+                                <span className="w-1.5 h-1.5 bg-white rounded-full  inline-block" /> {t('property:sold', 'Sold')}
                             </div>
                         )}
                         {isRented && (

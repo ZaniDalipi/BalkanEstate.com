@@ -1017,7 +1017,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                 {videoEnded && property.virtualTour360Url && (
                   <button
                     onClick={(e) => { e.stopPropagation(); onNavigateTo3DTour?.(); }}
-                    className="flex items-center gap-1.5 bg-primary text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg active:scale-95 transition-all animate-pulse hover:animate-none"
+                    className="flex items-center gap-1.5 bg-primary text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg active:scale-95 transition-all  hover:animate-none"
                   >
                     <SoftIcon name="tour360" className="w-5 h-5 flex-shrink-0" />
                     <span>{t('property:gallery.enter3DTour', 'Enter 3D Tour')}</span>

@@ -243,7 +243,6 @@ const AgenciesListPage: React.FC = () => {
 
             {/* Score badge — top left */}
             <div className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 bg-black/40 backdrop-blur-sm rounded-lg border border-white/20">
-              <SoftIcon name="trophy" className="w-4 h-4" />
               <span className="text-white text-xs font-bold">{score} pts</span>
             </div>
 
@@ -258,7 +257,6 @@ const AgenciesListPage: React.FC = () => {
             {/* Featured badge replaces score if featured */}
             {agency.isFeatured && (
               <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-lg">
-                <SoftIcon name="sparkles" className="w-4 h-4 flex-shrink-0" />
                 <span>{t('agencies.featured')}</span>
               </div>
             )}
@@ -424,9 +422,6 @@ const AgenciesListPage: React.FC = () => {
           <RealEstateOrb size="lg" color="pink" icon="house" animate={false} />
         </div>
         {/* Abstract blob */}
-        <div className="absolute top-[25%] left-[3%] opacity-15 hidden xl:block">
-          <AbstractBlob variant={1} color="purple" />
-        </div>
         {/* Right side pill */}
         <div className="absolute top-[50%] -right-8 opacity-25 hidden lg:block rotate-[15deg]">
           <GlossyPill orientation="vertical" size="lg" color="cyan" />
@@ -440,9 +435,6 @@ const AgenciesListPage: React.FC = () => {
           <RealEstateOrb size="sm" color="cyan" icon="pin" />
         </div>
         {/* Heart home */}
-        <div className="absolute bottom-[45%] right-[3%] opacity-20 hidden xl:block">
-          <RealEstateOrb size="md" color="peach" icon="heart" />
-        </div>
         {/* Gradient overlays */}
       </div>
 
@@ -495,7 +487,6 @@ const AgenciesListPage: React.FC = () => {
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300'
                   }`}
                 >
-                  <SoftIcon name="star" className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
                   {t('agencies.filterFeatured')}
                 </button>
                 {hasAgency && (
@@ -608,7 +599,7 @@ const AgenciesListPage: React.FC = () => {
                   <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6 relative">
                     <div className="absolute inset-0 bg-primary rounded-full opacity-20 "></div>
                     <div className="absolute inset-0 bg-white/95 shadow-lg ring-1 ring-primary/10 rounded-full flex items-center justify-center">
-                      <SoftIcon name="search" className="w-16 h-16 sm:w-24 sm:h-24 animate-pulse" />
+                      <SoftIcon name="search" className="w-16 h-16 sm:w-24 sm:h-24 " />
                     </div>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-center text-gray-900 mb-2 sm:mb-3">
@@ -632,7 +623,6 @@ const AgenciesListPage: React.FC = () => {
                       <SoftIcon name="building" className="w-16 h-16 sm:w-20 sm:h-20" />
                     </div>
                     <div className="absolute top-0 right-0 w-6 h-6 sm:w-8 sm:h-8 bg-amber-100 rounded-full flex items-center justify-center animate-bounce">
-                      <SoftIcon name="sparkles" className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-3">
@@ -664,7 +654,6 @@ const AgenciesListPage: React.FC = () => {
                 {agencies.length >= 3 && (
                   <div className="mb-6 sm:mb-10">
                     <div className="flex items-center gap-2 mb-4 sm:mb-6">
-                      <SoftIcon name="trophy" className="w-7 h-7 sm:w-8 sm:h-8" />
                       <h3 className="text-base sm:text-lg font-bold text-gray-900">{t('agencies.topAgencies')}</h3>
                     </div>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -737,7 +726,6 @@ const AgenciesListPage: React.FC = () => {
                 onClick={handleCreateEnterprise}
                 className="inline-flex items-center gap-2 sm:gap-3 bg-primary hover:bg-primary-dark text-white px-5 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-semibold transition-all active:scale-95 text-sm sm:text-base"
               >
-                <SoftIcon name="sparkles" className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
                 {t('agencies.createAgencyToday')}
               </button>
             </div>

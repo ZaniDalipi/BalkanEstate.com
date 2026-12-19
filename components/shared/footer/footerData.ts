@@ -5,7 +5,7 @@ import {
     BuildingLibraryIcon,
     ChatBubbleLeftRightIcon,
     UserCircleIcon,
-    SparklesIcon,
+    MapPinIcon,
     ChartBarIcon,
 } from '../../../constants';
 import { paths } from '@/src/app/router/paths';
@@ -32,13 +32,13 @@ export const BUYER_LINKS: FooterLink[] = [
     { icon: SearchIcon, labelKey: 'links.searchProperties', view: 'search' },
     { icon: SearchIcon, labelKey: 'links.propertyByCountry', to: paths.market('sale') },
     { icon: ChartBarIcon, labelKey: 'links.propertyPrices', to: paths.prices() },
-    { icon: SparklesIcon, labelKey: 'links.exploreCities', view: 'explore-cities' },
+    { icon: MapPinIcon, labelKey: 'links.exploreCities', view: 'explore-cities' },
     { icon: BuildingLibraryIcon, labelKey: 'links.buyingGuides', view: 'guides' },
     { icon: ChartBarIcon, labelKey: 'links.mortgageCalculator', view: 'mortgage-calculator' },
     { icon: UserGroupIcon, labelKey: 'links.findAgents', view: 'agents' },
     { icon: ChartBarIcon, labelKey: 'links.valuation', view: 'valuation' },
     { icon: BuildingLibraryIcon, labelKey: 'links.browseAgencies', view: 'agencies' },
-    { icon: SparklesIcon, labelKey: 'links.blog', view: 'blog' },
+    { icon: BuildingLibraryIcon, labelKey: 'links.blog', view: 'blog' },
 ];
 
 export const SELLER_LINKS: FooterLink[] = [

@@ -8,7 +8,7 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../types';
-import { SparklesIcon, ArrowPathIcon } from '../../constants';
+import { StarIcon, ArrowPathIcon } from '../../constants';
 import PromotionModal from '../../src/features/promotions/components/PromotionModal';
 import PromotionHistoryModal from '../../src/features/promotions/components/PromotionHistoryModal';
 import PromotedPropertyCard, { TIER_CONFIG } from '../../src/features/promotions/components/PromotedPropertyCard';
@@ -200,7 +200,7 @@ const MyPromotions: React.FC = () => {
     return (
       <div className="space-y-4">
         {[1, 2, 3].map(i => (
-          <div key={i} className="bg-white rounded-xl border border-neutral-200 p-4 animate-pulse">
+          <div key={i} className="bg-white rounded-xl border border-neutral-200 p-4 ">
             <div className="flex gap-4">
               <div className="w-24 h-24 bg-neutral-200 rounded-lg" />
               <div className="flex-1 space-y-3">
@@ -261,7 +261,7 @@ const MyPromotions: React.FC = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="bg-primary/10 p-3 rounded-full">
-            <SparklesIcon className="w-6 h-6 text-primary" />
+            <StarIcon className="w-6 h-6 text-primary" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-neutral-800">
@@ -334,7 +334,7 @@ const MyPromotions: React.FC = () => {
       {/* Properties List */}
       {filteredProperties.length === 0 ? (
         <div className="text-center py-12 bg-neutral-50 rounded-xl border border-neutral-200">
-          <SparklesIcon className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
+          <StarIcon className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-neutral-600 mb-2">
             {filter === 'active' ? t('account:promotions.noActive') :
              filter === 'expired' ? t('account:promotions.noExpired') :
@@ -424,7 +424,7 @@ const MyPromotions: React.FC = () => {
               {isLoadingListings ? (
                 <div className="space-y-3">
                   {[1, 2, 3].map(i => (
-                    <div key={i} className="flex gap-3 p-3 rounded-xl animate-pulse">
+                    <div key={i} className="flex gap-3 p-3 rounded-xl ">
                       <div className="w-16 h-16 bg-neutral-200 rounded-lg flex-shrink-0" />
                       <div className="flex-1 space-y-2">
                         <div className="h-4 bg-neutral-200 rounded w-3/4" />

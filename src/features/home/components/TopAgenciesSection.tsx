@@ -414,7 +414,7 @@ const TopAgenciesSection: React.FC = () => {
       {isLoading && (
         <div className="flex justify-center gap-4 px-4" style={{ maxWidth: '860px', margin: '0 auto' }}>
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex-1 flex flex-col items-center animate-pulse">
+            <div key={i} className="flex-1 flex flex-col items-center ">
               <div className="w-full max-w-[230px] rounded-2xl bg-white/80 overflow-hidden">
                 <div className="h-16 bg-slate-200" />
                 <div className="p-4 text-center">

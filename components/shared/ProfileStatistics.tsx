@@ -84,7 +84,7 @@ const StatCard: React.FC<{
       <div className="text-white/80">{icon}</div>
     </div>
     {loading ? (
-      <div className="animate-pulse">
+      <div className="">
         <div className="h-8 bg-white/30 rounded mb-2"></div>
         <div className="h-4 bg-white/20 rounded"></div>
       </div>
@@ -549,7 +549,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
 
   if (loading) {
     return (
-      <div className="animate-pulse space-y-6">
+      <div className=" space-y-6">
         <div className="flex items-center justify-between">
           <div className="h-8 bg-neutral-200 rounded w-48"></div>
           <div className="h-10 bg-neutral-200 rounded w-32"></div>

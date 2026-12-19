@@ -134,7 +134,7 @@ const TrafficChart: React.FC<TrafficChartProps> = ({
               {/* Animated pulse on hover */}
               {isHovered && percentage > 0 && (
                 <div
-                  className={`absolute top-0 h-full ${source.color} opacity-30 animate-pulse rounded-full`}
+                  className={`absolute top-0 h-full ${source.color} opacity-30  rounded-full`}
                   style={{ width: `${percentage}%` }}
                 />
               )}

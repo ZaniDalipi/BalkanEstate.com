@@ -43,7 +43,7 @@ const StatCard: React.FC<StatCardProps> = ({
 
   if (loading) {
     return (
-      <div className="bg-white/70 backdrop-blur-xl rounded-2xl shadow-lg shadow-black/5 border border-white/30 p-4 animate-pulse">
+      <div className="bg-white/70 backdrop-blur-xl rounded-2xl shadow-lg shadow-black/5 border border-white/30 p-4 ">
         <div className="flex items-center justify-between mb-2">
           <div className="h-3 bg-neutral-200/50 rounded w-16" />
           <div className="h-8 w-8 bg-neutral-200/50 rounded-lg" />

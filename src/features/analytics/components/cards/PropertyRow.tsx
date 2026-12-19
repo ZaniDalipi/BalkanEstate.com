@@ -163,7 +163,6 @@ const PropertyRow: React.FC<PropertyRowProps> = ({ property, rank, maxViews, hre
           </h4>
           {property.isPromoted && (
             <span className="flex-shrink-0 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-purple-100 text-purple-700 flex items-center gap-0.5">
-              <SoftIcon name="sparkles" className="h-3.5 w-3.5" />
               PRO
             </span>
           )}

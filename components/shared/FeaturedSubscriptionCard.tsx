@@ -143,7 +143,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
     return (
       <>
         <style>{shimmerStyles}</style>
-        <div className="bg-white rounded-xl shadow-md p-6 animate-pulse">
+        <div className="bg-white rounded-xl shadow-md p-6 ">
           <div className="h-6 bg-gray-200 rounded w-1/3 mb-4"></div>
           <div className="h-4 bg-gray-200 rounded w-2/3"></div>
         </div>
@@ -159,7 +159,6 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
           <style>{shimmerStyles}</style>
           <div className="bg-blue-50 rounded-xl shadow-md p-6 border-2 border-purple-200">
             <div className="flex items-start gap-4">
-              <SoftIcon name="sparkles" className="w-12 h-12 flex-shrink-0" />
               <div className="flex-1">
                 <h3 className="text-lg font-bold text-neutral-800 mb-2">
                   {t('agencies:featured.subscription.currentlyFeatured', 'Agency Currently Featured')}
@@ -171,7 +170,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-semibold text-neutral-700">{t('agencies:featured.subscription.timeRemaining', 'Time Remaining')}</span>
                     <span className={`text-lg font-bold ${
-                      agencyStatus.daysRemaining <= 3 ? 'text-red-600 animate-pulse' :
+                      agencyStatus.daysRemaining <= 3 ? 'text-red-600 ' :
                       agencyStatus.daysRemaining <= 7 ? 'text-yellow-600' :
                       'text-green-600'
                     }`}>
@@ -197,7 +196,6 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
         <style>{shimmerStyles}</style>
         <div className="bg-blue-50 rounded-xl shadow-md p-6 border-2 border-dashed border-purple-300">
         <div className="flex items-start gap-4">
-          <SoftIcon name="sparkles" className="w-12 h-12 flex-shrink-0" />
           <div className="flex-1">
             <h3 className="text-lg font-bold text-neutral-800 mb-2">
               {t('agencies:featured.subscription.featureYourAgency', 'Feature Your Agency')}
@@ -232,7 +230,6 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
       >
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <SoftIcon name="sparkles" className={`w-12 h-12 flex-shrink-0 ${isActive ? '' : 'grayscale opacity-60'}`} />
           <div>
             <h3 className="text-lg font-bold text-neutral-800">{t('agencies:featured.subscription.featuredAgency', 'Featured Agency')}</h3>
             <div
@@ -265,7 +262,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
                 <SoftIcon name={subscription.isTrial ? 'party' : 'calendar'} className="inline-block w-5 h-5 mr-1 align-[-4px]" />
                 {subscription.isTrial ? t('agencies:featured.subscription.freeTrialProgress', 'Free Trial Progress') : t('agencies:featured.subscription.subscriptionPeriod', 'Subscription Period')}
               </span>
-              <span className={`font-bold ${daysRemaining <= 3 ? 'text-red-600 animate-pulse' : daysRemaining <= 7 ? 'text-yellow-600' : 'text-green-600'}`}>
+              <span className={`font-bold ${daysRemaining <= 3 ? 'text-red-600 ' : daysRemaining <= 7 ? 'text-yellow-600' : 'text-green-600'}`}>
                 {t('agencies:featured.subscription.daysLeft', '{{count}} days left', { count: daysRemaining })}
               </span>
             </div>
@@ -300,7 +297,6 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
         {subscription.isTrial && (
           <div className="bg-blue-100 border border-blue-200 rounded-lg p-3">
             <p className="text-sm font-semibold text-blue-800">
-              <SoftIcon name="party" className="inline-block w-5 h-5 mr-1 align-[-4px]" />
               {t('agencies:featured.subscription.freeTrialActive', 'Free Trial Active')}
             </p>
             <p className="text-xs text-blue-600 mt-1">
@@ -378,7 +374,6 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
                   onClick={onUpgrade}
                   className="w-full sm:w-auto px-5 py-2.5 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
                 >
-                  <SoftIcon name="sparkles" className="w-5 h-5 flex-shrink-0" />
                   {t('agencies:featured.subscription.renewNow', 'Renew Now')}
                 </button>
               </div>

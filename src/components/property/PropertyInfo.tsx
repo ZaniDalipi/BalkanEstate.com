@@ -660,7 +660,6 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               {Array.isArray(property.specialFeatures) && property.specialFeatures.length > 0 && (
                 <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200/50">
                   <div className="flex items-center gap-2 mb-3">
-                    <SoftIcon name="star" className="w-6 h-6" />
                     <span className="font-semibold text-neutral-800">{t('details.specialFeatures')}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -712,7 +711,6 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
 
           <div className="relative flex items-center gap-3 mb-5">
             <div className="relative w-10 h-10 rounded-xl bg-white/80 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
-              <SoftIcon name="sparkles" className="w-7 h-7" />
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-neutral-900">
               {t('details.amenitiesFeatures')}

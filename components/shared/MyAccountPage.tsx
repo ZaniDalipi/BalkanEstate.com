@@ -147,7 +147,7 @@ const TabButton: React.FC<{
             {icon}
             <span className="flex-1">{label}</span>
             {hasUnread && (
-                <span className="w-2.5 h-2.5 bg-red-500 rounded-full flex-shrink-0 animate-pulse" />
+                <span className="w-2.5 h-2.5 bg-red-500 rounded-full flex-shrink-0 " />
             )}
             {!!badgeCount && (
                 <span className="min-w-[1.5rem] h-6 px-1.5 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
@@ -2372,7 +2372,7 @@ const MyAccountPage: React.FC = () => {
                                     <>
                                         <TabButton label={t('account:tabs.myListings', 'My Listings')} icon={<SoftIcon name="home" className="w-7 h-7" />} isActive={activeTab === 'listings'} onClick={() => setActiveTab('listings')} tabKey="listings" />
                                         <TabButton label={t('account:tabs.residences', 'Residences')} icon={<SoftIcon name="building" className="w-7 h-7" />} isActive={activeTab === 'developments'} onClick={() => setActiveTab('developments')} tabKey="developments" />
-                                        <TabButton label={t('account:tabs.promotions', 'My Promotions')} icon={<SoftIcon name="sparkles" className="w-7 h-7" />} isActive={activeTab === 'promotions'} onClick={() => setActiveTab('promotions')} tabKey="promotions" />
+                                        <TabButton label={t('account:tabs.promotions', 'My Promotions')} icon={<SoftIcon name="star" className="w-7 h-7" />} isActive={activeTab === 'promotions'} onClick={() => setActiveTab('promotions')} tabKey="promotions" />
                                         <TabButton label={t('account:tabs.performance')} icon={<SoftIcon name="chart" className="w-7 h-7" />} isActive={activeTab === 'performance'} onClick={() => setActiveTab('performance')} tabKey="performance" />
                                         <TabButton label={t('account:tabs.viewings', 'Viewing Requests')} icon={<SoftIcon name="calendar" className="w-7 h-7" />} isActive={activeTab === 'viewings'} onClick={() => setActiveTab('viewings')} tabKey="viewings" hasUnread={unreadViewingCount > 0} />
                                         <TabButton label={t('account:tabs.feeds', 'External Feeds')} icon={<SoftIcon name="globe" className="w-7 h-7" />} isActive={activeTab === 'feeds'} onClick={() => setActiveTab('feeds')} tabKey="feeds" />

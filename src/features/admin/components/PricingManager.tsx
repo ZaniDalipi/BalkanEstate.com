@@ -153,7 +153,6 @@ const PricingManager: React.FC = () => {
                           {product.name}
                           {product.highlighted && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-yellow-100 text-amber-800 rounded-full font-medium border border-amber-200">
-                              <SoftIcon name="star" className="w-4 h-4 flex-shrink-0" />
                               {t('admin:common.featured', 'Featured')}
                             </span>
                           )}

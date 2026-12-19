@@ -28,7 +28,7 @@ export const CATEGORY_GRADIENTS: Record<string, string> = {
 export const CATEGORY_ICONS: Record<string, SoftIconName> = {
   construction: 'crane',
   renovation: 'wrench',
-  cleaning: 'sparkles',
+  cleaning: 'home',
   moving: 'car',
   interior_design: 'sofa',
   architecture: 'ruler',

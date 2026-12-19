@@ -1,11 +1,5 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SoftIcon } from '@/src/shared/illustrations';
-import {
-  MapPinIcon,
-  BuildingOfficeIcon,
-  GlobeAltIcon
-} from '@/constants';
 
 interface ExploreCitiesHeroBannerProps {
   totalCities: number;
@@ -33,8 +27,6 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
       {/* Dramatic gradient background */}
       <div className="absolute inset-0 bg-slate-900" />
 
-      {/* Animated gradient overlay */}
-      <div className="absolute inset-0 bg-primary/20 animate-pulse" style={{ animationDuration: '4s' }} />
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 opacity-10">
@@ -48,18 +40,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
         </svg>
       </div>
 
-      {/* Floating orbs - optimized with will-change and reduced blur */}
 
-      {/* Floating icons - decorative (optimized with will-change) */}
-      <div className="absolute top-20 left-[5%] opacity-20 hidden lg:block " style={{ willChange: 'transform' }}>
-        <GlobeAltIcon className="w-16 h-16 text-white" />
-      </div>
-      <div className="absolute bottom-32 right-[8%] opacity-15 hidden lg:block " style={{ animationDelay: '1.5s', willChange: 'transform' }}>
-        <MapPinIcon className="w-20 h-20 text-white" />
-      </div>
-      <div className="absolute top-40 right-[15%] opacity-10 hidden xl:block " style={{ animationDelay: '2s', willChange: 'transform' }}>
-        <BuildingOfficeIcon className="w-24 h-24 text-white" />
-      </div>
 
       {/* Main content */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 landscape:py-6">
@@ -89,10 +70,8 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-4xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
-              <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                  <SoftIcon name="pin" className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalCities}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
@@ -102,10 +81,8 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                  <SoftIcon name="globe" className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalCountries}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
@@ -115,10 +92,8 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-0 bg-emerald-500 rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                  <SoftIcon name="trendUp" className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-400 mb-1">+{avgGrowth.toFixed(1)}%</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
@@ -128,10 +103,8 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                  <SoftIcon name="home" className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalListings.toLocaleString()}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
@@ -184,17 +157,14 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
           {/* Trust badges */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 sm:mt-10">
             <div className="flex items-center gap-2 text-white/50">
-              <SoftIcon name="chart" className="w-5 h-5 sm:w-6 sm:h-6" />
               <span className="text-xs sm:text-sm font-medium">{t('badges.realTimeData', 'Real-Time Data')}</span>
             </div>
             <div className="hidden sm:block w-1 h-1 bg-white/30 rounded-full" />
             <div className="flex items-center gap-2 text-white/50">
-              <SoftIcon name="globe" className="w-5 h-5 sm:w-6 sm:h-6" />
               <span className="text-xs sm:text-sm font-medium">{t('badges.aiInsights', 'Market Insights')}</span>
             </div>
             <div className="hidden sm:block w-1 h-1 bg-white/30 rounded-full" />
             <div className="flex items-center gap-2 text-white/50">
-              <SoftIcon name="trendUp" className="w-5 h-5 sm:w-6 sm:h-6" />
               <span className="text-xs sm:text-sm font-medium">{t('badges.marketTrends', 'Market Trends')}</span>
             </div>
           </div>
@@ -214,9 +184,6 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
         @keyframes float {
           0%, 100% { transform: translateY(0px) rotate(0deg); }
           50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        . {
-          animation: float 6s ease-in-out infinite;
         }
       `}</style>
     </div>

@@ -82,7 +82,6 @@ const HomeSpecialOffersSection: React.FC<Props> = ({ onNavigate }) => {
           className="text-center mb-10"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-600 text-sm font-semibold mb-4">
-            <SoftIcon name="bolt" className="w-5 h-5" />
             {t('pricing:specialOffers.limitedTime', 'Limited Time')}
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
@@ -115,7 +114,6 @@ const HomeSpecialOffersSection: React.FC<Props> = ({ onNavigate }) => {
                 {offer.offerLabel && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
                     <span className={`inline-flex items-center gap-1 ${c.badge} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg`}>
-                      <SoftIcon name="bolt" className="w-4 h-4" />
                       {offer.offerLabel}
                     </span>
                   </div>

@@ -239,8 +239,8 @@ export const RandomCityBubbles: React.FC<{
       ))}
 
       {/* Gradient overlays */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-200/15 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-blue-200/10 rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-200/15 rounded-full blur-3xl " />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-blue-200/10 rounded-full blur-3xl " style={{ animationDelay: '2s' }} />
     </div>
   );
 };
@@ -763,7 +763,7 @@ export const Loader3D: React.FC<{
       </div>
 
       {text && (
-        <p className="mt-4 text-gray-500 text-sm font-medium animate-pulse">{text}</p>
+        <p className="mt-4 text-gray-500 text-sm font-medium ">{text}</p>
       )}
 
       <style>{`
@@ -802,7 +802,7 @@ export const EmptyState3D: React.FC<{
     search: { color1: 'blue', color2: 'cyan', icon: 'search' as SoftIconName },
     saved: { color1: 'pink', color2: 'purple', icon: 'heart' as SoftIconName },
     inbox: { color1: 'purple', color2: 'blue', icon: 'envelope' as SoftIconName },
-    general: { color1: 'blue', color2: 'pink', icon: 'sparkles' as SoftIconName },
+    general: { color1: 'blue', color2: 'pink', icon: 'star' as SoftIconName },
   };
 
   const { color1, color2, icon } = variants[variant];
@@ -907,9 +907,6 @@ export const Decorative3DStyles: React.FC = () => (
       animation: morph 10s ease-in-out infinite;
     }
 
-    .animate-pulse-glow {
-      animation: pulse-glow 4s ease-in-out infinite;
-    }
 
     /* Split bubble animation */
     @keyframes split-bubble {

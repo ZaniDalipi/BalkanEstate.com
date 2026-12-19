@@ -450,7 +450,6 @@ const RoleCard: React.FC<RoleCardProps> = ({
                                             {subscription.featuredCoupons !== undefined && (
                                                 <div className="bg-gray-50 p-1.5 rounded">
                                                     <p className="text-purple-600 font-medium">
-                                                        <SoftIcon name="star" className="inline-block w-4 h-4 mr-1 align-[-3px]" />
                                                         {t('seller:ui.roleSelector.featured', 'Featured:')} {subscription.featuredCoupons}
                                                     </p>
                                                     <p className="text-purple-500 text-[11px]">

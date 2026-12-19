@@ -207,7 +207,6 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
             {/* Header */}
             <div className="bg-primary rounded-lg p-6 text-white mb-6">
               <div className="flex items-center gap-3 mb-3">
-                <SoftIcon name="sparkles" className="w-10 h-10 flex-shrink-0" />
                 <h3 className="text-2xl font-bold">{t('agencies:featuredDialog.getFeatured', 'Get Featured!')}</h3>
               </div>
               <p className="text-purple-100">
@@ -280,7 +279,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
             <div className="mb-6 bg-amber-50 border border-amber-200 rounded-xl p-4">
               <div className="flex gap-3 items-start">
                 <div className="flex-shrink-0 mt-0.5">
-                  <span className="w-2.5 h-2.5 bg-amber-500 rounded-full animate-pulse inline-block"></span>
+                  <span className="w-2.5 h-2.5 bg-amber-500 rounded-full  inline-block"></span>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-amber-900 mb-1">
