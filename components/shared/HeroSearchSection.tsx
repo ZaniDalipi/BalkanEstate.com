@@ -40,19 +40,19 @@ const iconMap = {
 
 const colorMap = {
   green: {
-    bg: 'bg-gradient-to-br from-green-50 to-emerald-50',
+    bg: 'bg-green-50',
     border: 'border-green-100',
     iconBg: 'bg-green-500',
     text: 'text-green-700',
   },
   blue: {
-    bg: 'bg-gradient-to-br from-blue-50 to-indigo-50',
+    bg: 'bg-blue-50',
     border: 'border-blue-100',
     iconBg: 'bg-blue-500',
     text: 'text-blue-700',
   },
   purple: {
-    bg: 'bg-gradient-to-br from-purple-50 to-violet-50',
+    bg: 'bg-blue-50',
     border: 'border-purple-100',
     iconBg: 'bg-purple-500',
     text: 'text-purple-700',
@@ -122,13 +122,13 @@ const HeroSearchSection: React.FC<HeroSearchSectionProps> = ({
 
       {/* Gradient orbs for depth */}
       <div
-        className="absolute top-20 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-200/20 via-purple-200/15 to-transparent rounded-full blur-3xl mesh-layer animate-pulse-glow"
+        className="absolute top-20 left-1/4 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl mesh-layer animate-pulse-glow"
         style={{
           transform: `translate3d(${mousePosition.x * 0.8}px, ${mousePosition.y * 0.8}px, 0)`,
         }}
       />
       <div
-        className="absolute bottom-20 right-1/4 w-80 h-80 bg-gradient-to-tl from-pink-200/20 via-rose-200/15 to-transparent rounded-full blur-3xl mesh-layer animate-pulse-glow"
+        className="absolute bottom-20 right-1/4 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl mesh-layer animate-pulse-glow"
         style={{
           transform: `translate3d(${-mousePosition.x * 0.6}px, ${-mousePosition.y * 0.6}px, 0)`,
           animationDelay: '2s',
@@ -265,7 +265,7 @@ const HeroSearchSection: React.FC<HeroSearchSectionProps> = ({
                     e.preventDefault();
                     onSearch();
                   }}
-                  className="px-2.5 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 bg-gradient-to-r from-primary to-primary-dark text-white font-bold rounded-lg hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm md:text-base whitespace-nowrap"
+                  className="px-2.5 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 bg-primary text-white font-bold rounded-lg hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm md:text-base whitespace-nowrap"
                 >
                   <MagnifyingGlassIcon className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
                 </button>

@@ -302,7 +302,7 @@ const PaymentSuccess: React.FC = () => {
 
   if (isVerifying || creatingAgency) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-green-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
           {/* BalkanEstate Logo with subtle breathing animation */}
           <div className="flex flex-col items-center justify-center mb-6">
@@ -336,7 +336,7 @@ const PaymentSuccess: React.FC = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-red-50 to-orange-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-red-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
           <SoftIcon name="xmark" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-neutral-800 mb-2">{t('success.verificationFailed')}</h2>
@@ -355,7 +355,7 @@ const PaymentSuccess: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-green-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
         <div className="text-center">
           {/* Success Icon with Animation */}
@@ -363,7 +363,7 @@ const PaymentSuccess: React.FC = () => {
             <SoftIcon name="check" className="w-24 h-24 mx-auto animate-bounce" />
             {/* Confetti Effect */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <SoftIcon name="party" className="w-16 h-16 animate-ping opacity-20" />
+              <SoftIcon name="party" className="w-16 h-16 opacity-20" />
             </div>
           </div>
 
@@ -441,7 +441,7 @@ const PaymentSuccess: React.FC = () => {
 
           {/* Agency Created Confirmation */}
           {agencyCreated && (
-            <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-xl p-5 mb-6 text-left">
+            <div className="bg-amber-50 border-2 border-amber-300 rounded-xl p-5 mb-6 text-left">
               <div className="flex items-start gap-3">
                 <SoftIcon name="building" className="w-12 h-12 flex-shrink-0" />
                 <div className="flex-1">
@@ -479,7 +479,7 @@ const PaymentSuccess: React.FC = () => {
 
           {/* Agent Invitation Coupons */}
           {agencyCreated && agentCoupons.length > 0 && (
-            <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border-2 border-purple-300 rounded-xl p-5 mb-6 text-left">
+            <div className="bg-blue-50 border-2 border-purple-300 rounded-xl p-5 mb-6 text-left">
               <div className="flex items-start gap-3">
                 <SoftIcon name="ticket" className="w-12 h-12 flex-shrink-0" />
                 <div className="flex-1">
@@ -541,7 +541,7 @@ const PaymentSuccess: React.FC = () => {
           <div className="space-y-3">
             <button
               onClick={handleReturnHome}
-              className="w-full bg-gradient-to-r from-primary to-primary-dark text-white py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full bg-primary text-white py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
             >
               {t('success.goToAccount')}
             </button>

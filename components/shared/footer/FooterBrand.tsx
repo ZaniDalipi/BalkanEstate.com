@@ -16,7 +16,7 @@ const FooterBrand: React.FC = () => {
     return (
         <div className="min-w-0 space-y-4 @xl:space-y-5">
             <div className="flex items-center gap-3">
-                <div className="p-2 @xl:p-2.5 bg-gradient-to-br from-primary to-blue-600 rounded-xl shadow-lg shadow-primary/20 flex-shrink-0">
+                <div className="p-2 @xl:p-2.5 bg-primary rounded-xl shadow-lg flex-shrink-0">
                     <LogoIcon className="w-5 h-5 @xl:w-6 @xl:h-6 text-white" />
                 </div>
                 <h2 className="text-xl @xl:text-2xl font-bold whitespace-nowrap">
@@ -32,7 +32,7 @@ const FooterBrand: React.FC = () => {
                 href="https://www.producthunt.com/@balkanestateai"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 @xl:gap-2 bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 rounded-full px-3 @xl:px-4 py-1.5 @xl:py-2 hover:from-orange-500/30 hover:to-red-500/30 transition-all duration-300 group"
+                className="inline-flex items-center gap-1.5 @xl:gap-2 bg-primary/20 hover:bg-primary-dark border border-orange-500/30 rounded-full px-3 @xl:px-4 py-1.5 @xl:py-2 transition-all duration-300 group"
             >
                 <svg className="w-3.5 h-3.5 @xl:w-4 @xl:h-4 flex-shrink-0 text-orange-400 group-hover:text-orange-300 transition-colors" viewBox="0 0 40 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm0 36.8C10.728 36.8 3.2 29.272 3.2 20S10.728 3.2 20 3.2 36.8 10.728 36.8 20 29.272 36.8 20 36.8zm3.2-22.4h-8v11.2h4.8v-3.2h3.2c2.648 0 4.8-2.152 4.8-4.8s-2.152-4.8-4.8-4.8zm0 6.4H20v-3.2h3.2c.884 0 1.6.716 1.6 1.6s-.716 1.6-1.6 1.6z"/>
@@ -47,7 +47,7 @@ const FooterBrand: React.FC = () => {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`p-2.5 bg-slate-700/50 ${color} rounded-lg @xl:rounded-xl transition-all duration-300 group hover:scale-110 hover:shadow-lg`}
+                        className={`p-2.5 bg-slate-700/50 ${color} rounded-lg @xl:rounded-xl transition-all duration-300 group  hover:shadow-lg`}
                         aria-label={label}
                     >
                         <Icon className="w-5 h-5 text-slate-300 group-hover:text-white transition-colors" />

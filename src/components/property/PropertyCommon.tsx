@@ -34,7 +34,7 @@ export const DetailItem: React.FC<DetailItemProps> = ({ icon, illustration, labe
       {illustration ? (
         <SpecIllustration
           name={illustration}
-          className="flex-shrink-0 w-14 h-12 group-hover:scale-105 transition-transform duration-300"
+          className="flex-shrink-0 w-14 h-12 transition-transform duration-300"
         />
       ) : (
         /* Frosted glass icon */

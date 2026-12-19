@@ -21,10 +21,10 @@ const GRADIENT_PRESETS = [
 ];
 
 const FALLBACK_CARD_GRADIENTS = [
-  'linear-gradient(135deg, #7c3aed, #9333ea, #4338ca)',  // violet
-  'linear-gradient(135deg, #f43f5e, #ec4899, #c026d3)',  // rose
-  'linear-gradient(135deg, #f59e0b, #f97316, #ef4444)',  // amber
-  'linear-gradient(135deg, #10b981, #14b8a6, #0891b2)',  // emerald
+  '#0252CD',  // brand blue
+  '#003A96',  // deep blue
+  '#1e293b',  // slate
+  '#0f766e',  // teal
 ];
 
 const resolveGradientCss = (stored?: string): string | null => {
@@ -122,7 +122,7 @@ const FeaturedAgencies: React.FC = () => {
             // Loading skeleton
             Array.from({ length: 4 }).map((_, index) => (
               <div key={`skeleton-${index}`} className="animate-pulse">
-                <div className="bg-white rounded-3xl shadow-lg overflow-hidden">
+                <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
                   <div className="h-48 sm:h-56 bg-gradient-to-br from-gray-200 to-gray-300" />
                   <div className="p-6 sm:p-8 space-y-4">
                     <div className="h-6 bg-gray-200 rounded-lg w-2/3" />
@@ -154,7 +154,7 @@ const FeaturedAgencies: React.FC = () => {
                   style={{ transitionDelay: `${0.2 + index * 0.15}s` }}
                   onClick={() => handleAgencyClick(agency)}
                 >
-                  <div className="relative bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden cursor-pointer group-hover:-translate-y-2">
+                  <div className="relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden cursor-pointer group-hover:-translate-y-2">
                     {/* Header with gradient or cover image */}
                     <div className="relative h-40 sm:h-48 overflow-hidden">
                       {(agency as any).coverImage ? (
@@ -167,7 +167,7 @@ const FeaturedAgencies: React.FC = () => {
                       ) : (
                         <div
                           className="absolute inset-0"
-                          style={{ backgroundImage: resolveGradientCss((agency as any).coverGradient) || FALLBACK_CARD_GRADIENTS[index % FALLBACK_CARD_GRADIENTS.length] }}
+                          style={{ background: resolveGradientCss((agency as any).coverGradient) || FALLBACK_CARD_GRADIENTS[index % FALLBACK_CARD_GRADIENTS.length] }}
                         >
                           {/* Decorative pattern */}
                           <div className="absolute inset-0 opacity-20">
@@ -276,7 +276,7 @@ const FeaturedAgencies: React.FC = () => {
           }`} style={{ transitionDelay: '1s' }}>
             <button
               onClick={handleExploreAll}
-              className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-purple-600 text-white font-bold text-lg rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold text-lg rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 "
             >
               <SoftIcon name="sparkles" className="w-6 h-6 flex-shrink-0" />
               <span>{t('featured.exploreAll')}</span>

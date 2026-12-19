@@ -238,7 +238,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
             {/* Close bubble button */}
             <button
               onClick={handleDismiss}
-              className="absolute -top-2 -left-2 w-7 h-7 bg-neutral-100 hover:bg-red-100 hover:text-red-600 rounded-full flex items-center justify-center text-neutral-500 transition-all shadow-md hover:scale-110"
+              className="absolute -top-2 -left-2 w-7 h-7 bg-neutral-100 hover:bg-red-100 hover:text-red-600 rounded-full flex items-center justify-center text-neutral-500 transition-all shadow-md "
               aria-label={t('property:ui.propertyGuide.closeGuide', 'Close guide')}
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -479,7 +479,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
             )}
 
             {/* Interactive hint ring */}
-            <div className={`absolute inset-0 rounded-full border-2 border-primary/50 animate-ping ${isHovered ? 'opacity-100' : 'opacity-0'}`} style={{ animationDuration: '1.5s' }} />
+            <div className={`absolute inset-0 rounded-full border-2 border-primary/50  ${isHovered ? 'opacity-100' : 'opacity-0'}`} style={{ animationDuration: '1.5s' }} />
           </div>
 
           {/* Hover tooltip */}

@@ -17,7 +17,7 @@ const PaymentCancel: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-orange-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
         <div className="text-center">
           {/* Cancel Icon */}
@@ -58,7 +58,7 @@ const PaymentCancel: React.FC = () => {
           <div className="space-y-3">
             <button
               onClick={handleReturnToSubscriptions}
-              className="w-full bg-gradient-to-r from-primary to-primary-dark text-white py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full bg-primary text-white py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
             >
               {t('cancel.tryAgain')}
             </button>

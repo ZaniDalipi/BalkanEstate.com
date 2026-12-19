@@ -19,7 +19,7 @@ export const DeveloperOffice: React.FC<{ builder: DevelopmentBuilder }> = ({ bui
       <h2 id="developer-office-heading" className="text-xl font-bold tracking-tight text-slate-900">
         {t('builderPublic.officeContact', 'Office and contact')}
       </h2>
-      <div className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         {address && (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex min-w-0 items-center gap-3">

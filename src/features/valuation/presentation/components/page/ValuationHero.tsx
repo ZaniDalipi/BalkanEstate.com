@@ -13,10 +13,8 @@ export const ValuationHero: React.FC<{ showTrust: boolean }> = ({ showTrust }) =
   ];
   return (
     <div className="relative overflow-hidden print:hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
+      <div className="absolute inset-0 bg-primary/10 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
       <div className="absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" aria-hidden>
-        <div className="absolute left-10 top-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute bottom-10 right-10 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
       </div>
       <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.5 }}
         className="relative mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-20 landscape:py-8">

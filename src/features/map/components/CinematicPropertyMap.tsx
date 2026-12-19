@@ -62,13 +62,13 @@ interface CinematicPropertyMapProps {
  * Time period gradient backgrounds
  */
 const PERIOD_GRADIENTS: Record<TimePeriod, string> = {
-  night: 'from-indigo-900 to-slate-900',
-  dawn: 'from-orange-400 to-pink-400',
-  morning: 'from-yellow-300 to-blue-300',
-  noon: 'from-yellow-300 to-sky-400',
-  afternoon: 'from-amber-300 to-orange-300',
-  sunset: 'from-orange-500 to-purple-500',
-  dusk: 'from-purple-500 to-indigo-700',
+  night: 'bg-primary-dark',
+  dawn: 'bg-orange-500',
+  morning: 'bg-yellow-500',
+  noon: 'bg-yellow-500',
+  afternoon: 'bg-amber-500',
+  sunset: 'bg-orange-500',
+  dusk: 'bg-primary',
 };
 
 /**
@@ -296,7 +296,7 @@ const PhaseIndicator: React.FC<{
         {/* Progress bar */}
         <div className="mt-2 h-1 bg-white/20 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-blue-400 to-purple-500 transition-all duration-300"
+            className="h-full bg-primary transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -327,7 +327,7 @@ const FlythroughControls: React.FC<{
       {phase === 'idle' && !hasPlayed && (
         <button
           onClick={onStart}
-          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+          className="flex items-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z" />
@@ -364,7 +364,7 @@ const FlythroughControls: React.FC<{
           {showShadowTimelapseButton && onToggleShadowTimelapse && (
             <button
               onClick={onToggleShadowTimelapse}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-amber-500 text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
             >
               <SoftIcon name="sun" className="w-4 h-4" />
               {t('property:shadowTimelapse.title', 'Shadow Time-Lapse')}
@@ -373,7 +373,7 @@ const FlythroughControls: React.FC<{
           {onNavigateToMap && (
             <button
               onClick={onNavigateToMap}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
@@ -399,7 +399,7 @@ const FlythroughControls: React.FC<{
           {showShadowTimelapseButton && onToggleShadowTimelapse && (
             <button
               onClick={onToggleShadowTimelapse}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-amber-500 text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
             >
               <SoftIcon name="sun" className="w-4 h-4" />
               {t('property:shadowTimelapse.title', 'Shadow Time-Lapse')}
@@ -408,7 +408,7 @@ const FlythroughControls: React.FC<{
           {onNavigateToMap && (
             <button
               onClick={onNavigateToMap}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
@@ -438,9 +438,9 @@ const PropertyMarker: React.FC<{
     className: 'custom-marker-icon',
     html: `
       <div class="relative">
-        <div class="absolute -inset-4 bg-blue-500/30 rounded-full animate-ping"></div>
+        <div class="absolute -inset-4 bg-blue-500/30 rounded-full "></div>
         <div class="absolute -inset-2 bg-blue-500/50 rounded-full animate-pulse"></div>
-        <div class="relative w-4 h-4 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full border-2 border-white shadow-lg"></div>
+        <div class="relative w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg"></div>
       </div>
     `,
     iconSize: [16, 16],
@@ -650,7 +650,7 @@ const CinematicPropertyMap: React.FC<CinematicPropertyMapProps> = ({
             opacity: 0;
           }
         }
-        .animate-ping {
+        . {
           animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
         }
         .custom-marker-icon {

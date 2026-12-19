@@ -32,10 +32,10 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
   return (
     <div className="relative overflow-hidden">
       {/* Dramatic gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900" />
+      <div className="absolute inset-0 bg-slate-900" />
 
       {/* Animated gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-violet-600/20 animate-pulse" style={{ animationDuration: '4s' }} />
+      <div className="absolute inset-0 bg-primary/20 animate-pulse" style={{ animationDuration: '4s' }} />
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 opacity-10">
@@ -50,18 +50,15 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
       </div>
 
       {/* Floating orbs */}
-      <div className="absolute top-10 left-[10%] w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-10 right-[10%] w-96 h-96 bg-violet-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-3xl" />
 
       {/* Floating building icons - decorative */}
-      <div className="absolute top-20 left-[5%] opacity-20 hidden lg:block animate-float">
+      <div className="absolute top-20 left-[5%] opacity-20 hidden lg:block ">
         <BuildingOfficeIcon className="w-16 h-16 text-white" />
       </div>
-      <div className="absolute bottom-32 right-[8%] opacity-15 hidden lg:block animate-float" style={{ animationDelay: '1.5s' }}>
+      <div className="absolute bottom-32 right-[8%] opacity-15 hidden lg:block " style={{ animationDelay: '1.5s' }}>
         <BuildingOfficeIcon className="w-20 h-20 text-white" />
       </div>
-      <div className="absolute top-40 right-[15%] opacity-10 hidden xl:block animate-float" style={{ animationDelay: '2s' }}>
+      <div className="absolute top-40 right-[15%] opacity-10 hidden xl:block " style={{ animationDelay: '2s' }}>
         <GlobeAltIcon className="w-24 h-24 text-white" />
       </div>
 
@@ -81,9 +78,9 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
 
           {/* Main heading */}
           <div className="text-center mb-8 sm:mb-10">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-4 sm:mb-6 leading-tight landscape:text-3xl">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight landscape:text-3xl">
               {t('agencies.heroTitle')}
-              <span className="block mt-2 bg-gradient-to-r from-blue-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="block mt-2 text-blue-400">
                 {t('agencies.heroTitleHighlight')}
               </span>
             </h1>
@@ -95,12 +92,12 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
+              <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
                   <SoftIcon name="building" className="w-8 h-8 sm:w-9 sm:h-9" />
                 </div>
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-1">{totalAgencies}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgencies}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.professionalAgencies')}
                 </div>
@@ -108,12 +105,12 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
+              <div className="absolute inset-0 bg-emerald-500 rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
                   <SoftIcon name="users" className="w-8 h-8 sm:w-9 sm:h-9" />
                 </div>
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-1">{totalAgents}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgents}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.expertAgents')}
                 </div>
@@ -121,12 +118,12 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
+              <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity" />
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/30">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
                   <SoftIcon name="home" className="w-8 h-8 sm:w-9 sm:h-9" />
                 </div>
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-1">{totalProperties.toLocaleString()}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalProperties.toLocaleString()}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.listedProperties')}
                 </div>
@@ -136,7 +133,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
 
           {/* Search box - Glass morphism */}
           <div className="max-w-2xl mx-auto">
-            <div className="relative bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/20 shadow-2xl">
+            <div className="relative bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-2xl p-4 sm:p-6 border border-white/20 shadow-2xl">
               <div className="text-center mb-4">
                 <h2 className="text-lg sm:text-xl font-bold text-white mb-1">
                   {t('agencies.findIdealAgency')}
@@ -161,7 +158,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
                 />
                 <button
                   onClick={onSearch}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-4 sm:px-6 py-2 sm:py-2.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-dark hover:to-blue-700 text-white font-bold rounded-lg sm:rounded-xl text-xs sm:text-sm transition-all hover:shadow-lg active:scale-95"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-4 sm:px-6 py-2 sm:py-2.5 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg sm:rounded-xl text-xs sm:text-sm transition-all hover:shadow-lg active:scale-95"
                 >
                   {t('agencies.search')}
                 </button>
@@ -221,7 +218,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
           0%, 100% { transform: translateY(0px) rotate(0deg); }
           50% { transform: translateY(-20px) rotate(5deg); }
         }
-        .animate-float {
+        . {
           animation: float 6s ease-in-out infinite;
         }
       `}</style>

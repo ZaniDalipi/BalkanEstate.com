@@ -86,7 +86,7 @@ const UnitDetailPage: React.FC = () => {
       </button>
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="overflow-hidden rounded-3xl bg-slate-100">
+        <div className="overflow-hidden rounded-2xl bg-slate-100">
           {hero ? (
             <img src={optimizeImageUrl(hero, { width: 1200 })} srcSet={imageSrcSet(hero)} sizes="(max-width: 1024px) 100vw, 640px" alt="" className="aspect-[4/3] w-full object-cover" />
           ) : (

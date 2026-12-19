@@ -48,7 +48,7 @@ const Footer: React.FC<FooterProps> = ({ className = '', contained = false }) =>
             className={`@container relative bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white mt-auto overflow-hidden ${contained ? 'w-full rounded-t-2xl' : ''} ${className}`}
             style={contained ? BOTTOM_RESERVE_STYLE : { ...FULL_WIDTH_STYLE, ...BOTTOM_RESERVE_STYLE }}
         >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-purple-600/10" />
+            <div className="absolute inset-0 bg-primary/10" />
             <div className="absolute inset-0 opacity-[0.03]" style={{
                 backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
                 backgroundSize: '40px 40px',
@@ -63,7 +63,7 @@ const Footer: React.FC<FooterProps> = ({ className = '', contained = false }) =>
                     <div className="@lg:col-span-2 @3xl:col-span-1 @6xl:col-span-2">
                         <FooterLinkSection
                             title={t('sections.forBuyers', 'For Buyers')}
-                            accent="from-primary to-blue-500"
+                            accent="bg-primary"
                             iconClass="text-primary/70 group-hover:text-primary"
                             links={BUYER_LINKS}
                             listClass="@xs:grid-cols-2 @3xl:grid-cols-1"
@@ -72,7 +72,7 @@ const Footer: React.FC<FooterProps> = ({ className = '', contained = false }) =>
                     <div className="@6xl:col-span-2">
                         <FooterLinkSection
                             title={t('sections.forSellers', 'For Sellers')}
-                            accent="from-green-500 to-emerald-500"
+                            accent="bg-green-500"
                             iconClass="text-green-500/70 group-hover:text-green-500"
                             links={SELLER_LINKS}
                             rel="nofollow"

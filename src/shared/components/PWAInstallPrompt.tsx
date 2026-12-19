@@ -117,7 +117,7 @@ export function PWAInstallPrompt() {
     >
       <div className="bg-white rounded-2xl shadow-2xl border border-neutral-200 overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-primary to-primary-dark p-4 text-white">
+        <div className="bg-primary p-4 text-white">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">

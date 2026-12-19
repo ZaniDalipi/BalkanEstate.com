@@ -214,7 +214,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+            <div className="px-5 py-4 bg-primary text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <SoftIcon name="ruler" className="w-7 h-7" />
@@ -352,7 +352,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
               <button
                 onClick={handleSaveMeasurementToBackend}
                 disabled={!measurementName.trim() || savingMeasurement || (isAuthenticated && isAtMeasurementLimit)}
-                className="px-5 py-2.5 text-sm font-bold rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
+                className="px-5 py-2.5 text-sm font-bold rounded-xl bg-primary hover:bg-primary-dark text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
               >
                 {savingMeasurement ? (
                   <>

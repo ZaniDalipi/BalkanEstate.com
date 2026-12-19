@@ -212,7 +212,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
         <button
           key={platform}
           onClick={() => handleShare(platform)}
-          className={`p-2 rounded-full text-white transition-all hover:scale-110 ${
+          className={`p-2 rounded-full text-white transition-all  ${
             platform === 'copy' ? 'bg-neutral-600 hover:bg-neutral-700' : sharePlatforms[platform]?.color
           }`}
           title={platform === 'copy' ? (copied ? t('common:copied') : t('common:copyLink')) : t('common:social.shareOn', { platform: getPlatformName(platform) })}

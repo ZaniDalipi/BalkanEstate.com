@@ -836,7 +836,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
         </p>
         <div className="flex justify-center gap-4">
           <button onClick={() => setShowAvailableConfirm(false)} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-          <button onClick={handleMarkAsAvailable} className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">{t('rental:status.markAsAvailable')}</button>
+          <button onClick={handleMarkAsAvailable} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsAvailable')}</button>
         </div>
       </Modal>
 
@@ -849,7 +849,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
 
       {/* Sold Banner */}
       {property.status === 'sold' && (
-        <div className="bg-gradient-to-r from-red-600 to-red-700 text-white py-3 px-4" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0.75rem))' }}>
+        <div className="bg-red-600 text-white py-3 px-4" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0.75rem))' }}>
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
             <SoftIcon name="check" className="w-6 h-6 flex-shrink-0" />
             <span className="font-semibold text-sm md:text-base">
@@ -861,7 +861,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
 
       {/* Rented Banner */}
       {localStatus === 'rented' && (
-        <div className="bg-gradient-to-r from-orange-500 to-amber-600 text-white py-3 px-4" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0.75rem))' }}>
+        <div className="bg-orange-500 text-white py-3 px-4" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0.75rem))' }}>
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
             <SoftIcon name="key" className="w-6 h-6 flex-shrink-0" />
             <span className="font-semibold text-sm md:text-base">
@@ -946,8 +946,8 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
                 onClick={() => setIsPromotionModalOpen(true)}
                 className={`flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 text-white text-xs sm:text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all ${
                   property.isPromoted
-                    ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600'
-                    : 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700'
+                    ? 'bg-primary hover:bg-primary-dark'
+                    : 'bg-primary hover:bg-primary-dark'
                 }`}
                 aria-label={property.isPromoted ? t('property:actions.extendPromotion', 'Extend') : t('property:actions.promote', 'Promote')}
               >
@@ -965,7 +965,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
               localStatus === 'rented' ? (
                 <button
                   onClick={() => setShowAvailableConfirm(true)}
-                  className="flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white"
+                  className="flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all bg-primary hover:bg-primary-dark text-white"
                 >
                   <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -975,7 +975,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
               ) : (
                 <button
                   onClick={() => setShowRentedModal(true)}
-                  className="flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white"
+                  className="flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all bg-primary hover:bg-primary-dark text-white"
                 >
                   <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -1342,7 +1342,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
           <button
             onClick={() => property.visitAvailability?.enabled && setShowStickyScheduleModal(true)}
             disabled={!property.visitAvailability?.enabled}
-            className={`flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-md flex-shrink-0 ${property.visitAvailability?.enabled ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 active:from-amber-700 active:to-orange-700' : 'bg-neutral-200 text-neutral-400 cursor-not-allowed shadow-none'}`}
+            className={`flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-md flex-shrink-0 ${property.visitAvailability?.enabled ? 'bg-primary hover:bg-primary-dark text-white' : 'bg-neutral-200 text-neutral-400 cursor-not-allowed shadow-none'}`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -1370,7 +1370,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
             className="lg:hidden fixed left-3 right-3 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden animate-pop-in origin-bottom"
             style={{ bottom: 'calc(4.75rem + env(safe-area-inset-bottom, 0px))' }}
           >
-            <div className="flex items-center gap-3 p-3.5 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-neutral-100">
+            <div className="flex items-center gap-3 p-3.5 bg-blue-50 border-b border-neutral-100">
               <SellerAvatar
                 seller={property.seller}
                 seed={property.sellerId}

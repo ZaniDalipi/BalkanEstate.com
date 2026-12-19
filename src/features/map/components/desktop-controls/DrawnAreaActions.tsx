@@ -20,7 +20,7 @@ const DrawnAreaActions: React.FC<DrawnAreaActionsProps> = ({ isAuthenticated, is
           type="button"
           onClick={onSaveSearch}
           disabled={isSaving}
-          className="flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-primary to-blue-600 px-4 text-xs font-semibold text-white shadow-md transition-shadow hover:shadow-lg disabled:opacity-50"
+          className="flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-xs font-semibold text-white shadow-md transition-shadow hover:shadow-lg disabled:opacity-50"
           aria-busy={isSaving}
         >
           <SearchPlusIcon className="h-4 w-4" />
@@ -30,7 +30,7 @@ const DrawnAreaActions: React.FC<DrawnAreaActionsProps> = ({ isAuthenticated, is
       <button
         type="button"
         onClick={onClear}
-        className="flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-rose-600 px-4 text-xs font-semibold text-white shadow-md transition-shadow hover:shadow-lg"
+        className="flex min-h-11 items-center gap-2 rounded-full bg-red-500 px-4 text-xs font-semibold text-white shadow-md transition-shadow hover:shadow-lg"
       >
         <XmarkIcon className="h-3.5 w-3.5" strokeWidth={3} />
         <span>{t('map.clearArea')}</span>

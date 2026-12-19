@@ -78,25 +78,25 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
       iconBg: 'bg-emerald-100',
       iconColor: 'text-emerald-600',
       button: 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500',
-      gradient: 'from-emerald-500 to-teal-600',
+      gradient: 'bg-emerald-500',
     },
     error: {
       iconBg: 'bg-red-100',
       iconColor: 'text-red-600',
       button: 'bg-red-600 hover:bg-red-700 focus:ring-red-500',
-      gradient: 'from-red-500 to-rose-600',
+      gradient: 'bg-red-500',
     },
     warning: {
       iconBg: 'bg-amber-100',
       iconColor: 'text-amber-600',
       button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
-      gradient: 'from-amber-500 to-orange-600',
+      gradient: 'bg-amber-500',
     },
     info: {
       iconBg: 'bg-blue-100',
       iconColor: 'text-blue-600',
       button: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
-      gradient: 'from-blue-500 to-indigo-600',
+      gradient: 'bg-primary',
     },
   };
 
@@ -126,7 +126,7 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
         onClick={handleContentClick}
       >
         {/* Decorative gradient header */}
-        <div className={`h-1.5 bg-gradient-to-r ${styles.gradient}`} />
+        <div className={`h-1.5 ${styles.gradient}`} />
 
         {/* Close button */}
         <button

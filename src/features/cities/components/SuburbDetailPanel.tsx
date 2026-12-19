@@ -102,7 +102,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
               className={`w-9 h-9 rounded-lg flex flex-col items-center justify-center ${grade.bg} ${grade.text}`}
               title={`Investment Grade ${grade.grade}: ${grade.desc}`}
             >
-              <span className="text-sm font-black leading-none">{grade.grade}</span>
+              <span className="text-sm font-bold leading-none">{grade.grade}</span>
               <span className="text-[8px] font-semibold leading-none mt-0.5">{grade.label}</span>
             </div>
             {/* Close */}
@@ -122,7 +122,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
         <div className={`rounded-xl p-4 border ${priceBg}`}>
           <div className="flex items-baseline justify-between gap-2 mb-0.5">
             <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-black text-neutral-900">€{stats.avgPricePerSqm.toLocaleString()}</span>
+              <span className="text-2xl font-bold text-neutral-900">€{stats.avgPricePerSqm.toLocaleString()}</span>
               <span className="text-sm text-neutral-400">/m²</span>
             </div>
             <span className={`text-sm font-bold ${vsAvgColor} text-right`}>{vsAvgLabel}</span>
@@ -151,7 +151,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
               <SoftIcon name={growthPos ? 'trendUp' : 'trendDown'} className="w-5 h-5 flex-shrink-0" />
               <span className="text-[10px] text-neutral-500 font-medium">{t('exploreCities:ui.suburbDetailPanel.yoyGrowth', 'YoY Growth')}</span>
             </div>
-            <div className={`text-xl font-black ${growthPos ? 'text-green-600' : 'text-red-500'}`}>
+            <div className={`text-xl font-bold ${growthPos ? 'text-green-600' : 'text-red-500'}`}>
               {growthPos ? '+' : ''}{stats.priceGrowthYoY}%
             </div>
           </div>
@@ -161,7 +161,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
               <SoftIcon name="star" className="w-5 h-5 flex-shrink-0" />
               <span className="text-[10px] text-neutral-500 font-medium">{t('exploreCities:ui.suburbDetailPanel.rentalYield', 'Rental Yield')}</span>
             </div>
-            <div className="text-xl font-black text-blue-600">{stats.rentalYield}%</div>
+            <div className="text-xl font-bold text-blue-600">{stats.rentalYield}%</div>
           </div>
 
           <div className="p-3 bg-neutral-50 rounded-lg">
@@ -169,7 +169,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
               <SoftIcon name="calendar" className="w-5 h-5 flex-shrink-0" />
               <span className="text-[10px] text-neutral-500 font-medium">{t('exploreCities:ui.suburbDetailPanel.daysOnMarket', 'Days on Market')}</span>
             </div>
-            <div className="text-xl font-black text-neutral-900">
+            <div className="text-xl font-bold text-neutral-900">
               {stats.daysOnMarket}<span className="text-xs text-neutral-400 ml-0.5 font-normal">d</span>
             </div>
           </div>
@@ -179,7 +179,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
               <SoftIcon name="home" className="w-5 h-5 flex-shrink-0" />
               <span className="text-[10px] text-neutral-500 font-medium">{t('exploreCities:ui.suburbDetailPanel.activeListings', 'Active Listings')}</span>
             </div>
-            <div className="text-xl font-black text-neutral-900">{stats.listingsCount.toLocaleString()}</div>
+            <div className="text-xl font-bold text-neutral-900">{stats.listingsCount.toLocaleString()}</div>
           </div>
         </div>
 
@@ -196,7 +196,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
                   <div className="text-[10px] font-semibold text-neutral-500 truncate" title={type}>
                     {type}
                   </div>
-                  <div className="text-sm font-black text-primary tabular-nums whitespace-nowrap leading-tight mt-0.5">
+                  <div className="text-sm font-bold text-primary tabular-nums whitespace-nowrap leading-tight mt-0.5">
                     €{price.toLocaleString()}
                   </div>
                   <div className="text-[9px] text-neutral-400 tabular-nums mt-0.5">
@@ -235,7 +235,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
           </div>
           <div className="w-full h-2.5 bg-neutral-100 rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-700"
+              className="h-full rounded-full bg-amber-500 transition-all duration-700"
               style={{ width: `${clamp(stats.demandScore, 0, 100)}%` }}
             />
           </div>
@@ -252,15 +252,15 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
           </p>
           <div className="space-y-2">
             {[
-              { label: 'Apartments', value: stats.propertyMix.apartments, color: 'from-blue-400 to-blue-500' },
-              { label: 'Houses',     value: stats.propertyMix.houses,     color: 'from-emerald-400 to-emerald-500' },
-              { label: 'Commercial', value: stats.propertyMix.commercial, color: 'from-violet-400 to-violet-500' },
+              { label: 'Apartments', value: stats.propertyMix.apartments, color: 'bg-primary' },
+              { label: 'Houses',     value: stats.propertyMix.houses,     color: 'bg-emerald-500' },
+              { label: 'Commercial', value: stats.propertyMix.commercial, color: 'bg-primary' },
             ].map(({ label, value, color }) => (
               <div key={label} className="flex items-center gap-2">
                 <span className="text-[10px] text-neutral-500 w-20 flex-shrink-0">{label}</span>
                 <div className="flex-1 h-2 bg-neutral-100 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${color} transition-all duration-700`}
+                    className={`h-full rounded-full ${color} transition-all duration-700`}
                     style={{ width: `${clamp(value, 0, 100)}%` }}
                   />
                 </div>
@@ -286,7 +286,7 @@ const SuburbDetailPanel: React.FC<SuburbDetailPanelProps> = ({
         {/* ── CTA ─────────────────────────────────────────── */}
         <button
           onClick={() => onViewListings?.(suburb)}
-          className="w-full py-3 px-4 bg-primary text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-primary-dark active:scale-[0.98] transition-all shadow-sm shadow-primary/20 mt-1"
+          className="w-full py-3 px-4 bg-primary text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-primary-dark active:scale-[0.98] transition-all shadow-sm mt-1"
         >
           <MapPinIcon className="w-4 h-4 flex-shrink-0" />
           <span>{t('exploreCities:ui.suburbDetailPanel.viewListingsIn', 'View Listings in')} {name}</span>

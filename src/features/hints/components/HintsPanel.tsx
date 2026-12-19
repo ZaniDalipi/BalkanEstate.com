@@ -49,7 +49,7 @@ const HintsPanel: React.FC = () => {
             exit={{ y: reduceMotion ? 0 : 24 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="dialog-fit flex max-h-[85dvh] w-full flex-col rounded-t-3xl bg-white shadow-2xl sm:max-w-lg sm:rounded-3xl"
+            className="dialog-fit flex max-h-[85dvh] w-full flex-col rounded-t-3xl bg-white shadow-2xl sm:max-w-lg sm:rounded-2xl"
             style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
           >
             <div className="flex items-start gap-2 border-b border-neutral-100 px-5 pb-3 pt-4">

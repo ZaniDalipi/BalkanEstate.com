@@ -101,7 +101,7 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     const [appraisalForm, setAppraisalForm] = useState<AppraisalFormData>({ address: '', propertyType: '', notes: '' });
     const [consultationForm, setConsultationForm] = useState<ConsultationFormData>({ date: '', time: '', topic: '', notes: '' });
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [agencyGradient, setAgencyGradient] = useState<string>('bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-900');
+    const [agencyGradient, setAgencyGradient] = useState<string>('bg-primary');
     const [mapCardOpen, setMapCardOpen] = useState(false);
     const [agencyData, setAgencyData] = useState<Agency | null>(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -354,7 +354,7 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
                                 setAgencyData(agency);
                                 const gradient = agency.coverGradient;
                                 if (gradient) {
-                                    setAgencyGradient(`bg-gradient-to-r ${gradient}`);
+                                    setAgencyGradient(`${gradient}`);
                                 }
                             }
                         }

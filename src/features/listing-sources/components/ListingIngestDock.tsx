@@ -258,7 +258,7 @@ const DockCard: React.FC<DockCardProps> = ({ session, onExpand, onDismiss, t }) 
               <span className="text-sm font-bold text-gray-900 truncate">{session.sourceName}</span>
               {(phase === 'discovering' || phase === 'syncing') && (
                 <span className="relative flex h-1.5 w-1.5 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className=" absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
                 </span>
               )}
@@ -298,13 +298,13 @@ const DockCard: React.FC<DockCardProps> = ({ session, onExpand, onDismiss, t }) 
       {/* Bottom progress bar */}
       <div className="h-0.5 bg-gray-100 overflow-hidden relative">
         {phase === 'discovering' ? (
-          <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-blue-500 to-transparent" style={{ animation: 'dock-indet 1.4s ease-in-out infinite' }} />
+          <div className="absolute inset-y-0 w-1/3 bg-primary" style={{ animation: 'dock-indet 1.4s ease-in-out infinite' }} />
         ) : (
           <div
             className={`h-full transition-all duration-300 ease-out ${
               phase === 'error' ? 'bg-red-400'
               : phase === 'done' ? 'bg-emerald-500'
-              : 'bg-gradient-to-r from-emerald-400 to-blue-500'
+              : 'bg-emerald-500'
             }`}
             style={{ width: `${percentage}%` }}
           />

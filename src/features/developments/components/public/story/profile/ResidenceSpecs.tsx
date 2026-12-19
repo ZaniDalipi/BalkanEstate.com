@@ -43,7 +43,7 @@ export const ResidenceSpecs: React.FC<{ specs: ResidenceSpec[]; index: string }>
         titleId="specs-heading"
         lead={t('story.specs.lead', 'The materials and systems behind every home, as the developer specifies them.')}
       />
-      <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
         {specs.map((s, i) => {
           const Icon = ICON[s.category] ?? Thermometer;
           return (

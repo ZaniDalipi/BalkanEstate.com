@@ -205,7 +205,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
         ) : (
           <>
             {/* Header */}
-            <div className="bg-gradient-to-r from-purple-500 to-primary rounded-lg p-6 text-white mb-6">
+            <div className="bg-primary rounded-lg p-6 text-white mb-6">
               <div className="flex items-center gap-3 mb-3">
                 <SoftIcon name="sparkles" className="w-10 h-10 flex-shrink-0" />
                 <h3 className="text-2xl font-bold">{t('agencies:featuredDialog.getFeatured', 'Get Featured!')}</h3>
@@ -313,7 +313,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
                 <button
                   onClick={handleApplyCoupon}
                   disabled={!couponCode.trim() || validatingCoupon || loadingProducts}
-                  className="px-6 py-2 bg-gradient-to-r from-green-600 to-green-700 text-white font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {validatingCoupon ? t('agencies:featuredDialog.validating', 'Validating...') : t('agencies:payment.apply', 'Apply')}
                 </button>
@@ -360,7 +360,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
               <button
                 onClick={handleSubscribe}
                 disabled={loading || loadingProducts || !(couponApplied && finalPrice === 0)}
-                className="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-primary text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? t('agencies:featuredDialog.processing', 'Processing...') : couponApplied && finalPrice === 0
                   ? t('agencies:featuredDialog.activateForFree', 'Activate for FREE')

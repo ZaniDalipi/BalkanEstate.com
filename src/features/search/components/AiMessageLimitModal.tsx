@@ -56,7 +56,7 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
       <div className="text-center p-4 sm:p-6">
         {/* Animated icon */}
         <div className="relative w-24 h-24 mx-auto mb-6">
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-400 to-purple-500 rounded-full opacity-20 animate-pulse" />
+          <div className="absolute inset-0 bg-primary rounded-full opacity-20 animate-pulse" />
           <SoftIcon name="sparkles" className="absolute inset-2 w-20 h-20" />
         </div>
 
@@ -78,7 +78,7 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
         )}
 
         {/* Upgrade benefits */}
-        <div className="bg-gradient-to-r from-violet-50 to-purple-50 border-2 border-violet-200 rounded-xl p-4 mb-6 text-left">
+        <div className="bg-blue-50 border-2 border-violet-200 rounded-xl p-4 mb-6 text-left">
           <p className="font-bold text-violet-800 text-base mb-3">
             {isSeller
               ? t('search:ai.limitReached.upgradeToSellerPro')
@@ -108,7 +108,7 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
         <div className="flex flex-col sm:flex-row gap-3">
           <button
             onClick={handleUpgrade}
-            className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-violet-500 to-purple-500 text-white font-bold rounded-lg shadow-lg hover:from-violet-600 hover:to-purple-600 transition-all transform hover:scale-105"
+            className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg shadow-lg transition-all transform "
           >
             {isSeller
               ? t('search:ai.limitReached.viewSellerPlans')

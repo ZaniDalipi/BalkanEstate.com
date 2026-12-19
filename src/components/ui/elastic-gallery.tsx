@@ -339,7 +339,7 @@ export function ElasticGallery({ items, actions, defaultActionId, label, priorit
                                 )}
 
                                 <h3 className={cn(
-                                    'text-2xl font-black uppercase leading-none text-white md:text-4xl lg:text-5xl',
+                                    'text-2xl font-bold uppercase leading-none text-white md:text-4xl lg:text-5xl',
                                     TEXT_SHADOW,
                                 )}>
                                     {item.title}

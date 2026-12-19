@@ -16,7 +16,7 @@ export const BusinessRailCard: React.FC<{ listing: BusinessListing }> = ({ listi
       to={paths.businessListing(b.slug || b.id)}
       className="group flex h-full w-[260px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-[280px]"
     >
-      <div className="relative h-28 bg-gradient-to-br from-primary/80 to-sky-400">
+      <div className="relative h-28 bg-primary/80">
         {b.bannerUrl && (
           <img
             src={optimizeImageUrl(b.bannerUrl, { width: 600 })}

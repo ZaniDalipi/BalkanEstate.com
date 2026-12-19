@@ -84,7 +84,7 @@ const PricingPage: React.FC = () => {
   } = usePricingPage();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50 pb-safe relative">
+    <div className="min-h-screen bg-slate-50 pb-safe relative">
       {/* 3D Decorative Background Elements - fixed positioning so they don't block scroll */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         {/* Top right sphere */}
@@ -123,8 +123,6 @@ const PricingPage: React.FC = () => {
         </div>
 
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-blue-200/20 via-purple-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-gradient-to-tl from-pink-200/15 via-rose-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
       </div>
 
       {/* Include 3D animation styles */}
@@ -248,7 +246,7 @@ const PricingPage: React.FC = () => {
             <FadeIn>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="bg-white rounded-3xl p-6 shadow-lg" style={{ animationDelay: `${i * 100}ms` }}>
+                  <div key={i} className="bg-white rounded-2xl p-6 shadow-lg" style={{ animationDelay: `${i * 100}ms` }}>
                     <Skeleton variant="rectangular" height={24} className="rounded-lg mb-4 w-1/2 mx-auto" />
                     <Skeleton variant="text" className="w-3/4 mx-auto mb-2" />
                     <Skeleton variant="rectangular" height={48} className="rounded-lg w-2/3 mx-auto my-6" />
@@ -287,7 +285,7 @@ const PricingPage: React.FC = () => {
 
           {/* Seller Plans */}
           {!loading && !error && activeTab === 'seller' && gameDiscount && (
-            <div className="max-w-6xl mx-auto mb-8 rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 p-4 sm:p-5 text-center">
+            <div className="max-w-6xl mx-auto mb-8 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5 text-center">
               <p className="text-lg font-bold text-amber-900">
                 {t('pricing:gameDiscount.title', 'You won {{percent}}% off!', { percent: gameDiscount.percent })}
               </p>
@@ -472,7 +470,7 @@ const PricingPage: React.FC = () => {
           <div className="mt-16 text-center">
             {/* Coupon Banner */}
             <div className="max-w-lg mx-auto mb-8">
-              <div className="bg-gradient-to-r from-primary/5 via-indigo-50 to-primary/5 border border-primary/20 rounded-2xl p-6">
+              <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <SoftIcon name="ticket" className="w-7 h-7" />
                   <h3 className="text-lg font-bold text-gray-900">
@@ -497,7 +495,7 @@ const PricingPage: React.FC = () => {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold rounded-xl hover:from-primary-dark hover:to-indigo-700 transition-all shadow-md hover:shadow-lg"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all shadow-md hover:shadow-lg"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l7.5-7.5 7.5 7.5m-15 6l7.5-7.5 7.5 7.5" />

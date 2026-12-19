@@ -42,7 +42,7 @@ export const DevelopmentCard: React.FC<DevelopmentCardProps> = ({
         className
       )}
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-primary/15 via-primary/5 to-muted">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary/15 to-muted">
         {coverImage ? (
           <img
             src={optimizeImageUrl(coverImage, { width: 640 })}
@@ -50,7 +50,7 @@ export const DevelopmentCard: React.FC<DevelopmentCardProps> = ({
             sizes="(max-width: 640px) 100vw, 400px"
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-500 "
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-primary/30">

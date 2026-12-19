@@ -192,10 +192,7 @@ const BrandReveal: React.FC<BrandRevealProps> = ({ onComplete }) => {
             className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold ml-1"
             style={{
               fontFamily: "'SF Pro Display', system-ui, -apple-system, sans-serif",
-              background: 'linear-gradient(135deg, #0252CD, #00B4D8)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
+              color: '#0252CD',
             }}
             onAnimationComplete={() => { if (showAI) setShowTagline(true); }}
           >

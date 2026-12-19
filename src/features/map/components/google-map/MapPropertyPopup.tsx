@@ -245,7 +245,7 @@ const MapPropertyPopup: React.FC<MapPropertyPopupProps> = ({ property, onClose, 
             e.preventDefault();
             onViewDetails();
           }}
-          className="w-full py-1.5 bg-gradient-to-r from-primary to-blue-600 text-white text-[11px] font-semibold rounded-lg hover:shadow-md transition-all"
+          className="w-full py-1.5 bg-primary text-white text-[11px] font-semibold rounded-lg hover:shadow-md transition-all"
         >
           {t('property:viewDetails', 'View Details')}
         </button>

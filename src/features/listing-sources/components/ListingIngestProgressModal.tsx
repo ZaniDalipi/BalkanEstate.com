@@ -48,7 +48,7 @@ const CrawlHero: React.FC<CrawlHeroProps> = memo(({ phase, fetched, processed, c
     <div className={`relative rounded-2xl overflow-hidden border ${
       phase === 'error'
         ? 'bg-red-50 border-red-100'
-        : 'bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 border-gray-100'
+        : 'bg-slate-50 border-gray-100'
     }`} style={{ minHeight: 128 }}>
 
       {/* Subtle dot grid */}
@@ -75,7 +75,7 @@ const CrawlHero: React.FC<CrawlHeroProps> = memo(({ phase, fetched, processed, c
       {/* Scan line (syncing) */}
       {phase === 'syncing' && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl">
-          <div className="absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-emerald-300/25 to-transparent"
+          <div className="absolute inset-y-0 w-16 bg-emerald-500/25"
                style={{ animation: 'scan-sweep 2.2s ease-in-out infinite' }}/>
         </div>
       )}
@@ -377,12 +377,12 @@ const ListingIngestProgressModal: React.FC<Props> = ({
             </div>
             <div className="relative h-2 bg-gray-100 rounded-full overflow-hidden">
               {phase === 'discovering' ? (
-                <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-400 to-transparent"
+                <div className="absolute inset-y-0 w-1/3 bg-emerald-500"
                      style={{ animation: 'scan-sweep 1.6s ease-in-out infinite' }}/>
               ) : (
                 <>
                   <div className={`h-full rounded-full transition-all duration-500 ease-out ${
-                    phase === 'finished' ? 'bg-emerald-500' : 'bg-gradient-to-r from-emerald-400 to-blue-500'
+                    phase === 'finished' ? 'bg-emerald-500' : 'bg-emerald-500'
                   }`} style={{ width: `${phase === 'finished' ? 100 : pct}%` }}/>
                   {phase === 'syncing' && (
                     <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/50 to-transparent"
@@ -416,7 +416,7 @@ const ListingIngestProgressModal: React.FC<Props> = ({
               <span className="tabular-nums">{monthlyUsage.monthlyAllowance - monthlyUsage.remaining} / {monthlyUsage.monthlyAllowance}</span>
             </div>
             <div className="h-1.5 bg-white/60 rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-300"
+              <div className="h-full bg-amber-500 rounded-full transition-all duration-300"
                    style={{ width: `${Math.min(100, ((monthlyUsage.monthlyAllowance - monthlyUsage.remaining) / monthlyUsage.monthlyAllowance) * 100)}%` }}/>
             </div>
             {stats.deferred > 0 && (

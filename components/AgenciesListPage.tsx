@@ -190,10 +190,10 @@ const AgenciesListPage: React.FC = () => {
   };
 
   const getRankStyle = (index: number) => {
-    if (index === 0) return { bg: 'from-amber-400 to-amber-600', css: 'linear-gradient(135deg, #fbbf24, #d97706)', text: t('agencies.rank1st'), medal: 'medal1' as const };
+    if (index === 0) return { bg: 'bg-amber-500', css: 'linear-gradient(135deg, #fbbf24, #d97706)', text: t('agencies.rank1st'), medal: 'medal1' as const };
     if (index === 1) return { bg: 'from-slate-300 to-slate-500', css: 'linear-gradient(135deg, #cbd5e1, #64748b)', text: t('agencies.rank2nd'), medal: 'medal2' as const };
-    if (index === 2) return { bg: 'from-orange-400 to-orange-600', css: 'linear-gradient(135deg, #fb923c, #ea580c)', text: t('agencies.rank3rd'), medal: 'medal3' as const };
-    return { bg: 'from-primary to-primary-dark', css: 'linear-gradient(135deg, #1e293b, #0f172a, #1e1b4b)', text: `${index + 1}`, medal: null };
+    if (index === 2) return { bg: 'bg-orange-500', css: 'linear-gradient(135deg, #fb923c, #ea580c)', text: t('agencies.rank3rd'), medal: 'medal3' as const };
+    return { bg: 'bg-primary', css: 'linear-gradient(135deg, #1e293b, #0f172a, #1e1b4b)', text: `${index + 1}`, medal: null };
   };
 
   const renderAgencyCard = (agency: Agency, index: number, isCompact: boolean = false) => {
@@ -205,11 +205,11 @@ const AgenciesListPage: React.FC = () => {
       <MagneticTiltCard key={agency._id} tiltMax={6} glareOpacity={0.12} className="group">
         <div
           onClick={() => handleViewAgency(agency)}
-          className="relative bg-white rounded-2xl sm:rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-500 cursor-pointer overflow-hidden border border-gray-100/80 hover:border-primary/30"
+          className="relative bg-white rounded-2xl sm:rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-500 cursor-pointer overflow-hidden border border-gray-100/80 hover:border-primary/30"
           data-pressable
         >
           {/* Shine sweep on hover */}
-          <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-2xl sm:rounded-3xl">
+          <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-2xl sm:rounded-2xl">
             <div className="absolute inset-y-0 -left-full w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-[500%] transition-transform duration-700 ease-in-out" />
           </div>
 
@@ -222,7 +222,7 @@ const AgenciesListPage: React.FC = () => {
               <img
                 src={optimizeImageUrl(agency.coverImage, { width: 640 }) || agency.coverImage}
                 alt={`${agency.name} banner`}
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500"
                 loading="lazy"
                 draggable={false}
               />
@@ -257,7 +257,7 @@ const AgenciesListPage: React.FC = () => {
 
             {/* Featured badge replaces score if featured */}
             {agency.isFeatured && (
-              <div className="absolute top-3 left-3 px-2.5 py-1 bg-gradient-to-r from-amber-400 to-orange-500 rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-lg">
+              <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-lg">
                 <SoftIcon name="sparkles" className="w-4 h-4 flex-shrink-0" />
                 <span>{t('agencies.featured')}</span>
               </div>
@@ -269,7 +269,7 @@ const AgenciesListPage: React.FC = () => {
                 <a
                   href={`tel:${agency.phone}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md hover:scale-110"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md "
                   aria-label={t('agencies.call')}
                 >
                   <SoftIcon name="phone" className="w-6 h-6" />
@@ -279,7 +279,7 @@ const AgenciesListPage: React.FC = () => {
                 <a
                   href={`mailto:${agency.email}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md hover:scale-110"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md "
                   aria-label={t('agencies.email')}
                 >
                   <SoftIcon name="envelope" className="w-6 h-6" />
@@ -291,13 +291,13 @@ const AgenciesListPage: React.FC = () => {
           {/* Logo — overlapping banner */}
           <div className="relative px-4 sm:px-5 -mt-10 sm:-mt-12 mb-3">
             <div
-              className="relative rounded-xl sm:rounded-2xl bg-white overflow-hidden border-4 border-white shadow-xl group-hover:shadow-2xl group-hover:scale-105 transition-all duration-300 mx-auto sm:mx-0"
+              className="relative rounded-xl sm:rounded-2xl bg-white overflow-hidden border-4 border-white shadow-xl group-hover:shadow-2xl transition-all duration-300 mx-auto sm:mx-0"
               style={{ width: `${logoSize}px`, height: `${logoSize}px`, minWidth: `${logoSize}px`, minHeight: `${logoSize}px` }}
             >
               {agency.logo ? (
                 <img src={optimizeImageUrl(agency.logo, { width: 240 }) || agency.logo} alt={agency.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" draggable={false} />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
+                <div className="absolute inset-0 flex items-center justify-center bg-primary/10">
                   <SoftIcon name="building" className="w-10 h-10 sm:w-12 sm:h-12" />
                 </div>
               )}
@@ -335,7 +335,7 @@ const AgenciesListPage: React.FC = () => {
             </div>
 
             {/* View button */}
-            <button className="w-full py-2.5 bg-gradient-to-r from-primary to-blue-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] group-hover:shadow-primary/30">
+            <button className="w-full py-2.5 bg-primary hover:bg-primary-dark text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] ">
               {t('agencies.view')}
               <ChevronRightIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
@@ -395,13 +395,8 @@ const AgenciesListPage: React.FC = () => {
     }
 
     .animate-gradient-x {
-      background-size: 200% auto;
-      background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
-      animation: gradientX 3s ease infinite;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+          color: #0252CD;
+        }
 
     .mesh-3d {
       perspective: 1000px;
@@ -449,8 +444,6 @@ const AgenciesListPage: React.FC = () => {
           <RealEstateOrb size="md" color="peach" icon="heart" />
         </div>
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-blue-200/15 via-purple-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-gradient-to-tl from-pink-200/10 via-rose-200/5 to-transparent rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
       </div>
 
       {/* SEO Meta Tags */}
@@ -479,7 +472,7 @@ const AgenciesListPage: React.FC = () => {
       <main className="w-full flex-grow">
         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
           {/* Filters Section - Mobile Optimized */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-md sm:shadow-xl border border-gray-200 p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
+          <div className="bg-white rounded-2xl sm:rounded-2xl shadow-md sm:shadow-xl border border-gray-200 p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 items-stretch sm:items-center justify-between">
               {/* Filter Tabs - Scrollable on mobile */}
               <div className="flex gap-2 overflow-x-auto pb-2 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0 scrollbar-hide">
@@ -598,22 +591,22 @@ const AgenciesListPage: React.FC = () => {
 
             {/* Content */}
             {error ? (
-              <div className="bg-gradient-to-br from-red-50 to-white rounded-2xl sm:rounded-3xl border-2 border-red-100 p-8 sm:p-12 text-center">
+              <div className="bg-red-50 rounded-2xl sm:rounded-2xl border-2 border-red-100 p-8 sm:p-12 text-center">
                 <SoftIcon name="warning" className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6" />
                 <h3 className="text-xl sm:text-2xl font-bold text-red-900 mb-2 sm:mb-3">{t('agencies.unableToLoad')}</h3>
                 <p className="text-red-700 mb-4 sm:mb-6 max-w-md mx-auto text-sm sm:text-base">{error}</p>
                 <button
                   onClick={fetchAgencies}
-                  className="inline-flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-red-600 to-red-700 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-semibold hover:shadow-lg transition-all text-sm sm:text-base"
+                  className="inline-flex items-center gap-2 sm:gap-3 bg-red-600 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-semibold hover:shadow-lg transition-all text-sm sm:text-base"
                 >
                   {t('agencies.tryAgain')}
                 </button>
               </div>
             ) : loading ? (
-              <div className="bg-white rounded-2xl sm:rounded-3xl border-2 border-gray-100 p-10 sm:p-16">
+              <div className="bg-white rounded-2xl sm:rounded-2xl border-2 border-gray-100 p-10 sm:p-16">
                 <div className="max-w-md mx-auto">
                   <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6 relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary-dark rounded-full opacity-20 animate-ping"></div>
+                    <div className="absolute inset-0 bg-primary rounded-full opacity-20 "></div>
                     <div className="absolute inset-0 bg-white/95 shadow-lg ring-1 ring-primary/10 rounded-full flex items-center justify-center">
                       <SoftIcon name="search" className="w-16 h-16 sm:w-24 sm:h-24 animate-pulse" />
                     </div>
@@ -632,7 +625,7 @@ const AgenciesListPage: React.FC = () => {
                 </div>
               </div>
             ) : agencies.length === 0 ? (
-              <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl sm:rounded-3xl border-2 border-gray-200 p-10 sm:p-16 text-center">
+              <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl sm:rounded-2xl border-2 border-gray-200 p-10 sm:p-16 text-center">
                 <div className="max-w-md mx-auto">
                   <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-4 sm:mb-6 relative">
                     <div className="absolute inset-0 bg-gray-200 rounded-2xl flex items-center justify-center transform rotate-6">
@@ -655,7 +648,7 @@ const AgenciesListPage: React.FC = () => {
                   </p>
                   <button
                     onClick={handleCreateEnterprise}
-                    className="inline-flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-primary to-primary-dark text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-semibold hover:shadow-xl hover:scale-105 transition-all text-sm sm:text-base"
+                    className="inline-flex items-center gap-2 sm:gap-3 bg-primary text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-semibold hover:shadow-xl transition-all text-sm sm:text-base"
                   >
                     <SoftIcon name="building" className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
                     {t('agencies.createAgency')}
@@ -729,7 +722,7 @@ const AgenciesListPage: React.FC = () => {
           </div>
 
           {/* Create Your Agency CTA */}
-          <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-white rounded-2xl sm:rounded-3xl border border-primary/20 sm:border-2 p-6 sm:p-8 md:p-12 mb-6 sm:mb-8">
+          <div className="bg-primary/10 rounded-2xl sm:rounded-2xl border border-primary/20 sm:border-2 p-6 sm:p-8 md:p-12 mb-6 sm:mb-8">
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-white shadow-md ring-1 ring-primary/10 rounded-xl sm:rounded-full mb-4 sm:mb-6">
                 <SoftIcon name="building" className="w-8 h-8 sm:w-10 sm:h-10" />

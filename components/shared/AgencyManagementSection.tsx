@@ -650,7 +650,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
                     </div>
                   )}
 
-                  <div className="p-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-lg">
+                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
                     <div className="flex items-start gap-3">
                       <TicketIcon className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                       <div>
@@ -722,7 +722,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
                       type="button"
                       onClick={handleCouponRedemption}
                       disabled={loading || !agentCouponCode.trim() || !isUserAgent()}
-                      className="flex-1 px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg hover:from-amber-600 hover:to-orange-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center justify-center gap-2"
+                      className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center justify-center gap-2"
                     >
                       {loading ? (
                         <>

@@ -91,7 +91,7 @@ const DiscountGameModal: React.FC<DiscountGameModalProps> = ({ isOpen, isSubscri
 
     if (!isOpen) return null;
 
-    const primaryBtn = 'w-full px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-lg shadow-lg hover:from-amber-600 hover:to-orange-600 transition-all disabled:opacity-60';
+    const primaryBtn = 'w-full px-6 py-3 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg shadow-lg transition-all disabled:opacity-60';
     const secondaryBtn = 'w-full px-6 py-3 bg-neutral-100 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-200 transition-colors';
 
     const renderResult = (reward: GameReward) => {

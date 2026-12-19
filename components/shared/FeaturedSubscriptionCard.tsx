@@ -134,9 +134,9 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
 
   // Get color based on days remaining
   const getProgressColor = () => {
-    if (daysRemaining > 7) return 'from-green-500 to-green-600';
-    if (daysRemaining > 3) return 'from-yellow-500 to-amber-600';
-    return 'from-red-500 to-red-600';
+    if (daysRemaining > 7) return 'bg-green-500';
+    if (daysRemaining > 3) return 'bg-yellow-500';
+    return 'bg-red-500';
   };
 
   if (loading) {
@@ -157,7 +157,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
       return (
         <>
           <style>{shimmerStyles}</style>
-          <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl shadow-md p-6 border-2 border-purple-200">
+          <div className="bg-blue-50 rounded-xl shadow-md p-6 border-2 border-purple-200">
             <div className="flex items-start gap-4">
               <SoftIcon name="sparkles" className="w-12 h-12 flex-shrink-0" />
               <div className="flex-1">
@@ -195,7 +195,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
     return (
       <>
         <style>{shimmerStyles}</style>
-        <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl shadow-md p-6 border-2 border-dashed border-purple-300">
+        <div className="bg-blue-50 rounded-xl shadow-md p-6 border-2 border-dashed border-purple-300">
         <div className="flex items-start gap-4">
           <SoftIcon name="sparkles" className="w-12 h-12 flex-shrink-0" />
           <div className="flex-1">
@@ -207,7 +207,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
             </p>
             <button
               onClick={onUpgrade}
-              className="px-6 py-2 bg-gradient-to-r from-purple-600 to-primary text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300"
+              className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300"
             >
               {startingPrice ? t('agencies:featured.subscription.getFeaturedFrom', 'Get Featured from €{{price}}/week', { price: startingPrice }) : t('agencies:featured.subscription.getFeaturedNow', 'Get Featured Now')}
             </button>
@@ -226,7 +226,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
       <div
         className={`rounded-xl shadow-md p-6 border-2 ${
           isActive
-            ? 'bg-gradient-to-br from-purple-50 to-blue-50 border-purple-200'
+            ? 'bg-blue-50 border-purple-200'
             : 'bg-white border-gray-200'
         }`}
       >
@@ -273,7 +273,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
             {/* Progress Bar */}
             <div className="relative h-4 bg-gray-200 rounded-full overflow-hidden shadow-inner">
               <div
-                className={`h-full bg-gradient-to-r ${getProgressColor()} transition-all duration-500 ease-out relative`}
+                className={`h-full ${getProgressColor()} transition-all duration-500 ease-out relative`}
                 style={{ width: `${progressPercentage}%` }}
               >
                 {/* Animated shine effect */}
@@ -363,7 +363,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
         {/* Renewal button for expired/canceled subscriptions */}
         {(subscription.status === 'expired' || subscription.status === 'canceled') && onUpgrade && (
           <div className="mt-4 pt-4 border-t border-gray-200">
-            <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-4 border border-purple-200">
+            <div className="bg-blue-50 rounded-lg p-4 border border-purple-200">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-neutral-800">
@@ -376,7 +376,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
                 </div>
                 <button
                   onClick={onUpgrade}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-purple-600 to-primary text-white font-semibold rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-primary text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   <SoftIcon name="sparkles" className="w-5 h-5 flex-shrink-0" />
                   {t('agencies:featured.subscription.renewNow', 'Renew Now')}

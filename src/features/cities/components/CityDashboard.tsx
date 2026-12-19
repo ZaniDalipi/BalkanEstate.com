@@ -228,14 +228,14 @@ const CityDashboard: React.FC = () => {
     />
   );
   const getDemandInfo = (score: number) => {
-    if (score >= 70) return { label: t('cityCard.demandHigh', 'High'), color: 'text-green-600', barColor: 'from-green-400 to-green-500' };
-    if (score >= 40) return { label: t('cityCard.demandMedium', 'Moderate'), color: 'text-amber-600', barColor: 'from-amber-400 to-amber-500' };
-    return { label: t('cityCard.demandLow', 'Low'), color: 'text-red-500', barColor: 'from-red-400 to-red-500' };
+    if (score >= 70) return { label: t('cityCard.demandHigh', 'High'), color: 'text-green-600', barColor: 'bg-green-500' };
+    if (score >= 40) return { label: t('cityCard.demandMedium', 'Moderate'), color: 'text-amber-600', barColor: 'bg-amber-500' };
+    return { label: t('cityCard.demandLow', 'Low'), color: 'text-red-500', barColor: 'bg-red-500' };
   };
   const getInvestmentInfo = (score: number) => {
-    if (score >= 70) return { label: t('cityCard.investmentExcellent', 'Excellent'), color: 'text-green-600', barColor: 'from-green-400 to-green-500' };
-    if (score >= 40) return { label: t('cityCard.investmentGood', 'Good'), color: 'text-blue-600', barColor: 'from-blue-400 to-blue-500' };
-    return { label: t('cityCard.investmentFair', 'Fair'), color: 'text-neutral-500', barColor: 'from-neutral-400 to-neutral-500' };
+    if (score >= 70) return { label: t('cityCard.investmentExcellent', 'Excellent'), color: 'text-green-600', barColor: 'bg-green-500' };
+    if (score >= 40) return { label: t('cityCard.investmentGood', 'Good'), color: 'text-blue-600', barColor: 'bg-primary' };
+    return { label: t('cityCard.investmentFair', 'Fair'), color: 'text-neutral-500', barColor: 'bg-neutral-500' };
   };
 
   // Loading state
@@ -397,7 +397,7 @@ const CityDashboard: React.FC = () => {
                   <img
                     src={img.thumbUrl}
                     alt={`${city.city} ${i + 1}`}
-                    className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700"
                     loading="lazy"
                     onError={(e) => {
                       (e.target as HTMLImageElement).style.display = 'none';
@@ -443,7 +443,7 @@ const CityDashboard: React.FC = () => {
             <div>
               <div className="flex items-center gap-3 mb-1">
                 <SoftIcon name="pin" className="w-8 h-8 drop-shadow-lg flex-shrink-0" />
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight drop-shadow-lg leading-none landscape:text-2xl">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight drop-shadow-lg leading-none landscape:text-2xl">
                   {city.city}
                 </h1>
               </div>
@@ -510,7 +510,7 @@ const CityDashboard: React.FC = () => {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-black text-neutral-900">{marketHealthScore}</span>
+                <span className="text-3xl font-bold text-neutral-900">{marketHealthScore}</span>
                 <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider">/100</span>
               </div>
             </div>
@@ -538,7 +538,7 @@ const CityDashboard: React.FC = () => {
                       </div>
                       <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-primary to-primary/70"
+                          className="h-full rounded-full bg-primary"
                           style={{ width: `${clamp((Math.abs(val) / max) * 100, 0, 100)}%` }}
                         />
                       </div>
@@ -584,7 +584,7 @@ const CityDashboard: React.FC = () => {
               </div>
             </div>
             <div className="flex items-baseline gap-1">
-              <span className="text-2xl sm:text-3xl font-black text-neutral-900">
+              <span className="text-2xl sm:text-3xl font-bold text-neutral-900">
                 €{(showOfficialPrice && bisLatestPrice
                     ? bisLatestPrice
                     : showListingPrice && city.listingAvgPricePerSqm
@@ -624,7 +624,7 @@ const CityDashboard: React.FC = () => {
               <SoftIcon name="chart" className="w-8 h-8 flex-shrink-0" />
               <span className="text-xs font-medium text-neutral-500">{t('cityCard.medianPrice')}</span>
             </div>
-            <span className="text-2xl sm:text-3xl font-black text-primary">{formatPrice(medianPrice, city.countryCode)}</span>
+            <span className="text-2xl sm:text-3xl font-bold text-primary">{formatPrice(medianPrice, city.countryCode)}</span>
           </div>
 
           {/* YoY Growth — AI estimate + optional BIS official */}
@@ -633,7 +633,7 @@ const CityDashboard: React.FC = () => {
               <SoftIcon name={yoyGrowth > 0 ? 'trendUp' : yoyGrowth < 0 ? 'trendDown' : 'chart'} className="w-8 h-8 flex-shrink-0" />
               <span className="text-xs font-medium text-neutral-500">{t('cityCard.yoyGrowth')}</span>
             </div>
-            <span className={`text-2xl sm:text-3xl font-black ${yoyGrowth > 0 ? 'text-green-600' : yoyGrowth < 0 ? 'text-red-600' : 'text-neutral-700'}`}>
+            <span className={`text-2xl sm:text-3xl font-bold ${yoyGrowth > 0 ? 'text-green-600' : yoyGrowth < 0 ? 'text-red-600' : 'text-neutral-700'}`}>
               {yoyGrowth > 0 ? '+' : ''}{yoyGrowth}%
             </span>
             {bisYoY !== null && (
@@ -650,7 +650,7 @@ const CityDashboard: React.FC = () => {
               <SoftIcon name="star" className="w-8 h-8 flex-shrink-0" />
               <span className="text-xs font-medium text-neutral-500">{t('cityCard.rentalYield')}</span>
             </div>
-            <span className="text-2xl sm:text-3xl font-black text-blue-600">{rentalYield}%</span>
+            <span className="text-2xl sm:text-3xl font-bold text-blue-600">{rentalYield}%</span>
           </div>
         </div>
 
@@ -667,7 +667,7 @@ const CityDashboard: React.FC = () => {
               <span className="text-xs font-bold text-blue-800 uppercase tracking-wide">{t('exploreCities:ui.cityDashboard.officialReference', 'Official Reference')}</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
-              <span className="font-black text-blue-900">€{bisLatestPrice!.toLocaleString()}/m²</span>
+              <span className="font-bold text-blue-900">€{bisLatestPrice!.toLocaleString()}/m²</span>
               {bisYoY !== null && (
                 <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${bisYoY >= 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                   {bisYoY >= 0 ? '+' : ''}{bisYoY}{t('exploreCities:ui.cityDashboard.yoy', '% YoY')}
@@ -755,7 +755,7 @@ const CityDashboard: React.FC = () => {
                 </div>
                 <div className="w-full h-3 bg-neutral-100 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${demandInfo.barColor} transition-all duration-700`}
+                    className={`h-full rounded-full ${demandInfo.barColor} transition-all duration-700`}
                     style={{ width: `${demandScore}%` }}
                   />
                 </div>
@@ -779,7 +779,7 @@ const CityDashboard: React.FC = () => {
                 </div>
                 <div className="w-full h-3 bg-neutral-100 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${investmentInfo.barColor} transition-all duration-700`}
+                    className={`h-full rounded-full ${investmentInfo.barColor} transition-all duration-700`}
                     style={{ width: `${investmentScore}%` }}
                   />
                 </div>
@@ -791,7 +791,7 @@ const CityDashboard: React.FC = () => {
               </div>
 
               {/* Quick summary */}
-              <div className="p-4 bg-gradient-to-br from-violet-50 to-blue-50 rounded-xl border border-violet-100">
+              <div className="p-4 bg-blue-50 rounded-xl border border-violet-100">
                 <p className="text-sm text-slate-700">
                   <span className="font-semibold">{city.city}</span>{' '}
                   {t('dashboard.investmentSummary', 'has a {{demand}} demand market with {{investment}} investment potential and {{yield}}% rental yield.', {
@@ -1050,7 +1050,7 @@ const CityDashboard: React.FC = () => {
                             #{suburb.rank}
                           </span>
                         </div>
-                        <div className="text-base font-black text-neutral-900 mb-1">
+                        <div className="text-base font-bold text-neutral-900 mb-1">
                           €{suburb.stats.avgPricePerSqm.toLocaleString()}/m²
                         </div>
                         <div className={`text-[11px] font-semibold mb-2 ${vsAvg > 0 ? 'text-red-500' : vsAvg < 0 ? 'text-green-600' : 'text-neutral-500'}`}>
@@ -1093,7 +1093,7 @@ const CityDashboard: React.FC = () => {
             ].map(({ size, label, desc }) => (
               <div key={size} className="p-4 bg-gradient-to-b from-neutral-50 to-white rounded-xl border border-neutral-100 text-center">
                 <span className="text-xs font-medium text-neutral-500 block mb-1">{label}</span>
-                <span className="text-lg sm:text-xl font-black text-neutral-900 block">
+                <span className="text-lg sm:text-xl font-bold text-neutral-900 block">
                   €{Math.round(avgPrice * size).toLocaleString()}
                 </span>
                 <span className="text-xs text-neutral-400">{desc}</span>
@@ -1111,10 +1111,10 @@ const CityDashboard: React.FC = () => {
           <p className="text-sm text-neutral-500 mb-5">{t('dashboard.whatYouCanBuyDesc', 'Approximate property sizes for different budgets in {{city}}', { city: city.city })}</p>
           <div className="space-y-3">
             {[
-              { budget: 50000, color: 'from-emerald-400 to-emerald-500', bg: 'bg-emerald-50', text: 'text-emerald-700' },
-              { budget: 100000, color: 'from-blue-400 to-blue-500', bg: 'bg-blue-50', text: 'text-blue-700' },
-              { budget: 150000, color: 'from-violet-400 to-violet-500', bg: 'bg-violet-50', text: 'text-violet-700' },
-              { budget: 250000, color: 'from-amber-400 to-amber-500', bg: 'bg-amber-50', text: 'text-amber-700' },
+              { budget: 50000, color: 'bg-emerald-500', bg: 'bg-emerald-50', text: 'text-emerald-700' },
+              { budget: 100000, color: 'bg-primary', bg: 'bg-blue-50', text: 'text-blue-700' },
+              { budget: 150000, color: 'bg-primary', bg: 'bg-violet-50', text: 'text-violet-700' },
+              { budget: 250000, color: 'bg-amber-500', bg: 'bg-amber-50', text: 'text-amber-700' },
             ].map(({ budget, color, bg, text }) => {
               const sqm = Math.round(budget / avgPrice);
               const maxBudgetSqm = Math.round(250000 / avgPrice);
@@ -1126,7 +1126,7 @@ const CityDashboard: React.FC = () => {
                     <span className="text-sm font-bold text-neutral-800">{sqm} m²</span>
                   </div>
                   <div className="w-full h-2 bg-white/60 rounded-full overflow-hidden">
-                    <div className={`h-full rounded-full bg-gradient-to-r ${color}`} style={{ width: `${barWidth}%` }} />
+                    <div className={`h-full rounded-full ${color}`} style={{ width: `${barWidth}%` }} />
                   </div>
                   <p className="text-xs text-neutral-500 mt-1.5">
                     {sqm < 35
@@ -1161,18 +1161,18 @@ const CityDashboard: React.FC = () => {
               const annualIncome = Math.round(value * (rentalYield / 100));
               const monthlyIncome = Math.round(annualIncome / 12);
               return (
-                <div key={value} className="p-4 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-100">
+                <div key={value} className="p-4 bg-amber-50 rounded-xl border border-amber-100">
                   <span className="text-xs font-semibold text-amber-600 uppercase tracking-wide block mb-3">
                     {t('dashboard.investmentOf', '{{label}} Investment', { label })}
                   </span>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-neutral-500">{t('dashboard.annualIncome', 'Annual')}</span>
-                      <span className="text-base font-black text-neutral-900">€{annualIncome.toLocaleString()}</span>
+                      <span className="text-base font-bold text-neutral-900">€{annualIncome.toLocaleString()}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-neutral-500">{t('dashboard.monthlyIncome', 'Monthly')}</span>
-                      <span className="text-base font-black text-green-600">€{monthlyIncome.toLocaleString()}</span>
+                      <span className="text-base font-bold text-green-600">€{monthlyIncome.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
@@ -1203,7 +1203,7 @@ const CityDashboard: React.FC = () => {
                       </span>
                       <div className="flex-1 h-5 sm:h-6 bg-neutral-100 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-700 ${isCurrentCity ? 'bg-gradient-to-r from-primary to-primary/80' : 'bg-gradient-to-r from-neutral-300 to-neutral-400'}`}
+                          className={`h-full rounded-full transition-all duration-700 ${isCurrentCity ? 'bg-primary' : 'bg-gradient-to-r from-neutral-300 to-neutral-400'}`}
                           style={{ width: `${barWidth}%` }}
                         />
                       </div>
@@ -1246,7 +1246,7 @@ const CityDashboard: React.FC = () => {
                         <img
                           src={otherSources[0]}
                           alt={otherCity.city}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full object-cover transition-transform duration-300"
                           loading="lazy"
                           decoding="async"
                           onError={(e) => {
@@ -1357,7 +1357,7 @@ const CityDashboard: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
           <button
             onClick={handleViewListings}
-            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 min-h-[48px] bg-primary text-white rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-primary-dark active:bg-primary-dark/90 transition-colors shadow-lg shadow-primary/25"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 min-h-[48px] bg-primary text-white rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-primary-dark active:bg-primary-dark/90 transition-colors shadow-lg "
           >
             <MapPinIcon className="w-5 h-5" />
             {t('dashboard.viewListingsInCity', 'View All Listings in {{city}}', { city: city.city })}

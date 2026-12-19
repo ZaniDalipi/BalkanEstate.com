@@ -366,7 +366,7 @@ const ArticlePage: React.FC<ArticlePageProps> = ({ slug, onTagClick }) => {
       {/* Reading progress bar */}
       <div className="fixed top-0 left-0 right-0 z-[60] h-0.5 bg-neutral-200">
         <motion.div
-          className="h-full bg-gradient-to-r from-blue-500 to-emerald-500 origin-left"
+          className="h-full bg-primary origin-left"
           style={{ scaleX: progress / 100 }}
           transition={{ ease: 'linear' }}
         />

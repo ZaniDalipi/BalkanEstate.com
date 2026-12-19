@@ -80,7 +80,7 @@ const HighlightedPropertiesSection: React.FC<HighlightedPropertiesSectionProps> 
             {t('property:sections.highlighted', 'Featured Properties')}
           </h2>
         </div>
-        <div className="flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
+        <div className="flex-1 h-px bg-primary/30" />
         <span className="text-sm text-neutral-500 bg-primary/5 px-3 py-1 rounded-full">
           {highlightedProperties.length} {t('property:sections.highlightedCount', 'premium listings')}
         </span>

@@ -61,7 +61,7 @@ export const ConstructionTimeline: React.FC<{ milestones: ResidenceMilestone[]; 
                   aria-label={t('story.timeline.photo', { title: m.title, defaultValue: 'Photo: {{title}}' })}
                   className="mt-4 block overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  <img src={optimizeImageUrl(m.photoUrl, { width: 640 })} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-72 object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none" />
+                  <img src={optimizeImageUrl(m.photoUrl, { width: 640 })} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-72 object-cover transition-transform duration-500 motion-reduce:transition-none" />
                 </button>
               )}
             </Reveal>

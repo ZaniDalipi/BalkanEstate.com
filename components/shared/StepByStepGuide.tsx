@@ -389,7 +389,7 @@ export const FeatureHighlight: React.FC<{ content: GuideContent; accentColor?: s
   const { t } = useTranslation(['howItWorks']);
 
   return (
-    <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl shadow-lg border border-amber-100 overflow-hidden">
+    <div className="bg-amber-50 rounded-2xl shadow-lg border border-amber-100 overflow-hidden">
       <div className="p-6">
         <div className="flex items-center gap-2 mb-3">
           <SparklesIcon className="w-5 h-5 text-amber-600" />

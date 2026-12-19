@@ -180,7 +180,7 @@ const AgentPodiumCard: React.FC<{
         {rank > 0 && gap > 0 && (
           <div style={{
             position: 'absolute', top: '-10px', right: '10px',
-            background: 'linear-gradient(135deg, #ff6b35, #e8320a)',
+            background: '#e8320a',
             color: '#fff',
             fontSize: '0.58rem', fontWeight: 700,
             padding: '2px 7px', borderRadius: '999px',
@@ -418,7 +418,7 @@ const TopAgentsSection: React.FC = () => {
         <div className="flex justify-center gap-4 px-4" style={{ maxWidth: '800px', margin: '0 auto' }}>
           {[0, 1, 2].map(i => (
             <div key={i} className="flex-1 flex flex-col items-center animate-pulse">
-              <div className="w-full max-w-[220px] rounded-3xl bg-white/80 p-6 text-center">
+              <div className="w-full max-w-[220px] rounded-2xl bg-white/80 p-6 text-center">
                 <div className="w-16 h-16 rounded-full bg-slate-200 mx-auto mb-3" />
                 <div className="h-4 bg-slate-200 rounded w-24 mx-auto mb-2" />
                 <div className="h-3 bg-slate-100 rounded w-16 mx-auto" />

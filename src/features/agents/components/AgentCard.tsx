@@ -44,7 +44,7 @@ const AgentAvatar: React.FC<{ agent: Agent }> = ({ agent }) => {
   return (
     <>
       {!loaded && (
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 animate-pulse" />
+        <div className="absolute inset-0 bg-blue-50 animate-pulse" />
       )}
       <img
         src={optimizeImageUrl(avatarUrl, { width: 192, quality: 'auto', crop: 'fill' })}
@@ -143,7 +143,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
     <div
       ref={cardRef}
       className={cn(
-        'group relative rounded-3xl bg-white p-6 w-full overflow-visible',
+        'group relative rounded-2xl bg-white p-6 w-full overflow-visible',
         'shadow-[8px_8px_16px_rgba(0,0,0,0.08),-8px_-8px_16px_rgba(255,255,255,0.9)]',
         'transition-all duration-500 cursor-pointer',
         'hover:shadow-[12px_12px_24px_rgba(0,0,0,0.12),-12px_-12px_24px_rgba(255,255,255,1)]',
@@ -182,7 +182,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
         {/* Status & verified */}
         <div className="flex items-center gap-2">
           {agent.licenseVerified ? (
-            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 shadow-[2px_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_12px_rgba(16,185,129,0.4)]">
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 shadow-[2px_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 group-hover:shadow-[0_0_12px_rgba(16,185,129,0.4)]">
               <SoftIcon name="shield" className="w-4 h-4" />
               <span className="text-[10px] font-bold text-white tracking-wide uppercase">{t('agents:card.licensed', 'Licensed')}</span>
             </div>
@@ -190,14 +190,14 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
           <div className="relative">
             <div
               className={cn(
-                'h-3 w-3 rounded-full border-2 border-white transition-all duration-300 group-hover:scale-125',
+                'h-3 w-3 rounded-full border-2 border-white transition-all duration-300 ',
                 (agent.activeListings || 0) > 0
                   ? 'bg-green-500 group-hover:shadow-[0_0_12px_rgba(34,197,94,0.5)]'
                   : 'bg-gray-400'
               )}
             />
             {(agent.activeListings || 0) > 0 && (
-              <div className="absolute inset-0 h-3 w-3 rounded-full bg-green-500 animate-ping opacity-30" />
+              <div className="absolute inset-0 h-3 w-3 rounded-full bg-green-500 opacity-30" />
             )}
           </div>
         </div>
@@ -233,7 +233,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
       {/* Location */}
       {(agent.address || agent.city || agent.country || agent.serviceAreas?.[0] || agent.officeAddress) && (
         <div className="flex items-center justify-center gap-1.5 mt-2">
-          <SoftIcon name="pin" className="w-4 h-4 flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
+          <SoftIcon name="pin" className="w-4 h-4 flex-shrink-0 transition-transform duration-300 " />
           <p className="text-xs font-medium text-gray-500 group-hover:text-blue-600 transition-colors duration-300 truncate max-w-[200px]">
             {agent.address || [agent.city, agent.country].filter(Boolean).join(', ') || agent.serviceAreas?.[0] || agent.officeAddress}
           </p>
@@ -259,7 +259,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
             className={cn(
               'inline-block rounded-full bg-white px-3 py-1 text-xs font-medium',
               'shadow-[2px_2px_4px_rgba(0,0,0,0.04),-2px_-2px_4px_rgba(255,255,255,0.8)]',
-              'transition-all duration-300 group-hover:scale-105',
+              'transition-all duration-300 ',
               i === 0
                 ? 'text-blue-600 group-hover:bg-blue-50 group-hover:shadow-[0_0_8px_rgba(59,130,246,0.2)]'
                 : 'text-gray-600 group-hover:bg-gray-50'
@@ -278,7 +278,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
       {/* Divider */}
       <div className="relative my-4">
         <div className="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500" />
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-0.5 bg-primary rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500" />
       </div>
 
       {/* Stats row */}
@@ -377,7 +377,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
           aria-label={`Ranking score: ${performanceScore} out of ${MAX_SCORE} points`}
         >
           <div
-            className="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full transition-all duration-1000 ease-out"
+            className="h-full bg-primary rounded-full transition-all duration-1000 ease-out"
             style={{
               width: progressAnimated ? `${(performanceScore / MAX_SCORE) * 100}%` : '0%',
               boxShadow: isHovered ? '0 0 8px rgba(59, 130, 246, 0.4)' : 'none',
@@ -398,7 +398,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
       </div>
 
       {/* Animated border on hover */}
-      <div className="absolute inset-0 rounded-3xl border border-blue-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-2xl border border-blue-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
     </div>
   );
 };

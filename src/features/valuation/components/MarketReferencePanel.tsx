@@ -100,7 +100,7 @@ const MarketReferencePanel: React.FC<MarketReferencePanelProps> = ({
   return (
     <div className={`bg-white rounded-2xl border border-neutral-200 overflow-hidden ${embedded ? '' : 'shadow-lg'}`}>
       {/* Header */}
-      <div className="px-5 py-4 bg-gradient-to-r from-primary/[0.07] to-transparent border-b border-neutral-100">
+      <div className="px-5 py-4 bg-primary/[0.07] border-b border-neutral-100">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <SoftIcon name="chart" className="w-9 h-9 flex-shrink-0" />
@@ -131,7 +131,7 @@ const MarketReferencePanel: React.FC<MarketReferencePanelProps> = ({
         </div>
 
         {/* Benchmark figure */}
-        <div className="rounded-2xl bg-gradient-to-br from-primary/[0.06] to-violet-500/[0.04] border border-primary/10 p-5 text-center">
+        <div className="rounded-2xl bg-primary/[0.06] border border-primary/10 p-5 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
             {source === 'official'
               ? t('valuation:marketReference.avgOfficial', 'Average price · official')
@@ -150,7 +150,7 @@ const MarketReferencePanel: React.FC<MarketReferencePanelProps> = ({
             </div>
           ) : (
             <>
-              <p className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-primary via-violet-500 to-primary bg-clip-text text-transparent mt-1 tabular-nums">
+              <p className="text-3xl sm:text-4xl font-extrabold text-primary mt-1 tabular-nums">
                 {formatEurPerSqm(activeValue)}
                 <span className="text-base font-bold text-neutral-400">/m²</span>
               </p>

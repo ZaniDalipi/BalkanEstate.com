@@ -18,7 +18,7 @@ export const Loader3D: React.FC<{
       <div className={`${container} relative`}>
         {/* Central glowing sphere */}
         <div
-          className="absolute inset-0 m-auto w-1/2 h-1/2 rounded-full bg-gradient-to-br from-blue-300 via-purple-300 to-pink-300"
+          className="absolute inset-0 m-auto w-1/2 h-1/2 rounded-full bg-primary"
           style={{
             boxShadow: `
               0 0 20px rgba(147, 197, 253, 0.5),
@@ -43,10 +43,10 @@ export const Loader3D: React.FC<{
               className={`${orb} rounded-full absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2`}
               style={{
                 background: i === 0
-                  ? 'linear-gradient(135deg, #93c5fd, #3b82f6)'
+                  ? '#60a5fa'
                   : i === 1
-                  ? 'linear-gradient(135deg, #c4b5fd, #8b5cf6)'
-                  : 'linear-gradient(135deg, #fda4af, #ec4899)',
+                  ? '#0252CD'
+                  : '#003A96',
                 boxShadow: `
                   0 2px 8px rgba(0, 0, 0, 0.2),
                   inset -1px -1px 3px rgba(255, 255, 255, 0.4)

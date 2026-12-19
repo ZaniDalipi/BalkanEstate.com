@@ -27,13 +27,13 @@ const PaymentComingSoon: React.FC<PaymentComingSoonProps> = ({
   const { t } = useTranslation(['common']);
 
   return (
-    <div className={`bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 border-2 border-amber-200 rounded-2xl p-6 sm:p-8 text-center ${className}`}>
+    <div className={`bg-amber-50 border-2 border-amber-200 rounded-2xl p-6 sm:p-8 text-center ${className}`}>
       {/* Payment card illustration */}
       <div className="relative mx-auto mb-5 w-44 h-28 sm:w-52 sm:h-32">
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-100/50 to-orange-100/50 rounded-2xl"></div>
+        <div className="absolute inset-0 bg-amber-100/50 rounded-2xl"></div>
         <div className="absolute top-3 left-1/2 -translate-x-1/2">
           <div className="relative">
-            <div className="w-32 sm:w-40 h-[76px] sm:h-[88px] bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl shadow-lg transform -rotate-6 absolute top-0 left-0">
+            <div className="w-32 sm:w-40 h-[76px] sm:h-[88px] bg-amber-500 rounded-xl shadow-lg transform -rotate-6 absolute top-0 left-0">
               <div className="p-3">
                 <div className="flex justify-between items-start mb-2 sm:mb-3">
                   <div className="w-7 h-4 sm:w-9 sm:h-5 bg-yellow-300 rounded-sm"></div>
@@ -51,7 +51,7 @@ const PaymentComingSoon: React.FC<PaymentComingSoonProps> = ({
                 <div className="h-1 w-14 sm:w-16 bg-white/20 rounded"></div>
               </div>
             </div>
-            <div className="w-32 sm:w-40 h-[76px] sm:h-[88px] bg-gradient-to-br from-primary to-indigo-600 rounded-xl shadow-lg transform rotate-6 absolute top-2 left-2">
+            <div className="w-32 sm:w-40 h-[76px] sm:h-[88px] bg-primary rounded-xl shadow-lg transform rotate-6 absolute top-2 left-2">
               <div className="p-3">
                 <div className="flex justify-between items-start mb-2 sm:mb-3">
                   <div className="w-7 h-4 sm:w-9 sm:h-5 bg-amber-400 rounded-sm"></div>
@@ -91,7 +91,7 @@ const PaymentComingSoon: React.FC<PaymentComingSoonProps> = ({
           </p>
           <button
             onClick={onActivateCoupon}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold rounded-lg hover:from-primary-dark hover:to-indigo-700 transition-all shadow-md hover:shadow-lg text-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-lg transition-all shadow-md hover:shadow-lg text-sm"
           >
             <SoftIcon name="ticket" className="w-5 h-5" />
             {t('common:comingSoon.activateCoupon', 'Activate with Coupon')}
@@ -107,7 +107,7 @@ const PaymentComingSoon: React.FC<PaymentComingSoonProps> = ({
           </p>
           <a
             href={`mailto:${contactEmail}?subject=Subscription%20Request%20-%20BalkanEstate`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold rounded-lg hover:from-amber-600 hover:to-orange-600 transition-all shadow-md hover:shadow-lg"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-lg transition-all shadow-md hover:shadow-lg"
           >
             <SoftIcon name="envelope" className="w-6 h-6" />
             {contactEmail}

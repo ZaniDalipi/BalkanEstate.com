@@ -83,7 +83,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
       {focusUrgent ? (
         <div className={`text-center ${inModal ? 'mb-6' : 'mb-10'}`}>
           {/* Urgent Badge Mode Header */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-500 to-orange-500 text-white text-sm font-semibold mb-4 shadow-lg">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500 text-white text-sm font-semibold mb-4 shadow-lg">
             <SoftIcon name="flame" className="w-5 h-5" />
             <span>{t('common:promotions.addUrgentBadge')}</span>
           </div>
@@ -102,7 +102,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
 
           {/* Current Tier Display */}
           {currentTier && (
-            <div className={`inline-flex items-center gap-3 bg-gradient-to-r ${extensionTierStyles[currentTier].lightBg} border ${extensionTierStyles[currentTier].border} rounded-xl px-5 py-3 shadow-sm`}>
+            <div className={`inline-flex items-center gap-3 ${extensionTierStyles[currentTier].lightBg} border ${extensionTierStyles[currentTier].border} rounded-xl px-5 py-3 shadow-sm`}>
               <div className="text-left">
                 <p className="text-xs text-gray-500 uppercase tracking-wide">{t('common:promotions.currentPlan')}</p>
                 <p className={`text-lg font-bold ${extensionTierStyles[currentTier].text}`}>
@@ -115,7 +115,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
       ) : isExtension ? (
         <div className={`text-center ${inModal ? 'mb-6' : 'mb-10'}`}>
           {/* Tier Badge */}
-          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${extStyle.headerGradient} text-white text-sm font-semibold mb-4 shadow-lg`}>
+          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${extStyle.headerGradient} text-white text-sm font-semibold mb-4 shadow-lg`}>
             <SoftIcon name="star" className="w-5 h-5" />
             <span>{extStyle.tierName} {t('common:promotions.promotion')}</span>
           </div>
@@ -127,7 +127,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
           </h2>
 
           {/* Current Status Card */}
-          <div className={`inline-flex items-center gap-4 bg-gradient-to-r ${extStyle.lightBg} border ${extStyle.border} rounded-xl px-5 py-3 shadow-sm`}>
+          <div className={`inline-flex items-center gap-4 ${extStyle.lightBg} border ${extStyle.border} rounded-xl px-5 py-3 shadow-sm`}>
             <div className="text-left">
               <p className="text-xs text-gray-500 uppercase tracking-wide">{t('common:promotions.currentEndDate')}</p>
               <p className="text-lg font-bold text-gray-900">
@@ -138,7 +138,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
                 }) : 'N/A'}
               </p>
             </div>
-            <div className={`w-px h-10 bg-gradient-to-b ${extStyle.headerGradient}`}></div>
+            <div className={`w-px h-10 ${extStyle.headerGradient}`}></div>
             <div className="text-left">
               <p className="text-xs text-gray-500 uppercase tracking-wide">{t('common:promotions.newEndDate')}</p>
               <p className={`text-lg font-bold ${extStyle.text}`}>
@@ -200,7 +200,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
 
       {/* Online Payment Coming Soon Banner */}
       {showPaymentComingSoon && (
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 px-5 py-4 rounded-xl mb-6">
+        <div className="bg-blue-50 border border-blue-200 px-5 py-4 rounded-xl mb-6">
           <div className="flex items-start gap-3">
             <div className="flex-shrink-0 mt-0.5">
               <SoftIcon name="info" className="w-7 h-7" />
@@ -241,8 +241,8 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
       <>
       {/* Benefits Banner - Elegant centered design */}
       <div className={`${isExtension
-        ? `bg-gradient-to-r ${extStyle.lightBg} border ${extStyle.border}`
-        : 'bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50 border border-slate-200/60'
+        ? `${extStyle.lightBg} border ${extStyle.border}`
+        : 'bg-slate-50 border border-slate-200/60'
       } rounded-2xl ${inModal ? 'px-4 py-3 sm:px-6 sm:py-5 mb-4 sm:mb-6' : 'px-8 py-7 mb-10'} shadow-sm`}>
         <div className={`flex justify-center ${inModal ? 'gap-8' : 'gap-12 md:gap-16'}`}>
           <div className="flex flex-col items-center text-center">
@@ -268,7 +268,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
         <div className={inModal ? 'mb-5' : 'mb-8'}>
           {/* Urgent Badge Section - Only show if doesn't already have urgent badge */}
           {!alreadyHasUrgent && tiersData && (
-            <div className="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl border-2 border-red-200 p-5 mb-4 shadow-sm">
+            <div className="bg-red-50 rounded-xl border-2 border-red-200 p-5 mb-4 shadow-sm">
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
                   type="checkbox"
@@ -281,7 +281,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
                     <span className="text-base font-bold text-gray-800">
                       {tiersData.urgentModifier.name}
                     </span>
-                    <span className="bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse inline-flex items-center gap-1">
+                    <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse inline-flex items-center gap-1">
                       <SoftIcon name="flame" className="w-4 h-4" /> {t('common:promotions.urgent')}
                     </span>
                     <span className="text-base font-bold text-red-600">
@@ -390,7 +390,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
 
           {/* Urgent Badge - Hide for extensions and focusUrgent mode (has its own section) */}
           {!isExtension && !focusUrgent && (
-            <div className="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl border border-red-100 p-5 mb-4">
+            <div className="bg-red-50 rounded-xl border border-red-100 p-5 mb-4">
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
                   type="checkbox"
@@ -403,7 +403,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
                     <span className="text-sm font-semibold text-gray-800">
                       {tiersData.urgentModifier.name}
                     </span>
-                    <span className="bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse inline-flex items-center gap-1">
+                    <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse inline-flex items-center gap-1">
                       <SoftIcon name="flame" className="w-4 h-4" /> {t('common:promotions.urgent')}
                     </span>
                     <span className="text-sm font-bold text-red-600">

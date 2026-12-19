@@ -213,7 +213,7 @@ const PromotionOfferModal: React.FC<PromotionOfferModalProps> = ({
                             </div>
 
                             {/* Promotion Card */}
-                            <div className="border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 mb-6">
+                            <div className="border-2 border-amber-300 bg-amber-50 rounded-xl p-6 mb-6">
                                 <div className="flex items-center justify-between mb-4">
                                     <div>
                                         <h3 className="text-xl font-bold text-neutral-800">{t('common:promotions.fifteenDayPromotion')}</h3>

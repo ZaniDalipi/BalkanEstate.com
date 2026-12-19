@@ -37,7 +37,7 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
 
   if (form.sent) {
     return (
-      <div role="status" className="flex items-start gap-3 rounded-3xl bg-white p-6 text-sm text-slate-800 shadow-2xl">
+      <div role="status" className="flex items-start gap-3 rounded-2xl bg-white p-6 text-sm text-slate-800 shadow-2xl">
         <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
         <div>
           <p>{t('explorer.inquiry.success', 'Thank you — your inquiry was sent. The developer will get back to you soon.')}</p>

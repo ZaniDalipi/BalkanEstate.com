@@ -51,7 +51,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
     firstName,
     isAgencyAgent,
     agencyData,
-    agencyGradient = 'bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-900',
+    agencyGradient = 'bg-primary',
     onVisitAgency,
     similarAgents,
     loadingSimilarAgents,
@@ -80,7 +80,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
     return (
         <>
             {/* Contact Agent Card */}
-            <div className="bg-gradient-to-b from-blue-600 to-indigo-700 rounded-2xl shadow-xl p-6 mb-6 text-white">
+            <div className="bg-primary rounded-2xl shadow-xl p-6 mb-6 text-white">
                 <h3 className="text-xl font-bold mb-4">{t('profilePage.contact.title', { name: firstName })}</h3>
 
                 {agent.phone && (
@@ -245,7 +245,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                         {/* Visit Agency Button */}
                         <button
                             onClick={onVisitAgency}
-                            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
+                            className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
                         >
                             <BuildingOfficeIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                             <span>{t('profilePage.agencyCard.visitAgency')}</span>
@@ -263,7 +263,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                 </p>
                 <button
                     onClick={onRequestAppraisal}
-                    className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg"
+                    className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg"
                 >
                     {t('profilePage.appraisal.requestAppraisal')}
                 </button>
@@ -467,7 +467,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 px-4 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl hover:from-green-600 hover:to-emerald-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                                    className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                                 >
                                     {isSubmitting ? (
                                         <>
@@ -576,7 +576,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                                    className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                                 >
                                     {isSubmitting ? (
                                         <>

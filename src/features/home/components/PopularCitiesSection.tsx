@@ -86,12 +86,12 @@ function pickDiverseCities(apiCities: CityMarketData[], count: number): CityMark
 }
 
 const CITY_GRADIENTS = [
-  'from-blue-700 via-blue-600 to-cyan-600',
-  'from-violet-700 via-purple-600 to-indigo-600',
-  'from-emerald-700 via-teal-600 to-cyan-600',
-  'from-amber-700 via-orange-600 to-rose-600',
-  'from-slate-700 via-slate-600 to-slate-500',
-  'from-indigo-700 via-blue-600 to-sky-600',
+  'bg-primary',
+  'bg-primary',
+  'bg-emerald-700',
+  'bg-amber-700',
+  'bg-slate-700',
+  'bg-primary',
 ];
 
 const PopularCitiesSection: React.FC<PopularCitiesSectionProps> = ({ onNavigate }) => {
@@ -208,11 +208,11 @@ const PopularCitiesSection: React.FC<PopularCitiesSectionProps> = ({ onNavigate 
                   <img
                     src={(city.imageUrl || wikiImages[city.city])!}
                     alt={city.city}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover transition-transform duration-500"
                     loading="eager"
                   />
                 ) : (
-                  <div className={`w-full h-full bg-gradient-to-br ${CITY_GRADIENTS[i % CITY_GRADIENTS.length]} group-hover:scale-105 transition-transform duration-500`} />
+                  <div className={`w-full h-full ${CITY_GRADIENTS[i % CITY_GRADIENTS.length]}  transition-transform duration-500`} />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">

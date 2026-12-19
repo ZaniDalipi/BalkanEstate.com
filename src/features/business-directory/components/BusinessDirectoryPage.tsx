@@ -306,8 +306,8 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
     <div className="liquid-backdrop min-h-screen">
       {/* === PREMIUM HERO SECTION === (its wavy bottom edge is a mask, .bd-hero-wave) */}
       <div className="bd-hero-wave relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-violet-600/20" />
+        <div className="absolute inset-0 bg-slate-900" />
+        <div className="absolute inset-0 bg-primary/20" />
 
         {/* Grid pattern overlay */}
         <div className="absolute inset-0 opacity-10">
@@ -322,9 +322,6 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
         </div>
 
         {/* Background accents */}
-        <div className="absolute top-10 left-[10%] w-72 h-72 bg-blue-500/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-[10%] w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl" />
 
         {/* Main hero content */}
         <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 landscape:py-6">
@@ -336,10 +333,10 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 28 }}
             >
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-white mb-3 sm:mb-5 leading-[1.15] tracking-tight px-2 sm:px-0 landscape:text-3xl">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-5 leading-[1.15] tracking-tight px-2 sm:px-0 landscape:text-3xl">
                 {t('hero.title')}
                 <span
-                  className="block mt-1 sm:mt-2 bg-gradient-to-r from-blue-400 via-violet-400 to-purple-400 bg-clip-text text-transparent"
+                  className="block mt-1 sm:mt-2 text-blue-400"
                 >
                   {t('hero.titleHighlight')}
                 </span>
@@ -464,10 +461,10 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
           <div className="liquid-surface rounded-[28px] p-3 sm:p-5">
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
               {[
-                { icon: 'chart' as SoftIconName, value: total, label: t('stats.totalListings'), color: 'from-primary/10 to-blue-500/10' },
-                { icon: 'store' as SoftIconName, value: businessCount, label: t('stats.businesses'), color: 'from-blue-500/10 to-cyan-500/10' },
-                { icon: 'user' as SoftIconName, value: individualCount, label: t('stats.professionals'), color: 'from-violet-500/10 to-purple-500/10' },
-                { icon: 'tag' as SoftIconName, value: categoryCount, label: t('stats.categories'), color: 'from-amber-500/10 to-orange-500/10' },
+                { icon: 'chart' as SoftIconName, value: total, label: t('stats.totalListings'), color: 'bg-primary/10' },
+                { icon: 'store' as SoftIconName, value: businessCount, label: t('stats.businesses'), color: 'bg-primary/10' },
+                { icon: 'user' as SoftIconName, value: individualCount, label: t('stats.professionals'), color: 'bg-primary/10' },
+                { icon: 'tag' as SoftIconName, value: categoryCount, label: t('stats.categories'), color: 'bg-amber-500/10' },
               ].map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -479,7 +476,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                 >
                   <div className="flex items-center justify-center gap-1.5 mb-1">
                     <SoftIcon name={stat.icon} className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0" />
-                    <span className="text-2xl sm:text-3xl font-black text-neutral-900">
+                    <span className="text-2xl sm:text-3xl font-bold text-neutral-900">
                       <AnimatedNumber value={stat.value} duration={1200} />
                     </span>
                   </div>

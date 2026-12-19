@@ -95,14 +95,14 @@ const AiOrb: React.FC<{ state: 'idle' | 'listening' | 'thinking' | 'speaking'; s
     const ic = { sm: 'w-4 h-4', md: 'w-6 h-6', lg: 'w-9 h-9' }[size];
     const ring = { sm: '-inset-1', md: '-inset-1.5', lg: '-inset-2' }[size];
     const anim = state === 'listening' ? 'anim-orb-listening' : state === 'speaking' ? 'anim-orb-speaking' : state === 'thinking' ? 'anim-orb-thinking' : 'anim-orb-glow';
-    const grad = state === 'listening' ? 'from-red-500 via-rose-500 to-orange-500' : 'from-blue-500 via-primary to-violet-500';
+    const grad = state === 'listening' ? 'bg-red-500' : 'bg-primary';
 
     return (
         <div className="relative flex-shrink-0">
             {(state === 'listening' || state === 'speaking') && (
                 <div className={`absolute ${ring} rounded-full ${state === 'listening' ? 'bg-red-400/30' : 'bg-primary/20'} anim-ring-pulse`} />
             )}
-            <div className={`${sz} rounded-full bg-gradient-to-br ${grad} anim-gradient-bg flex items-center justify-center ${anim} relative`}>
+            <div className={`${sz} rounded-full ${grad} anim-gradient-bg flex items-center justify-center ${anim} relative`}>
                 {state === 'listening' ? <MicrophoneIcon className={`${ic} text-white`} />
                     : state === 'speaking' ? (
                         <div className="flex items-center gap-[2px]" style={{ height: size === 'lg' ? 20 : size === 'md' ? 14 : 10 }}>
@@ -249,7 +249,7 @@ const SwipeCard: React.FC<{
                     }} />
                     <div className="relative">
                         <div className="flex items-start justify-between gap-3 mb-2">
-                            <span className="text-white font-black text-xl tracking-tight drop-shadow-sm">
+                            <span className="text-white font-bold text-xl tracking-tight drop-shadow-sm">
                                 {property.isNegotiable ? t('property:byNegotiation', 'By Negotiation') : formatPrice(property.price, property.country)}
                             </span>
                             {property.propertyType && (
@@ -304,7 +304,7 @@ const SwipeCard: React.FC<{
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                                 className="absolute inset-0 rounded-[28px] flex items-center justify-center pointer-events-none z-20"
                                 style={{ background: 'rgba(34,197,94,0.08)', border: '3px solid rgba(34,197,94,0.5)' }}>
-                                <div className="px-8 py-3 rounded-2xl font-black text-2xl text-green-400 rotate-[-12deg]" style={{
+                                <div className="px-8 py-3 rounded-2xl font-bold text-2xl text-green-400 rotate-[-12deg]" style={{
                                     background: 'rgba(34,197,94,0.15)',
                                     backdropFilter: 'blur(12px)',
                                     border: '2px solid rgba(34,197,94,0.4)',
@@ -319,7 +319,7 @@ const SwipeCard: React.FC<{
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                                 className="absolute inset-0 rounded-[28px] flex items-center justify-center pointer-events-none z-20"
                                 style={{ background: 'rgba(239,68,68,0.08)', border: '3px solid rgba(239,68,68,0.5)' }}>
-                                <div className="px-8 py-3 rounded-2xl font-black text-2xl text-red-400 rotate-[12deg]" style={{
+                                <div className="px-8 py-3 rounded-2xl font-bold text-2xl text-red-400 rotate-[12deg]" style={{
                                     background: 'rgba(239,68,68,0.15)',
                                     backdropFilter: 'blur(12px)',
                                     border: '2px solid rgba(239,68,68,0.4)',
@@ -421,7 +421,7 @@ const SwipeModal: React.FC<{
                                 animate={{ opacity: 1, scale: 1 }}
                                 className="flex flex-col items-center text-center px-6 py-10"
                             >
-                                <div className="w-20 h-20 rounded-full bg-white/95 flex items-center justify-center mb-5 shadow-xl shadow-green-500/30">
+                                <div className="w-20 h-20 rounded-full bg-white/95 flex items-center justify-center mb-5 shadow-xl ">
                                     <SoftIcon name="heart" className="w-14 h-14" />
                                 </div>
                                 <h3 className="text-xl font-extrabold text-white mb-2">
@@ -438,7 +438,7 @@ const SwipeModal: React.FC<{
                                     {savedProps.length > 0 && (
                                         <button
                                             onClick={onGoToFavorites}
-                                            className="px-6 py-3 bg-gradient-to-r from-primary to-blue-600 text-white font-bold rounded-2xl shadow-lg shadow-primary/30 hover:shadow-xl active:scale-[0.97] transition-all text-sm"
+                                            className="px-6 py-3 bg-primary text-white font-bold rounded-2xl shadow-lg hover:shadow-xl active:scale-[0.97] transition-all text-sm"
                                         >
                                             {t('ai.goToFavorites', 'Go to Favorites')}
                                         </button>
@@ -474,7 +474,7 @@ const SwipeModal: React.FC<{
                                         }}>
                                             {savedProps.length} {t('ai.saved', 'saved')}
                                         </span>
-                                        <button onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all hover:scale-110" style={{
+                                        <button onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all " style={{
                                             background: 'rgba(255,255,255,0.08)',
                                             border: '1px solid rgba(255,255,255,0.1)',
                                         }}>
@@ -494,7 +494,7 @@ const SwipeModal: React.FC<{
                                 {/* Action buttons — liquid glass */}
                                 <div className="flex items-center justify-center gap-5 mt-5">
                                     <button onClick={() => handleSwipe('left')}
-                                        className="w-14 h-14 rounded-full flex items-center justify-center text-red-400 hover:scale-110 active:scale-90 transition-all"
+                                        className="w-14 h-14 rounded-full flex items-center justify-center text-red-400 active:scale-90 transition-all"
                                         style={{
                                             background: 'linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(239,68,68,0.05) 100%)',
                                             backdropFilter: 'blur(12px)',
@@ -504,7 +504,7 @@ const SwipeModal: React.FC<{
                                         <XMarkIcon className="w-6 h-6" />
                                     </button>
                                     <button onClick={handleVisitProperty}
-                                        className="w-12 h-12 rounded-full flex items-center justify-center text-blue-400 hover:scale-110 active:scale-90 transition-all"
+                                        className="w-12 h-12 rounded-full flex items-center justify-center text-blue-400 active:scale-90 transition-all"
                                         style={{
                                             background: 'linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(59,130,246,0.05) 100%)',
                                             backdropFilter: 'blur(12px)',
@@ -514,7 +514,7 @@ const SwipeModal: React.FC<{
                                         <EyeIcon className="w-5 h-5" />
                                     </button>
                                     <button onClick={() => handleSwipe('right')}
-                                        className="w-14 h-14 rounded-full flex items-center justify-center text-green-400 hover:scale-110 active:scale-90 transition-all"
+                                        className="w-14 h-14 rounded-full flex items-center justify-center text-green-400 active:scale-90 transition-all"
                                         style={{
                                             background: 'linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(34,197,94,0.05) 100%)',
                                             backdropFilter: 'blur(12px)',
@@ -570,8 +570,8 @@ const EmptyState: React.FC<{ onSelect: (text: string) => void; onMicClick: () =>
             </p>
             {voiceSupported && (
                 <div className="anim-chip-in mb-6" style={{ animationDelay: '300ms' }}>
-                    <button onClick={onMicClick} className="group relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-blue-600 text-white flex items-center justify-center shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:scale-110 active:scale-95 transition-all duration-300">
-                        <MicrophoneIcon className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                    <button onClick={onMicClick} className="group relative w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:shadow-xl active:scale-95 transition-all duration-300">
+                        <MicrophoneIcon className="w-6 h-6 transition-transform" />
                     </button>
                     <p className="text-[11px] text-neutral-400 mt-2 font-medium">{t('ai.tapToSpeak', 'Tap to speak')}</p>
                 </div>
@@ -813,13 +813,13 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
                             <div key={index} className={`flex items-end gap-2.5 anim-msg-in ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`} style={{ animationDelay: `${Math.min(index * 50, 300)}ms` }}>
                                 {msg.sender === 'ai' && <AiOrb state={isSpeaking && index === history.length - 1 ? 'speaking' : 'idle'} size="sm" />}
                                 <div className={`max-w-[75%] ${msg.sender === 'user'
-                                    ? 'bg-gradient-to-br from-primary to-blue-600 text-white rounded-2xl rounded-br-md px-4 py-3 shadow-md shadow-primary/15'
+                                    ? 'bg-primary text-white rounded-2xl rounded-br-md px-4 py-3 shadow-md  '
                                     : 'bg-white text-neutral-800 rounded-2xl rounded-bl-md px-4 py-3 shadow-sm border border-neutral-100/80'
                                 }`}>
                                     <p className="text-[13px] leading-relaxed whitespace-pre-wrap">{msg.text}</p>
                                     {msg.sender === 'ai' && ttsEnabled && (
                                         <button onClick={() => speak(msg.text)} className="mt-2 flex items-center gap-1 text-[10px] text-neutral-400 hover:text-primary transition-colors group">
-                                            <SpeakerWaveIcon className="w-3 h-3 group-hover:scale-110 transition-transform" />
+                                            <SpeakerWaveIcon className="w-3 h-3 transition-transform" />
                                             <span>{t('ai.replay', 'Replay')}</span>
                                         </button>
                                     )}
@@ -850,7 +850,7 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
                                     {!showSwipeCards && (
                                         <button
                                             onClick={() => setShowSwipeCards(true)}
-                                            className="mt-2 px-4 py-1.5 bg-gradient-to-r from-primary to-blue-600 text-white text-xs font-bold rounded-xl hover:shadow-md active:scale-[0.97] transition-all"
+                                            className="mt-2 px-4 py-1.5 bg-primary text-white text-xs font-bold rounded-xl hover:shadow-md active:scale-[0.97] transition-all"
                                         >
                                             {t('ai.viewMatches', 'View Matches')}
                                         </button>
@@ -876,7 +876,7 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
 
             {/* Listening overlay */}
             {isListening && (
-                <div className="flex-shrink-0 bg-gradient-to-r from-red-50 via-rose-50 to-orange-50 border-t border-red-100 px-4 py-3">
+                <div className="flex-shrink-0 bg-red-50 border-t border-red-100 px-4 py-3">
                     <div className="flex items-center gap-3">
                         <AiOrb state="listening" size="sm" />
                         <div className="flex-grow min-w-0">
@@ -897,7 +897,7 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
 
             {/* Speaking bar */}
             {isSpeaking && !isListening && (
-                <div className="flex-shrink-0 bg-gradient-to-r from-blue-50 via-violet-50 to-blue-50 border-t border-primary/10 px-4 py-2.5">
+                <div className="flex-shrink-0 bg-blue-50 border-t border-primary/10 px-4 py-2.5">
                     <div className="flex items-center gap-3">
                         <AiOrb state="speaking" size="sm" />
                         <span className="text-[11px] font-semibold text-primary/70">{t('ai.speaking', 'Speaking...')}</span>
@@ -917,7 +917,7 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
                 {finalQuery && !showSwipeCards && (
                     <div className="pb-2.5 border-b border-neutral-100/60">
                         <div className="flex flex-wrap items-center gap-1.5 mb-2.5">{renderFilters(finalQuery)}</div>
-                        <button type="button" onClick={handleApplyClick} className="w-full py-2.5 bg-gradient-to-r from-primary to-blue-600 text-white font-bold rounded-xl shadow-md shadow-primary/20 hover:shadow-lg active:scale-[0.98] transition-all text-sm">
+                        <button type="button" onClick={handleApplyClick} className="w-full py-2.5 bg-primary text-white font-bold rounded-xl shadow-md hover:shadow-lg active:scale-[0.98] transition-all text-sm">
                             {t('ai.proceed')} ({matchedProperties.length})
                         </button>
                     </div>
@@ -934,18 +934,18 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
                     />
                     {voiceSupported && (
                         isListening ? (
-                            <button type="button" onClick={stopListening} className="relative bg-red-500 text-white rounded-2xl p-3 hover:bg-red-600 transition-all active:scale-90 flex-shrink-0 shadow-md shadow-red-500/25" aria-label={t('search:ui.aiSearch.stopRecording', 'Stop recording')}>
+                            <button type="button" onClick={stopListening} className="relative bg-red-500 text-white rounded-2xl p-3 hover:bg-red-600 transition-all active:scale-90 flex-shrink-0 shadow-md " aria-label={t('search:ui.aiSearch.stopRecording', 'Stop recording')}>
                                 <span className="absolute inset-0 rounded-2xl bg-red-400 anim-ring-pulse opacity-30" />
                                 <StopCircleIcon className="w-5 h-5 relative z-10" />
                             </button>
                         ) : (
-                            <button type="button" onClick={startListening} disabled={isSearching} className="bg-gradient-to-br from-primary to-blue-600 text-white rounded-2xl p-3 hover:shadow-lg hover:shadow-primary/30 hover:scale-105 disabled:from-neutral-200 disabled:to-neutral-200 disabled:text-neutral-400 disabled:shadow-none transition-all duration-200 active:scale-90 flex-shrink-0 shadow-md shadow-primary/20" aria-label={t('search:ui.aiSearch.startVoiceAssistant', 'Start voice assistant')}>
+                            <button type="button" onClick={startListening} disabled={isSearching} className="bg-primary text-white rounded-2xl p-3 hover:shadow-lg disabled:text-neutral-400 disabled:shadow-none transition-all duration-200 active:scale-90 flex-shrink-0 shadow-md " aria-label={t('search:ui.aiSearch.startVoiceAssistant', 'Start voice assistant')}>
                                 <MicrophoneIcon className="w-5 h-5" />
                             </button>
                         )
                     )}
                     {!isListening && (
-                        <button type="submit" disabled={isSearching || !input.trim()} className="bg-neutral-800 text-white rounded-2xl p-3 hover:bg-neutral-900 hover:scale-105 disabled:bg-neutral-200 disabled:text-neutral-400 transition-all duration-200 active:scale-90 flex-shrink-0 shadow-sm">
+                        <button type="submit" disabled={isSearching || !input.trim()} className="bg-neutral-800 text-white rounded-2xl p-3 hover:bg-neutral-900 disabled:bg-neutral-200 disabled:text-neutral-400 transition-all duration-200 active:scale-90 flex-shrink-0 shadow-sm">
                             <PaperAirplaneIcon className="w-5 h-5" />
                         </button>
                     )}

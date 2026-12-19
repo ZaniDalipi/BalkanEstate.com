@@ -27,7 +27,7 @@ export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, pho
   if (!tel && !mail && !site) return null;
 
   return (
-    <div className="mt-10 max-w-md rounded-3xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-md">
+    <div className="mt-10 max-w-md rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-md">
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-200">
         {contact?.name ? t('story.cta.contact', 'Your contact') : t('story.cta.callUs', 'Call the sales team')}
       </p>

@@ -14,7 +14,7 @@ const FooterPartners: React.FC = () => {
                     href="https://z360-virtual-tour.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block overflow-hidden rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20"
+                    className="group block overflow-hidden rounded-xl transition-all duration-300 hover:shadow-lg "
                     title={t('ui.footer.z360VirtualToursProfessional360', 'Z360 Virtual Tours - Professional 360° Property Tours')}
                 >
                     <img

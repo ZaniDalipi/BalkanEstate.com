@@ -388,7 +388,7 @@ const MyMeasurements: React.FC<MyMeasurementsProps> = ({ userId }) => {
                     />
                     <div className="flex gap-2">
                       <button onClick={handleCancelEdit} className="flex-1 px-2 py-1 text-xs rounded bg-gray-100 hover:bg-gray-200">{t('common:cancel')}</button>
-                      <button onClick={() => handleSaveEdit(measurement.id)} className="flex-1 px-2 py-1 text-xs rounded bg-blue-600 text-white hover:bg-blue-700">{t('common:save')}</button>
+                      <button onClick={() => handleSaveEdit(measurement.id)} className="flex-1 px-2 py-1 text-xs rounded bg-primary text-white hover:bg-primary">{t('common:save')}</button>
                     </div>
                   </div>
                 ) : deletingId === measurement.id ? (

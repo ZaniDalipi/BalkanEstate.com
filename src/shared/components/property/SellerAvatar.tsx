@@ -29,7 +29,7 @@ interface SellerAvatarProps {
  */
 const SellerAvatar: React.FC<SellerAvatarProps> = ({ seller, seed, size, className = '' }) => (
   <div
-    className={`relative rounded-full overflow-hidden bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100 ${className}`}
+    className={`relative rounded-full overflow-hidden bg-blue-100 ${className}`}
     style={{ width: size, height: size }}
   >
     <UserAvatar

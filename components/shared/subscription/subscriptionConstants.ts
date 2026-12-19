@@ -53,7 +53,7 @@ export const AGENCY_AGENT_PLAN: Plan = {
   periodMonths: 1,
   features: ['30 active listings per month', 'Unlimited saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
   listingLimit: 30, // Fallback — overridden by DB Product.listingsLimit when available
-  color: 'from-emerald-500 to-teal-600',
+  color: 'bg-emerald-500',
   tier: 2,
   badge: 'Agency Member',
   badgeColor: 'emerald',
@@ -105,14 +105,14 @@ export const PLAN_TIERS: Record<string, number> = {
 export const PLAN_COLORS: Record<string, string> = {
   free: 'from-gray-400 to-gray-500',
   free_tier: 'from-gray-400 to-gray-500',
-  seller_pro_monthly: 'from-blue-500 to-indigo-600',
-  pro_monthly: 'from-blue-500 to-indigo-600',
-  seller_pro_yearly: 'from-blue-600 to-purple-700',
-  pro_yearly: 'from-blue-600 to-purple-700',
-  seller_enterprise_yearly: 'from-purple-600 to-pink-600',
-  enterprise_yearly: 'from-purple-600 to-pink-600',
-  agency_yearly: 'from-teal-500 to-emerald-600',
-  agency_agent_yearly: 'from-emerald-500 to-teal-600',
+  seller_pro_monthly: 'bg-primary',
+  pro_monthly: 'bg-primary',
+  seller_pro_yearly: 'bg-primary',
+  pro_yearly: 'bg-primary',
+  seller_enterprise_yearly: 'bg-primary',
+  enterprise_yearly: 'bg-primary',
+  agency_yearly: 'bg-teal-500',
+  agency_agent_yearly: 'bg-emerald-500',
 };
 
 // Status colors for subscription badges

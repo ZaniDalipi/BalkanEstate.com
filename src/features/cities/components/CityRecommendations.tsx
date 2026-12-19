@@ -294,7 +294,7 @@ const CityRecommendations: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           {/* Market Intelligence Card */}
           {cities.length > 0 && (
-            <div className="mb-8 p-5 bg-gradient-to-r from-violet-50 to-fuchsia-50 rounded-2xl border border-violet-200 shadow-sm backdrop-blur-sm">
+            <div className="mb-8 p-5 bg-blue-50 rounded-2xl border border-violet-200 shadow-sm backdrop-blur-sm">
               <div className="flex items-start gap-4">
                 <SoftIcon name="chart" className="w-12 h-12 flex-shrink-0" />
                 <div>

@@ -788,7 +788,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                   }}
                 />
                 {/* Generated video badge */}
-                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-gradient-to-r from-primary to-primary-dark backdrop-blur-sm text-white font-semibold px-3 py-1.5 rounded-full text-xs">
+                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-primary backdrop-blur-sm text-white font-semibold px-3 py-1.5 rounded-full text-xs">
                   <SoftIcon name="video" className="w-5 h-5" />
                   <span>{t('property:gallery.propertyShowcase', 'Property Showcase')}</span>
                 </div>
@@ -933,7 +933,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                     href={externalVideoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-primary-dark text-white font-medium rounded-lg hover:shadow-lg transition-shadow"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-medium rounded-lg hover:shadow-lg transition-shadow"
                   >
                     {t('property:gallery.openVideo', 'Open Video')}
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1017,7 +1017,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                 {videoEnded && property.virtualTour360Url && (
                   <button
                     onClick={(e) => { e.stopPropagation(); onNavigateTo3DTour?.(); }}
-                    className="flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-pink-500 text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg hover:scale-105 active:scale-95 transition-all animate-pulse hover:animate-none"
+                    className="flex items-center gap-1.5 bg-primary text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg active:scale-95 transition-all animate-pulse hover:animate-none"
                   >
                     <SoftIcon name="tour360" className="w-5 h-5 flex-shrink-0" />
                     <span>{t('property:gallery.enter3DTour', 'Enter 3D Tour')}</span>
@@ -1027,7 +1027,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                   <button
                     onClick={(e) => { e.stopPropagation(); onView3DMap(); }}
                     aria-label={t('property:gallery.view3DMap', '3D Location Map')}
-                    className="flex items-center gap-1.5 whitespace-nowrap bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg hover:scale-105 active:scale-95 transition-all"
+                    className="flex items-center gap-1.5 whitespace-nowrap bg-primary text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg active:scale-95 transition-all"
                   >
                     <SoftIcon name="cube" className="w-5 h-5 flex-shrink-0" />
                     <span>{t('property:gallery.view3DMap', '3D Location Map')}</span>

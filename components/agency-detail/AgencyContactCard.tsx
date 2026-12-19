@@ -34,7 +34,7 @@ const AgencyContactCard: React.FC<AgencyContactCardProps> = ({
             href={`tel:${phone}`}
             className="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-100 hover:border-primary/30 hover:shadow-md transition-all group"
           >
-            <SoftIcon name="phone" className="w-10 h-10 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+            <SoftIcon name="phone" className="w-10 h-10 flex-shrink-0 transition-transform duration-300" />
             <div>
               <div className="text-xs text-slate-400 font-medium">{t('agencies.contact.phone')}</div>
               <span className="font-semibold text-slate-700 group-hover:text-primary transition-colors">
@@ -48,7 +48,7 @@ const AgencyContactCard: React.FC<AgencyContactCardProps> = ({
             href={`mailto:${email}`}
             className="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-100 hover:border-primary/30 hover:shadow-md transition-all group"
           >
-            <SoftIcon name="envelope" className="w-10 h-10 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+            <SoftIcon name="envelope" className="w-10 h-10 flex-shrink-0 transition-transform duration-300" />
             <div>
               <div className="text-xs text-slate-400 font-medium">{t('agencies.contact.email')}</div>
               <span className="font-semibold text-slate-700 group-hover:text-primary transition-colors">

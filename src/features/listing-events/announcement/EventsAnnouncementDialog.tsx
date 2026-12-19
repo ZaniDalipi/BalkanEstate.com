@@ -89,7 +89,7 @@ const EventsAnnouncementDialog: React.FC<{ user: ListingOwner | null | undefined
               {t('listingEvents.announce.body', { defaultValue: 'Pick a date when buyers can drop by, or the date your home goes to auction. It shows on your listing, in search and on the map, and people who saved your home are told. Both are optional.' })}
             </p>
             <div className="mt-5 flex flex-col gap-2">
-              <button ref={primaryRef} type="button" onClick={goToListings} className={`${BTN} bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500`}>
+              <button ref={primaryRef} type="button" onClick={goToListings} className={`${BTN} bg-primary text-white hover:bg-primary focus-visible:ring-emerald-500`}>
                 {t('listingEvents.announce.cta', { defaultValue: 'Add one to a listing' })}
               </button>
               <button type="button" onClick={hideForVisit} className={`${BTN} border border-neutral-300 text-neutral-800 hover:bg-neutral-50 focus-visible:ring-neutral-400`}>

@@ -64,13 +64,13 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
         <Animated variant="fadeInUp" delay={0} className={`relative order-1 lg:order-1 pt-4 lg:-translate-y-4 ${isPlanDisabled(proYearlyProduct.productId) && !isActivePlan(proYearlyProduct.productId) ? 'opacity-40 blur-[1px] pointer-events-none select-none' : ''}`}>
         {/* Badge - Outside the card */}
         <div className="absolute -top-0 left-1/2 -translate-x-1/2 z-20">
-          <span className="inline-flex items-center gap-1.5 bg-gradient-to-r from-red-500 to-rose-600 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 bg-red-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
             <SoftIcon name="sparkles" className="w-4 h-4" />
             {t('pricing:badges.mostPopular', 'MOST POPULAR')}
           </span>
         </div>
 
-        <div className="rounded-3xl p-6 sm:p-8 flex flex-col bg-gradient-to-br from-emerald-50 via-white to-cyan-50 border-2 border-emerald-400 shadow-xl h-full">
+        <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-emerald-50 border-2 border-emerald-400 shadow-xl h-full">
           <div className="text-center pt-2">
             <h3 className="text-2xl font-bold text-gray-900">{proYearlyProduct.name}</h3>
             <p className="mt-2 text-sm text-gray-600">{proYearlyProduct.description || 'Best value for serious sellers'}</p>
@@ -124,7 +124,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
             className={`w-full mt-8 py-4 rounded-xl font-bold transition-all duration-300 text-base ${
               isPlanDisabled(proYearlyProduct.productId)
                 ? 'bg-gray-200 text-gray-500 cursor-not-allowed shadow-none'
-                : 'text-white bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 shadow-lg hover:shadow-xl press-effect'
+                : 'text-white bg-primary hover:bg-primary-dark shadow-lg hover:shadow-xl press-effect'
             }`}
           >
             {isActivePlan(proYearlyProduct.productId)
@@ -139,7 +139,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
     {/* Pro Monthly */}
     {proMonthlyProduct && (
       <Animated variant="fadeInUp" delay={100} className={`relative order-2 lg:order-2 pt-4 ${isPlanDisabled(proMonthlyProduct.productId) && !isActivePlan(proMonthlyProduct.productId) ? 'opacity-40 blur-[1px] pointer-events-none select-none' : ''}`}>
-        <div className="rounded-3xl p-6 sm:p-8 flex flex-col bg-white border border-gray-200 shadow-lg h-full">
+        <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-white border border-gray-200 shadow-lg h-full">
           <div className="text-center pt-2">
             <h3 className="text-2xl font-bold text-gray-900">{proMonthlyProduct.name}</h3>
             <p className="mt-2 text-sm text-gray-600">{proMonthlyProduct.description || 'Great for getting started'}</p>

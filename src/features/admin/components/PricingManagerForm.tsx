@@ -52,7 +52,7 @@ const PricingManagerForm: React.FC<PricingManagerFormProps> = ({
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
-        <div className="flex items-center justify-between p-6 border-b bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+        <div className="flex items-center justify-between p-6 border-b bg-primary text-white">
           <h3 className="text-xl font-bold flex items-center gap-2">
             <SoftIcon name="pencil" className="w-6 h-6 flex-shrink-0" />
             {t('admin:pricing.editProduct', 'Edit Product')}

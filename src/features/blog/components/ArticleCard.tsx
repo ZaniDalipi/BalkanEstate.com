@@ -12,13 +12,13 @@ const COUNTRY_FLAGS: Record<string, string> = {
 };
 
 const CATEGORY_COLORS: Record<string, { pill: string; accent: string }> = {
-  market:      { pill: 'bg-slate-100 text-slate-700',    accent: 'from-slate-400 to-slate-600' },
-  investment:  { pill: 'bg-emerald-100 text-emerald-700', accent: 'from-emerald-400 to-teal-500' },
-  regulation:  { pill: 'bg-amber-100 text-amber-700',    accent: 'from-amber-400 to-orange-500' },
-  development: { pill: 'bg-violet-100 text-violet-700',  accent: 'from-violet-400 to-purple-500' },
-  tourism:     { pill: 'bg-rose-100 text-rose-700',      accent: 'from-rose-400 to-pink-500' },
-  guide:       { pill: 'bg-blue-100 text-blue-700',      accent: 'from-blue-400 to-indigo-500' },
-  lifestyle:   { pill: 'bg-pink-100 text-pink-700',      accent: 'from-pink-400 to-rose-500' },
+  market:      { pill: 'bg-slate-100 text-slate-700',    accent: 'bg-slate-500' },
+  investment:  { pill: 'bg-emerald-100 text-emerald-700', accent: 'bg-emerald-500' },
+  regulation:  { pill: 'bg-amber-100 text-amber-700',    accent: 'bg-amber-500' },
+  development: { pill: 'bg-violet-100 text-violet-700',  accent: 'bg-primary' },
+  tourism:     { pill: 'bg-rose-100 text-rose-700',      accent: 'bg-rose-500' },
+  guide:       { pill: 'bg-blue-100 text-blue-700',      accent: 'bg-primary' },
+  lifestyle:   { pill: 'bg-pink-100 text-pink-700',      accent: 'bg-primary' },
 };
 
 interface ArticleCardProps {
@@ -111,7 +111,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
     ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
     : '';
 
-  const cat = CATEGORY_COLORS[article.category] ?? { pill: 'bg-neutral-100 text-neutral-700', accent: 'from-slate-400 to-slate-600' };
+  const cat = CATEGORY_COLORS[article.category] ?? { pill: 'bg-neutral-100 text-neutral-700', accent: 'bg-slate-500' };
   const flag = article.country ? COUNTRY_FLAGS[article.country] : '';
 
   return (
@@ -119,7 +119,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
     <div
       ref={cardRef}
       className={cn(
-        'group relative rounded-3xl bg-white w-full cursor-pointer',
+        'group relative rounded-2xl bg-white w-full cursor-pointer',
         'shadow-[8px_8px_20px_rgba(0,0,0,0.08),-8px_-8px_20px_rgba(255,255,255,0.9)]',
         'transition-[opacity,transform,box-shadow] duration-700',
         'hover:shadow-[14px_14px_28px_rgba(0,0,0,0.12),-14px_-14px_28px_rgba(255,255,255,1)]',
@@ -131,7 +131,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
       {/* Inner tilt wrapper — JS transform lives here, isolated from image */}
       <div
         ref={tiltRef}
-        className="rounded-3xl overflow-hidden"
+        className="rounded-2xl overflow-hidden"
         onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -139,12 +139,12 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
       {/* Cover image — LinkedIn 1200x628 (1.91:1) */}
       <div className={cn(
         'aspect-[1200/628] relative overflow-hidden',
-        !article.coverImageUrl || imgError ? `bg-gradient-to-br ${cat.accent}` : '',
+        !article.coverImageUrl || imgError ? `${cat.accent}` : '',
       )}>
         {article.coverImageUrl && !imgError ? (
           <>
             {!imgLoaded && (
-              <div className={`absolute inset-0 bg-gradient-to-br ${cat.accent} opacity-40 animate-pulse`} />
+              <div className={`absolute inset-0 ${cat.accent} opacity-40 animate-pulse`} />
             )}
             <img
               ref={imgRef}
@@ -295,12 +295,12 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
       {/* Glare overlay */}
       <div
         ref={glareRef}
-        className="pointer-events-none absolute inset-0 rounded-3xl z-20"
+        className="pointer-events-none absolute inset-0 rounded-2xl z-20"
         style={{ opacity: 0 }}
       />
 
       {/* Hover border */}
-      <div className="absolute inset-0 rounded-3xl border border-blue-200/0 group-hover:border-blue-200/80 transition-colors duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-2xl border border-blue-200/0 group-hover:border-blue-200/80 transition-colors duration-500 pointer-events-none" />
       </div>{/* end tilt wrapper */}
     </div>
   );

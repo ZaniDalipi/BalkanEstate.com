@@ -186,7 +186,7 @@ const Map3DControls: React.FC<Map3DControlsProps> = ({
                style={{ minWidth: '72px' }}>
 
             {/* FLOOR badge */}
-            <div className="bg-gradient-to-r from-violet-600 to-purple-500 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
+            <div className="bg-primary text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
               {t('property:floorIndicator.title', 'Floor')}
             </div>
 
@@ -219,7 +219,7 @@ const Map3DControls: React.FC<Map3DControlsProps> = ({
 
             {/* Floor number */}
             <div className="flex flex-col items-center -mt-1">
-              <span className="text-xl sm:text-2xl font-black text-white leading-none">{floorNumber}</span>
+              <span className="text-xl sm:text-2xl font-bold text-white leading-none">{floorNumber}</span>
               <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium mt-0.5">
                 {t('property:floorIndicator.ofFloors', 'of {{total}} floors', { total: totalFloors })}
               </span>
@@ -230,7 +230,7 @@ const Map3DControls: React.FC<Map3DControlsProps> = ({
               <button
                 onClick={handleEnterBuilding}
                 disabled={isEnteringBuilding}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white text-[10px] sm:text-xs font-bold rounded-lg shadow-md transition-all disabled:opacity-70"
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-primary hover:bg-primary-dark text-white text-[10px] sm:text-xs font-bold rounded-lg shadow-md transition-all disabled:opacity-70"
               >
                 {isEnteringBuilding ? (
                   <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -300,7 +300,7 @@ const Map3DControls: React.FC<Map3DControlsProps> = ({
               </>
             ) : (
               <>
-                <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center bg-white/95 rounded-full border-2 border-emerald-400 shadow-lg group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center bg-white/95 rounded-full border-2 border-emerald-400 shadow-lg transition-transform">
                   <SoftIcon name="tour360" className="w-9 h-9 sm:w-10 sm:h-10" />
                 </div>
                 <span className="text-[10px] sm:text-xs text-white font-bold">{t('property:virtualTour.tourButton', '360° Tour')}</span>

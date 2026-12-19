@@ -729,9 +729,9 @@ const wrapIconWithEntrance = (icon: L.DivIcon, index: number, total: number): L.
 // Tier badge configurations for popup
 // Premium = Gold (1st), Highlight = Light Blue (2nd), Featured = Dark Purple (3rd)
 const POPUP_TIER_CONFIG: Record<string, { bg: string; border: string; icon: SoftIconName }> = {
-  premium: { bg: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-400', border: 'border-amber-400', icon: 'crown' },
-  highlight: { bg: 'bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-400', border: 'border-sky-400', icon: 'diamond' },
-  featured: { bg: 'bg-gradient-to-r from-violet-600 via-purple-500 to-violet-400', border: 'border-violet-500', icon: 'star' },
+  premium: { bg: 'bg-amber-500', border: 'border-amber-400', icon: 'crown' },
+  highlight: { bg: 'bg-primary', border: 'border-sky-400', icon: 'diamond' },
+  featured: { bg: 'bg-primary', border: 'border-violet-500', icon: 'star' },
   standard: { bg: 'bg-gradient-to-r from-gray-500 to-gray-600', border: 'border-gray-300', icon: 'sparkles' },
 };
 
@@ -887,8 +887,8 @@ const PropertyPopup: React.FC<{
           <div className="flex items-center justify-between mb-1.5">
             <span className={`font-bold px-2 py-0.5 rounded-md text-sm shadow-sm text-white ${
               priceInfo.hasReduction
-                ? 'bg-gradient-to-r from-green-600 to-emerald-600'
-                : 'bg-gradient-to-r from-primary to-primary-dark'
+                ? 'bg-green-600'
+                : 'bg-primary'
             }`}>
               {formatPrice(priceInfo.currentPrice, property.country)}
               {isRental && <span className="text-[9px] font-normal opacity-80">/{property.rentPeriod === 'weekly' ? t('common:wk', 'wk') : property.rentPeriod === 'daily' ? t('common:day', 'day') : t('common:mo', 'mo')}</span>}

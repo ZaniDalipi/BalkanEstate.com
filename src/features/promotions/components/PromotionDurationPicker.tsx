@@ -53,9 +53,9 @@ const PromotionDurationPicker: React.FC<PromotionDurationPickerProps> = ({
 
           // Dynamic border and background colors based on tier for extension mode
           const durationStyle = isExtension && isSelected
-            ? `${extStyle.selectedBorder} bg-gradient-to-br ${extStyle.selectedBg} shadow-md`
+            ? `${extStyle.selectedBorder} ${extStyle.selectedBg} shadow-md`
             : isSelected
-              ? 'border-primary bg-gradient-to-br from-primary/10 to-primary/5 shadow-md'
+              ? 'border-primary bg-primary/10 shadow-md'
               : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50';
 
           return (

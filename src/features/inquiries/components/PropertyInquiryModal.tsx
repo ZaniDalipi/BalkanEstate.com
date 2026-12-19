@@ -154,7 +154,7 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
           onClick={e => e.stopPropagation()}
         >
         {/* Header */}
-        <div className="bg-gradient-to-r from-primary to-primary-dark p-4 flex items-center justify-between sticky top-0 z-10">
+        <div className="bg-primary p-4 flex items-center justify-between sticky top-0 z-10">
           <div>
             <h2 className="text-lg font-bold text-white">
               {t('property:inquiry.title', 'Send Inquiry')}

@@ -70,7 +70,7 @@ const MarketReportModal: React.FC<MarketReportModalProps> = ({
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
                 {/* Header */}
-                <div className="p-5 border-b border-gray-200 flex items-center justify-between bg-gradient-to-r from-blue-600 to-indigo-600 rounded-t-2xl">
+                <div className="p-5 border-b border-gray-200 flex items-center justify-between bg-primary rounded-t-2xl">
                     <div>
                         <h2 className="text-lg font-bold text-white">
                             {t('profilePage.marketReport.title', 'Market Report')}
@@ -217,7 +217,7 @@ const MarketReportModal: React.FC<MarketReportModalProps> = ({
                             {/* Contact CTA */}
                             <button
                                 onClick={onContactAgent}
-                                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-sm hover:shadow-md"
+                                className="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-sm hover:shadow-md"
                             >
                                 {t('profilePage.marketReport.personalizedReport', { name: agentName, defaultValue: 'Get a personalized report from {{name}}' })}
                             </button>

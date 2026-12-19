@@ -14,7 +14,7 @@ const FooterContact: React.FC = () => {
     const { t } = useTranslation('footer');
     return (
         <div className="min-w-0">
-            <FooterHeading accent="from-purple-500 to-pink-500">{t('sections.contact', 'Get In Touch')}</FooterHeading>
+            <FooterHeading accent="bg-primary">{t('sections.contact', 'Get In Touch')}</FooterHeading>
             <ul className="space-y-2 @xl:space-y-3">
                 <li>
                     <a href={`mailto:${CONTACT_CONFIG.email.contact}`} className={LINK}>

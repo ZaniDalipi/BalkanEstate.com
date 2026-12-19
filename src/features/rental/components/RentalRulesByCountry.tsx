@@ -57,7 +57,7 @@ const RentalRulesByCountry: React.FC<RentalRulesByCountryProps> = ({ country }) 
 
   return (
     <div className="relative bg-white/70 backdrop-blur-xl p-5 sm:p-6 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-50/30 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-amber-50/30 pointer-events-none" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
       <div className="relative">

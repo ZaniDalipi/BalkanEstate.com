@@ -53,7 +53,7 @@ interface StatCardProps {
 const StatCard: React.FC<StatCardProps> = ({ label, value, sub, color }) => (
   <div className="bg-white rounded-xl border border-neutral-100 px-3 py-3 sm:px-4">
     <p className="text-[10px] sm:text-xs uppercase tracking-wider text-neutral-400 font-semibold mb-0.5">{label}</p>
-    <p className={`text-sm sm:text-base font-black ${color ?? 'text-neutral-900'}`}>{value}</p>
+    <p className={`text-sm sm:text-base font-bold ${color ?? 'text-neutral-900'}`}>{value}</p>
     {sub && <p className="text-[10px] sm:text-xs text-neutral-400 mt-0.5">{sub}</p>}
   </div>
 );
@@ -200,7 +200,7 @@ const PriceTrendChart: React.FC<PriceTrendChartProps> = ({ entries }) => {
           style={{ left: `${(hovered.x / W) * 100}%`, top: 8, transform: 'translateX(-50%)' }}
         >
           <p className="font-bold">{fmtDate(hovered.entry.changedAt, locale)}</p>
-          <p className="text-base font-black mt-0.5">{fmtEur(hovered.entry.price, locale)}</p>
+          <p className="text-base font-bold mt-0.5">{fmtEur(hovered.entry.price, locale)}</p>
           {hovered.entry.previousPrice != null && (
             <p className={`text-[11px] mt-0.5 ${hovered.entry.changeType === 'increase' ? 'text-green-400' : hovered.entry.changeType === 'decrease' ? 'text-red-400' : 'text-neutral-400'}`}>
               {hovered.entry.changeType === 'increase' ? '▲' : hovered.entry.changeType === 'decrease' ? '▼' : '●'}{' '}
@@ -328,7 +328,7 @@ const PriceIntervalsSection: React.FC<PriceIntervalsProps> = ({ intervals, curre
                 </p>
               </div>
               <div className="text-right flex-shrink-0 ml-4">
-                <p className={`text-base font-black ${isActive ? 'text-primary' : 'text-neutral-700'}`}>
+                <p className={`text-base font-bold ${isActive ? 'text-primary' : 'text-neutral-700'}`}>
                   {fmtEur(iv.price, locale)}<span className="text-xs font-normal text-neutral-500">{t('property:priceHistorySection.perMonth', '/mo')}</span>
                 </p>
                 {isActive && (

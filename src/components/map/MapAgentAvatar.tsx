@@ -26,19 +26,19 @@ interface MapAgentAvatarProps {
 const TIER_CONFIG: Record<string, { color: string; gradient: string; icon: SoftIconName; label: string }> = {
   premium: {
     color: '#FFB800',
-    gradient: 'from-amber-500 via-yellow-400 to-orange-400',
+    gradient: 'bg-amber-500',
     icon: 'crown',
     label: 'Premium'
   },
   highlight: {
     color: '#0EA5E9',
-    gradient: 'from-sky-500 via-sky-400 to-cyan-400',
+    gradient: 'bg-primary',
     icon: 'diamond',
     label: 'Highlight'
   },
   featured: {
     color: '#7C3AED',
-    gradient: 'from-violet-600 via-purple-500 to-violet-400',
+    gradient: 'bg-primary',
     icon: 'star',
     label: 'Featured'
   },
@@ -146,7 +146,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
           }}
         >
           {/* Header with gradient - more compact on mobile */}
-          <div className={`bg-gradient-to-r ${tierConfig.gradient} px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between`}>
+          <div className={`${tierConfig.gradient} px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between`}>
             <div className="flex items-center gap-1.5 sm:gap-2">
               <div className="w-6 h-6 sm:w-7 sm:h-7 bg-white/95 rounded-full flex items-center justify-center">
                 <SoftIcon name={tierConfig.icon} className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -178,7 +178,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
                 decoding="async"
                 width={384}
                 height={256}
-                className="w-full h-16 sm:h-20 md:h-24 object-cover transition-transform duration-500 group-hover:scale-110"
+                className="w-full h-16 sm:h-20 md:h-24 object-cover transition-transform duration-500 "
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -286,7 +286,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
             </span>
             <button
               onClick={handleViewProperty}
-              className={`text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded text-white bg-gradient-to-r ${tierConfig.gradient} hover:opacity-90 active:scale-95 transition-all touch-manipulation min-h-[28px]`}
+              className={`text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded text-white ${tierConfig.gradient} hover:opacity-90 active:scale-95 transition-all touch-manipulation min-h-[28px]`}
             >
               {t('property:map.popup.viewDetails')}
             </button>

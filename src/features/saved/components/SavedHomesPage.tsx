@@ -234,7 +234,7 @@ const SavedPropertiesPage: React.FC = () => {
               </div>
             </div>
             <div className="relative z-10">
-              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-100 to-rose-100 flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
                 <HeartIcon className="w-10 h-10 text-pink-400" />
               </div>
               <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.noSaved')}</h3>
@@ -297,7 +297,7 @@ const SavedPropertiesPage: React.FC = () => {
             </div>
           </div>
           <div className="relative z-10">
-            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-100 to-indigo-100 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
               <UsersIcon className="w-10 h-10 text-purple-400" />
             </div>
             <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.agents.noSaved')}</h3>
@@ -395,7 +395,7 @@ const SavedPropertiesPage: React.FC = () => {
             </div>
           </div>
           <div className="relative z-10">
-            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-fuchsia-100 to-purple-100 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
               <BuildingOfficeIcon className="w-10 h-10 text-fuchsia-400" />
             </div>
             <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.agencies.noSaved', 'No Saved Agencies')}</h3>

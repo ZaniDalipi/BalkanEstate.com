@@ -130,7 +130,7 @@ const AiAnalyzingAnimation: React.FC<AiAnalyzingAnimationProps> = ({ isOfferGame
                 {bots.map(bot => (
                     <div
                         key={bot.id}
-                        className="absolute w-12 h-12 bg-white rounded-full shadow-lg border-2 border-primary-light flex items-center justify-center cursor-grab active:cursor-grabbing hover:scale-110 transition-transform"
+                        className="absolute w-12 h-12 bg-white rounded-full shadow-lg border-2 border-primary-light flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform"
                         style={{ transform: `translate(${bot.x}px, ${bot.y}px)`, userSelect: 'none' }}
                         onMouseDown={(e) => handleMouseDown(bot.id, e)}
                     >
@@ -147,7 +147,7 @@ const AiAnalyzingAnimation: React.FC<AiAnalyzingAnimationProps> = ({ isOfferGame
             {isOfferGame && gameButtonVisible && (
                 <button 
                     onClick={handleClaimDiscount} 
-                    className="mt-6 px-8 py-3 bg-secondary text-white font-bold rounded-lg shadow-lg hover:bg-opacity-90 transition-transform hover:scale-105 animate-fade-in"
+                    className="mt-6 px-8 py-3 bg-secondary text-white font-bold rounded-lg shadow-lg hover:bg-opacity-90 transition-transform animate-fade-in"
                 >
                     {t('seller:ui.aiAnalyzingAnimation.revealMyDiscount', 'Reveal My Discount!')}
                 </button>

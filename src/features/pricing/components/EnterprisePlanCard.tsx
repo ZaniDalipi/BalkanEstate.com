@@ -37,16 +37,14 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
     >
       {/* Badge - Outside the card to prevent clipping */}
       <div className="absolute -top-0 left-1/2 -translate-x-1/2 z-20">
-        <span className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 bg-amber-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
           <SoftIcon name="users" className="w-4 h-4" />
           {t('pricing:badges.bestForTeams', 'BEST FOR TEAMS')}
         </span>
       </div>
 
-      <div className="rounded-3xl p-6 sm:p-8 flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white shadow-2xl h-full relative overflow-hidden">
+      <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white shadow-2xl h-full relative overflow-hidden">
         {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="text-center pt-2 relative z-10">
           <div className="flex items-center justify-center gap-2">
@@ -102,7 +100,7 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
           className={`w-full mt-8 py-4 rounded-xl font-bold transition-all duration-300 text-base relative z-10 ${
             disabled
               ? 'bg-gray-600 text-gray-400 cursor-not-allowed shadow-none'
-              : 'text-slate-900 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 shadow-lg hover:shadow-xl press-effect'
+              : 'text-slate-900 bg-primary hover:bg-primary-dark shadow-lg hover:shadow-xl press-effect'
           }`}
         >
           {active

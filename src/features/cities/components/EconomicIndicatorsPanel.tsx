@@ -27,7 +27,7 @@ const IndicatorCard: React.FC<IndicatorCardProps> = ({ label, value, trend, colo
       <SoftIcon name={icon} className="w-5 h-5 flex-shrink-0" />
       <span className="text-[10px] text-neutral-500 font-semibold uppercase tracking-wider">{label}</span>
     </div>
-    <div className={`text-lg font-black ${color} flex items-center gap-1`}>
+    <div className={`text-lg font-bold ${color} flex items-center gap-1`}>
       {trend === 'up' && <SoftIcon name="trendUp" className="w-5 h-5" />}
       {trend === 'down' && <SoftIcon name="trendDown" className="w-5 h-5" />}
       {value}

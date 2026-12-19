@@ -56,7 +56,7 @@ const VideoCard: React.FC<{ item: HowItWorksContent; onClick: () => void }> = ({
         <video src={item.url} className="w-full h-full object-cover" muted playsInline preload="metadata" />
       )}
       <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
-        <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+        <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform">
           <svg className="w-4 h-4 text-slate-800 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
         </div>
       </div>
@@ -194,7 +194,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
               className="text-2xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight"
             >
               {t('home:showcase.title')}{' '}
-              <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+              <span className="text-primary">
                 {t('home:showcase.titleHighlight')}
               </span>
             </motion.h2>

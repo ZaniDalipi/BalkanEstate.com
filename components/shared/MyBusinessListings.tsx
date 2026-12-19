@@ -17,31 +17,9 @@ import { paths } from '@/src/app/router/paths';
 import { useAppContext } from '@/context/AppContext';
 import BusinessDraftsSection from '@/src/features/business-directory/components/drafts/BusinessDraftsSection';
 import { useBusinessDrafts } from '@/src/features/business-directory/components/drafts/useBusinessDrafts';
+import { categoryGradient } from '@/src/features/business-directory/utils/categoryStyle';
 
 const EditBusinessListingForm = lazy(() => import('@/src/features/business-directory/components/EditBusinessListingForm'));
-
-const CATEGORY_GRADIENTS: Record<string, string> = {
-  construction: 'from-amber-500 to-orange-600',
-  renovation: 'from-blue-500 to-cyan-600',
-  cleaning: 'from-emerald-400 to-teal-600',
-  moving: 'from-purple-500 to-indigo-600',
-  interior_design: 'from-pink-500 to-rose-600',
-  architecture: 'from-slate-500 to-zinc-700',
-  plumbing: 'from-sky-500 to-blue-600',
-  electrical: 'from-yellow-500 to-amber-600',
-  landscaping: 'from-green-500 to-emerald-700',
-  security: 'from-red-500 to-rose-700',
-  real_estate_law: 'from-indigo-500 to-violet-700',
-  insurance: 'from-cyan-500 to-blue-700',
-  home_inspection: 'from-orange-400 to-red-600',
-  pest_control: 'from-lime-500 to-green-700',
-  painting: 'from-fuchsia-500 to-purple-700',
-  roofing: 'from-stone-500 to-neutral-700',
-  hvac: 'from-blue-400 to-indigo-600',
-  furniture: 'from-amber-400 to-yellow-600',
-  appliances: 'from-gray-500 to-slate-700',
-  other: 'from-primary to-blue-600',
-};
 
 const MyBusinessListings: React.FC = () => {
   const { t } = useTranslation(['businessDirectory', 'account']);
@@ -175,7 +153,7 @@ const MyBusinessListings: React.FC = () => {
         </div>
         <button
           onClick={handleCreateNew}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary to-blue-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all flex-shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all flex-shrink-0"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -198,7 +176,7 @@ const MyBusinessListings: React.FC = () => {
           </p>
           <button
             onClick={handleCreateNew}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -240,7 +218,7 @@ interface BusinessListingCardProps {
 
 const BusinessListingCard: React.FC<BusinessListingCardProps> = ({ listing, onView, onEdit, onDelete, hasDraft = false }) => {
   const { t } = useTranslation('businessDirectory');
-  const gradient = CATEGORY_GRADIENTS[listing.category] || CATEGORY_GRADIENTS.other;
+  const gradient = categoryGradient(listing.category);
   const isIndividual = listing.listingType === 'individual';
 
   return (
@@ -252,7 +230,7 @@ const BusinessListingCard: React.FC<BusinessListingCardProps> = ({ listing, onVi
       onKeyDown={(e) => { if (e.key === 'Enter') onView(listing); }}
     >
       {/* Banner strip */}
-      <div className={`h-20 sm:h-24 bg-gradient-to-r ${gradient} relative overflow-hidden`}>
+      <div className={`h-20 sm:h-24 ${gradient} relative overflow-hidden`}>
         {listing.bannerUrl && (
           <img src={optimizeImageUrl(listing.bannerUrl, { width: 640 }) || listing.bannerUrl} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
         )}
@@ -289,7 +267,7 @@ const BusinessListingCard: React.FC<BusinessListingCardProps> = ({ listing, onVi
         </div>
 
         {/* Logo - overlapping banner */}
-        <div className={`absolute -bottom-5 left-4 w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-[3px] border-white shadow-lg bg-gradient-to-br ${gradient}`}>
+        <div className={`absolute -bottom-5 left-4 w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-[3px] border-white shadow-lg ${gradient}`}>
           {listing.logoUrl ? (
             <img src={optimizeImageUrl(listing.logoUrl, { width: 240 }) || listing.logoUrl} alt={listing.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
           ) : (

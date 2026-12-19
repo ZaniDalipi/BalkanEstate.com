@@ -111,9 +111,6 @@ const Onboarding: React.FC = () => {
       >
         {/* Soft ambient blobs */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-30 blur-3xl" style={{ background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)' }} />
-          <div className="absolute top-1/3 -left-24 w-80 h-80 rounded-full opacity-25 blur-3xl" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%)' }} />
-          <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full opacity-20 blur-3xl" style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)' }} />
         </div>
 
         {/* Content */}
@@ -182,14 +179,14 @@ const Onboarding: React.FC = () => {
                     srcSet={ONBOARDING_IMAGES.buyCard.srcSet}
                     sizes="(max-width: 768px) calc(100vw - 80px), 400px"
                     alt={ONBOARDING_IMAGES.buyCard.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 "
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   <div
-                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform group-hover:scale-105"
+                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform "
                     style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
                   >
                     <SearchIcon className="w-5 h-5 text-primary" />
@@ -239,13 +236,13 @@ const Onboarding: React.FC = () => {
                     srcSet={ONBOARDING_IMAGES.sellCard.srcSet}
                     sizes="(max-width: 768px) calc(100vw - 80px), 400px"
                     alt={ONBOARDING_IMAGES.sellCard.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 "
                     loading="lazy"
                     decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   <div
-                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform group-hover:scale-105"
+                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform "
                     style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
                   >
                     <HomeIcon className="w-5 h-5 text-neutral-700" />

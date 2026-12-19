@@ -136,7 +136,7 @@ const AgencyPodiumCard: React.FC<{
           {rank > 0 && gap > 0 && (
             <div style={{
               position: 'absolute', bottom: '6px', right: '8px',
-              background: 'linear-gradient(135deg, #ff6b35, #e8320a)',
+              background: '#e8320a',
               color: '#fff', fontSize: '0.55rem', fontWeight: 700,
               padding: '2px 6px', borderRadius: '999px',
               letterSpacing: '0.02em',
@@ -415,7 +415,7 @@ const TopAgenciesSection: React.FC = () => {
         <div className="flex justify-center gap-4 px-4" style={{ maxWidth: '860px', margin: '0 auto' }}>
           {[0, 1, 2].map((i) => (
             <div key={i} className="flex-1 flex flex-col items-center animate-pulse">
-              <div className="w-full max-w-[230px] rounded-3xl bg-white/80 overflow-hidden">
+              <div className="w-full max-w-[230px] rounded-2xl bg-white/80 overflow-hidden">
                 <div className="h-16 bg-slate-200" />
                 <div className="p-4 text-center">
                   <div className="w-12 h-12 rounded-2xl bg-slate-200 mx-auto -mt-8 mb-3" />

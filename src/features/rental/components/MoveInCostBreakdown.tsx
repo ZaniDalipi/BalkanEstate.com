@@ -91,7 +91,7 @@ const MoveInCostBreakdown: React.FC<MoveInCostBreakdownProps> = ({ property }) =
         <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
             <button
                 onClick={() => setShowDetails(!showDetails)}
-                className="w-full px-4 py-3 bg-gradient-to-r from-violet-50 to-purple-50 border-b border-violet-100 flex items-center justify-between"
+                className="w-full px-4 py-3 bg-blue-50 border-b border-violet-100 flex items-center justify-between"
             >
                 <div className="flex items-center gap-2">
                     <SoftIcon name="cash" className="w-7 h-7 flex-shrink-0" />

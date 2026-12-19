@@ -130,18 +130,18 @@ const PromotedPropertyCard: React.FC<PromotedPropertyCardProps> = ({
         : 'border-gray-200';
 
   const progressBarClass = tier === 'premium'
-    ? 'bg-gradient-to-r from-amber-500 to-yellow-400'
+    ? 'bg-amber-500'
     : tier === 'highlight'
-      ? 'bg-gradient-to-r from-sky-500 to-cyan-400'
+      ? 'bg-primary'
       : tier === 'featured'
-        ? 'bg-gradient-to-r from-violet-600 to-purple-500'
+        ? 'bg-primary'
         : 'bg-gray-500';
 
   return (
     <div className={`bg-white rounded-xl border-2 ${borderClass} hover:shadow-lg transition-all duration-300 overflow-hidden`}>
       {/* Pending Auto-Extend Banner */}
       {promotion?.autoExtendStatus === 'pending' && promotion?.autoExtendCheckoutUrl && (
-        <div className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-4 py-2 flex items-center justify-between">
+        <div className="bg-primary text-white px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <SoftIcon name="refresh" className="w-6 h-6 flex-shrink-0" />
             <span className="text-sm font-semibold">{t('promotionCard.autoExtendReady', 'Auto-extend ready! Complete payment to extend.')}</span>
@@ -157,7 +157,7 @@ const PromotedPropertyCard: React.FC<PromotedPropertyCardProps> = ({
 
       {/* Expiring Soon Banner */}
       {isExpiringSoon && !isExpired && promotion?.autoExtendStatus !== 'pending' && (
-        <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-2 flex items-center justify-between">
+        <div className="bg-orange-500 text-white px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <SoftIcon name="warning" className="w-6 h-6 flex-shrink-0" />
             <span className="text-sm font-semibold">
@@ -191,7 +191,7 @@ const PromotedPropertyCard: React.FC<PromotedPropertyCardProps> = ({
               <button
                 onClick={() => onAddUrgent(promotion._id)}
                 disabled={isAddingUrgent}
-                className={`bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 text-red-600 text-xs font-semibold px-2.5 py-1 rounded-full hover:from-red-100 hover:to-orange-100 transition-colors flex items-center gap-1 ${isAddingUrgent ? 'opacity-50 cursor-wait' : ''}`}
+                className={`bg-red-50 hover:bg-red-150 border border-red-200 text-red-600 text-xs font-semibold px-2.5 py-1 rounded-full transition-colors flex items-center gap-1 ${isAddingUrgent ? 'opacity-50 cursor-wait' : ''}`}
               >
                 {isAddingUrgent ? (
                   <>
@@ -296,7 +296,7 @@ const PromotedPropertyCard: React.FC<PromotedPropertyCardProps> = ({
           </button>
           <button
             onClick={() => onExtend(property)}
-            className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg hover:from-amber-600 hover:to-orange-600 shadow-md hover:shadow-lg transition-all text-sm font-bold flex items-center gap-1.5"
+            className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg shadow-md hover:shadow-lg transition-all text-sm font-bold flex items-center gap-1.5"
           >
             <ClockIcon className="w-4 h-4" />
             {t('promotionCard.extend', 'Extend')}

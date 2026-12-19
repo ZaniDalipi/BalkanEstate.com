@@ -40,9 +40,9 @@ interface PromotionHistoryModalProps {
 
 // Tier configuration
 const TIER_CONFIG: Record<string, { color: string; bg: string; icon: SoftIconName; gradient: string }> = {
-  premium: { color: 'text-amber-700', bg: 'bg-amber-100', icon: 'crown', gradient: 'from-amber-500 to-yellow-400' },
-  highlight: { color: 'text-sky-700', bg: 'bg-sky-100', icon: 'diamond', gradient: 'from-sky-500 to-cyan-400' },
-  featured: { color: 'text-violet-600', bg: 'bg-violet-50', icon: 'star', gradient: 'from-violet-600 to-purple-500' },
+  premium: { color: 'text-amber-700', bg: 'bg-amber-100', icon: 'crown', gradient: 'bg-amber-500' },
+  highlight: { color: 'text-sky-700', bg: 'bg-sky-100', icon: 'diamond', gradient: 'bg-primary' },
+  featured: { color: 'text-violet-600', bg: 'bg-violet-50', icon: 'star', gradient: 'bg-primary' },
   standard: { color: 'text-gray-700', bg: 'bg-gray-100', icon: 'sparkles', gradient: 'from-gray-500 to-gray-400' },
 };
 
@@ -102,7 +102,7 @@ const PromotionHistoryModal: React.FC<PromotionHistoryModalProps> = ({
         {/* Modal */}
         <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-primary to-primary-dark p-6 text-white">
+          <div className="bg-primary p-6 text-white">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="bg-white/95 p-1.5 rounded-xl">
@@ -144,19 +144,19 @@ const PromotionHistoryModal: React.FC<PromotionHistoryModalProps> = ({
               <>
                 {/* Summary Stats */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                  <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 text-center">
+                  <div className="bg-blue-50 rounded-xl p-4 text-center">
                     <div className="text-2xl font-bold text-blue-600">{totals.totalPromotions}</div>
                     <div className="text-xs text-blue-600/70">{t('seller:promotionHistory.promotions', 'Promotions')}</div>
                   </div>
-                  <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 text-center">
+                  <div className="bg-green-50 rounded-xl p-4 text-center">
                     <div className="text-2xl font-bold text-green-600">{totals.totalDaysPromoted}</div>
                     <div className="text-xs text-green-600/70">{t('seller:promotionHistory.daysPromoted', 'Days Promoted')}</div>
                   </div>
-                  <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 text-center">
+                  <div className="bg-blue-50 rounded-xl p-4 text-center">
                     <div className="text-2xl font-bold text-purple-600">{totals.totalViews}</div>
                     <div className="text-xs text-purple-600/70">{t('seller:promotionHistory.viewsGenerated', 'Views Generated')}</div>
                   </div>
-                  <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 text-center">
+                  <div className="bg-amber-50 rounded-xl p-4 text-center">
                     <div className="text-2xl font-bold text-amber-600">{totals.totalInquiries}</div>
                     <div className="text-xs text-amber-600/70">{t('seller:promotionHistory.inquiries', 'Inquiries')}</div>
                   </div>

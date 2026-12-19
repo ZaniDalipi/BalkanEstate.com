@@ -120,7 +120,7 @@ const ListingSubmitOverlay: React.FC<ListingSubmitOverlayProps> = ({
                         {orbitDots.map((delay, i) => (
                             <span
                                 key={i}
-                                className="submit-orbit-dot absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400"
+                                className="submit-orbit-dot absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full bg-primary"
                                 style={{ animationDelay: `-${delay}s` }}
                             />
                         ))}
@@ -144,12 +144,12 @@ const ListingSubmitOverlay: React.FC<ListingSubmitOverlayProps> = ({
                 <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-gray-200/80">
                     {isUploading ? (
                         <div
-                            className="h-full rounded-full bg-gradient-to-r from-blue-500 via-blue-400 to-cyan-400 transition-all duration-500 ease-out"
+                            className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
                             style={{ width: `${uploadProgress}%` }}
                         />
                     ) : (
                         <>
-                            <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-blue-500 via-blue-400 to-cyan-400 animate-pulse" />
+                            <div className="h-full w-2/3 rounded-full bg-primary animate-pulse" />
                             {/* Sweeping shimmer for a livelier "working" feel */}
                             <div
                                 className="submit-bar-sweep absolute inset-y-0 left-0 w-1/3"

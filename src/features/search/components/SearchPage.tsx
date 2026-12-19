@@ -427,7 +427,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                     {showDrawHint && !isDrawing && !drawnBounds && (
                         <div className="absolute top-20 lg:top-[calc(var(--map-dock-h,0px)+1rem)] left-4 right-4 lg:left-auto lg:right-auto lg:left-1/2 lg:-translate-x-1/2 z-[1002] animate-fade-in">
                             <div
-                                className="bg-gradient-to-r from-primary to-blue-600 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
+                                className="bg-primary text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
                                 style={{
                                     boxShadow: '0 8px 32px rgba(2, 82, 205, 0.35)',
                                 }}

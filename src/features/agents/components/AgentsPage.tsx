@@ -449,8 +449,6 @@ const AgentsPage: React.FC = () => {
           <RealEstateOrb size="sm" color="green" icon="door" />
         </div>
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-1/3 w-[450px] h-[450px] bg-gradient-to-br from-cyan-200/15 via-blue-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-0 right-1/3 w-[350px] h-[350px] bg-gradient-to-tl from-purple-200/15 via-pink-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
       </div>
 
       {/* Add CSS animations */}
@@ -499,15 +497,10 @@ const AgentsPage: React.FC = () => {
         }
         
         .animate-gradient-x {
-          background-size: 200% auto;
-          background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
-          animation: gradientX 3s ease infinite;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+          color: #0252CD;
         }
         
-        .animate-float {
+        . {
           animation: float 3s ease-in-out infinite;
         }
         
@@ -1021,7 +1014,7 @@ const AgentsPage: React.FC = () => {
             }}
           >
             {/* Subtle gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-blue-50/30 pointer-events-none" />
+            <div className="absolute inset-0 bg-white/40 pointer-events-none" />
 
             <div className="relative z-10">
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3 sm:mb-4 text-center">
@@ -1035,7 +1028,7 @@ const AgentsPage: React.FC = () => {
                   onClick={() => {
                     dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
                   }}
-                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all text-sm sm:text-base shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5"
+                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all text-sm sm:text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                 >
                   {t('agents:cta.getStarted')}
                 </button>

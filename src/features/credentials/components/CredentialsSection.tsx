@@ -115,25 +115,25 @@ const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'ap
 const TYPE_CONFIG: Record<string, { icon: SoftIconName; gradient: string; accent: string; labelColor: string }> = {
   license: {
     icon: 'shield',
-    gradient: 'from-emerald-400 to-emerald-600',
+    gradient: 'bg-emerald-500',
     accent: 'text-emerald-600',
     labelColor: 'bg-emerald-50 text-emerald-700',
   },
   certification: {
     icon: 'gradCap',
-    gradient: 'from-blue-400 to-indigo-600',
+    gradient: 'bg-primary',
     accent: 'text-blue-600',
     labelColor: 'bg-blue-50 text-blue-700',
   },
   award: {
     icon: 'trophy',
-    gradient: 'from-amber-400 to-orange-500',
+    gradient: 'bg-amber-500',
     accent: 'text-amber-600',
     labelColor: 'bg-amber-50 text-amber-700',
   },
   membership: {
     icon: 'users',
-    gradient: 'from-violet-400 to-purple-600',
+    gradient: 'bg-primary',
     accent: 'text-violet-600',
     labelColor: 'bg-violet-50 text-violet-700',
   },
@@ -446,7 +446,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           <button
             type="button"
             onClick={openAdd}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-xl transition-all shadow-sm hover:shadow-md active:scale-[0.97]"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary-dark rounded-xl transition-all shadow-sm hover:shadow-md active:scale-[0.97]"
           >
             <PlusIcon className="w-4 h-4" />
             {t('profilePage.credentials.addCredential', 'Add')}
@@ -739,12 +739,12 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                 )}
 
                 {/* ── Header band ── */}
-                <div className={`flex items-center justify-between px-4 py-3 bg-gradient-to-r ${expired ? 'from-gray-300 to-gray-400' : typeConfig.gradient}`}>
+                <div className={`flex items-center justify-between px-4 py-3 ${expired ? 'bg-gray-500' : typeConfig.gradient}`}>
                   <div className="flex items-center gap-2.5">
                     <div className="w-7 h-7 rounded-lg bg-white/95 flex items-center justify-center">
                       <SoftIcon name={typeConfig.icon} className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-black uppercase tracking-[0.18em] text-white/90">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90">
                       {cred.type}
                     </span>
                   </div>
@@ -1120,7 +1120,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                 type="button"
                 onClick={() => formRef.current?.requestSubmit()}
                 disabled={isSubmitting || !formData.title.trim() || !formData.issuer.trim()}
-                className="flex-1 px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
               >
                 {isSubmitting ? (
                   <>

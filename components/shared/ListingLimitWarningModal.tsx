@@ -17,7 +17,7 @@ const GiftIcon: React.FC<{ className?: string }> = ({ className }) => (
     </svg>
 );
 
-const primaryButtonClass = 'flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-lg shadow-lg hover:from-amber-600 hover:to-orange-600 transition-all transform hover:scale-105';
+const primaryButtonClass = 'flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg shadow-lg transition-all transform ';
 
 interface ListingLimitWarningModalProps {
     isOpen: boolean;
@@ -55,8 +55,8 @@ const ListingLimitWarningModal: React.FC<ListingLimitWarningModalProps> = ({
             <div className="text-center p-4 sm:p-6">
                 {/* Animated icon container */}
                 <div className="relative w-24 h-24 mx-auto mb-6">
-                    <div className="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full opacity-20 animate-pulse"></div>
-                    <div className="absolute inset-2 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center">
+                    <div className="absolute inset-0 bg-amber-500 rounded-full opacity-20 animate-pulse"></div>
+                    <div className="absolute inset-2 bg-amber-500 rounded-full flex items-center justify-center">
                         <GiftIcon className="w-10 h-10 text-white" />
                     </div>
                 </div>
@@ -84,7 +84,7 @@ const ListingLimitWarningModal: React.FC<ListingLimitWarningModalProps> = ({
                 </div>
 
                 {/* Game offer, or what is left of this week's reward */}
-                <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-xl p-4 mb-6">
+                <div className="bg-amber-50 border-2 border-amber-300 rounded-xl p-4 mb-6">
                     {activeCode ? (
                         <>
                             <p className="font-bold text-amber-800 text-lg mb-1">

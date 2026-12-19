@@ -175,7 +175,7 @@ const HowItWorksPage: React.FC = () => {
       <Decorative3DStyles />
 
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-primary-darker text-white">
+      <div className="relative overflow-hidden bg-primary text-white">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyem0wLTRoLTEydi0yaDEydjJ6bS0xMi0xMGgxMnYySDI0di0yem0xMiA2SDI0di0yaDEydjJ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"></div>
 
         {/* 3D Decorative Elements in Hero */}
@@ -270,7 +270,7 @@ const HowItWorksPage: React.FC = () => {
             }
 
             return (
-              <div className="relative w-full rounded-2xl overflow-hidden shadow-xl bg-gradient-to-br from-primary/5 to-primary/10" style={{ paddingBottom: '56.25%' }}>
+              <div className="relative w-full rounded-2xl overflow-hidden shadow-xl bg-primary/5" style={{ paddingBottom: '56.25%' }}>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-neutral-400">
                   <SoftIcon name="video" className="w-16 h-16 mb-3" />
                   <span className="text-lg font-medium">{t('howItWorks:videoTutorials.comingSoon')}</span>
@@ -383,7 +383,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Quick Navigation Overview */}
-            <div className="bg-gradient-to-br from-cyan-500 to-teal-600 rounded-3xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
+            <div className="bg-primary rounded-2xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
               <div className="relative">
                 <h3 className="text-2xl font-bold mb-6 text-center">{t('howItWorks:gettingStarted.mainNavigation.title')}</h3>
@@ -399,7 +399,7 @@ const HowItWorksPage: React.FC = () => {
                       <button
                         key={nav.name}
                         onClick={() => navigateTo(nav.path)}
-                        className="bg-white/20 backdrop-blur rounded-xl p-4 text-center hover:bg-white/30 hover:scale-105 transition-all cursor-pointer"
+                        className="bg-white/20 backdrop-blur rounded-xl p-4 text-center hover:bg-white/30 transition-all cursor-pointer"
                       >
                         <SoftIcon name={nav.icon} className="block w-9 h-9 mx-auto mb-2" />
                         <h4 className="font-semibold">{nav.name}</h4>
@@ -427,7 +427,7 @@ const HowItWorksPage: React.FC = () => {
                     fallbackIcon={<SoftIcon name="user" className="block w-16 h-16 mx-auto mb-2" />}
                     fallbackTitle={t('howItWorks:gettingStarted.createAccount.signUpModal')}
                     fallbackSubtitle={t('howItWorks:gettingStarted.createAccount.clickSignUp')}
-                    className="aspect-video bg-gradient-to-br from-cyan-100 to-teal-50"
+                    className="aspect-video bg-blue-100"
                   />
                 </div>
 
@@ -540,7 +540,7 @@ const HowItWorksPage: React.FC = () => {
                     fallbackIcon={<SoftIcon name="mapGrid" className="block w-16 h-16 mx-auto mb-2" />}
                     fallbackTitle={t('howItWorks:gettingStarted.interactiveMap.mapView')}
                     fallbackSubtitle={t('howItWorks:gettingStarted.interactiveMap.mapViewDesc')}
-                    className="aspect-video bg-gradient-to-br from-blue-100 to-indigo-50"
+                    className="aspect-video bg-blue-100"
                   />
                 </div>
               </div>
@@ -558,7 +558,7 @@ const HowItWorksPage: React.FC = () => {
                   onClick={() => navigateTo('/account?tab=favorites')}
                   className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all hover:scale-[1.02] text-left"
                 >
-                  <div className="aspect-square bg-gradient-to-br from-red-100 to-pink-50 flex items-center justify-center">
+                  <div className="aspect-square bg-red-100 flex items-center justify-center">
                     <div className="text-center p-4">
                       <SoftIcon name="heart" className="block w-12 h-12 mx-auto mb-2" />
                       <p className="text-red-500 font-semibold">{t('howItWorks:gettingStarted.savingProperties.saveToFavorites.title')}</p>
@@ -574,7 +574,7 @@ const HowItWorksPage: React.FC = () => {
                   onClick={() => navigateTo('/account?tab=saved-searches')}
                   className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all hover:scale-[1.02] text-left"
                 >
-                  <div className="aspect-square bg-gradient-to-br from-purple-100 to-indigo-50 flex items-center justify-center">
+                  <div className="aspect-square bg-blue-100 flex items-center justify-center">
                     <div className="text-center p-4">
                       <SoftIcon name="search" className="block w-12 h-12 mx-auto mb-2" />
                       <p className="text-purple-500 font-semibold">{t('howItWorks:gettingStarted.savingProperties.saveSearch.title')}</p>
@@ -590,7 +590,7 @@ const HowItWorksPage: React.FC = () => {
                   onClick={() => navigateTo('/account?tab=settings')}
                   className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all hover:scale-[1.02] text-left"
                 >
-                  <div className="aspect-square bg-gradient-to-br from-amber-100 to-orange-50 flex items-center justify-center">
+                  <div className="aspect-square bg-amber-100 flex items-center justify-center">
                     <div className="text-center p-4">
                       <SoftIcon name="bell" className="block w-12 h-12 mx-auto mb-2" />
                       <p className="text-amber-500 font-semibold">{t('howItWorks:gettingStarted.savingProperties.getNotified.title')}</p>
@@ -619,7 +619,7 @@ const HowItWorksPage: React.FC = () => {
                     fallbackIcon={<SoftIcon name="chat" className="block w-16 h-16 mx-auto mb-2" />}
                     fallbackTitle={t('howItWorks:gettingStarted.contactingSellers.contactForm')}
                     fallbackSubtitle={t('howItWorks:gettingStarted.contactingSellers.onEveryPage')}
-                    className="aspect-video bg-gradient-to-br from-green-100 to-emerald-50"
+                    className="aspect-video bg-green-100"
                   />
                 </div>
 
@@ -793,7 +793,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Quick Tips Section */}
-            <div className="bg-gradient-to-br from-cyan-50 to-teal-50 rounded-2xl p-8 border border-cyan-100">
+            <div className="bg-blue-50 rounded-2xl p-8 border border-cyan-100">
               <h3 className="text-xl font-bold text-neutral-800 mb-6 text-center">{t('howItWorks:gettingStarted.proTips.title')}</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="flex gap-4">
@@ -842,7 +842,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* AI Search Section */}
-            <div className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-3xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
+            <div className="bg-amber-500 rounded-2xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
               <div className="relative">
                 <div className="flex flex-col md:flex-row items-center gap-8">
@@ -922,7 +922,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* 3D Map with Sunlight */}
-            <div className="bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
+            <div className="bg-yellow-500 rounded-2xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
               <div className="relative">
                 <div className="flex items-center gap-3 mb-6">
@@ -1039,7 +1039,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Financial Calculators */}
-            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
+            <div className="bg-primary rounded-2xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
               <div className="relative">
                 <div className="flex items-center gap-3 mb-2">
@@ -1140,7 +1140,7 @@ const HowItWorksPage: React.FC = () => {
                   </ul>
                 </div>
                 {/* Premium */}
-                <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-6 text-white relative">
+                <div className="bg-orange-500 rounded-2xl p-6 text-white relative">
                   <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full">{t('howItWorks:listingPromotions.comparison.premium.popular')}</span>
                   <h4 className="font-semibold mb-2">{t('howItWorks:listingPromotions.comparison.premium.title')}</h4>
                   <p className="text-orange-100 text-sm font-medium mb-4">{t('howItWorks:listingPromotions.comparison.premium.price')}</p>
@@ -1172,7 +1172,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Featured Agencies */}
-            <div className="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
+            <div className="bg-primary rounded-2xl p-8 md:p-12 text-white relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
               <div className="relative">
                 <h3 className="text-2xl font-bold mb-2">{t('howItWorks:featuredAgencies.title')}</h3>
@@ -1214,7 +1214,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Pricing Card */}
-            <div className="bg-gradient-to-br from-orange-500 to-amber-600 rounded-3xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
+            <div className="bg-orange-500 rounded-2xl p-8 md:p-12 text-white mb-12 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
               <div className="relative">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8">
@@ -1378,7 +1378,7 @@ const HowItWorksPage: React.FC = () => {
               </div>
 
               {/* Agency Agent */}
-              <div className="bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl p-8 text-white relative overflow-hidden">
+              <div className="bg-primary rounded-2xl p-8 text-white relative overflow-hidden">
                 <div className="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">
                   {t('howItWorks:agents.agency.free')}
                 </div>
@@ -1492,7 +1492,7 @@ const HowItWorksPage: React.FC = () => {
               </div>
 
               {/* Buyer Pro Plan */}
-              <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-8 text-white relative overflow-hidden">
+              <div className="bg-primary rounded-2xl p-8 text-white relative overflow-hidden">
                 <div className="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">
                   {prices.buyerPro.trialPeriodDays ? `${prices.buyerPro.trialPeriodDays}-DAY FREE TRIAL` : t('howItWorks:buyers.proPlan.trial')}
                 </div>
@@ -1608,7 +1608,7 @@ const HowItWorksPage: React.FC = () => {
               <div className="grid md:grid-cols-2 gap-8">
                 {/* Map Search Demo */}
                 <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="aspect-video bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center relative">
+                  <div className="aspect-video bg-blue-100 flex items-center justify-center relative">
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="text-center">
                         <SoftIcon name="mapGrid" className="block w-16 h-16 mx-auto mb-2" />
@@ -1625,7 +1625,7 @@ const HowItWorksPage: React.FC = () => {
 
                 {/* Save & Compare Demo */}
                 <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="aspect-video bg-gradient-to-br from-red-100 to-pink-50 flex items-center justify-center relative">
+                  <div className="aspect-video bg-red-100 flex items-center justify-center relative">
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="text-center">
                         <SoftIcon name="heart" className="block w-16 h-16 mx-auto mb-2" />
@@ -1685,7 +1685,7 @@ const HowItWorksPage: React.FC = () => {
               </div>
 
               {/* Pro Plan */}
-              <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white relative overflow-hidden">
+              <div className="bg-green-500 rounded-2xl p-8 text-white relative overflow-hidden">
                 <div className="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">
                   {t('howItWorks:sellers.proPlan.popular')}
                 </div>
@@ -1828,7 +1828,7 @@ const HowItWorksPage: React.FC = () => {
               <div className="grid md:grid-cols-2 gap-8">
                 {/* Create Listing Demo */}
                 <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="aspect-video bg-gradient-to-br from-green-100 to-emerald-50 flex items-center justify-center relative">
+                  <div className="aspect-video bg-green-100 flex items-center justify-center relative">
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="text-center">
                         <SoftIcon name="home" className="block w-16 h-16 mx-auto mb-2" />
@@ -1845,7 +1845,7 @@ const HowItWorksPage: React.FC = () => {
 
                 {/* Analytics Dashboard Demo */}
                 <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="aspect-video bg-gradient-to-br from-emerald-100 to-teal-50 flex items-center justify-center relative">
+                  <div className="aspect-video bg-emerald-100 flex items-center justify-center relative">
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="text-center">
                         <SoftIcon name="chart" className="block w-16 h-16 mx-auto mb-2" />
@@ -1866,7 +1866,7 @@ const HowItWorksPage: React.FC = () => {
       </div>
 
       {/* CTA Section */}
-      <div className="bg-gradient-to-r from-primary to-primary-dark py-16 relative overflow-hidden">
+      <div className="bg-primary py-16 relative overflow-hidden">
         {/* 3D Decorative Elements */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-10 left-[10%] opacity-15 hidden md:block">

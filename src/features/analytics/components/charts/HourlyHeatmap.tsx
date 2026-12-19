@@ -197,7 +197,7 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = ({ data }) => {
         {[0, 1, 2, 3, 4, 5].map((level) => (
           <div
             key={level}
-            className={`w-4 h-4 rounded ${getColorClass(level, false)} transition-transform hover:scale-110 cursor-pointer`}
+            className={`w-4 h-4 rounded ${getColorClass(level, false)} transition-transform  cursor-pointer`}
             title={level === 0 ? t('analytics:ui.hourlyHeatmap.noViews', 'No views') : `${level * 20}%+ of peak`}
           />
         ))}

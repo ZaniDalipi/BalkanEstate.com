@@ -344,7 +344,7 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
             {/* Modal */}
             <div className="relative bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom sm:zoom-in-95 fade-in duration-200">
                 {/* Header */}
-                <div className="px-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                <div className="px-5 py-4 bg-primary text-white">
                     <div className="flex items-center justify-between">
                         <div className="flex-1 min-w-0">
                             <h2 className="text-lg font-bold">{t('rental:viewing.title', 'Schedule a Viewing')}</h2>

@@ -22,11 +22,11 @@ interface ColorPreset {
 }
 
 const PRESETS: Record<string, ColorPreset> = {
-  slate:  { cardBg: 'from-slate-800 to-slate-900', border: 'border-slate-700', iconBg: 'from-amber-400 to-yellow-500', badge: 'from-amber-500 to-yellow-500', priceText: 'text-amber-400', check: 'text-amber-400', countdown: 'text-amber-400/70', button: 'from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600' },
-  purple: { cardBg: 'from-purple-50 to-purple-100/50', border: 'border-purple-200', iconBg: 'from-purple-500 to-indigo-500', badge: 'from-purple-500 to-indigo-500', priceText: 'text-purple-600', check: 'text-purple-500', countdown: 'text-purple-500', button: 'from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600' },
-  cyan:   { cardBg: 'from-cyan-50 to-cyan-100/50', border: 'border-cyan-300', iconBg: 'from-cyan-400 to-blue-500', badge: 'from-cyan-500 to-blue-500', priceText: 'text-cyan-600', check: 'text-cyan-500', countdown: 'text-cyan-500', button: 'from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600' },
-  amber:  { cardBg: 'from-amber-50 to-yellow-100/50', border: 'border-amber-200', iconBg: 'from-amber-400 to-yellow-500', badge: 'from-amber-500 to-orange-500', priceText: 'text-amber-600', check: 'text-amber-500', countdown: 'text-amber-500', button: 'from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600' },
-  rose:   { cardBg: 'from-rose-50 to-pink-100/50', border: 'border-rose-200', iconBg: 'from-rose-500 to-pink-500', badge: 'from-rose-500 to-pink-500', priceText: 'text-rose-600', check: 'text-rose-500', countdown: 'text-rose-500', button: 'from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600' },
+  slate:  { cardBg: 'bg-slate-800', border: 'border-slate-700', iconBg: 'bg-amber-500', badge: 'bg-amber-500', priceText: 'text-amber-400', check: 'text-amber-400', countdown: 'text-amber-400/70', button: 'bg-primary hover:bg-primary-dark' },
+  purple: { cardBg: 'bg-blue-50', border: 'border-purple-200', iconBg: 'bg-primary', badge: 'bg-primary', priceText: 'text-purple-600', check: 'text-purple-500', countdown: 'text-purple-500', button: 'bg-primary hover:bg-primary-dark' },
+  cyan:   { cardBg: 'bg-blue-50', border: 'border-cyan-300', iconBg: 'bg-primary', badge: 'bg-primary', priceText: 'text-cyan-600', check: 'text-cyan-500', countdown: 'text-cyan-500', button: 'bg-primary hover:bg-primary-dark' },
+  amber:  { cardBg: 'bg-amber-50', border: 'border-amber-200', iconBg: 'bg-amber-500', badge: 'bg-amber-500', priceText: 'text-amber-600', check: 'text-amber-500', countdown: 'text-amber-500', button: 'bg-primary hover:bg-primary-dark' },
+  rose:   { cardBg: 'bg-rose-50', border: 'border-rose-200', iconBg: 'bg-rose-500', badge: 'bg-rose-500', priceText: 'text-rose-600', check: 'text-rose-500', countdown: 'text-rose-500', button: 'bg-rose-500 hover:bg-rose-600' },
 };
 
 function resolvePreset(style?: PromotionPlan['cardStyle']): ColorPreset {
@@ -109,12 +109,12 @@ const HomeSpecialOffersSection: React.FC<Props> = ({ onNavigate }) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 onClick={() => onNavigate(`/pricing?tab=listing&offer=${offer.id}`)}
-                className={`relative rounded-3xl p-6 flex flex-col cursor-pointer bg-gradient-to-br ${c.cardBg} border ${c.border} hover:shadow-xl hover:scale-[1.02] transition-all duration-300`}
+                className={`relative rounded-2xl p-6 flex flex-col cursor-pointer ${c.cardBg} border ${c.border} hover:shadow-xl hover:scale-[1.02] transition-all duration-300`}
               >
                 {/* Badge */}
                 {offer.offerLabel && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-                    <span className={`inline-flex items-center gap-1 bg-gradient-to-r ${c.badge} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg`}>
+                    <span className={`inline-flex items-center gap-1 ${c.badge} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg`}>
                       <SoftIcon name="bolt" className="w-4 h-4" />
                       {offer.offerLabel}
                     </span>
@@ -165,7 +165,7 @@ const HomeSpecialOffersSection: React.FC<Props> = ({ onNavigate }) => {
                 )}
 
                 {/* CTA Button */}
-                <button className={`mt-5 w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r ${c.button} transition-all shadow-md hover:shadow-lg`}>
+                <button className={`mt-5 w-full py-3 rounded-xl font-bold text-white ${c.button} transition-all shadow-md hover:shadow-lg`}>
                   {t('pricing:specialOffers.getThisDeal', 'Get This Deal')}
                 </button>
               </motion.div>

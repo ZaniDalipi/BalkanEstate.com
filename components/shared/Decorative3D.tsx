@@ -239,8 +239,8 @@ export const RandomCityBubbles: React.FC<{
       ))}
 
       {/* Gradient overlays */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-blue-200/15 via-purple-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-gradient-to-tl from-pink-200/10 via-rose-200/5 to-transparent rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-200/15 rounded-full blur-3xl animate-pulse-glow" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-blue-200/10 rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
     </div>
   );
 };
@@ -335,12 +335,12 @@ export const RealEstateOrb: React.FC<{
   };
 
   const gradientMap = {
-    blue: { bg: 'from-blue-200 via-blue-300 to-indigo-400', iconColor: 'text-blue-600/60' },
-    pink: { bg: 'from-pink-200 via-rose-300 to-pink-400', iconColor: 'text-pink-600/60' },
-    purple: { bg: 'from-purple-200 via-violet-300 to-purple-400', iconColor: 'text-purple-600/60' },
-    cyan: { bg: 'from-cyan-200 via-sky-300 to-blue-400', iconColor: 'text-cyan-600/60' },
-    peach: { bg: 'from-orange-100 via-pink-200 to-rose-300', iconColor: 'text-orange-600/60' },
-    green: { bg: 'from-green-200 via-emerald-300 to-teal-400', iconColor: 'text-green-600/60' },
+    blue: { bg: 'bg-blue-200', iconColor: 'text-blue-600/60' },
+    pink: { bg: 'bg-blue-200', iconColor: 'text-pink-600/60' },
+    purple: { bg: 'bg-blue-200', iconColor: 'text-purple-600/60' },
+    cyan: { bg: 'bg-blue-200', iconColor: 'text-cyan-600/60' },
+    peach: { bg: 'bg-orange-100', iconColor: 'text-orange-600/60' },
+    green: { bg: 'bg-green-200', iconColor: 'text-green-600/60' },
   };
 
 
@@ -349,7 +349,7 @@ export const RealEstateOrb: React.FC<{
 
   return (
     <div
-      className={`${container} rounded-full bg-gradient-to-br ${bg} shadow-2xl relative flex items-center justify-center ${
+      className={`${container} rounded-full ${bg} shadow-2xl relative flex items-center justify-center ${
         animate ? 'animate-float' : ''
       } ${className}`}
       style={{
@@ -380,16 +380,16 @@ export const FloatingSphere: React.FC<{
   };
 
   const gradientMap = {
-    blue: 'from-blue-200 via-blue-300 to-indigo-400',
-    pink: 'from-pink-200 via-rose-300 to-pink-400',
-    purple: 'from-purple-200 via-violet-300 to-purple-400',
-    cyan: 'from-cyan-200 via-sky-300 to-blue-400',
-    peach: 'from-orange-100 via-pink-200 to-rose-300',
+    blue: 'bg-blue-200',
+    pink: 'bg-blue-200',
+    purple: 'bg-blue-200',
+    cyan: 'bg-blue-200',
+    peach: 'bg-orange-100',
   };
 
   return (
     <div
-      className={`${sizeMap[size]} rounded-full bg-gradient-to-br ${gradientMap[color]} shadow-2xl ${
+      className={`${sizeMap[size]} rounded-full ${gradientMap[color]} shadow-2xl ${
         animate ? 'animate-float' : ''
       } ${className}`}
       style={{
@@ -417,15 +417,15 @@ export const GlossyPill: React.FC<{
   };
 
   const gradientMap = {
-    blue: 'from-blue-300 via-blue-400 to-indigo-500',
-    pink: 'from-pink-300 via-rose-400 to-pink-500',
-    purple: 'from-purple-300 via-violet-400 to-purple-500',
-    cyan: 'from-cyan-300 via-sky-400 to-blue-500',
+    blue: 'bg-primary',
+    pink: 'bg-primary',
+    purple: 'bg-primary',
+    cyan: 'bg-primary',
   };
 
   return (
     <div
-      className={`${sizeMap[size]} rounded-full bg-gradient-to-br ${gradientMap[color]} ${className}`}
+      className={`${sizeMap[size]} rounded-full ${gradientMap[color]} ${className}`}
       style={{
         boxShadow: `
           inset -4px -4px 15px rgba(255, 255, 255, 0.5),
@@ -723,7 +723,7 @@ export const Loader3D: React.FC<{
       <div className={`${container} relative`}>
         {/* Central glowing sphere */}
         <div
-          className="absolute inset-0 m-auto w-1/2 h-1/2 rounded-full bg-gradient-to-br from-blue-300 via-purple-300 to-pink-300"
+          className="absolute inset-0 m-auto w-1/2 h-1/2 rounded-full bg-primary"
           style={{
             boxShadow: `
               0 0 20px rgba(147, 197, 253, 0.5),
@@ -748,10 +748,10 @@ export const Loader3D: React.FC<{
               className={`${orb} rounded-full absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2`}
               style={{
                 background: i === 0
-                  ? 'linear-gradient(135deg, #93c5fd, #3b82f6)'
+                  ? '#60a5fa'
                   : i === 1
-                  ? 'linear-gradient(135deg, #c4b5fd, #8b5cf6)'
-                  : 'linear-gradient(135deg, #fda4af, #ec4899)',
+                  ? '#0252CD'
+                  : '#003A96',
                 boxShadow: `
                   0 2px 8px rgba(0, 0, 0, 0.2),
                   inset -1px -1px 3px rgba(255, 255, 255, 0.4)
@@ -942,12 +942,7 @@ export const Decorative3DStyles: React.FC = () => (
     }
 
     .animate-gradient-text {
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
-      background-size: 300% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gradient-shift 5s ease infinite;
+      color: #0252CD;
     }
   `}</style>
 );

@@ -29,8 +29,8 @@ export const LISTING_ACTION_GRID =
   'grid auto-rows-fr grid-cols-2 gap-2 @md:grid-flow-col @md:auto-cols-fr @md:grid-cols-none';
 
 export const LISTING_ACTION_TONES: Record<ListingActionTone, string> = {
-  promote: 'border-transparent bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-sm hover:from-violet-700 hover:to-purple-700 hover:shadow-md',
-  extend: 'border-transparent bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm hover:from-amber-600 hover:to-orange-600 hover:shadow-md',
+  promote: 'border-transparent bg-primary hover:bg-primary-dark text-white shadow-sm hover:shadow-md',
+  extend: 'border-transparent bg-primary hover:bg-primary-dark text-white shadow-sm hover:shadow-md',
   indigo: 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100',
   neutral: 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100',
   amber: 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100',

@@ -484,7 +484,7 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
   return (
     <div className="min-h-screen bg-neutral-50">
       {/* Header banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+      <div className="bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -495,7 +495,6 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
             <rect width="100%" height="100%" fill="url(#form-grid)" />
           </svg>
         </div>
-        <div className="absolute top-5 right-[15%] w-40 h-40 bg-violet-500/20 rounded-full blur-3xl" />
 
         <div className="relative z-10 max-w-2xl mx-auto px-4 py-8">
           <button
@@ -517,7 +516,7 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
         {/* Sticky error toast */}
         {displayError && (
           <Animated variant="scaleIn">
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center gap-3 sticky top-4 z-50 shadow-lg shadow-red-100/50">
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center gap-3 sticky top-4 z-50 shadow-lg ">
               <SoftIcon name="warning" className="w-6 h-6 flex-shrink-0" />
               <span className="flex-1">{displayError}</span>
               <button
@@ -548,7 +547,7 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
                   aria-pressed={listingType === 'business'}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all duration-200 ${
                     listingType === 'business'
-                      ? 'border-primary bg-primary/5 shadow-md shadow-primary/10'
+                      ? 'border-primary bg-primary/5 shadow-md  '
                       : 'border-neutral-200 hover:border-neutral-300 bg-white'
                   }`}
                 >
@@ -564,7 +563,7 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
                   aria-pressed={listingType === 'individual'}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all duration-200 ${
                     listingType === 'individual'
-                      ? 'border-violet-500 bg-violet-50 shadow-md shadow-violet-500/10'
+                      ? 'border-violet-500 bg-violet-50 shadow-md  '
                       : 'border-neutral-200 hover:border-neutral-300 bg-white'
                   }`}
                 >
@@ -1260,7 +1259,7 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
               type="submit"
               disabled={isLoading || isSubmitting}
               aria-busy={isSubmitting}
-              className="w-full py-3.5 bg-gradient-to-r from-primary to-blue-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
+              className="w-full py-3.5 bg-primary text-white font-bold rounded-xl hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
             >
               {isLoading || isSubmitting ? t('form.submitting') : t('form.submit')}
             </button>

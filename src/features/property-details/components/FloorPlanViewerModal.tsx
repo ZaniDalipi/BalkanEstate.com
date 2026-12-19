@@ -924,7 +924,7 @@ const FloorPlanViewerModal: React.FC<FloorPlanViewerModalProps> = ({ floors, pro
                             >
                                 {/* Pin - color-coded by room type */}
                                 <div className="group relative">
-                                    <div className={`w-5 h-5 ${cfg.bg} rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform ${isEditing ? `ring-2 ${cfg.ring} ring-offset-1 ring-offset-transparent` : ''}`}
+                                    <div className={`w-5 h-5 ${cfg.bg} rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-pointer  transition-transform ${isEditing ? `ring-2 ${cfg.ring} ring-offset-1 ring-offset-transparent` : ''}`}
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             if (ann.label.trim()) {

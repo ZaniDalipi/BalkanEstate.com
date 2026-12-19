@@ -72,7 +72,7 @@ const UpgradeOptionsGrid: React.FC<UpgradeOptionsGridProps> = ({
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="rounded-3xl bg-gray-200 h-96 animate-pulse" />
+          <div key={i} className="rounded-2xl bg-gray-200 h-96 animate-pulse" />
         ))}
       </div>
     );

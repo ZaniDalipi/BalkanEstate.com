@@ -18,7 +18,7 @@ interface Props {
 export const AgentCard: React.FC<Props> = ({ agent: a, selectable, unavailable, selected, onToggle, onOpenProfile }) => {
   const { t } = useTranslation('valuation');
   return (
-    <li className={`flex flex-col rounded-3xl bg-gradient-to-b from-white to-slate-50/70 p-5 ring-1 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(15,23,42,0.08)] motion-reduce:transform-none motion-reduce:transition-none ${selected ? 'ring-2 ring-primary shadow-[0_10px_30px_rgba(37,99,235,0.15)]' : 'ring-slate-900/[0.06]'}`}>
+    <li className={`flex flex-col rounded-2xl bg-gradient-to-b from-white to-slate-50/70 p-5 ring-1 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(15,23,42,0.08)] motion-reduce:transform-none motion-reduce:transition-none ${selected ? 'ring-2 ring-primary shadow-[0_10px_30px_rgba(37,99,235,0.15)]' : 'ring-slate-900/[0.06]'}`}>
       <div className="flex items-start gap-3">
         {a.photoUrl
           ? <img src={optimizeImageUrl(a.photoUrl, { width: 96, height: 96 })} alt="" className="h-12 w-12 flex-shrink-0 rounded-full object-cover" loading="lazy" />

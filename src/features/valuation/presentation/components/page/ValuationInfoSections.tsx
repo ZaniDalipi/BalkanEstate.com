@@ -26,12 +26,12 @@ export const ValuationInfoSections: React.FC = () => {
           </div>
         ))}
       </div>
-      <section className="mt-16 rounded-3xl border border-neutral-200/50 bg-gradient-to-br from-neutral-50 to-neutral-100/50 p-8 sm:p-10">
+      <section className="mt-16 rounded-2xl border border-neutral-200/50 bg-gradient-to-br from-neutral-50 to-neutral-100/50 p-8 sm:p-10">
         <h2 className="mb-8 text-center text-2xl font-bold text-neutral-800">{t('howItWorks.title', 'How It Works')}</h2>
         <ol className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="flex flex-col items-center text-center">
-              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-blue-600 text-lg font-bold text-white shadow-lg">{i + 1}</span>
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-lg font-bold text-white shadow-lg">{i + 1}</span>
               <h4 className="mb-2 font-semibold text-neutral-800">{s.title}</h4>
               <p className="text-sm text-neutral-600">{s.text}</p>
             </li>

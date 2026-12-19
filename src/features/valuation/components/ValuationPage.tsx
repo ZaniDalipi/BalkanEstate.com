@@ -31,7 +31,7 @@ const ValuationPage: React.FC = () => {
   const showingResult = v2 ? !!params.get('id') : legacyResult;
 
   return (
-    <div className="relative isolate min-h-screen overflow-x-clip bg-gradient-to-b from-sky-50 via-white to-indigo-50/60">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-blue-50">
       <ValuationSeo />
       <ValuationHero showTrust={!showingResult} />
       <div className="relative isolate mx-auto -mt-6 w-full max-w-2xl px-3 py-6 sm:px-6 sm:py-12">

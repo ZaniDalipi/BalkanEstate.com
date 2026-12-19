@@ -1167,7 +1167,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                                         boxShadow: '0 8px 32px rgba(31, 38, 135, 0.12), inset 0 0 60px rgba(255, 255, 255, 0.3), -6px 0 20px rgba(31, 38, 135, 0.06), 6px 0 20px rgba(31, 38, 135, 0.06)',
                                     }}
                                 >
-                                    <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-blue-50/20 pointer-events-none" />
+                                    <div className="absolute inset-0 bg-white/30 pointer-events-none" />
                                     <div className="relative z-10">
                                         <SoftIcon name="landmark" className="w-14 h-14 mx-auto mb-4 opacity-70" />
                                         <h3 className="text-xl font-semibold text-neutral-800">{t('search:results.noResults')}</h3>
@@ -1323,7 +1323,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                                             boxShadow: '0 8px 32px rgba(31, 38, 135, 0.12), inset 0 0 60px rgba(255, 255, 255, 0.3), -6px 0 20px rgba(31, 38, 135, 0.06), 6px 0 20px rgba(31, 38, 135, 0.06)',
                                         }}
                                     >
-                                        <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-blue-50/20 pointer-events-none" />
+                                        <div className="absolute inset-0 bg-white/30 pointer-events-none" />
                                         <div className="relative z-10">
                                             <SoftIcon name="landmark" className="w-10 h-10 mx-auto mb-2 opacity-70" />
                                             <h3 className="text-base font-semibold text-neutral-800">{t('search:results.noResults')}</h3>

@@ -248,7 +248,7 @@ const ConversationView: React.FC<ConversationViewProps> = ({ conversation, onBac
                     </button>
                 )}
                 {isDirectConversation ? (
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-primary/10 to-primary/20 flex items-center justify-center rounded-lg flex-shrink-0">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 flex items-center justify-center rounded-lg flex-shrink-0">
                         <UserAvatar
                             src={otherParticipant?.avatarUrl}
                             alt={otherParticipant?.name || ''}
