@@ -69,7 +69,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
           </span>
         </div>
 
-        <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-emerald-50 border-2 border-emerald-400 shadow-xl h-full">
+        <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-emerald-50 border-2 border-emerald-400 shadow-md h-full">
           <div className="text-center pt-2">
             <h3 className="text-2xl font-bold text-gray-900">{proYearlyProduct.name}</h3>
             <p className="mt-2 text-sm text-gray-600">{proYearlyProduct.description || 'Best value for serious sellers'}</p>
@@ -123,7 +123,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
             className={`w-full mt-8 py-4 rounded-xl font-bold transition-all duration-300 text-base ${
               isPlanDisabled(proYearlyProduct.productId)
                 ? 'bg-gray-200 text-gray-500 cursor-not-allowed shadow-none'
-                : 'text-white bg-primary hover:bg-primary-dark shadow-lg hover:shadow-xl press-effect'
+                : 'text-white bg-primary hover:bg-primary-dark shadow-lg hover:shadow-md press-effect'
             }`}
           >
             {isActivePlan(proYearlyProduct.productId)

@@ -347,7 +347,7 @@ export const RealEstateOrb: React.FC<{
 
   return (
     <div
-      className={`${container} rounded-full ${bg} shadow-2xl relative flex items-center justify-center ${
+      className={`${container} rounded-full ${bg} shadow-lg relative flex items-center justify-center ${
         animate ? 'animate-float' : ''
       } ${className}`}
       style={{
@@ -387,7 +387,7 @@ export const FloatingSphere: React.FC<{
 
   return (
     <div
-      className={`${sizeMap[size]} rounded-full ${gradientMap[color]} shadow-2xl ${
+      className={`${sizeMap[size]} rounded-full ${gradientMap[color]} shadow-lg ${
         animate ? 'animate-float' : ''
       } ${className}`}
       style={{
@@ -606,7 +606,7 @@ export const GlassCard3D: React.FC<{
 }> = ({ children, className = '' }) => {
   return (
     <div
-      className={`backdrop-blur-xl bg-white/30 rounded-3xl border border-white/50 p-6 ${className}`}
+      className={`backdrop-blur-md bg-white/30 rounded-3xl border border-white/50 p-6 ${className}`}
       style={{
         boxShadow: `
           0 8px 32px rgba(0, 0, 0, 0.1),

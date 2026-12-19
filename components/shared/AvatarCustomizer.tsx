@@ -368,7 +368,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={requestClose} />
 
       {/* Modal - Liquid Glass */}
-      <div className="relative bg-white/60 backdrop-blur-2xl rounded-2xl shadow-[0_8px_64px_rgba(0,0,0,0.18)] border border-white/40 w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col ring-1 ring-white/20">
+      <div className="relative bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_64px_rgba(0,0,0,0.18)] border border-white/40 w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col ring-1 ring-white/20">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/30 bg-white/20">
           <h2 className="text-lg font-semibold text-neutral-800">

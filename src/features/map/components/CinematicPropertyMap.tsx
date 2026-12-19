@@ -124,7 +124,7 @@ const ShadowTimelapsePanel: React.FC<{
 
   return (
     <div className="absolute bottom-20 left-4 right-4 z-[1000] max-w-sm mx-auto">
-      <div className="bg-white/95 backdrop-blur-sm rounded-xl shadow-xl border border-neutral-200 overflow-hidden">
+      <div className="bg-white/95 backdrop-blur-sm rounded-xl shadow-md border border-neutral-200 overflow-hidden">
         {/* Header */}
         <div className={`p-3 bg-gradient-to-r ${PERIOD_GRADIENTS[timePeriod]} transition-all duration-500`}>
           <div className="flex items-center justify-between">
@@ -327,7 +327,7 @@ const FlythroughControls: React.FC<{
       {phase === 'idle' && !hasPlayed && (
         <button
           onClick={onStart}
-          className="flex items-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+          className="flex items-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-full shadow-lg hover:shadow-md transition-all duration-300"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z" />

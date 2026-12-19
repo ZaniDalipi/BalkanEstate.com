@@ -895,7 +895,7 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
             bg-white flex flex-col w-full h-full
             sm:rounded-2xl sm:h-auto sm:max-w-xl sm:max-h-[94vh]
             md:max-w-2xl
-            shadow-2xl overflow-hidden
+            shadow-lg overflow-hidden
           "
           onClick={e => e.stopPropagation()}
         >

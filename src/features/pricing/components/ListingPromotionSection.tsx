@@ -192,7 +192,7 @@ const ListingPromotionSection: React.FC<ListingPromotionSectionProps> = ({
         <div
           className={`relative rounded-2xl p-6 flex flex-col cursor-pointer transition-all duration-300 ${
             selectedPromoTier === 'featured'
-              ? 'bg-purple-100 border-2 border-purple-400 shadow-xl scale-[1.02]'
+              ? 'bg-purple-100 border-2 border-purple-400 shadow-md scale-[1.02]'
               : 'bg-blue-50 border border-purple-200 hover:shadow-lg hover:scale-[1.01]'
           }`}
           onClick={() => onPromoteListing('featured')}
@@ -221,7 +221,7 @@ const ListingPromotionSection: React.FC<ListingPromotionSectionProps> = ({
         <div
           className={`relative rounded-2xl p-6 flex flex-col cursor-pointer transition-all duration-300 ${
             selectedPromoTier === 'highlight'
-              ? 'bg-cyan-100 border-2 border-cyan-400 shadow-xl scale-[1.02]'
+              ? 'bg-cyan-100 border-2 border-cyan-400 shadow-md scale-[1.02]'
               : 'bg-blue-50 border-2 border-cyan-300 hover:shadow-lg hover:scale-[1.01]'
           }`}
           onClick={() => onPromoteListing('highlight')}
@@ -255,7 +255,7 @@ const ListingPromotionSection: React.FC<ListingPromotionSectionProps> = ({
         <div
           className={`relative rounded-2xl p-6 flex flex-col cursor-pointer transition-all duration-300 ${
             selectedPromoTier === 'premium'
-              ? 'bg-amber-100 border-2 border-amber-400 shadow-xl scale-[1.02]'
+              ? 'bg-amber-100 border-2 border-amber-400 shadow-md scale-[1.02]'
               : 'bg-amber-50 border border-amber-200 hover:shadow-lg hover:scale-[1.01]'
           }`}
           onClick={() => onPromoteListing('premium')}

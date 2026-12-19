@@ -123,7 +123,7 @@ const Onboarding: React.FC = () => {
           >
             <div className="flex items-center justify-center gap-4 mb-6">
               <div
-                className="p-3.5 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/60 shadow-sm"
+                className="p-3.5 rounded-2xl bg-white/70 backdrop-blur-md border border-white/60 shadow-sm"
                 style={{
                   boxShadow: '0 4px 24px rgba(0,0,0,0.06), inset 0 1px 2px rgba(255,255,255,0.8)',
                 }}
@@ -164,11 +164,11 @@ const Onboarding: React.FC = () => {
                   ? 'scale-[1.03] ring-2 ring-primary/40'
                   : activeCard === 'sell'
                     ? 'scale-95 opacity-50'
-                    : 'hover:scale-[1.02] hover:-translate-y-0.5'
+                    : 'hover:scale-[1.02] '
               }`}
             >
               <div
-                className="relative bg-white/60 backdrop-blur-xl border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
+                className="relative bg-white/60 backdrop-blur-md border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
                 style={{
                   boxShadow: '0 2px 16px rgba(0,0,0,0.04), inset 0 1px 2px rgba(255,255,255,0.6)',
                 }}
@@ -221,11 +221,11 @@ const Onboarding: React.FC = () => {
                   ? 'scale-[1.03] ring-2 ring-neutral-400/40'
                   : activeCard === 'buy'
                     ? 'scale-95 opacity-50'
-                    : 'hover:scale-[1.02] hover:-translate-y-0.5'
+                    : 'hover:scale-[1.02] '
               }`}
             >
               <div
-                className="relative bg-white/60 backdrop-blur-xl border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
+                className="relative bg-white/60 backdrop-blur-md border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
                 style={{
                   boxShadow: '0 2px 16px rgba(0,0,0,0.04), inset 0 1px 2px rgba(255,255,255,0.6)',
                 }}
@@ -277,7 +277,7 @@ const Onboarding: React.FC = () => {
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
               }`}
             >
-              <p className="text-center text-neutral-400 text-xs uppercase tracking-widest mb-5 font-medium">
+              <p className="text-center text-neutral-400 text-xs uppercase tracking-wide mb-5 font-medium">
                 {t('seller:ui.onboarding.trustedByLeadingAgenciesAcross', 'Trusted by leading agencies across the Balkans')}
               </p>
               <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4">

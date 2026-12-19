@@ -90,7 +90,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
       {/* Measurement Tool Panel */}
       {showMeasurement && (
         <div
-          className="absolute left-4 z-[1002] p-4 rounded-2xl shadow-2xl border border-white/30 max-w-xs overflow-y-auto"
+          className="absolute left-4 z-[1002] p-4 rounded-2xl shadow-lg border border-white/30 max-w-xs overflow-y-auto"
           style={{
             // Sit below the floating search bar (which is offset by the safe-area inset on iOS),
             // same as the Locate/Draw controls, so the header and close button stay visible.
@@ -210,7 +210,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
       {showSaveModal && pendingMeasurement && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
           <div
-            className="bg-white rounded-2xl shadow-2xl w-full max-w-sm mx-4 overflow-hidden"
+            className="bg-white rounded-2xl shadow-lg w-full max-w-sm mx-4 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}

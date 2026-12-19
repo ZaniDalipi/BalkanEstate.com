@@ -408,7 +408,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
       {/* Success Dialog */}
       {showSuccessDialog && (
         <div className="absolute inset-0 bg-black/70 flex items-center justify-center z-10 p-4">
-          <div className="bg-white rounded-xl p-5 sm:p-6 max-w-sm w-full shadow-2xl animate-fade-in">
+          <div className="bg-white rounded-xl p-5 sm:p-6 max-w-sm w-full shadow-lg animate-fade-in">
             <div className="flex justify-center mb-3">
               <SoftIcon name="check" className="w-14 h-14" />
             </div>

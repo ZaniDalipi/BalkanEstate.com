@@ -22,7 +22,7 @@ export const ResidenceStackCard: React.FC<{ development: Development }> = ({ dev
   return (
     <AppLink
       to={paths.development(d.slug)}
-      className="group relative mx-auto block h-[420px] w-full max-w-5xl overflow-hidden rounded-[28px] bg-slate-800 shadow-2xl ring-1 ring-black/5 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:h-[500px]"
+      className="group relative mx-auto block h-[420px] w-full max-w-5xl overflow-hidden rounded-2xl bg-slate-800 shadow-lg ring-1 ring-black/5 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:h-[500px]"
     >
       {photo ? (
         <img

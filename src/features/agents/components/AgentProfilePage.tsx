@@ -249,7 +249,7 @@ const AgentProfilePage: React.FC<AgentProfilePageProps> = ({ agent }) => {
 
             {/* Share Toast Notification */}
             {profile.showShareToast && (
-                <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-xl z-50 flex items-center gap-3 animate-fade-in">
+                <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-md z-50 flex items-center gap-3 animate-fade-in">
                     <CheckCircleIcon className="w-5 h-5 text-green-400" />
                     <span>{t('profilePage.linkCopied')}</span>
                 </div>

@@ -147,7 +147,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
         'shadow-[8px_8px_16px_rgba(0,0,0,0.08),-8px_-8px_16px_rgba(255,255,255,0.9)]',
         'transition-all duration-500 cursor-pointer',
         'hover:shadow-[12px_12px_24px_rgba(0,0,0,0.12),-12px_-12px_24px_rgba(255,255,255,1)]',
-        'hover:scale-[1.02] hover:-translate-y-1',
+        'hover:scale-[1.02] ',
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       )}
       style={{ transitionDelay: `${index * 100}ms` }}
@@ -205,7 +205,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
 
       {/* Avatar — pops out of frame on hover */}
       <div className="mb-4 flex justify-center relative z-20" style={{ marginTop: '-8px' }}>
-        <div className="relative transition-transform duration-500 ease-out group-hover:scale-[1.25] group-hover:-translate-y-3">
+        <div className="relative transition-transform duration-500 ease-out group-hover:scale-[1.25] ">
           {/* Shadow underneath for floating effect */}
           <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-16 h-4 bg-black/10 rounded-full blur-md transition-all duration-500 group-hover:w-12 group-hover:bg-black/15 group-hover:-bottom-4" />
           <div className="h-24 w-24 overflow-hidden rounded-full bg-white p-1 shadow-[4px_4px_10px_rgba(0,0,0,0.12),-4px_-4px_10px_rgba(255,255,255,0.9)] transition-all duration-500 group-hover:shadow-[6px_8px_20px_rgba(0,0,0,0.2),-4px_-4px_12px_rgba(255,255,255,1)]">
@@ -218,7 +218,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
       </div>
 
       {/* Name & role */}
-      <div className="text-center transition-transform duration-300 group-hover:-translate-y-0.5">
+      <div className="text-center transition-transform duration-300 ">
         <h3 className="text-lg font-semibold text-gray-900 transition-colors duration-300 group-hover:text-blue-600">
           {agent.name}
         </h3>

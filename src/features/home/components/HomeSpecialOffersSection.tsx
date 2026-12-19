@@ -108,7 +108,7 @@ const HomeSpecialOffersSection: React.FC<Props> = ({ onNavigate }) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 onClick={() => onNavigate(`/pricing?tab=listing&offer=${offer.id}`)}
-                className={`relative rounded-2xl p-6 flex flex-col cursor-pointer ${c.cardBg} border ${c.border} hover:shadow-xl hover:scale-[1.02] transition-all duration-300`}
+                className={`relative rounded-2xl p-6 flex flex-col cursor-pointer ${c.cardBg} border ${c.border} hover:shadow-md hover:scale-[1.02] transition-all duration-300`}
               >
                 {/* Badge */}
                 {offer.offerLabel && (

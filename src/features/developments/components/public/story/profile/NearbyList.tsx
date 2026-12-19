@@ -29,7 +29,7 @@ export const NearbyList: React.FC<{ places: NearbyPlace[] }> = ({ places }) => {
   const { t } = useTranslation('developments');
   if (places.length === 0) return null;
   return (
-    <div className="rounded-[28px] border border-slate-200 bg-white p-6">
+    <div className="rounded-2xl border border-slate-200 bg-white p-6">
       <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
         <Building2 className="h-4 w-4" aria-hidden="true" />
         {t('profile.nearby.title', "What's nearby")}

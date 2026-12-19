@@ -207,7 +207,7 @@ const DockCard: React.FC<DockCardProps> = ({ session, onExpand, onDismiss, t }) 
     : 'stroke-blue-500';
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl shadow-black/15 border border-gray-200 overflow-hidden animate-slide-up">
+    <div className="bg-white rounded-2xl shadow-lg shadow-black/15 border border-gray-200 overflow-hidden animate-slide-up">
       <button
         type="button"
         onClick={onExpand}

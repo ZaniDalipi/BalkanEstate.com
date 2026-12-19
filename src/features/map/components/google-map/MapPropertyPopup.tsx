@@ -91,7 +91,7 @@ const MapPropertyPopup: React.FC<MapPropertyPopupProps> = ({ property, onClose, 
 
   return (
     <div
-      className="bg-white rounded-xl shadow-xl border border-gray-100/50 relative"
+      className="bg-white rounded-xl shadow-md border border-gray-100/50 relative"
       style={{ width: 200, maxWidth: '85vw' }}
       onClick={(e) => e.stopPropagation()}
     >

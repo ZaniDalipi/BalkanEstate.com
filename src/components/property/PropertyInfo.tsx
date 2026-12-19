@@ -250,7 +250,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
   return (
     <div className="space-y-6">
       {/* Price, Address, and Key Stats */}
-      <div className="relative bg-white/80 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+      <div className="relative bg-white/80 backdrop-blur-md rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
         {/* Glass highlight */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent pointer-events-none" />
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
@@ -388,7 +388,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                     <div
                       role="menu"
                       aria-label={t('actions.getDirections', 'Get Directions')}
-                      className="absolute right-0 top-full mt-2 z-50 w-44 rounded-xl bg-white shadow-xl ring-1 ring-black/5 border border-neutral-100 overflow-hidden py-1"
+                      className="absolute right-0 top-full mt-2 z-50 w-44 rounded-xl bg-white shadow-md ring-1 ring-black/5 border border-neutral-100 overflow-hidden py-1"
                     >
                       {mapProviders.map((p) => (
                         <button
@@ -518,7 +518,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
       </div>
 
       {/* About This Home */}
-      <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+      <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
         {/* Glass effects */}
         <div className="absolute inset-0 bg-emerald-50/30 pointer-events-none" />
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
@@ -534,7 +534,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
       </div>
 
       {/* Property Details */}
-      <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+      <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-neutral-50/30 via-transparent to-transparent pointer-events-none" />
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
@@ -704,7 +704,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
         property.distanceToSea !== undefined ||
         property.distanceToSchool !== undefined ||
         property.distanceToHospital !== undefined) && (
-        <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+        <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
           {/* Glass effects */}
           <div className="absolute inset-0 bg-blue-50/30 pointer-events-none" />
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
@@ -745,7 +745,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {property.hasBalcony !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasBalcony
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -766,7 +766,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasGarden !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasGarden
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -787,7 +787,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasElevator !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasElevator
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -808,7 +808,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasSecurity !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasSecurity
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -829,7 +829,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasAirConditioning !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasAirConditioning
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -850,7 +850,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasPool !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasPool ? 'bg-green-50 border-green-200 hover:bg-green-100' : 'bg-red-50 border-red-200 hover:bg-red-100'
                     }`}
                   >
@@ -869,7 +869,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.petsAllowed !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.petsAllowed
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -903,7 +903,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {property.distanceToCenter !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="city" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.cityCenter')}</span>
@@ -914,7 +914,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                   </div>
                 )}
                 {property.distanceToSea !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="sea" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.sea')}</span>
@@ -925,7 +925,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                   </div>
                 )}
                 {property.distanceToSchool !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="school" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.school')}</span>
@@ -936,7 +936,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                   </div>
                 )}
                 {property.distanceToHospital !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="hospital" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.hospital')}</span>
@@ -954,7 +954,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
 
       {/* Visit Availability Section */}
       {property.visitAvailability && property.visitAvailability.enabled && (
-        <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+        <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
           {/* Glass effects */}
           <div className="absolute inset-0 bg-blue-50/30 pointer-events-none" />
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />

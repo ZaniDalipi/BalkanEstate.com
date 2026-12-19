@@ -744,7 +744,7 @@ const AuthPage: React.FC = () => {
                                 disabled={isLoading}
                                 className="w-full mt-4 py-4 px-6 landscape:col-span-2 landscape:mt-1 landscape:py-2.5 rounded-2xl text-base landscape:text-sm font-bold text-white
                                            bg-primary hover:bg-primary-dark
-                                           shadow-lg   hover:shadow-xl  
+                                           shadow-lg   hover:shadow-md  
                                            transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]
                                            disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed"
                             >
@@ -833,7 +833,7 @@ const AuthPage: React.FC = () => {
                                 disabled={isLoading}
                                 className="w-full py-4 px-6 rounded-2xl text-base font-bold text-white
                                            bg-primary hover:bg-primary-dark
-                                           shadow-lg   hover:shadow-xl  
+                                           shadow-lg   hover:shadow-md  
                                            transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]
                                            disabled:opacity-50"
                             >
@@ -925,11 +925,11 @@ const AuthPage: React.FC = () => {
 
                 {/* Modal container with liquid glass effect */}
                 <div
-                    className="relative bg-white/80 backdrop-blur-2xl w-full min-h-screen
+                    className="relative bg-white/80 backdrop-blur-md w-full min-h-screen
                                md:min-h-0 md:h-auto md:max-w-md md:max-h-[90vh]
                                landscape:min-h-0 landscape:h-auto landscape:max-w-3xl landscape:max-h-[calc(100dvh-1rem)]
                                landscape:rounded-2xl landscape:my-2
-                               md:rounded-2xl md:shadow-2xl md:shadow-black/20
+                               md:rounded-2xl md:shadow-lg md:shadow-black/20
                                md:border md:border-white/50
                                flex flex-col md:my-4 overflow-y-auto
                                animate-in fade-in-0 zoom-in-95 duration-300"
@@ -979,7 +979,7 @@ const AuthPage: React.FC = () => {
 
                                 {/* Main container with floating animation */}
                                 <div
-                                    className="relative p-4 landscape:p-2 rounded-2xl bg-white/90 backdrop-blur-xl border border-white/60 shadow-2xl "
+                                    className="relative p-4 landscape:p-2 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 shadow-lg "
                                     style={{
                                         animation: 'float 4s ease-in-out infinite',
                                     }}
@@ -991,7 +991,7 @@ const AuthPage: React.FC = () => {
 
                                     {/* Logo SVG - Full size display */}
                                     <div className="relative w-20 h-20 sm:w-24 sm:h-24 landscape:w-16 landscape:h-16 flex items-center justify-center">
-                                        <LogoIcon className="w-full h-full drop-shadow-lg" />
+                                        <LogoIcon className="w-full h-full drop-shadow-md" />
                                     </div>
                                 </div>
 

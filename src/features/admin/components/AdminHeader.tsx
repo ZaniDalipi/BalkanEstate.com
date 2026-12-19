@@ -140,7 +140,7 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({
 
               {/* Notifications dropdown */}
               {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden">
+                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
                   <div className="px-4 py-3 border-b border-gray-100 bg-gray-50">
                     <h3 className="font-semibold text-gray-900">{t('admin:header.notifications')}</h3>
                   </div>
@@ -212,7 +212,7 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({
 
               {/* User dropdown */}
               {userMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden">
+                <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
                   <div className="px-4 py-3 border-b border-gray-100 bg-gray-50">
                     <p className="text-sm font-medium text-gray-900">{userName}</p>
                     <p className="text-xs text-gray-500 capitalize">{userRole.replace('_', ' ')}</p>

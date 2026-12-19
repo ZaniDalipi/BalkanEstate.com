@@ -16,7 +16,7 @@ export const Legend: React.FC = () => {
 
   return (
     <div
-      className="px-4 py-3 rounded-2xl shadow-xl border border-white/30"
+      className="px-4 py-3 rounded-2xl shadow-md border border-white/30"
       style={{
         background: 'rgba(255, 255, 255, 0.9)',
         backdropFilter: 'blur(16px) saturate(180%)',

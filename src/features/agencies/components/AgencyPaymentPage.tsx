@@ -284,7 +284,7 @@ const AgencyPaymentPage: React.FC = () => {
               <span>{t('payment.backToDetails', 'Back to Agency Details')}</span>
             </button>
             <div
-              className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl"
+              className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg"
               style={{ background: 'rgba(255,255,255,0.95)' }}
             >
               <SoftIcon name="building" className="w-16 h-16" />
@@ -402,16 +402,6 @@ const AgencyPaymentPage: React.FC = () => {
     <div className="min-h-screen bg-slate-50">
       {/* Hero Header */}
       <div className="relative overflow-hidden bg-slate-900 py-12 sm:py-16 landscape:py-6">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="payment-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#payment-grid)" />
-          </svg>
-        </div>
 
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -423,7 +413,7 @@ const AgencyPaymentPage: React.FC = () => {
             <span>{t('payment.backToDetails', 'Back to Agency Details')}</span>
           </button>
 
-          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl">
+          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
             <SoftIcon name="creditCard" className="w-16 h-16" />
           </div>
 
@@ -438,7 +428,7 @@ const AgencyPaymentPage: React.FC = () => {
 
       {/* Progress indicator */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 border border-neutral-100">
+        <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-neutral-100">
           <div className="flex items-center justify-center gap-4">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-white ring-2 ring-green-500 flex items-center justify-center">
@@ -596,7 +586,7 @@ const AgencyPaymentPage: React.FC = () => {
               <button
                 onClick={handlePayment}
                 disabled={isLoading}
-                className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+                className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>

@@ -177,7 +177,7 @@ const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({
     if (loading) {
         return (
             <div className="flex flex-col items-center justify-center py-8 px-4">
-                <div className="w-full max-w-2xl bg-blue-50 rounded-2xl shadow-xl p-8 border-2 border-white ">
+                <div className="w-full max-w-2xl bg-blue-50 rounded-2xl shadow-md p-8 border-2 border-white ">
                     <div className="h-8 bg-blue-200 rounded w-1/3 mb-6"></div>
                     <div className="h-6 bg-blue-200 rounded w-2/3 mb-4"></div>
                     <div className="h-16 bg-blue-200 rounded w-full"></div>
@@ -192,7 +192,7 @@ const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({
             <div
                 className={`
                     w-full max-w-2xl ${getCardGradient(currentInsight.type)}
-                    rounded-2xl shadow-xl p-8 border-2 border-white
+                    rounded-2xl shadow-md p-8 border-2 border-white
                     transition-all duration-300 transform
                     ${isAnimating ? 'scale-95 opacity-50' : 'scale-100 opacity-100'}
                 `}

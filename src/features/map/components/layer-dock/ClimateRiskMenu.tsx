@@ -30,7 +30,7 @@ const ClimateRiskMenu: React.FC<ClimateRiskMenuProps> = ({ selected, onSelect })
         : t(`map.climateRisks.${risk}`, CLIMATE_RISK_FALLBACK[risk]);
 
   return (
-    <div role="menu" className="absolute bottom-full left-0 z-50 mb-3 min-w-[160px] rounded-xl border border-gray-100 bg-white p-2 shadow-xl">
+    <div role="menu" className="absolute bottom-full left-0 z-50 mb-3 min-w-[160px] rounded-xl border border-gray-100 bg-white p-2 shadow-md">
       {CLIMATE_RISKS.map((risk) => (
         <button
           key={risk}

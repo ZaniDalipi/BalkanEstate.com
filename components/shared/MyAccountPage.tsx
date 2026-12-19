@@ -2220,7 +2220,7 @@ const MyAccountPage: React.FC = () => {
     if (!state.currentUser) {
         return (
             <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4">
-                <div className="bg-white/60 backdrop-blur-xl border border-white/50 rounded-2xl shadow-xl p-10 max-w-sm w-full text-center space-y-4">
+                <div className="bg-white/60 backdrop-blur-md border border-white/50 rounded-2xl shadow-md p-10 max-w-sm w-full text-center space-y-4">
                     <SoftIcon name="bell" className="w-14 h-14 mx-auto" />
                     <div>
                         <h2 className="text-xl font-bold text-neutral-800">{t('account:mustBeLoggedIn', 'Sign in to continue')}</h2>
@@ -2318,7 +2318,7 @@ const MyAccountPage: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                     {/* Sidebar - Liquid Glass */}
                     <div className="lg:col-span-1">
-                        <div className="bg-white/40 backdrop-blur-2xl p-4 rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20">
+                        <div className="bg-white/40 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20">
                              <div className="flex flex-col items-center text-center pb-4 mb-4 border-b border-white/30">
                                 <div className="w-20 h-20 sm:w-24 sm:h-24 mb-3 flex-shrink-0">
                                     {state.currentUser.avatarUrl ? (
@@ -2395,7 +2395,7 @@ const MyAccountPage: React.FC = () => {
 
                     {/* Content - Liquid Glass */}
                     <div className="lg:col-span-3">
-                        <div className="bg-white/40 backdrop-blur-2xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20 min-h-[600px]">
+                        <div className="bg-white/40 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20 min-h-[600px]">
                             {renderContent()}
                         </div>
                     </div>

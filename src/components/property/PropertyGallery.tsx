@@ -1040,7 +1040,6 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
             {onFavoriteClick && (
               <motion.button
                 onClick={(e) => { e.stopPropagation(); onFavoriteClick(); }}
-                whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.92 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                 className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-md flex items-center justify-center"
@@ -1061,7 +1060,6 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
               <>
                 <motion.button
                   onClick={(e) => { e.stopPropagation(); handlePrevImage(); }}
-                  whileHover={{ scale: 1.08, backgroundColor: 'rgba(255,255,255,0.95)' }}
                   whileTap={{ scale: 0.9 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center"
@@ -1071,7 +1069,6 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                 </motion.button>
                 <motion.button
                   onClick={(e) => { e.stopPropagation(); handleNextImage(); }}
-                  whileHover={{ scale: 1.08, backgroundColor: 'rgba(255,255,255,0.95)' }}
                   whileTap={{ scale: 0.9 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center"
@@ -1104,7 +1101,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
             >
               <div className="w-[38%] sm:w-[34%] pr-6 sm:pr-10 pl-10 sm:pl-8 py-6">
                 {(property.title || property.address) && (
-                  <h2 className="text-white font-bold text-xl sm:text-2xl lg:text-3xl leading-tight mb-2 drop-shadow-lg">
+                  <h2 className="text-white font-bold text-xl sm:text-2xl lg:text-3xl leading-tight mb-2 drop-shadow-md">
                     {property.title || property.address}
                   </h2>
                 )}
@@ -1139,7 +1136,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                 </div>
                 {property.price ? (
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="text-white font-bold text-2xl sm:text-3xl drop-shadow-lg">
+                    <span className="text-white font-bold text-2xl sm:text-3xl drop-shadow-md">
                       € {property.price.toLocaleString()}{property.listingType === 'rent' ? (property.rentPeriod === 'weekly' ? t('rental:perWeek', '/wk') : property.rentPeriod === 'daily' ? t('rental:perDay', '/day') : t('property:seo.perMonth', '/mo')) : ''}
                     </span>
                     <span className={`text-xs font-bold px-3 py-1 rounded-full flex-shrink-0 ${

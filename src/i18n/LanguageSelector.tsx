@@ -60,7 +60,7 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ className = '', com
 
       {isOpen && (
         <div
-          className="absolute right-0 mt-2 w-56 bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/10 border border-white/30 py-2 z-50 max-h-80 overflow-y-auto"
+          className="absolute right-0 mt-2 w-56 bg-white/90 backdrop-blur-md rounded-2xl shadow-lg shadow-black/10 border border-white/30 py-2 z-50 max-h-80 overflow-y-auto"
           role="listbox"
         >
           {SUPPORTED_LANGUAGES.map((lang) => (

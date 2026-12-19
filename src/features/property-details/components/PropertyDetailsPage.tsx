@@ -988,7 +988,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
             {/* Floating action deck — Share, Favorite and Profile share one
                  frosted-glass pill (iOS floating toolbar style) and every slot
                  is the same 40px circle so the three read as one control. */}
-            <div className="flex items-center gap-0.5 p-1 rounded-full bg-white/75 backdrop-blur-xl backdrop-saturate-150 border border-white/70 ring-1 ring-black/[0.04] shadow-[0_8px_24px_-8px_rgba(15,23,42,0.25),0_2px_6px_-1px_rgba(15,23,42,0.08)]">
+            <div className="flex items-center gap-0.5 p-1 rounded-full bg-white/75 backdrop-blur-md backdrop-saturate-150 border border-white/70 ring-1 ring-black/[0.04] shadow-[0_8px_24px_-8px_rgba(15,23,42,0.25),0_2px_6px_-1px_rgba(15,23,42,0.08)]">
               {/* Share Button */}
               <button
                 type="button"
@@ -1367,7 +1367,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
             onClick={() => setShowAgentPreview(false)}
           />
           <div
-            className="lg:hidden fixed left-3 right-3 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden animate-pop-in origin-bottom"
+            className="lg:hidden fixed left-3 right-3 z-50 bg-white rounded-2xl shadow-lg border border-neutral-100 overflow-hidden animate-pop-in origin-bottom"
             style={{ bottom: 'calc(4.75rem + env(safe-area-inset-bottom, 0px))' }}
           >
             <div className="flex items-center gap-3 p-3.5 bg-blue-50 border-b border-neutral-100">

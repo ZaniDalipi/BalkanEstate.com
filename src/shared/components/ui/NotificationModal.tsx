@@ -122,7 +122,7 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
       aria-describedby="notification-message"
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl max-w-md w-full relative dialog-fit animate-fade-in"
+        className="bg-white rounded-2xl shadow-lg max-w-md w-full relative dialog-fit animate-fade-in"
         onClick={handleContentClick}
       >
         {/* Decorative gradient header */}
@@ -167,7 +167,7 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
             <button
               ref={buttonRef}
               onClick={onClose}
-              className={`px-8 py-3 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 text-white ${styles.button} shadow-lg hover:shadow-xl transform hover:-translate-y-0.5`}
+              className={`px-8 py-3 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 text-white ${styles.button} shadow-lg hover:shadow-md transform `}
             >
               {resolvedButtonLabel}
             </button>

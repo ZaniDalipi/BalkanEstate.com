@@ -234,7 +234,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
       {/* Speech Bubble - Now on the left side */}
       {showBubble && (
         <div className="absolute bottom-full right-0 mb-3 animate-fade-in">
-          <div className="relative bg-white rounded-2xl shadow-xl border border-neutral-200 p-4 max-w-[300px] sm:max-w-sm">
+          <div className="relative bg-white rounded-2xl shadow-md border border-neutral-200 p-4 max-w-[300px] sm:max-w-sm">
             {/* Close bubble button */}
             <button
               onClick={handleDismiss}
@@ -353,7 +353,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
           }}
           className={`relative group cursor-pointer transition-all duration-300 ${
             isHovered ? 'scale-110' : 'scale-100'
-          } ${mood === 'waving' ? 'animate-wiggle' : ''} ${mood === 'excited' ? 'animate-bounce' : ''}`}
+          } ${mood === 'waving' ? 'animate-wiggle' : ''} ${mood === 'excited' ? '' : ''}`}
           aria-label={t('property:ui.propertyGuide.propertyGuideMascotClickFor', 'Property guide mascot - Click for tips, right-click for quick actions')}
         >
           {/* Glow effect on hover */}
@@ -367,7 +367,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
               viewBox="0 0 64 64"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="drop-shadow-xl"
+              className="drop-shadow-md"
             >
               {/* House base */}
               <rect x="12" y="28" width="40" height="32" rx="4" fill="#3B82F6" className="transition-colors duration-300" />

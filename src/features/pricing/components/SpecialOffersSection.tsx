@@ -316,7 +316,7 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
                 onClick={() => onSelectOffer(offer.id)}
                 className={`relative rounded-2xl p-6 flex flex-col cursor-pointer transition-all duration-300 ${
                   isSelected
-                    ? `${colors.cardBgSelected} border-2 ${colors.borderSelected} shadow-xl scale-[1.02]`
+                    ? `${colors.cardBgSelected} border-2 ${colors.borderSelected} shadow-md scale-[1.02]`
                     : `${colors.cardBg} border ${colors.border} hover:shadow-lg hover:scale-[1.01]`
                 }`}
               >

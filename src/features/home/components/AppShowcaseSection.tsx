@@ -94,7 +94,6 @@ const GuideCard: React.FC<{ item: HowItWorksContent; onClick: () => void }> = ({
   >
     <div className="flex items-start gap-3">
       <motion.div
-        whileHover={{ scale: 1.1, rotate: 5 }}
         className="w-8 h-8 flex items-center justify-center flex-shrink-0"
       >
         <SoftIcon name="clipboard" className="w-8 h-8" />
@@ -124,7 +123,6 @@ const FAQCard: React.FC<{ item: HowItWorksContent; onClick: () => void }> = ({ i
   >
     <div className="flex items-start gap-3">
       <motion.div
-        whileHover={{ scale: 1.1, rotate: 5 }}
         className="w-8 h-8 flex items-center justify-center flex-shrink-0"
       >
         <SoftIcon name="info" className="w-8 h-8" />
@@ -234,7 +232,6 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
                   return (
                     <motion.button
                       key={tab.id}
-                      whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setActiveTab(tab.id)}
                       className={`px-3 py-1.5 rounded-lg text-[10px] md:text-xs font-medium whitespace-nowrap transition-colors ${
@@ -316,7 +313,6 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
             <div className="mt-5 pt-4 border-t border-neutral-100">
               <div className="flex items-center justify-center gap-2">
                 <motion.button
-                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => onNavigate('/how-it-works')}
                   className="px-4 py-2 rounded-lg bg-slate-800 text-white text-[10px] md:text-xs font-semibold hover:bg-slate-900 transition-colors"
@@ -324,7 +320,6 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
                   {t('home:showcase.exploreGuide', 'Explore Full Guide')}
                 </motion.button>
                 <motion.button
-                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => onNavigate('/search')}
                   className="px-4 py-2 rounded-lg border border-neutral-200 text-slate-700 text-[10px] md:text-xs font-semibold hover:bg-neutral-50 transition-colors"

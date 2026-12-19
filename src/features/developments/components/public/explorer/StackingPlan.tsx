@@ -72,7 +72,7 @@ export const StackingPlan: React.FC<StackingPlanProps> = ({ floors, units, match
                   aria-label={u.virtualTourUrl ? `${txt.ariaLabel(u)}, ${t('explorer.tour.badgeTitle', 'Has a 360° virtual tour')}` : txt.ariaLabel(u)}
                   title={[txt.ariaLabel(u), txt.area(u), txt.price(u)].filter(Boolean).join(' · ')}
                   className={cn(
-                    'min-h-[44px] min-w-[72px] rounded-lg border-l-4 px-3 py-1.5 text-left text-white transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+                    'min-h-[44px] min-w-[72px] rounded-lg border-l-4 px-3 py-1.5 text-left text-white transition-all  hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
                     faded && 'opacity-30',
                     u.id === openUnitId && 'ring-2 ring-teal-300 ring-offset-2 ring-offset-slate-900',
                     linked.has(u.id) && '-translate-y-0.5 opacity-100 outline-dashed outline-2 outline-offset-2 outline-teal-300'

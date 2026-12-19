@@ -280,7 +280,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
               {/* Days remaining label inside progress bar */}
               {progressPercentage > 20 && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-xs font-bold text-white drop-shadow-lg">
+                  <span className="text-xs font-bold text-white drop-shadow-md">
                     {Math.round(progressPercentage)}%
                   </span>
                 </div>

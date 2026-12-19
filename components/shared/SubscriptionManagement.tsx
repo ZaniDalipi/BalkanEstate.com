@@ -1148,7 +1148,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
             <a
               href="/subscribe"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-xl transition-all duration-300 mt-4 cursor-pointer"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-md transition-all duration-300 mt-4 cursor-pointer"
             >
               {t('management.viewPlans', 'View Plans & Pricing')}
             </a>
@@ -1175,7 +1175,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       </div>
 
       {/* Current Subscription Card */}
-      <div className="rounded-2xl p-6 text-white shadow-xl relative overflow-hidden" style={{ background: subscriptionDetails.currentPlan.color }}>
+      <div className="rounded-2xl p-6 text-white shadow-md relative overflow-hidden" style={{ background: subscriptionDetails.currentPlan.color }}>
         {/* Coupon Badge - positioned to not overlap with content */}
         {subscriptionDetails.isCoupon && (
           <div className="absolute top-0 left-0 right-0 flex justify-center -mt-0">
@@ -1998,7 +1998,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* Upgrade Confirmation Modal */}
       {showUpgradeModal && selectedUpgrade && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg">
             <h3 className="text-xl font-bold text-neutral-800 mb-4">{t('management.confirmUpgrade', 'Confirm Upgrade')}</h3>
             {(() => {
               const plan = plans[selectedUpgrade];
@@ -2053,7 +2053,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* Cancel Subscription Confirmation Modal */}
       {showCancelModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg max-h-[90vh] overflow-y-auto">
             <div className="text-center mb-6">
               <SoftIcon name={subscriptionDetails?.isCoupon ? 'ticket' : 'warning'} className="w-16 h-16 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-neutral-800 mb-2">

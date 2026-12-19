@@ -42,7 +42,7 @@ const ThumbRailPanel = forwardRef<HTMLDivElement, Props>(
         ref={setRefs}
         role="dialog"
         aria-label={title}
-        className="thumb-glass thumb-glass--panel fixed z-[45] w-60 max-w-[calc(100vw-5rem)] rounded-[26px] flex flex-col overflow-hidden"
+        className="thumb-glass thumb-glass--panel fixed z-[45] w-60 max-w-[calc(100vw-5rem)] rounded-2xl flex flex-col overflow-hidden"
         style={{
           top: geometry.top,
           ...(settingsOpen ? { maxHeight: room } : { height: geometry.height }),

@@ -25,7 +25,7 @@ export const ResidenceStory: React.FC<ResidenceStoryProps> = ({ development, chi
   const place = development.municipality || development.city;
 
   const badge = (
-    <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-4 shadow-xl ring-1 ring-slate-900/5 backdrop-blur">
+    <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-4 shadow-md ring-1 ring-slate-900/5 backdrop-blur">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
         {timeline ? <CalendarClock className="h-5 w-5" aria-hidden="true" /> : <HardHat className="h-5 w-5" aria-hidden="true" />}
       </span>

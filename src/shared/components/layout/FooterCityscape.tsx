@@ -75,7 +75,7 @@ const Building: React.FC<{
   return (
     <div className="relative" style={{ height: `${height}px`, width: `${width}px` }}>
       <div
-        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-2xl`}
+        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-lg`}
       >
         {[...Array(floors)].map((_, floor) => (
           <div key={`floor-${floor}`} className="flex justify-around px-2 py-1">
@@ -118,7 +118,7 @@ const HouseWithRoof: React.FC<{
   return (
     <div className="relative" style={{ height: `${height}px`, width: `${width}px` }}>
       <div
-        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-2xl`}
+        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-lg`}
       >
         {/* Roof */}
         <div

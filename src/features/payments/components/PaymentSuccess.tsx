@@ -303,7 +303,7 @@ const PaymentSuccess: React.FC = () => {
   if (isVerifying || creatingAgency) {
     return (
       <div className="min-h-screen bg-green-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
+        <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full text-center">
           {/* BalkanEstate Logo with subtle breathing animation */}
           <div className="flex flex-col items-center justify-center mb-6">
             <div className="relative">
@@ -336,7 +336,7 @@ const PaymentSuccess: React.FC = () => {
   if (error) {
     return (
       <div className="min-h-screen bg-red-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
+        <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full text-center">
           <SoftIcon name="xmark" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-neutral-800 mb-2">{t('success.verificationFailed')}</h2>
           <p className="text-neutral-600 mb-6">{error}</p>
@@ -355,11 +355,11 @@ const PaymentSuccess: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-green-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
+      <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full">
         <div className="text-center">
           {/* Success Icon with Animation */}
           <div className="relative mb-6">
-            <SoftIcon name="check" className="w-24 h-24 mx-auto animate-bounce" />
+            <SoftIcon name="check" className="w-24 h-24 mx-auto " />
             {/* Confetti Effect */}
           </div>
 
@@ -537,7 +537,7 @@ const PaymentSuccess: React.FC = () => {
           <div className="space-y-3">
             <button
               onClick={handleReturnHome}
-              className="w-full bg-primary text-white py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full bg-primary text-white py-3 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-md transform  transition-all"
             >
               {t('success.goToAccount')}
             </button>

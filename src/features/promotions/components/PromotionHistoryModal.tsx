@@ -100,7 +100,7 @@ const PromotionHistoryModal: React.FC<PromotionHistoryModalProps> = ({
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
 
         {/* Modal */}
-        <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+        <div className="relative bg-white rounded-2xl shadow-lg w-full max-w-2xl max-h-[90vh] overflow-hidden">
           {/* Header */}
           <div className="bg-primary p-6 text-white">
             <div className="flex items-center justify-between">

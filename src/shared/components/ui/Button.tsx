@@ -19,7 +19,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   outline: 'border border-gray-300 text-gray-700 hover:bg-gray-50 focus-visible:ring-gray-300 active:bg-gray-100',
   ghost: 'text-gray-600 hover:bg-gray-100 focus-visible:ring-gray-300 active:bg-gray-200',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500/50 active:bg-red-800',
-  glass: 'bg-white/70 backdrop-blur-xl text-neutral-800 border border-white/30 shadow-lg shadow-black/5 hover:bg-white/80 focus-visible:ring-white/50 active:bg-white/90',
+  glass: 'bg-white/70 backdrop-blur-md text-neutral-800 border border-white/30 shadow-lg shadow-black/5 hover:bg-white/80 focus-visible:ring-white/50 active:bg-white/90',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

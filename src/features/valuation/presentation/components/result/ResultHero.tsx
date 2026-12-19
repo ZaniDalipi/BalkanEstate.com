@@ -17,7 +17,7 @@ export const ResultHero: React.FC<{ valuation: ValuationV2 }> = ({ valuation: v 
   if (!e) return null;
   return (
     <motion.section initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.35 }}
-      className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0a3cc2] via-primary to-[#3b82f6] px-6 pb-7 pt-6 text-center text-white shadow-[0_18px_50px_rgba(37,99,235,0.35)] sm:px-10 sm:pb-9 sm:pt-8"
+      className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#0a3cc2] via-primary to-[#3b82f6] px-6 pb-7 pt-6 text-center text-white shadow-[0_18px_50px_rgba(37,99,235,0.35)] sm:px-10 sm:pb-9 sm:pt-8"
       aria-labelledby="v2-hero-title">
       <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
       <span aria-hidden className="pointer-events-none absolute -bottom-24 -left-10 -z-10 h-64 w-64 rounded-full bg-sky-300/30 blur-3xl" />

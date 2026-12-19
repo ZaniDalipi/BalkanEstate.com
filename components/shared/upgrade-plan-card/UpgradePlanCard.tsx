@@ -74,7 +74,7 @@ const UpgradePlanCard: React.FC<UpgradePlanCardProps> = ({
   return (
     <div
       className={`rounded-2xl flex flex-col h-full overflow-hidden shadow-lg transition-all duration-300 ${
-        isHovered && !isDisabled ? 'shadow-2xl -translate-y-0.5' : ''
+        isHovered && !isDisabled ? 'shadow-lg -translate-y-0.5' : ''
       } ${getCardStyle()}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

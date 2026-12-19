@@ -438,7 +438,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
 
       {/* Agency Card - Show when agent belongs to an agency */}
       {agencyId && agencyData && (
-        <div className="relative bg-white/70 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+        <div className="relative bg-white/70 backdrop-blur-md rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
           {/* Agency Header with Gradient */}
           <div className="bg-primary p-4 sm:p-6 text-white relative overflow-hidden">
             <div className="absolute inset-0 bg-black/10" />

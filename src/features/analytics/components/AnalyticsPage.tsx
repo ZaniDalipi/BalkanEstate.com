@@ -182,7 +182,7 @@ const AnalyticsPage: React.FC = () => {
         <div className="absolute inset-0 overflow-hidden">
         </div>
 
-        <div className="relative text-center bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 p-8 max-w-sm w-full">
+        <div className="relative text-center bg-white/10 backdrop-blur-md rounded-2xl shadow-lg border border-white/20 p-8 max-w-sm w-full">
           <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg ">
             <SoftIcon name="chart" className="h-12 w-12" />
           </div>
@@ -192,7 +192,7 @@ const AnalyticsPage: React.FC = () => {
           </p>
           <button
             onClick={openAuthModal}
-            className="w-full px-6 py-3.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-xl "
+            className="w-full px-6 py-3.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-md "
           >
             {t('analytics:signIn')}
           </button>

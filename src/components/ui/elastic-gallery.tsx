@@ -385,13 +385,13 @@ export function ElasticGallery({ items, actions, defaultActionId, label, priorit
                                 )}
                             >
                                 <span className={cn(
-                                    'hidden whitespace-nowrap text-xl font-bold uppercase tracking-widest text-white [writing-mode:vertical-rl] md:block',
+                                    'hidden whitespace-nowrap text-xl font-bold uppercase tracking-wide text-white [writing-mode:vertical-rl] md:block',
                                     TEXT_SHADOW,
                                 )}>
                                     {item.title}
                                 </span>
                                 <span className={cn(
-                                    'block whitespace-nowrap text-xs font-bold uppercase tracking-widest text-white md:hidden',
+                                    'block whitespace-nowrap text-xs font-bold uppercase tracking-wide text-white md:hidden',
                                     TEXT_SHADOW,
                                 )}>
                                     {item.title}

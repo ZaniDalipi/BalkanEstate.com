@@ -345,7 +345,7 @@ const FloorPlanPhotoPlacer: React.FC<FloorPlanPhotoPlacerProps> = ({ floors, pho
                     {planBox && (
                         <div
                             ref={planRef}
-                            className="relative cursor-crosshair select-none bg-white rounded-md shadow-2xl ring-1 ring-white/10"
+                            className="relative cursor-crosshair select-none bg-white rounded-md shadow-lg ring-1 ring-white/10"
                             style={{ width: planBox.width, height: planBox.height, touchAction: 'none' }}
                             onPointerDown={handlePlanPointerDown}
                             onPointerMove={handlePointerMove}

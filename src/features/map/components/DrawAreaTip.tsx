@@ -41,7 +41,7 @@ const DrawAreaTip: React.FC<DrawAreaTipProps> = ({ isDrawing, onCancel }) => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.2 }}
-          className="pointer-events-none absolute left-1/2 top-[30%] z-[1002] w-[min(92%,22rem)] -translate-x-1/2 rounded-2xl bg-neutral-900/90 px-4 py-3 text-white shadow-xl backdrop-blur-sm landscape:top-[22%]"
+          className="pointer-events-none absolute left-1/2 top-[30%] z-[1002] w-[min(92%,22rem)] -translate-x-1/2 rounded-2xl bg-neutral-900/90 px-4 py-3 text-white shadow-md backdrop-blur-sm landscape:top-[22%]"
         >
           <p className="flex items-center gap-2 text-sm font-semibold">
             <SoftIcon name="pencil" className="h-5 w-5 shrink-0" />

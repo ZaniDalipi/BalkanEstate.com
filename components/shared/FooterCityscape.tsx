@@ -198,7 +198,7 @@ const FooterCityscape: React.FC = () => {
                                 <line x1="15" y1="24" x2="20" y2="36" stroke="#FFF" strokeWidth="3" strokeLinecap="round" className="leg-right" />
                             </g>
                         </svg>
-                        <span className="absolute -top-1 -right-2 text-[10px] animate-bounce" style={{ animationDuration: '2s' }}>🇦🇱</span>
+                        <span className="absolute -top-1 -right-2 text-[10px] " style={{ animationDuration: '2s' }}>🇦🇱</span>
                     </div>
                 </div>
 
@@ -213,7 +213,7 @@ const FooterCityscape: React.FC = () => {
                                 <line x1="15" y1="24" x2="20" y2="36" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" className="leg-right" />
                             </g>
                         </svg>
-                        <span className="absolute -top-1 -right-2 text-[10px] animate-bounce" style={{ animationDuration: '2.2s' }}>🇷🇸</span>
+                        <span className="absolute -top-1 -right-2 text-[10px] " style={{ animationDuration: '2.2s' }}>🇷🇸</span>
                     </div>
                 </div>
 
@@ -228,7 +228,7 @@ const FooterCityscape: React.FC = () => {
                                 <line x1="15" y1="24" x2="20" y2="36" stroke="#60A5FA" strokeWidth="3" strokeLinecap="round" className="leg-right" />
                             </g>
                         </svg>
-                        <span className="absolute -top-1 -right-2 text-[10px] animate-bounce" style={{ animationDuration: '1.8s' }}>🇬🇷</span>
+                        <span className="absolute -top-1 -right-2 text-[10px] " style={{ animationDuration: '1.8s' }}>🇬🇷</span>
                     </div>
                 </div>
             </div>

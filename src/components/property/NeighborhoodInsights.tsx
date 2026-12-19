@@ -149,7 +149,7 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
           )}
           <button
             onClick={fetchInsights}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 w-full sm:w-auto motion-reduce:transform-none motion-reduce:transition-none"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl shadow-md hover:shadow-lg  active:translate-y-0 transition-all duration-200 w-full sm:w-auto motion-reduce:transform-none motion-reduce:transition-none"
           >
             <StarIcon className="w-5 h-5" />
             {isAuthenticated ? t('neighborhood.generateInsights') : t('neighborhood.loginAndGenerate')}

@@ -28,17 +28,6 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
       <div className="absolute inset-0 bg-slate-900" />
 
 
-      {/* Grid pattern overlay */}
-      <div className="absolute inset-0 opacity-10">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="explore-cities-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#explore-cities-grid)" />
-        </svg>
-      </div>
 
 
 
@@ -108,7 +97,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
 
           {/* Country Filter - Glass morphism */}
           <div className="max-w-3xl mx-auto">
-            <div className="relative bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-2xl p-4 sm:p-5 border border-white/20 shadow-2xl">
+            <div className="relative bg-white/10 backdrop-blur-md rounded-2xl sm:rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg">
               <div className="text-center mb-4">
                 <h2 className="text-lg sm:text-xl font-bold text-white mb-1">
                   {t('hero.filterTitle', 'Filter by Country')}

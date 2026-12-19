@@ -36,7 +36,7 @@ export const BusinessBanner: React.FC<BusinessBannerProps> = ({ listing, isOwner
 
   return (
     <div
-      className={`relative h-44 overflow-hidden bg-gradient-to-br sm:h-60 sm:rounded-[32px] lg:h-80 landscape:h-36 ${categoryGradient(listing.category)} ${banner.isRepositioning ? 'cursor-grab touch-none select-none active:cursor-grabbing' : ''}`}
+      className={`relative h-44 overflow-hidden bg-gradient-to-br sm:h-60 sm:rounded-2xl lg:h-80 landscape:h-36 ${categoryGradient(listing.category)} ${banner.isRepositioning ? 'cursor-grab touch-none select-none active:cursor-grabbing' : ''}`}
       {...(banner.isRepositioning ? banner.pointerHandlers : {})}
     >
       {listing.bannerUrl ? (
@@ -81,7 +81,7 @@ export const BusinessBanner: React.FC<BusinessBannerProps> = ({ listing, isOwner
       )}
 
       {banner.isRepositioning && (
-        <div className="absolute inset-0 z-20 ring-2 ring-inset ring-white/70 sm:rounded-[32px]">
+        <div className="absolute inset-0 z-20 ring-2 ring-inset ring-white/70 sm:rounded-2xl">
           <p className="absolute inset-x-0 top-3 mx-auto flex w-fit items-center gap-2 rounded-full bg-black/45 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">
             <MoveVertical className="h-4 w-4" aria-hidden="true" />
             {t('banner.dragToReposition', 'Drag to reposition')}

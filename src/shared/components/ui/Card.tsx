@@ -9,9 +9,9 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const variantClasses: Record<string, string> = {
   default: 'bg-white shadow-sm',
-  elevated: 'bg-white shadow-lg hover:shadow-xl',
+  elevated: 'bg-white shadow-lg hover:shadow-md',
   outlined: 'bg-white border border-gray-200',
-  glass: 'bg-white/70 backdrop-blur-xl border border-white/20 shadow-lg shadow-black/5',
+  glass: 'bg-white/70 backdrop-blur-md border border-white/20 shadow-lg shadow-black/5',
 };
 
 const paddingClasses: Record<string, string> = {

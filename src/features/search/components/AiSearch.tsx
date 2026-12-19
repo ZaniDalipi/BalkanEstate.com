@@ -182,7 +182,7 @@ const SwipeCard: React.FC<{
 
     return (
         <motion.div
-            className="absolute inset-0 rounded-[28px] overflow-hidden cursor-grab active:cursor-grabbing"
+            className="absolute inset-0 rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing"
             style={{
                 touchAction: 'none',
                 boxShadow: isTop
@@ -302,7 +302,7 @@ const SwipeCard: React.FC<{
                     <AnimatePresence>
                         {dragDir === 'right' && (
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                className="absolute inset-0 rounded-[28px] flex items-center justify-center pointer-events-none z-20"
+                                className="absolute inset-0 rounded-2xl flex items-center justify-center pointer-events-none z-20"
                                 style={{ background: 'rgba(34,197,94,0.08)', border: '3px solid rgba(34,197,94,0.5)' }}>
                                 <div className="px-8 py-3 rounded-2xl font-bold text-2xl text-green-400 rotate-[-12deg]" style={{
                                     background: 'rgba(34,197,94,0.15)',
@@ -317,7 +317,7 @@ const SwipeCard: React.FC<{
                     <AnimatePresence>
                         {dragDir === 'left' && (
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                className="absolute inset-0 rounded-[28px] flex items-center justify-center pointer-events-none z-20"
+                                className="absolute inset-0 rounded-2xl flex items-center justify-center pointer-events-none z-20"
                                 style={{ background: 'rgba(239,68,68,0.08)', border: '3px solid rgba(239,68,68,0.5)' }}>
                                 <div className="px-8 py-3 rounded-2xl font-bold text-2xl text-red-400 rotate-[12deg]" style={{
                                     background: 'rgba(239,68,68,0.15)',
@@ -435,7 +435,7 @@ const SwipeModal: React.FC<{
                                     {savedProps.length > 0 && (
                                         <button
                                             onClick={onGoToFavorites}
-                                            className="px-6 py-3 bg-primary text-white font-bold rounded-2xl shadow-lg hover:shadow-xl active:scale-[0.97] transition-all text-sm"
+                                            className="px-6 py-3 bg-primary text-white font-bold rounded-2xl shadow-lg hover:shadow-md active:scale-[0.97] transition-all text-sm"
                                         >
                                             {t('ai.goToFavorites', 'Go to Favorites')}
                                         </button>
@@ -567,7 +567,7 @@ const EmptyState: React.FC<{ onSelect: (text: string) => void; onMicClick: () =>
             </p>
             {voiceSupported && (
                 <div className="anim-chip-in mb-6" style={{ animationDelay: '300ms' }}>
-                    <button onClick={onMicClick} className="group relative w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:shadow-xl active:scale-95 transition-all duration-300">
+                    <button onClick={onMicClick} className="group relative w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:shadow-md active:scale-95 transition-all duration-300">
                         <MicrophoneIcon className="w-6 h-6 transition-transform" />
                     </button>
                     <p className="text-[11px] text-neutral-400 mt-2 font-medium">{t('ai.tapToSpeak', 'Tap to speak')}</p>
@@ -881,7 +881,7 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
                                 <div className="flex items-center gap-[3px] h-5">
                                     {[...Array(5)].map((_, i) => <div key={i} className="w-[3px] bg-red-400 rounded-full anim-voice-wave" style={{ animationDelay: `${i * 0.08}s`, height: '100%' }} />)}
                                 </div>
-                                <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest">{t('ai.listening', 'Listening')}</span>
+                                <span className="text-[10px] font-bold text-red-500 uppercase tracking-wide">{t('ai.listening', 'Listening')}</span>
                             </div>
                             <p className="text-[13px] text-red-700/80 truncate font-medium">{interimTranscript || t('ai.speakNow', 'Speak now...')}</p>
                         </div>

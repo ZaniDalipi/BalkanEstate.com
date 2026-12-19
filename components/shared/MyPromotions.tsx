@@ -406,7 +406,7 @@ const MyPromotions: React.FC = () => {
       {/* Listing Picker Modal */}
       {showListingPicker && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[80vh] flex flex-col">
+          <div className="bg-white rounded-2xl shadow-lg w-full max-w-lg mx-4 max-h-[80vh] flex flex-col">
             <div className="flex items-center justify-between p-5 border-b border-neutral-200">
               <h3 className="text-lg font-bold text-neutral-800">
                 {t('account:promotions.promoteButton')}

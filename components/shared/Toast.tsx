@@ -30,7 +30,7 @@ const Toast: React.FC<ToastProps> = ({ show, message, type, onClose }) => {
       }`}
     >
       {show && (
-        <div className={`flex items-center gap-3 text-white py-3 px-5 rounded-lg shadow-2xl ${bgColor}`}>
+        <div className={`flex items-center gap-3 text-white py-3 px-5 rounded-lg shadow-lg ${bgColor}`}>
           {icon}
           <p className="font-semibold text-base">{message}</p>
           <button onClick={onClose} className="ml-4 font-bold text-xl leading-none opacity-70 hover:opacity-100">&times;</button>

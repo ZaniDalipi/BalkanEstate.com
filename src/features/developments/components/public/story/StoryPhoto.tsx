@@ -19,7 +19,7 @@ export const StoryPhoto: React.FC<StoryPhotoProps> = ({ url, badge }) => {
 
   return (
     <div className="relative">
-      <div ref={ref} className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-slate-100 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)]">
+      <div ref={ref} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)]">
         <motion.img
           src={optimizeImageUrl(url, { width: 960 })}
           srcSet={imageSrcSet(url, [480, 800, 1280])}

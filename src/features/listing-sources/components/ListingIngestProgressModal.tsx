@@ -107,7 +107,7 @@ const CrawlHero: React.FC<CrawlHeroProps> = memo(({ phase, fetched, processed, c
         {phase === 'syncing' && (
           <div className="w-full max-w-full">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] text-emerald-600 font-mono uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-[10px] text-emerald-600 font-mono uppercase tracking-wide flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" style={{ animation: 'pulse-dot 1s infinite' }}/>
                 {t('crawlFetchingListing', { current: processed + 1, total: fetched })}
               </span>

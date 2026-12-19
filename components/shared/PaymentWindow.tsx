@@ -773,7 +773,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                 onClose();
                 navigate(paths.account('subscription'));
               }}
-              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-md transform  transition-all"
             >
               {t('payment:subscription.manageSubscription')}
             </button>
@@ -836,7 +836,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
       return (
         <Modal isOpen={isOpen} onClose={onClose} title="" fullScreenOnMobile>
           <div className="text-center py-4 sm:py-8">
-            <SoftIcon name="check" className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 animate-bounce" />
+            <SoftIcon name="check" className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 " />
             <h2 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2 sm:mb-3">
               {t('payment:ui.paymentWindow.subscriptionActivated', 'Subscription Activated!')}
             </h2>
@@ -854,7 +854,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
             </div>
             <button
               onClick={() => { onClose(); window.location.reload(); }}
-              className="w-full py-3 sm:py-4 px-6 rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-green-500 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full py-3 sm:py-4 px-6 rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all"
             >
               {t('payment:ui.paymentWindow.continueToDashboard', 'Continue to Dashboard')}
             </button>
@@ -979,7 +979,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                   type="button"
                   onClick={handlePayment}
                   disabled={isProcessing}
-                  className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-green-500 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isProcessing ? (
                     <>
@@ -1296,7 +1296,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
         ) : showSuccess ? (
           <div className="text-center py-8">
             {/* Success Animation */}
-            <SoftIcon name="check" className="w-24 h-24 mx-auto mb-6 animate-bounce" />
+            <SoftIcon name="check" className="w-24 h-24 mx-auto mb-6 " />
 
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-800 mb-3">
               {t('payment:success.title')}
@@ -1334,7 +1334,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                 // Refresh to update user subscription state
                 window.location.reload();
               }}
-              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-green-500 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all"
             >
               {t('payment:success.continue')}
             </button>
@@ -1554,7 +1554,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                 handlePayment();
               }}
               disabled={isProcessing || !termsAccepted}
-              className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-1.5 sm:gap-2 ${
+              className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-1.5 sm:gap-2 ${
                 finalPrice === 0 || finalPrice < 0.01
                   ? 'bg-green-500 text-white'
                   : 'bg-primary text-white'

@@ -24,7 +24,7 @@ const MapButtonStack: React.FC<MapButtonStackProps> = ({
   const { t } = useTranslation(['search', 'common']);
   return (
     <div className="flex flex-col items-end gap-2">
-      <div className="thumb-glass relative flex flex-col rounded-[24px] p-0.5">
+      <div className="thumb-glass relative flex flex-col rounded-2xl p-0.5">
         <GlassIconButton label={t('search:map.centerOnLocation', 'Center on my location')} caption={t('search:map.locate', 'Locate')} onClick={handleRecenter}>
           <CrosshairsIcon className="h-5 w-5" />
         </GlassIconButton>
@@ -40,7 +40,7 @@ const MapButtonStack: React.FC<MapButtonStackProps> = ({
         )}
       </div>
 
-      <div className="thumb-glass relative rounded-[24px] p-0.5">
+      <div className="thumb-glass relative rounded-2xl p-0.5">
         <GlassIconButton
           label={isDrawing ? t('search:map.cancel', 'Cancel') : t('search:map.drawAreaHint', 'Draw a search area on the map')}
           caption={isDrawing ? t('search:map.cancel', 'Cancel') : t('search:map.draw', 'Draw')}

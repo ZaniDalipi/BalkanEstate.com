@@ -494,16 +494,6 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
     <div className="min-h-screen bg-neutral-50">
       {/* Header banner */}
       <div className="bg-slate-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="edit-form-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-                <path d="M 30 0 L 0 0 0 30" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#edit-form-grid)" />
-          </svg>
-        </div>
 
         <div className="relative z-10 max-w-2xl mx-auto px-4 py-8">
           <button

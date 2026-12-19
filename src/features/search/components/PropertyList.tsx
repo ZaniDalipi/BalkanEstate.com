@@ -1174,7 +1174,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                                         <p className="text-neutral-500 mt-2 mb-6">{t('search:results.tryDifferent')}</p>
                                         <button
                                             onClick={onResetFilters}
-                                            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5"
+                                            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-md hover:shadow-primary/40 "
                                         >
                                             <XCircleIcon className="w-5 h-5" />
                                             {t('search:filters.resetFilters', 'Reset Filters')}
@@ -1330,7 +1330,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                                             <p className="text-sm text-neutral-500 mt-1 mb-4">{t('search:results.tryDifferent')}</p>
                                             <button
                                                 onClick={onResetFilters}
-                                                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark active:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 touch-manipulation"
+                                                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark active:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-md hover:shadow-primary/40 touch-manipulation"
                                             >
                                                 <XCircleIcon className="w-5 h-5" />
                                                 {t('search:filters.resetFilters', 'Reset Filters')}

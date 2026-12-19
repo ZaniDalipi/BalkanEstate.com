@@ -442,8 +442,8 @@ const CityDashboard: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <SoftIcon name="pin" className="w-8 h-8 drop-shadow-lg flex-shrink-0" />
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight drop-shadow-lg leading-none landscape:text-2xl">
+                <SoftIcon name="pin" className="w-8 h-8 drop-shadow-md flex-shrink-0" />
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight drop-shadow-md leading-none landscape:text-2xl">
                   {city.city}
                 </h1>
               </div>
@@ -451,7 +451,7 @@ const CityDashboard: React.FC = () => {
                 {city.country}
               </p>
             </div>
-            <div className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold shadow-xl backdrop-blur-sm border border-white/10 ${getTrendColor(city.marketTrend)}`}>
+            <div className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold shadow-md backdrop-blur-sm border border-white/10 ${getTrendColor(city.marketTrend)}`}>
               {getTrendIcon(city.marketTrend)}
               {t('dashboard.marketIs', 'Market is')} {getTrendLabel(city.marketTrend)}
             </div>
@@ -487,7 +487,7 @@ const CityDashboard: React.FC = () => {
         {/* AI section divider */}
         <div className="flex items-center gap-3 mb-6">
           <div className="h-px flex-1 bg-violet-100" />
-          <span className="text-[10px] font-bold text-violet-600 uppercase tracking-widest px-3 py-1 bg-violet-50 border border-violet-200 rounded-full flex items-center gap-1.5">
+          <span className="text-[10px] font-bold text-violet-600 uppercase tracking-wide px-3 py-1 bg-violet-50 border border-violet-200 rounded-full flex items-center gap-1.5">
             <SoftIcon name="lightbulb" className="w-4 h-4 flex-shrink-0" />
             {t('exploreCities:ui.cityDashboard.balkanestateAiAnalysis', 'BalkanEstate AI Analysis')}
           </span>
@@ -846,7 +846,7 @@ const CityDashboard: React.FC = () => {
         {/* Official data section divider */}
         <div className="flex items-center gap-3 mb-6">
           <div className="h-px flex-1 bg-blue-100" />
-          <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest px-3 py-1 bg-blue-50 border border-blue-200 rounded-full flex items-center gap-1.5">
+          <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wide px-3 py-1 bg-blue-50 border border-blue-200 rounded-full flex items-center gap-1.5">
             <SoftIcon name="shield" className="w-4 h-4 flex-shrink-0" />
             {t('exploreCities:ui.cityDashboard.officialMarketData', 'Official Market Data')}
           </span>
@@ -874,7 +874,7 @@ const CityDashboard: React.FC = () => {
         {/* AI section divider (return to AI-generated content) */}
         <div className="flex items-center gap-3 mb-6">
           <div className="h-px flex-1 bg-violet-100" />
-          <span className="text-[10px] font-bold text-violet-600 uppercase tracking-widest px-3 py-1 bg-violet-50 border border-violet-200 rounded-full flex items-center gap-1.5">
+          <span className="text-[10px] font-bold text-violet-600 uppercase tracking-wide px-3 py-1 bg-violet-50 border border-violet-200 rounded-full flex items-center gap-1.5">
             <SoftIcon name="lightbulb" className="w-4 h-4 flex-shrink-0" />
             {t('exploreCities:ui.cityDashboard.balkanestateAiAnalysis', 'BalkanEstate AI Analysis')}
           </span>

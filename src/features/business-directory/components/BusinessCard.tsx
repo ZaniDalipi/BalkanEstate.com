@@ -58,7 +58,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
       <button
         type="button"
         onClick={() => onClick(listing)}
-        className="business-card liquid-surface group w-full overflow-hidden rounded-[26px] text-left transition-transform duration-500"
+        className="business-card liquid-surface group w-full overflow-hidden rounded-2xl text-left transition-transform duration-500"
       >
         {/* Category gradient banner / uploaded banner image */}
         <div className={`h-20 sm:h-22 ${listing.bannerUrl ? '' : `${gradient}`} relative overflow-hidden`}>
@@ -161,7 +161,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
 
         {/* Overlapping logo */}
         <div className="px-4 sm:px-5 -mt-8 relative z-10">
-          <div className="w-14 h-14 rounded-xl bg-white flex items-center justify-center flex-shrink-0 overflow-hidden border-[3px] border-white shadow-lg group-hover:shadow-xl transition-all duration-300 ring-1 ring-neutral-100/50">
+          <div className="w-14 h-14 rounded-xl bg-white flex items-center justify-center flex-shrink-0 overflow-hidden border-[3px] border-white shadow-lg group-hover:shadow-md transition-all duration-300 ring-1 ring-neutral-100/50">
             {listing.logoUrl ? (
               <img
                 src={optimizeImageUrl(listing.logoUrl, { width: 128 }) || listing.logoUrl}

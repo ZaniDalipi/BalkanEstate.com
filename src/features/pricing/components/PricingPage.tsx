@@ -517,7 +517,7 @@ const PricingPage: React.FC = () => {
 
               {/* Contact popup - positioned above button with smooth fade */}
               <div
-                className={`absolute bottom-full left-1/2 mb-2 bg-white rounded-xl shadow-xl border border-gray-200 py-2 min-w-[280px] z-20 transition-all duration-200 ease-out ${
+                className={`absolute bottom-full left-1/2 mb-2 bg-white rounded-xl shadow-md border border-gray-200 py-2 min-w-[280px] z-20 transition-all duration-200 ease-out ${
                   showContactOptions
                     ? 'opacity-100 visible -translate-x-1/2 translate-y-0'
                     : 'opacity-0 invisible -translate-x-1/2 translate-y-2 pointer-events-none'

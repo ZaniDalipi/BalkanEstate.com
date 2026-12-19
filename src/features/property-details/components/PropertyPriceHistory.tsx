@@ -196,7 +196,7 @@ const PriceTrendChart: React.FC<PriceTrendChartProps> = ({ entries }) => {
       {/* Hover tooltip */}
       {hovered && (
         <div
-          className="absolute pointer-events-none bg-neutral-900 text-white text-xs rounded-xl shadow-xl px-3 py-2 z-10 whitespace-nowrap"
+          className="absolute pointer-events-none bg-neutral-900 text-white text-xs rounded-xl shadow-md px-3 py-2 z-10 whitespace-nowrap"
           style={{ left: `${(hovered.x / W) * 100}%`, top: 8, transform: 'translateX(-50%)' }}
         >
           <p className="font-bold">{fmtDate(hovered.entry.changedAt, locale)}</p>

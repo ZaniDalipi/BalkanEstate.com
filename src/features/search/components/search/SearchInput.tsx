@@ -77,7 +77,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
                 </div>
             )}
             {suggestions.length > 0 && (
-                <ul className="absolute z-20 w-full mt-1 bg-white/90 backdrop-blur-xl border border-white/30 rounded-2xl shadow-2xl shadow-black/10 max-h-60 overflow-y-auto">
+                <ul className="absolute z-20 w-full mt-1 bg-white/90 backdrop-blur-md border border-white/30 rounded-2xl shadow-lg shadow-black/10 max-h-60 overflow-y-auto">
                     {suggestions.map((suggestion) => (
                         <li
                             key={suggestion.place_id}

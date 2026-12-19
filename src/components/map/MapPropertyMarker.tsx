@@ -421,7 +421,7 @@ const createSimpleMarkerIcon = (property: Property, isHovered: boolean = false, 
   const borderRadius = scaledHeight / 2; // Pill shape
   const hoverScale = isHovered ? 1.15 : 1;
 
-  const hoverClass = isHovered ? 'drop-shadow-lg' : '';
+  const hoverClass = isHovered ? 'drop-shadow-md' : '';
 
   // Luxury villa: branded pin (crown = signature, star = actively promoted)
   if (isLuxuryVilla) {
@@ -552,7 +552,7 @@ const createDetailedMarkerIcon = (property: Property, isHovered: boolean = false
     ? `drop-shadow(0 0 10px rgba(212,168,0,0.9)) drop-shadow(0 0 20px rgba(200,140,0,0.5)) drop-shadow(0 4px 10px rgba(0,0,0,0.4))`
     : baseFilter;
   const nightModeClass = shouldGlow ? 'night-mode-marker-pulse' : '';
-  const hoverClass = isHovered ? 'drop-shadow-xl' : '';
+  const hoverClass = isHovered ? 'drop-shadow-md' : '';
 
   // Luxury villa: branded pin (crown = signature, star = actively promoted)
   if (isLuxuryVilla) {
@@ -976,7 +976,7 @@ const PropertyPopup: React.FC<{
 
         {/* Price on image */}
         <div className="absolute bottom-1.5 left-1.5 z-10">
-          <p className="font-bold text-white text-sm drop-shadow-lg">
+          <p className="font-bold text-white text-sm drop-shadow-md">
             {formatPrice(priceInfo.currentPrice, property.country)}
             {isRental && <span className="text-[10px] font-normal opacity-80">/{property.rentPeriod === 'weekly' ? t('common:wk', 'wk') : property.rentPeriod === 'daily' ? t('common:day', 'day') : t('common:mo', 'mo')}</span>}
           </p>
@@ -1242,7 +1242,7 @@ export const Legend: React.FC<LegendProps> = ({ isNightMode = false }) => {
 
   return (
     <div
-      className="px-4 py-3 rounded-2xl shadow-xl border border-white/30"
+      className="px-4 py-3 rounded-2xl shadow-md border border-white/30"
       style={{
         background: isNightMode ? 'rgba(30, 41, 59, 0.9)' : 'rgba(255, 255, 255, 0.9)',
         backdropFilter: 'blur(16px) saturate(180%)',

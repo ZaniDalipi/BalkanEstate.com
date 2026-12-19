@@ -69,7 +69,7 @@ const NoSubscriptionView: React.FC<NoSubscriptionViewProps> = ({
           {/* CTA Button */}
           <a
             href={subscribeUrl}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-xl transition-all duration-300 mt-4 cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-md transition-all duration-300 mt-4 cursor-pointer"
           >
             <StarIcon className="w-5 h-5" />
             {t('subscription:noSubscription.viewPlans', 'View Plans & Pricing')}

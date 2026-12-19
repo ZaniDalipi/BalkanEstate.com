@@ -139,7 +139,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
       {/* Recommendation Panel - Compact for mobile */}
       {showPanel && currentMapFeatured && (
         <div
-          className="animate-fade-in w-[160px] xs:w-[180px] sm:w-[220px] md:w-[260px] max-w-[calc(100vw-24px)] bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden max-h-[40vh] xs:max-h-[45vh] sm:max-h-[50vh] md:max-h-[60vh] overflow-y-auto"
+          className="animate-fade-in w-[160px] xs:w-[180px] sm:w-[220px] md:w-[260px] max-w-[calc(100vw-24px)] bg-white/95 backdrop-blur-md rounded-xl shadow-lg overflow-hidden max-h-[40vh] xs:max-h-[45vh] sm:max-h-[50vh] md:max-h-[60vh] overflow-y-auto"
           style={{
             border: `2px solid ${tierConfig.color}`,
             boxShadow: `0 6px 24px ${tierConfig.color}25, 0 2px 8px rgba(0,0,0,0.1)`,
@@ -352,7 +352,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
 
         {/* Tooltip on hover - hidden on mobile */}
         {isExpanded && !showPanel && !showHint && (
-          <div className="hidden lg:block absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[10px] px-2.5 py-1.5 rounded-lg whitespace-nowrap animate-fade-in shadow-xl">
+          <div className="hidden lg:block absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[10px] px-2.5 py-1.5 rounded-lg whitespace-nowrap animate-fade-in shadow-md">
             <span className="font-semibold">{highlightedProperties.length}</span> {t('property:map.promotedListings')}
             <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-gray-900" />
           </div>

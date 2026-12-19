@@ -52,7 +52,7 @@ export const RegionCard: React.FC<RegionCardProps> = ({ anchor, unit, companions
       role="tooltip"
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      className="fixed z-[4400] w-[288px] max-w-[calc(100vw-16px)] rounded-2xl bg-white/97 p-4 shadow-2xl ring-1 ring-slate-900/10 backdrop-blur"
+      className="fixed z-[4400] w-[288px] max-w-[calc(100vw-16px)] rounded-2xl bg-white/97 p-4 shadow-lg ring-1 ring-slate-900/10 backdrop-blur"
       style={{ left: pos?.left ?? anchor.left, top: pos?.top ?? anchor.top, visibility: pos ? 'visible' : 'hidden' }}
     >
       {unit ? (

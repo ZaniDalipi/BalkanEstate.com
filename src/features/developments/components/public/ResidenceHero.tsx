@@ -41,7 +41,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
   return (
     <section
       className={cn(
-        'relative overflow-hidden rounded-[32px] shadow-2xl ring-1 ring-black/5',
+        'relative overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/5',
         !coverImage && 'bg-primary/30 to-muted'
       )}
     >

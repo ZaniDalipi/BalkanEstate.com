@@ -52,7 +52,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({ unit, slug, onOpen, companio
       }}
       aria-label={`${type} ${unit.unitNumber} · ${t('unit.viewDetails', 'View details')}`}
       className={cn(
-        'thumb-glass thumb-glass--panel thumb-glass--flat relative group flex cursor-pointer flex-col rounded-[28px] p-5 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        'thumb-glass thumb-glass--panel thumb-glass--flat relative group flex cursor-pointer flex-col rounded-2xl p-5 transition-transform duration-300  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         !isPursuable(unit.availability) && 'opacity-60 grayscale-[40%]'
       )}
     >

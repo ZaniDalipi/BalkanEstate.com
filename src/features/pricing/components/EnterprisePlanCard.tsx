@@ -43,7 +43,7 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
         </span>
       </div>
 
-      <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white shadow-2xl h-full relative overflow-hidden">
+      <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white shadow-lg h-full relative overflow-hidden">
         {/* Decorative elements */}
 
         <div className="text-center pt-2 relative z-10">
@@ -100,7 +100,7 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
           className={`w-full mt-8 py-4 rounded-xl font-bold transition-all duration-300 text-base relative z-10 ${
             disabled
               ? 'bg-gray-600 text-gray-400 cursor-not-allowed shadow-none'
-              : 'text-slate-900 bg-primary hover:bg-primary-dark shadow-lg hover:shadow-xl press-effect'
+              : 'text-slate-900 bg-primary hover:bg-primary-dark shadow-lg hover:shadow-md press-effect'
           }`}
         >
           {active

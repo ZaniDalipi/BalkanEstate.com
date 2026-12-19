@@ -250,7 +250,6 @@ const PopularCitiesSection: React.FC<PopularCitiesSectionProps> = ({ onNavigate 
         {/* Mobile view all */}
         <div className="mt-6 text-center sm:hidden">
           <motion.button
-            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => onNavigate('/explore-cities')}
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-neutral-100 hover:bg-neutral-200 transition-colors"

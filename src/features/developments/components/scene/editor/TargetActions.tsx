@@ -131,7 +131,7 @@ export const TargetActions: React.FC<TargetActionsProps> = ({ developmentId, kin
         <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
       </button>
       {mode !== 'closed' && (
-        <div id={menuId} className="absolute right-0 top-9 z-20 w-56 rounded-lg border border-slate-200 bg-white p-1 shadow-xl">
+        <div id={menuId} className="absolute right-0 top-9 z-20 w-56 rounded-lg border border-slate-200 bg-white p-1 shadow-md">
           {mode === 'menu' ? (
             <div role="menu">
               <button type="button" role="menuitem" className={item} onClick={() => setMode('rename')}>

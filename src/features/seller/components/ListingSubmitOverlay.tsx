@@ -85,7 +85,7 @@ const ListingSubmitOverlay: React.FC<ListingSubmitOverlayProps> = ({
             aria-busy="true"
             aria-label={title}
         >
-            <div className="submit-overlay-card relative w-full max-w-sm overflow-hidden rounded-[28px] border border-white/60 bg-white/85 p-8 text-center shadow-2xl backdrop-blur-2xl sm:p-10">
+            <div className="submit-overlay-card relative w-full max-w-sm overflow-hidden rounded-2xl border border-white/60 bg-white/85 p-8 text-center shadow-lg backdrop-blur-md sm:p-10">
                 {/* Rising particles */}
                 <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                     {particles.map((p, i) => (

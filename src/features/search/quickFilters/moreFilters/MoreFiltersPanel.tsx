@@ -38,7 +38,7 @@ const MoreFiltersPanel: React.FC<MoreFiltersPanelProps> = ({ filters, onFiltersC
         <DistanceSection filters={filters} onFiltersChange={onFiltersChange} />
         <KeywordsField keywords={filters.amenities ?? []} onChange={(amenities) => onFiltersChange({ amenities })} />
       </div>
-      <div className="flex items-center gap-3 border-t border-white/60 bg-white/40 p-4 backdrop-blur-xl">
+      <div className="flex items-center gap-3 border-t border-white/60 bg-white/40 p-4 backdrop-blur-md">
         <Button variant="glass" type="button" onClick={onResetAll} className="min-h-11 !rounded-full px-4 text-sm font-semibold text-primary">
           {t('mapQuickFilters.resetAll', 'Reset all filters')}
         </Button>

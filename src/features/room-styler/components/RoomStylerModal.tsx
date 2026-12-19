@@ -109,7 +109,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
 
     return (
         <div className="fixed inset-0 z-[6100] flex items-stretch justify-center bg-black/95 backdrop-blur-md p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
-            <div className="relative flex h-full w-full max-h-full flex-col overflow-hidden bg-white shadow-2xl dark:bg-neutral-900 sm:h-auto sm:max-h-[95vh] sm:max-w-6xl sm:rounded-2xl">
+            <div className="relative flex h-full w-full max-h-full flex-col overflow-hidden bg-white shadow-lg dark:bg-neutral-900 sm:h-auto sm:max-h-[95vh] sm:max-w-6xl sm:rounded-2xl">
 
                 {/* Header */}
                 <div

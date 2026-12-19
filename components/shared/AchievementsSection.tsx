@@ -324,7 +324,7 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   return (
     <div className={`${className}`}>
       {/* Section Header - Liquid Glass */}
-      <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-6 p-4 sm:p-5 rounded-2xl bg-white/60 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.06)] overflow-hidden">
+      <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-6 p-4 sm:p-5 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.06)] overflow-hidden">
         <div className="absolute inset-0 bg-amber-50/40 pointer-events-none" />
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
@@ -410,7 +410,7 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                       style={{ top: '18%', left: 0, right: 0 }}
                     >
                       <p
-                        className="text-[8px] sm:text-[9px] font-semibold uppercase tracking-widest truncate"
+                        className="text-[8px] sm:text-[9px] font-semibold uppercase tracking-wide truncate"
                         style={{ color: colors.accent }}
                       >
                         {achievement.issuingOrganization}
@@ -421,7 +421,7 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                     <div className="relative flex flex-col items-center z-10" style={{ marginTop: '-10%' }}>
                       <SoftIcon name={typeIcon} className="w-7 h-7 sm:w-8 sm:h-8 mb-1" />
                       <p
-                        className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-center leading-tight px-4"
+                        className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide text-center leading-tight px-4"
                         style={{ color: colors.text, wordBreak: 'break-word' }}
                       >
                         {achievement.title}
@@ -521,7 +521,7 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
         </div>
       ) : (
         /* Empty State - Liquid Glass */
-        <div className="relative rounded-2xl p-6 sm:p-10 text-center bg-white/50 backdrop-blur-xl border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
+        <div className="relative rounded-2xl p-6 sm:p-10 text-center bg-white/50 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
           <div className="absolute inset-0 bg-amber-50/20 pointer-events-none" />
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/60 to-transparent" />
 
@@ -552,7 +552,7 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
             onClick={handleCloseModal}
           />
-          <div className="relative bg-white rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[85vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl">
+          <div className="relative bg-white rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[85vh] sm:max-h-[90vh] overflow-y-auto shadow-lg">
             {/* Modal Header */}
             <div className="sticky top-0 bg-white/90 backdrop-blur-md z-10 flex items-center justify-between px-5 sm:px-6 py-4 border-b border-neutral-100">
               <h3 className="text-lg sm:text-xl font-bold text-neutral-900">

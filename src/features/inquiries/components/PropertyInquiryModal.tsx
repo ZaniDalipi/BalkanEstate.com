@@ -150,7 +150,7 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
         onClick={onClose}
       >
         <div
-          className="inquiry-modal-content bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-2xl max-h-[90vh] overflow-y-auto"
+          className="inquiry-modal-content bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-lg max-h-[90vh] overflow-y-auto"
           onClick={e => e.stopPropagation()}
         >
         {/* Header */}

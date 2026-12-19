@@ -230,7 +230,7 @@ const AgencyFeatureSection: React.FC<AgencyFeatureSectionProps> = ({
                 key={plan.id}
                 className={`relative rounded-2xl p-8 ${colors.gradient} border-2 ${
                   plan.highlighted ? colors.borderHighlighted : colors.border
-                } shadow-xl flex flex-col`}
+                } shadow-md flex flex-col`}
               >
                 {/* Badge */}
                 {plan.badge && (

@@ -38,7 +38,7 @@ const ShareCardDialog: React.FC<ShareCardDialogProps> = ({ listing, onClose, onC
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-card-title"
-        className="liquid-surface !bg-white/85 dialog-fit max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:rounded-[28px]"
+        className="liquid-surface !bg-white/85 dialog-fit max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
         initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}

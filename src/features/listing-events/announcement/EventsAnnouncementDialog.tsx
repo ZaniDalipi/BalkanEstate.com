@@ -60,7 +60,7 @@ const EventsAnnouncementDialog: React.FC<{ user: ListingOwner | null | undefined
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={bodyId}
-            className="dialog-fit relative w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
+            className="dialog-fit relative w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-lg"
             style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
             initial={reduceMotion ? false : { y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

@@ -728,7 +728,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
               <div
                 key={cred.id}
                 className={`relative rounded-2xl overflow-hidden border transition-all duration-200 ${
-                  isBeingDeleted ? 'opacity-40 scale-[0.98] pointer-events-none' : 'hover:shadow-lg hover:-translate-y-0.5'
+                  isBeingDeleted ? 'opacity-40 scale-[0.98] pointer-events-none' : 'hover:shadow-lg '
                 } ${expired ? 'border-gray-200' : 'border-gray-100'} shadow-sm`}
               >
                 {/* Deleting overlay */}
@@ -856,7 +856,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
               bg-white flex flex-col w-full
               rounded-t-3xl max-h-[92dvh] min-h-[40dvh]
               sm:rounded-2xl sm:max-w-lg sm:max-h-[90vh]
-              shadow-2xl overflow-hidden
+              shadow-lg overflow-hidden
             "
             onClick={(e) => e.stopPropagation()}
           >

@@ -32,7 +32,6 @@ const CTASection: React.FC<CTASectionProps> = ({ onListProperty, onJoinAsAgent }
               {t('home:cta.sellerSubtitle')}
             </p>
             <motion.button
-              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={onListProperty}
               className="mt-5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors"
@@ -58,7 +57,6 @@ const CTASection: React.FC<CTASectionProps> = ({ onListProperty, onJoinAsAgent }
               {t('home:cta.agentSubtitle')}
             </p>
             <motion.button
-              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={onJoinAsAgent}
               className="mt-5 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 border border-neutral-200 hover:bg-neutral-50 hover:border-neutral-300 transition-colors"

@@ -429,16 +429,6 @@ const CreateAgencyPage: React.FC = () => {
       <FormLeaveGuard dirty={hasUnsavedChanges} bypassRef={continuingRef} onDiscard={discardOnLeave} />
       {/* Hero Header */}
       <div className="relative overflow-hidden bg-slate-900 py-12 sm:py-16 landscape:py-6">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="agency-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#agency-grid)" />
-          </svg>
-        </div>
 
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -450,7 +440,7 @@ const CreateAgencyPage: React.FC = () => {
             <span>{t('create.backToAccount', 'Back to Account')}</span>
           </button>
 
-          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl">
+          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
             <SoftIcon name="building" className="w-16 h-16" />
           </div>
 
@@ -472,7 +462,7 @@ const CreateAgencyPage: React.FC = () => {
 
       {/* Step Progress */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 border border-neutral-100">
+        <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-neutral-100">
           <div className="flex items-center justify-between">
             {stepInfo.map((step, index) => (
               <React.Fragment key={step.number}>
@@ -1057,7 +1047,7 @@ const CreateAgencyPage: React.FC = () => {
                 type="button"
                 onClick={handleNextStep}
                 disabled={!agencyEligibility.allowed}
-                className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {t('common:next', 'Next')}
                 <ArrowRightIcon className="w-5 h-5" />
@@ -1066,7 +1056,7 @@ const CreateAgencyPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={!agencyEligibility.allowed}
-                className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {canSkipPayment ? (
                   <>

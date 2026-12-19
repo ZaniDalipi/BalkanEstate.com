@@ -313,7 +313,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 28 }}
             >
-              <div className="liquid-dark rounded-[24px] p-3 sm:rounded-[30px] sm:p-5 md:p-6">
+              <div className="liquid-dark rounded-2xl p-3 sm:rounded-2xl sm:p-5 md:p-6">
                 <form onSubmit={handleSearch}>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-3 sm:left-4 flex items-center pointer-events-none">
@@ -401,7 +401,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
           viewport={{ once: true, amount: 0.5 }}
           variants={scaleInVariants}
         >
-          <div className="liquid-surface rounded-[28px] p-3 sm:p-5">
+          <div className="liquid-surface rounded-2xl p-3 sm:p-5">
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
               {[
                 { icon: 'chart' as SoftIconName, value: total, label: t('stats.totalListings'), color: 'bg-primary/10' },
@@ -539,7 +539,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
         {/* Featured professionals: ID badges on lanyards. Always shown, on every
             tab and filter (its own query), with an invitation when there are none. */}
         {professionalsLoading ? (
-          <div className="mb-6 h-[26rem]  rounded-[28px] bg-white/70 sm:mb-8" aria-hidden="true" />
+          <div className="mb-6 h-[26rem]  rounded-2xl bg-white/70 sm:mb-8" aria-hidden="true" />
         ) : (
           <FeaturedProfessionalsRail listings={professionals} onListYourself={handleOfferServices} className="mb-6 sm:mb-8" showWhenEmpty />
         )}

@@ -888,7 +888,7 @@ const FloorPlanViewerModal: React.FC<FloorPlanViewerModalProps> = ({ floors, pro
                                         <PhotoSpotSquare angle={spot.angle} active={isActive} size={isActive ? 16 : 14} coneLength={72} />
                                     </span>
                                     {/* Hover preview of the photo */}
-                                    <span className="pointer-events-none absolute left-1/2 bottom-full mb-3 -translate-x-1/2 hidden group-hover:block group-focus-visible:block w-44 rounded-md overflow-hidden shadow-2xl ring-2 ring-white bg-black">
+                                    <span className="pointer-events-none absolute left-1/2 bottom-full mb-3 -translate-x-1/2 hidden group-hover:block group-focus-visible:block w-44 rounded-md overflow-hidden shadow-lg ring-2 ring-white bg-black">
                                         <img
                                             src={optimizeImageUrl(photo.url, { width: 360, quality: 'auto' }) || photo.url}
                                             alt=""
@@ -985,7 +985,7 @@ const FloorPlanViewerModal: React.FC<FloorPlanViewerModalProps> = ({ floors, pro
                                             className="absolute left-1/2 -translate-x-1/2 top-full mt-3 z-30"
                                             onClick={(e) => e.stopPropagation()}
                                         >
-                                            <div className="bg-white rounded-xl shadow-2xl border border-neutral-200 w-56 overflow-hidden">
+                                            <div className="bg-white rounded-xl shadow-lg border border-neutral-200 w-56 overflow-hidden">
                                                 {/* Header */}
                                                 <div className={`${cfg.bg} px-3 py-2 flex items-center justify-between`}>
                                                     <span className="text-white text-xs font-bold truncate">{ann.label}</span>
@@ -1191,7 +1191,7 @@ const FloorPlanViewerModal: React.FC<FloorPlanViewerModalProps> = ({ floors, pro
                                     <img
                                         src={optimizeImageUrl(currentPhoto.url, { width: 1920, quality: 'auto' }) || currentPhoto.url}
                                         alt={t('property:floorPlan.viewer.photoAlt', 'Photo {{current}} of {{total}}', { current: activePhoto + 1, total: allPhotos.length })}
-                                        className="block max-w-full max-h-full w-auto h-auto object-contain md:rounded-lg md:shadow-2xl pointer-events-none"
+                                        className="block max-w-full max-h-full w-auto h-auto object-contain md:rounded-lg md:shadow-lg pointer-events-none"
                                         draggable={false}
                                     />
                                 </motion.div>

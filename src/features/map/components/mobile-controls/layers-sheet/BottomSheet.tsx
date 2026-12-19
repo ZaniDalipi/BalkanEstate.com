@@ -50,7 +50,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({ title, onClose, children }) =
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="thumb-glass thumb-glass--panel fixed inset-x-2 bottom-2 z-[5001] flex max-h-[calc(100dvh-max(env(safe-area-inset-top),12px)-16px)] flex-col rounded-[32px] pb-[env(safe-area-inset-bottom)]"
+        className="thumb-glass thumb-glass--panel fixed inset-x-2 bottom-2 z-[5001] flex max-h-[calc(100dvh-max(env(safe-area-inset-top),12px)-16px)] flex-col rounded-2xl pb-[env(safe-area-inset-bottom)]"
         initial={reduce ? { opacity: 0 } : { y: '110%' }}
         animate={reduce ? { opacity: 1 } : { y: 0 }}
         exit={reduce ? { opacity: 0 } : { y: '110%' }}

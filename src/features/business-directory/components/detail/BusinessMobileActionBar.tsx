@@ -29,7 +29,7 @@ export const BusinessMobileActionBar: React.FC<BusinessMobileActionBarProps> = (
     <AnimatePresence>
       {visible && (
         <motion.div
-          className={`fixed inset-x-3 z-30 rounded-[26px] px-3 py-2.5 md:left-[calc(var(--sidebar-rail-w)+0.75rem)] lg:hidden ${GLASS_BAR}`}
+          className={`fixed inset-x-3 z-30 rounded-2xl px-3 py-2.5 md:left-[calc(var(--sidebar-rail-w)+0.75rem)] lg:hidden ${GLASS_BAR}`}
           style={{
             // A floating capsule above the home indicator, iOS-style.
             bottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))',

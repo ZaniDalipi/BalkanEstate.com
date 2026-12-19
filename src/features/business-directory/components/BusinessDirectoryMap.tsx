@@ -264,7 +264,7 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
               >
                 {/* Hover/selected tooltip card */}
                 <div className={`
-                  mb-2 px-3 py-2 rounded-xl shadow-xl text-center whitespace-nowrap
+                  mb-2 px-3 py-2 rounded-xl shadow-md text-center whitespace-nowrap
                   transition-all duration-200 pointer-events-none
                   ${isSelected
                     ? 'opacity-100 scale-100 bg-neutral-900 text-white'
@@ -280,9 +280,9 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
                 {/* Circular avatar */}
                 <div className={`
                   relative w-14 h-14 rounded-full border-[3px] shadow-lg
-                  transition-all duration-200  group-hover:shadow-xl
+                  transition-all duration-200  group-hover:shadow-md
                   ${isSelected
-                    ? 'border-primary scale-110 shadow-xl  '
+                    ? 'border-primary scale-110 shadow-md  '
                     : 'border-white'
                   }
                 `}>
@@ -318,7 +318,7 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
             <div style={{ transform: 'translate(-50%, calc(-100% - 55px))' }}>
               <AnimatePresence>
                 <motion.div
-                  className="bg-white rounded-xl shadow-2xl border border-neutral-200 w-72 overflow-hidden"
+                  className="bg-white rounded-xl shadow-lg border border-neutral-200 w-72 overflow-hidden"
                   initial={{ opacity: 0, y: 10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}

@@ -12,7 +12,7 @@ export const DetailToast: React.FC<{ toast: Toast }> = ({ toast }) => {
         {toast && (
           <motion.p
             key={toast.text}
-            className="flex items-center gap-2 rounded-full bg-neutral-900/85 px-5 py-3 text-sm font-medium text-white shadow-xl backdrop-blur-md"
+            className="flex items-center gap-2 rounded-full bg-neutral-900/85 px-5 py-3 text-sm font-medium text-white shadow-md backdrop-blur-md"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}

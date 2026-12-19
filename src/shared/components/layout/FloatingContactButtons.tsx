@@ -84,7 +84,7 @@ const FloatingContactButtons: React.FC = () => {
       {/* Main toggle FAB - larger on mobile for easy thumb reach */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-16 h-16 sm:w-14 sm:h-14 rounded-full shadow-xl flex items-center justify-center transition-all duration-300  active:scale-95 ${
+        className={`w-16 h-16 sm:w-14 sm:h-14 rounded-full shadow-md flex items-center justify-center transition-all duration-300  active:scale-95 ${
           isOpen
             ? 'bg-neutral-700 hover:bg-neutral-800 rotate-45'
             : 'bg-[#25D366] hover:bg-[#20BD5A]'

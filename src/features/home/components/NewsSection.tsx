@@ -60,7 +60,7 @@ const NewsCard: React.FC<{ item: NewsItem; index: number; t: (key: string, fallb
       exit={{ opacity: 0, y: -10 }}
       transition={{ delay: index * 0.05, type: 'spring', stiffness: 300, damping: 30 }}
       whileHover={{ y: -4 }}
-      className="group block rounded-2xl overflow-hidden border border-neutral-200 bg-white hover:shadow-xl transition-shadow"
+      className="group block rounded-2xl overflow-hidden border border-neutral-200 bg-white hover:shadow-md transition-shadow"
     >
       {/* Cover image or gradient fallback */}
       <div className={`h-28 sm:h-36 relative overflow-hidden ${item.coverImageUrl ? '' : `${item.imageGradient}`}`}>
@@ -140,7 +140,7 @@ const ArticleMiniCard: React.FC<{ article: ArticleListItem; index: number; onNav
       transition={{ delay: index * 0.05, type: 'spring', stiffness: 300, damping: 30 }}
       whileHover={{ y: -4 }}
       onClick={() => onNavigate(article.slug)}
-      className="group block rounded-2xl overflow-hidden border border-neutral-200 bg-white hover:shadow-xl transition-shadow cursor-pointer"
+      className="group block rounded-2xl overflow-hidden border border-neutral-200 bg-white hover:shadow-md transition-shadow cursor-pointer"
     >
       {/* Cover */}
       <div className={`h-28 sm:h-36 relative overflow-hidden ${article.coverImageUrl ? '' : `${cat.gradient}`}`}>
@@ -289,7 +289,6 @@ const NewsSection: React.FC = () => {
                 {countries.map((country) => (
                   <motion.button
                     key={country}
-                    whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setSelectedCountry(country)}
                     className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium whitespace-nowrap transition-all flex-shrink-0 inline-flex items-center gap-1.5 ${

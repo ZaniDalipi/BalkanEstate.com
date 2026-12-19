@@ -83,7 +83,7 @@ const MapOptionsPanel: React.FC<MapOptionsPanelProps> = ({
 
   return (
     <div
-      className="rounded-2xl shadow-2xl border border-white/40 overflow-hidden animate-fade-in"
+      className="rounded-2xl shadow-lg border border-white/40 overflow-hidden animate-fade-in"
       style={{
         background: 'rgba(255, 255, 255, 0.92)',
         backdropFilter: 'blur(20px) saturate(200%)',

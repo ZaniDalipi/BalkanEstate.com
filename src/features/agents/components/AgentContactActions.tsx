@@ -80,7 +80,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
     return (
         <>
             {/* Contact Agent Card */}
-            <div className="bg-primary rounded-2xl shadow-xl p-6 mb-6 text-white">
+            <div className="bg-primary rounded-2xl shadow-md p-6 mb-6 text-white">
                 <h3 className="text-xl font-bold mb-4">{t('profilePage.contact.title', { name: firstName })}</h3>
 
                 {agent.phone && (
@@ -400,7 +400,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
             {/* Appraisal Request Modal */}
             {showAppraisalModal && (
                 <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white rounded-2xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
                         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
                             <h3 className="text-xl font-bold text-gray-900">{t('profilePage.appraisalModal.title')}</h3>
                             <button
@@ -486,7 +486,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
             {/* Consultation Request Modal */}
             {showConsultationModal && (
                 <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white rounded-2xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
                         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
                             <h3 className="text-xl font-bold text-gray-900">{t('profilePage.consultationModal.title')}</h3>
                             <button

@@ -208,7 +208,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
           // Tablet/desktop: centred card, fully rounded
           'sm:rounded-2xl sm:max-w-lg sm:mx-4',
           // Shadow
-          'shadow-2xl',
+          'shadow-lg',
           // Bottom-sheet slide on mobile, fade on tablet+
           'animate-sheet-up',
         ].join(' ')}

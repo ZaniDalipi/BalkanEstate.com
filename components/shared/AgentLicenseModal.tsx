@@ -57,7 +57,7 @@ const Field = ({
   hint?: string; required?: boolean; children: React.ReactNode;
 }) => (
   <div className="space-y-1.5">
-    <label htmlFor={id} className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-widest select-none">
+    <label htmlFor={id} className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wide select-none">
       {icon}
       {label}
       {required && <span className="text-red-400 normal-case tracking-normal font-normal">*</span>}
@@ -278,7 +278,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
       onClick={handleClose}
     >
       <div
-        className="bg-white w-full flex flex-col rounded-b-[2rem] sm:rounded-2xl max-h-[96dvh] sm:max-h-[85vh] sm:max-w-lg shadow-2xl"
+        className="bg-white w-full flex flex-col rounded-b-[2rem] sm:rounded-2xl max-h-[96dvh] sm:max-h-[85vh] sm:max-w-lg shadow-lg"
         onClick={e => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -560,7 +560,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                 {/* Languages — new agents only */}
                 {!isJoiningAgency && (
                   <div className="space-y-2.5">
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-widest select-none">
+                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wide select-none">
                       <Globe className="w-3 h-3" />
                       {t('modals:agentLicense.languagesSpoken')}
                     </label>
@@ -667,7 +667,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                         onChange={e => setAgencyInvitationCode(e.target.value.toUpperCase())}
                         disabled={isSubmitting || (!hasProSubscription && !isJoiningAgency)}
                         placeholder={t('modals:agentLicense.invitationCodePlaceholder')}
-                        className={`${inputCls} font-mono tracking-widest`}
+                        className={`${inputCls} font-mono tracking-wide`}
                         required={isJoiningAgency}
                       />
                       {!isJoiningAgency && (

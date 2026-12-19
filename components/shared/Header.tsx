@@ -142,7 +142,7 @@ const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isFloating }) => {
         }}
       >
         <nav
-          className="flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3 landscape:gap-1 bg-white/70 backdrop-blur-xl p-1 sm:p-1.5 landscape:p-1 rounded-full border border-white/40"
+          className="flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3 landscape:gap-1 bg-white/70 backdrop-blur-md p-1 sm:p-1.5 landscape:p-1 rounded-full border border-white/40"
           style={{ boxShadow: '0 6px 6px rgba(0,0,0,0.12), 0 0 20px rgba(0,0,0,0.06), inset 2px 2px 1px 0 rgba(255,255,255,0.6), inset -1px -1px 1px 1px rgba(255,255,255,0.5)' }}
         >
           <button

@@ -14,7 +14,7 @@ interface ShowcaseFeatureTileProps {
 }
 
 const TILE = 'group flex min-h-[44px] flex-col rounded-2xl border border-slate-200/70 bg-white p-3 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-4';
-const LIFT = 'transition-[translate,box-shadow,border-color,scale] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(15,23,42,0.25)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none';
+const LIFT = 'transition-[translate,box-shadow,border-color,scale] duration-200  hover:shadow-[0_10px_24px_-14px_rgba(15,23,42,0.25)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none';
 
 /** One feature on the showcase tablet: the icon on a soft tinted tile, a title, two lines, and what it does. */
 export const ShowcaseFeatureTile: React.FC<ShowcaseFeatureTileProps> = ({ icon, tone, title, description, onOpen, children }) => {
