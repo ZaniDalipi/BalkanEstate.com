@@ -17,6 +17,7 @@ import { FloorPicker } from '../floors/FloorPicker';
 import { useFloorPreview } from '../floors/useFloorPreview';
 import { hasNameTags } from '../../../../utils/nameTags';
 import { HeroIntroPanel } from './HeroIntroPanel';
+import { HERO_STAGE_ID } from '../../../../utils/residenceStory';
 
 export interface ImmersiveStageProps extends ExplorerStageProps {
   /** The residence's own bar along the top (back, name, sections, call to action). */
@@ -50,6 +51,7 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
   const stage = (
     <section
       ref={fs.stageRef}
+      id={HERO_STAGE_ID}
       aria-label={t('explorer.heading', 'Interactive project explorer')}
       onKeyDown={onKeyDown}
       style={full ? { zIndex: 4000 } : undefined}
@@ -103,23 +105,23 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
         />
       </div>
 
-      {/* On a floor its picture is a plan to read, and zoomed in the buyer is looking at it: the headline steps aside. */}
+      {/* The headline above the legend, in one column so they never overlap. On a floor its picture is a plan to
+          read, and zoomed in the buyer is looking at it: the headline steps aside. */}
       <HeroIntroPanel
         intro={p.intro}
         chips={p.buildings.length > 1 ? <BuildingChips buildings={p.buildings} activeId={p.activeBuildingId} onSelect={p.onBuilding} /> : undefined}
         stepAside={level !== undefined || zoomed}
+        legend={
+          <ExplorerLegend
+            counts={p.legend}
+            selected={p.selectedAvailability}
+            onToggle={p.onToggleAvailability}
+            showAvailability={mode === 'availability'}
+            onToggleShowAvailability={() => setMode(mode === 'availability' ? 'clean' : 'availability')}
+            showNamesSwitch={!!view && hasNameTags(view.hotspots)}
+          />
+        }
       />
-
-      <div className={cn('absolute bottom-6 left-8 z-10 max-w-[40%] xl:left-12', HIDE_WHEN_IMMERSED)}>
-        <ExplorerLegend
-          counts={p.legend}
-          selected={p.selectedAvailability}
-          onToggle={p.onToggleAvailability}
-          showAvailability={mode === 'availability'}
-          onToggleShowAvailability={() => setMode(mode === 'availability' ? 'clean' : 'availability')}
-          showNamesSwitch={!!view && hasNameTags(view.hotspots)}
-        />
-      </div>
 
       {p.floors && p.onFloor && p.floors.length > 0 && (
         // The elevator, between the explorer's buttons (top right; clear of the budget hint under them) and the zoom

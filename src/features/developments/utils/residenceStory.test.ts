@@ -116,4 +116,12 @@ describe('contactBarVisible', () => {
     expect(contactBarVisible(-200, 800)).toBe(false);
     expect(contactBarVisible(null, 800)).toBe(true);
   });
+
+  it('stays off the full-screen hero (tablets) until it has mostly scrolled away', () => {
+    expect(contactBarVisible(5000, 800, 800)).toBe(false);
+    expect(contactBarVisible(5000, 800, 600)).toBe(false);
+    expect(contactBarVisible(5000, 800, 400)).toBe(true);
+    expect(contactBarVisible(5000, 800, -100)).toBe(true);
+    expect(contactBarVisible(300, 800, -100)).toBe(false);
+  });
 });

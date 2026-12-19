@@ -9,7 +9,14 @@ vi.mock('react-i18next', async () => (await import('../__tests__/i18nMock')).def
 vi.mock('framer-motion', async (orig) => ({ ...(await orig<typeof import('framer-motion')>()), useReducedMotion: () => true }));
 
 const draw = (stepAside = false) =>
-  render(<HeroIntroPanel intro={<h1>Find your home in test resort</h1>} chips={<button type="button">villa 1</button>} stepAside={stepAside} />);
+  render(
+    <HeroIntroPanel
+      intro={<h1>Find your home in test resort</h1>}
+      chips={<button type="button">villa 1</button>}
+      legend={<button type="button">Available 3</button>}
+      stepAside={stepAside}
+    />
+  );
 
 describe('HeroIntroPanel', () => {
   beforeEach(() => useOverlayPrefs.setState({ showIntro: true }));
@@ -45,5 +52,17 @@ describe('HeroIntroPanel', () => {
     draw();
     const heading = screen.getByRole('heading');
     expect(heading.parentElement?.className).toMatch(/pointer-events-none/);
+  });
+
+  it('keeps the availability legend under the headline in one column, also when the headline is hidden or steps aside', () => {
+    const { unmount } = draw();
+    const column = screen.getByTestId('hero-column');
+    expect(column).toContainElement(screen.getByRole('heading'));
+    expect(column).toContainElement(screen.getByRole('button', { name: 'Available 3' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hide text' }));
+    expect(screen.getByRole('button', { name: 'Available 3' })).toBeInTheDocument();
+    unmount();
+    draw(true);
+    expect(screen.getByRole('button', { name: 'Available 3' })).toBeInTheDocument();
   });
 });
