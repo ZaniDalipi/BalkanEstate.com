@@ -54,11 +54,6 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="">
       <div className="text-center p-4 sm:p-6">
-        {/* Animated icon */}
-        <div className="relative w-24 h-24 mx-auto mb-6">
-          <div className="absolute inset-0 bg-primary rounded-full opacity-20 " />
-        </div>
-
         {/* Title */}
         <h3 className="text-2xl font-bold text-neutral-800 mb-3">
           {t('search:ai.limitReached.title')}

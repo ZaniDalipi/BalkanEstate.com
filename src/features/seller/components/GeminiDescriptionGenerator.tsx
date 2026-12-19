@@ -154,9 +154,7 @@ const GeminiDescriptionGenerator: React.FC<{
                     {/* Animated spinner */}
                     <div className="relative w-20 h-20 mx-auto mb-6">
                         <div className="absolute inset-0 rounded-full border-4 border-gray-200" />
-                        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-purple-500 border-r-blue-400 animate-spin" />
-                        <div className="absolute inset-2 flex items-center justify-center">
-                        </div>
+                        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary animate-spin" />
                     </div>
                     <h3 className="text-lg font-bold text-gray-900 mb-2">
                         {t('seller:createListing.progress.analyzing', 'Analyzing your images...')}

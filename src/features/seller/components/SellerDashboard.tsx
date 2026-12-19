@@ -44,8 +44,6 @@ const CreateListingPage: React.FC<CreateListingPageProps> = ({
 
         <div className="glass-panel p-4 sm:p-6 lg:p-8 glass-shimmer-border overflow-hidden">
           <div className="flex items-center gap-4 mb-4">
-            <div className="p-3 rounded-full bg-blue-50 border border-blue-200">
-            </div>
             <h3 className="text-xl sm:text-2xl font-bold text-gray-900">{t('seller:createListing.aiPowered')}</h3>
           </div>
           <p className="text-gray-400 mb-6 text-sm">

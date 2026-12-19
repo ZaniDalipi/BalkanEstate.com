@@ -1849,8 +1849,6 @@ const HowItWorksPage: React.FC = () => {
       {/* CTA Section */}
       <div className="bg-primary py-16 relative overflow-hidden">
         {/* 3D Decorative Elements */}
-        <div className="absolute inset-0 pointer-events-none">
-        </div>
 
         <div className="max-w-4xl mx-auto px-4 text-center text-white relative z-10">
           <h2 className="text-3xl font-bold mb-4">{t('howItWorks:cta.title')}</h2>

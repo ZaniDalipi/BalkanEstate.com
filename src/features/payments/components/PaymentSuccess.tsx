@@ -309,7 +309,6 @@ const PaymentSuccess: React.FC = () => {
             <div className="relative">
               <LogoIcon className="w-20 h-20 " />
               {/* Subtle glow effect */}
-              <div className="absolute inset-0 w-20 h-20 bg-primary/20 rounded-full blur-xl " />
             </div>
             <h1 className="text-xl font-bold text-neutral-800 mt-4">
               Balkan<span className="text-primary">Estate</span><sup className="text-primary text-xs font-bold ml-0.5">AI</sup>

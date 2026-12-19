@@ -1236,7 +1236,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                 className="bg-white h-full rounded-full transition-all duration-500 relative"
                 style={{ width: `${100 - subscriptionDetails.progressPercent}%` }}
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent "></div>
               </div>
             </div>
             <div className="flex justify-between text-xs text-white/70 mt-2">

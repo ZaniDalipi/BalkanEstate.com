@@ -439,7 +439,6 @@ const PropertyMarker: React.FC<{
     html: `
       <div class="relative">
         <div class="absolute -inset-4 bg-blue-500/30 rounded-full "></div>
-        <div class="absolute -inset-2 bg-blue-500/50 rounded-full "></div>
         <div class="relative w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg"></div>
       </div>
     `,

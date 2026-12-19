@@ -622,8 +622,6 @@ const AgenciesListPage: React.FC = () => {
                     <div className="absolute inset-0 bg-gray-200 rounded-2xl flex items-center justify-center transform rotate-6">
                       <SoftIcon name="building" className="w-16 h-16 sm:w-20 sm:h-20" />
                     </div>
-                    <div className="absolute top-0 right-0 w-6 h-6 sm:w-8 sm:h-8 bg-amber-100 rounded-full flex items-center justify-center animate-bounce">
-                    </div>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-3">
                     {searchQuery ? t('agencies.noAgenciesFound') :

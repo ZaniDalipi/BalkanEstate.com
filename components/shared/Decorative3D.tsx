@@ -239,8 +239,6 @@ export const RandomCityBubbles: React.FC<{
       ))}
 
       {/* Gradient overlays */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-200/15 rounded-full blur-3xl " />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-blue-200/10 rounded-full blur-3xl " style={{ animationDelay: '2s' }} />
     </div>
   );
 };

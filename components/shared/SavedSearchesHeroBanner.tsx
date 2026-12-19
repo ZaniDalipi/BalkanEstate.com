@@ -114,10 +114,6 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
                     ? ' '
                     : ' '
                 }`}>
-                  {!isPro && (
-                    <div className="absolute -top-1.5 -right-1.5 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-lg">
-                    </div>
-                  )}
                 </div>
                 <div className={`text-2xl sm:text-3xl lg:text-4xl font-bold mb-1 ${
                   emailAlertsEnabled && isPro ? 'text-green-400' : 'text-white'

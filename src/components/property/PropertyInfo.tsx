@@ -710,8 +710,6 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
           <div className="relative flex items-center gap-3 mb-5">
-            <div className="relative w-10 h-10 rounded-xl bg-white/80 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
-            </div>
             <h3 className="text-lg sm:text-xl font-bold text-neutral-900">
               {t('details.amenitiesFeatures')}
             </h3>

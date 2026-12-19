@@ -147,17 +147,6 @@ const AgentPodiumCard: React.FC<{
           transition: `opacity 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}, transform 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}`,
         }}
       >
-        {/* Crown for #1 */}
-        {isChamp && (
-          <div style={{
-            position: 'absolute', top: '-22px', left: '50%',
-            transform: 'translateX(-50%)',
-            fontSize: '26px', lineHeight: 1,
-            filter: 'drop-shadow(0 4px 10px rgba(255,180,0,0.65))',
-            animation: vis ? 'tas-bounce 2.4s ease-in-out infinite' : 'none',
-          }}>
-          </div>
-        )}
 
         {/* Rank medal for 2nd / 3rd */}
         {!isChamp && (
