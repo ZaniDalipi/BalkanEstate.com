@@ -109,12 +109,6 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
                   ? 'border-green-400/40 hover:bg-green-500/20'
                   : 'border-white/20 hover:bg-white/15'
               }`}>
-                <div className={`w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg relative ${
-                  emailAlertsEnabled && isPro
-                    ? ' '
-                    : ' '
-                }`}>
-                </div>
                 <div className={`text-2xl sm:text-3xl lg:text-4xl font-bold mb-1 ${
                   emailAlertsEnabled && isPro ? 'text-green-400' : 'text-white'
                 }`}>

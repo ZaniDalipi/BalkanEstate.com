@@ -71,8 +71,6 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-4xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalCities}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.totalCities', 'Cities')}
@@ -82,8 +80,6 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
 
             <div className="relative group">
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalCountries}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.countries', 'Countries')}
@@ -93,8 +89,6 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
 
             <div className="relative group">
               <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 sm:mb-3 bg-white/95 rounded-xl flex items-center justify-center shadow-lg ">
-                </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-400 mb-1">+{avgGrowth.toFixed(1)}%</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.avgGrowth', 'Avg Growth')}
