@@ -178,8 +178,10 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                 // slot and get sliced off at the section edge.
                 minHeight: isMobile ? '70vh' : '100vh',
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                // The card centres itself with `margin: auto` rather than
+                // align/justify-content: when large text makes the card taller
+                // than its slot, auto margins collapse to zero instead of pushing
+                // the card up over the section header.
                 position: 'sticky',
                 top: 0
             }}
@@ -191,10 +193,16 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                     position: 'relative',
                     width: isMobile ? '92%' : '75%',
                     maxWidth: '960px',
-                    height: isMobile ? 'auto' : '480px',
+                    // minHeight on desktop too: with browser zoom or a large text
+                    // setting the details panel needs more room than 480px.
+                    height: 'auto',
+                    minHeight: isMobile ? undefined : '480px',
+                    margin: 'auto',
                     borderRadius: isMobile ? '20px' : '28px',
                     isolation: 'isolate',
-                    top: `calc(-5vh + ${index * 25}px)`,
+                    // No upward nudge on mobile: a tall (zoomed) card starts at the
+                    // top of its slot, and -5vh would lift it into the header.
+                    top: isMobile ? `${index * 25}px` : `calc(-5vh + ${index * 25}px)`,
                     transformOrigin: 'top',
                     cursor: 'pointer'
                 }}
@@ -236,7 +244,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                 <div style={{
                     position: 'relative',
                     width: '100%',
-                    height: '100%',
+                    minHeight: isMobile ? undefined : '480px',
                     display: 'flex',
                     flexDirection: isMobile ? 'column' : 'row',
                     borderRadius: isMobile ? '20px' : '28px',
@@ -284,8 +292,8 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                     {/* ── Property Image ── */}
                     <div style={{
                         width: isMobile ? '100%' : '45%',
-                        height: isMobile ? undefined : '100%',
                         aspectRatio: isMobile ? '16/10' : undefined,
+                        flexShrink: 0,
                         position: 'relative',
                         overflow: 'hidden',
                         borderRadius: isMobile ? '20px 20px 0 0' : '28px 0 0 28px'
@@ -296,6 +304,10 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                             sizes="(max-width: 768px) 100vw, 45vw"
                             alt={property.title || property.address}
                             style={{
+                                // Absolute, so the photo fills its box without its
+                                // own height deciding how tall the card is.
+                                position: 'absolute',
+                                inset: 0,
                                 width: '100%',
                                 height: '100%',
                                 objectFit: 'cover',
@@ -323,7 +335,9 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                             position: 'absolute',
                             top: '14px',
                             left: '14px',
+                            right: '14px',
                             display: 'flex',
+                            flexWrap: 'wrap',
                             gap: '6px',
                             zIndex: 3
                         }}>
@@ -335,6 +349,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                                     fontWeight: 700,
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.05em',
+                                    whiteSpace: 'nowrap',
                                     background: property.listingType === 'rent'
                                         ? 'rgba(14, 165, 233, 0.9)'
                                         : 'rgba(2, 82, 205, 0.9)',
@@ -352,6 +367,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                                     fontWeight: 700,
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.05em',
+                                    whiteSpace: 'nowrap',
                                     background: 'rgba(245, 158, 11, 0.9)',
                                     color: '#fff',
                                     backdropFilter: 'none'
@@ -367,6 +383,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                                     fontWeight: 700,
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.05em',
+                                    whiteSpace: 'nowrap',
                                     background: 'rgba(16, 185, 129, 0.9)',
                                     color: '#fff',
                                     backdropFilter: 'none'
@@ -381,11 +398,14 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                             position: 'absolute',
                             bottom: '16px',
                             left: '16px',
+                            right: '16px',
+                            lineHeight: 1.15,
+                            overflowWrap: 'anywhere',
                             zIndex: 3
                         }}>
                             {property.isNegotiable || !property.price ? (
                                 <span style={{
-                                    fontSize: '1.6rem',
+                                    fontSize: 'clamp(1.25rem, 6vw, 1.6rem)',
                                     fontWeight: 800,
                                     color: '#fff',
                                     textShadow: '0 2px 12px rgba(0,0,0,0.4)',
@@ -407,7 +427,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                                         </span>
                                     )}
                                     <span style={{
-                                        fontSize: '1.6rem',
+                                        fontSize: 'clamp(1.25rem, 6vw, 1.6rem)',
                                         fontWeight: 800,
                                         color: '#fff',
                                         textShadow: '0 2px 12px rgba(0,0,0,0.4)',
@@ -440,7 +460,8 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                             color: '#0f172a',
                             marginBottom: '0.35rem',
                             lineHeight: 1.25,
-                            letterSpacing: '-0.02em'
+                            letterSpacing: '-0.02em',
+                            overflowWrap: 'anywhere'
                         }}>
                             {property.title || property.address}
                         </h2>
@@ -453,7 +474,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                             marginBottom: '1rem'
                         }}>
                             <SoftIcon name="pin" className="w-4 h-4 flex-shrink-0" />
-                            <span style={{ fontSize: '0.875rem', color: '#64748b' }}>
+                            <span style={{ fontSize: '0.875rem', color: '#64748b', minWidth: 0, overflowWrap: 'anywhere' }}>
                                 {formatCityPlace(property.city, property.country).full}
                             </span>
                         </div>
@@ -710,8 +731,10 @@ export const StackedCards: React.FC<StackedCardsProps> = ({
             }}>
                 <div style={{
                     display: 'flex',
+                    flexWrap: 'wrap',
                     alignItems: 'flex-end',
                     justifyContent: 'space-between',
+                    gap: '0.75rem 1rem',
                     padding: '1.25rem 1.5rem',
                     borderRadius: '20px',
                     background: 'rgba(255,255,255,0.97)',
@@ -726,7 +749,7 @@ export const StackedCards: React.FC<StackedCardsProps> = ({
                         background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.95) 30%, rgba(255,255,255,0.95) 70%, transparent)',
                         pointerEvents: 'none',
                     }} />
-                    <div>
+                    <div style={{ flex: '1 1 14rem', minWidth: 0 }}>
                         <h2 style={{
                             fontSize: 'clamp(1.25rem, 3vw, 1.5rem)',
                             fontWeight: 700,
@@ -749,6 +772,9 @@ export const StackedCards: React.FC<StackedCardsProps> = ({
                                 display: 'flex',
                                 alignItems: 'center',
                                 gap: '0.375rem',
+                                maxWidth: '100%',
+                                textAlign: 'left',
+                                minHeight: '44px',
                                 padding: '0.5rem 1rem',
                                 borderRadius: '12px',
                                 fontSize: '0.875rem',
