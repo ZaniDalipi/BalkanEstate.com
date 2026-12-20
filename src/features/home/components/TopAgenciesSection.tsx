@@ -4,10 +4,11 @@ import { useQuery } from '@tanstack/react-query';
 import { getTopAgencies } from '@/src/features/agencies/api/agencyApi';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import type { Agency } from '@/src/shared/types';
-import { calcAgencyScore, getAgencyAchievementBadge, AGENCY_SCORING_METRIC_DEFS, AGENCY_MAX_SCORE } from '@/src/features/agencies/utils/agencyScoring';
+import { calcAgencyScore, getAgencyAchievementBadge } from '@/src/features/agencies/utils/agencyScoring';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { HomeEyebrow } from './HomeEyebrow';
 
 const MEDAL_COLORS = {
   0: { bg: '#FFD700', text: '#92710A', glow: 'rgba(255, 215, 0, 0.4)', gradient: 'linear-gradient(135deg, #FFD700, #FFC107)' },
@@ -377,23 +378,7 @@ const TopAgenciesSection: React.FC = () => {
       `}</style>
       {/* Header */}
       <div style={{ maxWidth: '72rem', margin: '0 auto', textAlign: 'center', marginBottom: '2rem', padding: '0 1rem' }}>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '6px 16px',
-            borderRadius: '20px',
-            background: 'rgba(2,82,205,0.08)',
-            border: '1px solid rgba(2,82,205,0.15)',
-            marginBottom: '0.75rem',
-          }}
-        >
-          <SoftIcon name="building" className="w-5 h-5" />
-          <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#0252CD', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-            {t('topAgencies.badge', 'Top Agencies')}
-          </span>
-        </div>
+        <HomeEyebrow>{t('topAgencies.badge', 'Top Agencies')}</HomeEyebrow>
         <h2
           style={{
             fontSize: 'clamp(1.25rem, 4vw, 2.25rem)',
