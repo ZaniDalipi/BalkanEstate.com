@@ -13,6 +13,7 @@ import { canonicalCity, canonicalCountry } from './listingAttributes/location';
 import { resolveLocation } from './listingAttributes/resolveLocation';
 import { enrichFromDetailHtml } from './listingHtmlEnricher';
 import { readExtraSpaces } from './listingAttributes/extraSpaces';
+import { resolveFloors } from './listingAttributes/floors';
 import { nonResidentialTypeIn, wordsOf } from './listingAttributes/nonResidentialType';
 import { TYPE_ATTRIBUTES, normalizeTypeAttributes } from '../config/typeAttributes';
 import User from '../models/User';
@@ -1041,8 +1042,8 @@ export const normalize = async (
   const extraSpaces = readExtraSpaces(mapped, fullText);
 
   // ── Optional enum fields ─────────────────────────────────────────────────
-  const floorNumber = parseInt0(mapped.floor ?? mapped.floorNumber);
-  const totalFloors = parseInt0(mapped.totalFloors);
+  // No floor count in the feed: the listing's own floor stands in for it.
+  const floors = resolveFloors(parseInt0(mapped.floor ?? mapped.floorNumber), parseInt0(mapped.totalFloors));
 
   // Try field map first; fall back to scanning the listing description.
   let furnishing = mapFurnishing(mapped.furnishing);
@@ -1088,8 +1089,7 @@ export const normalize = async (
     yearBuilt: parseInt0(mapped.yearBuilt) ?? 0,
     parking: parking ?? 0,
     ...extraSpaces,
-    ...(floorNumber != null && floorNumber >= 0 && floorNumber <= 100 && { floorNumber }),
-    ...(totalFloors != null && totalFloors >= 1 && totalFloors <= 100 && { totalFloors }),
+    ...floors,
     ...(furnishing && { furnishing }),
     ...(heatingType && { heatingType }),
     ...(condition && { condition }),
