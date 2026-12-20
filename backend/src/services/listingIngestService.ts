@@ -222,9 +222,9 @@ export const runSource = async (
     } else {
       const adapter = getAdapter(source);
       const since = options.fullRefresh ? undefined : source.lastSuccessAt;
-      const limit = options.limit ?? 5000;
+      const limit = options.limit;
       log.info(
-        `[ingest] ${source.slug}: starting (since=${since?.toISOString() ?? 'none'}, limit=${limit}, remaining=${remaining})`
+        `[ingest] ${source.slug}: starting (since=${since?.toISOString() ?? 'none'}, limit=${limit ?? 'none'}, remaining=${remaining})`
       );
       raws = await adapter.fetchListings(source, {
         since,

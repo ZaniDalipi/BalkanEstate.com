@@ -108,6 +108,20 @@ describe('walkPages', () => {
     const items = await walkPages({ firstUrl: BASE, maxPages: 50, limit: 30, load: site.load, keyOf: (x: string) => x });
     expect(items).toHaveLength(30);
   });
+
+  it('reads every listing of a very large feed when there is no page cap or limit', async () => {
+    const site = fakeSite(12_000, 20, true); // 600 pages: past the old 200/500-page caps
+    const items = await walkPages({ firstUrl: BASE, maxPages: Number.POSITIVE_INFINITY, load: site.load, keyOf: (x: string) => x });
+    expect(items).toHaveLength(12_000);
+    expect(items[11_999]).toBe('listing-12000');
+  });
+
+  it('still stops on a loop when there is no page cap', async () => {
+    const load = jest.fn(async () => ({ items: ['a'], nextUrl: `${BASE}?page=1` }));
+    const items = await walkPages({ firstUrl: `${BASE}?page=1`, maxPages: Number.POSITIVE_INFINITY, load, keyOf: (x: string) => x });
+    expect(items).toEqual(['a']);
+    expect(load).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('nextLinkInPayload', () => {

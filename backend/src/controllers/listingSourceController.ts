@@ -80,7 +80,7 @@ export const runNow = async (req: Request, res: Response): Promise<void> => {
     return;
   }
   const fullRefresh = req.query.fullRefresh === 'true';
-  const limit = req.query.limit ? Math.max(1, Math.min(1000, Number(req.query.limit))) : undefined;
+  const limit = req.query.limit ? Math.max(1, Math.floor(Number(req.query.limit)) || 1) : undefined;
   const stats = await runSource(source, { fullRefresh, limit });
   res.json({ stats });
 };
@@ -97,7 +97,7 @@ export const preview = async (req: Request, res: Response): Promise<void> => {
     res.status(404).json({ message: 'ListingSource not found' });
     return;
   }
-  const limit = req.query.limit ? Math.max(1, Math.min(200, Number(req.query.limit))) : 50;
+  const limit = req.query.limit ? Math.max(1, Math.floor(Number(req.query.limit)) || 1) : undefined;
   try {
     const result = await previewSource(source, { limit });
     res.json(result);

@@ -30,7 +30,7 @@ export interface CrawlConfig {
   /** Aborted when the fetch is cancelled. */
   signal?: AbortSignal;
   /** Wall-clock deadline (epoch ms) after which no further pages are fetched. */
-  deadline: number;
+  deadline?: number;
 }
 
 export interface CrawlDeps {

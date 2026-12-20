@@ -112,9 +112,11 @@ export class JsonLdAdapter implements SourceAdapter {
       urls = cfg.listingUrls;
     } else if (cfg.indexUrl && cfg.linkSelector) {
       let current: string | undefined = cfg.indexUrl;
-      const maxPages = cfg.maxPages ?? 1;
-      for (let i = 0; i < maxPages && current; i++) {
+      const maxPages = cfg.maxPages ?? Number.POSITIVE_INFINITY;
+      const visitedPages = new Set<string>();
+      for (let i = 0; i < maxPages && current && !visitedPages.has(current); i++) {
         const pageUrl: string = current;
+        visitedPages.add(pageUrl);
         const response = await httpGet<string>(pageUrl, { ...requestOpts, responseType: 'text' });
         const $ = cheerio.load(String(response.data));
         const linkSel = cfg.linkSelector as string;
