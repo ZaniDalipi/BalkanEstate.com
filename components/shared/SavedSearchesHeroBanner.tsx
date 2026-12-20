@@ -38,7 +38,7 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
   return (
     <div className="relative overflow-hidden">
       {/* Dramatic gradient background */}
-      <div className="absolute inset-0 bg-slate-900" />
+      <div className="absolute inset-0 bg-teal-900" />
 
 
 
@@ -60,7 +60,7 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
           <div className="text-center mb-8 sm:mb-10">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight landscape:text-3xl">
               {t('hero.title', 'Your Saved')}
-              <span className="block mt-2 text-blue-400">
+              <span className="block mt-2 text-teal-400">
                 {t('hero.titleHighlight', 'Property Searches')}
               </span>
             </h1>
@@ -72,7 +72,7 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-cyan-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-cyan-500/35 transition-all">
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalSearches}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.savedSearches', 'Saved Searches')}
@@ -91,7 +91,7 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
                   ? 'bg-green-500 opacity-50 group-hover:opacity-70'
                   : 'bg-teal-500 opacity-50 group-hover:opacity-70'
               }`} />
-              <div className={`relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border text-center transition-all ${
+              <div className={`relative ${emailAlertsEnabled && isPro ? 'bg-green-500/25' : 'bg-teal-500/25'} backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border text-center transition-all ${
                 isTogglingAlerts ? 'opacity-50' : ''
               } ${
                 emailAlertsEnabled && isPro
@@ -115,7 +115,7 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
             </button>
 
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-emerald-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-emerald-500/35 transition-all">
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">11</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.countries', 'Countries')}

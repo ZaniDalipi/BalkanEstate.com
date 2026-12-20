@@ -28,7 +28,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
   return (
     <div className="relative overflow-hidden">
       {/* Dramatic gradient background */}
-      <div className="absolute inset-0 bg-slate-900" />
+      <div className="absolute inset-0 bg-blue-900" />
 
 
 
@@ -62,7 +62,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-blue-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-blue-500/35 transition-all">
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgencies}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.professionalAgencies')}
@@ -71,7 +71,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-emerald-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-emerald-500/35 transition-all">
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgents}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.expertAgents')}
@@ -80,7 +80,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-violet-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-violet-500/35 transition-all">
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalProperties.toLocaleString()}</div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.listedProperties')}

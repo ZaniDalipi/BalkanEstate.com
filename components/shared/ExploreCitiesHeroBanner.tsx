@@ -25,7 +25,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
   return (
     <div className="relative overflow-hidden">
       {/* Dramatic gradient background */}
-      <div className="absolute inset-0 bg-slate-900" />
+      <div className="absolute inset-0 bg-violet-900" />
 
 
 
@@ -47,7 +47,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
           <div className="text-center mb-8 sm:mb-10">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight landscape:text-3xl">
               {t('hero.title', 'Explore Real Estate')}
-              <span className="block mt-2 text-blue-400">
+              <span className="block mt-2 text-violet-400">
                 {t('hero.titleHighlight', 'Markets Across the Balkans')}
               </span>
             </h1>
@@ -59,7 +59,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-4xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-violet-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-violet-500/35 transition-all">
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalCities}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.totalCities', 'Cities')}
@@ -68,7 +68,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-fuchsia-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-fuchsia-500/35 transition-all">
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalCountries}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.countries', 'Countries')}
@@ -77,7 +77,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-emerald-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-emerald-500/35 transition-all">
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-400 mb-1">+{avgGrowth.toFixed(1)}%</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.avgGrowth', 'Avg Growth')}
@@ -86,7 +86,7 @@ const ExploreCitiesHeroBanner: React.FC<ExploreCitiesHeroBannerProps> = ({
             </div>
 
             <div className="relative group">
-              <div className="relative bg-white/10 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-white/15 transition-all">
+              <div className="relative bg-pink-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/20 text-center hover:bg-pink-500/35 transition-all">
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{totalListings.toLocaleString()}</div>
                 <div className="text-[10px] sm:text-xs text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.totalListings', 'Listings')}
