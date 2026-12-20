@@ -8,7 +8,7 @@ import type { PromotionTier, PromotionDuration } from './usePromotionSelector';
 export interface TierInfo {
   name: string;
   description?: string;
-  features?: (string | { name: string })[];
+  features?: (string | { name: string; included?: boolean })[];
   highlight?: boolean;
 }
 
@@ -156,7 +156,8 @@ const PromotionTierCard: React.FC<PromotionTierCardProps> = ({
       <p className="text-sm text-gray-600 mb-4 text-center">{tier.description}</p>
 
       <ul className="space-y-2 flex-grow">
-        {tier.features?.map((feature, idx) => (
+        {/* Only what the tier includes: the list also names the extras it lacks, and a tick on those promised features the buyer would not get. */}
+        {tier.features?.filter((feature) => typeof feature === 'string' || feature.included !== false).map((feature, idx) => (
           <li key={idx} className="text-sm text-gray-700 flex items-start gap-2">
             <span className={`${style.checkmark} font-bold mt-0.5 flex-shrink-0`}>{'\u2713'}</span>
             <span>{typeof feature === 'string' ? feature : feature.name}</span>

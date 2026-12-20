@@ -183,12 +183,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
     onSearch(value, target ? { ...target, zoom: suggestion.zoom ?? PICKED_PLACE_ZOOM } : null);
   }, [onSearchChange, onSearch, resolvePlace]);
 
-  const formatStat = (value: number): string => {
-    if (value >= 10000) return `${Math.floor(value / 1000)},${String(value % 1000).padStart(3, '0')}+`;
-    if (value >= 1000) return `${value.toLocaleString()}+`;
-    if (value > 0) return `${value}+`;
-    return '—';
-  };
+  // The exact count, not "84+": these are real totals, not lower bounds.
+  const formatStat = (value: number): string => (value > 0 ? value.toLocaleString('en-US') : '—');
 
   const statsDisplay = useMemo(() => [
     { value: stats ? formatStat(stats.properties) : '—', label: t('home:stats.properties'), delay: 200 },

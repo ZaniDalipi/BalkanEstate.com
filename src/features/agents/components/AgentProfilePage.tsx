@@ -74,7 +74,7 @@ const AgentProfilePage: React.FC<AgentProfilePageProps> = ({ agent }) => {
             location: locationStr || 'the Balkans',
             sales: profile.stats.totalSales,
             listings: profile.activeListings.length,
-            defaultValue: `${agentName} is a verified real estate agent in ${locationStr || 'the Balkans'} on BalkanEstateAI. ${profile.stats.totalSales} properties sold, ${profile.activeListings.length} active listings. Contact today.`,
+            defaultValue: `${agentName} is a real estate agent in ${locationStr || 'the Balkans'} on BalkanEstateAI. ${profile.stats.totalSales} properties sold, ${profile.activeListings.length} active listings. Contact today.`,
         });
 
     return (

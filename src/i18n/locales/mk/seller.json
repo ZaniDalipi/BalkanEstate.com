@@ -1072,19 +1072,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Го анализираме вашиот имот...",
-      "whileOurAiWorksLearn": "Додека нашата AI работи, дознајте повеќе за пазарот на",
-      "realEstateMarket": "недвижности",
       "avgPriceM": "Просечна цена/m²",
       "daysToSell": "Денови до продажба",
       "yoyGrowth": "Годишен раст",
       "liveMarketDataPoweredBy": "Пазарни податоци во живо со AI • Ажурирано",
-      "marketTrends": "Пазарни трендови",
       "timeOnMarket": "Време на пазарот",
       "proTip": "Професионален совет",
-      "successRate": "Стапка на успех",
       "bestPractice": "Најдобра пракса",
       "yearOverYear": "Година во однос на година",
-      "pricingStrategy": "Ценовна стратегија"
+      "pricingStrategy": "Ценовна стратегија",
+      "typeMarket": "Пазар",
+      "typeTip": "Совет",
+      "tipPhotos": "Светли, јасни фотографии од секоја просторија им помагаат на купувачите да го замислат домот.",
+      "tipTour": "Виртуелна тура или план на станот одговараат на прашањата на купувачите пред да се јават.",
+      "tipPricing": "Цена блиска до слични имоти во околината обично носи прашања порано.",
+      "averagePriceIn": "Просечна цена по m² во {{city}}",
+      "averageDaysToSell": "Просечен број денови колку огласот останува на пазарот во {{city}}",
+      "priceChangeYear": "Како се променија цените во {{city}} во последната година",
+      "learnAboutCity": "Додека AI работи, дознајте повеќе за пазарот на недвижности во {{city}}",
+      "whileAiWorksTips": "Додека AI работи, еве неколку совети за добар оглас."
     },
     "roleSelector": {
       "promotionCoupons": "Промотивни купони",
@@ -1105,7 +1111,7 @@
     },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Доверба од водечки агенции низ Балканот",
-      "n11Countries50CitiesAi": "11 земји • 50+ градови • AI пребарување • огласи на 10 јазици"
+      "n11Countries50CitiesAi": "10 земји • AI пребарување • огласи на 10 јазици"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Подигнете го попустот!",

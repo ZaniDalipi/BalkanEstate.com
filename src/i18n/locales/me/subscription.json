@@ -36,7 +36,7 @@
         "benefits": {
           "topResults": "Vrh rezultata pretrage",
           "badge": "Oznaka istaknuto",
-          "visibility": "2x povećanje vidljivosti"
+          "visibility": "Više vidljivosti od standardnog oglasa"
         }
       },
       "highlight": {
@@ -48,7 +48,7 @@
         "benefits": {
           "allFeatured": "Sve prednosti Istaknutog",
           "coloredBg": "Obojena pozadina",
-          "visibility": "3x povećanje vidljivosti"
+          "visibility": "Više vidljivosti od standardnog oglasa"
         }
       },
       "premium": {
@@ -59,7 +59,7 @@
         "benefits": {
           "allHighlight": "Sve prednosti Naglašenog",
           "carousel": "Karusel na početnoj stranici",
-          "visibility": "5x povećanje vidljivosti"
+          "visibility": "Naša najveća vidljivost"
         }
       }
     },
@@ -335,7 +335,7 @@
       "description": "Nastavite uživati u poboljšanoj vidljivosti i vrhunskoj poziciji u rezultatima pretrage.",
       "renewNow": "Obnovite Sada"
     },
-    "visibilityTip": "Istaknute agencije dobijaju do 5x više vidljivosti i pojavljuju se na vrhu rezultata pretrage!"
+    "visibilityTip": "Istaknute agencije dobijaju značku i mjesto u izlogu istaknutih agencija."
   },
   "featuredDialog": {
     "title": "Pretplata za Istaknutu Agenciju",

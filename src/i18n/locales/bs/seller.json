@@ -1073,19 +1073,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Analiziramo vašu nekretninu...",
-      "whileOurAiWorksLearn": "Dok naša AI radi, saznajte više o tržištu",
-      "realEstateMarket": "nekretnina",
       "avgPriceM": "Prosječna cijena/m²",
       "daysToSell": "Dana do prodaje",
       "yoyGrowth": "Godišnji rast",
       "liveMarketDataPoweredBy": "Tržišni podaci uživo uz AI • Ažurirano",
-      "marketTrends": "Tržišni trendovi",
       "timeOnMarket": "Vrijeme na tržištu",
       "proTip": "Profesionalni savjet",
-      "successRate": "Stopa uspjeha",
       "bestPractice": "Najbolja praksa",
       "yearOverYear": "Godina u odnosu na godinu",
-      "pricingStrategy": "Strategija cijena"
+      "pricingStrategy": "Strategija cijena",
+      "typeMarket": "Tržište",
+      "typeTip": "Savjet",
+      "tipPhotos": "Svijetle, jasne fotografije svake prostorije pomažu kupcima da zamisle dom.",
+      "tipTour": "Virtuelna tura ili tlocrt odgovaraju na pitanja kupaca prije nego što nazovu.",
+      "tipPricing": "Cijena blizu sličnih nekretnina u okolini obično donosi upite ranije.",
+      "averagePriceIn": "Prosječna cijena po m² u gradu {{city}}",
+      "averageDaysToSell": "Prosječan broj dana koliko oglas ostaje na tržištu u gradu {{city}}",
+      "priceChangeYear": "Kako su se cijene u gradu {{city}} promijenile u posljednjih godinu dana",
+      "learnAboutCity": "Dok AI radi, saznajte više o tržištu nekretnina u gradu {{city}}",
+      "whileAiWorksTips": "Dok AI radi, evo nekoliko savjeta za dobar oglas."
     },
     "roleSelector": {
       "promotionCoupons": "Promotivni kuponi",
@@ -1106,7 +1112,7 @@
     },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Povjerenje vodećih agencija širom Balkana",
-      "n11Countries50CitiesAi": "11 zemalja • 50+ gradova • AI pretraga • oglasi na 10 jezika"
+      "n11Countries50CitiesAi": "10 zemalja • AI pretraga • oglasi na 10 jezika"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Preuzmite svoj popust!",

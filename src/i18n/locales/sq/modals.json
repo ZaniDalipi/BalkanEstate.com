@@ -34,7 +34,7 @@
         "subtitle": "Prioritet në kërkim",
         "feature1": "Në krye të kërkimit",
         "feature2": "Distinktiv i veçantë",
-        "feature3": "2x dukshmëri"
+        "feature3": "Më shumë dukshmëri se një shpallje standarde"
       },
       "highlight": {
         "title": "I Theksuar",
@@ -42,14 +42,14 @@
         "popular": "Popullor",
         "feature1": "Përfitimet e veçantë",
         "feature2": "Theksim me ngjyrë",
-        "feature3": "3x dukshmëri"
+        "feature3": "Më shumë dukshmëri se një shpallje standarde"
       },
       "premium": {
         "title": "Premium",
         "subtitle": "I veçantë në faqen kryesore",
         "feature1": "Përfitimet e theksuar",
         "feature2": "Karusel në faqen kryesore",
-        "feature3": "5x dukshmëri"
+        "feature3": "Dukshmëria jonë më e lartë"
       },
       "duration": "7-90 ditë",
       "howItWorks": "Si funksionon:",

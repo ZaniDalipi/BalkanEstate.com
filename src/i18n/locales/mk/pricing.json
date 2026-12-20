@@ -119,7 +119,7 @@
   "benefits": {
     "moneyBack": "Гаранција за поврат на пари",
     "moneyBackDesc": "7 дена за месечна, 30 дена за годишна",
-    "moreViews": "3x повеќе прегледи",
+    "moreViews": "Повеќе прегледи",
     "moreViewsDesc": "Премиум огласите добиваат поголема видливост",
     "instantActivation": "Моментална активација",
     "instantActivationDesc": "Почнете да продавате веднаш",
@@ -177,21 +177,21 @@
         "description": "Приоритет во пребарување",
         "topOfSearch": "Врв на пребарување",
         "featuredBadge": "Значка истакнато",
-        "visibility": "2x видливост"
+        "visibility": "Повеќе видливост од стандарден оглас"
       },
       "highlight": {
         "title": "Нагласено",
         "description": "Истакнете се",
         "featuredBenefits": "Придобивки од истакнато",
         "coloredHighlight": "Обоена позадина",
-        "visibility": "3x видливост"
+        "visibility": "Повеќе видливост од стандарден оглас"
       },
       "premium": {
         "title": "Премиум",
         "description": "Истакнато на почетна",
         "highlightBenefits": "Придобивки од нагласено",
         "homepageCarousel": "Карусел на почетна страница",
-        "visibility": "5x видливост"
+        "visibility": "Нашата најголема видливост"
       }
     }
   },
@@ -246,7 +246,7 @@
       "priorityInSearch": "Приоритет во резултатите од пребарување",
       "homepageCarousel": "Карусел на агенции на почетна страница",
       "featuredBadge": "Значка истакнато на профил",
-      "boostedVisibility": "Зајакната видливост насекаде (3x)",
+      "boostedVisibility": "Зајакната видливост насекаде",
       "mapMarker": "Ознака на агенцијата на картата со имоти"
     },
     "mapMarker": {

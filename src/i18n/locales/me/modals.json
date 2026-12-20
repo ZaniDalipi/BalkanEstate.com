@@ -34,7 +34,7 @@
         "subtitle": "Prioritet u pretrazi",
         "feature1": "Na vrhu pretrage",
         "feature2": "Oznaka istaknutog",
-        "feature3": "2x vidljivost"
+        "feature3": "Više vidljivosti od standardnog oglasa"
       },
       "highlight": {
         "title": "Naglašeno",
@@ -42,14 +42,14 @@
         "popular": "Popularno",
         "feature1": "Prednosti istaknutog",
         "feature2": "Obojeno isticanje",
-        "feature3": "3x vidljivost"
+        "feature3": "Više vidljivosti od standardnog oglasa"
       },
       "premium": {
         "title": "Premium",
         "subtitle": "Istaknuto na početnoj stranici",
         "feature1": "Prednosti naglašenog",
         "feature2": "Karusel na početnoj stranici",
-        "feature3": "5x vidljivost"
+        "feature3": "Naša najveća vidljivost"
       },
       "duration": "7-90 dana",
       "howItWorks": "Kako funkcioniše:",

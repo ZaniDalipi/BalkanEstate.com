@@ -531,24 +531,20 @@
     "listingPublished": "Listimi u publikua me sukses!",
     "listingNowLive": "Prona juaj tani është aktive dhe e dukshme për blerësit potencialë.",
     "boostYourListing": "Përmirësoni listimin tuaj!",
-    "moreViewsDescription": "Merrni deri në <1>3x më shumë shikime</1> me një promovim të veçuar",
+    "moreViewsDescription": "Vendoseni shpalljen tuaj para më shumë blerësve me një promovim të veçuar",
     "fifteenDayPromotion": "Promovim i veçuar 15-ditor",
     "standOutFromCompetition": "Dallohu nga konkurrenca",
     "oneTime": "(një herë)",
     "features": {
       "featuredBadge": "Distinktiv i veçuar në listim",
       "topPlacement": "Vendosje në krye të kërkimit",
-      "homepageCarousel": "Ekspozim në karuselin e faqes kryesore",
-      "priorityAlerts": "Prioritet në njoftimet e blerësve"
+      "homepageCarousel": "Ekspozim në karuselin e faqes kryesore"
     },
     "promoteNowForPrice": "Promovo tani për €{{price}}",
     "benefitStats": {
-      "viewsMultiplier": "3x",
       "moreViews": "Më shumë shikime",
-      "inquiriesMultiplier": "2x",
       "moreInquiries": "Më shumë kërkesa",
-      "fasterSalePercent": "40%",
-      "fasterSale": "Shitje më e shpejtë"
+      "fasterSale": "Dallohuni"
     },
     "noThanks": "Jo faleminderit, vazhdo pa promovim",
     "failedToActivate": "Aktivizimi i promovimit dështoi",
@@ -578,7 +574,7 @@
     "moreInquiries": "Më shumë kërkesa",
     "seriousBuyerContacts": "Tërhiq kontakte blerësish seriozë",
     "sellFaster": "Shit më shpejt",
-    "fasterResults": "Mbyllni marrëveshjet 40% më shpejt mesatarisht",
+    "fasterResults": "Shpalljet e promovuara janë ndër të parat që shohin blerësit në kërkim",
     "urgent": "Urgjent",
     "upgradeYourPlan": "Përmirësoni planin tuaj",
     "showUpgradeOptions": "Shfaq opsionet e përmirësimit",
@@ -630,7 +626,7 @@
     "buyingProcess": "Procesi i blerjes (hap pas hapi)",
     "completeGuide": "Udhëzues i plotë për blerësit e huaj",
     "ctaButton": "Fillo kërkimin",
-    "ctaDescription": "Kërkoni në të gjitha 11 vendet e Ballkanit me përputhje të fuqizuar nga IA. 10 gjuhë, agjentë të verifikuar, vlerësime të menjëhershme.",
+    "ctaDescription": "Kërkoni në të 10 vendet e Ballkanit me përputhje të fuqizuar nga IA, në 10 gjuhë, me vlerësime të menjëhershme.",
     "ctaTitle": "Gati për të gjetur pronën tuaj?",
     "foreignOwnership": "Pronësia e huaj",
     "howToBuy": "Si të blini pronë në {{country}}",
@@ -715,7 +711,7 @@
   "goHome": "Shko në faqen kryesore",
   "myAccount": "Llogaria ime",
   "login": "Hyr",
-  "heroTagline": "Kërkim pronash me AI në 11 vende të Ballkanit",
+  "heroTagline": "Kërkim pronash me AI në 10 vende të Ballkanit",
   "weekdays": {
     "mon": "Hën",
     "tue": "Mar",

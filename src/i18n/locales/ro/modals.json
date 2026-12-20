@@ -24,7 +24,7 @@
         "subtitle": "Prioritate în căutare",
         "feature1": "În topul căutării",
         "feature2": "Insignă de recomandat",
-        "feature3": "Vizibilitate 2x"
+        "feature3": "Mai multă vizibilitate decât un anunț standard"
       },
       "highlight": {
         "title": "Evidențiere",
@@ -32,14 +32,14 @@
         "popular": "Popular",
         "feature1": "Beneficiile recomandării",
         "feature2": "Evidențiere colorată",
-        "feature3": "Vizibilitate 3x"
+        "feature3": "Mai multă vizibilitate decât un anunț standard"
       },
       "premium": {
         "title": "Premium",
         "subtitle": "Recomandat pe pagina principală",
         "feature1": "Beneficiile evidențierii",
         "feature2": "Carusel pe pagina principală",
-        "feature3": "Vizibilitate 5x"
+        "feature3": "Cea mai mare vizibilitate a noastră"
       },
       "duration": "7-90 zile",
       "howItWorks": "Cum funcționează:",

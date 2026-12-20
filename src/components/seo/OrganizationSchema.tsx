@@ -119,7 +119,7 @@ export const OrganizationSchema: React.FC<OrganizationSchemaProps> = ({
         itemOffered: {
           '@type': 'Service',
           name: 'Agent Directory',
-          description: 'Connect with verified real estate agents',
+          description: 'Connect with local real estate agents',
         },
       },
     ],
