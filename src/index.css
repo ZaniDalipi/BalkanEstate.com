@@ -3144,3 +3144,18 @@ html {
 }
 .select-chevron:disabled { cursor: not-allowed; opacity: 0.6; }
 
+
+/* Typewriter cursor (src/components/ui/typewriter.tsx). Hard on/off with
+   `visibility`, never an opacity fade: a fade composites the cursor on its own
+   layer and Safari re-rasterises the heading around it at a new sub-pixel
+   offset, so the text above and below visibly wobbles on every blink. */
+@keyframes typewriterBlink {
+  0%, 50% { visibility: visible; }
+  50.01%, 100% { visibility: hidden; }
+}
+.typewriter-cursor {
+  animation: typewriterBlink 1s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor { animation: none; }
+}

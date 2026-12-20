@@ -31,7 +31,6 @@ export function Typewriter({
   const [isDeleting, setIsDeleting] = useState(false)
   const [wordIndex, setWordIndex] = useState(0)
   const [charIndex, setCharIndex] = useState(words[0]?.length || 0)
-  const [showCursor, setShowCursor] = useState(true)
   const isFirstRender = useRef(true)
 
   const currentWord = words[wordIndex]
@@ -72,14 +71,6 @@ export function Typewriter({
 
     return () => clearTimeout(timeout)
   }, [charIndex, currentWord, isDeleting, speed, delayBetweenWords, wordIndex, words])
-
-  useEffect(() => {
-    if (!cursor) return
-    const cursorInterval = setInterval(() => {
-      setShowCursor((prev) => !prev)
-    }, 500)
-    return () => clearInterval(cursorInterval)
-  }, [cursor])
 
   /*
    * The width is reserved for the longest word, so nothing around the
@@ -127,10 +118,16 @@ export function Typewriter({
       <span className={`col-start-1 row-start-1 whitespace-pre-wrap ${alignClassName} ${className ?? ""}`}>
         {displayText}
         {cursor && (
-          <span
-            className="transition-opacity duration-75"
-            style={{ opacity: showCursor ? 1 : 0 }}
-          >
+          /*
+           * Blinks by switching `visibility` in a stepped CSS animation
+           * (`.typewriter-cursor`, index.css), not by fading `opacity`.
+           * An opacity transition puts the cursor on its own compositing layer
+           * for the length of the fade, and iOS Safari then redraws the whole
+           * heading at a slightly different sub-pixel position: the lines above
+           * and below jumped by a fraction of a pixel on every blink. Visibility
+           * needs no layer, and CSS blinking needs no re-render either.
+           */
+          <span aria-hidden className="typewriter-cursor">
             {cursorChar}
           </span>
         )}
