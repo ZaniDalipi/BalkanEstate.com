@@ -21,7 +21,7 @@ const hookState = {
     products: [] as unknown[],
 };
 
-vi.mock('../features/pricing/components/usePricingPage', () => ({
+vi.mock('../features/pricing/presentation/hooks/usePricingPage', () => ({
     formatLimit: (v?: number) => (v === -1 ? 'Unlimited' : String(v ?? 0)),
     buildLocalizedPath: (p: string) => p,
     usePricingPage: () => ({
@@ -84,7 +84,7 @@ vi.mock('../features/pricing/components/usePricingPage', () => ({
 vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
 vi.mock('@/src/features/payments/PaymentWindow.lazy', () => ({ default: () => null }));
 
-import PricingPage from '../features/pricing/components/PricingPage';
+import PricingPage from '../features/pricing/presentation/pages/PricingPage';
 
 const NO_PLANS = 'No pricing plans available at the moment.';
 

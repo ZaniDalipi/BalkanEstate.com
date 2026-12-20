@@ -8,13 +8,15 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import AgencyFeatureSection from '../features/pricing/components/AgencyFeatureSection';
-import type { Product } from '../features/pricing/hooks/usePricingData';
+import type { TFunction } from 'i18next';
+import AgencyFeatureSection from '../features/pricing/presentation/components/agency/AgencyFeatureSection';
+import type { Product } from '../features/pricing/domain/pricingTypes';
 
 // Translation stub mirroring i18next: a string second argument is the default,
 // an options object is not — in that case the key comes back untranslated.
-const t = (key: string, defaultValue?: string | Record<string, unknown>) =>
-    typeof defaultValue === 'string' ? defaultValue : key;
+// (Typed as i18next's TFunction, which the section's `t` prop now is.)
+const t = ((key: string, defaultValue?: string | Record<string, unknown>) =>
+    typeof defaultValue === 'string' ? defaultValue : key) as unknown as TFunction;
 
 const enterpriseProduct: Product = {
     id: '1',

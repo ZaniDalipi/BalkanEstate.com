@@ -36,6 +36,7 @@ export const MIGRATED = [
   'src/features/notifications',
   'src/features/payments',
   'src/features/subscription',
+  'src/features/pricing',
   'src/features/saved',
   'src/features/search',
   'src/features/seller',

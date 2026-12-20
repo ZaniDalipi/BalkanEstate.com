@@ -14,7 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
-import { usePricingPage, formatLimit, GAME_DISCOUNT_PLANS } from '@/src/features/pricing/components/usePricingPage';
+import { usePricingPage, formatLimit, GAME_DISCOUNT_PLANS } from '@/src/features/pricing/presentation/hooks/usePricingPage';
 
 type TestUser = Record<string, unknown> & { id: string; role?: string };
 
@@ -58,7 +58,7 @@ const PLANS = [
   plan({ id: 'o1', name: 'Summer deal', isSpecialOffer: true, pricing: { duration7: 3, duration30: 9 } }),
 ];
 
-let listingsReply: unknown = { properties: [{ _id: 'L1', title: 'Flat', price: 100, images: ['a.jpg'] }, { id: 'L2' }] };
+const listingsReply: unknown = { properties: [{ _id: 'L1', title: 'Flat', price: 100, images: ['a.jpg'] }, { id: 'L2' }] };
 
 beforeEach(() => {
   sent = [];

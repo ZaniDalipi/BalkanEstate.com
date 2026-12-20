@@ -3,11 +3,12 @@ import { translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlace
 import { Animated } from '@/src/components/ui/Animations';
 import { CheckIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { type Product } from '../hooks/usePricingData';
-import { formatLimit } from './usePricingPage';
+import type { Product } from '../../../domain/pricingTypes';
+import type { PricingT } from '../shared/pricingT';
+import { formatLimit } from '../../../domain/pricingFormat';
 
 interface EnterprisePlanCardProps {
-  t: any;
+  t: PricingT;
   enterpriseProduct: Product;
   onPlanSelection: (product: Product) => void;
   isActivePlan: (productId: string) => boolean;

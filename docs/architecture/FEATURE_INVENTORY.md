@@ -32,7 +32,8 @@
 | analytics (+ view-stats, merged in) | B | P3-B8a | Done | view-stats merged into analytics; page split |
 | payments (+ `components/shared/PaymentWindow`) | B | P3-B8b | Done | checkout window moved in and split; dead payment API and `config/paymentConfig.ts` deleted |
 | subscription (+ `components/shared/SubscriptionManagement`, `upgrade-plan-card`) | B | P3-B8b | Done | management page and expiry dialogs split; the tab loads lazily |
-| auth, pricing, messaging, conversations, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
+| pricing | B | P3-B8b | Done | page split (534 → 47), `usePricingPage` 679 → 68 over `usePlanCheckout`/`usePromotionChoices`; plan rules in `domain/` |
+| auth, messaging, conversations, admin, promotions, promo, cities, market-pages, home | B | B8 | Pending | Characterization tests first for payments and auth |
 
 
 ## Measured inventory (2026-12-05, after P3-B5c)

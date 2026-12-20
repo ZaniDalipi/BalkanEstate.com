@@ -123,6 +123,7 @@ const MODULES = [
   frontendFeature('financing', ['components/shared/Footer']),
   frontendFeature('payments', ['context/AppContext', 'constants', 'components/shared/Modal']),
   frontendFeature('subscription', ['context/AppContext', 'constants', 'types']),
+  frontendFeature('pricing', ['context/AppContext', 'constants', 'components/shared/Footer', 'config/mediaConfig']),
   frontendFeature('analytics', ['context/AppContext', 'constants', 'utils/currency', 'config/mediaConfig']),
   frontendFeature('valuation', [
     'components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService',

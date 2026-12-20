@@ -7,7 +7,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { productsForRole, type Product } from '../features/pricing/hooks/usePricingData';
+import { productsForRole } from '../features/pricing/domain/productCatalogue';
+import type { Product } from '../features/pricing/domain/pricingTypes';
 
 const product = (productId: string, targetRole: string): Product => ({
     id: productId,

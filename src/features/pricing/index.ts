@@ -4,5 +4,6 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { usePromotionPlans } from './hooks/usePricingData';
-export type { PromotionPlan } from './hooks/usePricingData';
+export { usePromotionPlans } from './presentation/hooks/usePricingData';
+export type { PromotionPlan, Product } from './domain/pricingTypes';
+export { pricingKeys } from './data/pricingKeys';
