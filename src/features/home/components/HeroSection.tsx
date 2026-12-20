@@ -7,6 +7,12 @@ import { splitHighlights } from '@/shared/search';
 import { useUniversalSearch } from '@/src/features/search/universal/useUniversalSearch';
 import { rememberSearch } from '@/src/features/search/universal/recentSearches';
 import type { Suggestion } from '@/src/features/search/universal/types';
+import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { SUPPORTED_LANGUAGES } from '@/src/i18n/config';
+
+/** Counted from the app's own lists, so the stats can never drift from what the site supports. */
+const COUNTRY_COUNT = Object.keys(BALKAN_COUNTRIES).length;
+const LANGUAGE_COUNT = SUPPORTED_LANGUAGES.length;
 
 interface HeroSectionProps {
   searchQuery: string;
@@ -106,13 +112,13 @@ const HeroSection: React.FC<HeroSectionProps> = ({
     queryFn: async () => {
       const [propsRes, agentsRes] = await Promise.all([
         apiRequest<{ pagination?: { total?: number } }>('/properties?limit=1&status=active', { requiresAuth: false }),
-        apiRequest<{ total?: number; pagination?: { total?: number }; agents?: unknown[] }>('/agents', { requiresAuth: false }),
+        apiRequest<{ total?: number; pagination?: { total?: number }; agents?: unknown[] }>('/agents?limit=1', { requiresAuth: false }),
       ]);
       return {
         properties: propsRes.pagination?.total || 0,
-        countries: 11,
-        agents: agentsRes.total || agentsRes.pagination?.total || (Array.isArray(agentsRes.agents) ? agentsRes.agents.length : 0),
-        languages: 10,
+        countries: COUNTRY_COUNT,
+        agents: agentsRes.total || agentsRes.pagination?.total || 0,
+        languages: LANGUAGE_COUNT,
       };
     },
     staleTime: 15 * 60 * 1000,
@@ -284,10 +290,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           {stats && stats.properties > 0
             ? t('home:hero.subtitleCount', {
                 count: stats.properties,
-                defaultValue: 'Discover {{count}} properties across 11 countries. AI-powered search, verified agents, and listings in 10 languages.',
+                defaultValue: 'Discover {{count}} properties across 10 Balkan countries. Search in your own language and talk directly to local agents.',
               })
             : t('home:hero.subtitle', {
-                defaultValue: 'Discover properties across 11 countries. AI-powered search, verified agents, and listings in 10 languages.',
+                defaultValue: 'Discover properties across 10 Balkan countries. Search in your own language and talk directly to local agents.',
               })}
         </p>
 
