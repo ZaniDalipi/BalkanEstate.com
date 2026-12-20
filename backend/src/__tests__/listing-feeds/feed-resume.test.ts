@@ -103,4 +103,11 @@ describe('resumeStateOf', () => {
     expect(resumeStateOf(undefined, { fetching: false, importing: false }, 60).importQueued).toBe(60);
     expect(resumeStateOf(undefined, { fetching: false, importing: true }, 60).importQueued).toBe(0);
   });
+
+  it('continues a whole-feed fetch saved under the old 2000/5000 cap as the whole feed', () => {
+    const old = { ...last, limit: 2000, newOnly: undefined };
+    expect(resumeStateOf(old, { fetching: false, importing: false }, 0).fetch)
+      .toEqual({ status: 'interrupted', found: 872, read: 340 });
+    expect(resumeStateOf({ ...old, limit: 5000 }, { fetching: false, importing: false }, 0).fetch?.limit).toBeUndefined();
+  });
 });

@@ -16,6 +16,15 @@ export interface ResumeState {
 }
 
 /**
+ * The caps a "whole feed" fetch used to be saved with (preview 2000, sync
+ * 5000). Such a fetch is continued as the whole feed, not as a batch.
+ */
+const OLD_WHOLE_FEED_CAPS = new Set([2000, 5000]);
+
+const batchLimit = (limit?: number): number | undefined =>
+  limit && !OLD_WHOLE_FEED_CAPS.has(limit) ? limit : undefined;
+
+/**
  * A fetch recorded as running with no job running on this server was cut
  * off (the server restarted). Queued listings are offered only when no
  * import is running for the source.
@@ -33,7 +42,7 @@ export const resumeStateOf = (
       status,
       found: last.found,
       read: last.read,
-      ...(last.limit ? { limit: last.limit } : {}),
+      ...(batchLimit(last.limit) ? { limit: batchLimit(last.limit) } : {}),
       ...(last.newOnly ? { newOnly: true } : {}),
       ...(status === 'failed' && last.error ? { error: last.error } : {}),
     },
