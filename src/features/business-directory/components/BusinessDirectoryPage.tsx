@@ -66,11 +66,6 @@ const fadeUpVariants = {
   visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 28 } },
 };
 
-const scaleInVariants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 28 } },
-};
-
 const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedListingId: propListingId, initialTab, creating = false }) => {
   const { t } = useTranslation('businessDirectory');
   const { state, dispatch } = useAppContext();
@@ -276,10 +271,10 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
   ];
 
   return (
-    <div className="liquid-backdrop min-h-screen">
-      {/* === PREMIUM HERO SECTION === (its wavy bottom edge is a mask, .bd-hero-wave) */}
-      <div className="bd-hero-wave relative overflow-hidden">
-        <div className="absolute inset-0 bg-slate-900" />
+    <div className="bg-neutral-50 min-h-screen">
+      {/* === HERO — same layout as the Agents and Agencies pages === */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-blue-900" />
 
 
 
@@ -306,14 +301,34 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               </p>
             </motion.div>
 
-            {/* Glass search box */}
+
+            {/* Stats row — same tinted cards as the Agents and Agencies pages */}
+            {!isLoading && total > 0 && activeTab !== 'mine' && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-4xl mx-auto mb-8 sm:mb-10">
+                {[
+                  { value: total, label: t('stats.totalListings'), tint: 'bg-blue-500/25 hover:bg-blue-500/35' },
+                  { value: businessCount, label: t('stats.businesses'), tint: 'bg-emerald-500/25 hover:bg-emerald-500/35' },
+                  { value: individualCount, label: t('stats.professionals'), tint: 'bg-violet-500/25 hover:bg-violet-500/35' },
+                  { value: categoryCount, label: t('stats.categories'), tint: 'bg-amber-500/25 hover:bg-amber-500/35' },
+                ].map((stat) => (
+                  <div key={stat.label} className={`backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center transition-all ${stat.tint}`}>
+                    <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">
+                      <AnimatedNumber value={stat.value} duration={1200} />
+                    </div>
+                    <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Search box — same card as the Agents page */}
             <motion.div
               className="max-w-2xl mx-auto"
               initial={{ opacity: 0, y: 24, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 28 }}
             >
-              <div className="liquid-dark rounded-2xl p-3 sm:rounded-2xl sm:p-5 md:p-6">
+              <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
                 <form onSubmit={handleSearch}>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-3 sm:left-4 flex items-center pointer-events-none">
@@ -346,7 +361,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                       )}
                       <motion.button
                         type="submit"
-                        className="liquid-tint rounded-full px-4 py-2 text-xs font-bold sm:px-6 sm:py-2.5 sm:text-sm"
+                        className="bg-primary hover:bg-primary-dark text-white rounded-lg sm:rounded-xl px-4 py-2 text-xs font-bold sm:px-6 sm:py-2.5 sm:text-sm transition-colors"
                         whileTap={{ scale: 0.95 }}
                       >
                         {t('search.button')}
@@ -372,7 +387,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                             key={cat}
                             type="button"
                             onClick={() => handleCategoryClick(cat)}
-                            className="liquid-dark rounded-full px-3 py-1.5 text-xs text-white/85 hover:text-white"
+                            className="bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg px-3 py-1.5 text-xs text-white/80 hover:text-white transition-colors"
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.5 + i * 0.05 }}
@@ -392,46 +407,9 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
 
       </div>
 
-      {/* === ANIMATED STATS BAR === */}
-      {!isLoading && total > 0 && activeTab !== 'mine' && (
-        <motion.div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 mb-6 relative z-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={scaleInVariants}
-        >
-          <div className="liquid-surface rounded-2xl p-3 sm:p-5">
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-              {[
-                { icon: 'chart' as SoftIconName, value: total, label: t('stats.totalListings'), color: 'bg-primary/10' },
-                { icon: 'store' as SoftIconName, value: businessCount, label: t('stats.businesses'), color: 'bg-primary/10' },
-                { icon: 'user' as SoftIconName, value: individualCount, label: t('stats.professionals'), color: 'bg-primary/10' },
-                { icon: 'tag' as SoftIconName, value: categoryCount, label: t('stats.categories'), color: 'bg-amber-500/10' },
-              ].map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  className={`liquid-control rounded-2xl p-3 text-center`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, type: 'spring', stiffness: 200, damping: 20 }}
-                >
-                  <div className="flex items-center justify-center gap-1.5 mb-1">
-                                        <span className="text-2xl sm:text-3xl font-bold text-neutral-900">
-                      <AnimatedNumber value={stat.value} duration={1200} />
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-neutral-500 font-medium">{stat.label}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      )}
 
       {/* Ad — horizontal leaderboard between the hero/stats and the listings */}
-      <AdSlot page="business-directory" placement="in-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-2" showPlaceholder />
+      <AdSlot page="business-directory" placement="in-content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-2" showPlaceholder />
 
       {/* === MAIN CONTENT === */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -445,7 +423,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
         >
           {/* Scrollable tabs wrapper on mobile */}
           <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 -mt-2 pt-2 -mb-6 pb-6 sm:mx-0 sm:px-0">
-            <div className="liquid-control flex min-w-max items-center gap-1 rounded-full p-1">
+            <div className="bg-white border border-neutral-200 flex min-w-max items-center gap-1 rounded-full p-1">
               {tabs.map((tab) => (
                 <motion.button
                   key={tab.key}
@@ -462,7 +440,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                   {activeTab === tab.key && (
                     <motion.div
                       layoutId="activeTab"
-                      className="liquid-tint absolute inset-0 rounded-full"
+                      className="bg-primary absolute inset-0 rounded-full"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -483,8 +461,8 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               onClick={() => setViewMode(v => v === 'grid' ? 'map' : 'grid')}
               className={`flex min-h-[40px] flex-shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold sm:px-4 sm:py-2.5 sm:text-sm ${
                 viewMode === 'map'
-                  ? 'liquid-tint'
-                  : 'liquid-control text-neutral-700'
+                  ? 'bg-primary text-white'
+                  : 'bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50'
               }`}
               whileTap={{ scale: 0.97 }}
             >
@@ -509,7 +487,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                 type="button"
                 onClick={() => requireAuth(handleSurpriseMe)}
                 disabled={surpriseAnim}
-                className="liquid-tint liquid-tint--amber flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-70 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
+                className="bg-primary hover:bg-primary-dark text-white flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-70 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
                 whileTap={{ scale: 0.97 }}
               >
                 <motion.span
@@ -527,7 +505,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               ref={setListButton}
               type="button"
               onClick={handleCreateClick}
-              className="liquid-tint flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+              className="bg-primary hover:bg-primary-dark text-white flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
               whileTap={{ scale: 0.97 }}
             >
               <PlusIcon className="w-4 h-4" />
@@ -595,7 +573,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                 <motion.button
                   type="button"
                   onClick={handleCreateClick}
-                  className="liquid-tint inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-semibold"
+                  className="bg-primary hover:bg-primary-dark text-white inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-semibold"
                   whileTap={{ scale: 0.95 }}
                 >
                   <PlusIcon className="w-4 h-4" />
@@ -651,7 +629,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="px-3 sm:px-5 py-2 sm:py-2.5 liquid-control rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
+              className="px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-neutral-200 hover:bg-neutral-50 rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
               whileHover={page > 1 ? { scale: 1.03 } : {}}
               whileTap={page > 1 ? { scale: 0.97 } : {}}
             >
@@ -664,7 +642,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               type="button"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page >= totalPages}
-              className="px-3 sm:px-5 py-2 sm:py-2.5 liquid-control rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
+              className="px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-neutral-200 hover:bg-neutral-50 rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
               whileHover={page < totalPages ? { scale: 1.03 } : {}}
               whileTap={page < totalPages ? { scale: 0.97 } : {}}
             >
