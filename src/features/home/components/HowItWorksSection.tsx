@@ -44,7 +44,7 @@ const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMore }) =>
   const { t } = useTranslation(['home']);
 
   return (
-    <section className="py-16 sm:py-20 md:py-28 bg-neutral-50 overflow-hidden">
+    <section className="py-16 sm:py-20 md:py-28 bg-gradient-to-b from-white via-slate-50/30 to-white overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Title */}
         <motion.div

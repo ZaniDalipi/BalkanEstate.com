@@ -215,7 +215,25 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   );
 
   return (
-    <section className="relative overflow-hidden bg-blue-900">
+    <section className="relative overflow-hidden" style={{
+      background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #ffffff 100%)',
+    }}>
+      {/* Lightweight decorative background (no blur filters for better paint performance) */}
+      <div style={{
+        position: 'absolute', top: '-80px', right: '-60px',
+        width: '400px', height: '400px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 60%)',
+        pointerEvents: 'none',
+      }} />
+      {/* Anchored to the top, not the bottom: the hero grows when its photo
+          gallery loads, and a bottom-anchored blob moving with it was the
+          largest layout shift on the home page (CLS ≈ 0.27 in Lighthouse). */}
+      <div style={{
+        position: 'absolute', top: '320px', left: '-80px',
+        width: '350px', height: '350px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(139,92,246,0.04) 0%, transparent 60%)',
+        pointerEvents: 'none',
+      }} />
 
       {/* hero-top-pad rather than a plain pt-*: installed as a PWA there is no
           browser chrome above this, so the heading started directly under the
@@ -223,7 +241,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-10 max-w-6xl mx-auto px-4 hero-top-pad pb-16 sm:pb-28 landscape:pb-10 hero-stagger">
         {/* Title */}
         <h1
-          className="text-center text-2xl sm:text-4xl md:text-5xl lg:text-6xl landscape:text-3xl font-bold text-white tracking-tight leading-tight max-w-5xl mx-auto hero-fade-up"
+          className="text-center text-2xl sm:text-4xl md:text-5xl lg:text-6xl landscape:text-3xl font-bold text-slate-900 tracking-tight leading-tight max-w-5xl mx-auto hero-fade-up"
           style={{ minHeight: '2.6em' }}
         >
           <span className="block">
@@ -243,7 +261,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                 lopsided. One layout for every size keeps it centred. */}
             <span className="block">
               <Typewriter
-                className="text-blue-400"
+                className="text-primary"
                 alignClassName="text-center"
                 words={typewriterWords}
                 speed={80}
@@ -253,14 +271,14 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               />
             </span>
           </span>
-          <span className="block text-white/80 text-xl sm:text-3xl md:text-4xl lg:text-5xl landscape:text-2xl font-semibold">
+          <span className="block text-slate-600 text-xl sm:text-3xl md:text-4xl lg:text-5xl landscape:text-2xl font-semibold">
             {t('home:hero.titleEnd')}
           </span>
         </h1>
 
         {/* Subtitle */}
         <p
-          className="mt-4 sm:mt-5 landscape:mt-2 text-center text-sm sm:text-base md:text-lg landscape:text-sm text-white/70 max-w-2xl mx-auto leading-relaxed px-2 hero-fade-up"
+          className="mt-4 sm:mt-5 landscape:mt-2 text-center text-sm sm:text-base md:text-lg landscape:text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed px-2 hero-fade-up"
           style={{ animationDelay: '0.08s' }}
         >
           {stats && stats.properties > 0
@@ -273,17 +291,31 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               })}
         </p>
 
-        {/* Search bar */}
+        {/* Search Bar — liquid glass */}
         <div className="mt-6 sm:mt-8 landscape:mt-4 max-w-2xl mx-auto relative z-20 hero-fade-up" style={{ animationDelay: '0.16s' }} ref={wrapperRef}>
           <div style={{
             position: 'relative',
             zIndex: 10,
-            borderRadius: '16px',
-            background: '#ffffff',
-            border: isFocused ? '1px solid rgba(2,82,205,0.5)' : '1px solid rgba(255,255,255,0.2)',
-            boxShadow: isFocused ? '0 0 0 3px rgba(2,82,205,0.25)' : '0 4px 16px rgba(0,0,0,0.15)',
-            transition: 'box-shadow 0.2s ease, border-color 0.2s ease',
+            borderRadius: '20px',
+            background: isFocused
+              ? 'rgba(255,255,255,0.9)'
+              : 'rgba(255,255,255,0.75)',
+            backdropFilter: 'blur(24px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+            border: isFocused
+              ? '1px solid rgba(59,130,246,0.3)'
+              : '1px solid rgba(226,232,240,0.8)',
+            boxShadow: isFocused
+              ? '0 0 0 3px rgba(59,130,246,0.1), 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)'
+              : '0 4px 16px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9)',
+            transition: 'all 0.3s ease',
           }}>
+            {/* Glass shine line */}
+            <div style={{
+              position: 'absolute', top: 0, left: '10%', right: '10%', height: '1px',
+              background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.95) 30%, rgba(255,255,255,0.95) 70%, transparent)',
+              borderRadius: '20px 20px 0 0', pointerEvents: 'none', zIndex: 5,
+            }} />
 
             <div className="flex items-center">
               <div className="pl-4 sm:pl-6 flex-shrink-0">
@@ -339,10 +371,12 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                   background: '#0252CD',
                   border: 'none',
                   cursor: 'pointer',
-                  boxShadow: 'none',
+                  boxShadow: '0 2px 8px rgba(37,99,235,0.3), inset 0 1px 0 rgba(255,255,255,0.15)',
                   transition: 'all 0.2s ease',
                   flexShrink: 0,
                 }}
+                onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(37,99,235,0.4), inset 0 1px 0 rgba(255,255,255,0.15)'; }}
+                onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(37,99,235,0.3), inset 0 1px 0 rgba(255,255,255,0.15)'; }}
                 aria-label={t('home:hero.searchButton')}
               >
                 {t('home:hero.searchButton')}
@@ -357,7 +391,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                 // Near-opaque, not merely frosted: the hero's action buttons
                 // sit directly under this panel, and at any real transparency
                 // they ghost through the suggestions and make them hard to read.
-                background: '#ffffff',
+                background: 'rgba(255,255,255,0.985)',
+                backdropFilter: 'blur(24px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(24px) saturate(180%)',
                 border: '1px solid rgba(226,232,240,0.7)',
                 boxShadow: '0 12px 40px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.9)',
                 zIndex: 50, maxHeight: '320px', overflowY: 'auto',
@@ -428,18 +464,21 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* CTA buttons */}
+        {/* CTA Buttons — liquid glass */}
         <div className="mt-5 sm:mt-6 landscape:mt-4 flex flex-wrap justify-center gap-2 sm:gap-3 hero-fade-up" style={{ animationDelay: '0.24s' }}>
           <button
             onClick={() => onNavigate('/search')}
             style={{
               padding: '10px 24px', borderRadius: '14px',
               fontSize: '13px', fontWeight: 600,
-              color: '#0252CD',
-              background: '#ffffff',
+              color: '#fff',
+              background: 'linear-gradient(135deg, #0f172a, #1e293b)',
               border: 'none', cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(15,23,42,0.2), inset 0 1px 0 rgba(255,255,255,0.08)',
               transition: 'all 0.2s ease',
             }}
+            onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(15,23,42,0.3), inset 0 1px 0 rgba(255,255,255,0.08)'; }}
+            onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(15,23,42,0.2), inset 0 1px 0 rgba(255,255,255,0.08)'; }}
           >
             {t('home:hero.ctaBuy')}
           </button>
@@ -453,14 +492,17 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               style={{
                 padding: '10px 24px', borderRadius: '14px',
                 fontSize: '13px', fontWeight: 600,
-                color: '#ffffff',
-                background: 'rgba(255,255,255,0.1)',
-                border: '1px solid rgba(255,255,255,0.2)',
+                color: '#475569',
+                background: 'rgba(255,255,255,0.7)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                border: '1px solid rgba(226,232,240,0.7)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(0,0,0,0.03)',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
               }}
-              onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.2)'; }}
-              onMouseOut={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.1)'; }}
+              onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.95)'; e.currentTarget.style.borderColor = 'rgba(203,213,225,0.8)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+              onMouseOut={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.7)'; e.currentTarget.style.borderColor = 'rgba(226,232,240,0.7)'; e.currentTarget.style.transform = 'translateY(0)'; }}
             >
               {btn.label}
             </button>
@@ -469,21 +511,38 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
         {belowActions}
 
-        {/* Stats row — same tinted cards as the Agents and Agencies pages */}
+        {/* Stats Strip — liquid glass card */}
         <div className="mt-10 sm:mt-12 landscape:mt-6 max-w-3xl mx-auto hero-fade-up" style={{ animationDelay: '0.32s' }}>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {statsDisplay.map((stat, i) => (
-              <div key={i} className={`backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-white/20 text-center ${['bg-blue-500/25', 'bg-emerald-500/25', 'bg-violet-500/25', 'bg-amber-500/25'][i % 4]}`}>
-                <div className="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-none">
-                  {stat.value !== '—' ? (
-                    <AnimatedNumber value={stat.value} delay={stat.delay} />
-                  ) : (
-                    <span className="inline-block w-12 h-6 sm:h-8 bg-white/20 rounded animate-pulse" />
-                  )}
+          <div style={{
+            borderRadius: '20px',
+            padding: '1rem 1.5rem',
+            background: 'rgba(255,255,255,0.7)',
+            backdropFilter: 'blur(24px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+            border: '1px solid rgba(255,255,255,0.6)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(255,255,255,0.3)',
+            position: 'relative', overflow: 'hidden',
+          }}>
+            {/* Glass shine */}
+            <div style={{
+              position: 'absolute', top: 0, left: '5%', right: '5%', height: '1px',
+              background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.95) 30%, rgba(255,255,255,0.95) 70%, transparent)',
+              pointerEvents: 'none',
+            }} />
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8">
+              {statsDisplay.map((stat, i) => (
+                <div key={i} className="text-center">
+                  <div className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-none">
+                    {stat.value !== '—' ? (
+                      <AnimatedNumber value={stat.value} delay={stat.delay} />
+                    ) : (
+                      <span className="inline-block w-12 h-6 sm:h-8 bg-slate-100 rounded animate-pulse" />
+                    )}
+                  </div>
+                  <div className="text-[10px] sm:text-xs text-slate-400 mt-1 font-medium">{stat.label}</div>
                 </div>
-                <div className="text-[10px] sm:text-xs text-white/60 mt-1 font-medium uppercase tracking-wide">{stat.label}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

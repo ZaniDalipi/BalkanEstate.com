@@ -129,7 +129,7 @@ const AgentPodiumCard: React.FC<{
           width: '100%',
           maxWidth: isChamp ? '260px' : '220px',
           background: isChamp
-            ? '#ffffff'
+            ? 'linear-gradient(145deg, #fffef5 0%, #ffffff 60%, #fffbeb 100%)'
             : 'rgba(255,255,255,0.96)',
           backdropFilter: 'blur(20px)',
           borderRadius: '24px',
@@ -154,7 +154,7 @@ const AgentPodiumCard: React.FC<{
             position: 'absolute', top: '-14px', left: '50%',
             transform: 'translateX(-50%)',
             width: '30px', height: '30px', borderRadius: '50%',
-            background: m.border,
+            background: `linear-gradient(135deg, ${m.border}, ${m.border}bb)`,
             boxShadow: `0 4px 12px ${m.glow}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '11px', fontWeight: 800, color: m.textColor,
@@ -209,7 +209,7 @@ const AgentPodiumCard: React.FC<{
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: '3px',
           background: isChamp
-            ? '#FFB800'
+            ? 'linear-gradient(135deg, #FFD700, #FFA500)'
             : rank === 1 ? '#f1f5f9' : '#fdf4eb',
           borderRadius: '999px',
           padding: '3px 11px',
@@ -294,7 +294,7 @@ const AgentPodiumCard: React.FC<{
           width: '100%',
           maxWidth: isChamp ? '260px' : '220px',
           height: `${podiumHeight}px`,
-          background: m.pillarFrom,
+          background: `linear-gradient(180deg, ${m.pillarFrom} 0%, ${m.pillarTo} 100%)`,
           borderRadius: '16px 16px 0 0',
           border: `1px solid ${m.border}28`,
           borderBottom: 'none',
@@ -353,7 +353,7 @@ const TopAgentsSection: React.FC = () => {
 
   return (
     <section style={{
-      background: '#f8fafc',
+      background: 'linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)',
       padding: '4rem 1rem 0',
     }}>
       <style>{`

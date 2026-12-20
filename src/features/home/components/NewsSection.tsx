@@ -183,7 +183,7 @@ const ArticleMiniCard: React.FC<{ article: ArticleListItem; index: number; onNav
 
         <div className="flex items-center justify-between mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-neutral-50">
           <div className="flex items-center gap-1.5">
-            <div className="w-5 h-5 rounded-full overflow-hidden flex-shrink-0 bg-slate-200">
+            <div className="w-5 h-5 rounded-full overflow-hidden flex-shrink-0 bg-gradient-to-br from-slate-100 to-slate-200">
               <UserAvatar
                 src={article.author?.avatarUrl}
                 alt={article.author?.name || 'BalkanEstate'}

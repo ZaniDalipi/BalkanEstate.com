@@ -46,7 +46,7 @@ const RecentlyViewedSection: React.FC<Props> = ({ onPropertyClick }) => {
   if (recentlyViewed.length === 0) return null;
 
   return (
-    <section className="py-10 sm:py-14 bg-neutral-50">
+    <section className="py-10 sm:py-14 bg-gradient-to-b from-slate-50 to-white">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header — the rail below carries its own top padding for the hover
             lift, so the header sits closer than the usual mb-6. */}
