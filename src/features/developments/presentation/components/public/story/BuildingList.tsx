@@ -30,7 +30,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({ buildings, floors, i
           const units = b.stats?.units ?? 0;
           const available = b.stats?.available ?? 0;
           return (
-            <Reveal as="li" key={b.id} delay={Math.min(i, 5) * 0.07} className="rounded-3xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-6">
+            <Reveal as="li" key={b.id} delay={Math.min(i, 5) * 0.07} className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-6">
               <h3 className="font-display text-2xl font-medium text-slate-900">{b.name}</h3>
               {b.description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{b.description}</p>}
               <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-200 pt-4 text-sm">

@@ -66,7 +66,7 @@ const PromotionModal: React.FC<PromotionModalProps> = ({
 
         {/* Elevated content card */}
         <div className="min-h-full flex items-start justify-center px-4 py-8 sm:px-6 md:px-8 lg:py-12">
-          <div className="w-full max-w-5xl bg-white rounded-2xl shadow-xl shadow-black/[0.08] ring-1 ring-black/[0.04] overflow-hidden">
+          <div className="w-full max-w-5xl bg-white rounded-2xl shadow-md shadow-black/[0.08] ring-1 ring-black/[0.04] overflow-hidden">
             <PromotionSelector
               propertyId={propertyId}
               onSuccess={handleSuccess}

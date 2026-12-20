@@ -8,7 +8,7 @@ const PendingCancellationNotice: React.FC<{ m: SubscriptionManagementModel }> = 
   const { t } = useTranslation('subscription');
   const { subscriptionDetails, restoring, handleRestoreSubscription, formatDate } = m;
   return (
-    <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl p-4">
+    <div className="bg-orange-50 border border-orange-200 rounded-xl p-4">
       <div className="flex items-start gap-3">
         <SoftIcon name="warning" className="w-9 h-9 flex-shrink-0" />
         <div className="flex-1">

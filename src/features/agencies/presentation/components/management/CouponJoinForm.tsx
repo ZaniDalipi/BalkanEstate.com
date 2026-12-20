@@ -53,7 +53,7 @@ const CouponJoinForm: React.FC<{ m: AgencyManagement; isAgent: boolean }> = ({ m
         submitDisabled={loading || !coupon.code.trim() || !isAgent}
         onCancel={m.cancel}
         onSubmit={coupon.submit}
-        submitClassName="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 flex items-center justify-center gap-2"
+        submitClassName="bg-primary hover:bg-primary-dark flex items-center justify-center gap-2"
       >
         {loading ? (
           <>

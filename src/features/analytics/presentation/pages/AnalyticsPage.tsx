@@ -24,7 +24,7 @@ const AnalyticsPage: React.FC = () => {
   if (!d.currentUser) return <SignedOutCard onSignIn={d.openAuthModal} />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50/30 overflow-y-auto relative">
+    <div className="min-h-screen bg-slate-50 overflow-y-auto relative">
       <AnalyticsBackdrop />
       <div className="max-w-7xl mx-auto px-4 py-6 relative z-10">
         <AnalyticsHero

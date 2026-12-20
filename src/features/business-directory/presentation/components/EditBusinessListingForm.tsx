@@ -52,7 +52,6 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
         subtitle: t('edit.subtitle', { defaultValue: 'Update your business information' }),
         backLabel: t('edit.backToListing', { defaultValue: 'Back to Listing' }),
         onBack,
-        gridId: 'edit-form-grid',
       }}
       actions={
         <div className="flex gap-3">
@@ -68,7 +67,7 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
             type="submit"
             disabled={form.busy}
             aria-busy={form.isSubmitting}
-            className="flex-[2] py-3.5 bg-gradient-to-r from-primary to-blue-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
+            className="flex-[2] py-3.5 bg-primary text-white font-bold rounded-xl hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
           >
             {form.busy ? t('edit.saving', { defaultValue: 'Saving...' }) : t('edit.save', { defaultValue: 'Save Changes' })}
           </button>

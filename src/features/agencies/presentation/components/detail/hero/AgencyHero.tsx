@@ -52,7 +52,7 @@ const AgencyHero: React.FC<AgencyHeroProps> = props => {
       {uploading.cover && (
         <div className="absolute bottom-0 left-0 right-0 z-[55] pointer-events-none">
           <div className="h-1 bg-white/20">
-            <div className="h-full bg-primary animate-pulse rounded-full" style={{ width: '70%' }} />
+            <div className="h-full bg-primary  rounded-full" style={{ width: '70%' }} />
           </div>
         </div>
       )}

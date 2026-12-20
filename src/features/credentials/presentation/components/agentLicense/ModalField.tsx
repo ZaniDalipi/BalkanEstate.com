@@ -6,7 +6,7 @@ export const INPUT_CLS =
   'focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 ' +
   'transition-all placeholder:text-gray-300 disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed';
 
-export const LABEL_CLS = 'flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-widest select-none';
+export const LABEL_CLS = 'flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wide select-none';
 
 interface Props {
   id?: string;

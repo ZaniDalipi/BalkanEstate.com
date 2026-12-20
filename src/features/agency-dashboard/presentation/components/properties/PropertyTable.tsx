@@ -25,7 +25,7 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 const SkeletonRow: React.FC = () => (
-  <tr className="animate-pulse">
+  <tr className="">
     <td className="px-4 py-3"><div className="w-4 h-4 bg-gray-200 rounded" /></td>
     <td className="px-4 py-3"><div className="w-10 h-10 bg-gray-200 rounded-lg" /></td>
     <td className="px-4 py-3"><div className="h-4 bg-gray-200 rounded w-32" /></td>

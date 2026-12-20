@@ -103,3 +103,9 @@ export function lowestCollectionPrice(properties: Property[]): number | null {
     const prices = properties.map(p => p.price).filter((n): n is number => typeof n === 'number' && n > 0);
     return prices.length > 0 ? Math.min(...prices) : null;
 }
+
+/** A patch of several filters, without the fields the villas page locks (type and market). */
+export const villaFilterPatch = (patch: Partial<Filters>): Partial<Filters> =>
+  Object.fromEntries(
+    Object.entries(patch).filter(([key]) => key !== 'propertyType' && key !== 'listingType'),
+  ) as Partial<Filters>;

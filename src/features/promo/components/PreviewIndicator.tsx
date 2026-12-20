@@ -36,7 +36,7 @@ const AdPreviewIndicator: React.FC = () => {
         maxWidth: '92vw',
         padding: '8px 10px 8px 14px',
         borderRadius: 9999,
-        background: '#4338ca',
+        background: '#0252CD',
         color: '#fff',
         boxShadow: '0 8px 24px rgba(67,56,202,0.4)',
         fontSize: 13,

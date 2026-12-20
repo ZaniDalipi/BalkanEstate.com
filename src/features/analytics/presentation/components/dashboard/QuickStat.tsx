@@ -15,7 +15,7 @@ const QuickStat: React.FC<QuickStatProps> = ({ label, value, change, icon, loadi
 
   if (loading) {
     return (
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 animate-pulse">
+      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 ">
         <div className="h-4 bg-white/20 rounded w-16 mb-2" />
         <div className="h-6 bg-white/20 rounded w-12" />
       </div>
@@ -31,7 +31,7 @@ const QuickStat: React.FC<QuickStatProps> = ({ label, value, change, icon, loadi
         <span className="text-white/70 text-xs font-medium">{label}</span>
       </div>
       <div className="flex items-baseline gap-2">
-        <span className="text-2xl font-bold text-white group-hover:scale-105 transition-transform">
+        <span className="text-2xl font-bold text-white transition-transform">
           {animatedValue.toLocaleString()}
         </span>
         {change !== undefined && (

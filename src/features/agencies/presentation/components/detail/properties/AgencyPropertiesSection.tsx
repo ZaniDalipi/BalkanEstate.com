@@ -26,7 +26,7 @@ const AgencyPropertiesSection: React.FC<AgencyPropertiesSectionProps> = ({ bySta
   const shown = filterByListingType(current, type);
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 border border-slate-100">
+    <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
           <SoftIcon name="home" className="w-10 h-10 flex-shrink-0" />

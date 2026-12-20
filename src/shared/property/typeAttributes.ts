@@ -50,6 +50,14 @@ export const TYPE_ATTRIBUTES = [
   'parkingType',
   'floorNumber',
   'totalFloors',
+  'hallways',
+  'balconies',
+  'balconyArea',
+  'terraces',
+  'terraceArea',
+  'basementRooms',
+  'basementArea',
+  'parkingArea',
 ] as const;
 
 export type TypeAttribute = (typeof TYPE_ATTRIBUTES)[number];
@@ -72,6 +80,26 @@ export const MEASURED_ATTRIBUTES: ReadonlySet<TypeAttribute> = new Set([
   'grossArea',
   'netArea',
 ]);
+
+/**
+ * The size of a space that comes *with* the listing rather than being part of
+ * its floor: a balcony, a terrace, a basement, the parking spots.
+ *
+ * Measured like the areas above (fractional, bounded by the area limit) but
+ * kept out of `MEASURED_ATTRIBUTES` on purpose: that set is what a listing's
+ * total area is resolved from, and a 90 m² basement or a 40 m² terrace is not
+ * the size of the flat. Mirrored in the backend's copy of this table.
+ */
+export const SPACE_AREA_ATTRIBUTES: ReadonlySet<TypeAttribute> = new Set([
+  'balconyArea',
+  'terraceArea',
+  'basementArea',
+  'parkingArea',
+]);
+
+/** True for any attribute that is an area in m² rather than a count. */
+export const isAreaAttribute = (attribute: TypeAttribute): boolean =>
+  MEASURED_ATTRIBUTES.has(attribute) || SPACE_AREA_ATTRIBUTES.has(attribute);
 
 /** How a parking space is arranged. */
 export const PARKING_TYPES = ['garage', 'underground', 'covered', 'outdoor'] as const;
@@ -98,9 +126,21 @@ interface TypeProfile {
   color: string;
 }
 
+/**
+ * What comes with a home besides its rooms: balconies, terraces, a basement
+ * and parking spots, each counted and measured — "2 balconies (8 m²), a
+ * 12 m² cellar, one 14 m² garage spot" is how these are sold. A zero means it
+ * has none and is never printed (see `attributeEntries`).
+ */
+const HOME_EXTRA_SPACES = [
+  'balconies', 'balconyArea', 'terraces', 'terraceArea',
+  'basementRooms', 'basementArea', 'parking', 'parkingArea',
+] as const satisfies readonly TypeAttribute[];
+
 const RESIDENTIAL_ATTRIBUTES = [
   'beds', 'baths', 'livingRooms', 'kitchens', 'diningRooms',
-  'toilets', 'storageRooms', 'offices', 'totalFloors',
+  'toilets', 'storageRooms', 'offices', 'hallways', 'totalFloors',
+  ...HOME_EXTRA_SPACES,
 ] as const satisfies readonly TypeAttribute[];
 
 const RESIDENTIAL_STATS = ['beds', 'baths', 'livingRooms', 'sqft'] as const satisfies readonly StatKey[];
@@ -139,7 +179,12 @@ const PROFILES: Record<PropertyType, TypeProfile> = {
   // in: how many offices, how much of it is open plan, whether there is a
   // kitchen, and how many WCs.
   commercial: {
-    attributes: ['offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors'],
+    // Premises have no balconies to sell, but a terrace (a café's), a
+    // basement (a shop's stockroom) and parking all add to what they are worth.
+    attributes: [
+      'offices', 'openPlanArea', 'kitchens', 'toilets', 'storageRooms', 'floorNumber', 'totalFloors',
+      'terraces', 'terraceArea', 'basementRooms', 'basementArea', 'parking', 'parkingArea',
+    ],
     stats: ['sqft', 'offices', 'openPlanArea'],
     color: '#E11D48', // Rose — business premises
   },
@@ -230,6 +275,8 @@ export const copyTypeAttributes = (source: Record<string, unknown> | null | unde
   for (const attribute of TYPE_ATTRIBUTES) {
     if (source[attribute] !== undefined) copied[attribute] = source[attribute];
   }
+  // The named balconies, terraces, basements and spots travel with the counts.
+  if (Array.isArray(source.spaceItems)) copied.spaceItems = source.spaceItems;
 
   return copied;
 };

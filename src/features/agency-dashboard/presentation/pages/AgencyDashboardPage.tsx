@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import { useParams } from 'react-router-dom';
@@ -18,6 +18,7 @@ import AnalyticsReportsSection from '../components/analytics/AnalyticsReportsSec
 import FinancialBillingSection from '../components/financial/FinancialBillingSection';
 import AgencyProfileSection from '../components/profile/AgencyProfileSection';
 import TeamCommunicationSection from '../components/team/TeamCommunicationSection';
+import { SellerOpportunitiesSection } from '@/src/features/valuation/SellerOpportunities.lazy';
 
 const AgencyDashboardPage: React.FC = () => {
   const { t } = useTranslation(['agencyDashboard', 'common']);
@@ -61,7 +62,7 @@ const AgencyDashboardPage: React.FC = () => {
   if (!state.isAuthenticated) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white p-8 rounded-2xl shadow-xl text-center max-w-md w-full">
+        <div className="bg-white p-8 rounded-2xl shadow-md text-center max-w-md w-full">
           <SoftIcon name="lock" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
             {t('agencyDashboard:errors.accessDenied', 'Access Denied')}
@@ -83,7 +84,7 @@ const AgencyDashboardPage: React.FC = () => {
   if (error) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white p-8 rounded-2xl shadow-xl text-center max-w-md w-full">
+        <div className="bg-white p-8 rounded-2xl shadow-md text-center max-w-md w-full">
           <SoftIcon name="warning" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
             {t('agencyDashboard:errors.accessDenied', 'Access Denied')}
@@ -123,6 +124,12 @@ const AgencyDashboardPage: React.FC = () => {
         return <PropertyManagementSection agencyId={agencyId} />;
       case 'leads':
         return <LeadsInquiriesSection agencyId={agencyId} />;
+      case 'opportunities':
+        return (
+          <Suspense fallback={<div className="h-64 animate-shimmer rounded-2xl" />}>
+            <SellerOpportunitiesSection agencyId={agencyId} />
+          </Suspense>
+        );
       case 'analytics':
         return <AnalyticsReportsSection agencyId={agencyId} />;
       case 'financial':

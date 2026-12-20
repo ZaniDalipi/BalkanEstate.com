@@ -24,6 +24,12 @@ interface ContextValue {
   confirmPreview: (approvedIds: string[]) => void;
   /** Close the modal without importing. */
   cancelPreview: () => void;
+  /**
+   * Stop a running fetch. Resolves once the server stopped it (the fetch then
+   * settles quietly, and the feed offers to continue); rejects when the
+   * server could not be told, and the fetch keeps running.
+   */
+  stopPreview: (sourceId: string) => Promise<void>;
   /** Continue a cut-off import: the approved listings still waiting, shown in the dock like any import. */
   resumeImport: (sourceId: string, sourceName: string) => void;
   /**
@@ -45,7 +51,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
   const syncSessions = useSyncSessions();
   const { sessions, registerSync, markDone, failSession, dismissSession, getSession } = syncSessions;
   const previews = useFeedPreviews();
-  const { pendingPreview, setPendingPreview, fetchingPreviews, startPreview, cancelPreview, forgetPreview } = previews;
+  const { pendingPreview, setPendingPreview, fetchingPreviews, startPreview, cancelPreview, stopPreview, forgetPreview } = previews;
   const closePreview = useCallback(() => setPendingPreview(null), [setPendingPreview]);
   const { confirmPreview, resumeImport, onImportConfirmed } = useImportJobs({
     sessions: syncSessions, pendingPreview, closePreview,
@@ -72,6 +78,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       startPreview,
       confirmPreview,
       cancelPreview,
+      stopPreview,
       resumeImport,
       forgetSource,
       onImportConfirmed,
@@ -88,6 +95,7 @@ export const ListingIngestProgressProvider: React.FC<{ children: React.ReactNode
       startPreview,
       confirmPreview,
       cancelPreview,
+      stopPreview,
       resumeImport,
       forgetSource,
       onImportConfirmed,

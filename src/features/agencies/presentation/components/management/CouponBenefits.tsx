@@ -6,7 +6,7 @@ import { TicketIcon } from '@/constants';
 const CouponBenefits: React.FC = () => {
   const { t } = useTranslation(['agencies', 'common']);
   return (
-    <div className="p-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-lg">
+    <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
       <div className="flex items-start gap-3">
         <TicketIcon className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
         <div>

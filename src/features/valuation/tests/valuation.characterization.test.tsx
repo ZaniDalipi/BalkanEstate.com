@@ -76,15 +76,23 @@ const renderPage = () => render(
 
 const textOf = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim();
 
+// Since the Valuation V2 merge the page asks /valuations/v2/config first and shows
+// the V1 form only once no market runs V2 (the stub answers with no markets).
+const renderV1Page = async () => {
+  const result = renderPage();
+  await waitFor(() => expect(document.querySelector('form input[type="text"]')).not.toBeNull());
+  return result;
+};
+
 describe('valuation page', () => {
-  it('keeps the submit disabled until a place is picked', () => {
-    renderPage();
+  it('keeps the submit disabled until a place is picked', async () => {
+    await renderV1Page();
     const submit = document.querySelector('button[type="submit"]') as HTMLButtonElement;
     expect(submit).toBeDisabled();
   });
 
   it('sends the form to POST /valuations, shows the report and saves it on the device', async () => {
-    const { container } = renderPage();
+    const { container } = await renderV1Page();
     const search = document.querySelector('form input[type="text"]') as HTMLInputElement;
     fireEvent.change(search, { target: { value: 'Myslym Shyri' } });
     const option = await screen.findByText(/Myslym Shyri/, { selector: 'button *, button' }, { timeout: 2000 });
@@ -110,7 +118,7 @@ describe('valuation page', () => {
   });
 
   it('sends every detail and advanced option the visitor set', async () => {
-    renderPage();
+    await renderV1Page();
     const search = document.querySelector('form input[type="text"]') as HTMLInputElement;
     fireEvent.change(search, { target: { value: 'Myslym Shyri' } });
     const option = await screen.findByText(/Myslym Shyri/, { selector: 'button *, button' }, { timeout: 2000 });
@@ -142,9 +150,9 @@ describe('valuation page', () => {
     expect(calls.find(c => c.method === 'POST' && c.url.endsWith('/valuations'))!.body).toMatchSnapshot('full request body');
   });
 
-  it('shows the device history saved earlier', () => {
+  it('shows the device history saved earlier', async () => {
     store.set('be:valuation-history:v1', JSON.stringify([{ ...valuationReply, _id: 'old-1', city: 'Vlore', savedAt: '2026-10-01T10:00:00.000Z' }]));
-    const { container } = renderPage();
+    const { container } = await renderV1Page();
     expect(textOf(container)).toContain('Vlore');
     expect(calls.some(c => c.url.includes('/valuations/user/history'))).toBe(false);
   });

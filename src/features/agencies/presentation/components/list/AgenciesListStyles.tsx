@@ -36,13 +36,8 @@ const AGENCIES_LIST_CSS = `
   }
 
   .animate-gradient-x {
-    background-size: 200% auto;
-    background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
-    animation: gradientX 3s ease infinite;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+        color: #0252CD;
+      }
 
   .mesh-3d {
     perspective: 1000px;

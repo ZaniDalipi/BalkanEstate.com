@@ -198,7 +198,7 @@ const AnalyticsDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Welcome Header */}
-      <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 rounded-2xl shadow-lg p-6 text-white">
+      <div className="bg-primary rounded-2xl shadow-lg p-6 text-white">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold mb-2">{t('analyticsDashboard.welcomeTitle')}</h2>
@@ -423,21 +423,21 @@ const AnalyticsDashboard: React.FC = () => {
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <span className="text-gray-600">{t('analyticsDashboard.database')}</span>
               <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span className="w-2 h-2 bg-green-500 rounded-full "></span>
                 <span className="font-semibold text-green-600">{t('analyticsDashboard.connected')}</span>
               </span>
             </div>
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <span className="text-gray-600">{t('analyticsDashboard.apiServer')}</span>
               <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span className="w-2 h-2 bg-green-500 rounded-full "></span>
                 <span className="font-semibold text-green-600">{t('analyticsDashboard.running')}</span>
               </span>
             </div>
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <span className="text-gray-600">{t('analyticsDashboard.emailService')}</span>
               <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span className="w-2 h-2 bg-green-500 rounded-full "></span>
                 <span className="font-semibold text-green-600">{t('common.active')}</span>
               </span>
             </div>

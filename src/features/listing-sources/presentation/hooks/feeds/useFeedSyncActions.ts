@@ -33,6 +33,7 @@ export const useFeedSyncActions = ({ sources, setSources, setError, reloadQuietl
     startPreview,
     confirmPreview,
     cancelPreview,
+    stopPreview,
     resumeImport: resumeImportInContext,
     onImportConfirmed,
   } = useListingIngestProgressContext();
@@ -114,13 +115,20 @@ export const useFeedSyncActions = ({ sources, setSources, setError, reloadQuietl
     setError(null);
     void startPreview(id, source.name, plan)
       .catch((e: Error & { code?: unknown }) => {
-        // Deleted (e.g. from another tab) while fetching: not an error to show.
-        if (e.code === 'FEED_JOB_CANCELLED') return;
+        // Deleted or stopped (e.g. from another tab) while fetching: not an error to show.
+        if (e.code === 'FEED_JOB_CANCELLED' || e.code === 'FEED_FETCH_STOPPED') return;
         setError(feedErrorText(t, { message: e.message || t('listingFeeds:preview.failed', { defaultValue: 'Fetching the listings failed.' }), code: e.code }));
       })
       // How far the fetch got is kept on the server; show the row's new state.
       .finally(() => void reloadQuietly());
   }, [sources, startPreview, t, reloadQuietly, setError]);
+
+  const stopPreviewFeed = useCallback((id: string): void => {
+    setError(null);
+    void stopPreview(id).catch(() => {
+      setError(t('listingFeeds:preview.stopFailed', { defaultValue: "Couldn't stop the fetch — it is still running. Try again." }));
+    });
+  }, [stopPreview, t, setError]);
 
   const resumeImport = useCallback((id: string): void => {
     const source = sources.find((s) => s.id === id);
@@ -155,6 +163,6 @@ export const useFeedSyncActions = ({ sources, setSources, setError, reloadQuietl
 
   return {
     runningIds, previewingIds, fetchingPreviews, lastRun, pendingPreview,
-    runFeed, previewFeed, resumeImport, confirmFeed, cancelPreview, forgetLastRun,
+    runFeed, previewFeed, stopPreviewFeed, resumeImport, confirmFeed, cancelPreview, forgetLastRun,
   };
 };

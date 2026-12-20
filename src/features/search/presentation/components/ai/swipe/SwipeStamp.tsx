@@ -13,9 +13,9 @@ const SwipeStamp: React.FC<{ dir: 'left' | 'right'; shown: boolean }> = ({ dir, 
     <AnimatePresence>
       {shown && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          className="absolute inset-0 rounded-[28px] flex items-center justify-center pointer-events-none z-20"
+          className="absolute inset-0 rounded-2xl flex items-center justify-center pointer-events-none z-20"
           style={{ background: `rgba(${s.rgb},0.08)`, border: `3px solid rgba(${s.rgb},0.5)` }}>
-          <div className={`px-8 py-3 rounded-2xl font-black text-2xl ${s.className}`} style={{
+          <div className={`px-8 py-3 rounded-2xl font-bold text-2xl ${s.className}`} style={{
             background: `rgba(${s.rgb},0.15)`,
             backdropFilter: 'blur(12px)',
             border: `2px solid rgba(${s.rgb},0.4)`,

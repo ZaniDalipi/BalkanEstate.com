@@ -74,7 +74,7 @@ const UpgradePlanCard: React.FC<UpgradePlanCardProps> = ({
   return (
     <div
       className={`rounded-2xl flex flex-col h-full overflow-hidden shadow-lg transition-all duration-300 ${
-        isHovered && !isDisabled ? 'shadow-2xl -translate-y-0.5' : ''
+        isHovered && !isDisabled ? 'shadow-lg -translate-y-0.5' : ''
       } ${getCardStyle()}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -83,7 +83,7 @@ const UpgradePlanCard: React.FC<UpgradePlanCardProps> = ({
       {badge && (
         <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-20">
           <span
-            className={`text-white text-xs font-black px-3 py-1 rounded-full shadow-lg ${
+            className={`text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg ${
               isEnterprise
                 ? 'bg-amber-500'
                 : isHighlighted
@@ -114,7 +114,7 @@ const UpgradePlanCard: React.FC<UpgradePlanCardProps> = ({
               €{originalPrice.toFixed(2)}
             </span>
           )}
-          <span className={`text-3xl font-black ${
+          <span className={`text-3xl font-bold ${
             isEnterprise ? 'text-white' : isHighlighted ? 'text-emerald-600' : 'text-primary'
           }`}>
             €{price.toFixed(2)}
@@ -132,13 +132,13 @@ const UpgradePlanCard: React.FC<UpgradePlanCardProps> = ({
         <div className={`rounded p-2 text-center border ${
           isEnterprise ? 'bg-slate-700/20 border-amber-500/30' : isHighlighted ? 'bg-emerald-50 border-emerald-200' : 'bg-gray-50 border-gray-200'
         }`}>
-          <p className={`text-lg font-black ${getMetricColor()}`}>{listingsLimit.toLocaleString()}</p>
+          <p className={`text-lg font-bold ${getMetricColor()}`}>{listingsLimit.toLocaleString()}</p>
           <p className="text-xs mt-0.5 text-gray-600">{t('metrics.listings', 'Listings')}</p>
         </div>
         <div className={`rounded p-2 text-center border ${
           isEnterprise ? 'bg-slate-700/20 border-amber-500/30' : isHighlighted ? 'bg-emerald-50 border-emerald-200' : 'bg-gray-50 border-gray-200'
         }`}>
-          <p className={`text-lg font-black ${getMetricColor()}`}>{promoCoupons}</p>
+          <p className={`text-lg font-bold ${getMetricColor()}`}>{promoCoupons}</p>
           <p className="text-xs mt-0.5 text-gray-600">{t('metrics.promoCoupons', 'Coupons')}</p>
         </div>
       </div>

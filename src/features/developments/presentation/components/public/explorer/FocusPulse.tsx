@@ -17,7 +17,7 @@ export const FocusPulse: React.FC<FocusPulseProps> = ({ hotspot, width, height }
   const w = Math.max(2, width / 450);
   return (
     <g pointerEvents="none" data-testid="focus-pulse">
-      <polygon points={pts} fill="rgba(13,148,136,0.35)" stroke="#fff" strokeWidth={w * 2} strokeLinejoin="round" className="animate-pulse" />
+      <polygon points={pts} fill="rgba(13,148,136,0.35)" stroke="#fff" strokeWidth={w * 2} strokeLinejoin="round" className="" />
       <polygon points={pts} fill="none" stroke="#0d9488" strokeWidth={w} strokeLinejoin="round" />
     </g>
   );

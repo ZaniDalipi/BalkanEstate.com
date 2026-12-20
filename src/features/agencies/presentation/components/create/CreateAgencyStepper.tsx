@@ -13,7 +13,7 @@ const CreateAgencyStepper: React.FC<{ currentStep: number }> = ({ currentStep })
   ];
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-      <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 border border-neutral-100">
+      <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-neutral-100">
         <div className="flex items-center justify-between">
           {stepInfo.map((step, index) => (
             <React.Fragment key={step.number}>

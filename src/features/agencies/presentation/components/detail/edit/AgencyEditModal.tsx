@@ -63,7 +63,7 @@ const AgencyEditModal: React.FC<AgencyEditModalProps> = ({ form, setForm, onClos
           <button type="button" onClick={onClose} className="flex-1 px-5 py-2.5 border border-slate-200 text-slate-700 rounded-xl hover:bg-white font-medium transition-colors text-sm">
             {t('agencyDetails:common.cancel')}
           </button>
-          <button type="button" onClick={onSave} className="flex-1 px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 font-medium transition-colors text-sm shadow-lg shadow-primary/25">
+          <button type="button" onClick={onSave} className="flex-1 px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 font-medium transition-colors text-sm shadow-lg ">
             {t('agencyDetails:editModal.saveChanges')}
           </button>
         </div>

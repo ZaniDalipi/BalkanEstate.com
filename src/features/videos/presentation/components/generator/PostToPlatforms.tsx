@@ -25,7 +25,7 @@ const PostToPlatforms: React.FC = () => {
         {/* Instagram */}
         <button
           onClick={() => handleShare('instagram')}
-          className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 hover:opacity-90 transition-opacity group"
+          className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-primary hover:opacity-90 transition-opacity group"
           title={t('seller:ui.videoGenerator.shareToInstagram', 'Share to Instagram')}
         >
           <InstagramIcon className="w-6 h-6 text-white" />

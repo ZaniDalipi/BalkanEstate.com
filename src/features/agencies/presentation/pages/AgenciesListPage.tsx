@@ -4,7 +4,6 @@ import { useAppContext } from '@/context/AppContext';
 import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
 import { directoryTotals, type DirectoryFilter, type DirectorySort } from '../../domain/agencyDirectory';
-import AgenciesBackdrop from '../components/list/AgenciesBackdrop';
 import AgenciesHeroBanner from '../components/list/AgenciesHeroBanner';
 import AgenciesListStyles from '../components/list/AgenciesListStyles';
 import AgencyDirectoryGrid from '../components/list/AgencyDirectoryGrid';
@@ -40,7 +39,6 @@ const AgenciesListPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 relative overflow-x-hidden">
-      <AgenciesBackdrop />
       <SEO
         title={t('agencies.pageTitle')}
         description={t('agencies.pageDescription', { count: agencies.length })}

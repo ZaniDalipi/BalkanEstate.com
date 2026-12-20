@@ -12,7 +12,7 @@ const ContactSalesCard: React.FC = () => {
       </p>
       <a
         href="mailto:sales@balkanestateai.com?subject=Subscription%20Request%20-%20BalkanEstate"
-        className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold rounded-lg hover:from-primary-dark hover:to-indigo-700 transition-all shadow-md hover:shadow-lg text-sm"
+        className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-lg transition-all shadow-md hover:shadow-lg text-sm"
       >
         <SoftIcon name="envelope" className="w-5 h-5" />
         {t('payment:ui.paymentWindow.salesBalkanestateaiCom', 'sales@balkanestateai.com')}

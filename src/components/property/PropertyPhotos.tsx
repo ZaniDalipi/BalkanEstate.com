@@ -67,7 +67,7 @@ export const PropertyPhotos: React.FC<PropertyPhotosProps> = ({
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <div className="relative bg-white/80 backdrop-blur-xl p-4 sm:p-6 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+    <div className="relative bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
       {/* Glass effects */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent pointer-events-none" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
@@ -88,8 +88,8 @@ export const PropertyPhotos: React.FC<PropertyPhotosProps> = ({
               onClick={() => onCategorySelect('all')}
               className={`flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all duration-200 whitespace-nowrap ${
                 activeCategory === 'all'
-                  ? 'bg-primary text-white shadow-md shadow-primary/25 scale-105'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 hover:scale-102'
+                  ? 'bg-primary text-white shadow-md   scale-105'
+                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 '
               }`}
             >
               <SoftIcon name={IMAGE_TAG_ICONS.all} className="w-5 h-5" />
@@ -106,8 +106,8 @@ export const PropertyPhotos: React.FC<PropertyPhotosProps> = ({
                 onClick={() => onCategorySelect(tag as PropertyImageTag)}
                 className={`flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all duration-200 whitespace-nowrap ${
                   activeCategory === tag
-                    ? 'bg-primary text-white shadow-md shadow-primary/25 scale-105'
-                    : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 hover:scale-102'
+                    ? 'bg-primary text-white shadow-md   scale-105'
+                    : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 '
                 }`}
               >
                 <SoftIcon name={IMAGE_TAG_ICONS[tag as PropertyImageTag] ?? IMAGE_TAG_ICONS.all} className="w-5 h-5" />
@@ -145,7 +145,7 @@ export const PropertyPhotos: React.FC<PropertyPhotosProps> = ({
                 decoding="async"
                 width={200}
                 height={200}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                className="w-full h-full object-cover transition-transform duration-300 "
               />
 
               {/* Active indicator overlay */}

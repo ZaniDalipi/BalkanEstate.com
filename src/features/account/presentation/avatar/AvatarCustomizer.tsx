@@ -64,7 +64,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby={TITLE_ID}
-          className="relative bg-white/60 backdrop-blur-2xl rounded-3xl shadow-[0_8px_64px_rgba(0,0,0,0.18)] border border-white/40 w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col ring-1 ring-white/20 dialog-fit"
+          className="relative bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_64px_rgba(0,0,0,0.18)] border border-white/40 w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col ring-1 ring-white/20 dialog-fit"
         >
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/30 bg-white/20">
             <h2 id={TITLE_ID} className="text-lg font-semibold text-neutral-800">{t('account:avatar.customizeYourAvatar')}</h2>
@@ -105,7 +105,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
               <button
                 type="button"
                 onClick={() => { onSaveAvatar(options); onClose(); }}
-                className="px-5 py-2.5 text-sm font-medium text-white bg-primary/80 backdrop-blur-sm rounded-xl hover:bg-primary transition-all shadow-lg shadow-primary/20 border border-primary/30"
+                className="px-5 py-2.5 text-sm font-medium text-white bg-primary/80 backdrop-blur-sm rounded-xl hover:bg-primary transition-all shadow-lg border border-primary/30"
               >
                 {t('account:avatar.saveAvatar')}
               </button>
@@ -115,7 +115,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
                 disabled={uploadBlocked}
                 onClick={() => { if (photo.file) { onUploadPhoto(photo.file); onClose(); } }}
                 className={`px-5 py-2.5 text-sm font-medium text-white rounded-xl shadow-lg transition-all backdrop-blur-sm border ${
-                  uploadBlocked ? 'bg-neutral-300/60 cursor-not-allowed border-neutral-200/40' : 'bg-primary/80 hover:bg-primary shadow-primary/20 border-primary/30'
+                  uploadBlocked ? 'bg-neutral-300/60 cursor-not-allowed border-neutral-200/40' : 'bg-primary/80 hover:bg-primary border-primary/30'
                 }`}
               >
                 {isUploading ? t('account:avatar.uploading') : t('account:avatar.uploadAndSave')}

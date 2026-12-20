@@ -7,7 +7,6 @@ import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
 import { Helmet } from 'react-helmet-async';
 import ExploreCitiesHeroBanner from '@/components/shared/ExploreCitiesHeroBanner';
-import { FloatingSphere, Decorative3DStyles } from '@/components/shared/Decorative3D';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { searchLocation } from '@/services/osmService';
@@ -179,7 +178,7 @@ const CityRecommendations: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map(i => (
-              <div key={i} className="bg-white rounded-xl border border-neutral-200 p-6 animate-pulse">
+              <div key={i} className="bg-white rounded-xl border border-neutral-200 p-6 ">
                 <div className="h-6 bg-neutral-200 rounded w-3/4 mb-4"></div>
                 <div className="h-4 bg-neutral-200 rounded w-1/2 mb-6"></div>
                 <div className="space-y-3">
@@ -221,18 +220,8 @@ const CityRecommendations: React.FC = () => {
   if (cities.length === 0) {
     return (
       <div className="p-8">
-        <Decorative3DStyles />
         <div className="max-w-7xl mx-auto text-center">
           <div className="bg-white rounded-2xl shadow-md border p-12 relative overflow-hidden">
-            {/* 3D Decorative background */}
-            <div className="absolute inset-0 pointer-events-none opacity-40">
-              <div className="absolute top-4 right-8">
-                <FloatingSphere size="lg" color="cyan" />
-              </div>
-              <div className="absolute bottom-8 left-8">
-                <FloatingSphere size="md" color="pink" animate={false} />
-              </div>
-            </div>
             <div className="relative z-10">
               <SoftIcon name="home" className="block w-24 h-24 mx-auto mb-6" />
               <h3 className="text-xl font-semibold text-neutral-700 mb-2">{t('empty.title')}</h3>
@@ -294,7 +283,7 @@ const CityRecommendations: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           {/* Market Intelligence Card */}
           {cities.length > 0 && (
-            <div className="mb-8 p-5 bg-gradient-to-r from-violet-50 to-fuchsia-50 rounded-2xl border border-violet-200 shadow-sm backdrop-blur-sm">
+            <div className="mb-8 p-5 bg-blue-50 rounded-2xl border border-violet-200 shadow-sm backdrop-blur-sm">
               <div className="flex items-start gap-4">
                 <SoftIcon name="chart" className="w-12 h-12 flex-shrink-0" />
                 <div>

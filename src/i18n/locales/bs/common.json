@@ -942,5 +942,9 @@
   "formats": {
     "date": "dd/mm/gggg",
     "time": "hh:mm"
+  },
+  "rotateDevice": {
+    "title": "Okrenite telefon uspravno",
+    "body": "BalkanEstate na telefonima radi u uspravnom položaju. Zarotirajte telefon da nastavite."
   }
 }

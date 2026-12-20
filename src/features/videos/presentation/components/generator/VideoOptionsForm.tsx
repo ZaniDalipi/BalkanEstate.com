@@ -98,7 +98,7 @@ const VideoOptionsForm: React.FC<VideoOptionsFormProps> = ({ settings, set, prev
       {/* Generate button */}
       <button
         onClick={onGenerate}
-        className="w-full py-3 bg-gradient-to-r from-primary to-primary-dark text-white rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+        className="w-full py-3 bg-primary text-white rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
       >
         <SoftIcon name="video" className="w-6 h-6" />
         {t('seller:ui.videoGenerator.generateVideo', 'Generate Video')}

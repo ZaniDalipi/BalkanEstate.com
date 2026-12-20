@@ -12,7 +12,7 @@ export interface DirectoryTabItem {
 /** The tab pills (scrolling sideways on phones), the active one marked by a sliding tint. */
 const DirectoryTabs: React.FC<{ tabs: DirectoryTabItem[]; active: DirectoryTab; onChange: (tab: DirectoryTab) => void }> = ({ tabs, active, onChange }) => (
   <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 -mt-2 pt-2 -mb-6 pb-6 sm:mx-0 sm:px-0">
-    <div className="liquid-control flex min-w-max items-center gap-1 rounded-full p-1">
+    <div className="bg-white border border-neutral-200 flex min-w-max items-center gap-1 rounded-full p-1">
       {tabs.map(tab => (
         <motion.button
           key={tab.key}
@@ -25,7 +25,7 @@ const DirectoryTabs: React.FC<{ tabs: DirectoryTabItem[]; active: DirectoryTab; 
           whileTap={{ scale: 0.97 }}
         >
           {active === tab.key && (
-            <motion.div layoutId="activeTab" className="liquid-tint absolute inset-0 rounded-full" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
+            <motion.div layoutId="activeTab" className="bg-primary absolute inset-0 rounded-full" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
           )}
           <span className="relative z-10 flex items-center gap-1.5">
             {tab.icon && <SoftIcon name={tab.icon} className="w-5 h-5" />}

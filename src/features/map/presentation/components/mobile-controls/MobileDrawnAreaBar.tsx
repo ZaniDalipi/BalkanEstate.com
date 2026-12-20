@@ -18,7 +18,7 @@ const MobileDrawnAreaBar: React.FC<MobileDrawnAreaBarProps> = ({ isAuthenticated
   const tap = reduce ? undefined : { scale: 0.92 };
   return (
     <motion.div
-      className="thumb-glass relative flex flex-col gap-1 rounded-[24px] p-1"
+      className="thumb-glass relative flex flex-col gap-1 rounded-2xl p-1"
       initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: -8 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: -8 }}

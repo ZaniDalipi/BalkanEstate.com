@@ -38,7 +38,7 @@ const ValuationResult: React.FC<ValuationResultProps> = ({ valuation, onNewValua
       />
 
       {/* AI Insights */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-5 border border-blue-100">
+      <div className="bg-blue-50 rounded-xl p-5 border border-blue-100">
         <div className="flex items-start gap-3">
           <SoftIcon name="lightbulb" className="flex-shrink-0 w-10 h-10" />
           <div>
@@ -70,7 +70,7 @@ const ValuationResult: React.FC<ValuationResultProps> = ({ valuation, onNewValua
       </div>
 
       {/* CTA to List Property */}
-      <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-xl p-5 border border-primary/20 text-center">
+      <div className="bg-primary/10 rounded-xl p-5 border border-primary/20 text-center">
         <h4 className="text-lg font-bold text-neutral-800 mb-2">
           {t('valuation:result.readyToSell')}
         </h4>

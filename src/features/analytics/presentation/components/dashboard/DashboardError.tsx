@@ -13,7 +13,7 @@ interface DashboardErrorProps {
 const DashboardError: React.FC<DashboardErrorProps> = ({ reasonKey, isRetrying, onRetry }) => {
   const { t } = useTranslation(['analytics']);
   return (
-    <div className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 rounded-2xl p-5 mb-6 shadow-sm">
+    <div className="bg-red-50 border border-red-200 rounded-2xl p-5 mb-6 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-red-100 rounded-xl">

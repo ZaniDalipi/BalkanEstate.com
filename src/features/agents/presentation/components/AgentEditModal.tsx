@@ -4,7 +4,6 @@ import {
     XMarkIcon,
     PlusIcon,
 } from '@/constants';
-import { SoftIcon } from '@/src/shared/illustrations';
 import AchievementsSection from '@/components/shared/AchievementsSection';
 import { Achievement } from '@/components/shared/AchievementsSection';
 import { CredentialsSection } from '@/src/features/credentials';
@@ -162,7 +161,7 @@ const AgentEditModal: React.FC<AgentEditModalProps> = ({
                     bg-white flex flex-col w-full h-full
                     sm:rounded-2xl sm:h-auto sm:max-w-xl sm:max-h-[90vh]
                     md:max-w-2xl
-                    shadow-2xl overflow-hidden
+                    shadow-lg overflow-hidden
                 "
             >
                 {/* ── Sticky Header ──────────────────────────────── */}
@@ -346,7 +345,6 @@ const AgentEditModal: React.FC<AgentEditModalProps> = ({
                     {/* Awards & Achievements */}
                     <section className="border-t border-gray-200 pt-6">
                         <h3 className="text-base font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                            <SoftIcon name="trophy" className="w-6 h-6 flex-shrink-0" />
                             {t('profilePage.editModal.achievements', 'Awards & Achievements')}
                         </h3>
                         <AchievementsSection
@@ -374,7 +372,7 @@ const AgentEditModal: React.FC<AgentEditModalProps> = ({
                         type="button"
                         onClick={onSaveProfile}
                         disabled={isSavingProfile}
-                        className="flex-1 px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-sm shadow-sm"
+                        className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-sm shadow-sm"
                     >
                         {isSavingProfile ? (
                             <>

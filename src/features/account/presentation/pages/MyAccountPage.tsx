@@ -15,7 +15,7 @@ import { useAccountTab } from './useAccountTab';
 import { useSignInPrompt } from './useSignInPrompt';
 import { useViewingUnread } from './useViewingUnread';
 
-const GLASS = 'bg-white/40 backdrop-blur-2xl rounded-3xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20';
+const GLASS = 'bg-white/40 backdrop-blur-md rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20';
 
 /** My Account (/account/:tab): the sidebar with the user and their tabs, and the open tab. */
 const MyAccountPage: React.FC = () => {
@@ -36,7 +36,7 @@ const MyAccountPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-slate-100 via-blue-50/60 to-indigo-50/40 min-h-screen flex flex-col">
+    <div className="bg-slate-100 min-h-screen flex flex-col">
       <SEO title={t('account:title')} description={t('account:description')} noindex={true} />
       <main className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex-grow">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

@@ -8,7 +8,7 @@ const CouponInfoCard: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => 
   const { t } = useTranslation('subscription');
   const { subscriptionDetails, formatDate } = m;
   return (
-    <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border border-yellow-200 rounded-xl p-4">
+    <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
       <div className="flex items-start gap-3">
         <SoftIcon name="ticket" className="w-9 h-9 flex-shrink-0" />
         <div>

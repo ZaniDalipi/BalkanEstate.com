@@ -22,7 +22,7 @@ export const DeveloperHero: React.FC<DeveloperHeroProps> = ({ builder, residence
   const agency = isAgencyCompany(builder);
   return (
     <header className="pt-4 sm:pt-6">
-      <div className="relative h-44 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-primary sm:h-64 lg:h-80 landscape:h-32">
+      <div className="relative h-44 overflow-hidden rounded-2xl bg-slate-900 sm:h-64 lg:h-80 landscape:h-32">
         {banner && (
           <img
             src={optimizeImageUrl(banner, { width: 1600 })}

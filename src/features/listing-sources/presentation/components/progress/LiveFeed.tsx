@@ -23,7 +23,7 @@ const LiveFeed: React.FC<Props> = ({ recentItems, isRunning, phase }) => {
         </p>
         {isRunning && phase === 'syncing' && (
           <span className="text-[10px] text-emerald-600 font-mono flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"/>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 "/>
             {t('liveBadge')}
           </span>
         )}

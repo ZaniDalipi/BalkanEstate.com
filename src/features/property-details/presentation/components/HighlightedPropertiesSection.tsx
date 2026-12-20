@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
 import HighlightedPropertyCard from './HighlightedPropertyCard';
-import { SoftIcon } from '@/src/shared/illustrations';
 
 interface HighlightedPropertiesSectionProps {
   properties: Property[];
@@ -75,12 +74,11 @@ const HighlightedPropertiesSection: React.FC<HighlightedPropertiesSectionProps> 
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-4">
         <div className="flex items-center gap-2">
-          <SoftIcon name="sparkles" className="w-8 h-8" />
           <h2 className="text-xl md:text-2xl font-bold text-neutral-800">
             {t('property:sections.highlighted', 'Featured Properties')}
           </h2>
         </div>
-        <div className="flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
+        <div className="flex-1 h-px bg-primary/30" />
         <span className="text-sm text-neutral-500 bg-primary/5 px-3 py-1 rounded-full">
           {highlightedProperties.length} {t('property:sections.highlightedCount', 'premium listings')}
         </span>

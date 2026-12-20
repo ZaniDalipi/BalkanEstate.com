@@ -20,10 +20,10 @@ const CheckoutActions: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
           handlePayment();
         }}
         disabled={isProcessing || !termsAccepted}
-        className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-1.5 sm:gap-2 ${
+        className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-1.5 sm:gap-2 ${
           finalPrice === 0 || finalPrice < 0.01
-            ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
-            : 'bg-gradient-to-r from-primary to-primary-dark text-white'
+            ? 'bg-green-500 text-white'
+            : 'bg-primary text-white'
         }`}
       >
         {isProcessing ? (

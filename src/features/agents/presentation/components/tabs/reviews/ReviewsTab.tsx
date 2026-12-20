@@ -2,7 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Agent, Property } from '@/types';
 import AgentReviewForm from '@/components/shared/AgentReviewForm';
-import { SoftIcon } from '@/src/shared/illustrations';
 import ReviewsSummary from './ReviewsSummary';
 import ReviewCard from './ReviewCard';
 
@@ -51,11 +50,10 @@ const ReviewsTab: React.FC<Props> = ({
         <div className="space-y-6">
           {testimonials.slice(0, 5).map((testimonial, index) => <ReviewCard key={index} testimonial={testimonial} />)}
         </div>
-      ) : (
+    ) : (
         <div className="text-center py-12">
-          <SoftIcon name="star" className="block w-16 h-16 mx-auto mb-4" />
-          <p className="text-gray-600 text-lg mb-2">{t('profilePage.reviewsTab.noReviews')}</p>
-          <p className="text-gray-500">{t('profilePage.reviewsTab.beFirstToReview', { name: firstName })}</p>
+            <p className="text-gray-600 text-lg mb-2">{t('profilePage.reviewsTab.noReviews')}</p>
+            <p className="text-gray-500">{t('profilePage.reviewsTab.beFirstToReview', { name: firstName })}</p>
         </div>
       )}
     </div>

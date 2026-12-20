@@ -75,7 +75,7 @@ const Panel: React.FC<GlassSheetProps> = ({ onClose, title, children }) => {
         onDragEnd={onDragEnd}
         className={cn(
           'thumb-glass thumb-glass--panel thumb-glass--bright relative flex w-full flex-col outline-none',
-          desktop ? 'dialog-fit max-w-lg rounded-[32px]' : 'rounded-t-[32px]'
+          desktop ? 'dialog-fit max-w-lg rounded-2xl' : 'rounded-t-[32px]'
         )}
         // Phones: as tall as its content, but never into the status bar.
         style={desktop ? undefined : { maxHeight: 'calc(100dvh - env(safe-area-inset-top, 0px) - 12px)' }}

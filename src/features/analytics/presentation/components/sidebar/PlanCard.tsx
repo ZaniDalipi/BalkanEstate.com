@@ -9,14 +9,12 @@ const PlanCard: React.FC<{ isPremium: boolean; onUpgradeClick: () => void }> = (
     <div
       className={`rounded-xl p-4 ${
         isPremium
-          ? 'bg-gradient-to-br from-purple-500 to-blue-600 text-white'
+          ? 'bg-primary text-white'
           : 'bg-white border border-neutral-200'
       }`}
     >
       <div className="flex items-center gap-2 mb-2">
-        {isPremium ? (
-          <SoftIcon name="star" className="h-6 w-6" />
-        ) : (
+        {!isPremium && (
           <SoftIcon name="lock" className="h-6 w-6" />
         )}
         <h3 className="font-bold text-sm">{isPremium ? t('analytics:premium.proActive') : t('analytics:premium.freePlan')}</h3>

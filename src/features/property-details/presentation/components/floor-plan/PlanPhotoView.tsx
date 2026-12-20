@@ -62,7 +62,7 @@ const PlanPhotoView: React.FC<Props> = ({ currentPhoto, photos }) => {
                 <img
                     src={optimizeImageUrl(currentPhoto.url, { width: 1920, quality: 'auto' }) || currentPhoto.url}
                     alt={t('property:floorPlan.viewer.photoAlt', 'Photo {{current}} of {{total}}', { current: activePhoto + 1, total: allPhotos.length })}
-                    className="block max-w-full max-h-full w-auto h-auto object-contain md:rounded-lg md:shadow-2xl pointer-events-none"
+                    className="block max-w-full max-h-full w-auto h-auto object-contain md:rounded-lg md:shadow-lg pointer-events-none"
                     draggable={false}
                 />
             </motion.div>

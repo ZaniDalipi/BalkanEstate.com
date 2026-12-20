@@ -122,12 +122,11 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
   ];
 
   return (
-    <div className="liquid-backdrop min-h-screen">
-      <DirectoryHero>
+    <div className="bg-neutral-50 min-h-screen">
+      <DirectoryHero stats={!results.isLoading && results.total > 0 && tab !== 'mine' && <DirectoryStatsBar total={results.total} stats={stats} />}>
         <DirectorySearchBox value={results.searchInput} onChange={results.setSearchInput} onSubmit={handleSearch} voice={voice} onCategory={handleCategory} />
       </DirectoryHero>
-      {!results.isLoading && results.total > 0 && tab !== 'mine' && <DirectoryStatsBar total={results.total} stats={stats} />}
-      <AdSlot page="business-directory" placement="in-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-2" showPlaceholder />
+      <AdSlot page="business-directory" placement="in-content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-2" showPlaceholder />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <motion.div
@@ -151,7 +150,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
 
         {/* Featured professionals: always shown, on every tab and filter (its own query), with an invitation when there are none. */}
         {professionalsLoading ? (
-          <div className="mb-6 h-[26rem] animate-pulse rounded-[28px] bg-white/70 sm:mb-8" aria-hidden="true" />
+          <div className="mb-6 h-[26rem]  rounded-2xl bg-white/70 sm:mb-8" aria-hidden="true" />
         ) : (
           <FeaturedProfessionalsRail listings={professionals} onListYourself={handleOfferServices} className="mb-6 sm:mb-8" showWhenEmpty />
         )}

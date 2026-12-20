@@ -48,6 +48,15 @@ export const onRequest = async (context: any) => {
     });
   }
 
+  // An error (a 5xx from Pages, a real 404) must never be cached: stamping it
+  // "immutable for a year" made the browser and the service worker keep a
+  // one-off 500 for that file long after it was fine again.
+  if (!response.ok && response.status !== 304) {
+    const headers = new Headers(response.headers);
+    headers.set('cache-control', 'no-store');
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+
   // Real asset: re-apply the caching/security headers _headers would have set.
   const headers = new Headers(response.headers);
   headers.set('cache-control', IMMUTABLE_CACHE_CONTROL);

@@ -116,7 +116,6 @@ const BlogFilters: React.FC<BlogFiltersProps> = ({
               .map(tag => (
                 <motion.button
                   key={tag}
-                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => onTagChange(tag)}
                   className="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-medium whitespace-nowrap transition-all bg-white text-slate-600 border border-neutral-200 hover:bg-neutral-50 hover:border-neutral-300"
@@ -137,7 +136,6 @@ const FilterPill: React.FC<{
   children: React.ReactNode;
 }> = ({ active, onClick, children }) => (
   <motion.button
-    whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
     className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium whitespace-nowrap transition-all inline-flex items-center flex-shrink-0 ${

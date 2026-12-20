@@ -6,10 +6,11 @@ import { useAddSavedSearch } from '@/src/features/saved';
 import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
 import { initialFilters, type Filters } from '@/types';
 import { mergeById } from '@/utils/propertyUtils';
+import { applyFilterPatch } from '@/utils/bedroomFilter';
 import { useListingFilters, useListingSearchCore, useLoadedListings, useListingSaveSearch, REGION_VIEW } from '@/src/features/search';
 import { getSearchListings, useRealtimeProperties, useClosedProperties } from '@/src/features/properties';
 import {
-    VILLA_DEFAULTS, initialVillaFilters, isVillaFormSearchActive, readVillaDeepLink, villaListLocks, villaSaveFilters,
+    VILLA_DEFAULTS, initialVillaFilters, villaFilterPatch, isVillaFormSearchActive, readVillaDeepLink, villaListLocks, villaSaveFilters,
     type VillaDeepLink, type VillaListingMode,
 } from '../../domain/villaSearch';
 import { useVillaSearchBox } from './useVillaSearchBox';
@@ -84,6 +85,11 @@ export function useVillaSearch() {
         commitFilterChange(key, { ...filters, [key]: value } as Filters);
     }, [filters, commitFilterChange]);
 
+    /** Several filters changed together (a price range), run as one search; the locked fields stay put. */
+    const handleFiltersPatch = useCallback((patch: Partial<Filters>) => {
+        applyFilters(applyFilterPatch(filters, villaFilterPatch(patch)));
+    }, [filters, applyFilters]);
+
     const handleResetFilters = useCallback(() => {
         applyFilters({ ...initialFilters, ...VILLA_DEFAULTS });
         setListingMode('any');
@@ -140,6 +146,7 @@ export function useVillaSearch() {
         toggleDrawing: core.toggleDrawing,
         handleDrawComplete: core.handleDrawComplete,
         handleFilterChange,
+        handleFiltersPatch,
         handleSearch: searchBox.handleSearch,
         handleResetFilters,
         handleSortChange,

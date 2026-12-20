@@ -45,6 +45,8 @@ const PURE_SHARED = [
   'src/shared/geo', 'src/shared/search',
   // Amenity matching (moved from utils/ in B6c).
   'src/shared/property/amenityMatch',
+  // Named balconies, terraces, basement rooms and parking spots (from main): pure, no imports.
+  'src/shared/property/spaceItems',
   // The illustration name unions (type-only).
   'src/shared/illustrations/types',
   // Floor-plan helpers, the plan listing limits and the property type rules: pure, checked in B6e.
@@ -122,8 +124,12 @@ const MODULES = [
   frontendFeature('payments', ['context/AppContext', 'constants', 'components/shared/Modal']),
   frontendFeature('subscription', ['context/AppContext', 'constants', 'types']),
   frontendFeature('analytics', ['context/AppContext', 'constants', 'utils/currency', 'config/mediaConfig']),
-  frontendFeature('valuation', ['components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService']),
-  frontendFeature('room-styler', ['constants', 'config/mediaConfig', 'context/AppContext']),
+  frontendFeature('valuation', [
+    'components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService',
+    // From main's valuation V2 (merged after B8b): agent photos, the comparables map, the city picker.
+    'config/mediaConfig', 'config/mapStyles', 'utils/balkanLocations',
+  ]),
+  frontendFeature('room-styler', ['constants', 'config/mediaConfig', 'config/legacyCloudinary', 'context/AppContext']),
   frontendFeature('videos', ['types']),
   frontendFeature('comparison', ['components/shared/Modal', 'types', 'utils/currency', 'constants', 'config/mediaConfig']),
   frontendFeature('guides', ['components/shared/Footer']),
@@ -155,7 +161,7 @@ const MODULES = [
   frontendFeature('properties'),
   frontendFeature('search', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/slug', 'utils/currency',
-    'utils/propertyUtils', 'utils/bedroomFilter', 'utils/featureMatchRequest',
+    'utils/propertyUtils', 'utils/bedroomFilter', 'utils/featureMatchRequest', 'components/ui/liquid-glass-button',
     'services/geminiService', 'services/osmService',
     'components/shared/Modal', 'components/shared/Toast', 'components/shared/Footer', 'components/shared/DefaultAvatar',
   ]),
@@ -182,7 +188,7 @@ const MODULES = [
   ]),
   frontendFeature('villas', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/slug',
-    'utils/balkanLocations', 'utils/propertyUtils', 'services/geminiService', 'services/osmService',
+    'utils/balkanLocations', 'utils/propertyUtils', 'utils/bedroomFilter', 'services/geminiService', 'services/osmService',
     'components/shared/DefaultAvatar', 'components/shared/Footer', 'components/shared/Toast', 'components/ui/liquid-glass-button',
   ]),
   frontendFeature('seller', [

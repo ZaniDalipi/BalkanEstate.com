@@ -28,7 +28,7 @@ const HomeResidencesSection: React.FC = () => {
       </p>
     );
   }
-  if (isLoading) return <div className="mx-auto my-12 h-[420px] max-w-5xl animate-pulse rounded-[28px] bg-slate-100 px-4" aria-busy="true" />;
+  if (isLoading) return <div className="mx-auto my-12 h-[420px] max-w-5xl animate-pulse rounded-2xl bg-slate-100 px-4" aria-busy="true" />;
   if (developments.length === 0) return null;
 
   return (

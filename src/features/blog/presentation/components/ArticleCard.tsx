@@ -103,7 +103,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
     <div
       ref={cardRef}
       className={cn(
-        'group relative rounded-3xl bg-white w-full cursor-pointer',
+        'group relative rounded-2xl bg-white w-full cursor-pointer',
         'shadow-[8px_8px_20px_rgba(0,0,0,0.08),-8px_-8px_20px_rgba(255,255,255,0.9)]',
         'transition-[opacity,transform,box-shadow] duration-700',
         'hover:shadow-[14px_14px_28px_rgba(0,0,0,0.12),-14px_-14px_28px_rgba(255,255,255,1)]',
@@ -115,7 +115,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
       {/* Inner tilt wrapper — JS transform lives here, isolated from image */}
       <div
         ref={tiltRef}
-        className="rounded-3xl overflow-hidden"
+        className="rounded-2xl overflow-hidden"
         onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -123,12 +123,12 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
       {/* Cover image — LinkedIn 1200x628 (1.91:1) */}
       <div className={cn(
         'aspect-[1200/628] relative overflow-hidden',
-        !article.coverImageUrl || imgError ? `bg-gradient-to-br ${cat.accent}` : '',
+        !article.coverImageUrl || imgError ? `${cat.accent}` : '',
       )}>
         {article.coverImageUrl && !imgError ? (
           <>
             {!imgLoaded && (
-              <div className={`absolute inset-0 bg-gradient-to-br ${cat.accent} opacity-40 animate-pulse`} />
+              <div className={`absolute inset-0 ${cat.accent} opacity-40 `} />
             )}
             <img
               ref={imgRef}
@@ -173,7 +173,6 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
         </span>
         {article.isFeatured && (
           <span className="absolute bottom-3 left-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400 text-amber-900 text-[10px] font-bold shadow-sm">
-            <SoftIcon name="star" className="w-4 h-4" />
             {t('blog:ui.articleCard.featured', 'Featured')}
           </span>
         )}
@@ -279,12 +278,12 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
       {/* Glare overlay */}
       <div
         ref={glareRef}
-        className="pointer-events-none absolute inset-0 rounded-3xl z-20"
+        className="pointer-events-none absolute inset-0 rounded-2xl z-20"
         style={{ opacity: 0 }}
       />
 
       {/* Hover border */}
-      <div className="absolute inset-0 rounded-3xl border border-blue-200/0 group-hover:border-blue-200/80 transition-colors duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-2xl border border-blue-200/0 group-hover:border-blue-200/80 transition-colors duration-500 pointer-events-none" />
       </div>{/* end tilt wrapper */}
     </div>
   );

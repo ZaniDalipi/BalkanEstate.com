@@ -147,18 +147,6 @@ const AgentPodiumCard: React.FC<{
           transition: `opacity 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}, transform 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}`,
         }}
       >
-        {/* Crown for #1 */}
-        {isChamp && (
-          <div style={{
-            position: 'absolute', top: '-22px', left: '50%',
-            transform: 'translateX(-50%)',
-            fontSize: '26px', lineHeight: 1,
-            filter: 'drop-shadow(0 4px 10px rgba(255,180,0,0.65))',
-            animation: vis ? 'tas-bounce 2.4s ease-in-out infinite' : 'none',
-          }}>
-            <SoftIcon name="crown" className="w-9 h-9" />
-          </div>
-        )}
 
         {/* Rank medal for 2nd / 3rd */}
         {!isChamp && (
@@ -180,7 +168,7 @@ const AgentPodiumCard: React.FC<{
         {rank > 0 && gap > 0 && (
           <div style={{
             position: 'absolute', top: '-10px', right: '10px',
-            background: 'linear-gradient(135deg, #ff6b35, #e8320a)',
+            background: '#e8320a',
             color: '#fff',
             fontSize: '0.58rem', fontWeight: 700,
             padding: '2px 7px', borderRadius: '999px',
@@ -391,7 +379,6 @@ const TopAgentsSection: React.FC = () => {
           background: 'rgba(255,215,0,0.12)', border: '1px solid rgba(255,215,0,0.25)',
           marginBottom: '0.75rem',
         }}>
-          <SoftIcon name="trophy" className="w-5 h-5" />
           <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#92710A', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
             {t('topAgents.badge', 'Top Agents of the Week')}
           </span>
@@ -417,8 +404,8 @@ const TopAgentsSection: React.FC = () => {
       {isLoading && (
         <div className="flex justify-center gap-4 px-4" style={{ maxWidth: '800px', margin: '0 auto' }}>
           {[0, 1, 2].map(i => (
-            <div key={i} className="flex-1 flex flex-col items-center animate-pulse">
-              <div className="w-full max-w-[220px] rounded-3xl bg-white/80 p-6 text-center">
+            <div key={i} className="flex-1 flex flex-col items-center ">
+              <div className="w-full max-w-[220px] rounded-2xl bg-white/80 p-6 text-center">
                 <div className="w-16 h-16 rounded-full bg-slate-200 mx-auto mb-3" />
                 <div className="h-4 bg-slate-200 rounded w-24 mx-auto mb-2" />
                 <div className="h-3 bg-slate-100 rounded w-16 mx-auto" />

@@ -13,11 +13,11 @@ import { amenityAlternatives } from '@/src/shared/property/amenityMatch';
  */
 
 type BooleanFilterKey =
-    | 'hasBalcony' | 'hasGarden' | 'hasElevator' | 'hasSecurity'
+    | 'hasBalcony' | 'hasTerrace' | 'hasBasement' | 'hasGarden' | 'hasElevator' | 'hasSecurity'
     | 'hasAirConditioning' | 'hasPool' | 'petsAllowed' | 'has360Tour' | 'hasDiscount';
 
 const BOOLEAN_KEYS: readonly BooleanFilterKey[] = [
-    'hasBalcony', 'hasGarden', 'hasElevator', 'hasSecurity',
+    'hasBalcony', 'hasTerrace', 'hasBasement', 'hasGarden', 'hasElevator', 'hasSecurity',
     'hasAirConditioning', 'hasPool', 'petsAllowed', 'has360Tour', 'hasDiscount',
 ];
 
@@ -27,7 +27,8 @@ const BOOLEAN_KEYS: readonly BooleanFilterKey[] = [
  * the word, so they are moved onto the field.
  */
 const AMENITY_TO_BOOLEAN: Record<string, BooleanFilterKey> = {
-    balcony: 'hasBalcony', terrace: 'hasBalcony',
+    balcony: 'hasBalcony', terrace: 'hasTerrace', veranda: 'hasTerrace',
+    basement: 'hasBasement', cellar: 'hasBasement',
     garden: 'hasGarden', yard: 'hasGarden',
     elevator: 'hasElevator', lift: 'hasElevator',
     security: 'hasSecurity',

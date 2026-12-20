@@ -10,7 +10,6 @@ const TopPerformersCard: React.FC<{ topPerformers: SidebarProperty[]; onProperty
   return (
     <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-4">
       <h3 className="font-bold text-neutral-900 text-sm mb-3 flex items-center gap-2">
-        <SoftIcon name="trophy" className="h-5 w-5" />
         {t('analytics:sidebar.topPerformers')}
       </h3>
       <div className="space-y-2">

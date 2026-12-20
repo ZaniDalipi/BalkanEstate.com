@@ -30,7 +30,7 @@ const MyBusinessCard: React.FC<MyBusinessCardProps> = ({ listing, onView, onEdit
       onKeyDown={(e) => { if (e.key === 'Enter') onView(listing); }}
     >
       {/* Banner strip */}
-      <div className={`h-20 sm:h-24 bg-gradient-to-r ${gradient} relative overflow-hidden`}>
+      <div className={`h-20 sm:h-24 ${gradient} relative overflow-hidden`}>
         {listing.bannerUrl && (
           <img src={optimizeImageUrl(listing.bannerUrl, { width: 640 }) || listing.bannerUrl} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
         )}
@@ -67,7 +67,7 @@ const MyBusinessCard: React.FC<MyBusinessCardProps> = ({ listing, onView, onEdit
         </div>
 
         {/* Logo - overlapping banner */}
-        <div className={`absolute -bottom-5 left-4 w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-[3px] border-white shadow-lg bg-gradient-to-br ${gradient}`}>
+        <div className={`absolute -bottom-5 left-4 w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-[3px] border-white shadow-lg ${gradient}`}>
           {listing.logoUrl ? (
             <img src={optimizeImageUrl(listing.logoUrl, { width: 240 }) || listing.logoUrl} alt={listing.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
           ) : (

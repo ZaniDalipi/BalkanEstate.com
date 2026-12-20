@@ -27,7 +27,7 @@ export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, pho
   if (!tel && !mail && !site) return null;
 
   return (
-    <div className="mt-10 max-w-md rounded-3xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-md">
+    <div className="mt-10 max-w-md rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-md">
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-200">
         {contact?.name ? t('story.cta.contact', 'Your contact') : t('story.cta.callUs', 'Call the sales team')}
       </p>
@@ -37,7 +37,7 @@ export const SalesContactCard: React.FC<SalesContactCardProps> = ({ contact, pho
         <a
           href={tel}
           aria-label={t('story.bar.callNumber', { phone, defaultValue: 'Call {{phone}}' })}
-          className="thumb-glass thumb-glass--panel thumb-glass--bright group relative mt-4 flex items-center gap-4 rounded-[22px] p-3 pr-5 text-slate-950 transition-transform active:scale-[0.98] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          className="thumb-glass thumb-glass--panel thumb-glass--bright group relative mt-4 flex items-center gap-4 rounded-[22px] p-3 pr-5 text-slate-950 transition-transform active:scale-[0.98]  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
           <span className="thumb-glass-tint flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
             <Phone className="h-5 w-5" aria-hidden="true" />

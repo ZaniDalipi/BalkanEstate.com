@@ -27,7 +27,7 @@ const MapPhotoMarker: React.FC<MapPhotoMarkerProps> = ({ listing, position, sele
       >
         {/* Hover/selected tooltip card */}
         <div className={`
-          mb-2 px-3 py-2 rounded-xl shadow-xl text-center whitespace-nowrap
+          mb-2 px-3 py-2 rounded-xl shadow-md text-center whitespace-nowrap
           transition-all duration-200 pointer-events-none
           ${selected
             ? 'opacity-100 scale-100 bg-neutral-900 text-white'
@@ -42,10 +42,10 @@ const MapPhotoMarker: React.FC<MapPhotoMarkerProps> = ({ listing, position, sele
         {/* Circular avatar */}
         <div className={`
           relative w-14 h-14 rounded-full border-[3px] shadow-lg
-          transition-all duration-200 group-hover:scale-110 group-hover:shadow-xl
-          ${selected ? 'border-primary scale-110 shadow-xl shadow-primary/30' : 'border-white'}
+          transition-all duration-200  group-hover:shadow-md
+          ${selected ? 'border-primary scale-110 shadow-md ' : 'border-white'}
         `}>
-          <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-primary to-blue-600">
+          <div className="w-full h-full rounded-full overflow-hidden bg-primary">
             {listing.logoUrl ? (
               <img
                 src={optimizeImageUrl(listing.logoUrl, { width: 128 }) || listing.logoUrl}

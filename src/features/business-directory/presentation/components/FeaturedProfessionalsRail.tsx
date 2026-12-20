@@ -26,7 +26,7 @@ interface FeaturedProfessionalsRailProps {
   showWhenEmpty?: boolean;
 }
 
-const CARD = 'overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.14),0_28px_60px_-32px_rgba(15,23,42,0.28)]';
+const CARD = 'overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.14),0_28px_60px_-32px_rgba(15,23,42,0.28)]';
 const profilePath = (l: BusinessListing) => paths.businessListing(generateBusinessSlug(l));
 
 /**

@@ -10,7 +10,7 @@ const TeamCodesCard: React.FC<{ agentCoupons: TeamCoupon[] }> = ({ agentCoupons 
   const { t } = useTranslation(['payment']);
   const { copiedIndex: copiedCouponIndex, copy: handleCopyCoupon } = useCopiedIndex();
   return (
-    <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border-2 border-purple-300 rounded-xl p-5 mb-6 text-left">
+    <div className="bg-blue-50 border-2 border-purple-300 rounded-xl p-5 mb-6 text-left">
       <div className="flex items-start gap-3">
         <SoftIcon name="ticket" className="w-12 h-12 flex-shrink-0" />
         <div className="flex-1">

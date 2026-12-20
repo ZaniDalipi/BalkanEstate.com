@@ -66,7 +66,6 @@ const AgencyTeamSection: React.FC<AgencyTeamSectionProps> = props => {
           </div>
         </div>
         <button onClick={() => setShowAll(!showAll)} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
-          <SoftIcon name="trophy" className="w-5 h-5 flex-shrink-0" />
           {showAll ? t('agencyDetails:teamMembers.showTopPerformers') : t('agencyDetails:teamMembers.showAllMembers')}
         </button>
       </div>

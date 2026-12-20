@@ -21,12 +21,12 @@ const PreviewFetchProgress: React.FC<PreviewFetchProgressProps> = ({ fetching, v
 
   const track = variant === 'edge' ? 'h-0.5 bg-gray-100' : 'mt-1.5 h-1.5 rounded-full bg-violet-100';
   const fill = variant === 'edge' ? 'bg-blue-500' : 'rounded-full bg-violet-500';
-  const sweep = variant === 'edge' ? 'via-blue-500' : 'via-violet-500';
+  const sweep = variant === 'edge' ? 'bg-primary' : 'bg-primary';
 
   return (
     <div className="min-w-0 w-full">
       {variant === 'banner' && (
-        <span className="block text-xs text-violet-900 font-medium tabular-nums truncate" role="status">
+        <span className="block text-xs text-violet-900 font-medium tabular-nums break-words" role="status">
           {label}
         </span>
       )}

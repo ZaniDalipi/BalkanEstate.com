@@ -18,7 +18,7 @@ const LanguagesPicker: React.FC<{ languages: string[]; onToggle: (language: stri
               aria-pressed={on}
               onClick={() => onToggle(language)}
               className={`px-3 py-1.5 text-sm rounded-xl border transition-all backdrop-blur-sm ${
-                on ? 'bg-primary/80 text-white border-primary/30 shadow-md shadow-primary/20'
+                on ? 'bg-primary/80 text-white border-primary/30 shadow-md '
                   : 'bg-white/40 text-neutral-600 border-white/50 hover:border-primary/30 hover:bg-white/60'}`}
             >
               {language}

@@ -108,6 +108,13 @@ export const startMyListingSourcePreview = async (
   return res.job;
 };
 
+/**
+ * Stop the fetch running for a feed. What it read is kept on the server, so
+ * the feed then offers to continue. `stopped` is 0 when none was running.
+ */
+export const stopMyListingSourcePreview = async (id: string): Promise<{ stopped: number }> =>
+  apiRequest<{ stopped: number }>(`${BASE}/${id}/preview/stop`, { method: 'POST', requiresAuth: true });
+
 export const getMyListingSourcePreviewJob = async (id: string, jobId: string): Promise<PreviewJob> => {
   const res = await apiRequest<{ job: PreviewJob }>(`${BASE}/${id}/preview/${jobId}`, { requiresAuth: true });
   return res.job;

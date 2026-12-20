@@ -26,7 +26,7 @@ const AgencyPropertiesMap: React.FC<AgencyPropertiesMapProps> = ({ located, agen
     : [agencyPosition.lat ?? BALKANS.lat, agencyPosition.lng ?? BALKANS.lng];
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 mb-8 border border-slate-100">
+    <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100">
       <div className="flex items-center gap-3 mb-6">
         <SoftIcon name="mapGrid" className="w-10 h-10 flex-shrink-0" />
         <div>

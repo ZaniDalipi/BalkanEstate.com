@@ -20,7 +20,7 @@ const BenchmarkFigure: React.FC<BenchmarkFigureProps> = ({
   const { t } = useTranslation(['valuation', 'common']);
   const max = Math.max(comparePricePerSqm ?? 0, activeValue);
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-primary/[0.06] to-violet-500/[0.04] border border-primary/10 p-5 text-center">
+    <div className="rounded-2xl bg-primary/[0.06] border border-primary/10 p-5 text-center">
       <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
         {source === 'official'
           ? t('valuation:marketReference.avgOfficial', 'Average price · official')
@@ -39,7 +39,7 @@ const BenchmarkFigure: React.FC<BenchmarkFigureProps> = ({
         </div>
       ) : (
         <>
-          <p className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-primary via-violet-500 to-primary bg-clip-text text-transparent mt-1 tabular-nums">
+          <p className="text-3xl sm:text-4xl font-extrabold text-primary mt-1 tabular-nums">
             {formatEurPerSqm(activeValue)}
             <span className="text-base font-bold text-neutral-400">/m²</span>
           </p>

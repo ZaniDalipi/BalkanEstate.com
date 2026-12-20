@@ -27,11 +27,10 @@ const HeroIdentity: React.FC<HeroIdentityProps> = ({ agency, logo, share, dimmed
   return (
     <div className={`relative z-10 flex flex-col items-center justify-center min-h-[28rem] md:min-h-[32rem] landscape:min-h-[20rem] px-4 pt-24 pb-20 landscape:pt-16 landscape:pb-10 ${dimmed ? 'pointer-events-none opacity-30' : ''}`}>
       <div className="relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-primary/50 to-blue-500/50 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="absolute -inset-1 bg-primary/50 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
         <AgencyLogoFrame {...logo} />
         {agency.isFeatured && (
-          <div className="absolute -top-7 -right-2 z-[60] bg-gradient-to-r from-amber-400 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-xl flex items-center gap-1 whitespace-nowrap">
-            <SoftIcon name="star" className="w-4 h-4 flex-shrink-0" />
+          <div className="absolute -top-7 -right-2 z-[60] bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-xl flex items-center gap-1 whitespace-nowrap">
             {t('common.featured')}
           </div>
         )}
@@ -54,7 +53,6 @@ const HeroIdentity: React.FC<HeroIdentityProps> = ({ agency, logo, share, dimmed
         <Stat
           value={(
             <div className="flex items-center justify-center gap-1">
-              <SoftIcon name="star" className="w-7 h-7 flex-shrink-0" />
               <p className={BIG}>{agency.rating?.toFixed(1) || 'N/A'}</p>
             </div>
           )}

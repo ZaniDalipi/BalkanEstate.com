@@ -36,8 +36,6 @@ const SavedPropertiesTab: React.FC<Props> = ({ groupedHomes, isLoading, exampleP
       <>
         <SavedEmptyState
           icon={<HeartIcon className="w-10 h-10 text-pink-400" />}
-          tint="from-pink-100 to-rose-100"
-          spheres={{ large: 'pink', small: 'blue', largeOnRight: true }}
           title={t('property:saved.noSaved')}
           text={t('property:saved.clickHeart')}
         />

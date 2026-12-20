@@ -6,6 +6,8 @@ import type { PropertyImageTag, FurnishingStatus, HeatingType, PropertyCondition
 import type { ConstructionStatus } from '@/src/shared/property/construction';
 import { PROPERTY_IMAGE_TAGS } from '@/src/shared/types/property.types';
 import type { ParkingType } from '@/src/shared/property/typeAttributes';
+import { EMPTY_EXTRA_SPACES, type ExtraSpaceValues } from './extraSpaces';
+import type { SpaceFormItem } from './spaceItems';
 
 // --- Types ---
 
@@ -19,7 +21,11 @@ export type Step = 'init' | 'loading' | 'form' | 'preview' | 'floorplan' | 'paym
 export const SUCCESS_REDIRECT_MS = 4500;
 export type Mode = 'ai' | 'manual';
 
-export interface ListingData {
+/**
+ * Balconies, terraces, basement, hallways and the parking area are held under
+ * the API's own names (see `extraSpaces`), so they need no renaming anywhere.
+ */
+export interface ListingData extends ExtraSpaceValues {
     propertyId: string;
     title: string;
     listingType: ListingType;
@@ -51,6 +57,8 @@ export interface ListingData {
     /** 0 = not chosen yet; only read when under construction. */
     expected_completion_year: number;
     parking_spots: number;
+    /** Each balcony, terrace, basement room and parking spot, optionally named. */
+    spaceItems: SpaceFormItem[];
     specialFeatures: string[];
     materials: string[];
     amenities: string[];
@@ -113,6 +121,7 @@ export interface FloorPlanDraft extends ImageData {
 }
 
 export const initialListingData: ListingData = {
+    ...EMPTY_EXTRA_SPACES,
     propertyId: '',
     title: '',
     listingType: 'sale',
@@ -138,6 +147,7 @@ export const initialListingData: ListingData = {
     constructionStatus: 'ready',
     expected_completion_year: 0,
     parking_spots: 0,
+    spaceItems: [],
     specialFeatures: [],
     materials: [],
     amenities: [],

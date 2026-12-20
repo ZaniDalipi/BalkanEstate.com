@@ -82,6 +82,9 @@ export const describeIntent = (parsed: ParsedQuery): string | undefined => {
   if (intent.seaView) parts.push('sea view');
   if (intent.hasGarden) parts.push('garden');
   if (intent.hasParking) parts.push('parking');
+  if (intent.hasBalcony) parts.push('balcony');
+  if (intent.hasTerrace) parts.push('terrace');
+  if (intent.hasBasement) parts.push('basement');
   if (intent.furnished) parts.push('furnished');
 
   return parts.length > 0 ? parts.join(' · ') : undefined;

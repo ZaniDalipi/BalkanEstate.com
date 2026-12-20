@@ -18,7 +18,7 @@ const AppraisalCard: React.FC<Props> = ({ firstName, onRequestAppraisal }) => {
         </p>
         <button
             onClick={onRequestAppraisal}
-            className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg"
+            className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg"
         >
             {t('profilePage.appraisal.requestAppraisal')}
         </button>

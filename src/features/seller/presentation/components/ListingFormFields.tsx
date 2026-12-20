@@ -12,6 +12,7 @@ import PriceField from './listingFields/PriceField';
 import PropertyTypeFields from './listingFields/PropertyTypeFields';
 import LuxuryDailyRentalFields from './listingFields/LuxuryDailyRentalFields';
 import RoomAndAreaFields from './listingFields/RoomAndAreaFields';
+import { ExtraSpacesSection } from './ExtraSpacesSection';
 
 export { UNRENDERED_LISTING_FIELDS, listingDataEqual } from './listingFields/listingDataEqual';
 
@@ -40,6 +41,7 @@ const ListingFormFields: React.FC<ListingFormFieldsProps> = memo((props) => {
 
             {/* Property Details - hide some fields for land */}
             <RoomAndAreaFields listingData={listingData} setListingData={setListingData} fieldErrors={fieldErrors} />
+            <ExtraSpacesSection listingData={listingData} setListingData={setListingData} fieldErrors={fieldErrors} />
         </>
     );
 }, (prev, next) => (

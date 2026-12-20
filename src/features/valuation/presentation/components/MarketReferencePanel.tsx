@@ -27,13 +27,13 @@ interface MarketReferencePanelProps {
  * €/m² against the selected source.
  */
 const MarketReferencePanel: React.FC<MarketReferencePanelProps> = ({ embedded = false, ...options }) => {
-  const { t } = useTranslation(['valuation', 'common']);
+  const { t } = useTranslation('valuation');
   const market = useMarketReference(options);
 
   return (
     <div className={`bg-white rounded-2xl border border-neutral-200 overflow-hidden ${embedded ? '' : 'shadow-lg'}`}>
       {/* Header */}
-      <div className="px-5 py-4 bg-gradient-to-r from-primary/[0.07] to-transparent border-b border-neutral-100">
+      <div className="px-5 py-4 bg-primary/[0.07] border-b border-neutral-100">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <SoftIcon name="chart" className="w-9 h-9 flex-shrink-0" />
@@ -55,7 +55,7 @@ const MarketReferencePanel: React.FC<MarketReferencePanelProps> = ({ embedded = 
           <select
             value={market.countryCode}
             onChange={(e) => market.setCountryCode(e.target.value)}
-            className="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm text-neutral-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+            className="select-chevron w-full px-3 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm text-neutral-800 font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
           >
             {MARKET_REFERENCE_COUNTRIES.map((c) => (
               <option key={c.code} value={c.code}>{c.name}</option>

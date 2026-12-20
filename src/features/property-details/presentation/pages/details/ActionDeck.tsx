@@ -24,7 +24,7 @@ const ActionDeck: React.FC<ActionDeckProps> = ({ isSold, isFavorited, currentUse
   const { t } = useTranslation(['property', 'common']);
 
   return (
-    <div className="flex items-center gap-0.5 p-1 rounded-full bg-white/75 backdrop-blur-xl backdrop-saturate-150 border border-white/70 ring-1 ring-black/[0.04] shadow-[0_8px_24px_-8px_rgba(15,23,42,0.25),0_2px_6px_-1px_rgba(15,23,42,0.08)]">
+    <div className="flex items-center gap-0.5 p-1 rounded-full bg-white/75 backdrop-blur-md backdrop-saturate-150 border border-white/70 ring-1 ring-black/[0.04] shadow-[0_8px_24px_-8px_rgba(15,23,42,0.25),0_2px_6px_-1px_rgba(15,23,42,0.08)]">
       <button
         type="button"
         onClick={onShare}

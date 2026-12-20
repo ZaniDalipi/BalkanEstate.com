@@ -41,24 +41,13 @@ export const AGENTS_PAGE_CSS = `        @keyframes fadeInUp {
           animation: fadeInUp 0.8s ease-out forwards;
           opacity: 1;
         }
-        
+
         .animate-gradient-x {
-          background-size: 200% auto;
-          background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
-          animation: gradientX 3s ease infinite;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+          color: #0252CD;
         }
-        
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-        
-        .animate-pulse-glow {
-          animation: pulseGlow 2s ease-in-out infinite;
-        }
-        
+
+
+
         .animation-delay-100 {
           animation-delay: 100ms;
         }

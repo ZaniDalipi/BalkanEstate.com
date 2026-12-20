@@ -78,7 +78,7 @@ const ListingFormHeader: React.FC<Props> = ({ listingData, handleListingTypeChan
                         {
                             value: 'ai',
                             label: t('seller:createListing.mode.aiCreator'),
-                            icon: <SoftIcon name="sparkles" className="w-5 h-5" />,
+                            icon: <SoftIcon name="star" className="w-5 h-5" />,
                         },
                     ]}
                     value={mode}

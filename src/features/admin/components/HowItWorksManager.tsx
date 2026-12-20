@@ -49,7 +49,7 @@ const HowItWorksManager: React.FC = () => {
     switch (type) {
       case 'guide': return 'clipboard';
       case 'faq': return 'chat';
-      case 'feature': return 'sparkles';
+      case 'feature': return 'star';
       default: return 'video';
     }
   };

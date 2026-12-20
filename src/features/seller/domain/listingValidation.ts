@@ -2,9 +2,11 @@
  * The checks run before a listing is published: every missing or invalid
  * field gets a message, in the order the form shows them. Pure.
  */
-import { validateConstruction, validateTypeAttributes } from '@/src/shared/utils/validation';
+import { validateConstruction, validateSpaceItem, validateTypeAttributes } from '@/src/shared/utils/validation';
 import { hasHabitableInterior } from '@/src/shared/constants/propertyTypes';
 import type { ListingData } from './listingForm';
+import { EXTRA_SPACE_FIELDS, pickExtraSpaces } from './extraSpaces';
+import { rowsForKind, spaceItemErrorKey, spaceKindsForType, SPACE_FORM_FIELDS } from './spaceItems';
 import { validateListingTimes } from './listingTimes';
 
 /** Validation messages for the listing form, keyed by field name. */
@@ -20,7 +22,9 @@ export const FIELD_ERROR_ORDER = [
     'landArea', 'buildingArea', 'grossArea', 'netArea',
     'bedrooms', 'bathrooms', 'livingRooms', 'kitchens', 'diningRooms',
     'toilets', 'storageRooms', 'offices', 'openPlanArea',
-    'parkingType', 'parking_spots',
+    'hallways', 'parkingType',
+    'balconies', 'balconyArea', 'terraces', 'terraceArea',
+    'basementRooms', 'basementArea', 'parking_spots', 'parkingArea',
     'totalFloors', 'floorNumber', 'hasElevator',
     'expectedCompletionYear',
     'checkInTime', 'checkOutTime', 'visitAvailability',
@@ -52,6 +56,8 @@ export const ATTRIBUTE_FIELDS: Record<string, string> = {
     parkingType: 'parkingType',
     floorNumber: 'floorNumber',
     totalFloors: 'totalFloors',
+    // Held under their API names, so each is its own form field.
+    ...Object.fromEntries(EXTRA_SPACE_FIELDS.map((field) => [field, field])),
 };
 
 /**
@@ -149,11 +155,6 @@ export const validateListing = (
                 errors.totalFloors = t('newListing:validation.apartmentTotalFloors', 'For apartments, please enter the total number of floors (1 or greater).');
             }
         }
-        if (listingData.propertyType === 'apartment' && listingData.hasElevator === undefined) {
-            // Asked of apartments only: a commercial unit is as often a street-level
-            // shopfront as a floor in an office block, so "lift or not" has no answer to force.
-            errors.hasElevator = t('newListing:validation.apartmentElevator', 'For apartments, please specify whether there is a lift/elevator (Yes or No).');
-        }
         if (STANDALONE_TYPES.has(listingData.propertyType)
             && (!listingData.totalFloors || listingData.totalFloors < 1)) {
             errors.totalFloors = t('newListing:validation.houseTotalFloors', 'For houses and villas, please enter the total number of floors (1 or greater).');
@@ -196,6 +197,7 @@ export const validateListing = (
         parkingType: listingData.parkingType,
         floorNumber: listingData.floorNumber,
         totalFloors: listingData.totalFloors,
+        ...pickExtraSpaces(listingData),
     });
     if (!attributes.isValid) {
         const message = attributes.error ?? t(
@@ -207,6 +209,20 @@ export const validateListing = (
         // — since `propertyType` is not in `FIELD_ERROR_ORDER` — the summary
         // dialog came up naming nothing at all.
         errors[ATTRIBUTE_FIELDS[attributes.attribute ?? ''] ?? 'propertyType'] = message;
+    }
+
+    // Each named balcony, terrace, basement room or parking spot.
+    for (const kind of spaceKindsForType(listingData.propertyType)) {
+        const { count, area } = SPACE_FORM_FIELDS[kind];
+        rowsForKind(listingData.spaceItems, kind, listingData[count], listingData[area]).forEach((row, index) => {
+            const check = validateSpaceItem(row);
+            if (!check.isValid) {
+                errors[spaceItemErrorKey(kind, index)] = t(
+                    `seller:createListing.spaces.errors.${check.code}`,
+                    check.error ?? 'Please check this space.',
+                );
+            }
+        });
     }
 
     // Check-in / check-out and viewing hours: real 24-hour times, in order.

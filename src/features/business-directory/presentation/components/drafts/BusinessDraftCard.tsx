@@ -44,7 +44,7 @@ const BusinessDraftCard: React.FC<BusinessDraftCardProps> = ({ draft, onContinue
         <button
           type="button"
           onClick={onContinue}
-          className="flex-1 min-h-[44px] px-3 py-2 bg-gradient-to-r from-primary to-blue-600 text-white text-sm font-semibold rounded-xl hover:shadow-md transition-all"
+          className="flex-1 min-h-[44px] px-3 py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:shadow-md transition-all"
         >
           {t('myBusinesses.drafts.continue', 'Continue')}
         </button>

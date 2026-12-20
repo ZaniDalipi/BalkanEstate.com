@@ -31,8 +31,8 @@ export const SwipeHeader: React.FC<{ position: number; total: number; savedCount
         <span className="text-[11px] font-bold text-green-400 px-3 py-1 rounded-full" style={{ background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.2)' }}>
           {savedCount} {t('ai.saved', 'saved')}
         </span>
-        <button onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all hover:scale-110" style={{
-          background: 'rgba(255,255,255,0.08)',
+        <button onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all " style={{
+            background: 'rgba(255,255,255,0.08)',
           border: '1px solid rgba(255,255,255,0.1)',
         }}>
           <XMarkIcon className="w-4 h-4" />
@@ -48,13 +48,13 @@ export const SwipeButtons: React.FC<{ onSkip: () => void; onVisit: () => void; o
   return (
     <>
       <div className="flex items-center justify-center gap-5 mt-5">
-        <button onClick={onSkip} className="w-14 h-14 rounded-full flex items-center justify-center text-red-400 hover:scale-110 active:scale-90 transition-all" style={glassButton('239,68,68')}>
+        <button onClick={onSkip} className="w-14 h-14 rounded-full flex items-center justify-center text-red-400 active:scale-90 transition-all" style={glassButton('239,68,68')}>
           <XMarkIcon className="w-6 h-6" />
         </button>
-        <button onClick={onVisit} className="w-12 h-12 rounded-full flex items-center justify-center text-blue-400 hover:scale-110 active:scale-90 transition-all" style={glassButton('59,130,246')}>
+        <button onClick={onVisit} className="w-12 h-12 rounded-full flex items-center justify-center text-blue-400 active:scale-90 transition-all" style={glassButton('59,130,246')}>
           <EyeIcon className="w-5 h-5" />
         </button>
-        <button onClick={onSave} className="w-14 h-14 rounded-full flex items-center justify-center text-green-400 hover:scale-110 active:scale-90 transition-all" style={glassButton('34,197,94')}>
+        <button onClick={onSave} className="w-14 h-14 rounded-full flex items-center justify-center text-green-400 active:scale-90 transition-all" style={glassButton('34,197,94')}>
           <HeartIcon className="w-6 h-6" />
         </button>
       </div>

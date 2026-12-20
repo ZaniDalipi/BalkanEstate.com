@@ -77,7 +77,7 @@ const ListCollapseTab: React.FC<ListCollapseTabProps> = ({ collapsed, onToggle, 
                 aria-label={label}
                 title={collapsed ? undefined : t('search:listPanel.hideHint', 'Hide the list to see the whole map')}
                 // Before: widens the touch target to 44px while the tab itself stays slim.
-                className="absolute left-0 top-1/2 z-[1001] flex h-12 -translate-y-1/2 touch-manipulation items-center rounded-r-2xl border border-l-0 border-neutral-200/80 bg-white/95 px-1.5 text-neutral-700 shadow-[0_6px_24px_rgba(15,23,42,0.14)] backdrop-blur-xl transition-colors before:absolute before:inset-y-0 before:left-0 before:w-11 before:content-[''] hover:bg-white hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                className="absolute left-0 top-1/2 z-[1001] flex h-12 -translate-y-1/2 touch-manipulation items-center rounded-r-2xl border border-l-0 border-neutral-200/80 bg-white/95 px-1.5 text-neutral-700 shadow-[0_6px_24px_rgba(15,23,42,0.14)] backdrop-blur-md transition-colors before:absolute before:inset-y-0 before:left-0 before:w-11 before:content-[''] hover:bg-white hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             >
                 <TabReveal shown={collapsed} waitForDock>
                     <span className="flex items-center gap-2 whitespace-nowrap pl-1.5 pr-2">

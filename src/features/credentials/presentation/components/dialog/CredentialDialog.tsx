@@ -27,7 +27,7 @@ const CredentialDialog: React.FC<{ editor: CredentialEditor }> = ({ editor }) =>
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="bg-white flex flex-col w-full rounded-t-3xl max-h-[92dvh] min-h-[40dvh] sm:rounded-2xl sm:max-w-lg sm:max-h-[90vh] shadow-2xl overflow-hidden"
+        className="bg-white flex flex-col w-full rounded-t-3xl max-h-[92dvh] min-h-[40dvh] sm:rounded-2xl sm:max-w-lg sm:max-h-[90vh] shadow-lg overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-center pt-3 pb-1 sm:hidden flex-shrink-0">
@@ -68,7 +68,7 @@ const CredentialDialog: React.FC<{ editor: CredentialEditor }> = ({ editor }) =>
             type="button"
             onClick={() => formRef.current?.requestSubmit()}
             disabled={editor.isSubmitting || !editor.form.title.trim() || !editor.form.issuer.trim()}
-            className="flex-1 px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+            className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
           >
             {editor.isSubmitting ? (
               <>

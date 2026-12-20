@@ -17,7 +17,7 @@ export interface ShowcaseFeature {
 
 /** The platform features on the showcase tablet, each leading straight to where it lives. */
 export const SHOWCASE_FEATURES: readonly ShowcaseFeature[] = [
-  { id: 'aiSearch', tone: 'blue', icon: 'sparkles', action: { kind: 'page', path: paths.search(), search: { searchMode: 'ai' } } },
+  { id: 'aiSearch', tone: 'blue', icon: 'star', action: { kind: 'page', path: paths.search(), search: { searchMode: 'ai' } } },
   { id: '3dMap', tone: 'emerald', icon: 'mapGrid', action: { kind: 'page', path: paths.search(), search: { searchMode: 'manual', mobileView: 'map' } } },
   { id: 'messaging', tone: 'violet', icon: 'chat', action: { kind: 'page', path: paths.inbox() } },
   { id: 'valuation', tone: 'amber', icon: 'chart', action: { kind: 'page', path: paths.valuation() } },

@@ -6,3 +6,5 @@
  */
 export { getCityMarketData, getFeaturedCities } from './api/cityApi';
 export { useCityMarketData } from './hooks/useCityQueries';
+// Neighbourhood names and centres, used by the valuation wizard.
+export { useSuburbData } from './hooks/useSuburbQueries';

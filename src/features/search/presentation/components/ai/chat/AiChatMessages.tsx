@@ -29,13 +29,13 @@ const AiChatMessages: React.FC<{
         <div key={index} className={`flex items-end gap-2.5 anim-msg-in ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`} style={{ animationDelay: `${Math.min(index * 50, 300)}ms` }}>
           {msg.sender === 'ai' && <AiOrb state={isSpeaking && index === history.length - 1 ? 'speaking' : 'idle'} size="sm" />}
           <div className={`max-w-[75%] ${msg.sender === 'user'
-            ? 'bg-gradient-to-br from-primary to-blue-600 text-white rounded-2xl rounded-br-md px-4 py-3 shadow-md shadow-primary/15'
-            : 'bg-white text-neutral-800 rounded-2xl rounded-bl-md px-4 py-3 shadow-sm border border-neutral-100/80'
+              ? 'bg-primary text-white rounded-2xl rounded-br-md px-4 py-3 shadow-md  '
+              : 'bg-white text-neutral-800 rounded-2xl rounded-bl-md px-4 py-3 shadow-sm border border-neutral-100/80'
           }`}>
             <p className="text-[13px] leading-relaxed whitespace-pre-wrap">{msg.text}</p>
             {msg.sender === 'ai' && ttsEnabled && (
               <button onClick={() => onReplay(msg.text)} className="mt-2 flex items-center gap-1 text-[10px] text-neutral-400 hover:text-primary transition-colors group">
-                <SpeakerWaveIcon className="w-3 h-3 group-hover:scale-110 transition-transform" />
+                <SpeakerWaveIcon className="w-3 h-3 transition-transform" />
                 <span>{t('ai.replay', 'Replay')}</span>
               </button>
             )}
@@ -64,7 +64,7 @@ const AiChatMessages: React.FC<{
             {!showSwipeCards && (
               <button
                 onClick={onViewMatches}
-                className="mt-2 px-4 py-1.5 bg-gradient-to-r from-primary to-blue-600 text-white text-xs font-bold rounded-xl hover:shadow-md active:scale-[0.97] transition-all"
+                className="mt-2 px-4 py-1.5 bg-primary text-white text-xs font-bold rounded-xl hover:shadow-md active:scale-[0.97] transition-all"
               >
                 {t('ai.viewMatches', 'View Matches')}
               </button>

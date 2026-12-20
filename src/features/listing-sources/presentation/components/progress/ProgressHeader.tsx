@@ -17,7 +17,7 @@ const ProgressHeader: React.FC<Props> = ({ name, phase, stats, sourceHost }) => 
           <span className={`inline-block w-1.5 h-1.5 rounded-full flex-shrink-0 ${
             phase === 'error' ? 'bg-red-500' :
             phase === 'finished' ? 'bg-emerald-500' :
-            'bg-emerald-400 animate-pulse'
+            'bg-emerald-400 '
           }`}/>
           <span className="text-xs text-gray-500 truncate">
             {phase === 'discovering' ? t('phaseDiscovering')

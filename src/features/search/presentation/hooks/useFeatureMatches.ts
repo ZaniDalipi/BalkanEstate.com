@@ -19,7 +19,7 @@ export const useFeatureMatches = (filters: Filters): ReadonlySet<string> | undef
         () => featureMatchRequest(filters),
         // The request depends only on these; listing them keeps the query stable.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [filters.amenities, filters.listingType, filters.hasBalcony, filters.hasGarden, filters.hasElevator,
+        [filters.amenities, filters.listingType, filters.hasBalcony, filters.hasTerrace, filters.hasBasement, filters.hasGarden, filters.hasElevator,
          filters.hasSecurity, filters.hasAirConditioning, filters.hasPool, filters.petsAllowed],
     );
     const { data } = useQuery({

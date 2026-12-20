@@ -1,4 +1,5 @@
 import { initialFilters, type Filters } from '@/src/shared/types';
+import { rentalFiltersFromUrl } from './rentalUrlFilters';
 
 /**
  * The rentals page shows homes that are let alongside those still available,
@@ -6,11 +7,10 @@ import { initialFilters, type Filters } from '@/src/shared/types';
  */
 export const RENTAL_DEFAULTS: Filters = { ...initialFilters, listingType: 'rent', saleStatus: 'all' };
 
-/** The filters the page starts from: an AI search handed over, else the defaults with `?q=` typed in. */
+/** The filters the page starts from: an AI search handed over, else the defaults with the URL's place, country and type. */
 export const initialRentalFilters = (fromAi: Filters | null, search: string): Filters => {
   if (fromAi) return fromAi;
-  const query = new URLSearchParams(search).get('q')?.trim() ?? '';
-  return { ...RENTAL_DEFAULTS, ...(query ? { query } : {}) };
+  return { ...RENTAL_DEFAULTS, ...rentalFiltersFromUrl(search) };
 };
 
 /** The form holds a search worth saving (the rentals page counts the property type too). */

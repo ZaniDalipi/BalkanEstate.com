@@ -13,7 +13,7 @@ const STEPS = [
     titleKey: 'step1Title',
     descKey: 'step1Desc',
     icon: 'search',
-    gradient: 'bg-gradient-to-br from-blue-500 to-blue-600',
+    gradient: 'bg-primary',
     iconBg: 'bg-blue-50',
     accentColor: '#3b82f6',
     participantKeys: ['buyer', 'renter', 'investor'],
@@ -23,7 +23,7 @@ const STEPS = [
     titleKey: 'step2Title',
     descKey: 'step2Desc',
     icon: 'chat',
-    gradient: 'bg-gradient-to-br from-emerald-500 to-emerald-600',
+    gradient: 'bg-emerald-500',
     iconBg: 'bg-emerald-50',
     accentColor: '#10b981',
     participantKeys: ['agent', 'seller', 'negotiation'],
@@ -33,7 +33,7 @@ const STEPS = [
     titleKey: 'step3Title',
     descKey: 'step3Desc',
     icon: 'key',
-    gradient: 'bg-gradient-to-br from-violet-500 to-violet-600',
+    gradient: 'bg-primary',
     iconBg: 'bg-violet-50',
     accentColor: '#8b5cf6',
     participantKeys: ['contract', 'keys', 'moveIn'],
@@ -72,7 +72,7 @@ const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMore }) =>
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              <div className="relative group rounded-2xl bg-white border border-neutral-100 shadow-[0_4px_24px_rgba(0,0,0,0.06)] p-6 sm:p-7 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
+              <div className="relative group rounded-2xl bg-white border border-neutral-100 shadow-[0_4px_24px_rgba(0,0,0,0.06)] p-6 sm:p-7 overflow-hidden transition-all duration-300  hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
                 {/* Top accent line */}
                 <div className={`absolute top-0 left-6 right-6 h-[2px] rounded-full ${step.gradient}`} />
 
@@ -123,7 +123,6 @@ const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMore }) =>
           className="mt-10 sm:mt-14 text-center"
         >
           <motion.button
-            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={onLearnMore}
             className="inline-flex items-center gap-2 px-7 py-3 rounded-xl text-sm font-semibold text-slate-700 border border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300 shadow-sm transition-all"

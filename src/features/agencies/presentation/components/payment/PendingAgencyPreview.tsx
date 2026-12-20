@@ -7,7 +7,7 @@ import type { PendingAgencyData } from '../../../domain/agencyCheckout';
 const PendingAgencyPreview: React.FC<{ agency: PendingAgencyData }> = ({ agency }) => {
   const { t } = useTranslation(['agencies', 'common']);
   return (
-    <div className="rounded-xl p-5 mb-6 border border-amber-200" style={{ background: 'linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%)' }}>
+    <div className="rounded-xl p-5 mb-6 border border-amber-200" style={{ background: '#fffbeb' }}>
       <div className="flex items-center gap-3 mb-4">
         <SoftIcon name="building" className="w-12 h-12 flex-shrink-0" />
         <div>

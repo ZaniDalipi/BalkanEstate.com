@@ -29,7 +29,7 @@ const ViewingActions: React.FC<Props> = ({ status, past, busy, onAnswer, onDecli
         <button
           onClick={() => onAnswer('confirmed')}
           disabled={busy}
-          className="px-5 py-2 bg-green-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-green-600 transition-all shadow-md shadow-green-500/20 border border-green-400/30 disabled:opacity-50"
+          className="px-5 py-2 bg-green-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-green-600 transition-all shadow-md border border-green-400/30 disabled:opacity-50"
         >
           {busy ? (
             <span className="flex items-center gap-2">
@@ -58,7 +58,7 @@ const ViewingActions: React.FC<Props> = ({ status, past, busy, onAnswer, onDecli
         <button
           onClick={() => onAnswer('completed')}
           disabled={busy}
-          className="px-5 py-2 bg-blue-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-blue-600 transition-all shadow-md shadow-blue-500/20 border border-blue-400/30 disabled:opacity-50"
+          className="px-5 py-2 bg-blue-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-blue-600 transition-all shadow-md border border-blue-400/30 disabled:opacity-50"
         >
           {busy ? t('property:viewings.updating', 'Updating...') : t('property:viewings.markCompleted', 'Mark Completed')}
         </button>

@@ -20,10 +20,10 @@ export interface RankBadge {
 
 /** The badge on a member's card by their place in the ranking (0-based). */
 export const rankBadge = (index: number): RankBadge => {
-  if (index === 0) return { icon: 'trophy', color: 'from-amber-400 to-amber-600', text: '#1' };
-  if (index === 1) return { icon: 'medal2', color: 'from-slate-300 to-slate-500', text: '#2' };
-  if (index === 2) return { icon: 'medal3', color: 'from-orange-400 to-orange-600', text: '#3' };
-  return { icon: null, color: 'from-primary to-blue-600', text: `#${index + 1}` };
+  if (index === 0) return { icon: 'trophy', color: 'bg-amber-500', text: '#1' };
+  if (index === 1) return { icon: 'medal2', color: 'bg-slate-500', text: '#2' };
+  if (index === 2) return { icon: 'medal3', color: 'bg-orange-500', text: '#3' };
+  return { icon: null, color: 'bg-primary', text: `#${index + 1}` };
 };
 
 export interface PropertiesByStatus {

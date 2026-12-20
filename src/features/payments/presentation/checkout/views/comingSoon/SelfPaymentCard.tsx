@@ -33,7 +33,7 @@ const SelfPaymentCard: React.FC = () => {
         </span>
       </div>
       <div className="flex items-center gap-2 px-2 py-1.5 bg-amber-50 border border-amber-200 rounded-lg">
-        <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse flex-shrink-0"></span>
+        <span className="w-2 h-2 bg-amber-500 rounded-full  flex-shrink-0"></span>
         <p className="text-[10px] sm:text-xs text-amber-700 font-medium">{t('payment:comingSoon.integrationInProgress')}</p>
       </div>
     </div>

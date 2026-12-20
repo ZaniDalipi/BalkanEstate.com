@@ -289,11 +289,11 @@ describe('top of the form', () => {
         expect(f.setSelectedRole).toHaveBeenCalledWith('agent');
     });
 
-    it('shows a pulsing placeholder instead of the role selector while the user loads', () => {
+    it('shows a placeholder instead of the role selector while the user loads', () => {
         setUp({ isLoadingUserData: true });
         const { container } = show();
         expect(screen.queryByTestId('role-selector')).toBeNull();
-        expect(container.querySelector('.glass-fieldset.animate-pulse')).toBeTruthy();
+        expect(container.querySelector('.glass-fieldset[aria-busy="true"]')).toBeTruthy();
     });
 
     it('hides the role selector when editing or signed out', () => {

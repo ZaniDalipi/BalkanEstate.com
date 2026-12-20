@@ -946,5 +946,9 @@
   "formats": {
     "date": "zz/ll/aaaa",
     "time": "hh:mm"
+  },
+  "rotateDevice": {
+    "title": "Țineți telefonul vertical",
+    "body": "BalkanEstate funcționează în modul portret pe telefoane. Rotiți telefonul pentru a continua."
   }
 }

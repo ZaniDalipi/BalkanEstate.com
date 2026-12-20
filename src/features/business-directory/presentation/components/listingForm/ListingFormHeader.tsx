@@ -5,25 +5,11 @@ interface ListingFormHeaderProps {
   subtitle: string;
   backLabel: string;
   onBack: () => void;
-  /** Id of the background grid pattern (unique per form). */
-  gridId: string;
 }
 
 /** The form's dark banner: back link, title and subtitle. */
-const ListingFormHeader: React.FC<ListingFormHeaderProps> = ({ title, subtitle, backLabel, onBack, gridId }) => (
-  <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
-    <div className="absolute inset-0 opacity-10">
-      <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id={gridId} width="30" height="30" patternUnits="userSpaceOnUse">
-            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="white" strokeWidth="0.5" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${gridId})`} />
-      </svg>
-    </div>
-    <div className="absolute top-5 right-[15%] w-40 h-40 bg-violet-500/20 rounded-full blur-3xl" />
-
+const ListingFormHeader: React.FC<ListingFormHeaderProps> = ({ title, subtitle, backLabel, onBack }) => (
+  <div className="bg-slate-900 relative overflow-hidden">
     <div className="relative z-10 max-w-2xl mx-auto px-4 py-8">
       <button
         type="button"

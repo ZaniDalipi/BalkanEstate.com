@@ -8,7 +8,7 @@ type Props = Pick<ListingFormState, 'currentUser' | 'isAuthenticating' | 'isLoad
 const ListingRoleSection: React.FC<Props> = ({ currentUser, isAuthenticating, isLoadingUserData, selectedRole, setSelectedRole }) => {
     if (isAuthenticating || isLoadingUserData) {
         return (
-            <div className="glass-fieldset p-6 mb-6 animate-pulse">
+            <div className="glass-fieldset p-6 mb-6" aria-busy="true">
                 <div className="h-6 bg-gray-200 rounded w-1/3 mb-4"></div>
                 <div className="h-4 bg-gray-100/60 rounded w-2/3 mb-4"></div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

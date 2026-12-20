@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { fadeUpVariants } from './directoryMotion';
 
-const PAGE_BUTTON = 'px-3 sm:px-5 py-2 sm:py-2.5 liquid-control rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300';
+const PAGE_BUTTON = 'px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-neutral-200 hover:bg-neutral-50 rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300';
 
 /** Previous / "page n of m" / next. */
 const DirectoryPagination: React.FC<{ page: number; totalPages: number; onPage: (page: number) => void }> = ({ page, totalPages, onPage }) => {

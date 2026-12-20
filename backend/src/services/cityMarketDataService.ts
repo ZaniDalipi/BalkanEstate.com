@@ -5,6 +5,7 @@ import CityMarketData, { ICityMarketData } from '../models/CityMarketData';
 import Property from '../models/Property';
 import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../utils/logger';
+import { withTextModel } from './geminiModels';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
 import { citedSourceUrl } from '../config/officialPriceSources';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';
@@ -501,8 +502,9 @@ Guidelines for avgPricePerSqm (for-sale prices only, NOT rental) — verified 20
 Return only the JSON array, no other text.`;
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-    const result = await model.generateContent(prompt);
+    const result = await withTextModel((model) =>
+      genAI.getGenerativeModel({ model }).generateContent(prompt)
+    );
     const response = await result.response;
     const responseText = response.text();
 

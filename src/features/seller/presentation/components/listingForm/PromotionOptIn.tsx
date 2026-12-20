@@ -1,7 +1,6 @@
 /** Lets a new listing go to the promotion step before it is published. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SoftIcon } from '@/src/shared/illustrations';
 import { LISTING_NS, type ListingFormState } from './listingFormState';
 
 type Props = Pick<ListingFormState, 'wantToPromote' | 'setWantToPromote'>;
@@ -11,7 +10,6 @@ const PromotionOptIn: React.FC<Props> = ({ wantToPromote, setWantToPromote }) =>
     return (
         <div className="glass-fieldset border-gray-200">
             <div className="flex items-start gap-3 mb-4">
-                <SoftIcon name="rocket" className="w-8 h-8 flex-shrink-0" />
                 <div className="flex-1">
                     <h3 className="text-base font-bold text-gray-800 mb-1">
                         {t('seller:createListing.promotion.title')}

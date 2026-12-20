@@ -19,7 +19,7 @@ const CrawlHero: React.FC<CrawlHeroProps> = memo(({ phase, fetched, processed, c
     <div className={`relative rounded-2xl overflow-hidden border ${
       phase === 'error'
         ? 'bg-red-50 border-red-100'
-        : 'bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 border-gray-100'
+        : 'bg-slate-50 border-gray-100'
     }`} style={{ minHeight: 128 }}>
 
       {/* Subtle dot grid */}
@@ -46,7 +46,7 @@ const CrawlHero: React.FC<CrawlHeroProps> = memo(({ phase, fetched, processed, c
       {/* Scan line (syncing) */}
       {phase === 'syncing' && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl">
-          <div className="absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-emerald-300/25 to-transparent"
+          <div className="absolute inset-y-0 w-16 bg-emerald-500/25"
                style={{ animation: 'scan-sweep 2.2s ease-in-out infinite' }}/>
         </div>
       )}
@@ -78,7 +78,7 @@ const CrawlHero: React.FC<CrawlHeroProps> = memo(({ phase, fetched, processed, c
         {phase === 'syncing' && (
           <div className="w-full max-w-full">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] text-emerald-600 font-mono uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-[10px] text-emerald-600 font-mono uppercase tracking-wide flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" style={{ animation: 'pulse-dot 1s infinite' }}/>
                 {t('crawlFetchingListing', { current: processed + 1, total: fetched })}
               </span>

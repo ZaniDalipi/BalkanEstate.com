@@ -18,7 +18,7 @@ export const TabletCard: React.FC<{
 }> = ({ style, className = '', children }) => (
   <motion.div
     style={style}
-    className={`max-w-5xl mx-auto w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-[30px] ${SHADOW} ${className}`}
+    className={`max-w-5xl mx-auto w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-2xl ${SHADOW} ${className}`}
   >
     <div className="h-full w-full overflow-hidden rounded-2xl bg-gray-100 md:p-4">{children}</div>
   </motion.div>

@@ -83,7 +83,7 @@ const OpenHouseWindowForm: React.FC<OpenHouseWindowFormProps> = ({ existing, sub
             {t('openHouse.cancelForm', { defaultValue: 'Cancel' })}
           </button>
         )}
-        <button type="button" onClick={add} disabled={submitting} className="min-h-[44px] rounded-lg bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60">
+        <button type="button" onClick={add} disabled={submitting} className="min-h-[44px] rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary disabled:opacity-60">
           {t('openHouse.addDate', { defaultValue: 'Add this date' })}
         </button>
       </div>

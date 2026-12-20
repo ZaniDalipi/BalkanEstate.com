@@ -6,7 +6,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 const CreateBenefitsCard: React.FC = () => {
   const { t } = useTranslation(['agencies', 'common', 'modals']);
   return (
-    <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 border-2 border-amber-200 rounded-2xl p-6 sm:p-8">
+    <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-6 sm:p-8">
       <h3 className="text-lg font-bold text-amber-900 mb-4 flex items-center gap-2">
         <SoftIcon name="check" className="w-7 h-7 flex-shrink-0" />
         {t('create.benefits.title', "What You'll Get")}

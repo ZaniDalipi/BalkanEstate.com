@@ -51,7 +51,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({ phoneOnly = false
     <div className="fixed inset-0 z-[5000] flex items-start sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-6" onClick={form.close}>
       <div
         ref={panelRef}
-        className="bg-white w-full flex flex-col rounded-b-[2rem] sm:rounded-2xl max-h-[96dvh] sm:max-h-[85vh] sm:max-w-lg shadow-2xl"
+        className="bg-white w-full flex flex-col rounded-b-[2rem] sm:rounded-2xl max-h-[96dvh] sm:max-h-[85vh] sm:max-w-lg shadow-lg"
         onClick={e => e.stopPropagation()}
         role="dialog"
         aria-modal="true"

@@ -82,7 +82,7 @@ const GoogleMapPropertyPopup: React.FC<GoogleMapPropertyPopupProps> = ({ propert
 
   return (
     <div
-      className="animate-map-popup-in bg-white rounded-2xl shadow-xl ring-1 ring-black/5 border border-gray-100/50 relative"
+      className="animate-map-popup-in bg-white rounded-2xl shadow-md ring-1 ring-black/5 border border-gray-100/50 relative"
       style={{ width: 248, maxWidth: '88vw' }}
       onClick={(e) => e.stopPropagation()}
     >
@@ -100,7 +100,7 @@ const GoogleMapPropertyPopup: React.FC<GoogleMapPropertyPopupProps> = ({ propert
           e.preventDefault();
           onClose();
         }}
-        className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center transition-all duration-200 hover:rotate-90 hover:scale-110 active:scale-95 z-50"
+        className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center transition-all duration-200 hover:rotate-90 active:scale-95 z-50"
         aria-label={t('search:ui.googleMapPropertyPopup.closePopup', 'Close popup')}
       >
         <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -138,7 +138,7 @@ const GoogleMapPropertyPopup: React.FC<GoogleMapPropertyPopupProps> = ({ propert
           </>
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
-            <SoftIcon name="home" className="w-10 h-10 opacity-60 animate-float" />
+            <SoftIcon name="home" className="w-10 h-10 opacity-60 " />
           </div>
         )}
         {/* Gradient overlay */}
@@ -147,10 +147,10 @@ const GoogleMapPropertyPopup: React.FC<GoogleMapPropertyPopupProps> = ({ propert
         {/* Promotion badge */}
         {isActivelyPromoted && property.promotionTier && (
           <div
-            className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8px] font-bold text-white shadow backdrop-blur-sm animate-pulse-glow"
+            className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8px] font-bold text-white shadow backdrop-blur-sm "
             style={{ backgroundColor: `${PROMOTION_TIER_COLORS[property.promotionTier]}ee` }}
           >
-            <SoftIcon name={PROMOTION_TIER_ICONS[property.promotionTier] ?? 'sparkles'} className="w-4 h-4" />
+            <SoftIcon name={PROMOTION_TIER_ICONS[property.promotionTier] ?? 'star'} className="w-4 h-4" />
           </div>
         )}
 
@@ -186,15 +186,15 @@ const GoogleMapPropertyPopup: React.FC<GoogleMapPropertyPopupProps> = ({ propert
         <div className="map-popup-reveal map-popup-reveal-3 flex items-center gap-2 mb-2.5 text-[11px] text-gray-600">
           {property.propertyType === 'land' ? (
             area && (
-              <span className="flex items-center gap-1 bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10 hover:-translate-y-0.5">
+              <span className="flex items-center gap-1 bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10 ">
                 <SoftIcon name="area" className="w-4 h-4" /> <b>{area.value.toLocaleString()}</b> m²
               </span>
             )
           ) : (
             <>
-              <span className="bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10 hover:-translate-y-0.5 inline-flex items-center gap-1"><SoftIcon name="bed" className="w-4 h-4" />{property.beds || 0}</span>
-              <span className="bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10 hover:-translate-y-0.5 inline-flex items-center gap-1"><SoftIcon name="bath" className="w-4 h-4" />{property.baths || 0}</span>
-              {area && <span className="bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10 hover:-translate-y-0.5 inline-flex items-center gap-1"><SoftIcon name="area" className="w-4 h-4" />{area.value.toLocaleString()}</span>}
+              <span className="bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10  inline-flex items-center gap-1"><SoftIcon name="bed" className="w-4 h-4" />{property.beds || 0}</span>
+              <span className="bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10  inline-flex items-center gap-1"><SoftIcon name="bath" className="w-4 h-4" />{property.baths || 0}</span>
+              {area && <span className="bg-gray-100 px-2 py-1.5 rounded-md transition-all duration-200 hover:bg-primary/10  inline-flex items-center gap-1"><SoftIcon name="area" className="w-4 h-4" />{area.value.toLocaleString()}</span>}
             </>
           )}
         </div>
@@ -206,7 +206,7 @@ const GoogleMapPropertyPopup: React.FC<GoogleMapPropertyPopupProps> = ({ propert
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={() => { pressRef.current = null; }}
-          className="map-popup-cta map-popup-reveal map-popup-reveal-4 w-full py-2.5 min-h-[44px] touch-manipulation bg-gradient-to-r from-primary to-blue-600 hover:shadow-lg hover:shadow-primary/30 text-white text-[13px] font-semibold rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
+          className="map-popup-cta map-popup-reveal map-popup-reveal-4 w-full py-2.5 min-h-[44px] touch-manipulation bg-primary hover:shadow-lg text-white text-[13px] font-semibold rounded-lg transition-all duration-200  active:translate-y-0 active:scale-[0.98]"
         >
           {t('map.popup.viewDetails', 'View')} <span className="map-popup-cta-arrow">→</span>
         </button>

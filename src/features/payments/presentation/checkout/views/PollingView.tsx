@@ -15,7 +15,7 @@ const PollingView: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
         <div className="space-y-6">
           {/* Header */}
           <div className="text-center pb-4 border-b border-neutral-200">
-            <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
               <div className="animate-spin rounded-full h-10 w-10 border-4 border-white border-t-transparent"></div>
             </div>
             <h2 className="text-2xl font-bold text-neutral-800 mb-2">
@@ -27,7 +27,7 @@ const PollingView: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
           </div>
 
           {/* Plan Summary */}
-          <div className="rounded-xl p-6 border bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+          <div className="rounded-xl p-6 border bg-blue-50 border-blue-200">
             <div className="flex justify-between items-start mb-4">
               <div>
                 <h3 className="text-lg font-bold text-neutral-800">{planName}</h3>

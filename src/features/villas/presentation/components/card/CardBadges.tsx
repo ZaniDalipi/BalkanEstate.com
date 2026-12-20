@@ -13,7 +13,7 @@ const CardBadges: React.FC<Props> = (props) => {
         <div className="flex flex-col gap-1.5">
             {/* Crown badge — signature tier, colour matches the map pin (gold = rent, emerald = sale) */}
             <div
-                className="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-[3px] rounded-full text-[10px] font-black tracking-wider shadow-lg"
+                className="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-[3px] rounded-full text-[10px] font-bold tracking-wider shadow-lg"
                 style={isForRent
                     ? { background: 'linear-gradient(135deg, #FFF0A0 0%, #FFA500 45%, #E8850A 100%)', color: '#3D1F00', boxShadow: '0 2px 12px rgba(255,165,0,0.35)' }
                     : { background: 'linear-gradient(135deg, #D7F5E8 0%, #34D399 55%, #047857 100%)', color: '#04301F', boxShadow: '0 2px 12px rgba(16,185,129,0.35)' }}
@@ -47,7 +47,7 @@ const CardBadges: React.FC<Props> = (props) => {
             </div>
             {isSold && (
                 <div className="inline-flex items-center gap-1 px-2 py-[3px] rounded-full text-[10px] font-bold bg-red-500/85 backdrop-blur-sm text-white shadow">
-                    <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse inline-block" /> {t('property:sold', 'Sold')}
+                    <span className="w-1.5 h-1.5 bg-white rounded-full  inline-block" /> {t('property:sold', 'Sold')}
                 </div>
             )}
             {isRented && (

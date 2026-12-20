@@ -225,7 +225,7 @@ const StickyAdBanner: React.FC<StickyAdBannerProps> = ({ page, placement = 'stic
           borderRadius: 14,
           boxShadow: '0 6px 24px rgba(0,0,0,0.16)',
           overflow: 'hidden',
-          ...(preview.active ? { outline: '3px solid #6366f1', outlineOffset: 2 } : {}),
+          ...(preview.active ? { outline: '3px solid #0252CD', outlineOffset: 2 } : {}),
         }}
       >
         {showPlaceholder ? (
@@ -239,14 +239,12 @@ const StickyAdBanner: React.FC<StickyAdBannerProps> = ({ page, placement = 'stic
               width: '100%',
               height: '100%',
               gap: 2,
-              backgroundColor: '#eef2ff',
-              backgroundImage:
-                'repeating-linear-gradient(45deg, rgba(79,70,229,0.07) 0px, rgba(79,70,229,0.07) 12px, transparent 12px, transparent 24px)',
-              color: '#4338ca',
+              backgroundColor: '#f2f2f7',
+              color: '#1c1c1e',
             }}
           >
             <span style={{ fontWeight: 800, fontSize: 15 }}>{t('ads.yourAdHere', 'Your Ad Here')}</span>
-            <span style={{ fontSize: 11, color: '#6366f1' }}>
+            <span style={{ fontSize: 11, color: '#6e6e73' }}>
               {t('ads.stickyBottomBar', 'Sticky bottom bar')}
             </span>
           </div>

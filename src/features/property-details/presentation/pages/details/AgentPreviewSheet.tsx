@@ -25,14 +25,14 @@ const AgentPreviewSheet: React.FC<{ property: Property; seller: SellerPreview }>
     <>
       <div className="lg:hidden fixed inset-0 z-40 bg-black/20 animate-backdrop-in" onClick={seller.close} />
       <div
-        className="lg:hidden fixed left-3 right-3 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden animate-pop-in origin-bottom"
+        className="lg:hidden fixed left-3 right-3 z-50 bg-white rounded-2xl shadow-lg border border-neutral-100 overflow-hidden animate-pop-in origin-bottom"
         style={{ bottom: 'calc(4.75rem + env(safe-area-inset-bottom, 0px))' }}
       >
-        <div className="flex items-center gap-3 p-3.5 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-neutral-100">
+        <div className="flex items-center gap-3 p-3.5 bg-blue-50 border-b border-neutral-100">
           <SellerAvatar seller={property.seller} seed={property.sellerId} size={36} className="ring-2 ring-white shadow-sm flex-shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="font-bold text-sm text-neutral-900 truncate leading-tight">{getSellerDisplayName(property.seller, labels).name}</p>
-            <p className="text-xs text-neutral-500 leading-tight">{t('property:seller.moreFromAgent', 'More listings from this agent')} <SoftIcon name="sparkles" className="inline-block w-4 h-4 align-[-3px]" /></p>
+            <p className="text-xs text-neutral-500 leading-tight">{t('property:seller.moreFromAgent', 'More listings from this agent')} </p>
           </div>
           <button
             type="button"

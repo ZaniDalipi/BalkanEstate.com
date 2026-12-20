@@ -22,8 +22,8 @@ const ExpiringSoonDialog: React.FC<Props> = ({ expiryInfo, expiryStr, hoursLeft,
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onDismiss}
       />
-      <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md dialog-fit animate-in fade-in slide-in-from-bottom-4 duration-300">
-        <div className="bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-5 text-center">
+      <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-lg w-full max-w-md dialog-fit animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div className="bg-amber-500 px-6 py-5 text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/95 mb-3"><SoftIcon name="clock" className="w-10 h-10" /></div>
           <h2 className="text-xl font-bold text-white">{t('subscription:ui.subscriptionExpiryModals.subscriptionExpiringSoon', 'Subscription Expiring Soon')}</h2>
           <p className="text-amber-100 text-sm mt-1">
@@ -54,7 +54,7 @@ const ExpiringSoonDialog: React.FC<Props> = ({ expiryInfo, expiryStr, hoursLeft,
             <button
               onClick={onRenew}
               disabled={loadingProduct}
-              className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold hover:from-amber-600 hover:to-orange-600 transition-all shadow-md disabled:opacity-70"
+              className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition-all shadow-md disabled:opacity-70"
             >
               {loadingProduct ? t('subscription:ui.subscriptionExpiryModals.loading', 'Loading…') : t('subscription:ui.subscriptionExpiryModals.renewNow', 'Renew Now →')}
             </button>

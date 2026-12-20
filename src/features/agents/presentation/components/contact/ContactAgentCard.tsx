@@ -15,7 +15,7 @@ interface Props {
 const ContactAgentCard: React.FC<Props> = ({ agent, firstName, onSendInquiry }) => {
   const { t } = useTranslation(['agents']);
   return (
-    <div className="bg-gradient-to-b from-blue-600 to-indigo-700 rounded-2xl shadow-xl p-6 mb-6 text-white">
+    <div className="bg-primary rounded-2xl shadow-md p-6 mb-6 text-white">
         <h3 className="text-xl font-bold mb-4">{t('profilePage.contact.title', { name: firstName })}</h3>
 
         {agent.phone && (

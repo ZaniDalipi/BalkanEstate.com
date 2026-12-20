@@ -1,5 +1,6 @@
 import type { Filters } from '@/src/shared/types';
 import type { SoftIconName } from '@/src/shared/illustrations/types';
+import { ORIENTATION_OPTIONS as ORIENTATIONS } from './orientationOptions';
 
 /**
  * The search form's option tables: the values each control offers and the
@@ -59,10 +60,7 @@ export const ENERGY_OPTIONS: readonly LabelledOption[] = [
 ];
 export const ORIENTATION_OPTIONS: readonly LabelledOption[] = [
     { value: 'any', label: 'search:options.any' },
-    ...([
-        ['north', 'North'], ['northEast', 'North-east'], ['east', 'East'], ['southEast', 'South-east'],
-        ['south', 'South'], ['southWest', 'South-west'], ['west', 'West'], ['northWest', 'North-west'],
-    ] as const).map(([value, fallback]) => ({ value, label: `search:orientationOptions.${value}`, fallback })),
+    ...ORIENTATIONS.map(({ value, fallback }) => ({ value, label: `search:orientationOptions.${value}`, fallback })),
 ];
 
 export type AmenitySwitchField =
@@ -70,7 +68,6 @@ export type AmenitySwitchField =
 
 /** The yes / any / no switches, with their icon names. */
 export const AMENITY_SWITCHES: readonly { field: AmenitySwitchField; label: string; icon: SoftIconName }[] = [
-    { field: 'hasBalcony', label: 'search:amenities.balcony', icon: 'balcony' },
     { field: 'hasGarden', label: 'search:amenities.garden', icon: 'leaf' },
     { field: 'hasElevator', label: 'search:amenities.elevator', icon: 'elevator' },
     { field: 'hasSecurity', label: 'search:amenities.security', icon: 'shield' },

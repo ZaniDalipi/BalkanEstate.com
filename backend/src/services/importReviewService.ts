@@ -21,6 +21,7 @@ import { emitPropertyCreated, emitPropertyUpdated } from '../sockets/propertySoc
 import { invalidateCache } from '../middleware/cache';
 import { encodeId } from '../utils/idObfuscation';
 import { cronLogger } from '../utils/logger';
+import { typeSafeUpdate } from '../config/typeAttributes';
 
 /**
  * Review queue for listings fetched from user-owned external feeds.
@@ -412,7 +413,12 @@ export const acceptDraft = async (
     set.imageUrl = data.imageUrl;
     set.lat = data.lat;
     set.lng = data.lng;
-    const updated = await Property.findByIdAndUpdate(live._id, { $set: set }, { new: true });
+    // The review may change the type; the old type's rooms go with it.
+    const updated = await Property.findByIdAndUpdate(
+      live._id,
+      typeSafeUpdate(set.propertyType ?? live.propertyType, set),
+      { new: true },
+    );
 
     draft.status = 'accepted';
     draft.reviewedAt = now;
@@ -433,7 +439,7 @@ export const acceptDraft = async (
   const property = await Property.findOneAndUpdate(
     { source: source.slug, sourceListingId: draft.sourceListingId },
     {
-      $set: { ...data, status: 'active', lastRenewed: now, sourceFetchedAt: now },
+      ...typeSafeUpdate(data.propertyType, { ...data, status: 'active', lastRenewed: now, sourceFetchedAt: now }),
       $setOnInsert: { createdAt: now },
     },
     { upsert: true, new: true, setDefaultsOnInsert: true }

@@ -149,10 +149,14 @@ const transform = async (source: Buffer, width: number): Promise<Buffer> => {
   }
 };
 
-const produce = async (req: ProxyRequest): Promise<Buffer> => {
+/**
+ * Fetch an external image's original bytes behind the SSRF guard (every
+ * redirect hop re-vetted). Never stored. Throws ImageProxyError with an HTTP
+ * status on failure. Also used by the AI room styler for feed photos.
+ */
+export const fetchExternalImage = async (url: string): Promise<Buffer> => {
   try {
-    const source = await fetchSource(req.url);
-    return await transform(source, req.width);
+    return await fetchSource(url);
   } catch (error) {
     if (error instanceof ImageProxyError) throw error;
     if (error instanceof SsrfError) throw new ImageProxyError(400, error.message);
@@ -167,6 +171,9 @@ const produce = async (req: ProxyRequest): Promise<Buffer> => {
     throw new ImageProxyError(502, 'Failed to fetch image');
   }
 };
+
+const produce = async (req: ProxyRequest): Promise<Buffer> =>
+  transform(await fetchExternalImage(req.url), req.width);
 
 /**
  * Return the resized WebP for `req`, from cache when possible.

@@ -74,6 +74,8 @@ export interface FetchingPreview {
   found: number;
   /** Listing pages read so far. */
   detailsFetched: number;
+  /** The owner asked to stop it; waiting for the server to confirm. */
+  stopping?: boolean;
 }
 
 /** Most processed listings a session keeps (the newest). */

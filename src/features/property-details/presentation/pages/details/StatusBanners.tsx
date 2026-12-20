@@ -20,7 +20,7 @@ const StatusBanners: React.FC<StatusBannersProps> = ({ property, localStatus }) 
   return (
     <>
       {property.status === 'sold' && (
-        <div className="bg-gradient-to-r from-red-600 to-red-700 text-white py-3 px-4" style={BAR_STYLE}>
+        <div className="bg-red-600 text-white py-3 px-4" style={BAR_STYLE}>
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
             <SoftIcon name="check" className="w-6 h-6 flex-shrink-0" />
             <span className="font-semibold text-sm md:text-base">{t('property:status.soldBanner', 'This property has been sold')}</span>
@@ -29,7 +29,7 @@ const StatusBanners: React.FC<StatusBannersProps> = ({ property, localStatus }) 
       )}
 
       {localStatus === 'rented' && (
-        <div className="bg-gradient-to-r from-orange-500 to-amber-600 text-white py-3 px-4" style={BAR_STYLE}>
+        <div className="bg-orange-500 text-white py-3 px-4" style={BAR_STYLE}>
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
             <SoftIcon name="key" className="w-6 h-6 flex-shrink-0" />
             <span className="font-semibold text-sm md:text-base">

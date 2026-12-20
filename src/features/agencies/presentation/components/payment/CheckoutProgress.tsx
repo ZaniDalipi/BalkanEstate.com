@@ -7,7 +7,7 @@ const CheckoutProgress: React.FC = () => {
   const { t } = useTranslation(['agencies', 'common']);
   return (
   <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-    <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 border border-neutral-100">
+    <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-neutral-100">
       <div className="flex items-center justify-center gap-4">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-full bg-white ring-2 ring-green-500 flex items-center justify-center">

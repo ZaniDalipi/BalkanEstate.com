@@ -11,7 +11,7 @@ const HeroAvatar: React.FC<{ agent: Agent; avatarUrl?: string }> = ({ agent, ava
   const imgError = !!resolvedAvatarUrl && failedUrl === resolvedAvatarUrl;
   return (
     <div className="relative flex-shrink-0">
-        <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl border-2 sm:border-4 border-white/50" style={{ boxShadow: '0 10px 25px rgba(0,0,0,0.12), inset 2px 2px 2px 0 rgba(255,255,255,0.5), inset -1px -1px 1px 1px rgba(255,255,255,0.3)' }}>
+        <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-md border-2 sm:border-4 border-white/50" style={{ boxShadow: '0 10px 25px rgba(0,0,0,0.12), inset 2px 2px 2px 0 rgba(255,255,255,0.5), inset -1px -1px 1px 1px rgba(255,255,255,0.3)' }}>
             {resolvedAvatarUrl && !imgError ? (
                 <img
                     key={resolvedAvatarUrl}

@@ -29,7 +29,7 @@ const PlanStage: React.FC<PlanStageProps> = ({ floorplanUrl, photos, state }) =>
             {planBox && (
                 <div
                     ref={pointer.planRef}
-                    className="relative cursor-crosshair select-none bg-white rounded-md shadow-2xl ring-1 ring-white/10"
+                    className="relative cursor-crosshair select-none bg-white rounded-md shadow-lg ring-1 ring-white/10"
                     style={{ width: planBox.width, height: planBox.height, touchAction: 'none' }}
                     onPointerDown={pointer.onPlanPointerDown}
                     onPointerMove={pointer.onPointerMove}

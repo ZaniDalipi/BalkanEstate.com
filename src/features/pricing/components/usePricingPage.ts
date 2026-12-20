@@ -511,12 +511,12 @@ export function usePricingPage() {
 
   const getBadgeColor = (color?: string) => {
     switch (color) {
-      case 'red': return 'bg-gradient-to-r from-red-500 to-red-600';
-      case 'green': return 'bg-gradient-to-r from-green-500 to-emerald-600';
-      case 'blue': return 'bg-gradient-to-r from-blue-500 to-blue-600';
-      case 'amber': return 'bg-gradient-to-r from-amber-500 to-orange-500';
-      case 'purple': return 'bg-gradient-to-r from-purple-500 to-purple-600';
-      default: return 'bg-gradient-to-r from-primary to-indigo-600';
+      case 'red': return 'bg-red-500';
+      case 'green': return 'bg-green-500';
+      case 'blue': return 'bg-primary';
+      case 'amber': return 'bg-amber-500';
+      case 'purple': return 'bg-primary';
+      default: return 'bg-primary';
     }
   };
 

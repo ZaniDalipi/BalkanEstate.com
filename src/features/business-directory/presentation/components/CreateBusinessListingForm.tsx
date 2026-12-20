@@ -47,13 +47,13 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
       form={form}
       variant={CREATE_VARIANT}
       withStatus={false}
-      header={{ title: t('form.title'), subtitle: t('form.subtitle'), backLabel: t('detail.backToDirectory'), onBack, gridId: 'form-grid' }}
+      header={{ title: t('form.title'), subtitle: t('form.subtitle'), backLabel: t('detail.backToDirectory'), onBack }}
       actions={
         <button
           type="submit"
           disabled={form.busy}
           aria-busy={form.isSubmitting}
-          className="w-full py-3.5 bg-gradient-to-r from-primary to-blue-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
+          className="w-full py-3.5 bg-primary text-white font-bold rounded-xl hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
         >
           {form.busy ? t('form.submitting') : t('form.submit')}
         </button>

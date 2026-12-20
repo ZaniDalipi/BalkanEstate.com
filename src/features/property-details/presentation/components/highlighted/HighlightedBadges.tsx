@@ -25,7 +25,7 @@ const HighlightedBadges: React.FC<Props> = ({ tier, tierBadge, tierLabel, hasUrg
 
       {/* Urgent Badge - iOS compact */}
       {hasUrgentBadge && (
-        <div className="absolute top-2.5 right-11 bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full animate-pulse flex items-center gap-1 z-10">
+        <div className="absolute top-2.5 right-11 bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full  flex items-center gap-1 z-10">
           <SoftIcon name="flame" className="w-4 h-4" /> {t('property:status.urgent').toUpperCase()}
         </div>
       )}

@@ -24,7 +24,7 @@ const AgencyCouponsCard: React.FC<{ coupons: PromotionCoupons }> = ({ coupons })
 
   return (
     <div className="mt-6">
-      <div className="p-5 bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200 rounded-xl">
+      <div className="p-5 bg-blue-50 border border-violet-200 rounded-xl">
         <div className="flex items-center gap-3 mb-4">
           <SoftIcon name="tag" className="w-9 h-9 flex-shrink-0" />
           <div>
@@ -45,7 +45,7 @@ const AgencyCouponsCard: React.FC<{ coupons: PromotionCoupons }> = ({ coupons })
             </div>
             <div className="h-2 bg-violet-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-violet-500 to-purple-600 rounded-full transition-all"
+                className="h-full bg-primary rounded-full transition-all"
                 style={{ width: `${Math.min(100, (used / coupons.monthly) * 100)}%` }}
               />
             </div>

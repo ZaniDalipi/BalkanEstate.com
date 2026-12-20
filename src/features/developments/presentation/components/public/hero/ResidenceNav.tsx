@@ -86,7 +86,7 @@ export const ResidenceNav: React.FC<ResidenceNavProps> = ({ development, section
 
       <div className={cn('ml-auto flex shrink-0 items-center gap-2', showSections && 'xl:ml-0')}>
         <CallSalesButton phone={salesPhone(development)} variant={onPicture ? 'glass' : 'glass-light'} />
-        <ResidencePhotosButton photos={residencePhotos(development)} variant={onPicture ? 'glass' : 'outline'} className={onPicture ? 'rounded-full' : undefined} />
+        <ResidencePhotosButton photos={residencePhotos(development)} developmentId={development.id} variant={onPicture ? 'glass' : 'outline'} className={onPicture ? 'rounded-full' : undefined} />
         <ShareResidenceButton slug={development.slug} name={development.name} place={place} variant={onPicture ? 'glass' : 'outline'} />
         <button
           type="button"

@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from 'i18next';
 import { useAppContext } from '../../../context/AppContext';
-import { SparklesIcon } from '../../../constants';
+import { StarIcon } from '../../../constants';
 import { parseMarkdown } from '../../utils/markdown';
 import { createSanitizedMarkup } from '../../shared/utils/sanitize';
 import { validateCoordinates } from '../../shared/utils/validation';
@@ -133,7 +133,6 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
       return (
         <div className="text-center py-1 sm:py-2">
           {/* AI hero badge */}
-          <SoftIcon name="sparkles" className="mx-auto mb-3 sm:mb-4 w-14 h-14 sm:w-16 sm:h-16" />
           <h4 className="text-base sm:text-lg font-bold text-neutral-800">
             {t('neighborhood.aiTeaserTitle', 'Want to know more about this property?')}
           </h4>
@@ -150,9 +149,9 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
           )}
           <button
             onClick={fetchInsights}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-primary-dark text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 w-full sm:w-auto motion-reduce:transform-none motion-reduce:transition-none"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl shadow-md hover:shadow-lg  active:translate-y-0 transition-all duration-200 w-full sm:w-auto motion-reduce:transform-none motion-reduce:transition-none"
           >
-            <SparklesIcon className="w-5 h-5" />
+            <StarIcon className="w-5 h-5" />
             {isAuthenticated ? t('neighborhood.generateInsights') : t('neighborhood.loginAndGenerate')}
           </button>
         </div>
@@ -161,7 +160,7 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
 
     if (loading) {
       return (
-        <div className="p-6 bg-primary-light/50 rounded-lg animate-pulse">
+        <div className="p-6 bg-primary-light/50 rounded-lg ">
           <div className="h-4 bg-primary/20 rounded w-3/4 mb-4"></div>
           <div className="h-3 bg-primary/20 rounded w-full mb-2"></div>
           <div className="h-3 bg-primary/20 rounded w-full mb-2"></div>

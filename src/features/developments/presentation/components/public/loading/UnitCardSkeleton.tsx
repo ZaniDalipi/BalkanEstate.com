@@ -4,7 +4,7 @@ import { Shimmer } from '../../shared/Shimmer';
 
 /** A unit card's placeholder, shaped like the real one so nothing jumps when the homes arrive. */
 export const UnitCardSkeleton: React.FC = () => (
-  <div aria-hidden="true" className={`${GLASS_CARD} flex flex-col rounded-[28px] p-5`}>
+  <div aria-hidden="true" className={`${GLASS_CARD} flex flex-col rounded-2xl p-5`}>
     <div className="flex items-start gap-4">
       <div className="min-w-0 flex-1 space-y-2.5">
         <Shimmer className="h-3 w-32" />

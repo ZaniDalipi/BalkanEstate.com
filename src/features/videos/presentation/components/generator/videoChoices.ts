@@ -29,7 +29,7 @@ export const QUALITY_OPTIONS: VideoChoice<VideoQuality>[] = [
 ];
 
 export const BACKGROUND_OPTIONS: VideoChoice<BackgroundStyle>[] = [
-  { value: 'elegant', label: 'Elegant Dark', description: 'Premium dark with gold accents', icon: 'sparkles' },
+  { value: 'elegant', label: 'Elegant Dark', description: 'Premium dark with gold accents', icon: 'star' },
   { value: 'gradient', label: 'Gradient', description: 'Purple-blue gradient (Canva style)', icon: 'dusk' },
   { value: 'dark', label: 'Pure Dark', description: 'Clean dark background', icon: 'moon' },
   { value: 'blur', label: 'Blur Effect', description: 'Blurred background effect', icon: 'filter' },

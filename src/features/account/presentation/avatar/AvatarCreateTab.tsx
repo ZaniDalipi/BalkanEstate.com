@@ -44,7 +44,7 @@ const AvatarCreateTab: React.FC<Props> = ({ options, gender, onChange, onRandomi
       <div className="flex flex-col items-center gap-3">
         <div className="relative w-36 h-36 group">
           <div className="absolute inset-2 rounded-full bg-gradient-to-b from-neutral-300/60 to-neutral-400/40 blur-xl translate-y-3" />
-          <div className="relative w-full h-full rounded-full overflow-hidden border-[3px] border-white/70 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_-2px_6px_rgba(0,0,0,0.1)] bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100">
+          <div className="relative w-full h-full rounded-full overflow-hidden border-[3px] border-white/70 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_-2px_6px_rgba(0,0,0,0.1)] bg-blue-100">
             <img src={previewUrl} alt={t('account:avatar.avatarPreviewAlt')} className="w-full h-full" />
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/40 via-transparent to-transparent pointer-events-none" />
           </div>

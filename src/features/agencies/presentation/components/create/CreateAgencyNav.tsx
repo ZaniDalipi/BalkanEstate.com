@@ -26,7 +26,7 @@ const CreateAgencyNav: React.FC<{ form: CreateAgencyForm }> = ({ form }) => {
           type="button"
           onClick={handleNextStep}
           disabled={!agencyEligibility.allowed}
-          className="flex-1 py-3.5 px-6 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-white rounded-xl font-bold hover:from-amber-600 hover:via-amber-700 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {t('common:next', 'Next')}
           <ArrowRightIcon className="w-5 h-5" />
@@ -35,7 +35,7 @@ const CreateAgencyNav: React.FC<{ form: CreateAgencyForm }> = ({ form }) => {
         <button
           type="submit"
           disabled={!agencyEligibility.allowed}
-          className="flex-1 py-3.5 px-6 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-white rounded-xl font-bold hover:from-amber-600 hover:via-amber-700 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {canSkipPayment ? (
             <>

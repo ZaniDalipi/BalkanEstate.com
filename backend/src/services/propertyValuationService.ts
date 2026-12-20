@@ -1,6 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { escapeRegex } from '../utils/escapeRegex';
 import { propertyLogger } from '../utils/logger';
+import { withTextModel } from './geminiModels';
 import PropertyValuation, {
   IPropertyValuation,
   IComparableProperty,
@@ -341,12 +342,12 @@ Respond ONLY with valid JSON in this exact format:
 `;
 
   try {
-    const result = await retryWithBackoff(() =>
+    const result = await withTextModel((model) => retryWithBackoff(() =>
       getAI().models.generateContent({
-        model: 'gemini-2.5-flash',
+        model,
         contents: prompt,
       })
-    );
+    ));
 
     if (!result.text) {
       throw new Error('No response from AI');

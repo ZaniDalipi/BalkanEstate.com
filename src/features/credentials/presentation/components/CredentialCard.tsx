@@ -30,7 +30,7 @@ const CredentialCard: React.FC<Props> = ({ credential: cred, deleting, onEdit, o
   return (
     <div
       className={`relative rounded-2xl overflow-hidden border transition-all duration-200 ${
-        deleting ? 'opacity-40 scale-[0.98] pointer-events-none' : 'hover:shadow-lg hover:-translate-y-0.5'
+        deleting ? 'opacity-40 scale-[0.98] pointer-events-none' : 'hover:shadow-lg '
       } ${expired ? 'border-gray-200' : 'border-gray-100'} shadow-sm`}
     >
       {deleting && (
@@ -39,12 +39,12 @@ const CredentialCard: React.FC<Props> = ({ credential: cred, deleting, onEdit, o
         </div>
       )}
 
-      <div className={`flex items-center justify-between px-4 py-3 bg-gradient-to-r ${expired ? 'from-gray-300 to-gray-400' : style.gradient}`}>
+      <div className={`flex items-center justify-between px-4 py-3 ${expired ? 'bg-gray-500' : style.gradient}`}>
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 rounded-lg bg-white/95 flex items-center justify-center">
             <SoftIcon name={style.icon} className="w-5 h-5" />
           </div>
-          <span className="text-[11px] font-black uppercase tracking-[0.18em] text-white/90">{cred.type}</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90">{cred.type}</span>
         </div>
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/20 backdrop-blur-sm border border-white/20">
           <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${expired ? 'bg-gray-200' : statusDotOf(cred.status)}`} />

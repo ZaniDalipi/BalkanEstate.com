@@ -6,7 +6,7 @@ import { generateSearchName, generateSearchNameFromCoords } from '@/services/gem
 import type { Filters } from '@/types';
 import { readRentHandoff, useListingFilters, useListingSearchCore, useLoadedListings, useListingSaveSearch, REGION_VIEW } from '@/src/features/search';
 import { getSearchListings, useRealtimeProperties } from '@/src/features/properties';
-import { applyFilterChange } from '@/utils/bedroomFilter';
+import { applyFilterChange, applyFilterPatch } from '@/utils/bedroomFilter';
 import { RENTAL_DEFAULTS, initialRentalFilters, isRentalFormSearchActive, rentalSaveFilters } from '../../domain/rentalFilters';
 import { useRentalSearchBox } from './useRentalSearchBox';
 
@@ -36,7 +36,7 @@ export function useRentalSearch() {
     const fetchRentals = listings.reload;
     useRealtimeProperties({ onPropertyCreated: fetchRentals, onPropertyUpdated: fetchRentals, onPropertyDeleted: fetchRentals });
 
-    // `?q=` (or an AI search handed over from the buy page) is read in the
+    // `?q=`/`?city=`, `?country=`, `?propertyType=` (or an AI search handed over from the buy page) is read in the
     // initialiser, so the very first render is already filtered.
     const filterState = useListingFilters(() => initialRentalFilters(
         readRentHandoff((window.history.state as { usr?: unknown } | null)?.usr),
@@ -59,6 +59,11 @@ export function useRentalSearch() {
     const handleFilterChange = useCallback((key: keyof Filters, value: Filters[keyof Filters]) => {
         commitFilterChange(key, applyFilterChange(filters, key, value as Filters[typeof key]));
     }, [filters, commitFilterChange]);
+
+    /** Several filters changed together (a price range), run as one search. */
+    const handleFiltersPatch = useCallback((patch: Partial<Filters>) => {
+        applyFilters(applyFilterPatch(filters, patch));
+    }, [filters, applyFilters]);
 
     const handleResetFilters = useCallback(() => {
         applyFilters(RENTAL_DEFAULTS);
@@ -106,6 +111,7 @@ export function useRentalSearch() {
         toggleDrawing: core.toggleDrawing,
         handleDrawComplete: core.handleDrawComplete,
         handleFilterChange,
+        handleFiltersPatch,
         handleSearch: searchBox.handleSearch,
         handleResetFilters,
         handleSortChange,

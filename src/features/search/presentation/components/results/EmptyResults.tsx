@@ -27,14 +27,14 @@ const EmptyResults: React.FC<{ variant: 'desktop' | 'phone'; onResetFilters: () 
   const s = SIZES[variant];
   return (
     <div className={`text-center ${s.box} rounded-2xl relative overflow-hidden`} style={GLASS}>
-      <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-blue-50/20 pointer-events-none" />
+      <div className="absolute inset-0 bg-white/30 pointer-events-none" />
       <div className="relative z-10">
         <SoftIcon name="landmark" className={`${s.icon} mx-auto opacity-70`} />
         <h3 className={`${s.title} font-semibold text-neutral-800`}>{t('search:results.noResults')}</h3>
         <p className={s.text}>{t('search:results.tryDifferent')}</p>
         <button
           onClick={onResetFilters}
-          className={`inline-flex items-center gap-2 ${s.button} bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40`}
+          className={`inline-flex items-center gap-2 ${s.button} bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-md hover:shadow-primary/40`}
         >
           <XCircleIcon className="w-5 h-5" />
           {t('search:filters.resetFilters', 'Reset Filters')}

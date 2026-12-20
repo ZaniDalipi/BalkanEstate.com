@@ -54,7 +54,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="w-full sm:max-w-[440px] sm:rounded-[28px] rounded-t-[28px] max-h-[92vh] overflow-y-auto overscroll-contain"
+          className="w-full sm:max-w-[440px] sm:rounded-2xl rounded-t-[28px] max-h-[92vh] overflow-y-auto overscroll-contain"
           style={{
             fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif',
             background: 'rgba(255,255,255,0.96)',

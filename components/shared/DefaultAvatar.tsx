@@ -93,7 +93,7 @@ const DefaultAvatar: React.FC<DefaultAvatarProps> = ({
         {/* Depth shadow beneath */}
         <div className="absolute inset-1 rounded-full bg-gradient-to-b from-neutral-300/50 to-neutral-400/30 blur-xl translate-y-2 scale-95" />
         {/* Main avatar with 3D ring and glow */}
-        <div className="relative w-full h-full rounded-full overflow-hidden border-[3px] border-white/70 shadow-[0_6px_24px_rgba(0,0,0,0.18),inset_0_-2px_6px_rgba(0,0,0,0.08)] bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100">
+        <div className="relative w-full h-full rounded-full overflow-hidden border-[3px] border-white/70 shadow-[0_6px_24px_rgba(0,0,0,0.18),inset_0_-2px_6px_rgba(0,0,0,0.08)] bg-blue-100">
           <img
             src={url}
             alt={t('common:ui.defaultAvatar.avatar', 'Avatar')}

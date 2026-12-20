@@ -40,7 +40,7 @@ const AgencyNavBar: React.FC<Props> = ({
                             className="absolute inset-0 w-full h-full object-cover scale-110 blur-md"
                         />
                         {/* Glass overlay */}
-                        <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-xl" />
+                        <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md" />
                         {/* Subtle gradient shimmer */}
                         <div className="absolute inset-0 bg-gradient-to-r from-white/[0.03] via-white/[0.08] to-white/[0.03]" />
                     </>

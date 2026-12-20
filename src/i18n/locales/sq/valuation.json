@@ -191,5 +191,503 @@
     "valuationForm": {
       "multiSelect": "(zgjedhje e shumëfishtë)"
     }
+  },
+  "v2": {
+    "actions": {
+      "delete": "Fshi",
+      "label": "Veprime",
+      "new": "Vlerësim i ri",
+      "notify": "Më njofto kur ndryshon vlerësimi",
+      "notifyError": "Njoftimet nuk u aktivizuan.",
+      "notifyOn": "Do t'ju njoftojmë kur të ndryshojë vlerësimi",
+      "pdf": "Shkarko PDF",
+      "recalculate": "Rillogarit",
+      "saved": "U ruajt në llogarinë tuaj.",
+      "signInToSave": "Hyni për ta ruajtur këtë vlerësim në llogarinë tuaj dhe për të marrë njoftime kur ndryshon."
+    },
+    "admin": {
+      "acceptance": "Shkalla e pranimit",
+      "accuracyUnverified": "Saktësia mbi shitjet reale nuk është verifikuar",
+      "accuracyVerified": "Saktësia e matur mbi shitje të verifikuara",
+      "approve": "Mirato",
+      "avgComparables": "Mesatarja e krahasueshmeve të pavarura",
+      "byCountry": "Sipas shtetit",
+      "byQuality": "Sipas cilësisë së provave",
+      "byStatus": "Sipas statusit",
+      "capacity": "kapaciteti {{n}}",
+      "collected": "Të ardhura të arkëtuara",
+      "contactRate": "Shkalla e kontaktit",
+      "conversion": "Konvertimi në shitje",
+      "disputes": "Mosmarrëveshje të hapura",
+      "feedback": "Komente të pronarëve",
+      "flagBilling": "Faturimi",
+      "flagMatching": "Rekomandimi i agjentëve",
+      "flagReferrals": "Konsultime",
+      "flagValuation": "Vlerësimi V2",
+      "funnelPaid": "Paguar",
+      "gaps": "Ku mungojnë të dhënat",
+      "insufficient": "Vendndodhje pa të dhëna të mjaftueshme",
+      "legal": "Miratim ligjor",
+      "licenceUnverified": "licenca e paverifikuar",
+      "listingRate": "Marrja e njoftimeve",
+      "loadError": "Ky seksion nuk u ngarkua.",
+      "market": "Tregu",
+      "noParticipants": "Asnjë agjent nuk është bashkuar ende me programin.",
+      "noTransactions": "Asnjë shitje nuk pret shqyrtim.",
+      "projected": "E parashikuar (e konfirmuar, ende e papaguar)",
+      "referrals": "Rekomandime",
+      "reject": "Refuzo",
+      "requests": "Kërkesa për konsultim",
+      "revenueNote": "Të arkëtuara = fatura të paguara. Të parashikuara = tarifa të konfirmuara ende të papaguara. Nuk mblidhen kurrë bashkë.",
+      "reviewError": "Shqyrtimi nuk u ruajt (nuk mund të shqyrtoni kontributin tuaj).",
+      "saveError": "Ruajtja dështoi. Provoni përsëri.",
+      "subtitle": "Mbulimi, cilësia e provave, rrjedha e rekomandimeve dhe të ardhurat. Asnjë shifër këtu nuk është parashikim, përveç kur thuhet.",
+      "suspend": "Pezullo",
+      "tabs": {
+        "markets": "Tregjet",
+        "participants": "Agjentët",
+        "referrals": "Rekomandimet",
+        "transactions": "Shitje për verifikim",
+        "valuations": "Vlerësimet"
+      },
+      "title": "Analitika e vlerësimeve dhe rekomandimeve",
+      "total": "Vlerësime",
+      "users": "Përdorues të identifikuar",
+      "verify": "Verifiko",
+      "participantStatus": {
+        "pending": "Në pritje të miratimit",
+        "approved": "Miratuar",
+        "suspended": "Pezulluar",
+        "opted_out": "Doli nga programi"
+      },
+      "methods": {
+        "notarial_deed": "Akt noterial",
+        "cadastre_record": "Regjistër kadastral",
+        "sale_contract": "Kontratë shitjeje",
+        "bank_statement": "Pasqyrë bankare",
+        "other_document": "Dokument tjetër"
+      }
+    },
+    "agents": {
+      "cta": "Kërko një konsultim falas",
+      "error": "Nuk mundëm të ngarkojmë profesionistët vendas tani.",
+      "explore": "Shiko agjentët vendas",
+      "none": "Ende nuk kemi një profesionist të përshtatshëm për këtë zonë.",
+      "notify": "Më njofto kur të ketë një të disponueshëm",
+      "notifyOn": "Do t'ju njoftojmë",
+      "profile": "Shiko profilin",
+      "reasons": {
+        "language": "Flet gjuhën tuaj",
+        "office": "Zyra në {{km}} km",
+        "sales": "{{count}} shitje të verifikuara afër",
+        "serves": "Punon në këtë zonë",
+        "similar": "{{count}} prona të ngjashme të listuara afër"
+      },
+      "reviews": "{{rating}} nga {{count}} vlerësime të verifikuara",
+      "select": "Zgjidh për konsultim",
+      "selected": "Zgjedhur",
+      "subtitle": "Lidhuni me një profesionist vendas të pasurive të paluajtshme që e njeh lagjen tuaj dhe zbuloni me sa mund të shitet prona juaj.",
+      "title": "Po mendoni të shisni?",
+      "verified": "I verifikuar",
+      "notTaking": "Ende nuk pranon kërkesa për konsultim përmes BalkanEstate. Mund ta kontaktoni nga profili."
+    },
+    "categories": {
+      "ACTIVE_LISTING": "Çmim i kërkuar (njoftim aktiv)",
+      "AGENCY_CONFIRMED_TRANSACTION": "Shitje e konfirmuar nga agjencia",
+      "AUTHORIZED_TRANSACTION": "Regjistrim i autorizuar shitjeje",
+      "HISTORICAL_LISTING": "Çmim i kërkuar (njoftim i mëparshëm)",
+      "OFFICIAL_MARKET_INDEX": "Indeks zyrtar",
+      "REGIONAL_REFERENCE": "Referencë rajonale",
+      "VERIFIED_TRANSACTION": "Shitje e verifikuar"
+    },
+    "common": {
+      "cancel": "Anulo",
+      "no": "Jo",
+      "unknown": "Nuk e di",
+      "yes": "Po"
+    },
+    "comparables": {
+      "beds": "{{count}} dhoma gjumi",
+      "map": "Harta e pronave të krahasueshme",
+      "privacy": "Vendndodhjet janë të përafërta për të mbrojtur privatësinë e pronarëve. Çmimet e kërkuara nuk janë çmime shitjeje.",
+      "title": "Prona të krahasueshme",
+      "weight": "Ndikimi në vlerësim"
+    },
+    "conditions": {
+      "excellent": "Shkëlqyeshme",
+      "fair": "Mjaftueshme",
+      "good": "Mirë",
+      "needs-renovation": "Ka nevojë për rinovim",
+      "new": "E re"
+    },
+    "details": {
+      "unknownHint": "Vetëm sipërfaqja është e detyrueshme. Lini bosh çdo gjë për të cilën nuk jeni të sigurt ose përgjigjuni „Nuk e di” — do t'ju tregojmë çfarë do të ndryshonte."
+    },
+    "disclaimer": "Ky është një vlerësim i automatizuar bazuar në informacionin e tregut që kemi në dispozicion. Nuk është vlerësim i certifikuar dhe nuk duhet përdorur për kredi, qëllime ligjore apo tatimore. Çmimi real i shitjes varet nga gjendja, negociatat dhe momenti i tregut.",
+    "errors": {
+      "area": "Vendosni sipërfaqen në m²",
+      "areaUnit": "Kjo është shumë e madhe për një apartament — a është në m²?",
+      "city": "Zgjidhni një qytet",
+      "country": "Zgjidhni një shtet",
+      "floor": "Kati nuk mund të jetë mbi katin e fundit",
+      "generic": "Nuk mundëm ta llogarisim vlerësimin. Provoni përsëri.",
+      "invalid": "Disa të dhëna duken të gabuara. Kontrollojini dhe provoni përsëri.",
+      "renovation": "Rinovimi duhet të jetë pas ndërtimit",
+      "tooMany": "Keni bërë shumë vlerësime së fundi. Provoni përsëri më vonë.",
+      "type": "Zgjidhni llojin e pronës",
+      "year": "Vendosni një vit të vlefshëm"
+    },
+    "evidence": {
+      "calculated": "Llogaritur",
+      "comparables": "Prona të krahasueshme të pavarura",
+      "mainSource": "Burimi kryesor",
+      "model": "Versioni i metodës {{version}}",
+      "period": "Periudha e të dhënave",
+      "radius": "Zona e kërkimit",
+      "sales": "Pjesa nga shitje të verifikuara",
+      "title": "Cilësia e provave",
+      "area": {
+        "building": "E njëjta ndërtesë",
+        "neighbourhood": "Lagjja",
+        "similar-segment": "Shtëpi të ngjashme në qytet",
+        "city": "I gjithë qyteti"
+      }
+    },
+    "factors": {
+      "HAS_ELEVATOR": "Ndërtesa ka ashensor",
+      "HAS_PARKING": "Ka vend parkimi",
+      "HAS_SEAVIEW": "Pamje nga deti",
+      "LACKS_ELEVATOR": "Pa ashensor",
+      "LACKS_PARKING": "Pa vend parkimi",
+      "LACKS_SEAVIEW": "Pa pamje nga deti"
+    },
+    "feedback": {
+      "about_right": "Afërsisht e saktë",
+      "error": "Përgjigja nuk u dërgua. Provoni përsëri.",
+      "thanks": "Faleminderit — kjo na ndihmon të përmirësohemi.",
+      "title": "A ishte i dobishëm ky vlerësim?",
+      "too_high": "Shumë i lartë",
+      "too_low": "Shumë i ulët",
+      "unsure": "Nuk jam i sigurt"
+    },
+    "fields": {
+      "areaSqm": "Sipërfaqja e banimit",
+      "bathrooms": "Banjo",
+      "bedrooms": "Dhoma gjumi",
+      "condition": "Gjendja",
+      "floor": "Kati",
+      "hasBalcony": "Ballkon ose tarracë",
+      "hasElevator": "Ashensor",
+      "hasGarden": "Kopsht",
+      "hasParking": "Vend parkimi",
+      "hasPool": "Pishinë",
+      "landAreaSqm": "Sipërfaqja e truallit",
+      "renovationYear": "Rinovimi i fundit",
+      "totalFloors": "Katet e ndërtesës",
+      "views": "Pamja",
+      "yearBuilt": "Viti i ndërtimit"
+    },
+    "intent": {
+      "noEffect": "Përgjigja juaj nuk e ndryshon vlerësimin dhe rezultatin do ta shihni pa lënë të dhëna kontakti.",
+      "question": "A po mendoni të shisni? (opsionale)"
+    },
+    "intents": {
+      "considering": "Po mendoj të shes",
+      "curious": "Thjesht kureshtar",
+      "professional-valuation": "Më duhet një vlerësim profesional",
+      "ready": "Gati për të shitur tani",
+      "within-12-months": "Shitje brenda 12 muajve",
+      "within-3-months": "Shitje brenda 3 muajve",
+      "within-6-months": "Shitje brenda 6 muajve"
+    },
+    "lead": {
+      "chooseTimeframe": "Zgjidhni…",
+      "consent": {
+        "marketing": "Më dërgoni lajme dhe përditësime tregu nga BalkanEstate (opsionale, e ndarë nga kjo kërkesë).",
+        "shareContact": "Ndaj emrin dhe të dhënat e mia të kontaktit me ta pasi të pranojnë kërkesën (e detyrueshme).",
+        "shareExactAddress": "Ndaj edhe adresën time të saktë (opsionale).",
+        "shareProperty": "Ndaj të dhënat e pronës dhe këtë vlerësim me profesionistët që zgjodha (e detyrueshme)."
+      },
+      "consentTitle": "Lejet tuaja",
+      "email": "Email",
+      "errors": {
+        "agents": "Zgjidhni një deri në tre profesionistë",
+        "disabled": "Kërkesat për konsultim nuk janë ende të disponueshme në këtë treg.",
+        "duplicate": "Keni dërguar tashmë një kërkesë për këtë pronë.",
+        "email": "Vendosni një adresë email të vlefshme",
+        "emailNotVerified": "Ju lutemi verifikoni fillimisht adresën tuaj email, pastaj dërgoni kërkesën.",
+        "generic": "Kërkesa nuk u dërgua. Provoni përsëri.",
+        "invalid": "Kontrolloni fushën e shënuar.",
+        "message": "Mesazhi është shumë i gjatë",
+        "name": "Vendosni emrin tuaj",
+        "phone": "Vendosni një numër telefoni të vlefshëm",
+        "phoneNeeded": "Për këtë mënyrë kontakti nevojitet numri i telefonit",
+        "shareContact": "Lejoni ndarjen e të dhënave të kontaktit për të vazhduar",
+        "shareProperty": "Lejoni ndarjen e të dhënave të pronës për të vazhduar",
+        "timeframe": "Zgjidhni afatin e shitjes",
+        "tooMany": "Shumë kërkesa. Provoni përsëri më vonë."
+      },
+      "message": "Mesazh (opsional)",
+      "method": "Mënyra e preferuar e kontaktit",
+      "methods": {
+        "email": "Email",
+        "phone": "Telefonatë",
+        "viber": "Viber",
+        "whatsapp": "WhatsApp"
+      },
+      "name": "Emri i plotë",
+      "noAuto": "Asgjë nuk dërgohet derisa të shtypni Dërgo. Të dhënat e kontaktit i shohin vetëm pasi të pranojnë.",
+      "phone": "Telefoni (opsional)",
+      "recipients": "Kërkesa juaj shkon vetëm te:",
+      "send": "Dërgo kërkesën",
+      "sending": "Po dërgohet…",
+      "sent": "Kërkesa juaj u dërgua te {{names}}.",
+      "sentNext": "Ata do t'i shohin të dhënat tuaja të kontaktit vetëm pasi të pranojnë. Shumica përgjigjen brenda pak ditësh.",
+      "time": "Koha më e mirë për kontakt",
+      "timeframe": "Kur po mendoni të shisni?",
+      "times": {
+        "afternoon": "Pasdite",
+        "any": "Çdo kohë",
+        "evening": "Mbrëmje",
+        "morning": "Mëngjes"
+      },
+      "title": "Kërkoni një konsultim falas",
+      "withdraw": "Tërhiq kërkesën time",
+      "withdrawError": "Tërheqja dështoi. Provoni përsëri.",
+      "withdrawNote": "Mund ta tërhiqni kërkesën në çdo kohë; atëherë ndalojmë ndarjen e të dhënave tuaja dhe fshijmë të dhënat e kontaktit prej saj.",
+      "withdrawn": "Kërkesa u tërhoq. Të dhënat tuaja të kontaktit u hoqën prej saj."
+    },
+    "limitations": {
+      "ADJUSTMENT_NOT_SUPPORTED_BY_EVIDENCE": "Disa veçori nuk u vlerësuan sepse të dhënat vendase ishin shumë të pakta.",
+      "APPROXIMATE_LOCATION": "Vendndodhja është e përafërt, prandaj zona e kërkimit është më e gjerë.",
+      "ASKING_PRICES_ONLY": "Bazohet në çmime të kërkuara, të cilat zakonisht janë më të larta se çmimet përfundimtare të shitjes.",
+      "FEW_COMPARABLES": "U gjetën vetëm pak prona të krahasueshme.",
+      "HIGH_PRICE_DISPERSION": "Çmimet e pronave të krahasueshme ndryshojnë shumë.",
+      "NO_TIME_ADJUSTMENT": "Çmimet më të vjetra nuk u përshtatën për ndryshimet e tregut; ato më të rejat kanë më shumë peshë.",
+      "NO_VERIFIED_TRANSACTIONS": "Nuk kishte shitje të verifikuara afër.",
+      "RANGE_NOT_CALIBRATED": "Intervali nuk është kontrolluar ende me rezultate reale shitjesh.",
+      "SEGMENT_CROSSED": "Disa prona të krahasueshme janë në një mikrotreg tjetër (p.sh. larg bregut).",
+      "SINGLE_SOURCE_CAPPED": "Shumë prona të krahasueshme vinin nga një burim, prandaj ndikimi i tyre u kufizua.",
+      "WIDE_SEARCH_RADIUS": "Na u desh të kërkonim në një zonë të gjerë për të gjetur mjaftueshëm prona të krahasueshme."
+    },
+    "location": {
+      "address": "Adresa (opsionale)",
+      "addressPrivacy": "Adresën e shihni vetëm ju. Nuk i shfaqet askujt pa lejen tuaj.",
+      "chooseCity": "Zgjidhni një qytet",
+      "chooseCountry": "Zgjidhni një shtet",
+      "city": "Qyteti ose vendbanimi",
+      "country": "Shteti",
+      "neighbourhood": "Lagjja (opsionale)",
+      "pin": "Shënoni pronën në hartë (opsionale)",
+      "precision": "Sa e saktë është kjo vendndodhje?",
+      "precisionHelp": "Një vendndodhje e saktë na lejon të krahasojmë me shtëpitë e ngjashme më të afërta. Një më pak e saktë e zgjeron kërkimin, prandaj intervali i vlerësimit zakonisht është më i gjerë.",
+      "neighbourhoodOther": "Lagjja juaj",
+      "chooseNeighbourhood": "Zgjidhni një lagje",
+      "notListed": "Nuk është në listë — shkruajeni",
+      "neighbourhoodCentred": "Do ta krahasojmë me shtëpitë rreth qendrës së {{name}}. Vendosni pikën e saktë më poshtë për një krahasim më të afërt.",
+      "neighbourhoodLoading": "Po ngarkohen lagjet… herën e parë për një qytet mund të zgjasë deri në gjysmë minute.",
+      "neighbourhoodError": "Nuk e ngarkuam dot listën e lagjeve.",
+      "neighbourhoodNone": "Nuk kemi ende listë lagjesh për këtë qytet, kështu që mund ta shkruani vetë.",
+      "neighbourhoodRetry": "Provo përsëri",
+      "chooseCityFirst": "Zgjidhni fillimisht qytetin"
+    },
+    "marketing": {
+      "badge": "Vlerësim falas",
+      "methodText": "Çdo vlerësim tregon pronat e krahasueshme, sa të besueshme janë dhe çfarë e kufizon rezultatin.",
+      "methodTitle": "Metodë transparente",
+      "seoDescription": "Vlerësim falas i automatizuar i vlerës së shtëpive dhe truallit ndërtimor në 10 vende të Ballkanit, bazuar në prona të krahasueshme afër. Tregon provat pas çdo shifre dhe thotë kur të dhënat nuk mjaftojnë.",
+      "seoTitle": "Vlerësim falas i vlerës së pronës - shtëpi dhe toka në Ballkan",
+      "step2Text": "E krahasojmë me prona të ngjashme afër, duke u dhënë më shumë peshë provave më të afërta dhe më të besueshme.",
+      "step2Title": "Analizë krahasuese",
+      "subtitle": "Një vlerësim i menjëhershëm nga prona të krahasueshme pranë jush — me provat pas tij dhe një përgjigje të sinqertë kur të dhënat janë të pakta.",
+      "trustEvidence": "Prova për çdo shifër",
+      "useClassic": "Pronë në një shtet tjetër? Përdorni vlerësimin klasik",
+      "useNew": "Kthehu te vlerësimi i ri"
+    },
+    "missing": {
+      "bedrooms": "Dhoma gjumi",
+      "condition": "Gjendja",
+      "floor": "Kati",
+      "hasElevator": "Ashensor",
+      "hasParking": "Parkim",
+      "landAreaSqm": "Sipërfaqja e truallit",
+      "views": "Pamja",
+      "yearBuilt": "Viti i ndërtimit"
+    },
+    "none": {
+      "insufficient": "Ende nuk kemi informacion të mjaftueshëm dhe të besueshëm të tregut për një vlerësim të saktë automatik në këtë vendndodhje. Një profesionist vendas i pasurive të paluajtshme mund t'ju ndihmojë të kuptoni vlerën e mundshme të tregut të pronës suaj.",
+      "title": "Informacion i pamjaftueshëm i tregut",
+      "unsupported": "Prona të tilla vlerësohen sipas të ardhurave, zonimit ose përdorimit, dhe këtu nuk kemi prova të besueshme për këtë. Një profesionist vendas mund ta vlerësojë si duhet.",
+      "unsupportedTitle": "Vlerësimi i automatizuar nuk është ende i disponueshëm për këtë lloj prone"
+    },
+    "opportunities": {
+      "actions": {
+        "ACCEPTED": "Prano",
+        "CONSULTATION_COMPLETED": "Konsultimi u krye",
+        "CONSULTATION_SCHEDULED": "Planifiko konsultimin",
+        "CONTACTED": "Regjistro kontaktin",
+        "DECLINED": "Refuzo",
+        "DISPUTED": "Hap mosmarrëveshje",
+        "LISTING_AGREEMENT_SIGNED": "Marrëveshja u nënshkrua",
+        "LOST": "Shëno si të humbur",
+        "PROPERTY_LISTED": "Lidh njoftimin",
+        "SOLD_REPORTED": "Raporto shitjen",
+        "UNDER_OFFER": "Ka ofertë"
+      },
+      "address": "Adresa",
+      "agency": "E gjithë agjencia",
+      "agree": "E kam lexuar dhe e pranoj marrëveshjen e partneritetit për rekomandime (versioni {{version}}), përfshirë kushtet e atribuimit 180-ditor.",
+      "empty": "Ende nuk ka kërkesa. Kur një pronar t'ju zgjedhë, kërkesa shfaqet këtu.",
+      "errors": {
+        "date": "Vendosni një datë të vlefshme",
+        "future": "Data e shitjes nuk mund të jetë në të ardhmen",
+        "join": "Bashkimi dështoi. Licenca juaj duhet të verifikohet fillimisht.",
+        "listing": "Vendosni ID-në e njoftimit nga faqja e njoftimit tuaj",
+        "load": "Kërkesat nuk u ngarkuan. Provoni përsëri.",
+        "price": "Vendosni çmimin në euro, p.sh. 150000",
+        "required": "Kjo është e detyrueshme",
+        "transition": "Ky hap nuk u regjistrua. Rifreskoni dhe provoni përsëri."
+      },
+      "fields": {
+        "consultationAt": "Data dhe ora (VVVV-MM-DD OO:MM)",
+        "listingId": "ID e njoftimit",
+        "method": "Si i kontaktuat? (opsionale)",
+        "reason": "Cili është problemi?",
+        "saleDate": "Data e shitjes (VVVV-MM-DD)",
+        "salePrice": "Çmimi i shitjes (€)"
+      },
+      "hidden": "Të dhënat e kontaktit shfaqen pasi të pranoni. Duke pranuar, konfirmoni se do ta kontaktoni shitësin.",
+      "join": "Bashkohu me programin",
+      "leave": "Largohu nga programi",
+      "mine": "Caktuar për mua",
+      "participation": {
+        "approved": "Aktiv",
+        "opted_out": "Nuk merr pjesë",
+        "pending": "Në shqyrtim",
+        "suspended": "I pezulluar"
+      },
+      "programme": "Programi i konsultimeve për shitësit",
+      "programmeText": "Pronarët që kërkojnë konsultim pas vlerësimit mund t'ju zgjedhin juve. Pjesëmarrja është vullnetare, e ndarë nga abonimi juaj dhe mund të largoheni në çdo kohë.",
+      "range": "Intervali i vlerësimit",
+      "respondBy": "Përgjigjuni deri më",
+      "status": {
+        "ACCEPTED": "Pranuar",
+        "CANCELLED": "Anuluar nga shitësi",
+        "COMMISSION_CONFIRMED": "Komisioni u konfirmua",
+        "CONSULTATION_COMPLETED": "Konsultimi u krye",
+        "CONSULTATION_SCHEDULED": "Konsultimi u planifikua",
+        "CONTACTED": "Kontaktuar",
+        "CREATED": "Krijuar",
+        "DECLINED": "Refuzuar",
+        "DISPUTED": "Në mosmarrëveshje",
+        "EXPIRED": "Skaduar",
+        "INVOICE_CREATED": "Fatura u krijua",
+        "LISTING_AGREEMENT_SIGNED": "Marrëveshja e ndërmjetësimit u nënshkrua",
+        "LOST": "Humbur",
+        "MATCHED": "Përputhur",
+        "PAID": "Paguar",
+        "PENDING_VERIFICATION": "Në pritje të verifikimit",
+        "PROPERTY_LISTED": "Prona u listua",
+        "REFUNDED": "Rimbursuar",
+        "SALE_VERIFIED": "Shitja u verifikua",
+        "SENT_TO_AGENT": "Kërkesë e re",
+        "SOLD_REPORTED": "Shitja u raportua",
+        "UNDER_OFFER": "Ka ofertë"
+      },
+      "subtitle": "Kërkesa për konsultim nga pronarë që vlerësuan pronën e tyre dhe ju zgjodhën.",
+      "terms": "Kushtet: {{model}} (marrëveshja {{version}})",
+      "timeframe": "Afati",
+      "title": "Mundësi nga shitësit",
+      "more": "Më shumë hapa",
+      "models": {
+        "FREE": "Falas",
+        "PAY_PER_QUALIFIED_LEAD": "Pagesë për kontakt të kualifikuar",
+        "PAY_PER_ACCEPTED_LEAD": "Pagesë për kontakt të pranuar",
+        "PAY_PER_CONFIRMED_APPOINTMENT": "Pagesë për takim të konfirmuar",
+        "SUCCESS_FEE": "Tarifë suksesi",
+        "HYBRID": "Hibrid"
+      }
+    },
+    "precision": {
+      "city": "Vetëm qyteti",
+      "exact": "Ndërtesa e saktë",
+      "neighbourhood": "Lagjja",
+      "street": "Rruga"
+    },
+    "quality": {
+      "insufficient": "E pamjaftueshme",
+      "limited": "E kufizuar",
+      "moderate": "Mesatare",
+      "strong": "E fortë"
+    },
+    "result": {
+      "estimatedValue": "Vlera e vlerësuar e tregut",
+      "likelyRange": "Intervali i mundshëm i çmimit",
+      "loading": "Po llogarisim vlerësimin tuaj",
+      "notFound": "Ky vlerësim nuk është i disponueshëm.",
+      "notFoundHelp": "Mund të jetë fshirë ose është bërë në një seancë tjetër të shfletuesit pa hyrë në llogari.",
+      "perSqm": "{{value}} për m²",
+      "range": "Intervali",
+      "rangeMeaning": "Intervali tregon sa ndryshojnë çmimet e pronave të krahasueshme. Nuk është garanci që çmimi i shitjes do të bjerë brenda tij.",
+      "rangeAria": "Diapazoni i mundshëm nga {{low}} deri në {{high}}"
+    },
+    "status": {
+      "ASKING_PRICE_ESTIMATE": "Bazuar në çmime të kërkuara",
+      "INSUFFICIENT_DATA": "Të dhëna të pamjaftueshme",
+      "LIMITED_MARKET_EVIDENCE": "Prova të kufizuara tregu",
+      "TRANSACTION_BASED_ESTIMATE": "Bazuar në shitje të verifikuara",
+      "UNSUPPORTED_PROPERTY_TYPE": "Jo i disponueshëm për këtë lloj"
+    },
+    "steps": {
+      "details": "Detajet",
+      "intent": "Planet tuaja",
+      "location": "Vendndodhja",
+      "type": "Lloji i pronës"
+    },
+    "trend": {
+      "basis": "Mesorja e çmimeve të kërkuara të njoftimeve në këtë qytet. Çmimet e kërkuara nuk janë çmime shitjeje.",
+      "summary": "Nga {{from}} për m² në {{start}} në {{to}} për m² në {{end}}",
+      "title": "Trendi vendas i çmimeve të kërkuara"
+    },
+    "type": {
+      "notAutomated": "Ende nuk mund ta vlerësojmë automatikisht këtë lloj me besueshmëri të mjaftueshme. Mund të vazhdoni: do t'ju shpjegojmë pse dhe do t'ju ndihmojmë të gjeni një profesionist vendas.",
+      "question": "Çfarë lloj prone është?"
+    },
+    "types": {
+      "agricultural-land": "Tokë bujqësore",
+      "apartment": "Apartament",
+      "commercial": "Ambient tregtar",
+      "house": "Shtëpi",
+      "luxury-villa": "Vilë luksoze",
+      "office": "Zyrë",
+      "residential-land": "Truall ndërtimi",
+      "retail": "Dyqan",
+      "villa": "Vilë",
+      "warehouse": "Magazinë"
+    },
+    "views": {
+      "city": "Qyteti",
+      "lake": "Liqeni",
+      "mountain": "Malet",
+      "none": "Pa pamje të veçantë",
+      "park": "Parku",
+      "river": "Lumi",
+      "sea": "Deti"
+    },
+    "why": {
+      "factors": "Veçori të matura në këtë treg vendas",
+      "limitations": "Kufizimet",
+      "method": "E krahasuam pronën tuaj me prona të ngjashme afër, duke u dhënë më shumë peshë atyre që janë më afër, më të ngjashme në lloj dhe madhësi, më të besueshme si prova dhe më të reja. Çmimet e pazakonta u kontrolluan dhe u kufizuan, jo u hoqën në heshtje.",
+      "missing": "Shtimi i këtyre mund ta bëjë vlerësimin më të saktë",
+      "title": "Si arritëm këtu"
+    },
+    "wizard": {
+      "back": "Kthehu",
+      "calculating": "Po llogaritet…",
+      "label": "Vlerësimi i pronës",
+      "next": "Vazhdo",
+      "progress": "Hapat e vlerësimit",
+      "submit": "Shiko vlerësimin tim"
+    }
   }
 }

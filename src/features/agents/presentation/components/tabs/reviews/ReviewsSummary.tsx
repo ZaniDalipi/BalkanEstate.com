@@ -15,7 +15,7 @@ interface Props {
 const ReviewsSummary: React.FC<Props> = ({ rating, reviewCount, firstName, canWriteReview, showReviewForm, onWriteReview }) => {
   const { t } = useTranslation(['agents']);
   return (
-    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8">
+    <div className="bg-blue-50 rounded-2xl p-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left">
                 <div className="text-5xl font-bold text-gray-900 mb-2">

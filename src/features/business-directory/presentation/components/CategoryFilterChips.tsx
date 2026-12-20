@@ -28,7 +28,7 @@ const CategoryFilterChips: React.FC<CategoryFilterChipsProps> = ({ selected, onS
 
   return (
     <ChipScroller className="gap-1.5 sm:gap-2 pt-2 pb-8 -mb-5 -mx-4 px-4 sm:-mx-1 sm:px-1">
-      <motion.button type="button" onClick={() => onSelect('')} aria-pressed={selected === ''} className={chip(selected === '')} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+      <motion.button type="button" onClick={() => onSelect('')} aria-pressed={selected === ''} className={chip(selected === '')} whileTap={{ scale: 0.95 }}>
         {t('filters.all')}
       </motion.button>
       {choices.map((c) => (
@@ -38,7 +38,6 @@ const CategoryFilterChips: React.FC<CategoryFilterChipsProps> = ({ selected, onS
           onClick={() => onSelect(c.value)}
           aria-pressed={selected === c.value}
           className={chip(selected === c.value)}
-          whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
           <SoftIcon name={categoryIcon(c.kind === 'custom' ? 'other' : c.value)} className="inline-block w-5 h-5 mr-1 align-[-5px]" />

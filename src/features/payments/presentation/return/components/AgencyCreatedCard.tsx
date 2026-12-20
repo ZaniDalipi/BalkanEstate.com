@@ -9,7 +9,7 @@ const AgencyCreatedCard: React.FC<{ agency: CreatedAgency | null; onView: () => 
   const agencyResult = { agency };
   const handleViewAgency = onView;
   return (
-    <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-xl p-5 mb-6 text-left">
+    <div className="bg-amber-50 border-2 border-amber-300 rounded-xl p-5 mb-6 text-left">
       <div className="flex items-start gap-3">
         <SoftIcon name="building" className="w-12 h-12 flex-shrink-0" />
         <div className="flex-1">

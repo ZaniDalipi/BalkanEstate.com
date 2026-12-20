@@ -56,7 +56,7 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
           <AgentProfileFields formData={formData} setFormData={setFormData} agentForm={form.agentForm} setAgentForm={form.setAgentForm} />
         )}
         <div className="flex justify-end pt-4">
-          <button type="submit" disabled={form.saving} className="px-6 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary transition-all border border-primary/30 w-36 disabled:opacity-50">
+          <button type="submit" disabled={form.saving} className="px-6 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg hover:bg-primary transition-all border border-primary/30 w-36 disabled:opacity-50">
             {form.saving ? t('profile.saving') : (form.saved ? t('profile.saved') : t('profile.saveChanges'))}
           </button>
         </div>

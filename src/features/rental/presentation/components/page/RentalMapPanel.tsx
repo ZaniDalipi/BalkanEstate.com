@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LazyMap as MapComponent } from '@/src/features/map';
-import { ListCollapseTab, MapSearchDock, UniversalSearchBox, splitMapPanelClass, type useSplitPanels } from '@/src/features/search';
+import { ListCollapseTab, MapSearchDock, QuickFilterBar, RENTAL_QUICK_TYPES, UniversalSearchBox, splitMapPanelClass, type useSplitPanels } from '@/src/features/search';
 import type { RentalSearchState } from './rentalPageTypes';
 
 interface RentalMapPanelProps {
@@ -15,7 +15,7 @@ interface RentalMapPanelProps {
 /** The map side: the map (built at idle when off screen), and the search box and list tab when the list is folded away. */
 const RentalMapPanel: React.FC<RentalMapPanelProps> = ({ search, showSplitView, listCollapse, mountMap, mapProps }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
-    const { mobileView, handleResetFilters, filters, handleFilterChange, handleSelectSuggestion, handleSearch, rentalProperties, mapCentre, isLoading, listProperties } = search;
+    const { mobileView, handleResetFilters, filters, handleFilterChange, handleFiltersPatch, handleSelectSuggestion, handleSearch, rentalProperties, mapCentre, isLoading, listProperties } = search;
     const showViewToggle = !showSplitView;
 
     return (
@@ -32,7 +32,11 @@ const RentalMapPanel: React.FC<RentalMapPanelProps> = ({ search, showSplitView, 
                 {showSplitView && (
                     <>
                         {/* The search box is in the list's header: folded away, the map gets its own. */}
-                        <MapSearchDock shown={listCollapse.collapsed} onReset={handleResetFilters}>
+                        <MapSearchDock
+                            shown={listCollapse.collapsed}
+                            onReset={handleResetFilters}
+                            extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={RENTAL_QUICK_TYPES} />}
+                        >
                             <UniversalSearchBox
                                 value={filters.query}
                                 onValueChange={(value) => handleFilterChange('query', value)}

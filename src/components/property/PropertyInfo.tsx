@@ -14,6 +14,8 @@ import { optimizeImageUrl } from '../../../config/mediaConfig';
 import { formatPrice } from '../../../utils/currency';
 import { getPriceReductionInfo } from '../../../utils/priceUtils';
 import { DetailItem } from './PropertyCommon';
+import { SpaceItemsList } from './SpaceItemsList';
+import { attributesShownBySpaceGroups } from '@/src/shared/property/spaceItems';
 import { SpecIllustration, SoftIcon, NavPicture, type SpecIllustrationName, type SoftIconName } from '@/src/shared/illustrations';
 import { useAppContext } from '../../../context/AppContext';
 import { BALKAN_COUNTRIES } from '../../../constants/countries';
@@ -136,8 +138,10 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
   const detailAttributes = useMemo(
     () => {
       const shownAbove = new Set(headlineStats.map(({ attribute }) => attribute));
+      // Counts and areas the grouped spaces card below already gives.
+      const shownBelow = attributesShownBySpaceGroups(property.spaceItems);
       return attributeEntries(property as unknown as Record<string, unknown>)
-        .filter(({ attribute }) => !shownAbove.has(attribute));
+        .filter(({ attribute }) => !shownAbove.has(attribute) && !shownBelow.has(attribute));
     },
     [property, headlineStats],
   );
@@ -246,7 +250,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
   return (
     <div className="space-y-6">
       {/* Price, Address, and Key Stats */}
-      <div className="relative bg-white/80 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+      <div className="relative bg-white/80 backdrop-blur-md rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
         {/* Glass highlight */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent pointer-events-none" />
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
@@ -325,7 +329,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
           })()}
 
           {/* Address Card */}
-          <div className="mt-4 p-4 rounded-2xl bg-gradient-to-br from-primary/[0.08] via-primary/[0.04] to-transparent border border-primary/20 hover:border-primary/30 transition-colors">
+          <div className="mt-4 p-4 rounded-2xl bg-primary/[0.08] border border-primary/20 hover:border-primary/30 transition-colors">
             <div className="flex items-start gap-3">
               <SoftIcon name="pin" className="flex-shrink-0 w-10 h-10" />
 
@@ -362,7 +366,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               <div className="relative flex-shrink-0">
                 <button
                   onClick={() => setMapMenuOpen((open) => !open)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-white text-xs sm:text-sm font-medium hover:bg-primary/90 active:scale-95 transition-all shadow-sm shadow-primary/20"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-white text-xs sm:text-sm font-medium hover:bg-primary/90 active:scale-95 transition-all shadow-sm "
                   aria-label={t('actions.getDirections', 'Get Directions')}
                   aria-haspopup="menu"
                   aria-expanded={mapMenuOpen}
@@ -384,7 +388,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                     <div
                       role="menu"
                       aria-label={t('actions.getDirections', 'Get Directions')}
-                      className="absolute right-0 top-full mt-2 z-50 w-44 rounded-xl bg-white shadow-xl ring-1 ring-black/5 border border-neutral-100 overflow-hidden py-1"
+                      className="absolute right-0 top-full mt-2 z-50 w-44 rounded-xl bg-white shadow-md ring-1 ring-black/5 border border-neutral-100 overflow-hidden py-1"
                     >
                       {mapProviders.map((p) => (
                         <button
@@ -410,20 +414,20 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               {/* Property Type Card */}
               <div className={`group relative flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-br transition-all duration-300 cursor-default overflow-hidden ${
                 isLuxuryVilla
-                  ? 'from-amber-500/[0.10] via-amber-500/[0.05] to-transparent border border-amber-400/30 hover:border-amber-400/60 hover:shadow-lg hover:shadow-amber-500/10'
-                  : 'from-primary/[0.07] via-primary/[0.04] to-transparent border border-primary/15 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5'
+                  ? 'bg-amber-500/[0.10] border border-amber-400/30 hover:border-amber-400/60 hover:shadow-lg  '
+                  : 'bg-primary/[0.07] border border-primary/15 hover:border-primary/30 hover:shadow-lg  '
               }`}>
                 {/* Subtle animated shimmer */}
                 <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
                 {PROPERTY_TYPE_ILLUSTRATIONS[property.propertyType] ? (
                   <SpecIllustration
                     name={PROPERTY_TYPE_ILLUSTRATIONS[property.propertyType]}
-                    className="relative w-14 h-12 -my-1 group-hover:scale-105 transition-transform"
+                    className="relative w-14 h-12 -my-1 transition-transform"
                   />
                 ) : (
                   isLuxuryVilla
-                    ? <NavPicture name="villas" className="relative w-14 h-12 -my-1 group-hover:scale-105 transition-transform" />
-                    : <SoftIcon name="cube" className="relative w-12 h-12 -my-1 group-hover:scale-105 transition-transform" />
+                    ? <NavPicture name="villas" className="relative w-14 h-12 -my-1 transition-transform" />
+                    : <SoftIcon name="cube" className="relative w-12 h-12 -my-1 transition-transform" />
                 )}
                 <div className="relative">
                   <span className={`block text-[10px] sm:text-xs font-medium uppercase tracking-wider leading-none ${
@@ -441,8 +445,8 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               {property.listingType && (
                 <div className={`relative flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all duration-300 cursor-default overflow-hidden ${
                   property.listingType === 'rent'
-                    ? 'bg-gradient-to-br from-blue-50/80 via-blue-50/40 to-transparent border-blue-200/50 hover:border-blue-300/70 hover:shadow-lg hover:shadow-blue-500/5'
-                    : 'bg-gradient-to-br from-emerald-50/80 via-emerald-50/40 to-transparent border-emerald-200/50 hover:border-emerald-300/70 hover:shadow-lg hover:shadow-emerald-500/5'
+                    ? 'bg-blue-50/80 border-blue-200/50 hover:border-blue-300/70 hover:shadow-lg  '
+                    : 'bg-emerald-50/80 border-emerald-200/50 hover:border-emerald-300/70 hover:shadow-lg  '
                 }`}>
                   <div className={`flex items-center justify-center w-10 h-10 rounded-xl ${
                     property.listingType === 'rent'
@@ -481,7 +485,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 <div key={attribute} className={`flex items-center gap-2 p-2.5 pr-3 rounded-2xl transition-colors cursor-default group ${HEADLINE_STAT_TONES[attribute] ?? 'bg-slate-50 hover:bg-slate-100'}`}>
                   <SpecIllustration
                     name={display.illustration}
-                    className="w-16 h-[3.25rem] flex-shrink-0 group-hover:scale-105 transition-transform"
+                    className="w-16 h-[3.25rem] flex-shrink-0 transition-transform"
                   />
                   <div className="min-w-0">
                     <p className="text-xl font-bold text-neutral-900 leading-none truncate">{formatAttributeValue(attribute, value)}</p>
@@ -501,7 +505,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               <div className="flex items-center gap-2 p-2.5 pr-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 transition-colors cursor-default group">
                 <SpecIllustration
                   name="area"
-                  className="w-16 h-[3.25rem] flex-shrink-0 group-hover:scale-105 transition-transform"
+                  className="w-16 h-[3.25rem] flex-shrink-0 transition-transform"
                 />
                 <div>
                   <p className="text-xl font-bold text-neutral-900 leading-none">{property.sqft}</p>
@@ -514,12 +518,12 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
       </div>
 
       {/* About This Home */}
-      <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+      <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
         {/* Glass effects */}
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/30 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-emerald-50/30 pointer-events-none" />
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
         <div className="relative flex items-center gap-3 mb-5">
-          <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-white/80 to-emerald-50/60 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
+          <div className="relative w-10 h-10 rounded-xl bg-white/80 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
             <SoftIcon name="home" className="w-7 h-7" />
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-neutral-900">{t('details.about')}</h3>
@@ -530,12 +534,12 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
       </div>
 
       {/* Property Details */}
-      <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+      <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-neutral-50/30 via-transparent to-transparent pointer-events-none" />
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
         <div className="relative flex items-center gap-3 mb-5">
-          <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-white/80 to-primary/5 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
+          <div className="relative w-10 h-10 rounded-xl bg-white/80 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
             <SoftIcon name="building" className="w-7 h-7" />
           </div>
           <div>
@@ -619,13 +623,13 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
             <div className="col-span-2 sm:col-span-3 lg:col-span-4 mt-2">
               <button
                 onClick={onOpenFloorPlan}
-                className="w-full flex items-center gap-3 py-3 px-4 rounded-xl bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/15 hover:from-primary/10 hover:to-primary/15 hover:border-primary/25 hover:shadow-md transition-all duration-300 group"
+                className="w-full flex items-center gap-3 py-3 px-4 rounded-xl bg-primary/5 hover:bg-primary-dark border border-primary/15 hover:border-primary/25 hover:shadow-md transition-all duration-300 group"
               >
                 <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-primary/20 flex-shrink-0 bg-white shadow-sm">
                   <img
                     src={optimizeImageUrl(floorPlans[0].url, { width: 96, quality: 'auto' }) || floorPlans[0].url}
                     alt=""
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-cover transition-transform duration-300"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors" />
@@ -646,6 +650,8 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
           )}
         </div>
 
+        <SpaceItemsList items={property.spaceItems} />
+
         {/* Special Features & Materials */}
         {((Array.isArray(property.specialFeatures) && property.specialFeatures.length > 0) ||
           (Array.isArray(property.materials) && property.materials.length > 0)) && (
@@ -654,7 +660,6 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               {Array.isArray(property.specialFeatures) && property.specialFeatures.length > 0 && (
                 <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200/50">
                   <div className="flex items-center gap-2 mb-3">
-                    <SoftIcon name="star" className="w-6 h-6" />
                     <span className="font-semibold text-neutral-800">{t('details.specialFeatures')}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -699,15 +704,12 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
         property.distanceToSea !== undefined ||
         property.distanceToSchool !== undefined ||
         property.distanceToHospital !== undefined) && (
-        <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+        <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
           {/* Glass effects */}
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-50/30 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-blue-50/30 pointer-events-none" />
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
           <div className="relative flex items-center gap-3 mb-5">
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-white/80 to-violet-50/60 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
-              <SoftIcon name="sparkles" className="w-7 h-7" />
-            </div>
             <h3 className="text-lg sm:text-xl font-bold text-neutral-900">
               {t('details.amenitiesFeatures')}
             </h3>
@@ -721,7 +723,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 {property.amenities.map((amenity, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center px-4 py-2 bg-primary-light text-primary-dark font-semibold rounded-full text-sm border border-primary/20 hover:bg-primary/20 hover:scale-105 hover:shadow-md transition-all duration-200 cursor-default"
+                    className="inline-flex items-center px-4 py-2 bg-primary-light text-primary-dark font-semibold rounded-full text-sm border border-primary/20 hover:bg-primary/20 hover:shadow-md transition-all duration-200 cursor-default"
                   >
                     {amenity.startsWith('#') ? amenity : `#${amenity}`}
                   </span>
@@ -743,7 +745,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {property.hasBalcony !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasBalcony
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -764,7 +766,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasGarden !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasGarden
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -785,7 +787,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasElevator !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasElevator
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -806,7 +808,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasSecurity !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasSecurity
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -827,7 +829,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasAirConditioning !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasAirConditioning
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -848,7 +850,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.hasPool !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.hasPool ? 'bg-green-50 border-green-200 hover:bg-green-100' : 'bg-red-50 border-red-200 hover:bg-red-100'
                     }`}
                   >
@@ -867,7 +869,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                 )}
                 {property.petsAllowed !== undefined && (
                   <div
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-default ${
+                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md  cursor-default ${
                       property.petsAllowed
                         ? 'bg-green-50 border-green-200 hover:bg-green-100'
                         : 'bg-red-50 border-red-200 hover:bg-red-100'
@@ -901,7 +903,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {property.distanceToCenter !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="city" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.cityCenter')}</span>
@@ -912,7 +914,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                   </div>
                 )}
                 {property.distanceToSea !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="sea" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.sea')}</span>
@@ -923,7 +925,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                   </div>
                 )}
                 {property.distanceToSchool !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="school" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.school')}</span>
@@ -934,7 +936,7 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
                   </div>
                 )}
                 {property.distanceToHospital !== undefined && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:bg-blue-100 cursor-default">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200 transition-all duration-200 hover:shadow-md  hover:bg-blue-100 cursor-default">
                     <SpecIllustration name="hospital" className="w-14 h-12 flex-shrink-0" />
                     <div>
                       <span className="font-medium text-neutral-800">{t('distances.hospital')}</span>
@@ -952,13 +954,13 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
 
       {/* Visit Availability Section */}
       {property.visitAvailability && property.visitAvailability.enabled && (
-        <div className="relative bg-white/70 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+        <div className="relative bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
           {/* Glass effects */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-blue-50/30 pointer-events-none" />
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
 
           <div className="relative flex items-center gap-3 mb-5">
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-white/80 to-blue-50/60 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
+            <div className="relative w-10 h-10 rounded-xl bg-white/80 backdrop-blur-sm border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(0,0,0,0.06)] flex items-center justify-center">
               <SoftIcon name="calendar" className="w-7 h-7" />
             </div>
             <div>

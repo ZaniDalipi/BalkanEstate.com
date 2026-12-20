@@ -33,7 +33,7 @@ const LogoutAllCard: React.FC<{ logoutAllDevices: () => Promise<void> }> = ({ lo
           <button
             type="button"
             onClick={() => void logoutAll()}
-            className="mt-3 px-4 py-2 bg-yellow-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-yellow-600 transition-all shadow-lg shadow-yellow-600/20 border border-yellow-500/30 text-sm"
+            className="mt-3 px-4 py-2 bg-yellow-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-yellow-600 transition-all shadow-lg border border-yellow-500/30 text-sm"
           >
             {t('security.logoutAllDevices')}
           </button>

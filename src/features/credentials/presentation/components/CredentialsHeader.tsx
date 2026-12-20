@@ -23,7 +23,7 @@ const CredentialsHeader: React.FC<{ count: number; onAdd?: () => void }> = ({ co
         <button
           type="button"
           onClick={onAdd}
-          className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-xl transition-all shadow-sm hover:shadow-md active:scale-[0.97]"
+          className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary-dark rounded-xl transition-all shadow-sm hover:shadow-md active:scale-[0.97]"
         >
           <PlusIcon className="w-4 h-4" />
           {t('profilePage.credentials.addCredential', 'Add')}

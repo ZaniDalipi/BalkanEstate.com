@@ -73,7 +73,7 @@ async function sendPriceChangePush(userId: string, propertyId: string, propertyT
 /**
  * Check if a property matches saved search filters
  */
-function propertyMatchesFilters(property: IProperty, filters: IFilters): boolean {
+export function propertyMatchesFilters(property: IProperty, filters: IFilters): boolean {
   // Listing type (sale vs rent)
   if (filters.listingType && filters.listingType !== 'any' && property.listingType !== filters.listingType) return false;
 
@@ -119,7 +119,10 @@ function propertyMatchesFilters(property: IProperty, filters: IFilters): boolean
   if (filters.energyRating && filters.energyRating !== 'any' && property.energyRating !== filters.energyRating) return false;
 
   // Boolean amenities
-  if (filters.hasBalcony === true && !property.hasBalcony) return false;
+  // A balcony may be ticked or only counted; terraces and basements are counted.
+  if (filters.hasBalcony === true && !property.hasBalcony && !(Number(property.balconies) > 0)) return false;
+  if (filters.hasTerrace === true && !(Number(property.terraces) > 0)) return false;
+  if (filters.hasBasement === true && !(Number(property.basementRooms) > 0)) return false;
   if (filters.hasGarden === true && !property.hasGarden) return false;
   if (filters.hasElevator === true && !property.hasElevator) return false;
   if (filters.hasSecurity === true && !property.hasSecurity) return false;

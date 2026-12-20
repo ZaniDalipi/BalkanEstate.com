@@ -33,7 +33,7 @@ const StylerNotices: React.FC<StylerNoticesProps> = ({ status, errorMsg, showUpg
 
             {/* Limit-reached upsell — proactive when quota is spent */}
             {showUpgrade && (
-                <div className="mb-4 rounded-xl border border-violet-200 bg-gradient-to-r from-violet-50 to-purple-50 dark:border-violet-900/50 dark:from-violet-950/40 dark:to-purple-950/40 p-4">
+                <div className="mb-4 rounded-xl border border-violet-200 bg-blue-50 dark:border-violet-900/50 p-4">
                     <p className="text-sm font-semibold text-violet-800 dark:text-violet-200">
                         {t('property:roomStyler.limitTitle', "You've used all your restyles this month")}
                     </p>

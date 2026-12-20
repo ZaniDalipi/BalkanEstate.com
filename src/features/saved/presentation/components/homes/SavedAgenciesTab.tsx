@@ -16,8 +16,6 @@ const SavedAgenciesTab: React.FC<{ agencies: SavedAgency[]; isLoading: boolean }
     return (
       <SavedEmptyState
         icon={<BuildingOfficeIcon className="w-10 h-10 text-fuchsia-400" />}
-        tint="from-fuchsia-100 to-purple-100"
-        spheres={{ large: 'blue', small: 'purple' }}
         title={t('property:saved.agencies.noSaved', 'No Saved Agencies')}
         text={t('property:saved.agencies.clickHeart', 'Save agencies you like to find them quickly later.')}
         action={{

@@ -15,7 +15,7 @@ interface Props {
 
 const FRAME = {
   sidebar: 'bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden mb-6',
-  hero: 'bg-white rounded-xl sm:rounded-2xl border sm:border-2 border-gray-200 shadow-md sm:shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300',
+  hero: 'bg-white rounded-xl sm:rounded-2xl border sm:border-2 border-gray-200 shadow-md sm:shadow-lg overflow-hidden hover:shadow-md transition-all duration-300',
 };
 
 /** The agency the agent belongs to: logo, name, agents, listings, city, and a link to its page. */
@@ -79,7 +79,7 @@ const AgencyMembershipCard: React.FC<Props> = ({ agency, gradient, onVisitAgency
             {/* Visit Agency Button */}
             <button
                 onClick={onVisitAgency}
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
+                className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
             >
                 <BuildingOfficeIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span>{t('profilePage.agencyCard.visitAgency')}</span>

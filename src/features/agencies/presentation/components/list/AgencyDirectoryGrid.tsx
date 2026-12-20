@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AgencyDetail as Agency } from '../../../domain/agencyTypes';
-import { SoftIcon } from '@/src/shared/illustrations';
 import AgencyScoringPanel from '../AgencyScoringPanel';
 import AgencyRankCard from './AgencyRankCard';
 
@@ -17,7 +16,6 @@ const AgencyDirectoryGrid: React.FC<{ agencies: readonly Agency[] }> = ({ agenci
       {agencies.length >= 3 && (
         <div className="mb-6 sm:mb-10">
           <div className="flex items-center gap-2 mb-4 sm:mb-6">
-            <SoftIcon name="trophy" className="w-7 h-7 sm:w-8 sm:h-8" />
             <h3 className="text-base sm:text-lg font-bold text-gray-900">{t('agencies.topAgencies')}</h3>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">

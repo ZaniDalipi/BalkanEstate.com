@@ -72,7 +72,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, size = 
       onClick={handleBackdropClick}
     >
       <div
-        className={`bg-white shadow-xl p-4 md:p-6 w-full ${sizeClass} relative overflow-y-auto h-full sm:h-auto rounded-none sm:rounded-lg max-h-full sm:max-h-[95vh] md:max-h-[90vh]`}
+        className={`bg-white shadow-md p-4 md:p-6 w-full ${sizeClass} relative overflow-y-auto h-full sm:h-auto rounded-none sm:rounded-lg max-h-full sm:max-h-[95vh] md:max-h-[90vh]`}
         style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 1rem)' }}
         onClick={handleContentClick}
         role="dialog"

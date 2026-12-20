@@ -34,7 +34,7 @@ export const ColorPicker: React.FC<PickerProps> = ({ items, selected, onSelect }
         className={`w-9 h-9 rounded-full border-2 transition-all shadow-sm ${
           selected === c.value
             ? 'border-primary scale-110 shadow-md ring-2 ring-primary/30'
-            : 'border-white/60 hover:border-white hover:scale-105'
+            : 'border-white/60 hover:border-white '
         }`}
         style={{ backgroundColor: `#${c.value}` }}
       />
@@ -53,7 +53,7 @@ export const PillPicker: React.FC<PickerProps> = ({ items, selected, onSelect })
         onClick={() => onSelect(item.value)}
         className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all border backdrop-blur-sm ${
           selected === item.value
-            ? 'bg-primary/80 text-white border-primary/40 shadow-md shadow-primary/20'
+            ? 'bg-primary/80 text-white border-primary/40 shadow-md  '
             : 'bg-white/40 text-neutral-600 border-white/50 hover:border-primary/30 hover:bg-white/60'
         }`}
       >

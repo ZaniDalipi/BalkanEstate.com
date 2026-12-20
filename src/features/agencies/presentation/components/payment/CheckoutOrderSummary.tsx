@@ -23,7 +23,7 @@ const CheckoutOrderSummary: React.FC<Props> = ({ agency, plan, coupon, finalPric
       </h2>
 
       {/* Agency Preview */}
-      <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 mb-6 border border-amber-200">
+      <div className="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-200">
         <div className="flex items-center gap-3 mb-3">
           <SoftIcon name="building" className="w-12 h-12 flex-shrink-0" />
           <div>

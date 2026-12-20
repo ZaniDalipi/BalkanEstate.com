@@ -18,7 +18,7 @@ const ProRequiredNotice: React.FC = () => {
             </div>
             <button
                 type="button"
-                className="w-full px-3 py-2 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-semibold rounded-lg hover:from-amber-500 hover:to-orange-600 transition-all"
+                className="w-full px-3 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-all"
                 onClick={(e) => {
                     e.stopPropagation();
                     navigate(paths.pricing());

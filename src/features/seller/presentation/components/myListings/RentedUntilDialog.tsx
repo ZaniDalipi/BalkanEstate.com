@@ -36,7 +36,7 @@ export const RentedUntilDialog: React.FC<Props> = ({ isOpen, until, error, onUnt
                 </div>
                 <div className="flex justify-center gap-4 pt-2">
                     <button onClick={onClose} className={CANCEL_BUTTON}>{t('common:cancel')}</button>
-                    <button onClick={onConfirm} className="px-6 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600">{t('rental:status.markAsRented')}</button>
+                    <button onClick={onConfirm} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsRented')}</button>
                 </div>
             </div>
         </Modal>

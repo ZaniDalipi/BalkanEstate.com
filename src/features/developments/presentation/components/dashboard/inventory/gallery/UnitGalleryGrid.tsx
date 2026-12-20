@@ -68,7 +68,7 @@ export const UnitGalleryGrid: React.FC<UnitGalleryGridProps> = ({ photos, canReo
             alt=""
             aria-hidden="true"
             style={{ left: drag.x, top: drag.y, width: drag.width, height: drag.height }}
-            className="pointer-events-none fixed z-[100] rounded-lg object-cover shadow-2xl ring-2 ring-primary"
+            className="pointer-events-none fixed z-[100] rounded-lg object-cover shadow-lg ring-2 ring-primary"
           />,
           document.body
         )}

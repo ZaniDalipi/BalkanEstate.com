@@ -1,3 +1,4 @@
+import type { SpaceItem } from './src/shared/property/spaceItems';
 import type { ParkingType } from './src/shared/property/typeAttributes';
 /**
  * @deprecated Import from '@/src/shared/types' instead for better code organization.
@@ -398,6 +399,21 @@ export interface Property {
     propertyType: 'house' | 'apartment' | 'villa' | 'luxury-villa' | 'commercial' | 'parking' | 'land' | 'other';
     /** Commercial: how much of the floor area is open plan. */
     openPlanArea?: number;
+    /** Homes: hallways / corridors. Absent on listings saved before they were asked. */
+    hallways?: number;
+    /** Homes: balconies, and their combined area in m². */
+    balconies?: number;
+    balconyArea?: number;
+    /** Homes and premises: terraces, and their combined area in m². */
+    terraces?: number;
+    terraceArea?: number;
+    /** Homes and premises: basement / cellar rooms, and their combined area in m². */
+    basementRooms?: number;
+    basementArea?: number;
+    /** Homes and premises: combined area of the included parking spots, in m². */
+    parkingArea?: number;
+    /** Each balcony, terrace, basement room and parking spot, optionally named. */
+    spaceItems?: SpaceItem[];
     /** Villa / luxury villa: the plot the building stands on, in m². */
     landArea?: number;
     /** Villa / luxury villa: how much of that plot is built over, in m². */
@@ -571,6 +587,9 @@ export interface Filters {
     viewType: ViewType;
     energyRating: EnergyRating;
     hasBalcony: boolean | null;
+    /** Absent on searches saved before it existed: read as null. */
+    hasTerrace?: boolean | null;
+    hasBasement?: boolean | null;
     hasGarden: boolean | null;
     hasElevator: boolean | null;
     hasSecurity: boolean | null;
@@ -632,6 +651,8 @@ export const initialFilters: Filters = {
     viewType: 'any',
     energyRating: 'any',
     hasBalcony: null,
+    hasTerrace: null,
+    hasBasement: null,
     hasGarden: null,
     hasElevator: null,
     hasSecurity: null,
@@ -716,6 +737,8 @@ export interface AiSearchQuery {
     energyRating?: Exclude<EnergyRating, 'any'>;
     orientation?: Exclude<Orientation, 'any'>;
     hasBalcony?: boolean;
+    hasTerrace?: boolean;
+    hasBasement?: boolean;
     hasGarden?: boolean;
     hasElevator?: boolean;
     hasSecurity?: boolean;
@@ -920,9 +943,9 @@ export interface AppState {
     isSessionExpiredModalOpen: boolean;
 }
 
-export type AdminSection = 'dashboard' | 'ad-banners' | 'heatmap' | 'users' | 'inquiries' | 'agent-requests' | 'discounts' | 'promotions' | 'promotion-plans' | 'properties' | 'archived-listings' | 'agencies' | 'residences' | 'pricing' | 'activity' | 'settings' | 'site-settings' | 'how-it-works' | 'email-templates' | 'business-listings' | 'articles' | 'villa-approvals' | 'villa-destinations' | 'city-showcase' | 'city-photos';
+export type AdminSection = 'dashboard' | 'ad-banners' | 'heatmap' | 'users' | 'inquiries' | 'agent-requests' | 'discounts' | 'promotions' | 'promotion-plans' | 'properties' | 'archived-listings' | 'agencies' | 'residences' | 'pricing' | 'activity' | 'settings' | 'site-settings' | 'how-it-works' | 'email-templates' | 'business-listings' | 'articles' | 'villa-approvals' | 'villa-destinations' | 'city-showcase' | 'city-photos' | 'valuation-intelligence';
 
-export type AgencyDashboardSection = 'overview' | 'agents' | 'properties' | 'leads' | 'analytics' | 'financial' | 'profile' | 'team';
+export type AgencyDashboardSection = 'overview' | 'agents' | 'properties' | 'leads' | 'opportunities' | 'analytics' | 'financial' | 'profile' | 'team';
 
 export type AppAction =
     | { type: 'AUTH_CHECK_START' }

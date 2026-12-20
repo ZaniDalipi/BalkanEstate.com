@@ -10,7 +10,7 @@ import { MapCenterUpdater, MapInvalidator, MapTiles, pinIcon } from './mapParts'
 const AgencyServiceAreaMap: React.FC<{ agency: AgencyDetail; lat: number; lng: number }> = ({ agency, lat, lng }) => {
   const t = useAgencyT();
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 mb-8 border border-slate-100">
+    <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100">
       <div className="flex items-center gap-3 mb-6">
         <SoftIcon name="pin" className="w-10 h-10 flex-shrink-0" />
         <div>

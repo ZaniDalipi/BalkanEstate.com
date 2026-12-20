@@ -29,11 +29,11 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
     <MagneticTiltCard tiltMax={6} glareOpacity={0.12} className="group">
       <div
         onClick={() => navigate(paths.agencyOf(agency), { state: { agency } })}
-        className="relative bg-white rounded-2xl sm:rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-500 cursor-pointer overflow-hidden border border-gray-100/80 hover:border-primary/30"
+        className="relative bg-white rounded-2xl sm:rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-500 cursor-pointer overflow-hidden border border-gray-100/80 hover:border-primary/30"
         data-pressable
       >
         {/* Shine sweep on hover */}
-        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-2xl sm:rounded-3xl">
+        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-2xl sm:rounded-2xl">
           <div className="absolute inset-y-0 -left-full w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-[500%] transition-transform duration-700 ease-in-out" />
         </div>
 
@@ -46,7 +46,7 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
             <img
               src={optimizeImageUrl(agency.coverImage, { width: 640 }) || agency.coverImage}
               alt={`${agency.name} banner`}
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500"
               loading="lazy"
               draggable={false}
             />
@@ -67,7 +67,6 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
 
           {/* Score badge — top left */}
           <div className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 bg-black/40 backdrop-blur-sm rounded-lg border border-white/20">
-            <SoftIcon name="trophy" className="w-4 h-4" />
             <span className="text-white text-xs font-bold">{score} pts</span>
           </div>
 
@@ -81,8 +80,7 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
 
           {/* Featured badge replaces score if featured */}
           {agency.isFeatured && (
-            <div className="absolute top-3 left-3 px-2.5 py-1 bg-gradient-to-r from-amber-400 to-orange-500 rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-lg">
-              <SoftIcon name="sparkles" className="w-4 h-4 flex-shrink-0" />
+            <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-lg">
               <span>{t('agencies.featured')}</span>
             </div>
           )}
@@ -93,7 +91,7 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
               <a
                 href={`tel:${agency.phone}`}
                 onClick={(e) => e.stopPropagation()}
-                className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md hover:scale-110"
+                className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md "
                 aria-label={t('agencies.call')}
               >
                 <SoftIcon name="phone" className="w-6 h-6" />
@@ -103,7 +101,7 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
               <a
                 href={`mailto:${agency.email}`}
                 onClick={(e) => e.stopPropagation()}
-                className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md hover:scale-110"
+                className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-primary hover:text-white transition-all shadow-md "
                 aria-label={t('agencies.email')}
               >
                 <SoftIcon name="envelope" className="w-6 h-6" />
@@ -115,13 +113,13 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
         {/* Logo — overlapping banner */}
         <div className="relative px-4 sm:px-5 -mt-10 sm:-mt-12 mb-3">
           <div
-            className="relative rounded-xl sm:rounded-2xl bg-white overflow-hidden border-4 border-white shadow-xl group-hover:shadow-2xl group-hover:scale-105 transition-all duration-300 mx-auto sm:mx-0"
+            className="relative rounded-xl sm:rounded-2xl bg-white overflow-hidden border-4 border-white shadow-xl group-hover:shadow-2xl transition-all duration-300 mx-auto sm:mx-0"
             style={{ width: `${logoSize}px`, height: `${logoSize}px`, minWidth: `${logoSize}px`, minHeight: `${logoSize}px` }}
           >
             {agency.logo ? (
               <img src={optimizeImageUrl(agency.logo, { width: 240 }) || agency.logo} alt={agency.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" draggable={false} />
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
+              <div className="absolute inset-0 flex items-center justify-center bg-primary/10">
                 <SoftIcon name="building" className="w-10 h-10 sm:w-12 sm:h-12" />
               </div>
             )}
@@ -159,7 +157,7 @@ const AgencyRankCard: React.FC<Props> = ({ agency, index, isCompact = false }) =
           </div>
 
           {/* View button */}
-          <button className="w-full py-2.5 bg-gradient-to-r from-primary to-blue-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] group-hover:shadow-primary/30">
+          <button className="w-full py-2.5 bg-primary hover:bg-primary-dark text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] ">
             {t('agencies.view')}
             <ChevronRightIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </button>

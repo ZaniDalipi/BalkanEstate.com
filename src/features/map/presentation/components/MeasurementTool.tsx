@@ -630,7 +630,7 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
           />
 
           {/* Modal content */}
-          <div className="relative bg-white rounded-xl shadow-2xl p-5 w-full max-w-md mx-4 animate-fadeIn">
+          <div className="relative bg-white rounded-xl shadow-lg p-5 w-full max-w-md mx-4 animate-fadeIn">
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-gray-800 flex items-center gap-2">

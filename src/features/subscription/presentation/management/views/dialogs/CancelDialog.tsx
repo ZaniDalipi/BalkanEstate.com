@@ -11,7 +11,7 @@ const CancelDialog: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
   const { subscriptionDetails } = m;
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg max-h-[90vh] overflow-y-auto">
         <div className="text-center mb-6">
           <SoftIcon name={subscriptionDetails?.isCoupon ? 'ticket' : 'warning'} className="w-16 h-16 mx-auto mb-4" />
           <h3 className="text-xl font-bold text-neutral-800 mb-2">

@@ -49,7 +49,7 @@ const LocationSearch: React.FC<LocationSearchProps> = ({ search, city, country }
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute z-50 w-full mt-2 bg-white border border-neutral-200 rounded-2xl shadow-xl max-h-72 overflow-y-auto"
+            className="absolute z-50 w-full mt-2 bg-white border border-neutral-200 rounded-2xl shadow-md max-h-72 overflow-y-auto"
           >
             {search.results.map((result) => (
               <button

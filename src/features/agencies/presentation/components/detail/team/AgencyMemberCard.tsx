@@ -20,7 +20,7 @@ interface AgencyMemberCardProps {
 }
 
 const RoleBadge: React.FC<{ tone: string; icon: 'crown' | 'shield'; label: string }> = ({ tone, icon, label }) => (
-  <span className={`px-2 py-0.5 bg-gradient-to-r ${tone} text-white text-[10px] font-bold rounded-md flex items-center gap-0.5`}>
+  <span className={`px-2 py-0.5 ${tone} text-white text-[10px] font-bold rounded-md flex items-center gap-0.5`}>
     <SoftIcon name={icon} className="w-3.5 h-3.5 flex-shrink-0" />
     {label}
   </span>
@@ -32,20 +32,19 @@ const AgencyMemberCard: React.FC<AgencyMemberCardProps> = ({ member, rank, isOwn
   const rating = member.stats?.rating;
   return (
     <div onClick={onOpen} className="group relative bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden border border-slate-100 hover:border-primary/30 active:scale-[0.98]">
-      <div className={`h-1 bg-gradient-to-r ${rank.color}`} />
+      <div className={`h-1 ${rank.color}`} />
       <div className="p-5">
         <div className="flex items-start gap-4">
           <div className="relative flex-shrink-0">
             <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-white shadow-md group-hover:shadow-lg transition-shadow">
               <UserAvatar src={member.avatarUrl} alt={member.name} gender={member.gender} seed={member.agentId || member._id || member.name} avatarOptions={member.avatarOptions} className="w-full h-full object-cover" />
             </div>
-            <div className={`absolute -top-2 -left-2 px-2 py-0.5 bg-gradient-to-r ${rank.color} text-white text-[10px] font-bold rounded-lg shadow-md flex items-center gap-1`}>
+            <div className={`absolute -top-2 -left-2 px-2 py-0.5 ${rank.color} text-white text-[10px] font-bold rounded-lg shadow-md flex items-center gap-1`}>
               {rank.icon && <SoftIcon name={rank.icon} className="w-4 h-4 flex-shrink-0" />}
               <span>{rank.text}</span>
             </div>
             {rating != null && rating >= 4.0 && (
               <div className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white px-1.5 py-0.5 rounded-md text-[10px] font-bold shadow flex items-center gap-0.5">
-                <SoftIcon name="star" className="w-3.5 h-3.5 flex-shrink-0" />
                 {rating.toFixed(1)}
               </div>
             )}
@@ -54,8 +53,8 @@ const AgencyMemberCard: React.FC<AgencyMemberCardProps> = ({ member, rank, isOwn
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-0.5">
               <h3 className="text-base font-bold text-slate-900 group-hover:text-primary transition-colors truncate">{member.name}</h3>
-              {isOwner && <RoleBadge tone="from-purple-500 to-purple-600" icon="crown" label={t('agencyDetails:teamMembers.owner')} />}
-              {isAdmin && !isOwner && <RoleBadge tone="from-sky-500 to-blue-600" icon="shield" label={t('agencyDetails:teamMembers.admin')} />}
+              {isOwner && <RoleBadge tone="bg-primary" icon="crown" label={t('agencyDetails:teamMembers.owner')} />}
+              {isAdmin && !isOwner && <RoleBadge tone="bg-primary" icon="shield" label={t('agencyDetails:teamMembers.admin')} />}
             </div>
             {(member.city || member.country) && (
               <div className="flex items-center gap-1 text-slate-500 mb-1">

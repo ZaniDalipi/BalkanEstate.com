@@ -25,7 +25,7 @@ const RoleCard: React.FC<Props> = ({ icon, label, allowance, isSelected, onSelec
             className={`
                 relative p-4 rounded-xl text-left transition-all duration-300
                 ${isSelected
-                    ? 'glass-panel border-blue-300 shadow-lg shadow-blue-200/30'
+                    ? 'glass-panel border-blue-300 shadow-lg  '
                     : 'glass-panel-light hover:bg-gray-100'
                 }
                 ${isLimitReached ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}

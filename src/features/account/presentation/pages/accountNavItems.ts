@@ -12,7 +12,7 @@ export interface NavItem {
 export const SELLER_NAV: readonly NavItem[] = [
   { tab: 'listings', labelKey: 'account:tabs.myListings', fallback: 'My Listings', icon: 'home' },
   { tab: 'developments', labelKey: 'account:tabs.residences', fallback: 'Residences', icon: 'building' },
-  { tab: 'promotions', labelKey: 'account:tabs.promotions', fallback: 'My Promotions', icon: 'sparkles' },
+  { tab: 'promotions', labelKey: 'account:tabs.promotions', fallback: 'My Promotions', icon: 'star' },
   { tab: 'performance', labelKey: 'account:tabs.performance', icon: 'chart' },
   { tab: 'viewings', labelKey: 'account:tabs.viewings', fallback: 'Viewing Requests', icon: 'calendar' },
   { tab: 'feeds', labelKey: 'account:tabs.feeds', fallback: 'External Feeds', icon: 'globe' },

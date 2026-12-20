@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { buildPoiElement } from './poiMarkerElement';
 import type { Poi } from '../../domain/poi/poiTypes';
+import { detachMarkers } from '../dom/detachMarker';
 
 /** Keeps one Google marker per place: adds new ones, removes the ones that left the view, clears on unmount. */
 export function usePoiGoogleMarkers(map: google.maps.Map | null, pois: Poi[]): void {
@@ -22,6 +23,6 @@ export function usePoiGoogleMarkers(map: google.maps.Map | null, pois: Poi[]): v
 
   useEffect(() => {
     const current = markers.current;
-    return () => { current.forEach((m) => { m.map = null; }); current.clear(); };
+    return () => { detachMarkers(current.values()); current.clear(); };
   }, [map]);
 }

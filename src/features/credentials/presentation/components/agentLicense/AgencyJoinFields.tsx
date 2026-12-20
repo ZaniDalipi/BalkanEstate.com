@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Building2, ChevronDown, KeyRound, Sparkles } from 'lucide-react';
+import { Building2, ChevronDown, KeyRound } from 'lucide-react';
 import type { AgentLicenseForm } from '../../hooks/useAgentLicenseForm';
 import ModalField, { INPUT_CLS } from './ModalField';
 import OptionalTag from './OptionalTag';
@@ -20,7 +20,6 @@ const AgencyJoinFields: React.FC<Props> = ({ form, hasProSubscription, onNavigat
     <>
       {locked && (
         <div className="flex flex-wrap items-center gap-2 px-3.5 py-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-700 font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
           <span>{t('modals:agentLicense.proRequiredForAgency', 'Pro subscription required to join an agency. Upgrade to Pro first, or register as an independent agent.')}</span>
           {onNavigateToPricing && (
             <button type="button" onClick={onNavigateToPricing} className="inline-flex items-center gap-0.5 text-blue-600 hover:text-blue-800 font-semibold transition-colors">
@@ -56,7 +55,7 @@ const AgencyJoinFields: React.FC<Props> = ({ form, hasProSubscription, onNavigat
           <div className="relative">
             <input type="text" id="agencyInvitationCode" value={form.input.invitationCode} onChange={(e) => form.setInvitationCode(e.target.value)}
               disabled={isSubmitting || locked} placeholder={t('modals:agentLicense.invitationCodePlaceholder')}
-              className={`${INPUT_CLS} font-mono tracking-widest`} required={joining} />
+              className={`${INPUT_CLS} font-mono tracking-wide`} required={joining} />
             {!joining && <OptionalTag />}
           </div>
         </ModalField>

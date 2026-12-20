@@ -60,7 +60,7 @@ const RentalStatusModals: React.FC<{ rental: RentalStatus }> = ({ rental }) => {
         <p className="text-neutral-600 mb-6 text-center">{t('rental:status.markAsAvailableDesc')}</p>
         <div className="flex justify-center gap-4">
           <button onClick={rental.closeAvailableConfirm} className={CANCEL}>{t('common:cancel')}</button>
-          <button onClick={rental.markAsAvailable} className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">{t('rental:status.markAsAvailable')}</button>
+          <button onClick={rental.markAsAvailable} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsAvailable')}</button>
         </div>
       </Modal>
     </>

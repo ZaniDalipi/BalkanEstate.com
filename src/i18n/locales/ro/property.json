@@ -174,7 +174,17 @@
     "spaces": "Locuri",
     "listingType": "Anunț",
     "forRent": "De închiriat",
-    "forSale": "De vânzare"
+    "forSale": "De vânzare",
+    "hallways": "Holuri",
+    "balconies": "Balcoane",
+    "balconyArea": "Suprafața balconului",
+    "terraces": "Terase",
+    "terraceArea": "Suprafața terasei",
+    "basementRooms": "Camere la subsol",
+    "basementArea": "Suprafața subsolului",
+    "parkingArea": "Suprafața parcării",
+    "spaceItems": "Balcoane, terase, subsol și parcare",
+    "spaceTotal": "{{area}} m² în total"
   },
   "distances": {
     "title": "Distanțe",

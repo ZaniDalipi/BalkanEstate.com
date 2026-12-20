@@ -15,7 +15,7 @@ const PlanSummary: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
       {/* Plan Summary */}
       <div className={`rounded-lg sm:rounded-xl p-4 sm:p-6 border ${
         finalPrice === 0 || finalPrice < 0.01
-          ? 'bg-gradient-to-br from-green-50 to-emerald-50 border-green-200'
+          ? 'bg-green-50 border-green-200'
           : 'bg-gradient-to-br from-neutral-50 to-neutral-100 border-neutral-200'
       }`}>
         <div className="flex justify-between items-start mb-3 sm:mb-4">

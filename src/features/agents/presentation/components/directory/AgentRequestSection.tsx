@@ -40,7 +40,7 @@ const AgentRequestSection: React.FC<Props> = ({ form, onChange, isSubmitting, se
             </p>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="bg-white rounded-lg shadow-xl p-4 sm:p-6 md:p-8 max-w-2xl mx-auto">
+          <form onSubmit={onSubmit} className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-8 max-w-2xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
               <div>
                 <label htmlFor="email" className="block text-xs sm:text-sm font-semibold text-neutral-700 mb-1 sm:mb-2">

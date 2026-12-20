@@ -33,7 +33,7 @@ export const MyListingsDialogs: React.FC<Props> = ({ dialog, agencyName, onClose
                 title={t('rental:status.markAsSold')}
                 message={t('seller:listings.confirmSold', 'Are you sure you want to mark this property as sold? This action cannot be undone.')}
                 confirmLabel={t('common:confirm')}
-                confirmClassName="bg-green-600 hover:bg-green-700"
+                confirmClassName="bg-primary hover:bg-primary"
             />
             <RentedUntilDialog
                 isOpen={dialog.kind === 'rented'}
@@ -49,7 +49,7 @@ export const MyListingsDialogs: React.FC<Props> = ({ dialog, agencyName, onClose
                 title={t('rental:status.markAsAvailable')}
                 message={t('rental:status.markAsAvailableDesc')}
                 confirmLabel={t('rental:status.markAsAvailable')}
-                confirmClassName="bg-blue-600 hover:bg-blue-700"
+                confirmClassName="bg-primary hover:bg-primary"
             />
             <ConfirmListingDialog
                 {...common}
@@ -61,7 +61,7 @@ export const MyListingsDialogs: React.FC<Props> = ({ dialog, agencyName, onClose
                         : t('seller:myListings.moveToAgencyConfirm', 'Move this listing to your agency? It will be shown with your agent details.'))
                     : t('seller:myListings.moveToPrivateConfirm', 'Move this listing back to your private seller profile? Agency details will be removed from it.')}
                 confirmLabel={t('common:confirm')}
-                confirmClassName="bg-amber-600 hover:bg-amber-700"
+                confirmClassName="bg-primary hover:bg-primary"
             />
             <ConfirmListingDialog
                 {...common}

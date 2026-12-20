@@ -29,7 +29,7 @@ const CONTENT_TYPES: ContentTypeOption[] = [
   { id: 'video', label: 'Video Tutorial', icon: 'video' },
   { id: 'guide', label: 'Step-by-Step Guide', icon: 'clipboard' },
   { id: 'faq', label: 'FAQ Section', icon: 'chat' },
-  { id: 'feature', label: 'Feature Highlight', icon: 'sparkles' },
+  { id: 'feature', label: 'Feature Highlight', icon: 'star' },
 ];
 
 interface HowItWorksManagerFormProps {
@@ -517,7 +517,6 @@ const HowItWorksManagerForm: React.FC<HowItWorksManagerFormProps> = ({
 
                 {formData.features.length === 0 && (
                   <div className="text-center py-8 text-gray-500 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
-                    <SoftIcon name="sparkles" className="w-8 h-8 mx-auto mb-2" />
                     <p className="text-sm">{t('admin:howItWorks.noFeaturesAdded')}</p>
                   </div>
                 )}

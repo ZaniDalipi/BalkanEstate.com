@@ -27,7 +27,7 @@ export const BudgetPanel: React.FC<BudgetPanelProps> = ({ units, reference, onSh
       ref={ref}
       role="dialog"
       aria-label={t('budget.title', 'Find a home in your budget')}
-      className="max-h-[min(70vh,34rem)] w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl bg-white p-4 text-left shadow-2xl ring-1 ring-black/5"
+      className="max-h-[min(70vh,34rem)] w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl bg-white p-4 text-left shadow-lg ring-1 ring-black/5"
     >
       <div className="mb-3 flex items-start justify-between gap-2">
         <h2 className="text-base font-bold text-slate-900">{t('budget.title', 'Find a home in your budget')}</h2>

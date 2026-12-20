@@ -10,7 +10,7 @@ const PremiumUpgradeBanner: React.FC = () => {
   const { t } = useTranslation('analytics');
 
   return (
-    <div className="bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 rounded-xl p-5 text-white relative overflow-hidden">
+    <div className="bg-primary rounded-xl p-5 text-white relative overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjIiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9nPjwvc3ZnPg==')] opacity-30" />
 

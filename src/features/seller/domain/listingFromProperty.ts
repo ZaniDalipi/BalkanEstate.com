@@ -7,6 +7,8 @@ import { sanitizeFloorplanSpot } from '@/src/shared/utils/validation';
 import { getFloorPlans } from '@/src/shared/utils/floorplans';
 import { normalizeConstructionStatus } from '@/src/shared/property/construction';
 import type { FloorPlanDraft, ImageData, ListingData } from './listingForm';
+import { extraSpacesFrom } from './extraSpaces';
+import { spaceFormItemsFrom } from './spaceItems';
 
 /** Visit times a listing without its own starts from. */
 const DEFAULT_VISIT_AVAILABILITY: ListingData['visitAvailability'] = {
@@ -45,6 +47,8 @@ export const listingDataFromProperty = (seed: Property): ListingData => ({
     constructionStatus: normalizeConstructionStatus(seed.constructionStatus),
     expected_completion_year: seed.expectedCompletionYear || 0,
     parking_spots: seed.parking,
+    ...extraSpacesFrom(seed),
+    spaceItems: spaceFormItemsFrom(seed),
     specialFeatures: seed.specialFeatures || [],
     materials: seed.materials || [],
     amenities: seed.amenities || [],

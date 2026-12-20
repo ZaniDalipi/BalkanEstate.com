@@ -42,7 +42,7 @@ const TerrainPanel: React.FC<TerrainPanelProps> = ({ tool, onClose }) => {
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
       transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
       // On a phone it takes at most about half the height, so the slope map stays in view below it.
-      className={`absolute left-4 z-[1002] flex w-[min(22rem,calc(100%-2rem))] flex-col rounded-3xl ${GLASS} max-h-(--terrain-panel-max-h) max-sm:max-h-[min(52dvh,var(--terrain-panel-max-h))]`}
+      className={`absolute left-4 z-[1002] flex w-[min(22rem,calc(100%-2rem))] flex-col rounded-2xl ${GLASS} max-h-(--terrain-panel-max-h) max-sm:max-h-[min(52dvh,var(--terrain-panel-max-h))]`}
       style={{
         top: 'calc(var(--floating-search-top-pad, 8px) + 60px)',
         ['--terrain-panel-max-h' as string]: 'calc(100% - var(--floating-search-top-pad, 8px) - 140px)',

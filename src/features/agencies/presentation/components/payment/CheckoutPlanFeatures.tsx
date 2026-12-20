@@ -16,7 +16,6 @@ const CheckoutPlanFeatures: React.FC<Props> = ({ plan, finalPrice, busy, onPay }
   return (
     <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-neutral-100">
       <h2 className="text-xl font-bold text-neutral-800 mb-6 flex items-center gap-2">
-        <SoftIcon name="sparkles" className="w-7 h-7 flex-shrink-0" />
         {t('payment.whatsIncluded', "What's Included")}
       </h2>
 
@@ -56,7 +55,7 @@ const CheckoutPlanFeatures: React.FC<Props> = ({ plan, finalPrice, busy, onPay }
         <button
           onClick={onPay}
           disabled={busy}
-          className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-gradient-to-r from-primary to-primary-dark text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+          className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
         >
           {busy ? (
             <>

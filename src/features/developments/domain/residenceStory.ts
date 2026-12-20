@@ -151,9 +151,15 @@ export const residenceChapters = (has: {
 export const hasCoordinates = (d: { lat?: number; lng?: number }): boolean =>
   typeof d.lat === 'number' && typeof d.lng === 'number' && Number.isFinite(d.lat) && Number.isFinite(d.lng);
 
+/** The full-screen hero picture (tablets and up), which the contact bar stays off. */
+export const HERO_STAGE_ID = 'residence-hero';
+
 /**
  * Whether the phone contact bar shows: always, so calling or asking is one
- * tap away, except while the contact section itself is on screen.
+ * tap away, except while the contact section itself is on screen, and while
+ * the full-screen hero (a tablet) still covers the lower part of the screen:
+ * its own bar has "Call" and "View apartments", and the contact bar would sit
+ * on its availability legend.
  */
-export const contactBarVisible = (contactTop: number | null, viewportHeight: number): boolean =>
-  contactTop === null || contactTop > viewportHeight;
+export const contactBarVisible = (contactTop: number | null, viewportHeight: number, heroBottom: number | null = null): boolean =>
+  (contactTop === null || contactTop > viewportHeight) && (heroBottom === null || heroBottom < viewportHeight * 0.6);

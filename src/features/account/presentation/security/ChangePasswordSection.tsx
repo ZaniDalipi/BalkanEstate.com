@@ -4,7 +4,7 @@ import FormMessage from './FormMessage';
 import PasswordField from './PasswordField';
 import { usePasswordForm } from './usePasswordForm';
 
-const SUBMIT = 'w-full px-4 py-2 bg-primary/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-primary transition-all shadow-lg shadow-primary/20 border border-primary/30 disabled:opacity-50 disabled:cursor-not-allowed';
+const SUBMIT = 'w-full px-4 py-2 bg-primary/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-primary transition-all shadow-lg border border-primary/30 disabled:opacity-50 disabled:cursor-not-allowed';
 
 /** Change the password, or set one when the account signs in with Google or Apple only. */
 const ChangePasswordSection: React.FC = () => {

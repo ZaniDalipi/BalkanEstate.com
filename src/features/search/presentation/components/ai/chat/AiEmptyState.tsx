@@ -23,12 +23,12 @@ const AiEmptyState: React.FC<{ onSelect: (text: string) => void; onMicClick: () 
         {t('ai.assistantHint', 'Ask me anything about properties — type or use your voice')}
       </p>
       {voiceSupported && (
-        <div className="anim-chip-in mb-6" style={{ animationDelay: '300ms' }}>
-          <button onClick={onMicClick} className="group relative w-14 h-14 rounded-full bg-gradient-to-br from-primary to-blue-600 text-white flex items-center justify-center shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:scale-110 active:scale-95 transition-all duration-300">
-            <MicrophoneIcon className="w-6 h-6 group-hover:scale-110 transition-transform" />
-          </button>
-          <p className="text-[11px] text-neutral-400 mt-2 font-medium">{t('ai.tapToSpeak', 'Tap to speak')}</p>
-        </div>
+          <div className="anim-chip-in mb-6" style={{ animationDelay: '300ms' }}>
+              <button onClick={onMicClick} className="group relative w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:shadow-md active:scale-95 transition-all duration-300">
+                  <MicrophoneIcon className="w-6 h-6 transition-transform" />
+              </button>
+              <p className="text-[11px] text-neutral-400 mt-2 font-medium">{t('ai.tapToSpeak', 'Tap to speak')}</p>
+          </div>
       )}
       <div className="flex flex-wrap justify-center gap-2 max-w-sm">
         {suggestions.map((text, i) => (

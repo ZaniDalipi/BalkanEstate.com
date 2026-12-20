@@ -9,6 +9,8 @@ interface ResidencePhotoStripProps {
   /** Cover first, then the gallery (see residencePhotos). */
   photos: string[];
   className?: string;
+  /** The development, so its external photos can be reimagined. */
+  developmentId?: string;
 }
 
 /**
@@ -16,7 +18,7 @@ interface ResidencePhotoStripProps {
  * the full-screen viewer on that photo. Phones get this instead of a "Photos (N)"
  * button, so the photos are visible without hunting for them.
  */
-export const ResidencePhotoStrip: React.FC<ResidencePhotoStripProps> = ({ photos, className }) => {
+export const ResidencePhotoStrip: React.FC<ResidencePhotoStripProps> = ({ photos, className , developmentId }) => {
   const { t } = useTranslation('developments');
   const [openAt, setOpenAt] = useState<number | null>(null);
   if (photos.length < 2) return null;
@@ -52,7 +54,7 @@ export const ResidencePhotoStrip: React.FC<ResidencePhotoStripProps> = ({ photos
           </li>
         ))}
       </ul>
-      {openAt !== null && <ResidencePhotoViewer photos={photos} start={openAt} onClose={() => setOpenAt(null)} />}
+      {openAt !== null && <ResidencePhotoViewer photos={photos} developmentId={developmentId} start={openAt} onClose={() => setOpenAt(null)} />}
     </>
   );
 };

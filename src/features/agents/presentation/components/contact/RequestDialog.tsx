@@ -22,7 +22,7 @@ const RequestDialog: React.FC<Props> = ({ title, onClose, children }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto dialog-fit"
+        className="bg-white rounded-2xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto dialog-fit"
       >
         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
           <h3 id={titleId} className="text-xl font-bold text-gray-900">{title}</h3>

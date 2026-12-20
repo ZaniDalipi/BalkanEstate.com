@@ -12,6 +12,8 @@ interface ResidenceGalleryProps {
   /** Cover first, then the gallery (see residencePhotos). */
   photos: string[];
   index: string;
+  /** The development, so its external photos can be reimagined. */
+  developmentId?: string;
 }
 
 /** Tiles shown on wide screens; the last one says how many more there are. */
@@ -30,7 +32,7 @@ const MOSAIC: Record<number, { grid: string; tiles: string[] }> = {
  * the last); on phones a row to swipe. Every photo opens the full-screen
  * viewer at that photo.
  */
-export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, index }) => {
+export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, index, developmentId }) => {
   const { t } = useTranslation('developments');
   const [open, setOpen] = useState<number | null>(null);
   if (photos.length < 2) return null;
@@ -52,7 +54,7 @@ export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, inde
       <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:hidden">
         {photos.map((url, i) => (
           <li key={url} className="w-[85%] shrink-0 snap-center">
-            <button type="button" onClick={() => setOpen(i)} aria-label={label(i)} className="block aspect-[4/3] w-full overflow-hidden rounded-3xl bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" onClick={() => setOpen(i)} aria-label={label(i)} className="block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <img src={optimizeImageUrl(url, { width: 800 })} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </button>
           </li>
@@ -69,7 +71,7 @@ export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, inde
               type="button"
               onClick={() => setOpen(i)}
               aria-label={more ? t('gallery.showAll', { n: photos.length, defaultValue: 'Photos ({{n}})' }) : label(i)}
-              className={cn('group relative overflow-hidden rounded-3xl bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2', mosaic.tiles[i])}
+              className={cn('group relative overflow-hidden rounded-2xl bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2', mosaic.tiles[i])}
             >
               <img
                 src={optimizeImageUrl(url, { width: i === 0 ? 1280 : 640 })}
@@ -78,7 +80,7 @@ export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, inde
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none"
               />
               {more && (
                 <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-slate-950/55 text-white backdrop-blur-[2px]">
@@ -91,7 +93,7 @@ export const ResidenceGallery: React.FC<ResidenceGalleryProps> = ({ photos, inde
         })}
       </Reveal>
 
-      {open !== null && <ResidencePhotoViewer photos={photos} start={open} onClose={() => setOpen(null)} />}
+      {open !== null && <ResidencePhotoViewer photos={photos} developmentId={developmentId} start={open} onClose={() => setOpen(null)} />}
     </section>
   );
 };

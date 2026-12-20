@@ -19,18 +19,18 @@ interface Props {
 const ConfirmAgencyView: React.FC<Props> = ({ agency, error, successMessage, busy, onBack, onCreate }) => {
   const { t } = useTranslation(['agencies', 'common']);
   return (
-    <div className="min-h-screen" style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #eef2ff 100%)' }}>
+    <div className="min-h-screen" style={{ background: '#f8fafc' }}>
       {/* Header */}
       <div
         className="relative overflow-hidden py-12 sm:py-16 landscape:py-6"
-        style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%)' }}
+        style={{ background: '#0f172a' }}
       >
         <div
-          className="absolute rounded-full blur-3xl animate-pulse"
+          className="absolute rounded-full blur-3xl "
           style={{ top: 40, left: '10%', width: 288, height: 288, background: 'rgba(245,158,11,0.18)' }}
         />
         <div
-          className="absolute rounded-full blur-3xl animate-pulse"
+          className="absolute rounded-full blur-3xl "
           style={{ bottom: 40, right: '10%', width: 384, height: 384, background: 'rgba(249,115,22,0.15)', animationDelay: '1s' }}
         />
         <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -43,12 +43,12 @@ const ConfirmAgencyView: React.FC<Props> = ({ agency, error, successMessage, bus
             <span>{t('payment.backToDetails', 'Back to Agency Details')}</span>
           </button>
           <div
-            className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl"
+            className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg"
             style={{ background: 'rgba(255,255,255,0.95)' }}
           >
             <SoftIcon name="building" className="w-16 h-16" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white mb-4 landscape:text-2xl">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 landscape:text-2xl">
             {t('confirm.title', 'Create Your Agency')}
           </h1>
           <p className="text-lg" style={{ color: 'rgba(255,255,255,0.7)' }}>
@@ -74,7 +74,7 @@ const ConfirmAgencyView: React.FC<Props> = ({ agency, error, successMessage, bus
 
             <PendingAgencyPreview agency={agency} />
             {/* Enterprise benefits reminder */}
-            <div className="rounded-xl p-4 mb-6 border border-slate-700" style={{ background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)' }}>
+            <div className="rounded-xl p-4 mb-6 border border-slate-700" style={{ background: '#1e293b' }}>
               <p className="text-amber-400 font-semibold text-sm mb-2">{t('agencies:ui.agencyPaymentPage.enterprisePlanActive', '✓ Enterprise Plan Active')}</p>
               <ul className="text-slate-300 text-sm space-y-1">
                 <li>{t('agencies:ui.agencyPaymentPage.n5AgentRegistrationCodesWill', '• 5 agent registration codes will be emailed to you')}</li>
@@ -104,7 +104,7 @@ const ConfirmAgencyView: React.FC<Props> = ({ agency, error, successMessage, bus
                 onClick={onCreate}
                 disabled={busy}
                 className="flex-1 px-6 py-3 text-white rounded-xl font-semibold transition-all shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)' }}
+                style={{ background: '#0252CD' }}
               >
                 {busy ? (
                   <span className="flex items-center justify-center gap-2">

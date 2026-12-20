@@ -13,6 +13,8 @@ import SearchListPanel from '../components/page/SearchListPanel';
 import SearchMapPanel from '../components/page/SearchMapPanel';
 import SearchSeo, { SearchProgressBar } from '../components/page/SearchSeo';
 import ViewToggle from '../components/page/ViewToggle';
+import QuickFilterBar from '../components/quickFilters/QuickFilterBar';
+import { SALE_QUICK_TYPES } from '../../domain/quickFilters/quickFilterTypes';
 
 interface SearchPageProps {
   onToggleSidebar: () => void;
@@ -94,6 +96,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
           mapProps={mapProps}
           isLoading={s.isLoadingProperties}
           dockSearch={locationBar}
+          dockExtras={<QuickFilterBar filters={filters} onFiltersChange={s.handleFiltersPatch} onResetAll={s.handleResetFilters} resultCount={s.isLoadingProperties ? null : s.listProperties.length} propertyTypes={SALE_QUICK_TYPES} />}
           onReset={s.handleResetFilters}
           onToggleCollapse={panels.listCollapse.toggle}
           listCount={s.listProperties.length}

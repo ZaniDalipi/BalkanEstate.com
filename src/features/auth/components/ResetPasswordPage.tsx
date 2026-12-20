@@ -182,8 +182,8 @@ const ResetPasswordPage: React.FC = () => {
 
     if (success) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10 p-4" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 1rem)' }}>
-                <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+            <div className="min-h-screen flex items-center justify-center bg-primary/5 p-4" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 1rem)' }}>
+                <div className="max-w-md w-full bg-white rounded-2xl shadow-md p-8">
                     <div className="flex justify-center mb-6">
                         <LogoIcon className="w-12 h-12" />
                     </div>
@@ -203,8 +203,8 @@ const ResetPasswordPage: React.FC = () => {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10 p-4" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 1rem)' }}>
-            <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+        <div className="min-h-screen flex items-center justify-center bg-primary/5 p-4" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 1rem)' }}>
+            <div className="max-w-md w-full bg-white rounded-2xl shadow-md p-8">
                 <div className="flex justify-center mb-6">
                     <LogoIcon className="w-12 h-12" />
                 </div>

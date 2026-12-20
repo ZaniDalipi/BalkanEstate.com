@@ -21,6 +21,8 @@ const SearchMapPanel: React.FC<{
   isLoading: boolean;
   /** Split view: the search box for the map when the list is folded away. */
   dockSearch: React.ReactNode;
+  /** Split view: the quick filters beside the map's search box. */
+  dockExtras?: React.ReactNode;
   onReset: () => void;
   onToggleCollapse: () => void;
   listCount: number;
@@ -34,7 +36,7 @@ const SearchMapPanel: React.FC<{
     </div>
     {p.showSplitView && (
       <>
-        <MapSearchDock shown={p.collapsed} onReset={p.onReset}>{p.dockSearch}</MapSearchDock>
+        <MapSearchDock shown={p.collapsed} onReset={p.onReset} extras={p.dockExtras}>{p.dockSearch}</MapSearchDock>
         <ListCollapseTab collapsed={p.collapsed} onToggle={p.onToggleCollapse} count={p.isLoading ? null : p.listCount} />
       </>
     )}

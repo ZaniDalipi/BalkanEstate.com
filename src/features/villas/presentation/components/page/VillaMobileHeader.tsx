@@ -53,7 +53,7 @@ const VillaMobileHeader: React.FC<VillaMobileHeaderProps> = ({ search, headerRef
                     <div className="pointer-events-auto w-full space-y-1.5">
                         {/* Search pill bar */}
                         <div
-                            className="w-full bg-white/60 backdrop-blur-xl rounded-full p-1 flex items-center gap-0.5 sm:gap-1 border border-white/40"
+                            className="w-full bg-white/60 backdrop-blur-md rounded-full p-1 flex items-center gap-0.5 sm:gap-1 border border-white/40"
                             style={{ boxShadow: '0 8px 32px rgba(31, 38, 135, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.3)' }}
                         >
                             <button

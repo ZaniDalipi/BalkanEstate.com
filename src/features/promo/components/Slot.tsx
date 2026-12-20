@@ -133,7 +133,7 @@ const AdSlot: React.FC<AdSlotProps> = ({
 
   // Highlight ring shown around every slot while in preview mode.
   const previewWrap: React.CSSProperties = preview.active
-    ? { outline: '3px solid #6366f1', outlineOffset: 4, borderRadius: 14, position: 'relative' }
+    ? { outline: '3px solid #0252CD', outlineOffset: 4, borderRadius: 14, position: 'relative' }
     : {};
 
   const baseBoxStyle: React.CSSProperties = {
@@ -211,38 +211,15 @@ const AdSlot: React.FC<AdSlotProps> = ({
             overflow: 'visible',
             cursor: 'pointer',
             textDecoration: 'none',
-            border: '2px dashed rgba(79,70,229,0.35)',
-            backgroundColor: '#eef2ff',
-            // Layered: diagonal "ad space" stripes over a soft indigo→violet gradient.
-            backgroundImage:
-              'repeating-linear-gradient(45deg, rgba(79,70,229,0.07) 0px, rgba(79,70,229,0.07) 12px, transparent 12px, transparent 24px), linear-gradient(135deg, #eef2ff 0%, #faf5ff 55%, #eef2ff 100%)',
-            color: '#6366f1',
+            border: '1px solid rgba(60,60,67,0.18)',
+            backgroundColor: '#f2f2f7',
+            color: '#0252CD',
           }}
         >
-          {/* Icon badge */}
-          <span
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: isTall ? 34 : 30,
-              height: isTall ? 34 : 30,
-              borderRadius: '9999px',
-              background: 'rgba(255,255,255,0.85)',
-              boxShadow: '0 2px 6px rgba(79,70,229,0.18)',
-              marginBottom: 2,
-            }}
-          >
-            <svg width={isTall ? 18 : 16} height={isTall ? 18 : 16} viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 11l14-7v16L3 13v-2z" />
-              <path d="M7 12v5a2 2 0 0 0 2 2h1" />
-              <path d="M17 9a3 3 0 0 1 0 6" />
-            </svg>
-          </span>
-          <span style={{ fontWeight: 800, fontSize: isTall ? 15 : 17, color: '#4338ca', letterSpacing: '0.01em' }}>
+          <span style={{ fontWeight: 600, fontSize: isTall ? 15 : 17, color: '#1c1c1e' }}>
             {t('ads.yourAdHere', 'Your Ad Here')}
           </span>
-          <span style={{ fontSize: 11, fontWeight: 500, color: '#6366f1' }}>
+          <span style={{ fontSize: 11, fontWeight: 500, color: '#6e6e73' }}>
             {t('ads.advertiseWithUs', 'Advertise with us')}
           </span>
           <span
@@ -251,7 +228,7 @@ const AdSlot: React.FC<AdSlotProps> = ({
               fontSize: 10,
               fontWeight: 700,
               color: '#fff',
-              background: '#4f46e5',
+              background: '#0252CD',
               padding: '3px 10px',
               borderRadius: 9999,
             }}

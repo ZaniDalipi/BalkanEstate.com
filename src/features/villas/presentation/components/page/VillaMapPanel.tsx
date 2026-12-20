@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LazyMap as MapComponent } from '@/src/features/map';
-import { ListCollapseTab, MapSearchDock, splitMapPanelClass, type useSplitPanels } from '@/src/features/search';
+import { ListCollapseTab, MapSearchDock, QuickFilterBar, splitMapPanelClass, type useSplitPanels } from '@/src/features/search';
 import VillaLocationBar from '../VillaLocationBar';
 import type { VillaSearchState } from './villaPageTypes';
 
@@ -20,7 +20,7 @@ interface VillaMapPanelProps {
  */
 const VillaMapPanel: React.FC<VillaMapPanelProps> = ({ search, showViewToggle, listCollapse, mountMap, mapProps }) => {
     const { t } = useTranslation(['villas', 'search', 'common']);
-    const { mobileView, handleResetFilters, filters, villaProperties, handleFilterChange, handleSuggestionClick, handleSearch, isLoading, listProperties, listingMode } = search;
+    const { mobileView, handleResetFilters, filters, villaProperties, handleFilterChange, handleFiltersPatch, handleSuggestionClick, handleSearch, isLoading, listProperties, listingMode } = search;
 
     return (
         <>
@@ -36,7 +36,11 @@ const VillaMapPanel: React.FC<VillaMapPanelProps> = ({ search, showViewToggle, l
                 {!showViewToggle && (
                     <>
                         {/* The search box is in the list's header: folded away, the map gets its own. */}
-                        <MapSearchDock shown={listCollapse.collapsed} onReset={handleResetFilters}>
+                        <MapSearchDock
+                            shown={listCollapse.collapsed}
+                            onReset={handleResetFilters}
+                            extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={null} />}
+                        >
                             <div className="flex-1 min-w-0">
                                 <VillaLocationBar
                                     query={filters.query}

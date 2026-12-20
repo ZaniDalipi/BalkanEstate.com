@@ -20,7 +20,7 @@ const FooterCityscape: React.FC = () => {
     return (
         <div
             ref={ref}
-            className={`relative w-full h-[100px] sm:h-[120px] md:h-[140px] overflow-hidden${offscreen ? ' decorative-offscreen' : ''}`}>
+            className={`relative w-full h-[100px] @xl:h-[120px] @3xl:h-[140px] overflow-hidden${offscreen ? ' decorative-offscreen' : ''}`}>
             {/* Gradient sky */}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-indigo-950 to-transparent" />
 
@@ -52,30 +52,10 @@ const FooterCityscape: React.FC = () => {
                             className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20 hover:bg-white/20 transition-colors flex-shrink-0"
                         >
                             <span className="text-lg">{country.flag}</span>
-                            <span className="text-[10px] font-medium text-white/80 hidden sm:inline">{country.code}</span>
+                            <span className="text-[10px] font-medium text-white/80 hidden @xl:inline">{country.code}</span>
                         </div>
                     ))}
                 </div>
-            </div>
-
-            {/* AI Sparkles floating */}
-            <div className="absolute inset-0 pointer-events-none">
-                {[...Array(8)].map((_, i) => (
-                    <div
-                        key={`sparkle-${i}`}
-                        className="absolute animate-float-sparkle"
-                        style={{
-                            left: `${10 + i * 12}%`,
-                            top: `${20 + (i % 3) * 15}%`,
-                            animationDelay: `${i * 0.5}s`,
-                            animationDuration: `${4 + i * 0.5}s`,
-                        }}
-                    >
-                        <svg className="w-3 h-3 text-primary/60" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                        </svg>
-                    </div>
-                ))}
             </div>
 
             {/* Landmark Buildings - Balkan inspired */}
@@ -184,7 +164,7 @@ const FooterCityscape: React.FC = () => {
                 </div>
 
                 {/* Romanian Castle Style */}
-                <div className="relative building-hover hidden sm:block" style={{ height: '70px', width: '40px' }}>
+                <div className="relative building-hover hidden @xl:block" style={{ height: '70px', width: '40px' }}>
                     <div className="absolute bottom-0 w-full h-[50px] bg-gradient-to-b from-purple-400 to-purple-700 shadow-lg">
                         <div className="absolute top-1 left-1/2 -translate-x-1/2 text-[8px]">🇷🇴</div>
                         {[...Array(4)].map((_, floor) => (
@@ -218,7 +198,7 @@ const FooterCityscape: React.FC = () => {
                                 <line x1="15" y1="24" x2="20" y2="36" stroke="#FFF" strokeWidth="3" strokeLinecap="round" className="leg-right" />
                             </g>
                         </svg>
-                        <span className="absolute -top-1 -right-2 text-[10px] animate-bounce" style={{ animationDuration: '2s' }}>🇦🇱</span>
+                        <span className="absolute -top-1 -right-2 text-[10px] " style={{ animationDuration: '2s' }}>🇦🇱</span>
                     </div>
                 </div>
 
@@ -233,7 +213,7 @@ const FooterCityscape: React.FC = () => {
                                 <line x1="15" y1="24" x2="20" y2="36" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" className="leg-right" />
                             </g>
                         </svg>
-                        <span className="absolute -top-1 -right-2 text-[10px] animate-bounce" style={{ animationDuration: '2.2s' }}>🇷🇸</span>
+                        <span className="absolute -top-1 -right-2 text-[10px] " style={{ animationDuration: '2.2s' }}>🇷🇸</span>
                     </div>
                 </div>
 
@@ -248,7 +228,7 @@ const FooterCityscape: React.FC = () => {
                                 <line x1="15" y1="24" x2="20" y2="36" stroke="#60A5FA" strokeWidth="3" strokeLinecap="round" className="leg-right" />
                             </g>
                         </svg>
-                        <span className="absolute -top-1 -right-2 text-[10px] animate-bounce" style={{ animationDuration: '1.8s' }}>🇬🇷</span>
+                        <span className="absolute -top-1 -right-2 text-[10px] " style={{ animationDuration: '1.8s' }}>🇬🇷</span>
                     </div>
                 </div>
             </div>

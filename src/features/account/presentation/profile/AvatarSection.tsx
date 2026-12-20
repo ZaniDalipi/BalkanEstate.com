@@ -46,7 +46,7 @@ const AvatarSection: React.FC<Props> = ({ formData, preview, uploading, onSaveAv
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary transition-all border border-primary/30"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg hover:bg-primary transition-all border border-primary/30"
           >
             <SoftIcon name="pencil" className="w-5 h-5" />
             {t('profile.customizeAvatar', 'Customize Avatar')}

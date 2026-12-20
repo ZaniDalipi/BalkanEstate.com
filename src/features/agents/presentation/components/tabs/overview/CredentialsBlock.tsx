@@ -22,7 +22,7 @@ const CredentialsBlock: React.FC<Props> = ({ agent, credentials }) => {
         <div className="space-y-4">
             {/* Licensed Real Estate Agent — only show when license is verified */}
             {agent.licenseVerified && agent.licenseNumber && (
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-5">
+            <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-5">
                 <div className="flex items-start gap-4">
                     <SoftIcon name="shield" className="w-12 h-12 flex-shrink-0" />
                     <div className="flex-1">

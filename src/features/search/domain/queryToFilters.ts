@@ -41,6 +41,8 @@ export const intentFilterKeys = (intent: QueryIntent): (keyof Filters)[] => {
   if (intent.hasPool) keys.push('hasPool');
   if (intent.hasGarden) keys.push('hasGarden');
   if (intent.hasBalcony) keys.push('hasBalcony');
+  if (intent.hasTerrace) keys.push('hasTerrace');
+  if (intent.hasBasement) keys.push('hasBasement');
   if (intent.hasParking) keys.push('minParking');
   if (intent.furnished) keys.push('furnishing');
   if (intent.seaView) keys.push('viewType');
@@ -78,6 +80,8 @@ export const applyQueryToFilters = (filters: Filters, query: string): AppliedQue
   if (intent.hasPool) next.hasPool = true;
   if (intent.hasGarden) next.hasGarden = true;
   if (intent.hasBalcony) next.hasBalcony = true;
+  if (intent.hasTerrace) next.hasTerrace = true;
+  if (intent.hasBasement) next.hasBasement = true;
   // "with parking" is a request for at least one space, not for a flag.
   if (intent.hasParking) next.minParking = Math.max(1, filters.minParking ?? 0);
   if (intent.furnished) next.furnishing = 'furnished';

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { initialFilters, type Filters, type SearchPageState } from '@/types';
-import { applyFilterChange } from '@/utils/bedroomFilter';
+import { applyFilterChange, applyFilterPatch } from '@/utils/bedroomFilter';
 import { countryBox, countryFlyTarget } from '../../../domain/countryTargets';
 import { serializeBox, type FlyTarget } from '../../../domain/mapBounds';
 
@@ -62,6 +62,12 @@ export function useSearchFilters({
         updateSearchPageState({ filters: next, activeFilters: next });
     }, [filters, updateSearchPageState, setFlyToTarget]);
 
+    /** Several filters changed together (a price range), run as one search. */
+    const handleFiltersPatch = useCallback((patch: Partial<Filters>) => {
+        const next = applyFilterPatch(filters, patch);
+        updateSearchPageState({ filters: next, activeFilters: next });
+    }, [filters, updateSearchPageState]);
+
     const handleLocalFilterChange = useCallback(<K extends keyof Filters>(name: K, value: Filters[K]) => {
         setLocalFilters(prev => applyFilterChange(prev, name, value));
     }, []);
@@ -87,6 +93,6 @@ export function useSearchFilters({
     }, [localFilters, updateSearchPageState]);
 
     return {
-        localFilters, handleFilterChange, handleLocalFilterChange, handleResetFilters, handleSortChange, handleApplyFiltersFromModal,
+        localFilters, handleFilterChange, handleFiltersPatch, handleLocalFilterChange, handleResetFilters, handleSortChange, handleApplyFiltersFromModal,
     };
 }

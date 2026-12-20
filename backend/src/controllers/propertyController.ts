@@ -46,6 +46,7 @@ import { getObjectIdParam, getParam } from '../utils/validateParams';
 import { renewListing, reassignListingRole, isListingRole, RENEW_COOLDOWN_HOURS } from '../services/listingQuickActionsService';
 import { respondIfValidationError } from '../middleware/propertyValidation';
 import { TYPE_ATTRIBUTES } from '../config/typeAttributes';
+import { parseSpaceItems, spaceItemTotals } from '../services/listingAttributes/spaceItems';
 import {
   AREA_RADII_KM,
   MIN_NEIGHBOURS,
@@ -657,6 +658,12 @@ export const createProperty = async (
       res.status(400).json({ message: 'Validation failed', errors: [{ field: 'auction', message: auctionInput.error }] });
       return;
     }
+    // Optional named balconies, terraces, basement rooms and parking spots.
+    const spaceItemsInput = parseSpaceItems(req.body.spaceItems);
+    if (spaceItemsInput.ok === false) {
+      res.status(400).json({ message: 'Validation failed', errors: [{ field: 'spaceItems', message: spaceItemsInput.error }] });
+      return;
+    }
 
     // **CRITICAL: Verify subscription status from database - this is the source of truth**
     const Subscription = (await import('../models/Subscription')).default;
@@ -993,6 +1000,11 @@ export const createProperty = async (
         sanitizedBody[field] = req.body[field];
       }
     }
+    // The counts and areas follow the named spaces when those were sent.
+    if (spaceItemsInput.value !== undefined) {
+      sanitizedBody.spaceItems = spaceItemsInput.value;
+      Object.assign(sanitizedBody, spaceItemTotals(spaceItemsInput.value));
+    }
 
     const propertyData = {
       ...sanitizedBody,
@@ -1261,6 +1273,11 @@ export const updateProperty = async (
       res.status(400).json({ message: 'Validation failed', errors: [{ field: 'auction', message: auctionInput.error }] });
       return;
     }
+    const spaceItemsInput = parseSpaceItems(req.body.spaceItems);
+    if (spaceItemsInput.ok === false) {
+      res.status(400).json({ message: 'Validation failed', errors: [{ field: 'spaceItems', message: spaceItemsInput.error }] });
+      return;
+    }
     if (auctionInput.value === null) {
       property.auction = undefined;
     } else if (auctionInput.value) {
@@ -1317,6 +1334,14 @@ export const updateProperty = async (
         updatedFields.push(field);
       }
     });
+
+    // Named spaces replace the stored ones, and their counts and areas follow.
+    if (spaceItemsInput.value !== undefined) {
+      const totals = spaceItemTotals(spaceItemsInput.value);
+      property.set('spaceItems', spaceItemsInput.value);
+      Object.entries(totals).forEach(([field, value]) => property.set(field, value));
+      updatedFields.push('spaceItems', ...Object.keys(totals));
+    }
 
     // A property edited into a luxury villa needs a curation status too.
     // Without this it stays absent, and because the public villa filter uses

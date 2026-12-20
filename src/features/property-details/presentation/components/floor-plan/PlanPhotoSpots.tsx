@@ -43,7 +43,7 @@ const PlanPhotoSpots: React.FC<Props> = ({ photos, floor, activeIndex, onJump })
                       <PhotoSpotSquare angle={spot.angle} active={isActive} size={isActive ? 16 : 14} coneLength={72} />
                   </span>
                   {/* Hover preview of the photo */}
-                  <span className="pointer-events-none absolute left-1/2 bottom-full mb-3 -translate-x-1/2 hidden group-hover:block group-focus-visible:block w-44 rounded-md overflow-hidden shadow-2xl ring-2 ring-white bg-black">
+                  <span className="pointer-events-none absolute left-1/2 bottom-full mb-3 -translate-x-1/2 hidden group-hover:block group-focus-visible:block w-44 rounded-md overflow-hidden shadow-lg ring-2 ring-white bg-black">
                       <img
                           src={optimizeImageUrl(photo.url, { width: 360, quality: 'auto' }) || photo.url}
                           alt=""

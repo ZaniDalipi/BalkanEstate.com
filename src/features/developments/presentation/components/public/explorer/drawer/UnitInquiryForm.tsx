@@ -38,7 +38,7 @@ export const UnitInquiryForm: React.FC<UnitInquiryFormProps> = ({ slug, unitId, 
 
   if (mutation.isSuccess) {
     return (
-      <div role="status" className="thumb-glass thumb-glass--flat relative flex items-start gap-3 rounded-[24px] p-5 text-sm text-emerald-800">
+      <div role="status" className="thumb-glass thumb-glass--flat relative flex items-start gap-3 rounded-2xl p-5 text-sm text-emerald-800">
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
         {t('explorer.inquiry.success', 'Thank you — your inquiry was sent. The developer will get back to you soon.')}
       </div>
@@ -67,7 +67,7 @@ export const UnitInquiryForm: React.FC<UnitInquiryFormProps> = ({ slug, unitId, 
   );
 
   return (
-    <form onSubmit={submit} noValidate className="thumb-glass thumb-glass--flat relative space-y-3.5 rounded-[24px] p-5" aria-label={t('explorer.inquiry.heading', 'Ask about this apartment')}>
+    <form onSubmit={submit} noValidate className="thumb-glass thumb-glass--flat relative space-y-3.5 rounded-2xl p-5" aria-label={t('explorer.inquiry.heading', 'Ask about this apartment')}>
       <h3 className="text-lg font-bold tracking-tight text-slate-900">{t('explorer.inquiry.heading', 'Ask about this apartment')}</h3>
       {field('name', t('explorer.inquiry.name', 'Name'), <input className={input} value={values.name} onChange={set('name')} autoComplete="name" maxLength={100} />)}
       {field('email', t('explorer.inquiry.email', 'Email'), <input className={input} type="email" value={values.email} onChange={set('email')} autoComplete="email" maxLength={254} />)}

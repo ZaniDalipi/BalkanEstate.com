@@ -1,6 +1,6 @@
 import type { Plan, ProductData } from './subscriptionTypes';
 
-const GREY = 'linear-gradient(135deg, #9ca3af 0%, #6b7280 100%)';
+const GREY = '#6b7280';
 
 /** The free plan (not in the products collection). */
 export const FREE_PLAN: Plan = {
@@ -32,7 +32,7 @@ export const AGENCY_AGENT_PLAN: Plan = {
   periodMonths: 1,
   features: ['30 active listings per month', 'Unlimited saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
   listingLimit: 30,
-  color: 'linear-gradient(135deg, #10b981 0%, #0d9488 100%)',
+  color: '#0d9488',
   tier: 2,
   badge: 'Agency Member',
   badgeColor: 'emerald',
@@ -68,14 +68,14 @@ const LISTING_LIMITS: Record<string, number> = {
 /** Card colours by product id (inline styles, so Tailwind cannot purge them). */
 const PLAN_COLORS: Record<string, string> = {
   free: GREY,
-  buyer_monthly: 'linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%)',
-  buyer_pro_monthly: 'linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%)',
-  buyer_pro_yearly: 'linear-gradient(135deg, #6366f1 0%, #9333ea 100%)',
-  seller_pro_monthly: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-  seller_pro_yearly: 'linear-gradient(135deg, #a855f7 0%, #9333ea 100%)',
-  seller_enterprise_yearly: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',
-  agency_yearly: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',
-  agency_agent_yearly: 'linear-gradient(135deg, #10b981 0%, #0d9488 100%)',
+  buyer_monthly: '#0252CD',
+  buyer_pro_monthly: '#0252CD',
+  buyer_pro_yearly: '#0252CD',
+  seller_pro_monthly: '#0252CD',
+  seller_pro_yearly: '#0252CD',
+  seller_enterprise_yearly: '#ea580c',
+  agency_yearly: '#ea580c',
+  agency_agent_yearly: '#0d9488',
 };
 
 /** Plan tiers by product id: 0 free, 1 pro monthly, 2 pro yearly / agency agent, 3 enterprise. */

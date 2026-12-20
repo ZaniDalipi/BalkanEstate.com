@@ -24,6 +24,8 @@ const EXAMPLE_BASE: Filters = {
     viewType: 'any',
     energyRating: 'any',
     hasBalcony: null,
+    hasTerrace: null,
+    hasBasement: null,
     hasGarden: null,
     hasElevator: null,
     hasSecurity: null,

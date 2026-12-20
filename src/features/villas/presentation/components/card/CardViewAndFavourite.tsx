@@ -45,7 +45,7 @@ const CardViewAndFavourite: React.FC<Props> = (props) => {
                 aria-pressed={isFavorited}
                 className={`villa-fav-btn w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-full transition-all duration-200 shadow-lg focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none active:scale-90 ${
                     isFavorited
-                        ? 'bg-red-500 text-white shadow-red-500/30'
+                        ? 'bg-red-500 text-white  '
                         : 'bg-black/30 backdrop-blur-sm text-white border border-white/20 hover:border-white/40'
                 }`}
             >

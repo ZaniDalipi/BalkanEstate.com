@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { ArrowPathIcon } from '@/constants';
 import { searchDockMotion } from './tabMotion';
+import { useDockHeight } from './useDockHeight';
 
 interface MapSearchDockProps {
     /** The list, and the search box in its header, is folded away. */
@@ -11,6 +12,8 @@ interface MapSearchDockProps {
     children: React.ReactNode;
     /** The page's own Reset Filters: clears the query, filters and drawn area. */
     onReset: () => void;
+    /** Shown beside the pill, e.g. the page's quick filters; wraps below it when the map is narrow. */
+    extras?: React.ReactNode;
 }
 
 /**
@@ -31,26 +34,29 @@ interface MapSearchDockProps {
  * Reset sits at the pill's end and runs the page's own Reset Filters, so
  * starting over never needs the list back either.
  */
-const MapSearchDock: React.FC<MapSearchDockProps> = ({ shown, children, onReset }) => {
+const MapSearchDock: React.FC<MapSearchDockProps> = ({ shown, children, onReset, extras }) => {
     const { t } = useTranslation(['search']);
     const reduceMotion = useReducedMotion() ?? false;
     const dock = searchDockMotion(reduceMotion);
+    const dockRef = useRef<HTMLDivElement>(null);
+    useDockHeight(dockRef, shown);
 
     return (
         <AnimatePresence initial={false}>
             {shown && (
                 <motion.div
                     key="map-search-dock"
+                    ref={dockRef}
                     data-map-overlay
                     role="search"
                     aria-label={t('search:listPanel.mapSearch', 'Search on the map')}
-                    className="pointer-events-none absolute left-0 right-0 top-3 z-[1004] flex pl-4"
+                    className="pointer-events-none absolute left-0 right-0 top-3 z-[1004] flex flex-wrap items-start gap-2 pl-4"
                     style={{ paddingRight: 'max(1rem, var(--floating-header-w, 0px))', transformOrigin: 'top left' }}
                     initial={dock.initial}
                     animate={dock.animate}
                     exit={dock.exit}
                 >
-                    <div className="pointer-events-auto flex min-h-12 w-full max-w-md items-center rounded-full border border-white/70 bg-white/90 p-1 shadow-[0_8px_32px_rgba(15,23,42,0.18)] backdrop-blur-xl">
+                    <div className="pointer-events-auto flex min-h-12 min-w-[18rem] max-w-md flex-1 items-center rounded-full border border-white/70 bg-white/90 p-1 shadow-[0_8px_32px_rgba(15,23,42,0.18)] backdrop-blur-md">
                         {children}
                         <span aria-hidden="true" className="mx-1 h-6 w-px flex-shrink-0 bg-neutral-200" />
                         <button
@@ -64,6 +70,7 @@ const MapSearchDock: React.FC<MapSearchDockProps> = ({ shown, children, onReset 
                             <span>{t('search:map.reset', 'Reset')}</span>
                         </button>
                     </div>
+                    {extras}
                 </motion.div>
             )}
         </AnimatePresence>

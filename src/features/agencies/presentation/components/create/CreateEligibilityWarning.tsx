@@ -25,7 +25,7 @@ const CreateEligibilityWarning: React.FC<{ reason?: string; isUserAgent: boolean
                 onClick={() => {
                   navigate(paths.account('profile'));
                 }}
-                className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold rounded-lg hover:from-amber-600 hover:to-orange-600 transition-all"
+                className="px-4 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-all"
               >
                 {t('create.becomeAgent', 'Become an Agent First')}
               </button>
@@ -35,7 +35,7 @@ const CreateEligibilityWarning: React.FC<{ reason?: string; isUserAgent: boolean
                 onClick={() => {
                   navigate(paths.pricing());
                 }}
-                className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold rounded-lg hover:from-amber-600 hover:to-orange-600 transition-all"
+                className="px-4 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-all"
               >
                 {t('create.upgradeToPro', 'Upgrade to Pro')}
               </button>

@@ -115,6 +115,7 @@ import sitemapRoutes from './routes/sitemapRoutes';
 import viewStatsRoutes from './routes/viewStatsRoutes';
 import notificationRoutes from './routes/notificationRoutes';
 import propertyValuationRoutes from './routes/propertyValuationRoutes';
+import { valuationV2Router, sellerRequestRouter, referralRouter } from './modules/valuation';
 import inquiryRoutes from './routes/inquiryRoutes';
 import viewingRoutes from './routes/viewingRoutes';
 import openHouseRoutes from './routes/openHouseRoutes';
@@ -308,6 +309,14 @@ const healthHandler = (_req: Request, res: Response) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
+    // Which build is running, so a deploy can be checked from outside.
+    commit: (
+      process.env.RENDER_GIT_COMMIT ||
+      process.env.RAILWAY_GIT_COMMIT_SHA ||
+      process.env.SOURCE_COMMIT ||
+      process.env.GIT_COMMIT ||
+      'unknown'
+    ).slice(0, 7),
   });
 };
 app.get('/health', healthHandler);
@@ -396,6 +405,10 @@ app.use('/api/license', licenseRoutes); // Agent license verification
 app.use('/api/credentials', credentialRoutes); // Agent credentials management
 app.use('/api/view-stats', viewStatsRoutes); // View statistics tracking
 app.use('/api/notifications', notificationRoutes); // User notifications
+// Valuation V2 (feature-flagged per market) — mounted before V1 so /v2 is never read as a V1 id.
+app.use('/api/valuations/v2', valuationV2Router);
+app.use('/api/seller-requests', sellerRequestRouter);
+app.use('/api/referrals', referralRouter);
 app.use('/api/valuations', aiRateLimiter, propertyValuationRoutes); // AI-powered - rate limited
 app.use('/api/inquiries', inquiryRoutes); // Buyer-to-agent inquiries (rate limited)
 app.use('/api/viewings', viewingRoutes); // Property viewing scheduling (rate limited)

@@ -54,8 +54,7 @@ const DirectoryResults: React.FC<DirectoryResultsProps> = ({ listings, loading, 
             <motion.button
               type="button"
               onClick={onCreate}
-              className="liquid-tint inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-semibold"
-              whileHover={{ scale: 1.05 }}
+              className="bg-primary hover:bg-primary-dark text-white inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-semibold"
               whileTap={{ scale: 0.95 }}
             >
               <PlusIcon className="w-4 h-4" />

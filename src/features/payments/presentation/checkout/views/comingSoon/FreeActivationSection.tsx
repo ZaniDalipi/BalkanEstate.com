@@ -15,7 +15,7 @@ const FreeActivationSection: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
   return (
     <>
       {/* Plan Summary */}
-      <div className="rounded-lg sm:rounded-xl p-4 sm:p-5 border bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
+      <div className="rounded-lg sm:rounded-xl p-4 sm:p-5 border bg-green-50 border-green-200">
         <div className="flex justify-between items-start mb-3">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-neutral-800">{planName}</h3>
@@ -68,7 +68,7 @@ const FreeActivationSection: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
         type="button"
         onClick={handlePayment}
         disabled={isProcessing}
-        className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         {isProcessing ? (
           <>

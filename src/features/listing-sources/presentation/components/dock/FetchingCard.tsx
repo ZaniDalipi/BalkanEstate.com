@@ -1,6 +1,8 @@
 import React from 'react';
 import type { FetchingPreview } from '../../../domain/ingestProgress';
+import { useListingIngestProgressContext } from '../../context/ListingIngestProgressContext';
 import PreviewFetchProgress, { usePreviewFetchLabel } from '../PreviewFetchProgress';
+import FetchStopButton from '../FetchStopButton';
 
 interface FetchingCardProps {
   fetching: FetchingPreview;
@@ -13,8 +15,11 @@ interface FetchingCardProps {
  */
 const FetchingCard: React.FC<FetchingCardProps> = ({ fetching }) => {
   const label = usePreviewFetchLabel(fetching, 'dock');
+  const { stopPreview } = useListingIngestProgressContext();
+  // When the server can't be told, the button comes back so it can be tried again.
+  const stop = () => void stopPreview(fetching.sourceId).catch(() => undefined);
   return (
-    <div className="bg-white rounded-2xl shadow-2xl shadow-black/15 border border-gray-200 overflow-hidden animate-slide-up">
+    <div className="bg-white rounded-2xl shadow-lg shadow-black/15 border border-gray-200 overflow-hidden animate-slide-up">
       <div className="px-3 sm:px-4 py-3 flex items-center gap-3">
         <div className="relative flex-shrink-0 w-9 h-9">
           <svg className="w-9 h-9 -rotate-90" viewBox="0 0 36 36">
@@ -39,6 +44,7 @@ const FetchingCard: React.FC<FetchingCardProps> = ({ fetching }) => {
             {label}
           </div>
         </div>
+        <FetchStopButton sourceName={fetching.sourceName} stopping={fetching.stopping} onStop={stop} />
       </div>
       <PreviewFetchProgress fetching={fetching} variant="edge" />
     </div>

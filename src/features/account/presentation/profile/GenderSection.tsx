@@ -21,7 +21,7 @@ const GenderSection: React.FC<{ gender?: Gender; onChange: (g: Gender) => void }
               aria-pressed={on}
               onClick={() => onChange(g)}
               className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all border backdrop-blur-sm ${
-                on ? 'bg-primary/80 text-white border-primary/30 shadow-lg shadow-primary/20' : `text-neutral-700 ${CHOICE_OFF}`}`}
+                on ? 'bg-primary/80 text-white border-primary/30 shadow-lg ' : `text-neutral-700 ${CHOICE_OFF}`}`}
             >
               {t(`profile.gender_${g}`, g.charAt(0).toUpperCase() + g.slice(1))}
             </button>

@@ -35,7 +35,7 @@ const ViewingCard: React.FC<Props> = ({ viewing, now, busy, onAnswer }) => {
             <img
               src={optimizeImageUrl(viewing.property.imageUrl, { width: 240 }) || viewing.property.imageUrl}
               alt={title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-full object-cover transition-transform duration-300"
             />
           </button>
         )}

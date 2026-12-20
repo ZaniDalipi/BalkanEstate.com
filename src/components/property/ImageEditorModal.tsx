@@ -408,7 +408,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
       {/* Success Dialog */}
       {showSuccessDialog && (
         <div className="absolute inset-0 bg-black/70 flex items-center justify-center z-10 p-4">
-          <div className="bg-white rounded-xl p-5 sm:p-6 max-w-sm w-full shadow-2xl animate-fade-in">
+          <div className="bg-white rounded-xl p-5 sm:p-6 max-w-sm w-full shadow-lg animate-fade-in">
             <div className="flex justify-center mb-3">
               <SoftIcon name="check" className="w-14 h-14" />
             </div>
@@ -423,7 +423,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
             <div className="flex flex-col gap-2">
               <button
                 onClick={handleGoToChat}
-                className="w-full py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg font-medium hover:from-orange-600 hover:to-orange-700 transition-all flex items-center justify-center gap-2 text-sm"
+                className="w-full py-2.5 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-all flex items-center justify-center gap-2 text-sm"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />

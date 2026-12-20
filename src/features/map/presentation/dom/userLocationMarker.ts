@@ -81,7 +81,7 @@ export function injectUserLocationMarkerStyles(): void {
       position: absolute;
       inset: -6px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.45) 0%, rgba(124, 58, 237, 0.15) 55%, rgba(124, 58, 237, 0) 72%);
+      background: radial-gradient(circle, rgba(2, 82, 205, 0.4) 0%, rgba(2, 82, 205, 0.12) 55%, rgba(2, 82, 205, 0) 72%);
       animation: ulmRadarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
       pointer-events: none;
     }
@@ -95,7 +95,7 @@ export function injectUserLocationMarkerStyles(): void {
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 55%, #4F46E5 100%);
+      background: #0252CD;
       border: 3px solid #ffffff;
       box-shadow: 0 3px 10px rgba(79, 70, 229, 0.5), 0 1px 3px rgba(0, 0, 0, 0.35);
       animation: ulmBob 2.6s ease-in-out infinite;

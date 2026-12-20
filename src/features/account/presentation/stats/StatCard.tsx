@@ -10,7 +10,7 @@ interface Props {
 
 /** One number on a coloured card. */
 const StatCard: React.FC<Props> = ({ icon, label, value, subtext, color }) => (
-  <div className={`bg-gradient-to-br ${color} rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow`}>
+  <div className={`${color} rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow`}>
     <div className="flex items-center justify-between mb-2">
       <div className="text-white/80">{icon}</div>
     </div>

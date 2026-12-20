@@ -248,7 +248,7 @@ const ConversationView: React.FC<ConversationViewProps> = ({ conversation, onBac
                     </button>
                 )}
                 {isDirectConversation ? (
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-primary/10 to-primary/20 flex items-center justify-center rounded-lg flex-shrink-0">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 flex items-center justify-center rounded-lg flex-shrink-0">
                         <UserAvatar
                             src={otherParticipant?.avatarUrl}
                             alt={otherParticipant?.name || ''}
@@ -422,7 +422,7 @@ const ConversationView: React.FC<ConversationViewProps> = ({ conversation, onBac
 
                         {/* Typing Indicator */}
                         {isTyping && (
-                            <div className="flex items-end gap-1.5 sm:gap-2 justify-start animate-pulse">
+                            <div className="flex items-end gap-1.5 sm:gap-2 justify-start ">
                                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden flex-shrink-0 bg-neutral-100 ring-2 ring-primary ring-opacity-50">
                                     <UserAvatar
                                         src={conversation.seller?.avatarUrl || property?.seller?.avatarUrl}

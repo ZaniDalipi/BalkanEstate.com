@@ -54,7 +54,7 @@ const EventBannerItem: React.FC<EventBannerItemProps> = ({ event, property, now,
       {!isOh && <AuctionDetails auction={event} country={property.country} />}
       <div className="mt-2 flex flex-wrap gap-2">
         {isOh && (
-          <button type="button" onClick={onGoToOpenHouse} className={`${BTN} bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500`}>
+          <button type="button" onClick={onGoToOpenHouse} className={`${BTN} bg-primary text-white hover:bg-primary focus-visible:ring-emerald-500`}>
             {t('openHouse.rsvp', { defaultValue: "I'm coming" })}
           </button>
         )}

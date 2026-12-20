@@ -8,7 +8,7 @@ const UpgradeConfirmDialog: React.FC<{ m: SubscriptionManagementModel }> = ({ m 
   const { selectedUpgrade, plans, calculateUpgradePrice, setShowUpgradeModal, handleConfirmUpgrade } = m;
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg">
         <h3 className="text-xl font-bold text-neutral-800 mb-4">{t('management.confirmUpgrade', 'Confirm Upgrade')}</h3>
         {(() => {
           const plan = plans[selectedUpgrade];

@@ -12,7 +12,7 @@ interface Props {
 const AgencyPerformanceCard: React.FC<Props> = ({ agencyName, licenseVerified, licenseNumber }) => {
   const { t } = useTranslation(['account']);
   return (
-    <div className="mt-6 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+    <div className="mt-6 p-6 bg-blue-50 rounded-xl border border-blue-200">
       <div className="flex items-center gap-3 mb-3">
         <div className="p-2 bg-blue-100 rounded-lg"><ChartBarIcon className="w-5 h-5 text-blue-600" /></div>
         <h3 className="text-lg font-semibold text-neutral-800">{t('account:statistics.agencyPerformance')}</h3>

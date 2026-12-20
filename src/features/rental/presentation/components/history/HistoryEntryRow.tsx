@@ -16,7 +16,7 @@ const HistoryEntryRow: React.FC<Props> = ({ entry, h, isOwner, rentedUntil }) =>
           : 'bg-neutral-50 border-neutral-200'
       }`}
     >
-      <div className={`w-2 h-2 rounded-full flex-shrink-0 ${entry.isCurrent ? 'bg-orange-500 animate-pulse' : 'bg-emerald-500'}`} />
+      <div className={`w-2 h-2 rounded-full flex-shrink-0 ${entry.isCurrent ? 'bg-orange-500 ' : 'bg-emerald-500'}`} />
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">

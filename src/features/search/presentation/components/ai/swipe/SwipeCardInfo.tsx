@@ -28,8 +28,8 @@ const SwipeCardInfo: React.FC<{ property: Property }> = ({ property }) => {
         <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%)' }} />
         <div className="relative">
           <div className="flex items-start justify-between gap-3 mb-2">
-            <span className="text-white font-black text-xl tracking-tight drop-shadow-sm">
-              {property.isNegotiable ? t('property:byNegotiation', 'By Negotiation') : formatPrice(property.price, property.country)}
+              <span className="text-white font-bold text-xl tracking-tight drop-shadow-sm">
+                  {property.isNegotiable ? t('property:byNegotiation', 'By Negotiation') : formatPrice(property.price, property.country)}
             </span>
             {property.propertyType && (
               <span className="text-[10px] font-bold uppercase tracking-wider text-white/60 px-2.5 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.12)' }}>

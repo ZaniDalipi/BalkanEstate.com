@@ -15,12 +15,12 @@ const ProgressBar: React.FC<Props> = ({ phase, stats, pct }) => {
         </div>
         <div className="relative h-2 bg-gray-100 rounded-full overflow-hidden">
           {phase === 'discovering' ? (
-            <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-400 to-transparent"
+            <div className="absolute inset-y-0 w-1/3 bg-emerald-500"
                  style={{ animation: 'scan-sweep 1.6s ease-in-out infinite' }}/>
           ) : (
             <>
               <div className={`h-full rounded-full transition-all duration-500 ease-out ${
-                phase === 'finished' ? 'bg-emerald-500' : 'bg-gradient-to-r from-emerald-400 to-blue-500'
+                phase === 'finished' ? 'bg-emerald-500' : 'bg-emerald-500'
               }`} style={{ width: `${phase === 'finished' ? 100 : pct}%` }}/>
               {phase === 'syncing' && (
                 <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/50 to-transparent"

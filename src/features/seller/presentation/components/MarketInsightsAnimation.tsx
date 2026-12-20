@@ -164,18 +164,18 @@ const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({
 
     const getCardGradient = (type: string) => {
         switch (type) {
-            case 'market': return 'from-blue-50 to-blue-100';
-            case 'tip': return 'from-purple-50 to-purple-100';
-            case 'stat': return 'from-green-50 to-green-100';
-            case 'trend': return 'from-orange-50 to-orange-100';
-            default: return 'from-gray-50 to-gray-100';
+            case 'market': return 'bg-blue-50';
+            case 'tip': return 'bg-blue-50';
+            case 'stat': return 'bg-green-50';
+            case 'trend': return 'bg-orange-50';
+            default: return 'bg-gray-50';
         }
     };
 
     if (loading) {
         return (
             <div className="flex flex-col items-center justify-center py-8 px-4">
-                <div className="w-full max-w-2xl bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-xl p-8 border-2 border-white animate-pulse">
+                <div className="w-full max-w-2xl bg-blue-50 rounded-2xl shadow-md p-8 border-2 border-white ">
                     <div className="h-8 bg-blue-200 rounded w-1/3 mb-6"></div>
                     <div className="h-6 bg-blue-200 rounded w-2/3 mb-4"></div>
                     <div className="h-16 bg-blue-200 rounded w-full"></div>
@@ -189,8 +189,8 @@ const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({
             {/* Main Card */}
             <div
                 className={`
-                    w-full max-w-2xl bg-gradient-to-br ${getCardGradient(currentInsight.type)}
-                    rounded-2xl shadow-xl p-8 border-2 border-white
+                    w-full max-w-2xl ${getCardGradient(currentInsight.type)}
+                    rounded-2xl shadow-md p-8 border-2 border-white
                     transition-all duration-300 transform
                     ${isAnimating ? 'scale-95 opacity-50' : 'scale-100 opacity-100'}
                 `}
@@ -250,7 +250,7 @@ const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({
             <div className="mt-8 text-center">
                 <h3 className="text-xl font-bold text-neutral-800 flex items-center justify-center gap-2">
                     <div className="relative">
-                        <div className="w-2 h-2 bg-primary rounded-full animate-ping absolute"></div>
+                        <div className="w-2 h-2 bg-primary rounded-full absolute"></div>
                         <div className="w-2 h-2 bg-primary rounded-full"></div>
                     </div>
                     {t('seller:ui.marketInsightsAnimation.analyzingYourProperty', 'Analyzing Your Property...')}

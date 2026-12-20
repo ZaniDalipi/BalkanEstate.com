@@ -95,7 +95,7 @@ export const CreateCodesForm: React.FC<CreateCodesFormProps> = ({ onCreate, onCr
         <button type="button" onClick={onCancel} className="min-h-[44px] rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 hover:bg-gray-50">
           {t('admin:residenceCodes.form.cancel', 'Cancel')}
         </button>
-        <button type="submit" disabled={busy} className="min-h-[44px] rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
+        <button type="submit" disabled={busy} className="min-h-[44px] rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary disabled:opacity-60">
           {busy ? t('admin:residenceCodes.form.creating', 'Creating…') : t('admin:residenceCodes.form.create', 'Create codes')}
         </button>
       </div>

@@ -2,6 +2,7 @@
 // Centralized configuration with optimal defaults
 
 import { QueryClient, keepPreviousData } from '@tanstack/react-query';
+import { shouldRetryMutation, shouldRetryQuery } from './retryPolicy';
 
 /**
  * Creates a Query Client with production-ready defaults
@@ -33,16 +34,9 @@ export const queryClient = new QueryClient({
       // more slowly than on desktop.
       gcTime: 10 * 60 * 1000,
 
-      // Retry logic
-      retry: (failureCount, error: any) => {
-        // Don't retry on 404 or 401 (client errors)
-        if (error?.response?.status === 404) return false;
-        if (error?.response?.status === 401) return false;
-        if (error?.response?.status === 403) return false;
-
-        // Retry up to 3 times for server errors
-        return failureCount < 3;
-      },
+      // Retry network failures and 5xx only — never a 4xx, and above all
+      // never a 429, which would spend more of the visitor's allowance.
+      retry: shouldRetryQuery,
 
       // Exponential backoff
       retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
@@ -57,13 +51,8 @@ export const queryClient = new QueryClient({
       refetchOnMount: true,
     },
     mutations: {
-      // Retry mutations once on network errors
-      retry: (failureCount, error: any) => {
-        if (error?.response?.status >= 400 && error?.response?.status < 500) {
-          return false; // Don't retry client errors
-        }
-        return failureCount < 1; // Retry once for server errors
-      },
+      // Retry mutations once on network failures and 5xx
+      retry: shouldRetryMutation,
     },
   },
 });

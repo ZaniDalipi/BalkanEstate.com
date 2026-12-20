@@ -24,7 +24,7 @@ const HomeProfessionalsSection: React.FC = () => {
     navigate(paths.businessListingNew('individual'));
   }, [state.currentUser, dispatch]);
 
-  if (isLoading) return <div className="mx-auto mb-12 h-[26rem] max-w-6xl animate-pulse rounded-[28px] bg-slate-100 px-4" aria-busy="true" />;
+  if (isLoading) return <div className="mx-auto mb-12 h-[26rem] max-w-6xl animate-pulse rounded-2xl bg-slate-100 px-4" aria-busy="true" />;
   if (error || listings.length === 0) return null;
 
   return (

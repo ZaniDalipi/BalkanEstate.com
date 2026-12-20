@@ -27,7 +27,7 @@ const SubscriptionConflictView: React.FC<{ m: PaymentWindowModel }> = ({ m }) =>
           </div>
 
           {/* Current Subscription Info */}
-          <div className="rounded-xl p-6 border bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
+          <div className="rounded-xl p-6 border bg-green-50 border-green-200">
             <div className="flex justify-between items-start mb-4">
               <div>
                 <p className="text-sm text-neutral-500 mb-1">{t('payment:subscription.currentPlan')}</p>
@@ -73,7 +73,7 @@ const SubscriptionConflictView: React.FC<{ m: PaymentWindowModel }> = ({ m }) =>
               onClose();
               navigate(paths.account('subscription'));
             }}
-            className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-gradient-to-r from-primary to-primary-dark text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+            className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-md transform  transition-all"
           >
             {t('payment:subscription.manageSubscription')}
           </button>

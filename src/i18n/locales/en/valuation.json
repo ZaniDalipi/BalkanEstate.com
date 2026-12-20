@@ -191,5 +191,503 @@
     "valuationForm": {
       "multiSelect": "(multi-select)"
     }
+  },
+  "v2": {
+    "actions": {
+      "delete": "Delete",
+      "label": "Actions",
+      "new": "New valuation",
+      "notify": "Notify me when the estimate changes",
+      "notifyError": "Could not turn on notifications.",
+      "notifyOn": "We will notify you when the estimate changes",
+      "pdf": "Download PDF",
+      "recalculate": "Recalculate",
+      "saved": "Saved to your account.",
+      "signInToSave": "Sign in to keep this valuation in your account and get notified when it changes."
+    },
+    "admin": {
+      "acceptance": "Acceptance rate",
+      "accuracyUnverified": "Transaction accuracy is unverified",
+      "accuracyVerified": "Accuracy measured on verified sales",
+      "approve": "Approve",
+      "avgComparables": "Avg. independent comparables",
+      "byCountry": "By country",
+      "byQuality": "By evidence quality",
+      "byStatus": "By status",
+      "capacity": "capacity {{n}}",
+      "collected": "Collected revenue",
+      "contactRate": "Contact rate",
+      "conversion": "Sale conversion",
+      "disputes": "Open disputes",
+      "feedback": "Owner feedback",
+      "flagBilling": "Billing",
+      "flagMatching": "Agent matching",
+      "flagReferrals": "Consultations",
+      "flagValuation": "Valuation V2",
+      "funnelPaid": "Paid",
+      "gaps": "Where data is missing",
+      "insufficient": "Insufficient-data locations",
+      "legal": "Legal approval",
+      "licenceUnverified": "licence unverified",
+      "listingRate": "Listing acquisition",
+      "loadError": "Could not load this section.",
+      "market": "Market",
+      "noParticipants": "No agent has joined the programme yet.",
+      "noTransactions": "No sales are waiting for review.",
+      "projected": "Projected (confirmed, not yet paid)",
+      "referrals": "Referrals",
+      "reject": "Reject",
+      "requests": "Consultation requests",
+      "revenueNote": "Collected = paid invoices. Projected = confirmed fees not yet paid. They are never added together.",
+      "reviewError": "Could not save the review (you cannot review your own contribution).",
+      "saveError": "Could not save. Please try again.",
+      "subtitle": "Coverage, evidence quality, referral funnel and revenue. No figure here is projected unless it says so.",
+      "suspend": "Suspend",
+      "tabs": {
+        "markets": "Markets",
+        "participants": "Agents",
+        "referrals": "Referrals",
+        "transactions": "Sales to verify",
+        "valuations": "Valuations"
+      },
+      "title": "Valuation & Referral Intelligence",
+      "total": "Valuations",
+      "users": "Signed-in users",
+      "verify": "Verify",
+      "participantStatus": {
+        "pending": "Waiting for approval",
+        "approved": "Approved",
+        "suspended": "Suspended",
+        "opted_out": "Left the programme"
+      },
+      "methods": {
+        "notarial_deed": "Notarial deed",
+        "cadastre_record": "Cadastre record",
+        "sale_contract": "Sale contract",
+        "bank_statement": "Bank statement",
+        "other_document": "Other document"
+      }
+    },
+    "agents": {
+      "cta": "Request a free consultation",
+      "error": "We could not load local professionals right now.",
+      "explore": "Explore local agents",
+      "none": "We do not have a matching professional for this area yet.",
+      "notify": "Notify me when one is available",
+      "notifyOn": "We will let you know",
+      "profile": "View profile",
+      "reasons": {
+        "language": "Speaks your language",
+        "office": "Office {{km}} km away",
+        "sales": "{{count}} verified sales nearby",
+        "serves": "Serves this area",
+        "similar": "{{count}} similar properties listed nearby"
+      },
+      "reviews": "{{rating}} from {{count}} verified reviews",
+      "select": "Select for consultation",
+      "selected": "Selected",
+      "subtitle": "Connect with a local real estate professional who understands your neighbourhood and discover what your property could sell for.",
+      "title": "Thinking about selling?",
+      "verified": "Verified",
+      "notTaking": "Not taking consultation requests through BalkanEstate yet. You can still contact them from their profile."
+    },
+    "categories": {
+      "ACTIVE_LISTING": "Asking price (active listing)",
+      "AGENCY_CONFIRMED_TRANSACTION": "Agency-confirmed sale",
+      "AUTHORIZED_TRANSACTION": "Authorised sale record",
+      "HISTORICAL_LISTING": "Asking price (past listing)",
+      "OFFICIAL_MARKET_INDEX": "Official index",
+      "REGIONAL_REFERENCE": "Regional reference",
+      "VERIFIED_TRANSACTION": "Verified sale"
+    },
+    "common": {
+      "cancel": "Cancel",
+      "no": "No",
+      "unknown": "Don't know",
+      "yes": "Yes"
+    },
+    "comparables": {
+      "beds": "{{count}} bedrooms",
+      "map": "Map of comparable properties",
+      "privacy": "Positions are approximate to protect owners’ privacy. Asking prices are not sale prices.",
+      "title": "Comparable properties",
+      "weight": "Influence on the estimate"
+    },
+    "conditions": {
+      "excellent": "Excellent",
+      "fair": "Fair",
+      "good": "Good",
+      "needs-renovation": "Needs renovation",
+      "new": "New"
+    },
+    "details": {
+      "unknownHint": "Only the area is required. Leave anything you are unsure of empty or answer \"Don't know\" — we will tell you what it would have changed."
+    },
+    "disclaimer": "This is an automated estimate based on the market information available to us. It is not a certified appraisal and should not be used for lending, legal or tax purposes. Actual sale prices depend on condition, negotiation and market timing.",
+    "errors": {
+      "area": "Enter the area in m²",
+      "areaUnit": "That is very large for an apartment — is it in m²?",
+      "city": "Choose a city",
+      "country": "Choose a country",
+      "floor": "Floor cannot be above the top floor",
+      "generic": "We could not calculate the estimate. Please try again.",
+      "invalid": "Some details look wrong. Please check them and try again.",
+      "renovation": "Renovation must be after construction",
+      "tooMany": "You have made many valuations recently. Please try again later.",
+      "type": "Choose a property type",
+      "year": "Enter a valid year"
+    },
+    "evidence": {
+      "calculated": "Calculated",
+      "comparables": "Independent comparables",
+      "mainSource": "Main source",
+      "model": "Method version {{version}}",
+      "period": "Evidence dates",
+      "radius": "Search area",
+      "sales": "Share from verified sales",
+      "title": "Evidence quality",
+      "area": {
+        "building": "Same building",
+        "neighbourhood": "Neighbourhood",
+        "similar-segment": "Similar homes in the city",
+        "city": "Whole city"
+      }
+    },
+    "factors": {
+      "HAS_ELEVATOR": "Building has an elevator",
+      "HAS_PARKING": "Has a parking space",
+      "HAS_SEAVIEW": "Sea view",
+      "LACKS_ELEVATOR": "No elevator",
+      "LACKS_PARKING": "No parking space",
+      "LACKS_SEAVIEW": "No sea view"
+    },
+    "feedback": {
+      "about_right": "About right",
+      "error": "Could not send your answer. Please try again.",
+      "thanks": "Thank you — this helps us improve.",
+      "title": "Was this estimate helpful?",
+      "too_high": "Too high",
+      "too_low": "Too low",
+      "unsure": "Not sure"
+    },
+    "fields": {
+      "areaSqm": "Living area",
+      "bathrooms": "Bathrooms",
+      "bedrooms": "Bedrooms",
+      "condition": "Condition",
+      "floor": "Floor",
+      "hasBalcony": "Balcony or terrace",
+      "hasElevator": "Elevator",
+      "hasGarden": "Garden",
+      "hasParking": "Parking space",
+      "hasPool": "Swimming pool",
+      "landAreaSqm": "Plot area",
+      "renovationYear": "Last renovated",
+      "totalFloors": "Floors in the building",
+      "views": "Views",
+      "yearBuilt": "Year built"
+    },
+    "intent": {
+      "noEffect": "Your answer does not change the estimate, and you will see your result without leaving any contact details.",
+      "question": "Are you thinking about selling? (optional)"
+    },
+    "intents": {
+      "considering": "Considering selling",
+      "curious": "Just curious",
+      "professional-valuation": "I need a professional valuation",
+      "ready": "Ready to sell now",
+      "within-12-months": "Selling within 12 months",
+      "within-3-months": "Selling within 3 months",
+      "within-6-months": "Selling within 6 months"
+    },
+    "lead": {
+      "chooseTimeframe": "Choose…",
+      "consent": {
+        "marketing": "Send me BalkanEstate news and market updates (optional, separate from this request).",
+        "shareContact": "Share my name and contact details with them once they accept my request (required).",
+        "shareExactAddress": "Also share my exact address (optional).",
+        "shareProperty": "Share my property details and this estimate with the professionals I selected (required)."
+      },
+      "consentTitle": "Your permissions",
+      "email": "Email",
+      "errors": {
+        "agents": "Choose one to three professionals",
+        "disabled": "Consultation requests are not available in this market yet.",
+        "duplicate": "You have already sent a request for this property.",
+        "email": "Enter a valid email address",
+        "emailNotVerified": "Please verify your email address first, then send your request.",
+        "generic": "Your request could not be sent. Please try again.",
+        "invalid": "Please check the highlighted field.",
+        "message": "Message is too long",
+        "name": "Enter your name",
+        "phone": "Enter a valid phone number",
+        "phoneNeeded": "A phone number is needed for this contact method",
+        "shareContact": "Allow sharing your contact details to continue",
+        "shareProperty": "Allow sharing your property information to continue",
+        "timeframe": "Choose a selling timeframe",
+        "tooMany": "Too many requests. Please try again later."
+      },
+      "message": "Message (optional)",
+      "method": "Preferred contact method",
+      "methods": {
+        "email": "Email",
+        "phone": "Phone call",
+        "viber": "Viber",
+        "whatsapp": "WhatsApp"
+      },
+      "name": "Full name",
+      "noAuto": "Nothing is sent until you press Send. They see your contact details only after accepting.",
+      "phone": "Phone (optional)",
+      "recipients": "Your request goes only to:",
+      "send": "Send request",
+      "sending": "Sending…",
+      "sent": "Your request was sent to {{names}}.",
+      "sentNext": "They will see your contact details only after accepting. Most reply within a few days.",
+      "time": "Best time to contact",
+      "timeframe": "When are you thinking of selling?",
+      "times": {
+        "afternoon": "Afternoon",
+        "any": "Any time",
+        "evening": "Evening",
+        "morning": "Morning"
+      },
+      "title": "Request a free consultation",
+      "withdraw": "Withdraw my request",
+      "withdrawError": "Could not withdraw. Please try again.",
+      "withdrawNote": "You can withdraw your request at any time; we then stop sharing your details and delete your contact information from it.",
+      "withdrawn": "Request withdrawn. Your contact details were removed from it."
+    },
+    "limitations": {
+      "ADJUSTMENT_NOT_SUPPORTED_BY_EVIDENCE": "Some features could not be priced because local evidence was too thin.",
+      "APPROXIMATE_LOCATION": "The location is approximate, so the search area is wider.",
+      "ASKING_PRICES_ONLY": "Based on asking prices, which are usually above final sale prices.",
+      "FEW_COMPARABLES": "Only a few comparable properties were found.",
+      "HIGH_PRICE_DISPERSION": "Prices of the comparables vary a lot.",
+      "NO_TIME_ADJUSTMENT": "Older prices were not adjusted for market changes; recent ones weigh more.",
+      "NO_VERIFIED_TRANSACTIONS": "No verified sales were available nearby.",
+      "RANGE_NOT_CALIBRATED": "The range has not yet been checked against real sale outcomes.",
+      "SEGMENT_CROSSED": "Some comparables are in a different micro-market (for example away from the waterfront).",
+      "SINGLE_SOURCE_CAPPED": "Many comparables came from one source, so their influence was limited.",
+      "WIDE_SEARCH_RADIUS": "We had to search a wide area to find enough comparables."
+    },
+    "location": {
+      "address": "Street address (optional)",
+      "addressPrivacy": "Only you can see the address. It is never shown to anyone without your permission.",
+      "chooseCity": "Choose a city",
+      "chooseCountry": "Choose a country",
+      "city": "City or town",
+      "country": "Country",
+      "neighbourhood": "Neighbourhood (optional)",
+      "pin": "Pin the property on the map (optional)",
+      "precision": "How precise is this location?",
+      "precisionHelp": "A precise location lets us compare with the closest similar homes. A less precise one widens the search area, so the estimate range will usually be wider.",
+      "neighbourhoodOther": "Your neighbourhood",
+      "chooseNeighbourhood": "Choose a neighbourhood",
+      "notListed": "Not listed — type it",
+      "neighbourhoodCentred": "We will compare with homes around the centre of {{name}}. Pin the exact spot below for a closer match.",
+      "neighbourhoodLoading": "Loading neighbourhoods… the first time for a city this can take up to half a minute.",
+      "neighbourhoodError": "We could not load the neighbourhood list.",
+      "neighbourhoodNone": "We have no neighbourhood list for this city yet, so you can type it.",
+      "neighbourhoodRetry": "Try again",
+      "chooseCityFirst": "Choose a city first"
+    },
+    "marketing": {
+      "badge": "Free estimate",
+      "methodText": "Every estimate shows the comparable properties, how reliable they are and what limits the result.",
+      "methodTitle": "Transparent method",
+      "seoDescription": "Free automated property estimate for homes and building land in 10 Balkan countries, based on comparable properties nearby. Shows the evidence behind every figure and says when there is not enough data.",
+      "seoTitle": "Free Property Value Estimate - Balkan Homes and Land",
+      "step2Text": "We compare it with similar properties nearby, weighting the closest and most reliable evidence most.",
+      "step2Title": "Comparable analysis",
+      "subtitle": "An instant estimate from comparable properties near yours — with the evidence behind it, and an honest answer when the data is too thin.",
+      "trustEvidence": "Evidence shown for every figure",
+      "useClassic": "Property in another country? Use the classic estimate",
+      "useNew": "Back to the new estimate"
+    },
+    "missing": {
+      "bedrooms": "Bedrooms",
+      "condition": "Condition",
+      "floor": "Floor",
+      "hasElevator": "Elevator",
+      "hasParking": "Parking",
+      "landAreaSqm": "Plot area",
+      "views": "Views",
+      "yearBuilt": "Year built"
+    },
+    "none": {
+      "insufficient": "We don't have enough reliable market information for an accurate automated estimate in this location yet. A local property professional can help you understand your property's potential market value.",
+      "title": "Not enough reliable market information",
+      "unsupported": "Properties like this are valued on their income, zoning or use, and we do not have reliable evidence for that here. A local property professional can assess it properly.",
+      "unsupportedTitle": "Automated valuation is not available for this property type yet"
+    },
+    "opportunities": {
+      "actions": {
+        "ACCEPTED": "Accept",
+        "CONSULTATION_COMPLETED": "Consultation done",
+        "CONSULTATION_SCHEDULED": "Schedule consultation",
+        "CONTACTED": "Record contact",
+        "DECLINED": "Decline",
+        "DISPUTED": "Raise dispute",
+        "LISTING_AGREEMENT_SIGNED": "Agreement signed",
+        "LOST": "Mark as lost",
+        "PROPERTY_LISTED": "Link listing",
+        "SOLD_REPORTED": "Report sale",
+        "UNDER_OFFER": "Under offer"
+      },
+      "address": "Address",
+      "agency": "Whole agency",
+      "agree": "I have read and accept the referral partner agreement (version {{version}}), including the 180-day attribution terms.",
+      "empty": "No requests yet. When a homeowner chooses you, the request appears here.",
+      "errors": {
+        "date": "Enter a valid date",
+        "future": "The sale date cannot be in the future",
+        "join": "You could not join. Your licence must be verified first.",
+        "listing": "Enter the listing ID from your listing page",
+        "load": "Could not load requests. Please try again.",
+        "price": "Enter the price in euros, e.g. 150000",
+        "required": "This is required",
+        "transition": "This step could not be recorded. Refresh and try again."
+      },
+      "fields": {
+        "consultationAt": "Date and time (YYYY-MM-DD HH:MM)",
+        "listingId": "Listing ID",
+        "method": "How did you contact them? (optional)",
+        "reason": "What is the problem?",
+        "saleDate": "Sale date (YYYY-MM-DD)",
+        "salePrice": "Sale price (€)"
+      },
+      "hidden": "Contact details are shown after you accept. Accepting confirms you will contact the seller.",
+      "join": "Join the programme",
+      "leave": "Leave the programme",
+      "mine": "Assigned to me",
+      "participation": {
+        "approved": "Active",
+        "opted_out": "Not participating",
+        "pending": "Under review",
+        "suspended": "Suspended"
+      },
+      "programme": "Seller consultation programme",
+      "programmeText": "Homeowners who request a consultation after a valuation can choose you. Participation is voluntary, separate from your subscription, and you can leave at any time.",
+      "range": "Estimate range",
+      "respondBy": "Respond by",
+      "status": {
+        "ACCEPTED": "Accepted",
+        "CANCELLED": "Cancelled by seller",
+        "COMMISSION_CONFIRMED": "Commission confirmed",
+        "CONSULTATION_COMPLETED": "Consultation completed",
+        "CONSULTATION_SCHEDULED": "Consultation scheduled",
+        "CONTACTED": "Contacted",
+        "CREATED": "Created",
+        "DECLINED": "Declined",
+        "DISPUTED": "Disputed",
+        "EXPIRED": "Expired",
+        "INVOICE_CREATED": "Invoice created",
+        "LISTING_AGREEMENT_SIGNED": "Listing agreement signed",
+        "LOST": "Lost",
+        "MATCHED": "Matched",
+        "PAID": "Paid",
+        "PENDING_VERIFICATION": "Pending verification",
+        "PROPERTY_LISTED": "Property listed",
+        "REFUNDED": "Refunded",
+        "SALE_VERIFIED": "Sale verified",
+        "SENT_TO_AGENT": "New request",
+        "SOLD_REPORTED": "Sale reported",
+        "UNDER_OFFER": "Under offer"
+      },
+      "subtitle": "Consultation requests from homeowners who valued their property and chose you.",
+      "terms": "Terms: {{model}} (agreement {{version}})",
+      "timeframe": "Timeframe",
+      "title": "Seller opportunities",
+      "more": "More steps",
+      "models": {
+        "FREE": "Free",
+        "PAY_PER_QUALIFIED_LEAD": "Pay per qualified lead",
+        "PAY_PER_ACCEPTED_LEAD": "Pay per accepted lead",
+        "PAY_PER_CONFIRMED_APPOINTMENT": "Pay per confirmed appointment",
+        "SUCCESS_FEE": "Success fee",
+        "HYBRID": "Hybrid"
+      }
+    },
+    "precision": {
+      "city": "City only",
+      "exact": "Exact building",
+      "neighbourhood": "Neighbourhood",
+      "street": "Street"
+    },
+    "quality": {
+      "insufficient": "Insufficient",
+      "limited": "Limited",
+      "moderate": "Moderate",
+      "strong": "Strong"
+    },
+    "result": {
+      "estimatedValue": "Estimated market value",
+      "likelyRange": "Likely price range",
+      "loading": "Calculating your estimate",
+      "notFound": "This valuation is not available.",
+      "notFoundHelp": "It may have been deleted, or it was made in another browser session without signing in.",
+      "perSqm": "{{value}} per m²",
+      "range": "Range",
+      "rangeMeaning": "The range shows how prices of the comparable properties are spread. It is not a guarantee that the sale price will fall inside it.",
+      "rangeAria": "Likely range from {{low}} to {{high}}"
+    },
+    "status": {
+      "ASKING_PRICE_ESTIMATE": "Based on asking prices",
+      "INSUFFICIENT_DATA": "Not enough data",
+      "LIMITED_MARKET_EVIDENCE": "Limited market evidence",
+      "TRANSACTION_BASED_ESTIMATE": "Based on verified sales",
+      "UNSUPPORTED_PROPERTY_TYPE": "Not available for this type"
+    },
+    "steps": {
+      "details": "Details",
+      "intent": "Your plans",
+      "location": "Location",
+      "type": "Property type"
+    },
+    "trend": {
+      "basis": "Median asking prices of listings in this city. Asking prices are not sale prices.",
+      "summary": "From {{from}} per m² in {{start}} to {{to}} per m² in {{end}}",
+      "title": "Local asking-price trend"
+    },
+    "type": {
+      "notAutomated": "We cannot yet value this type automatically with enough reliability. You can still continue: we will explain why and help you find a local professional.",
+      "question": "What kind of property is it?"
+    },
+    "types": {
+      "agricultural-land": "Agricultural land",
+      "apartment": "Apartment",
+      "commercial": "Commercial",
+      "house": "House",
+      "luxury-villa": "Luxury villa",
+      "office": "Office",
+      "residential-land": "Building land",
+      "retail": "Retail",
+      "villa": "Villa",
+      "warehouse": "Warehouse"
+    },
+    "views": {
+      "city": "City",
+      "lake": "Lake",
+      "mountain": "Mountains",
+      "none": "No particular view",
+      "park": "Park",
+      "river": "River",
+      "sea": "Sea"
+    },
+    "why": {
+      "factors": "Features measured in this local market",
+      "limitations": "Limitations",
+      "method": "We compared your property with similar properties nearby, giving more weight to those that are closer, more similar in type and size, more reliable as evidence and more recent. Unusual prices were checked and limited, not silently dropped.",
+      "missing": "Adding these could make the estimate more precise",
+      "title": "How we reached this"
+    },
+    "wizard": {
+      "back": "Back",
+      "calculating": "Calculating…",
+      "label": "Property valuation",
+      "next": "Continue",
+      "progress": "Valuation steps",
+      "submit": "See my estimate"
+    }
   }
 }

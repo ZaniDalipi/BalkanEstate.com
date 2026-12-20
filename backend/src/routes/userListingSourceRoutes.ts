@@ -9,6 +9,7 @@ import {
   runNow,
   preview,
   previewStatus,
+  stopPreview,
   confirmImport,
   importStatus,
   resumeImport,
@@ -54,6 +55,7 @@ router.delete('/:id', remove);
 
 router.post('/:id/run', runNow);
 router.post('/:id/preview', preview);
+router.post('/:id/preview/stop', stopPreview);
 router.get('/:id/preview/:jobId', previewStatus);
 router.post('/:id/confirm-import', confirmImport);
 router.post('/:id/resume-import', resumeImport);

@@ -10,9 +10,9 @@ import {
   updateMyListingSource,
 } from '../../data/listingSourceApi';
 import {
+  type FetchingPreview,
   type PendingPreview,
   useListingIngestProgressContext,
-  type FetchingPreview,
 } from '../context/ListingIngestProgressContext';
 import { useBusyIds } from './feeds/useBusyIds';
 import { useFeedSelection } from './feeds/useFeedSelection';
@@ -48,6 +48,8 @@ export interface UseListingFeedsReturn {
   runFeed: (id: string) => void;
   /** Fetch the feed for review: all of it, or a batch (`plan`). */
   previewFeed: (id: string, plan?: FetchPlan) => void;
+  /** Stop the fetch running for this feed; what it read is kept, to continue later. */
+  stopPreviewFeed: (id: string) => void;
   /** Continue an import that was cut off (the approved listings still waiting). */
   resumeImport: (id: string) => void;
   confirmFeed: (approvedIds: string[]) => void;
@@ -195,6 +197,7 @@ export const useListingFeeds = (): UseListingFeedsReturn => {
     deleteFeed,
     runFeed: sync.runFeed,
     previewFeed: sync.previewFeed,
+    stopPreviewFeed: sync.stopPreviewFeed,
     resumeImport: sync.resumeImport,
     confirmFeed: sync.confirmFeed,
     cancelPreview: sync.cancelPreview,

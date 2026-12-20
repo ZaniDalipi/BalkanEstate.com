@@ -25,7 +25,7 @@ export const UnitCallCard: React.FC<{ slug: string; unitNumber: string }> = ({ s
   const company = development.builder?.name || development.name;
 
   return (
-    <section aria-label={t('story.inquiry.preferCall', 'Prefer to talk?')} className="thumb-glass thumb-glass--flat relative flex items-center gap-3 rounded-[24px] p-3 pl-4">
+    <section aria-label={t('story.inquiry.preferCall', 'Prefer to talk?')} className="thumb-glass thumb-glass--flat relative flex items-center gap-3 rounded-2xl p-3 pl-4">
       <BuilderLogo name={company} url={development.builder?.logo?.url} size={40} />
       <div className="min-w-0 flex-1 leading-tight">
         <p className="text-xs text-slate-500">{t('story.inquiry.preferCall', 'Prefer to talk?')}</p>

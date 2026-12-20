@@ -70,7 +70,7 @@ const MapPlaceholder: React.FC<{ heightClassName: string; busy?: boolean }> = ({
   const { t } = useTranslation();
   return (
   <div
-    className={`bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center ${heightClassName} ${busy ? 'animate-pulse' : ''}`}
+    className={`bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center ${heightClassName} ${busy ? '' : ''}`}
   >
     {busy && (
       <div className="text-center">
@@ -197,7 +197,7 @@ export const PropertyMapLink: React.FC<PropertyMapLinkProps> = ({
       }
     >
       {/* Header */}
-      <div className="px-3 py-2.5 sm:p-4 border-b border-neutral-100 bg-gradient-to-r from-blue-50 to-purple-50">
+      <div className="px-3 py-2.5 sm:p-4 border-b border-neutral-100 bg-blue-50">
         <div className="flex items-center gap-3">
           <SoftIcon name="pin" className="w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0" />
           <div>

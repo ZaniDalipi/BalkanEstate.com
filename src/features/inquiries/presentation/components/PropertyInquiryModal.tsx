@@ -76,11 +76,11 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
         onClick={onClose}
       >
         <div
-          className="inquiry-modal-content bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-2xl max-h-[90vh] overflow-y-auto"
+          className="inquiry-modal-content bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-lg max-h-[90vh] overflow-y-auto"
           onClick={e => e.stopPropagation()}
         >
         {/* Header */}
-        <div className="bg-gradient-to-r from-primary to-primary-dark p-4 flex items-center justify-between sticky top-0 z-10">
+        <div className="bg-primary p-4 flex items-center justify-between sticky top-0 z-10">
           <div>
             <h2 className="text-lg font-bold text-white">
               {t('property:inquiry.title', 'Send Inquiry')}

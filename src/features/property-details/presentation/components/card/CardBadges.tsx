@@ -11,9 +11,9 @@ import { rentalDateLocale } from './rentalDateLocale';
 const PILL = 'text-[10px] font-semibold px-2 py-[3px] rounded-full flex items-center gap-1';
 
 const TIER_STYLE: Record<string, string> = {
-  premium: 'bg-gradient-to-r from-amber-500 to-orange-400 animate-pulse',
-  highlight: 'bg-gradient-to-r from-sky-500 to-cyan-400',
-  featured: 'bg-gradient-to-r from-violet-500 to-purple-400',
+  premium: 'bg-amber-500',
+  highlight: 'bg-primary',
+  featured: 'bg-primary',
 };
 const TIER_ICON = { premium: 'crown', highlight: 'diamond', featured: 'star' } as const;
 
@@ -53,7 +53,7 @@ const CardBadges: React.FC<CardBadgesProps> = ({ property, flags }) => {
 
       {isSold && (
         <div className={`bg-red-500/85 backdrop-blur-sm text-white ${PILL}`}>
-          <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+          <span className="w-1.5 h-1.5 bg-white rounded-full " />
           {t('property:sold').toUpperCase()}
         </div>
       )}
@@ -84,7 +84,7 @@ const CardBadges: React.FC<CardBadgesProps> = ({ property, flags }) => {
       {active && isNew && !isActivelyPromoted && (
         <div className={`bg-emerald-500/85 backdrop-blur-sm text-white ${PILL}`}>
           <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span className=" absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
           </span>
           {t('property:status.new').toUpperCase()}
@@ -96,7 +96,7 @@ const CardBadges: React.FC<CardBadgesProps> = ({ property, flags }) => {
 
       {!isSold && isActivelyPromoted && promotionTier && (
         <div className={`text-white ${PILL} ${TIER_STYLE[promotionTier] ?? 'bg-neutral-500/85'}`}>
-          <SoftIcon name={TIER_ICON[promotionTier as keyof typeof TIER_ICON] ?? 'sparkles'} className="w-4 h-4" />
+          <SoftIcon name={TIER_ICON[promotionTier as keyof typeof TIER_ICON] ?? 'star'} className="w-4 h-4" />
           {promotionTier === 'premium' && t('property:map.tiers.premium', 'PREMIUM').toUpperCase()}
           {promotionTier === 'highlight' && t('property:map.tiers.highlight', 'HIGHLIGHT').toUpperCase()}
           {promotionTier === 'featured' && t('property:map.tiers.featured', 'FEATURED').toUpperCase()}

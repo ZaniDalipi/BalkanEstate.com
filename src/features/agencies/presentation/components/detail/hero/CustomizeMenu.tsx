@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { PencilIcon } from '@/constants';
-import { SoftIcon } from '@/src/shared/illustrations';
 import type { AgencyDetail, ImageKind } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 import GradientPicker from './GradientPicker';
@@ -48,7 +47,6 @@ const CustomizeMenu: React.FC<CustomizeMenuProps> = ({ agency, uploading, onUplo
       {open && (
         <div className="absolute top-full right-0 mt-2 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden min-w-[200px]">
           <button onClick={() => setShowGradients(!showGradients)} className={ROW}>
-            <SoftIcon name="sparkles" className="w-5 h-5 flex-shrink-0" />
             {t('banner.gradients')}
           </button>
           <MenuUploadOption inputId="cover-upload" icon="photo" label={t('banner.uploadImage')} uploading={uploading.cover} onFile={onUploadCover} />

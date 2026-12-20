@@ -9,8 +9,8 @@ const ViewToggle: React.FC<{ view: 'list' | 'map'; showMapHint: boolean; onChang
   return (
     <div className="absolute bottom-28 xs:bottom-32 sm:bottom-28 md:bottom-6 landscape:bottom-16 left-0 right-0 z-[100] p-3 sm:p-4 landscape:p-2 pointer-events-none flex justify-center" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 8px)' }}>
       {showMapHint && (
-        <div className="absolute bottom-full right-1/2 translate-x-[70%] mb-2 pointer-events-auto animate-bounce">
-          <div className="relative bg-primary text-white px-3 py-1.5 rounded-lg shadow-lg text-xs font-medium whitespace-nowrap">
+          <div className="absolute bottom-full right-1/2 translate-x-[70%] mb-2 pointer-events-auto ">
+              <div className="relative bg-primary text-white px-3 py-1.5 rounded-lg shadow-lg text-xs font-medium whitespace-nowrap">
             <span>{t('search:ui.searchPage.tapMap', 'Tap "Map"')}</span>
             <div className="absolute top-full left-1/2 -translate-x-1/2 border-6 border-transparent border-t-primary"></div>
           </div>

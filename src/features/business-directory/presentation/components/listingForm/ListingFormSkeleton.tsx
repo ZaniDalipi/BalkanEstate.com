@@ -10,7 +10,7 @@ const ListingFormSkeleton: React.FC = () => {
     : 'animate-shimmer bg-gradient-to-r from-neutral-200 via-neutral-100 to-neutral-200 bg-[length:200%_100%]';
   return (
     <div className="min-h-screen bg-neutral-50" aria-busy="true">
-      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900">
+      <div className="bg-slate-900">
         <div className="max-w-2xl mx-auto px-4 py-8 space-y-3">
           <div className="h-4 w-20 rounded bg-white/20" />
           <div className="h-8 w-64 rounded bg-white/20" />

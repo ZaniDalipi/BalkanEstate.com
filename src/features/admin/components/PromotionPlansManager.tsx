@@ -69,11 +69,10 @@ const PromotionPlansManager: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl shadow-lg p-6 text-white">
+      <div className="bg-primary rounded-2xl shadow-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold flex items-center gap-3">
-              <SoftIcon name="sparkles" className="w-8 h-8 flex-shrink-0" />
               {t('admin:promotionPlans.title', 'Promotion Plans')}
             </h2>
             <p className="text-purple-200 mt-1">{t('admin:promotionPlans.subtitle', 'Manage listing promotion and agency feature pricing')}</p>
@@ -129,11 +128,10 @@ const PromotionPlansManager: React.FC = () => {
             onClick={() => setActiveTab('listing')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all ${
               activeTab === 'listing'
-                ? 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-lg'
+                ? 'bg-primary text-white shadow-lg'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
-            <SoftIcon name="sparkles" className="w-6 h-6 flex-shrink-0" />
             {t('admin:promotionPlans.listingPromotions', 'Listing Promotions')}
             <span className={`ml-1 px-2 py-0.5 text-xs rounded-full ${activeTab === 'listing' ? 'bg-white/20' : 'bg-gray-200'}`}>
               {plans.filter(p => p.category === 'listing' && !p.isSpecialOffer).length}
@@ -143,7 +141,7 @@ const PromotionPlansManager: React.FC = () => {
             onClick={() => setActiveTab('agency')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all ${
               activeTab === 'agency'
-                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg'
+                ? 'bg-amber-500 text-white shadow-lg'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
@@ -157,11 +155,10 @@ const PromotionPlansManager: React.FC = () => {
             onClick={() => setActiveTab('special-offers')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all ${
               activeTab === 'special-offers'
-                ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg'
+                ? 'bg-rose-500 text-white shadow-lg'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
-            <SoftIcon name="bolt" className="w-6 h-6 flex-shrink-0" />
             {t('admin:promotionPlans.specialOffers', 'Special Offers')}
             <span className={`ml-1 px-2 py-0.5 text-xs rounded-full ${activeTab === 'special-offers' ? 'bg-white/20' : 'bg-gray-200'}`}>
               {plans.filter(p => p.isSpecialOffer).length}
@@ -180,7 +177,7 @@ const PromotionPlansManager: React.FC = () => {
           {activeTab === 'special-offers' && (
             <button
               onClick={() => handleCreate('listing', false, true)}
-              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white rounded-xl hover:from-rose-600 hover:to-pink-600 transition-all shadow-md hover:shadow-lg"
+              className="flex items-center gap-2 px-5 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl transition-all shadow-md hover:shadow-lg"
             >
               <PlusIcon className="w-5 h-5" />
               {t('admin:promotionPlans.addSpecialOffer', 'Add Special Offer')}
@@ -204,7 +201,7 @@ const PromotionPlansManager: React.FC = () => {
         {filteredPlans.length === 0 && (
           <div className="col-span-full bg-white rounded-2xl shadow-lg p-12 text-center">
             <SoftIcon
-              name={activeTab === 'special-offers' ? 'bolt' : activeTab === 'listing' ? 'sparkles' : 'building'}
+              name={activeTab === 'special-offers' ? 'bolt' : activeTab === 'listing' ? 'star' : 'building'}
               className="w-16 h-16 mx-auto mb-4"
             />
             <p className="text-gray-500 text-lg mb-4">
@@ -216,7 +213,7 @@ const PromotionPlansManager: React.FC = () => {
               {activeTab === 'special-offers' ? (
                 <button
                   onClick={() => handleCreate('listing', false, true)}
-                  className="px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-500 text-white rounded-lg hover:from-rose-600 hover:to-pink-600 transition-colors"
+                  className="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-lg transition-colors"
                 >
                   {t('admin:promotionPlans.createFirstOffer', 'Create First Special Offer')}
                 </button>

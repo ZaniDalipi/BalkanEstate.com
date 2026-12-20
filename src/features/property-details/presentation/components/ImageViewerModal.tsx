@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
-import { isMediaCdnUrl } from '@/config/mediaConfig';
-import { isCloudinaryPhotoUrl } from '@/config/legacyCloudinary';
 import { getGallerySources, warmGallery, VIEWER_SIZES } from '@/config/galleryImages';
 import { useAppContext } from '@/context/AppContext';
 import { useZoomPan } from './image-viewer/useZoomPan';
@@ -14,6 +12,8 @@ import ViewerTopBar from './image-viewer/ViewerTopBar';
 import AnnotationToolbar from './image-viewer/AnnotationToolbar';
 import ViewerStage from './image-viewer/ViewerStage';
 
+import { canReimaginePhoto, type PhotoOwner } from '@/src/features/room-styler';
+
 const RoomStylerModal = lazy(() => import('../../../room-styler/RoomStylerModal.lazy'));
 
 interface ImageViewerModalProps {
@@ -21,12 +21,17 @@ interface ImageViewerModalProps {
     startIndex: number;
     onClose: () => void;
     propertyId?: string;
+    /**
+     * What the photos belong to, for the AI Room Styler on external photos.
+     * Defaults to the listing `propertyId`.
+     */
+    photoOwner?: PhotoOwner;
     /** Called when the user moves to another photo (e.g. to put it in the URL). */
     onIndexChange?: (index: number) => void;
 }
 
 /** The full-screen photo viewer: zoom and pan, drawing on a photo, and the AI Room Styler. */
-const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex, onClose, propertyId, onIndexChange }) => {
+const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex, onClose, propertyId, photoOwner, onIndexChange }) => {
     const { state, dispatch } = useAppContext();
     const [showStyler, setShowStyler] = useState(false);
     const imageElRef = useRef<HTMLImageElement | null>(null);
@@ -46,10 +51,14 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
         zoomIn: zoomPan.zoomIn, zoomOut: zoomPan.zoomOut, undo: annotation.undo,
     });
 
-    // The AI Room Styler only works on our own stored listing photos (R2, or
-    // ones still kept on Cloudinary).
+    // The AI Room Styler works on our own stored photos, and on external
+    // photos of a known listing, development or draft (fetched on demand, never stored).
+    const owner = useMemo<PhotoOwner | undefined>(
+        () => photoOwner ?? (propertyId ? { kind: 'property', id: propertyId } : undefined),
+        [photoOwner, propertyId],
+    );
     const currentUrl = images[currentIndex]?.url;
-    const canRestyle = !!currentUrl && (isMediaCdnUrl(currentUrl) || isCloudinaryPhotoUrl(currentUrl));
+    const canRestyle = canReimaginePhoto(currentUrl, owner);
 
     const openStyler = useCallback(() => {
         if (!state.isAuthenticated) {
@@ -142,7 +151,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
             {/* AI Room Styler overlay */}
             {showStyler && currentUrl && (
                 <Suspense fallback={null}>
-                    <RoomStylerModal imageUrl={currentUrl} onClose={() => setShowStyler(false)} />
+                    <RoomStylerModal imageUrl={currentUrl} owner={owner} onClose={() => setShowStyler(false)} />
                 </Suspense>
             )}
         </div>,

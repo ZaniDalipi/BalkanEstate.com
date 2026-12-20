@@ -53,7 +53,7 @@ export const MyBusinessesHeader: React.FC<{ count: number; onCreate: () => void 
       </div>
       <button
         onClick={onCreate}
-        className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary to-blue-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all flex-shrink-0"
+        className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all flex-shrink-0"
       >
         <PlusIcon className="w-4 h-4" />
         {t('businessDirectory:myBusinesses.createNew', 'New Business')}
@@ -76,7 +76,7 @@ export const MyBusinessesEmpty: React.FC<{ onCreate: () => void }> = ({ onCreate
       </p>
       <button
         onClick={onCreate}
-        className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all"
+        className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all"
       >
         <PlusIcon className="w-5 h-5" />
         {t('businessDirectory:myBusinesses.createFirst', 'Create Business Listing')}

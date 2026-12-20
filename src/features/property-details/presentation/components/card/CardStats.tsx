@@ -36,7 +36,7 @@ const CardStats: React.FC<{ property: Property }> = ({ property }) => {
             className="group relative flex flex-col items-center justify-center text-center py-2 px-0.5 rounded-xl bg-white border border-neutral-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-[box-shadow,border-color] duration-200"
             aria-label={`${shown} ${label}`}
           >
-            <div className="property-card__stat-glow absolute inset-0 rounded-xl bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out" />
+            <div className="property-card__stat-glow absolute inset-0 rounded-xl bg-blue-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out" />
             <SpecIllustration name={display.illustration} className="w-8 h-7 mb-0.5 relative z-10" />
             <span className="font-bold text-sm text-neutral-800 leading-none relative z-10 tabular-nums">{shown}</span>
             <span className="mt-0.5 font-medium text-[9px] leading-tight text-neutral-500 relative z-10">{label}</span>
@@ -46,10 +46,10 @@ const CardStats: React.FC<{ property: Property }> = ({ property }) => {
 
       {area > 0 && (
         <div
-          className="group relative flex flex-col items-center justify-center text-center py-2 px-0.5 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200/60 shadow-sm hover:shadow-md hover:border-blue-300/70 transition-[box-shadow,border-color] duration-200"
+          className="group relative flex flex-col items-center justify-center text-center py-2 px-0.5 rounded-xl bg-blue-50 border border-blue-200/60 shadow-sm hover:shadow-md hover:border-blue-300/70 transition-[box-shadow,border-color] duration-200"
           aria-label={`${area} ${t('common:sqm')}`}
         >
-          <div className="property-card__stat-glow absolute inset-0 rounded-xl bg-gradient-to-br from-blue-100/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out" />
+          <div className="property-card__stat-glow absolute inset-0 rounded-xl bg-blue-100/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out" />
           <SpecIllustration name="area" className="w-8 h-7 mb-0.5 relative z-10" />
           <span className="font-bold text-sm text-blue-600 leading-none relative z-10 tabular-nums">{area}</span>
           <span className="mt-0.5 font-medium text-[9px] leading-tight text-blue-500/80 relative z-10">{t('common:sqm')}</span>

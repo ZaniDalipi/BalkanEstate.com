@@ -28,9 +28,8 @@ const DirectoryActions: React.FC<DirectoryActionsProps> = ({ viewMode, onToggleV
         type="button"
         onClick={onToggleView}
         className={`flex min-h-[40px] flex-shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold sm:px-4 sm:py-2.5 sm:text-sm ${
-          viewMode === 'map' ? 'liquid-tint' : 'liquid-control text-neutral-700'
+          viewMode === 'map' ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50'
         }`}
-        whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
       >
         {viewMode === 'map' ? (
@@ -53,8 +52,7 @@ const DirectoryActions: React.FC<DirectoryActionsProps> = ({ viewMode, onToggleV
           type="button"
           onClick={onSurprise}
           disabled={surprising}
-          className="liquid-tint liquid-tint--amber flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-70 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
-          whileHover={{ scale: 1.03 }}
+          className="bg-primary hover:bg-primary-dark text-white flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-70 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
           whileTap={{ scale: 0.97 }}
         >
           <motion.span
@@ -71,8 +69,7 @@ const DirectoryActions: React.FC<DirectoryActionsProps> = ({ viewMode, onToggleV
         ref={createButtonRef}
         type="button"
         onClick={onCreate}
-        className="liquid-tint flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
-        whileHover={{ scale: 1.03 }}
+        className="bg-primary hover:bg-primary-dark text-white flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
         whileTap={{ scale: 0.97 }}
       >
         <PlusIcon className="w-4 h-4" />

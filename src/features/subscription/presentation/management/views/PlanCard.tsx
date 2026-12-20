@@ -10,7 +10,7 @@ const PlanCard: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
   const { t } = useTranslation('subscription');
   const { subscription, subscriptionDetails, currentProduct, isPendingCancellation, formatDate, getStatusColor, getStatusLabel } = m;
   return (
-    <div className="rounded-2xl p-6 text-white shadow-xl relative overflow-hidden" style={{ background: subscriptionDetails.currentPlan.color }}>
+    <div className="rounded-2xl p-6 text-white shadow-md relative overflow-hidden" style={{ background: subscriptionDetails.currentPlan.color }}>
       {/* Coupon Badge - positioned to not overlap with content */}
       {subscriptionDetails.isCoupon && (
         <div className="absolute top-0 left-0 right-0 flex justify-center -mt-0">
@@ -71,7 +71,6 @@ const PlanCard: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
               className="bg-white h-full rounded-full transition-all duration-500 relative"
               style={{ width: `${100 - subscriptionDetails.progressPercent}%` }}
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse"></div>
             </div>
           </div>
           <div className="flex justify-between text-xs text-white/70 mt-2">

@@ -16,7 +16,7 @@ interface Props {
 const AgencyDirectoryToolbar: React.FC<Props> = ({ filter, onFilter, sortBy, onSort, showMyAgency }) => {
   const { t } = useTranslation(['agents']);
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl shadow-md sm:shadow-xl border border-gray-200 p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
+    <div className="bg-white rounded-2xl sm:rounded-2xl shadow-md sm:shadow-xl border border-gray-200 p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
       <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 items-stretch sm:items-center justify-between">
         {/* Filter Tabs - Scrollable on mobile */}
         <div className="flex gap-2 overflow-x-auto pb-2 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0 scrollbar-hide">
@@ -39,7 +39,6 @@ const AgencyDirectoryToolbar: React.FC<Props> = ({ filter, onFilter, sortBy, onS
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300'
             }`}
           >
-            <SoftIcon name="star" className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
             {t('agencies.filterFeatured')}
           </button>
           {showMyAgency && (

@@ -71,7 +71,7 @@ const SocialLoginPopup: React.FC<SocialLoginPopupProps> = ({ provider, onSuccess
     if (isInApp) {
         return (
             <div className="fixed inset-0 bg-black/30 z-[6000] flex items-center justify-center p-4">
-                <div className="bg-white rounded-lg shadow-xl w-full max-w-sm animate-fade-in">
+                <div className="bg-white rounded-lg shadow-md w-full max-w-sm animate-fade-in">
                     <div className="p-4 border-b flex justify-between items-center">
                         <div className="flex items-center gap-2">
                             <div className="w-6 h-6">{details.icon}</div>
@@ -131,7 +131,7 @@ const SocialLoginPopup: React.FC<SocialLoginPopupProps> = ({ provider, onSuccess
 
     return (
         <div className="fixed inset-0 bg-black/30 z-[6000] flex items-center justify-center p-4">
-            <div className="bg-white rounded-lg shadow-xl w-full max-w-sm animate-fade-in">
+            <div className="bg-white rounded-lg shadow-md w-full max-w-sm animate-fade-in">
                 <div className="p-4 border-b flex justify-between items-center">
                     <div className="flex items-center gap-2">
                         <div className="w-6 h-6">{details.icon}</div>

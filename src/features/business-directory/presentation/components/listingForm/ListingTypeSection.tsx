@@ -13,8 +13,8 @@ interface ListingTypeSectionProps {
 }
 
 const OPTIONS = [
-  { type: 'business', icon: 'store', on: 'border-primary bg-primary/5 shadow-md shadow-primary/10', text: 'text-primary', desc: 'form.typeDescBusiness' },
-  { type: 'individual', icon: 'user', on: 'border-violet-500 bg-violet-50 shadow-md shadow-violet-500/10', text: 'text-violet-600', desc: 'form.typeDescIndividual' },
+  { type: 'business', icon: 'store', on: 'border-primary bg-primary/5 shadow-md ', text: 'text-primary', desc: 'form.typeDescBusiness' },
+  { type: 'individual', icon: 'user', on: 'border-violet-500 bg-violet-50 shadow-md ', text: 'text-violet-600', desc: 'form.typeDescIndividual' },
 ] as const;
 
 /** Business or individual. */

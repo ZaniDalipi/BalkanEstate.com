@@ -2,7 +2,7 @@ import React from 'react';
 
 /** Placeholder shaped like the article page while it loads. */
 const ArticleSkeleton: React.FC = () => (
-  <div className="min-h-screen bg-white animate-pulse">
+  <div className="min-h-screen bg-white ">
     <div className="w-full aspect-[1200/628] bg-neutral-200" />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-4">
       <div className="h-4 w-24 bg-neutral-200 rounded-full" />

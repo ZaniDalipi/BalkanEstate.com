@@ -28,7 +28,7 @@ const DockCard: React.FC<DockCardProps> = ({ session, onExpand, onDismiss, t }) 
   })();
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl shadow-black/15 border border-gray-200 overflow-hidden animate-slide-up">
+    <div className="bg-white rounded-2xl shadow-lg shadow-black/15 border border-gray-200 overflow-hidden animate-slide-up">
       <button
         type="button"
         onClick={onExpand}
@@ -42,7 +42,7 @@ const DockCard: React.FC<DockCardProps> = ({ session, onExpand, onDismiss, t }) 
               <span className="text-sm font-bold text-gray-900 truncate">{session.sourceName}</span>
               {(phase === 'discovering' || phase === 'syncing') && (
                 <span className="relative flex h-1.5 w-1.5 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className=" absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
                 </span>
               )}

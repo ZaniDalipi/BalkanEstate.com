@@ -23,7 +23,7 @@ const CreateAgencyPage: React.FC = () => {
   const { currentStep, error, draft } = form;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-slate-50">
       {/* With unsent data, the guard asks whether to keep the draft first */}
       <FormLeaveGuard dirty={form.hasUnsavedChanges} bypassRef={form.continuingRef} onDiscard={form.discardOnLeave} />
       <CreateAgencyHero canSkipPayment={form.canSkipPayment} onBack={() => navigate(paths.account())} />

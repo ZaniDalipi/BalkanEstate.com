@@ -1,79 +1,61 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import ValuationForm from '../components/ValuationForm';
-import ValuationResult from '../components/ValuationResult';
-import MarketReferencePanel from '../components/MarketReferencePanel';
-import ValuationHistory from '../components/ValuationHistory';
-import ValuationSeo from '../components/ValuationSeo';
-import ValuationHero from '../components/ValuationHero';
-import ValuationIntro from '../components/ValuationIntro';
-import { useValuationFlow } from '../hooks/useValuationFlow';
+import React, { Suspense, lazy, useCallback, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Footer from '@/components/shared/Footer';
 import { useAppContext } from '@/context/AppContext';
+import MarketReferencePanel from '../components/MarketReferencePanel';
+import LegacyValuationSection from '../components/LegacyValuationSection';
+import { useValuationConfig } from '../hooks/useValuationConfig';
+import { ValuationSeo } from '../components/page/ValuationSeo';
+import { GlassBackdrop } from '../components/page/GlassBackdrop';
+import { ValuationHero } from '../components/page/ValuationHero';
+import { ValuationInfoSections } from '../components/page/ValuationInfoSections';
+import { ResultSkeleton } from '../components/result/ResultSkeleton';
 
-/** /valuation: a free estimate for any Balkan property, with the visitor's past reports. */
+const ValuationV2Flow = lazy(() => import('./ValuationV2Flow'));
+
+/**
+ * /valuation. Markets switched to V2 get the evidence-based wizard; all others
+ * keep V1 unchanged, so turning V2 off is the rollback.
+ */
 const ValuationPage: React.FC = () => {
+  const { t } = useTranslation('valuation');
   const { state } = useAppContext();
-  const {
-    valuation, history, isPending,
-    handleSubmit, handleNewValuation, handleOpenHistory, handleRemoveHistory, handleClearHistory,
-  } = useValuationFlow(!!state?.isAuthenticated);
+  const [classic, setClassic] = useState(false);
+  const config = useValuationConfig();
+  const [params] = useSearchParams();
+  const [legacyResult, setLegacyResult] = useState(false);
+  const onShowingResult = useCallback((showing: boolean) => setLegacyResult(showing), []);
+  const v2 = config.v2Available && !classic;
+  const partial = config.v2Available && config.enabledMarkets.length < 10;
+  const showingResult = v2 ? !!params.get('id') : legacyResult;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 via-white to-neutral-50">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-blue-50">
       <ValuationSeo />
-      <ValuationHero showTrust={!valuation} />
-
-      {/* Main Content */}
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 -mt-6">
-        {valuation ? (
-          <ValuationResult valuation={valuation} onNewValuation={handleNewValuation} />
+      <ValuationHero showTrust={!showingResult} />
+      <div className="relative isolate mx-auto -mt-6 w-full max-w-2xl px-3 py-6 sm:px-6 sm:py-12">
+        <GlassBackdrop />
+        {config.isLoading ? <ResultSkeleton /> : v2 ? (
+          <Suspense fallback={<ResultSkeleton />}>
+            <ValuationV2Flow markets={config.enabledMarkets} consentVersion={config.consentVersion}
+              agentMatchingFor={(code) => !!config.flagsFor(code)?.agentMatching} />
+          </Suspense>
         ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.2 }}
-            className="bg-white rounded-3xl shadow-2xl shadow-neutral-200/50 border border-neutral-200/80 p-6 sm:p-8 relative overflow-hidden"
-          >
-            {/* Decorative corner */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full" />
-
-            <ValuationForm onSubmit={handleSubmit} isLoading={isPending} />
-          </motion.div>
+          <LegacyValuationSection isAuthenticated={!!state?.isAuthenticated} onShowingResult={onShowingResult} />
         )}
-
-        {/* Saved valuations history */}
-        {!valuation && history.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.25 }}
-            className="mt-10"
-          >
-            <ValuationHistory
-              items={history}
-              onOpen={handleOpenHistory}
-              onRemove={handleRemoveHistory}
-              onClear={handleClearHistory}
-            />
-          </motion.div>
+        {partial && !showingResult && (
+          <button type="button" onClick={() => setClassic((c) => !c)} className="mt-4 min-h-[44px] w-full text-center text-sm font-semibold text-primary underline-offset-2 hover:underline print:hidden">
+            {classic ? t('v2.marketing.useNew', 'Back to the new estimate') : t('v2.marketing.useClassic', 'Property in another country? Use the classic estimate')}
+          </button>
         )}
-
-        {/* Market Explorer — choose your data source */}
-        {!valuation && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.3 }}
-            className="mt-10"
-          >
-            <MarketReferencePanel />
-          </motion.div>
+        {!showingResult && (
+          <>
+            <div className="mt-10 print:hidden"><MarketReferencePanel /></div>
+            <ValuationInfoSections />
+          </>
         )}
-
-        {!valuation && <ValuationIntro />}
       </div>
-
       <Footer />
     </div>
   );

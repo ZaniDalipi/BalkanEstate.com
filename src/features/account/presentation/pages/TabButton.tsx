@@ -24,7 +24,7 @@ const TabButton: React.FC<Props> = ({ tab, label, icon, isActive, onOpen, hasUnr
   >
     {icon}
     <span className="flex-1">{label}</span>
-    {hasUnread && <span className="w-2.5 h-2.5 bg-red-500 rounded-full flex-shrink-0 animate-pulse" />}
+    {hasUnread && <span className="w-2.5 h-2.5 bg-red-500 rounded-full flex-shrink-0 " />}
     {!!badgeCount && (
       <span className="min-w-[1.5rem] h-6 px-1.5 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
         {badgeCount > 99 ? '99+' : badgeCount}

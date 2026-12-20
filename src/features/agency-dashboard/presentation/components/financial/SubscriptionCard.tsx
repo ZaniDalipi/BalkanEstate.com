@@ -48,7 +48,7 @@ const SubscriptionCard: React.FC<SubscriptionCardProps> = ({ subscription, isLoa
         <div className="space-y-4">
           <div className="flex justify-between">
             <div className="h-4 w-20 bg-gray-100 rounded animate-pulse" />
-            <div className="h-6 w-16 bg-gray-100 rounded-full animate-pulse" />
+            <div className="h-6 w-16 bg-gray-100 rounded-full " />
           </div>
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="flex justify-between">

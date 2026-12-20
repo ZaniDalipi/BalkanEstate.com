@@ -33,7 +33,7 @@ export const ResidenceTitleBar: React.FC<ResidenceTitleBarProps> = ({ developmen
       </div>
       {/* Phones: the photos as a row to swipe; from tablet up, the "Photos (N)" button beside the actions. */}
       <div className="w-full sm:hidden">
-        <ResidencePhotoStrip photos={photos} />
+        <ResidencePhotoStrip photos={photos} developmentId={development.id} />
       </div>
       <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 sm:w-auto">
         {summary && (
@@ -54,7 +54,7 @@ export const ResidenceTitleBar: React.FC<ResidenceTitleBarProps> = ({ developmen
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
         </button>
         <div className="hidden sm:block">
-          <ResidencePhotosButton photos={photos} variant="outline" />
+          <ResidencePhotosButton photos={photos} developmentId={development.id} variant="outline" />
         </div>
         <ShareResidenceButton
           slug={development.slug}

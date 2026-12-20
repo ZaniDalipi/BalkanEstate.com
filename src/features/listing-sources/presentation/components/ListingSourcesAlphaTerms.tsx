@@ -41,7 +41,7 @@ const ListingSourcesAlphaTerms: React.FC<Props> = ({ onAccepted }) => {
         {/* Alpha badge + title */}
         <div className="flex items-center gap-3 mb-6">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold uppercase tracking-wider">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 " />
             {t('listingFeeds:ui.listingSourcesAlphaTerms.alpha', 'Alpha')}
           </span>
           <h2 className="text-2xl font-bold text-gray-900">

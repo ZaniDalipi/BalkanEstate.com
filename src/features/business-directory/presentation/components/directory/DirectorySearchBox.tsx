@@ -2,8 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SearchIcon, MicrophoneIcon } from '@/constants';
-import { SoftIcon } from '@/src/shared/illustrations';
-import { categoryIcon } from '../categoryStyle';
 import { POPULAR_CATEGORIES } from '../../../domain/directoryFilters';
 import type { useVoiceSearch } from '../../hooks/useVoiceSearch';
 
@@ -15,12 +13,12 @@ interface DirectorySearchBoxProps {
   onCategory: (category: string) => void;
 }
 
-/** The glass search box with voice search, and popular categories while it is empty. */
+/** The search box (the same card as the Agents page) with voice search, and popular categories while it is empty. */
 const DirectorySearchBox: React.FC<DirectorySearchBoxProps> = ({ value, onChange, onSubmit, voice, onCategory }) => {
   const { t } = useTranslation('businessDirectory');
   const listening = voice.isListening;
   return (
-    <div className="liquid-dark rounded-[24px] p-3 sm:rounded-[30px] sm:p-5 md:p-6">
+    <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
       <form onSubmit={onSubmit}>
         <div className="relative">
           <div className="absolute inset-y-0 left-3 sm:left-4 flex items-center pointer-events-none">
@@ -41,21 +39,14 @@ const DirectorySearchBox: React.FC<DirectorySearchBoxProps> = ({ value, onChange
                 className={`relative w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${
                   listening ? 'bg-red-500 text-white' : 'bg-white/10 text-white/60 hover:bg-white/20 hover:text-white'
                 }`}
-                whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 aria-label={listening ? t('voiceSearch.stop') : t('voiceSearch.start')}
                 title={listening ? t('voiceSearch.stop') : t('voiceSearch.start')}
               >
                 <MicrophoneIcon className="w-4 h-4" />
-                {listening && (
-                  <>
-                    <motion.span className="absolute inset-0 rounded-lg border-2 border-red-400" animate={{ scale: [1, 1.4], opacity: [0.6, 0] }} transition={{ duration: 1, repeat: Infinity }} />
-                    <motion.span className="absolute inset-0 rounded-lg border-2 border-red-400" animate={{ scale: [1, 1.6], opacity: [0.4, 0] }} transition={{ duration: 1, repeat: Infinity, delay: 0.3 }} />
-                  </>
-                )}
               </motion.button>
             )}
-            <motion.button type="submit" className="liquid-tint rounded-full px-4 py-2 text-xs font-bold sm:px-6 sm:py-2.5 sm:text-sm" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}>
+            <motion.button type="submit" className="bg-primary hover:bg-primary-dark text-white rounded-lg sm:rounded-xl px-4 py-2 text-xs font-bold sm:px-6 sm:py-2.5 sm:text-sm transition-colors" whileTap={{ scale: 0.95 }}>
               {t('search.button')}
             </motion.button>
           </div>
@@ -78,14 +69,13 @@ const DirectorySearchBox: React.FC<DirectorySearchBoxProps> = ({ value, onChange
                   key={cat}
                   type="button"
                   onClick={() => onCategory(cat)}
-                  className="liquid-dark rounded-full px-3 py-1.5 text-xs text-white/85 hover:text-white"
+                  className="bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg px-3 py-1.5 text-xs text-white/80 hover:text-white transition-colors"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 + i * 0.05 }}
-                  whileHover={{ scale: 1.05, y: -1 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <SoftIcon name={categoryIcon(cat)} className="inline-block w-4 h-4 mr-0.5 align-[-3px]" /> {t(`categories.${cat}`)}
+                  {t(`categories.${cat}`)}
                 </motion.button>
               ))}
             </div>

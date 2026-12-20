@@ -5,3 +5,5 @@
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
 export { default as RoomStylerUsageCard } from './presentation/components/RoomStylerUsageCard';
+export type { PhotoOwner } from './domain/photoOwner';
+export { canReimaginePhoto } from './presentation/canReimaginePhoto';

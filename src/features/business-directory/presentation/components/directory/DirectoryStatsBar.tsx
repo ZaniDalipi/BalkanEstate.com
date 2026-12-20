@@ -1,51 +1,28 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { AnimatedNumber } from '@/src/components/ui/Animations';
 import type { DirectoryStats } from '../../../domain/directoryFilters';
-import { scaleInVariants } from './directoryMotion';
 
-/** Totals under the hero: listings, businesses, professionals and categories. */
+/** Totals in the hero (the same tinted cards as the Agents and Agencies pages): listings, businesses, professionals and categories. */
 const DirectoryStatsBar: React.FC<{ total: number; stats: DirectoryStats }> = ({ total, stats }) => {
   const { t } = useTranslation('businessDirectory');
-  const items: { icon: SoftIconName; value: number; label: string }[] = [
-    { icon: 'chart', value: total, label: t('stats.totalListings') },
-    { icon: 'store', value: stats.businesses, label: t('stats.businesses') },
-    { icon: 'user', value: stats.individuals, label: t('stats.professionals') },
-    { icon: 'tag', value: stats.categories, label: t('stats.categories') },
+  const items = [
+    { value: total, label: t('stats.totalListings'), tint: 'bg-blue-500/25 hover:bg-blue-500/35' },
+    { value: stats.businesses, label: t('stats.businesses'), tint: 'bg-emerald-500/25 hover:bg-emerald-500/35' },
+    { value: stats.individuals, label: t('stats.professionals'), tint: 'bg-violet-500/25 hover:bg-violet-500/35' },
+    { value: stats.categories, label: t('stats.categories'), tint: 'bg-amber-500/25 hover:bg-amber-500/35' },
   ];
   return (
-    <motion.div
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 mb-6 relative z-10"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
-      variants={scaleInVariants}
-    >
-      <div className="liquid-surface rounded-[28px] p-3 sm:p-5">
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-          {items.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="liquid-control rounded-2xl p-3 text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, type: 'spring', stiffness: 200, damping: 20 }}
-            >
-              <div className="flex items-center justify-center gap-1.5 mb-1">
-                <SoftIcon name={stat.icon} className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0" />
-                <span className="text-2xl sm:text-3xl font-black text-neutral-900">
-                  <AnimatedNumber value={stat.value} duration={1200} />
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-500 font-medium">{stat.label}</p>
-            </motion.div>
-          ))}
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-4xl mx-auto mb-8 sm:mb-10">
+      {items.map((stat) => (
+        <div key={stat.label} className={`backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center transition-all ${stat.tint}`}>
+          <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">
+            <AnimatedNumber value={stat.value} duration={1200} />
+          </div>
+          <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">{stat.label}</div>
         </div>
-      </div>
-    </motion.div>
+      ))}
+    </div>
   );
 };
 

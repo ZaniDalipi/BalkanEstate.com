@@ -18,7 +18,7 @@ const PlanStatusOverlays: React.FC<Props> = ({ annotating, isLoading, hasError, 
       {/* Mode hint banner */}
       {annotating && (
           <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
-              <div className="flex items-center gap-2 px-4 py-2 bg-amber-500/20 text-amber-200 text-xs sm:text-sm rounded-full backdrop-blur-md border border-amber-500/30 animate-pulse">
+              <div className="flex items-center gap-2 px-4 py-2 bg-amber-500/20 text-amber-200 text-xs sm:text-sm rounded-full backdrop-blur-md border border-amber-500/30 ">
                   <SoftIcon name="pencil" className="w-5 h-5 flex-shrink-0" />
                   {t('property:floorPlan.viewer.clickToAddLabel', 'Click anywhere on the floor plan to add a room label')}
               </div>

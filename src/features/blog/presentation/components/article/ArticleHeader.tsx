@@ -54,7 +54,6 @@ const ArticleHeader: React.FC<ArticleHeaderProps> = ({ article, onBack, onTagCli
         )}
         {article.isFeatured && (
           <span className="flex items-center gap-1 px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">
-            <SoftIcon name="star" className="w-4 h-4" />
             {t('blog:ui.articlePage.featured', 'Featured')}
           </span>
         )}

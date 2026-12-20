@@ -25,8 +25,8 @@ export const BuilderShowcase: React.FC<BuilderShowcaseProps> = ({ builder, onOpe
   const { t } = useTranslation('developments');
   if (!builder?.name) return null;
   return (
-    <section id="builder" aria-labelledby="builder-public-heading" className="mt-8 scroll-mt-20 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-      <div className="relative h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-primary sm:h-52">
+    <section id="builder" aria-labelledby="builder-public-heading" className="mt-8 scroll-mt-20 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="relative h-36 bg-slate-900 sm:h-52">
         {builder.banner?.url && (
           <img src={optimizeImageUrl(builder.banner.url, { width: 1600 })} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         )}

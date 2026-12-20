@@ -33,9 +33,9 @@ export const ResidenceContactBand: React.FC<ResidenceContactBandProps> = ({ deve
   const photo = photos[1] ?? photos[0];
 
   return (
-    <section id={CONTACT_SECTION_ID} aria-labelledby="contact-heading" className="relative isolate mt-16 scroll-mt-24 overflow-hidden rounded-[32px] bg-slate-950 px-6 py-16 sm:px-12 sm:py-24">
+    <section id={CONTACT_SECTION_ID} aria-labelledby="contact-heading" className="relative isolate mt-16 scroll-mt-24 overflow-hidden rounded-2xl bg-slate-950 px-6 py-16 sm:px-12 sm:py-24">
       {photo && <img src={optimizeImageUrl(photo, { width: 1600 })} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" />}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-slate-950 via-slate-950/85 to-primary/40" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-slate-950" aria-hidden="true" />
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className={development.allowUnitInquiries === false ? 'lg:col-span-12' : 'lg:col-span-6'}>
           <SectionIntro

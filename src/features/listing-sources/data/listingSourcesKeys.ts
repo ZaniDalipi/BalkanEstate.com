@@ -17,6 +17,7 @@ export const importReviewKeys = {
 /** A feed fetch's and an import's progress, polled while the server job runs. */
 export const listingFeedKeys = {
   all: ['listingFeeds'] as const,
+  terms: () => [...listingFeedKeys.all, 'terms'] as const,
   previewJob: (sourceId: string, jobId: string) => [...listingFeedKeys.all, 'previewJob', sourceId, jobId] as const,
   importJob: (sourceId: string, jobId: string) => [...listingFeedKeys.all, 'importJob', sourceId, jobId] as const,
 };

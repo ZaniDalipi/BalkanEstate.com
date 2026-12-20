@@ -261,7 +261,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                 lopsided. One layout for every size keeps it centred. */}
             <span className="block">
               <Typewriter
-                className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-600"
+                className="text-primary"
                 alignClassName="text-center"
                 words={typewriterWords}
                 speed={80}
@@ -368,7 +368,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                   fontSize: '13px',
                   fontWeight: 600,
                   color: '#fff',
-                  background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
+                  background: '#0252CD',
                   border: 'none',
                   cursor: 'pointer',
                   boxShadow: '0 2px 8px rgba(37,99,235,0.3), inset 0 1px 0 rgba(255,255,255,0.15)',

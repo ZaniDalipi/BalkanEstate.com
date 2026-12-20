@@ -132,7 +132,7 @@ interface FallbackProps {
 /**
  * Default error fallback UI
  */
-function ErrorFallback({ error, errorInfo, onReset, level = 'app' }: FallbackProps) {
+export function ErrorFallback({ error, errorInfo, onReset, level = 'app' }: FallbackProps) {
   const { t } = useTranslation('common');
   const isAppLevel = level === 'app';
   const isRouteLevel = level === 'route';

@@ -4,7 +4,7 @@ import type { AgencyDetail } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 
 const ROW = 'flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-100 hover:border-primary/30 hover:shadow-md transition-all group';
-const ICON = 'w-10 h-10 flex-shrink-0 group-hover:scale-110 transition-transform duration-300';
+const ICON = 'w-10 h-10 flex-shrink-0 transition-transform duration-300';
 const VALUE = 'font-semibold text-slate-700 group-hover:text-primary transition-colors';
 
 const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (

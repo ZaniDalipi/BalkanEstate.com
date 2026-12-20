@@ -84,7 +84,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
     if (property.condition === 'new' || property.condition === 'excellent') {
       messages.push({
         text: t('guide.messages.goodCondition', { condition: property.condition }),
-        icon: 'sparkles'
+        icon: 'star'
       });
     }
 
@@ -234,11 +234,11 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
       {/* Speech Bubble - Now on the left side */}
       {showBubble && (
         <div className="absolute bottom-full right-0 mb-3 animate-fade-in">
-          <div className="relative bg-white rounded-2xl shadow-xl border border-neutral-200 p-4 max-w-[300px] sm:max-w-sm">
+          <div className="relative bg-white rounded-2xl shadow-md border border-neutral-200 p-4 max-w-[300px] sm:max-w-sm">
             {/* Close bubble button */}
             <button
               onClick={handleDismiss}
-              className="absolute -top-2 -left-2 w-7 h-7 bg-neutral-100 hover:bg-red-100 hover:text-red-600 rounded-full flex items-center justify-center text-neutral-500 transition-all shadow-md hover:scale-110"
+              className="absolute -top-2 -left-2 w-7 h-7 bg-neutral-100 hover:bg-red-100 hover:text-red-600 rounded-full flex items-center justify-center text-neutral-500 transition-all shadow-md "
               aria-label={t('property:ui.propertyGuide.closeGuide', 'Close guide')}
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -353,7 +353,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
           }}
           className={`relative group cursor-pointer transition-all duration-300 ${
             isHovered ? 'scale-110' : 'scale-100'
-          } ${mood === 'waving' ? 'animate-wiggle' : ''} ${mood === 'excited' ? 'animate-bounce' : ''}`}
+          } ${mood === 'waving' ? 'animate-wiggle' : ''} ${mood === 'excited' ? '' : ''}`}
           aria-label={t('property:ui.propertyGuide.propertyGuideMascotClickFor', 'Property guide mascot - Click for tips, right-click for quick actions')}
         >
           {/* Glow effect on hover */}
@@ -367,7 +367,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
               viewBox="0 0 64 64"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="drop-shadow-xl"
+              className="drop-shadow-md"
             >
               {/* House base */}
               <rect x="12" y="28" width="40" height="32" rx="4" fill="#3B82F6" className="transition-colors duration-300" />
@@ -473,13 +473,13 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
 
             {/* Notification badge when bubble is hidden */}
             {!showBubble && (
-              <div className="absolute -top-1 -left-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center animate-pulse shadow-lg">
+              <div className="absolute -top-1 -left-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center  shadow-lg">
                 <span className="text-white text-xs font-bold">{messages.length}</span>
               </div>
             )}
 
             {/* Interactive hint ring */}
-            <div className={`absolute inset-0 rounded-full border-2 border-primary/50 animate-ping ${isHovered ? 'opacity-100' : 'opacity-0'}`} style={{ animationDuration: '1.5s' }} />
+            <div className={`absolute inset-0 rounded-full border-2 border-primary/50  ${isHovered ? 'opacity-100' : 'opacity-0'}`} style={{ animationDuration: '1.5s' }} />
           </div>
 
           {/* Hover tooltip */}

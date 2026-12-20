@@ -287,7 +287,7 @@ describe('viewings badge', () => {
   it('asks for the unread viewing notifications and marks the tab', async () => {
     unreadViewings = 2;
     renderAt(AGENT, 'listings');
-    await waitFor(() => expect(viewingsLink().querySelector('.animate-pulse')).not.toBeNull());
+    await waitFor(() => expect(viewingsLink().querySelector('.bg-red-500.rounded-full')).not.toBeNull());
     const ask = requests('GET', '/notifications/unread-count-by-types')[0];
     expect(new URLSearchParams(ask.search).get('types')).toBe(VIEWING_TYPES.join(','));
     expect(requests('PATCH', '/notifications/read-by-types')).toHaveLength(0);
@@ -298,7 +298,7 @@ describe('viewings badge', () => {
     renderAt(AGENT, 'viewings');
     await waitFor(() => expect(requests('PATCH', '/notifications/read-by-types')).toHaveLength(1));
     expect(lastBody('PATCH', '/notifications/read-by-types')).toEqual({ types: VIEWING_TYPES });
-    await waitFor(() => expect(viewingsLink().querySelector('.animate-pulse')).toBeNull());
+    await waitFor(() => expect(viewingsLink().querySelector('.bg-red-500.rounded-full')).toBeNull());
   });
 
   it('sends nothing to mark when there is nothing unread', async () => {

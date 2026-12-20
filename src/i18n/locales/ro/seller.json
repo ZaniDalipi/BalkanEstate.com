@@ -160,7 +160,11 @@
       "diningRooms": "Sufragerii",
       "toilets": "Toalete (WC)",
       "storageRooms": "Debarale",
-      "offices": "Birou / cameră de studiu"
+      "offices": "Birou / cameră de studiu",
+      "hasParking": "Parcare",
+      "parkingNone": "Fără parcare",
+      "parkingAvailable": "Are parcare",
+      "hallways": "Holuri"
     },
     "propertyFeatures": {
       "title": "Caracteristici Proprietate",
@@ -433,6 +437,52 @@
     },
     "ai": {
       "locationHint": "Adăugarea locației ajută AI-ul să genereze descrieri mai precise, specifice zonei"
+    },
+    "spaces": {
+      "title": "Balcoane, terasă, subsol și parcare",
+      "hint": "Adăugați câte sunt și suprafața lor totală în m².",
+      "areaLabel": "Suprafață totală (m²)",
+      "balcony": {
+        "label": "Balcon",
+        "none": "Fără balcon",
+        "has": "Are balcoane",
+        "count": "Balcoane",
+        "add": "Adaugă balcon",
+        "item": "Balconul {{n}}"
+      },
+      "terrace": {
+        "label": "Terasă",
+        "none": "Fără terasă",
+        "has": "Are terasă",
+        "count": "Terase",
+        "add": "Adaugă terasă",
+        "item": "Terasa {{n}}"
+      },
+      "basement": {
+        "label": "Subsol",
+        "none": "Fără subsol",
+        "has": "Are subsol",
+        "count": "Camere la subsol",
+        "add": "Adaugă cameră la subsol",
+        "item": "Subsolul {{n}}"
+      },
+      "nameLabel": "Nume (opțional)",
+      "itemAreaLabel": "Suprafață (m²)",
+      "remove": "Elimină {{name}}",
+      "full": "Puteți adăuga cel mult {{max}}.",
+      "itemsHint": "Adăugați fiecare separat. Dați-i un nume dacă doriți; altfel este numerotat (Terasa 1, Terasa 2…).",
+      "errors": {
+        "nameTooLong": "Folosiți cel mult 40 de caractere.",
+        "nameInvalid": "Folosiți litere, cifre și semne de punctuație obișnuite.",
+        "areaInvalid": "Introduceți o suprafață între 0 și 2000 m²."
+      },
+      "parking": {
+        "label": "Parcare",
+        "none": "Fără parcare",
+        "has": "Are parcare",
+        "add": "Adaugă loc de parcare",
+        "item": "Locul de parcare {{n}}"
+      }
     }
   },
   "myListings": {

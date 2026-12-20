@@ -38,7 +38,6 @@ const AgencyAdminStats: React.FC<{ agency: AgencyDetail }> = ({ agency }) => {
         <Row label={t('adminStats.featuredStatus', 'Featured Status')}>
           {agency.isFeatured ? (
             <span className="font-semibold text-amber-600 flex items-center gap-1">
-              <SoftIcon name="star" className="w-4 h-4 flex-shrink-0" />
               {t('adminStats.featured', 'Featured')}
             </span>
           ) : (

@@ -14,6 +14,7 @@ import {
 import { cronLogger } from '../utils/logger';
 import type { RawListing } from './listingAdapters/types';
 import { isJobCancelled, throwIfCancelled } from './jobCancellation';
+import { typeSafeUpdate } from '../config/typeAttributes';
 
 export interface IngestStats {
   sourceSlug: string;
@@ -311,7 +312,9 @@ export const runSource = async (
           const property = await Property.findOneAndUpdate(
             { source: source.slug, sourceListingId: raw.id },
             {
-              $set: { ...normalized, sourceFetchedAt: new Date() },
+              // A listing re-imported under another type (a garage once filed
+              // as 'other') loses the old type's rooms, as a saved edit does.
+              ...typeSafeUpdate(normalized.propertyType, { ...normalized, sourceFetchedAt: new Date() }),
               $setOnInsert: { createdAt: new Date() },
             },
             { upsert: true, new: true, setDefaultsOnInsert: true }

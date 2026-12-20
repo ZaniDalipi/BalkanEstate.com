@@ -53,7 +53,7 @@ const DeleteAccountSection: React.FC = () => {
         type="button"
         onClick={d.remove}
         disabled={d.busy || (d.hasPassword && !d.password.trim())}
-        className="px-5 py-2.5 bg-red-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-red-600 transition-all shadow-lg shadow-red-600/20 border border-red-500/30 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-5 py-2.5 bg-red-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-red-600 transition-all shadow-lg border border-red-500/30 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {d.busy ? t('security.deleting', 'Deleting...') : t('security.deleteAccount', 'Delete Account')}
       </button>

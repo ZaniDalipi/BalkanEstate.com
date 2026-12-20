@@ -119,16 +119,16 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
       : t('trends.stable');
 
   const demand = city.demandScore >= 70
-    ? { label: t('cityCard.demandHigh', 'High'), color: 'text-green-600', barColor: 'from-green-400 to-green-500' }
+    ? { label: t('cityCard.demandHigh', 'High'), color: 'text-green-600', barColor: 'bg-green-500' }
     : city.demandScore >= 40
-      ? { label: t('cityCard.demandMedium', 'Moderate'), color: 'text-amber-600', barColor: 'from-amber-400 to-amber-500' }
-      : { label: t('cityCard.demandLow', 'Low'), color: 'text-red-500', barColor: 'from-red-400 to-red-500' };
+      ? { label: t('cityCard.demandMedium', 'Moderate'), color: 'text-amber-600', barColor: 'bg-amber-500' }
+      : { label: t('cityCard.demandLow', 'Low'), color: 'text-red-500', barColor: 'bg-red-500' };
 
   const investment = city.investmentScore >= 70
-    ? { label: t('cityCard.investmentExcellent', 'Excellent'), color: 'text-green-600', barColor: 'from-green-400 to-green-500' }
+    ? { label: t('cityCard.investmentExcellent', 'Excellent'), color: 'text-green-600', barColor: 'bg-green-500' }
     : city.investmentScore >= 40
-      ? { label: t('cityCard.investmentGood', 'Good'), color: 'text-blue-600', barColor: 'from-blue-400 to-blue-500' }
-      : { label: t('cityCard.investmentFair', 'Fair'), color: 'text-neutral-500', barColor: 'from-neutral-400 to-neutral-500' };
+      ? { label: t('cityCard.investmentGood', 'Good'), color: 'text-blue-600', barColor: 'bg-primary' }
+      : { label: t('cityCard.investmentFair', 'Fair'), color: 'text-neutral-500', barColor: 'bg-neutral-500' };
 
   const showWiki = libraryFailed && typeof wikiImage === 'string';
   const showGradient = libraryFailed && !showWiki;
@@ -139,7 +139,7 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
   return (
     <div
       onClick={() => onOpen(city)}
-      className="bg-white rounded-xl border border-neutral-200 overflow-hidden hover:shadow-2xl hover:border-primary hover:scale-[1.02] transition-all duration-300 text-left group shadow-md cursor-pointer"
+      className="bg-white rounded-xl border border-neutral-200 overflow-hidden hover:shadow-lg hover:border-primary hover:scale-[1.02] transition-all duration-300 text-left group shadow-md cursor-pointer"
     >
       {/* City Image Header */}
       <div className="relative h-36 overflow-hidden">
@@ -147,7 +147,7 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
           <img
             src={imageSources[sourceIndex]}
             alt={city.city}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 "
             onError={handleImageError}
             loading="lazy"
             decoding="async"
@@ -157,7 +157,7 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
           <img
             src={wikiImage!}
             alt={city.city}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 "
             loading="lazy"
             decoding="async"
           />
@@ -208,7 +208,7 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
       {/* Card Content */}
       <div className="p-4">
         <div className="flex items-stretch gap-3 mb-4">
-          <div className="flex-1 bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-3 border border-primary/10">
+          <div className="flex-1 bg-primary/5 rounded-xl p-3 border border-primary/10">
             <div className="flex items-center justify-between mb-1">
               <p className="text-[11px] font-medium text-neutral-500">{t('exploreCities:ui.cityMarketCard.avgPriceM', 'Avg. Price /m²')}</p>
               {city.listingAvgPricePerSqm && (
@@ -288,7 +288,7 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
             </div>
             <div className="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
               <div
-                className={`h-full rounded-full bg-gradient-to-r ${demand.barColor} transition-all duration-500`}
+                className={`h-full rounded-full ${demand.barColor} transition-all duration-500`}
                 style={{ width: `${city.demandScore}%` }}
               />
             </div>
@@ -296,7 +296,6 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-medium text-neutral-600 flex items-center gap-1.5">
-                <SoftIcon name="star" className="w-4 h-4" />
                 {t('cityCard.investment')}
               </span>
               <span className={`text-xs font-bold ${investment.color} px-2 py-0.5 rounded-full bg-white border border-current/15`}>
@@ -305,7 +304,7 @@ const CityMarketCard: React.FC<CityMarketCardProps> = ({
             </div>
             <div className="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
               <div
-                className={`h-full rounded-full bg-gradient-to-r ${investment.barColor} transition-all duration-500`}
+                className={`h-full rounded-full ${investment.barColor} transition-all duration-500`}
                 style={{ width: `${city.investmentScore}%` }}
               />
             </div>

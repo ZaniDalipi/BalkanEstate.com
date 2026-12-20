@@ -67,7 +67,7 @@ const AgentLocationMap: React.FC<Props> = ({ agent, position, mapCardOpen, setMa
         </MapContainer>
 
         {/* Card with Agent Info - shows on click */}
-        <div className={`absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-900/40 to-transparent transition-opacity duration-300 flex items-end p-6 ${mapCardOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setMapCardOpen(false)}>
+        <div className={`absolute inset-0 bg-primary/85 transition-opacity duration-300 flex items-end p-6 ${mapCardOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setMapCardOpen(false)}>
             <div className="w-full text-white text-center pointer-events-auto" onClick={(e) => e.stopPropagation()}>
                 <div className="w-20 h-20 rounded-full mx-auto mb-3 overflow-hidden border-4 border-indigo-300 flex-shrink-0">
                     {agent.avatarUrl ? (

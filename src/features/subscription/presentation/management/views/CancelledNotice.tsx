@@ -8,7 +8,7 @@ const CancelledNotice: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) =>
   const { t } = useTranslation('subscription');
   const { subscriptionDetails, formatDate } = m;
   return (
-    <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-xl p-4">
+    <div className="bg-red-50 border border-red-200 rounded-xl p-4">
       <div className="flex items-start gap-3">
         <SoftIcon name="xmark" className="w-9 h-9 flex-shrink-0" />
         <div className="flex-1">
@@ -21,7 +21,6 @@ const CancelledNotice: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) =>
               href="/subscribe"
               className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-dark transition-colors"
             >
-              <SoftIcon name="sparkles" className="w-5 h-5" />
               {t('management.resubscribe', 'Resubscribe')}
             </a>
           </div>

@@ -49,7 +49,7 @@ export const PaymentPlanChapter: React.FC<PaymentPlanChapterProps> = ({ plan, in
       </Reveal>
       <ol className={`mt-8 grid gap-5 ${COLS[steps.length] ?? 'sm:grid-cols-2 lg:grid-cols-4'}`}>
         {steps.map((s, i) => (
-          <Reveal as="li" key={i} delay={Math.min(i, 6) * 0.06} className="rounded-3xl border border-slate-200 bg-white p-6">
+          <Reveal as="li" key={i} delay={Math.min(i, 6) * 0.06} className="rounded-2xl border border-slate-200 bg-white p-6">
             <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: SHADES[i % SHADES.length] }} aria-hidden="true" />
               {t('story.payment.step', { n: i + 1, defaultValue: 'Step {{n}}' })}

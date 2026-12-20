@@ -15,7 +15,7 @@ interface AgencyInvitationCodeCardProps {
 const AgencyInvitationCodeCard: React.FC<AgencyInvitationCodeCardProps> = ({ code, onCopy, onGenerate }) => {
   const t = useAgencyT();
   return (
-    <div className="mb-5 p-4 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl">
+    <div className="mb-5 p-4 bg-amber-50 border border-amber-200 rounded-xl">
       <div className="flex items-center gap-3 mb-2">
         <SoftIcon name="shield" className="w-6 h-6 flex-shrink-0" />
         <h4 className="font-semibold text-slate-900 text-sm">{t('invitationCode.title', 'Invitation Code')}</h4>

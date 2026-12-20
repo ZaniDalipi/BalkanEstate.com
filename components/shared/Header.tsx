@@ -118,12 +118,12 @@ const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isFloating }) => {
   
   // Shared glass button styles
   const subscribeGlassStyle: React.CSSProperties = {
-    background: 'linear-gradient(135deg, rgba(2,82,205,0.92), rgba(59,130,246,0.92))',
+    background: 'rgba(2,82,205,0.95)',
     boxShadow: '0 6px 6px rgba(2,82,205,0.25), 0 0 20px rgba(2,82,205,0.1), inset 2px 2px 1px 0 rgba(255,255,255,0.35), inset -1px -1px 1px 1px rgba(255,255,255,0.2)',
     transitionTimingFunction: 'cubic-bezier(0.175, 0.885, 0.32, 2.2)',
   };
   const newListingGlassStyle: React.CSSProperties = {
-    background: 'linear-gradient(135deg, rgba(255,149,0,0.92), rgba(255,94,58,0.92))',
+    background: 'rgba(255,149,0,0.95)',
     boxShadow: '0 6px 6px rgba(255,149,0,0.25), 0 0 20px rgba(255,149,0,0.1), inset 2px 2px 1px 0 rgba(255,255,255,0.35), inset -1px -1px 1px 1px rgba(255,255,255,0.2)',
     transitionTimingFunction: 'cubic-bezier(0.175, 0.885, 0.32, 2.2)',
   };
@@ -142,7 +142,7 @@ const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isFloating }) => {
         }}
       >
         <nav
-          className="flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3 landscape:gap-1 bg-white/70 backdrop-blur-xl p-1 sm:p-1.5 landscape:p-1 rounded-full border border-white/40"
+          className="flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3 landscape:gap-1 bg-white/70 backdrop-blur-md p-1 sm:p-1.5 landscape:p-1 rounded-full border border-white/40"
           style={{ boxShadow: '0 6px 6px rgba(0,0,0,0.12), 0 0 20px rgba(0,0,0,0.06), inset 2px 2px 1px 0 rgba(255,255,255,0.6), inset -1px -1px 1px 1px rgba(255,255,255,0.5)' }}
         >
           <button

@@ -36,7 +36,7 @@ const RowPhoto: React.FC<RowPhotoProps> = ({ imageUrl, rank, status: rawStatus }
           loading="lazy"
           decoding="async"
           onError={() => setImageFailed(true)}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover transition-transform duration-300"
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-neutral-100 to-neutral-200">

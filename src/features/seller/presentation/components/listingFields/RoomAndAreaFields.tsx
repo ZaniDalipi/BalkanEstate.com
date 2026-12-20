@@ -8,6 +8,8 @@ import { fieldAnchorId } from '../../../domain/listingValidation';
 import { inputBaseClasses, labelClasses, errorFieldClasses, errorLabelClasses } from '../form/listingFormStyles';
 import { FieldError } from '../form/ListingFormControls';
 import BuildStatusField from './BuildStatusField';
+import { ParkingSpotsField } from '../ParkingSpotsField';
+import { parkingSpotsMode } from '../../../domain/parkingSpots';
 import { LISTING_FIELDS_NS, type SectionProps } from './listingFieldsProps';
 
 /** English shown while a locale still lacks the parking-type keys. */
@@ -86,6 +88,9 @@ const RoomAndAreaFields: React.FC<SectionProps> = ({ listingData, setListingData
             {has('storageRooms') && (
                 <NumberInputWithSteppers label={t('seller:createListing.fields.storageRooms', 'Storage rooms')} value={listingData.storageRooms} onChange={(val) => setListingData(p => ({ ...p, storageRooms: val }))} error={fieldErrors.storageRooms} anchorId={fieldAnchorId('storageRooms')} />
             )}
+            {has('hallways') && (
+                <NumberInputWithSteppers label={t('seller:createListing.fields.hallways', 'Hallways')} value={listingData.hallways} onChange={(val) => setListingData(p => ({ ...p, hallways: val }))} error={fieldErrors.hallways} anchorId={fieldAnchorId('hallways')} />
+            )}
             {has('offices') && (
                 <NumberInputWithSteppers
                     // In a home this is the study; in business premises it is
@@ -133,17 +138,15 @@ const RoomAndAreaFields: React.FC<SectionProps> = ({ listingData, setListingData
             {listingData.propertyType !== 'land' && (
                 <BuildStatusField listingData={listingData} setListingData={setListingData} fieldErrors={fieldErrors} />
             )}
-            {has('parking') && (
-                <NumberInputWithSteppers
-                    // On a parking listing this is the thing being sold, so it
-                    // is named for that rather than for a dwelling's included spots.
-                    label={listingData.propertyType === 'parking'
-                        ? t('seller:createListing.fields.parkingSpaces', 'Spaces')
-                        : t('seller:createListing.fields.parkingSpots')}
-                    value={listingData.parking_spots}
-                    onChange={(val) => setListingData(p => ({ ...p, parking_spots: val }))}
+            {/* A parking listing sells its spaces, so they sit with its other
+                numbers; a home's parking is asked in the section below. */}
+            {parkingSpotsMode(listingData.propertyType) === 'sold' && (
+                <ParkingSpotsField
+                    propertyType={listingData.propertyType}
+                    spots={listingData.parking_spots}
+                    area={0}
+                    onChange={({ spots }) => setListingData(p => ({ ...p, parking_spots: spots }))}
                     error={fieldErrors.parking_spots}
-                    anchorId={fieldAnchorId('parking_spots')}
                 />
             )}
         </fieldset>

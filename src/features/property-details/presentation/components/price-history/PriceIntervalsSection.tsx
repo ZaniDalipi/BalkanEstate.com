@@ -48,7 +48,7 @@ const PriceIntervalsSection: React.FC<PriceIntervalsProps> = ({ intervals }) => 
                 </p>
               </div>
               <div className="text-right flex-shrink-0 ml-4">
-                <p className={`text-base font-black ${isActive ? 'text-primary' : 'text-neutral-700'}`}>
+                <p className={`text-base font-bold ${isActive ? 'text-primary' : 'text-neutral-700'}`}>
                   {fmtEur(iv.price, locale)}<span className="text-xs font-normal text-neutral-500">{t('property:priceHistorySection.perMonth', '/mo')}</span>
                 </p>
                 {isActive && (

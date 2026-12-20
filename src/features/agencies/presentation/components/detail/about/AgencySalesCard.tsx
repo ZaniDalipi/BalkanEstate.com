@@ -16,7 +16,7 @@ const AgencySalesCard: React.FC<{ stats: SalesStats; country?: string }> = ({ st
   const t = useAgencyT();
   const price = (value: number) => formatPrice(value, country || 'Serbia');
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 mb-8 border border-slate-100 overflow-hidden relative">
+    <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100 overflow-hidden relative">
       <div className="relative">
         <div className="flex items-center gap-3 mb-6">
           <SoftIcon name="chart" className="w-10 h-10 flex-shrink-0" />

@@ -24,7 +24,7 @@ interface AgencyAboutSectionProps {
 const AgencyAboutSection: React.FC<AgencyAboutSectionProps> = ({ agency, achievements, listingsCount, membersCount, showAdminStats, children }) => {
   const t = useAgencyT();
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden mb-8 border border-slate-100">
+    <div className="bg-white rounded-2xl shadow-xl overflow-hidden mb-8 border border-slate-100">
       <div className="relative px-6 md:px-8 py-6 border-b border-slate-100" style={{ background: 'rgba(248, 250, 252, 0.8)', backdropFilter: 'blur(20px) saturate(180%)' }}>
         <div className="relative flex items-center gap-4">
           <SoftIcon name="building" className="w-14 h-14 flex-shrink-0" />
@@ -33,7 +33,6 @@ const AgencyAboutSection: React.FC<AgencyAboutSectionProps> = ({ agency, achieve
             {agency.yearsInBusiness && (
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 rounded-full text-primary text-xs font-medium">
-                  <SoftIcon name="sparkles" className="w-4 h-4 flex-shrink-0" />
                   {t('agencyDetails:about.yearsOfExcellence', '{{years}}+ Years of Excellence', { years: agency.yearsInBusiness })}
                 </span>
               </div>

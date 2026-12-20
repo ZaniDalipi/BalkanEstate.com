@@ -13,7 +13,7 @@ const MonthlyQuotaCard: React.FC<Props> = ({ monthlyUsage, deferred }) => {
           <span className="tabular-nums">{monthlyUsage.monthlyAllowance - monthlyUsage.remaining} / {monthlyUsage.monthlyAllowance}</span>
         </div>
         <div className="h-1.5 bg-white/60 rounded-full overflow-hidden">
-          <div className="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-300"
+          <div className="h-full bg-amber-500 rounded-full transition-all duration-300"
                style={{ width: `${Math.min(100, ((monthlyUsage.monthlyAllowance - monthlyUsage.remaining) / monthlyUsage.monthlyAllowance) * 100)}%` }}/>
         </div>
         {deferred > 0 && (

@@ -26,6 +26,15 @@ describe('CircleSpinner', () => {
   });
 });
 
+describe('CircleSpinner on a button', () => {
+  it('comes in a button size and turns white on a blue button', () => {
+    render(<CircleSpinner size="xs" tone="onPrimary" label="Counting results" />);
+    const el = screen.getByRole('status', { name: 'Counting results' });
+    expect(el.style.width).toBe('18px');
+    expect(el).toHaveClass('be-circle-spinner--on-primary');
+  });
+});
+
 describe('LogoLoader', () => {
   it('renders the circular spinner, with the wordmark only when asked', () => {
     const { rerender } = render(<LogoLoader showText={false} />);

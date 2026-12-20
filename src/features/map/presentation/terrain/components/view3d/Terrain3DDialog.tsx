@@ -56,7 +56,7 @@ const Terrain3DDialog: React.FC<Terrain3DDialogProps> = ({ analysis, polygon, on
         aria-labelledby={titleId}
         // Focus lands on the dialog itself: inside it for the keyboard, with no ring drawn on a button nobody chose.
         tabIndex={-1}
-        className="terrain3d-stage relative h-full w-full overflow-hidden bg-[#e6ebf1] shadow-2xl outline-none sm:h-[min(86dvh,820px)] sm:max-w-6xl sm:rounded-[28px] sm:ring-1 sm:ring-black/10"
+        className="terrain3d-stage relative h-full w-full overflow-hidden bg-[#e6ebf1] shadow-lg outline-none sm:h-[min(86dvh,820px)] sm:max-w-6xl sm:rounded-2xl sm:ring-1 sm:ring-black/10"
       >
         {google ? (
           <GoogleTerrainScene

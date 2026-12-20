@@ -10,6 +10,8 @@ import { buildConstructionFields } from '@/src/shared/property/construction';
 import { stripAttributesForType } from '@/src/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/src/shared/property/area';
 import type { FloorPlanDraft, ImageData, ListingData } from './listingForm';
+import { balconyFlag, extraSpacesFrom } from './extraSpaces';
+import { spaceItemsPayload, spaceKindsForType } from './spaceItems';
 
 /** The seller as the listing shows them. */
 export interface ListingSeller {
@@ -85,6 +87,8 @@ const formFields = (listingData: ListingData) => ({
         yearBuilt: listingData.year_built,
     }),
     parking: Number(listingData.parking_spots),
+    ...extraSpacesFrom(listingData),
+    spaceItems: spaceItemsPayload(listingData, spaceKindsForType(listingData.propertyType)),
     description: listingData.description,
     specialFeatures: listingData.specialFeatures,
     materials: listingData.materials,
@@ -98,7 +102,7 @@ const formFields = (listingData: ListingData) => ({
     floorNumber: Number(listingData.floorNumber) || undefined,
     totalFloors: Number(listingData.totalFloors) || undefined,
     // Amenities - always send values (default to false if not set)
-    hasBalcony: listingData.hasBalcony ?? false,
+    hasBalcony: balconyFlag(listingData.hasBalcony, listingData),
     hasGarden: listingData.hasGarden ?? false,
     hasElevator: listingData.hasElevator ?? false,
     hasSecurity: listingData.hasSecurity ?? false,

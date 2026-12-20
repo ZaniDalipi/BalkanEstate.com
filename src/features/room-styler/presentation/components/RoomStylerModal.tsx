@@ -6,6 +6,7 @@ import { UsageMeter } from '@/src/shared/components/ui';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { isLimitMessage, isQuotaExhausted, isUnlimited } from '../../domain/roomStyler';
+import type { PhotoOwner } from '../../domain/photoOwner';
 import { useImageAspect } from '../hooks/useImageAspect';
 import { useRoomStylerUsage } from '../hooks/useRoomStylerUsage';
 import { useRoomRestyle } from '../hooks/useRoomRestyle';
@@ -16,13 +17,15 @@ import StylePicker from './styler/StylePicker';
 import StylerFooter from './styler/StylerFooter';
 
 interface RoomStylerModalProps {
-    /** Full media CDN URL of the room photo to restyle */
+    /** URL of the room photo to restyle: our media CDN, or a feed listing's photo */
     imageUrl: string;
+    /** What the photo belongs to; needed for external photos we don't store */
+    owner?: PhotoOwner;
     onClose: () => void;
 }
 
 /** Restyle a listing photo in an interior or exterior design style, within the visitor's monthly quota. */
-const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) => {
+const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onClose }) => {
     const { t } = useTranslation(['property']);
     const { state } = useAppContext();
 
@@ -30,7 +33,8 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
     // account has actually run out — subscribers/agency users see their true limit.
     const { usage, isLoading: usageLoading } = useRoomStylerUsage(state.isAuthenticated);
 
-    // Send a high-res version to the AI for a better result (still a media CDN URL).
+    // Send a high-res version to the AI for a better result (a media CDN size,
+    // or our resizing proxy for a feed photo — the server fetches the source).
     const sourceUrl = optimizeImageUrl(imageUrl, { width: 1600, quality: 'auto' }) || imageUrl;
 
     // A thumbnail of the same photo, blurred up behind it to fill whatever the
@@ -40,7 +44,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
 
     // The photo's own proportions, so the stage can take its shape.
     const aspect = useImageAspect(sourceUrl);
-    const restyle = useRoomRestyle(sourceUrl);
+    const restyle = useRoomRestyle(sourceUrl, owner);
     const { status, errorMsg } = restyle;
 
     const goToPricing = useCallback(() => {
@@ -53,7 +57,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, onClose }) 
 
     return (
         <div className="fixed inset-0 z-[6100] flex items-stretch justify-center bg-black/95 backdrop-blur-md p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
-            <div className="relative flex h-full w-full max-h-full flex-col overflow-hidden bg-white shadow-2xl dark:bg-neutral-900 sm:h-auto sm:max-h-[95vh] sm:max-w-6xl sm:rounded-2xl">
+            <div className="relative flex h-full w-full max-h-full flex-col overflow-hidden bg-white shadow-lg dark:bg-neutral-900 sm:h-auto sm:max-h-[95vh] sm:max-w-6xl sm:rounded-2xl">
                 <StylerHeader onClose={onClose} />
 
                 {/* Body */}

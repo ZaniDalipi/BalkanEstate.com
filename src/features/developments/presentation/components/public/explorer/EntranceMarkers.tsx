@@ -68,7 +68,7 @@ export const EntranceMarkers: React.FC<EntranceMarkersProps> = ({ hotspots, entr
               // A little bigger to the finger than to the eye (the ::before), without growing on screen.
               "absolute z-[1] flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-md ring-2 ring-white transition-transform before:absolute before:-inset-2 before:content-[''] sm:h-7 sm:w-7",
               style.solid,
-              on ? 'scale-125' : 'hover:scale-110'
+              on ? 'scale-125' : ''
             )}
             // Inline: the page-wide touch rule (index.html, min-height 44px on every button) would stretch the round pin into a pill.
             style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%`, minHeight: 0, minWidth: 0, scale: String(tagScale(zoom)), transformOrigin: 'top left' }}

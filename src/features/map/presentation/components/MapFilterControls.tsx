@@ -145,7 +145,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
         <>
           <div className="absolute bottom-24 landscape:bottom-6 right-4 landscape:right-2 z-[1000] flex-col items-end gap-2 landscape:gap-1.5 hidden md:flex">
             {/* Main control bar - compact with glass effect */}
-            <div className="bg-white/80 backdrop-blur-xl border border-white/50 p-1.5 landscape:p-1 rounded-full shadow-xl shadow-black/10 flex items-center gap-1.5 transition-all duration-300">
+            <div className="bg-white/80 backdrop-blur-md border border-white/50 p-1.5 landscape:p-1 rounded-full shadow-md shadow-black/10 flex items-center gap-1.5 transition-all duration-300">
               <button
                 onClick={onRecenter}
                 className="p-1.5 landscape:p-1 rounded-full transition-colors hover:bg-black/10"
@@ -235,7 +235,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                   />
                 </div>
               )}
-              <div className="flex items-center gap-1.5 bg-white/80 backdrop-blur-xl border border-white/50 p-1.5 landscape:p-1 rounded-full shadow-xl shadow-black/10 overflow-x-auto scrollbar-hide">
+              <div className="flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-white/50 p-1.5 landscape:p-1 rounded-full shadow-md shadow-black/10 overflow-x-auto scrollbar-hide">
                 {/* Climate Risks Button */}
                 <button
                   onClick={() => setIsMapOptionsOpen(!isMapOptionsOpen)}
@@ -334,7 +334,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
 
             {drawnBounds && !isDrawing && (
               <div
-                className="flex items-center gap-2 p-2 rounded-2xl shadow-2xl border border-white/40 animate-fade-in"
+                className="flex items-center gap-2 p-2 rounded-2xl shadow-lg border border-white/40 animate-fade-in"
                 style={{
                   background: 'rgba(255, 255, 255, 0.92)',
                   backdropFilter: 'blur(20px) saturate(200%)',
@@ -346,7 +346,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                   <button
                     onClick={onSaveSearch}
                     disabled={isSaving}
-                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-blue-600 text-white text-xs font-semibold rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-50"
+                    className="flex items-center gap-2 px-4 py-2 bg-primary text-white text-xs font-semibold rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-50"
                   >
                     <SearchPlusIcon className="w-4 h-4" />
                     <span className="hidden sm:inline">{isSaving ? t('search:map.saving') : t('search:map.saveArea')}</span>
@@ -355,7 +355,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                 )}
                 <button
                   onClick={() => onDrawComplete(null)}
-                  className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-500 to-rose-600 text-white text-xs font-semibold rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.98]"
+                  className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white text-xs font-semibold rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.98]"
                 >
                   <XCircleIcon className="w-4 h-4" />
                   <span className="hidden sm:inline">{t('search:map.clearArea')}</span>
@@ -394,7 +394,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
             {isLayerMenuOpen && (
               <div className="absolute bottom-full left-0 mb-3 pointer-events-auto animate-fade-in">
                 <div
-                  className="flex flex-col gap-0.5 p-2 rounded-3xl shadow-2xl border border-white/40"
+                  className="flex flex-col gap-0.5 p-2 rounded-2xl shadow-lg border border-white/40"
                   style={{
                     background: 'rgba(255, 255, 255, 0.92)',
                     backdropFilter: 'blur(20px) saturate(200%)',
@@ -410,7 +410,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                     }}
                     className={`flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all active:scale-[0.98] ${
                       isLegendOpen
-                        ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg'
+                        ? 'bg-amber-500 text-white shadow-lg'
                         : 'text-neutral-700 hover:bg-neutral-100/80'
                     }`}
                   >
@@ -423,7 +423,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                     onClick={() => setShowLandmarks(!showLandmarks)}
                     className={`flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all active:scale-[0.98] ${
                       showLandmarks
-                        ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg'
+                        ? 'bg-primary text-white shadow-lg'
                         : 'text-neutral-700 hover:bg-neutral-100/80'
                     }`}
                   >
@@ -439,7 +439,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                     }}
                     className={`flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all active:scale-[0.98] ${
                       showMeasurement
-                        ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg'
+                        ? 'bg-emerald-500 text-white shadow-lg'
                         : 'text-neutral-700 hover:bg-neutral-100/80'
                     }`}
                   >
@@ -465,7 +465,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                     onClick={() => setShowCadastre(!showCadastre)}
                     className={`flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all active:scale-[0.98] ${
                       showCadastre
-                        ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg'
+                        ? 'bg-orange-500 text-white shadow-lg'
                         : 'text-neutral-700 hover:bg-neutral-100/80'
                     }`}
                   >
@@ -479,7 +479,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
             {/* FAB Button - liquid glass effect */}
             <button
               onClick={() => setIsLayerMenuOpen(!isLayerMenuOpen)}
-              className={`pointer-events-auto w-14 h-14 rounded-full shadow-xl flex items-center justify-center active:scale-95 border ${
+              className={`pointer-events-auto w-14 h-14 rounded-full shadow-md flex items-center justify-center active:scale-95 border ${
                 isLayerMenuOpen ? 'bg-neutral-800 text-white border-neutral-700' : 'text-neutral-700 border-white/40'
               }`}
               style={{
@@ -526,7 +526,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
             <div className="flex flex-col gap-1.5 items-end">
               {/* Main control bar - liquid glass effect */}
               <div
-                className="flex items-center gap-1 p-1.5 rounded-2xl shadow-xl border border-white/30"
+                className="flex items-center gap-1 p-1.5 rounded-2xl shadow-md border border-white/30"
                 style={{
                   background: 'rgba(255, 255, 255, 0.8)',
                   backdropFilter: 'blur(20px) saturate(180%)',
@@ -620,7 +620,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
               {/* Drawn bounds actions - glass pill style */}
               {drawnBounds && !isDrawing && (
                 <div
-                  className="flex items-center gap-2 p-2 rounded-2xl shadow-2xl border border-white/40 animate-fade-in"
+                  className="flex items-center gap-2 p-2 rounded-2xl shadow-lg border border-white/40 animate-fade-in"
                   style={{
                     background: 'rgba(255, 255, 255, 0.92)',
                     backdropFilter: 'blur(20px) saturate(200%)',
@@ -632,7 +632,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                     <button
                       onClick={onSaveSearch}
                       disabled={isSaving}
-                      className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary to-blue-600 text-white rounded-xl disabled:opacity-50 transition-all active:scale-[0.98] shadow-md"
+                      className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-xl disabled:opacity-50 transition-all active:scale-[0.98] shadow-md"
                       title={isSaving ? t('search:map.saving') : t('search:map.saveArea')}
                     >
                       <SearchPlusIcon className="w-4 h-4" />
@@ -641,7 +641,7 @@ const MapFilterControls: React.FC<MapFilterControlsProps> = ({
                   )}
                   <button
                     onClick={() => onDrawComplete(null)}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-red-500 to-rose-600 text-white rounded-xl transition-all active:scale-[0.98] shadow-md"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-red-500 text-white rounded-xl transition-all active:scale-[0.98] shadow-md"
                     title={t('search:map.clearArea')}
                   >
                     <XCircleIcon className="w-4 h-4" />

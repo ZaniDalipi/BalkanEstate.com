@@ -50,7 +50,7 @@ export const ListingActionButton: React.FC<ListingActionButtonProps> = ({
       {working ? (
         <span className={LISTING_ACTION_SPINNER} aria-hidden="true" />
       ) : (
-        <SoftIcon name={action.icon} className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:scale-110" />
+        <SoftIcon name={action.icon} className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:" />
       )}
       <span className={LISTING_ACTION_LABEL}>{label}</span>
       {working && <span className="sr-only">{t('seller:myListings.actionWorking', 'Working…')}</span>}

@@ -10,7 +10,6 @@ const PlanFeatures: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
   return (
     <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm">
       <h3 className="text-lg font-bold text-neutral-800 mb-4 flex items-center gap-2">
-        <SoftIcon name="sparkles" className="w-6 h-6" />
         {t('management.whatsIncluded.title', { plan: subscriptionDetails.currentPlan.name })}
       </h3>
 
@@ -136,7 +135,7 @@ const PlanFeatures: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
 
       {/* Upgrade CTA for free users */}
       {subscriptionDetails.currentPlan.tier === 0 && (
-        <div className="mt-6 p-4 bg-gradient-to-r from-primary/10 to-primary-dark/10 rounded-xl border border-primary/20">
+        <div className="mt-6 p-4 bg-primary/10 rounded-xl border border-primary/20">
           <div className="flex items-center justify-between">
             <div>
               <p className="font-semibold text-neutral-800">{t('management.whatsIncluded.wantMoreFeatures')}</p>
@@ -146,7 +145,6 @@ const PlanFeatures: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
               href="/subscribe"
               className="px-4 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors flex items-center gap-2"
             >
-              <SoftIcon name="sparkles" className="w-5 h-5" />
               {t('management.upgradeNow')}
             </a>
           </div>

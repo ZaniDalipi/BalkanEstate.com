@@ -112,7 +112,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
           // Tablet/desktop: centred card, fully rounded
           'sm:rounded-2xl sm:max-w-lg sm:mx-4',
           // Shadow
-          'shadow-2xl',
+          'shadow-lg',
           // Bottom-sheet slide on mobile, fade on tablet+
           'animate-sheet-up',
         ].join(' ')}
@@ -125,7 +125,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
         </div>
 
         {/* ── Header ── */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-4 sm:px-5 py-3.5 flex items-center justify-between flex-shrink-0 sm:rounded-t-2xl">
+        <div className="bg-primary px-4 sm:px-5 py-3.5 flex items-center justify-between flex-shrink-0 sm:rounded-t-2xl">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-white/20 ring-2 ring-white/30 flex-shrink-0">
               <UserAvatar

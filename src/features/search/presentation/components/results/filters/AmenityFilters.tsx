@@ -2,18 +2,19 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
 import { amenityAlternatives, amenityLabel } from '@/src/shared/property/amenityMatch';
-import { SoftIcon } from '@/src/shared/illustrations';
 import { AMENITY_SWITCHES, DISTANCE_FIELDS } from '../../../../domain/filterOptions';
+import { SoftIcon } from '@/src/shared/illustrations';
 import type { OnFilterChange } from '../propertyListProps';
 import FilterLabel from './FilterLabel';
-import ToggleSwitch from './ToggleSwitch';
+import { AmenityToggle } from './AmenityToggle';
+import { SpaceFilterToggles } from './SpaceFilterToggles';
 import { FILTER_INPUT } from './filterInput';
 
 type Props = { filters: Filters; onFilterChange: OnFilterChange };
 
-const Panel: React.FC<{ title: string; icon: 'sparkles' | 'pin'; children: React.ReactNode }> = ({ title, icon, children }) => (
+const Panel: React.FC<{ title: string; icon?: 'pin'; children: React.ReactNode }> = ({ title, icon, children }) => (
   <div className="space-y-2 p-3 bg-neutral-50 rounded-lg">
-    <h4 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 mb-2"><SoftIcon name={icon} className="w-5 h-5" />{title}</h4>
+    <h4 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 mb-2">{icon && <SoftIcon name={icon} className="w-5 h-5" />}{title}</h4>
     {children}
   </div>
 );
@@ -22,9 +23,10 @@ const Panel: React.FC<{ title: string; icon: 'sparkles' | 'pin'; children: React
 export const AmenitySwitches: React.FC<Props> = ({ filters, onFilterChange }) => {
   const { t } = useTranslation(['search', 'common']);
   return (
-    <Panel title={t('search:amenities.title')} icon="sparkles">
+    <Panel title={t('search:amenities.title')}>
+      <SpaceFilterToggles filters={filters} onFilterChange={onFilterChange} />
       {AMENITY_SWITCHES.map(s => (
-        <ToggleSwitch key={s.field} label={t(s.label)} icon={s.icon} value={filters[s.field]} onChange={(value) => onFilterChange(s.field, value)} />
+        <AmenityToggle key={s.field} label={t(s.label)} icon={s.icon} value={filters[s.field]} onChange={(value) => onFilterChange(s.field, value)} t={(k) => t(k)} />
       ))}
     </Panel>
   );
@@ -66,7 +68,7 @@ export const AmenityTags: React.FC<Props> = ({ filters, onFilterChange }) => {
     input.value = '';
   };
   return (
-    <Panel title={t('search:amenities.title')} icon="sparkles">
+    <Panel title={t('search:amenities.title')}>
       <div>
         <input type="text" placeholder={t('search:amenities.placeholder')} onKeyDown={add} className={FILTER_INPUT} />
         {filters.amenities.length > 0 && (

@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircleIcon } from '@/constants';
-import { SoftIcon } from '@/src/shared/illustrations';
 import { noSubscriptionBenefits } from '../../../domain/noSubscriptionOffer';
 import type { SubscriptionManagementModel } from '../hooks/useSubscriptionManagement';
 
@@ -13,12 +12,9 @@ const NoSubscriptionView: React.FC<{ m: SubscriptionManagementModel }> = ({ m })
   const noBenefits = noSubscriptionBenefits(products, isBuyerRole);
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-primary-light/10 to-primary-light/5 rounded-2xl shadow-lg border border-primary/10 p-8 md:p-12">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/5 rounded-full blur-3xl -z-10"></div>
+      <div className="relative overflow-hidden bg-white rounded-2xl shadow-lg border border-primary/10 p-8 md:p-12">
 
         <div className="text-center space-y-6">
-          <SoftIcon name="sparkles" className="inline-block w-20 h-20 mb-2" />
 
           <div>
             <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-3">
@@ -42,9 +38,8 @@ const NoSubscriptionView: React.FC<{ m: SubscriptionManagementModel }> = ({ m })
 
           <a
             href="/subscribe"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-bold rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300 mt-4 cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-md transition-all duration-300 mt-4 cursor-pointer"
           >
-            <SoftIcon name="sparkles" className="w-6 h-6" />
             {t('management.viewPlans', 'View Plans & Pricing')}
           </a>
         </div>

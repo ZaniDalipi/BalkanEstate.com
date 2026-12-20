@@ -19,7 +19,7 @@ const AgencyAgentCodesCard: React.FC<{ codes: AgentCoupons; onCopy: (code: strin
   const t = useAgencyT();
   const total = codes.total ?? 0;
   return (
-    <div className="p-5 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl">
+    <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-xl">
       <div className="flex items-center gap-3 mb-4">
         <SoftIcon name="ticket" className="w-9 h-9 flex-shrink-0" />
         <div>
@@ -36,7 +36,7 @@ const AgencyAgentCodesCard: React.FC<{ codes: AgentCoupons; onCopy: (code: strin
       {total > 0 && (
         <div className="mb-4">
           <div className="h-2 bg-emerald-100 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all" style={{ width: `${Math.min(100, (codes.used / total) * 100)}%` }} />
+            <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${Math.min(100, (codes.used / total) * 100)}%` }} />
           </div>
           <p className="text-xs text-slate-400 mt-1 text-right">{t('coupons.seatsFilled', '{{used}} of {{total}} seats filled', { used: codes.used, total })}</p>
         </div>

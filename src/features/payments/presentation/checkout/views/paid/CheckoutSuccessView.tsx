@@ -10,7 +10,7 @@ const CheckoutSuccessView: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
   return (
     <div className="text-center py-8">
       {/* Success Animation */}
-      <SoftIcon name="check" className="w-24 h-24 mx-auto mb-6 animate-bounce" />
+      <SoftIcon name="check" className="w-24 h-24 mx-auto mb-6 " />
 
       <h2 className="text-2xl sm:text-3xl font-bold text-neutral-800 mb-3">
         {t('payment:success.title')}
@@ -48,7 +48,7 @@ const CheckoutSuccessView: React.FC<{ m: PaymentWindowModel }> = ({ m }) => {
           // Refresh to update user subscription state
           window.location.reload();
         }}
-        className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+        className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all"
       >
         {t('payment:success.continue')}
       </button>

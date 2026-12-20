@@ -34,6 +34,7 @@ import BusinessListingManager from './BusinessListingManager';
 import ArticleManager from '@/src/features/blog/ArticleManager.page';
 import AdBannerManager from './AdBannerManager';
 import type { AdminSection } from '@/types';
+import { ValuationIntelligencePanel } from '@/src/features/valuation/ValuationIntelligence.lazy';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { SoftIcon } from '@/src/shared/illustrations';
 
@@ -64,6 +65,7 @@ const urlToAdminView: Record<AdminSection, AdminView> = {
   'villa-destinations': 'villaDestinations',
   'city-showcase': 'cityShowcase',
   'city-photos': 'cityPhotos',
+  'valuation-intelligence': 'valuationIntelligence',
 };
 
 // Map AdminView to URL sections
@@ -93,6 +95,7 @@ const adminViewToUrl: Record<AdminView, string> = {
   'villaDestinations': 'villa-destinations',
   'cityShowcase': 'city-showcase',
   'cityPhotos': 'city-photos',
+  'valuationIntelligence': 'valuation-intelligence',
 };
 
 const AdminDashboard: React.FC = () => {
@@ -140,7 +143,7 @@ const AdminDashboard: React.FC = () => {
   if (!state.isAuthenticated) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white p-8 rounded-2xl shadow-xl text-center max-w-md w-full">
+        <div className="bg-white p-8 rounded-2xl shadow-md text-center max-w-md w-full">
           <SoftIcon name="lock" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('admin:errors.accessDenied')}</h2>
           <p className="text-gray-600 mb-6">{t('admin:errors.pleaseLogin')}</p>
@@ -159,7 +162,7 @@ const AdminDashboard: React.FC = () => {
   if (error) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white p-8 rounded-2xl shadow-xl text-center max-w-md w-full">
+        <div className="bg-white p-8 rounded-2xl shadow-md text-center max-w-md w-full">
           <SoftIcon name="shield" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('admin:errors.accessDenied')}</h2>
           <p className="text-gray-600 mb-4">{error}</p>
@@ -239,6 +242,12 @@ const AdminDashboard: React.FC = () => {
         return <CityShowcaseManager />;
       case 'cityPhotos':
         return <CityPhotosManager />;
+      case 'valuationIntelligence':
+        return (
+          <React.Suspense fallback={<div className="h-64 animate-shimmer rounded-2xl" />}>
+            <ValuationIntelligencePanel />
+          </React.Suspense>
+        );
       case 'properties':
         return <PropertyManager />;
       case 'archivedListings':

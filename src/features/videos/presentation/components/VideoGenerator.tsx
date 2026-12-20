@@ -50,7 +50,7 @@ const VideoGenerator: React.FC<VideoGeneratorProps> = ({ property, onVideoGenera
   return (
     <div className="bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-dark px-6 py-4 flex items-center justify-between">
+      <div className="bg-primary px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <SoftIcon name="video" className="w-8 h-8 flex-shrink-0" />
           <div>

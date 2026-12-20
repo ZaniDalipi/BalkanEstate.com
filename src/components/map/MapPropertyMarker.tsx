@@ -421,7 +421,7 @@ const createSimpleMarkerIcon = (property: Property, isHovered: boolean = false, 
   const borderRadius = scaledHeight / 2; // Pill shape
   const hoverScale = isHovered ? 1.15 : 1;
 
-  const hoverClass = isHovered ? 'drop-shadow-lg' : '';
+  const hoverClass = isHovered ? 'drop-shadow-md' : '';
 
   // Luxury villa: branded pin (crown = signature, star = actively promoted)
   if (isLuxuryVilla) {
@@ -552,7 +552,7 @@ const createDetailedMarkerIcon = (property: Property, isHovered: boolean = false
     ? `drop-shadow(0 0 10px rgba(212,168,0,0.9)) drop-shadow(0 0 20px rgba(200,140,0,0.5)) drop-shadow(0 4px 10px rgba(0,0,0,0.4))`
     : baseFilter;
   const nightModeClass = shouldGlow ? 'night-mode-marker-pulse' : '';
-  const hoverClass = isHovered ? 'drop-shadow-xl' : '';
+  const hoverClass = isHovered ? 'drop-shadow-md' : '';
 
   // Luxury villa: branded pin (crown = signature, star = actively promoted)
   if (isLuxuryVilla) {
@@ -729,10 +729,10 @@ const wrapIconWithEntrance = (icon: L.DivIcon, index: number, total: number): L.
 // Tier badge configurations for popup
 // Premium = Gold (1st), Highlight = Light Blue (2nd), Featured = Dark Purple (3rd)
 const POPUP_TIER_CONFIG: Record<string, { bg: string; border: string; icon: SoftIconName }> = {
-  premium: { bg: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-400', border: 'border-amber-400', icon: 'crown' },
-  highlight: { bg: 'bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-400', border: 'border-sky-400', icon: 'diamond' },
-  featured: { bg: 'bg-gradient-to-r from-violet-600 via-purple-500 to-violet-400', border: 'border-violet-500', icon: 'star' },
-  standard: { bg: 'bg-gradient-to-r from-gray-500 to-gray-600', border: 'border-gray-300', icon: 'sparkles' },
+  premium: { bg: 'bg-amber-500', border: 'border-amber-400', icon: 'crown' },
+  highlight: { bg: 'bg-primary', border: 'border-sky-400', icon: 'diamond' },
+  featured: { bg: 'bg-primary', border: 'border-violet-500', icon: 'star' },
+  standard: { bg: 'bg-gradient-to-r from-gray-500 to-gray-600', border: 'border-gray-300', icon: 'star' },
 };
 
 /**
@@ -887,8 +887,8 @@ const PropertyPopup: React.FC<{
           <div className="flex items-center justify-between mb-1.5">
             <span className={`font-bold px-2 py-0.5 rounded-md text-sm shadow-sm text-white ${
               priceInfo.hasReduction
-                ? 'bg-gradient-to-r from-green-600 to-emerald-600'
-                : 'bg-gradient-to-r from-primary to-primary-dark'
+                ? 'bg-green-600'
+                : 'bg-primary'
             }`}>
               {formatPrice(priceInfo.currentPrice, property.country)}
               {isRental && <span className="text-[9px] font-normal opacity-80">/{property.rentPeriod === 'weekly' ? t('common:wk', 'wk') : property.rentPeriod === 'daily' ? t('common:day', 'day') : t('common:mo', 'mo')}</span>}
@@ -976,7 +976,7 @@ const PropertyPopup: React.FC<{
 
         {/* Price on image */}
         <div className="absolute bottom-1.5 left-1.5 z-10">
-          <p className="font-bold text-white text-sm drop-shadow-lg">
+          <p className="font-bold text-white text-sm drop-shadow-md">
             {formatPrice(priceInfo.currentPrice, property.country)}
             {isRental && <span className="text-[10px] font-normal opacity-80">/{property.rentPeriod === 'weekly' ? t('common:wk', 'wk') : property.rentPeriod === 'daily' ? t('common:day', 'day') : t('common:mo', 'mo')}</span>}
           </p>
@@ -1242,7 +1242,7 @@ export const Legend: React.FC<LegendProps> = ({ isNightMode = false }) => {
 
   return (
     <div
-      className="px-4 py-3 rounded-2xl shadow-xl border border-white/30"
+      className="px-4 py-3 rounded-2xl shadow-md border border-white/30"
       style={{
         background: isNightMode ? 'rgba(30, 41, 59, 0.9)' : 'rgba(255, 255, 255, 0.9)',
         backdropFilter: 'blur(16px) saturate(180%)',
@@ -1266,7 +1266,7 @@ export const Legend: React.FC<LegendProps> = ({ isNightMode = false }) => {
         {/* Urgent Badge indicator */}
         <div className="flex items-center gap-2.5 pt-1 mt-1 border-t border-neutral-200/50">
           <span
-            className="w-3 h-3 rounded-full flex-shrink-0 animate-pulse"
+            className="w-3 h-3 rounded-full flex-shrink-0 "
             style={{ backgroundColor: '#EF4444', boxShadow: '0 0 6px rgba(239, 68, 68, 0.6)' }}
           />
           <span className={`text-xs font-medium whitespace-nowrap ${isNightMode ? 'text-slate-200' : 'text-neutral-700'}`}>

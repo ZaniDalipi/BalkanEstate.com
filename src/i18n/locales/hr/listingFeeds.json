@@ -106,7 +106,11 @@
     "cancelConfirmYes": "Da, odustani",
     "cancelConfirmNo": "Nastavi pregled",
     "failed": "Preuzimanje oglasa nije uspjelo.",
-    "emptyNewOnly": "Svi oglasi s ovog izvora već su uvezeni ili su u vašim nacrtima."
+    "emptyNewOnly": "Svi oglasi s ovog izvora već su uvezeni ili su u vašim nacrtima.",
+    "stop": "Zaustavi",
+    "stopping": "Zaustavlja se…",
+    "stopAria": "Zaustavi preuzimanje s {{name}}",
+    "stopFailed": "Preuzimanje nije zaustavljeno — još traje. Pokušajte ponovno."
   },
   "adapter": {
     "rss": "RSS / Atom izvor",

@@ -5,11 +5,12 @@ import { saveImage } from '@/src/shared/utils/pwa';
 import { restyleRoom } from '../../data/roomStylerApi';
 import { roomStylerKeys } from '../../data/roomStylerKeys';
 import { downloadFileName, stylesFor, type StylerMode } from '../../domain/roomStyler';
+import type { PhotoOwner } from '../../domain/photoOwner';
 
 export type RestyleStatus = 'idle' | 'loading' | 'done' | 'error';
 
-/** The chosen mode and style, and the restyle request with its result or error. */
-export function useRoomRestyle(sourceUrl: string) {
+/** The chosen mode and style, and the restyle request with its result or error. `owner` names the listing or residence the photo belongs to. */
+export function useRoomRestyle(sourceUrl: string, owner?: PhotoOwner) {
     const { t } = useTranslation(['property']);
     const queryClient = useQueryClient();
 
@@ -35,7 +36,7 @@ export function useRoomRestyle(sourceUrl: string) {
         setErrorMsg(null);
         setResultUrl(null);
         try {
-            const { imageDataUrl } = await restyleRoom(sourceUrl, selectedStyle);
+            const { imageDataUrl } = await restyleRoom(sourceUrl, selectedStyle, owner);
             setResultUrl(imageDataUrl);
             setStatus('done');
             // Refresh the meter so the bar reflects the just-consumed restyle.
@@ -51,7 +52,7 @@ export function useRoomRestyle(sourceUrl: string) {
                 setStatus('error');
             }
         }
-    }, [sourceUrl, selectedStyle, t, queryClient]);
+    }, [sourceUrl, selectedStyle, owner, t, queryClient]);
 
     // A plain <a download> with a data: URL does nothing on iOS Safari and
     // opens an error page in the installed PWA, so go through saveImage.

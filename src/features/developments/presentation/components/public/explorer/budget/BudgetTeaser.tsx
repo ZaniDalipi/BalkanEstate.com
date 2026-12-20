@@ -37,7 +37,7 @@ export const BudgetTeaser: React.FC<BudgetTeaserProps> = ({ pick, reference, onO
   const parts = reason ? splitAtToken(message, UNIT_TOKEN) : null;
 
   return (
-    <div role="status" className="relative w-[min(19rem,calc(100vw-1.5rem))] rounded-2xl bg-white p-3 pr-9 text-left shadow-xl ring-1 ring-black/5">
+    <div role="status" className="relative w-[min(19rem,calc(100vw-1.5rem))] rounded-2xl bg-white p-3 pr-9 text-left shadow-md ring-1 ring-black/5">
       <span className="absolute -top-1.5 right-6 h-3 w-3 rotate-45 bg-white" aria-hidden="true" />
       <p className="text-sm text-slate-700">
         {parts ? (

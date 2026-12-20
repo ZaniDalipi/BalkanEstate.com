@@ -20,7 +20,7 @@ const NoteDetailPopover: React.FC<Props> = ({ ann, cfg, notes }) => {
         className="absolute left-1/2 -translate-x-1/2 top-full mt-3 z-30"
         onClick={(e) => e.stopPropagation()}
     >
-        <div className="bg-white rounded-xl shadow-2xl border border-neutral-200 w-56 overflow-hidden">
+        <div className="bg-white rounded-xl shadow-lg border border-neutral-200 w-56 overflow-hidden">
             {/* Header */}
             <div className={`${cfg.bg} px-3 py-2 flex items-center justify-between`}>
                 <span className="text-white text-xs font-bold truncate">{ann.label}</span>

@@ -1,7 +1,6 @@
 /** The AI's first step: language, type, place and photos, then Generate. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SoftIcon } from '@/src/shared/illustrations';
 import { Button } from '@/components/ui/liquid-glass-button';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { isPropertyType } from '@/shared/types/property.types';
@@ -57,7 +56,7 @@ const AiInitStep: React.FC<{ form: ListingFormState }> = ({ form }) => {
                     removeImage={form.removeImage}
                     error={form.fieldErrors.images}
                 />
-                <Button type="button" variant="cool" size="xl" onClick={handleGenerate} className="w-full mt-6 text-lg font-bold rounded-xl" disabled={images.length === 0}><SoftIcon name="sparkles" className="w-7 h-7" />{t('seller:createListing.generate')}</Button>
+                <Button type="button" variant="cool" size="xl" onClick={handleGenerate} className="w-full mt-6 text-lg font-bold rounded-xl" disabled={images.length === 0}>{t('seller:createListing.generate')}</Button>
             </div>
         </div>
     );

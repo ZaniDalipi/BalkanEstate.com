@@ -5,7 +5,7 @@ import type { FinancingModel } from '../../hooks/useFinancingModel';
 import type { EurFormatter } from '../../hooks/useEurFormat';
 import { GLASS_CARD } from '../glassStyles';
 
-const HERO = `${GLASS_CARD} relative overflow-hidden px-4 py-6 text-center bg-gradient-to-b from-white/80 via-sky-50/60 to-white/50`;
+const HERO = `${GLASS_CARD} relative overflow-hidden px-4 py-6 text-center bg-white/80`;
 
 /** The headline: what the buyer pays the bank every month. */
 const MonthlyPaymentHero: React.FC<{ model: FinancingModel; fmt: EurFormatter }> = ({ model, fmt }) => {

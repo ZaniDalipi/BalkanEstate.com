@@ -26,7 +26,7 @@ const SearchHeader: React.FC<SearchHeaderProps> = ({
 }) => {
     return (
         <div
-            className="hidden md:flex p-2 xl:p-3 border-b border-white/40 flex-shrink-0 items-center gap-2 xl:gap-3 relative z-[100] bg-white/70 backdrop-blur-xl"
+            className="hidden md:flex p-2 xl:p-3 border-b border-white/40 flex-shrink-0 items-center gap-2 xl:gap-3 relative z-[100] bg-white/70 backdrop-blur-md"
             style={{
                 boxShadow: '0 4px 20px rgba(31, 38, 135, 0.08), inset 0 0 20px rgba(255, 255, 255, 0.3)',
             }}

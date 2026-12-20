@@ -54,7 +54,7 @@ export interface ConsultationFormData {
 
 export const EMPTY_APPRAISAL: AppraisalFormData = { address: '', propertyType: '', notes: '' };
 export const EMPTY_CONSULTATION: ConsultationFormData = { date: '', time: '', topic: '', notes: '' };
-export const DEFAULT_HEADER_GRADIENT = 'bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-900';
+export const DEFAULT_HEADER_GRADIENT = 'bg-primary';
 
 /** The agency's name, or false for an independent agent. */
 export const agencyNameOf = (agent: Pick<Agent, 'agencyName'>): string | false =>

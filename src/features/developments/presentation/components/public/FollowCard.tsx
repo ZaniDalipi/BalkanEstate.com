@@ -14,7 +14,7 @@ interface FollowCardProps {
   developmentName: string;
 }
 
-const CARD = `${GLASS_CARD} rounded-[28px] p-6`;
+const CARD = `${GLASS_CARD} rounded-2xl p-6`;
 
 /**
  * Follow a residence and manage alert preferences + match filters (panel 5).

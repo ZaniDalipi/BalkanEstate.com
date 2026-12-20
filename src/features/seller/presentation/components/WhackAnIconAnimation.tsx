@@ -174,13 +174,13 @@ const WhackAnIconAnimation: React.FC<WhackAnIconAnimationProps> = ({ mode = 'loa
                             >
                                 <div
                                     onClick={() => handleWhack(index)}
-                                    className="p-2 bg-white rounded-full shadow-lg border-2 border-primary-light cursor-pointer hover:scale-110 active:scale-95 pointer-events-auto transition-transform"
+                                    className="p-2 bg-white rounded-full shadow-lg border-2 border-primary-light cursor-pointer active:scale-95 pointer-events-auto transition-transform"
                                 >
                                     {getRandomIcon(index)}
                                 </div>
                             </div>
                             {hitIndex === index && (
-                                <div className="absolute inset-0 flex items-center justify-center animate-ping">
+                                <div className="absolute inset-0 flex items-center justify-center ">
                                     <span className="text-yellow-400 text-3xl font-bold">★</span>
                                 </div>
                             )}

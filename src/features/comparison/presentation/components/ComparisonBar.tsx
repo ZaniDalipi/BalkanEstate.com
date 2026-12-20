@@ -60,7 +60,7 @@ const ComparisonBar: React.FC<ComparisonBarProps> = ({ properties, onCompareNow,
 
     return (
         <div
-            className="fixed bottom-0 left-0 md:left-(--sidebar-rail-w) right-0 z-30 bg-white/90 backdrop-blur-xl border-t border-white/30 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] px-3 pt-3"
+            className="fixed bottom-0 left-0 md:left-(--sidebar-rail-w) right-0 z-30 bg-white/90 backdrop-blur-md border-t border-white/30 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] px-3 pt-3"
             style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}
         >
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -92,7 +92,7 @@ const ComparisonBar: React.FC<ComparisonBarProps> = ({ properties, onCompareNow,
                     <button
                         onClick={onCompareNow}
                         disabled={!canCompare}
-                        className="flex-grow sm:flex-grow-0 px-5 py-2.5 bg-primary/90 backdrop-blur-sm text-white text-sm font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary hover:shadow-xl hover:shadow-primary/30 transition-all disabled:bg-neutral-300 disabled:shadow-none disabled:cursor-not-allowed whitespace-nowrap"
+                        className="flex-grow sm:flex-grow-0 px-5 py-2.5 bg-primary/90 backdrop-blur-sm text-white text-sm font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary hover:shadow-md hover:shadow-primary/30 transition-all disabled:bg-neutral-300 disabled:shadow-none disabled:cursor-not-allowed whitespace-nowrap"
                     >
                         {t('search:compare.compareNow', { count: propertyCount })}
                     </button>

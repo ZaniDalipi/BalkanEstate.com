@@ -18,7 +18,7 @@ const ValueCard: React.FC<ValueCardProps> = ({ valuation }) => {
   const formatValue = (value: number) => formatPrice(value, valuation.country);
   const level = confidenceLevel(valuation.confidenceScore);
   return (
-    <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl p-6 border border-primary/20">
+    <div className="bg-primary/10 rounded-2xl p-6 border border-primary/20">
       <div className="text-center">
         <p className="text-sm font-medium text-neutral-600 mb-2">
           {t('valuation:result.estimatedValue')}

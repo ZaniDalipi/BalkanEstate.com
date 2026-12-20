@@ -130,7 +130,7 @@ const ListingPreviewModal: React.FC<ListingPreviewModalProps> = ({
     <div className="fixed inset-0 z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-4" role="dialog" aria-modal="true" aria-label={t('preview.modalLabel')}>
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={handleCancelClick} />
 
-      <div className="relative z-10 w-full sm:max-w-2xl bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[90vh]">
+      <div className="relative z-10 w-full sm:max-w-2xl bg-white rounded-t-2xl sm:rounded-2xl shadow-lg flex flex-col max-h-[92vh] sm:max-h-[90vh]">
         {showCancelConfirm && <CancelDialog onConfirmCancel={handleConfirmCancel} onKeep={handleKeepReviewing} />}
 
         {/* Drag handle for mobile */}
