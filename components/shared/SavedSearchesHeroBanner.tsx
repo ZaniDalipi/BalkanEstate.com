@@ -47,15 +47,6 @@ const SavedSearchesHeroBanner: React.FC<SavedSearchesHeroBannerProps> = ({
       {/* Main content */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 landscape:py-6">
         <div className="max-w-7xl mx-auto">
-          {/* Badge */}
-          <div className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
-              <span className="text-white/90 font-semibold text-sm uppercase tracking-wider">
-                {t('hero.badge', 'Smart Property Alerts')}
-              </span>
-            </div>
-          </div>
-
           {/* Main heading */}
           <div className="text-center mb-8 sm:mb-10">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight landscape:text-3xl">

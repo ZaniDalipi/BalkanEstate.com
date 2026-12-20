@@ -919,9 +919,6 @@ const AuthPage: React.FC = () => {
                 {/* Glassmorphism backdrop */}
                 <div className="absolute inset-0 bg-primary/20 backdrop-blur-md" />
 
-                {/* Animated gradient orbs for visual interest */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                </div>
 
                 {/* Modal container with liquid glass effect */}
                 <div

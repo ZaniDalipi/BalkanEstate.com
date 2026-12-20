@@ -7,7 +7,6 @@ import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
 import { Helmet } from 'react-helmet-async';
 import ExploreCitiesHeroBanner from '@/components/shared/ExploreCitiesHeroBanner';
-import { FloatingSphere, Decorative3DStyles } from '@/components/shared/Decorative3D';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { searchLocation } from '@/services/osmService';
@@ -221,18 +220,8 @@ const CityRecommendations: React.FC = () => {
   if (cities.length === 0) {
     return (
       <div className="p-8">
-        <Decorative3DStyles />
         <div className="max-w-7xl mx-auto text-center">
           <div className="bg-white rounded-2xl shadow-md border p-12 relative overflow-hidden">
-            {/* 3D Decorative background */}
-            <div className="absolute inset-0 pointer-events-none opacity-40">
-              <div className="absolute top-4 right-8">
-                <FloatingSphere size="lg" color="cyan" />
-              </div>
-              <div className="absolute bottom-8 left-8">
-                <FloatingSphere size="md" color="pink" animate={false} />
-              </div>
-            </div>
             <div className="relative z-10">
               <SoftIcon name="home" className="block w-24 h-24 mx-auto mb-6" />
               <h3 className="text-xl font-semibold text-neutral-700 mb-2">{t('empty.title')}</h3>

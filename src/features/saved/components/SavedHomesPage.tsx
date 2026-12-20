@@ -17,7 +17,6 @@ import { getSavedAgents } from '@/src/features/agents/api/agentApi';
 import { getAgencyFavorites } from '@/src/features/saved/api/savedApi';
 import { generatePropertySlug } from '@/utils/slug';
 import StarRating from '@/components/shared/StarRating';
-import { FloatingSphere, Decorative3DStyles } from '@/components/shared/Decorative3D';
 import SavedItemsHeroBanner from '@/components/shared/SavedItemsHeroBanner';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
@@ -224,15 +223,6 @@ const SavedPropertiesPage: React.FC = () => {
       return (
         <>
           <div className="text-center py-16 px-4 bg-white rounded-2xl shadow-lg relative overflow-hidden">
-            {/* 3D Decorative background */}
-            <div className="absolute inset-0 pointer-events-none opacity-40">
-              <div className="absolute top-4 right-8">
-                <FloatingSphere size="md" color="pink" />
-              </div>
-              <div className="absolute bottom-8 left-8">
-                <FloatingSphere size="sm" color="blue" animate={false} />
-              </div>
-            </div>
             <div className="relative z-10">
               <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
                 <HeartIcon className="w-10 h-10 text-pink-400" />
@@ -287,15 +277,6 @@ const SavedPropertiesPage: React.FC = () => {
     } else {
       return (
         <div className="text-center py-16 px-4 bg-white rounded-2xl shadow-lg relative overflow-hidden">
-          {/* 3D Decorative background */}
-          <div className="absolute inset-0 pointer-events-none opacity-40">
-            <div className="absolute top-4 left-8">
-              <FloatingSphere size="md" color="purple" />
-            </div>
-            <div className="absolute bottom-8 right-8">
-              <FloatingSphere size="sm" color="cyan" animate={false} />
-            </div>
-          </div>
           <div className="relative z-10">
             <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
               <UsersIcon className="w-10 h-10 text-purple-400" />
@@ -386,14 +367,6 @@ const SavedPropertiesPage: React.FC = () => {
     } else {
       return (
         <div className="text-center py-16 px-4 bg-white rounded-2xl shadow-lg relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none opacity-40">
-            <div className="absolute top-4 left-8">
-              <FloatingSphere size="md" color="blue" />
-            </div>
-            <div className="absolute bottom-8 right-8">
-              <FloatingSphere size="sm" color="purple" animate={false} />
-            </div>
-          </div>
           <div className="relative z-10">
             <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
               <BuildingOfficeIcon className="w-10 h-10 text-fuchsia-400" />

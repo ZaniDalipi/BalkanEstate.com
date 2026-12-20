@@ -13,7 +13,6 @@ import { useAppContext } from '../context/AppContext';
 import Footer from './shared/Footer';
 import { SEO } from '../src/components/seo';
 import AgenciesHeroBanner from './shared/AgenciesHeroBanner';
-import { FloatingSphere, GlossyPill, AbstractBlob, RealEstateOrb, Decorative3DStyles } from './shared/Decorative3D';
 import MagneticTiltCard from '../src/features/business-directory/components/MagneticTiltCard';
 import { API_URL } from '../src/shared/api/config';
 import { tokenService } from '../src/shared/api/tokenService';
@@ -409,34 +408,7 @@ const AgenciesListPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 relative overflow-x-hidden">
       {/* Include 3D animation styles */}
-      <Decorative3DStyles />
 
-      {/* 3D Decorative Background Elements with Real Estate Icons */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        {/* Top right - Building icon */}
-        <div className="absolute -top-10 right-[5%] opacity-30 hidden lg:block">
-          <RealEstateOrb size="xl" color="blue" icon="building" />
-        </div>
-        {/* Left side - House icon */}
-        <div className="absolute bottom-[30%] -left-12 opacity-25 hidden lg:block">
-          <RealEstateOrb size="lg" color="pink" icon="house" animate={false} />
-        </div>
-        {/* Abstract blob */}
-        {/* Right side pill */}
-        <div className="absolute top-[50%] -right-8 opacity-25 hidden lg:block rotate-[15deg]">
-          <GlossyPill orientation="vertical" size="lg" color="cyan" />
-        </div>
-        {/* Key icon */}
-        <div className="absolute bottom-[20%] right-[15%] opacity-30 hidden md:block">
-          <RealEstateOrb size="md" color="purple" icon="key" />
-        </div>
-        {/* Map pin */}
-        <div className="absolute top-[60%] left-[10%] opacity-25 hidden lg:block">
-          <RealEstateOrb size="sm" color="cyan" icon="pin" />
-        </div>
-        {/* Heart home */}
-        {/* Gradient overlays */}
-      </div>
 
       {/* SEO Meta Tags */}
       <SEO

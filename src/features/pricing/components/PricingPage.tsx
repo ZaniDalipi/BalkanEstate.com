@@ -2,14 +2,6 @@ import React from 'react';
 import PaymentWindow from '@/components/shared/PaymentWindow';
 import Footer from '@/components/shared/Footer';
 import {
-  FloatingSphere,
-  GlossyPill,
-  AbstractBlob,
-  GlassyDonut,
-  SoftCone,
-  Decorative3DStyles
-} from '@/components/shared/Decorative3D';
-import {
   PageTransition,
   Animated,
   SlideIn,
@@ -85,45 +77,8 @@ const PricingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-safe relative">
-      {/* 3D Decorative Background Elements - fixed positioning so they don't block scroll */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        {/* Top right sphere */}
-        <div className="absolute -top-10 right-[5%] opacity-40 hidden lg:block">
-          <FloatingSphere size="xl" color="cyan" />
-        </div>
-
-        {/* Bottom left sphere */}
-        <div className="absolute bottom-[20%] -left-10 opacity-30 hidden lg:block">
-          <FloatingSphere size="lg" color="pink" animate={false} />
-        </div>
-
-        {/* Abstract blob - top left */}
-
-        {/* Glossy pill - right side */}
-        <div className="absolute top-[40%] -right-6 opacity-25 hidden lg:block rotate-[-15deg]">
-          <GlossyPill orientation="vertical" size="lg" color="blue" />
-        </div>
-
-        {/* Donut shape - bottom */}
-        <div className="absolute bottom-[10%] right-[20%] opacity-25 hidden xl:block">
-          <GlassyDonut size="lg" color="purple" />
-        </div>
-
-        {/* Soft cone - left */}
-        <div className="absolute bottom-[35%] left-[3%] opacity-30 hidden lg:block">
-          <SoftCone size="lg" color="peach" />
-        </div>
-
-        {/* Small accent spheres */}
-        <div className="absolute top-[60%] right-[30%] opacity-35 hidden md:block">
-          <FloatingSphere size="sm" color="purple" />
-        </div>
-
-        {/* Gradient overlays */}
-      </div>
 
       {/* Include 3D animation styles */}
-      <Decorative3DStyles />
 
       {/* Header */}
       <div className="bg-white/80 backdrop-blur-md border-b border-gray-200/50 sticky top-0 z-10 relative">

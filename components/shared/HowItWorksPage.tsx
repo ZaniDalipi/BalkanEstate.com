@@ -90,14 +90,6 @@ const VideoPlaceholder: React.FC<{
     </div>
   );
 };
-import {
-  FloatingSphere,
-  GlossyPill,
-  AbstractBlob,
-  WaveRibbon,
-  GlassyDonut,
-  Decorative3DStyles
-} from './Decorative3D';
 
 // Icons
 const CheckIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -171,23 +163,11 @@ const HowItWorksPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-white relative">
-      {/* Include 3D animation styles */}
-      <Decorative3DStyles />
 
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-primary text-white">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyem0wLTRoLTEydi0yaDEydjJ6bS0xMi0xMGgxMnYySDI0di0yem0xMiA2SDI0di0yaDEydjJ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"></div>
 
-        {/* 3D Decorative Elements in Hero */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {/* Floating sphere - top right */}
-
-          {/* Floating sphere - bottom left */}
-
-          {/* Abstract blob */}
-
-          {/* Glossy pill */}
-        </div>
 
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 landscape:py-8 relative">
           <div className="text-center">
