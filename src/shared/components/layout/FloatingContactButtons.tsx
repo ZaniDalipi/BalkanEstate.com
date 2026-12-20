@@ -59,7 +59,7 @@ const FloatingContactButtons: React.FC = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 bg-[#25D366] text-white pl-5 pr-4 py-3.5 sm:pl-4 sm:pr-3 sm:py-2.5 rounded-full shadow-lg hover:bg-[#20BD5A] active:bg-[#1AAD4F] transition-all hover:scale-105 active:scale-95 min-h-[48px]"
+            className="flex items-center gap-2.5 bg-[#25D366] text-white pl-5 pr-4 py-3.5 sm:pl-4 sm:pr-3 sm:py-2.5 rounded-full shadow-lg hover:bg-[#20BD5A] active:bg-[#1AAD4F] transition-all active:scale-95 min-h-[48px]"
           >
             <span className="text-sm sm:text-sm font-semibold whitespace-nowrap">WhatsApp</span>
             <svg className="w-6 h-6 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -71,7 +71,7 @@ const FloatingContactButtons: React.FC = () => {
           <a
             href={`viber://chat?number=${viberNumber}`}
             onClick={handleViberClick}
-            className="flex items-center gap-2.5 bg-[#7360F2] text-white pl-5 pr-4 py-3.5 sm:pl-4 sm:pr-3 sm:py-2.5 rounded-full shadow-lg hover:bg-[#6050E0] active:bg-[#5040D0] transition-all hover:scale-105 active:scale-95 min-h-[48px]"
+            className="flex items-center gap-2.5 bg-[#7360F2] text-white pl-5 pr-4 py-3.5 sm:pl-4 sm:pr-3 sm:py-2.5 rounded-full shadow-lg hover:bg-[#6050E0] active:bg-[#5040D0] transition-all active:scale-95 min-h-[48px]"
           >
             <span className="text-sm sm:text-sm font-semibold whitespace-nowrap">Viber</span>
             <svg className="w-6 h-6 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -84,7 +84,7 @@ const FloatingContactButtons: React.FC = () => {
       {/* Main toggle FAB - larger on mobile for easy thumb reach */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-16 h-16 sm:w-14 sm:h-14 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 ${
+        className={`w-16 h-16 sm:w-14 sm:h-14 rounded-full shadow-md flex items-center justify-center transition-all duration-300  active:scale-95 ${
           isOpen
             ? 'bg-neutral-700 hover:bg-neutral-800 rotate-45'
             : 'bg-[#25D366] hover:bg-[#20BD5A]'

@@ -17,7 +17,6 @@ import { getSavedAgents } from '@/src/features/agents/api/agentApi';
 import { getAgencyFavorites } from '@/src/features/saved/api/savedApi';
 import { generatePropertySlug } from '@/utils/slug';
 import StarRating from '@/components/shared/StarRating';
-import { FloatingSphere, Decorative3DStyles } from '@/components/shared/Decorative3D';
 import SavedItemsHeroBanner from '@/components/shared/SavedItemsHeroBanner';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
@@ -224,17 +223,8 @@ const SavedPropertiesPage: React.FC = () => {
       return (
         <>
           <div className="text-center py-16 px-4 bg-white rounded-2xl shadow-lg relative overflow-hidden">
-            {/* 3D Decorative background */}
-            <div className="absolute inset-0 pointer-events-none opacity-40">
-              <div className="absolute top-4 right-8">
-                <FloatingSphere size="md" color="pink" />
-              </div>
-              <div className="absolute bottom-8 left-8">
-                <FloatingSphere size="sm" color="blue" animate={false} />
-              </div>
-            </div>
             <div className="relative z-10">
-              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-100 to-rose-100 flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
                 <HeartIcon className="w-10 h-10 text-pink-400" />
               </div>
               <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.noSaved')}</h3>
@@ -264,7 +254,7 @@ const SavedPropertiesPage: React.FC = () => {
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="bg-white rounded-xl shadow-md p-6 animate-pulse">
+            <div key={index} className="bg-white rounded-xl shadow-md p-6 ">
               <div className="flex items-start gap-4">
                 <div className="w-16 h-16 bg-gray-200 rounded-full" />
                 <div className="flex-1">
@@ -287,17 +277,8 @@ const SavedPropertiesPage: React.FC = () => {
     } else {
       return (
         <div className="text-center py-16 px-4 bg-white rounded-2xl shadow-lg relative overflow-hidden">
-          {/* 3D Decorative background */}
-          <div className="absolute inset-0 pointer-events-none opacity-40">
-            <div className="absolute top-4 left-8">
-              <FloatingSphere size="md" color="purple" />
-            </div>
-            <div className="absolute bottom-8 right-8">
-              <FloatingSphere size="sm" color="cyan" animate={false} />
-            </div>
-          </div>
           <div className="relative z-10">
-            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-100 to-indigo-100 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
               <UsersIcon className="w-10 h-10 text-purple-400" />
             </div>
             <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.agents.noSaved')}</h3>
@@ -363,7 +344,7 @@ const SavedPropertiesPage: React.FC = () => {
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="bg-white rounded-xl shadow-md p-6 animate-pulse">
+            <div key={index} className="bg-white rounded-xl shadow-md p-6 ">
               <div className="flex items-start gap-4">
                 <div className="w-16 h-16 bg-gray-200 rounded-xl" />
                 <div className="flex-1">
@@ -386,16 +367,8 @@ const SavedPropertiesPage: React.FC = () => {
     } else {
       return (
         <div className="text-center py-16 px-4 bg-white rounded-2xl shadow-lg relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none opacity-40">
-            <div className="absolute top-4 left-8">
-              <FloatingSphere size="md" color="blue" />
-            </div>
-            <div className="absolute bottom-8 right-8">
-              <FloatingSphere size="sm" color="purple" animate={false} />
-            </div>
-          </div>
           <div className="relative z-10">
-            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-fuchsia-100 to-purple-100 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
               <BuildingOfficeIcon className="w-10 h-10 text-fuchsia-400" />
             </div>
             <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.agencies.noSaved', 'No Saved Agencies')}</h3>

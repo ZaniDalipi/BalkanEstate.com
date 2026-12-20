@@ -42,33 +42,6 @@ type TabType = 'all' | 'businesses' | 'individuals' | 'mine';
 const PROFESSIONALS_FILTER = { listingType: 'individual' as const, limit: MAX_LANYARDS };
 type ViewMode = 'grid' | 'map';
 
-const CATEGORY_ICONS: Record<string, SoftIconName> = {
-  construction: 'crane',
-  renovation: 'wrench',
-  cleaning: 'sparkles',
-  moving: 'car',
-  interior_design: 'sofa',
-  architecture: 'ruler',
-  plumbing: 'bath',
-  electrical: 'bolt',
-  landscaping: 'tree',
-  security: 'lock',
-  real_estate_law: 'scales',
-  insurance: 'shield',
-  home_inspection: 'search',
-  pest_control: 'warning',
-  painting: 'pencil',
-  roofing: 'home',
-  hvac: 'snowflake',
-  furniture: 'bed',
-  appliances: 'kitchen',
-  other: 'clipboard',
-};
-
-const CategoryIcon: React.FC<{ category: string; className?: string }> = ({ category, className = 'w-4 h-4' }) => (
-  <SoftIcon name={CATEGORY_ICONS[category] || CATEGORY_ICONS.other} className={className} />
-);
-
 // Framer-motion variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -91,11 +64,6 @@ const cardVariants = {
 const fadeUpVariants = {
   hidden: { opacity: 0, y: 16 },
   visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 28 } },
-};
-
-const scaleInVariants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 28 } },
 };
 
 const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedListingId: propListingId, initialTab, creating = false }) => {
@@ -303,28 +271,12 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
   ];
 
   return (
-    <div className="liquid-backdrop min-h-screen">
-      {/* === PREMIUM HERO SECTION === (its wavy bottom edge is a mask, .bd-hero-wave) */}
-      <div className="bd-hero-wave relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-violet-600/20" />
+    <div className="bg-neutral-50 min-h-screen">
+      {/* === HERO — same layout as the Agents and Agencies pages === */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-blue-900" />
 
-        {/* Grid pattern overlay */}
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="bd-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#bd-grid)" />
-          </svg>
-        </div>
 
-        {/* Background accents */}
-        <div className="absolute top-10 left-[10%] w-72 h-72 bg-blue-500/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-[10%] w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl" />
 
         {/* Main hero content */}
         <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 landscape:py-6">
@@ -336,10 +288,10 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 28 }}
             >
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-white mb-3 sm:mb-5 leading-[1.15] tracking-tight px-2 sm:px-0 landscape:text-3xl">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-5 leading-[1.15] tracking-tight px-2 sm:px-0 landscape:text-3xl">
                 {t('hero.title')}
                 <span
-                  className="block mt-1 sm:mt-2 bg-gradient-to-r from-blue-400 via-violet-400 to-purple-400 bg-clip-text text-transparent"
+                  className="block mt-1 sm:mt-2 text-blue-400"
                 >
                   {t('hero.titleHighlight')}
                 </span>
@@ -349,14 +301,34 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               </p>
             </motion.div>
 
-            {/* Glass search box */}
+
+            {/* Stats row — same tinted cards as the Agents and Agencies pages */}
+            {!isLoading && total > 0 && activeTab !== 'mine' && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-4xl mx-auto mb-8 sm:mb-10">
+                {[
+                  { value: total, label: t('stats.totalListings'), tint: 'bg-blue-500/25 hover:bg-blue-500/35' },
+                  { value: businessCount, label: t('stats.businesses'), tint: 'bg-emerald-500/25 hover:bg-emerald-500/35' },
+                  { value: individualCount, label: t('stats.professionals'), tint: 'bg-violet-500/25 hover:bg-violet-500/35' },
+                  { value: categoryCount, label: t('stats.categories'), tint: 'bg-amber-500/25 hover:bg-amber-500/35' },
+                ].map((stat) => (
+                  <div key={stat.label} className={`backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center transition-all ${stat.tint}`}>
+                    <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">
+                      <AnimatedNumber value={stat.value} duration={1200} />
+                    </div>
+                    <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Search box — same card as the Agents page */}
             <motion.div
               className="max-w-2xl mx-auto"
               initial={{ opacity: 0, y: 24, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 28 }}
             >
-              <div className="liquid-dark rounded-[24px] p-3 sm:rounded-[30px] sm:p-5 md:p-6">
+              <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
                 <form onSubmit={handleSearch}>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-3 sm:left-4 flex items-center pointer-events-none">
@@ -380,32 +352,16 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                               ? 'bg-red-500 text-white'
                               : 'bg-white/10 text-white/60 hover:bg-white/20 hover:text-white'
                           }`}
-                          whileHover={{ scale: 1.1 }}
                           whileTap={{ scale: 0.9 }}
                           aria-label={isListening ? t('voiceSearch.stop') : t('voiceSearch.start')}
                           title={isListening ? t('voiceSearch.stop') : t('voiceSearch.start')}
                         >
                           <MicrophoneIcon className="w-4 h-4" />
-                          {isListening && (
-                            <>
-                              <motion.span
-                                className="absolute inset-0 rounded-lg border-2 border-red-400"
-                                animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
-                                transition={{ duration: 1, repeat: Infinity }}
-                              />
-                              <motion.span
-                                className="absolute inset-0 rounded-lg border-2 border-red-400"
-                                animate={{ scale: [1, 1.6], opacity: [0.4, 0] }}
-                                transition={{ duration: 1, repeat: Infinity, delay: 0.3 }}
-                              />
-                            </>
-                          )}
                         </motion.button>
                       )}
                       <motion.button
                         type="submit"
-                        className="liquid-tint rounded-full px-4 py-2 text-xs font-bold sm:px-6 sm:py-2.5 sm:text-sm"
-                        whileHover={{ scale: 1.03 }}
+                        className="bg-primary hover:bg-primary-dark text-white rounded-lg sm:rounded-xl px-4 py-2 text-xs font-bold sm:px-6 sm:py-2.5 sm:text-sm transition-colors"
                         whileTap={{ scale: 0.95 }}
                       >
                         {t('search.button')}
@@ -431,14 +387,13 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                             key={cat}
                             type="button"
                             onClick={() => handleCategoryClick(cat)}
-                            className="liquid-dark rounded-full px-3 py-1.5 text-xs text-white/85 hover:text-white"
+                            className="bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg px-3 py-1.5 text-xs text-white/80 hover:text-white transition-colors"
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.5 + i * 0.05 }}
-                            whileHover={{ scale: 1.05, y: -1 }}
                             whileTap={{ scale: 0.95 }}
                           >
-                            <CategoryIcon category={cat} className="inline-block w-4 h-4 mr-0.5 align-[-3px]" /> {t(`categories.${cat}`)}
+                            {t(`categories.${cat}`)}
                           </motion.button>
                         ))}
                       </div>
@@ -452,47 +407,9 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
 
       </div>
 
-      {/* === ANIMATED STATS BAR === */}
-      {!isLoading && total > 0 && activeTab !== 'mine' && (
-        <motion.div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 mb-6 relative z-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={scaleInVariants}
-        >
-          <div className="liquid-surface rounded-[28px] p-3 sm:p-5">
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-              {[
-                { icon: 'chart' as SoftIconName, value: total, label: t('stats.totalListings'), color: 'from-primary/10 to-blue-500/10' },
-                { icon: 'store' as SoftIconName, value: businessCount, label: t('stats.businesses'), color: 'from-blue-500/10 to-cyan-500/10' },
-                { icon: 'user' as SoftIconName, value: individualCount, label: t('stats.professionals'), color: 'from-violet-500/10 to-purple-500/10' },
-                { icon: 'tag' as SoftIconName, value: categoryCount, label: t('stats.categories'), color: 'from-amber-500/10 to-orange-500/10' },
-              ].map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  className={`liquid-control rounded-2xl p-3 text-center`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, type: 'spring', stiffness: 200, damping: 20 }}
-                >
-                  <div className="flex items-center justify-center gap-1.5 mb-1">
-                    <SoftIcon name={stat.icon} className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0" />
-                    <span className="text-2xl sm:text-3xl font-black text-neutral-900">
-                      <AnimatedNumber value={stat.value} duration={1200} />
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-neutral-500 font-medium">{stat.label}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      )}
 
       {/* Ad — horizontal leaderboard between the hero/stats and the listings */}
-      <AdSlot page="business-directory" placement="in-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-2" showPlaceholder />
+      <AdSlot page="business-directory" placement="in-content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-2" showPlaceholder />
 
       {/* === MAIN CONTENT === */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -506,7 +423,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
         >
           {/* Scrollable tabs wrapper on mobile */}
           <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 -mt-2 pt-2 -mb-6 pb-6 sm:mx-0 sm:px-0">
-            <div className="liquid-control flex min-w-max items-center gap-1 rounded-full p-1">
+            <div className="bg-white border border-neutral-200 flex min-w-max items-center gap-1 rounded-full p-1">
               {tabs.map((tab) => (
                 <motion.button
                   key={tab.key}
@@ -523,7 +440,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                   {activeTab === tab.key && (
                     <motion.div
                       layoutId="activeTab"
-                      className="liquid-tint absolute inset-0 rounded-full"
+                      className="bg-primary absolute inset-0 rounded-full"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -544,10 +461,9 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               onClick={() => setViewMode(v => v === 'grid' ? 'map' : 'grid')}
               className={`flex min-h-[40px] flex-shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold sm:px-4 sm:py-2.5 sm:text-sm ${
                 viewMode === 'map'
-                  ? 'liquid-tint'
-                  : 'liquid-control text-neutral-700'
+                  ? 'bg-primary text-white'
+                  : 'bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50'
               }`}
-              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
               {viewMode === 'map' ? (
@@ -571,8 +487,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                 type="button"
                 onClick={() => requireAuth(handleSurpriseMe)}
                 disabled={surpriseAnim}
-                className="liquid-tint liquid-tint--amber flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-70 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
-                whileHover={{ scale: 1.03 }}
+                className="bg-primary hover:bg-primary-dark text-white flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-70 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
                 whileTap={{ scale: 0.97 }}
               >
                 <motion.span
@@ -590,8 +505,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               ref={setListButton}
               type="button"
               onClick={handleCreateClick}
-              className="liquid-tint flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
-              whileHover={{ scale: 1.03 }}
+              className="bg-primary hover:bg-primary-dark text-white flex min-h-[40px] flex-shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
               whileTap={{ scale: 0.97 }}
             >
               <PlusIcon className="w-4 h-4" />
@@ -603,7 +517,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
         {/* Featured professionals: ID badges on lanyards. Always shown, on every
             tab and filter (its own query), with an invitation when there are none. */}
         {professionalsLoading ? (
-          <div className="mb-6 h-[26rem] animate-pulse rounded-[28px] bg-white/70 sm:mb-8" aria-hidden="true" />
+          <div className="mb-6 h-[26rem]  rounded-2xl bg-white/70 sm:mb-8" aria-hidden="true" />
         ) : (
           <FeaturedProfessionalsRail listings={professionals} onListYourself={handleOfferServices} className="mb-6 sm:mb-8" showWhenEmpty />
         )}
@@ -659,8 +573,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
                 <motion.button
                   type="button"
                   onClick={handleCreateClick}
-                  className="liquid-tint inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-semibold"
-                  whileHover={{ scale: 1.05 }}
+                  className="bg-primary hover:bg-primary-dark text-white inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-semibold"
                   whileTap={{ scale: 0.95 }}
                 >
                   <PlusIcon className="w-4 h-4" />
@@ -716,7 +629,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="px-3 sm:px-5 py-2 sm:py-2.5 liquid-control rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
+              className="px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-neutral-200 hover:bg-neutral-50 rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
               whileHover={page > 1 ? { scale: 1.03 } : {}}
               whileTap={page > 1 ? { scale: 0.97 } : {}}
             >
@@ -729,7 +642,7 @@ const BusinessDirectoryPage: React.FC<BusinessDirectoryPageProps> = ({ selectedL
               type="button"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page >= totalPages}
-              className="px-3 sm:px-5 py-2 sm:py-2.5 liquid-control rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
+              className="px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-neutral-200 hover:bg-neutral-50 rounded-full text-xs sm:text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
               whileHover={page < totalPages ? { scale: 1.03 } : {}}
               whileTap={page < totalPages ? { scale: 0.97 } : {}}
             >

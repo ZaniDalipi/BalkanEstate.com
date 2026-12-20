@@ -67,7 +67,7 @@ const PromotionCouponManager: React.FC = () => {
           <div className="flex items-center gap-4">
             {/* Real-time indicator */}
             <div className="flex items-center gap-2 text-xs text-gray-500">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <div className="w-2 h-2 bg-green-500 rounded-full "></div>
               <span>{t('admin:ui.promotionCouponManager.autoRefresh10s', 'Auto-refresh 10s')}</span>
               <span className="text-gray-400">|</span>
               <span>{t('admin:ui.promotionCouponManager.updated', 'Updated:')} {formatLastUpdated(dataUpdatedAt)}</span>

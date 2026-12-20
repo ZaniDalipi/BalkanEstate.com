@@ -30,7 +30,7 @@ export const CountryDetailsCard: React.FC<{ explorer: BalkanExplorer; reduceMoti
   const regionTotal = stats.status === 'ready' ? Object.values(stats.byCode).reduce((n, c) => n + c.total, 0) : null;
 
   return (
-    <div className="relative min-h-[220px] lg:min-h-[300px] rounded-[24px] border border-[var(--bx-border)] bg-[var(--bx-surface)] p-5 shadow-[var(--bx-shadow)] backdrop-blur-xl" aria-live="polite">
+    <div className="relative min-h-[220px] lg:min-h-[300px] rounded-2xl border border-[var(--bx-border)] bg-[var(--bx-surface)] p-5 shadow-[var(--bx-shadow)] backdrop-blur-md" aria-live="polite">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={selected?.key ?? 'none'}
           initial={reduceMotion ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}

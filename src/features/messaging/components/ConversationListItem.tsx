@@ -121,7 +121,7 @@ const ConversationListItem: React.FC<ConversationListItemProps> = ({ conversatio
             {/* Avatar / thumbnail */}
             <div className="relative flex-shrink-0">
                 {!property ? (
-                    <div className="w-14 h-14 rounded-full overflow-hidden bg-gradient-to-br from-primary/10 to-primary/20">
+                    <div className="w-14 h-14 rounded-full overflow-hidden bg-primary/10">
                         <UserAvatar
                             src={otherPerson?.avatarUrl}
                             alt={otherPersonName}

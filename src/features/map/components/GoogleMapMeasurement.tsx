@@ -90,7 +90,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
       {/* Measurement Tool Panel */}
       {showMeasurement && (
         <div
-          className="absolute left-4 z-[1002] p-4 rounded-2xl shadow-2xl border border-white/30 max-w-xs overflow-y-auto"
+          className="absolute left-4 z-[1002] p-4 rounded-2xl shadow-lg border border-white/30 max-w-xs overflow-y-auto"
           style={{
             // Sit below the floating search bar (which is offset by the safe-area inset on iOS),
             // same as the Locate/Draw controls, so the header and close button stay visible.
@@ -210,11 +210,11 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
       {showSaveModal && pendingMeasurement && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
           <div
-            className="bg-white rounded-2xl shadow-2xl w-full max-w-sm mx-4 overflow-hidden"
+            className="bg-white rounded-2xl shadow-lg w-full max-w-sm mx-4 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+            <div className="px-5 py-4 bg-primary text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <SoftIcon name="ruler" className="w-7 h-7" />
@@ -352,7 +352,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
               <button
                 onClick={handleSaveMeasurementToBackend}
                 disabled={!measurementName.trim() || savingMeasurement || (isAuthenticated && isAtMeasurementLimit)}
-                className="px-5 py-2.5 text-sm font-bold rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
+                className="px-5 py-2.5 text-sm font-bold rounded-xl bg-primary hover:bg-primary-dark text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
               >
                 {savingMeasurement ? (
                   <>

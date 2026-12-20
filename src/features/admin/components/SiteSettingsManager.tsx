@@ -187,7 +187,7 @@ const SiteSettingsManager: React.FC = () => {
   const [previewTheme, setPreviewTheme] = useState<'light' | 'dark'>('light');
 
   const tabs: { id: TabId; label: string; icon: SoftIconName }[] = [
-    { id: 'branding', label: t('admin:siteSettings.tabs.branding'), icon: 'sparkles' },
+    { id: 'branding', label: t('admin:siteSettings.tabs.branding'), icon: 'star' },
     { id: 'contact', label: t('admin:siteSettings.tabs.contact'), icon: 'phone' },
     { id: 'urls', label: t('admin:siteSettings.tabs.urls'), icon: 'link' },
     { id: 'social', label: t('admin:siteSettings.tabs.social'), icon: 'share' },

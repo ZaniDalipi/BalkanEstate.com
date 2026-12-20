@@ -233,7 +233,7 @@ const ContactUsPage: React.FC = () => {
                   {contactInfoItems.map((item) => {
                     const content = (
                       <div className="flex items-start gap-3.5 group">
-                        <SoftIcon name={item.icon} className="flex-shrink-0 w-10 h-10 group-hover:scale-105 transition-transform" />
+                        <SoftIcon name={item.icon} className="flex-shrink-0 w-10 h-10 transition-transform" />
                         <div>
                           <p className="text-xs text-neutral-500 font-medium uppercase tracking-wider">
                             {item.label}

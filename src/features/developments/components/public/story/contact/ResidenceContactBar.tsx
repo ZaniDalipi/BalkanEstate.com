@@ -59,7 +59,7 @@ export const ResidenceContactBar: React.FC<ResidenceContactBarProps> = ({ develo
             className="fixed inset-x-3 z-30 md:left-[calc(var(--sidebar-rail-w)+0.75rem)] lg:hidden"
             style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}
           >
-            <div className="thumb-glass thumb-glass--panel relative mx-auto max-w-xl rounded-[28px] p-2.5">
+            <div className="thumb-glass thumb-glass--panel relative mx-auto max-w-xl rounded-2xl p-2.5">
               <div className="mb-2.5 flex items-center gap-2.5 px-1.5">
                 <BuilderLogo name={company} url={development.builder?.logo?.url} size={36} />
                 <p className="min-w-0 truncate leading-tight">

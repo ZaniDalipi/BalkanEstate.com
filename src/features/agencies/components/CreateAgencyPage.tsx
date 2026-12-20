@@ -424,24 +424,12 @@ const CreateAgencyPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-slate-50">
       {/* Confirmation modal for unsaved changes */}
       <FormLeaveGuard dirty={hasUnsavedChanges} bypassRef={continuingRef} onDiscard={discardOnLeave} />
       {/* Hero Header */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 py-12 sm:py-16 landscape:py-6">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="agency-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#agency-grid)" />
-          </svg>
-        </div>
+      <div className="relative overflow-hidden bg-slate-900 py-12 sm:py-16 landscape:py-6">
 
-        <div className="absolute top-10 left-[10%] w-72 h-72 bg-amber-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 right-[10%] w-96 h-96 bg-orange-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <button
@@ -452,11 +440,11 @@ const CreateAgencyPage: React.FC = () => {
             <span>{t('create.backToAccount', 'Back to Account')}</span>
           </button>
 
-          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl">
+          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
             <SoftIcon name="building" className="w-16 h-16" />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 landscape:text-2xl">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 landscape:text-2xl">
             {t('create.title', 'Create Your Agency')}
           </h1>
           <p className="text-lg text-white/70 max-w-2xl mx-auto">
@@ -474,7 +462,7 @@ const CreateAgencyPage: React.FC = () => {
 
       {/* Step Progress */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 border border-neutral-100">
+        <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-neutral-100">
           <div className="flex items-center justify-between">
             {stepInfo.map((step, index) => (
               <React.Fragment key={step.number}>
@@ -524,7 +512,7 @@ const CreateAgencyPage: React.FC = () => {
                     onClick={() => {
                       navigate(paths.account('profile'));
                     }}
-                    className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold rounded-lg hover:from-amber-600 hover:to-orange-600 transition-all"
+                    className="px-4 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-all"
                   >
                     {t('create.becomeAgent', 'Become an Agent First')}
                   </button>
@@ -534,7 +522,7 @@ const CreateAgencyPage: React.FC = () => {
                     onClick={() => {
                       navigate(paths.pricing());
                     }}
-                    className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold rounded-lg hover:from-amber-600 hover:to-orange-600 transition-all"
+                    className="px-4 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-all"
                   >
                     {t('create.upgradeToPro', 'Upgrade to Pro')}
                   </button>
@@ -1017,7 +1005,7 @@ const CreateAgencyPage: React.FC = () => {
               </div>
 
               {/* What You'll Get */}
-              <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 border-2 border-amber-200 rounded-2xl p-6 sm:p-8">
+              <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-6 sm:p-8">
                 <h3 className="text-lg font-bold text-amber-900 mb-4 flex items-center gap-2">
                   <SoftIcon name="check" className="w-7 h-7 flex-shrink-0" />
                   {t('create.benefits.title', "What You'll Get")}
@@ -1059,7 +1047,7 @@ const CreateAgencyPage: React.FC = () => {
                 type="button"
                 onClick={handleNextStep}
                 disabled={!agencyEligibility.allowed}
-                className="flex-1 py-3.5 px-6 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-white rounded-xl font-bold hover:from-amber-600 hover:via-amber-700 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {t('common:next', 'Next')}
                 <ArrowRightIcon className="w-5 h-5" />
@@ -1068,7 +1056,7 @@ const CreateAgencyPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={!agencyEligibility.allowed}
-                className="flex-1 py-3.5 px-6 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-white rounded-xl font-bold hover:from-amber-600 hover:via-amber-700 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 px-6 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {canSkipPayment ? (
                   <>

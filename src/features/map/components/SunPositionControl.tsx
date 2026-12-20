@@ -351,7 +351,7 @@ const SunPositionControl: React.FC<SunPositionControlProps> = ({
     return (
       <div className={`
         ${isNightMode ? 'bg-slate-900/95' : 'bg-white/98'}
-        backdrop-blur-lg rounded-2xl shadow-xl border
+        backdrop-blur-lg rounded-2xl shadow-md border
         ${isNightMode ? 'border-cyan-500/30' : 'border-neutral-200'}
         transition-all duration-300
         ${isExpanded ? 'p-3 w-[200px]' : 'p-2'}

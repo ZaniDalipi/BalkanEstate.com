@@ -47,8 +47,8 @@ const LegacyValuationSection: React.FC<{ isAuthenticated: boolean; onShowingResu
   return (
     <>
       <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.3, delay: 0.2 }}
-        className="relative overflow-hidden rounded-3xl border border-neutral-200/80 bg-white p-6 shadow-2xl shadow-neutral-200/50 sm:p-8">
-        <div className="absolute right-0 top-0 h-32 w-32 rounded-bl-full bg-gradient-to-br from-primary/5 to-transparent" />
+        className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-white p-6 shadow-lg shadow-neutral-200/50 sm:p-8">
+        <div className="absolute right-0 top-0 h-32 w-32 rounded-bl-full bg-primary/5" />
         <ValuationForm onSubmit={handleSubmit} isLoading={isPending} />
       </motion.div>
       {shown.length > 0 && (

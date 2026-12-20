@@ -5,9 +5,9 @@ import InfoPopover from './InfoPopover';
 export type InsightTone = 'emerald' | 'sky' | 'amber';
 
 const TONES: Record<InsightTone, { frame: string; icon: string }> = {
-  emerald: { frame: 'border-emerald-100 from-emerald-50/70', icon: 'text-emerald-500' },
-  sky: { frame: 'border-sky-100 from-sky-50/70', icon: 'text-sky-500' },
-  amber: { frame: 'border-amber-100 from-amber-50/70', icon: 'text-amber-500' },
+  emerald: { frame: 'border-emerald-100 bg-emerald-50/70', icon: 'text-emerald-500' },
+  sky: { frame: 'border-sky-100 bg-blue-50/70', icon: 'text-sky-500' },
+  amber: { frame: 'border-amber-100 bg-amber-50/70', icon: 'text-amber-500' },
 };
 
 export interface InsightCardProps {

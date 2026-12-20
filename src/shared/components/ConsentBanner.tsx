@@ -134,7 +134,7 @@ const ConsentBanner: React.FC = () => {
         }
       `}</style>
       <div
-        className="cookie-banner fixed z-[99998] left-3 right-3 sm:left-auto sm:right-6 sm:w-[22rem] bg-white border border-gray-200 rounded-xl shadow-xl"
+        className="cookie-banner fixed z-[99998] left-3 right-3 sm:left-auto sm:right-6 sm:w-[22rem] bg-white border border-gray-200 rounded-xl shadow-md"
         role="dialog"
         aria-label={t('common:ui.consentBanner.cookieConsent', 'Cookie consent')}
       >

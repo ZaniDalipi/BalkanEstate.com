@@ -83,7 +83,7 @@ const QUALITY_OPTIONS: { value: VideoQuality; label: string; description: string
 ];
 
 const BACKGROUND_OPTIONS: { value: BackgroundStyle; label: string; description: string; icon: SoftIconName }[] = [
-  { value: 'elegant', label: 'Elegant Dark', description: 'Premium dark with gold accents', icon: 'sparkles' },
+  { value: 'elegant', label: 'Elegant Dark', description: 'Premium dark with gold accents', icon: 'star' },
   { value: 'gradient', label: 'Gradient', description: 'Purple-blue gradient (Canva style)', icon: 'dusk' },
   { value: 'dark', label: 'Pure Dark', description: 'Clean dark background', icon: 'moon' },
   { value: 'blur', label: 'Blur Effect', description: 'Blurred background effect', icon: 'filter' },
@@ -144,7 +144,7 @@ const VideoGenerator: React.FC<VideoGeneratorProps> = ({
   return (
     <div className="bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-dark px-6 py-4 flex items-center justify-between">
+      <div className="bg-primary px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <SoftIcon name="video" className="w-8 h-8 flex-shrink-0" />
           <div>
@@ -441,7 +441,7 @@ const VideoOptionsForm: React.FC<VideoOptionsFormProps> = ({
       {/* Generate button */}
       <button
         onClick={onGenerate}
-        className="w-full py-3 bg-gradient-to-r from-primary to-primary-dark text-white rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+        className="w-full py-3 bg-primary text-white rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
       >
         <SoftIcon name="video" className="w-6 h-6" />
         {t('seller:ui.videoGenerator.generateVideo', 'Generate Video')}
@@ -482,7 +482,7 @@ const PostToPlatforms: React.FC = () => {
         {/* Instagram */}
         <button
           onClick={() => handleShare('instagram')}
-          className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 hover:opacity-90 transition-opacity group"
+          className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-primary hover:opacity-90 transition-opacity group"
           title={t('seller:ui.videoGenerator.shareToInstagram', 'Share to Instagram')}
         >
           <InstagramIcon className="w-6 h-6 text-white" />

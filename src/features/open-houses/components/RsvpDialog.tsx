@@ -62,7 +62,7 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="dialog-fit w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
+            className="dialog-fit w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-lg"
             style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
             initial={reduceMotion ? false : { y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -85,7 +85,7 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
                 <button type="button" onClick={onClose} disabled={submitting} className="min-h-[44px] rounded-xl px-4 text-sm font-semibold text-neutral-700 hover:bg-neutral-100">
                   {t('openHouse.notNow', { defaultValue: 'Not now' })}
                 </button>
-                <button type="submit" disabled={submitting} className="min-h-[44px] rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60">
+                <button type="submit" disabled={submitting} className="min-h-[44px] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-primary disabled:opacity-60">
                   {submitting ? t('openHouse.sending', { defaultValue: 'Sending…' }) : t('openHouse.confirmRsvp', { defaultValue: "Count me in" })}
                 </button>
               </div>

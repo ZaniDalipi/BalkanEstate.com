@@ -30,31 +30,31 @@ const TIER_ORDER: PromotionTier[] = ['featured', 'highlight', 'premium'];
 
 const tierStyles = {
   featured: {
-    gradient: 'from-violet-50 to-purple-50',
+    gradient: 'bg-blue-50',
     borderSelected: 'border-violet-500',
     borderDefault: 'border-violet-200',
     shadowSelected: 'shadow-[0_0_20px_rgba(124,58,237,0.3)]',
-    iconBg: 'bg-gradient-to-br from-violet-400 to-purple-500',
+    iconBg: 'bg-primary',
     checkmark: 'text-violet-500',
     badge: 'bg-violet-500',
   },
   highlight: {
-    gradient: 'from-sky-50 to-cyan-50',
+    gradient: 'bg-blue-50',
     borderSelected: 'border-sky-500',
     borderDefault: 'border-sky-200',
     shadowSelected: 'shadow-[0_0_20px_rgba(14,165,233,0.3)]',
-    iconBg: 'bg-gradient-to-br from-sky-400 to-cyan-500',
+    iconBg: 'bg-primary',
     checkmark: 'text-sky-500',
     badge: 'bg-sky-500',
   },
   premium: {
-    gradient: 'from-amber-50 to-yellow-50',
+    gradient: 'bg-amber-50',
     borderSelected: 'border-amber-500',
     borderDefault: 'border-amber-200',
     shadowSelected: 'shadow-[0_0_20px_rgba(245,158,11,0.3)]',
-    iconBg: 'bg-gradient-to-br from-amber-400 to-yellow-500',
+    iconBg: 'bg-amber-500',
     checkmark: 'text-amber-500',
-    badge: 'bg-gradient-to-r from-amber-500 to-yellow-500',
+    badge: 'bg-amber-500',
   },
 };
 
@@ -93,7 +93,7 @@ const PromotionTierCard: React.FC<PromotionTierCardProps> = ({
     return (
       <button
         onClick={() => onSelect(tierId)}
-        className={`relative p-4 rounded-xl border-2 text-left transition-all duration-300 bg-gradient-to-br ${style.gradient} ${border} ${shadow} hover:scale-[1.02] ${isSelected ? 'scale-[1.02]' : ''}`}
+        className={`relative p-4 rounded-xl border-2 text-left transition-all duration-300 ${style.gradient} ${border} ${shadow} hover:scale-[1.02] ${isSelected ? 'scale-[1.02]' : ''}`}
       >
         {isCurrent && (
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gray-600 text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -134,7 +134,7 @@ const PromotionTierCard: React.FC<PromotionTierCardProps> = ({
   return (
     <button
       onClick={() => onSelect(tierId)}
-      className={`relative p-5 rounded-2xl border-2 text-left transition-all duration-300 bg-gradient-to-br ${style.gradient} ${border} ${shadow} hover:scale-[1.02] ${isSelected ? 'scale-[1.02]' : ''} flex flex-col h-full`}
+      className={`relative p-5 rounded-2xl border-2 text-left transition-all duration-300 ${style.gradient} ${border} ${shadow} hover:scale-[1.02] ${isSelected ? 'scale-[1.02]' : ''} flex flex-col h-full`}
     >
       {tier.highlight && (
         <div className={`absolute -top-3 left-1/2 -translate-x-1/2 ${style.badge} text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg`}>

@@ -6,7 +6,7 @@ const SHIMMER = 'absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infini
 const BusinessGridSkeleton: React.FC<{ count?: number }> = ({ count = 6 }) => (
   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
     {Array.from({ length: count }).map((_, i) => (
-      <div key={i} className="liquid-surface overflow-hidden rounded-[28px]">
+      <div key={i} className="liquid-surface overflow-hidden rounded-2xl">
         <div className="relative h-20 overflow-hidden bg-neutral-200 sm:h-24">
           <div className={SHIMMER} />
         </div>

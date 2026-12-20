@@ -321,7 +321,7 @@ const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priori
                     <div className="flex flex-col gap-1.5">
                         {/* Crown badge — signature tier, colour matches the map pin (gold = rent, emerald = sale) */}
                         <div
-                            className="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-[3px] rounded-full text-[10px] font-black tracking-wider shadow-lg"
+                            className="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-[3px] rounded-full text-[10px] font-bold tracking-wider shadow-lg"
                             style={isForRent
                                 ? { background: 'linear-gradient(135deg, #FFF0A0 0%, #FFA500 45%, #E8850A 100%)', color: '#3D1F00', boxShadow: '0 2px 12px rgba(255,165,0,0.35)' }
                                 : { background: 'linear-gradient(135deg, #D7F5E8 0%, #34D399 55%, #047857 100%)', color: '#04301F', boxShadow: '0 2px 12px rgba(16,185,129,0.35)' }}
@@ -355,7 +355,7 @@ const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priori
                         </div>
                         {isSold && (
                             <div className="inline-flex items-center gap-1 px-2 py-[3px] rounded-full text-[10px] font-bold bg-red-500/85 backdrop-blur-sm text-white shadow">
-                                <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse inline-block" /> {t('property:sold', 'Sold')}
+                                <span className="w-1.5 h-1.5 bg-white rounded-full  inline-block" /> {t('property:sold', 'Sold')}
                             </div>
                         )}
                         {isRented && (
@@ -390,7 +390,7 @@ const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priori
                             aria-pressed={isFavorited}
                             className={`villa-fav-btn w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-full transition-all duration-200 shadow-lg focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none active:scale-90 ${
                                 isFavorited
-                                    ? 'bg-red-500 text-white shadow-red-500/30'
+                                    ? 'bg-red-500 text-white  '
                                     : 'bg-black/30 backdrop-blur-sm text-white border border-white/20 hover:border-white/40'
                             }`}
                         >
@@ -560,7 +560,7 @@ const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priori
                             type="button"
                             onClick={openBooking}
                             onKeyDown={stopKeys}
-                            className="villa-cta-btn pointer-events-auto px-6 py-2.5 rounded-full text-sm font-bold text-white border border-white/35 backdrop-blur-sm shadow-2xl hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+                            className="villa-cta-btn pointer-events-auto px-6 py-2.5 rounded-full text-sm font-bold text-white border border-white/35 backdrop-blur-sm shadow-lg hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
                             aria-label={isForRent ? t('villas:booking.requestToBook', 'Request to Book') : t('villas:booking.enquire', 'Request Details')}
                         >
                             {isForRent ? t('villas:booking.requestToBook', 'Request to Book') : t('villas:booking.enquire', 'Request Details')} &rarr;

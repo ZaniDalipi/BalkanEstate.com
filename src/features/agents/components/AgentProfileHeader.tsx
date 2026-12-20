@@ -148,7 +148,7 @@ const AgentProfileHeader: React.FC<AgentProfileHeaderProps> = ({
                                         className="absolute inset-0 w-full h-full object-cover scale-110 blur-md"
                                     />
                                     {/* Glass overlay */}
-                                    <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-xl" />
+                                    <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md" />
                                     {/* Subtle gradient shimmer */}
                                     <div className="absolute inset-0 bg-gradient-to-r from-white/[0.03] via-white/[0.08] to-white/[0.03]" />
                                 </>
@@ -345,7 +345,7 @@ const AgentProfileHeader: React.FC<AgentProfileHeaderProps> = ({
                     <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 sm:gap-6 lg:gap-8">
                         {/* Agent Photo */}
                         <div className="relative flex-shrink-0">
-                            <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl border-2 sm:border-4 border-white/50" style={{ boxShadow: '0 10px 25px rgba(0,0,0,0.12), inset 2px 2px 2px 0 rgba(255,255,255,0.5), inset -1px -1px 1px 1px rgba(255,255,255,0.3)' }}>
+                            <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-md border-2 sm:border-4 border-white/50" style={{ boxShadow: '0 10px 25px rgba(0,0,0,0.12), inset 2px 2px 2px 0 rgba(255,255,255,0.5), inset -1px -1px 1px 1px rgba(255,255,255,0.3)' }}>
                                 {resolvedAvatarUrl && !imgError ? (
                                     <img
                                         key={resolvedAvatarUrl}
@@ -438,7 +438,7 @@ const AgentProfileHeader: React.FC<AgentProfileHeaderProps> = ({
                         {/* Agency Card - Floating on desktop */}
                         {isAgencyAgent && agencyData && (
                             <div className="w-full lg:w-auto lg:min-w-[280px] xl:min-w-[320px]">
-                                <div className="bg-white rounded-xl sm:rounded-2xl border sm:border-2 border-gray-200 shadow-md sm:shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
+                                <div className="bg-white rounded-xl sm:rounded-2xl border sm:border-2 border-gray-200 shadow-md sm:shadow-lg overflow-hidden hover:shadow-md transition-all duration-300">
                                     {/* Agency Header with Gradient */}
                                     <div className={`${agencyGradient} p-4 sm:p-6 text-white relative overflow-hidden`}>
                                         <div className="absolute inset-0 bg-black/10"></div>
@@ -495,7 +495,7 @@ const AgentProfileHeader: React.FC<AgentProfileHeaderProps> = ({
                                         {/* Visit Agency Button */}
                                         <button
                                             onClick={onVisitAgency}
-                                            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
+                                            className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
                                         >
                                             <BuildingOfficeIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                                             <span>{t('profilePage.agencyCard.visitAgency')}</span>

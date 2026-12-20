@@ -58,10 +58,10 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
       <button
         type="button"
         onClick={() => onClick(listing)}
-        className="business-card liquid-surface group w-full overflow-hidden rounded-[26px] text-left transition-transform duration-500"
+        className="business-card liquid-surface group w-full overflow-hidden rounded-2xl text-left transition-transform duration-500"
       >
         {/* Category gradient banner / uploaded banner image */}
-        <div className={`h-20 sm:h-22 ${listing.bannerUrl ? '' : `bg-gradient-to-r ${gradient}`} relative overflow-hidden`}>
+        <div className={`h-20 sm:h-22 ${listing.bannerUrl ? '' : `${gradient}`} relative overflow-hidden`}>
           {listing.bannerUrl ? (
             <img
               src={optimizeImageUrl(listing.bannerUrl, { width: 640 }) || listing.bannerUrl}
@@ -93,7 +93,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
             <button
               type="button"
               onClick={handleQuickCall}
-              className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/40 hover:scale-110 active:scale-90 transition-all"
+              className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/40 active:scale-90 transition-all"
               aria-label={t('quickActions.call')}
               title={t('quickActions.call')}
             >
@@ -103,7 +103,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
               <button
                 type="button"
                 onClick={handleQuickEmail}
-                className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/40 hover:scale-110 active:scale-90 transition-all"
+                className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/40 active:scale-90 transition-all"
                 aria-label={t('quickActions.email')}
                 title={t('quickActions.email')}
               >
@@ -114,7 +114,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
               <button
                 type="button"
                 onClick={handleQuickWhatsApp}
-                className="w-8 h-8 rounded-full bg-green-500/30 backdrop-blur-md border border-green-300/30 flex items-center justify-center hover:bg-green-500/50 hover:scale-110 active:scale-90 transition-all"
+                className="w-8 h-8 rounded-full bg-green-500/30 backdrop-blur-md border border-green-300/30 flex items-center justify-center hover:bg-green-500/50 active:scale-90 transition-all"
                 aria-label="WhatsApp"
                 title="WhatsApp"
               >
@@ -127,7 +127,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
               <button
                 type="button"
                 onClick={handleQuickWebsite}
-                className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/40 hover:scale-110 active:scale-90 transition-all"
+                className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/40 active:scale-90 transition-all"
                 aria-label={t('quickActions.website')}
                 title={t('quickActions.website')}
               >
@@ -161,7 +161,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
 
         {/* Overlapping logo */}
         <div className="px-4 sm:px-5 -mt-8 relative z-10">
-          <div className="w-14 h-14 rounded-xl bg-white flex items-center justify-center flex-shrink-0 overflow-hidden border-[3px] border-white shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-105 ring-1 ring-neutral-100/50">
+          <div className="w-14 h-14 rounded-xl bg-white flex items-center justify-center flex-shrink-0 overflow-hidden border-[3px] border-white shadow-lg group-hover:shadow-md transition-all duration-300 ring-1 ring-neutral-100/50">
             {listing.logoUrl ? (
               <img
                 src={optimizeImageUrl(listing.logoUrl, { width: 128 }) || listing.logoUrl}
@@ -170,7 +170,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
                 loading="lazy"
               />
             ) : (
-              <div className={`w-full h-full bg-gradient-to-br ${gradient} flex items-center justify-center rounded-lg`}>
+              <div className={`w-full h-full ${gradient} flex items-center justify-center rounded-lg`}>
                 <span className="text-xl font-bold text-white drop-shadow-sm">
                   {listing.name.charAt(0).toUpperCase()}
                 </span>

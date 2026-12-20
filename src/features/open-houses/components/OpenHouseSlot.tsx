@@ -60,7 +60,7 @@ const OpenHouseSlot: React.FC<OpenHouseSlotProps> = ({ openHouse, busy, onRsvp, 
             </button>
           </>
         ) : (
-          <button type="button" disabled={busy} onClick={onRsvp} className={`${BTN} bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500 disabled:opacity-60`}>
+          <button type="button" disabled={busy} onClick={onRsvp} className={`${BTN} bg-primary text-white hover:bg-primary focus-visible:ring-emerald-500 disabled:opacity-60`}>
             {t('openHouse.rsvp', { defaultValue: "I'm coming" })}
           </button>
         )}

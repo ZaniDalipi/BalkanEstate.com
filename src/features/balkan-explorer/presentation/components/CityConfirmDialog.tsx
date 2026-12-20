@@ -36,7 +36,7 @@ export const CityConfirmDialog: React.FC<Props> = ({ city, country, countryCode,
     <motion.div
       ref={ref} role="dialog" aria-modal="false" onKeyDown={onKeyDown} aria-labelledby="bx-city-dialog-title"
       initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }}
-      className="absolute bottom-4 left-1/2 z-20 w-[min(92%,26rem)] -translate-x-1/2 rounded-2xl border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] p-4 text-[var(--bx-ink)] shadow-[var(--bx-shadow)] backdrop-blur-xl"
+      className="absolute bottom-4 left-1/2 z-20 w-[min(92%,26rem)] -translate-x-1/2 rounded-2xl border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] p-4 text-[var(--bx-ink)] shadow-[var(--bx-shadow)] backdrop-blur-md"
     >
       <h3 id="bx-city-dialog-title" className="text-base font-bold">{t('explorer.cityDialogTitle', 'Search in {{city}}?', { city })}</h3>
       <p className="mt-1 text-sm text-[var(--bx-ink-soft)]" role="status">

@@ -158,7 +158,7 @@ export const SocialVideoEmbed: React.FC<SocialVideoEmbedProps> = ({ videoUrl }) 
   return (
     <div className="bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
       {/* Header */}
-      <div className={`p-4 ${platform === 'tiktok' ? 'bg-black' : 'bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400'}`}>
+      <div className={`p-4 ${platform === 'tiktok' ? 'bg-black' : 'bg-primary'}`}>
         <div className="flex items-center gap-3">
           {platform === 'tiktok' && (
             <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
@@ -188,7 +188,7 @@ export const SocialVideoEmbed: React.FC<SocialVideoEmbedProps> = ({ videoUrl }) 
         {/* Fallback link when embed fails to load */}
         {embedFailed && (
           <div className="text-center p-8">
-            <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 ${platform === 'tiktok' ? 'bg-black' : 'bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400'}`}>
+            <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 ${platform === 'tiktok' ? 'bg-black' : 'bg-primary'}`}>
               <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M8 5v14l11-7z"/>
               </svg>
@@ -200,7 +200,7 @@ export const SocialVideoEmbed: React.FC<SocialVideoEmbedProps> = ({ videoUrl }) 
               href={videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white font-medium text-sm transition-opacity hover:opacity-90 ${platform === 'tiktok' ? 'bg-black' : 'bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400'}`}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white font-medium text-sm transition-opacity hover:opacity-90 ${platform === 'tiktok' ? 'bg-black' : 'bg-primary'}`}
             >
               {t('property:socialVideo.openIn', { platform: platform === 'tiktok' ? 'TikTok' : 'Instagram', defaultValue: 'Open in {{platform}}' })}
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

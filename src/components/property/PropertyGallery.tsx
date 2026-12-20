@@ -788,7 +788,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                   }}
                 />
                 {/* Generated video badge */}
-                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-gradient-to-r from-primary to-primary-dark backdrop-blur-sm text-white font-semibold px-3 py-1.5 rounded-full text-xs">
+                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-primary backdrop-blur-sm text-white font-semibold px-3 py-1.5 rounded-full text-xs">
                   <SoftIcon name="video" className="w-5 h-5" />
                   <span>{t('property:gallery.propertyShowcase', 'Property Showcase')}</span>
                 </div>
@@ -933,7 +933,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                     href={externalVideoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-primary-dark text-white font-medium rounded-lg hover:shadow-lg transition-shadow"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-medium rounded-lg hover:shadow-lg transition-shadow"
                   >
                     {t('property:gallery.openVideo', 'Open Video')}
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1017,7 +1017,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                 {videoEnded && property.virtualTour360Url && (
                   <button
                     onClick={(e) => { e.stopPropagation(); onNavigateTo3DTour?.(); }}
-                    className="flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-pink-500 text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg hover:scale-105 active:scale-95 transition-all animate-pulse hover:animate-none"
+                    className="flex items-center gap-1.5 bg-primary text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg active:scale-95 transition-all  hover:animate-none"
                   >
                     <SoftIcon name="tour360" className="w-5 h-5 flex-shrink-0" />
                     <span>{t('property:gallery.enter3DTour', 'Enter 3D Tour')}</span>
@@ -1027,7 +1027,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                   <button
                     onClick={(e) => { e.stopPropagation(); onView3DMap(); }}
                     aria-label={t('property:gallery.view3DMap', '3D Location Map')}
-                    className="flex items-center gap-1.5 whitespace-nowrap bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg hover:scale-105 active:scale-95 transition-all"
+                    className="flex items-center gap-1.5 whitespace-nowrap bg-primary text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg active:scale-95 transition-all"
                   >
                     <SoftIcon name="cube" className="w-5 h-5 flex-shrink-0" />
                     <span>{t('property:gallery.view3DMap', '3D Location Map')}</span>
@@ -1040,7 +1040,6 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
             {onFavoriteClick && (
               <motion.button
                 onClick={(e) => { e.stopPropagation(); onFavoriteClick(); }}
-                whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.92 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                 className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-md flex items-center justify-center"
@@ -1061,7 +1060,6 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
               <>
                 <motion.button
                   onClick={(e) => { e.stopPropagation(); handlePrevImage(); }}
-                  whileHover={{ scale: 1.08, backgroundColor: 'rgba(255,255,255,0.95)' }}
                   whileTap={{ scale: 0.9 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center"
@@ -1071,7 +1069,6 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                 </motion.button>
                 <motion.button
                   onClick={(e) => { e.stopPropagation(); handleNextImage(); }}
-                  whileHover={{ scale: 1.08, backgroundColor: 'rgba(255,255,255,0.95)' }}
                   whileTap={{ scale: 0.9 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center"
@@ -1104,7 +1101,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
             >
               <div className="w-[38%] sm:w-[34%] pr-6 sm:pr-10 pl-10 sm:pl-8 py-6">
                 {(property.title || property.address) && (
-                  <h2 className="text-white font-bold text-xl sm:text-2xl lg:text-3xl leading-tight mb-2 drop-shadow-lg">
+                  <h2 className="text-white font-bold text-xl sm:text-2xl lg:text-3xl leading-tight mb-2 drop-shadow-md">
                     {property.title || property.address}
                   </h2>
                 )}
@@ -1139,7 +1136,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                 </div>
                 {property.price ? (
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="text-white font-bold text-2xl sm:text-3xl drop-shadow-lg">
+                    <span className="text-white font-bold text-2xl sm:text-3xl drop-shadow-md">
                       € {property.price.toLocaleString()}{property.listingType === 'rent' ? (property.rentPeriod === 'weekly' ? t('rental:perWeek', '/wk') : property.rentPeriod === 'daily' ? t('rental:perDay', '/day') : t('property:seo.perMonth', '/mo')) : ''}
                     </span>
                     <span className={`text-xs font-bold px-3 py-1 rounded-full flex-shrink-0 ${

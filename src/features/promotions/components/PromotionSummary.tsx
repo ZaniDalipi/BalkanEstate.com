@@ -47,9 +47,9 @@ const PromotionSummary: React.FC<PromotionSummaryProps> = ({
       {/* Price Summary - Enhanced for Extension and Urgent Mode */}
       <div className={`rounded-xl border p-5 mb-6 ${
         focusUrgent
-          ? 'bg-gradient-to-br from-red-50 to-orange-50 border-red-200'
+          ? 'bg-red-50 border-red-200'
           : isExtension
-            ? `bg-gradient-to-br ${extStyle.lightBg} ${extStyle.border}`
+            ? `${extStyle.lightBg} ${extStyle.border}`
             : 'bg-neutral-50 border-neutral-300'
       }`}>
         <h3 className="text-sm font-semibold text-neutral-800 mb-3 flex items-center gap-2">
@@ -128,10 +128,10 @@ const PromotionSummary: React.FC<PromotionSummaryProps> = ({
           disabled={isProcessing || successMessage !== null}
           className={`flex-1 px-6 py-3.5 text-white rounded-xl text-sm font-bold hover:shadow-lg hover:scale-[1.01] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md ${
             focusUrgent
-              ? 'bg-gradient-to-r from-red-500 to-orange-500'
+              ? 'bg-red-500'
               : isExtension
-                ? `bg-gradient-to-r ${extStyle.headerGradient}`
-                : 'bg-gradient-to-r from-primary to-primary-dark'
+                ? `${extStyle.headerGradient}`
+                : 'bg-primary'
           }`}
         >
           {isProcessing ? (

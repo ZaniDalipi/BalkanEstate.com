@@ -42,16 +42,16 @@ const PriceHistoryHeader: React.FC<PriceHistoryHeaderProps> = ({ city, dataSourc
       </div>
       <div className="flex gap-2">
         <StatTile label={t(`${p}.yoy`, 'YoY')}>
-          <p className={`text-sm font-black flex items-center gap-1 ${changeColour(yoy)}`}>
+          <p className={`text-sm font-bold flex items-center gap-1 ${changeColour(yoy)}`}>
             {yoy != null && <SoftIcon name={yoy >= 0 ? 'trendUp' : 'trendDown'} className="w-4 h-4" />}
             {formatChange(yoy)}
           </p>
         </StatTile>
         <StatTile label={t(`${p}.n5Year`, '5-Year')}>
-          <p className={`text-sm font-black ${changeColour(fiveYear)}`}>{formatChange(fiveYear)}</p>
+          <p className={`text-sm font-bold ${changeColour(fiveYear)}`}>{formatChange(fiveYear)}</p>
         </StatTile>
         <StatTile label={t(`${p}.current`, 'Current')} primary>
-          <p className="text-sm font-black text-primary">€{latestPrice.toLocaleString()}/m²</p>
+          <p className="text-sm font-bold text-primary">€{latestPrice.toLocaleString()}/m²</p>
         </StatTile>
       </div>
     </div>

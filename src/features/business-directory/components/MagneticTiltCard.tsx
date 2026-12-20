@@ -63,7 +63,7 @@ const MagneticTiltCard: React.FC<MagneticTiltCardProps> = ({
       {/* Spotlight glare overlay */}
       <div
         ref={glareRef}
-        className="pointer-events-none absolute inset-0 rounded-2xl sm:rounded-3xl z-20"
+        className="pointer-events-none absolute inset-0 rounded-2xl sm:rounded-2xl z-20"
         style={{ opacity: 0, transition: 'opacity 0.15s ease-out' }}
       />
     </div>

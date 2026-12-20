@@ -36,7 +36,7 @@ export const PROMOTION_TIER_ICONS: Record<string, SoftIconName> = {
   premium: 'crown',
   highlight: 'diamond',
   featured: 'star',
-  standard: 'sparkles',
+  standard: 'star',
 };
 
 // Map container styles

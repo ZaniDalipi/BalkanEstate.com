@@ -12,7 +12,7 @@ export const BusinessDetailSkeleton: React.FC = () => {
   return (
     <div className="liquid-backdrop min-h-screen" aria-busy="true" aria-label={t('detail.loading', 'Loading business…')}>
       <div className="mx-auto max-w-6xl sm:px-6">
-        <Bone className="h-44 !rounded-none sm:h-60 sm:!rounded-[32px] lg:h-80" />
+        <Bone className="h-44 !rounded-none sm:h-60 sm:!rounded-2xl lg:h-80" />
         <div className={`${GLASS_CARD} mx-3 -mt-16 p-5 sm:mx-6 sm:-mt-24 lg:mx-10`}>
           <div className="flex gap-4">
             <Bone className="-mt-10 h-20 w-20 !rounded-[22px] sm:h-28 sm:w-28" />
@@ -27,8 +27,8 @@ export const BusinessDetailSkeleton: React.FC = () => {
           </div>
         </div>
         <div className="mt-6 grid gap-5 px-3 sm:px-0 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <Bone className="h-56 !rounded-[28px]" />
-          <Bone className="h-72 !rounded-[28px]" />
+          <Bone className="h-56 !rounded-2xl" />
+          <Bone className="h-72 !rounded-2xl" />
         </div>
       </div>
     </div>

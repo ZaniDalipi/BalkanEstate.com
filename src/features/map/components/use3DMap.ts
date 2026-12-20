@@ -354,7 +354,7 @@ export function use3DMap(props: Map3DBuildingsProps) {
         <div style="
           position: absolute;
           inset: 8px;
-          background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+          background: #0252CD;
           border-radius: 50%;
           border: 3px solid white;
           box-shadow: 0 4px 16px rgba(0,0,0,0.4);

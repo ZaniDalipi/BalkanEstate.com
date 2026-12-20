@@ -56,7 +56,7 @@ const VideoCard: React.FC<{ item: HowItWorksContent; onClick: () => void }> = ({
         <video src={item.url} className="w-full h-full object-cover" muted playsInline preload="metadata" />
       )}
       <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
-        <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+        <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform">
           <svg className="w-4 h-4 text-slate-800 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
         </div>
       </div>
@@ -94,7 +94,6 @@ const GuideCard: React.FC<{ item: HowItWorksContent; onClick: () => void }> = ({
   >
     <div className="flex items-start gap-3">
       <motion.div
-        whileHover={{ scale: 1.1, rotate: 5 }}
         className="w-8 h-8 flex items-center justify-center flex-shrink-0"
       >
         <SoftIcon name="clipboard" className="w-8 h-8" />
@@ -124,7 +123,6 @@ const FAQCard: React.FC<{ item: HowItWorksContent; onClick: () => void }> = ({ i
   >
     <div className="flex items-start gap-3">
       <motion.div
-        whileHover={{ scale: 1.1, rotate: 5 }}
         className="w-8 h-8 flex items-center justify-center flex-shrink-0"
       >
         <SoftIcon name="info" className="w-8 h-8" />
@@ -194,7 +192,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
               className="text-2xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight"
             >
               {t('home:showcase.title')}{' '}
-              <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+              <span className="text-primary">
                 {t('home:showcase.titleHighlight')}
               </span>
             </motion.h2>
@@ -234,7 +232,6 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
                   return (
                     <motion.button
                       key={tab.id}
-                      whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setActiveTab(tab.id)}
                       className={`px-3 py-1.5 rounded-lg text-[10px] md:text-xs font-medium whitespace-nowrap transition-colors ${
@@ -272,7 +269,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
             {isLoading && (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="rounded-xl border border-neutral-100 overflow-hidden animate-pulse">
+                  <div key={i} className="rounded-xl border border-neutral-100 overflow-hidden ">
                     <div className="aspect-video bg-neutral-100" />
                     <div className="p-3 space-y-2">
                       <div className="h-3 bg-neutral-100 rounded w-3/4" />
@@ -316,7 +313,6 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
             <div className="mt-5 pt-4 border-t border-neutral-100">
               <div className="flex items-center justify-center gap-2">
                 <motion.button
-                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => onNavigate('/how-it-works')}
                   className="px-4 py-2 rounded-lg bg-slate-800 text-white text-[10px] md:text-xs font-semibold hover:bg-slate-900 transition-colors"
@@ -324,7 +320,6 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
                   {t('home:showcase.exploreGuide', 'Explore Full Guide')}
                 </motion.button>
                 <motion.button
-                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => onNavigate('/search')}
                   className="px-4 py-2 rounded-lg border border-neutral-200 text-slate-700 text-[10px] md:text-xs font-semibold hover:bg-neutral-50 transition-colors"

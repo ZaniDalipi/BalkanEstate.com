@@ -59,7 +59,7 @@ const AgencyPropertyCard: React.FC<AgencyPropertyCardProps> = ({
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
       {/* Header with gradient */}
-      <div className="bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-3">
+      <div className="bg-amber-500 px-5 py-3">
         <p className="text-xs font-semibold text-white/80 uppercase tracking-wider">
           {t('agencyDetails:propertyCard.listedBy', 'Listed by')}
         </p>

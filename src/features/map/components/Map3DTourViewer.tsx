@@ -68,7 +68,7 @@ const Map3DTourViewer: React.FC<Map3DTourViewerProps> = ({
       {/* Entering building animation overlay */}
       {isEnteringBuilding && (
         <div className="absolute inset-0 z-40 bg-gradient-to-b from-transparent via-black/30 to-black/60 pointer-events-none flex items-center justify-center">
-          <div className="text-center animate-pulse">
+          <div className="text-center ">
             <SoftIcon name="key" className="w-12 h-12 mx-auto mb-2" />
             <p className="text-white font-bold text-lg">{t('property:virtualTour.entering', 'Entering building...')}</p>
           </div>

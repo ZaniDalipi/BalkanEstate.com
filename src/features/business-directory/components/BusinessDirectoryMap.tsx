@@ -264,7 +264,7 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
               >
                 {/* Hover/selected tooltip card */}
                 <div className={`
-                  mb-2 px-3 py-2 rounded-xl shadow-xl text-center whitespace-nowrap
+                  mb-2 px-3 py-2 rounded-xl shadow-md text-center whitespace-nowrap
                   transition-all duration-200 pointer-events-none
                   ${isSelected
                     ? 'opacity-100 scale-100 bg-neutral-900 text-white'
@@ -280,13 +280,13 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
                 {/* Circular avatar */}
                 <div className={`
                   relative w-14 h-14 rounded-full border-[3px] shadow-lg
-                  transition-all duration-200 group-hover:scale-110 group-hover:shadow-xl
+                  transition-all duration-200  group-hover:shadow-md
                   ${isSelected
-                    ? 'border-primary scale-110 shadow-xl shadow-primary/30'
+                    ? 'border-primary scale-110 shadow-md  '
                     : 'border-white'
                   }
                 `}>
-                  <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-primary to-blue-600">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-primary">
                     {listing.logoUrl ? (
                       <img
                         src={optimizeImageUrl(listing.logoUrl, { width: 128 }) || listing.logoUrl}
@@ -318,7 +318,7 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
             <div style={{ transform: 'translate(-50%, calc(-100% - 55px))' }}>
               <AnimatePresence>
                 <motion.div
-                  className="bg-white rounded-xl shadow-2xl border border-neutral-200 w-72 overflow-hidden"
+                  className="bg-white rounded-xl shadow-lg border border-neutral-200 w-72 overflow-hidden"
                   initial={{ opacity: 0, y: 10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -329,7 +329,7 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         {/* Logo */}
-                        <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-primary flex items-center justify-center">
                           {selectedListing.logoUrl ? (
                             <img src={optimizeImageUrl(selectedListing.logoUrl, { width: 128 }) || selectedListing.logoUrl} alt={selectedListing.name} className="w-full h-full object-cover" />
                           ) : (
@@ -393,7 +393,7 @@ const BusinessDirectoryMap: React.FC<BusinessDirectoryMapProps> = ({ listings, o
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); onListingClick(selectedListing); }}
-                      className="flex-1 py-2 bg-gradient-to-r from-primary to-blue-600 text-white text-xs font-bold rounded-lg hover:shadow-md transition-shadow"
+                      className="flex-1 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:shadow-md transition-shadow"
                     >
                       {t('map.viewDetails', 'View Details')}
                     </button>

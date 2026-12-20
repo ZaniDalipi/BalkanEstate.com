@@ -82,7 +82,7 @@ export const ResidenceChapters: React.FC<ResidenceChaptersProps> = ({ developmen
           titleId="units-heading"
         />
         {units.length > 0 && (
-          <div className="mb-8 mt-10 rounded-3xl border border-slate-200 bg-slate-50/60 p-5">
+          <div className="mb-8 mt-10 rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
             <AvailabilityBar units={units} />
           </div>
         )}

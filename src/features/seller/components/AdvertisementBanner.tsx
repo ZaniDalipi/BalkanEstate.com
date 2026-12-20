@@ -130,7 +130,7 @@ const AdvertisementBanner: React.FC<AdvertisementBannerProps> = ({ position = 't
   // Show loading state
   if (isLoading) {
     return (
-      <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-lg p-4 text-center">
+      <div className="bg-amber-500 text-white shadow-lg p-4 text-center">
         <div className="animate-pulse">{t('advertisement.loadingFeatured')}</div>
       </div>
     );
@@ -157,7 +157,7 @@ const AdvertisementBanner: React.FC<AdvertisementBannerProps> = ({ position = 't
     return null;
   }
 
-  const baseClasses = "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-lg relative overflow-hidden";
+  const baseClasses = "bg-amber-500 text-white shadow-lg relative overflow-hidden";
 
   if (position === 'sidebar') {
     return (

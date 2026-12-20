@@ -17,10 +17,10 @@ const KIND_ICON: Record<SpaceItemKind, SoftIconName> = {
 };
 
 const KIND_TONE: Record<SpaceItemKind, string> = {
-  balcony: 'from-sky-50/80',
-  terrace: 'from-amber-50/80',
-  basement: 'from-slate-50/80',
-  parking: 'from-indigo-50/80',
+  balcony: 'bg-blue-50/80',
+  terrace: 'bg-amber-50/80',
+  basement: 'bg-slate-50/80',
+  parking: 'bg-blue-50/80',
 };
 
 const DEFAULT_NAME: Record<SpaceItemKind, string> = {
@@ -40,7 +40,7 @@ export const SpaceGroupCard: React.FC<SpaceGroupCardProps> = ({ group }) => {
   const title = ATTRIBUTE_DISPLAY[SPACE_ITEM_FIELDS[kind].count as TypeAttribute];
 
   return (
-    <li className={`rounded-2xl border border-neutral-200/80 bg-gradient-to-br ${KIND_TONE[kind]} to-white/70 p-4`}>
+    <li className={`rounded-2xl border border-neutral-200/80 ${KIND_TONE[kind]} p-4`}>
       <div className="flex items-center gap-3">
         <SoftIcon name={KIND_ICON[kind]} className="w-9 h-9 shrink-0" />
         <div className="min-w-0 flex-1">

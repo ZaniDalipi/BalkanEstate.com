@@ -8,7 +8,7 @@ import {
   HomeIcon,
   BuildingOfficeIcon,
   HomeModernIcon,
-  SparklesIcon,
+  StarIcon,
   CurrencyEuroIcon,
   EnvelopeIcon,
   Cog6ToothIcon,
@@ -140,14 +140,14 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {
           id: 'villaApprovals',
           label: t('admin:sidebar.villaApprovals', 'Villa Approvals'),
-          icon: <SparklesIcon className="w-5 h-5" />,
+          icon: <StarIcon className="w-5 h-5" />,
           badge: stats?.pendingVillas,
           badgeColor: 'bg-[#E8B820]'
         },
         {
           id: 'villaDestinations',
           label: t('admin:sidebar.villaDestinations', 'Villa Destinations'),
-          icon: <SparklesIcon className="w-5 h-5" />,
+          icon: <StarIcon className="w-5 h-5" />,
         },
         {
           id: 'cityShowcase',
@@ -183,7 +183,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {
           id: 'articles',
           label: t('admin:sidebar.articles', 'Articles'),
-          icon: <SparklesIcon className="w-5 h-5" />
+          icon: <StarIcon className="w-5 h-5" />
         },
       ]
     },
@@ -209,7 +209,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {
           id: 'promotionCoupons',
           label: t('admin:sidebar.promotionCoupons'),
-          icon: <SparklesIcon className="w-5 h-5" />
+          icon: <StarIcon className="w-5 h-5" />
         },
         {
           id: 'adBanners',
@@ -247,14 +247,14 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
       <div className="h-16 flex items-center justify-between px-4 border-b border-gray-800">
         {!collapsed && (
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">BE</span>
             </div>
             <span className="font-bold text-white">{t('admin:ui.adminSidebar.adminPanel', 'Admin Panel')}</span>
           </div>
         )}
         {collapsed && (
-          <div className="w-8 h-8 mx-auto bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 mx-auto bg-primary rounded-lg flex items-center justify-center">
             <span className="text-white font-bold text-sm">BE</span>
           </div>
         )}
@@ -297,7 +297,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
                     title={collapsed ? item.label : undefined}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all ${
                       activeSection === item.id
-                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
+                        ? 'bg-blue-600 text-white shadow-lg  '
                         : 'text-gray-300 hover:bg-gray-800 hover:text-white'
                     } ${collapsed ? 'justify-center' : ''}`}
                   >

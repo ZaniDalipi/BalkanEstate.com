@@ -12,11 +12,11 @@ export const ConstructionProgress: React.FC<{ status: DevelopmentConstructionSta
   const pct = (current / (DEVELOPMENT_CONSTRUCTION_STATUSES.length - 1)) * 100;
 
   return (
-    <div className="rounded-3xl bg-slate-950 p-6 text-white sm:p-8">
+    <div className="rounded-2xl bg-slate-950 p-6 text-white sm:p-8">
       <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-200">{t('story.progress.title', 'Construction progress')}</h3>
       <p className="mt-3 font-display text-3xl font-medium">{t(`construction.${status}`)}</p>
       <div className="mt-6 h-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-        <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400" style={{ width: `${Math.max(pct, 6)}%` }} />
+        <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(pct, 6)}%` }} />
       </div>
       <ol className="mt-7 space-y-5">
         {DEVELOPMENT_CONSTRUCTION_STATUSES.map((stage, i) => {

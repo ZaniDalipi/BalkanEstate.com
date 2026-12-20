@@ -531,7 +531,7 @@ const StackedPropertyCard: React.FC<StackedPropertyCardProps & { isMobile?: bool
                                 alignSelf: 'flex-start',
                                 padding: '0.7rem 1.6rem',
                                 borderRadius: '14px',
-                                background: 'linear-gradient(135deg, #0252CD, #003A96)',
+                                background: '#0252CD',
                                 color: '#fff',
                                 fontSize: '0.875rem',
                                 fontWeight: 600,

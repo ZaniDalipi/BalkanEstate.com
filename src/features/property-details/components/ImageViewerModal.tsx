@@ -463,7 +463,6 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
                         className="flex items-center gap-1.5 px-3 min-h-[44px] rounded-full text-sm font-medium bg-white/10 text-white/80 hover:text-white hover:bg-white/20 backdrop-blur-sm transition-colors"
                         aria-label={t('property:roomStyler.reimagine', 'Reimagine this room')}
                     >
-                        <SoftIcon name="sparkles" className="w-5 h-5 flex-shrink-0" />
                         <span className="hidden sm:inline">{t('property:roomStyler.reimagine', 'Reimagine')}</span>
                     </button>
                 )}

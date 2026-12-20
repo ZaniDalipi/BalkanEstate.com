@@ -13,10 +13,10 @@ import { PromotionPlan } from '../api/adminApi';
 
 export const colorPresets = {
   purple: { gradientFrom: 'purple-50', gradientTo: 'purple-100/50', borderColor: 'purple-200', iconBgColor: 'purple-500', priceColor: 'purple-600' },
-  cyan: { gradientFrom: 'cyan-50', gradientTo: 'cyan-100/50', borderColor: 'cyan-300', iconBgColor: 'gradient-to-br from-cyan-400 to-blue-500', priceColor: 'cyan-600' },
-  amber: { gradientFrom: 'amber-50', gradientTo: 'yellow-100/50', borderColor: 'amber-200', iconBgColor: 'gradient-to-br from-amber-400 to-yellow-500', priceColor: 'amber-600' },
+  cyan: { gradientFrom: 'cyan-50', gradientTo: 'cyan-100/50', borderColor: 'cyan-300', iconBgColor: 'gradient-to-br bg-primary', priceColor: 'cyan-600' },
+  amber: { gradientFrom: 'amber-50', gradientTo: 'yellow-100/50', borderColor: 'amber-200', iconBgColor: 'gradient-to-br bg-amber-500', priceColor: 'amber-600' },
   gray: { gradientFrom: 'gray-100', gradientTo: 'gray-200', borderColor: 'gray-200', iconBgColor: 'gradient-to-br from-gray-100 to-gray-200', priceColor: 'gray-900' },
-  slate: { gradientFrom: 'slate-800', gradientTo: 'slate-900', borderColor: 'transparent', iconBgColor: 'gradient-to-br from-amber-400 to-yellow-500', priceColor: 'amber-400' },
+  slate: { gradientFrom: 'slate-800', gradientTo: 'slate-900', borderColor: 'transparent', iconBgColor: 'gradient-to-br bg-amber-500', priceColor: 'amber-400' },
 };
 
 export function usePromotionPlansManager() {

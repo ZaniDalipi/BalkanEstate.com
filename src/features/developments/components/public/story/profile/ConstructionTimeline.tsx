@@ -43,7 +43,7 @@ export const ConstructionTimeline: React.FC<{ milestones: ResidenceMilestone[]; 
                 )}
                 aria-hidden="true"
               >
-                {m.done ? <Check className="h-4 w-4" /> : isNext ? <span className="h-2 w-2 animate-pulse rounded-full bg-white motion-reduce:animate-none" /> : null}
+                {m.done ? <Check className="h-4 w-4" /> : isNext ? <span className="h-2 w-2  rounded-full bg-white motion-reduce:animate-none" /> : null}
               </span>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
                 {monthLabel(m.date, i18n.language)}
@@ -61,7 +61,7 @@ export const ConstructionTimeline: React.FC<{ milestones: ResidenceMilestone[]; 
                   aria-label={t('story.timeline.photo', { title: m.title, defaultValue: 'Photo: {{title}}' })}
                   className="mt-4 block overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  <img src={optimizeImageUrl(m.photoUrl, { width: 640 })} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-72 object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none" />
+                  <img src={optimizeImageUrl(m.photoUrl, { width: 640 })} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-72 object-cover transition-transform duration-500 motion-reduce:transition-none" />
                 </button>
               )}
             </Reveal>

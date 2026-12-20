@@ -895,7 +895,7 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
             bg-white flex flex-col w-full h-full
             sm:rounded-2xl sm:h-auto sm:max-w-xl sm:max-h-[94vh]
             md:max-w-2xl
-            shadow-2xl overflow-hidden
+            shadow-lg overflow-hidden
           "
           onClick={e => e.stopPropagation()}
         >
@@ -1030,7 +1030,7 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
                 type="button"
                 onClick={handleSubmit}
                 disabled={isCreating || !agencyEligibility.allowed}
-                className="flex-1 px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm shadow-sm"
+                className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm shadow-sm"
               >
                 {isCreating ? (
                   <>

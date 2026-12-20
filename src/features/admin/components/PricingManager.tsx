@@ -68,7 +68,7 @@ const PricingManager: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl shadow-lg p-6 text-white">
+      <div className="bg-primary rounded-2xl shadow-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold flex items-center gap-3">
@@ -152,8 +152,7 @@ const PricingManager: React.FC = () => {
                         <div className="text-sm font-semibold text-gray-900 flex items-center gap-2">
                           {product.name}
                           {product.highlighted && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-gradient-to-r from-yellow-100 to-amber-100 text-amber-800 rounded-full font-medium border border-amber-200">
-                              <SoftIcon name="star" className="w-4 h-4 flex-shrink-0" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-yellow-100 text-amber-800 rounded-full font-medium border border-amber-200">
                               {t('admin:common.featured', 'Featured')}
                             </span>
                           )}
@@ -230,7 +229,7 @@ const PricingManager: React.FC = () => {
                   <td className="px-6 py-4 text-right">
                     <button
                       onClick={() => handleEdit(product)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-medium rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-sm hover:shadow-md"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-medium rounded-xl transition-all shadow-sm hover:shadow-md"
                     >
                       <PencilIcon className="w-4 h-4" />
                       {t('admin:common.edit', 'Edit')}

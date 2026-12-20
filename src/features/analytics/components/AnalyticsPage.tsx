@@ -70,7 +70,7 @@ const FloatingParticle: React.FC<{ delay: number; size: 'sm' | 'md' | 'lg' }> = 
 
   return (
     <div
-      className={`absolute ${sizeClasses[size]} rounded-full bg-gradient-to-r from-primary/40 to-purple-400/40 animate-float`}
+      className={`absolute ${sizeClasses[size]} rounded-full bg-primary/40 `}
       style={{
         left: `${Math.random() * 100}%`,
         top: `${Math.random() * 100}%`,
@@ -177,15 +177,13 @@ const AnalyticsPage: React.FC = () => {
   // Auth required screen
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
         {/* Animated background */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
         </div>
 
-        <div className="relative text-center bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8 max-w-sm w-full">
-          <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-500/30">
+        <div className="relative text-center bg-white/10 backdrop-blur-md rounded-2xl shadow-lg border border-white/20 p-8 max-w-sm w-full">
+          <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg ">
             <SoftIcon name="chart" className="h-12 w-12" />
           </div>
           <h2 className="text-xl font-bold text-white mb-2">{t('analytics:signInRequired')}</h2>
@@ -194,7 +192,7 @@ const AnalyticsPage: React.FC = () => {
           </p>
           <button
             onClick={openAuthModal}
-            className="w-full px-6 py-3.5 bg-gradient-to-r from-purple-500 to-blue-500 text-white font-semibold rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all shadow-lg shadow-purple-500/30 hover:shadow-xl hover:shadow-purple-500/40"
+            className="w-full px-6 py-3.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-md "
           >
             {t('analytics:signIn')}
           </button>
@@ -204,11 +202,9 @@ const AnalyticsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50/30 overflow-y-auto relative">
+    <div className="min-h-screen bg-slate-50 overflow-y-auto relative">
       {/* Animated background elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-purple-200/30 via-blue-200/20 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-blue-200/20 via-purple-200/10 to-transparent rounded-full blur-3xl translate-y-1/3 -translate-x-1/4" />
         {/* Floating particles */}
         {[...Array(12)].map((_, i) => (
           <FloatingParticle key={i} delay={i * 0.5} size={i % 3 === 0 ? 'lg' : i % 2 === 0 ? 'md' : 'sm'} />
@@ -223,7 +219,6 @@ const AnalyticsPage: React.FC = () => {
           50% { transform: translateY(-10px) translateX(-10px); opacity: 0.6; }
           75% { transform: translateY(-30px) translateX(5px); opacity: 0.9; }
         }
-        .animate-float { animation: float 6s ease-in-out infinite; }
         @keyframes shimmer {
           0% { background-position: -200% 0; }
           100% { background-position: 200% 0; }
@@ -237,19 +232,16 @@ const AnalyticsPage: React.FC = () => {
           0%, 100% { opacity: 0.4; transform: scale(1); }
           50% { opacity: 0.7; transform: scale(1.05); }
         }
-        .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
       `}</style>
 
       <div className="max-w-7xl mx-auto px-4 py-6 relative z-10">
         {/* Hero Header */}
-        <div className="relative mb-8 rounded-3xl overflow-hidden">
+        <div className="relative mb-8 rounded-2xl overflow-hidden">
           {/* Gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600" />
+          <div className="absolute inset-0 bg-primary" />
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-30" />
 
           {/* Animated orbs */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 animate-pulse-glow" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-purple-300/20 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4 animate-pulse-glow" style={{ animationDelay: '2s' }} />
 
           <div className="relative px-6 py-8 md:px-8 md:py-10">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -263,15 +255,11 @@ const AnalyticsPage: React.FC = () => {
                 </button>
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 backdrop-blur-sm rounded-xl">
-                      <SoftIcon name="rocket" className="h-7 w-7" />
-                    </div>
                     <h1 className="text-2xl md:text-3xl font-bold text-white">
                       {t('analytics:title')}
                     </h1>
                     {isPremium && (
                       <span className="flex items-center gap-1 px-2.5 py-1 bg-amber-400/90 text-amber-900 text-xs font-bold rounded-full">
-                        <SoftIcon name="star" className="h-4 w-4" />
                         PRO
                       </span>
                     )}
@@ -306,7 +294,7 @@ const AnalyticsPage: React.FC = () => {
                     disabled={downloadReport.isPending}
                     className="p-3 bg-white/20 backdrop-blur-sm text-white rounded-xl hover:bg-white/30 transition-all border border-white/20 disabled:opacity-50 group"
                   >
-                    <DocumentArrowDownIcon className="h-5 w-5 group-hover:scale-110 transition-transform" />
+                    <DocumentArrowDownIcon className="h-5 w-5 transition-transform" />
                   </button>
                 )}
               </div>
@@ -318,7 +306,7 @@ const AnalyticsPage: React.FC = () => {
                 label={t('analytics:stats.today')}
                 value={dashboard?.overview?.todayViews || 0}
                 icon={<SoftIcon name="bolt" className="h-6 w-6" />}
-                color="from-yellow-400 to-orange-400"
+                color="bg-yellow-500"
                 loading={isLoading}
               />
               <QuickStat
@@ -326,7 +314,7 @@ const AnalyticsPage: React.FC = () => {
                 value={dashboard?.overview?.weeklyViews || 0}
                 change={dashboard?.overview?.weeklyChange}
                 icon={<SoftIcon name="flame" className="h-6 w-6" />}
-                color="from-pink-400 to-rose-400"
+                color="bg-primary"
                 loading={isLoading}
               />
               <QuickStat
@@ -334,14 +322,14 @@ const AnalyticsPage: React.FC = () => {
                 value={dashboard?.overview?.monthlyViews || 0}
                 change={dashboard?.overview?.monthlyChange}
                 icon={<SoftIcon name="chart" className="h-6 w-6" />}
-                color="from-cyan-400 to-blue-400"
+                color="bg-primary"
                 loading={isLoading}
               />
               <QuickStat
                 label={t('analytics:stats.properties')}
                 value={dashboard?.overview?.totalProperties || 0}
                 icon={<SoftIcon name="home" className="h-6 w-6" />}
-                color="from-emerald-400 to-teal-400"
+                color="bg-emerald-500"
                 loading={isLoading}
               />
             </div>
@@ -350,7 +338,7 @@ const AnalyticsPage: React.FC = () => {
 
         {/* Error state */}
         {dashboardError && (
-          <div className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 rounded-2xl p-5 mb-6 shadow-sm">
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-5 mb-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-red-100 rounded-xl">
@@ -491,7 +479,7 @@ const QuickStat: React.FC<QuickStatProps> = ({ label, value, change, icon, color
 
   if (loading) {
     return (
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 animate-pulse">
+      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 ">
         <div className="h-4 bg-white/20 rounded w-16 mb-2" />
         <div className="h-6 bg-white/20 rounded w-12" />
       </div>
@@ -507,7 +495,7 @@ const QuickStat: React.FC<QuickStatProps> = ({ label, value, change, icon, color
         <span className="text-white/70 text-xs font-medium">{label}</span>
       </div>
       <div className="flex items-baseline gap-2">
-        <span className="text-2xl font-bold text-white group-hover:scale-105 transition-transform">
+        <span className="text-2xl font-bold text-white transition-transform">
           {animatedValue.toLocaleString()}
         </span>
         {change !== undefined && (
@@ -718,7 +706,6 @@ const Sidebar: React.FC<SidebarProps> = ({
       {topPerformers && topPerformers.length > 0 && (
         <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-4">
           <h3 className="font-bold text-neutral-900 text-sm mb-3 flex items-center gap-2">
-            <SoftIcon name="trophy" className="h-5 w-5" />
             {t('analytics:sidebar.topPerformers')}
           </h3>
           <div className="space-y-2">
@@ -812,14 +799,12 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div
         className={`rounded-xl p-4 ${
           isPremium
-            ? 'bg-gradient-to-br from-purple-500 to-blue-600 text-white'
+            ? 'bg-primary text-white'
             : 'bg-white border border-neutral-200'
         }`}
       >
         <div className="flex items-center gap-2 mb-2">
-          {isPremium ? (
-            <SoftIcon name="star" className="h-6 w-6" />
-          ) : (
+          {!isPremium && (
             <SoftIcon name="lock" className="h-6 w-6" />
           )}
           <h3 className="font-bold text-sm">{isPremium ? t('analytics:premium.proActive') : t('analytics:premium.freePlan')}</h3>

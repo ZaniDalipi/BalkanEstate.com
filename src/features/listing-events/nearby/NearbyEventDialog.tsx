@@ -68,7 +68,7 @@ const NearbyEventDialog: React.FC = () => {
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={bodyId}
-            className="dialog-fit relative w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-2xl"
+            className="dialog-fit relative w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-lg"
             style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
             initial={reduceMotion ? false : { y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -100,7 +100,7 @@ const NearbyEventDialog: React.FC = () => {
                   : t('listingEvents.nearby.openHouseBody', { day: when.day, time: when.time, distance, place, defaultValue: 'Open to visit {{day}}, {{time}}. Drop by, no appointment needed. {{place}} · {{distance}} km from you.' })}
               </p>
               <div className="mt-4 flex flex-col gap-2">
-                <button ref={primaryRef} type="button" onClick={seeHome} className={`${BTN} ${isAuction ? 'bg-amber-600 hover:bg-amber-700 focus-visible:ring-amber-500' : 'bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-500'} text-white`}>
+                <button ref={primaryRef} type="button" onClick={seeHome} className={`${BTN} ${isAuction ? 'bg-primary hover:bg-primary focus-visible:ring-amber-500' : 'bg-primary hover:bg-primary focus-visible:ring-emerald-500'} text-white`}>
                   {t('listingEvents.nearby.seeHome', { defaultValue: 'See the home' })}
                 </button>
                 <button type="button" onClick={close} className={`${BTN} border border-neutral-300 text-neutral-800 hover:bg-neutral-50 focus-visible:ring-neutral-400`}>

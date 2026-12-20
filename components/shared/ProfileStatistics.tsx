@@ -79,12 +79,12 @@ const StatCard: React.FC<{
   color: string;
   loading?: boolean;
 }> = ({ icon, label, value, subtext, color, loading = false }) => (
-  <div className={`bg-gradient-to-br ${color} rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow`}>
+  <div className={`${color} rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow`}>
     <div className="flex items-center justify-between mb-2">
       <div className="text-white/80">{icon}</div>
     </div>
     {loading ? (
-      <div className="animate-pulse">
+      <div className="">
         <div className="h-8 bg-white/30 rounded mb-2"></div>
         <div className="h-4 bg-white/20 rounded"></div>
       </div>
@@ -549,7 +549,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
 
   if (loading) {
     return (
-      <div className="animate-pulse space-y-6">
+      <div className=" space-y-6">
         <div className="flex items-center justify-between">
           <div className="h-8 bg-neutral-200 rounded w-48"></div>
           <div className="h-10 bg-neutral-200 rounded w-32"></div>
@@ -604,7 +604,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
               label={t('account:statistics.activeListings')}
               value={stats.activeListings}
               subtext={t('account:statistics.totalCreated', { count: stats.totalListings })}
-              color="from-blue-500 to-blue-600"
+              color="bg-primary"
               loading={loading}
             />
             <StatCard
@@ -612,7 +612,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
               label={t('account:statistics.totalViews')}
               value={formatNumber(stats.totalViews)}
               subtext={t('account:statistics.acrossAllListings')}
-              color="from-purple-500 to-purple-600"
+              color="bg-primary"
               loading={loading}
             />
             <StatCard
@@ -620,7 +620,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
               label={t('account:statistics.totalSaves')}
               value={formatNumber(stats.totalSaves)}
               subtext={t('account:statistics.propertiesFavorited')}
-              color="from-pink-500 to-pink-600"
+              color="bg-primary"
               loading={loading}
             />
           </div>
@@ -632,7 +632,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
               label={t('account:statistics.totalInquiries')}
               value={formatNumber(stats.totalInquiries)}
               subtext={t('account:statistics.buyerMessagesReceived')}
-              color="from-green-500 to-green-600"
+              color="bg-green-500"
               loading={loading}
             />
 
@@ -643,7 +643,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
                   label={t('account:statistics.propertiesSold')}
                   value={stats.propertiesSold || 0}
                   subtext={t('account:statistics.successfulSales')}
-                  color="from-orange-500 to-orange-600"
+                  color="bg-orange-500"
                   loading={loading}
                 />
                 <StatCard
@@ -651,7 +651,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
                   label={t('account:statistics.totalSalesValue')}
                   value={formatCurrency(stats.totalSalesValue || 0)}
                   subtext={t('account:statistics.lifetimeRevenue')}
-                  color="from-teal-500 to-teal-600"
+                  color="bg-teal-500"
                   loading={loading}
                 />
               </>
@@ -660,7 +660,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
 
           {/* Agency Info */}
           {user.role === UserRole.AGENT && user.agencyName && (
-            <div className="mt-6 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+            <div className="mt-6 p-6 bg-blue-50 rounded-xl border border-blue-200">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 bg-blue-100 rounded-lg">
                   <ChartBarIcon className="w-5 h-5 text-blue-600" />
@@ -790,19 +790,19 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
 
                   {/* Summary Cards - Based on filtered data */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg p-4 text-white">
+                    <div className="bg-emerald-500 rounded-lg p-4 text-white">
                       <div className="text-sm opacity-90">{t('account:statistics.totalRevenue')}</div>
                       <div className="text-2xl font-bold">{formatCurrency(filteredSummary.totalRevenue)}</div>
                     </div>
-                    <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-4 text-white">
+                    <div className="bg-primary rounded-lg p-4 text-white">
                       <div className="text-sm opacity-90">{t('account:statistics.avgSalePrice')}</div>
                       <div className="text-2xl font-bold">{formatCurrency(filteredSummary.averageSalePrice)}</div>
                     </div>
-                    <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg p-4 text-white">
+                    <div className="bg-primary rounded-lg p-4 text-white">
                       <div className="text-sm opacity-90">{t('account:statistics.avgDaysOnMarket')}</div>
                       <div className="text-2xl font-bold">{Math.round(filteredSummary.averageDaysOnMarket)}</div>
                     </div>
-                    <div className="bg-gradient-to-br from-amber-500 to-amber-600 rounded-lg p-4 text-white">
+                    <div className="bg-amber-500 rounded-lg p-4 text-white">
                       <div className="text-sm opacity-90">{t('account:statistics.totalSalesCount')}</div>
                       <div className="text-2xl font-bold">{filteredSummary.totalSales}</div>
                     </div>

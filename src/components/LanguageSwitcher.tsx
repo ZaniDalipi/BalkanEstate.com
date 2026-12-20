@@ -136,7 +136,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         {isOpen && sidebarMenuPosition && createPortal(
           <div
             ref={menuRef}
-            className="fixed w-56 bg-white rounded-lg shadow-xl border border-neutral-200 py-2 z-[1400] max-h-[70vh] overflow-y-auto"
+            className="fixed w-56 bg-white rounded-lg shadow-md border border-neutral-200 py-2 z-[1400] max-h-[70vh] overflow-y-auto"
             style={{ left: sidebarMenuPosition.left, bottom: sidebarMenuPosition.bottom }}
           >
             <div className="px-3 py-1.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide border-b border-neutral-100 mb-1">
@@ -193,7 +193,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       </button>
 
       {isOpen && (
-        <div className="absolute bottom-full left-0 right-0 mb-2 bg-white rounded-lg shadow-xl border border-neutral-200 py-2 z-[100] max-h-[70vh] overflow-y-auto">
+        <div className="absolute bottom-full left-0 right-0 mb-2 bg-white rounded-lg shadow-md border border-neutral-200 py-2 z-[100] max-h-[70vh] overflow-y-auto">
           <div className="px-3 py-1.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide border-b border-neutral-100 mb-1">
             {t('selectLanguage')}
           </div>

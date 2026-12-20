@@ -139,7 +139,7 @@ const SnapchatMapOverlay: React.FC<SnapchatMapOverlayProps> = ({ enabled }) => {
         {particles.map((particle) => (
           <div
             key={`particle-${particle.id}`}
-            className="absolute animate-float rounded-full"
+            className="absolute rounded-full"
             style={{
               left: `${particle.x}%`,
               top: `${particle.y}%`,
@@ -235,9 +235,6 @@ const SnapchatMapOverlay: React.FC<SnapchatMapOverlayProps> = ({ enabled }) => {
           }
         }
 
-        .animate-float {
-          animation: float linear infinite;
-        }
 
         /* Snapchat-style neon glow for night mode markers */
         .night-mode-marker {

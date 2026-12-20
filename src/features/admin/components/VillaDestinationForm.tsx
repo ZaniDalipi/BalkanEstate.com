@@ -207,7 +207,7 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="vd-modal-title"
-                className="my-auto w-full max-w-3xl rounded-2xl bg-white shadow-2xl"
+                className="my-auto w-full max-w-3xl rounded-2xl bg-white shadow-lg"
             >
                 <form onSubmit={e => { e.preventDefault(); if (!problem) onSave(draft); }}>
                     <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">

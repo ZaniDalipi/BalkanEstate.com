@@ -144,7 +144,7 @@ export function AnimatedCardsStack({
       <AnimatePresence mode="popLayout">
         <motion.div
           key={items[activeIndex].id}
-          className="absolute inset-0 rounded-2xl overflow-hidden cursor-pointer shadow-xl"
+          className="absolute inset-0 rounded-2xl overflow-hidden cursor-pointer shadow-md"
           style={{ width, height, zIndex: 10 }}
           variants={cardVariants}
           initial="enter"

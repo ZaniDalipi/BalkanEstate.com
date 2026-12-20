@@ -234,7 +234,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
           <button
             onClick={property.visitAvailability?.enabled ? handleScheduleVisit : undefined}
             disabled={!property.visitAvailability?.enabled}
-            className={`w-full mt-3 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${property.visitAvailability?.enabled ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 shadow-md hover:shadow-lg' : 'bg-neutral-100 text-neutral-400 cursor-not-allowed'}`}
+            className={`w-full mt-3 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${property.visitAvailability?.enabled ? 'bg-primary hover:bg-primary-dark text-white shadow-md hover:shadow-lg' : 'bg-neutral-100 text-neutral-400 cursor-not-allowed'}`}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -438,9 +438,9 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
 
       {/* Agency Card - Show when agent belongs to an agency */}
       {agencyId && agencyData && (
-        <div className="relative bg-white/70 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
+        <div className="relative bg-white/70 backdrop-blur-md rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 overflow-hidden">
           {/* Agency Header with Gradient */}
-          <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-4 sm:p-6 text-white relative overflow-hidden">
+          <div className="bg-primary p-4 sm:p-6 text-white relative overflow-hidden">
             <div className="absolute inset-0 bg-black/10" />
             <div className="relative z-10">
               <div className="flex items-center gap-2.5 sm:gap-3 mb-2 sm:mb-3">
@@ -495,7 +495,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
             {/* Visit Agency Button */}
             <button
               onClick={handleVisitAgency}
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
+              className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
             >
               <BuildingOfficeIcon className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>{t('agents:profilePage.agencyCard.visitAgency', 'Visit Agency')}</span>

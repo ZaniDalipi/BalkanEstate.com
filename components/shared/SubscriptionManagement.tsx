@@ -105,7 +105,7 @@ const FREE_PLAN: Plan = {
   periodMonths: 0,
   features: ['3 active listings', '3 saved searches', '3 AI messages', '3 generate insights', 'Basic property details'],
   listingLimit: 3,
-  color: 'linear-gradient(135deg, #9ca3af 0%, #6b7280 100%)',
+  color: '#6b7280',
   tier: 0,
   savedSearchesLimit: 3,
   promotionCouponsMonthly: 0,
@@ -124,7 +124,7 @@ const AGENCY_AGENT_PLAN: Plan = {
   periodMonths: 1,
   features: ['30 active listings per month', 'Unlimited saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
   listingLimit: 30,
-  color: 'linear-gradient(135deg, #10b981 0%, #0d9488 100%)',
+  color: '#0d9488',
   tier: 2,
   badge: 'Agency Member',
   badgeColor: 'emerald',
@@ -163,15 +163,15 @@ const LISTING_LIMITS: Record<string, number> = {
 
 // Map product IDs to CSS gradient strings (inline styles to avoid Tailwind purge)
 const PLAN_COLORS: Record<string, string> = {
-  free: 'linear-gradient(135deg, #9ca3af 0%, #6b7280 100%)',
-  buyer_monthly: 'linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%)',
-  buyer_pro_monthly: 'linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%)',
-  buyer_pro_yearly: 'linear-gradient(135deg, #6366f1 0%, #9333ea 100%)',
-  seller_pro_monthly: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-  seller_pro_yearly: 'linear-gradient(135deg, #a855f7 0%, #9333ea 100%)',
-  seller_enterprise_yearly: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',
-  agency_yearly: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',  // Enterprise for agency creators (same orange)
-  agency_agent_yearly: 'linear-gradient(135deg, #10b981 0%, #0d9488 100%)',
+  free: '#6b7280',
+  buyer_monthly: '#0252CD',
+  buyer_pro_monthly: '#0252CD',
+  buyer_pro_yearly: '#0252CD',
+  seller_pro_monthly: '#0252CD',
+  seller_pro_yearly: '#0252CD',
+  seller_enterprise_yearly: '#ea580c',
+  agency_yearly: '#ea580c',  // Enterprise for agency creators (same orange)
+  agency_agent_yearly: '#0d9488',
 };
 
 // Map product IDs to tiers
@@ -355,7 +355,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       features: product.features,
       // Use actual DB values for all limits
       listingLimit: product.listingsLimit ?? LISTING_LIMITS[product.productId] ?? 3,
-      color: PLAN_COLORS[product.productId] || 'linear-gradient(135deg, #9ca3af 0%, #6b7280 100%)',
+      color: PLAN_COLORS[product.productId] || '#6b7280',
       tier: tier,
       badge: product.badge,
       badgeColor: product.badgeColor,
@@ -1120,12 +1120,11 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
     return (
       <div className="max-w-2xl mx-auto">
-        <div className="relative overflow-hidden bg-gradient-to-br from-white via-primary-light/10 to-primary-light/5 rounded-2xl shadow-lg border border-primary/10 p-8 md:p-12">
+        <div className="relative overflow-hidden bg-white rounded-2xl shadow-lg border border-primary/10 p-8 md:p-12">
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/5 rounded-full blur-3xl -z-10"></div>
 
           <div className="text-center space-y-6">
-            <SoftIcon name="sparkles" className="inline-block w-20 h-20 mb-2" />
 
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-3">
@@ -1149,9 +1148,8 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
             <a
               href="/subscribe"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-bold rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300 mt-4 cursor-pointer"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-md transition-all duration-300 mt-4 cursor-pointer"
             >
-              <SoftIcon name="sparkles" className="w-6 h-6" />
               {t('management.viewPlans', 'View Plans & Pricing')}
             </a>
           </div>
@@ -1177,7 +1175,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       </div>
 
       {/* Current Subscription Card */}
-      <div className="rounded-2xl p-6 text-white shadow-xl relative overflow-hidden" style={{ background: subscriptionDetails.currentPlan.color }}>
+      <div className="rounded-2xl p-6 text-white shadow-md relative overflow-hidden" style={{ background: subscriptionDetails.currentPlan.color }}>
         {/* Coupon Badge - positioned to not overlap with content */}
         {subscriptionDetails.isCoupon && (
           <div className="absolute top-0 left-0 right-0 flex justify-center -mt-0">
@@ -1238,7 +1236,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                 className="bg-white h-full rounded-full transition-all duration-500 relative"
                 style={{ width: `${100 - subscriptionDetails.progressPercent}%` }}
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse"></div>
               </div>
             </div>
             <div className="flex justify-between text-xs text-white/70 mt-2">
@@ -1421,7 +1418,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* What's Included in Your Plan - Prominent Feature Breakdown */}
       <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm">
         <h3 className="text-lg font-bold text-neutral-800 mb-4 flex items-center gap-2">
-          <SoftIcon name="sparkles" className="w-6 h-6" />
           {t('management.whatsIncluded.title', { plan: subscriptionDetails.currentPlan.name })}
         </h3>
 
@@ -1547,7 +1543,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
         {/* Upgrade CTA for free users */}
         {subscriptionDetails.currentPlan.tier === 0 && (
-          <div className="mt-6 p-4 bg-gradient-to-r from-primary/10 to-primary-dark/10 rounded-xl border border-primary/20">
+          <div className="mt-6 p-4 bg-primary/10 rounded-xl border border-primary/20">
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-neutral-800">{t('management.whatsIncluded.wantMoreFeatures')}</p>
@@ -1557,7 +1553,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                 href="/subscribe"
                 className="px-4 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors flex items-center gap-2"
               >
-                <SoftIcon name="sparkles" className="w-5 h-5" />
                 {t('management.upgradeNow')}
               </a>
             </div>
@@ -1807,7 +1802,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
       {/* Coupon Info Card */}
       {subscriptionDetails.isCoupon && (
-        <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border border-yellow-200 rounded-xl p-4">
+        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
           <div className="flex items-start gap-3">
             <SoftIcon name="ticket" className="w-9 h-9 flex-shrink-0" />
             <div>
@@ -1825,7 +1820,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
       {/* Pending Cancellation Notice */}
       {isPendingCancellation && (
-        <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl p-4">
+        <div className="bg-orange-50 border border-orange-200 rounded-xl p-4">
           <div className="flex items-start gap-3">
             <SoftIcon name="warning" className="w-9 h-9 flex-shrink-0" />
             <div className="flex-1">
@@ -1862,7 +1857,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
       {/* Cancelled Subscription Notice - still active until expiration */}
       {isCancelledButActive && !isPendingCancellation && (
-        <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-xl p-4">
+        <div className="bg-red-50 border border-red-200 rounded-xl p-4">
           <div className="flex items-start gap-3">
             <SoftIcon name="xmark" className="w-9 h-9 flex-shrink-0" />
             <div className="flex-1">
@@ -1875,7 +1870,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                   href="/subscribe"
                   className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-dark transition-colors"
                 >
-                  <SoftIcon name="sparkles" className="w-5 h-5" />
                   {t('management.resubscribe', 'Resubscribe')}
                 </a>
               </div>
@@ -2004,7 +1998,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* Upgrade Confirmation Modal */}
       {showUpgradeModal && selectedUpgrade && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg">
             <h3 className="text-xl font-bold text-neutral-800 mb-4">{t('management.confirmUpgrade', 'Confirm Upgrade')}</h3>
             {(() => {
               const plan = plans[selectedUpgrade];
@@ -2059,7 +2053,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* Cancel Subscription Confirmation Modal */}
       {showCancelModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg max-h-[90vh] overflow-y-auto">
             <div className="text-center mb-6">
               <SoftIcon name={subscriptionDetails?.isCoupon ? 'ticket' : 'warning'} className="w-16 h-16 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-neutral-800 mb-2">

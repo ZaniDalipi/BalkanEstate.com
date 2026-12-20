@@ -37,10 +37,10 @@ export const PlanCard: React.FC<{
   };
 
   const getHeaderGradient = () => {
-    if (plan.isSpecialOffer) return 'bg-gradient-to-r from-rose-500 to-pink-500';
-    if (plan.isAddOn) return 'bg-gradient-to-r from-blue-500 to-indigo-500';
-    if (plan.category === 'listing') return 'bg-gradient-to-r from-purple-500 to-indigo-500';
-    return 'bg-gradient-to-r from-amber-500 to-orange-500';
+    if (plan.isSpecialOffer) return 'bg-rose-500';
+    if (plan.isAddOn) return 'bg-primary';
+    if (plan.category === 'listing') return 'bg-primary';
+    return 'bg-amber-500';
   };
 
   const getOfferStatus = () => {
@@ -54,7 +54,7 @@ export const PlanCard: React.FC<{
   const offerStatus = getOfferStatus();
 
   return (
-    <div className={`bg-white rounded-2xl shadow-lg overflow-hidden border-2 transition-all hover:shadow-xl ${
+    <div className={`bg-white rounded-2xl shadow-lg overflow-hidden border-2 transition-all hover:shadow-md ${
       !plan.isActive ? 'opacity-60 border-gray-200' : plan.highlighted ? 'border-amber-300' : plan.isAddOn ? 'border-blue-300' : 'border-transparent'
     }`}>
       {/* Header */}
@@ -113,24 +113,24 @@ export const PlanCard: React.FC<{
 
         {/* Duration-based pricing display */}
         {plan.category === 'agency' ? (
-          <div className="mt-3 text-center p-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-200">
+          <div className="mt-3 text-center p-3 bg-amber-50 rounded-lg border border-amber-200">
             <div className="text-xs text-amber-600 font-medium">{t('admin:promotionPlans.perWeek', 'per week')}</div>
             <div className="text-3xl font-bold text-amber-600">&euro;{plan.pricing.duration7 || 0}</div>
             <div className="text-xs text-gray-500 mt-1">{t('admin:promotionPlans.featuredEverywhere', 'Featured everywhere on platform')}</div>
           <div className="grid grid-cols-4 gap-1.5 mt-3">
-            <div className="text-center p-2 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-200">
+            <div className="text-center p-2 bg-amber-50 rounded-lg border border-amber-200">
               <div className="text-[10px] text-amber-600 font-medium">{t('admin:ui.promotionPlansManagerForm.n7Days', '7 days')}</div>
               <div className="font-bold text-amber-600 text-sm">&euro;{plan.pricing.duration7 || 0}</div>
             </div>
-            <div className="text-center p-2 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-200">
+            <div className="text-center p-2 bg-amber-50 rounded-lg border border-amber-200">
               <div className="text-[10px] text-amber-600 font-medium">{t('admin:ui.promotionPlansManagerForm.n14Days', '14 days')}</div>
               <div className="font-bold text-amber-600 text-sm">&euro;{plan.pricing.duration14 || 0}</div>
             </div>
-            <div className="text-center p-2 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-200">
+            <div className="text-center p-2 bg-amber-50 rounded-lg border border-amber-200">
               <div className="text-[10px] text-amber-600 font-medium">{t('admin:ui.promotionPlansManagerForm.n28Days', '28 days')}</div>
               <div className="font-bold text-amber-600 text-sm">&euro;{plan.pricing.duration28 || 0}</div>
             </div>
-            <div className="text-center p-2 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-200">
+            <div className="text-center p-2 bg-amber-50 rounded-lg border border-amber-200">
               <div className="text-[10px] text-amber-600 font-medium">{t('admin:ui.promotionPlansManagerForm.n90Days', '90 days')}</div>
               <div className="font-bold text-amber-600 text-sm">&euro;{plan.pricing.duration90 || 0}</div>
             </div>
@@ -245,9 +245,9 @@ export const EditPlanModal: React.FC<{
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="bg-white rounded-2xl shadow-lg w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+        <div className="flex items-center justify-between p-6 border-b bg-primary text-white">
           <h3 className="text-xl font-bold flex items-center gap-2">
             <SoftIcon name={plan.id ? 'pencil' : 'plus'} className="w-6 h-6 flex-shrink-0" />
             {plan.id ? t('admin:promotionPlans.editPlan', 'Edit Plan') : t('admin:promotionPlans.createPlan', 'Create Plan')}
@@ -339,7 +339,7 @@ export const EditPlanModal: React.FC<{
               </div>
 
               {/* Pricing */}
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4">
+              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
                 <h4 className="font-semibold text-blue-900 mb-3 flex items-center gap-2">
                   <SoftIcon name="cash" className="w-6 h-6 flex-shrink-0" />
                   {t('admin:promotionPlans.pricing', 'Pricing')}
@@ -466,7 +466,7 @@ export const EditPlanModal: React.FC<{
               </div>
 
               {/* Features */}
-              <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4">
+              <div className="bg-green-50 border border-green-200 rounded-xl p-4">
                 <h4 className="font-semibold text-green-900 mb-3 flex items-center gap-2">
                   <SoftIcon name="check" className="w-6 h-6 flex-shrink-0" />
                   {t('admin:promotionPlans.features', 'Features')}
@@ -504,9 +504,8 @@ export const EditPlanModal: React.FC<{
               </div>
 
               {/* Display Settings */}
-              <div className="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-4">
+              <div className="bg-blue-50 border border-purple-200 rounded-xl p-4">
                 <h4 className="font-semibold text-purple-900 mb-3 flex items-center gap-2">
-                  <SoftIcon name="star" className="w-6 h-6 flex-shrink-0" />
                   {t('admin:promotionPlans.displaySettings', 'Display Settings')}
                 </h4>
                 <div className="grid grid-cols-2 gap-4">
@@ -563,7 +562,7 @@ export const EditPlanModal: React.FC<{
 
                 {/* Special Offer Settings */}
                 {plan.isSpecialOffer && (
-                  <div className="mt-4 bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200 rounded-xl p-4">
+                  <div className="mt-4 bg-rose-50 border border-rose-200 rounded-xl p-4">
                     <h4 className="font-semibold text-rose-900 mb-3 flex items-center gap-2">
                       <SoftIcon name="flame" className="w-6 h-6 flex-shrink-0" />
                       {t('admin:promotionPlans.offerSettings', 'Special Offer Settings')}
@@ -632,7 +631,7 @@ export const EditPlanModal: React.FC<{
                           preset === 'amber' ? 'bg-amber-500' :
                           preset === 'gray' ? 'bg-gray-400' :
                           'bg-slate-800'
-                        } hover:scale-110`}
+                        } `}
                         title={preset}
                       />
                     ))}

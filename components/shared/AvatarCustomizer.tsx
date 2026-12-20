@@ -368,7 +368,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={requestClose} />
 
       {/* Modal - Liquid Glass */}
-      <div className="relative bg-white/60 backdrop-blur-2xl rounded-3xl shadow-[0_8px_64px_rgba(0,0,0,0.18)] border border-white/40 w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col ring-1 ring-white/20">
+      <div className="relative bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_64px_rgba(0,0,0,0.18)] border border-white/40 w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col ring-1 ring-white/20">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/30 bg-white/20">
           <h2 className="text-lg font-semibold text-neutral-800">
@@ -422,7 +422,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
                   {/* Depth shadow */}
                   <div className="absolute inset-2 rounded-full bg-gradient-to-b from-neutral-300/60 to-neutral-400/40 blur-xl translate-y-3" />
                   {/* Avatar container with 3D effects */}
-                  <div className="relative w-full h-full rounded-full overflow-hidden border-[3px] border-white/70 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_-2px_6px_rgba(0,0,0,0.1)] bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100">
+                  <div className="relative w-full h-full rounded-full overflow-hidden border-[3px] border-white/70 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_-2px_6px_rgba(0,0,0,0.1)] bg-blue-100">
                     <img
                       src={previewUrl}
                       alt={t('account:avatar.avatarPreviewAlt')}
@@ -638,7 +638,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
                 onSaveAvatar(options);
                 onClose();
               }}
-              className="px-5 py-2.5 text-sm font-medium text-white bg-primary/80 backdrop-blur-sm rounded-xl hover:bg-primary transition-all shadow-lg shadow-primary/20 border border-primary/30"
+              className="px-5 py-2.5 text-sm font-medium text-white bg-primary/80 backdrop-blur-sm rounded-xl hover:bg-primary transition-all shadow-lg border border-primary/30"
             >
               {t('account:avatar.saveAvatar')}
             </button>
@@ -655,7 +655,7 @@ const AvatarCustomizer: React.FC<AvatarCustomizerProps> = ({
               className={`px-5 py-2.5 text-sm font-medium text-white rounded-xl shadow-lg transition-all backdrop-blur-sm border ${
                 !uploadFile || isUploading
                   ? 'bg-neutral-300/60 cursor-not-allowed border-neutral-200/40'
-                  : 'bg-primary/80 hover:bg-primary shadow-primary/20 border-primary/30'
+                  : 'bg-primary/80 hover:bg-primary   border-primary/30'
               }`}
             >
               {isUploading
@@ -698,7 +698,7 @@ const ColorPicker: React.FC<{
         className={`w-9 h-9 rounded-full border-2 transition-all shadow-sm ${
           selected === c.value
             ? 'border-primary scale-110 shadow-md ring-2 ring-primary/30'
-            : 'border-white/60 hover:border-white hover:scale-105'
+            : 'border-white/60 hover:border-white '
         }`}
         style={{ backgroundColor: `#${c.value}` }}
       />
@@ -719,7 +719,7 @@ const PillPicker: React.FC<{
         onClick={() => onSelect(item.value)}
         className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all border backdrop-blur-sm ${
           selected === item.value
-            ? 'bg-primary/80 text-white border-primary/40 shadow-md shadow-primary/20'
+            ? 'bg-primary/80 text-white border-primary/40 shadow-md  '
             : 'bg-white/40 text-neutral-600 border-white/50 hover:border-primary/30 hover:bg-white/60'
         }`}
       >

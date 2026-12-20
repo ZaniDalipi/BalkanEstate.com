@@ -403,7 +403,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
                 </p>
                 <div className="flex justify-center gap-4">
                     <button onClick={() => setShowSoldConfirm(false)} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-                    <button onClick={confirmMarkAsSold} className="px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700">{t('common:confirm')}</button>
+                    <button onClick={confirmMarkAsSold} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('common:confirm')}</button>
                 </div>
             </Modal>
 
@@ -436,7 +436,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
                     </div>
                     <div className="flex justify-center gap-4 pt-2">
                         <button onClick={closeRentedModal} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-                        <button onClick={confirmMarkAsRented} className="px-6 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600">{t('rental:status.markAsRented')}</button>
+                        <button onClick={confirmMarkAsRented} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsRented')}</button>
                     </div>
                 </div>
             </Modal>
@@ -452,7 +452,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
                 </p>
                 <div className="flex justify-center gap-4">
                     <button onClick={() => { setShowAvailableConfirm(false); setPropertyToMarkAvailable(null); }} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-                    <button onClick={confirmMarkAsAvailable} className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">{t('rental:status.markAsAvailable')}</button>
+                    <button onClick={confirmMarkAsAvailable} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsAvailable')}</button>
                 </div>
             </Modal>
 
@@ -473,7 +473,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
                 </p>
                 <div className="flex justify-center gap-4">
                     <button onClick={() => { setShowReassignConfirm(false); setPropertyToReassign(null); }} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-                    <button onClick={confirmReassignRole} className="px-6 py-2 bg-amber-600 text-white font-semibold rounded-lg hover:bg-amber-700">{t('common:confirm')}</button>
+                    <button onClick={confirmReassignRole} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('common:confirm')}</button>
                 </div>
             </Modal>
 

@@ -14,7 +14,7 @@ export interface InsightCardProps {
  * Icon mapping for insight types
  */
 const ICON_MAP: Record<string, SoftIconName> = {
-  sparkles: 'sparkles',
+  sparkles: 'star',
   trophy: 'trophy',
   'trending-up': 'trendUp',
   exclamation: 'warning',

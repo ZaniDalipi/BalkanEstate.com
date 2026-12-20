@@ -727,7 +727,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
             </div>
 
             {/* Current Subscription Info */}
-            <div className="rounded-xl p-6 border bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
+            <div className="rounded-xl p-6 border bg-green-50 border-green-200">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <p className="text-sm text-neutral-500 mb-1">{t('payment:subscription.currentPlan')}</p>
@@ -773,7 +773,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                 onClose();
                 navigate(paths.account('subscription'));
               }}
-              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-gradient-to-r from-primary to-primary-dark text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-md transform  transition-all"
             >
               {t('payment:subscription.manageSubscription')}
             </button>
@@ -836,7 +836,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
       return (
         <Modal isOpen={isOpen} onClose={onClose} title="" fullScreenOnMobile>
           <div className="text-center py-4 sm:py-8">
-            <SoftIcon name="check" className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 animate-bounce" />
+            <SoftIcon name="check" className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 " />
             <h2 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2 sm:mb-3">
               {t('payment:ui.paymentWindow.subscriptionActivated', 'Subscription Activated!')}
             </h2>
@@ -854,7 +854,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
             </div>
             <button
               onClick={() => { onClose(); window.location.reload(); }}
-              className="w-full py-3 sm:py-4 px-6 rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full py-3 sm:py-4 px-6 rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all"
             >
               {t('payment:ui.paymentWindow.continueToDashboard', 'Continue to Dashboard')}
             </button>
@@ -871,11 +871,11 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
             <div className="text-center pb-3 sm:pb-4 border-b border-neutral-200">
               {/* Payment illustration */}
               <div className="relative mx-auto mb-4 w-48 h-32 sm:w-56 sm:h-36">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-indigo-100 rounded-2xl"></div>
+                <div className="absolute inset-0 bg-primary/10 rounded-2xl"></div>
                 <div className="absolute top-4 left-1/2 -translate-x-1/2 w-36 h-22 sm:w-44 sm:h-26">
                   {/* Credit card illustration */}
                   <div className="relative">
-                    <div className="w-36 sm:w-44 h-[88px] sm:h-[100px] bg-gradient-to-br from-primary to-indigo-600 rounded-xl shadow-lg transform -rotate-6 absolute top-0 left-0">
+                    <div className="w-36 sm:w-44 h-[88px] sm:h-[100px] bg-primary rounded-xl shadow-lg transform -rotate-6 absolute top-0 left-0">
                       <div className="p-3 sm:p-4">
                         <div className="flex justify-between items-start mb-3 sm:mb-4">
                           <div className="w-8 h-5 sm:w-10 sm:h-6 bg-amber-400 rounded-sm"></div>
@@ -893,7 +893,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                         <div className="h-1.5 w-16 sm:w-20 bg-white/20 rounded"></div>
                       </div>
                     </div>
-                    <div className="w-36 sm:w-44 h-[88px] sm:h-[100px] bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl shadow-lg transform rotate-6 absolute top-2 left-2">
+                    <div className="w-36 sm:w-44 h-[88px] sm:h-[100px] bg-emerald-500 rounded-xl shadow-lg transform rotate-6 absolute top-2 left-2">
                       <div className="p-3 sm:p-4">
                         <div className="flex justify-between items-start mb-3 sm:mb-4">
                           <div className="w-8 h-5 sm:w-10 sm:h-6 bg-amber-300 rounded-sm"></div>
@@ -926,7 +926,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
             {canActivateFree && (
               <>
                 {/* Plan Summary */}
-                <div className="rounded-lg sm:rounded-xl p-4 sm:p-5 border bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
+                <div className="rounded-lg sm:rounded-xl p-4 sm:p-5 border bg-green-50 border-green-200">
                   <div className="flex justify-between items-start mb-3">
                     <div>
                       <h3 className="text-base sm:text-lg font-bold text-neutral-800">{planName}</h3>
@@ -979,7 +979,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                   type="button"
                   onClick={handlePayment}
                   disabled={isProcessing}
-                  className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isProcessing ? (
                     <>
@@ -1125,7 +1125,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center gap-2 px-2 py-1.5 bg-amber-50 border border-amber-200 rounded-lg">
-                    <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse flex-shrink-0"></span>
+                    <span className="w-2 h-2 bg-amber-500 rounded-full  flex-shrink-0"></span>
                     <p className="text-[10px] sm:text-xs text-amber-700 font-medium">{t('payment:comingSoon.integrationInProgress')}</p>
                   </div>
                 </div>
@@ -1137,7 +1137,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                   </p>
                   <a
                     href="mailto:sales@balkanestateai.com?subject=Subscription%20Request%20-%20BalkanEstate"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold rounded-lg hover:from-primary-dark hover:to-indigo-700 transition-all shadow-md hover:shadow-lg text-sm"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-lg transition-all shadow-md hover:shadow-lg text-sm"
                   >
                     <SoftIcon name="envelope" className="w-5 h-5" />
                     {t('payment:ui.paymentWindow.salesBalkanestateaiCom', 'sales@balkanestateai.com')}
@@ -1168,7 +1168,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
           <div className="space-y-6">
             {/* Header */}
             <div className="text-center pb-4 border-b border-neutral-200">
-              <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+              <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <div className="animate-spin rounded-full h-10 w-10 border-4 border-white border-t-transparent"></div>
               </div>
               <h2 className="text-2xl font-bold text-neutral-800 mb-2">
@@ -1180,7 +1180,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
             </div>
 
             {/* Plan Summary */}
-            <div className="rounded-xl p-6 border bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+            <div className="rounded-xl p-6 border bg-blue-50 border-blue-200">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <h3 className="text-lg font-bold text-neutral-800">{planName}</h3>
@@ -1296,7 +1296,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
         ) : showSuccess ? (
           <div className="text-center py-8">
             {/* Success Animation */}
-            <SoftIcon name="check" className="w-24 h-24 mx-auto mb-6 animate-bounce" />
+            <SoftIcon name="check" className="w-24 h-24 mx-auto mb-6 " />
 
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-800 mb-3">
               {t('payment:success.title')}
@@ -1334,7 +1334,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                 // Refresh to update user subscription state
                 window.location.reload();
               }}
-              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+              className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-green-500 text-white hover:shadow-md transform  transition-all"
             >
               {t('payment:success.continue')}
             </button>
@@ -1351,7 +1351,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
             {/* Plan Summary */}
             <div className={`rounded-lg sm:rounded-xl p-4 sm:p-6 border ${
               finalPrice === 0 || finalPrice < 0.01
-                ? 'bg-gradient-to-br from-green-50 to-emerald-50 border-green-200'
+                ? 'bg-green-50 border-green-200'
                 : 'bg-gradient-to-br from-neutral-50 to-neutral-100 border-neutral-200'
             }`}>
               <div className="flex justify-between items-start mb-3 sm:mb-4">
@@ -1554,10 +1554,10 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                 handlePayment();
               }}
               disabled={isProcessing || !termsAccepted}
-              className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-1.5 sm:gap-2 ${
+              className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-sm sm:text-lg shadow-lg hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-1.5 sm:gap-2 ${
                 finalPrice === 0 || finalPrice < 0.01
-                  ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
-                  : 'bg-gradient-to-r from-primary to-primary-dark text-white'
+                  ? 'bg-green-500 text-white'
+                  : 'bg-primary text-white'
               }`}
             >
               {isProcessing ? (

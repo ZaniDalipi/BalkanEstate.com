@@ -87,10 +87,10 @@ export const ResidenceLocation: React.FC<ResidenceLocationProps> = ({ developmen
       <div className={nearby.length && hasCoords ? 'mt-8 grid gap-6 lg:grid-cols-12' : 'mt-8'}>
         {hasCoords && (
           <div className={nearby.length ? 'lg:col-span-8' : undefined}>
-            <div ref={ref} className="overflow-hidden rounded-[28px] border border-slate-200 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.5)]">
+            <div ref={ref} className="overflow-hidden rounded-2xl border border-slate-200 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.5)]">
               {near ? (
                 <Suspense
-                  fallback={<div className={`${heightClassName} animate-pulse bg-muted`} aria-hidden="true" />}
+                  fallback={<div className={`${heightClassName}  bg-muted`} aria-hidden="true" />}
                 >
                   <Map3DBuildings
                     lat={development.lat as number}

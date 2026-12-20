@@ -31,13 +31,11 @@ const AchievementsPanel: React.FC<AchievementsPanelProps> = ({ achievements }) =
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-        <SoftIcon name="trophy" className="w-7 h-7 flex-shrink-0" />
         {t('agencyDashboard:profile.achievements', 'Achievements & Certifications')}
       </h3>
 
       {achievements.length === 0 ? (
         <div className="text-center py-8">
-          <SoftIcon name="trophy" className="w-14 h-14 mx-auto mb-3" />
           <p className="text-sm text-gray-500">
             {t('agencyDashboard:profile.noAchievements', 'No achievements yet.')}
           </p>

@@ -150,14 +150,11 @@ const GeminiDescriptionGenerator: React.FC<{
     const generatingModal = isGenerating
         ? createPortal(
             <div className="fixed inset-0 z-[5000] flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}>
-                <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-8 sm:p-10 landscape:p-6 shadow-2xl border border-white/50 max-w-sm w-full mx-4 text-center dialog-fit">
+                <div className="bg-white/90 backdrop-blur-md rounded-2xl p-8 sm:p-10 landscape:p-6 shadow-lg border border-white/50 max-w-sm w-full mx-4 text-center dialog-fit">
                     {/* Animated spinner */}
                     <div className="relative w-20 h-20 mx-auto mb-6">
                         <div className="absolute inset-0 rounded-full border-4 border-gray-200" />
-                        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-purple-500 border-r-blue-400 animate-spin" />
-                        <div className="absolute inset-2 flex items-center justify-center">
-                            <SoftIcon name="sparkles" className="w-10 h-10" />
-                        </div>
+                        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary animate-spin" />
                     </div>
                     <h3 className="text-lg font-bold text-gray-900 mb-2">
                         {t('seller:createListing.progress.analyzing', 'Analyzing your images...')}
@@ -166,7 +163,7 @@ const GeminiDescriptionGenerator: React.FC<{
                         {t('seller:createListing.progress.analyzingHint', 'Our AI is identifying rooms, features, and details from your photos. This may take a moment.')}
                     </p>
                     <div className="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
-                        <div className="bg-gradient-to-r from-purple-500 via-blue-400 to-cyan-400 h-2.5 rounded-full animate-pulse w-2/3" />
+                        <div className="bg-primary h-2.5 rounded-full  w-2/3" />
                     </div>
                 </div>
             </div>,
@@ -269,7 +266,7 @@ const GeminiDescriptionGenerator: React.FC<{
                         {
                             value: 'ai',
                             label: t('seller:createListing.mode.aiCreator'),
-                            icon: <SoftIcon name="sparkles" className="w-5 h-5" />,
+                            icon: <SoftIcon name="star" className="w-5 h-5" />,
                         },
                     ]}
                     value={mode}
@@ -280,7 +277,7 @@ const GeminiDescriptionGenerator: React.FC<{
             {/* Role Selector - only show when user data is fully loaded */}
             {!propertyToEdit && (
                 isAuthenticating || isLoadingUserData ? (
-                    <div className="glass-fieldset p-6 mb-6 animate-pulse">
+                    <div className="glass-fieldset p-6 mb-6 ">
                         <div className="h-6 bg-gray-200 rounded w-1/3 mb-4"></div>
                         <div className="h-4 bg-gray-100/60 rounded w-2/3 mb-4"></div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -413,7 +410,7 @@ const GeminiDescriptionGenerator: React.FC<{
                         {images.length > 0 && (
                             <div className="mt-4"><p className="font-semibold text-sm mb-2 text-gray-600">{t('seller:createListing.upload.imagesSelected', { count: images.length })}</p><div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">{images.map((img, index) => (<div key={img.previewUrl} className="relative group"><img src={img.previewUrl} alt={`preview ${index}`} className="w-full h-24 object-cover rounded-lg border border-gray-200" />{/* Always shown on touch screens (no hover there) */}<button type="button" onClick={() => removeImage(index)} aria-label={t('seller:createListing.imageManagement.removePhoto', 'Delete photo {{n}}', { n: index + 1 })} title={t('seller:createListing.imageManagement.removePhoto', 'Delete photo {{n}}', { n: index + 1 })} className="absolute top-1 right-1 z-10 w-7 h-7 flex items-center justify-center rounded-full bg-red-500/90 hover:bg-red-600 text-white shadow-md transition-opacity opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><XMarkIcon className="w-4 h-4" /></button></div>))}</div></div>
                         )}
-                         <Button type="button" variant="cool" size="xl" onClick={handleGenerate} className="w-full mt-6 text-lg font-bold rounded-xl" disabled={images.length === 0}><SoftIcon name="sparkles" className="w-7 h-7" />{t('seller:createListing.generate')}</Button>
+                         <Button type="button" variant="cool" size="xl" onClick={handleGenerate} className="w-full mt-6 text-lg font-bold rounded-xl" disabled={images.length === 0}>{t('seller:createListing.generate')}</Button>
                     </div>
                 </div>
             )}
@@ -913,7 +910,6 @@ const GeminiDescriptionGenerator: React.FC<{
                     {!propertyToEdit && (
                         <div className="glass-fieldset border-gray-200">
                             <div className="flex items-start gap-3 mb-4">
-                                <SoftIcon name="rocket" className="w-8 h-8 flex-shrink-0" />
                                 <div className="flex-1">
                                     <h3 className="text-base font-bold text-gray-800 mb-1">
                                         {t('seller:createListing.promotion.title')}

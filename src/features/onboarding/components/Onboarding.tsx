@@ -111,9 +111,6 @@ const Onboarding: React.FC = () => {
       >
         {/* Soft ambient blobs */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-30 blur-3xl" style={{ background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)' }} />
-          <div className="absolute top-1/3 -left-24 w-80 h-80 rounded-full opacity-25 blur-3xl" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%)' }} />
-          <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full opacity-20 blur-3xl" style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)' }} />
         </div>
 
         {/* Content */}
@@ -126,7 +123,7 @@ const Onboarding: React.FC = () => {
           >
             <div className="flex items-center justify-center gap-4 mb-6">
               <div
-                className="p-3.5 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/60 shadow-sm"
+                className="p-3.5 rounded-2xl bg-white/70 backdrop-blur-md border border-white/60 shadow-sm"
                 style={{
                   boxShadow: '0 4px 24px rgba(0,0,0,0.06), inset 0 1px 2px rgba(255,255,255,0.8)',
                 }}
@@ -167,11 +164,11 @@ const Onboarding: React.FC = () => {
                   ? 'scale-[1.03] ring-2 ring-primary/40'
                   : activeCard === 'sell'
                     ? 'scale-95 opacity-50'
-                    : 'hover:scale-[1.02] hover:-translate-y-0.5'
+                    : 'hover:scale-[1.02] '
               }`}
             >
               <div
-                className="relative bg-white/60 backdrop-blur-xl border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
+                className="relative bg-white/60 backdrop-blur-md border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
                 style={{
                   boxShadow: '0 2px 16px rgba(0,0,0,0.04), inset 0 1px 2px rgba(255,255,255,0.6)',
                 }}
@@ -182,14 +179,14 @@ const Onboarding: React.FC = () => {
                     srcSet={ONBOARDING_IMAGES.buyCard.srcSet}
                     sizes="(max-width: 768px) calc(100vw - 80px), 400px"
                     alt={ONBOARDING_IMAGES.buyCard.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 "
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   <div
-                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform group-hover:scale-105"
+                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform "
                     style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
                   >
                     <SearchIcon className="w-5 h-5 text-primary" />
@@ -224,11 +221,11 @@ const Onboarding: React.FC = () => {
                   ? 'scale-[1.03] ring-2 ring-neutral-400/40'
                   : activeCard === 'buy'
                     ? 'scale-95 opacity-50'
-                    : 'hover:scale-[1.02] hover:-translate-y-0.5'
+                    : 'hover:scale-[1.02] '
               }`}
             >
               <div
-                className="relative bg-white/60 backdrop-blur-xl border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
+                className="relative bg-white/60 backdrop-blur-md border border-white/50 rounded-2xl p-5 sm:p-6 transition-all duration-500 group-hover:bg-white/80 group-hover:shadow-lg"
                 style={{
                   boxShadow: '0 2px 16px rgba(0,0,0,0.04), inset 0 1px 2px rgba(255,255,255,0.6)',
                 }}
@@ -239,13 +236,13 @@ const Onboarding: React.FC = () => {
                     srcSet={ONBOARDING_IMAGES.sellCard.srcSet}
                     sizes="(max-width: 768px) calc(100vw - 80px), 400px"
                     alt={ONBOARDING_IMAGES.sellCard.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 "
                     loading="lazy"
                     decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   <div
-                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform group-hover:scale-105"
+                    className="absolute top-3 left-3 p-2.5 bg-white/70 backdrop-blur-md rounded-xl border border-white/40 transition-transform "
                     style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
                   >
                     <HomeIcon className="w-5 h-5 text-neutral-700" />
@@ -280,7 +277,7 @@ const Onboarding: React.FC = () => {
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
               }`}
             >
-              <p className="text-center text-neutral-400 text-xs uppercase tracking-widest mb-5 font-medium">
+              <p className="text-center text-neutral-400 text-xs uppercase tracking-wide mb-5 font-medium">
                 {t('seller:ui.onboarding.trustedByLeadingAgenciesAcross', 'Trusted by leading agencies across the Balkans')}
               </p>
               <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4">

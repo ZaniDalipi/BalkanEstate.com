@@ -15,7 +15,7 @@ const FooterCountries: React.FC = () => {
     const { t } = useTranslation('footer');
     return (
         <div className="min-w-0">
-            <FooterHeading accent="from-amber-500 to-orange-500">
+            <FooterHeading accent="bg-amber-500">
                 <GlobeAltIcon className="w-3.5 h-3.5 @xl:w-4 @xl:h-4 flex-shrink-0" />
                 {t('sections.countriesWeServe', 'Countries We Serve')}
             </FooterHeading>

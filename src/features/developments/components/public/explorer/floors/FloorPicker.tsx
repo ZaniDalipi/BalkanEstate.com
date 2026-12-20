@@ -32,7 +32,7 @@ export const FloorPicker: React.FC<FloorPickerProps> = ({ stops, activeId, onSel
     <nav
       aria-label={t('explorer.floors.title', 'Floors')}
       className={cn(
-        'rounded-2xl bg-white/92 p-1.5 shadow-xl ring-1 ring-black/5 backdrop-blur-md',
+        'rounded-2xl bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md',
         column
           ? 'group/floors flex max-h-full w-[3.75rem] flex-col gap-0.5 overflow-y-auto overflow-x-hidden overscroll-contain transition-[width] duration-200 ease-out motion-reduce:transition-none hover:w-48 focus-within:w-48 landscape:w-12 landscape:p-1 landscape:hover:w-44 landscape:focus-within:w-44'
           : 'flex max-w-full gap-1 overflow-x-auto overscroll-x-contain'

@@ -427,7 +427,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                     {showDrawHint && !isDrawing && !drawnBounds && (
                         <div className="absolute top-20 lg:top-[calc(var(--map-dock-h,0px)+1rem)] left-4 right-4 lg:left-auto lg:right-auto lg:left-1/2 lg:-translate-x-1/2 z-[1002] animate-fade-in">
                             <div
-                                className="bg-gradient-to-r from-primary to-blue-600 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
+                                className="bg-primary text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
                                 style={{
                                     boxShadow: '0 8px 32px rgba(2, 82, 205, 0.35)',
                                 }}
@@ -475,7 +475,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                             >
                                 <div ref={searchWrapperRef} className="pointer-events-auto w-full space-y-2">
                                     <div
-                                        className="w-full bg-white/60 backdrop-blur-xl rounded-full p-1 flex items-center gap-0.5 sm:gap-1 border border-white/40"
+                                        className="w-full bg-white/60 backdrop-blur-md rounded-full p-1 flex items-center gap-0.5 sm:gap-1 border border-white/40"
                                         style={{
                                             boxShadow: '0 8px 32px rgba(31, 38, 135, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.3)',
                                         }}
@@ -527,7 +527,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                         <div className="absolute bottom-28 xs:bottom-32 sm:bottom-28 md:bottom-6 landscape:bottom-16 left-0 right-0 z-[100] p-3 sm:p-4 landscape:p-2 pointer-events-none flex justify-center" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 8px)' }}>
                             {/* Map hint tooltip - positioned to point at Map button */}
                             {showMapHint && (
-                                <div className="absolute bottom-full right-1/2 translate-x-[70%] mb-2 pointer-events-auto animate-bounce">
+                                <div className="absolute bottom-full right-1/2 translate-x-[70%] mb-2 pointer-events-auto ">
                                     <div className="relative bg-primary text-white px-3 py-1.5 rounded-lg shadow-lg text-xs font-medium whitespace-nowrap">
                                         <span>{t('search:ui.searchPage.tapMap', 'Tap "Map"')}</span>
                                         <div className="absolute top-full left-1/2 -translate-x-1/2 border-6 border-transparent border-t-primary"></div>

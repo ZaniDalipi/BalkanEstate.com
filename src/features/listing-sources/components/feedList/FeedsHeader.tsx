@@ -18,7 +18,7 @@ const FeedsHeader: React.FC<Props> = ({ acceptedAt, onAdd }) => {
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">{t('title')}</h2>
             <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-800">
-              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500 motion-reduce:animate-none" />
+              <span className="inline-block h-1.5 w-1.5  rounded-full bg-amber-500 motion-reduce:animate-none" />
               {t('ui.myListingFeeds.alpha', 'Alpha')}
             </span>
           </div>

@@ -544,7 +544,7 @@ export const ImageTagSelector: React.FC<{
                 <svg className={`w-4 h-4 ml-2 transition-transform text-gray-400 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
             {isOpen && (
-                <ul className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl max-h-64 overflow-y-auto shadow-xl py-1">
+                <ul className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl max-h-64 overflow-y-auto shadow-md py-1">
                     {options.map(tag => (
                         <li
                             key={tag}

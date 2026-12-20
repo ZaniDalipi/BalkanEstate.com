@@ -16,8 +16,8 @@ interface DesktopDetailsProps {
   children: React.ReactNode;
 }
 
-const CARD_LOOK = 'thumb-glass thumb-glass--panel thumb-glass--bright flex flex-col overflow-hidden rounded-[32px] landscape:rounded-2xl';
-const COLUMN = 'relative flex h-full w-full max-w-[460px] shrink-0 flex-col bg-white shadow-2xl';
+const CARD_LOOK = 'thumb-glass thumb-glass--panel thumb-glass--bright flex flex-col overflow-hidden rounded-2xl landscape:rounded-2xl';
+const COLUMN = 'relative flex h-full w-full max-w-[460px] shrink-0 flex-col bg-white shadow-lg';
 
 /**
  * Tablet and up: the dialog spans the screen — the apartment showcase (or the

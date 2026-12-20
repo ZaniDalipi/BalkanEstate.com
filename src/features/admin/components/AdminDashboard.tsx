@@ -143,7 +143,7 @@ const AdminDashboard: React.FC = () => {
   if (!state.isAuthenticated) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white p-8 rounded-2xl shadow-xl text-center max-w-md w-full">
+        <div className="bg-white p-8 rounded-2xl shadow-md text-center max-w-md w-full">
           <SoftIcon name="lock" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('admin:errors.accessDenied')}</h2>
           <p className="text-gray-600 mb-6">{t('admin:errors.pleaseLogin')}</p>
@@ -162,7 +162,7 @@ const AdminDashboard: React.FC = () => {
   if (error) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white p-8 rounded-2xl shadow-xl text-center max-w-md w-full">
+        <div className="bg-white p-8 rounded-2xl shadow-md text-center max-w-md w-full">
           <SoftIcon name="shield" className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('admin:errors.accessDenied')}</h2>
           <p className="text-gray-600 mb-4">{error}</p>

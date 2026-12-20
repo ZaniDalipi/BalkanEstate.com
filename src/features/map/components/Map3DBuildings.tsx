@@ -103,7 +103,7 @@ const Map3DBuildings: React.FC<Map3DBuildingsProps> = (props) => {
 
   return (
     <div
-      className={`relative isolate rounded-xl overflow-hidden shadow-xl ${heightClassName ?? ''}`}
+      className={`relative isolate rounded-xl overflow-hidden shadow-md ${heightClassName ?? ''}`}
       style={heightClassName ? undefined : { height }}
     >
       {/* Map container - z-0 ensures WebGL canvas stays below overlay controls on mobile */}
@@ -140,7 +140,7 @@ const Map3DBuildings: React.FC<Map3DBuildingsProps> = (props) => {
       {/* Property info card - top left */}
       {(title || resolvedAddress) && !show360Tour && (
         <div className="absolute top-3 sm:top-4 left-2 sm:left-4 z-10">
-          <div className="bg-slate-900/40 sm:bg-white/15 backdrop-blur-xl backdrop-saturate-150 px-2.5 sm:px-4 py-1.5 sm:py-3 rounded-lg sm:rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.15)] max-w-[150px] sm:max-w-[300px] border border-white/25">
+          <div className="bg-slate-900/40 sm:bg-white/15 backdrop-blur-md backdrop-saturate-150 px-2.5 sm:px-4 py-1.5 sm:py-3 rounded-lg sm:rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.15)] max-w-[150px] sm:max-w-[300px] border border-white/25">
             {title && <p className="font-semibold text-white text-xs sm:text-sm truncate">{title}</p>}
             {/* The address is already on the page; phones keep just the title */}
             {resolvedAddress && <p className={`${title ? 'hidden sm:block' : ''} text-[10px] sm:text-sm text-slate-300 truncate`} title={resolvedAddress}>{resolvedAddress}</p>}

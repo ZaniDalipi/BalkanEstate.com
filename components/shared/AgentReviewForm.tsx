@@ -102,7 +102,7 @@ const AgentReviewForm: React.FC<AgentReviewFormProps> = ({
                 onClick={() => setRating(star)}
                 onMouseEnter={() => setHoveredRating(star)}
                 onMouseLeave={() => setHoveredRating(0)}
-                className="focus:outline-none transition-transform hover:scale-110"
+                className="focus:outline-none transition-transform "
               >
                 <StarIcon
                   className={`w-8 h-8 ${

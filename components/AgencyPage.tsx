@@ -67,7 +67,7 @@ const AgencyPage: React.FC<AgencyPageProps> = ({ agencyId }) => {
     <div className="min-h-screen bg-neutral-50">
       {/* Cover Image */}
       {agency.coverImage && (
-        <div className="w-full h-64 bg-gradient-to-r from-primary to-primary-dark">
+        <div className="w-full h-64 bg-primary">
           <img src={optimizeImageUrl(agency.coverImage, { width: 1280 }) || agency.coverImage} alt={agency.name} className="w-full h-full object-cover" />
         </div>
       )}

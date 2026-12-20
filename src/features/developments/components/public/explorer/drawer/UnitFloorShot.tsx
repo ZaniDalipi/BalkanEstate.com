@@ -26,7 +26,7 @@ export const UnitFloorShot: React.FC<UnitFloorShotProps> = ({ unit, floor, varia
   if (floor.status === 'none') return null;
   const hero = variant === 'hero';
   const floorName = [unit.floorLabel, unit.buildingName].filter(Boolean).join(' · ');
-  const box = hero ? 'w-full overflow-hidden rounded-[24px] ring-1 ring-slate-900/[0.06]' : 'w-full overflow-hidden rounded-2xl ring-1 ring-slate-200';
+  const box = hero ? 'w-full overflow-hidden rounded-2xl ring-1 ring-slate-900/[0.06]' : 'w-full overflow-hidden rounded-2xl ring-1 ring-slate-200';
 
   let body: React.ReactNode;
   if (floor.status === 'ready') {

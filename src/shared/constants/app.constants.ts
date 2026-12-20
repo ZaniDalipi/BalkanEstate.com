@@ -153,7 +153,7 @@ export const TIMEOUTS = {
  * Promotion tiers configuration (`icon` is a SoftIconName — render with <SoftIcon />)
  */
 export const PROMOTION_TIERS = {
-  standard: { name: 'Standard', color: 'text-gray-700', bg: 'bg-gray-100', icon: 'sparkles' },
+  standard: { name: 'Standard', color: 'text-gray-700', bg: 'bg-gray-100', icon: 'star' },
   featured: { name: 'Featured', color: 'text-violet-600', bg: 'bg-violet-50', icon: 'star' },
   highlight: { name: 'Highlight', color: 'text-sky-700', bg: 'bg-sky-100', icon: 'diamond' },
   premium: { name: 'Premium', color: 'text-amber-700', bg: 'bg-amber-100', icon: 'crown' },

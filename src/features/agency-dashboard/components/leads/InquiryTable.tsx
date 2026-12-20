@@ -24,7 +24,7 @@ const STATUS_COLORS: Record<string, string> = {
 
 const SKEL_WIDTHS = ['w-28', 'w-24', 'w-40', 'w-20', 'w-16', 'w-28'];
 const SkeletonRow: React.FC = () => (
-  <tr className="animate-pulse">
+  <tr className="">
     {SKEL_WIDTHS.map((w, i) => (
       <td key={i} className="px-4 py-3"><div className={`h-4 bg-gray-200 rounded ${w}`} /></td>
     ))}

@@ -320,7 +320,7 @@ export const HeatmapPanel: React.FC<HeatmapPanelProps> = ({ heatmapData }) => {
     </div>
 
     {/* Improvement Suggestions */}
-    <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl shadow-sm p-6 border border-indigo-100">
+    <div className="bg-blue-50 rounded-xl shadow-sm p-6 border border-indigo-100">
       <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
         <SoftIcon name="lightbulb" className="w-6 h-6 flex-shrink-0" />
         {t('admin:activityLog.suggestionsForImprovement')}

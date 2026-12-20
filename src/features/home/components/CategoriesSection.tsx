@@ -72,7 +72,7 @@ const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onCategoryClick, 
               }
               className={`category-dock group relative flex w-full flex-col items-center pt-12 sm:pt-14 pb-4 px-2 rounded-2xl transition-all hover:z-10 ${
                 (cat as any).isLuxury
-                  ? 'border-2 border-amber-400/60 hover:border-amber-500 hover:shadow-xl hover:shadow-amber-200/60 bg-gradient-to-b from-amber-50 to-white pb-6'
+                  ? 'border-2 border-amber-400/60 hover:border-amber-500 hover:shadow-md   bg-amber-50 pb-6'
                   : 'border border-neutral-200 hover:border-neutral-300 hover:shadow-md bg-white'
               }`}
               style={(cat as any).isLuxury ? {
@@ -80,7 +80,7 @@ const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onCategoryClick, 
               } : undefined}
             >
               {(cat as any).isLuxury && (
-                <div className="absolute top-0 left-3 right-3 h-0.5 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600" />
+                <div className="absolute top-0 left-3 right-3 h-0.5 bg-yellow-500" />
               )}
               <CategoryPicture
                 name={cat.picture}
@@ -90,7 +90,7 @@ const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onCategoryClick, 
                 {t(`home:categories.${cat.key}`)}
               </span>
               {(cat as any).isLuxury && (
-                <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-amber-600/70 tracking-widest uppercase whitespace-nowrap">
+                <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-amber-600/70 tracking-wide uppercase whitespace-nowrap">
                   {t('home:ui.categoriesSection.exclusive', '✦ Exclusive')}
                 </span>
               )}

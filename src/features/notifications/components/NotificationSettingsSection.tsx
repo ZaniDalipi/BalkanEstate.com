@@ -358,7 +358,7 @@ const EmailSection: React.FC = () => {
       ) : !prefs ? (
         <div className="space-y-3 px-2">
           {EMAIL_ROWS.map(row => (
-            <div key={row.key} className="flex items-center justify-between py-3 animate-pulse">
+            <div key={row.key} className="flex items-center justify-between py-3 ">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-neutral-200/60 rounded-xl" />
                 <div className="space-y-1.5">

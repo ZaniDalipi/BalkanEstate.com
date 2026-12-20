@@ -98,7 +98,7 @@ const AgencyJoinRequestsModal: React.FC<AgencyJoinRequestsModalProps> = ({
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-stretch sm:items-center justify-center p-0 sm:p-4">
       <div className="bg-white sm:rounded-2xl shadow-2xl sm:max-w-4xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="bg-gradient-to-r from-primary to-primary-dark text-white p-6 flex items-center justify-between">
+        <div className="bg-primary text-white p-6 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold">{t('agencies:joinRequests.title', 'Join Requests')}</h2>
             <p className="text-sm opacity-90 mt-1">{agencyName}</p>
@@ -179,7 +179,7 @@ const AgencyJoinRequestsModal: React.FC<AgencyJoinRequestsModalProps> = ({
                   <div className="flex items-start gap-4">
                     {/* Avatar */}
                     <div
-                      className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-white/60 shadow-md flex-shrink-0 bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100"
+                      className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-white/60 shadow-md flex-shrink-0 bg-blue-100"
                       style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.1), inset 1px 1px 1px 0 rgba(255,255,255,0.4)' }}
                     >
                       <UserAvatar

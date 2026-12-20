@@ -26,19 +26,19 @@ interface MapAgentAvatarProps {
 const TIER_CONFIG: Record<string, { color: string; gradient: string; icon: SoftIconName; label: string }> = {
   premium: {
     color: '#FFB800',
-    gradient: 'from-amber-500 via-yellow-400 to-orange-400',
+    gradient: 'bg-amber-500',
     icon: 'crown',
     label: 'Premium'
   },
   highlight: {
     color: '#0EA5E9',
-    gradient: 'from-sky-500 via-sky-400 to-cyan-400',
+    gradient: 'bg-primary',
     icon: 'diamond',
     label: 'Highlight'
   },
   featured: {
     color: '#7C3AED',
-    gradient: 'from-violet-600 via-purple-500 to-violet-400',
+    gradient: 'bg-primary',
     icon: 'star',
     label: 'Featured'
   },
@@ -139,14 +139,14 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
       {/* Recommendation Panel - Compact for mobile */}
       {showPanel && currentMapFeatured && (
         <div
-          className="animate-fade-in w-[160px] xs:w-[180px] sm:w-[220px] md:w-[260px] max-w-[calc(100vw-24px)] bg-white/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden max-h-[40vh] xs:max-h-[45vh] sm:max-h-[50vh] md:max-h-[60vh] overflow-y-auto"
+          className="animate-fade-in w-[160px] xs:w-[180px] sm:w-[220px] md:w-[260px] max-w-[calc(100vw-24px)] bg-white/95 backdrop-blur-md rounded-xl shadow-lg overflow-hidden max-h-[40vh] xs:max-h-[45vh] sm:max-h-[50vh] md:max-h-[60vh] overflow-y-auto"
           style={{
             border: `2px solid ${tierConfig.color}`,
             boxShadow: `0 6px 24px ${tierConfig.color}25, 0 2px 8px rgba(0,0,0,0.1)`,
           }}
         >
           {/* Header with gradient - more compact on mobile */}
-          <div className={`bg-gradient-to-r ${tierConfig.gradient} px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between`}>
+          <div className={`${tierConfig.gradient} px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between`}>
             <div className="flex items-center gap-1.5 sm:gap-2">
               <div className="w-6 h-6 sm:w-7 sm:h-7 bg-white/95 rounded-full flex items-center justify-center">
                 <SoftIcon name={tierConfig.icon} className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -178,7 +178,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
                 decoding="async"
                 width={384}
                 height={256}
-                className="w-full h-16 sm:h-20 md:h-24 object-cover transition-transform duration-500 group-hover:scale-110"
+                className="w-full h-16 sm:h-20 md:h-24 object-cover transition-transform duration-500 "
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -192,7 +192,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
               {/* Urgent badge */}
               {currentMapFeatured.hasUrgentBadge && (
                 <div
-                  className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-red-500 text-white text-[8px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded animate-pulse flex items-center gap-0.5"
+                  className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-red-500 text-white text-[8px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded  flex items-center gap-0.5"
                   style={{ boxShadow: '0 0 10px 2px rgba(239, 68, 68, 0.6), 0 0 16px 4px rgba(239, 68, 68, 0.3)' }}
                 >
                   <SoftIcon name="flame" className="w-4 h-4" /> <span className="hidden xs:inline">{t('property:status.urgent')}</span>
@@ -286,7 +286,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
             </span>
             <button
               onClick={handleViewProperty}
-              className={`text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded text-white bg-gradient-to-r ${tierConfig.gradient} hover:opacity-90 active:scale-95 transition-all touch-manipulation min-h-[28px]`}
+              className={`text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded text-white ${tierConfig.gradient} hover:opacity-90 active:scale-95 transition-all touch-manipulation min-h-[28px]`}
             >
               {t('property:map.popup.viewDetails')}
             </button>
@@ -309,7 +309,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
 
         {/* Pulsing ring */}
         <div
-          className="absolute -inset-0.5 rounded-full animate-pulse opacity-40"
+          className="absolute -inset-0.5 rounded-full  opacity-40"
           style={{
             background: `linear-gradient(135deg, ${tierConfig.color}, transparent)`,
           }}
@@ -352,7 +352,7 @@ const MapAgentAvatar: React.FC<MapAgentAvatarProps> = ({ onPropertySelect }) => 
 
         {/* Tooltip on hover - hidden on mobile */}
         {isExpanded && !showPanel && !showHint && (
-          <div className="hidden lg:block absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[10px] px-2.5 py-1.5 rounded-lg whitespace-nowrap animate-fade-in shadow-xl">
+          <div className="hidden lg:block absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[10px] px-2.5 py-1.5 rounded-lg whitespace-nowrap animate-fade-in shadow-md">
             <span className="font-semibold">{highlightedProperties.length}</span> {t('property:map.promotedListings')}
             <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-gray-900" />
           </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from './Modal';
 import PaymentWindow from './PaymentWindow';
-import { SparklesIcon, BoltIcon, ChartBarIcon } from '../../constants';
+import { StarIcon, BoltIcon, ChartBarIcon } from '../../constants';
 import { useAppContext } from '../../context/AppContext';
 import { Property } from '../../types';
 import { useSellerProducts, Product } from '@/src/shared/query';
@@ -213,7 +213,7 @@ const PromotionOfferModal: React.FC<PromotionOfferModalProps> = ({
                             </div>
 
                             {/* Promotion Card */}
-                            <div className="border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 mb-6">
+                            <div className="border-2 border-amber-300 bg-amber-50 rounded-xl p-6 mb-6">
                                 <div className="flex items-center justify-between mb-4">
                                     <div>
                                         <h3 className="text-xl font-bold text-neutral-800">{t('common:promotions.fifteenDayPromotion')}</h3>
@@ -246,14 +246,14 @@ const PromotionOfferModal: React.FC<PromotionOfferModalProps> = ({
 
                                 <div className="space-y-2">
                                     <div className="flex items-center gap-2 px-3 py-2 bg-amber-100 border border-amber-300 rounded-lg">
-                                        <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse flex-shrink-0"></span>
+                                        <span className="w-2 h-2 bg-amber-500 rounded-full  flex-shrink-0"></span>
                                         <p className="text-xs text-amber-800 font-medium">{t('common:ui.promotionOfferModal.directPaymentsAreNotYet', 'Direct payments are not yet available. Use a coupon to activate for free.')}</p>
                                     </div>
                                     <button
                                         onClick={() => handlePromote('Listing Promotion 15 Days', promotionPrice, promotionProduct?.productId || 'listing_promotion_15days')}
                                         className="w-full py-3 bg-amber-500 text-white font-bold rounded-lg hover:bg-amber-600 transition-colors flex items-center justify-center gap-2"
                                     >
-                                        <SparklesIcon className="w-5 h-5" />
+                                        <StarIcon className="w-5 h-5" />
                                         {t('common:ui.promotionOfferModal.activateWithCoupon', 'Activate with Coupon')}
                                     </button>
                                 </div>

@@ -33,7 +33,7 @@ const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'
 const CATEGORY_ICONS: Record<string, SoftIconName> = {
   construction: 'crane',
   renovation: 'wrench',
-  cleaning: 'sparkles',
+  cleaning: 'home',
   moving: 'car',
   interior_design: 'sofa',
   architecture: 'ruler',
@@ -493,18 +493,7 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
   return (
     <div className="min-h-screen bg-neutral-50">
       {/* Header banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="edit-form-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-                <path d="M 30 0 L 0 0 0 30" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#edit-form-grid)" />
-          </svg>
-        </div>
-        <div className="absolute top-5 right-[15%] w-40 h-40 bg-violet-500/20 rounded-full blur-3xl" />
+      <div className="bg-slate-900 relative overflow-hidden">
 
         <div className="relative z-10 max-w-2xl mx-auto px-4 py-8">
           <button
@@ -526,7 +515,7 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
         {/* Error toast */}
         {displayError && (
           <Animated variant="scaleIn">
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center gap-3 sticky top-4 z-50 shadow-lg shadow-red-100/50">
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center gap-3 sticky top-4 z-50 shadow-lg ">
               <SoftIcon name="warning" className="w-6 h-6 flex-shrink-0" />
               <span className="flex-1">{displayError}</span>
               <button
@@ -586,7 +575,7 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
                   onClick={() => setListingType('business')}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all duration-200 ${
                     listingType === 'business'
-                      ? 'border-primary bg-primary/5 shadow-md shadow-primary/10'
+                      ? 'border-primary bg-primary/5 shadow-md  '
                       : 'border-neutral-200 hover:border-neutral-300 bg-white'
                   }`}
                 >
@@ -601,7 +590,7 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
                   onClick={() => setListingType('individual')}
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all duration-200 ${
                     listingType === 'individual'
-                      ? 'border-violet-500 bg-violet-50 shadow-md shadow-violet-500/10'
+                      ? 'border-violet-500 bg-violet-50 shadow-md  '
                       : 'border-neutral-200 hover:border-neutral-300 bg-white'
                   }`}
                 >
@@ -1306,7 +1295,7 @@ const EditBusinessListingForm: React.FC<EditBusinessListingFormProps> = ({ listi
                 type="submit"
                 disabled={isLoading || isSubmitting}
                 aria-busy={isSubmitting}
-                className="flex-[2] py-3.5 bg-gradient-to-r from-primary to-blue-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
+                className="flex-[2] py-3.5 bg-primary text-white font-bold rounded-xl hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99] text-base"
               >
                 {isLoading || isSubmitting ? t('edit.saving', { defaultValue: 'Saving...' }) : t('edit.save', { defaultValue: 'Save Changes' })}
               </button>

@@ -17,7 +17,6 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import Footer from '@/components/shared/Footer';
 import { SEO } from '@/src/components/seo';
 import { BALKAN_COUNTRIES } from '@/constants/countries';
-import { FloatingSphere, GlossyPill, AbstractBlob, RealEstateOrb, Decorative3DStyles } from '@/components/shared/Decorative3D';
 import AgentsHeroBanner from '@/components/shared/AgentsHeroBanner';
 import { HERO_IMAGES } from '@/config/mediaConfig';
 import { apiRequest } from '@/src/shared/api';
@@ -412,46 +411,7 @@ const AgentsPage: React.FC = () => {
       />
 
       {/* Include 3D animation styles */}
-      <Decorative3DStyles />
 
-      {/* 3D Decorative Background Elements with Real Estate Icons */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        {/* Top right - House icon */}
-        <div className="absolute -top-10 right-[8%] opacity-30 hidden lg:block">
-          <RealEstateOrb size="xl" color="cyan" icon="house" />
-        </div>
-        {/* Left side - Key icon */}
-        <div className="absolute bottom-[35%] -left-10 opacity-25 hidden lg:block">
-          <RealEstateOrb size="lg" color="blue" icon="key" animate={false} />
-        </div>
-        {/* Abstract blob */}
-        <div className="absolute top-[30%] left-[5%] opacity-15 hidden xl:block">
-          <AbstractBlob variant={2} color="pink" />
-        </div>
-        {/* Right side pill */}
-        <div className="absolute top-[45%] -right-6 opacity-25 hidden lg:block rotate-[-10deg]">
-          <GlossyPill orientation="vertical" size="lg" color="purple" />
-        </div>
-        {/* Building icon */}
-        <div className="absolute bottom-[25%] right-[12%] opacity-30 hidden md:block">
-          <RealEstateOrb size="md" color="purple" icon="building" />
-        </div>
-        {/* Map pin */}
-        <div className="absolute top-[70%] left-[15%] opacity-25 hidden lg:block">
-          <RealEstateOrb size="md" color="peach" icon="pin" />
-        </div>
-        {/* Heart home */}
-        <div className="absolute bottom-[50%] right-[3%] opacity-20 hidden xl:block">
-          <RealEstateOrb size="sm" color="pink" icon="heart" />
-        </div>
-        {/* Door icon */}
-        <div className="absolute top-[15%] left-[12%] opacity-25 hidden lg:block">
-          <RealEstateOrb size="sm" color="green" icon="door" />
-        </div>
-        {/* Gradient overlays */}
-        <div className="absolute top-0 left-1/3 w-[450px] h-[450px] bg-gradient-to-br from-cyan-200/15 via-blue-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-0 right-1/3 w-[350px] h-[350px] bg-gradient-to-tl from-purple-200/15 via-pink-200/10 to-transparent rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
-      </div>
 
       {/* Add CSS animations */}
       <style>{`
@@ -499,21 +459,10 @@ const AgentsPage: React.FC = () => {
         }
         
         .animate-gradient-x {
-          background-size: 200% auto;
-          background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
-          animation: gradientX 3s ease infinite;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+          color: #0252CD;
         }
         
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
         
-        .animate-pulse-glow {
-          animation: pulseGlow 2s ease-in-out infinite;
-        }
         
         .animation-delay-100 {
           animation-delay: 100ms;
@@ -900,7 +849,7 @@ const AgentsPage: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleContactSubmit} className="bg-white rounded-lg shadow-xl p-4 sm:p-6 md:p-8 max-w-2xl mx-auto">
+                <form onSubmit={handleContactSubmit} className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-8 max-w-2xl mx-auto">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
                     <div>
                       <label htmlFor="email" className="block text-xs sm:text-sm font-semibold text-neutral-700 mb-1 sm:mb-2">
@@ -1021,7 +970,7 @@ const AgentsPage: React.FC = () => {
             }}
           >
             {/* Subtle gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-blue-50/30 pointer-events-none" />
+            <div className="absolute inset-0 bg-white/40 pointer-events-none" />
 
             <div className="relative z-10">
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3 sm:mb-4 text-center">
@@ -1035,13 +984,13 @@ const AgentsPage: React.FC = () => {
                   onClick={() => {
                     dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
                   }}
-                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all text-sm sm:text-base shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5"
+                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all text-sm sm:text-base shadow-lg hover:shadow-md "
                 >
                   {t('agents:cta.getStarted')}
                 </button>
                 <button
                   onClick={() => navigate(paths.agencies())}
-                  className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold transition-all text-sm sm:text-base text-primary hover:-translate-y-0.5"
+                  className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold transition-all text-sm sm:text-base text-primary "
                   style={{
                     background: 'rgba(255, 255, 255, 0.6)',
                     backdropFilter: 'blur(10px)',

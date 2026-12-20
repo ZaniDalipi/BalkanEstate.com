@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon, SparklesIcon } from '@/constants';
+import { CheckCircleIcon, StarIcon } from '@/constants';
 
 interface NoSubscriptionViewProps {
   title?: string;
@@ -34,15 +34,13 @@ const NoSubscriptionView: React.FC<NoSubscriptionViewProps> = ({
   const resolvedBenefits = benefits ?? defaultBenefits;
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-primary-light/10 to-primary-light/5 rounded-2xl shadow-lg border border-primary/10 p-8 md:p-12">
+      <div className="relative overflow-hidden bg-white rounded-2xl shadow-lg border border-primary/10 p-8 md:p-12">
         {/* Background decorations */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/5 rounded-full blur-3xl -z-10" />
 
         <div className="text-center space-y-6">
           {/* Icon */}
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-primary/10 to-primary/20 mb-2">
-            <SparklesIcon className="w-10 h-10 text-primary" />
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-2">
+            <StarIcon className="w-10 h-10 text-primary" />
           </div>
 
           {/* Text */}
@@ -71,9 +69,9 @@ const NoSubscriptionView: React.FC<NoSubscriptionViewProps> = ({
           {/* CTA Button */}
           <a
             href={subscribeUrl}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-bold rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300 mt-4 cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-md transition-all duration-300 mt-4 cursor-pointer"
           >
-            <SparklesIcon className="w-5 h-5" />
+            <StarIcon className="w-5 h-5" />
             {t('subscription:noSubscription.viewPlans', 'View Plans & Pricing')}
           </a>
         </div>

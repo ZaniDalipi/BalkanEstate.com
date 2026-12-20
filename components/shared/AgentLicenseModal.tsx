@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ShieldCheck, Building2, KeyRound, Globe, ChevronDown, BadgeCheck, AlertCircle, Phone, MapPin, Sparkles } from 'lucide-react';
+import { X, ShieldCheck, Building2, KeyRound, Globe, ChevronDown, BadgeCheck, AlertCircle, Phone, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getAgencies } from '../../services/apiService';
 import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, formatPhoneNumber, getPhonePlaceholder } from '../../constants/phoneCountryCodes';
@@ -57,7 +57,7 @@ const Field = ({
   hint?: string; required?: boolean; children: React.ReactNode;
 }) => (
   <div className="space-y-1.5">
-    <label htmlFor={id} className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-widest select-none">
+    <label htmlFor={id} className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wide select-none">
       {icon}
       {label}
       {required && <span className="text-red-400 normal-case tracking-normal font-normal">*</span>}
@@ -278,7 +278,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
       onClick={handleClose}
     >
       <div
-        className="bg-white w-full flex flex-col rounded-b-[2rem] sm:rounded-2xl max-h-[96dvh] sm:max-h-[85vh] sm:max-w-lg shadow-2xl"
+        className="bg-white w-full flex flex-col rounded-b-[2rem] sm:rounded-2xl max-h-[96dvh] sm:max-h-[85vh] sm:max-w-lg shadow-lg"
         onClick={e => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -560,7 +560,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                 {/* Languages — new agents only */}
                 {!isJoiningAgency && (
                   <div className="space-y-2.5">
-                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-widest select-none">
+                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wide select-none">
                       <Globe className="w-3 h-3" />
                       {t('modals:agentLicense.languagesSpoken')}
                     </label>
@@ -594,7 +594,6 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                 {/* Pro subscription required notice for agency fields */}
                 {!hasProSubscription && !isJoiningAgency && (
                   <div className="flex flex-wrap items-center gap-2 px-3.5 py-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-700 font-medium">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
                     <span>{t('modals:agentLicense.proRequiredForAgency', 'Pro subscription required to join an agency. Upgrade to Pro first, or register as an independent agent.')}</span>
                     {onNavigateToPricing && (
                       <button
@@ -668,7 +667,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                         onChange={e => setAgencyInvitationCode(e.target.value.toUpperCase())}
                         disabled={isSubmitting || (!hasProSubscription && !isJoiningAgency)}
                         placeholder={t('modals:agentLicense.invitationCodePlaceholder')}
-                        className={`${inputCls} font-mono tracking-widest`}
+                        className={`${inputCls} font-mono tracking-wide`}
                         required={isJoiningAgency}
                       />
                       {!isJoiningAgency && (

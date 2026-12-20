@@ -29,7 +29,7 @@ const AreaPriceSummary: React.FC<AreaPriceSummaryProps> = ({ stats, subjectValue
     <>
       {subjectValue !== null && pct !== null && (
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
-          <p className="text-3xl sm:text-4xl font-black text-neutral-900 tracking-tight">{format.value(subjectValue)}</p>
+          <p className="text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight">{format.value(subjectValue)}</p>
           <ComparisonPill pct={pct} label={
             Math.abs(pct) < IN_LINE_PCT
               ? t('property:areaPrices.inLine', 'In line with the neighbourhood')
@@ -74,7 +74,7 @@ export const Tile: React.FC<{ label: string; value: string; sub?: string; swatch
       {swatch && <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: swatch }} />}
       {label}
     </p>
-    <p className="text-sm sm:text-base font-black text-neutral-900">{value}</p>
+    <p className="text-sm sm:text-base font-bold text-neutral-900">{value}</p>
     {sub && <p className="text-[10px] sm:text-xs text-neutral-400 mt-0.5">{sub}</p>}
   </div>
 );

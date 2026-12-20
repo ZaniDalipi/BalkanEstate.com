@@ -260,18 +260,18 @@ const AgencyPaymentPage: React.FC = () => {
   // ─── CONFIRM MODE: User already has Enterprise subscription ───────────────
   if (isConfirmMode) {
     return (
-      <div className="min-h-screen" style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #eef2ff 100%)' }}>
+      <div className="min-h-screen" style={{ background: '#f8fafc' }}>
         {/* Header */}
         <div
           className="relative overflow-hidden py-12 sm:py-16 landscape:py-6"
-          style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%)' }}
+          style={{ background: '#0f172a' }}
         >
           <div
-            className="absolute rounded-full blur-3xl animate-pulse"
+            className="absolute rounded-full blur-3xl "
             style={{ top: 40, left: '10%', width: 288, height: 288, background: 'rgba(245,158,11,0.18)' }}
           />
           <div
-            className="absolute rounded-full blur-3xl animate-pulse"
+            className="absolute rounded-full blur-3xl "
             style={{ bottom: 40, right: '10%', width: 384, height: 384, background: 'rgba(249,115,22,0.15)', animationDelay: '1s' }}
           />
           <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -284,12 +284,12 @@ const AgencyPaymentPage: React.FC = () => {
               <span>{t('payment.backToDetails', 'Back to Agency Details')}</span>
             </button>
             <div
-              className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl"
+              className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg"
               style={{ background: 'rgba(255,255,255,0.95)' }}
             >
               <SoftIcon name="building" className="w-16 h-16" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-white mb-4 landscape:text-2xl">
+            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 landscape:text-2xl">
               {t('confirm.title', 'Create Your Agency')}
             </h1>
             <p className="text-lg" style={{ color: 'rgba(255,255,255,0.7)' }}>
@@ -314,7 +314,7 @@ const AgencyPaymentPage: React.FC = () => {
               </h2>
 
               {/* Agency Preview */}
-              <div className="rounded-xl p-5 mb-6 border border-amber-200" style={{ background: 'linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%)' }}>
+              <div className="rounded-xl p-5 mb-6 border border-amber-200" style={{ background: '#fffbeb' }}>
                 <div className="flex items-center gap-3 mb-4">
                   <SoftIcon name="building" className="w-12 h-12 flex-shrink-0" />
                   <div>
@@ -345,7 +345,7 @@ const AgencyPaymentPage: React.FC = () => {
               </div>
 
               {/* Enterprise benefits reminder */}
-              <div className="rounded-xl p-4 mb-6 border border-slate-700" style={{ background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)' }}>
+              <div className="rounded-xl p-4 mb-6 border border-slate-700" style={{ background: '#1e293b' }}>
                 <p className="text-amber-400 font-semibold text-sm mb-2">{t('agencies:ui.agencyPaymentPage.enterprisePlanActive', '✓ Enterprise Plan Active')}</p>
                 <ul className="text-slate-300 text-sm space-y-1">
                   <li>{t('agencies:ui.agencyPaymentPage.n5AgentRegistrationCodesWill', '• 5 agent registration codes will be emailed to you')}</li>
@@ -375,7 +375,7 @@ const AgencyPaymentPage: React.FC = () => {
                   onClick={handleCreateAgency}
                   disabled={isLoading}
                   className="flex-1 px-6 py-3 text-white rounded-xl font-semibold transition-all shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
-                  style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)' }}
+                  style={{ background: '#0252CD' }}
                 >
                   {isLoading ? (
                     <span className="flex items-center justify-center gap-2">
@@ -399,22 +399,10 @@ const AgencyPaymentPage: React.FC = () => {
   // ─── END CONFIRM MODE ────────────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-slate-50">
       {/* Hero Header */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 py-12 sm:py-16 landscape:py-6">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="payment-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#payment-grid)" />
-          </svg>
-        </div>
+      <div className="relative overflow-hidden bg-slate-900 py-12 sm:py-16 landscape:py-6">
 
-        <div className="absolute top-10 left-[10%] w-72 h-72 bg-green-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 right-[10%] w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <button
@@ -425,11 +413,11 @@ const AgencyPaymentPage: React.FC = () => {
             <span>{t('payment.backToDetails', 'Back to Agency Details')}</span>
           </button>
 
-          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl">
+          <div className="w-20 h-20 bg-white/95 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
             <SoftIcon name="creditCard" className="w-16 h-16" />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 landscape:text-2xl">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 landscape:text-2xl">
             {t('payment.title', 'Complete Your Purchase')}
           </h1>
           <p className="text-lg text-white/70 max-w-2xl mx-auto">
@@ -440,7 +428,7 @@ const AgencyPaymentPage: React.FC = () => {
 
       {/* Progress indicator */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 border border-neutral-100">
+        <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-neutral-100">
           <div className="flex items-center justify-center gap-4">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-white ring-2 ring-green-500 flex items-center justify-center">
@@ -476,7 +464,7 @@ const AgencyPaymentPage: React.FC = () => {
             </h2>
 
             {/* Agency Preview */}
-            <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 mb-6 border border-amber-200">
+            <div className="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-200">
               <div className="flex items-center gap-3 mb-3">
                 <SoftIcon name="building" className="w-12 h-12 flex-shrink-0" />
                 <div>
@@ -559,7 +547,6 @@ const AgencyPaymentPage: React.FC = () => {
           {/* Plan Features */}
           <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-neutral-100">
             <h2 className="text-xl font-bold text-neutral-800 mb-6 flex items-center gap-2">
-              <SoftIcon name="sparkles" className="w-7 h-7 flex-shrink-0" />
               {t('payment.whatsIncluded', "What's Included")}
             </h2>
 
@@ -599,7 +586,7 @@ const AgencyPaymentPage: React.FC = () => {
               <button
                 onClick={handlePayment}
                 disabled={isLoading}
-                className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-gradient-to-r from-primary to-primary-dark text-white hover:shadow-xl transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+                className="w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg bg-primary text-white hover:shadow-md transform  transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>

@@ -70,7 +70,7 @@ const PropertyCard: React.FC<{
   return (
     <button
       onClick={onClick}
-      className="group text-left bg-white rounded-xl border border-neutral-200 overflow-hidden hover:shadow-lg hover:border-neutral-300 hover:-translate-y-1 active:scale-[0.98] transition-all duration-200 w-full"
+      className="group text-left bg-white rounded-xl border border-neutral-200 overflow-hidden hover:shadow-lg hover:border-neutral-300  active:scale-[0.98] transition-all duration-200 w-full"
     >
       {/* Image */}
       <div

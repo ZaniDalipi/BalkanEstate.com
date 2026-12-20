@@ -47,14 +47,14 @@ interface ColorPreset {
 
 const COLOR_PRESETS: Record<string, ColorPreset> = {
   amber: {
-    gradient: 'from-amber-50 to-orange-50',
+    gradient: 'bg-amber-50',
     border: 'border-amber-200',
     borderHighlighted: 'border-amber-300',
     price: 'text-amber-600',
     checkBg: 'bg-amber-200',
     checkText: 'text-amber-700',
-    button: 'from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600',
-    badge: 'from-amber-500 to-orange-500',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-amber-500',
     selectedBorder: 'border-amber-500',
     selectedBg: 'bg-amber-50',
     selectedRing: 'ring-amber-200',
@@ -62,14 +62,14 @@ const COLOR_PRESETS: Record<string, ColorPreset> = {
     selectedPrice: 'text-amber-600',
   },
   purple: {
-    gradient: 'from-purple-50 to-purple-100/50',
+    gradient: 'bg-blue-50',
     border: 'border-purple-200',
     borderHighlighted: 'border-purple-300',
     price: 'text-purple-600',
     checkBg: 'bg-purple-200',
     checkText: 'text-purple-700',
-    button: 'from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700',
-    badge: 'from-purple-500 to-purple-600',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-primary',
     selectedBorder: 'border-purple-500',
     selectedBg: 'bg-purple-50',
     selectedRing: 'ring-purple-200',
@@ -77,14 +77,14 @@ const COLOR_PRESETS: Record<string, ColorPreset> = {
     selectedPrice: 'text-purple-600',
   },
   cyan: {
-    gradient: 'from-cyan-50 to-cyan-100/50',
+    gradient: 'bg-blue-50',
     border: 'border-cyan-200',
     borderHighlighted: 'border-cyan-300',
     price: 'text-cyan-600',
     checkBg: 'bg-cyan-200',
     checkText: 'text-cyan-700',
-    button: 'from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600',
-    badge: 'from-cyan-500 to-blue-500',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-primary',
     selectedBorder: 'border-cyan-500',
     selectedBg: 'bg-cyan-50',
     selectedRing: 'ring-cyan-200',
@@ -92,14 +92,14 @@ const COLOR_PRESETS: Record<string, ColorPreset> = {
     selectedPrice: 'text-cyan-600',
   },
   green: {
-    gradient: 'from-green-50 to-emerald-50',
+    gradient: 'bg-green-50',
     border: 'border-green-200',
     borderHighlighted: 'border-green-300',
     price: 'text-green-600',
     checkBg: 'bg-green-200',
     checkText: 'text-green-700',
-    button: 'from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600',
-    badge: 'from-green-500 to-emerald-500',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-green-500',
     selectedBorder: 'border-green-500',
     selectedBg: 'bg-green-50',
     selectedRing: 'ring-green-200',
@@ -228,15 +228,14 @@ const AgencyFeatureSection: React.FC<AgencyFeatureSectionProps> = ({
             return (
               <div
                 key={plan.id}
-                className={`relative rounded-3xl p-8 bg-gradient-to-br ${colors.gradient} border-2 ${
+                className={`relative rounded-2xl p-8 ${colors.gradient} border-2 ${
                   plan.highlighted ? colors.borderHighlighted : colors.border
-                } shadow-xl flex flex-col`}
+                } shadow-md flex flex-col`}
               >
                 {/* Badge */}
                 {plan.badge && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className={`inline-flex items-center gap-1.5 bg-gradient-to-r ${colors.badge} text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg`}>
-                      <SoftIcon name="sparkles" className="w-4 h-4" />
+                    <span className={`inline-flex items-center gap-1.5 ${colors.badge} text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg`}>
                       {plan.badge.toUpperCase()}
                     </span>
                   </div>
@@ -287,7 +286,7 @@ const AgencyFeatureSection: React.FC<AgencyFeatureSectionProps> = ({
                             }`}
                           >
                             {isBestValue && (
-                              <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-bold bg-gradient-to-r ${colors.badge} text-white px-2 py-0.5 rounded-full whitespace-nowrap`}>
+                              <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-bold ${colors.badge} text-white px-2 py-0.5 rounded-full whitespace-nowrap`}>
                                 {t('pricing:agencyDuration.bestValue', 'BEST VALUE')}
                               </span>
                             )}
@@ -306,7 +305,7 @@ const AgencyFeatureSection: React.FC<AgencyFeatureSectionProps> = ({
                   {/* CTA Button */}
                   <button
                     onClick={() => onAgencyFeature(plan.tier)}
-                    className={`w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r ${colors.button} transition-all shadow-lg text-lg mt-auto`}
+                    className={`w-full py-3.5 rounded-xl font-bold text-white ${colors.button} transition-all shadow-lg text-lg mt-auto`}
                   >
                     {t('pricing:buttons.getFeatured', 'Get Featured')} — €{price.toFixed(2)}
                   </button>

@@ -15,7 +15,7 @@ const FooterCityscape: React.FC = () => {
         {[...Array(20)].map((_, i) => (
           <div
             key={`star-${i}`}
-            className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
+            className="absolute w-1 h-1 bg-white rounded-full "
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 50}%`,
@@ -75,7 +75,7 @@ const Building: React.FC<{
   return (
     <div className="relative" style={{ height: `${height}px`, width: `${width}px` }}>
       <div
-        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-2xl`}
+        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-lg`}
       >
         {[...Array(floors)].map((_, floor) => (
           <div key={`floor-${floor}`} className="flex justify-around px-2 py-1">
@@ -118,7 +118,7 @@ const HouseWithRoof: React.FC<{
   return (
     <div className="relative" style={{ height: `${height}px`, width: `${width}px` }}>
       <div
-        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-2xl`}
+        className={`absolute bottom-0 w-full h-full bg-gradient-to-b ${colorClasses[color] || 'from-gray-400 to-gray-600'} rounded-t-lg shadow-lg`}
       >
         {/* Roof */}
         <div

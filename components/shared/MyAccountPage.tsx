@@ -147,7 +147,7 @@ const TabButton: React.FC<{
             {icon}
             <span className="flex-1">{label}</span>
             {hasUnread && (
-                <span className="w-2.5 h-2.5 bg-red-500 rounded-full flex-shrink-0 animate-pulse" />
+                <span className="w-2.5 h-2.5 bg-red-500 rounded-full flex-shrink-0 " />
             )}
             {!!badgeCount && (
                 <span className="min-w-[1.5rem] h-6 px-1.5 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
@@ -630,7 +630,7 @@ const ChangePasswordSection: React.FC = () => {
                             <PasswordToggleButton show={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)} />
                         </div>
                     </div>
-                    <button type="submit" disabled={isLoading} className="w-full px-4 py-2 bg-primary/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-primary transition-all shadow-lg shadow-primary/20 border border-primary/30 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button type="submit" disabled={isLoading} className="w-full px-4 py-2 bg-primary/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-primary transition-all shadow-lg border border-primary/30 disabled:opacity-50 disabled:cursor-not-allowed">
                         {isLoading ? t('security.settingPassword', 'Setting password...') : t('security.setPassword', 'Set a Password')}
                     </button>
                 </form>
@@ -669,7 +669,7 @@ const ChangePasswordSection: React.FC = () => {
                         <PasswordToggleButton show={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)} />
                     </div>
                 </div>
-                <button type="submit" disabled={isLoading} className="w-full px-4 py-2 bg-primary/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-primary transition-all shadow-lg shadow-primary/20 border border-primary/30 disabled:opacity-50 disabled:cursor-not-allowed">
+                <button type="submit" disabled={isLoading} className="w-full px-4 py-2 bg-primary/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-primary transition-all shadow-lg border border-primary/30 disabled:opacity-50 disabled:cursor-not-allowed">
                     {isLoading ? t('security.changingPassword') : t('security.changePassword')}
                 </button>
             </form>
@@ -737,7 +737,7 @@ const DeleteAgencySection: React.FC = () => {
                         type="button"
                         onClick={handleDeleteAgency}
                         disabled={isDeleting}
-                        className="mt-3 px-4 py-2 bg-red-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-red-600 transition-all shadow-lg shadow-red-600/20 border border-red-500/30 text-sm disabled:opacity-50"
+                        className="mt-3 px-4 py-2 bg-red-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-red-600 transition-all shadow-lg border border-red-500/30 text-sm disabled:opacity-50"
                     >
                         {isDeleting ? t('security.deleting', 'Deleting...') : t('security.deleteAgency', 'Delete Agency')}
                     </button>
@@ -856,7 +856,7 @@ const DeleteAccountSection: React.FC = () => {
                 type="button"
                 onClick={handleDeleteAccount}
                 disabled={isDeleting || (hasPassword && !password.trim())}
-                className="px-5 py-2.5 bg-red-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-red-600 transition-all shadow-lg shadow-red-600/20 border border-red-500/30 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-5 py-2.5 bg-red-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-red-600 transition-all shadow-lg border border-red-500/30 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {isDeleting ? t('security.deleting', 'Deleting...') : t('security.deleteAccount', 'Delete Account')}
             </button>
@@ -909,7 +909,7 @@ const SecuritySettings: React.FC<{ logoutAllDevices: () => Promise<void> }> = ({
                         <button
                             type="button"
                             onClick={handleLogoutAllDevices}
-                            className="mt-3 px-4 py-2 bg-yellow-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-yellow-600 transition-all shadow-lg shadow-yellow-600/20 border border-yellow-500/30 text-sm"
+                            className="mt-3 px-4 py-2 bg-yellow-600/80 backdrop-blur-sm text-white font-medium rounded-xl hover:bg-yellow-600 transition-all shadow-lg border border-yellow-500/30 text-sm"
                         >
                             {t('security.logoutAllDevices')}
                         </button>
@@ -1674,7 +1674,7 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
                         <button
                             type="button"
                             onClick={() => setIsAvatarCustomizerOpen(true)}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary transition-all border border-primary/30"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg hover:bg-primary transition-all border border-primary/30"
                         >
                             <SoftIcon name="pencil" className="w-5 h-5" />
                             {t('profile.customizeAvatar', 'Customize Avatar')}
@@ -1709,7 +1709,7 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
                             onClick={() => handleGenderChange(g)}
                             className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all border backdrop-blur-sm ${
                                 formData.gender === g || (!formData.gender && g === 'male')
-                                    ? 'bg-primary/80 text-white border-primary/30 shadow-lg shadow-primary/20'
+                                    ? 'bg-primary/80 text-white border-primary/30 shadow-lg  '
                                     : 'bg-white/40 text-neutral-700 border-white/50 hover:border-primary/30 hover:bg-white/60'
                             }`}
                         >
@@ -1964,7 +1964,7 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
                                     onClick={() => handleLanguageToggle(language)}
                                     className={`px-3 py-1.5 text-sm rounded-xl border transition-all backdrop-blur-sm ${
                                         agentData.languages.includes(language)
-                                            ? 'bg-primary/80 text-white border-primary/30 shadow-md shadow-primary/20'
+                                            ? 'bg-primary/80 text-white border-primary/30 shadow-md  '
                                             : 'bg-white/40 text-neutral-600 border-white/50 hover:border-primary/30 hover:bg-white/60'
                                     }`}
                                 >
@@ -2076,7 +2076,7 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
             )}
 
             <div className="flex justify-end pt-4">
-                <button type="submit" disabled={isSaving} className="px-6 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary transition-all border border-primary/30 w-36 disabled:opacity-50">
+                <button type="submit" disabled={isSaving} className="px-6 py-2.5 bg-primary/80 backdrop-blur-sm text-white font-semibold rounded-xl shadow-lg hover:bg-primary transition-all border border-primary/30 w-36 disabled:opacity-50">
                     {isSaving ? t('profile.saving') : (isSaved ? t('profile.saved') : t('profile.saveChanges'))}
                 </button>
             </div>
@@ -2219,8 +2219,8 @@ const MyAccountPage: React.FC = () => {
 
     if (!state.currentUser) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50/60 to-indigo-50/40 flex items-center justify-center px-4">
-                <div className="bg-white/60 backdrop-blur-xl border border-white/50 rounded-3xl shadow-xl p-10 max-w-sm w-full text-center space-y-4">
+            <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+                <div className="bg-white/60 backdrop-blur-md border border-white/50 rounded-2xl shadow-md p-10 max-w-sm w-full text-center space-y-4">
                     <SoftIcon name="bell" className="w-14 h-14 mx-auto" />
                     <div>
                         <h2 className="text-xl font-bold text-neutral-800">{t('account:mustBeLoggedIn', 'Sign in to continue')}</h2>
@@ -2306,7 +2306,7 @@ const MyAccountPage: React.FC = () => {
     };
 
     return (
-        <div className="bg-gradient-to-br from-slate-100 via-blue-50/60 to-indigo-50/40 min-h-screen flex flex-col">
+        <div className="bg-slate-100 min-h-screen flex flex-col">
             {/* SEO - noindex for private page */}
             <SEO
                 title={t('account:title')}
@@ -2318,7 +2318,7 @@ const MyAccountPage: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                     {/* Sidebar - Liquid Glass */}
                     <div className="lg:col-span-1">
-                        <div className="bg-white/40 backdrop-blur-2xl p-4 rounded-3xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20">
+                        <div className="bg-white/40 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20">
                              <div className="flex flex-col items-center text-center pb-4 mb-4 border-b border-white/30">
                                 <div className="w-20 h-20 sm:w-24 sm:h-24 mb-3 flex-shrink-0">
                                     {state.currentUser.avatarUrl ? (
@@ -2372,7 +2372,7 @@ const MyAccountPage: React.FC = () => {
                                     <>
                                         <TabButton label={t('account:tabs.myListings', 'My Listings')} icon={<SoftIcon name="home" className="w-7 h-7" />} isActive={activeTab === 'listings'} onClick={() => setActiveTab('listings')} tabKey="listings" />
                                         <TabButton label={t('account:tabs.residences', 'Residences')} icon={<SoftIcon name="building" className="w-7 h-7" />} isActive={activeTab === 'developments'} onClick={() => setActiveTab('developments')} tabKey="developments" />
-                                        <TabButton label={t('account:tabs.promotions', 'My Promotions')} icon={<SoftIcon name="sparkles" className="w-7 h-7" />} isActive={activeTab === 'promotions'} onClick={() => setActiveTab('promotions')} tabKey="promotions" />
+                                        <TabButton label={t('account:tabs.promotions', 'My Promotions')} icon={<SoftIcon name="star" className="w-7 h-7" />} isActive={activeTab === 'promotions'} onClick={() => setActiveTab('promotions')} tabKey="promotions" />
                                         <TabButton label={t('account:tabs.performance')} icon={<SoftIcon name="chart" className="w-7 h-7" />} isActive={activeTab === 'performance'} onClick={() => setActiveTab('performance')} tabKey="performance" />
                                         <TabButton label={t('account:tabs.viewings', 'Viewing Requests')} icon={<SoftIcon name="calendar" className="w-7 h-7" />} isActive={activeTab === 'viewings'} onClick={() => setActiveTab('viewings')} tabKey="viewings" hasUnread={unreadViewingCount > 0} />
                                         <TabButton label={t('account:tabs.feeds', 'External Feeds')} icon={<SoftIcon name="globe" className="w-7 h-7" />} isActive={activeTab === 'feeds'} onClick={() => setActiveTab('feeds')} tabKey="feeds" />
@@ -2395,7 +2395,7 @@ const MyAccountPage: React.FC = () => {
 
                     {/* Content - Liquid Glass */}
                     <div className="lg:col-span-3">
-                        <div className="bg-white/40 backdrop-blur-2xl p-6 sm:p-8 rounded-3xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20 min-h-[600px]">
+                        <div className="bg-white/40 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20 min-h-[600px]">
                             {renderContent()}
                         </div>
                     </div>

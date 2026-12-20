@@ -35,7 +35,7 @@ const ValuationHistory: React.FC<ValuationHistoryProps> = ({ items, onOpen, onRe
 
   return (
     <div className="bg-white rounded-2xl border border-neutral-200 shadow-lg overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-primary/[0.07] to-transparent border-b border-neutral-100">
+      <div className="flex items-center justify-between px-5 py-4 bg-primary/[0.07] border-b border-neutral-100">
         <div className="flex items-center gap-2.5">
           <SoftIcon name="clock" className="w-9 h-9 flex-shrink-0" />
           <div>

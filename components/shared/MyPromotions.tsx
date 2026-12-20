@@ -8,7 +8,7 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../types';
-import { SparklesIcon, ArrowPathIcon } from '../../constants';
+import { StarIcon, ArrowPathIcon } from '../../constants';
 import PromotionModal from '../../src/features/promotions/components/PromotionModal';
 import PromotionHistoryModal from '../../src/features/promotions/components/PromotionHistoryModal';
 import PromotedPropertyCard, { TIER_CONFIG } from '../../src/features/promotions/components/PromotedPropertyCard';
@@ -200,7 +200,7 @@ const MyPromotions: React.FC = () => {
     return (
       <div className="space-y-4">
         {[1, 2, 3].map(i => (
-          <div key={i} className="bg-white rounded-xl border border-neutral-200 p-4 animate-pulse">
+          <div key={i} className="bg-white rounded-xl border border-neutral-200 p-4 ">
             <div className="flex gap-4">
               <div className="w-24 h-24 bg-neutral-200 rounded-lg" />
               <div className="flex-1 space-y-3">
@@ -261,7 +261,7 @@ const MyPromotions: React.FC = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="bg-primary/10 p-3 rounded-full">
-            <SparklesIcon className="w-6 h-6 text-primary" />
+            <StarIcon className="w-6 h-6 text-primary" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-neutral-800">
@@ -294,19 +294,19 @@ const MyPromotions: React.FC = () => {
 
       {/* Statistics Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-100">
+        <div className="bg-green-50 rounded-xl p-4 border border-green-100">
           <div className="text-2xl font-bold text-green-700">{stats.active}</div>
           <div className="text-sm text-green-600">{t('account:promotions.activePromotions')}</div>
         </div>
-        <div className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-4 border border-amber-200 shadow-[0_0_10px_rgba(255,184,0,0.15)]">
+        <div className="bg-amber-50 rounded-xl p-4 border border-amber-200 shadow-[0_0_10px_rgba(255,184,0,0.15)]">
           <div className="text-2xl font-bold text-amber-700">{stats.tierCounts.premium || 0}</div>
           <div className="text-sm text-amber-600">{TIER_CONFIG.premium.icon} {t('account:promotions.premiumPremiere')}</div>
         </div>
-        <div className="bg-gradient-to-br from-sky-50 to-cyan-50 rounded-xl p-4 border border-sky-200 shadow-[0_0_10px_rgba(14,165,233,0.15)]">
+        <div className="bg-blue-50 rounded-xl p-4 border border-sky-200 shadow-[0_0_10px_rgba(14,165,233,0.15)]">
           <div className="text-2xl font-bold text-sky-700">{stats.tierCounts.highlight || 0}</div>
           <div className="text-sm text-sky-600">{TIER_CONFIG.highlight.icon} {t('account:promotions.highlight')}</div>
         </div>
-        <div className="bg-gradient-to-br from-violet-50 to-purple-50 rounded-xl p-4 border border-violet-200 shadow-[0_0_10px_rgba(124,58,237,0.15)]">
+        <div className="bg-blue-50 rounded-xl p-4 border border-violet-200 shadow-[0_0_10px_rgba(124,58,237,0.15)]">
           <div className="text-2xl font-bold text-violet-600">{stats.tierCounts.featured || 0}</div>
           <div className="text-sm text-violet-500">{TIER_CONFIG.featured.icon} {t('account:promotions.featured')}</div>
         </div>
@@ -334,7 +334,7 @@ const MyPromotions: React.FC = () => {
       {/* Properties List */}
       {filteredProperties.length === 0 ? (
         <div className="text-center py-12 bg-neutral-50 rounded-xl border border-neutral-200">
-          <SparklesIcon className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
+          <StarIcon className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-neutral-600 mb-2">
             {filter === 'active' ? t('account:promotions.noActive') :
              filter === 'expired' ? t('account:promotions.noExpired') :
@@ -406,7 +406,7 @@ const MyPromotions: React.FC = () => {
       {/* Listing Picker Modal */}
       {showListingPicker && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[80vh] flex flex-col">
+          <div className="bg-white rounded-2xl shadow-lg w-full max-w-lg mx-4 max-h-[80vh] flex flex-col">
             <div className="flex items-center justify-between p-5 border-b border-neutral-200">
               <h3 className="text-lg font-bold text-neutral-800">
                 {t('account:promotions.promoteButton')}
@@ -424,7 +424,7 @@ const MyPromotions: React.FC = () => {
               {isLoadingListings ? (
                 <div className="space-y-3">
                   {[1, 2, 3].map(i => (
-                    <div key={i} className="flex gap-3 p-3 rounded-xl animate-pulse">
+                    <div key={i} className="flex gap-3 p-3 rounded-xl ">
                       <div className="w-16 h-16 bg-neutral-200 rounded-lg flex-shrink-0" />
                       <div className="flex-1 space-y-2">
                         <div className="h-4 bg-neutral-200 rounded w-3/4" />

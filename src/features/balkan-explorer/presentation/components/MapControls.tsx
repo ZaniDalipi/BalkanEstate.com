@@ -11,7 +11,7 @@ interface Props {
   onZoomOut: () => void;
 }
 
-const PILL = 'border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] text-[var(--bx-accent-ink)] shadow-[var(--bx-shadow)] backdrop-blur-xl outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)] disabled:opacity-40 disabled:hover:bg-[var(--bx-surface-strong)]';
+const PILL = 'border border-[var(--bx-border)] bg-[var(--bx-surface-strong)] text-[var(--bx-accent-ink)] shadow-[var(--bx-shadow)] backdrop-blur-md outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-[var(--bx-focus)] disabled:opacity-40 disabled:hover:bg-[var(--bx-surface-strong)]';
 const ICON = { viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
 /** The map's floating buttons: reset (top right) and zoom in/out (bottom right). */

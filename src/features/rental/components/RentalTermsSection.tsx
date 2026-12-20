@@ -128,7 +128,6 @@ const RentalTermsSection: React.FC<RentalTermsSectionProps> = ({ property }) => 
                     {/* Cleaning Fee (daily only) */}
                     {isDaily && property.cleaningFee != null && property.cleaningFee > 0 && (
                         <div className="flex items-start gap-3">
-                            <SoftIcon name="sparkles" className="w-8 h-8 flex-shrink-0" />
                             <div>
                                 <p className="text-xs text-neutral-500">{t('rental:details.cleaningFee', 'Cleaning Fee')}</p>
                                 <p className="text-sm font-semibold text-neutral-800">

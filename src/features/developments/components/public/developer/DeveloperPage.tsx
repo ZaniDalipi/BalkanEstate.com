@@ -55,7 +55,7 @@ const DeveloperPage: React.FC = () => {
       <div className="mx-auto max-w-6xl px-4">
         {!builder ? (
           // A link to a residence that has not named its builder: say so and lead back.
-          <div role="status" className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center">
+          <div role="status" className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
             <p className="text-base text-slate-700">{t('builderPublic.noProfile', 'This project has not introduced its builder yet.')}</p>
             <button type="button" onClick={() => navigate(residence)} className={`${LINK} mt-4 bg-slate-900 text-white hover:bg-slate-800`}>
               {t('builderPublic.backTo', { name: development.name, defaultValue: 'Back to {{name}}' })}
@@ -84,7 +84,7 @@ const DeveloperPage: React.FC = () => {
               onOpen={(s) => navigate(paths.development(s))}
             />
             <div className="mt-12 flex justify-center">
-              <button type="button" onClick={() => navigate(residence, { state: sectionState('units') })} className={`${LINK} bg-amber-400 text-slate-900 shadow-lg shadow-amber-900/10 hover:bg-amber-300`}>
+              <button type="button" onClick={() => navigate(residence, { state: sectionState('units') })} className={`${LINK} bg-amber-400 text-slate-900 shadow-lg   hover:bg-amber-300`}>
                 {t('builderPublic.seeHomes', { name: development.name, defaultValue: 'See the homes in {{name}}' })}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>

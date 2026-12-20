@@ -120,7 +120,7 @@ const PushNotificationPrompt: React.FC<PushNotificationPromptProps> = ({ delay =
       role="alert"
       className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-96 z-50 animate-in slide-in-from-bottom-4 duration-300"
     >
-      <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/10 border border-white/30 p-4">
+      <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-lg shadow-black/10 border border-white/30 p-4">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0 p-2 bg-primary/10 rounded-xl">
             <Bell className="w-5 h-5 text-primary" />

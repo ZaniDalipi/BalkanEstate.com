@@ -51,7 +51,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
     firstName,
     isAgencyAgent,
     agencyData,
-    agencyGradient = 'bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-900',
+    agencyGradient = 'bg-primary',
     onVisitAgency,
     similarAgents,
     loadingSimilarAgents,
@@ -80,7 +80,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
     return (
         <>
             {/* Contact Agent Card */}
-            <div className="bg-gradient-to-b from-blue-600 to-indigo-700 rounded-2xl shadow-xl p-6 mb-6 text-white">
+            <div className="bg-primary rounded-2xl shadow-md p-6 mb-6 text-white">
                 <h3 className="text-xl font-bold mb-4">{t('profilePage.contact.title', { name: firstName })}</h3>
 
                 {agent.phone && (
@@ -245,7 +245,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                         {/* Visit Agency Button */}
                         <button
                             onClick={onVisitAgency}
-                            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
+                            className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
                         >
                             <BuildingOfficeIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                             <span>{t('profilePage.agencyCard.visitAgency')}</span>
@@ -263,7 +263,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                 </p>
                 <button
                     onClick={onRequestAppraisal}
-                    className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg"
+                    className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg"
                 >
                     {t('profilePage.appraisal.requestAppraisal')}
                 </button>
@@ -282,7 +282,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                 {loadingSimilarAgents ? (
                     <div className="space-y-4">
                         {[1, 2, 3].map((i) => (
-                            <div key={i} className="flex items-center gap-3 p-3 animate-pulse">
+                            <div key={i} className="flex items-center gap-3 p-3 ">
                                 <div className="w-12 h-12 rounded-full bg-gray-200" />
                                 <div className="flex-1">
                                     <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
@@ -358,7 +358,6 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                     )}
                     {agent.awards && agent.awards.length > 0 && (
                     <div className="flex items-center gap-3">
-                        <SoftIcon name="trophy" className="w-7 h-7 flex-shrink-0" />
                         <div>
                             <p className="font-medium text-gray-900">{t('profilePage.credentials.awardsRecognition')}</p>
                             <p className="text-sm text-gray-600">{agent.awards.join(', ')}</p>
@@ -401,7 +400,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
             {/* Appraisal Request Modal */}
             {showAppraisalModal && (
                 <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white rounded-2xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
                         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
                             <h3 className="text-xl font-bold text-gray-900">{t('profilePage.appraisalModal.title')}</h3>
                             <button
@@ -467,7 +466,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 px-4 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl hover:from-green-600 hover:to-emerald-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                                    className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                                 >
                                     {isSubmitting ? (
                                         <>
@@ -487,7 +486,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
             {/* Consultation Request Modal */}
             {showConsultationModal && (
                 <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white rounded-2xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
                         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
                             <h3 className="text-xl font-bold text-gray-900">{t('profilePage.consultationModal.title')}</h3>
                             <button
@@ -576,7 +575,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                                    className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                                 >
                                     {isSubmitting ? (
                                         <>

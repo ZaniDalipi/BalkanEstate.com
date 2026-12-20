@@ -281,7 +281,6 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                     className={`flex-1 py-2.5 sm:py-3 md:py-4 px-2 sm:px-3 md:px-6 text-center font-semibold transition-colors min-w-[80px] sm:min-w-[100px] ${activeTab === 'reviews' ? 'text-blue-600 border-b-2 border-blue-600 bg-blue-50/50' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
                 >
                     <div className="flex items-center justify-center gap-1 sm:gap-1.5 md:gap-2">
-                        <SoftIcon name="star" className="w-5 h-5 md:w-6 md:h-6" />
                         <span className="text-[11px] sm:text-xs md:text-sm lg:text-base">{t('profilePage.tabs.reviews')} ({stats.reviews})</span>
                     </div>
                 </button>
@@ -380,27 +379,27 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                                 {t('profilePage.performance.title')}
                             </h3>
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border border-blue-200">
+                                <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
                                     <div className="text-2xl font-bold text-blue-700">{stats.totalSales}</div>
                                     <div className="text-xs font-semibold text-blue-800">{t('profilePage.performance.sold')}</div>
                                 </div>
-                                <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border border-green-200">
+                                <div className="bg-green-50 rounded-lg p-4 border border-green-200">
                                     <div className="text-2xl font-bold text-green-700">{activeListings.length}</div>
                                     <div className="text-xs font-semibold text-green-800">{t('profilePage.performance.active')}</div>
                                 </div>
-                                <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-4 border border-purple-200">
+                                <div className="bg-blue-50 rounded-lg p-4 border border-purple-200">
                                     <div className="text-2xl font-bold text-purple-700">{stats.rating.toFixed(1)}</div>
                                     <div className="text-xs font-semibold text-purple-800">{t('profilePage.performance.rating')}</div>
                                 </div>
-                                <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4 border border-orange-200">
+                                <div className="bg-orange-50 rounded-lg p-4 border border-orange-200">
                                     <div className="text-2xl font-bold text-orange-700">{stats.yearsExperience}+</div>
                                     <div className="text-xs font-semibold text-orange-800">{t('profilePage.performance.years')}</div>
                                 </div>
-                                <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-lg p-4 border border-red-200">
+                                <div className="bg-red-50 rounded-lg p-4 border border-red-200">
                                     <div className="text-2xl font-bold text-red-700">{stats.reviews}</div>
                                     <div className="text-xs font-semibold text-red-800">{t('profilePage.performance.reviews')}</div>
                                 </div>
-                                <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg p-4 border border-indigo-200">
+                                <div className="bg-blue-50 rounded-lg p-4 border border-indigo-200">
                                     <div className="text-2xl font-bold text-indigo-700">{stats.teamMembers}</div>
                                     <div className="text-xs font-semibold text-indigo-800">{t('profilePage.performance.team')}</div>
                                 </div>
@@ -417,7 +416,7 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                             <div className="space-y-4">
                                 {/* Licensed Real Estate Agent — only show when license is verified */}
                                 {agent.licenseVerified && agent.licenseNumber && (
-                                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-5">
+                                <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-5">
                                     <div className="flex items-start gap-4">
                                         <SoftIcon name="shield" className="w-12 h-12 flex-shrink-0" />
                                         <div className="flex-1">
@@ -501,7 +500,7 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                                 {/* Contact CTA */}
                                 <button
                                     onClick={onRequestMarketReport}
-                                    className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 group"
+                                    className="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 group"
                                 >
                                     <DocumentTextIcon className="w-5 h-5" />
                                     <span>{t('profilePage.marketInsights.requestReport', 'Ask for a Market Report')}</span>
@@ -699,7 +698,7 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                                     </MapContainer>
 
                                     {/* Card with Agent Info - shows on click */}
-                                    <div className={`absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-900/40 to-transparent transition-opacity duration-300 flex items-end p-6 ${mapCardOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setMapCardOpen(false)}>
+                                    <div className={`absolute inset-0 bg-primary/85 transition-opacity duration-300 flex items-end p-6 ${mapCardOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setMapCardOpen(false)}>
                                         <div className="w-full text-white text-center pointer-events-auto" onClick={(e) => e.stopPropagation()}>
                                             <div className="w-20 h-20 rounded-full mx-auto mb-3 overflow-hidden border-4 border-indigo-300 flex-shrink-0">
                                                 {agent.avatarUrl ? (
@@ -973,7 +972,7 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                 {activeTab === 'reviews' && (
                     <div className="space-y-8">
                         {/* Reviews Header */}
-                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8">
+                        <div className="bg-blue-50 rounded-2xl p-8">
                             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                                 <div className="text-center md:text-left">
                                     <div className="text-5xl font-bold text-gray-900 mb-2">
@@ -1071,7 +1070,6 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                             </div>
                         ) : (
                             <div className="text-center py-12">
-                                <SoftIcon name="star" className="block w-16 h-16 mx-auto mb-4" />
                                 <p className="text-gray-600 text-lg mb-2">{t('profilePage.reviewsTab.noReviews')}</p>
                                 <p className="text-gray-500">{t('profilePage.reviewsTab.beFirstToReview', { name: firstName })}</p>
                             </div>

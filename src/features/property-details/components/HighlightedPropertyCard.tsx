@@ -183,21 +183,21 @@ const HighlightedCardInner = memo<HighlightedCardInnerProps>(({
       case 'premium':
         return {
           border: 'ring-2 ring-amber-400 border-amber-400',
-          badge: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-400',
+          badge: 'bg-amber-500',
           glow: 'shadow-[0_0_20px_rgba(255,184,0,0.4)] hover:shadow-[0_0_30px_rgba(255,184,0,0.6)]',
           label: t('property:map.tiers.premium', 'PREMIUM PREMIERE')
         };
       case 'highlight':
         return {
           border: 'ring-2 ring-sky-400 border-sky-400',
-          badge: 'bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-400',
+          badge: 'bg-primary',
           glow: 'shadow-[0_0_20px_rgba(14,165,233,0.4)] hover:shadow-[0_0_30px_rgba(14,165,233,0.6)]',
           label: t('property:map.tiers.highlight', 'HIGHLIGHT')
         };
       case 'featured':
         return {
           border: 'ring-2 ring-violet-500 border-violet-500',
-          badge: 'bg-gradient-to-r from-violet-600 via-purple-500 to-violet-400',
+          badge: 'bg-primary',
           glow: 'shadow-[0_0_15px_rgba(124,58,237,0.35)] hover:shadow-[0_0_25px_rgba(124,58,237,0.5)]',
           label: t('property:map.tiers.featured', 'FEATURED')
         };
@@ -217,7 +217,7 @@ const HighlightedCardInner = memo<HighlightedCardInnerProps>(({
     <div
       ref={cardRef}
       className={`highlighted-property-card group bg-white rounded-2xl overflow-hidden shadow-md ${tierStyles.border} ${tierStyles.glow} transition-all duration-300 cursor-pointer flex flex-col md:flex-row w-full ${
-        isHovered ? 'shadow-xl scale-[1.005]' : ''
+        isHovered ? 'shadow-md scale-[1.005]' : ''
       }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -295,13 +295,13 @@ const HighlightedCardInner = memo<HighlightedCardInnerProps>(({
 
         {/* Promotion Badge - compact iOS pill */}
         <div className={`absolute top-2.5 left-2.5 ${tierStyles.badge} text-white text-[10px] font-semibold px-2 py-[3px] rounded-full flex items-center gap-1 z-10`}>
-          <SoftIcon name={promotionTier === 'premium' ? 'crown' : promotionTier === 'highlight' ? 'diamond' : promotionTier === 'featured' ? 'star' : 'sparkles'} className="w-4 h-4" />
+          <SoftIcon name={promotionTier === 'premium' ? 'crown' : promotionTier === 'highlight' ? 'diamond' : promotionTier === 'featured' ? 'star' : 'star'} className="w-4 h-4" />
           {tierStyles.label}
         </div>
 
         {/* Urgent Badge - iOS compact */}
         {property.hasUrgentBadge && (
-          <div className="absolute top-2.5 right-11 bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full animate-pulse flex items-center gap-1 z-10">
+          <div className="absolute top-2.5 right-11 bg-red-500/90 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full  flex items-center gap-1 z-10">
             <SoftIcon name="flame" className="w-4 h-4" /> {t('property:status.urgent').toUpperCase()}
           </div>
         )}

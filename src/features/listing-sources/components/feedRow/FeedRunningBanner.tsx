@@ -22,7 +22,7 @@ const FeedRunningBanner: React.FC<Props> = ({ live, onOpen }) => {
     >
       <span className="flex min-w-0 flex-1 items-center gap-2.5">
         <span className="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75 motion-reduce:animate-none" />
+          <span className="absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75 motion-reduce:animate-none" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
         </span>
         <span className="min-w-0 break-words text-xs font-medium text-blue-900">{label}</span>

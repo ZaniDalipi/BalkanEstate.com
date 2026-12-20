@@ -109,7 +109,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
 
     return (
         <div className="fixed inset-0 z-[6100] flex items-stretch justify-center bg-black/95 backdrop-blur-md p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
-            <div className="relative flex h-full w-full max-h-full flex-col overflow-hidden bg-white shadow-2xl dark:bg-neutral-900 sm:h-auto sm:max-h-[95vh] sm:max-w-6xl sm:rounded-2xl">
+            <div className="relative flex h-full w-full max-h-full flex-col overflow-hidden bg-white shadow-lg dark:bg-neutral-900 sm:h-auto sm:max-h-[95vh] sm:max-w-6xl sm:rounded-2xl">
 
                 {/* Header */}
                 <div
@@ -213,7 +213,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
 
                     {/* Limit-reached upsell — proactive when quota is spent */}
                     {showUpgrade && (
-                        <div className="mb-4 rounded-xl border border-violet-200 bg-gradient-to-r from-violet-50 to-purple-50 dark:border-violet-900/50 dark:from-violet-950/40 dark:to-purple-950/40 p-4">
+                        <div className="mb-4 rounded-xl border border-violet-200 bg-blue-50 dark:border-violet-900/50 p-4">
                             <p className="text-sm font-semibold text-violet-800 dark:text-violet-200">
                                 {t('property:roomStyler.limitTitle', "You've used all your restyles this month")}
                             </p>

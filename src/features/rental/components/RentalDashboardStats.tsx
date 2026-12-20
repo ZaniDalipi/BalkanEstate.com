@@ -60,7 +60,7 @@ const RentalDashboardStats: React.FC<RentalDashboardStatsProps> = ({ properties 
     const fmt = (n: number) => new Intl.NumberFormat('de-DE').format(n);
 
     return (
-        <div className="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 rounded-xl p-4 sm:p-5 shadow-lg mb-4">
+        <div className="bg-primary rounded-xl p-4 sm:p-5 shadow-lg mb-4">
             <div className="flex items-center gap-2 mb-3">
                 <span className="w-7 h-7 rounded-lg bg-white/95 flex items-center justify-center flex-shrink-0"><SoftIcon name="chart" className="w-5 h-5" /></span>
                 <h3 className="text-sm font-bold text-white">{t('rental:dashboard.title', 'Rental Portfolio')}</h3>

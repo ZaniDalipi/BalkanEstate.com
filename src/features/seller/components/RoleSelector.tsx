@@ -201,17 +201,17 @@ const RoleSelector: React.FC<RoleSelectorProps> = ({ currentUser, selectedRole, 
             case 'pro':
             case 'pro_monthly':
             case 'pro_yearly':
-                return <span className="text-xs font-semibold px-2 py-0.5 bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded">{t('seller:roleSelector.badges.pro')}</span>;
+                return <span className="text-xs font-semibold px-2 py-0.5 bg-amber-500 text-white rounded">{t('seller:roleSelector.badges.pro')}</span>;
             case 'enterprise':
             case 'enterprise_monthly':
             case 'enterprise_yearly':
-                return <span className="text-xs font-semibold px-2 py-0.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded">{t('seller:roleSelector.badges.enterprise', 'Enterprise')}</span>;
+                return <span className="text-xs font-semibold px-2 py-0.5 bg-primary text-white rounded">{t('seller:roleSelector.badges.enterprise', 'Enterprise')}</span>;
             case 'agency_owner':
-                return <span className="text-xs font-semibold px-2 py-0.5 bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded">{t('seller:roleSelector.badges.agencyOwner')}</span>;
+                return <span className="text-xs font-semibold px-2 py-0.5 bg-primary text-white rounded">{t('seller:roleSelector.badges.agencyOwner')}</span>;
             case 'agency_agent':
-                return <span className="text-xs font-semibold px-2 py-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded">{t('seller:roleSelector.badges.agencyAgent')}</span>;
+                return <span className="text-xs font-semibold px-2 py-0.5 bg-primary text-white rounded">{t('seller:roleSelector.badges.agencyAgent')}</span>;
             case 'buyer':
-                return <span className="text-xs font-semibold px-2 py-0.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded">{t('seller:roleSelector.badges.buyer')}</span>;
+                return <span className="text-xs font-semibold px-2 py-0.5 bg-green-500 text-white rounded">{t('seller:roleSelector.badges.buyer')}</span>;
             case 'free':
                 return <span className="text-xs font-semibold px-2 py-0.5 bg-gray-200 text-neutral-700 rounded">{t('seller:roleSelector.badges.free')}</span>;
             case 'none':
@@ -219,7 +219,7 @@ const RoleSelector: React.FC<RoleSelectorProps> = ({ currentUser, selectedRole, 
             default:
                 // For any other paid plan, show as Pro
                 if (normalizedPlan && normalizedPlan !== 'free' && normalizedPlan !== 'buyer') {
-                    return <span className="text-xs font-semibold px-2 py-0.5 bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded">{t('seller:roleSelector.badges.pro')}</span>;
+                    return <span className="text-xs font-semibold px-2 py-0.5 bg-amber-500 text-white rounded">{t('seller:roleSelector.badges.pro')}</span>;
                 }
                 return null;
         }
@@ -331,7 +331,7 @@ const RoleCard: React.FC<RoleCardProps> = ({
             className={`
                 relative p-4 rounded-xl text-left transition-all duration-300
                 ${isSelected
-                    ? 'glass-panel border-blue-300 shadow-lg shadow-blue-200/30'
+                    ? 'glass-panel border-blue-300 shadow-lg  '
                     : 'glass-panel-light hover:bg-gray-100'
                 }
                 ${isLimitReached ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}
@@ -370,7 +370,7 @@ const RoleCard: React.FC<RoleCardProps> = ({
                                 </div>
                                 <button
                                     type="button"
-                                    className="w-full px-3 py-2 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-semibold rounded-lg hover:from-amber-500 hover:to-orange-600 transition-all"
+                                    className="w-full px-3 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-all"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         navigate(paths.pricing());
@@ -450,7 +450,6 @@ const RoleCard: React.FC<RoleCardProps> = ({
                                             {subscription.featuredCoupons !== undefined && (
                                                 <div className="bg-gray-50 p-1.5 rounded">
                                                     <p className="text-purple-600 font-medium">
-                                                        <SoftIcon name="star" className="inline-block w-4 h-4 mr-1 align-[-3px]" />
                                                         {t('seller:ui.roleSelector.featured', 'Featured:')} {subscription.featuredCoupons}
                                                     </p>
                                                     <p className="text-purple-500 text-[11px]">

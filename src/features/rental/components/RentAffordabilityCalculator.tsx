@@ -34,7 +34,7 @@ const RentAffordabilityCalculator: React.FC<RentAffordabilityCalculatorProps> = 
 
     return (
         <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
-            <div className="px-4 py-3 bg-gradient-to-r from-emerald-50 to-teal-50 border-b border-emerald-100">
+            <div className="px-4 py-3 bg-emerald-50 border-b border-emerald-100">
                 <div className="flex items-center gap-2">
                     <SoftIcon name="calculator" className="w-7 h-7 flex-shrink-0" />
                     <h3 className="text-sm font-bold text-neutral-800">{t('rental:affordability.title', 'Rent Affordability')}</h3>

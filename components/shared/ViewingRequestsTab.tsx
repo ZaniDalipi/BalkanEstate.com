@@ -231,7 +231,7 @@ const ViewingRequestsTab: React.FC = () => {
       {isLoading && (
         <div className="space-y-4">
           {[1, 2, 3].map(i => (
-            <div key={i} className="bg-white/30 backdrop-blur-sm border border-white/40 rounded-2xl p-5 animate-pulse">
+            <div key={i} className="bg-white/30 backdrop-blur-sm border border-white/40 rounded-2xl p-5 ">
               <div className="flex gap-4">
                 <div className="w-20 h-20 bg-neutral-200/50 rounded-xl flex-shrink-0" />
                 <div className="flex-1 space-y-3">
@@ -288,7 +288,7 @@ const ViewingRequestsTab: React.FC = () => {
                       <img
                         src={optimizeImageUrl(viewing.property.imageUrl, { width: 240 }) || viewing.property.imageUrl}
                         alt={propertyTitle}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover transition-transform duration-300"
                       />
                     </button>
                   )}
@@ -408,7 +408,7 @@ const ViewingRequestsTab: React.FC = () => {
                         <button
                           onClick={() => updateStatus(viewing.id, 'confirmed')}
                           disabled={actionLoading === viewing.id}
-                          className="px-5 py-2 bg-green-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-green-600 transition-all shadow-md shadow-green-500/20 border border-green-400/30 disabled:opacity-50"
+                          className="px-5 py-2 bg-green-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-green-600 transition-all shadow-md border border-green-400/30 disabled:opacity-50"
                         >
                           {actionLoading === viewing.id ? (
                             <span className="flex items-center gap-2">
@@ -454,7 +454,7 @@ const ViewingRequestsTab: React.FC = () => {
                         <button
                           onClick={() => updateStatus(viewing.id, 'completed')}
                           disabled={actionLoading === viewing.id}
-                          className="px-5 py-2 bg-blue-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-blue-600 transition-all shadow-md shadow-blue-500/20 border border-blue-400/30 disabled:opacity-50"
+                          className="px-5 py-2 bg-blue-500/80 backdrop-blur-sm text-white text-sm font-semibold rounded-xl hover:bg-blue-600 transition-all shadow-md border border-blue-400/30 disabled:opacity-50"
                         >
                           {actionLoading === viewing.id ? t('property:viewings.updating', 'Updating...') : t('property:viewings.markCompleted', 'Mark Completed')}
                         </button>

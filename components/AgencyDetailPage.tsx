@@ -1449,10 +1449,10 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
   };
 
   const getRankBadge = (index: number) => {
-    if (index === 0) return { icon: 'trophy' as SoftIconName, color: 'from-amber-400 to-amber-600', text: '#1' };
-    if (index === 1) return { icon: 'medal2' as SoftIconName, color: 'from-slate-300 to-slate-500', text: '#2' };
-    if (index === 2) return { icon: 'medal3' as SoftIconName, color: 'from-orange-400 to-orange-600', text: '#3' };
-    return { icon: null as SoftIconName | null, color: 'from-primary to-blue-600', text: `#${index + 1}` };
+    if (index === 0) return { icon: 'trophy' as SoftIconName, color: 'bg-amber-500', text: '#1' };
+    if (index === 1) return { icon: 'medal2' as SoftIconName, color: 'bg-slate-500', text: '#2' };
+    if (index === 2) return { icon: 'medal3' as SoftIconName, color: 'bg-orange-500', text: '#3' };
+    return { icon: null as SoftIconName | null, color: 'bg-primary', text: `#${index + 1}` };
   };
 
   const handleSubscriptionSuccess = () => {
@@ -1544,7 +1544,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
         {isUploadingCover && (
           <div className="absolute bottom-0 left-0 right-0 z-[55] pointer-events-none">
             <div className="h-1 bg-white/20">
-              <div className="h-full bg-primary animate-pulse rounded-full" style={{ width: '70%' }} />
+              <div className="h-full bg-primary  rounded-full" style={{ width: '70%' }} />
             </div>
           </div>
         )}
@@ -1654,7 +1654,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                         onClick={() => { setShowGradientPicker(!showGradientPicker); }}
                         className="w-full flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
                       >
-                        <SoftIcon name="sparkles" className="w-5 h-5 flex-shrink-0" />
                         {t('banner.gradients')}
                       </button>
 
@@ -1831,7 +1830,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
         <div className={`relative z-10 flex flex-col items-center justify-center min-h-[28rem] md:min-h-[32rem] landscape:min-h-[20rem] px-4 pt-24 pb-20 landscape:pt-16 landscape:pb-10 ${isRepositioningCover ? 'pointer-events-none opacity-30' : ''}`}>
           {/* Logo Container */}
           <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary/50 to-blue-500/50 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute -inset-1 bg-primary/50 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div
               ref={logoRef}
               className={`relative w-28 h-28 md:w-32 md:h-32 rounded-2xl border-2 shadow-2xl overflow-hidden bg-white/10 backdrop-blur-md flex-shrink-0 ${
@@ -1907,8 +1906,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
             {/* Featured Badge - top right, above logo */}
             {agencyData.isFeatured && (
-              <div className="absolute -top-7 -right-2 z-[60] bg-gradient-to-r from-amber-400 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-xl flex items-center gap-1 whitespace-nowrap">
-                <SoftIcon name="star" className="w-4 h-4 flex-shrink-0" />
+              <div className="absolute -top-7 -right-2 z-[60] bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-xl flex items-center gap-1 whitespace-nowrap">
                 {t('common.featured')}
               </div>
             )}
@@ -2004,7 +2002,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
             <div className="w-px h-8 bg-white/20"></div>
             <div className="text-center">
               <div className="flex items-center justify-center gap-1">
-                <SoftIcon name="star" className="w-7 h-7 flex-shrink-0" />
                 <p className="text-2xl md:text-3xl font-bold text-white">{agencyData.rating?.toFixed(1) || 'N/A'}</p>
               </div>
               <p className="text-xs md:text-sm text-white/60 font-medium uppercase tracking-wider">{t('agencyDetails:stats.rating')}</p>
@@ -2025,7 +2022,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
         {/* Sales Performance Card - Prominent Position */}
         {soldProperties.length > 0 && (
-          <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 mb-8 border border-slate-100 overflow-hidden relative">
+          <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100 overflow-hidden relative">
             <div className="relative">
               <div className="flex items-center gap-3 mb-6">
                 <SoftIcon name="chart" className="w-10 h-10 flex-shrink-0" />
@@ -2065,7 +2062,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
         )}
 
         {/* About Section - Modern Engaging Layout */}
-        <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden mb-8 border border-slate-100">
+        <div className="bg-white rounded-2xl shadow-xl overflow-hidden mb-8 border border-slate-100">
           {/* Header - Liquid Glass */}
           <div
             className="relative px-6 md:px-8 py-6 border-b border-slate-100"
@@ -2081,7 +2078,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                 {agencyData.yearsInBusiness && (
                   <div className="flex items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 rounded-full text-primary text-xs font-medium">
-                      <SoftIcon name="sparkles" className="w-4 h-4 flex-shrink-0" />
                       {t('agencyDetails:about.yearsOfExcellence', '{{years}}+ Years of Excellence', { years: agencyData.yearsInBusiness })}
                     </span>
                   </div>
@@ -2101,7 +2097,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
               return (
                 <div className="relative mb-8">
                   {/* Decorative accent */}
-                  <div className="absolute -left-2 top-0 w-1 h-full rounded-full bg-gradient-to-b from-primary via-primary/40 to-transparent" />
+                  <div className="absolute -left-2 top-0 w-1 h-full rounded-full bg-primary" />
 
                   <div className="pl-5 space-y-4">
                     {/* Opening quote icon */}
@@ -2167,7 +2163,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                 className="text-center p-4 rounded-xl border border-slate-200/60"
                 style={{ background: 'rgba(245, 158, 11, 0.05)' }}
               >
-                <SoftIcon name="star" className="w-10 h-10 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-slate-900">{agencyData.rating && agencyData.rating > 0 ? agencyData.rating.toFixed(1) : '—'}</div>
                 <div className="text-xs text-slate-500 font-medium">{t('agencyDetails:stats.rating')}</div>
               </div>
@@ -2184,14 +2179,14 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                   </div>
                   <div className="space-y-3">
                     <a href={`tel:${agencyData.phone}`} className="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-100 hover:border-primary/30 hover:shadow-md transition-all group">
-                      <SoftIcon name="phone" className="w-10 h-10 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                      <SoftIcon name="phone" className="w-10 h-10 flex-shrink-0 transition-transform duration-300" />
                       <div>
                         <div className="text-xs text-slate-400 font-medium">{t('agencyDetails:labels.call', 'Phone')}</div>
                         <span className="font-semibold text-slate-700 group-hover:text-primary transition-colors">{agencyData.phone}</span>
                       </div>
                     </a>
                     <a href={`mailto:${agencyData.email}`} className="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-100 hover:border-primary/30 hover:shadow-md transition-all group">
-                      <SoftIcon name="envelope" className="w-10 h-10 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                      <SoftIcon name="envelope" className="w-10 h-10 flex-shrink-0 transition-transform duration-300" />
                       <div>
                         <div className="text-xs text-slate-400 font-medium">{t('agencyDetails:labels.email')}</div>
                         <span className="font-semibold text-slate-700 group-hover:text-primary transition-colors">{agencyData.email}</span>
@@ -2210,7 +2205,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                     {/* Website */}
                     {agencyData.website && (
                       <a href={agencyData.website.startsWith('http') ? agencyData.website : `https://${agencyData.website}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-100 hover:border-primary/30 hover:shadow-md transition-all group">
-                        <SoftIcon name="globe" className="w-10 h-10 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                        <SoftIcon name="globe" className="w-10 h-10 flex-shrink-0 transition-transform duration-300" />
                         <div className="min-w-0 flex-1">
                           <div className="text-xs text-slate-400 font-medium">{t('agencyDetails:labels.website')}</div>
                           <span className="font-semibold text-slate-700 group-hover:text-primary transition-colors text-sm truncate block">{agencyData.website}</span>
@@ -2274,7 +2269,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
                 {/* Service Areas */}
                 {agencyData.serviceAreas && agencyData.serviceAreas.length > 0 && (
-                  <div className="bg-gradient-to-br from-emerald-50/50 to-white rounded-xl p-5 border border-emerald-100">
+                  <div className="bg-emerald-50/50 rounded-xl p-5 border border-emerald-100">
                     <div className="flex items-center gap-2 mb-3">
                       <SoftIcon name="pin" className="w-6 h-6 flex-shrink-0" />
                       <h3 className="text-sm font-bold text-slate-900">{t('agencyDetails:about.serviceAreas')}</h3>
@@ -2322,7 +2317,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                         <span className="text-slate-500">{t('adminStats.featuredStatus', 'Featured Status')}</span>
                         {(agencyData as any).isFeatured ? (
                           <span className="font-semibold text-amber-600 flex items-center gap-1">
-                            <SoftIcon name="star" className="w-4 h-4 flex-shrink-0" />
                             {t('adminStats.featured', 'Featured')}
                           </span>
                         ) : (
@@ -2352,9 +2346,8 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
               <div className="space-y-5">
                 {/* Specialties */}
                 {agencyData.specialties && agencyData.specialties.length > 0 && (
-                  <div className="bg-gradient-to-br from-primary/5 to-white rounded-xl p-5 border border-primary/10">
+                  <div className="bg-primary/5 rounded-xl p-5 border border-primary/10">
                     <div className="flex items-center gap-2 mb-3">
-                      <SoftIcon name="sparkles" className="w-6 h-6 flex-shrink-0" />
                       <h3 className="text-sm font-bold text-slate-900">{t('agencyDetails:about.specialties')}</h3>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -2369,7 +2362,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
                 {/* Specializations */}
                 {agencyData.specializations && agencyData.specializations.length > 0 && (
-                  <div className="bg-gradient-to-br from-violet-50/50 to-white rounded-xl p-5 border border-violet-100">
+                  <div className="bg-blue-50/50 rounded-xl p-5 border border-violet-100">
                     <div className="flex items-center gap-2 mb-3">
                       <SoftIcon name="gradCap" className="w-6 h-6 flex-shrink-0" />
                       <h3 className="text-sm font-bold text-slate-900">{t('agencyDetails:about.specializations')}</h3>
@@ -2386,7 +2379,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
                 {/* Languages */}
                 {agencyData.languages && agencyData.languages.length > 0 && (
-                  <div className="bg-gradient-to-br from-sky-50/50 to-white rounded-xl p-5 border border-sky-100">
+                  <div className="bg-blue-50/50 rounded-xl p-5 border border-sky-100">
                     <div className="flex items-center gap-2 mb-3">
                       <SoftIcon name="globe" className="w-6 h-6 flex-shrink-0" />
                       <h3 className="text-sm font-bold text-slate-900">{t('agencyDetails:about.languagesSpoken')}</h3>
@@ -2406,7 +2399,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
             {/* Promotion Coupons Section - visible to all agency members */}
             {(isAdmin || isPlatformAdmin || isAlreadyMember || isUserInThisAgency) && agencyData.promotionCoupons && (
               <div className="mt-6">
-                <div className="p-5 bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200 rounded-xl">
+                <div className="p-5 bg-blue-50 border border-violet-200 rounded-xl">
                   <div className="flex items-center gap-3 mb-4">
                     <SoftIcon name="tag" className="w-9 h-9 flex-shrink-0" />
                     <div>
@@ -2436,7 +2429,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                       </div>
                       <div className="h-2 bg-violet-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-violet-500 to-purple-600 rounded-full transition-all"
+                          className="h-full bg-primary rounded-full transition-all"
                           style={{ width: `${Math.min(100, ((agencyData.promotionCoupons.used ?? 0) / agencyData.promotionCoupons.monthly) * 100)}%` }}
                         />
                       </div>
@@ -2516,7 +2509,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
                 {/* Agent Registration Codes */}
                 {agencyData.agentCoupons && agencyData.agentCoupons.coupons && agencyData.agentCoupons.coupons.length > 0 && (
-                  <div className="p-5 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl">
+                  <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-xl">
                     <div className="flex items-center gap-3 mb-4">
                       <SoftIcon name="ticket" className="w-9 h-9 flex-shrink-0" />
                       <div>
@@ -2540,7 +2533,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                       <div className="mb-4">
                         <div className="h-2 bg-emerald-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all"
+                            className="h-full bg-emerald-500 rounded-full transition-all"
                             style={{ width: `${Math.min(100, (agencyData.agentCoupons.used / agencyData.agentCoupons.total) * 100)}%` }}
                           />
                         </div>
@@ -2603,7 +2596,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
             <div className="mt-8 pt-6 border-t border-slate-100">
               {/* Invitation Code — always visible at top for admins */}
               {(isAdmin || isPlatformAdmin) && (
-                <div className="mb-5 p-4 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl">
+                <div className="mb-5 p-4 bg-amber-50 border border-amber-200 rounded-xl">
                   <div className="flex items-center gap-3 mb-2">
                     <SoftIcon name="shield" className="w-6 h-6 flex-shrink-0" />
                     <h4 className="font-semibold text-slate-900 text-sm">{t('invitationCode.title', 'Invitation Code')}</h4>
@@ -2672,14 +2665,14 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                     onClick={() => {
                       navigate(paths.agencyDashboard());
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg shadow-blue-600/25"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-xl transition-all duration-300 shadow-lg "
                   >
                     <SoftIcon name="chart" className="w-5 h-5 flex-shrink-0" />
                     {t('actions.goToDashboard', 'Go to Dashboard')}
                   </button>
                   <button
                     onClick={handleOpenEditModal}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-lg shadow-slate-900/25"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-lg "
                   >
                     <PencilIcon className="w-4 h-4" />
                     {t('actions.editAgency', 'Edit Agency')}
@@ -2689,12 +2682,12 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                       setIsJoinRequestsModalOpen(true);
                       setPendingJoinRequestCount(0);
                     }}
-                    className="relative inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/25"
+                    className="relative inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 shadow-lg "
                   >
                     <SoftIcon name="bell" className="w-5 h-5 flex-shrink-0" />
                     {t('actions.manageJoinRequests', 'Manage Join Requests')}
                     {pendingJoinRequestCount > 0 && (
-                      <span className="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full animate-pulse">
+                      <span className="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full ">
                         {pendingJoinRequestCount}
                       </span>
                     )}
@@ -2707,7 +2700,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                   onClick={() => {
                     navigate(paths.agencyDashboard());
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg shadow-blue-600/25"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-xl transition-all duration-300 shadow-lg "
                 >
                   <SoftIcon name="chart" className="w-5 h-5 flex-shrink-0" />
                   {t('actions.goToDashboard', 'Go to Dashboard')}
@@ -2717,7 +2710,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
               {canRequestToJoin && (
                 <button
                   onClick={handleRequestToJoin}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all duration-300 shadow-lg shadow-emerald-600/25"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all duration-300 shadow-lg "
                 >
                   <SoftIcon name="users" className="w-5 h-5 flex-shrink-0" />
                   {t('actions.requestToJoin', 'Request to Join Agency')}
@@ -2727,7 +2720,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
               {/* Show upgrade prompt for agents without Pro subscription who want to use invitation codes */}
               {canRequestToJoin && !hasProSubscription && (
                 <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 bg-amber-50 text-amber-700 text-xs font-medium rounded-lg border border-amber-200">
-                  <SoftIcon name="sparkles" className="w-4 h-4 flex-shrink-0" />
                   <span>{t('actions.proRequiredForInviteCode', 'Pro subscription required for invitation codes. Use a coupon code to join.')}</span>
                   <button
                     type="button"
@@ -2748,14 +2740,13 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
         {/* Featured Subscription Section - Only visible to agency owner */}
         {isOwner && (
-          <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 mb-8 border border-slate-100 overflow-hidden relative">
+          <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100 overflow-hidden relative">
             {/* Decorative gradient */}
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-violet-500/5 via-purple-500/5 to-transparent rounded-full translate-y-1/2 -translate-x-1/4"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/4"></div>
 
             <div className="relative">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <SoftIcon name="star" className="w-10 h-10 flex-shrink-0" />
                   <div>
                     <h2 className="text-xl font-bold text-slate-900">{t('agencyDetails:featuredSubscription.title')}</h2>
                     <p className="text-xs text-slate-500">{t('agencyDetails:featuredSubscription.subtitle')}</p>
@@ -2769,7 +2760,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                 onUpgrade={() => setIsFeaturedSubscriptionDialogOpen(true)}
               />
 
-              <div className="mt-5 p-4 bg-gradient-to-br from-violet-50 to-purple-50 rounded-xl border border-violet-100">
+              <div className="mt-5 p-4 bg-blue-50 rounded-xl border border-violet-100">
                 <p className="text-sm text-slate-700">
                   <span className="font-semibold text-violet-700">{t('agencyDetails:featuredSubscription.proTip')}</span> {t('agencyDetails:featuredSubscription.proTipMessage')}
                 </p>
@@ -2792,7 +2783,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
               onClick={() => setShowAllMembers(!showAllMembers)}
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
             >
-              <SoftIcon name="trophy" className="w-5 h-5 flex-shrink-0" />
               {showAllMembers ? t('agencyDetails:teamMembers.showTopPerformers') : t('agencyDetails:teamMembers.showAllMembers')}
             </button>
           </div>
@@ -2821,7 +2811,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                     className="group relative bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden border border-slate-100 hover:border-primary/30 active:scale-[0.98]"
                   >
                     {/* Top accent bar */}
-                    <div className={`h-1 bg-gradient-to-r ${rank.color}`} />
+                    <div className={`h-1 ${rank.color}`} />
 
                     <div className="p-5">
                       <div className="flex items-start gap-4">
@@ -2831,14 +2821,13 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                             <UserAvatar src={agent.avatarUrl} alt={agent.name} gender={agent.gender} seed={agent.agentId || agent._id || agent.name} avatarOptions={agent.avatarOptions} className="w-full h-full object-cover" />
                           </div>
                           {/* Rank badge on avatar */}
-                          <div className={`absolute -top-2 -left-2 px-2 py-0.5 bg-gradient-to-r ${rank.color} text-white text-[10px] font-bold rounded-lg shadow-md flex items-center gap-1`}>
+                          <div className={`absolute -top-2 -left-2 px-2 py-0.5 ${rank.color} text-white text-[10px] font-bold rounded-lg shadow-md flex items-center gap-1`}>
                             {rank.icon && <SoftIcon name={rank.icon} className="w-4 h-4 flex-shrink-0" />}
                             <span>{rank.text}</span>
                           </div>
                           {/* Rating badge */}
                           {agent.stats?.rating != null && agent.stats.rating >= 4.0 && (
                             <div className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white px-1.5 py-0.5 rounded-md text-[10px] font-bold shadow flex items-center gap-0.5">
-                              <SoftIcon name="star" className="w-3.5 h-3.5 flex-shrink-0" />
                               {agent.stats.rating.toFixed(1)}
                             </div>
                           )}
@@ -2849,13 +2838,12 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                           <div className="flex items-center gap-2 flex-wrap mb-0.5">
                             <h3 className="text-base font-bold text-slate-900 group-hover:text-primary transition-colors truncate">{agent.name}</h3>
                             {isAgentOwner && (
-                              <span className="px-2 py-0.5 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-[10px] font-bold rounded-md flex items-center gap-0.5">
-                                <SoftIcon name="crown" className="w-3.5 h-3.5 flex-shrink-0" />
+                              <span className="px-2 py-0.5 bg-primary text-white text-[10px] font-bold rounded-md flex items-center gap-0.5">
                                 {t('agencyDetails:teamMembers.owner')}
                               </span>
                             )}
                             {isAgentAdmin && !isAgentOwner && (
-                              <span className="px-2 py-0.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-[10px] font-bold rounded-md flex items-center gap-0.5">
+                              <span className="px-2 py-0.5 bg-primary text-white text-[10px] font-bold rounded-md flex items-center gap-0.5">
                                 <SoftIcon name="shield" className="w-3.5 h-3.5 flex-shrink-0" />
                                 {t('agencyDetails:teamMembers.admin')}
                               </span>
@@ -2882,19 +2870,19 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
                       {/* Performance Stats */}
                       <div className="grid grid-cols-3 gap-2 mt-4">
-                        <div className="relative overflow-hidden bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-xl p-2.5 text-center">
+                        <div className="relative overflow-hidden bg-blue-50 rounded-xl p-2.5 text-center">
                           <div className="absolute -top-3 -right-3 w-8 h-8 bg-blue-200/30 rounded-full blur-lg" />
                           <p className="text-lg font-bold text-slate-800">
                             {formatPrice(agent.stats?.totalSalesValue || 0, agency.country || 'Serbia').replace(/\.\d+/, '').replace(/\s/g, '')}
                           </p>
                           <p className="text-[9px] text-slate-500 font-medium uppercase tracking-wide">{t('agencyDetails:teamMembers.totalSales')}</p>
                         </div>
-                        <div className="relative overflow-hidden bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-xl p-2.5 text-center">
+                        <div className="relative overflow-hidden bg-emerald-50 rounded-xl p-2.5 text-center">
                           <div className="absolute -top-3 -right-3 w-8 h-8 bg-emerald-200/30 rounded-full blur-lg" />
                           <p className="text-lg font-bold text-emerald-600">{agent.stats?.propertiesSold || 0}</p>
                           <p className="text-[9px] text-slate-500 font-medium uppercase tracking-wide">{t('agencyDetails:teamMembers.propertiesSold')}</p>
                         </div>
-                        <div className="relative overflow-hidden bg-gradient-to-br from-sky-50 to-sky-100/50 rounded-xl p-2.5 text-center">
+                        <div className="relative overflow-hidden bg-blue-50 rounded-xl p-2.5 text-center">
                           <div className="absolute -top-3 -right-3 w-8 h-8 bg-sky-200/30 rounded-full blur-lg" />
                           <p className="text-lg font-bold text-sky-600">{agent.stats?.activeListings || 0}</p>
                           <p className="text-[9px] text-slate-500 font-medium uppercase tracking-wide">{t('agencyDetails:teamMembers.activeListings')}</p>
@@ -3001,7 +2989,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
         {/* Properties Map Section */}
         {agencyProperties.length > 0 && agencyProperties.some(p => p.lat && p.lng) && (
-          <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 mb-8 border border-slate-100">
+          <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100">
             <div className="flex items-center gap-3 mb-6">
               <SoftIcon name="mapGrid" className="w-10 h-10 flex-shrink-0" />
               <div>
@@ -3095,7 +3083,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
 
         {/* Service Area Location Map */}
         {agencyData.lat != null && agencyData.lng != null && !isNaN(agencyData.lat) && !isNaN(agencyData.lng) && !(agencyData.lat === 0 && agencyData.lng === 0) && (
-          <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 mb-8 border border-slate-100">
+          <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100">
             <div className="flex items-center gap-3 mb-6">
               <SoftIcon name="pin" className="w-10 h-10 flex-shrink-0" />
               <div>
@@ -3149,7 +3137,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
         )}
 
         {/* Properties Section with Tab Navigation */}
-        <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-6 md:p-8 border border-slate-100">
+        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100">
           {/* Section Header with Tabs */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-3">
@@ -3678,7 +3666,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
               <button
                 type="button"
                 onClick={handleSaveAgency}
-                className="flex-1 px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 font-medium transition-colors text-sm shadow-lg shadow-primary/25"
+                className="flex-1 px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 font-medium transition-colors text-sm shadow-lg "
               >
                 {t('agencyDetails:editModal.saveChanges')}
               </button>

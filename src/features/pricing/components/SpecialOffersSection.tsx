@@ -51,11 +51,11 @@ const OFFER_COLOR_PRESETS: Record<string, OfferColorPreset> = {
     labelBg: 'bg-amber-500/20 text-amber-300',
     featureCheck: 'text-amber-400',
     countdownText: 'text-amber-400/70',
-    button: 'from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600',
-    badge: 'from-amber-500 to-yellow-500',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-amber-500',
   },
   purple: {
-    cardBg: 'bg-gradient-to-br from-purple-50 to-purple-100/50',
+    cardBg: 'bg-blue-50',
     cardBgSelected: 'bg-purple-100',
     border: 'border-purple-200',
     borderSelected: 'border-purple-400',
@@ -63,11 +63,11 @@ const OFFER_COLOR_PRESETS: Record<string, OfferColorPreset> = {
     labelBg: 'bg-purple-100 text-purple-700',
     featureCheck: 'text-purple-500',
     countdownText: 'text-purple-500',
-    button: 'from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600',
-    badge: 'from-purple-500 to-indigo-500',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-primary',
   },
   cyan: {
-    cardBg: 'bg-gradient-to-br from-cyan-50 to-cyan-100/50',
+    cardBg: 'bg-blue-50',
     cardBgSelected: 'bg-cyan-100',
     border: 'border-cyan-300',
     borderSelected: 'border-cyan-400',
@@ -75,11 +75,11 @@ const OFFER_COLOR_PRESETS: Record<string, OfferColorPreset> = {
     labelBg: 'bg-cyan-100 text-cyan-700',
     featureCheck: 'text-cyan-500',
     countdownText: 'text-cyan-500',
-    button: 'from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600',
-    badge: 'from-cyan-500 to-blue-500',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-primary',
   },
   amber: {
-    cardBg: 'bg-gradient-to-br from-amber-50 to-yellow-100/50',
+    cardBg: 'bg-amber-50',
     cardBgSelected: 'bg-amber-100',
     border: 'border-amber-200',
     borderSelected: 'border-amber-400',
@@ -87,8 +87,8 @@ const OFFER_COLOR_PRESETS: Record<string, OfferColorPreset> = {
     labelBg: 'bg-amber-100 text-amber-700',
     featureCheck: 'text-amber-500',
     countdownText: 'text-amber-500',
-    button: 'from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600',
-    badge: 'from-amber-500 to-orange-500',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-amber-500',
   },
   gray: {
     cardBg: 'bg-gradient-to-br from-gray-100 to-gray-200',
@@ -99,11 +99,11 @@ const OFFER_COLOR_PRESETS: Record<string, OfferColorPreset> = {
     labelBg: 'bg-gray-200 text-gray-700',
     featureCheck: 'text-gray-600',
     countdownText: 'text-gray-500',
-    button: 'from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800',
-    badge: 'from-gray-600 to-gray-700',
+    button: 'bg-primary hover:bg-primary-dark',
+    badge: 'bg-gray-600',
   },
   rose: {
-    cardBg: 'bg-gradient-to-br from-rose-50 to-pink-100/50',
+    cardBg: 'bg-rose-50',
     cardBgSelected: 'bg-rose-100',
     border: 'border-rose-200',
     borderSelected: 'border-rose-400',
@@ -111,8 +111,8 @@ const OFFER_COLOR_PRESETS: Record<string, OfferColorPreset> = {
     labelBg: 'bg-rose-100 text-rose-700',
     featureCheck: 'text-rose-500',
     countdownText: 'text-rose-500',
-    button: 'from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600',
-    badge: 'from-rose-500 to-pink-500',
+    button: 'bg-rose-500 hover:bg-rose-600',
+    badge: 'bg-rose-500',
   },
 };
 
@@ -175,7 +175,6 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
     <Animated variant="fadeInUp" className="max-w-5xl mx-auto mt-12">
       {/* Section Header */}
       <div className="text-center mb-8">
-        <SoftIcon name="bolt" className="w-16 h-16 mx-auto mb-4" />
         <h3 className="text-2xl font-bold text-gray-900">
           {t('pricing:specialOffers.title', 'Special Offers')}
         </h3>
@@ -282,7 +281,7 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
 
               {/* Purchase button */}
               {selectedListing && (
-                <div className="mt-6 flex items-center justify-between p-4 bg-gradient-to-r from-rose-50 to-pink-50 rounded-xl border border-rose-200">
+                <div className="mt-6 flex items-center justify-between p-4 bg-rose-50 rounded-xl border border-rose-200">
                   <div>
                     <p className="text-sm text-gray-600">{t('pricing:listing.promotingLabel', 'Promoting:')} <span className="font-medium text-gray-900">{selectedListing.address}</span></p>
                     <p className="text-lg font-bold text-gray-900">
@@ -291,7 +290,7 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
                   </div>
                   <button
                     onClick={onPurchasePromotion}
-                    className="px-6 py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white rounded-xl font-bold hover:from-rose-600 hover:to-pink-600 transition-all shadow-lg"
+                    className="px-6 py-3 bg-rose-500 hover:bg-rose-600 text-white rounded-xl font-bold transition-all shadow-lg"
                   >
                     {t('pricing:listing.purchase', 'Purchase')}
                   </button>
@@ -315,17 +314,16 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
             <Animated key={offer.id} variant="fadeInUp" delay={index * 100}>
               <div
                 onClick={() => onSelectOffer(offer.id)}
-                className={`relative rounded-3xl p-6 flex flex-col cursor-pointer transition-all duration-300 ${
+                className={`relative rounded-2xl p-6 flex flex-col cursor-pointer transition-all duration-300 ${
                   isSelected
-                    ? `${colors.cardBgSelected} border-2 ${colors.borderSelected} shadow-xl scale-[1.02]`
+                    ? `${colors.cardBgSelected} border-2 ${colors.borderSelected} shadow-md scale-[1.02]`
                     : `${colors.cardBg} border ${colors.border} hover:shadow-lg hover:scale-[1.01]`
                 }`}
               >
                 {/* Badge */}
                 {offer.offerLabel && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className={`inline-flex items-center gap-1 bg-gradient-to-r ${colors.badge} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg`}>
-                      <SoftIcon name="sparkles" className="w-4 h-4" />
+                    <span className={`inline-flex items-center gap-1 ${colors.badge} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg`}>
                       {offer.offerLabel}
                     </span>
                   </div>
@@ -369,7 +367,6 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
                 {/* Countdown */}
                 {timeLeft !== null && timeLeft > 0 && (
                   <div className={`mt-4 flex items-center gap-1.5 text-xs font-semibold ${colors.countdownText}`}>
-                    <SoftIcon name="bolt" className="w-4 h-4" />
                     {timeLeft === 1
                       ? t('pricing:specialOffers.lastDay', 'Last day!')
                       : t('pricing:specialOffers.daysLeft', '{{days}} days left', { days: timeLeft })}
@@ -378,7 +375,7 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = ({
 
                 {/* Select Button */}
                 <button
-                  className={`mt-5 w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r ${colors.button} transition-all shadow-md hover:shadow-lg`}
+                  className={`mt-5 w-full py-3 rounded-xl font-bold text-white ${colors.button} transition-all shadow-md hover:shadow-lg`}
                 >
                   {isSelected
                     ? t('pricing:specialOffers.selected', 'Selected — Choose Listing')

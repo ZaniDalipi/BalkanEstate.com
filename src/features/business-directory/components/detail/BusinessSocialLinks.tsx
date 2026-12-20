@@ -35,7 +35,7 @@ export const BusinessSocialLinks: React.FC<{ social: BusinessListing['socialMedi
                 rel="noopener noreferrer"
                 aria-label={t('detail.openSocial', { network: brand.label, defaultValue: '{{network}} (opens in a new tab)' })}
                 title={brand.label}
-                className={`flex h-11 w-11 items-center justify-center rounded-full shadow-[0_6px_16px_-6px_rgba(15,23,42,0.4)] transition hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${brand.className}`}
+                className={`flex h-11 w-11 items-center justify-center rounded-full shadow-[0_6px_16px_-6px_rgba(15,23,42,0.4)] transition  active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${brand.className}`}
               >
                 <brand.Icon className="h-5 w-5" />
               </a>

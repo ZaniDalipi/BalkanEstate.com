@@ -91,7 +91,7 @@ const MapPropertyPopup: React.FC<MapPropertyPopupProps> = ({ property, onClose, 
 
   return (
     <div
-      className="bg-white rounded-xl shadow-xl border border-gray-100/50 relative"
+      className="bg-white rounded-xl shadow-md border border-gray-100/50 relative"
       style={{ width: 200, maxWidth: '85vw' }}
       onClick={(e) => e.stopPropagation()}
     >
@@ -190,7 +190,7 @@ const MapPropertyPopup: React.FC<MapPropertyPopupProps> = ({ property, onClose, 
             className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8px] font-bold text-white shadow backdrop-blur-sm"
             style={{ backgroundColor: `${PROMOTION_TIER_COLORS[property.promotionTier]}ee` }}
           >
-            <SoftIcon name={PROMOTION_TIER_ICONS[property.promotionTier] ?? 'sparkles'} className="w-4 h-4" />
+            <SoftIcon name={PROMOTION_TIER_ICONS[property.promotionTier] ?? 'star'} className="w-4 h-4" />
           </div>
         )}
 
@@ -245,7 +245,7 @@ const MapPropertyPopup: React.FC<MapPropertyPopupProps> = ({ property, onClose, 
             e.preventDefault();
             onViewDetails();
           }}
-          className="w-full py-1.5 bg-gradient-to-r from-primary to-blue-600 text-white text-[11px] font-semibold rounded-lg hover:shadow-md transition-all"
+          className="w-full py-1.5 bg-primary text-white text-[11px] font-semibold rounded-lg hover:shadow-md transition-all"
         >
           {t('property:viewDetails', 'View Details')}
         </button>

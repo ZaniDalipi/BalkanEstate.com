@@ -86,7 +86,6 @@ const VillaApprovals: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <SoftIcon name="diamond" className="w-7 h-7 flex-shrink-0" />
         <h2 className="text-lg font-bold text-gray-900">{t('admin:villas.title', 'Luxury Villa Approvals')}</h2>
       </div>
       <p className="text-sm text-gray-500 -mt-2">

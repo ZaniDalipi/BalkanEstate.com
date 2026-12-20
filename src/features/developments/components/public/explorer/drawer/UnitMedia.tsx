@@ -46,7 +46,7 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
           <button
             type="button"
             onClick={() => (photos.length ? open({ kind: 'photos', index: 0 }) : open({ kind: 'plan' }))}
-            className="group relative block aspect-[3/2] w-full overflow-hidden rounded-[24px] bg-slate-100 ring-1 ring-slate-900/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="group relative block aspect-[3/2] w-full overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-900/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={t('explorer.drawer.openGallery', 'Open photos')}
           >
             {/* The whole photo, never cropped; its own colours, blurred, fill the frame around it. */}
@@ -62,7 +62,7 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
         </div>
       ) : heroBeside ? null : (
         <div className="px-4">
-          <div className="flex aspect-[3/2] w-full items-center justify-center rounded-[24px] bg-slate-100 text-slate-400">
+          <div className="flex aspect-[3/2] w-full items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
             <Building2 className="h-12 w-12" aria-hidden="true" />
           </div>
         </div>

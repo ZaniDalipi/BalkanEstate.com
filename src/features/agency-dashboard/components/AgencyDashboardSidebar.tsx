@@ -78,7 +78,7 @@ const AgencyDashboardSidebar: React.FC<AgencyDashboardSidebarProps> = ({
           label: t('agencyDashboard:sidebar.agents', 'Agents'),
           icon: <SoftIcon name="users" className="w-6 h-6" />,
           badge: pendingJoinRequests > 0 ? pendingJoinRequests : overview?.totalAgents,
-          badgeColor: pendingJoinRequests > 0 ? 'bg-red-500 animate-pulse' : undefined,
+          badgeColor: pendingJoinRequests > 0 ? 'bg-red-500 ' : undefined,
         },
         {
           id: 'leads',
@@ -187,7 +187,7 @@ const AgencyDashboardSidebar: React.FC<AgencyDashboardSidebarProps> = ({
                     title={collapsed ? item.label : undefined}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all ${
                       activeSection === item.id
-                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+                        ? 'bg-indigo-600 text-white shadow-lg  '
                         : 'text-gray-300 hover:bg-gray-800 hover:text-white'
                     } ${collapsed ? 'justify-center' : ''}`}
                     aria-current={activeSection === item.id ? 'page' : undefined}

@@ -78,25 +78,25 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
       iconBg: 'bg-emerald-100',
       iconColor: 'text-emerald-600',
       button: 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500',
-      gradient: 'from-emerald-500 to-teal-600',
+      gradient: 'bg-emerald-500',
     },
     error: {
       iconBg: 'bg-red-100',
       iconColor: 'text-red-600',
       button: 'bg-red-600 hover:bg-red-700 focus:ring-red-500',
-      gradient: 'from-red-500 to-rose-600',
+      gradient: 'bg-red-500',
     },
     warning: {
       iconBg: 'bg-amber-100',
       iconColor: 'text-amber-600',
       button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
-      gradient: 'from-amber-500 to-orange-600',
+      gradient: 'bg-amber-500',
     },
     info: {
       iconBg: 'bg-blue-100',
       iconColor: 'text-blue-600',
       button: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
-      gradient: 'from-blue-500 to-indigo-600',
+      gradient: 'bg-primary',
     },
   };
 
@@ -122,11 +122,11 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
       aria-describedby="notification-message"
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl max-w-md w-full relative dialog-fit animate-fade-in"
+        className="bg-white rounded-2xl shadow-lg max-w-md w-full relative dialog-fit animate-fade-in"
         onClick={handleContentClick}
       >
         {/* Decorative gradient header */}
-        <div className={`h-1.5 bg-gradient-to-r ${styles.gradient}`} />
+        <div className={`h-1.5 ${styles.gradient}`} />
 
         {/* Close button */}
         <button
@@ -167,7 +167,7 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
             <button
               ref={buttonRef}
               onClick={onClose}
-              className={`px-8 py-3 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 text-white ${styles.button} shadow-lg hover:shadow-xl transform hover:-translate-y-0.5`}
+              className={`px-8 py-3 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 text-white ${styles.button} shadow-lg hover:shadow-md transform `}
             >
               {resolvedButtonLabel}
             </button>

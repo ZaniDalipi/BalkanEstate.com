@@ -17,7 +17,7 @@ export const ShowcaseWaiting: React.FC<ShowcaseWaitingProps> = ({ floor }) => {
   const { t } = useTranslation('developments');
   if (floor.status === 'failed') {
     return (
-      <div role="alert" className="mx-6 flex max-w-sm flex-col items-center gap-3 rounded-3xl bg-white/90 p-6 text-center shadow-md ring-1 ring-black/5">
+      <div role="alert" className="mx-6 flex max-w-sm flex-col items-center gap-3 rounded-2xl bg-white/90 p-6 text-center shadow-md ring-1 ring-black/5">
         <p className="text-sm font-medium text-slate-700">{t('explorer.showcase.floorFailed', 'The floor picture could not be loaded.')}</p>
         <button
           type="button"
@@ -32,7 +32,7 @@ export const ShowcaseWaiting: React.FC<ShowcaseWaitingProps> = ({ floor }) => {
   }
   return (
     <div aria-busy="true" className="flex w-[min(100cqw-3rem,560px)] flex-col items-center gap-3">
-      <Shimmer className="aspect-[3/2] w-full rounded-3xl shadow-sm ring-1 ring-black/5" />
+      <Shimmer className="aspect-[3/2] w-full rounded-2xl shadow-sm ring-1 ring-black/5" />
       <span className="sr-only">{t('explorer.showcase.loading', 'Loading the floor picture…')}</span>
     </div>
   );

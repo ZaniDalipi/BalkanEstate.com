@@ -6,7 +6,7 @@ import {
   UsersIcon,
   HomeIcon,
   BuildingOfficeIcon,
-  SparklesIcon,
+  StarIcon,
   CurrencyEuroIcon,
   EnvelopeIcon,
 } from '@/constants';
@@ -29,7 +29,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ activeSection, onSectionChange }) =
     { id: 'agencies', label: t('admin:sidebar.agencies'), icon: <BuildingOfficeIcon className="w-5 h-5" /> },
     { id: 'pricing', label: t('admin:sidebar.pricing', 'Pricing & Plans'), icon: <CurrencyEuroIcon className="w-5 h-5" /> },
     { id: 'discounts', label: t('admin:sidebar.discountCodes'), icon: <TicketIcon className="w-5 h-5" /> },
-    { id: 'promotionCoupons', label: t('admin:sidebar.promotionCoupons'), icon: <SparklesIcon className="w-5 h-5" /> },
+    { id: 'promotionCoupons', label: t('admin:sidebar.promotionCoupons'), icon: <StarIcon className="w-5 h-5" /> },
   ];
 
   return (

@@ -56,7 +56,7 @@ const MapSearchDock: React.FC<MapSearchDockProps> = ({ shown, children, onReset,
                     animate={dock.animate}
                     exit={dock.exit}
                 >
-                    <div className="pointer-events-auto flex min-h-12 min-w-[18rem] max-w-md flex-1 items-center rounded-full border border-white/70 bg-white/90 p-1 shadow-[0_8px_32px_rgba(15,23,42,0.18)] backdrop-blur-xl">
+                    <div className="pointer-events-auto flex min-h-12 min-w-[18rem] max-w-md flex-1 items-center rounded-full border border-white/70 bg-white/90 p-1 shadow-[0_8px_32px_rgba(15,23,42,0.18)] backdrop-blur-md">
                         {children}
                         <span aria-hidden="true" className="mx-1 h-6 w-px flex-shrink-0 bg-neutral-200" />
                         <button
