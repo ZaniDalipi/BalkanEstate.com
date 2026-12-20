@@ -46,7 +46,7 @@ const TestimonialCard: React.FC<{
             loading="lazy"
           />
         ) : (
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 border-2 border-neutral-100 shadow-sm flex items-center justify-center text-sm font-bold text-slate-600">
+          <div className="w-12 h-12 rounded-full bg-slate-200 border-2 border-neutral-100 shadow-sm flex items-center justify-center text-sm font-bold text-slate-600">
             {initials}
           </div>
         )}

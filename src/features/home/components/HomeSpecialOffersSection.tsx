@@ -71,7 +71,7 @@ const HomeSpecialOffersSection: React.FC<Props> = ({ onNavigate }) => {
   const isDark = (o: PromotionPlan) => (o.cardStyle?.gradientFrom || '').includes('slate');
 
   return (
-    <section className="py-12 sm:py-16 bg-gradient-to-b from-white to-slate-50 overflow-hidden">
+    <section className="py-12 sm:py-16 bg-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-4">
         {/* Header */}
         <motion.div

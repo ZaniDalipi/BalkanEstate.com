@@ -10,9 +10,9 @@ import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 const MEDAL_COLORS = {
-  0: { bg: '#FFD700', text: '#92710A', glow: 'rgba(255, 215, 0, 0.4)', gradient: 'linear-gradient(135deg, #FFD700, #FFC107)' },
-  1: { bg: '#C0C0C0', text: '#5A5A5A', glow: 'rgba(192, 192, 192, 0.4)', gradient: 'linear-gradient(135deg, #C0C0C0, #A8A8A8)' },
-  2: { bg: '#CD7F32', text: '#6B3E1A', glow: 'rgba(205, 127, 50, 0.4)', gradient: 'linear-gradient(135deg, #CD7F32, #B8722E)' },
+  0: { bg: '#FFD700', text: '#92710A', glow: 'rgba(255, 215, 0, 0.4)', gradient: '#FFD700' },
+  1: { bg: '#C0C0C0', text: '#5A5A5A', glow: 'rgba(192, 192, 192, 0.4)', gradient: '#C0C0C0' },
+  2: { bg: '#CD7F32', text: '#6B3E1A', glow: 'rgba(205, 127, 50, 0.4)', gradient: '#CD7F32' },
 } as const;
 
 const PODIUM_HEIGHTS = [240, 300, 200]; // 2nd, 1st, 3rd
@@ -113,7 +113,7 @@ const AgencyPodiumCard: React.FC<{
             height: isChamp ? '80px' : '64px',
             background: agency.coverImage
               ? `url(${optimizeImageUrl(agency.coverImage, { width: 560, quality: 'auto', crop: 'fill' })}) center/cover`
-              : 'linear-gradient(135deg, #0f172a, #1e293b)',
+              : '#0252CD',
             position: 'relative',
           }}
         >
@@ -185,7 +185,7 @@ const AgencyPodiumCard: React.FC<{
           {/* Score pill */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '3px',
-            background: isChamp ? 'linear-gradient(135deg, #FFD700, #FFA500)' : '#f1f5f9',
+            background: isChamp ? '#FFB800' : '#f1f5f9',
             borderRadius: '999px', padding: '2px 10px', marginBottom: '0.4rem',
           }}>
             <span style={{ fontSize: '0.72rem', fontWeight: 800, color: isChamp ? '#92710A' : '#475569' }}>
@@ -288,7 +288,7 @@ const AgencyPodiumCard: React.FC<{
             width: '100%',
             maxWidth: rank === 0 ? '280px' : '230px',
             height: `${podiumHeight}px`,
-            background: `linear-gradient(180deg, ${medal.bg}18 0%, ${medal.bg}06 100%)`,
+            background: `${medal.bg}12`,
             borderRadius: '16px 16px 0 0',
             border: `1px solid ${medal.bg}28`,
             borderBottom: 'none',
@@ -365,7 +365,7 @@ const TopAgenciesSection: React.FC = () => {
   return (
     <section
       style={{
-        background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+        background: '#ffffff',
         padding: '4rem 1rem 0',
       }}
     >
