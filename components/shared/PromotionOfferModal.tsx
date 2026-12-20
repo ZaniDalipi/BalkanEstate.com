@@ -238,10 +238,6 @@ const PromotionOfferModal: React.FC<PromotionOfferModalProps> = ({
                                         <TickIcon />
                                         <span className="text-sm text-neutral-700">{t('common:promotions.features.homepageCarousel')}</span>
                                     </div>
-                                    <div className="flex items-center">
-                                        <TickIcon />
-                                        <span className="text-sm text-neutral-700">{t('common:promotions.features.priorityAlerts')}</span>
-                                    </div>
                                 </div>
 
                                 <div className="space-y-2">
@@ -263,22 +259,19 @@ const PromotionOfferModal: React.FC<PromotionOfferModalProps> = ({
                             <div className="grid grid-cols-3 gap-4 mb-6">
                                 <div className="text-center p-3 bg-neutral-50 rounded-lg">
                                     <ChartBarIcon className="w-6 h-6 text-primary mx-auto mb-1" />
-                                    <span className="block text-lg font-bold text-neutral-800">{t('common:promotions.benefitStats.viewsMultiplier')}</span>
-                                    <span className="text-xs text-neutral-600">{t('common:promotions.benefitStats.moreViews')}</span>
+                                    <span className="block text-sm font-semibold text-neutral-800">{t('common:promotions.benefitStats.moreViews')}</span>
                                 </div>
                                 <div className="text-center p-3 bg-neutral-50 rounded-lg">
                                     <svg className="w-6 h-6 text-green-500 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                                     </svg>
-                                    <span className="block text-lg font-bold text-neutral-800">{t('common:promotions.benefitStats.inquiriesMultiplier')}</span>
-                                    <span className="text-xs text-neutral-600">{t('common:promotions.benefitStats.moreInquiries')}</span>
+                                    <span className="block text-sm font-semibold text-neutral-800">{t('common:promotions.benefitStats.moreInquiries')}</span>
                                 </div>
                                 <div className="text-center p-3 bg-neutral-50 rounded-lg">
                                     <svg className="w-6 h-6 text-amber-500 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
-                                    <span className="block text-lg font-bold text-neutral-800">{t('common:promotions.benefitStats.fasterSalePercent')}</span>
-                                    <span className="text-xs text-neutral-600">{t('common:promotions.benefitStats.fasterSale')}</span>
+                                    <span className="block text-sm font-semibold text-neutral-800">{t('common:promotions.benefitStats.fasterSale')}</span>
                                 </div>
                             </div>
 

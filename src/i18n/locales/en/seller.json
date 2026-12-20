@@ -1073,19 +1073,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Analyzing Your Property...",
-      "whileOurAiWorksLearn": "While our AI works, learn about the",
-      "realEstateMarket": "real estate market",
       "avgPriceM": "Avg. Price/m²",
       "daysToSell": "Days to Sell",
       "yoyGrowth": "YoY Growth",
       "liveMarketDataPoweredBy": "Live market data powered by AI • Updated",
-      "marketTrends": "Market Trends",
       "timeOnMarket": "Time on Market",
       "proTip": "Pro Tip",
-      "successRate": "Success Rate",
       "bestPractice": "Best Practice",
       "yearOverYear": "Year Over Year",
-      "pricingStrategy": "Pricing Strategy"
+      "pricingStrategy": "Pricing Strategy",
+      "typeMarket": "Market",
+      "typeTip": "Tip",
+      "tipPhotos": "Bright, clear photos of every room help buyers picture the home.",
+      "tipTour": "A virtual tour or floor plan answers buyers' questions before they call.",
+      "tipPricing": "Pricing close to similar homes nearby tends to bring inquiries sooner.",
+      "averagePriceIn": "Average price per m² in {{city}}",
+      "averageDaysToSell": "Average days a listing stays on the market in {{city}}",
+      "priceChangeYear": "How prices in {{city}} changed over the last year",
+      "learnAboutCity": "While our AI works, learn about the {{city}} real estate market",
+      "whileAiWorksTips": "While our AI works, here are a few tips for a strong listing."
     },
     "roleSelector": {
       "promotionCoupons": "Promotion Coupons",
@@ -1107,7 +1113,7 @@
     "onboarding": {
       "ai": ".AI",
       "trustedByLeadingAgenciesAcross": "Trusted by leading agencies across the Balkans",
-      "n11Countries50CitiesAi": "11 countries • 50+ cities • AI-powered search • Listings in 10 languages"
+      "n11Countries50CitiesAi": "10 countries • AI-powered search • Listings in 10 languages"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Claim Your Discount!",

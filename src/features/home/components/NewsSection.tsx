@@ -246,7 +246,7 @@ const NewsSection: React.FC = () => {
             </span>
           </h2>
           <p className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base text-slate-500 max-w-2xl mx-auto px-2">
-            {t('news.subtitle', 'AI-curated real estate news from across the region. Click any article to read the full story from the original source.')}
+            {t('news.subtitle', 'Property news from across the region, gathered from local and international sources. Open any story to read it in full at the original source.')}
           </p>
         </motion.div>
 

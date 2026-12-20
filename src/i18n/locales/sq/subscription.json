@@ -36,7 +36,7 @@
         "benefits": {
           "topResults": "Në krye të rezultateve të kërkimit",
           "badge": "Distinktiv i veçantë",
-          "visibility": "2x rritje e dukshmërisë"
+          "visibility": "Më shumë dukshmëri se një shpallje standarde"
         }
       },
       "highlight": {
@@ -48,7 +48,7 @@
         "benefits": {
           "allFeatured": "Të gjitha përfitimet e Veçantë",
           "coloredBg": "Sfond me ngjyrë",
-          "visibility": "3x rritje e dukshmërisë"
+          "visibility": "Më shumë dukshmëri se një shpallje standarde"
         }
       },
       "premium": {
@@ -59,7 +59,7 @@
         "benefits": {
           "allHighlight": "Të gjitha përfitimet e Theksuar",
           "carousel": "Karusel në faqen kryesore",
-          "visibility": "5x rritje e dukshmërisë"
+          "visibility": "Dukshmëria jonë më e lartë"
         }
       }
     },
@@ -335,7 +335,7 @@
       "description": "Vazhdoni të gëzoni dukshmëri të shtuar dhe vendosje në krye të rezultateve të kërkimit.",
       "renewNow": "Rinovoni Tani"
     },
-    "visibilityTip": "Agjencitë e veçanta marrin deri në 5x më shumë dukshmëri dhe shfaqen në krye të rezultateve të kërkimit!"
+    "visibilityTip": "Agjencitë e veçuara marrin një shenjë të veçuar dhe një vend në vitrinën e agjencive të veçuara."
   },
   "featuredDialog": {
     "title": "Abonimi i Agjencisë së Veçantë",

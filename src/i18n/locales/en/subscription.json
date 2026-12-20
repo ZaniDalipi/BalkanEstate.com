@@ -36,7 +36,7 @@
         "benefits": {
           "topResults": "Top of search results",
           "badge": "Featured badge",
-          "visibility": "2x visibility boost"
+          "visibility": "More visibility than a standard listing"
         }
       },
       "highlight": {
@@ -48,7 +48,7 @@
         "benefits": {
           "allFeatured": "All Featured benefits",
           "coloredBg": "Colored background",
-          "visibility": "3x visibility boost"
+          "visibility": "More visibility than a standard listing"
         }
       },
       "premium": {
@@ -59,7 +59,7 @@
         "benefits": {
           "allHighlight": "All Highlight benefits",
           "carousel": "Homepage carousel",
-          "visibility": "5x visibility boost"
+          "visibility": "Our highest visibility"
         }
       }
     },
@@ -333,7 +333,7 @@
       "description": "Continue enjoying enhanced visibility and top placement in search results.",
       "renewNow": "Renew Now"
     },
-    "visibilityTip": "Featured agencies get up to 5x more visibility and appear at the top of search results!"
+    "visibilityTip": "Featured agencies get a featured badge and a place in the featured agencies showcase."
   },
   "featuredDialog": {
     "title": "Featured Agency Subscription",

@@ -531,24 +531,20 @@
     "listingPublished": "Anunț publicat cu succes!",
     "listingNowLive": "Proprietatea dvs. este acum activă și vizibilă pentru cumpărătorii potențiali.",
     "boostYourListing": "Impulsionați-vă anunțul!",
-    "moreViewsDescription": "Obțineți până la <1>de 3 ori mai multe vizualizări</1> cu o promovare recomandată",
+    "moreViewsDescription": "Arată-ți anunțul mai multor cumpărători cu o promovare recomandată",
     "fifteenDayPromotion": "Promovare recomandată de 15 zile",
     "standOutFromCompetition": "Ieșiți în evidență față de concurență",
     "oneTime": "(o singură dată)",
     "features": {
       "featuredBadge": "Insignă „Recomandat“ pe anunț",
       "topPlacement": "Poziție de top în căutare",
-      "homepageCarousel": "Expunere în caruselul paginii principale",
-      "priorityAlerts": "Prioritate în alertele pentru cumpărători"
+      "homepageCarousel": "Expunere în caruselul paginii principale"
     },
     "promoteNowForPrice": "Promovează acum pentru €{{price}}",
     "benefitStats": {
-      "viewsMultiplier": "3x",
       "moreViews": "Mai multe vizualizări",
-      "inquiriesMultiplier": "2x",
       "moreInquiries": "Mai multe solicitări",
-      "fasterSalePercent": "40%",
-      "fasterSale": "Vânzare mai rapidă"
+      "fasterSale": "Ieșiți în Evidență"
     },
     "noThanks": "Nu, mulțumesc, continuă fără promovare",
     "failedToActivate": "Activarea promovării a eșuat",
@@ -578,7 +574,7 @@
     "moreInquiries": "Mai multe solicitări",
     "seriousBuyerContacts": "Atrageți contacte de cumpărători serioși",
     "sellFaster": "Vinde mai rapid",
-    "fasterResults": "Închideți tranzacții cu 40% mai rapid în medie",
+    "fasterResults": "Anunțurile promovate sunt printre primele pe care cumpărătorii le văd în căutare",
     "urgent": "Urgent",
     "upgradeYourPlan": "Faceți upgrade la planul dvs.",
     "showUpgradeOptions": "Afișează opțiunile de upgrade",
@@ -630,7 +626,7 @@
     "buyingProcess": "Procesul de cumpărare (pas cu pas)",
     "completeGuide": "Ghid complet pentru cumpărători străini",
     "ctaButton": "Începe căutarea",
-    "ctaDescription": "Căutați în toate cele 11 țări balcanice cu potrivire bazată pe inteligență artificială. 10 limbi, agenți verificați, evaluări instant.",
+    "ctaDescription": "Caută în toate cele 10 țări balcanice cu potrivire AI, în 10 limbi, cu evaluări instantanee.",
     "ctaTitle": "Sunteți gata să vă găsiți proprietatea?",
     "foreignOwnership": "Proprietate străină",
     "howToBuy": "Cum să cumpărați o proprietate în {{country}}",
@@ -715,7 +711,7 @@
   "goHome": "Mergi la pagina principală",
   "myAccount": "Contul meu",
   "login": "Autentificare",
-  "heroTagline": "Căutare de proprietăți cu AI în 11 țări din Balcani",
+  "heroTagline": "Căutare de proprietăți cu AI în 10 țări din Balcani",
   "weekdays": {
     "mon": "Lun",
     "tue": "Mar",

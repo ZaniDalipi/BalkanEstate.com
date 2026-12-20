@@ -9,6 +9,7 @@ import Footer from './Footer';
 import { API_URL } from '../../src/shared/api/config';
 import { useHowItWorksPrices } from '../../src/shared/query/hooks';
 import { SoftIcon, type SoftIconName } from '../../src/shared/illustrations';
+import PromotionWeeklyPrice from '../../src/features/pricing/components/PromotionWeeklyPrice';
 
 // Helper function to replace placeholders in feature strings with actual product values
 const replacePlaceholdersInFeature = (feature: any, product: any): string => {
@@ -1079,7 +1080,7 @@ const HowItWorksPage: React.FC = () => {
                 {/* Highlight */}
                 <div className="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6">
                   <h4 className="font-semibold text-blue-800 mb-2">{t('howItWorks:listingPromotions.comparison.highlight.title')}</h4>
-                  <p className="text-blue-600 text-sm font-medium mb-4">{t('howItWorks:listingPromotions.comparison.highlight.price')}</p>
+                  <PromotionWeeklyPrice tier="highlight" className="text-blue-600 text-sm font-medium mb-4" />
                   <ul className="space-y-2 text-sm text-neutral-600">
                     {['border', 'position', 'views', 'badge'].map((feature) => (
                       <li key={feature} className="flex items-center gap-2">
@@ -1092,7 +1093,7 @@ const HowItWorksPage: React.FC = () => {
                 {/* Featured */}
                 <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 ring-2 ring-amber-200">
                   <h4 className="font-semibold text-amber-800 mb-2">{t('howItWorks:listingPromotions.comparison.featured.title')}</h4>
-                  <p className="text-amber-600 text-sm font-medium mb-4">{t('howItWorks:listingPromotions.comparison.featured.price')}</p>
+                  <PromotionWeeklyPrice tier="featured" className="text-amber-600 text-sm font-medium mb-4" />
                   <ul className="space-y-2 text-sm text-neutral-600">
                     {['border', 'position', 'views', 'badge', 'homepage'].map((feature) => (
                       <li key={feature} className="flex items-center gap-2">
@@ -1104,11 +1105,10 @@ const HowItWorksPage: React.FC = () => {
                 </div>
                 {/* Premium */}
                 <div className="bg-orange-500 rounded-2xl p-6 text-white relative">
-                  <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full">{t('howItWorks:listingPromotions.comparison.premium.popular')}</span>
-                  <h4 className="font-semibold mb-2">{t('howItWorks:listingPromotions.comparison.premium.title')}</h4>
-                  <p className="text-orange-100 text-sm font-medium mb-4">{t('howItWorks:listingPromotions.comparison.premium.price')}</p>
+                                    <h4 className="font-semibold mb-2">{t('howItWorks:listingPromotions.comparison.premium.title')}</h4>
+                  <PromotionWeeklyPrice tier="premium" className="text-orange-100 text-sm font-medium mb-4" />
                   <ul className="space-y-2 text-sm">
-                    {['border', 'position', 'views', 'badge', 'homepage', 'social'].map((feature) => (
+                    {['border', 'position', 'views', 'badge', 'homepage'].map((feature) => (
                       <li key={feature} className="flex items-center gap-2">
                         <CheckIcon className="w-4 h-4 text-orange-200" />
                         {t(`howItWorks:listingPromotions.comparison.premium.features.${feature}`)}
@@ -1729,8 +1729,7 @@ const HowItWorksPage: React.FC = () => {
                 {[
                   {
                     title: t('howItWorks:sellers.promotions.featured.title'),
-                    price: t('howItWorks:sellers.promotions.featured.price'),
-                    duration: t('howItWorks:sellers.promotions.featured.duration'),
+                    tier: 'featured' as const,
                     color: 'amber',
                     features: [
                       t('howItWorks:sellers.promotions.featured.features.border'),
@@ -1740,20 +1739,17 @@ const HowItWorksPage: React.FC = () => {
                   },
                   {
                     title: t('howItWorks:sellers.promotions.premium.title'),
-                    price: t('howItWorks:sellers.promotions.premium.price'),
-                    duration: t('howItWorks:sellers.promotions.premium.duration'),
+                    tier: 'premium' as const,
                     color: 'orange',
                     features: [
                       t('howItWorks:sellers.promotions.premium.features.badge'),
                       t('howItWorks:sellers.promotions.premium.features.position'),
                       t('howItWorks:sellers.promotions.premium.features.views'),
-                      t('howItWorks:sellers.promotions.premium.features.social'),
                     ],
                   },
                   {
                     title: t('howItWorks:sellers.promotions.highlight.title'),
-                    price: t('howItWorks:sellers.promotions.highlight.price'),
-                    duration: t('howItWorks:sellers.promotions.highlight.duration'),
+                    tier: 'highlight' as const,
                     color: 'blue',
                     features: [
                       t('howItWorks:sellers.promotions.highlight.features.highlight'),
@@ -1766,10 +1762,7 @@ const HowItWorksPage: React.FC = () => {
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="font-semibold text-neutral-800">{promo.title}</h4>
                     </div>
-                    <div className="flex items-baseline gap-1 mb-3">
-                      <span className="text-2xl font-bold text-neutral-800">{promo.price}</span>
-                      <span className="text-sm text-neutral-500">/ {promo.duration}</span>
-                    </div>
+                    <PromotionWeeklyPrice tier={promo.tier} className="text-2xl font-bold text-neutral-800 mb-3" />
                     <ul className="space-y-2">
                       {promo.features.map((f, idx) => (
                         <li key={idx} className="text-sm text-neutral-600 flex items-center gap-2">

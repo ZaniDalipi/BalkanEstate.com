@@ -119,7 +119,7 @@
   "benefits": {
     "moneyBack": "Money-Back Guarantee",
     "moneyBackDesc": "7 days for monthly, 30 days for yearly",
-    "moreViews": "3x More Views",
+    "moreViews": "More Views",
     "moreViewsDesc": "Premium listings get more exposure",
     "instantActivation": "Instant Activation",
     "instantActivationDesc": "Start selling immediately",
@@ -177,21 +177,21 @@
         "description": "Priority in search",
         "topOfSearch": "Top of search",
         "featuredBadge": "Featured badge",
-        "visibility": "2x visibility"
+        "visibility": "More visibility than a standard listing"
       },
       "highlight": {
         "title": "Highlight",
         "description": "Stand out",
         "featuredBenefits": "Featured benefits",
         "coloredHighlight": "Colored highlight",
-        "visibility": "3x visibility"
+        "visibility": "More visibility than a standard listing"
       },
       "premium": {
         "title": "Premium",
         "description": "Homepage featured",
         "highlightBenefits": "Highlight benefits",
         "homepageCarousel": "Homepage carousel",
-        "visibility": "5x visibility"
+        "visibility": "Our highest visibility"
       }
     }
   },
@@ -208,7 +208,7 @@
       "priorityInSearch": "Priority in search results",
       "homepageCarousel": "Homepage agency carousel",
       "featuredBadge": "Featured badge on profile",
-      "boostedVisibility": "Boosted visibility everywhere (3x)",
+      "boostedVisibility": "Boosted visibility everywhere",
       "mapMarker": "Agency marker on property map"
     },
     "needAgency": "Don't have an agency yet?",

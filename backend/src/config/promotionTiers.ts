@@ -35,11 +35,6 @@ export interface PromotionTier {
   prioritySupport: boolean;
   highlightBorder: boolean;
   rotationDisplay: boolean; // For premium rotating display
-  stats: {
-    avgViewIncrease: string;
-    avgInquiryIncrease: string;
-    avgSalePriceIncrease?: string;
-  };
 }
 
 export interface PromotionPricing {
@@ -92,17 +87,13 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
     prioritySupport: false,
     highlightBorder: false,
     rotationDisplay: false,
-    stats: {
-      avgViewIncrease: '0%',
-      avgInquiryIncrease: '0%',
-    },
   },
 
   featured: {
     id: 'featured',
     name: 'Featured Listing',
     tagline: 'Stand out with enhanced visibility',
-    description: 'Get 2x more views with featured placement and image carousel',
+    description: 'Featured placement above standard listings, with an image carousel',
     detailedDescription: 'Featured listings appear above standard listings and are twice as large, displaying 3 beautiful property images in an eye-catching carousel. Your property will stand out in search results and attract significantly more buyer attention. Perfect for competitive markets.',
     features: [
       { name: 'Everything in Standard', description: 'All basic features included', included: true },
@@ -113,7 +104,6 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
       { name: 'Mobile app priority', description: 'Enhanced mobile visibility', included: true },
       { name: 'Weekly performance report', description: 'Track views and engagement', included: true },
       { name: 'Homepage featuring', description: 'Featured on main homepage', included: false },
-      { name: 'Social media promotion', description: 'Promoted on our social channels', included: false },
     ],
     displayMultiplier: 2.0,
     searchPriority: 40,
@@ -127,18 +117,14 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
     prioritySupport: false,
     highlightBorder: false,
     rotationDisplay: false,
-    stats: {
-      avgViewIncrease: '+120%',
-      avgInquiryIncrease: '+85%',
-    },
   },
 
   highlight: {
     id: 'highlight',
     name: 'Highlight Listing',
     tagline: 'Maximum visibility with distinctive highlighting',
-    description: 'Get 3x more views with premium highlighting and auto-refresh',
-    detailedDescription: 'Highlight listings dominate search results with a distinctive colored border and background, making them impossible to miss. Your listing features 3 stunning property images, appears above both standard and featured listings, and automatically refreshes to the top every 3 days. Research shows highlighted properties receive 230% more views and 170% more inquiries. Ideal for premium properties or competitive markets.',
+    description: 'A coloured highlight, placement above Featured, and an automatic refresh every 3 days',
+    detailedDescription: 'Highlight listings stand out in search results with a coloured border and background, show 3 property images, appear above Standard and Featured listings, and are refreshed to the top automatically every 3 days.',
     features: [
       { name: 'Everything in Featured', description: 'All featured benefits included', included: true },
       { name: 'Distinctive highlight border', description: 'Eye-catching colored border', included: true },
@@ -147,9 +133,8 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
       { name: '"Highlight" badge', description: 'Premium highlight badge', included: true },
       { name: 'Priority over Featured', description: 'Appears above featured listings', included: true },
       { name: 'Auto-refresh every 3 days', description: 'Automatically bumped to top', included: true },
-      { name: 'Homepage sidebar feature', description: 'Featured in homepage sidebar', included: true },
-      { name: 'Daily performance report', description: 'Detailed analytics dashboard', included: true },
-      { name: 'Priority customer support', description: 'Fast-track support access', included: false },
+      { name: 'Homepage featured listings', description: 'Can appear in the featured listings on the homepage', included: true },
+      { name: 'Performance analytics', description: 'Track views and engagement', included: true },
     ],
     displayMultiplier: 2.5,
     searchPriority: 70,
@@ -164,31 +149,21 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
     prioritySupport: false,
     highlightBorder: true,
     rotationDisplay: false,
-    stats: {
-      avgViewIncrease: '+230%',
-      avgInquiryIncrease: '+170%',
-      avgSalePriceIncrease: '+2%',
-    },
   },
 
   premium: {
     id: 'premium',
     name: 'Premium Premiere',
-    tagline: 'Ultimate exposure - Top of search, always',
-    description: 'The ultimate promotion package with guaranteed top placement',
-    detailedDescription: 'Premium Premiere is our highest level of exposure, giving your property unmatched visibility. Your listing is displayed at the very top of all search results in a giant, unmissable format with rotating banner display. It\'s featured prominently on our homepage, promoted across our social media channels to thousands of followers, and included in our email newsletter sent to over 50,000 active buyers. You\'ll also receive priority customer support and comprehensive marketing materials. Limited availability to maintain exclusivity (maximum 10% of listings in your area). Based on industry data, Premium listings achieve 350% more views, 240% more inquiries, and sell for an average of 3-5% more.',
+    tagline: 'Our highest exposure, at the top of search',
+    description: 'Our highest promotion: placed above every other tier and first in line for the homepage',
+    detailedDescription: 'Premium Premiere is our highest level of exposure. Your listing is placed above every other tier in search results, shown in the largest format, and first in line for the featured listings on the homepage.',
     features: [
       { name: 'Everything in Highlight', description: 'All highlight benefits included', included: true },
       { name: '3x largest display size', description: 'Giant, unmissable listing', included: true },
-      { name: 'Always at top of search', description: 'Guaranteed top placement', included: true },
-      { name: 'Rotating banner display', description: 'Premium rotating showcase', included: true },
+      { name: 'Top of search', description: 'Placed above every other tier', included: true },
       { name: '3-image premium carousel', description: 'High-quality image showcase', included: true },
       { name: '"Premium" badge', description: 'Exclusive premium badge', included: true },
-      { name: 'Homepage hero section', description: 'Featured in main hero banner', included: true },
-      { name: 'Social media promotion', description: 'Posted on Facebook, Instagram, Twitter', included: true },
-      { name: 'Email newsletter feature', description: 'Sent to 50,000+ subscribers', included: true },
-      { name: 'Priority customer support', description: 'Dedicated support agent', included: true },
-      { name: 'Professional marketing materials', description: 'Custom social media graphics', included: true },
+      { name: 'Homepage featured listings', description: 'First in line for the featured listings on the homepage', included: true },
       { name: 'Real-time analytics dashboard', description: 'Comprehensive performance tracking', included: true },
     ],
     displayMultiplier: 3.0,
@@ -198,16 +173,11 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
     showImageCarousel: true,
     maxImages: 3,
     homepageFeatured: true,
-    socialMediaPromotion: true,
-    emailNewsletterInclusion: true,
-    prioritySupport: true,
+    socialMediaPromotion: false,
+    emailNewsletterInclusion: false,
+    prioritySupport: false,
     highlightBorder: true,
     rotationDisplay: true,
-    stats: {
-      avgViewIncrease: '+350%',
-      avgInquiryIncrease: '+240%',
-      avgSalePriceIncrease: '+3-5%',
-    },
   },
 
   urgent: {
@@ -215,11 +185,10 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
     name: 'Urgent',
     tagline: 'Signal urgency to motivated buyers',
     description: 'Add an urgent badge to create immediate action',
-    detailedDescription: 'The Urgent modifier adds a prominent red "URGENT" badge to your listing, signaling to buyers that immediate action is needed. This psychological trigger significantly increases engagement rates and attracts serious, motivated buyers. Can be combined with any promotion tier for maximum impact.',
+    detailedDescription: 'The Urgent modifier adds a prominent red "URGENT" badge to your listing, telling buyers the sale is time-sensitive. It can be combined with any promotion tier.',
     features: [
       { name: 'Urgent badge', description: 'Prominent red urgent indicator', included: true },
-      { name: 'Increased click-through rate', description: 'Urgency drives action', included: true },
-      { name: 'Attracts motivated buyers', description: 'Serious buyers respond to urgency', included: true },
+            { name: 'Attracts motivated buyers', description: 'Serious buyers respond to urgency', included: true },
       { name: 'Combines with any tier', description: 'Add to Featured, Highlight, or Premium', included: true },
     ],
     displayMultiplier: 1.0,
@@ -234,10 +203,6 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
     prioritySupport: false,
     highlightBorder: false,
     rotationDisplay: false,
-    stats: {
-      avgViewIncrease: '+25%',
-      avgInquiryIncrease: '+35%',
-    },
   },
 };
 

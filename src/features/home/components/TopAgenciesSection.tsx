@@ -391,7 +391,7 @@ const TopAgenciesSection: React.FC = () => {
         >
           <SoftIcon name="building" className="w-5 h-5" />
           <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#0252CD', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-            {t('topAgencies.badge', 'Agencies of the Month')}
+            {t('topAgencies.badge', 'Top Agencies')}
           </span>
         </div>
         <h2
@@ -406,7 +406,7 @@ const TopAgenciesSection: React.FC = () => {
           {t('topAgencies.title', 'Leading Real Estate Agencies')}
         </h2>
         <p style={{ fontSize: 'clamp(0.8rem, 2vw, 0.95rem)', color: '#64748b', maxWidth: '500px', margin: '0 auto' }}>
-          {t('topAgencies.subtitle', 'Top-performing agencies with the most listings, agents, and client trust')}
+          {t('topAgencies.subtitle', 'Ranked by listings, team size and years in business')}
         </p>
       </div>
 

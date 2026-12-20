@@ -1072,19 +1072,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Po analizojmë pronën tuaj...",
-      "whileOurAiWorksLearn": "Ndërsa AI jonë punon, mësoni rreth tregut",
-      "realEstateMarket": "të pasurive të paluajtshme",
       "avgPriceM": "Çmimi mesatar/m²",
       "daysToSell": "Ditë deri në shitje",
       "yoyGrowth": "Rritja vjetore",
       "liveMarketDataPoweredBy": "Të dhëna tregu në kohë reale me AI • Përditësuar",
-      "marketTrends": "Tendencat e tregut",
       "timeOnMarket": "Koha në treg",
       "proTip": "Këshillë profesionale",
-      "successRate": "Shkalla e suksesit",
       "bestPractice": "Praktika më e mirë",
       "yearOverYear": "Vit pas viti",
-      "pricingStrategy": "Strategjia e çmimit"
+      "pricingStrategy": "Strategjia e çmimit",
+      "typeMarket": "Tregu",
+      "typeTip": "Këshillë",
+      "tipPhotos": "Fotot e ndritshme dhe të qarta të çdo dhome i ndihmojnë blerësit ta përfytyrojnë shtëpinë.",
+      "tipTour": "Një tur virtual ose plan kati u përgjigjet pyetjeve të blerësve para se të telefonojnë.",
+      "tipPricing": "Një çmim afër shtëpive të ngjashme në zonë zakonisht sjell pyetje më shpejt.",
+      "averagePriceIn": "Çmimi mesatar për m² në {{city}}",
+      "averageDaysToSell": "Ditët mesatare që një shpallje qëndron në treg në {{city}}",
+      "priceChangeYear": "Si ndryshuan çmimet në {{city}} gjatë vitit të fundit",
+      "learnAboutCity": "Ndërsa AI punon, mësoni për tregun e pasurive të paluajtshme në {{city}}",
+      "whileAiWorksTips": "Ndërsa AI punon, ja disa këshilla për një shpallje të fortë."
     },
     "roleSelector": {
       "promotionCoupons": "Kupona promovimi",
@@ -1105,7 +1111,7 @@
     },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Besuar nga agjencitë kryesore në të gjithë Ballkanin",
-      "n11Countries50CitiesAi": "11 vende • 50+ qytete • kërkim me AI • lista në 10 gjuhë"
+      "n11Countries50CitiesAi": "10 vende • kërkim me AI • lista në 10 gjuhë"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Merrni zbritjen tuaj!",

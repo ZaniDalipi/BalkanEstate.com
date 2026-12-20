@@ -380,7 +380,7 @@ const TopAgentsSection: React.FC = () => {
           marginBottom: '0.75rem',
         }}>
           <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#92710A', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-            {t('topAgents.badge', 'Top Agents of the Week')}
+            {t('topAgents.badge', 'Top Agents')}
           </span>
         </div>
 
@@ -393,7 +393,7 @@ const TopAgentsSection: React.FC = () => {
         </h2>
 
         <p style={{ fontSize: 'clamp(0.8rem, 2vw, 0.95rem)', color: '#64748b', maxWidth: '500px', margin: '0 auto' }}>
-          {t('topAgents.subtitle', 'Ranked by sales, ratings, and client satisfaction this week')}
+          {t('topAgents.subtitle', 'Ranked by client ratings, sales, active listings and reviews')}
         </p>
       </div>
 

@@ -212,7 +212,7 @@ const ListingPromotionSection: React.FC<ListingPromotionSectionProps> = ({
               <span className="text-purple-500">✓</span> {t('pricing:listing.tiers.featured.featuredBadge', 'Featured badge')}
             </li>
             <li className="flex items-center gap-2 text-sm text-gray-700">
-              <span className="text-purple-500">✓</span> {t('pricing:listing.tiers.featured.visibility', '2x visibility')}
+              <span className="text-purple-500">✓</span> {t('pricing:listing.tiers.featured.visibility', 'More visibility than a standard listing')}
             </li>
           </ul>
         </div>
@@ -246,7 +246,7 @@ const ListingPromotionSection: React.FC<ListingPromotionSectionProps> = ({
               <span className="text-cyan-500">✓</span> {t('pricing:listing.tiers.highlight.coloredHighlight', 'Colored highlight')}
             </li>
             <li className="flex items-center gap-2 text-sm text-gray-700">
-              <span className="text-cyan-500">✓</span> {t('pricing:listing.tiers.highlight.visibility', '3x visibility')}
+              <span className="text-cyan-500">✓</span> {t('pricing:listing.tiers.highlight.visibility', 'More visibility than a standard listing')}
             </li>
           </ul>
         </div>
@@ -275,7 +275,7 @@ const ListingPromotionSection: React.FC<ListingPromotionSectionProps> = ({
               <span className="text-amber-500">✓</span> {t('pricing:listing.tiers.premium.homepageCarousel', 'Homepage carousel')}
             </li>
             <li className="flex items-center gap-2 text-sm text-gray-700">
-              <span className="text-amber-500">✓</span> {t('pricing:listing.tiers.premium.visibility', '5x visibility')}
+              <span className="text-amber-500">✓</span> {t('pricing:listing.tiers.premium.visibility', 'Our highest visibility')}
             </li>
           </ul>
         </div>

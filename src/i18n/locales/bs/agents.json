@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Pronađite Agente za Nekretnine na Balkanu",
-    "description": "Pregledajte {{count}}+ verificiranih agenata za nekretnine širom Srbije, Crne Gore, Hrvatske i Balkana. Pronađite pouzdane profesionalce koji će Vam pomoći da kupite ili prodate nekretninu."
+    "description": "Pregledajte {{count}}+ agenata za nekretnine širom Srbije, Crne Gore, Hrvatske i Balkana. Pronađite pouzdane profesionalce koji će Vam pomoći da kupite ili prodate nekretninu."
   },
   "loading": "Učitavanje agenata...",
   "hero": {
@@ -12,7 +12,7 @@
   },
   "search": {
     "title": "Pronađite Vašeg Idealnog Agenta",
-    "subtitle": "Pretražite {{count}}+ verificiranih profesionalaca širom Balkana",
+    "subtitle": "Pretražite {{count}}+ profesionalaca širom Balkana",
     "tabs": {
       "location": "Lokacija",
       "name": "Ime Agenta",
@@ -980,7 +980,7 @@
   },
   "seo": {
     "agentTitle": "{{name}} - Agent za nekretnine u {{location}}",
-    "agentDescription": "{{name}} je verifikovani agent za nekretnine u {{location}} na BalkanEstateAI. Prodanih nekretnina: {{sales}}, aktivnih oglasa: {{listings}}. Kontaktirajte danas."
+    "agentDescription": "{{name}} je agent za nekretnine u {{location}} na BalkanEstateAI. Prodanih nekretnina: {{sales}}, aktivnih oglasa: {{listings}}. Kontaktirajte danas."
   },
   "agencyCreation": {
     "steps": {

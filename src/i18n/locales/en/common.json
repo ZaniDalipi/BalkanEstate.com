@@ -534,24 +534,20 @@
     "listingPublished": "Listing Published Successfully!",
     "listingNowLive": "Your property is now live and visible to potential buyers.",
     "boostYourListing": "Boost Your Listing!",
-    "moreViewsDescription": "Get up to <1>3x more views</1> with a featured promotion",
+    "moreViewsDescription": "Put your listing in front of more buyers with a featured promotion",
     "fifteenDayPromotion": "15-Day Featured Promotion",
     "standOutFromCompetition": "Stand out from the competition",
     "oneTime": "(one-time)",
     "features": {
       "featuredBadge": "Featured badge on listing",
       "topPlacement": "Top placement in search",
-      "homepageCarousel": "Homepage carousel exposure",
-      "priorityAlerts": "Priority in buyer alerts"
+      "homepageCarousel": "Homepage carousel exposure"
     },
     "promoteNowForPrice": "Promote Now for €{{price}}",
     "benefitStats": {
-      "viewsMultiplier": "3x",
       "moreViews": "More Views",
-      "inquiriesMultiplier": "2x",
       "moreInquiries": "More Inquiries",
-      "fasterSalePercent": "40%",
-      "fasterSale": "Faster Sale"
+      "fasterSale": "Stand Out"
     },
     "noThanks": "No thanks, continue without promotion",
     "failedToActivate": "Failed to activate promotion",
@@ -581,7 +577,7 @@
     "moreInquiries": "More Inquiries",
     "seriousBuyerContacts": "Attract serious buyer contacts",
     "sellFaster": "Sell Faster",
-    "fasterResults": "Close deals 40% faster on average",
+    "fasterResults": "Promoted listings are among the first buyers see in search",
     "urgent": "Urgent",
     "upgradeYourPlan": "Upgrade Your Plan",
     "showUpgradeOptions": "Show upgrade options",
@@ -643,7 +639,7 @@
     "residencyInfo": "Residency Through Property",
     "topCities": "Top Cities for Property",
     "ctaTitle": "Ready to Find Your Property?",
-    "ctaDescription": "Search across all 11 Balkan countries with AI-powered matching. 10 languages, verified agents, instant valuations.",
+    "ctaDescription": "Search all 10 Balkan countries with AI-powered matching, in 10 languages, with instant valuations.",
     "ctaButton": "Start Searching",
     "readGuide": "Read the guide →",
     "lastUpdated": "Last updated",
@@ -720,7 +716,7 @@
   "goHome": "Go Home",
   "myAccount": "My Account",
   "login": "Login",
-  "heroTagline": "AI-powered property search across 11 Balkan countries",
+  "heroTagline": "AI-powered property search across 10 Balkan countries",
   "weekdays": {
     "mon": "Mon",
     "tue": "Tue",

@@ -1072,19 +1072,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Αναλύουμε το ακίνητό σας...",
-      "whileOurAiWorksLearn": "Όσο η AI μας δουλεύει, μάθετε για την αγορά",
-      "realEstateMarket": "ακινήτων",
       "avgPriceM": "Μέση τιμή/m²",
       "daysToSell": "Ημέρες έως την πώληση",
       "yoyGrowth": "Ετήσια ανάπτυξη",
       "liveMarketDataPoweredBy": "Ζωντανά δεδομένα αγοράς με AI • Ενημερώθηκε",
-      "marketTrends": "Τάσεις αγοράς",
       "timeOnMarket": "Χρόνος στην αγορά",
       "proTip": "Επαγγελματική συμβουλή",
-      "successRate": "Ποσοστό επιτυχίας",
       "bestPractice": "Βέλτιστη πρακτική",
       "yearOverYear": "Σε ετήσια βάση",
-      "pricingStrategy": "Στρατηγική τιμολόγησης"
+      "pricingStrategy": "Στρατηγική τιμολόγησης",
+      "typeMarket": "Αγορά",
+      "typeTip": "Συμβουλή",
+      "tipPhotos": "Φωτεινές, καθαρές φωτογραφίες από κάθε δωμάτιο βοηθούν τους αγοραστές να φανταστούν το σπίτι.",
+      "tipTour": "Μια εικονική περιήγηση ή κάτοψη απαντά στις ερωτήσεις των αγοραστών πριν τηλεφωνήσουν.",
+      "tipPricing": "Μια τιμή κοντά σε παρόμοια ακίνητα της περιοχής συνήθως φέρνει ερωτήματα νωρίτερα.",
+      "averagePriceIn": "Μέση τιμή ανά m² σε {{city}}",
+      "averageDaysToSell": "Μέσος αριθμός ημερών που μια αγγελία μένει στην αγορά σε {{city}}",
+      "priceChangeYear": "Πώς άλλαξαν οι τιμές σε {{city}} τον τελευταίο χρόνο",
+      "learnAboutCity": "Όσο δουλεύει το AI, μάθετε για την αγορά ακινήτων σε {{city}}",
+      "whileAiWorksTips": "Όσο δουλεύει το AI, ορίστε μερικές συμβουλές για μια δυνατή αγγελία."
     },
     "roleSelector": {
       "promotionCoupons": "Κουπόνια προώθησης",
@@ -1105,7 +1111,7 @@
     },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Μας εμπιστεύονται κορυφαία γραφεία σε όλα τα Βαλκάνια",
-      "n11Countries50CitiesAi": "11 χώρες • 50+ πόλεις • αναζήτηση AI • αγγελίες σε 10 γλώσσες"
+      "n11Countries50CitiesAi": "10 χώρες • αναζήτηση AI • αγγελίες σε 10 γλώσσες"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Διεκδικήστε την έκπτωσή σας!",

@@ -531,24 +531,20 @@
     "listingPublished": "Oglas je uspješno objavljen!",
     "listingNowLive": "Vaša nekretnina je sada aktivna i vidljiva potencijalnim kupcima.",
     "boostYourListing": "Pojačajte svoj oglas!",
-    "moreViewsDescription": "Ostvarite do <1>3x više pregleda</1> uz istaknutu promociju",
+    "moreViewsDescription": "Pokažite svoj oglas većem broju kupaca uz istaknutu promociju",
     "fifteenDayPromotion": "15-dnevna istaknuta promocija",
     "standOutFromCompetition": "Istaknite se od konkurencije",
     "oneTime": "(jednokratno)",
     "features": {
       "featuredBadge": "Oznaka „Istaknuto“ na oglasu",
       "topPlacement": "Vrhunska pozicija u pretrazi",
-      "homepageCarousel": "Prikaz u karuselu na početnoj stranici",
-      "priorityAlerts": "Prioritet u obavještenjima kupcima"
+      "homepageCarousel": "Prikaz u karuselu na početnoj stranici"
     },
     "promoteNowForPrice": "Promoviši sada za €{{price}}",
     "benefitStats": {
-      "viewsMultiplier": "3x",
       "moreViews": "Više pregleda",
-      "inquiriesMultiplier": "2x",
       "moreInquiries": "Više upita",
-      "fasterSalePercent": "40%",
-      "fasterSale": "Brža prodaja"
+      "fasterSale": "Izdvojite se"
     },
     "noThanks": "Ne hvala, nastavi bez promocije",
     "failedToActivate": "Aktivacija promocije nije uspjela",
@@ -578,7 +574,7 @@
     "moreInquiries": "Više upita",
     "seriousBuyerContacts": "Privucite kontakte ozbiljnih kupaca",
     "sellFaster": "Prodaj brže",
-    "fasterResults": "Zaključite poslove u prosjeku 40% brže",
+    "fasterResults": "Promovisani oglasi su među prvima koje kupci vide u pretrazi",
     "urgent": "Hitno",
     "upgradeYourPlan": "Nadogradite svoj plan",
     "showUpgradeOptions": "Prikaži opcije nadogradnje",
@@ -630,7 +626,7 @@
     "buyingProcess": "Proces kupovine (korak po korak)",
     "completeGuide": "Kompletan vodič za strane kupce",
     "ctaButton": "Počni pretragu",
-    "ctaDescription": "Pretražujte svih 11 balkanskih zemalja uz uparivanje pokretano vještačkom inteligencijom. 10 jezika, provjereni agenti, trenutne procjene.",
+    "ctaDescription": "Pretražujte svih 10 balkanskih zemalja uz AI pretragu, na 10 jezika, s trenutnim procjenama.",
     "ctaTitle": "Spremni da pronađete svoju nekretninu?",
     "foreignOwnership": "Strano vlasništvo",
     "howToBuy": "Kako kupiti nekretninu u {{country}}",
@@ -715,7 +711,7 @@
   "goHome": "Idi na početnu",
   "myAccount": "Moj račun",
   "login": "Prijava",
-  "heroTagline": "Pretraga nekretnina uz AI u 11 balkanskih zemalja",
+  "heroTagline": "Pretraga nekretnina uz AI u 10 balkanskih zemalja",
   "weekdays": {
     "mon": "Pon",
     "tue": "Uto",

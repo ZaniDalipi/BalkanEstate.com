@@ -71,7 +71,7 @@
       },
       "agents": {
         "name": "Agenti",
-        "desc": "Pronađite verificirane agente za nekretnine"
+        "desc": "Pronađite agente za nekretnine"
       },
       "agencies": {
         "name": "Agencije",
@@ -426,44 +426,39 @@
       },
       "highlight": {
         "title": "Osvjetljeno",
-        "price": "€10 / 7 dana",
         "features": {
           "border": "Plavi obrub osvjetljenja",
           "position": "Bolje rangiranje u pretraživanju",
-          "views": "2x više pregleda",
+          "views": "Više vidljivosti od standardnog oglasa",
           "badge": "Značka osvjetljenja"
         }
       },
       "featured": {
         "title": "Istaknuto",
-        "price": "€15 / 7 dana",
         "features": {
           "border": "Zlatni obrub i sjaj",
           "position": "Vrh rezultata pretraživanja",
-          "views": "3x više pregleda",
+          "views": "Više vidljivosti od standardnog oglasa",
           "badge": "Značka isticanja",
           "homepage": "Vidljivost na početnoj stranici"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25 / 7 dana",
-        "popular": "NAJPOPULARNIJE",
         "features": {
           "border": "Premium vatreni efekt",
           "position": "Prioritetno pozicioniranje",
-          "views": "5x više pregleda",
+          "views": "Naša najveća vidljivost",
           "badge": "Premium vatrena značka",
-          "homepage": "Istaknuto na početnoj stranici",
-          "social": "Promocija na društvenim mrežama"
+          "homepage": "Istaknuto na početnoj stranici"
         }
       }
     },
     "benefits": {
       "title": "Zašto Promovirati Svoj Oglas?",
       "faster": {
-        "title": "Prodajte Brže",
-        "desc": "Promovirani oglasi se prodaju u prosjeku 60% brže od standardnih oglasa"
+        "title": "Budite Primijećeni Ranije",
+        "desc": "Promovirani oglasi među prvima su koje kupci vide u pretraživanju"
       },
       "visibility": {
         "title": "Maksimalna Vidljivost",
@@ -484,12 +479,12 @@
     "subtitle": "Dobijte više vidljivosti i potencijalnih klijenata s istaknutim oglasom agencije",
     "benefits": {
       "visibility": {
-        "title": "5x Više Vidljivosti",
+        "title": "Više Vidljivosti",
         "desc": "Istaknute agencije se prominentno pojavljuju na stranici agencija s istaknutim položajem"
       },
       "badge": {
         "title": "Premium Značka",
-        "desc": "Istaknite se s verificiranom istaknutom značkom koja gradi povjerenje s klijentima"
+        "desc": "Istaknite se značkom na profilu agencije"
       },
       "priority": {
         "title": "Prioritetan Oglas",
@@ -497,7 +492,7 @@
       },
       "leads": {
         "title": "Više Kvalificiranih Potencijalnih Klijenata",
-        "desc": "Kupci aktivno traže istaknute agencije zbog njihove pouzdanosti"
+        "desc": "Kupci koji pregledavaju agencije vide vašu u izlogu istaknutih"
       },
       "branding": {
         "title": "Poboljšani Branding",
@@ -524,11 +519,11 @@
       }
     },
     "stats": {
-      "title": "Statistike Istaknute Agencije",
-      "views": "5x više pregleda profila",
-      "inquiries": "3x više upita",
-      "trust": "Viša ocjena povjerenja klijenata",
-      "retention": "Bolja retencija agenata"
+      "title": "Što Dobivate",
+      "views": "Značka istaknute agencije",
+      "inquiries": "Mjesto u izlogu",
+      "trust": "Karusel na početnoj stranici",
+      "retention": "Analitika Agencije"
     }
   },
   "agencies": {
@@ -689,7 +684,7 @@
       },
       "agentProfiles": {
         "title": "Profili Agenata",
-        "desc": "Pregledajte verificirane agente i agencije kako biste pronašli pouzdane profesionalce"
+        "desc": "Pregledajte profile agenata i agencija, s ocjenama i recenzijama, i pronađite pravog stručnjaka"
       }
     },
     "journey": {
@@ -788,33 +783,29 @@
       "title": "Povećajte Vidljivost Svog Oglasa",
       "featured": {
         "title": "Istaknuto",
-        "price": "€15",
         "duration": "7 dana",
         "features": {
           "border": "Zlatni obrub",
           "position": "Vrh rezultata pretraživanja",
-          "views": "3x više pregleda"
+          "views": "Više vidljivosti od standardnog oglasa"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25",
         "duration": "7 dana",
         "features": {
           "badge": "Vatrena značka",
           "position": "Premium pozicioniranje",
-          "views": "5x više pregleda",
-          "social": "Istaknuto na društvenim mrežama"
+          "views": "Naša najveća vidljivost"
         }
       },
       "highlight": {
         "title": "Osvjetljenje",
-        "price": "€10",
         "duration": "7 dana",
         "features": {
           "highlight": "Plavo osvjetljenje",
           "position": "Ističe se na listama",
-          "views": "2x više pregleda"
+          "views": "Više vidljivosti od standardnog oglasa"
         }
       }
     },

@@ -34,7 +34,7 @@
         "subtitle": "Priority in search",
         "feature1": "Top of search",
         "feature2": "Featured badge",
-        "feature3": "2x visibility"
+        "feature3": "More visibility than a standard listing"
       },
       "highlight": {
         "title": "Highlight",
@@ -42,14 +42,14 @@
         "popular": "Popular",
         "feature1": "Featured benefits",
         "feature2": "Colored highlight",
-        "feature3": "3x visibility"
+        "feature3": "More visibility than a standard listing"
       },
       "premium": {
         "title": "Premium",
         "subtitle": "Homepage featured",
         "feature1": "Highlight benefits",
         "feature2": "Homepage carousel",
-        "feature3": "5x visibility"
+        "feature3": "Our highest visibility"
       },
       "duration": "7-90 days",
       "howItWorks": "How it works:",

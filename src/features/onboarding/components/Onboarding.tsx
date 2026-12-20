@@ -137,7 +137,7 @@ const Onboarding: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-neutral-500 max-w-md mx-auto font-light">
-              {t('common:heroTagline', 'AI-powered property search across 11 Balkan countries')}
+              {t('common:heroTagline', 'AI-powered property search across 10 Balkan countries')}
             </p>
           </div>
 
@@ -320,7 +320,7 @@ const Onboarding: React.FC = () => {
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
             }`}
           >
-            {t('seller:ui.onboarding.n11Countries50CitiesAi', '11 countries • 50+ cities • AI-powered search • Listings in 10 languages')}
+            {t('seller:ui.onboarding.n11Countries50CitiesAi', '10 countries • AI-powered search • Listings in 10 languages')}
           </p>
         </div>
       </div>
