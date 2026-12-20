@@ -946,5 +946,9 @@
   "formats": {
     "date": "dd/mm/vvvv",
     "time": "oo:mm"
+  },
+  "rotateDevice": {
+    "title": "Ktheni telefonin në vertikal",
+    "body": "BalkanEstate funksionon në modalitetin vertikal në telefona. Rrotulloni telefonin për të vazhduar."
   }
 }

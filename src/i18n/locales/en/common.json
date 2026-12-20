@@ -966,5 +966,9 @@
   "formats": {
     "date": "dd/mm/yyyy",
     "time": "hh:mm"
+  },
+  "rotateDevice": {
+    "title": "Turn your phone upright",
+    "body": "BalkanEstate works in portrait mode on phones. Rotate your phone to keep going."
   }
 }
