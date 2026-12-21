@@ -96,7 +96,7 @@ describe('validateListing', () => {
         expect(errors).toEqual({});
     });
 
-    it('requires floors but not elevator info for apartments', () => {
+    it('requires the floor but not the floor count or elevator info for apartments', () => {
         const errors = validateListing({
             ...completeListing,
             listingData: {
@@ -106,9 +106,25 @@ describe('validateListing', () => {
                 hasElevator: undefined,
             },
         }, t);
-        expect(errors.totalFloors).toBeDefined();
         expect(errors.floorNumber).toBeDefined();
+        expect(errors.totalFloors).toBeUndefined();
         expect(errors.hasElevator).toBeUndefined();
+    });
+
+    it('publishes an apartment that gives only its floor (e.g. imported "3rd floor")', () => {
+        const errors = validateListing({
+            ...completeListing,
+            listingData: { ...completeListing.listingData, floorNumber: 3, totalFloors: 0 },
+        }, t);
+        expect(errors).toEqual({});
+    });
+
+    it('publishes a house without a floor count', () => {
+        const errors = validateListing({
+            ...completeListing,
+            listingData: { ...completeListing.listingData, propertyType: 'house', floorNumber: 0, totalFloors: 0 },
+        }, t);
+        expect(errors.totalFloors).toBeUndefined();
     });
 
     it('rejects a floor above the building height', () => {
