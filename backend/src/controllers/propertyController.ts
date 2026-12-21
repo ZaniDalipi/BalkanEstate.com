@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { searchConditions, searchSort } from '../services/propertyListing/searchConditions';
+import { searchConditions, searchSort } from '../modules/properties';
 import { parseEventSearch } from '../services/listingEvents/eventSearchFilters';
 import { parseAuctionField } from '../services/auction/auctionRules';
 import { refreshEventDates } from '../services/listingEvents/listingEventDates';

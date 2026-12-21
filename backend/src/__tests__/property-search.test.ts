@@ -3,7 +3,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import Property from '../models/Property';
 import propertyRoutes from '../routes/propertyRoutes';
-import { searchConditions } from '../services/propertyListing/searchConditions';
+import { searchConditions } from '../modules/properties';
 
 const app = express().use('/api/properties', propertyRoutes);
 

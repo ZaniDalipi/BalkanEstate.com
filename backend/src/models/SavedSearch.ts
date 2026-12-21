@@ -33,6 +33,9 @@ export interface IFilters {
   hasAirConditioning: boolean | null;
   hasPool: boolean | null;
   petsAllowed: boolean | null;
+  /** Absent on searches saved before they existed. */
+  has360Tour?: boolean | null;
+  orientation?: string;
   minFloorNumber: number | null;
   maxFloorNumber: number | null;
   maxDistanceToCenter: number | null;

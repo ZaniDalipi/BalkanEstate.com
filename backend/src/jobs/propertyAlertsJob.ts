@@ -12,6 +12,7 @@ import Property, { IProperty } from '../models/Property';
 import SavedSearch, { IFilters } from '../models/SavedSearch';
 import { cronLogger } from '../utils/logger';
 import { normalizeConstructionStatus } from '../utils/constructionStatus';
+import { matchesCountry } from '../modules/properties';
 import Favorite from '../models/Favorite';
 import PropertyAlert from '../models/PropertyAlert';
 import PriceHistory from '../models/PriceHistory';
@@ -99,7 +100,11 @@ export function propertyMatchesFilters(property: IProperty, filters: IFilters): 
   if (filters.maxSqft && property.sqft > filters.maxSqft) return false;
 
   // Country
-  if (filters.country && filters.country !== 'all' && property.country !== filters.country) return false;
+  if (!matchesCountry(property.country, filters.country)) return false;
+
+  // Seller. Same reading as the search page: only the agent role is an agent.
+  if (filters.sellerType === 'agent' && property.createdAsRole !== 'agent') return false;
+  if (filters.sellerType === 'private' && property.createdAsRole === 'agent') return false;
 
   // Property type
   if (filters.propertyType && filters.propertyType !== 'any' && property.propertyType !== filters.propertyType) return false;
@@ -117,6 +122,7 @@ export function propertyMatchesFilters(property: IProperty, filters: IFilters): 
   if (filters.condition && filters.condition !== 'any' && property.condition !== filters.condition) return false;
   if (filters.viewType && filters.viewType !== 'any' && property.viewType !== filters.viewType) return false;
   if (filters.energyRating && filters.energyRating !== 'any' && property.energyRating !== filters.energyRating) return false;
+  if (filters.orientation && filters.orientation !== 'any' && property.orientation !== filters.orientation) return false;
 
   // Boolean amenities
   // A balcony may be ticked or only counted; terraces and basements are counted.
@@ -129,6 +135,8 @@ export function propertyMatchesFilters(property: IProperty, filters: IFilters): 
   if (filters.hasAirConditioning === true && !property.hasAirConditioning) return false;
   if (filters.hasPool === true && !property.hasPool) return false;
   if (filters.petsAllowed === true && !property.petsAllowed) return false;
+
+  if (filters.has360Tour === true && !property.hasVirtualTour360) return false;
 
   // Floor number
   if (filters.minFloorNumber && property.floorNumber && property.floorNumber < filters.minFloorNumber) return false;
