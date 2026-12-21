@@ -7,9 +7,14 @@ Nothing described under "Plan" is built, except the interim work listed at the e
 
 Installed: React 18.3, React Router 7.18, TanStack Query 5.90, Zustand 5.0, Vite 6.4, Vitest 4.1;
 Express 5.2, Mongoose 8.24, express-validator 7.3. **nuqs and Zod are not installed on either side.**
-There is no `FEATURE_MODULE_GUIDE.md` in the repository. The rules in force are `CLAUDE.md` and
-`ARCHITECTURE.md` (feature slices: `api / components / hooks / utils`). Two features already use the
-layered form in the brief: `balkan-explorer` and `valuation` (backend: `modules/valuation`).
+`FEATURE_MODULE_GUIDE.md` is not on `main` or here; it is on `refactor/modular-architecture`, together with
+`DEPENDENCY_RULES.md`, the decision records and the lint rules that enforce them. This plan follows those
+(section 5). They were read from commit `1ff6a6da`; that branch has not been merged into this one.
+
+**That branch has already restructured these pages**: `search`, `rental`, `villas`, `saved`, `properties`, `agents`,
+`agencies`, `business-directory`, `developments` and `map` are layered there, and the search page hook is split.
+Its own notes record as *not done*: writing filters back to the URL, and moving `searchPageState` out of
+`AppContext`. The table and findings below describe `main`; findings 4, 5 and 8 are partly or wholly solved there.
 
 | Search | Where committed filters live | In the URL | Where filtering happens |
 |---|---|---|---|
@@ -84,7 +89,7 @@ repeat with `explain()` on a production copy before relying on the numbers.
 | 3 | **Requests are debounced on the criteria, not on the URL.** | nuqs documents that its URL throttling does not limit client-side fetching |
 | 4 | **Keep the public names** `q`, `country`, `propertyType`, `beds`, `minPrice`…, not `minBedrooms` or `type`. `city` and `destination` are still read, and rewritten to `q`. | Existing links and the API already use them |
 | 5 | **Keep `/search`, `/rentals`, `/villas` for filtering.** Landing pages stay filter-free and link into them. | Landing pages are the indexed set; filters on them would create endless near-duplicates |
-| 6 | **Zod on the backend only.** nuqs parsers validate the URL in the browser. | Avoids two validators for the same thing in the bundle |
+| 6 | **No Zod: `express-validator` on the backend, nuqs parsers in the browser.** This departs from the brief. | Rule B7 names `express-validator`, which is already installed and used |
 | 7 | **Push** a history entry for a chosen filter, search or sort; **replace** for map moves, sliders and clean-up. | Back should undo a choice, not a pan |
 | 8 | **Map area as `bbox=west,south,east,north`**, rounded; the API keeps named edges. | Order as in GeoJSON |
 | 9 | **REST GET, MongoDB, no new search engine.** | The measurements do not call for one |
@@ -109,9 +114,22 @@ flowchart LR
   builder --> mongo[(MongoDB)]
 ```
 
-`shared/` never imports a feature. Existing folder conventions stay (`api / components / hooks / utils`); the
-`domain / data / presentation` split is used only where a feature has enough logic to need it. `shared/search`
-already holds the text engine, so URL helpers go in `shared/search/url`. No universal criteria type.
+Rules taken from `refactor/modular-architecture`:
+
+| Rule | What it means for search |
+|---|---|
+| Layers `domain / data / presentation / tests`, only where needed | Criteria and URL rules in `domain/`, requests and `<feature>Keys.ts` in `data/`, nuqs and query hooks in `presentation/hooks/` |
+| F1, F2: other features only through `index.ts`, `*.page.ts`, `*.lazy.ts`; no cycles | Rent and Villas use search code through the search index |
+| F3: `shared` is domain-free | Only generic parsers (ranges, lists, map box) go in `shared`; property filters never do |
+| F4: one HTTP path; F5: server data only in Query | No raw `fetch`, no copies in Context or state |
+| F7: search filters live in the URL | Same as decision 1. The guide's older note, "filters in `useState`", gives way to it |
+| Domain is pure | nuqs parsers import React code, so they stay out of `domain/` |
+| Backend `modules/<m>/{domain,application,infrastructure,presentation}`; only the repository touches models | Search becomes `modules/properties`, with the condition builder internal to it |
+| B2, B7: `handle` + `AppError`; a `validate(...)` chain on every route | Limits, sort names and ranges are checked at the route |
+| Contracts frozen; characterization tests first | Existing API parameters and responses stay; tests are written on the old code before each move |
+| `npm run check:boundaries` and `npm run lint` | Run in every phase |
+
+The target architecture there says "no new runtime dependency". nuqs is one, so it needs its own decision record.
 
 ## 6. Plan
 
@@ -127,6 +145,10 @@ already holds the text engine, so URL helpers go in `shared/search/url`. No univ
 
 Recommended change to the order: **fix finding 1 first**, as its own small change. It is live and independent.
 
+**Where to build it.** Recommended: on top of `refactor/modular-architecture`, once it is merged into `main`.
+Building phases 1–4 on today's `main` would rewrite files that branch has moved and split, and one of the two would
+have to be redone. The alerts fix (finding 1) is one small function, unchanged there, and can go first either way.
+
 ## 7. Risks
 
 - **Text search.** The browser forgives typos and spellings (`Becici`/`Bečići`); MongoDB's text index does not.
@@ -141,6 +163,7 @@ Recommended change to the order: **fix finding 1 first**, as its own small chang
 
 Built before this plan was requested. It fixes the reported problem on Buy and is replaced in phases 1–2 where noted.
 
+- *Placed by the old layout: it moves to `domain/`, `data/` and `presentation/hooks/` when ported.*
 - `src/features/search/url/`: filters written to and read from the URL. *It mirrors state, so it does not meet
   decision 1; nuqs replaces it.*
 - `backend/src/services/propertyListing/searchConditions.ts`: filters and map area applied by the database. *Kept.*
