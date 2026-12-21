@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { renderHook, act } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { initialFilters, type Filters } from '@/types';
-import { useSearchUrlSync } from './useSearchUrlSync';
+import { useSearchUrlSync } from '../presentation/hooks/useSearchUrlSync';
 
 const useHarness = (start: Filters) => {
     const [filters, setFilters] = useState(start);

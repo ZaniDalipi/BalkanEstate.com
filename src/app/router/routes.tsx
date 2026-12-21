@@ -14,6 +14,7 @@
  */
 
 import React, { lazy } from 'react';
+import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
 import { createBrowserRouter, useParams, type RouteObject } from 'react-router-dom';
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
 import type { RouteHandle } from './useRouteView';
@@ -222,7 +223,8 @@ export function appRoutes(shell: React.ReactNode): RouteObject[] {
   return [
     {
       path: '/',
-      element: shell,
+      // Lets pages read and write their query string with nuqs.
+      element: <NuqsAdapter>{shell}</NuqsAdapter>,
       errorElement: <RouteErrorPage />,
       children: [
         { index: true, element: <LanguageRedirect /> },

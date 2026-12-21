@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { onRouteChange, replaceQueryString } from '@/src/app/router/navigation';
 import type { Filters } from '@/types';
-import { filtersFromSearch, hasSearchParams, searchFromFilters } from './searchUrl';
+import { filtersFromSearch, hasSearchParams, searchFromFilters } from '../../domain/searchCriteria';
 
 const onSearchPage = () => /\/search\/?$/.test(window.location.pathname);
 

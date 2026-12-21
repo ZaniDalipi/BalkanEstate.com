@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { getProperties, propertyKeys } from '@/src/features/properties/api';
 import { mergeById } from '@/utils/propertyUtils';
 import type { Filters, Property } from '@/types';
-import { extraSearchParams, searchArea, serverSearchFilters } from './serverSearchFilters';
+import { extraSearchParams, searchArea, serverSearchFilters } from '../../domain/databaseSearch';
 
 const NONE: Property[] = [];
 /** Per request, so an answer costs the same however many listings exist. */

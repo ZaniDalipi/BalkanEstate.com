@@ -107,7 +107,7 @@ flowchart LR
   query --> http[shared/api/httpClient]
   url --> sharedurl[shared/search/url]
   query --> sharedgeo[shared/geo]
-  http --> validate[Express: Zod validation]
+  http --> validate[Express: express-validator]
   validate --> usecase[property search service]
   usecase --> builder[searchConditions]
   alerts[alerts job] --> builder
@@ -129,7 +129,7 @@ Rules taken from `refactor/modular-architecture`:
 | Contracts frozen; characterization tests first | Existing API parameters and responses stay; tests are written on the old code before each move |
 | `npm run check:boundaries` and `npm run lint` | Run in every phase |
 
-The target architecture there says "no new runtime dependency". nuqs is one, so it needs its own decision record.
+The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0001-nuqs.md) records the exception.
 
 ## 6. Plan
 
@@ -139,21 +139,29 @@ The target architecture there says "no new runtime dependency". nuqs is one, so 
 | 2 Buy | URL-owned filters, one query, cancellation, no 3,000 load, `useSearchPage` split | Link, reload, Back, language and mobile sheet pass end to end |
 | 3 Map | `bbox`, results per area, server clusters when zoomed out | No request during a drag; dense areas show true counts |
 | 4 Rent, Villas, residences, agents, agencies, businesses | One at a time, each its own change | Same checks per page |
-| 5 Backend | Zod validation, limit caps, search service out of the controller, anchored or text search for directories | `explain()` recorded for each representative search |
+| 5 Backend | `express-validator` chains, limit caps, search service out of the controller, anchored or text search for directories | `explain()` recorded for each representative search |
 | 6 Saved searches, SEO | Versioned criteria, shared matching with alerts, restore to a URL | An alert and a search return the same listings |
 | 7 Clean-up | Remove duplicate state, functions and types; docs and decision records | Type check, tests and build pass |
 
-Recommended change to the order: **fix finding 1 first**, as its own small change. It is live and independent.
+### Progress
 
-**Where to build it.** Recommended: on top of `refactor/modular-architecture`, once it is merged into `main`.
-Building phases 1–4 on today's `main` would rewrite files that branch has moved and split, and one of the two would
-have to be redone. The alerts fix (finding 1) is one small function, unchanged there, and can go first either way.
+- **Finding 1 (alerts): fixed.** Country is compared through `backend/src/modules/properties`. Seller type, 360° tour
+  and orientation, which alerts ignored, now count too. Still different from the search page: amenities, price per m²,
+  price-change, open-house and auction filters are ignored by alerts, and typed text must appear exactly (Phase 6).
+- **Phase 1: done.** nuqs and its adapter; `domain/searchCriteria` and `domain/databaseSearch`; `useSearchCriteria`;
+  request keys that ignore filters the page applies itself; a test that keeps `domain/` pure.
+  Shared parsers wait for a second page that needs them (Phase 4).
+  `useSearchCriteria` is tested but no page uses it yet: Buy moves to it in Phase 2.
+
+**Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
+`refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
+villas folders when the two meet.
 
 ## 7. Risks
 
 - **Text search.** The browser forgives typos and spellings (`Becici`/`Bečići`); MongoDB's text index does not.
   Moving it needs folded text stored on each listing, with a backfill. Until then text narrows only loaded listings.
-- **Alerts will start sending** once finding 1 is fixed. Expect a rise in email volume.
+- **Alerts will start sending** once the fix for finding 1 is deployed. Expect a rise in email volume.
 - **Indexes.** Creating and dropping them on production is a manual step (`POST /api/admin/sync-property-schema`
   runs `syncIndexes`, which also **drops** any index not in the code). Check the list first.
 - **Zoomed-out map.** Until server clusters exist, an area with more than 500 matches shows the first 500.
@@ -163,10 +171,9 @@ have to be redone. The alerts fix (finding 1) is one small function, unchanged t
 
 Built before this plan was requested. It fixes the reported problem on Buy and is replaced in phases 1–2 where noted.
 
-- *Placed by the old layout: it moves to `domain/`, `data/` and `presentation/hooks/` when ported.*
-- `src/features/search/url/`: filters written to and read from the URL. *It mirrors state, so it does not meet
-  decision 1; nuqs replaces it.*
-- `backend/src/services/propertyListing/searchConditions.ts`: filters and map area applied by the database. *Kept.*
+- `src/features/search/{domain,presentation}`: filters written to and read from the URL. *`useSearchUrlSync` mirrors
+  state, so it does not meet decision 1; `useSearchCriteria` replaces it in Phase 2.*
+- `backend/src/modules/properties/domain/searchConditions.ts`: filters and map area applied by the database. *Kept.*
 - Two search indexes, replacing the single-field `lat` and `lng` ones. *Kept.*
 - Still present: the first load of 3,000 listings, and one request with default filters before a link's filters apply.
 

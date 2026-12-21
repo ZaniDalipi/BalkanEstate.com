@@ -1,4 +1,4 @@
-import type { Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/property.types';
 
 /** Number and choice filters the properties API reads under the same name. */
 const SERVER_KEYS = [
@@ -7,11 +7,23 @@ const SERVER_KEYS = [
     'furnishing', 'heatingType', 'condition', 'viewType', 'energyRating', 'orientation', 'constructionStatus',
 ] as const satisfies readonly (keyof Filters)[];
 
+/** Every filter that changes what the database answers. */
+const DATABASE_KEYS = [
+    ...SERVER_KEYS,
+    'country', 'propertyType', 'sellerType', 'sortBy', 'has360Tour', 'hasDiscount', 'hasPriceIncrease',
+    'minPrice', 'maxPrice', 'beds', 'baths', 'livingRooms', 'minSqft', 'maxSqft', 'minPricePerSqm', 'maxPricePerSqm',
+    'maxDaysListed', 'hasOpenHouse', 'openHouseWeekend', 'openHouseThisWeek', 'hasAuction', 'auctionWithinDays',
+] as const satisfies readonly (keyof Filters)[];
+
 /**
- * What to ask the database for. The typed text stays out: the page matches it
- * more forgivingly (typos, spellings) than the database would.
+ * What to ask the database for. Filters the page applies itself (typed text,
+ * balcony, pool, amenities) are left at their default, so changing one of them
+ * asks nothing new and is answered from the cache.
  */
-export const serverSearchFilters = (filters: Filters): Filters => ({ ...filters, query: '', listingType: 'sale' });
+export function serverSearchFilters(filters: Filters): Filters {
+    const chosen = DATABASE_KEYS.flatMap((key) => (filters[key] === null || filters[key] === undefined ? [] : [[key, filters[key]]]));
+    return { ...initialFilters, ...(Object.fromEntries(chosen) as Partial<Filters>), listingType: 'sale' };
+}
 
 /** The filters `getProperties` does not send by itself, as query parameters. */
 export function extraSearchParams(filters: Filters): Record<string, string> {

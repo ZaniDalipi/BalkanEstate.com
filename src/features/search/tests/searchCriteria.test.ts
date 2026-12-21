@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { initialFilters } from '@/types';
-import { filtersFromSearch, hasSearchParams, searchFromFilters } from './searchUrl';
-import { extraSearchParams, searchArea, serverSearchFilters } from './serverSearchFilters';
+import { initialFilters, type Filters } from '@/types';
+import { filtersFromSearch, hasSearchParams, searchFromFilters } from '../domain/searchCriteria';
+import { extraSearchParams, searchArea, serverSearchFilters } from '../domain/databaseSearch';
 
 describe('search URL', () => {
     it('writes only the filters that were changed', () => {
@@ -18,9 +18,14 @@ describe('search URL', () => {
             maxPrice: 300000,
             hasPool: true,
             furnishing: 'furnished' as const,
-            amenities: ['parking', 'gym'],
+            amenities: ['gym', 'parking'],
         };
         expect(filtersFromSearch(searchFromFilters(filters))).toEqual(filters);
+    });
+
+    it('gives the same link whatever order amenities were picked in', () => {
+        const link = (amenities: string[]) => searchFromFilters({ ...initialFilters, amenities });
+        expect(link(['parking', 'gym'])).toBe(link(['gym', 'parking']));
     });
 
     it('drops values that do not parse', () => {
@@ -45,6 +50,15 @@ describe('database search', () => {
         const filters = { ...initialFilters, beds: 5, query: 'Budva', furnishing: 'furnished' as const, maxBeds: 6 };
         expect(serverSearchFilters(filters)).toMatchObject({ beds: 5, query: '', listingType: 'sale' });
         expect(extraSearchParams(filters)).toEqual({ furnishing: 'furnished', maxBeds: '6' });
+    });
+
+    it('asks the same question whatever the page filters itself', () => {
+        const asked = serverSearchFilters({ ...initialFilters, beds: 2 });
+        const more = { ...initialFilters, beds: 2, query: 'Budva', hasPool: true, hasBalcony: true, amenities: ['gym'] };
+        expect(serverSearchFilters(more)).toEqual(asked);
+        // Older saved searches lack the newer fields.
+        const { hasAuction: _a, saleStatus: _s, ...older } = { ...initialFilters, beds: 2 };
+        expect(serverSearchFilters(older as Filters)).toEqual(asked);
     });
 
     it('covers the map view and stays the same for a small pan', () => {

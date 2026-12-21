@@ -5,10 +5,9 @@
  * the same names the properties API uses. The URL is untrusted input: a value
  * that does not parse is dropped, never passed on.
  */
-import { initialFilters, type Filters } from '@/types';
-import { BALKAN_COUNTRIES, normalizeCountryKey } from '@/constants/countries';
-import { isPropertyTypeFilter } from '@/shared/types/property.types';
-import { CONSTRUCTION_STATUSES } from '@/shared/property/construction';
+import { initialFilters, isPropertyTypeFilter, type Filters } from '@/src/shared/types/property.types';
+import { BALKAN_COUNTRIES, normalizeCountryKey } from '@/src/shared/geo/countries';
+import { CONSTRUCTION_STATUSES } from '@/src/shared/property/construction';
 
 /** Reads one URL value; `undefined` means "not usable, leave the default". */
 type Read<T> = (raw: string) => T | undefined;
@@ -22,9 +21,10 @@ const num: Read<number> = (raw) => {
 };
 const bool: Read<boolean> = (raw) => (raw === 'true' ? true : raw === 'false' ? false : undefined);
 const oneOf = <T extends string>(...values: T[]): Read<T> => (raw) => values.find((v) => v === raw);
-const text: Read<string> = (raw) => raw.trim().slice(0, MAX_TEXT) || undefined;
+/** The typed text, trimmed and bounded. */
+export const readText: Read<string> = (raw) => raw.trim().slice(0, MAX_TEXT) || undefined;
 
-type UrlKey = Exclude<keyof Filters, 'query' | 'listingType'>;
+export type UrlKey = Exclude<keyof Filters, 'query' | 'listingType'>;
 
 /** Every filter but the two handled apart; a new filter fails to type-check until added. */
 const READERS: { [K in UrlKey]-?: Read<NonNullable<Filters[K]>> } = {
@@ -88,9 +88,22 @@ const READERS: { [K in UrlKey]-?: Read<NonNullable<Filters[K]>> } = {
     },
 };
 
-const URL_KEYS = Object.keys(READERS) as UrlKey[];
+export const URL_KEYS = Object.keys(READERS) as UrlKey[];
 /** `q` is the typed text; `city` is the older spelling that links still use. */
 const TEXT_PARAMS = ['q', 'city'];
+
+/** One raw URL value of a filter; null when it is not usable. */
+export const readFilter = (key: UrlKey, raw: string): NonNullable<Filters[UrlKey]> | null => READERS[key](raw) ?? null;
+
+/** A filter's URL text; null when it is at its default, so the link stays short. */
+export function writeFilter(key: UrlKey, value: Filters[UrlKey]): string | null {
+    // Unset in older saved searches and 'any' both mean "no filter".
+    if (value === null || value === undefined || value === 'any' || value === initialFilters[key]) return null;
+    // Sorted, so the same choices always give the same link.
+    if (Array.isArray(value)) return value.length > 0 ? [...value].sort().join(',') : null;
+    if (key === 'requireKnownDistances' && value === false) return null;
+    return String(value);
+}
 
 /** True when the URL says anything about what to search for. */
 export function hasSearchParams(search: string): boolean {
@@ -105,10 +118,10 @@ export function filtersFromSearch(search: string): Filters {
     for (const key of URL_KEYS) {
         const raw = params.get(key);
         if (raw === null) continue;
-        const value = READERS[key](raw);
-        if (value !== undefined) found[key] = value;
+        const value = readFilter(key, raw);
+        if (value !== null) found[key] = value;
     }
-    const query = text(params.get('q') ?? params.get('city') ?? '') ?? '';
+    const query = readText(params.get('q') ?? params.get('city') ?? '') ?? '';
     return { ...initialFilters, ...(found as Partial<Filters>), query };
 }
 
@@ -124,16 +137,8 @@ export function searchFromFilters(filters: Filters, current = ''): string {
     if (query) params.set('q', query);
 
     for (const key of URL_KEYS) {
-        const value = filters[key];
-        if (value === null || value === undefined || value === initialFilters[key]) continue;
-        // Unset in older saved searches and 'any' both mean "no filter".
-        if (value === 'any' || (key === 'saleStatus' && value === 'available')) continue;
-        if (Array.isArray(value)) {
-            if (value.length > 0) params.set(key, value.join(','));
-            continue;
-        }
-        if (key === 'requireKnownDistances' && value === false) continue;
-        params.set(key, String(value));
+        const value = writeFilter(key, filters[key]);
+        if (value !== null) params.set(key, value);
     }
     return params.toString();
 }
