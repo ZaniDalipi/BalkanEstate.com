@@ -14,7 +14,6 @@ import PropertyImage, { getPropertyImageSources } from '@/src/components/ui/Prop
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { getSellerDisplayName, getSellerRoleLabel } from '@/shared/utils/seller';
 import SellerAvatar from '@/shared/components/property/SellerAvatar';
-import ExternalSourceBadge from '@/features/properties/components/ExternalSourceBadge';
 import EventRibbon from '@/src/features/listing-events/components/EventRibbon';
 import { canonicalPlaceName } from '@/shared/geo';
 import { resolveConstruction } from '@/shared/property/construction';
@@ -544,11 +543,6 @@ const PropertyCardInner = memo<PropertyCardInnerProps>(({
               <div className="bg-purple-500/85 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full flex items-center gap-1">
                 <span>360°</span>
               </div>
-            )}
-
-            {/* External-source badge for ingested listings */}
-            {property.source && (
-              <ExternalSourceBadge source={property.source} sourceUrl={property.sourceUrl} />
             )}
           </div>
 

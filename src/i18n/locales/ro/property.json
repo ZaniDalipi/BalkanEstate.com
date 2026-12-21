@@ -918,8 +918,6 @@
   },
   "viewDetails": "Vezi detalii",
   "source": {
-    "listedOn": "Publicat pe {{source}}",
-    "viewOriginalOn": "Vezi anunțul original pe {{site}}",
     "viewOriginalListing": "Vezi anunțul original"
   },
   "inquiry": {

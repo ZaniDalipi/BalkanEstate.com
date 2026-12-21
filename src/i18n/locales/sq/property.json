@@ -917,8 +917,6 @@
   },
   "viewDetails": "Shiko detajet",
   "source": {
-    "listedOn": "Publikuar në {{source}}",
-    "viewOriginalOn": "Shiko njoftimin origjinal në {{site}}",
     "viewOriginalListing": "Shiko njoftimin origjinal"
   },
   "inquiry": {

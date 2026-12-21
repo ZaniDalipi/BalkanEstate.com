@@ -918,8 +918,6 @@
   },
   "viewDetails": "Pogledaj detalje",
   "source": {
-    "listedOn": "Objavljeno na {{source}}",
-    "viewOriginalOn": "Pogledaj izvorni oglas na {{site}}",
     "viewOriginalListing": "Pogledaj izvorni oglas"
   },
   "inquiry": {

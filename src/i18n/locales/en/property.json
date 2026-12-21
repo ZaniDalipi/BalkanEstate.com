@@ -917,8 +917,6 @@
   },
   "viewDetails": "View Details",
   "source": {
-    "listedOn": "Listed on {{source}}",
-    "viewOriginalOn": "View original listing on {{site}}",
     "viewOriginalListing": "View original listing"
   },
   "inquiry": {

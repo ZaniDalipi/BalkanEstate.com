@@ -46,7 +46,8 @@ import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
 import PromotionModal from '@/src/features/promotions/components/PromotionModal';
 import ScheduleViewingModal from '@/src/features/rental/components/ScheduleViewingModal';
 import ListingEventBanner from '@/src/features/listing-events/components/ListingEventBanner';
-import ExternalSourceBadge from '@/src/features/properties/components/ExternalSourceBadge';
+import OriginalListingLink from '@/src/features/properties/components/OriginalListingLink';
+import { originalListingUrl } from '@/src/features/properties/utils/originalListingUrl';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { getSellerDisplayName, getSellerRoleLabel } from '@/src/shared/utils/seller';
 import { buildMapFocusTarget, resolveMapDestination } from '@/shared/map/mapDestination';
@@ -1101,9 +1102,9 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
           <div className="lg:col-span-2 space-y-6 sm:space-y-8 lg:space-y-10 min-w-0">
 
             {/* External-source attribution: shown above PropertyInfo when this listing was imported from a third-party site */}
-            {property.source && (
+            {originalListingUrl(property.sourceUrl) && (
               <div className="px-4 lg:px-0 animate-slide-up" style={{ animationDelay: '40ms' }}>
-                <ExternalSourceBadge source={property.source} sourceUrl={property.sourceUrl} variant="link" />
+                <OriginalListingLink sourceUrl={property.sourceUrl} />
               </div>
             )}
 
