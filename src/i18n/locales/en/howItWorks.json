@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Agent Subscription Coupons",
-        "desc": "Generate coupon codes that give agents a FREE yearly Pro subscription when they join your agency. Each agent gets 20 listings/month."
+        "desc": "Generate coupon codes that give agents a FREE yearly Pro subscription when they join your agency."
       }
     }
   },
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "How do agency coupon codes work?",
-      "answer": "Agency owners can generate up to 5 coupon codes. When an agent redeems a code, they get a free yearly Pro subscription (20 listings/month) and join that agency."
+      "answer": "Agency owners can generate up to 5 coupon codes. When an agent redeems a code, they get a free yearly Pro subscription and join that agency."
     },
     "q3": {
       "question": "Can I switch from independent agent to agency agent?",

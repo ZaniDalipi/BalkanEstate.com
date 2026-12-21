@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Cupoane de Abonament pentru Agenți",
-        "desc": "Generează coduri de cupon care oferă agenților un abonament Pro anual GRATUIT când se alătură agenției tale. Fiecare agent primește 20 anunțuri/lună."
+        "desc": "Generează coduri de cupon care oferă agenților un abonament Pro anual GRATUIT când se alătură agenției tale."
       }
     }
   },
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "Cum funcționează codurile de cupon pentru agenții?",
-      "answer": "Proprietarii de agenții pot genera până la 5 coduri de cupon. Când un agent valorifică un cod, primește un abonament Pro anual gratuit (20 anunțuri/lună) și se alătură acelei agenții."
+      "answer": "Proprietarii de agenții pot genera până la 5 coduri de cupon. Când un agent valorifică un cod, primește un abonament Pro anual gratuit și se alătură acelei agenții."
     },
     "q3": {
       "question": "Pot trece de la agent independent la agent de agenție?",

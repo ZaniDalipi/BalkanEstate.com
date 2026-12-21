@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Kuponi Pretplate za Agente",
-        "desc": "Generirajte kodove kupona koji agentima daju BESPLATNU godišnju Pro pretplatu kada se pridruže vašoj agenciji. Svaki agent dobiva 20 oglasa/mjesec."
+        "desc": "Generirajte kodove kupona koji agentima daju BESPLATNU godišnju Pro pretplatu kada se pridruže vašoj agenciji."
       }
     }
   },
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "Kako funkcioniraju kodovi kupona agencije?",
-      "answer": "Vlasnici agencija mogu generirati do 5 kodova kupona. Kada agent iskoristi kod, dobiva besplatnu godišnju Pro pretplatu (20 oglasa/mjesec) i pridružuje se toj agenciji."
+      "answer": "Vlasnici agencija mogu generirati do 5 kodova kupona. Kada agent iskoristi kod, dobiva besplatnu godišnju Pro pretplatu i pridružuje se toj agenciji."
     },
     "q3": {
       "question": "Mogu li se prebaciti iz neovisnog agenta u agenta agencije?",

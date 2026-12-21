@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Kuponat e Abonimit të Agjentëve",
-        "desc": "Gjeneroni kode kuponash që u japin agjentëve një abonim FALAS vjetor Pro kur bashkohen me agjencinë tuaj. Çdo agjent merr 20 listime/muaj."
+        "desc": "Gjeneroni kode kuponash që u japin agjentëve një abonim FALAS vjetor Pro kur bashkohen me agjencinë tuaj."
       }
     }
   },
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "Si funksionojnë kodet e kuponave të agjencisë?",
-      "answer": "Pronarët e agjencive mund të gjenerojnë deri në 5 kode kuponash. Kur një agjent shpërblen një kod, ata marrin një abonim vjetor Pro falas (20 listime/muaj) dhe bashkohen me atë agjenci."
+      "answer": "Pronarët e agjencive mund të gjenerojnë deri në 5 kode kuponash. Kur një agjent shpërblen një kod, ata marrin një abonim vjetor Pro falas dhe bashkohen me atë agjenci."
     },
     "q3": {
       "question": "A mund të kaloj nga agjent i pavarur në agjent të agjencisë?",
