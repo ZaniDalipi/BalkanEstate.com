@@ -918,8 +918,9 @@
   },
   "viewDetails": "Погледај детаље",
   "source": {
-    "viewOriginal": "Погледај на {{source}}",
-    "listedOn": "Објављено на {{source}}"
+    "listedOn": "Објављено на {{source}}",
+    "viewOriginalOn": "Погледај оригинални оглас на {{site}}",
+    "viewOriginalListing": "Погледај оригинални оглас"
   },
   "inquiry": {
     "nameRequired": "Име је обавезно",

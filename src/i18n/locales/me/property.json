@@ -677,8 +677,9 @@
   },
   "source": {
     "listedOn": "Objavljeno na {{source}}",
-    "viewOriginal": "Pogledaj na {{source}}",
-    "importedAt": "Uvezeno {{date}}"
+    "importedAt": "Uvezeno {{date}}",
+    "viewOriginalOn": "Pogledaj originalni oglas na {{site}}",
+    "viewOriginalListing": "Pogledaj originalni oglas"
   },
   "imageViewer": {
     "annotate": {

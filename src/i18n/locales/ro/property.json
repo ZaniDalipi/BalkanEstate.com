@@ -918,8 +918,9 @@
   },
   "viewDetails": "Vezi detalii",
   "source": {
-    "viewOriginal": "Vezi pe {{source}}",
-    "listedOn": "Publicat pe {{source}}"
+    "listedOn": "Publicat pe {{source}}",
+    "viewOriginalOn": "Vezi anunțul original pe {{site}}",
+    "viewOriginalListing": "Vezi anunțul original"
   },
   "inquiry": {
     "nameRequired": "Numele este obligatoriu",

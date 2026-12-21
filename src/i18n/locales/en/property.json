@@ -917,8 +917,9 @@
   },
   "viewDetails": "View Details",
   "source": {
-    "viewOriginal": "View on {{source}}",
-    "listedOn": "Listed on {{source}}"
+    "listedOn": "Listed on {{source}}",
+    "viewOriginalOn": "View original listing on {{site}}",
+    "viewOriginalListing": "View original listing"
   },
   "inquiry": {
     "nameRequired": "Name is required",

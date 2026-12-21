@@ -917,8 +917,9 @@
   },
   "viewDetails": "Shiko detajet",
   "source": {
-    "viewOriginal": "Shiko në {{source}}",
-    "listedOn": "Publikuar në {{source}}"
+    "listedOn": "Publikuar në {{source}}",
+    "viewOriginalOn": "Shiko njoftimin origjinal në {{site}}",
+    "viewOriginalListing": "Shiko njoftimin origjinal"
   },
   "inquiry": {
     "nameRequired": "Emri është i detyrueshëm",
