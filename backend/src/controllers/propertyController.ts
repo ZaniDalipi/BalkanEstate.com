@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { searchConditions, searchSort } from '../services/propertyListing/searchConditions';
 import { parseEventSearch } from '../services/listingEvents/eventSearchFilters';
 import { parseAuctionField } from '../services/auction/auctionRules';
 import { refreshEventDates } from '../services/listingEvents/listingEventDates';
@@ -173,10 +174,6 @@ export const getProperties = async (
       minPrice,
       maxPrice,
       beds,
-      baths,
-      livingRooms,
-      minSqft,
-      maxSqft,
       sortBy,
       propertyType,
       city,
@@ -210,22 +207,6 @@ export const getProperties = async (
       filter.$or = orConditions;
     } else {
       filter.status = status;
-    }
-
-    if (minPrice || maxPrice) {
-      filter.price = {};
-      if (minPrice) filter.price.$gte = Number(minPrice);
-      if (maxPrice) filter.price.$lte = Number(maxPrice);
-    }
-
-    if (beds) filter.beds = { $gte: Number(beds) };
-    if (baths) filter.baths = { $gte: Number(baths) };
-    if (livingRooms) filter.livingRooms = { $gte: Number(livingRooms) };
-
-    if (minSqft || maxSqft) {
-      filter.sqft = {};
-      if (minSqft) filter.sqft.$gte = Number(minSqft);
-      if (maxSqft) filter.sqft.$lte = Number(maxSqft);
     }
 
     if (propertyType && propertyType !== 'any') {
@@ -360,17 +341,7 @@ export const getProperties = async (
     sort.status = -1; // 'sold' > 'active' alphabetically (reversed)
 
     // Then apply user's preferred sorting
-    if (sortBy === 'price-low') {
-      sort.price = 1;
-    } else if (sortBy === 'price-high') {
-      sort.price = -1;
-    } else if (sortBy === 'sqft-low') {
-      sort.sqft = 1;
-    } else if (sortBy === 'sqft-high') {
-      sort.sqft = -1;
-    } else {
-      sort.lastRenewed = -1; // Default: newest first
-    }
+    Object.assign(sort, searchSort(sortBy));
 
     // Pagination
     const pageNum = Number(page);
@@ -403,12 +374,12 @@ export const getProperties = async (
 
     // Optional open house / auction filters (all off unless asked for).
     const eventSearch = parseEventSearch(req.query as Record<string, unknown>, new Date());
-    const eventConditions = [...eventSearch.conditions];
+    const extraConditions = [...searchConditions(req.query as Record<string, unknown>), ...eventSearch.conditions];
     if (eventSearch.openHouseWindow) {
       const ids = await propertyIdsWithOpenHouseBetween(eventSearch.openHouseWindow.from, eventSearch.openHouseWindow.to);
-      eventConditions.push({ _id: { $in: ids } });
+      extraConditions.push({ _id: { $in: ids } });
     }
-    if (eventConditions.length > 0) filter.$and = [...(filter.$and || []), ...eventConditions];
+    if (extraConditions.length > 0) filter.$and = [...(filter.$and || []), ...extraConditions];
     if (eventSearch.soonestFirst) {
       // Soonest event first, ahead of the default order.
       for (const key of Object.keys(sort)) delete sort[key];
@@ -430,7 +401,8 @@ export const getProperties = async (
         .lean(),
       // Run count in parallel — skip for cursor mode (expensive on large datasets)
       // For offset pagination on first page, use faster estimatedDocumentCount when no filters applied
-      useCursor
+      // `count=false`: the caller has no use for the total, so it is not worked out.
+      useCursor || req.query.count === 'false'
         ? Promise.resolve(undefined)
         : (Object.keys(filter).length <= 1 && filter.$or && !filter.$and && !filter.$text && pageNum === 1)
           ? Property.estimatedDocumentCount()

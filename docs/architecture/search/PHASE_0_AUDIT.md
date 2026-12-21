@@ -1,0 +1,158 @@
+# Search and filtering — Phase 0 audit and plan
+
+Status: **awaiting approval**. Audited 2026-12-21 on `fix/search-filters-in-url`.
+Nothing described under "Plan" is built, except the interim work listed at the end.
+
+## 1. What exists today
+
+Installed: React 18.3, React Router 7.18, TanStack Query 5.90, Zustand 5.0, Vite 6.4, Vitest 4.1;
+Express 5.2, Mongoose 8.24, express-validator 7.3. **nuqs and Zod are not installed on either side.**
+There is no `FEATURE_MODULE_GUIDE.md` in the repository. The rules in force are `CLAUDE.md` and
+`ARCHITECTURE.md` (feature slices: `api / components / hooks / utils`). Two features already use the
+layered form in the brief: `balkan-explorer` and `valuation` (backend: `modules/valuation`).
+
+| Search | Where committed filters live | In the URL | Where filtering happens |
+|---|---|---|---|
+| Buy `/search` | `AppContext.searchPageState`, twice (`filters`, `activeFilters`) | read once: `q`, `city`, `country`, `propertyType`, map position | browser, over up to 3,000 listings |
+| Rent `/rentals` | `useState` twice in `useRentalSearch` | read once: same names | browser, over up to 3,000 |
+| Villas `/villas` | `useState` twice in `useVillaSearch` | read once: `destination`, map position | browser, over up to 3,000 |
+| Residence units | `useExplorerUrlState` (state, mirrored to the URL) | yes, both ways | browser |
+| Agents `/agents` | `useState` in `AgentsPage` | no | browser, over the first 100 |
+| Agencies | `search` / place parameters on the API | not audited in the UI | server |
+| Business directory | `useState`; the tab is in the path | no | server, paged |
+
+`src/app/store/filterStore.ts` (Zustand, persisted) is documented as the filter store but **nothing imports it**.
+
+## 2. Findings
+
+### Critical
+
+1. **Saved-search alerts do not match most searches.** `propertyMatchesFilters`
+   (`backend/src/jobs/propertyAlertsJob.ts:102`) treats only `'all'` as "every country", while the app
+   saves `'any'`; and it compares the saved key (`albania`) with the listing's name (`Albania`).
+   Checked by running it: `'any'` → no match, `'albania'` → no match, `'Albania'` → match.
+2. **Matches past the first 3,000 listings are never found** on Buy, Rent and Villas, whatever the filters.
+3. **The main listing query could not use its text indexes.** It compares with a case-insensitive
+   collation; the indexes had none. MongoDB only uses an index for string comparison when collations match.
+
+### Important
+
+4. Three copies of the same page logic: `useSearchPage` (1,067 lines), `useVillaSearch` (725), `useRentalSearch` (670).
+5. Two `getProperties` (`services/apiService.ts`, default 3,000; `features/properties/api`, default 1,000), two
+   `Filters` types (`types.ts` declares `hasTerrace` and `hasBasement` twice, a compile error) and two `propertyKeys`.
+6. The search rules are written three times: browser `filterProperties`, the API, and the alerts job. They differ.
+7. Every listing change sent over the socket reloads the whole list on Buy.
+8. Rent, Villas and Agents fetch by hand in effects, so requests are neither cancelled nor shared. `getProperties`
+   does not pass TanStack Query's `AbortSignal`.
+9. `limit` on `GET /api/properties` has no maximum. Agents' `limit` has none either.
+10. Agents, agencies and businesses search with unanchored, case-insensitive regular expressions, which cannot
+    use an index. Agents then filter each page again in memory, so totals and pages can be wrong.
+11. The property collection has 63 of MongoDB's maximum 64 indexes. New ones must replace old ones.
+12. URL names differ between pages: text is `q`, `city` or `destination`; `beds` is a minimum on Buy but a list
+    of exact values for residence units.
+
+### Already sound
+
+- SEO: `/search` with any parameters is `noindex` with canonical `/search`; the curated pages
+  `/property-for-sale/{country}/{city}` exist, are prerendered for crawlers and are indexed only when they have content.
+- Language change keeps the query string (`changeLanguage`).
+- The map reports its bounds when a move ends, not on every frame.
+
+## 3. Measurements
+
+200,000 synthetic listings, MongoDB 7.0.24 in memory, sorted newest first, limit 1,020.
+"After" adds the two indexes in the interim work.
+
+| Search | Listings read before | after |
+|---|---|---|
+| No filters | 200,000 | 7,665 |
+| `beds=5` | 200,000 | 2,980 |
+| Albania, `beds=5` | 200,000 | 1,343 |
+| Villas, €100–200k | 22,090 | 1,217 |
+| One city on the map | 7,694 | 362 |
+| Narrow (area, beds, price) | 4,470 | 4,442 |
+
+The two runs used separately generated data, and the "after" run kept fewer unrelated indexes. Real data will differ:
+repeat with `explain()` on a production copy before relying on the numbers.
+
+## 4. Decisions proposed
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | **The URL is the only copy of committed filters.** `filters`/`activeFilters` leave `AppContext`; the unused `filterStore` is deleted. Text being typed and the mobile sheet keep a local draft. | Findings 4 and 6 |
+| 2 | **nuqs 2.10**, adapter `nuqs/adapters/react-router/v7`, mounted once inside the router's root layout. | Peer range covers React 18.2+ and React Router 7. It patches the History API, so existing `replaceQueryString` calls stay in step. About 7 KB gzipped for its main file |
+| 3 | **Requests are debounced on the criteria, not on the URL.** | nuqs documents that its URL throttling does not limit client-side fetching |
+| 4 | **Keep the public names** `q`, `country`, `propertyType`, `beds`, `minPrice`…, not `minBedrooms` or `type`. `city` and `destination` are still read, and rewritten to `q`. | Existing links and the API already use them |
+| 5 | **Keep `/search`, `/rentals`, `/villas` for filtering.** Landing pages stay filter-free and link into them. | Landing pages are the indexed set; filters on them would create endless near-duplicates |
+| 6 | **Zod on the backend only.** nuqs parsers validate the URL in the browser. | Avoids two validators for the same thing in the bundle |
+| 7 | **Push** a history entry for a chosen filter, search or sort; **replace** for map moves, sliders and clean-up. | Back should undo a choice, not a pan |
+| 8 | **Map area as `bbox=west,south,east,north`**, rounded; the API keeps named edges. | Order as in GeoJSON |
+| 9 | **REST GET, MongoDB, no new search engine.** | The measurements do not call for one |
+| 10 | **One set of matching rules on the server**, used by results and by alerts. | Findings 1 and 6 |
+
+## 5. Boundaries
+
+```mermaid
+flowchart LR
+  router[app/router + NuqsAdapter] --> pages[search · rental · villas]
+  pages --> url[feature searchParams: parsers + serializer]
+  pages --> query[feature queries: keys + queryOptions]
+  url --> criteria[feature criteria: pure types and rules]
+  query --> criteria
+  query --> http[shared/api/httpClient]
+  url --> sharedurl[shared/search/url]
+  query --> sharedgeo[shared/geo]
+  http --> validate[Express: Zod validation]
+  validate --> usecase[property search service]
+  usecase --> builder[searchConditions]
+  alerts[alerts job] --> builder
+  builder --> mongo[(MongoDB)]
+```
+
+`shared/` never imports a feature. Existing folder conventions stay (`api / components / hooks / utils`); the
+`domain / data / presentation` split is used only where a feature has enough logic to need it. `shared/search`
+already holds the text engine, so URL helpers go in `shared/search/url`. No universal criteria type.
+
+## 6. Plan
+
+| Phase | Work | Done when |
+|---|---|---|
+| 1 Foundation | nuqs and adapter, shared parsers, normalised criteria, test helper, import rules | Round-trip and key-stability tests pass |
+| 2 Buy | URL-owned filters, one query, cancellation, no 3,000 load, `useSearchPage` split | Link, reload, Back, language and mobile sheet pass end to end |
+| 3 Map | `bbox`, results per area, server clusters when zoomed out | No request during a drag; dense areas show true counts |
+| 4 Rent, Villas, residences, agents, agencies, businesses | One at a time, each its own change | Same checks per page |
+| 5 Backend | Zod validation, limit caps, search service out of the controller, anchored or text search for directories | `explain()` recorded for each representative search |
+| 6 Saved searches, SEO | Versioned criteria, shared matching with alerts, restore to a URL | An alert and a search return the same listings |
+| 7 Clean-up | Remove duplicate state, functions and types; docs and decision records | Type check, tests and build pass |
+
+Recommended change to the order: **fix finding 1 first**, as its own small change. It is live and independent.
+
+## 7. Risks
+
+- **Text search.** The browser forgives typos and spellings (`Becici`/`Bečići`); MongoDB's text index does not.
+  Moving it needs folded text stored on each listing, with a backfill. Until then text narrows only loaded listings.
+- **Alerts will start sending** once finding 1 is fixed. Expect a rise in email volume.
+- **Indexes.** Creating and dropping them on production is a manual step (`POST /api/admin/sync-property-schema`
+  runs `syncIndexes`, which also **drops** any index not in the code). Check the list first.
+- **Zoomed-out map.** Until server clusters exist, an area with more than 500 matches shows the first 500.
+- **Rollback.** Each phase is a separate change; old parameter names keep working, so reverting does not break links.
+
+## 8. Interim work already on this branch
+
+Built before this plan was requested. It fixes the reported problem on Buy and is replaced in phases 1–2 where noted.
+
+- `src/features/search/url/`: filters written to and read from the URL. *It mirrors state, so it does not meet
+  decision 1; nuqs replaces it.*
+- `backend/src/services/propertyListing/searchConditions.ts`: filters and map area applied by the database. *Kept.*
+- Two search indexes, replacing the single-field `lat` and `lng` ones. *Kept.*
+- Still present: the first load of 3,000 listings, and one request with default filters before a link's filters apply.
+
+## 9. Sources
+
+- nuqs, read from its repository (the site was not reachable): [adapters](https://nuqs.dev/docs/adapters),
+  [options](https://nuqs.dev/docs/options), [testing](https://nuqs.dev/docs/testing), [SEO](https://nuqs.dev/docs/seo);
+  adapter behaviour checked in the 2.10.3 package source.
+- To read before the phase that uses them: [React Router](https://reactrouter.com/),
+  [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview), [Zod](https://zod.dev/),
+  [MongoDB collation](https://www.mongodb.com/docs/manual/reference/collation/) and
+  [ESR guideline](https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/).

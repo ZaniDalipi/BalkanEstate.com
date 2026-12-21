@@ -2,6 +2,7 @@
 // Handles all property-related API calls
 
 import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { BALKAN_COUNTRIES } from '@/constants/countries';
 import type { Property, Filters, UserRole } from '@/src/shared/types';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
@@ -258,16 +259,20 @@ export function transformToBackendProperty(frontendProp: Property): any {
 
 export const getProperties = async (
   filters?: Filters,
-  options?: { limit?: number; status?: 'sold' | 'rented' }
+  options?: { limit?: number; status?: 'sold' | 'rented'; extra?: Record<string, string> }
 ): Promise<Property[]> => {
   const params = new URLSearchParams();
 
   // Add limit parameter - default to 1000 to get all properties for map/saved searches
   params.append('limit', String(options?.limit || 1000));
   if (options?.status) params.append('status', options.status);
+  for (const [key, value] of Object.entries(options?.extra ?? {})) params.set(key, value);
 
   if (filters) {
     if (filters.query) params.append('query', filters.query);
+    // Listings store the country's name, filters hold its key.
+    const country = BALKAN_COUNTRIES[filters.country];
+    if (country) params.append('country', country.name);
     if (filters.minPrice != null) params.append('minPrice', filters.minPrice.toString());
     if (filters.maxPrice != null) params.append('maxPrice', filters.maxPrice.toString());
     if (filters.beds != null) params.append('beds', filters.beds.toString());

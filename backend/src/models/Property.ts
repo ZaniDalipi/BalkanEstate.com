@@ -627,12 +627,10 @@ const PropertySchema: Schema = new Schema(
     lat: {
       type: Number,
       required: true,
-      index: true,
     },
     lng: {
       type: Number,
       required: true,
-      index: true,
     },
     propertyType: {
       type: String,
@@ -1121,6 +1119,17 @@ PropertySchema.index({ sellerId: 1, status: 1, createdAt: -1 });
 PropertySchema.index({ nextOpenHouseAt: 1 }, { sparse: true });
 PropertySchema.index({ 'auction.startsAt': 1 }, { sparse: true });
 PropertySchema.index({ nextEventAt: 1 }, { sparse: true });
+// Search page. Text comparisons in GET /properties ignore case, and MongoDB only
+// uses an index for them when the index has that same collation. The collection
+// is close to MongoDB's limit of 64 indexes: replace one rather than add one.
+PropertySchema.index(
+  { listingType: 1, status: -1, lastRenewed: -1, beds: 1, price: 1, propertyType: 1, country: 1 },
+  { name: 'search_newest', collation: { locale: 'en', strength: 2 } }
+);
+PropertySchema.index(
+  { listingType: 1, lat: 1, lng: 1, beds: 1, price: 1, propertyType: 1 },
+  { name: 'search_area', collation: { locale: 'en', strength: 2 } }
+);
 // Default sort order (lastRenewed) with status filter — covers the most common query
 PropertySchema.index({ status: 1, lastRenewed: -1 });
 

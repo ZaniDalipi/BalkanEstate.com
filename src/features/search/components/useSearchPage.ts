@@ -20,7 +20,8 @@ import { applyQueryToFilters } from '../universal/queryToFilters';
 import { frameSearchTarget } from '../frameSearch';
 import { searchPlaces } from '../universal/places';
 import type { Suggestion } from '../universal/types';
-import { isPropertyTypeFilter } from '@/shared/types/property.types';
+import { useSearchUrlSync } from '../url/useSearchUrlSync';
+import { useSearchMatches } from '../url/useSearchMatches';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { readMapView, rememberOpenedProperty } from '@/src/features/map/mapViewMemory';
@@ -46,11 +47,17 @@ export function useSearchPage() {
     // searched alongside what is on the market.
     const wantsSold = (activeFilters.saleStatus ?? 'available') !== 'available';
     const { closedProperties: soldProperties, isLoadingClosed: isLoadingSold } = useClosedProperties(wantsSold, { listingType: 'sale' });
-    const properties = useMemo(
-        () => (wantsSold ? mergeById(availableProperties, soldProperties) : availableProperties),
-        [wantsSold, availableProperties, soldProperties]
+    // The filters live in the URL too, and the database is asked for their matches.
+    const applyUrlFilters = useCallback(
+        (next: Filters) => updateSearchPageState({ filters: next, activeFilters: next, drawnBoundsJSON: null }),
+        [updateSearchPageState]
     );
-    const isLoadingProperties = isLoadingAvailable || isLoadingSold;
+    useSearchUrlSync(activeFilters, applyUrlFilters);
+    const { matches, isPendingMatches } = useSearchMatches(activeFilters, mapBoundsJSON);
+    const properties = useMemo(() => {
+        const onMarket = mergeById(matches, availableProperties);
+        return wantsSold ? mergeById(onMarket, soldProperties) : onMarket;
+    }, [wantsSold, availableProperties, matches, soldProperties]);
 
     // Local, non-persistent state
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -271,13 +278,11 @@ export function useSearchPage() {
     // Track previous country to detect changes
     const prevCountryRef = useRef<string>(filters.country);
 
-    // Parse URL query parameters on mount and apply as filters
+    // Move the map to the place the URL names; its filters are read by useSearchUrlSync.
     useEffect(() => {
         const searchParams = new URLSearchParams(window.location.search);
-        const qParam = searchParams.get('q');
-        const cityParam = searchParams.get('city') || qParam;
+        const cityParam = searchParams.get('city') || searchParams.get('q');
         const countryParamRaw = searchParams.get('country');
-        const propertyTypeParam = searchParams.get('propertyType');
         const latParam = searchParams.get('lat');
         const lngParam = searchParams.get('lng');
         const zoomParam = searchParams.get('zoom');
@@ -303,27 +308,7 @@ export function useSearchPage() {
                     zoom: zoom
                 });
             }
-        } else if (cityParam || countryParam || propertyTypeParam) {
-            const newFilters = { ...filters };
-
-            if (cityParam) {
-                newFilters.query = cityParam;
-            }
-            if (countryParam) {
-                newFilters.country = countryParam;
-            }
-            // A propertyType arriving in the URL is untrusted input: keep it only
-            // when it names a type the app actually knows about.
-            if (isPropertyTypeFilter(propertyTypeParam)) {
-                newFilters.propertyType = propertyTypeParam;
-            }
-
-            // Apply filters from URL
-            updateSearchPageState({
-                filters: newFilters,
-                activeFilters: newFilters,
-            });
-
+        } else if (cityParam || countryParam) {
             // If city is specified, fly to that city location
             if (cityParam && countryParam) {
                 // Use searchLocation to get coordinates for the city
@@ -472,6 +457,14 @@ export function useSearchPage() {
         () => filterAndSortProperties(properties, activeFilters, { featureMatches }),
         [properties, activeFilters, featureMatches]
     );
+
+    // Listings already here show at once; placeholders only when the area on
+    // screen has none yet and the database is still answering.
+    const isAreaEmpty = useMemo(
+        () => !baseFilteredProperties.some(p => !mapBounds || mapBounds.contains([p.lat, p.lng])),
+        [baseFilteredProperties, mapBounds]
+    );
+    const isLoadingProperties = isLoadingAvailable || isLoadingSold || (isPendingMatches && isAreaEmpty);
 
     /**
      * The same search with the typed text dropped.

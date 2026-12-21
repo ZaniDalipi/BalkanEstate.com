@@ -48,6 +48,7 @@ docs/
 - [Frontend Architecture](./architecture/FRONTEND_ARCHITECTURE.md) - React + TypeScript + TanStack Query
 - [Backend Architecture](./architecture/BACKEND_ARCHITECTURE.md) - Node.js + Express + MongoDB
 - [Folder Structure](./architecture/FOLDER_STRUCTURE.md) - Project organization
+- [Search and Filtering Audit](./architecture/search/PHASE_0_AUDIT.md) - Findings, decisions and plan (awaiting approval)
 - [Refactoring Plan](./architecture/REFACTORING_PLAN.md) - Component decomposition strategy
 
 ### 📘 Guides
