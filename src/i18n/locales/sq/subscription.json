@@ -205,7 +205,7 @@
     "perMonthPerAgent": "Në muaj, për agjent",
     "perMonthLabel": "Në muaj",
     "totalAvailable": "Gjithsej të disponueshme",
-    "agencyPoolDesc": "Fond prej {{count}} shpalljesh / vit për agjencinë",
+    "agencyPoolDesc": "Fond prej {{count}} shpalljesh / muaj për agjencinë",
     "unlimitedSavedSearches": "Kërkime të ruajtura pa kufi",
     "savedSearchesCount": "{{count}} kërkime të ruajtura",
     "sharedPool": "Fond i përbashkët i agjencisë",
@@ -420,7 +420,7 @@
   "noSubscription": {
     "title": "Përmirësoni shpalljet tuaja",
     "subtitle": "Publikoni më shumë shpallje, rritni dukshmërinë dhe zhvilloni biznesin tuaj",
-    "benefit1": "250 shpallje/vit",
+    "benefit1": "Më shumë shpallje çdo muaj",
     "benefit2": "3 kupona promovimi/muaj",
     "benefit3": "Bisedë AI pa kufi",
     "benefit4": "20 analiza/muaj",
@@ -443,6 +443,7 @@
     "year": "vit"
   },
   "metrics": {
+    "listingsMonth": "Listime/Muaj",
     "listings": "Shpallje",
     "promoCoupons": "Kupona"
   },

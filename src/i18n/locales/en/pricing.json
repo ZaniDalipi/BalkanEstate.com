@@ -264,7 +264,7 @@
     "limitedAiInsights": "{{count}} insights per month",
     "unlimitedAiImageDescriptions": "Unlimited AI image descriptions per month",
     "limitedAiImageDescriptions": "{{count}} AI image descriptions per month",
-    "unlimitedSavedSearches": "Unlimited saved searches per month",
+    "unlimitedSavedSearches": "Unlimited saved searches",
     "limitedSavedSearches": "{{count}} saved searches per month",
     "specialAgencyPage": "Special agency page with banner and logo",
     "weekFreeAgencyFeaturing": "1 week free featuring the agency",

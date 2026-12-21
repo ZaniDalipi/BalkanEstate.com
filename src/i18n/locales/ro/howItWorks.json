@@ -536,7 +536,7 @@
       "tagline": "Tot ce ai nevoie pentru a conduce o agenție de succes",
       "whatsIncluded": "Ce este Inclus",
       "features": {
-        "listings": "500 anunțuri de proprietăți (extensibil)",
+        "listings": "Cotă lunară de anunțuri",
         "teamMembers": "5 membri ai echipei incluși",
         "promotions": "5 cupoane de promovare/lună",
         "branding": "Pagină de branding pentru agenție",
@@ -587,7 +587,7 @@
       "period": "/lună",
       "yearlyNote": "sau €200/an (economisești 33%)",
       "features": {
-        "listings": "20 anunțuri/lună sau 250/an",
+        "listings": "Cotă lunară de anunțuri",
         "promotions": "3 cupoane de promovare/lună",
         "profile": "Profil personal de agent",
         "ai": "Chat și informații AI nelimitate",
@@ -602,7 +602,7 @@
       "price": "€0",
       "period": "/an",
       "features": {
-        "listings": "20 anunțuri active pe lună",
+        "listings": "Cotă lunară de anunțuri",
         "promotions": "Împarte pool-ul de promovare al agenției",
         "branding": "Branding agenție pe anunțuri",
         "collaboration": "Colaborare în echipă",
@@ -751,7 +751,7 @@
       "yearlyNote": "sau €200/an (economisești 33%)",
       "tagline": "Pentru vânzători serioși care vor expunere maximă",
       "features": {
-        "listings": "20 anunțuri/lună sau 250/an",
+        "listings": "Cotă lunară de anunțuri",
         "promotions": "3 cupoane de promovare/lună",
         "ai": "Chat și informații AI nelimitate",
         "searches": "Căutări salvate nelimitate",

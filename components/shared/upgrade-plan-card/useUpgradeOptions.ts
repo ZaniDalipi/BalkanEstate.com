@@ -1,3 +1,4 @@
+import { replacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import { useMemo } from 'react';
 
 // Types
@@ -107,15 +108,13 @@ export const useUpgradeOptions = ({
             const isEnterprise = key.includes('enterprise') || key.includes('agency_yearly');
 
             // Safe default values for numbers
-            const defaultListingsLimit = 750;
-            const defaultCoupons = 5;
 
             // Determine plan type and features
             const displayFeatures = isEnterprise
               ? [
-                  `${matchedProduct?.listingsLimit ?? agencyOwnerProductFromDB?.listingsLimit ?? defaultListingsLimit} Active Listings`,
+                  '{listingsLimit} listings per month',
                   'Create Your Own Agency',
-                  `${matchedProduct?.promotionCoupons ?? agencyOwnerProductFromDB?.promotionCoupons ?? defaultCoupons} Agent Invitation Coupons`,
+                  '{agentCoupons} Agent Invitation Coupons',
                   'Unlimited Saved Searches',
                   'Full Analytics Dashboard',
                   'Priority Support',
@@ -124,15 +123,23 @@ export const useUpgradeOptions = ({
                 ]
               : Array.isArray(plan.features) ? plan.features : [];
 
+            // Listing numbers in any product text come from the database limit
+            const listingValues = {
+              listingsLimit: matchedProduct?.listingsLimit ?? agencyOwnerProductFromDB?.listingsLimit ?? plan.listingLimit,
+            };
+
             // Ensure feature array is safe
             const safeFeatures = displayFeatures
               .filter((f) => typeof f === 'string' && f.length > 0)
+              .map((f) => replacePlaceholders(f, { ...matchedProduct, ...listingValues }))
               .slice(0, 10); // Cap at 10 features for performance
 
             return {
               key,
               planName: String(plan.name || 'Plan'),
-              description: matchedProduct?.description,
+              description: matchedProduct?.description
+                ? replacePlaceholders(matchedProduct.description, { ...matchedProduct, ...listingValues })
+                : undefined,
               price: Math.max(0, pricing.finalPrice), // Ensure non-negative
               period: (plan.period === 'year' ? 'year' : 'month') as 'month' | 'year',
               badge: plan.badge,

@@ -536,7 +536,7 @@
       "tagline": "Gjithçka që ju nevojitet për të drejtuar një agjenci të suksesshme",
       "whatsIncluded": "Çfarë Përfshihet",
       "features": {
-        "listings": "500 listime pronash (të zgjerohem)",
+        "listings": "Kuotë mujore shpalljesh",
         "teamMembers": "5 anëtarë ekipi të përfshirë",
         "promotions": "5 kupona promovimi/muaj",
         "branding": "Faqe e markës së agjencisë",
@@ -587,7 +587,7 @@
       "period": "/muaj",
       "yearlyNote": "ose €200/vit (kurseni 33%)",
       "features": {
-        "listings": "20 listime/muaj ose 250/vit",
+        "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
         "profile": "Profil personal i agjentit",
         "ai": "Chat & njohuri AI të pakufizuara",
@@ -602,7 +602,7 @@
       "price": "€0",
       "period": "/vit",
       "features": {
-        "listings": "20 listime aktive në muaj",
+        "listings": "Kuotë mujore shpalljesh",
         "promotions": "Ndani grupin e promovimit të agjencisë",
         "branding": "Marka e agjencisë në listime",
         "collaboration": "Bashkëpunim i ekipit",
@@ -751,7 +751,7 @@
       "yearlyNote": "ose €200/vit (kurseni 33%)",
       "tagline": "Për shitës seriozë që dëshirojnë ekspozim maksimal",
       "features": {
-        "listings": "20 listime/muaj ose 250/vit",
+        "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
         "ai": "Chat & njohuri AI të pakufizuara",
         "searches": "Kërkime të ruajtura të pakufizuara",

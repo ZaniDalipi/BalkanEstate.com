@@ -218,7 +218,7 @@
     "limitedAiInsights": "{{count}} analiza në muaj",
     "unlimitedAiImageDescriptions": "Përshkrime imazhesh AI pa limit në muaj",
     "limitedAiImageDescriptions": "{{count}} përshkrime imazhesh AI në muaj",
-    "unlimitedSavedSearches": "Kërkime të ruajtura pa limit në muaj",
+    "unlimitedSavedSearches": "Kërkime të ruajtura pa limit",
     "limitedSavedSearches": "{{count}} kërkime të ruajtura në muaj",
     "specialAgencyPage": "Faqe speciale agjencisë me baner dhe logo",
     "weekFreeAgencyFeaturing": "1 javë falas veçim i agjencisë",

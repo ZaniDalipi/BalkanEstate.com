@@ -213,7 +213,7 @@
     "limitedAiInsights": "{{count}} uvida mjesečno",
     "unlimitedAiImageDescriptions": "Neograničeni AI opisi slika mjesečno",
     "limitedAiImageDescriptions": "{{count}} AI opisa slika mjesečno",
-    "unlimitedSavedSearches": "Neograničene spašene pretrage mjesečno",
+    "unlimitedSavedSearches": "Neograničene spašene pretrage",
     "limitedSavedSearches": "{{count}} spašenih pretraga mjesečno",
     "specialAgencyPage": "Posebna stranica agencije sa banerom i logom",
     "weekFreeAgencyFeaturing": "1 sedmica besplatnog isticanja agencije",

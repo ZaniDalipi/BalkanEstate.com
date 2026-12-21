@@ -357,7 +357,7 @@
     "agentCouponBenefits": "Οφέλη Κουπονιού Πράκτορα",
     "benefitInstantJoin": "Άμεση εγγραφή στο γραφείο (χωρίς ανάγκη έγκρισης)",
     "benefitProSubscription": "Αποκτήστε συνδρομή Pro για 1 χρόνο",
-    "benefitListings": "Έως 25 ενεργές αγγελίες",
+    "benefitListings": "Έως {{count}} ενεργές αγγελίες τον μήνα",
     "benefitBranding": "Branding γραφείου στις αγγελίες σας",
     "agentCouponCode": "Κωδικός Κουπονιού Πράκτορα",
     "agentCouponCodePlaceholder": "π.χ., ABC-XXXXXXXX",

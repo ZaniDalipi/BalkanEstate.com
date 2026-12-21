@@ -1,5 +1,5 @@
 import React from 'react';
-import { translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
+import { replacePlaceholders, translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import { Animated } from '@/src/components/ui/Animations';
 import { CheckIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -72,7 +72,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
         <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-emerald-50 border-2 border-emerald-400 shadow-md h-full">
           <div className="text-center pt-2">
             <h3 className="text-2xl font-bold text-gray-900">{proYearlyProduct.name}</h3>
-            <p className="mt-2 text-sm text-gray-600">{proYearlyProduct.description || 'Best value for serious sellers'}</p>
+            <p className="mt-2 text-sm text-gray-600">{replacePlaceholders(proYearlyProduct.description || 'Best value for serious sellers', proYearlyProduct)}</p>
             <PlanPrice price={proYearlyProduct.price} percent={yearlyDiscount} period="/year" t={t} />
             {proMonthlyProduct && proMonthlyProduct.price > 0 && (
               <p className="mt-2 text-sm text-emerald-600 font-medium">
@@ -87,7 +87,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="bg-white/80 rounded-xl p-3 text-center border border-emerald-100">
               <p className="text-2xl font-bold text-emerald-600">{formatLimit(proYearlyProduct.listingsLimit)}</p>
-              <p className="text-xs text-gray-600">{t('pricing:metrics.listingsYear', 'Listings/Year')}</p>
+              <p className="text-xs text-gray-600">{t('pricing:metrics.listingsMonth', 'Listings/Month')}</p>
             </div>
             <div className="bg-white/80 rounded-xl p-3 text-center border border-emerald-100">
               <p className="text-2xl font-bold text-emerald-600">{formatLimit(proYearlyProduct.promotionCoupons)}</p>
@@ -100,7 +100,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
             {(proYearlyProduct.features && proYearlyProduct.features.length > 0
               ? proYearlyProduct.features
               : [
-                  '250 listings per year',
+                  '{listingsLimit} listings per month',
                   '3 promo coupons/month',
                   'Unlimited AI chat',
                   'Unlimited saved searches',
@@ -141,7 +141,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
         <div className="rounded-2xl p-6 sm:p-8 flex flex-col bg-white border border-gray-200 shadow-lg h-full">
           <div className="text-center pt-2">
             <h3 className="text-2xl font-bold text-gray-900">{proMonthlyProduct.name}</h3>
-            <p className="mt-2 text-sm text-gray-600">{proMonthlyProduct.description || 'Great for getting started'}</p>
+            <p className="mt-2 text-sm text-gray-600">{replacePlaceholders(proMonthlyProduct.description || 'Great for getting started', proMonthlyProduct)}</p>
             <PlanPrice price={proMonthlyProduct.price} percent={monthlyDiscount} period="/month" t={t} />
           </div>
 
@@ -162,7 +162,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
             {(proMonthlyProduct.features && proMonthlyProduct.features.length > 0
               ? proMonthlyProduct.features
               : [
-                  '20 listings per month',
+                  '{listingsLimit} listings per month',
                   '3 promo coupons/month',
                   'Unlimited AI chat',
                   'Unlimited saved searches',

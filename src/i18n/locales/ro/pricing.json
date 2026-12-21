@@ -213,7 +213,7 @@
     "limitedAiInsights": "{{count}} analize pe lună",
     "unlimitedAiImageDescriptions": "Descrieri AI de imagini nelimitate pe lună",
     "limitedAiImageDescriptions": "{{count}} descrieri AI de imagini pe lună",
-    "unlimitedSavedSearches": "Căutări salvate nelimitate pe lună",
+    "unlimitedSavedSearches": "Căutări salvate nelimitate",
     "limitedSavedSearches": "{{count}} căutări salvate pe lună",
     "specialAgencyPage": "Pagină specială de agenție cu banner și logo",
     "weekFreeAgencyFeaturing": "1 săptămână gratuită de promovare a agenției",

@@ -6268,7 +6268,8 @@ Questions? Contact us at support@balkanestateai.com
         userName:           escapeHtml(params.userName) || 'there',
         planName:           escapeHtml(params.planName),
         listingsLimit:      String(params.listingsLimit),
-        billingPeriodLabel: params.billingPeriod === 'yearly' ? 'year' : 'month',
+        // The listing allowance resets monthly on every plan, yearly ones included
+        billingPeriodLabel: 'month',
         totalCoupons:       String(params.promotionCoupons.total),
         couponBreakdown,
         aiMessagesLabel:    formatLimit(params.aiMessagesLimit),
@@ -6367,7 +6368,7 @@ Questions? Contact us at support@balkanestateai.com
             <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
               <span style="display: inline-block; width: 28px; height: 28px; background: #059669; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; color: white; vertical-align: middle;">✓</span>
               <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px; vertical-align: middle;">
-                <strong style="color: #fbbf24;">${params.listingsLimit}</strong> active listings per ${params.billingPeriod === 'monthly' ? 'month' : 'year'}
+                <strong style="color: #fbbf24;">${params.listingsLimit}</strong> active listings per month
               </span>
             </td>
           </tr>
@@ -6470,7 +6471,7 @@ Questions? Contact us at support@balkanestateai.com
       to: params.email,
       subject: `🎉 Welcome to ${params.planName} — Your Benefits Are Ready!`,
       html,
-      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings per ${params.billingPeriod === 'monthly' ? 'month' : 'year'}\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiMessagesLimit)} AI messages\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- Unlimited saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
+      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings per month\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiMessagesLimit)} AI messages\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- Unlimited saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
       category: 'alerts',
     });
   }

@@ -536,7 +536,7 @@
       "tagline": "Everything you need to run a successful agency",
       "whatsIncluded": "What's Included",
       "features": {
-        "listings": "500 property listings (expandable)",
+        "listings": "Monthly listing allowance",
         "teamMembers": "5 team members included",
         "promotions": "5 promotion coupons/month",
         "branding": "Agency branding page",
@@ -587,7 +587,7 @@
       "period": "/month",
       "yearlyNote": "or €200/year (save 33%)",
       "features": {
-        "listings": "20 listings/month or 250/year",
+        "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
         "profile": "Personal agent profile",
         "ai": "Unlimited AI chat & insights",
@@ -602,7 +602,7 @@
       "price": "€0",
       "period": "/year",
       "features": {
-        "listings": "20 active listings per month",
+        "listings": "Monthly listing allowance",
         "promotions": "Share agency promotion pool",
         "branding": "Agency branding on listings",
         "collaboration": "Team collaboration",
@@ -751,7 +751,7 @@
       "yearlyNote": "or €200/year (save 33%)",
       "tagline": "For serious sellers who want maximum exposure",
       "features": {
-        "listings": "20 listings/month or 250/year",
+        "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
         "ai": "Unlimited AI chat & insights",
         "searches": "Unlimited saved searches",

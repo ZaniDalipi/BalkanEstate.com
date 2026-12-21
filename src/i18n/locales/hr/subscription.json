@@ -205,7 +205,7 @@
     "perMonthPerAgent": "Mjesečno, po agentu",
     "perMonthLabel": "Mjesečno",
     "totalAvailable": "Ukupno dostupno",
-    "agencyPoolDesc": "Fond od {{count}} oglasa / godišnje za agenciju",
+    "agencyPoolDesc": "Fond od {{count}} oglasa / mjesečno za cijelu agenciju",
     "unlimitedSavedSearches": "Neograničena spremljena pretraživanja",
     "savedSearchesCount": "Spremljenih pretraživanja: {{count}}",
     "sharedPool": "Zajednički fond agencije",
@@ -420,7 +420,7 @@
   "noSubscription": {
     "title": "Unaprijedite svoje oglase",
     "subtitle": "Objavljujte više oglasa, povećajte vidljivost i razvijte posao",
-    "benefit1": "250 oglasa/godišnje",
+    "benefit1": "Više oglasa svakog mjeseca",
     "benefit2": "3 promotivna kupona/mjesečno",
     "benefit3": "Neograničen AI chat",
     "benefit4": "20 analiza/mjesečno",
@@ -443,6 +443,7 @@
     "year": "godina"
   },
   "metrics": {
+    "listingsMonth": "Oglasi/Mjesečno",
     "listings": "Oglasi",
     "promoCoupons": "Kuponi"
   },

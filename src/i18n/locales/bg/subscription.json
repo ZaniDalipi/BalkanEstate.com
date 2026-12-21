@@ -232,7 +232,7 @@
     "perMonthPerAgent": "На месец, на агент",
     "perMonthLabel": "На месец",
     "totalAvailable": "Общо налични",
-    "agencyPoolDesc": "Фонд от {{count}} обяви / година за агенцията",
+    "agencyPoolDesc": "Общо {{count}} обяви / месец за цялата агенция",
     "unlimitedSavedSearches": "Неограничени запазени търсения",
     "savedSearchesCount": "{{count}} запазени търсения",
     "sharedPool": "Общ фонд на агенцията",
@@ -475,7 +475,7 @@
   "noSubscription": {
     "title": "Надградете обявите си",
     "subtitle": "Публикувайте повече обяви, увеличете видимостта и развийте бизнеса си",
-    "benefit1": "250 обяви/година",
+    "benefit1": "Повече обяви всеки месец",
     "benefit2": "3 промоционални купона/месец",
     "benefit3": "Неограничен AI чат",
     "benefit4": "20 анализа/месец",
@@ -498,6 +498,7 @@
     "year": "година"
   },
   "metrics": {
+    "listingsMonth": "Обяви/Месец",
     "listings": "Обяви",
     "promoCoupons": "Купони"
   },

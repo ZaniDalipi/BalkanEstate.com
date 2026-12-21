@@ -536,7 +536,7 @@
       "tagline": "Sve što vam treba da vodite uspješnu agenciju",
       "whatsIncluded": "Šta je uključeno",
       "features": {
-        "listings": "500 oglasa za nekretnine (proširivo)",
+        "listings": "Mjesečna kvota oglasa",
         "teamMembers": "5 članova tima uključeno",
         "promotions": "5 promocijskih kupona/mjesečno",
         "branding": "Stranica za branding agencije",
@@ -587,7 +587,7 @@
       "period": "/mjesečno",
       "yearlyNote": "ili €200/godišnje (uštedite 33%)",
       "features": {
-        "listings": "20 oglasa/mjesečno ili 250/godišnje",
+        "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promocijska kupona/mjesečno",
         "profile": "Lični profil agenta",
         "ai": "Neograničen AI chat i uvidi",
@@ -602,7 +602,7 @@
       "price": "€0",
       "period": "/godišnje",
       "features": {
-        "listings": "20 aktivnih oglasa mjesečno",
+        "listings": "Mjesečna kvota oglasa",
         "promotions": "Dijeli fond promocija agencije",
         "branding": "Branding agencije na oglasima",
         "collaboration": "Timska saradnja",
@@ -751,7 +751,7 @@
       "yearlyNote": "ili €200/godišnje (uštedite 33%)",
       "tagline": "Za ozbiljne prodavce koji žele maksimalnu vidljivost",
       "features": {
-        "listings": "20 oglasa/mjesečno ili 250/godišnje",
+        "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promocijska kupona/mjesečno",
         "ai": "Neograničen AI chat i uvidi",
         "searches": "Neograničene sačuvane pretrage",

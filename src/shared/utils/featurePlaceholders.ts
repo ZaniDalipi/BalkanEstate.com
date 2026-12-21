@@ -7,6 +7,8 @@
  * Example: "{listingsLimit} listings per month" -> "250 listings per month"
  */
 
+import { syncProductNumbers } from './syncProductNumbers';
+
 export interface ProductValues {
   // Listing limits
   listingsLimit?: number;
@@ -109,7 +111,7 @@ export function replacePlaceholders(feature: string, product: ProductValues): st
   result = result.replace(/\{includedBuildings\}/g, formatValue(product.includedBuildings));
   result = result.replace(/\{residencesPerYear\}/g, formatValue(product.residencesPerYear));
 
-  return result;
+  return syncProductNumbers(result, product);
 }
 
 /**
@@ -187,7 +189,7 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
   // AI features
   { pattern: /^Unlimited AI messages? per month$/i, key: 'unlimitedAiMessages' },
   { pattern: /^(\d+)\s*AI messages? per month$/i, key: 'limitedAiMessages', extractValues: (m) => ({ count: m[1] }) },
-  { pattern: /^Unlimited AI insights? per month$/i, key: 'unlimitedAiInsights' },
+  { pattern: /^Unlimited (?:AI )?insights? per month$/i, key: 'unlimitedAiInsights' },
   { pattern: /^(\d+)\s*insights? per month$/i, key: 'limitedAiInsights', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^Unlimited AI image descriptions? per month$/i, key: 'unlimitedAiImageDescriptions' },
   { pattern: /^(\d+)\s*AI image descriptions? per month$/i, key: 'limitedAiImageDescriptions', extractValues: (m) => ({ count: m[1] }) },

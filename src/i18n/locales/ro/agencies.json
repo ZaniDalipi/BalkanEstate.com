@@ -413,7 +413,7 @@
     "agentCouponBenefits": "Beneficiile Cuponului Agent",
     "benefitInstantJoin": "Alăturați-vă instant agenției (fără aprobare necesară)",
     "benefitProSubscription": "Obțineți un abonament Pro pentru 1 an",
-    "benefitListings": "Până la 25 de anunțuri active",
+    "benefitListings": "Până la {{count}} anunțuri active pe lună",
     "benefitBranding": "Brandingul agenției pe anunțurile dvs.",
     "agentCouponCode": "Cod Cupon Agent",
     "agentCouponCodePlaceholder": "ex., ABC-XXXXXXXX",

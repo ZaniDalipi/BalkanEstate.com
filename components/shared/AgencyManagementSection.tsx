@@ -658,7 +658,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
                         <ul className="text-sm text-amber-700 mt-1 space-y-1">
                           <li>• {t('agencies:management.benefitInstantJoin', 'Instantly join the agency (no approval needed)')}</li>
                           <li>• {t('agencies:management.benefitProSubscription', 'Get a Pro subscription for 1 year')}</li>
-                          <li>• {t('agencies:management.benefitListings', 'Up to 30 active listings per month')}</li>
+                          <li>• {t('agencies:management.benefitListings', 'Up to {{count}} active listings per month', { count: agentListingsLimit })}</li>
                           <li>• {t('agencies:management.benefitBranding', 'Agency branding on your listings')}</li>
                         </ul>
                       </div>

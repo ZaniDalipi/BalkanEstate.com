@@ -1111,7 +1111,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     const rawBenefits: string[] = featuredProduct?.features?.slice(0, 4) ?? (
       isBuyerRole
         ? ['Instant Property Alerts', 'Unlimited Saved Searches', 'Early Access to Listings', 'Advanced Market Insights']
-        : ['250 Listings/Year', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month']
+        : ['{listingsLimit} listings per month', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month']
     );
     // Replace {listingsLimit} and other placeholders with actual product values
     const noBenefits = featuredProduct
@@ -1297,24 +1297,14 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
             <SoftIcon name="home" className="w-9 h-9 flex-shrink-0" />
             <div>
               <p className="font-semibold text-neutral-800">
-                {isYearlyPlan
-                  ? t('management.listingLimitYearly', 'Annual Listings')
-                  : t('management.listingLimit', 'Monthly Listings')}
+                {t('management.listingLimit', 'Monthly Listings')}
               </p>
               <p className="text-sm text-neutral-500">
                 {(() => {
                   const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-                  const used = isYearlyPlan
-                    ? user.subscription?.activeListingsCount || 0
-                    : user.subscription?.listingsCreatedThisMonth || 0;
+                  const used = user.subscription?.listingsCreatedThisMonth || 0;
 
-                  return isYearlyPlan
-                    ? t('management.listingUsageYearly', {
-                        used,
-                        limit,
-                        defaultValue: '{{used}} of {{limit}} this year'
-                      })
-                    : t('management.listingUsage', {
+                  return t('management.listingUsage', {
                         used,
                         limit,
                         defaultValue: '{{used}} of {{limit}} this month'
@@ -1326,9 +1316,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
           <div className="text-right">
             {(() => {
               const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-              const used = isYearlyPlan
-                ? user.subscription?.activeListingsCount || 0
-                : user.subscription?.listingsCreatedThisMonth || 0;
+              const used = user.subscription?.listingsCreatedThisMonth || 0;
               const remaining = Math.max(0, limit - used);
               const isOverLimit = used >= limit;
 
@@ -1351,9 +1339,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
           <div className="w-full bg-neutral-100 rounded-full h-3 overflow-hidden">
             {(() => {
               const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-              const used = isYearlyPlan
-                ? user.subscription?.activeListingsCount || 0
-                : user.subscription?.listingsCreatedThisMonth || 0;
+              const used = user.subscription?.listingsCreatedThisMonth || 0;
               const percentage = (used / limit) * 100;
               const isOverLimit = used >= limit;
               const barColor = isOverLimit ? 'bg-red-500' : percentage >= 80 ? 'bg-amber-500' : 'bg-blue-500';
@@ -1364,9 +1350,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                   style={{
                     width: `${Math.min(100, percentage)}%`,
                   }}
-                  title={isYearlyPlan
-                    ? `${used} of ${limit} listings (this year)`
-                    : `${used} of ${limit} listings created this month`}
+                  title={`${used} of ${limit} listings created this month`}
                 />
               );
             })()}
@@ -1376,26 +1360,24 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
           <div className="mt-2 text-xs">
             {(() => {
               const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-              const used = isYearlyPlan
-                ? user.subscription?.activeListingsCount || 0
-                : user.subscription?.listingsCreatedThisMonth || 0;
+              const used = user.subscription?.listingsCreatedThisMonth || 0;
               const percentage = (used / limit) * 100;
               const isOverLimit = used >= limit;
 
               if (isOverLimit) {
-                return <span className="text-red-600 font-semibold"><SoftIcon name="warning" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{isYearlyPlan ? t('subscription:ui.subscriptionManagement.annual', 'Annual') : t('subscription:ui.subscriptionManagement.monthly', 'Monthly')} {t('subscription:ui.subscriptionManagement.limitReached2', 'limit reached.')} {!isYearlyPlan && t('subscription:ui.subscriptionManagement.waitForNextMonthOr', 'Wait for next month or ')}{t('subscription:ui.subscriptionManagement.upgradeYourPlan', 'Upgrade your plan.')}</span>;
+                return <span className="text-red-600 font-semibold"><SoftIcon name="warning" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('subscription:ui.subscriptionManagement.monthly', 'Monthly')} {t('subscription:ui.subscriptionManagement.limitReached2', 'limit reached.')} {t('subscription:ui.subscriptionManagement.waitForNextMonthOr', 'Wait for next month or ')}{t('subscription:ui.subscriptionManagement.upgradeYourPlan', 'Upgrade your plan.')}</span>;
               } else if (percentage >= 90) {
                 return <span className="text-amber-600"><SoftIcon name="bolt" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('subscription:ui.subscriptionManagement.almostThere', 'Almost there! (')}{Math.round(percentage)}{t('subscription:ui.subscriptionManagement.used', '% used)')}</span>;
               } else if (percentage >= 80) {
-                return <span className="text-amber-500">{Math.round(percentage)}{t('subscription:ui.subscriptionManagement.of', '% of')} {isYearlyPlan ? 'annual' : 'monthly'} {t('subscription:ui.subscriptionManagement.limitUsed', 'limit used')}</span>;
+                return <span className="text-amber-500">{Math.round(percentage)}{t('subscription:ui.subscriptionManagement.of', '% of')} monthly {t('subscription:ui.subscriptionManagement.limitUsed', 'limit used')}</span>;
               } else {
-                return <span className="text-green-600">{t('subscription:ui.subscriptionManagement.youHavePlentyOfSpace', '✓ You have plenty of space')} {isYearlyPlan ? t('subscription:ui.subscriptionManagement.thisYear', 'this year') : t('subscription:ui.subscriptionManagement.thisMonth', 'this month')}</span>;
+                return <span className="text-green-600">{t('subscription:ui.subscriptionManagement.youHavePlentyOfSpace', '✓ You have plenty of space')} {t('subscription:ui.subscriptionManagement.thisMonth', 'this month')}</span>;
               }
             })()}
           </div>
 
-          {/* Request More Listings button - shown when usage ≥80% (monthly plans only) */}
-          {!isYearlyPlan && (() => {
+          {/* Request More Listings button - shown when usage ≥80% */}
+          {(() => {
             const created = user.subscription?.listingsCreatedThisMonth || 0;
             const monthlyLimit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
             const percentage = (created / monthlyLimit) * 100;
@@ -1432,10 +1414,10 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
               <p className="text-sm text-neutral-500">
                 {(user.subscription?.tier === 'agency_agent' || user.subscription?.tier === 'agency_owner')
                   ? t('management.perMonthPerAgent', 'Per month, per agent')
-                  : isYearlyPlan ? t('management.perYearLabel', 'Per year') : t('management.perMonthLabel', 'Per month')}
+                  : t('management.perMonthLabel', 'Per month')}
               </p>
               {(user.subscription?.tier === 'agency_agent' || user.subscription?.tier === 'agency_owner') && (
-                <p className="text-xs text-neutral-400 mt-0.5">{t('management.agencyPoolDesc', '{{count}} listing pool / year across the agency', { count: agencyOwnerProductFromDB?.listingsLimit ?? 750 })}</p>
+                <p className="text-xs text-neutral-400 mt-0.5">{t('management.agencyPoolDesc', '{{count}} listing pool / month across the agency', { count: agencyOwnerProductFromDB?.listingsLimit })}</p>
               )}
             </div>
           </div>

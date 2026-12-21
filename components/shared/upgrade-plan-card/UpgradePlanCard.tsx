@@ -133,7 +133,7 @@ const UpgradePlanCard: React.FC<UpgradePlanCardProps> = ({
           isEnterprise ? 'bg-slate-700/20 border-amber-500/30' : isHighlighted ? 'bg-emerald-50 border-emerald-200' : 'bg-gray-50 border-gray-200'
         }`}>
           <p className={`text-lg font-bold ${getMetricColor()}`}>{listingsLimit.toLocaleString()}</p>
-          <p className="text-xs mt-0.5 text-gray-600">{t('metrics.listings', 'Listings')}</p>
+          <p className="text-xs mt-0.5 text-gray-600">{t('metrics.listingsMonth', 'Listings/Month')}</p>
         </div>
         <div className={`rounded p-2 text-center border ${
           isEnterprise ? 'bg-slate-700/20 border-amber-500/30' : isHighlighted ? 'bg-emerald-50 border-emerald-200' : 'bg-gray-50 border-gray-200'

@@ -377,7 +377,7 @@
     "agentCouponBenefits": "Përfitimet e Kuponit të Agjentit",
     "benefitInstantJoin": "Bashkohuni menjëherë me agjencisë (pa nevojë miratimi)",
     "benefitProSubscription": "Merrni abonim Pro për 1 vit",
-    "benefitListings": "Deri në 25 lista aktive",
+    "benefitListings": "Deri në {{count}} shpallje aktive në muaj",
     "benefitBranding": "Branding i agjencisë në listat tuaja",
     "agentCouponCode": "Kodi i Kuponit të Agjentit",
     "agentCouponCodePlaceholder": "p.sh., ABC-XXXXXXXX",

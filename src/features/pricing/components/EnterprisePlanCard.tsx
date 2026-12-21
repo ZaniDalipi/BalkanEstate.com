@@ -1,5 +1,5 @@
 import React from 'react';
-import { translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
+import { replacePlaceholders, translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import { Animated } from '@/src/components/ui/Animations';
 import { CheckIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -54,7 +54,10 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
             <h3 className="text-2xl font-bold">{enterpriseProduct.name}</h3>
           </div>
           <p className="mt-2 text-sm text-gray-400">
-            {enterpriseProduct.description || t('pricing:ui.enterprisePlanCard.completeSolutionForRealEstate', 'Complete solution for real estate agencies')}
+            {replacePlaceholders(
+              enterpriseProduct.description || t('pricing:ui.enterprisePlanCard.completeSolutionForRealEstate', 'Complete solution for real estate agencies'),
+              enterpriseProduct,
+            )}
           </p>
           <div className="mt-6">
             <span className="text-5xl font-extrabold">€{enterpriseProduct.price}</span>
@@ -66,7 +69,7 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
         <div className="mt-6 grid grid-cols-2 gap-3 relative z-10">
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center border border-white/10">
             <p className="text-2xl font-bold text-amber-400">{formatLimit(enterpriseProduct.listingsLimit)}</p>
-            <p className="text-xs text-gray-400">{t('pricing:metrics.listings', 'Listings')}</p>
+            <p className="text-xs text-gray-400">{t('pricing:metrics.listingsMonth', 'Listings/Month')}</p>
           </div>
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center border border-white/10">
             <p className="text-2xl font-bold text-amber-400">{formatLimit(enterpriseProduct.promotionCoupons)}</p>
@@ -79,7 +82,7 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
           {(enterpriseProduct.features && enterpriseProduct.features.length > 0
             ? enterpriseProduct.features
             : [
-                '750 listings (expandable)',
+                '{listingsLimit} listings (expandable)',
                 'Unlimited team members',
                 'Agency branding page',
                 '5 promo coupons/month',

@@ -205,7 +205,7 @@
     "perMonthPerAgent": "Pe lună, per agent",
     "perMonthLabel": "Pe lună",
     "totalAvailable": "Total disponibile",
-    "agencyPoolDesc": "Fond de {{count}} anunțuri / an pentru agenție",
+    "agencyPoolDesc": "Total de {{count}} anunțuri / lună pentru agenție",
     "unlimitedSavedSearches": "Căutări salvate nelimitate",
     "savedSearchesCount": "{{count}} căutări salvate",
     "sharedPool": "Fond comun al agenției",
@@ -420,7 +420,7 @@
   "noSubscription": {
     "title": "Îmbunătățește-ți anunțurile",
     "subtitle": "Publică mai multe anunțuri, crește vizibilitatea și dezvoltă-ți afacerea",
-    "benefit1": "250 de anunțuri/an",
+    "benefit1": "Mai multe anunțuri în fiecare lună",
     "benefit2": "3 cupoane promoționale/lună",
     "benefit3": "Chat AI nelimitat",
     "benefit4": "20 analize/lună",
@@ -443,6 +443,7 @@
     "year": "an"
   },
   "metrics": {
+    "listingsMonth": "Anunțuri/Lună",
     "listings": "Anunțuri",
     "promoCoupons": "Cupoane"
   },

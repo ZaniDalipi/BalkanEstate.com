@@ -321,7 +321,7 @@
     "agentCouponBenefits": "Придобивки на Купонот за Агент",
     "benefitInstantJoin": "Веднаш се приклучете на агенцијата (без потреба за одобрување)",
     "benefitProSubscription": "Добијте Про претплата за 1 година",
-    "benefitListings": "До 25 активни огласи",
+    "benefitListings": "До {{count}} активни огласи месечно",
     "benefitBranding": "Брендирање на агенцијата на вашите огласи",
     "agentCouponCode": "Код на Купонот за Агент",
     "agentCouponCodePlaceholder": "пр., ABC-XXXXXXXX",
