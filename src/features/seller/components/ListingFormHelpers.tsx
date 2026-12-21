@@ -317,9 +317,6 @@ type Translate = (key: string, fallback?: string) => string;
 /** Types that occupy one floor of a larger building — the form asks which floor. */
 const STACKED_TYPES: ReadonlySet<ListingData['propertyType']> = new Set(['apartment', 'commercial']);
 
-/** Types that are a building in their own right — the form asks how many storeys. */
-const STANDALONE_TYPES: ReadonlySet<ListingData['propertyType']> = new Set(['house', 'villa', 'luxury-villa']);
-
 /**
  * Checks every mandatory field of a listing and returns a message per invalid
  * field. An empty result means the listing can be published.
@@ -376,19 +373,14 @@ export const validateListing = (
     // whole block is skipped for them.
     if (hasHabitableInterior(listingData.propertyType)) {
         if (STACKED_TYPES.has(listingData.propertyType)) {
-            // A unit inside a larger building: which floor it is on, and how many the building has.
+            // A unit inside a larger building: which floor it is on (required), and how many the building has (optional).
             if (!listingData.floorNumber || listingData.floorNumber < 0) {
                 errors.floorNumber = t('newListing:validation.apartmentFloorNumber', 'For apartments, please enter a valid floor number (1 or greater).');
             } else if (listingData.totalFloors && listingData.floorNumber > listingData.totalFloors) {
                 errors.floorNumber = t('newListing:validation.floorExceedsTotal', 'Floor number cannot exceed the total number of floors.');
             }
-            if (!listingData.totalFloors || listingData.totalFloors < 1) {
-                errors.totalFloors = t('newListing:validation.apartmentTotalFloors', 'For apartments, please enter the total number of floors (1 or greater).');
-            }
-        }
-        if (STANDALONE_TYPES.has(listingData.propertyType)
-            && (!listingData.totalFloors || listingData.totalFloors < 1)) {
-            errors.totalFloors = t('newListing:validation.houseTotalFloors', 'For houses and villas, please enter the total number of floors (1 or greater).');
+            // The building's floor count is optional: imported listings often
+            // give only the unit's floor. The 3D map then draws that floor as the top one.
         }
     }
 

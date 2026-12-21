@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import type { Map3DBuildingsProps } from './Map3DConstants';
 import { TIME_LIGHTING } from './Map3DConstants';
 import { use3DMap } from './use3DMap';
+import { mapFloorCount } from '../utils/mapFloorCount';
 import Map3DControls from './Map3DControls';
 import Map3DTourViewer from './Map3DTourViewer';
 import SunIndicator from './SunIndicator';
@@ -34,9 +35,10 @@ const Map3DBuildings: React.FC<Map3DBuildingsProps> = (props) => {
     onNavigateToMap,
     mapDestination,
     floorNumber,
-    totalFloors,
     virtualTour360Url,
   } = props;
+  // No floor count on the listing: the map draws its floor as the top one (6 → 6/6).
+  const totalFloors = mapFloorCount(floorNumber, props.totalFloors);
 
   const { t } = useTranslation(['property']);
 
@@ -99,7 +101,7 @@ const Map3DBuildings: React.FC<Map3DBuildingsProps> = (props) => {
     handleClose360Tour,
     toggle3DMode,
     flyToProperty,
-  } = use3DMap(props);
+  } = use3DMap({ ...props, totalFloors });
 
   return (
     <div
