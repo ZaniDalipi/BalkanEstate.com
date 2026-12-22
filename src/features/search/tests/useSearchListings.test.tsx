@@ -13,12 +13,12 @@ let isHanging = false;
 const view = (lat: number) => JSON.stringify({ _southWest: { lat, lng: 19 }, _northEast: { lat: lat + 0.4, lng: 19.4 } });
 const rows = (n: number, from = 0) => Array.from({ length: n }, (_, i) => ({ id: `p${from + i}`, title: 't', lat: 42, lng: 19.1 }));
 
-const render = (criteria: Partial<Filters>, bounds: string | null, enabled = true) => {
+const render = (criteria: Partial<Filters>, bounds: string | null, enabled = true, more: { isCounted?: boolean; drawnBoundsJSON?: string } = {}) => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
     return renderHook(
         (props: { criteria: Filters; bounds: string | null; enabled: boolean }) =>
-            useSearchListings(props.criteria, props.bounds, { isMapShown: true, enabled: props.enabled }),
+            useSearchListings(props.criteria, props.bounds, { isMapShown: true, isCounted: false, drawnBoundsJSON: null, ...more, enabled: props.enabled }),
         { wrapper, initialProps: { criteria: { ...initialFilters, ...criteria }, bounds, enabled } },
     );
 };
@@ -69,6 +69,20 @@ describe('useSearchListings', () => {
         await waitFor(() => expect(result.current.listings).toHaveLength(800));
         expect(param('limit')).toEqual(['500', '3000']);
         expect(asked[1].url.searchParams.has('south')).toBe(true);
+    });
+
+    it('leaves the rest of a crowded view to the counts', async () => {
+        answer = () => rows(500);
+        const { result } = render({}, view(42), true, { isCounted: true });
+        await waitFor(() => expect(result.current.inViewCount).toBe(500));
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        expect(param('limit')).toEqual(['500']);
+    });
+
+    it('still lists a drawn area by itself when the view around it is crowded', async () => {
+        answer = (url) => (Number(url.searchParams.get('south')) > 42 ? rows(4, 900) : rows(500));
+        const { result } = render({}, view(42), true, { isCounted: true, drawnBoundsJSON: view(42.2) });
+        await waitFor(() => expect(result.current.listings).toHaveLength(504));
     });
 
     it('cancels a search that a newer one replaced', async () => {

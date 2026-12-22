@@ -187,6 +187,7 @@
     "eventsSoonest": "Najskoriji dan otvorenih vrata / aukcija"
   },
   "results": {
+    "firstOfMany": "Ovo je prvih {{shown}} od {{total}}. Približite mapu ili dodajte filter da vidite ostale.",
     "showing": "Prikazivanje {{count}} nekretnina",
     "showingOf": "Prikazivanje {{start}}-{{end}} od {{total}} nekretnina",
     "noResults": "Nema pronađenih nekretnina",

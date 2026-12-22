@@ -3,6 +3,8 @@
  * ignored, so a hand-edited link never turns into an error.
  */
 
+import type { MapArea } from './mapGrid';
+
 type Condition = Record<string, unknown>;
 
 const asNumber = (raw: unknown): number | null => {
@@ -36,18 +38,18 @@ const LENIENT_MAXIMUMS: ReadonlyArray<[field: string, param: string]> = [
 const CHOICES = ['furnishing', 'heatingType', 'condition', 'viewType', 'energyRating', 'orientation'];
 
 /** The map area asked for, or null unless all four edges are usable. */
-function areaCondition(query: Record<string, unknown>): Condition | null {
+export function mapArea(query: Record<string, unknown>): MapArea | null {
   const [south, west, north, east] = ['south', 'west', 'north', 'east'].map((edge) => asNumber(query[edge]));
   if (south === null || west === null || north === null || east === null) return null;
   if (south > north || west > east) return null;
-  return { lat: { $gte: south, $lte: north }, lng: { $gte: west, $lte: east } };
+  return { south, west, north, east };
 }
 
 export function searchConditions(query: Record<string, unknown>): Condition[] {
   const conditions: Condition[] = [];
 
-  const area = areaCondition(query);
-  if (area) conditions.push(area);
+  const area = mapArea(query);
+  if (area) conditions.push({ lat: { $gte: area.south, $lte: area.north }, lng: { $gte: area.west, $lte: area.east } });
 
   for (const [field, leastParam, mostParam] of RANGES) {
     // Zero means "no limit", as it does on the search page.

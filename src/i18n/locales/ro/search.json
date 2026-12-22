@@ -187,6 +187,7 @@
     "eventsSoonest": "Cea mai apropiată zi a porților deschise / licitație"
   },
   "results": {
+    "firstOfMany": "Acestea sunt primele {{shown}} din {{total}}. Măriți harta sau adăugați un filtru pentru a le vedea pe celelalte.",
     "showing": "Se afișează {{count}} proprietăți",
     "showingOf": "Se afișează {{start}}-{{end}} din {{total}} proprietăți",
     "noResults": "Nu s-au găsit proprietăți",

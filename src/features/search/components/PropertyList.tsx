@@ -10,6 +10,7 @@ import { SearchIcon, XMarkIcon, BellIcon, ChevronUpIcon, ChevronDownIcon, Pencil
 import AiSearch from './AiSearch';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 import type { OutOfAreaKind } from '../outOfArea';
+import MoreMatchesNote from './MoreMatchesNote';
 import PropertyCardSkeleton from '@/src/features/property-details/components/PropertyCardSkeleton';
 import EventFilterChips from '@/src/features/listing-events/components/EventFilterChips';
 import Footer from '@/components/shared/Footer';
@@ -48,6 +49,8 @@ interface PropertyListProps {
   fallbackLocation?: string | null;
   /** True when the typed text matched nothing and the map view is answering. */
   isTextRelaxed?: boolean;
+  /** Every match the list stands for; more than `properties` when the area is crowded. */
+  matchCount?: number;
   /** Set when nothing was in the searched area: which rule chose the listings from elsewhere. */
   outOfArea?: OutOfAreaKind | null;
   /** True when the typed text matched no listing at all. */
@@ -815,7 +818,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
 
     // Use props instead of useAppContext() to avoid re-rendering the
     // entire property list when unrelated context state changes (e.g. savedHomes).
-    const { properties, filters, onSortChange, isMobile, showFilters, showList, searchMode, onSearchModeChange, onApplyAiFilters, aiChatHistory, onAiChatHistoryChange, onPropertyHover, onResetFilters, onSearchClick, onSaveSearch, isSaving, isSearchingLocation, fallbackLocation = null, isTextRelaxed = false, outOfArea = null, isQueryUnmatched = false, isLoadingProperties = false, isAuthenticated = false, onOpenAuthModal, initialVisibleCount, onVisibleCountChange } = props;
+    const { properties, matchCount = properties.length, filters, onSortChange, isMobile, showFilters, showList, searchMode, onSearchModeChange, onApplyAiFilters, aiChatHistory, onAiChatHistoryChange, onPropertyHover, onResetFilters, onSearchClick, onSaveSearch, isSaving, isSearchingLocation, fallbackLocation = null, isTextRelaxed = false, outOfArea = null, isQueryUnmatched = false, isLoadingProperties = false, isAuthenticated = false, onOpenAuthModal, initialVisibleCount, onVisibleCountChange } = props;
 
     const [visibleCount, setVisibleCount] = useState(initialVisibleCount ?? ITEMS_PER_PAGE);
     const loadMoreRef = useRef(null);
@@ -1078,7 +1081,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                     <div className="h-full overflow-y-auto overflow-x-hidden" data-scroll-container onScroll={handleListScroll}>
                         <div className="px-4 py-2.5 landscape:px-3 landscape:py-1 border-b border-neutral-200 flex items-center justify-between gap-2 sticky top-0 bg-white z-[100]">
                             <div className="min-w-0">
-                                <p className="text-xs text-neutral-500 font-semibold whitespace-nowrap">{t('search:resultsFound', { count: properties.length })}</p>
+                                <p className="text-xs text-neutral-500 font-semibold whitespace-nowrap">{t('search:resultsFound', { count: matchCount })}</p>
                                 {!outOfArea && <SearchScopeNote query={filters.query} isTextRelaxed={isTextRelaxed} />}
                             </div>
                             <div className="relative z-[101]">
@@ -1183,6 +1186,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                                     </div>
                                 </div>
                             )}
+                            {!isLoadingProperties && visibleCount >= properties.length && <MoreMatchesNote shown={properties.length} total={matchCount} />}
                             {/* Footer - Integrated at bottom of property list */}
                             <div className="mt-8 overflow-x-hidden">
                                 <Footer contained />
@@ -1234,7 +1238,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                         <div className="flex-grow min-h-0 overflow-y-auto relative z-0" data-scroll-container>
                             <div className="px-4 py-2.5 border-b border-neutral-200 flex items-center justify-between gap-2 sticky top-0 bg-white z-[100]">
                                 <div className="min-w-0">
-                                    <p className="text-xs text-neutral-500 font-semibold whitespace-nowrap">{t('search:resultsFound', { count: properties.length })}</p>
+                                    <p className="text-xs text-neutral-500 font-semibold whitespace-nowrap">{t('search:resultsFound', { count: matchCount })}</p>
                                     {!outOfArea && <SearchScopeNote query={filters.query} isTextRelaxed={isTextRelaxed} />}
                                 </div>
                                 <div className="relative z-[101]">
@@ -1340,6 +1344,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
                                     </div>
                                 )}
 
+                                {!isLoadingProperties && visibleCount >= properties.length && <MoreMatchesNote shown={properties.length} total={matchCount} />}
                                 {/* Footer - Integrated at bottom of property list */}
                                 <div className="mt-8 overflow-x-hidden">
                                     <Footer contained />

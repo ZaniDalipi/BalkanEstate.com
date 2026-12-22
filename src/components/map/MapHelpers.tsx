@@ -43,7 +43,7 @@ export const FlyToController: React.FC<{
  * - Calls onMove when map bounds change
  */
 export const MapEvents: React.FC<{
-  onMove: (bounds: L.LatLngBounds, center: L.LatLng) => void;
+  onMove: (bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => void;
   mapBounds: L.LatLngBounds | null;
   searchMode: 'manual' | 'ai';
 }> = ({ onMove, mapBounds, searchMode }) => {
@@ -67,7 +67,7 @@ export const MapEvents: React.FC<{
             const bounds = map.getBounds();
             const center = map.getCenter();
             if (bounds && center) {
-              onMove(bounds, center);
+              onMove(bounds, center, map.getZoom());
               hasInitialized.current = true;
             }
           }
@@ -170,7 +170,7 @@ export const MapEvents: React.FC<{
         const bounds = map.getBounds();
         const center = map.getCenter();
         if (bounds && center) {
-          onMove(bounds, center);
+          onMove(bounds, center, map.getZoom());
         }
       } catch (e) {
         // Debug removed
@@ -195,7 +195,7 @@ export const MapEvents: React.FC<{
         const bounds = map.getBounds();
         const center = map.getCenter();
         if (bounds && center) {
-          onMove(bounds, center);
+          onMove(bounds, center, map.getZoom());
         }
       } catch (e) {
         // Debug removed

@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type L from 'leaflet';
 import { useAppContext } from '@/context/AppContext';
 import { initialFilters, type ChatMessage, type Filters } from '@/types';
-import { parseBounds, serializeBounds } from '../mapBounds';
+import { serializeBounds } from '../mapBounds';
 import { useAiFilters } from './useAiFilters';
 import { useFilterActions } from './useFilterActions';
 import { useFilterSheet } from './useFilterSheet';
 import { useMapHint } from './useMapHint';
 import { useMapTarget } from './useMapTarget';
+import { useMapView } from './useMapView';
 import { usePlaceSearch } from './usePlaceSearch';
 import { useSaveSearch } from './useSaveSearch';
 import { useSearchFilters } from './useSearchFilters';
@@ -27,7 +28,7 @@ interface Toast {
 export function useSearchPage() {
     const { t } = useTranslation(['search', 'common']);
     const { state, dispatch, updateSearchPageState } = useAppContext();
-    const { mapBoundsJSON, drawnBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
+    const { mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
 
     const { isMobile, isTablet } = useSearchScreen();
     const [toast, setToast] = useState<Toast>({ show: false, message: '', type: 'success' });
@@ -50,17 +51,12 @@ export function useSearchPage() {
         updateSearchPageState({ searchBoxText: null });
     }, [searchBoxText, isReady, showText, updateSearchPageState]);
 
-    const mapBounds = useMemo(() => parseBounds(mapBoundsJSON), [mapBoundsJSON]);
-    const drawnBounds = useMemo(() => parseBounds(drawnBoundsJSON), [drawnBoundsJSON]);
-    /** Breaks ties between same-named places: the "Bar" on screen, not one four countries away. */
-    const mapCentre = useMemo(() => {
-        const centre = mapBounds?.getCenter();
-        return centre ? { lat: centre.lat, lng: centre.lng } : null;
-    }, [mapBounds]);
+    const { reportView, ...view } = useMapView(userLocation);
+    const { mapBounds, drawnBounds, mapCentre } = view;
 
     const { isLoading: isLoadingProperties, isError: isSearchError, retry: retrySearch, ...results } = useSearchResults(
         criteria,
-        { mapBoundsJSON, mapBounds, drawnBounds, isMapShown: !(isMobile || isTablet) || mobileView === 'map', showAll: isMobile && showAll },
+        { ...view, isMapShown: !(isMobile || isTablet) || mobileView === 'map', showAll: isMobile && showAll },
         isReady,
     );
 
@@ -103,11 +99,11 @@ export function useSearchPage() {
         setIsDrawing(false);
     }, [filters, applyFilters, updateSearchPageState]);
 
-    const handleMapMove = useCallback((bounds: L.LatLngBounds) => {
+    const handleMapMove = useCallback((bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => {
         if (isMobile && isFiltersOpen) return;
         setShowAll(false);
-        updateSearchPageState({ mapBoundsJSON: serializeBounds(bounds) });
-    }, [isMobile, isFiltersOpen, updateSearchPageState]);
+        reportView(bounds, center, zoom);
+    }, [isMobile, isFiltersOpen, reportView]);
 
     const handleResetView = useCallback(() => flyTo({ center: [42.5, 20.5], zoom: 6 }), [flyTo]);
     const handleSearchClick = useCallback(() => handleSearch(), [handleSearch]);

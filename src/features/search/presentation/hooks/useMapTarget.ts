@@ -3,19 +3,11 @@ import { useAppContext } from '@/context/AppContext';
 import { readMapView } from '@/src/features/map/mapViewMemory';
 import { normalizeCountryKey } from '@/src/shared/geo/countries';
 import type { Filters } from '@/types';
+import { readPosition } from '../../domain/mapPosition';
 import type { MapTarget } from '../../frameSearch';
 import { countryTarget, locatePlace } from '../placeLookup';
 
 const DRAW_HINT_MS = 8000;
-
-/** The exact position in a link (`?lat=…&lng=…&zoom=…`), if it has one. */
-const linkedPosition = (): MapTarget | null => {
-    const params = new URLSearchParams(window.location.search);
-    if (!params.get('lat') || !params.get('lng')) return null;
-    const center: [number, number] = [Number(params.get('lat')), Number(params.get('lng'))];
-    const zoom = params.get('zoom') ? Number(params.get('zoom')) : 18;
-    return [...center, zoom].every(Number.isFinite) ? { center, zoom } : null;
-};
 
 /** Where the map should fly: a handed-over position, the link's place, or a newly chosen country. */
 export function useMapTarget({ country, query }: Filters) {
@@ -46,9 +38,10 @@ export function useMapTarget({ country, query }: Filters) {
     useEffect(() => {
         // Back on this page the map reopens where it was left.
         if (hasExplicitFocus.current || readMapView()) return;
-        const position = linkedPosition();
+        const position = readPosition(window.location.search);
         if (position) {
-            setFlyToTarget(position);
+            hasExplicitFocus.current = true;
+            setFlyToTarget({ center: [position.lat, position.lng], zoom: position.zoom });
         } else if (query) {
             const zoom = country === 'any' ? 13 : 12;
             void locatePlace(query, country, zoom).then((place) => {

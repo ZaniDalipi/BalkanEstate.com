@@ -1,15 +1,10 @@
 import { Request, Response } from 'express';
-import { agencySellerIds, searchConditions, searchSort } from '../modules/properties';
-import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../services/featureMatch';
-import { resolveId } from '../utils/idObfuscation';
-import { parseEventSearch } from '../services/listingEvents/eventSearchFilters';
+import { buildSearchFilter, searchSort, toListingCards } from '../modules/properties';
 import { parseAuctionField } from '../services/auction/auctionRules';
 import { refreshEventDates } from '../services/listingEvents/listingEventDates';
 import { alertSavers } from '../services/listingEvents/savedHomeEventAlerts';
 import {
   insertDrafts,
-  nextOpenHouseByProperty,
-  propertyIdsWithOpenHouseBetween,
   validateDrafts,
 } from '../services/openHouse/openHouseService';
 import mongoose from 'mongoose';
@@ -36,7 +31,7 @@ import ArchivedListing from '../models/ArchivedListing';
 import { notifyAdmins } from '../services/adminNotificationService';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../services/listingArchiveService';
 import { sanitizeProperty } from '../utils/responseSanitizer';
-import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS, attachAgencyLogos } from '../services/propertyListing/propertyListQuery';
+import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS } from '../services/propertyListing/propertyListQuery';
 import {
   emitPropertyCreated,
   emitPropertyUpdated,
@@ -172,7 +167,6 @@ export const getProperties = async (
 ): Promise<void> => {
   try {
     const {
-      query,
       minPrice,
       maxPrice,
       beds,
@@ -180,162 +174,13 @@ export const getProperties = async (
       propertyType,
       city,
       country,
-      status,
       page = 1,
       limit = 20,
       cursor, // Cursor-based pagination: pass last item's _id from previous page
       cursorCreatedAt, // Companion to cursor: the createdAt of the last item
     } = req.query;
 
-    // Build filter object
-    const filter: any = {};
-
-    // Default to active properties + recently sold (within 24 hours) + rented (for rental listings)
-    if (!status || status === 'active') {
-      const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
-      const orConditions: any[] = [
-        { status: 'active' },
-        {
-          status: 'sold',
-          soldAt: { $gte: twentyFourHoursAgo }
-        }
-      ];
-
-      // Include rented properties so they appear on the rental search page
-      if (req.query.listingType === 'rent') {
-        orConditions.push({ status: 'rented' });
-      }
-
-      filter.$or = orConditions;
-    } else {
-      filter.status = status;
-    }
-
-    if (propertyType && propertyType !== 'any') {
-      filter.propertyType = propertyType;
-    }
-
-    // Luxury villas are admin-curated: hide only the ones an admin has left
-    // pending or explicitly rejected. Approved villas — and legacy villas
-    // created before the approval field existed (status is null/absent) — stay
-    // visible, so the tab is never silently emptied. (The admin approval queue
-    // uses its own endpoint and sees every status.)
-    if (propertyType === 'luxury-villa') {
-      filter.villaApprovalStatus = { $nin: ['pending', 'rejected'] };
-    }
-
-    // Exclude specific property types (e.g. luxury-villa is exclusive to its own tab)
-    if (req.query.excludePropertyType) {
-      filter.propertyType = { ...filter.propertyType, $ne: req.query.excludePropertyType };
-    }
-
-    if (city) {
-      // Case-insensitive exact match using collation (index-friendly, unlike $regex)
-      filter.city = city as string;
-    }
-
-    if (country) {
-      // Case-insensitive exact match using collation (index-friendly, unlike $regex)
-      filter.country = country as string;
-    }
-
-    // Filter by listing type (sale vs rent)
-    if (req.query.listingType && req.query.listingType !== 'any') {
-      filter.listingType = req.query.listingType;
-    }
-
-    // Filter by max days listed (e.g., last 24h, 3 days, 7 days, 30 days)
-    if (req.query.maxDaysListed) {
-      const daysAgo = new Date(Date.now() - Number(req.query.maxDaysListed) * 24 * 60 * 60 * 1000);
-      filter.createdAt = { ...filter.createdAt, $gte: daysAgo };
-    }
-
-    // Filter by price reduced (has discount)
-    if (req.query.hasDiscount === 'true') {
-      filter.originalPrice = { $exists: true, $ne: null };
-      filter.$expr = { ...filter.$expr, $gt: ['$originalPrice', '$price'] };
-    }
-
-    // Filter by price increased
-    if (req.query.hasPriceIncrease === 'true') {
-      filter.originalPrice = { $exists: true, $ne: null };
-      filter.$expr = { ...filter.$expr, $lt: ['$originalPrice', '$price'] };
-    }
-
-    // Filter by price per sqm range (computed field: price / sqft)
-    if (req.query.minPricePerSqm || req.query.maxPricePerSqm) {
-      const pricePerSqmConditions: any[] = [];
-      // Ensure sqft > 0 to avoid division by zero
-      pricePerSqmConditions.push({ $gt: ['$sqft', 0] });
-
-      if (req.query.minPricePerSqm) {
-        pricePerSqmConditions.push({
-          $gte: [{ $divide: ['$price', '$sqft'] }, Number(req.query.minPricePerSqm)]
-        });
-      }
-      if (req.query.maxPricePerSqm) {
-        pricePerSqmConditions.push({
-          $lte: [{ $divide: ['$price', '$sqft'] }, Number(req.query.maxPricePerSqm)]
-        });
-      }
-
-      // Merge with any existing $expr conditions
-      if (filter.$expr) {
-        filter.$expr = { $and: [filter.$expr, ...pricePerSqmConditions] };
-      } else {
-        filter.$expr = pricePerSqmConditions.length === 1
-          ? pricePerSqmConditions[0]
-          : { $and: pricePerSqmConditions };
-      }
-    }
-
-    // Filter by role context (for dual-role system)
-    if (req.query.createdAsRole) {
-      filter.createdAsRole = req.query.createdAsRole;
-    }
-
-    // Filter by specific user (for "My Listings")
-    if (req.query.sellerId) {
-      const sellerId = String(req.query.sellerId);
-      filter.sellerId = resolveId(sellerId) ?? sellerId;
-    } else if (typeof req.query.agencyId === 'string' && req.query.agencyId) {
-      // An agency's own page counts only what was listed in the agent role.
-      filter.sellerId = { $in: await agencySellerIds(req.query.agencyId) };
-      filter.createdAsRole = 'agent';
-    }
-
-    // Handle query search using MongoDB text index for performance
-    // Falls back to regex for very short queries (single char)
-    if (query) {
-      const queryStr = query as string;
-      // Use $text search for multi-word or full-word queries (much faster with text index)
-      if (queryStr.trim().length >= 2) {
-        filter.$text = { $search: queryStr };
-        // Combine with existing $or for status conditions
-        if (filter.$or) {
-          filter.$and = filter.$and || [];
-          filter.$and.push({ $or: filter.$or });
-          delete filter.$or;
-        }
-      } else {
-        // Short single-char queries: fall back to regex
-        const queryRegex = new RegExp(escapeRegex(queryStr), 'i');
-        const queryConditions = [
-          { address: queryRegex },
-          { city: queryRegex },
-        ];
-
-        if (filter.$or) {
-          filter.$and = [
-            { $or: filter.$or },
-            { $or: queryConditions }
-          ];
-          delete filter.$or;
-        } else {
-          filter.$or = queryConditions;
-        }
-      }
-    }
+    const { conditions, isUnfiltered, soonestFirst } = await buildSearchFilter(req.query as Record<string, unknown>);
 
     // Build sort object
     // Priority order: Premium > Highlight > Featured > Urgent > Standard, then sold properties, then apply user-selected sorting
@@ -366,33 +211,13 @@ export const getProperties = async (
           { createdAt: cursorDate, _id: { $lt: cursorId } },
         ],
       };
-      // Merge cursor condition with existing filters
-      if (filter.$and) {
-        filter.$and.push(cursorCondition);
-      } else if (filter.$or) {
-        filter.$and = [{ $or: filter.$or }, cursorCondition];
-        delete filter.$or;
-      } else {
-        filter.$and = [cursorCondition];
-      }
+      conditions.push(cursorCondition);
     }
+    const filter = { $and: conditions };
 
     const skip = useCursor ? 0 : (pageNum - 1) * limitNum;
 
-    // Optional open house / auction filters (all off unless asked for).
-    const eventSearch = parseEventSearch(req.query as Record<string, unknown>, new Date());
-    const extraConditions = [
-      ...searchConditions(req.query as Record<string, unknown>),
-      ...eventSearch.conditions,
-      // Amenities and "yes" features, read from the whole listing.
-      ...buildFeatureMatchClauses(parseFeatureMatchRequest(req.query as Record<string, unknown>)),
-    ];
-    if (eventSearch.openHouseWindow) {
-      const ids = await propertyIdsWithOpenHouseBetween(eventSearch.openHouseWindow.from, eventSearch.openHouseWindow.to);
-      extraConditions.push({ _id: { $in: ids } });
-    }
-    if (extraConditions.length > 0) filter.$and = [...(filter.$and || []), ...extraConditions];
-    if (eventSearch.soonestFirst) {
+    if (soonestFirst) {
       // Soonest event first, ahead of the default order.
       for (const key of Object.keys(sort)) delete sort[key];
       sort.nextEventAt = 1;
@@ -416,7 +241,7 @@ export const getProperties = async (
       // `count=false`: the caller has no use for the total, so it is not worked out.
       useCursor || req.query.count === 'false'
         ? Promise.resolve(undefined)
-        : (Object.keys(filter).length <= 1 && filter.$or && !filter.$and && !filter.$text && pageNum === 1)
+        : (isUnfiltered && pageNum === 1)
           ? Property.estimatedDocumentCount()
           : Property.countDocuments(filter),
     ]);
@@ -427,7 +252,7 @@ export const getProperties = async (
     const currentHour = new Date().getHours();
     // "Soonest open house / auction" is a date order the visitor asked for:
     // keep it as the database returned it.
-    if (!eventSearch.soonestFirst) properties = sortPropertiesWithHighlighting(properties, currentHour);
+    if (!soonestFirst) properties = sortPropertiesWithHighlighting(properties, currentHour);
 
     // Log highlighting stats for monitoring
     const stats = getHighlightingStats(properties);
@@ -437,11 +262,6 @@ export const getProperties = async (
 
     // Trim to requested limit after sorting
     properties = properties.slice(0, limitNum);
-
-    // Enrich properties with agency logos for agent sellers (already plain objects from .lean())
-    await attachAgencyLogos(properties);
-
-    const enrichedProperties = properties;
 
     // Track user activity for pro buyer email recommendations
     // Only track if user is authenticated (req.user from auth middleware)
@@ -457,18 +277,7 @@ export const getProperties = async (
       });
     }
 
-    // Sanitize: strip PII (email, phone, license) from list responses
-    // and add the next open house (if the owner planned one) for card badges.
-    const nextOpenHouses = await nextOpenHouseByProperty(enrichedProperties.map((p: any) => String(p._id)))
-      .catch((err) => {
-        propertyLogger.error('Failed to load open houses for results:', err);
-        return new Map<string, { startsAt: string; endsAt: string }>();
-      });
-    const sanitizedProperties = enrichedProperties.map((p: any) => {
-      const clean = sanitizeProperty(p, 'list');
-      const nextOpenHouse = nextOpenHouses.get(String(p._id));
-      return nextOpenHouse ? { ...clean, nextOpenHouse } : clean;
-    });
+    const sanitizedProperties = await toListingCards(properties);
 
     // Build cursor for next page (last item in current results)
     const lastItem = sanitizedProperties[sanitizedProperties.length - 1];

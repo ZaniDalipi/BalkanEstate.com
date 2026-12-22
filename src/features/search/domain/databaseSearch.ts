@@ -26,10 +26,13 @@ const DATABASE_KEYS = [
 /**
  * What to ask the database for. The typed text is asked for separately (see
  * `databaseText`): it widens what is loaded, the page decides what matches.
+ * Only a country's name on its own is taken as the filter it is.
  */
 export function serverSearchFilters(filters: Filters): Filters {
     const chosen = DATABASE_KEYS.flatMap((key) => (filters[key] === null || filters[key] === undefined ? [] : [[key, filters[key]]]));
-    return { ...initialFilters, ...(Object.fromEntries(chosen) as Partial<Filters>), listingType: 'sale' };
+    const asked: Filters = { ...initialFilters, ...(Object.fromEntries(chosen) as Partial<Filters>), listingType: 'sale' };
+    // "Albania" typed in the box asks for the country, which the text index does not hold.
+    return asked.country === 'any' ? { ...asked, country: countryNamed(filters.query) ?? 'any' } : asked;
 }
 
 /** The filters `getProperties` does not send by itself, as query parameters. */
@@ -46,6 +49,13 @@ export function extraSearchParams(filters: Filters): Record<string, string | str
     // Luxury villas have their own page; without this they would use up the limit.
     if (filters.propertyType === 'any') extra.excludePropertyType = 'luxury-villa';
     return extra;
+}
+
+/** The country the typed text names, when it says nothing else. */
+export function countryNamed(query: string): string | null {
+    const words = foldText(parseSearchQuery(query).text);
+    if (!words) return null;
+    return Object.entries(BALKAN_COUNTRIES).find(([, country]) => foldText(country.name) === words)?.[0] ?? null;
 }
 
 const COUNTRY_WORDS = new Set(

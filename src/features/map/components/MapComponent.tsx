@@ -19,6 +19,7 @@ import {
 import { HighlightedPropertiesProvider } from '@/src/context/HighlightedPropertiesContext';
 import { useMapComponent, USE_GOOGLE_MAPS, TILE_LAYERS, type MapComponentProps } from './useMapComponent';
 import MapPropertyMarkers from './MapPropertyMarkers';
+import ServerClusterMarkers from './ServerClusterMarkers';
 import MapFilterControls from './MapFilterControls';
 import DrawAreaTip from './DrawAreaTip';
 import DrawLoginGate from './draw-gate/DrawLoginGate';
@@ -282,6 +283,7 @@ const MapComponent: React.FC<MapComponentProps> = (props) => {
       <MapErrorBoundary onFallbackToLeaflet={hook.handleFallbackToLeaflet}>
         <GoogleMapComponent
           properties={properties}
+          clusters={props.clusters}
           onMapMove={onMapMove}
           userLocation={userLocation}
           onSaveSearch={onSaveSearch}
@@ -366,6 +368,7 @@ const MapComponent: React.FC<MapComponentProps> = (props) => {
             updateInterval={150}
             className="map-tiles"
           />
+          <ServerClusterMarkers clusters={props.clusters} />
           <MapPropertyMarkers
             propertiesInView={hook.propertiesInView}
             onPopupClick={hook.handlePopupClick}

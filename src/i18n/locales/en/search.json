@@ -203,6 +203,7 @@
     "eventsSoonest": "Soonest open house / auction"
   },
   "results": {
+    "firstOfMany": "These are the first {{shown}} of {{total}}. Zoom in on the map or add a filter to see the rest.",
     "showing": "Showing {{count}} properties",
     "showingOf": "Showing {{start}}-{{end}} of {{total}} properties",
     "noResults": "No properties found",

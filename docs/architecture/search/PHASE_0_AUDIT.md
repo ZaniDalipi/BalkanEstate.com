@@ -91,7 +91,7 @@ repeat with `explain()` on a production copy before relying on the numbers.
 | 5 | **Keep `/search`, `/rentals`, `/villas` for filtering.** Landing pages stay filter-free and link into them. | Landing pages are the indexed set; filters on them would create endless near-duplicates |
 | 6 | **No Zod: `express-validator` on the backend, nuqs parsers in the browser.** This departs from the brief. | Rule B7 names `express-validator`, which is already installed and used |
 | 7 | **Push** a history entry for a chosen filter, search or sort; **replace** for map moves, sliders and clean-up. | Back should undo a choice, not a pan |
-| 8 | **Map area as `bbox=west,south,east,north`**, rounded; the API keeps named edges. | Order as in GeoJSON |
+| 8 | **Map position as `lat`, `lng`, `zoom`**, rounded; the API keeps named edges. *Changed in Phase 3 from `bbox`.* | Links with these names already exist, and a centre and zoom reopen the same place on any screen size, which a box does not |
 | 9 | **REST GET, MongoDB, no new search engine.** | The measurements do not call for one |
 | 10 | **One set of matching rules on the server**, used by results and by alerts. | Findings 1 and 6 |
 
@@ -137,7 +137,7 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
 |---|---|---|
 | 1 Foundation | nuqs and adapter, shared parsers, normalised criteria, test helper, import rules | Round-trip and key-stability tests pass |
 | 2 Buy | URL-owned filters, one query, cancellation, no 3,000 load, `useSearchPage` split | Link, reload, Back, language and mobile sheet pass end to end |
-| 3 Map | `bbox`, results per area, server clusters when zoomed out | No request during a drag; dense areas show true counts |
+| 3 Map | `lat`, `lng`, `zoom` (was `bbox`, see decision 8), results per area, server clusters when zoomed out | No request during a drag; dense areas show true counts |
 | 4 Rent, Villas, residences, agents, agencies, businesses | One at a time, each its own change | Same checks per page |
 | 5 Backend | `express-validator` chains, limit caps, search service out of the controller, anchored or text search for directories | `explain()` recorded for each representative search |
 | 6 Saved searches, SEO | Versioned criteria, shared matching with alerts, restore to a URL | An alert and a search return the same listings |
@@ -161,6 +161,16 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   Similar homes, an agent's other listings and the account page's suggestions relied on Buy having loaded everything;
   they now ask for their own few (`useRelatedListings`).
 
+- **Phase 3 (Buy's map): done.** `GET /api/properties/map-clusters` counts the matches per 64-pixel square, with the
+  same conditions as the list (`buildSearchFilter`, one place for both). When a view, or a typed text, may match more
+  than was loaded (500; 200 by name), the map draws those counts, plus a pin for lone and promoted homes, instead of
+  loading up to 3,000 listings. The list header shows the true number; the end of the list says how many are listed.
+  From zoom 16 the map draws every home itself, so homes on one spot can be opened. Not counted by the server: sold
+  homes, `"quoted"` words and `-excluded` words; these load as before.
+  The area is asked for 250 ms after the map stops. Its position goes in the link once the map has moved, replacing
+  the history entry, and never when it is centred within 1 km of the visitor's own location.
+  Measured with 40,000 generated listings: whole region about 0.2 s and 8.5 KB, one city about 0.02 s.
+
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
 villas folders when the two meet.
@@ -173,8 +183,8 @@ villas folders when the two meet.
 - **Alerts will start sending** once the fix for finding 1 is deployed. Expect a rise in email volume.
 - **Indexes.** Creating and dropping them on production is a manual step (`POST /api/admin/sync-property-schema`
   runs `syncIndexes`, which also **drops** any index not in the code). Check the list first.
-- **Zoomed-out map.** An area with more than 500 matches shows the first 500, then loads the rest behind it, up to
-  3,000, so no pin goes missing. Server clusters (Phase 3) replace that second request.
+- **Long lists.** A crowded view lists its first 500 matches and says so; the map shows all of them as counts. Listing
+  further needs pages from the database.
 - **Rollback.** Each phase is a separate change; old parameter names keep working, so reverting does not break links.
 
 ## 8. Interim work already on this branch

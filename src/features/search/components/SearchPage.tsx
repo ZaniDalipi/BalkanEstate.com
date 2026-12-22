@@ -104,6 +104,8 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         mapCentre,
         drawnBounds,
         mapProperties,
+        mapClusters,
+        matchCount,
         isTextRelaxed,
         outOfArea,
         isQueryUnmatched,
@@ -189,6 +191,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         // The same set the list is drawn from, so a search never lists
         // properties over a map with no pins on it.
         properties: mapProperties,
+        clusters: mapClusters,
         onMapMove: handleMapMove,
         userLocation: userLocation,
         onSaveSearch: handleSaveSearchArea,
@@ -210,6 +213,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
 
     const propertyListProps = {
         properties: listProperties,
+        matchCount: matchCount,
         filters: filters,
         onFilterChange: handleFilterChange,
         onSearchClick: handleSearchClick,
@@ -401,7 +405,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                             <MapSearchDock
                                 shown={listCollapse.collapsed}
                                 onReset={handleResetFilters}
-                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoadingProperties ? null : listProperties.length} propertyTypes={SALE_QUICK_TYPES} />}
+                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoadingProperties ? null : matchCount} propertyTypes={SALE_QUICK_TYPES} />}
                             >
                                 <SearchLocationBar
                                     filters={filters}
@@ -416,7 +420,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                             <ListCollapseTab
                                 collapsed={listCollapse.collapsed}
                                 onToggle={listCollapse.toggle}
-                                count={isLoadingProperties ? null : listProperties.length}
+                                count={isLoadingProperties ? null : matchCount}
                             />
                         </>
                     )}

@@ -4,11 +4,19 @@ import { useClosedProperties, useRealtimeProperties } from '@/src/features/prope
 import { filterAndSortProperties, mergeById } from '@/utils/propertyUtils';
 import { initialFilters, type Filters } from '@/types';
 import { useFeatureMatches } from '../../hooks/useFeatureMatches';
+import { canBeCounted, countWithin, crowdQuestion } from '../../domain/mapCrowd';
 import { listInView } from '../listInView';
+import { useMapClusters } from './useMapClusters';
 import { useSearchListings } from './useSearchListings';
+import { useSettled } from './useSettled';
+
+/** A map still being zoomed or flung is not asked about. */
+const VIEW_SETTLES_MS = 250;
 
 interface View {
     mapBoundsJSON: string | null;
+    mapZoom: number | null;
+    drawnBoundsJSON: string | null;
     mapBounds: L.LatLngBounds | null;
     drawnBounds: L.LatLngBounds | null;
     isMapShown: boolean;
@@ -17,13 +25,19 @@ interface View {
 
 /** What the page shows for a search: the map's pins and the list, always from the same matches. */
 export function useSearchResults(criteria: Filters, view: View, enabled: boolean) {
-    const { mapBoundsJSON, mapBounds, drawnBounds, isMapShown, showAll } = view;
+    const { mapBounds, drawnBounds, drawnBoundsJSON, isMapShown, showAll } = view;
+    const mapBoundsJSON = useSettled(view.mapBoundsJSON, VIEW_SETTLES_MS);
+    const zoom = useSettled(view.mapZoom, VIEW_SETTLES_MS);
     useRealtimeProperties();
 
     // Sold homes are fetched only once the sold filter asks for them.
     const wantsSold = (criteria.saleStatus ?? 'available') !== 'available';
     const { closedProperties, isLoadingClosed } = useClosedProperties(wantsSold, { listingType: 'sale' });
-    const { listings, answeredIds, isPending, isError, retry } = useSearchListings(criteria, mapBoundsJSON, { isMapShown, enabled });
+    // Sold homes are not on the market, which is all the server counts.
+    const isCounted = !wantsSold && canBeCounted(criteria.query, zoom);
+    const { listings, answeredIds, inViewCount, namedCount, isPending, isError, retry } = useSearchListings(
+        criteria, mapBoundsJSON, { isMapShown, enabled, drawnBoundsJSON, isCounted },
+    );
     const properties = useMemo(
         () => (wantsSold ? mergeById(listings, closedProperties) : listings),
         [wantsSold, listings, closedProperties],
@@ -58,24 +72,40 @@ export function useSearchResults(criteria: Filters, view: View, enabled: boolean
     const needsRelaxedText = !isLoading && strict.length === 0 && criteria.query.trim() !== '';
     const relaxed = useMemo(() => {
         if (!needsRelaxedText) return null;
-        const matches = filterAndSortProperties(properties, { ...criteria, query: '' }, { featureMatches });
-        return matches.length > 0 ? matches : null;
+        const anywhere = filterAndSortProperties(properties, { ...criteria, query: '' }, { featureMatches });
+        return anywhere.length > 0 ? anywhere : null;
     }, [needsRelaxedText, properties, criteria, featureMatches]);
 
-    const mapProperties = relaxed ?? strict;
-    const list = useMemo(
-        () => listInView(mapProperties, { drawnBounds, mapBounds, showAll, isLoading }),
-        [mapProperties, drawnBounds, mapBounds, showAll, isLoading],
+    const matches = relaxed ?? strict;
+    const isTextDropped = relaxed !== null;
+    const question = useMemo(
+        () => (isCounted ? crowdQuestion({ query: criteria.query, zoom, isTextRelaxed: isTextDropped, inView: inViewCount, named: namedCount }) : null),
+        [isCounted, criteria.query, zoom, isTextDropped, inViewCount, namedCount],
     );
+    const crowd = useMapClusters(criteria, { mapBoundsJSON, zoom }, question);
+    const list = useMemo(
+        () => listInView(matches, { drawnBounds, mapBounds, showAll, isLoading }),
+        [matches, drawnBounds, mapBounds, showAll, isLoading],
+    );
+    /** Matches the list stands for; more than it holds when the view is crowded. */
+    const matchCount = useMemo(() => {
+        const listed = list.listProperties.length;
+        if (!crowd || list.outOfArea) return listed;
+        const bounds = drawnBounds ?? (showAll ? null : mapBounds);
+        const counted = bounds ? countWithin(crowd.clusters, crowd.pins, (spot) => bounds.contains(spot)) : crowd.total;
+        return Math.max(listed, counted);
+    }, [crowd, list, drawnBounds, showAll, mapBounds]);
 
     return {
         properties,
-        mapProperties,
+        mapProperties: crowd?.pins ?? matches,
+        mapClusters: crowd?.clusters,
+        matchCount,
         ...list,
         isLoading,
         isError,
         retry,
-        isTextRelaxed: relaxed !== null && list.listProperties.length > 0,
-        isQueryUnmatched: relaxed !== null,
+        isTextRelaxed: isTextDropped && list.listProperties.length > 0,
+        isQueryUnmatched: isTextDropped,
     };
 }
