@@ -15,7 +15,7 @@ import { applyQueryToFilters } from '@/src/features/search/universal/queryToFilt
 import { getCountryData } from '@/constants/countries';
 import { useRealtimeProperties, useClosedProperties } from '@/src/features/properties/hooks';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
-import { serializeBounds } from '@/src/features/rental/hooks/useRentalSearch';
+import { serializeBounds } from '@/src/features/search/search.page';
 import { resolveVillaSearchTarget } from './villaSearchTarget';
 import { getSearchLayout } from '@/src/shared/utils/searchLayout';
 

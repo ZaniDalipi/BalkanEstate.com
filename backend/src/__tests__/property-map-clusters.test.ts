@@ -57,6 +57,26 @@ describe('GET /api/properties/map-clusters', () => {
     expect((await get(`${ALBANIA}&status=pending`)).total).toBe(0);
   });
 
+  it('answers the sold / rented choice, the same in the list and in the counts', async () => {
+    const old = new Date('2024-01-01');
+    await Property.collection.insertMany([
+      listing('to let', { listingType: 'rent', lastRenewed: new Date('2026-02-01') }),
+      listing('let', { listingType: 'rent', status: 'rented', lastRenewed: new Date('2026-01-01') }),
+      listing('sold', { status: 'sold', soldAt: old }), listing('hidden', { listingType: 'rent', status: 'pending' }),
+    ]);
+    const titles = async (qs: string) => {
+      const { body } = await request(app).get(`/api/properties?limit=100&${qs}`).expect(200);
+      const counts = await request(app).get(`/api/properties/map-clusters?${qs}`).expect(200);
+      expect(counts.body.total).toBe(body.properties.length);
+      return body.properties.map((p: { title: string }) => p.title);
+    };
+    expect(await titles('listingType=rent&saleStatus=available')).toEqual(['to let']);
+    expect(await titles('listingType=rent&saleStatus=closed')).toEqual(['let']);
+    // Newest first: a home already let does not push out one that is available.
+    expect(await titles('listingType=rent&saleStatus=all')).toEqual(['to let', 'let']);
+    expect(await titles('listingType=sale&saleStatus=closed')).toEqual(['sold']);
+  });
+
   it('gives a promoted listing its own pin and still counts it once', async () => {
     const promoted = { isPromoted: true, promotionTier: 'premium', promotionEndDate: new Date(Date.now() + 1e7) };
     await Property.collection.insertMany([listing('star', promoted), listing('expired', { ...promoted, promotionEndDate: new Date(0) })]);

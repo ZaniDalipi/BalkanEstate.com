@@ -78,6 +78,13 @@ export function searchConditions(query: Record<string, unknown>): Condition[] {
   return conditions;
 }
 
+/** The statuses a visitor asks for beyond what is on the market; null when they do not. */
+export function chosenStatuses(saleStatus: unknown): string[] | null {
+  if (saleStatus === 'closed') return ['sold', 'rented'];
+  if (saleStatus === 'all') return ['active', 'sold', 'rented'];
+  return null;
+}
+
 /** Sort orders by the names clients use; anything else is newest first. */
 export function searchSort(sortBy: unknown): Record<string, 1 | -1> {
   switch (sortBy) {

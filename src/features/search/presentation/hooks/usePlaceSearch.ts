@@ -39,7 +39,9 @@ export function usePlaceSearch({ filters, search, flyTo }: Options) {
     const handleSearch = useCallback(async (text?: string) => {
         const run = ++latest.current;
         const query = (text || filters.query).trim();
-        const { filters: next, parsed } = applyQueryToFilters(filters, query);
+        const { filters: read, parsed } = applyQueryToFilters(filters, query);
+        // "for rent" in the sentence does not turn a page for sale into one for rentals.
+        const next: Filters = { ...read, listingType: filters.listingType };
         search(query ? next : { ...filters, query: '' });
 
         // "under 300k with a pool" names no place: the map stays.
@@ -69,7 +71,8 @@ export function usePlaceSearch({ filters, search, flyTo }: Options) {
         if (suggestion.type === 'place') {
             latest.current += 1;
             setIsSearchingLocation(false);
-            const { filters: next } = applyQueryToFilters(filters, suggestion.searchValue);
+            const { filters: read } = applyQueryToFilters(filters, suggestion.searchValue);
+            const next: Filters = { ...read, listingType: filters.listingType };
             search(next);
             const { lat, lng, zoom = 12 } = suggestion;
             if (typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng)) {

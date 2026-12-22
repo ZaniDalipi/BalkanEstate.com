@@ -61,6 +61,7 @@ describe('database search', () => {
         expect(databaseText('Budva')).toBe('"Budva"');
         expect(databaseText('sea view, Herceg-Novi, Montenegro')).toContain('"Herceg" "Novi"');
         expect(databaseText('sea view, Herceg-Novi, Montenegro')).not.toContain('Montenegro');
+        expect(databaseText('in Skopje')).toBe('"Skopje"');
         expect(databaseText('Albania')).toBeNull();
         expect(databaseText('  ')).toBeNull();
     });

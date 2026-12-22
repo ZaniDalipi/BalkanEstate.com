@@ -10,6 +10,8 @@ interface Options {
     filters: Filters;
     mapBounds: L.LatLngBounds | null;
     drawnBounds: L.LatLngBounds | null;
+    /** What an area saved on its own searches for. */
+    defaults?: Filters;
     showToast: (message: string, type: 'success' | 'error') => void;
 }
 
@@ -25,21 +27,21 @@ const nameArea = (bounds: L.LatLngBounds) => {
 };
 
 /** Saves the drawn area, else the filters, else the map view, whichever the visitor has set. */
-export function useSaveSearch({ filters, mapBounds, drawnBounds, showToast }: Options) {
+export function useSaveSearch({ filters, mapBounds, drawnBounds, defaults = initialFilters, showToast }: Options) {
     const { t } = useTranslation(['search']);
     const { state: { isAuthenticated }, dispatch, addSavedSearch } = useAppContext();
     const [isSaving, setIsSaving] = useState(false);
 
     const describe = useCallback(async (isAreaOnly: boolean): Promise<Described | null> => {
         if (drawnBounds) {
-            return { name: await nameArea(drawnBounds), filters: isAreaOnly ? initialFilters : filters, drawnBoundsJSON: serializeBounds(drawnBounds) };
+            return { name: await nameArea(drawnBounds), filters: isAreaOnly ? defaults : filters, drawnBoundsJSON: serializeBounds(drawnBounds) };
         }
         if (hasFormFilters(filters)) return { name: await generateSearchName(filters), filters, drawnBoundsJSON: null };
         if (mapBounds) {
-            return { name: `Area near ${await nameArea(mapBounds)}`, filters: initialFilters, drawnBoundsJSON: serializeBounds(mapBounds) };
+            return { name: `Area near ${await nameArea(mapBounds)}`, filters: defaults, drawnBoundsJSON: serializeBounds(mapBounds) };
         }
         return null;
-    }, [filters, mapBounds, drawnBounds]);
+    }, [filters, mapBounds, drawnBounds, defaults]);
 
     const handleSaveSearch = useCallback(async (isAreaOnly = false) => {
         if (!isAuthenticated) {

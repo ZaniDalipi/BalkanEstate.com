@@ -2,6 +2,7 @@ import { navigate, type NavigateOptions } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { Filters } from '@/src/shared/types/property.types';
 import { recallSearch, rememberSearch } from '../data/lastSearch';
+import { RENT_DEFAULTS } from '../domain/searchDefaults';
 import { filtersFromSearch, searchFromFilters } from '../domain/searchCriteria';
 
 /** The filters last chosen on the buy page. */
@@ -16,6 +17,12 @@ export function openSearch(changes: Partial<Filters>, options?: NavigateOptions)
     // Also when it is empty: a bare `/search` would bring the old one back.
     rememberSearch(search);
     navigate(paths.search(Object.fromEntries(new URLSearchParams(search))), options);
+}
+
+/** Opens the rent page on `filters`. */
+export function openRentals(filters: Filters, options?: NavigateOptions): void {
+    // A search for a home to rent does not mean one already let, unless it says so.
+    navigate(paths.rentals(Object.fromEntries(new URLSearchParams(searchFromFilters(filters, '', RENT_DEFAULTS)))), options);
 }
 
 /** Opens the buy page with no filters, whatever was searched before. */

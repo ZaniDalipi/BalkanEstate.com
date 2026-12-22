@@ -2,14 +2,12 @@ import { useCallback } from 'react';
 import L from 'leaflet';
 import { useAppContext } from '@/context/AppContext';
 import { searchLocation } from '@/services/osmService';
-import { navigate } from '@/src/app/router/navigation';
-import { paths } from '@/src/app/router/paths';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import type { AiSearchQuery, Filters } from '@/types';
 import { aiQueryToFilters, countryKeyFromAi } from '../../ai/aiQueryToFilters';
-import { rentHandoffState } from '../../ai/rentHandoff';
 import type { MapTarget } from '../../frameSearch';
 import { serializeBounds } from '../mapBounds';
+import { openRentals } from '../openSearch';
 import { countryTarget } from '../placeLookup';
 
 interface Options {
@@ -45,7 +43,7 @@ export function useAiFilters({ applyFilters, flyTo }: Options) {
         // This page only holds homes for sale; rentals start from the same filters.
         if (next.listingType === 'rent') {
             updateSearchPageState({ isAiChatModalOpen: false });
-            navigate(paths.rentals(next.query ? { q: next.query } : undefined), { state: rentHandoffState(next) });
+            openRentals(next);
             return;
         }
         applyFilters(next);

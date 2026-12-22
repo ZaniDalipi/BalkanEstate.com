@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
 import type L from 'leaflet';
-import { useClosedProperties, useRealtimeProperties } from '@/src/features/properties/hooks';
-import { filterAndSortProperties, mergeById } from '@/utils/propertyUtils';
-import { initialFilters, type Filters } from '@/types';
-import { useFeatureMatches } from '../../hooks/useFeatureMatches';
+import { useRealtimeProperties } from '@/src/features/properties/hooks';
+import { filterAndSortProperties } from '@/utils/propertyUtils';
+import type { Filters } from '@/types';
 import { canBeCounted, countWithin, crowdQuestion } from '../../domain/mapCrowd';
 import { listInView } from '../listInView';
 import { useMapClusters } from './useMapClusters';
@@ -30,27 +29,10 @@ export function useSearchResults(criteria: Filters, view: View, enabled: boolean
     const zoom = useSettled(view.mapZoom, VIEW_SETTLES_MS);
     useRealtimeProperties();
 
-    // Sold homes are fetched only once the sold filter asks for them.
-    const wantsSold = (criteria.saleStatus ?? 'available') !== 'available';
-    const { closedProperties, isLoadingClosed } = useClosedProperties(wantsSold, { listingType: 'sale' });
-    // Sold homes are not on the market, which is all the server counts.
-    const isCounted = !wantsSold && canBeCounted(criteria.query, zoom);
-    const { listings, answeredIds, inViewCount, namedCount, isPending, isError, retry } = useSearchListings(
+    const isCounted = canBeCounted(criteria.query, zoom);
+    const { listings: properties, answeredIds: featureMatches, inViewCount, namedCount, isPending, isError, retry } = useSearchListings(
         criteria, mapBoundsJSON, { isMapShown, enabled, drawnBoundsJSON, isCounted },
     );
-    const properties = useMemo(
-        () => (wantsSold ? mergeById(listings, closedProperties) : listings),
-        [wantsSold, listings, closedProperties],
-    );
-
-    // The database has already checked amenities against each whole listing;
-    // only the sold homes, fetched without them, still need asking about.
-    const soldMatches = useFeatureMatches(wantsSold ? criteria : initialFilters);
-    const featureMatches = useMemo(
-        () => (answeredIds ? new Set([...answeredIds, ...(soldMatches ?? [])]) : soldMatches),
-        [answeredIds, soldMatches],
-    );
-
     const strict = useMemo(
         () => filterAndSortProperties(properties, criteria, { featureMatches }),
         [properties, criteria, featureMatches],
@@ -62,7 +44,7 @@ export function useSearchResults(criteria: Filters, view: View, enabled: boolean
         () => !strict.some((p) => !mapBounds || mapBounds.contains([p.lat, p.lng])),
         [strict, mapBounds],
     );
-    const isLoading = isLoadingClosed || (isPending && isAreaEmpty);
+    const isLoading = isPending && isAreaEmpty;
 
     /**
      * An address ("Sukth, Durrës, Albania") is a place, not words a listing

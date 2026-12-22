@@ -1,8 +1,8 @@
 /**
- * The buy page's filters as a query string, and back.
+ * A search page's filters as a query string, and back.
  *
- * Only filters that differ from their default are written (`?beds=5`), under
- * the same names the properties API uses. The URL is untrusted input: a value
+ * Only filters that differ from the page's `defaults` are written (`?beds=5`),
+ * under the same names the properties API uses. The URL is untrusted input: a value
  * that does not parse is dropped, never passed on.
  */
 import { initialFilters, isPropertyTypeFilter, type Filters } from '@/src/shared/types/property.types';
@@ -96,9 +96,9 @@ const TEXT_PARAMS = ['q', 'city'];
 export const readFilter = (key: UrlKey, raw: string): NonNullable<Filters[UrlKey]> | null => READERS[key](raw) ?? null;
 
 /** A filter's URL text; null when it is at its default, so the link stays short. */
-export function writeFilter(key: UrlKey, value: Filters[UrlKey]): string | null {
+export function writeFilter(key: UrlKey, value: Filters[UrlKey], defaults: Filters = initialFilters): string | null {
     // Unset in older saved searches and 'any' both mean "no filter".
-    if (value === null || value === undefined || value === 'any' || value === initialFilters[key]) return null;
+    if (value === null || value === undefined || value === 'any' || value === defaults[key]) return null;
     // Sorted, so the same choices always give the same link.
     if (Array.isArray(value)) return value.length > 0 ? [...value].sort().join(',') : null;
     if (key === 'requireKnownDistances' && value === false) return null;
@@ -112,7 +112,7 @@ export function hasSearchParams(search: string): boolean {
 }
 
 /** The search a URL describes; anything it does not mention is at its default. */
-export function filtersFromSearch(search: string): Filters {
+export function filtersFromSearch(search: string, defaults: Filters = initialFilters): Filters {
     const params = new URLSearchParams(search);
     const found: Record<string, unknown> = {};
     for (const key of URL_KEYS) {
@@ -122,14 +122,14 @@ export function filtersFromSearch(search: string): Filters {
         if (value !== null) found[key] = value;
     }
     const query = readText(params.get('q') ?? params.get('city') ?? '') ?? '';
-    return { ...initialFilters, ...(found as Partial<Filters>), query };
+    return { ...defaults, ...(found as Partial<Filters>), query };
 }
 
 /**
  * `current` with its filter parameters replaced by `filters`. Parameters that
  * are not filters (map position, campaign tags) are kept.
  */
-export function searchFromFilters(filters: Filters, current = ''): string {
+export function searchFromFilters(filters: Filters, current = '', defaults: Filters = initialFilters): string {
     const params = new URLSearchParams(current);
     [...TEXT_PARAMS, ...URL_KEYS].forEach((key) => params.delete(key));
 
@@ -137,7 +137,7 @@ export function searchFromFilters(filters: Filters, current = ''): string {
     if (query) params.set('q', query);
 
     for (const key of URL_KEYS) {
-        const value = writeFilter(key, filters[key]);
+        const value = writeFilter(key, filters[key], defaults);
         if (value !== null) params.set(key, value);
     }
     return params.toString();

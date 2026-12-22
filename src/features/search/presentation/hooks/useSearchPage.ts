@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type L from 'leaflet';
+import L from 'leaflet';
 import { useAppContext } from '@/context/AppContext';
+import type { CountryData } from '@/src/shared/geo/countries';
 import { initialFilters, type ChatMessage, type Filters } from '@/types';
 import { serializeBounds } from '../mapBounds';
 import { useAiFilters } from './useAiFilters';
@@ -28,7 +29,7 @@ interface Toast {
 export function useSearchPage() {
     const { t } = useTranslation(['search', 'common']);
     const { state, dispatch, updateSearchPageState } = useAppContext();
-    const { mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
+    const { mapBoundsJSON, drawnBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
 
     const { isMobile, isTablet } = useSearchScreen();
     const [toast, setToast] = useState<Toast>({ show: false, message: '', type: 'success' });
@@ -39,6 +40,7 @@ export function useSearchPage() {
     const [showMapHint, setShowMapHint] = useMapHint(isMobile && mobileView === 'list');
     const searchWrapperRef = useRef<HTMLDivElement>(null);
 
+    const setMapBoundsJSON = useCallback((json: string) => updateSearchPageState({ mapBoundsJSON: json }), [updateSearchPageState]);
     const clearDrawnArea = useCallback(() => updateSearchPageState({ drawnBoundsJSON: null }), [updateSearchPageState]);
     const { criteria, filters, isReady, applyFilters, typeText, showText } = useSearchFilters(clearDrawnArea);
     const { flyToTarget, flyTo, onFlyComplete, hasExplicitFocus, showDrawHint, setShowDrawHint } = useMapTarget(criteria);
@@ -51,7 +53,7 @@ export function useSearchPage() {
         updateSearchPageState({ searchBoxText: null });
     }, [searchBoxText, isReady, showText, updateSearchPageState]);
 
-    const { reportView, ...view } = useMapView(userLocation);
+    const { reportView, ...view } = useMapView({ mapBoundsJSON, drawnBoundsJSON, setMapBoundsJSON, userLocation });
     const { mapBounds, drawnBounds, mapCentre } = view;
 
     const { isLoading: isLoadingProperties, isError: isSearchError, retry: retrySearch, ...results } = useSearchResults(
@@ -65,8 +67,14 @@ export function useSearchPage() {
         clearDrawnArea();
         setShowAll(false);
     }, [applyFilters, clearDrawnArea]);
+    /** The list follows the drawn area at once, before the map has flown to the country. */
+    const drawCountry = useCallback(({ bounds: [southWest, northEast] }: CountryData) => {
+        updateSearchPageState({ drawnBoundsJSON: serializeBounds(L.latLngBounds(southWest, northEast)) });
+    }, [updateSearchPageState]);
     const { isSearchingLocation, handleSearch, handleSelectSuggestion } = usePlaceSearch({ filters, search, flyTo });
-    const { handleFilterChange, handleFiltersPatch, handleSortChange, resetFilters } = useFilterActions({ filters, applyFilters, typeText, flyTo });
+    const { handleFilterChange, handleFiltersPatch, handleSortChange, resetFilters } = useFilterActions({
+        filters, applyFilters, typeText, flyTo, clearDrawnArea, defaults: initialFilters, onCountryChosen: drawCountry,
+    });
     const { localFilters, setLocalFilters, handleLocalFilterChange } = useFilterSheet(isFiltersOpen, filters);
     const { isSaving, handleSaveSearch, handleSaveSearchArea, handleSaveSearchFilters } = useSaveSearch({ filters, mapBounds, drawnBounds, showToast });
     const handleApplyAiFilters = useAiFilters({ applyFilters, flyTo });

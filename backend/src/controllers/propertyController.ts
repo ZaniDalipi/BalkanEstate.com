@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { buildSearchFilter, searchSort, toListingCards } from '../modules/properties';
+import { buildSearchFilter, chosenStatuses, searchSort, toListingCards } from '../modules/properties';
 import { parseAuctionField } from '../services/auction/auctionRules';
 import { refreshEventDates } from '../services/listingEvents/listingEventDates';
 import { alertSavers } from '../services/listingEvents/savedHomeEventAlerts';
@@ -190,7 +190,9 @@ export const getProperties = async (
     // We'll handle this with a custom sort after fetching
 
     // Add status sorting (sold first among non-promoted)
-    sort.status = -1; // 'sold' > 'active' alphabetically (reversed)
+    // Asked for by status, sold and let homes take their place in the chosen order instead:
+    // put first, they would fill the answer and hide what is available.
+    if (!chosenStatuses(req.query.saleStatus)) sort.status = -1; // 'sold' > 'active' alphabetically (reversed)
 
     // Then apply user's preferred sorting
     Object.assign(sort, searchSort(sortBy));

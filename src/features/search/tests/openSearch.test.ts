@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const navigate = vi.hoisted(() => vi.fn());
 vi.mock('@/src/app/router/navigation', () => ({ navigate }));
 
+import { initialFilters } from '@/types';
 import { lastSearchFilters, openSearch, openUnfilteredSearch } from '../index';
+import { openRentals } from '../presentation/openSearch';
 import { recallSearch, rememberSearch } from '../data/lastSearch';
 
 describe('openSearch', () => {
@@ -19,6 +21,14 @@ describe('openSearch', () => {
         openSearch({ query: 'Budva' });
         expect(navigate).toHaveBeenCalledWith('/search?q=Budva&beds=3', undefined);
         expect(lastSearchFilters()).toMatchObject({ beds: 3, query: 'Budva' });
+    });
+
+    it('hands a rental search over in the link, with everything it asks for', () => {
+        openRentals({ ...initialFilters, listingType: 'rent', query: 'Tirana', beds: 2, maxBeds: 2, maxPrice: 600 });
+        const [url] = navigate.mock.lastCall!;
+        expect(Object.fromEntries(new URL(url, 'http://x').searchParams)).toEqual({ q: 'Tirana', beds: '2', maxBeds: '2', maxPrice: '600', saleStatus: 'available' });
+        openRentals({ ...initialFilters, listingType: 'rent', saleStatus: 'all' });
+        expect(navigate).toHaveBeenLastCalledWith('/rentals', undefined);
     });
 
     it('forgets the last search when nothing is left of it', () => {

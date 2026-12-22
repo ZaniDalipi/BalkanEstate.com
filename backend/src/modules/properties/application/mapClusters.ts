@@ -1,5 +1,5 @@
 import { chooseGrid, joinOverlapping, snapToGrid, type MapGroup } from '../domain/mapGrid';
-import { mapArea } from '../domain/searchConditions';
+import { chosenStatuses, mapArea } from '../domain/searchConditions';
 import { countByCell, findListings } from '../infrastructure/mapGroups';
 import { toListingCards } from './listingCards';
 import { buildSearchFilter } from './searchFilter';
@@ -19,7 +19,7 @@ export interface MapClusters {
 /**
  * What the map draws for a view too full for one pin each: true counts per
  * spot, and pins for the listings that stand alone. Answers the same question
- * as the listing search, on the market only.
+ * as the listing search: on the market only, unless sold or let homes are asked for.
  */
 export async function mapClusters(query: Record<string, unknown>): Promise<MapClusters> {
   const area = mapArea(query);
@@ -27,10 +27,10 @@ export async function mapClusters(query: Record<string, unknown>): Promise<MapCl
   const grid = chooseGrid(query.zoom && Number.isFinite(zoom) ? zoom : DEFAULT_ZOOM, area ?? undefined);
   const snapped = area ? Object.fromEntries(Object.entries(snapToGrid(area, grid)).map(([edge, at]) => [edge, String(at)])) : {};
   const { conditions } = await buildSearchFilter({ ...query, ...snapped });
-  const onMarket = [...conditions, { status: 'active' }];
+  const counted = [...conditions, { status: { $in: chosenStatuses(query.saleStatus) ?? ['active'] } }];
 
-  const promoted = await findListings([...onMarket, { isPromoted: true, promotionEndDate: { $gt: new Date() } }], MAX_PROMOTED);
-  const cells = await countByCell([...onMarket, { _id: { $nin: promoted.map((p) => p._id) } }], grid);
+  const promoted = await findListings([...counted, { isPromoted: true, promotionEndDate: { $gt: new Date() } }], MAX_PROMOTED);
+  const cells = await countByCell([...counted, { _id: { $nin: promoted.map((p) => p._id) } }], grid);
 
   const groups = joinOverlapping(cells, grid.zoom);
   const aloneIds = groups.filter(({ count }) => count === 1).map(({ firstId }) => firstId);

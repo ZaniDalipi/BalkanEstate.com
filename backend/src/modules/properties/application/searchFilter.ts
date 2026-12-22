@@ -3,7 +3,7 @@ import { parseEventSearch } from '../../../services/listingEvents/eventSearchFil
 import { propertyIdsWithOpenHouseBetween } from '../../../services/openHouse/openHouseService';
 import { escapeRegex } from '../../../utils/escapeRegex';
 import { resolveId } from '../../../utils/idObfuscation';
-import { searchConditions } from '../domain/searchConditions';
+import { chosenStatuses, searchConditions } from '../domain/searchConditions';
 import { agencySellerIds } from '../infrastructure/agencySellers';
 
 type Condition = Record<string, unknown>;
@@ -20,14 +20,20 @@ export interface SearchFilter {
   soonestFirst: boolean;
 }
 
-/** On the market, plus what sold in the last day; rented homes stay on the rental search. */
-function statusCondition({ status, listingType }: Query): Condition {
+/**
+ * `saleStatus` is the visitor's choice: on the market, sold or let, or both.
+ * Without it: on the market, plus what sold in the last day, and on the rental
+ * search the homes that are let.
+ */
+function statusCondition({ status, saleStatus, listingType }: Query): Condition {
   if (status && status !== 'active') return { status };
+  const chosen = chosenStatuses(saleStatus);
+  if (chosen) return { status: { $in: chosen } };
   return {
     $or: [
       { status: 'active' },
       { status: 'sold', soldAt: { $gte: new Date(Date.now() - DAY_MS) } },
-      ...(listingType === 'rent' ? [{ status: 'rented' }] : []),
+      ...(listingType === 'rent' && saleStatus !== 'available' ? [{ status: 'rented' }] : []),
     ],
   };
 }
@@ -103,7 +109,7 @@ export async function buildSearchFilter(query: Query): Promise<SearchFilter> {
     ...buildFeatureMatchClauses(parseFeatureMatchRequest(query)),
     ...(window ? [{ _id: { $in: await propertyIdsWithOpenHouseBetween(window.from, window.to) } }] : []),
   ];
-  const hasStatus = Boolean(query.status && query.status !== 'active');
+  const hasStatus = Boolean((query.status && query.status !== 'active') || query.saleStatus);
   return {
     conditions: [statusCondition(query), ...chosen],
     isUnfiltered: chosen.length === 0 && !hasStatus,

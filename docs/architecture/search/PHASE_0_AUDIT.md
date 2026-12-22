@@ -171,6 +171,16 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   the history entry, and never when it is centred within 1 km of the visitor's own location.
   Measured with 40,000 generated listings: whole region about 0.2 s and 8.5 KB, one city about 0.02 s.
 
+- **Phase 4, Rent: done.** `/rentals` is put together from the buy page's hooks (`search.page.ts`), so it gets the
+  same link, Back, queries, map counts and position in the link, and no longer loads 3,000 rentals up front. Each page
+  has its own defaults (`RENT_DEFAULTS`: rent, let homes included); a filter at its page's default stays out of the link.
+  An AI search handed over from Buy is now in the link too, so it survives a reload (`rentHandoff` is gone).
+  The API takes `saleStatus=available|closed|all`, in the list and in the counts, so sold and let homes are asked for
+  by area like any other; Buy uses it too instead of loading every sold home. With `closed` or `all` the list is in the
+  chosen order rather than sold first, or homes already let would fill the answer.
+  Fixed on the way: the rent panel's price and size sorting did nothing, its country choice did not show the link's
+  country, and words such as "in" were required in a listing's text by the database.
+
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
 villas folders when the two meet.

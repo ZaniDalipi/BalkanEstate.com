@@ -9,10 +9,12 @@ interface Options {
     showToast: ShowToast;
     /** A position was handed to the page; the visitor's own must not replace it. */
     hasExplicitFocus: RefObject<boolean>;
+    /** Say nothing when the visitor's position is not available on opening. */
+    isQuiet?: boolean;
 }
 
 /** The visitor's position: asked for once on opening, and again by the locate button. */
-export function useUserLocation({ flyTo, showToast, hasExplicitFocus }: Options) {
+export function useUserLocation({ flyTo, showToast, hasExplicitFocus, isQuiet = false }: Options) {
     const { t } = useTranslation(['search']);
     const tRef = useRef(t);
     tRef.current = t;
@@ -31,6 +33,7 @@ export function useUserLocation({ flyTo, showToast, hasExplicitFocus }: Options)
                     if (enableHighAccuracy) locate(false);
                     return;
                 }
+                if (isQuiet) return;
                 showToast(error.code === error.PERMISSION_DENIED
                     ? tRef.current('search:locationDenied', 'Location access was denied.')
                     : tRef.current('search:locationTimeout', 'Location request timed out.'), 'error');
@@ -40,7 +43,7 @@ export function useUserLocation({ flyTo, showToast, hasExplicitFocus }: Options)
         );
         locate(true);
         return () => { isMounted = false; };
-    }, [showToast, hasExplicitFocus]);
+    }, [showToast, hasExplicitFocus, isQuiet]);
 
     const handleRecenterOnUser = useCallback(() => {
         if (userLocation) {

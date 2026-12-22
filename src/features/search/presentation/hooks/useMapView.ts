@@ -1,14 +1,18 @@
 import { useCallback, useMemo, useState } from 'react';
 import type L from 'leaflet';
-import { useAppContext } from '@/context/AppContext';
 import type { MapPosition } from '../../domain/mapPosition';
 import { parseBounds, serializeBounds } from '../mapBounds';
 import { useLinkedPosition } from './useLinkedPosition';
 
+interface Options {
+    mapBoundsJSON: string | null;
+    drawnBoundsJSON: string | null;
+    setMapBoundsJSON: (json: string) => void;
+    userLocation: [number, number] | null;
+}
+
 /** The area on screen: reported by the map at rest, kept in the link, and handed to the search. */
-export function useMapView(userLocation: [number, number] | null) {
-    const { state, updateSearchPageState } = useAppContext();
-    const { mapBoundsJSON, drawnBoundsJSON } = state.searchPageState;
+export function useMapView({ mapBoundsJSON, drawnBoundsJSON, setMapBoundsJSON, userLocation }: Options) {
     const [position, setPosition] = useState<MapPosition | null>(null);
     useLinkedPosition(position, userLocation);
 
@@ -22,8 +26,8 @@ export function useMapView(userLocation: [number, number] | null) {
 
     const reportView = useCallback((bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => {
         setPosition({ lat: center.lat, lng: center.lng, zoom });
-        updateSearchPageState({ mapBoundsJSON: serializeBounds(bounds) });
-    }, [updateSearchPageState]);
+        setMapBoundsJSON(serializeBounds(bounds));
+    }, [setMapBoundsJSON]);
 
     return { mapBoundsJSON, drawnBoundsJSON, mapBounds, drawnBounds, mapCentre, mapZoom: position?.zoom ?? null, reportView };
 }

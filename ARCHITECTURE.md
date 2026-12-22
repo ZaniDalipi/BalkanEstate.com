@@ -1314,7 +1314,8 @@ compares the home with what the homes around it ask, sold for and let for.
 Search (buy · rentals · luxury villas)
   └── ListingStatusToggle  src/components/shared/   filters.saleStatus: available | closed | all
         ├── filterProperties (utils/propertyUtils.ts)   available = on the market · closed = sold or let
-        └── useClosedProperties(enabled, scope)         src/features/properties/hooks/
+        ├── buy · rentals: GET /api/properties?saleStatus=…   asked for by area, like every other filter
+        └── villas: useClosedProperties(enabled, scope)      src/features/properties/hooks/
               └── GET /api/properties?status=sold|rented   only once the toggle asks; mergeById folds them in
 Map pins
   └── src/shared/map/closedListing.ts → muted "Sold €…" / "Rented €…" pill (Leaflet + Google)

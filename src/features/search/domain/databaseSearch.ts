@@ -1,6 +1,6 @@
 import { initialFilters, type Filters } from '@/src/shared/types/property.types';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
-import { foldText, parseSearchQuery } from '@/src/shared/search';
+import { foldText, isStopWord, parseSearchQuery } from '@/src/shared/search';
 
 /** Number and choice filters the properties API reads under the same name. */
 const SERVER_KEYS = [
@@ -18,7 +18,7 @@ const FEATURE_FLAGS = [
 /** Every filter that changes what the database answers. */
 const DATABASE_KEYS = [
     ...SERVER_KEYS, ...FEATURE_FLAGS, 'amenities',
-    'country', 'propertyType', 'sellerType', 'sortBy', 'has360Tour', 'hasDiscount', 'hasPriceIncrease',
+    'country', 'propertyType', 'saleStatus', 'sellerType', 'sortBy', 'has360Tour', 'hasDiscount', 'hasPriceIncrease',
     'minPrice', 'maxPrice', 'beds', 'baths', 'livingRooms', 'minSqft', 'maxSqft', 'minPricePerSqm', 'maxPricePerSqm',
     'maxDaysListed', 'hasOpenHouse', 'openHouseWeekend', 'openHouseThisWeek', 'hasAuction', 'auctionWithinDays',
 ] as const satisfies readonly (keyof Filters)[];
@@ -30,7 +30,7 @@ const DATABASE_KEYS = [
  */
 export function serverSearchFilters(filters: Filters): Filters {
     const chosen = DATABASE_KEYS.flatMap((key) => (filters[key] === null || filters[key] === undefined ? [] : [[key, filters[key]]]));
-    const asked: Filters = { ...initialFilters, ...(Object.fromEntries(chosen) as Partial<Filters>), listingType: 'sale' };
+    const asked: Filters = { ...initialFilters, ...(Object.fromEntries(chosen) as Partial<Filters>), listingType: filters.listingType };
     // "Albania" typed in the box asks for the country, which the text index does not hold.
     return asked.country === 'any' ? { ...asked, country: countryNamed(filters.query) ?? 'any' } : asked;
 }
@@ -42,6 +42,8 @@ export function extraSearchParams(filters: Filters): Record<string, string | str
         const value = filters[key];
         if (value !== null && value !== undefined && value !== 'any') extra[key] = String(value);
     }
+    // Left out where it is what the server answers anyway.
+    if (filters.saleStatus && (filters.saleStatus !== 'available' || filters.listingType === 'rent')) extra.saleStatus = filters.saleStatus;
     if (filters.has360Tour === true) extra.has360Tour = 'true';
     const flags = FEATURE_FLAGS.filter((flag) => filters[flag] === true);
     if (flags.length > 0) extra.flags = flags.join(',');
@@ -64,12 +66,12 @@ const COUNTRY_WORDS = new Set(
 
 /**
  * The typed text for the database's text index, every word required, or null
- * when nothing in it can be looked up. Country names are left out: listings
- * keep the country in a field the text index does not cover.
+ * when nothing in it can be looked up. Words the page ignores ("in") are left
+ * out, and so are country names: the text index does not cover that field.
  */
 export function databaseText(query: string): string | null {
     const words = parseSearchQuery(query).text.split(/[^\p{L}\p{N}]+/u)
-        .filter((word) => word.length > 1 && !COUNTRY_WORDS.has(foldText(word)));
+        .filter((word) => word.length > 1 && !isStopWord(foldText(word)) && !COUNTRY_WORDS.has(foldText(word)));
     return words.length > 0 ? words.map((word) => `"${word}"`).join(' ') : null;
 }
 
