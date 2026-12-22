@@ -4,9 +4,12 @@ import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { Button } from '@/src/components/ui/button';
-import { usePublicDevelopments } from '../../hooks';
+import { useAllPublicDevelopments } from '../../hooks';
+import { GLASS_BUTTON } from './story/glassButtons';
 import { DevelopmentCard } from '../shared/DevelopmentCard';
 import { LoadingState, EmptyState, ErrorState } from '../shared/States';
+
+const PAGE = 24;
 
 /**
  * Public discovery grid of published residences. Read-only; links to each
@@ -17,7 +20,7 @@ const PublicDevelopmentsPage: React.FC = () => {
   const { t } = useTranslation('developments');
   const { state } = useAppContext();
   const isAuthed = !!state.isAuthenticated;
-  const { developments, isLoading, error } = usePublicDevelopments({ limit: 40 });
+  const { developments, left, isLoading, isLoadingMore, error, showMore } = useAllPublicDevelopments(PAGE);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
@@ -38,7 +41,7 @@ const PublicDevelopmentsPage: React.FC = () => {
 
       {isLoading && <LoadingState rows={6} />}
 
-      {!isLoading && error && <ErrorState message={t('errors.loadFailed')} />}
+      {!isLoading && error && developments.length === 0 && <ErrorState message={t('errors.loadFailed')} />}
 
       {!isLoading && !error && developments.length === 0 && (
         <EmptyState
@@ -53,7 +56,7 @@ const PublicDevelopmentsPage: React.FC = () => {
         />
       )}
 
-      {!isLoading && !error && developments.length > 0 && (
+      {developments.length > 0 && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {developments.map((d) => (
             <DevelopmentCard
@@ -62,6 +65,15 @@ const PublicDevelopmentsPage: React.FC = () => {
               onOpen={() => navigate(paths.development(d.slug))}
             />
           ))}
+        </div>
+      )}
+      {isLoadingMore && <LoadingState rows={3} className="mt-4" />}
+      {developments.length > 0 && !isLoadingMore && error && <ErrorState message={t('errors.loadFailed')} />}
+      {left > 0 && !isLoadingMore && (
+        <div className="mt-6 flex justify-center">
+          <button type="button" onClick={() => void showMore()} className={GLASS_BUTTON.secondary}>
+            {t('explorer.showMore', { count: left, defaultValue: 'Show more ({{count}})' })}
+          </button>
         </div>
       )}
     </main>

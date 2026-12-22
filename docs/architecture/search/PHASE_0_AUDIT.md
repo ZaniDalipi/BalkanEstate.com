@@ -188,6 +188,10 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   the database before the geocoder. The page's headline count is its own small query. `useClosedProperties` and
   `mapList` are gone.
 
+- **Phase 4, Residences: done.** The units' filters were already in the link, and Back steps through building and floor
+  by design (`useExplorerUrlState`), so that stays. The grid's building picker is now in the link too (`?block=`), and
+  `/developments` lists every residence, 24 at a time, where it used to stop at 40 without saying so.
+
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
 villas folders when the two meet.

@@ -10,6 +10,8 @@ export const developmentKeys = {
   public: () => [...developmentKeys.all, 'public'] as const,
   publicList: (filters?: object) =>
     [...developmentKeys.public(), 'list', { filters }] as const,
+  /** The residences page: pages of the same list, one under the other. */
+  publicPages: (pageSize: number) => [...developmentKeys.public(), 'pages', pageSize] as const,
   publicDetail: (slug: string) => [...developmentKeys.public(), 'detail', slug] as const,
   publicUnits: (slug: string) => [...developmentKeys.publicDetail(slug), 'units'] as const,
   publicUnit: (slug: string, unitId: string) =>
