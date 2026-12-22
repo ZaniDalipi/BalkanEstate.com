@@ -200,7 +200,9 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
 - **Phase 4, Agencies: done.** `q`, `show` (`featured`, `mine`) and `sort` are in the link. The order used to be applied to
   the first 50 agencies; with `sort` the API now ranks all of them by live listing counts and returns figures for the
   whole result. Requests without `sort` are answered as before.
-- Search boxes use `src/shared/hooks/useSearchBox.ts`: typing is searched after a 400 ms pause; the first search is a step
+- **Phase 4, Businesses: done.** `q`, `category`, `page` and `view` are in the link (the tab already was the path). The
+  search also looks at the location, as its placeholder promised, and the hero counts everything found, not one page.
+- The three share `src/shared/hooks/useSearchBox.ts`: typing is searched after a 400 ms pause; the first search is a step
   Back undoes, refining it replaces the link.
 
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
