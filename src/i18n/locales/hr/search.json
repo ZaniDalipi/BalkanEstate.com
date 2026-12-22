@@ -642,7 +642,9 @@
       "myAccount": "Moj račun",
       "tapMap": "Dodirnite „Karta“",
       "viewToggle": "Promijeni prikaz",
-      "recoveredFromCrash": "Stranica se ponovno pokrenula radi oslobađanja memorije. Karta se učitava kad dodirnete Karta."
+      "recoveredFromCrash": "Stranica se ponovno pokrenula radi oslobađanja memorije. Karta se učitava kad dodirnete Karta.",
+      "loadFailed": "Nismo uspjeli učitati oglase za ovu pretragu.",
+      "tryAgain": "Pokušaj ponovno"
     },
     "aiSearch": {
       "agent": "Agent",

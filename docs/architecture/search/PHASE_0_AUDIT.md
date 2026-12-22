@@ -151,7 +151,15 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
 - **Phase 1: done.** nuqs and its adapter; `domain/searchCriteria` and `domain/databaseSearch`; `useSearchCriteria`;
   request keys that ignore filters the page applies itself; a test that keeps `domain/` pure.
   Shared parsers wait for a second page that needs them (Phase 4).
-  `useSearchCriteria` is tested but no page uses it yet: Buy moves to it in Phase 2.
+- **Phase 2 (Buy): done.** The URL holds the only copy of the filters: `filters`/`activeFilters` left `AppContext`, and
+  `useSearchUrlSync` and `filterStore` are gone. Only the text being typed and the phone sheet keep a draft. A bare
+  `/search` brings back the last search (`data/lastSearch`, memory only); Back never does. Other pages open Buy with
+  `openSearch(...)`, which puts their filters in the link.
+  One query path (`useSearchListings`): the map view (500), what the typed text names anywhere (200), and listings
+  elsewhere when the view holds few (200). Replaced requests are cancelled. Amenities and yes/no features are matched by
+  the database. `useSearchPage` went from about 1,070 lines to 130, with one hook per job.
+  Similar homes, an agent's other listings and the account page's suggestions relied on Buy having loaded everything;
+  they now ask for their own few (`useRelatedListings`).
 
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
@@ -160,22 +168,24 @@ villas folders when the two meet.
 ## 7. Risks
 
 - **Text search.** The browser forgives typos and spellings (`Becici`/`Bečići`); MongoDB's text index does not.
-  Moving it needs folded text stored on each listing, with a backfill. Until then text narrows only loaded listings.
+  Moving it needs folded text stored on each listing, with a backfill. Since Phase 2 the index finds exact words
+  anywhere; a misspelt one is still only matched among the listings loaded for the map view.
 - **Alerts will start sending** once the fix for finding 1 is deployed. Expect a rise in email volume.
 - **Indexes.** Creating and dropping them on production is a manual step (`POST /api/admin/sync-property-schema`
   runs `syncIndexes`, which also **drops** any index not in the code). Check the list first.
-- **Zoomed-out map.** Until server clusters exist, an area with more than 500 matches shows the first 500.
+- **Zoomed-out map.** An area with more than 500 matches shows the first 500, then loads the rest behind it, up to
+  3,000, so no pin goes missing. Server clusters (Phase 3) replace that second request.
 - **Rollback.** Each phase is a separate change; old parameter names keep working, so reverting does not break links.
 
 ## 8. Interim work already on this branch
 
 Built before this plan was requested. It fixes the reported problem on Buy and is replaced in phases 1–2 where noted.
 
-- `src/features/search/{domain,presentation}`: filters written to and read from the URL. *`useSearchUrlSync` mirrors
-  state, so it does not meet decision 1; `useSearchCriteria` replaces it in Phase 2.*
+- `src/features/search/{domain,presentation}`: filters written to and read from the URL. *The mirroring
+  hook was replaced in Phase 2.*
 - `backend/src/modules/properties/domain/searchConditions.ts`: filters and map area applied by the database. *Kept.*
 - Two search indexes, replacing the single-field `lat` and `lng` ones. *Kept.*
-- Still present: the first load of 3,000 listings, and one request with default filters before a link's filters apply.
+- The first load of 3,000 listings, and the request with default filters before a link's filters apply: *gone since Phase 2.*
 
 ## 9. Sources
 

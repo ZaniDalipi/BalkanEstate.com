@@ -1,5 +1,7 @@
 import { Request, Response } from 'express';
-import { searchConditions, searchSort } from '../modules/properties';
+import { agencySellerIds, searchConditions, searchSort } from '../modules/properties';
+import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../services/featureMatch';
+import { resolveId } from '../utils/idObfuscation';
 import { parseEventSearch } from '../services/listingEvents/eventSearchFilters';
 import { parseAuctionField } from '../services/auction/auctionRules';
 import { refreshEventDates } from '../services/listingEvents/listingEventDates';
@@ -294,7 +296,12 @@ export const getProperties = async (
 
     // Filter by specific user (for "My Listings")
     if (req.query.sellerId) {
-      filter.sellerId = req.query.sellerId;
+      const sellerId = String(req.query.sellerId);
+      filter.sellerId = resolveId(sellerId) ?? sellerId;
+    } else if (typeof req.query.agencyId === 'string' && req.query.agencyId) {
+      // An agency's own page counts only what was listed in the agent role.
+      filter.sellerId = { $in: await agencySellerIds(req.query.agencyId) };
+      filter.createdAsRole = 'agent';
     }
 
     // Handle query search using MongoDB text index for performance
@@ -374,7 +381,12 @@ export const getProperties = async (
 
     // Optional open house / auction filters (all off unless asked for).
     const eventSearch = parseEventSearch(req.query as Record<string, unknown>, new Date());
-    const extraConditions = [...searchConditions(req.query as Record<string, unknown>), ...eventSearch.conditions];
+    const extraConditions = [
+      ...searchConditions(req.query as Record<string, unknown>),
+      ...eventSearch.conditions,
+      // Amenities and "yes" features, read from the whole listing.
+      ...buildFeatureMatchClauses(parseFeatureMatchRequest(req.query as Record<string, unknown>)),
+    ];
     if (eventSearch.openHouseWindow) {
       const ids = await propertyIdsWithOpenHouseBetween(eventSearch.openHouseWindow.from, eventSearch.openHouseWindow.to);
       extraConditions.push({ _id: { $in: ids } });

@@ -39,6 +39,8 @@ import {
   PropertyMapLink,
   NeighborhoodInsights,
 } from '@/src/components/property';
+import { useRelatedListings } from '@/src/features/properties/hooks';
+import { otherActive } from '@/src/features/properties/utils/similarListings';
 import SimilarProperties from '@/src/components/property/SimilarProperties';
 import { useFastTap } from '@/src/shared/interaction/useFastTap';
 import { useTrackView } from '@/src/features/view-stats/hooks';
@@ -500,12 +502,10 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
   }, [handleSellerProfileClick]);
 
   // Other active listings from the same agent, for the long-press preview
-  const otherAgentProperties = useMemo(() => {
-    if (property.seller?.type !== 'agent') return [];
-    return (state.properties || []).filter(
-      (p) => p.id !== property.id && p.status === 'active' && p.sellerId === property.sellerId
-    ).slice(0, 6);
-  }, [state.properties, property.id, property.sellerId, property.seller?.type]);
+  const { listings: agentListings } = useRelatedListings(
+    property.seller?.type === 'agent' ? { sellerId: property.sellerId } : null,
+  );
+  const otherAgentProperties = useMemo(() => otherActive(property.id, agentListings, 6), [property.id, agentListings]);
 
   const handleCategorySelect = useCallback((tag: PropertyImageTag | 'all') => {
     // Smoothly scroll to top to show the gallery

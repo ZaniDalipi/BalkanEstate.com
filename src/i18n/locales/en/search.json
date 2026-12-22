@@ -642,7 +642,9 @@
       "myAccount": "My account",
       "tapMap": "Tap \"Map\"",
       "viewToggle": "View toggle",
-      "recoveredFromCrash": "The page restarted to free memory. The map loads when you tap Map."
+      "recoveredFromCrash": "The page restarted to free memory. The map loads when you tap Map.",
+      "loadFailed": "We could not load the listings for this search.",
+      "tryAgain": "Try again"
     },
     "sunPositionControl": {
       "n12am": "12AM",

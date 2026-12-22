@@ -642,7 +642,9 @@
       "myAccount": "Contul meu",
       "tapMap": "Atinge „Hartă”",
       "viewToggle": "Comută vizualizarea",
-      "recoveredFromCrash": "Pagina a repornit pentru a elibera memorie. Harta se încarcă când atingi Hartă."
+      "recoveredFromCrash": "Pagina a repornit pentru a elibera memorie. Harta se încarcă când atingi Hartă.",
+      "loadFailed": "Nu am putut încărca anunțurile pentru această căutare.",
+      "tryAgain": "Încearcă din nou"
     },
     "aiSearch": {
       "agent": "Agent",

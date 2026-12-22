@@ -642,7 +642,9 @@
       "myAccount": "Llogaria ime",
       "tapMap": "Prek \"Harta\"",
       "viewToggle": "Ndrysho pamjen",
-      "recoveredFromCrash": "Faqja u rindez për të liruar memorie. Harta ngarkohet kur prek Harta."
+      "recoveredFromCrash": "Faqja u rindez për të liruar memorie. Harta ngarkohet kur prek Harta.",
+      "loadFailed": "Nuk mundëm t'i ngarkojmë shpalljet për këtë kërkim.",
+      "tryAgain": "Provo përsëri"
     },
     "aiSearch": {
       "agent": "Agjent",

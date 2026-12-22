@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { initialFilters, type Filters } from '@/types';
 import { filtersFromSearch, hasSearchParams, searchFromFilters } from '../domain/searchCriteria';
-import { extraSearchParams, searchArea, serverSearchFilters } from '../domain/databaseSearch';
+import { databaseText, extraSearchParams, searchArea, serverSearchFilters } from '../domain/databaseSearch';
 
 describe('search URL', () => {
     it('writes only the filters that were changed', () => {
@@ -49,12 +49,25 @@ describe('database search', () => {
     it('leaves the typed text to the page and sends the rest', () => {
         const filters = { ...initialFilters, beds: 5, query: 'Budva', furnishing: 'furnished' as const, maxBeds: 6 };
         expect(serverSearchFilters(filters)).toMatchObject({ beds: 5, query: '', listingType: 'sale' });
-        expect(extraSearchParams(filters)).toEqual({ furnishing: 'furnished', maxBeds: '6' });
+        expect(extraSearchParams(filters)).toEqual({ furnishing: 'furnished', maxBeds: '6', excludePropertyType: 'luxury-villa' });
     });
 
-    it('asks the same question whatever the page filters itself', () => {
+    it('sends amenities and yes/no features, in a stable order', () => {
+        const filters = { ...initialFilters, propertyType: 'villa' as const, hasPool: true, hasBalcony: true, hasGarden: false, amenities: ['sauna', 'gym'] };
+        expect(extraSearchParams(filters)).toEqual({ flags: 'hasBalcony,hasPool', features: ['gym', 'sauna'] });
+    });
+
+    it('looks up the typed words, each required, without what the index does not hold', () => {
+        expect(databaseText('Budva')).toBe('"Budva"');
+        expect(databaseText('sea view, Herceg-Novi, Montenegro')).toContain('"Herceg" "Novi"');
+        expect(databaseText('sea view, Herceg-Novi, Montenegro')).not.toContain('Montenegro');
+        expect(databaseText('Albania')).toBeNull();
+        expect(databaseText('  ')).toBeNull();
+    });
+
+    it('asks the same question whatever the typed text or an older search leaves out', () => {
         const asked = serverSearchFilters({ ...initialFilters, beds: 2 });
-        const more = { ...initialFilters, beds: 2, query: 'Budva', hasPool: true, hasBalcony: true, amenities: ['gym'] };
+        const more = { ...initialFilters, beds: 2, query: 'Budva' };
         expect(serverSearchFilters(more)).toEqual(asked);
         // Older saved searches lack the newer fields.
         const { hasAuction: _a, saleStatus: _s, ...older } = { ...initialFilters, beds: 2 };

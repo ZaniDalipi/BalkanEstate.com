@@ -117,7 +117,8 @@ To add a page: a builder in `paths.ts`, a lazy import and a route in
 |-------|------|-------|
 | Page | React Router | which page, ids, tabs, sections |
 | Server data | TanStack Query | properties, agents, listings |
-| Client state | Zustand | `filterStore` (persisted), `uiStore` |
+| Client state | Zustand | `uiStore` |
+| Buy page filters | the URL (nuqs) | `useSearchFilters`; open the page with `openSearch(...)` from `src/features/search` |
 | App state | `AppContext` (`useReducer`) | session and user, saved homes, comparison list, conversations, modals, alerts |
 
 ### Data Fetching

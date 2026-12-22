@@ -259,14 +259,22 @@ export function transformToBackendProperty(frontendProp: Property): any {
 
 export const getProperties = async (
   filters?: Filters,
-  options?: { limit?: number; status?: 'sold' | 'rented'; extra?: Record<string, string> }
+  options?: {
+    limit?: number;
+    status?: 'sold' | 'rented';
+    /** Further query parameters; a list repeats its parameter. */
+    extra?: Record<string, string | string[]>;
+    signal?: AbortSignal;
+  }
 ): Promise<Property[]> => {
   const params = new URLSearchParams();
 
   // Add limit parameter - default to 1000 to get all properties for map/saved searches
   params.append('limit', String(options?.limit || 1000));
   if (options?.status) params.append('status', options.status);
-  for (const [key, value] of Object.entries(options?.extra ?? {})) params.set(key, value);
+  for (const [key, value] of Object.entries(options?.extra ?? {})) {
+    for (const one of [value].flat()) params.append(key, one);
+  }
 
   if (filters) {
     if (filters.query) params.append('query', filters.query);
@@ -303,7 +311,7 @@ export const getProperties = async (
 
   const queryString = params.toString();
   const endpoint = `/properties${queryString ? `?${queryString}` : ''}`;
-  const response = await apiRequest<{ properties: any[]; pagination: any }>(endpoint);
+  const response = await apiRequest<{ properties: any[]; pagination: any }>(endpoint, { signal: options?.signal });
 
   return response.properties.map(transformBackendProperty);
 };

@@ -1,9 +1,11 @@
 import express from 'express';
 import request from 'supertest';
 import mongoose from 'mongoose';
+import Agency from '../models/Agency';
 import Property from '../models/Property';
 import propertyRoutes from '../routes/propertyRoutes';
 import { searchConditions } from '../modules/properties';
+import { encodeId } from '../utils/idObfuscation';
 
 const app = express().use('/api/properties', propertyRoutes);
 
@@ -38,6 +40,42 @@ describe('GET /api/properties search', () => {
 
   it('keeps to the map area', async () => {
     expect(await titles('listingType=sale&south=41&west=19&north=42&east=20')).toEqual(['big', 'small']);
+  });
+
+  it('finds amenities and features ticked, counted or written in the text', async () => {
+    await Property.collection.insertMany([
+      listing('ticked', { hasPool: true }),
+      listing('written', { description: 'Shtëpi me pishinë' }),
+      listing('gym', { amenities: ['Gym'], hasPool: true }),
+    ]);
+    expect(await titles('listingType=sale&flags=hasPool')).toEqual(['gym', 'ticked', 'written']);
+    expect(await titles('listingType=sale&flags=hasPool&features=gym')).toEqual(['gym']);
+    expect(await titles('listingType=sale&flags=notAFlag')).toHaveLength(6);
+  });
+
+  it('finds text whatever its case or accents, with every quoted word required', async () => {
+    await Property.init();
+    await Property.collection.insertMany([
+      listing('Penthouse near the park', { city: 'Tiranë' }),
+      listing('Penthouse', { city: 'Vlorë' }),
+    ]);
+    const quoted = (words: string) => encodeURIComponent(words.split(' ').map((w) => `"${w}"`).join(' '));
+    expect(await titles(`listingType=sale&query=${quoted('penthouse')}`)).toHaveLength(2);
+    expect(await titles(`listingType=sale&query=${quoted('PENTHOUSE tirane')}`)).toEqual(['Penthouse near the park']);
+  });
+
+  it('lists one seller or one agency, by plain or public id', async () => {
+    const [owner, agent] = [new mongoose.Types.ObjectId(), new mongoose.Types.ObjectId()];
+    const { insertedId } = await Agency.collection.insertOne({ name: 'Homes', ownerId: owner, agents: [agent] });
+    await Property.collection.insertMany([
+      listing('by owner', { sellerId: owner, createdAsRole: 'agent' }),
+      listing('by agent', { sellerId: agent, createdAsRole: 'agent' }),
+      listing('agent, private', { sellerId: agent }),
+    ]);
+    expect(await titles(`agencyId=${insertedId}`)).toEqual(['by agent', 'by owner']);
+    expect(await titles(`agencyId=${encodeId(String(insertedId))}`)).toEqual(['by agent', 'by owner']);
+    expect(await titles(`sellerId=${encodeId(String(agent))}`)).toEqual(['agent, private', 'by agent']);
+    expect(await titles('agencyId=nonsense')).toEqual([]);
   });
 
   it('ignores values that do not parse', async () => {

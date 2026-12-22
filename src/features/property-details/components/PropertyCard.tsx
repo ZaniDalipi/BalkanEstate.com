@@ -23,6 +23,7 @@ import { SpecIllustration, SoftIcon, type SoftIconName } from '@/src/shared/illu
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { rememberOpenedProperty } from '@/src/features/map/mapViewMemory';
 import { paths } from '@/src/app/router/paths';
+import { openSearch } from '@/src/features/search';
 import { ListingTypePicture } from '@/src/shared/illustrations';
 
 /**
@@ -847,7 +848,7 @@ PropertyCardInner.displayName = 'PropertyCardInner';
  */
 const PropertyCard: React.FC<PropertyCardProps> = ({ property, showToast, showCompareButton, priority, wide }) => {
   const { t } = useTranslation();
-  const { state, dispatch, toggleSavedHome, updateSearchPageState } = useAppContext();
+  const { state, dispatch, toggleSavedHome } = useAppContext();
 
   // Defensive check for required fields
   const hasRequiredFields = property && property.id && property.price !== undefined;
@@ -866,8 +867,6 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, showToast, showCo
   const toggleSavedHomeRef = useRef(toggleSavedHome);
   toggleSavedHomeRef.current = toggleSavedHome;
 
-  const updateSearchPageStateRef = useRef(updateSearchPageState);
-  updateSearchPageStateRef.current = updateSearchPageState;
 
   // Generate property URL
   const getPropertyUrl = useCallback(() => {
@@ -932,31 +931,9 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, showToast, showCo
 
     const countryKey = Object.keys(BALKAN_COUNTRIES).find(
       key => BALKAN_COUNTRIES[key].name.toLowerCase() === property.country.toLowerCase()
-    ) || '';
+    ) ?? 'any';
 
-    if (type === 'city') {
-      const newFilters = {
-        ...stateRef.current.searchPageState.filters,
-        query: property.city,
-        country: countryKey,
-      };
-      updateSearchPageStateRef.current({
-        filters: newFilters,
-        activeFilters: newFilters,
-      });
-      navigate(paths.search({ city: property.city, country: countryKey }), { direction: 'back' });
-    } else {
-      const newFilters = {
-        ...stateRef.current.searchPageState.filters,
-        query: '',
-        country: countryKey,
-      };
-      updateSearchPageStateRef.current({
-        filters: newFilters,
-        activeFilters: newFilters,
-      });
-      navigate(paths.search({ country: countryKey }), { direction: 'back' });
-    }
+    openSearch({ query: type === 'city' ? property.city : '', country: countryKey }, { direction: 'back' });
   }, [property.city, property.country]);
 
   const handleContextMenu = useCallback((e: React.MouseEvent) => {

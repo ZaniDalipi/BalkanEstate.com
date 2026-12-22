@@ -12,7 +12,8 @@ import Modal from '@/components/shared/Modal';
 import Toast from '@/components/shared/Toast';
 import { Helmet } from 'react-helmet-async';
 import { SEO } from '@/src/components/seo';
-import { useSearchPage } from './useSearchPage';
+import { useSearchPage } from '../presentation/hooks/useSearchPage';
+import SearchErrorNotice from '../presentation/components/SearchErrorNotice';
 import { useViewSwitchGuard } from '../hooks/useViewSwitchGuard';
 import { useListMemory } from '../hooks/useListMemory';
 import { planPanels } from '../utils/panelHandoff';
@@ -67,7 +68,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         // Translation
         t,
         // Context & state
-        state,
         dispatch,
         updateSearchPageState,
         properties,
@@ -84,15 +84,12 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         // Local state
         isMobile,
         isTablet,
-        isQueryInputFocused,
-        setIsQueryInputFocused,
         toast,
         setToast,
         isSaving,
         isDrawing,
         flyToTarget,
         localFilters,
-        suggestions,
         searchWrapperRef,
         isSearchingLocation,
         hoveredPropertyId,
@@ -106,16 +103,16 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         mapBounds,
         mapCentre,
         drawnBounds,
-        baseFilteredProperties,
         mapProperties,
         isTextRelaxed,
         outOfArea,
         isQueryUnmatched,
+        isSearchError,
+        retrySearch,
         listProperties,
         seoTitle,
         seoDescription,
         // Handlers
-        handleSuggestionClick,
         handleSelectSuggestion,
         toggleDrawing,
         handleDrawComplete,
@@ -375,6 +372,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                                     onSelectSuggestion={handleSelectSuggestion}
                                 />
                             )}
+                            {isSearchError && <SearchErrorNotice onRetry={retrySearch} />}
                             <PropertyList {...propertyListProps} />
                         </PanelFadeIn>
                     )}

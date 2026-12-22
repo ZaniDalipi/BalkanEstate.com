@@ -1,4 +1,6 @@
 import { initialFilters, type Filters } from '@/src/shared/types/property.types';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
+import { foldText, parseSearchQuery } from '@/src/shared/search';
 
 /** Number and choice filters the properties API reads under the same name. */
 const SERVER_KEYS = [
@@ -7,18 +9,23 @@ const SERVER_KEYS = [
     'furnishing', 'heatingType', 'condition', 'viewType', 'energyRating', 'orientation', 'constructionStatus',
 ] as const satisfies readonly (keyof Filters)[];
 
+/** Yes/no features the server looks for in the whole listing, ticked or written. */
+const FEATURE_FLAGS = [
+    'hasBalcony', 'hasTerrace', 'hasBasement', 'hasGarden', 'hasElevator', 'hasSecurity',
+    'hasAirConditioning', 'hasPool', 'petsAllowed',
+] as const satisfies readonly (keyof Filters)[];
+
 /** Every filter that changes what the database answers. */
 const DATABASE_KEYS = [
-    ...SERVER_KEYS,
+    ...SERVER_KEYS, ...FEATURE_FLAGS, 'amenities',
     'country', 'propertyType', 'sellerType', 'sortBy', 'has360Tour', 'hasDiscount', 'hasPriceIncrease',
     'minPrice', 'maxPrice', 'beds', 'baths', 'livingRooms', 'minSqft', 'maxSqft', 'minPricePerSqm', 'maxPricePerSqm',
     'maxDaysListed', 'hasOpenHouse', 'openHouseWeekend', 'openHouseThisWeek', 'hasAuction', 'auctionWithinDays',
 ] as const satisfies readonly (keyof Filters)[];
 
 /**
- * What to ask the database for. Filters the page applies itself (typed text,
- * balcony, pool, amenities) are left at their default, so changing one of them
- * asks nothing new and is answered from the cache.
+ * What to ask the database for. The typed text is asked for separately (see
+ * `databaseText`): it widens what is loaded, the page decides what matches.
  */
 export function serverSearchFilters(filters: Filters): Filters {
     const chosen = DATABASE_KEYS.flatMap((key) => (filters[key] === null || filters[key] === undefined ? [] : [[key, filters[key]]]));
@@ -26,14 +33,34 @@ export function serverSearchFilters(filters: Filters): Filters {
 }
 
 /** The filters `getProperties` does not send by itself, as query parameters. */
-export function extraSearchParams(filters: Filters): Record<string, string> {
-    const extra: Record<string, string> = {};
+export function extraSearchParams(filters: Filters): Record<string, string | string[]> {
+    const extra: Record<string, string | string[]> = {};
     for (const key of SERVER_KEYS) {
         const value = filters[key];
         if (value !== null && value !== undefined && value !== 'any') extra[key] = String(value);
     }
     if (filters.has360Tour === true) extra.has360Tour = 'true';
+    const flags = FEATURE_FLAGS.filter((flag) => filters[flag] === true);
+    if (flags.length > 0) extra.flags = flags.join(',');
+    if (filters.amenities.length > 0) extra.features = [...filters.amenities].sort();
+    // Luxury villas have their own page; without this they would use up the limit.
+    if (filters.propertyType === 'any') extra.excludePropertyType = 'luxury-villa';
     return extra;
+}
+
+const COUNTRY_WORDS = new Set(
+    Object.values(BALKAN_COUNTRIES).flatMap((country) => foldText(country.name).split(/\s+/)),
+);
+
+/**
+ * The typed text for the database's text index, every word required, or null
+ * when nothing in it can be looked up. Country names are left out: listings
+ * keep the country in a field the text index does not cover.
+ */
+export function databaseText(query: string): string | null {
+    const words = parseSearchQuery(query).text.split(/[^\p{L}\p{N}]+/u)
+        .filter((word) => word.length > 1 && !COUNTRY_WORDS.has(foldText(word)));
+    return words.length > 0 ? words.map((word) => `"${word}"`).join(' ') : null;
 }
 
 export interface SearchArea {
@@ -63,4 +90,11 @@ export function searchArea(boundsJSON: string | null): SearchArea | null {
     } catch {
         return null;
     }
+}
+
+/** The square of `km` around a point: where a searched place looks for listings. */
+export function areaAround([lat, lng]: readonly [number, number], km: number): SearchArea {
+    const dLat = km / 111;
+    const dLng = dLat / Math.cos((lat * Math.PI) / 180);
+    return { south: lat - dLat, west: lng - dLng, north: lat + dLat, east: lng + dLng };
 }

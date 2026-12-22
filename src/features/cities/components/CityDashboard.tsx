@@ -30,6 +30,7 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
+import { openUnfilteredSearch } from '@/src/features/search';
 import { paths } from '@/src/app/router/paths';
 
 const isDev = import.meta.env?.DEV ?? false;
@@ -107,58 +108,14 @@ const CityDashboard: React.FC = () => {
     }
 
     const displayName = `${city.city}, ${city.country}`;
-    const emptyFilters = {
-      country: 'any' as const,
-      query: '',
-      listingType: 'sale' as const,
-      minPrice: null,
-      maxPrice: null,
-      beds: null,
-      baths: null,
-      livingRooms: null,
-      minSqft: null,
-      maxSqft: null,
-      sortBy: 'newest' as const,
-      sellerType: 'any' as const,
-      propertyType: 'any' as const,
-      minYearBuilt: null,
-      maxYearBuilt: null,
-      minParking: null,
-      furnishing: 'any' as const,
-      heatingType: 'any' as const,
-      condition: 'any' as const,
-      viewType: 'any' as const,
-      energyRating: 'any' as const,
-      hasBalcony: null,
-      hasGarden: null,
-      hasElevator: null,
-      hasSecurity: null,
-      hasAirConditioning: null,
-      hasPool: null,
-      petsAllowed: null,
-      minFloorNumber: null,
-      maxFloorNumber: null,
-      maxDistanceToCenter: null,
-      maxDistanceToSea: null,
-      maxDistanceToSchool: null,
-      maxDistanceToHospital: null,
-      amenities: [] as string[],
-      has360Tour: null,
-      hasDiscount: null,
-      hasPriceIncrease: null,
-      minPricePerSqm: null,
-      maxPricePerSqm: null,
-      maxDaysListed: null,
-    };
 
     updateSearchPageState({
-      filters: { ...emptyFilters, query: displayName },
-      activeFilters: { ...emptyFilters },
+      searchBoxText: displayName,
       drawnBoundsJSON,
       focusMapOnProperty: { lat, lng, address: displayName, zoom: 12 },
       mobileView: 'map',
     });
-    navigate(paths.search());
+    openUnfilteredSearch();
   };
 
   // Navigate to search focused on a specific neighbourhood —
@@ -179,25 +136,9 @@ const CityDashboard: React.FC = () => {
         : null;
 
     const searchQuery = `${suburb.name}, ${city.city}, ${city.country}`;
-    const emptyFilters = {
-      country: 'any' as const, query: '', listingType: 'sale' as const,
-      minPrice: null, maxPrice: null, beds: null, baths: null,
-      livingRooms: null, minSqft: null, maxSqft: null, sortBy: 'newest' as const,
-      sellerType: 'any' as const, propertyType: 'any' as const, minYearBuilt: null,
-      maxYearBuilt: null, minParking: null, furnishing: 'any' as const,
-      heatingType: 'any' as const, condition: 'any' as const, viewType: 'any' as const,
-      energyRating: 'any' as const, hasBalcony: null, hasGarden: null,
-      hasElevator: null, hasSecurity: null, hasAirConditioning: null, hasPool: null,
-      petsAllowed: null, minFloorNumber: null, maxFloorNumber: null,
-      maxDistanceToCenter: null, maxDistanceToSea: null, maxDistanceToSchool: null,
-      maxDistanceToHospital: null, amenities: [] as string[],
-      has360Tour: null, hasDiscount: null, hasPriceIncrease: null,
-      minPricePerSqm: null, maxPricePerSqm: null, maxDaysListed: null,
-    };
 
     updateSearchPageState({
-      filters: { ...emptyFilters, query: searchQuery },
-      activeFilters: { ...emptyFilters },
+      searchBoxText: searchQuery,
       drawnBoundsJSON,
       focusMapOnProperty: {
         lat: suburb.center.lat,
@@ -207,7 +148,7 @@ const CityDashboard: React.FC = () => {
       },
       mobileView: 'map',
     });
-    navigate(paths.search());
+    openUnfilteredSearch();
   };
 
   // Trend helpers
