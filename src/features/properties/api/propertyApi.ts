@@ -302,14 +302,12 @@ export const getProperties = async (
   filters?: Filters,
   options?: {
     limit?: number;
-    status?: 'sold' | 'rented';
     extra?: ExtraParams;
     signal?: AbortSignal;
   }
 ): Promise<Property[]> => {
   // Add limit parameter - default to 1000 to get all properties for map/saved searches
   const params = new URLSearchParams({ limit: String(options?.limit || 1000) });
-  if (options?.status) params.append('status', options.status);
   addSearchParams(params, filters, options?.extra);
 
   const response = await apiRequest<{ properties: any[]; pagination: any }>(`/properties?${params}`, { signal: options?.signal });

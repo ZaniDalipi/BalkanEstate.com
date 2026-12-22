@@ -9,7 +9,6 @@ export { useDeleteProperty } from './useDeleteProperty';
 export { useMyListings } from './useMyListings';
 export { useMyListingsInfinite, MY_LISTINGS_PAGE_SIZE } from './useMyListingsInfinite';
 export { useFavorites, useToggleFavorite } from './useFavorites';
-export { useClosedProperties } from './useClosedProperties';
 export { useRelatedListings } from './useRelatedListings';
 export {
   useMarkPropertyAsSold,

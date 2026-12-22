@@ -18,13 +18,17 @@ import LuxuryVillaCard from './LuxuryVillaCard';
 import VillaLocationBar from './VillaLocationBar';
 import Toast from '@/components/shared/Toast';
 import { useVillaSearch } from '../hooks/useVillaSearch';
+import { useVillaCollection } from '../hooks/useVillaCollection';
+import { villaFilterCount } from '../utils/villaFilterCount';
 import { MapIcon, AdjustmentsHorizontalIcon, XMarkIcon, Bars3Icon, Squares2x2Icon } from '@/constants';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import { Button } from '@/components/ui/liquid-glass-button';
 import { LiquidGlassSwitch } from '@/src/components/ui/LiquidGlassSwitch';
 import { SEO } from '@/src/components/seo';
 import Footer from '@/components/shared/Footer';
-import { Property } from '@/types';
+import type { Filters, Property } from '@/types';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
+import { MoreMatchesNote } from '@/src/features/search/search.page';
 import { VILLA_DESTINATIONS } from '@/src/features/home/data/villaDestinations';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
@@ -463,10 +467,17 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
     });
 
     const {
-        state,
+        currentUser,
         isLoading,
-        error,
+        isError,
+        retry,
         filters,
+        criteria,
+        isFiltersOpen,
+        setIsFiltersOpen,
+        localFilters,
+        handleLocalFilterChange,
+        applySheet,
         isAuthenticated,
         mobileView,
         setMobileView,
@@ -479,11 +490,11 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
         userLocation,
         mapBounds,
         drawnBounds,
-        villaProperties,
-        totalVillaCount,
+        properties: villaProperties,
         mapProperties,
+        mapClusters,
+        matchCount,
         listProperties,
-        activeFilters,
         fallbackLocation,
         isTextRelaxed,
         outOfArea,
@@ -510,7 +521,6 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
         setToast,
     } = useVillaSearch();
 
-    const [isFiltersOpen, setIsFiltersOpen] = React.useState(false);
     // Desktop filter panel starts folded and folds itself away again once the
     // visitor scrolls down through the results.
     const [isDesktopFiltersCollapsed, setIsDesktopFiltersCollapsed] = useState(true);
@@ -544,7 +554,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
     const filteringTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     // Keyed on the *applied* filters, not the boxes: a half-typed place name
     // should not flash the skeletons.
-    const filtersKey = useMemo(() => JSON.stringify(activeFilters), [activeFilters]);
+    const filtersKey = useMemo(() => JSON.stringify(criteria), [criteria]);
     useEffect(() => {
         if (isFirstFilterRender.current) { isFirstFilterRender.current = false; return; }
         setIsSearchFiltering(true);
@@ -592,44 +602,22 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
     }, [visibleCount, listProperties.length, isLoadingMore]);
 
     /* Active filter count for badge */
-    const activeFilterCount = useMemo(() => {
-        let count = 0;
-        if (filters.query && filters.query.trim()) count++;
-        if (filters.country && filters.country !== 'any') count++;
-        if (filters.minPrice != null) count++;
-        if (filters.maxPrice != null) count++;
-        if (filters.beds != null) count++;
-        if (filters.baths != null) count++;
-        if (filters.viewType && filters.viewType !== 'any') count++;
-        if ((filters as any).hasPool === true) count++;
-        if ((filters as any).hasGarden === true) count++;
-        if (filters.furnishing && filters.furnishing !== 'any') count++;
-        // Reset also clears the market toggle, so it has to count here —
-        // otherwise "For Sale" hid the Reset button that would undo it.
-        if (listingMode !== 'any') count++;
-        // On touch the status toggle sits in the filter sheet, so a
-        // non-default choice has to show on the filter button's badge.
-        if (filters.saleStatus && filters.saleStatus !== 'available') count++;
-        const amenities = (filters.amenities as string[] | undefined) ?? [];
-        count += amenities.length;
-        return count;
-    }, [filters, listingMode]);
+    const activeFilterCount = villaFilterCount(filters);
+    const sheetFilterCount = villaFilterCount(localFilters);
 
     /* Min price from the filtered results ("from €X/night" in the results bar) */
     const minResultPrice = useMemo(() => {
-        if (listProperties.length === 0) return null;
+        // Only known once every match is listed.
+        if (listProperties.length === 0 || matchCount > listProperties.length) return null;
         const prices = listProperties.map(p => p.price).filter(Boolean);
         return prices.length > 0 ? Math.min(...prices) : null;
-    }, [listProperties]);
+    }, [listProperties, matchCount]);
 
-    /* Hero shows the size of the whole collection, taken from the API's own
-       countDocuments rather than the length of the page we happened to fetch.
-       The filtered count lives in the results bar. */
-    const collectionCount = totalVillaCount || villaProperties.length;
-    const collectionMinPrice = useMemo(() => {
-        const prices = villaProperties.map(p => p.price).filter((n): n is number => typeof n === 'number' && n > 0);
-        return prices.length > 0 ? Math.min(...prices) : null;
-    }, [villaProperties]);
+    /* Hero shows the size of the whole collection; the filtered count lives in
+       the results bar. */
+    const collection = useVillaCollection();
+    const collectionCount = collection?.count ?? 0;
+    const collectionMinPrice = collection?.minPrice ?? null;
 
     const showViewToggle = isMobile || isTablet;
     // Split view only: the visitor can fold the list away and give the map the whole page.
@@ -653,6 +641,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
         // The same set the list is drawn from, so a search never lists
         // properties over a map with no pins on it.
         properties: mapProperties,
+        clusters: mapClusters,
         onMapMove: handleMapMove,
         userLocation,
         onSaveSearch: handleSaveSearchArea,
@@ -678,14 +667,14 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
 
     const hasActiveFilters = activeFilterCount > 0;
 
-    const statusOptionLabels = {
+    const statusLabelsFor = (market: Filters['listingType']) => ({
         available: t('villas:filters.statusAvailable', 'Available'),
         closed:
-            listingMode === 'rent' ? t('villas:filters.statusRented', 'Rented')
-            : listingMode === 'sale' ? t('villas:filters.statusSold', 'Sold')
+            market === 'rent' ? t('villas:filters.statusRented', 'Rented')
+            : market === 'sale' ? t('villas:filters.statusSold', 'Sold')
             : t('villas:filters.statusSoldOrRented', 'Sold & rented'),
         all: t('villas:filters.statusBoth', 'Both'),
-    };
+    });
 
     return (
         <div className="relative flex h-full w-full flex-col lg:flex-row">
@@ -746,7 +735,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                     <>
                                         <span className="text-neutral-300 text-sm flex-shrink-0">·</span>
                                         <span className="text-neutral-500 text-sm flex-shrink-0">
-                                            {listProperties.length} {listProperties.length === 1 ? t('villas:villa', 'villa') : t('villas:villas', 'villas')}
+                                            {matchCount} {matchCount === 1 ? t('villas:villa', 'villa') : t('villas:villas', 'villas')}
                                         </span>
                                         {minResultPrice != null && (
                                             <>
@@ -847,7 +836,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                         the whole list — announcing every card on
                                         each filter change is unusable. */}
                                     <p className="text-xs font-semibold text-gray-700 flex-shrink-0 whitespace-nowrap" role="status" aria-live="polite" aria-atomic="true">
-                                        {listProperties.length}{' '}
+                                        {matchCount}{' '}
                                         <span className="text-gray-400 font-normal">
                                             {t('villas:exclusiveVillas', 'exclusive villas')}
                                         </span>
@@ -870,7 +859,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                     )}
                                     {filters.country && filters.country !== 'any' && (
                                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--color-villa-gold-bright)]/10 text-[var(--color-primary)] text-[11px] font-medium">
-                                            <span>{filters.country}</span>
+                                            <span>{BALKAN_COUNTRIES[filters.country]?.name ?? filters.country}</span>
                                             <button
                                                 onClick={() => handleFilterChange('country', 'any')}
                                                 className="flex-shrink-0 hover:text-red-400 transition-colors"
@@ -940,7 +929,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                     label={t('villas:filters.status', 'Show')}
                                     showLabel={false}
                                     className="hidden lg:block"
-                                    optionLabels={statusOptionLabels}
+                                    optionLabels={statusLabelsFor(listingMode)}
                                 />
                             </div>
                         </div>
@@ -991,10 +980,10 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                         {[...Array(6)].map((_, i) => <PropertyCardSkeleton key={i} index={i} />)}
                                     </div>
                                 </>
-                            ) : error ? (
+                            ) : isError && listProperties.length === 0 ? (
                                 <div className="text-center py-12">
-                                    <p className="text-sm text-red-400 mb-2">{error}</p>
-                                    <button onClick={handleSearch} className="text-sm text-[var(--color-primary)] hover:underline">
+                                    <p className="text-sm text-red-400 mb-2" role="alert">{t('villas:fetchError', 'Failed to fetch villas')}</p>
+                                    <button onClick={() => void retry()} className="text-sm text-[var(--color-primary)] hover:underline min-h-[44px] px-4">
                                         {t('common:tryAgain')}
                                     </button>
                                 </div>
@@ -1065,6 +1054,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                             )}
                                         </div>
                                     )}
+                                    {visibleCount >= listProperties.length && <MoreMatchesNote shown={listProperties.length} total={matchCount} />}
                                 </>
                             )}
                             <div className="mt-8 overflow-x-hidden">
@@ -1089,7 +1079,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                             <MapSearchDock
                                 shown={listCollapse.collapsed}
                                 onReset={handleResetFilters}
-                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={null} />}
+                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : matchCount} propertyTypes={null} />}
                             >
                                 <div className="flex-1 min-w-0">
                                     <VillaLocationBar
@@ -1105,7 +1095,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                             <ListCollapseTab
                                 collapsed={listCollapse.collapsed}
                                 onToggle={listCollapse.toggle}
-                                count={isLoading ? null : listProperties.length}
+                                count={isLoading ? null : matchCount}
                             />
                         </>
                     )}
@@ -1199,17 +1189,17 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                                 </span>
                                             )}
                                         </div>
-                                        {isAuthenticated && state.currentUser && (
+                                        {isAuthenticated && currentUser && (
                                             <button
                                                 onClick={() => navigate(paths.account())}
                                                 className="min-h-[44px] min-w-[44px] flex items-center justify-center flex-shrink-0 rounded-full hover:bg-neutral-100 active:bg-neutral-200 transition-colors touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary/50 mr-0.5"
                                                 aria-label={t('common:aria.myAccount')}
                                             >
                                                 <div className="w-8 h-8 rounded-full overflow-hidden">
-                                                    {state.currentUser.avatarUrl ? (
-                                                        <img src={optimizeImageUrl(state.currentUser.avatarUrl, { width: 64 }) || state.currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
+                                                    {currentUser.avatarUrl ? (
+                                                        <img src={optimizeImageUrl(currentUser.avatarUrl, { width: 64 }) || currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
                                                     ) : (
-                                                        <DefaultAvatar gender={state.currentUser.gender} seed={state.currentUser.id || state.currentUser.name} avatarOptions={state.currentUser.avatarOptions} />
+                                                        <DefaultAvatar gender={currentUser.gender} seed={currentUser.id || currentUser.name} avatarOptions={currentUser.avatarOptions} />
                                                     )}
                                                 </div>
                                             </button>
@@ -1284,12 +1274,12 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                     <h2 className="text-base font-bold text-gray-900">
                                         {t('villas:filters.title', 'Villa Filters')}
                                     </h2>
-                                    {activeFilterCount > 0 && (
+                                    {sheetFilterCount > 0 && (
                                         <span
                                             className="px-2 py-0.5 rounded-full text-[11px] font-bold"
                                             style={{ background: 'var(--color-villa-gold-bright)', color: 'var(--color-primary)' }}
                                         >
-                                            {activeFilterCount}
+                                            {sheetFilterCount}
                                         </span>
                                     )}
                                 </div>
@@ -1307,21 +1297,21 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                                     touch so the list gets the screen. */}
                                 <div className="px-4 pt-4 space-y-3">
                                     <VillaListingModeToggle
-                                        mode={listingMode}
-                                        onChange={handleListingModeChange}
+                                        mode={localFilters.listingType}
+                                        onChange={(mode) => handleLocalFilterChange('listingType', mode)}
                                         className="w-full"
                                     />
                                     <ListingStatusToggle
-                                        value={filters.saleStatus}
-                                        onChange={(value) => handleFilterChange('saleStatus', value)}
+                                        value={localFilters.saleStatus}
+                                        onChange={(value) => handleLocalFilterChange('saleStatus', value)}
                                         label={t('villas:filters.status', 'Show')}
-                                        optionLabels={statusOptionLabels}
+                                        optionLabels={statusLabelsFor(localFilters.listingType)}
                                     />
                                 </div>
                                 <VillaFilters
-                                    filters={filters}
-                                    onFilterChange={handleFilterChange}
-                                    onSearch={() => { handleSearch(); setIsFiltersOpen(false); }}
+                                    filters={localFilters}
+                                    onFilterChange={handleLocalFilterChange}
+                                    onSearch={applySheet}
                                     onReset={handleResetFilters}
                                     onSaveSearch={handleSaveSearchArea}
                                     isSaving={isSaving}

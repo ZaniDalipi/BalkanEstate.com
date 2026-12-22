@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Filters } from '@/types';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { getCurrencySymbol } from '@/utils/currency';
 import { Button } from '@/components/ui/liquid-glass-button';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -42,7 +42,7 @@ const VillaFilters: React.FC<VillaFiltersProps> = ({
     hideActions,
 }) => {
     const { t } = useTranslation(['villas', 'common', 'search', 'rental']);
-    const currencySymbol = getCurrencySymbol(filters.country !== 'any' ? filters.country : '');
+    const currencySymbol = getCurrencySymbol(BALKAN_COUNTRIES[filters.country]?.name ?? '');
 
     const toggleAmenity = (tag: string) => {
         const current: string[] = (filters.amenities as string[]) || [];
@@ -205,9 +205,7 @@ const VillaFilters: React.FC<VillaFiltersProps> = ({
                     aria-label={t('villas:filters.country', 'Country')}
                 >
                     <option value="any">{t('villas:filters.allCountries', 'All')}</option>
-                    {BALKAN_LOCATIONS.map(c => (
-                        <option key={c.code} value={c.name}>{c.name}</option>
-                    ))}
+                    {Object.entries(BALKAN_COUNTRIES).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
                 </select>
 
                 {/* Min price */}
@@ -299,9 +297,7 @@ const VillaFilters: React.FC<VillaFiltersProps> = ({
                         className={fullSelectClasses}
                     >
                         <option value="any">{t('villas:filters.allCountries', 'All Countries')}</option>
-                        {BALKAN_LOCATIONS.map(country => (
-                            <option key={country.code} value={country.name}>{country.name}</option>
-                        ))}
+                        {Object.entries(BALKAN_COUNTRIES).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
                     </select>
                 </div>
                 <div>

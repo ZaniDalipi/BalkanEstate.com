@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { initialFilters, type Filters } from '@/types';
-import { filtersFromSearch, hasSearchParams, searchFromFilters } from '../domain/searchCriteria';
+import { filtersFromSearch, hasSearchParams, searchFromFilters, keepToPage } from '../domain/searchCriteria';
+import { RENT_DEFAULTS, VILLA_DEFAULTS } from '../domain/searchDefaults';
 import { databaseText, extraSearchParams, searchArea, serverSearchFilters } from '../domain/databaseSearch';
 
 describe('search URL', () => {
@@ -42,6 +43,17 @@ describe('search URL', () => {
         expect(searchFromFilters(initialFilters, '?beds=2&lat=42&utm_source=x')).toBe('lat=42&utm_source=x');
         expect(hasSearchParams('?lat=42')).toBe(false);
         expect(hasSearchParams('?beds=2')).toBe(true);
+    });
+});
+
+describe('what a page is about', () => {
+    it('is in the link only where the page leaves it open', () => {
+        expect(filtersFromSearch('listingType=sale&propertyType=house', VILLA_DEFAULTS)).toMatchObject({ listingType: 'sale', propertyType: 'luxury-villa' });
+        expect(filtersFromSearch('listingType=rent&propertyType=house')).toMatchObject({ listingType: 'sale', propertyType: 'house' });
+        expect(searchFromFilters({ ...VILLA_DEFAULTS, listingType: 'rent' }, '', VILLA_DEFAULTS)).toBe('listingType=rent');
+        expect(searchFromFilters(RENT_DEFAULTS, '', RENT_DEFAULTS)).toBe('');
+        expect(keepToPage({ ...initialFilters, listingType: 'rent', propertyType: 'villa' }, VILLA_DEFAULTS)).toMatchObject({ listingType: 'rent', propertyType: 'luxury-villa' });
+        expect(filtersFromSearch('destination=Budva').query).toBe('Budva');
     });
 });
 

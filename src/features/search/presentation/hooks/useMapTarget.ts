@@ -5,12 +5,12 @@ import { normalizeCountryKey } from '@/src/shared/geo/countries';
 import type { Filters } from '@/types';
 import { readPosition } from '../../domain/mapPosition';
 import type { MapTarget } from '../../frameSearch';
-import { countryTarget, locatePlace } from '../placeLookup';
+import { countryTarget, locatePlace, type LocatePlace } from '../placeLookup';
 
 const DRAW_HINT_MS = 8000;
 
 /** Where the map should fly: a handed-over position, the link's place, or a newly chosen country. */
-export function useMapTarget({ country, query }: Filters) {
+export function useMapTarget({ country, query }: Filters, locate: LocatePlace = locatePlace) {
     const { state, updateSearchPageState } = useAppContext();
     const { focusMapOnProperty } = state.searchPageState;
     const [flyToTarget, setFlyToTarget] = useState<MapTarget | null>(null);
@@ -44,7 +44,7 @@ export function useMapTarget({ country, query }: Filters) {
             setFlyToTarget({ center: [position.lat, position.lng], zoom: position.zoom });
         } else if (query) {
             const zoom = country === 'any' ? 13 : 12;
-            void locatePlace(query, country, zoom).then((place) => {
+            void locate(query, country, zoom).then((place) => {
                 if (place && !hasExplicitFocus.current) setFlyToTarget(place);
             });
         } else if (country !== 'any') {

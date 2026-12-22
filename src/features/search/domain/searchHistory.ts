@@ -1,5 +1,5 @@
-import { URL_KEYS, writeFilter } from './searchCriteria';
-import type { Filters } from '@/src/shared/types/property.types';
+import { urlKeys, writeFilter } from './searchCriteria';
+import { initialFilters, type Filters } from '@/src/shared/types/property.types';
 
 export interface FilterChange {
     /** The filters that changed, as one string. */
@@ -11,10 +11,10 @@ export interface FilterChange {
 const SAME_ADJUSTMENT_MS = 1500;
 
 /** Which filters differ between two searches; '' when they are the same search. */
-export const changedFilters = (from: Filters, to: Filters): string =>
+export const changedFilters = (from: Filters, to: Filters, defaults: Filters = initialFilters): string =>
     [
         ...(from.query.trim() === to.query.trim() ? [] : ['query']),
-        ...URL_KEYS.filter((key) => writeFilter(key, from[key]) !== writeFilter(key, to[key])),
+        ...urlKeys(defaults).filter((key) => writeFilter(key, from[key], defaults) !== writeFilter(key, to[key], defaults)),
     ].join();
 
 /**

@@ -71,7 +71,7 @@ export function useSearchPage() {
     const drawCountry = useCallback(({ bounds: [southWest, northEast] }: CountryData) => {
         updateSearchPageState({ drawnBoundsJSON: serializeBounds(L.latLngBounds(southWest, northEast)) });
     }, [updateSearchPageState]);
-    const { isSearchingLocation, handleSearch, handleSelectSuggestion } = usePlaceSearch({ filters, search, flyTo });
+    const { isSearchingLocation, handleSearch, handleSelectSuggestion } = usePlaceSearch({ filters, search, flyTo, defaults: initialFilters });
     const { handleFilterChange, handleFiltersPatch, handleSortChange, resetFilters } = useFilterActions({
         filters, applyFilters, typeText, flyTo, clearDrawnArea, defaults: initialFilters, onCountryChosen: drawCountry,
     });

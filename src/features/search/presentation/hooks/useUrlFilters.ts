@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Filters } from '@/types';
+import { initialFilters, type Filters } from '@/types';
 import { readText, searchFromFilters } from '../../domain/searchCriteria';
 import { changedFilters, historyMode, type FilterChange } from '../../domain/searchHistory';
 import { boxText, settleDraft, type TextDraft } from '../../domain/textDraft';
@@ -17,7 +17,7 @@ const committedText = (text: string) => readText(text) ?? '';
  * `onReplaced` is told when a search arrives from outside the page's own
  * controls (Back, a link), so what belonged to the old one can be dropped.
  */
-export function useUrlFilters(onReplaced: () => void, defaults?: Filters) {
+export function useUrlFilters(onReplaced: () => void, defaults: Filters = initialFilters) {
     const [criteria, setCriteria] = useSearchCriteria(defaults);
     const [draft, setDraft] = useState<TextDraft | null>(null);
     const filters = useMemo<Filters>(
@@ -29,17 +29,17 @@ export function useUrlFilters(onReplaced: () => void, defaults?: Filters) {
     latest.current = { criteria, filters, onReplaced };
     const typing = useRef<number | undefined>(undefined);
     const lastChange = useRef<FilterChange | null>(null);
-    const expectedUrl = useRef(searchFromFilters(criteria));
+    const expectedUrl = useRef(searchFromFilters(criteria, '', defaults));
 
     const commit = useCallback((next: Filters, history?: 'push' | 'replace') => {
         window.clearTimeout(typing.current);
-        const keys = changedFilters(latest.current.criteria, next);
+        const keys = changedFilters(latest.current.criteria, next, defaults);
         if (!keys) return;
         const change = { keys, at: Date.now() };
-        expectedUrl.current = searchFromFilters({ ...next, query: committedText(next.query) });
+        expectedUrl.current = searchFromFilters({ ...next, query: committedText(next.query) }, '', defaults);
         setCriteria(next, { history: history ?? historyMode(lastChange.current, change) });
         lastChange.current = change;
-    }, [setCriteria]);
+    }, [setCriteria, defaults]);
 
     /** Search with `next`; `shownText` is what the box says when that is not its query. */
     const applyFilters = useCallback((next: Filters, shownText = next.query) => {
@@ -59,7 +59,7 @@ export function useUrlFilters(onReplaced: () => void, defaults?: Filters) {
         setDraft({ text, before: query, after: query });
     }, []);
 
-    const url = searchFromFilters(criteria);
+    const url = searchFromFilters(criteria, '', defaults);
     useEffect(() => {
         if (url === expectedUrl.current) return;
         expectedUrl.current = url;

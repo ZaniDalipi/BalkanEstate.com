@@ -24,14 +24,15 @@ const oneOf = <T extends string>(...values: T[]): Read<T> => (raw) => values.fin
 /** The typed text, trimmed and bounded. */
 export const readText: Read<string> = (raw) => raw.trim().slice(0, MAX_TEXT) || undefined;
 
-export type UrlKey = Exclude<keyof Filters, 'query' | 'listingType'>;
+export type UrlKey = Exclude<keyof Filters, 'query'>;
 
-/** Every filter but the two handled apart; a new filter fails to type-check until added. */
+/** Every filter but the typed text; a new filter fails to type-check until added. */
 const READERS: { [K in UrlKey]-?: Read<NonNullable<Filters[K]>> } = {
     country: (raw) => {
         const key = normalizeCountryKey(raw);
         return BALKAN_COUNTRIES[key] ? key : undefined;
     },
+    listingType: oneOf('any', 'sale', 'rent'),
     propertyType: (raw) => (isPropertyTypeFilter(raw) ? (raw as Filters['propertyType']) : undefined),
     minPrice: num,
     maxPrice: num,
@@ -88,9 +89,23 @@ const READERS: { [K in UrlKey]-?: Read<NonNullable<Filters[K]>> } = {
     },
 };
 
-export const URL_KEYS = Object.keys(READERS) as UrlKey[];
-/** `q` is the typed text; `city` is the older spelling that links still use. */
-const TEXT_PARAMS = ['q', 'city'];
+const ALL_KEYS = Object.keys(READERS) as UrlKey[];
+/** What a page is about unless its default is 'any': rentals stay rentals whatever a link or a sentence says. */
+const PAGE_KEYS = ['listingType', 'propertyType'] as const;
+const isFixed = (key: UrlKey, defaults: Filters) => PAGE_KEYS.some((k) => k === key && defaults[k] !== 'any');
+
+/** The filters a page with these defaults keeps in its link. */
+export const urlKeys = (defaults: Filters): UrlKey[] => ALL_KEYS.filter((key) => !isFixed(key, defaults));
+
+/** `next` with what the page is about put back. */
+export function keepToPage(next: Filters, defaults: Filters): Filters {
+    const fixed = PAGE_KEYS.filter((key) => isFixed(key, defaults)).map((key) => [key, defaults[key]]);
+    return { ...next, ...(Object.fromEntries(fixed) as Partial<Filters>) };
+}
+
+/** `q` is the typed text; the others are older spellings that links still use. */
+export const OLD_TEXT_PARAMS = ['city', 'destination'] as const;
+const TEXT_PARAMS = ['q', ...OLD_TEXT_PARAMS];
 
 /** One raw URL value of a filter; null when it is not usable. */
 export const readFilter = (key: UrlKey, raw: string): NonNullable<Filters[UrlKey]> | null => READERS[key](raw) ?? null;
@@ -108,20 +123,20 @@ export function writeFilter(key: UrlKey, value: Filters[UrlKey], defaults: Filte
 /** True when the URL says anything about what to search for. */
 export function hasSearchParams(search: string): boolean {
     const params = new URLSearchParams(search);
-    return [...TEXT_PARAMS, ...URL_KEYS].some((key) => params.has(key));
+    return [...TEXT_PARAMS, ...urlKeys(initialFilters)].some((key) => params.has(key));
 }
 
 /** The search a URL describes; anything it does not mention is at its default. */
 export function filtersFromSearch(search: string, defaults: Filters = initialFilters): Filters {
     const params = new URLSearchParams(search);
     const found: Record<string, unknown> = {};
-    for (const key of URL_KEYS) {
+    for (const key of urlKeys(defaults)) {
         const raw = params.get(key);
         if (raw === null) continue;
         const value = readFilter(key, raw);
         if (value !== null) found[key] = value;
     }
-    const query = readText(params.get('q') ?? params.get('city') ?? '') ?? '';
+    const query = readText(TEXT_PARAMS.map((name) => params.get(name)).find((text) => text !== null) ?? '') ?? '';
     return { ...defaults, ...(found as Partial<Filters>), query };
 }
 
@@ -131,12 +146,13 @@ export function filtersFromSearch(search: string, defaults: Filters = initialFil
  */
 export function searchFromFilters(filters: Filters, current = '', defaults: Filters = initialFilters): string {
     const params = new URLSearchParams(current);
-    [...TEXT_PARAMS, ...URL_KEYS].forEach((key) => params.delete(key));
+    const keys = urlKeys(defaults);
+    [...TEXT_PARAMS, ...keys].forEach((key) => params.delete(key));
 
     const query = filters.query.trim();
     if (query) params.set('q', query);
 
-    for (const key of URL_KEYS) {
+    for (const key of keys) {
         const value = writeFilter(key, filters[key], defaults);
         if (value !== null) params.set(key, value);
     }

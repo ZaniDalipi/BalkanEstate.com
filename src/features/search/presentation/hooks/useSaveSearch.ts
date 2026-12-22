@@ -17,8 +17,8 @@ interface Options {
 
 type Described = Pick<SavedSearch, 'name' | 'filters' | 'drawnBoundsJSON'>;
 
-const hasFormFilters = (f: Filters): boolean =>
-    f.query.trim() !== '' || f.sellerType !== 'any' || f.propertyType !== 'any'
+const hasFormFilters = (f: Filters, defaults: Filters): boolean =>
+    f.query.trim() !== '' || f.sellerType !== 'any' || f.propertyType !== defaults.propertyType
     || [f.minPrice, f.maxPrice, f.beds, f.baths, f.livingRooms, f.minSqft, f.maxSqft].some((value) => value !== null);
 
 const nameArea = (bounds: L.LatLngBounds) => {
@@ -36,7 +36,7 @@ export function useSaveSearch({ filters, mapBounds, drawnBounds, defaults = init
         if (drawnBounds) {
             return { name: await nameArea(drawnBounds), filters: isAreaOnly ? defaults : filters, drawnBoundsJSON: serializeBounds(drawnBounds) };
         }
-        if (hasFormFilters(filters)) return { name: await generateSearchName(filters), filters, drawnBoundsJSON: null };
+        if (hasFormFilters(filters, defaults)) return { name: await generateSearchName(filters), filters, drawnBoundsJSON: null };
         if (mapBounds) {
             return { name: `Area near ${await nameArea(mapBounds)}`, filters: defaults, drawnBoundsJSON: serializeBounds(mapBounds) };
         }

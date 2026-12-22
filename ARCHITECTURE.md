@@ -619,8 +619,8 @@ slug.
 ## Search — nothing in the area
 
 ```
-useSearchPage (buy) ─┐
-narrowToMapView ─────┤  (rent, villas — src/features/search/mapList.ts)
+buy · rent · villas ──┐
+listInView ──────────┤  (src/features/search/presentation/listInView.ts)
                      ├── in drawn area / map view → those listings, outOfArea: null
                      └── none in view → outOfAreaFallback(list, mapCentre)   src/features/search/outOfArea.ts
                            ├── validateActivePromotion(p)   isPromoted + live end date (validation.ts)
@@ -1314,9 +1314,7 @@ compares the home with what the homes around it ask, sold for and let for.
 Search (buy · rentals · luxury villas)
   └── ListingStatusToggle  src/components/shared/   filters.saleStatus: available | closed | all
         ├── filterProperties (utils/propertyUtils.ts)   available = on the market · closed = sold or let
-        ├── buy · rentals: GET /api/properties?saleStatus=…   asked for by area, like every other filter
-        └── villas: useClosedProperties(enabled, scope)      src/features/properties/hooks/
-              └── GET /api/properties?status=sold|rented   only once the toggle asks; mergeById folds them in
+        └── GET /api/properties?saleStatus=…            asked for by area, like every other filter
 Map pins
   └── src/shared/map/closedListing.ts → muted "Sold €…" / "Rented €…" pill (Leaflet + Google)
         └── villaMarker.ts VILLA_STONE → closed luxury villas keep their pin, in stone

@@ -9,17 +9,22 @@ import type { MapTarget } from '../../frameSearch';
 import { searchPlaces } from '../../universal/places';
 import { applyQueryToFilters } from '../../universal/queryToFilters';
 import type { Suggestion } from '../../universal/types';
-import { framePlace, locatePlace } from '../placeLookup';
+import { keepToPage } from '../../domain/searchCriteria';
+import { framePlace, locatePlace, type LocatePlace } from '../placeLookup';
 
 interface Options {
     filters: Filters;
     /** Starts the search the text describes. */
     search: (next: Filters) => void;
     flyTo: (target: MapTarget) => void;
+    /** What the page is about: a sentence cannot turn a page for sale into one for rentals. */
+    defaults: Filters;
+    /** Finds a place the app's own gazetteer does not know. */
+    locate?: LocatePlace;
 }
 
 /** Running what is typed or picked in the search box: the filters it names, then the place. */
-export function usePlaceSearch({ filters, search, flyTo }: Options) {
+export function usePlaceSearch({ filters, search, flyTo, defaults, locate = locatePlace }: Options) {
     const queryClient = useQueryClient();
     const [isSearchingLocation, setIsSearchingLocation] = useState(false);
     /** The latest search; an older one still looking for its place must not move the map. */
@@ -40,8 +45,7 @@ export function usePlaceSearch({ filters, search, flyTo }: Options) {
         const run = ++latest.current;
         const query = (text || filters.query).trim();
         const { filters: read, parsed } = applyQueryToFilters(filters, query);
-        // "for rent" in the sentence does not turn a page for sale into one for rentals.
-        const next: Filters = { ...read, listingType: filters.listingType };
+        const next = keepToPage(read, defaults);
         search(query ? next : { ...filters, query: '' });
 
         // "under 300k with a pool" names no place: the map stays.
@@ -55,11 +59,11 @@ export function usePlaceSearch({ filters, search, flyTo }: Options) {
             return;
         }
         setIsSearchingLocation(true);
-        const place = await locatePlace(placeName);
+        const place = await locate(placeName);
         if (run !== latest.current) return;
         setIsSearchingLocation(false);
         if (place) await flyToSearched(place, next);
-    }, [filters, search, flyToSearched]);
+    }, [filters, defaults, search, flyToSearched, locate]);
 
     const handleSelectSuggestion = useCallback((suggestion: Suggestion) => {
         if (suggestion.type === 'property') {
@@ -72,7 +76,7 @@ export function usePlaceSearch({ filters, search, flyTo }: Options) {
             latest.current += 1;
             setIsSearchingLocation(false);
             const { filters: read } = applyQueryToFilters(filters, suggestion.searchValue);
-            const next: Filters = { ...read, listingType: filters.listingType };
+            const next = keepToPage(read, defaults);
             search(next);
             const { lat, lng, zoom = 12 } = suggestion;
             if (typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng)) {
@@ -82,7 +86,7 @@ export function usePlaceSearch({ filters, search, flyTo }: Options) {
         }
         // 'query' and 'recent' are both "search for this text".
         void handleSearch(suggestion.type === 'query' ? suggestion.text : suggestion.title);
-    }, [filters, search, handleSearch, flyToSearched]);
+    }, [filters, defaults, search, handleSearch, flyToSearched]);
 
     return { isSearchingLocation, handleSearch, handleSelectSuggestion };
 }

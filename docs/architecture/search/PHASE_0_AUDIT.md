@@ -181,6 +181,13 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   Fixed on the way: the rent panel's price and size sorting did nothing, its country choice did not show the link's
   country, and words such as "in" were required in a listing's text by the database.
 
+- **Phase 4, Villas: done.** Rent and Villas now share one hook, `useListingsPage`; each page keeps only what is its
+  own. What a page is about is fixed by its defaults: `listingType` and `propertyType` are in the link only where the
+  default is `any`, so `/villas?listingType=sale` works and `/villas?propertyType=house` still shows luxury villas.
+  `?destination=` links are read and become `q`. A typed development ("Rolling Hills") is looked up among the villas in
+  the database before the geocoder. The page's headline count is its own small query. `useClosedProperties` and
+  `mapList` are gone.
+
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
 villas folders when the two meet.
