@@ -18,7 +18,7 @@ async function agency(name: string, listings: number[] = [], fields: Record<stri
   );
   const homes = listings.flatMap((count, i) => Array.from({ length: count }, () => ({ sellerId: agents[i], status: 'active' })));
   if (homes.length > 0) await Property.collection.insertMany([...homes, { sellerId: agents[0], status: 'sold' }] as never);
-  await Agency.collection.insertOne({ name, slug: `a-${made}`, city: 'Belgrade', country: 'Serbia', agents, admins: [], score: 0, ...fields } as never);
+  await Agency.collection.insertOne({ ownerId: new mongoose.Types.ObjectId(), invitationCode: `C${made}`, name, slug: `a-${made}`, city: 'Belgrade', country: 'Serbia', agents, admins: [], score: 0, ...fields } as never);
 }
 
 const ask = async (query: Record<string, string>) => {
@@ -26,6 +26,11 @@ const ask = async (query: Record<string, string>) => {
   expect(status).toBe(200);
   return { ...body, names: body.agencies.map((found: { name: string }) => found.name) };
 };
+
+// The unique indexes stand before any test, so the data has to respect them every time.
+beforeAll(async () => {
+  await Promise.all([Agency.init(), Property.init()]);
+});
 
 describe('GET /api/agencies, in an order', () => {
   it('ranks every agency by what it has on the market, not only the first page', async () => {
