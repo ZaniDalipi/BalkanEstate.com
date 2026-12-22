@@ -1,7 +1,7 @@
 // Agencies feature components barrel export
 // Re-export from root components folder (migration in progress)
 
-export { default as AgenciesListPage } from '@/components/AgenciesListPage';
+export { default as AgenciesListPage } from './AgenciesListPage';
 export { default as AgenciesMap } from '@/components/AgenciesMap';
 export { default as AgencyDetailPage } from '@/components/AgencyDetailPage';
 export { default as AgencyPage } from '@/components/AgencyPage';

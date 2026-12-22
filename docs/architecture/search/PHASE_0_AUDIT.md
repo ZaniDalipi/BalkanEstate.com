@@ -197,6 +197,9 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   the database (`backend/src/modules/directory`), and the page keeps its search in the link: `q`, `in`, `specialization`,
   `minRating`, `minExperience`, `price`, `licensed`, `sort`. Nine at a time, with "Show more". Place names match in every
   language of the site (`placeSpellings`), and letters without their marks match too ("Nis" finds "Niš").
+- **Phase 4, Agencies: done.** `q`, `show` (`featured`, `mine`) and `sort` are in the link. The order used to be applied to
+  the first 50 agencies; with `sort` the API now ranks all of them by live listing counts and returns figures for the
+  whole result. Requests without `sort` are answered as before.
 - Search boxes use `src/shared/hooks/useSearchBox.ts`: typing is searched after a 400 ms pause; the first search is a step
   Back undoes, refining it replaces the link.
 

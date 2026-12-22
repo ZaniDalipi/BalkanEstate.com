@@ -3,14 +3,16 @@ import { useTranslation } from 'react-i18next';
 import {
   MagnifyingGlassIcon
 } from '@/constants';
+import HeroFigure from './HeroFigure';
 
 interface AgenciesHeroBannerProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  onSearch: () => void;
-  totalAgencies: number;
-  totalAgents: number;
-  totalProperties: number;
+  /** Searches at once: for `text`, or for what is typed. */
+  onSearch: (text?: string) => void;
+  totalAgencies?: number;
+  totalAgents?: number;
+  totalProperties?: number;
   popularSearches: string[];
 }
 
@@ -54,7 +56,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
               <div className="relative bg-blue-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-blue-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgencies}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgencies} /></div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.professionalAgencies')}
                 </div>
@@ -63,7 +65,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
 
             <div className="relative group">
               <div className="relative bg-emerald-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-emerald-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgents}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgents} /></div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.expertAgents')}
                 </div>
@@ -72,7 +74,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
 
             <div className="relative group">
               <div className="relative bg-violet-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-violet-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalProperties.toLocaleString()}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalProperties} /></div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.listedProperties')}
                 </div>
@@ -88,7 +90,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
                   {t('agencies.findIdealAgency')}
                 </h2>
                 <p className="text-white/60 text-xs sm:text-sm">
-                  {t('agencies.searchAgencies', { count: totalAgencies })}
+                  {totalAgencies === undefined ? '\u00a0' : t('agencies.searchAgencies', { count: totalAgencies })}
                 </p>
               </div>
 
@@ -101,12 +103,13 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
+                  aria-label={t('agencies.universalSearchPlaceholder')}
                   onKeyDown={(e) => e.key === 'Enter' && onSearch()}
                   placeholder={t('agencies.universalSearchPlaceholder')}
                   className="w-full pl-10 sm:pl-12 pr-24 sm:pr-28 py-3 sm:py-4 bg-white/10 border border-white/20 rounded-xl sm:rounded-2xl text-white placeholder-white/40 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-all text-sm sm:text-base"
                 />
                 <button
-                  onClick={onSearch}
+                  onClick={() => onSearch()}
                   className="absolute right-2 top-1/2 -translate-y-1/2 px-4 sm:px-6 py-2 sm:py-2.5 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg sm:rounded-xl text-xs sm:text-sm transition-all hover:shadow-lg active:scale-95"
                 >
                   {t('agencies.search')}
@@ -121,7 +124,7 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
                     {popularSearches.slice(0, 5).map((term) => (
                       <button
                         key={term}
-                        onClick={() => onSearchChange(term)}
+                        onClick={() => onSearch(term)}
                         className="px-3 py-1.5 text-xs bg-white/10 hover:bg-white/20 border border-white/10 hover:border-white/30 text-white/70 hover:text-white rounded-lg transition-all"
                       >
                         {term}

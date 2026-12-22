@@ -36,6 +36,8 @@ export interface Agency {
   description?: string;
   logo?: string;
   coverImage?: string;
+  /** A banner gradient, by preset id or classes, used without a cover image. */
+  coverGradient?: string;
   email: string;
   phone: string;
   city?: string;
