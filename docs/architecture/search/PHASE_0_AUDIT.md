@@ -192,6 +192,14 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   by design (`useExplorerUrlState`), so that stays. The grid's building picker is now in the link too (`?block=`), and
   `/developments` lists every residence, 24 at a time, where it used to stop at 40 without saying so.
 
+- **Phase 4, Agents: done.** The page loaded the 100 best-scored agents and filtered those in the browser, so anyone past
+  them could not be found. `GET /api/agents` now filters, searches (names and towns are on the user account) and sorts in
+  the database (`backend/src/modules/directory`), and the page keeps its search in the link: `q`, `in`, `specialization`,
+  `minRating`, `minExperience`, `price`, `licensed`, `sort`. Nine at a time, with "Show more". Place names match in every
+  language of the site (`placeSpellings`), and letters without their marks match too ("Nis" finds "Niš").
+- Search boxes use `src/shared/hooks/useSearchBox.ts`: typing is searched after a 400 ms pause; the first search is a step
+  Back undoes, refining it replaces the link.
+
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
 villas folders when the two meet.

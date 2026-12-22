@@ -3,6 +3,10 @@ import { agentKeys } from '../api/agentKeys';
 import { getAgentDetails } from '../api/agentApi';
 import { Agent } from '@/types';
 
+/** The server has no such agent (the HTTP client puts the status on its errors). */
+const isMissing = (error: unknown): boolean =>
+  typeof error === 'object' && error !== null && 'statusCode' in error && error.statusCode === 404;
+
 interface UseAgentOptions {
   enabled?: boolean;
 }
@@ -27,19 +31,16 @@ export function useAgent(agentId: string | null | undefined, options: UseAgentOp
     placeholderData: undefined,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
-    retry: (failureCount, error: any) => {
-      if (error?.response?.status === 404) return false;
-      return failureCount < 3;
-    },
+    retry: (failureCount, error) => !isMissing(error) && failureCount < 3,
   });
 
   return {
-    agent: data?.agent as Agent | null,
+    agent: (data?.agent ?? null) as Agent | null,
     properties: data?.properties || { forSale: [], forRent: [], sold: [] },
     stats: data?.stats || null,
     isLoading,
     error,
     refetch,
-    isNotFound: error?.response?.status === 404,
+    isNotFound: isMissing(error),
   };
 }

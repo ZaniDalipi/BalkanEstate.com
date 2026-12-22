@@ -16,7 +16,7 @@ export function useAgencies(filters?: { city?: string; featured?: boolean; page?
 
   return {
     agencies: data?.agencies || [],
-    total: data?.total || 0,
+    total: data?.pagination?.total || 0,
     isLoading,
     error,
     refetch,

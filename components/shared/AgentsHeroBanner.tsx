@@ -8,21 +8,29 @@ import {
   MagnifyingGlassIcon
 } from '@/constants';
 
-type SearchTab = 'all' | 'name' | 'location' | 'specialization';
+import HeroFigure from './HeroFigure';
+import { AGENT_QUICK_SEARCHES, type AgentQuickSearch, type AgentSearchField as SearchTab } from '@/src/features/agents/domain/agentSearch';
 
 interface AgentsHeroBannerProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
+  /** Searches at once, without the typing pause. */
+  onSearch: () => void;
+  onClearSearch: () => void;
+  onQuickSearch: (quick: AgentQuickSearch) => void;
   searchTab: SearchTab;
   onSearchTabChange: (tab: SearchTab) => void;
-  totalAgents: number;
-  totalAgencies: number;
-  totalProperties: number;
+  totalAgents?: number;
+  totalAgencies?: number;
+  totalProperties?: number;
 }
 
 const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
   searchQuery,
   onSearchChange,
+  onSearch,
+  onClearSearch,
+  onQuickSearch,
   searchTab,
   onSearchTabChange,
   totalAgents,
@@ -44,15 +52,6 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
       case 'location': return t('search.placeholders.location');
       case 'specialization': return t('search.placeholders.specialization');
       default: return t('search.placeholders.all');
-    }
-  };
-
-  const getQuickSearches = () => {
-    switch (searchTab) {
-      case 'name': return [t('search.quickSearch.topRated'), t('search.quickSearch.verified'), t('search.quickSearch.expert')];
-      case 'location': return [t('search.quickSearch.serbia'), t('search.quickSearch.croatia'), t('search.quickSearch.albania'), t('search.quickSearch.montenegro'), t('search.quickSearch.bosnia')];
-      case 'specialization': return [t('search.quickSearch.luxury'), t('search.quickSearch.commercial'), t('search.quickSearch.residential'), t('search.quickSearch.investment')];
-      default: return [t('search.quickSearch.belgrade'), t('search.quickSearch.zagreb'), t('search.quickSearch.luxury'), t('search.quickSearch.commercial')];
     }
   };
 
@@ -85,7 +84,7 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
             <div className="relative group">
               <div className="relative bg-emerald-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-emerald-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgents}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgents} /></div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.verifiedAgents')}
                 </div>
@@ -94,7 +93,7 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
 
             <div className="relative group">
               <div className="relative bg-blue-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-blue-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalAgencies}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgencies} /></div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('stats.professionalAgencies')}
                 </div>
@@ -103,7 +102,7 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
 
             <div className="relative group">
               <div className="relative bg-violet-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-violet-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{totalProperties.toLocaleString()}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalProperties} /></div>
                 <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
                   {t('agencies.listedProperties')}
                 </div>
@@ -119,7 +118,7 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
                   {t('search.title')}
                 </h2>
                 <p className="text-white/60 text-xs sm:text-sm">
-                  {t('search.subtitle', { count: totalAgents })}
+                  {totalAgents === undefined ? '\u00a0' : t('search.subtitle', { count: totalAgents })}
                 </p>
               </div>
 
@@ -129,10 +128,8 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
                   return (
                     <button
                       key={tab.id}
-                      onClick={() => {
-                        onSearchTabChange(tab.id);
-                        onSearchChange('');
-                      }}
+                      aria-pressed={searchTab === tab.id}
+                      onClick={() => onSearchTabChange(tab.id)}
                       className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                         searchTab === tab.id
                           ? 'bg-white text-primary shadow-lg'
@@ -155,12 +152,15 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && onSearch()}
+                  aria-label={getPlaceholder()}
                   placeholder={getPlaceholder()}
                   className="w-full pl-10 sm:pl-12 pr-10 py-3 sm:py-4 bg-white/10 border border-white/20 rounded-xl sm:rounded-2xl text-white placeholder-white/40 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-all text-sm sm:text-base"
                 />
                 {searchQuery && (
                   <button
-                    onClick={() => onSearchChange('')}
+                    onClick={onClearSearch}
+                    aria-label={t('search.clearSearch')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 hover:bg-white/10 rounded-lg transition-colors"
                   >
                     <span className="text-white/50 hover:text-white text-sm">✕</span>
@@ -173,13 +173,13 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
                 <div className="text-center">
                   <p className="text-white/50 text-xs mb-2">{t('search.popularSearches')}</p>
                   <div className="flex flex-wrap justify-center gap-2">
-                    {getQuickSearches().map((term) => (
+                    {AGENT_QUICK_SEARCHES[searchTab].map((quick) => (
                       <button
-                        key={term}
-                        onClick={() => onSearchChange(term)}
+                        key={quick.label}
+                        onClick={() => onQuickSearch(quick)}
                         className="px-3 py-1.5 text-xs bg-white/10 hover:bg-white/20 border border-white/10 hover:border-white/30 text-white/70 hover:text-white rounded-lg transition-all"
                       >
-                        {term}
+                        {t(`search.quickSearch.${quick.label}`)}
                       </button>
                     ))}
                   </div>

@@ -1,6 +1,7 @@
 import express from 'express';
 import {
   getAgents,
+  getAgentTotals,
   getAgent,
   getAgentByUserId,
   updateAgentProfile,
@@ -19,6 +20,7 @@ const router = express.Router();
 // Public routes
 router.get('/', getAgents);
 router.get('/leaderboard', getTopAgents);
+router.get('/totals', getAgentTotals);
 router.get('/user/:userId', getAgentByUserId);
 router.get('/:id', getAgent);
 router.get('/:id/market-insights', getAgentMarketInsights);
