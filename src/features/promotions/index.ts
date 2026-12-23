@@ -4,9 +4,7 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { default as PromotedPropertyCard, TIER_CONFIG } from './components/PromotedPropertyCard';
-export { default as PromotionHistoryModal } from './components/PromotionHistoryModal';
-export { default as PromotionModal } from './components/PromotionModal';
-export { default as PromotionSelector } from './components/PromotionSelector';
-export { useAutoExtendCheckout, usePromotionsQuery, useRefreshPromotions, useToggleAutoExtend } from './hooks/usePromotionData';
-export type { PromotionFilter } from './hooks/usePromotionData';
+export { default as PromotionModal } from './presentation/components/selector/PromotionModal';
+export { default as PromotionSelector } from './presentation/components/selector/PromotionSelector';
+export type { PromotionSelectorProps, PendingPromotion } from './presentation/hooks/selector/selectorProps';
+export type { PromotionFilter, PromotionTierType, PromotionDuration } from './domain/promotionTypes';

@@ -7,11 +7,21 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render as rtlRender, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Property } from '@/src/shared/types';
-import PromotionSelector from '@/src/features/promotions/components/PromotionSelector';
-import PromotionModal from '@/src/features/promotions/components/PromotionModal';
+import PromotionSelector from '@/src/features/promotions/presentation/components/selector/PromotionSelector';
+import PromotionModal from '@/src/features/promotions/presentation/components/selector/PromotionModal';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
+
+// Harness: the selector's options and the history are queries now, so each
+// render gets its own query client. The assertions are unchanged.
+const WithQueryClient: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [client] = React.useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+};
+const render = (ui: React.ReactElement) => rtlRender(ui, { wrapper: WithQueryClient });
+
 
 const h = vi.hoisted(() => ({ redirect: vi.fn((_url: string): string | null => null) }));
 vi.mock('@/src/utils/security', async (orig) => ({ ...(await orig<object>()), validatePaymentRedirectUrl: h.redirect }));

@@ -1,30 +1,19 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import type { PromotionDuration, ExtensionTierStyle } from './usePromotionSelector';
-
-// === Types ===
-
-interface PricingEntry {
-  tierId: string;
-  duration: number;
-  price: number;
-}
+import type { PromotionPricing } from '@/src/shared/types';
+import { PROMOTION_DURATIONS, type PromotionDuration } from '../../../domain/promotionTypes';
+import { tierPrice } from '../../../domain/promotionPricing';
+import type { ExtensionTierStyle } from './tierStyles';
 
 export interface PromotionDurationPickerProps {
   selectedDuration: PromotionDuration;
   onDurationChange: (duration: PromotionDuration) => void;
-  pricing: PricingEntry[];
+  pricing: PromotionPricing[];
   tierToUse: string | null | undefined;
   isExtension: boolean;
   extStyle: ExtensionTierStyle;
 }
-
-// === Constants ===
-
-const DURATIONS: PromotionDuration[] = [7, 15, 30, 60, 90];
-
-// === Component ===
 
 const PromotionDurationPicker: React.FC<PromotionDurationPickerProps> = ({
   selectedDuration,
@@ -45,11 +34,8 @@ const PromotionDurationPicker: React.FC<PromotionDurationPickerProps> = ({
           : t('common:promotions.selectDuration', 'Select Duration')}
       </h3>
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        {DURATIONS.map((duration) => {
+        {PROMOTION_DURATIONS.map((duration) => {
           const isSelected = selectedDuration === duration;
-          const pricingEntry = pricing.find(
-            (p) => p.tierId === tierToUse && p.duration === duration
-          );
 
           // Dynamic border and background colors based on tier for extension mode
           const durationStyle = isExtension && isSelected
@@ -70,7 +56,7 @@ const PromotionDurationPicker: React.FC<PromotionDurationPickerProps> = ({
                   ? isExtension ? extStyle.text : 'text-primary'
                   : 'text-gray-500'
               }`}>
-                €{pricingEntry?.price || 0}
+                €{tierPrice(pricing, tierToUse, duration)}
               </div>
               {isExtension && isSelected && (
                 <div className="text-[10px] text-gray-400 mt-1">

@@ -87,7 +87,7 @@ export interface PromotionCheckoutResponse {
   success: boolean;
   sessionId?: string;
   url?: string;
-  promotion?: any;
+  promotion?: unknown;
   isFree?: boolean;
   pricing?: {
     originalPrice: number;
@@ -100,7 +100,7 @@ export interface PromotionCheckoutResponse {
 export interface PromotionHistoryItem {
   _id: string;
   tier: string;
-  tierInfo: any;
+  tierInfo?: { name?: string; color?: string };
   startDate: string;
   endDate: string;
   duration: number;

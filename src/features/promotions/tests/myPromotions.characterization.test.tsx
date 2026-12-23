@@ -7,12 +7,21 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render as rtlRender, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import MyPromotions from '@/src/features/promotions/MyPromotions.lazy';
-import PromotionHistoryModal from '@/src/features/promotions/components/PromotionHistoryModal';
+import PromotionHistoryModal from '@/src/features/promotions/presentation/components/history/PromotionHistoryModal';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { paths } from '@/src/app/router/paths';
+
+// Harness: the selector's options and the history are queries now, so each
+// render gets its own query client. The assertions are unchanged.
+const WithQueryClient: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [client] = React.useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+};
+const render = (ui: React.ReactElement) => rtlRender(ui, { wrapper: WithQueryClient });
+
 
 const h = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -55,7 +64,7 @@ const promotions = () => [
 
 const renderPage = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(<QueryClientProvider client={client}><MyPromotions /></QueryClientProvider>);
+  return rtlRender(<QueryClientProvider client={client}><MyPromotions /></QueryClientProvider>);
 };
 const card = (title: string) => screen.getByText(title).closest('div.bg-white.rounded-xl') as HTMLElement;
 
