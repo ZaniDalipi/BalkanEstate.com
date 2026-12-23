@@ -15,7 +15,7 @@ interface RentalDesktopFiltersProps {
 /** The desktop filter panel (folding) and its actions, which stay outside the fold. */
 const RentalDesktopFilters: React.FC<RentalDesktopFiltersProps> = ({ search, tuckListChrome, isDesktopFiltersCollapsed, onToggleDesktopFilters }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
-    const { isTablet, filters, handleFilterChange, handleSearch, handleResetFilters, handleSaveSearchArea, isSaving } = search;
+    const { isTablet, filters, handleFilterChange, handleSearch, handleResetFilters, handleSaveSearch, isSaving } = search;
 
     return (
         <>
@@ -31,7 +31,7 @@ const RentalDesktopFilters: React.FC<RentalDesktopFiltersProps> = ({ search, tuc
                         onFilterChange={handleFilterChange}
                         onSearch={handleSearch}
                         onReset={handleResetFilters}
-                        onSaveSearch={handleSaveSearchArea}
+                        onSaveSearch={handleSaveSearch}
                         isSaving={isSaving}
                         compact
                         hideActions
@@ -43,7 +43,7 @@ const RentalDesktopFilters: React.FC<RentalDesktopFiltersProps> = ({ search, tuc
                         {t('rental:filters.reset')}
                     </button>
                     <button
-                        onClick={handleSaveSearchArea}
+                        onClick={handleSaveSearch}
                         disabled={isSaving}
                         className="text-[11px] text-primary hover:text-primary-dark py-1.5 px-2 border border-primary/30 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
                     >

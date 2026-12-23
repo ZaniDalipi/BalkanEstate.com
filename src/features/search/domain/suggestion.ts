@@ -10,7 +10,7 @@
 
 import type { Property } from '@/src/shared/types';
 import type { IndexedPlace } from './places';
-import type { QueryIntent } from '@/shared/search';
+import type { QueryIntent } from '@/src/shared/search';
 
 export type SuggestionType = 'query' | 'place' | 'property' | 'recent';
 

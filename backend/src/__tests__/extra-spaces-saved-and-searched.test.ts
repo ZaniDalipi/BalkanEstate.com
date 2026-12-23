@@ -6,9 +6,8 @@
  */
 
 import mongoose from 'mongoose';
-import Property, { IProperty } from '../models/Property';
-import { IFilters } from '../models/SavedSearch';
-import { propertyMatchesFilters } from '../jobs/propertyAlertsJob';
+import Property from '../models/Property';
+import { matchesAmong } from '../modules/savedSearches';
 
 const base = (over: Record<string, unknown> = {}) => ({
   sellerId: new mongoose.Types.ObjectId(),
@@ -66,29 +65,31 @@ describe('a listing saves its spaces to the database', () => {
 });
 
 describe('saved-search alerts find the spaces', () => {
-  const listing = (over: Partial<IProperty> = {}) => base(over) as unknown as IProperty;
-  const filters = (over: Partial<IFilters>) => ({ ...over }) as IFilters;
+  const finds = async (listing: Record<string, unknown>, filters: Record<string, unknown>) => {
+    const { _id } = await Property.create(base(listing));
+    return (await matchesAmong({ filters }, [_id])).has(String(_id));
+  };
 
-  it('takes a counted balcony for a balcony even when the box was not ticked', () => {
-    expect(propertyMatchesFilters(listing({ balconies: 1 }), filters({ hasBalcony: true }))).toBe(true);
-    expect(propertyMatchesFilters(listing({ hasBalcony: true }), filters({ hasBalcony: true }))).toBe(true);
-    expect(propertyMatchesFilters(listing(), filters({ hasBalcony: true }))).toBe(false);
+  it('takes a counted balcony for a balcony even when the box was not ticked', async () => {
+    expect(await finds({ balconies: 1 }, { hasBalcony: true })).toBe(true);
+    expect(await finds({ hasBalcony: true }, { hasBalcony: true })).toBe(true);
+    expect(await finds({}, { hasBalcony: true })).toBe(false);
   });
 
-  it('matches a terrace or a basement only where one is counted', () => {
-    expect(propertyMatchesFilters(listing({ terraces: 1 }), filters({ hasTerrace: true }))).toBe(true);
-    expect(propertyMatchesFilters(listing({ terraces: 0 }), filters({ hasTerrace: true }))).toBe(false);
-    expect(propertyMatchesFilters(listing({ basementRooms: 2 }), filters({ hasBasement: true }))).toBe(true);
-    expect(propertyMatchesFilters(listing(), filters({ hasBasement: true }))).toBe(false);
+  it('matches a terrace or a basement only where one is counted', async () => {
+    expect(await finds({ terraces: 1 }, { hasTerrace: true })).toBe(true);
+    expect(await finds({ terraces: 0 }, { hasTerrace: true })).toBe(false);
+    expect(await finds({ basementRooms: 2 }, { hasBasement: true })).toBe(true);
+    expect(await finds({}, { hasBasement: true })).toBe(false);
   });
 
-  it('still matches with a search saved before the filters existed', () => {
-    expect(propertyMatchesFilters(listing(), filters({ hasBalcony: null }))).toBe(true);
+  it('still matches with a search saved before the filters existed', async () => {
+    expect(await finds({}, { hasBalcony: null })).toBe(true);
   });
 
-  it('finds garages by type and by the spaces they have', () => {
-    const garage = listing({ propertyType: 'parking', parking: 2, beds: 0, baths: 0 });
-    expect(propertyMatchesFilters(garage, filters({ propertyType: 'parking', minParking: 2 }))).toBe(true);
-    expect(propertyMatchesFilters(garage, filters({ propertyType: 'commercial' }))).toBe(false);
+  it('finds garages by type and by the spaces they have', async () => {
+    const garage = { propertyType: 'parking', parking: 2, beds: 0, baths: 0 };
+    expect(await finds(garage, { propertyType: 'parking', minParking: 2 })).toBe(true);
+    expect(await finds(garage, { propertyType: 'commercial' })).toBe(false);
   });
 });

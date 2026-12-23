@@ -108,6 +108,8 @@ const page = (extra: Record<string, unknown> = {}) => {
     mapBounds: null, mapCentre: null, drawnBounds: null, baseFilteredProperties: [], mapProperties: [],
     listProperties: [], isTextRelaxed: false, outOfArea: null, isQueryUnmatched: false,
     seoTitle: 'Homes for sale', seoDescription: 'Find a home', userLocation: null,
+    // Main's server search: every match, the map's clusters and the error state (harness: the new fields).
+    matchCount: ((extra as { listProperties?: unknown[] }).listProperties ?? []).length, mapClusters: [], isSearchError: false, retrySearch: vi.fn(),
     ...extra,
   };
   return h.page as Record<string, ReturnType<typeof vi.fn>>;

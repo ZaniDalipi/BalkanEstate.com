@@ -119,7 +119,7 @@
   "benefits": {
     "moneyBack": "Εγγύηση επιστροφής χρημάτων",
     "moneyBackDesc": "7 ημέρες για μηνιαία, 30 ημέρες για ετήσια",
-    "moreViews": "3 φορές περισσότερες προβολές",
+    "moreViews": "Περισσότερες προβολές",
     "moreViewsDesc": "Οι premium αγγελίες έχουν μεγαλύτερη έκθεση",
     "instantActivation": "Άμεση ενεργοποίηση",
     "instantActivationDesc": "Ξεκινήστε να πουλάτε αμέσως",
@@ -177,21 +177,21 @@
         "description": "Προτεραιότητα στην αναζήτηση",
         "topOfSearch": "Στην κορυφή της αναζήτησης",
         "featuredBadge": "Σήμα προτεινόμενου",
-        "visibility": "2x ορατότητα"
+        "visibility": "Περισσότερη προβολή από μια τυπική αγγελία"
       },
       "highlight": {
         "title": "Επισήμανση",
         "description": "Ξεχωρίστε",
         "featuredBenefits": "Οφέλη προτεινόμενου",
         "coloredHighlight": "Χρωματική επισήμανση",
-        "visibility": "3x ορατότητα"
+        "visibility": "Περισσότερη προβολή από μια τυπική αγγελία"
       },
       "premium": {
         "title": "Premium",
         "description": "Προτεινόμενο στην αρχική",
         "highlightBenefits": "Οφέλη επισήμανσης",
         "homepageCarousel": "Καρουσέλ αρχικής σελίδας",
-        "visibility": "5x ορατότητα"
+        "visibility": "Η μέγιστη προβολή μας"
       }
     }
   },
@@ -213,7 +213,7 @@
     "limitedAiInsights": "{{count}} αναλύσεις ανά μήνα",
     "unlimitedAiImageDescriptions": "Απεριόριστες AI περιγραφές εικόνων ανά μήνα",
     "limitedAiImageDescriptions": "{{count}} AI περιγραφές εικόνων ανά μήνα",
-    "unlimitedSavedSearches": "Απεριόριστες αποθηκευμένες αναζητήσεις ανά μήνα",
+    "unlimitedSavedSearches": "Απεριόριστες αποθηκευμένες αναζητήσεις",
     "limitedSavedSearches": "{{count}} αποθηκευμένες αναζητήσεις ανά μήνα",
     "specialAgencyPage": "Ειδική σελίδα μεσιτικού με banner και λογότυπο",
     "weekFreeAgencyFeaturing": "1 εβδομάδα δωρεάν προβολή μεσιτικού",
@@ -246,7 +246,7 @@
       "priorityInSearch": "Προτεραιότητα στα αποτελέσματα αναζήτησης",
       "homepageCarousel": "Καρουσέλ μεσιτικών στην αρχική σελίδα",
       "featuredBadge": "Σήμα προτεινόμενου στο προφίλ",
-      "boostedVisibility": "Ενισχυμένη ορατότητα παντού (3x)",
+      "boostedVisibility": "Ενισχυμένη ορατότητα παντού",
       "mapMarker": "Σήμανση πρακτορείου στον χάρτη ακινήτων"
     },
     "mapMarker": {

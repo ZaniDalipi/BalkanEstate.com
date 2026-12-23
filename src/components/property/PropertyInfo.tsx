@@ -17,10 +17,8 @@ import { DetailItem } from './PropertyCommon';
 import { SpaceItemsList } from './SpaceItemsList';
 import { attributesShownBySpaceGroups } from '@/src/shared/property/spaceItems';
 import { SpecIllustration, SoftIcon, NavPicture, type SpecIllustrationName, type SoftIconName } from '@/src/shared/illustrations';
-import { useAppContext } from '../../../context/AppContext';
 import { BALKAN_COUNTRIES } from '../../../constants/countries';
-import { navigate } from '@/src/app/router/navigation';
-import { paths } from '@/src/app/router/paths';
+import { openSearch } from '@/src/features/search';
 import { ListingTypePicture } from '@/src/shared/illustrations';
 
 interface PropertyInfoProps {
@@ -96,7 +94,6 @@ const FeatureScene: React.FC<{ name: SpecIllustrationName; available: boolean }>
  */
 export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloorPlan }) => {
   const { t } = useTranslation(['property', 'agents']);
-  const { state, updateSearchPageState } = useAppContext();
 
   // --- state ---
   // Controls the "open in map app" chooser shown below the Directions button.
@@ -183,34 +180,10 @@ export const PropertyInfo: React.FC<PropertyInfoProps> = ({ property, onOpenFloo
     // Find the country key from BALKAN_COUNTRIES
     const countryKey = Object.keys(BALKAN_COUNTRIES).find(
       key => BALKAN_COUNTRIES[key].name.toLowerCase() === property.country.toLowerCase()
-    ) || '';
+    ) ?? 'any';
 
-    if (type === 'city') {
-      // Navigate to search with city filter
-      const newFilters = {
-        ...state.searchPageState.filters,
-        query: property.city,
-        country: countryKey,
-      };
-      updateSearchPageState({
-        filters: newFilters,
-        activeFilters: newFilters,
-      });
-      navigate(paths.search({ city: property.city, country: countryKey }));
-    } else {
-      // Navigate to search with country filter only
-      const newFilters = {
-        ...state.searchPageState.filters,
-        query: '',
-        country: countryKey,
-      };
-      updateSearchPageState({
-        filters: newFilters,
-        activeFilters: newFilters,
-      });
-      navigate(paths.search({ country: countryKey }));
-    }
-  }, [property.city, property.country, state.searchPageState.filters, updateSearchPageState]);
+    openSearch({ query: type === 'city' ? property.city : '', country: countryKey });
+  }, [property.city, property.country]);
 
   // Each provider gets a deep link that all major map apps support. We do NOT
   // pre-fetch geolocation for the origin: every app below falls back to the

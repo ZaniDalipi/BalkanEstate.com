@@ -1,7 +1,7 @@
 /**
  * Payment Provider Factory
  *
- * Unified payment routing system for all 11 Balkan countries.
+ * Unified payment routing system for all 10 Balkan countries.
  *
  * Provider Strategy:
  * - Paysera (Primary): Handles card, Google Pay, Apple Pay, bank transfers,

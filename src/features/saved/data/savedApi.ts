@@ -146,3 +146,29 @@ export const deleteAllSavedSearches = async (): Promise<{ message: string }> =>
     method: 'DELETE',
     requiresAuth: true,
   });
+
+export interface SavedSearchCounts {
+  id: string;
+  /** Listings the search finds now. */
+  total: number;
+  /** Those listed since it was last opened. */
+  fresh: number;
+}
+
+export const getSavedSearchCounts = async (signal?: AbortSignal): Promise<SavedSearchCounts[]> =>
+  (await apiRequest<{ counts: SavedSearchCounts[] }>('/saved-searches/counts', { requiresAuth: true, signal })).counts;
+
+/** A listing row as the server sends it; turned into a `Property` by the caller. */
+export interface SavedSearchListingsReply {
+  properties: unknown[];
+  total: number;
+}
+
+/** What a saved search finds, by the same rules as its email alerts. */
+export const getSavedSearchListings = async (searchId: string, signal?: AbortSignal): Promise<SavedSearchListingsReply> => {
+  const { properties, pagination } = await apiRequest<{ properties: unknown[]; pagination: { total: number } }>(
+    `/saved-searches/${searchId}/listings`,
+    { requiresAuth: true, signal },
+  );
+  return { properties, total: pagination.total };
+};

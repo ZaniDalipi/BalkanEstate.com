@@ -35,7 +35,8 @@ Three layers — pick the right one:
 | Layer | Tool | Use for |
 |-------|------|---------|
 | Server state | TanStack Query v5 | API data (properties, agents, listings) |
-| Client state | Zustand | `filterStore` (persisted) · `uiStore` (modals, selections) |
+| Client state | Zustand | `uiStore` (modals, selections) |
+| Search filters | URL (nuqs) | the buy page's search: `useSearchFilters`; open it with `openSearch(...)` |
 | Page | React Router | which page, ids, tabs — never duplicated in state |
 | Local state | `useState` | Component-only ephemeral state |
 

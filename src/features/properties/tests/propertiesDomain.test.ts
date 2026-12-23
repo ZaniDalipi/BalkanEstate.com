@@ -12,7 +12,7 @@ const page = (ids: Property[], hasMore: boolean): MyListingsPage => ({ propertie
 describe('the list query', () => {
   it('starts with the limit and status', () => {
     expect(propertyListQuery()).toBe('limit=1000');
-    expect(propertyListQuery(undefined, { limit: 5, status: 'rented' })).toBe('limit=5&status=rented');
+    expect(propertyListQuery(undefined, { limit: 5, extra: { status: 'rented' } })).toBe('limit=5&status=rented');
   });
 
   it('keeps a 0 and drops null', () => {

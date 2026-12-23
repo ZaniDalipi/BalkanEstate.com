@@ -1,10 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { TicketIcon } from '@/constants';
+import { useAgentListingsLimit } from '../../hooks/management/useAgentListingsLimit';
 
 /** What joining with an agency coupon gives the agent. */
 const CouponBenefits: React.FC = () => {
   const { t } = useTranslation(['agencies', 'common']);
+  const listingsLimit = useAgentListingsLimit();
   return (
     <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
       <div className="flex items-start gap-3">
@@ -14,7 +16,7 @@ const CouponBenefits: React.FC = () => {
           <ul className="text-sm text-amber-700 mt-1 space-y-1">
             <li>• {t('agencies:management.benefitInstantJoin', 'Instantly join the agency (no approval needed)')}</li>
             <li>• {t('agencies:management.benefitProSubscription', 'Get a Pro subscription for 1 year')}</li>
-            <li>• {t('agencies:management.benefitListings', 'Up to 30 active listings per month')}</li>
+            <li>• {t('agencies:management.benefitListings', 'Up to {{count}} active listings per month', { count: listingsLimit })}</li>
             <li>• {t('agencies:management.benefitBranding', 'Agency branding on your listings')}</li>
           </ul>
         </div>

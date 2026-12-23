@@ -152,8 +152,8 @@ export interface PreviewResult { previewId: string; items: PreviewListing[]; fet
 
 /** How much of a feed one preview fetches. */
 export interface PreviewPlan {
-  /** At most this many listings. */
-  limit: number;
+  /** At most this many listings; none = the whole feed. */
+  limit?: number;
   /** Leave out the listings already imported, so `limit` counts only new ones (the next batch). */
   newOnly?: boolean;
 }
@@ -173,7 +173,7 @@ const fetchForPlan = async (
   if (!plan.newOnly) return adapter.fetchListings(source, { limit: plan.limit, onProgress, pageCache, signal });
   const skip = await knownListingIds(source);
   // Feeds read in one go (JSON, XML, RSS) are cheap: fetch past the known ones, then drop them.
-  const limit = SKIPPING_ADAPTERS.has(source.adapterType) ? plan.limit : plan.limit + skip.size;
+  const limit = SKIPPING_ADAPTERS.has(source.adapterType) || plan.limit === undefined ? plan.limit : plan.limit + skip.size;
   const raws = await adapter.fetchListings(source, { limit, skip, onProgress, pageCache, signal });
   return raws.filter((r) => !skip.has(r.id) && !(r.url && skip.has(r.url))).slice(0, plan.limit);
 };

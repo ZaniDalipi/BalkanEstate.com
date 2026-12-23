@@ -2,7 +2,7 @@ import { replacePlaceholders, type ProductValues } from '@/src/shared/utils/feat
 import type { ProductData } from './subscriptionTypes';
 
 const BUYER_FALLBACK = ['Instant Property Alerts', 'Unlimited Saved Searches', 'Early Access to Listings', 'Advanced Market Insights'];
-const SELLER_FALLBACK = ['250 Listings/Year', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month'];
+const SELLER_FALLBACK = ['{listingsLimit} listings per month', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month'];
 
 /**
  * The four benefits shown to someone without a plan: from the buyer plan for a

@@ -17,7 +17,7 @@
  */
 
 import { type Filters } from '@/src/shared/types';
-import { parseSearchQuery, type ParsedQuery, type QueryIntent } from '@/shared/search';
+import { parseSearchQuery, type ParsedQuery, type QueryIntent } from '@/src/shared/search';
 
 export interface AppliedQuery {
   filters: Filters;

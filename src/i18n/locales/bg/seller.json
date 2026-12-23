@@ -1072,19 +1072,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Анализираме имота ви...",
-      "whileOurAiWorksLearn": "Докато нашият AI работи, научете повече за пазара на",
-      "realEstateMarket": "недвижими имоти",
       "avgPriceM": "Средна цена/m²",
       "daysToSell": "Дни до продажба",
       "yoyGrowth": "Годишен ръст",
       "liveMarketDataPoweredBy": "Пазарни данни на живо с AI • Обновено",
-      "marketTrends": "Пазарни тенденции",
       "timeOnMarket": "Време на пазара",
       "proTip": "Професионален съвет",
-      "successRate": "Процент на успех",
       "bestPractice": "Добра практика",
       "yearOverYear": "Година спрямо година",
-      "pricingStrategy": "Ценова стратегия"
+      "pricingStrategy": "Ценова стратегия",
+      "typeMarket": "Пазар",
+      "typeTip": "Съвет",
+      "tipPhotos": "Светли, ясни снимки на всяка стая помагат на купувачите да си представят дома.",
+      "tipTour": "Виртуална обиколка или план на имота отговарят на въпросите на купувачите, преди да се обадят.",
+      "tipPricing": "Цена, близка до тази на подобни имоти наблизо, обикновено носи запитвания по-рано.",
+      "averagePriceIn": "Средна цена на m² в {{city}}",
+      "averageDaysToSell": "Среден брой дни, през които обява остава на пазара в {{city}}",
+      "priceChangeYear": "Как се промениха цените в {{city}} през последната година",
+      "learnAboutCity": "Докато AI работи, научете повече за пазара на имоти в {{city}}",
+      "whileAiWorksTips": "Докато AI работи, ето няколко съвета за силна обява."
     },
     "roleSelector": {
       "promotionCoupons": "Промоционални купони",
@@ -1105,7 +1111,7 @@
     },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "С доверието на водещи агенции на Балканите",
-      "n11Countries50CitiesAi": "11 държави • 50+ града • AI търсене • обяви на 10 езика"
+      "n11Countries50CitiesAi": "10 държави • AI търсене • обяви на 10 езика"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Вземете отстъпката си!",

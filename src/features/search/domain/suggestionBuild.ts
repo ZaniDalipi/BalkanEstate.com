@@ -4,8 +4,8 @@
  * and recent searches when nothing is typed.
  */
 import type { Property } from '@/src/shared/types';
-import { formatPropertyPlace } from '@/shared/geo';
-import { createSearchIndex, type ParsedQuery } from '@/shared/search';
+import { formatPropertyPlace } from '@/src/shared/geo';
+import { createSearchIndex, type ParsedQuery } from '@/src/shared/search';
 import type { IndexedPlace } from './places';
 import type { PlaceSuggestion, PropertySuggestion, QuerySuggestion, Suggestion, SuggestionGroup } from './suggestion';
 

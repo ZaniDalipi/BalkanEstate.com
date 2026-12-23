@@ -187,6 +187,7 @@
     "eventsSoonest": "Najskoriji dan otvorenih vrata / dražba"
   },
   "results": {
+    "firstOfMany": "Ovo je prvih {{shown}} od {{total}}. Približite kartu ili dodajte filtar da vidite ostale.",
     "showing": "Prikazano {{count}} nekretnina",
     "showingOf": "Prikazano {{start}}-{{end}} od {{total}} nekretnina",
     "noResults": "Nema pronađenih nekretnina",
@@ -555,7 +556,7 @@
     "priceRange": "Raspon cijena",
     "property": "Nekretnina",
     "queryTitle": "Nekretnine za prodaju u {{query}} - Oglasi nekretnina",
-    "tagline": "Pretraga nekretnina pokretana umjetnom inteligencijom na BalkanEstateAI — 11 zemalja, 10 jezika.",
+    "tagline": "Pretraga nekretnina pokretana umjetnom inteligencijom na BalkanEstateAI — 10 zemalja, 10 jezika.",
     "typesForSale": "kuće, stanovi i vile za prodaju",
     "in": "u"
   },
@@ -642,7 +643,9 @@
       "myAccount": "Moj račun",
       "tapMap": "Dodirnite „Karta“",
       "viewToggle": "Promijeni prikaz",
-      "recoveredFromCrash": "Stranica se ponovno pokrenula radi oslobađanja memorije. Karta se učitava kad dodirnete Karta."
+      "recoveredFromCrash": "Stranica se ponovno pokrenula radi oslobađanja memorije. Karta se učitava kad dodirnete Karta.",
+      "loadFailed": "Nismo uspjeli učitati oglase za ovu pretragu.",
+      "tryAgain": "Pokušaj ponovno"
     },
     "aiSearch": {
       "agent": "Agent",

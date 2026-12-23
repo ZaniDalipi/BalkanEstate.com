@@ -4,6 +4,8 @@ export interface EnterprisePlan {
   price: number;
   interval: 'month' | 'year';
   productId: string;
+  /** Monthly listing allowance, from the database product. */
+  listingsLimit?: number;
 }
 
 /** Shown until (or when) the plan cannot be read from the products. */
@@ -19,6 +21,7 @@ interface ProductLike {
   name?: string;
   price?: number;
   billingPeriod?: string;
+  listingsLimit?: number;
 }
 
 /** The Enterprise product among the seller products (by id or name). */
@@ -35,6 +38,7 @@ export const enterprisePlanFrom = (
   return {
     name: enterprise.name || 'Enterprise',
     price: enterprise.price || 999,
+    listingsLimit: enterprise.listingsLimit,
     interval: enterprise.billingPeriod === 'monthly' ? 'month' : 'year',
     productId: enterprise.productId || fallback.productId,
   };

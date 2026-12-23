@@ -1,9 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { otherActive, useRelatedListings } from '@/src/features/properties';
 import { paths } from '@/src/app/router/paths';
 import { navigate } from '@/src/app/router/navigation';
-import { otherAgentListings } from '../../../domain/agentListings';
 
 /** Hold the seller this long to see the agent's other listings. */
 const LONG_PRESS_MS = 500;
@@ -13,7 +12,6 @@ const LONG_PRESS_MS = 500;
  * peek at the agent's other listings instead (and swallows the click that follows).
  */
 export function useSellerPreview(property: Property) {
-  const { state } = useAppContext();
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fired = useRef(false);
@@ -49,7 +47,9 @@ export function useSellerPreview(property: Property) {
     openProfile();
   }, [openProfile]);
 
-  const others = useMemo(() => otherAgentListings(state.properties, property), [state.properties, property]);
+  // Other active listings from the same agent, for the long-press preview
+  const { listings: agentListings } = useRelatedListings(isAgent ? { sellerId: property.sellerId } : null);
+  const others = useMemo(() => otherActive(property.id, agentListings, 6), [property.id, agentListings]);
 
   return { open, close: () => setOpen(false), others, isAgent, openProfile, pressStart, pressEnd, click };
 }

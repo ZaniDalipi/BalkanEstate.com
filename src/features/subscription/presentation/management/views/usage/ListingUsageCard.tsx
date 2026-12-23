@@ -5,12 +5,12 @@ import { listingUsage } from '../../../../domain/listingUsage';
 import type { SubscriptionManagementModel } from '../../hooks/useSubscriptionManagement';
 import UsageStatusMessage from './UsageStatusMessage';
 
-/** Listings used this month (or this year on a yearly plan), with a bar and, near the limit, a way to ask for more. */
+/** Listings created this month, with a bar and, near the limit, a way to ask for more. */
 const ListingUsageCard: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
   const { t } = useTranslation('subscription');
-  const { user, currentProduct, subscriptionDetails, isYearlyPlan, openRequestMore } = m;
+  const { user, currentProduct, subscriptionDetails, openRequestMore } = m;
   if (!subscriptionDetails) return null;
-  const usage = listingUsage(user.subscription, currentProduct, subscriptionDetails.currentPlan.listingLimit, isYearlyPlan);
+  const usage = listingUsage(user.subscription, currentProduct, subscriptionDetails.currentPlan.listingLimit);
   const { limit, used, remaining, percentage, isOverLimit, barColor } = usage;
   return (
     <div className="bg-white rounded-xl border border-neutral-200 p-4 shadow-sm">
@@ -19,14 +19,10 @@ const ListingUsageCard: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) =
           <SoftIcon name="home" className="w-9 h-9 flex-shrink-0" />
           <div>
             <p className="font-semibold text-neutral-800">
-              {isYearlyPlan
-                ? t('management.listingLimitYearly', 'Annual Listings')
-                : t('management.listingLimit', 'Monthly Listings')}
+              {t('management.listingLimit', 'Monthly Listings')}
             </p>
             <p className="text-sm text-neutral-500">
-              {isYearlyPlan
-                ? t('management.listingUsageYearly', { used, limit, defaultValue: '{{used}} of {{limit}} this year' })
-                : t('management.listingUsage', { used, limit, defaultValue: '{{used}} of {{limit}} this month' })}
+              {t('management.listingUsage', { used, limit, defaultValue: '{{used}} of {{limit}} this month' })}
             </p>
           </div>
         </div>
@@ -46,17 +42,15 @@ const ListingUsageCard: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) =
           <div
             className={`${barColor} h-full rounded-full transition-all duration-500`}
             style={{ width: `${Math.min(100, percentage)}%` }}
-            title={isYearlyPlan
-              ? `${used} of ${limit} listings (this year)`
-              : `${used} of ${limit} listings created this month`}
+            title={`${used} of ${limit} listings created this month`}
           />
         </div>
 
         <div className="mt-2 text-xs">
-          <UsageStatusMessage usage={usage} isYearlyPlan={isYearlyPlan} />
+          <UsageStatusMessage usage={usage} />
         </div>
 
-        {/* Request More Listings button - shown when usage ≥80% (monthly plans only) */}
+        {/* Request More Listings button - shown when usage ≥80% */}
         {usage.canRequestMore && (
           <div className="mt-4 pt-4 border-t border-neutral-200">
             <button

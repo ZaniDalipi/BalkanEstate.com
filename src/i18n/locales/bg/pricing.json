@@ -119,7 +119,7 @@
   "benefits": {
     "moneyBack": "Гаранция за връщане на парите",
     "moneyBackDesc": "7 дни за месечен, 30 дни за годишен",
-    "moreViews": "3 пъти повече прегледи",
+    "moreViews": "Повече прегледи",
     "moreViewsDesc": "Премиум обявите получават повече експозиция",
     "instantActivation": "Моментална активация",
     "instantActivationDesc": "Започнете да продавате веднага",
@@ -177,21 +177,21 @@
         "description": "Приоритет в търсенето",
         "topOfSearch": "На върха в търсенето",
         "featuredBadge": "Значка Препоръчан",
-        "visibility": "2 пъти видимост"
+        "visibility": "Повече видимост от стандартна обява"
       },
       "highlight": {
         "title": "Открояване",
         "description": "Отличете се",
         "featuredBenefits": "Предимства на Препоръчан",
         "coloredHighlight": "Цветно открояване",
-        "visibility": "3 пъти видимост"
+        "visibility": "Повече видимост от стандартна обява"
       },
       "premium": {
         "title": "Премиум",
         "description": "На началната страница",
         "highlightBenefits": "Предимства на Открояване",
         "homepageCarousel": "Карусел на началната страница",
-        "visibility": "5 пъти видимост"
+        "visibility": "Най-високата ни видимост"
       }
     }
   },
@@ -213,7 +213,7 @@
     "limitedAiInsights": "{{count}} анализа месечно",
     "unlimitedAiImageDescriptions": "Неограничени AI описания на изображения месечно",
     "limitedAiImageDescriptions": "{{count}} AI описания на изображения месечно",
-    "unlimitedSavedSearches": "Неограничени запазени търсения месечно",
+    "unlimitedSavedSearches": "Неограничени запазени търсения",
     "limitedSavedSearches": "{{count}} запазени търсения месечно",
     "specialAgencyPage": "Специална страница на агенция с банер и лого",
     "weekFreeAgencyFeaturing": "1 седмица безплатно препоръчване на агенция",

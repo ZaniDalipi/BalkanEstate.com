@@ -119,7 +119,7 @@
   "benefits": {
     "moneyBack": "Garanția de returnare a banilor",
     "moneyBackDesc": "7 zile pentru lunar, 30 zile pentru anual",
-    "moreViews": "De 3 ori mai multe vizualizări",
+    "moreViews": "Mai multe vizualizări",
     "moreViewsDesc": "Anunțurile premium au mai multă expunere",
     "instantActivation": "Activare instantanee",
     "instantActivationDesc": "Începeți să vindeți imediat",
@@ -177,21 +177,21 @@
         "description": "Prioritate în căutare",
         "topOfSearch": "În topul căutării",
         "featuredBadge": "Insignă recomandat",
-        "visibility": "Vizibilitate 2x"
+        "visibility": "Mai multă vizibilitate decât un anunț standard"
       },
       "highlight": {
         "title": "Evidențiere",
         "description": "Ieșiți în evidență",
         "featuredBenefits": "Beneficii recomandat",
         "coloredHighlight": "Evidențiere colorată",
-        "visibility": "Vizibilitate 3x"
+        "visibility": "Mai multă vizibilitate decât un anunț standard"
       },
       "premium": {
         "title": "Premium",
         "description": "Recomandat pe pagina principală",
         "highlightBenefits": "Beneficii evidențiere",
         "homepageCarousel": "Carusel pe pagina principală",
-        "visibility": "Vizibilitate 5x"
+        "visibility": "Cea mai mare vizibilitate a noastră"
       }
     }
   },
@@ -213,7 +213,7 @@
     "limitedAiInsights": "{{count}} analize pe lună",
     "unlimitedAiImageDescriptions": "Descrieri AI de imagini nelimitate pe lună",
     "limitedAiImageDescriptions": "{{count}} descrieri AI de imagini pe lună",
-    "unlimitedSavedSearches": "Căutări salvate nelimitate pe lună",
+    "unlimitedSavedSearches": "Căutări salvate nelimitate",
     "limitedSavedSearches": "{{count}} căutări salvate pe lună",
     "specialAgencyPage": "Pagină specială de agenție cu banner și logo",
     "weekFreeAgencyFeaturing": "1 săptămână gratuită de promovare a agenției",
@@ -246,7 +246,7 @@
       "priorityInSearch": "Prioritate în rezultatele căutării",
       "homepageCarousel": "Carusel de agenții pe pagina principală",
       "featuredBadge": "Insignă recomandată pe profil",
-      "boostedVisibility": "Vizibilitate crescută peste tot (3x)",
+      "boostedVisibility": "Vizibilitate crescută peste tot",
       "mapMarker": "Marcaj al agenției pe harta proprietăților"
     },
     "mapMarker": {

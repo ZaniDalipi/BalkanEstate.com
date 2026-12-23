@@ -321,8 +321,8 @@ export const defaultEmailConfigs = [
       <div style="margin-top: 32px; padding: 16px; background: #f9fafb; border-radius: 8px;">
         <div style="font-weight: 600; color: #374151; margin-bottom: 8px;">💡 Pro Tips</div>
         <ul style="color: #6b7280; font-size: 13px; margin: 0; padding-left: 20px;">
-          <li style="margin-bottom: 4px;">Respond to inquiries within 1 hour to increase conversion by 50%</li>
-          <li style="margin-bottom: 4px;">Properties with 10+ photos get 3x more views</li>
+          <li style="margin-bottom: 4px;">Reply to inquiries quickly: buyers often contact several sellers at once</li>
+          <li style="margin-bottom: 4px;">Add plenty of good photos so buyers can picture the home</li>
           <li>Consider promoting your top property for more visibility</li>
         </ul>
       </div>
@@ -1117,7 +1117,7 @@ export const defaultEmailConfigs = [
         Your featured listing subscription expires on <strong>{{expiryDate}}</strong>.
       </p>
       <p style="color: #6b7280; font-size: 14px; margin: 0 0 16px 0;">
-        Don't lose your premium visibility! Properties with featured status get <strong>5x more views</strong> on average.
+        Don't lose your featured placement: renew to keep your agency in front of buyers.
       </p>
       <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px 0;">
         Renew now with code <strong style="font-family: monospace; background: #f3f4f6; padding: 4px 8px; border-radius: 4px; color: #0252CD;">{{couponCode}}</strong> to get {{discount}}% off your renewal.

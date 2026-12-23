@@ -20,7 +20,7 @@ import type { ResultsPaging } from './resultsPaging';
  */
 const PropertyListDesktop: React.FC<{ props: PropertyListProps; paging: ResultsPaging }> = ({ props, paging }) => {
   const {
-    properties, filters, searchMode, isLoadingProperties = false, outOfArea = null, isAuthenticated = false,
+    properties, matchCount = properties.length, filters, searchMode, isLoadingProperties = false, outOfArea = null, isAuthenticated = false,
   } = props;
   const fold = useListScrollFold(searchMode);
   const isAi = searchMode === 'ai';
@@ -88,7 +88,7 @@ const PropertyListDesktop: React.FC<{ props: PropertyListProps; paging: ResultsP
         <div className="h-full overflow-y-auto overflow-x-hidden" data-scroll-container onScroll={fold.handleListScroll}>
           <ResultsHeader
             variant="desktop"
-            count={properties.length}
+            count={matchCount}
             filters={filters}
             showScopeNote={!outOfArea}
             isTextRelaxed={props.isTextRelaxed ?? false}
@@ -97,6 +97,7 @@ const PropertyListDesktop: React.FC<{ props: PropertyListProps; paging: ResultsP
           <ResultsGrid
             variant="desktop"
             properties={properties}
+            matchCount={matchCount}
             isLoading={isLoading}
             visibleCount={paging.visibleCount}
             loadMoreRef={paging.loadMoreRef}

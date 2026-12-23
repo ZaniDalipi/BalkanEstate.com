@@ -1073,19 +1073,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Анализирамо вашу некретнину...",
-      "whileOurAiWorksLearn": "Док наша AI ради, сазнајте више о тржишту",
-      "realEstateMarket": "некретнина",
       "avgPriceM": "Просечна цена/m²",
       "daysToSell": "Дана до продаје",
       "yoyGrowth": "Годишњи раст",
       "liveMarketDataPoweredBy": "Тржишни подаци уживо уз AI • Ажурирано",
-      "marketTrends": "Тржишни трендови",
       "timeOnMarket": "Време на тржишту",
       "proTip": "Професионални савет",
-      "successRate": "Стопа успеха",
       "bestPractice": "Најбоља пракса",
       "yearOverYear": "Година у односу на годину",
-      "pricingStrategy": "Стратегија цена"
+      "pricingStrategy": "Стратегија цена",
+      "typeMarket": "Тржиште",
+      "typeTip": "Савет",
+      "tipPhotos": "Светле, јасне фотографије сваке просторије помажу купцима да замисле дом.",
+      "tipTour": "Виртуелна тура или основа стана одговарају на питања купаца пре него што позову.",
+      "tipPricing": "Цена блиска сличним некретнинама у околини обично доноси упите раније.",
+      "averagePriceIn": "Просечна цена по m² у граду {{city}}",
+      "averageDaysToSell": "Просечан број дана колико оглас остаје на тржишту у граду {{city}}",
+      "priceChangeYear": "Како су се цене у граду {{city}} промениле у последњих годину дана",
+      "learnAboutCity": "Док AI ради, сазнајте више о тржишту некретнина у граду {{city}}",
+      "whileAiWorksTips": "Док AI ради, ево неколико савета за добар оглас."
     },
     "roleSelector": {
       "promotionCoupons": "Промотивни купони",
@@ -1106,7 +1112,7 @@
     },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Поверење водећих агенција широм Балкана",
-      "n11Countries50CitiesAi": "11 земаља • 50+ градова • AI претрага • огласи на 10 језика"
+      "n11Countries50CitiesAi": "10 земаља • AI претрага • огласи на 10 језика"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Преузмите свој попуст!",

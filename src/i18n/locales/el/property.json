@@ -917,8 +917,7 @@
   },
   "viewDetails": "Προβολή λεπτομερειών",
   "source": {
-    "viewOriginal": "Προβολή στο {{source}}",
-    "listedOn": "Δημοσιεύτηκε στο {{source}}"
+    "viewOriginalListing": "Δείτε την αρχική αγγελία"
   },
   "inquiry": {
     "nameRequired": "Το όνομα είναι υποχρεωτικό",

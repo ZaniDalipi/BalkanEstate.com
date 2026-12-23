@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { HomeEyebrow } from './HomeEyebrow';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ContainerScroll } from '@/src/components/ui/ContainerScroll';
@@ -176,14 +177,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
       <ContainerScroll
         titleComponent={
           <div className="mb-16">
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 mb-4"
-            >
-              {t('home:showcase.badge')}
-            </motion.span>
+            <HomeEyebrow>{t('home:showcase.badge')}</HomeEyebrow>
             <motion.h2
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}

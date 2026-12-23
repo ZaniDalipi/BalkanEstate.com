@@ -6,3 +6,5 @@
  */
 export { getAllAgents, getSavedAgents, getTopAgents, updateAgentProfile } from './data/agentApi';
 export { calcScore, getAchievementBadge, SCORING_METRIC_DEFS } from './domain/agentScoring';
+export { AGENT_QUICK_SEARCHES } from './domain/agentSearch';
+export type { AgentQuickSearch, AgentSearchField } from './domain/agentSearch';

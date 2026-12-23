@@ -853,8 +853,8 @@ class EmailService {
       <div style="margin-top: 32px; padding: 16px; background: #f9fafb; border-radius: 8px;" class="ec-highlight ec-text">
         <div style="font-weight: 600; color: #374151; margin-bottom: 8px;" class="ec-text">💡 Pro Tips</div>
         <ul style="color: #6b7280; font-size: 13px; margin: 0; padding-left: 20px;" class="ec-text-muted">
-          <li style="margin-bottom: 4px;">Respond to inquiries within 1 hour to increase conversion by 50%</li>
-          <li style="margin-bottom: 4px;">Properties with 10+ photos get 3x more views</li>
+          <li style="margin-bottom: 4px;">Reply to inquiries quickly: buyers often contact several sellers at once</li>
+          <li style="margin-bottom: 4px;">Add plenty of good photos so buyers can picture the home</li>
           <li>Consider promoting your top property for more visibility</li>
         </ul>
       </div>
@@ -1354,7 +1354,7 @@ class EmailService {
       greeting: `Hi ${safeAgencyName},`,
       bodyParagraphs: [
         `Your featured listing subscription expires on <strong>${expiryDateStr}</strong>.`,
-        'Don\'t lose your premium visibility! Properties with featured status get <strong>5x more views</strong> on average.',
+        'Don\'t lose your featured placement: renew to keep your agency in front of buyers.',
         `Renew now with code <strong style="font-family: monospace; background: #f3f4f6; padding: 4px 8px; border-radius: 4px; color: ${BRAND_COLORS.primary};">${safeCouponCode}</strong> to get ${discount}% off your renewal.`,
       ],
       ctaText: `Renew & Save ${discount}%`,
@@ -1406,7 +1406,7 @@ class EmailService {
       bodyParagraphs: [
         'Great news! Your featured listing subscription is now active.',
         `<strong>Plan:</strong> ${safeInterval}<br><strong>Price:</strong> €${details.price}<br><strong>Renews:</strong> ${renewsDate}`,
-        'Your properties will now appear at the top of search results and get up to 5x more views.',
+        'Your agency now has a featured badge and a place in the featured agencies showcase.',
       ],
       ctaText: 'View Your Dashboard',
       ctaUrl: `${frontendUrl}/dashboard`,
@@ -4381,7 +4381,7 @@ Questions? Contact us at support@balkanestateai.com
       <div style="background: #eff6ff; border-radius: 8px; padding: 16px; margin-bottom: 24px; border-left: 4px solid #3b82f6;">
         <p style="color: #1e40af; font-size: 13px; margin: 0; line-height: 1.5;">
           <strong>💡 Pro Tip:</strong> Use your promotion coupons to boost listings that aren't getting enough views.
-          Promoted listings get up to <strong>5x more visibility</strong>!
+          Promoted listings are placed above standard listings in search.
         </p>
       </div>
 
@@ -6268,7 +6268,8 @@ Questions? Contact us at support@balkanestateai.com
         userName:           escapeHtml(params.userName) || 'there',
         planName:           escapeHtml(params.planName),
         listingsLimit:      String(params.listingsLimit),
-        billingPeriodLabel: params.billingPeriod === 'yearly' ? 'year' : 'month',
+        // The listing allowance resets monthly on every plan, yearly ones included
+        billingPeriodLabel: 'month',
         totalCoupons:       String(params.promotionCoupons.total),
         couponBreakdown,
         aiMessagesLabel:    formatLimit(params.aiMessagesLimit),
@@ -6367,7 +6368,7 @@ Questions? Contact us at support@balkanestateai.com
             <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
               <span style="display: inline-block; width: 28px; height: 28px; background: #059669; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; color: white; vertical-align: middle;">✓</span>
               <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px; vertical-align: middle;">
-                <strong style="color: #fbbf24;">${params.listingsLimit}</strong> active listings per ${params.billingPeriod === 'monthly' ? 'month' : 'year'}
+                <strong style="color: #fbbf24;">${params.listingsLimit}</strong> active listings per month
               </span>
             </td>
           </tr>
@@ -6470,7 +6471,7 @@ Questions? Contact us at support@balkanestateai.com
       to: params.email,
       subject: `🎉 Welcome to ${params.planName} — Your Benefits Are Ready!`,
       html,
-      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings per ${params.billingPeriod === 'monthly' ? 'month' : 'year'}\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiMessagesLimit)} AI messages\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- Unlimited saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
+      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings per month\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiMessagesLimit)} AI messages\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- Unlimited saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
       category: 'alerts',
     });
   }

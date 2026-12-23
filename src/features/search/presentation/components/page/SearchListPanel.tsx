@@ -7,6 +7,7 @@ import { SEARCH_LIST_PANEL_ID, splitListPanelClass } from '@/src/shared/search/l
 import PropertyList, { type PropertyListProps } from '../results/PropertyList';
 import ListPendingSkeleton from '../ListPendingSkeleton';
 import PanelFadeIn from '../PanelFadeIn';
+import SearchErrorNotice from '../SearchErrorNotice';
 import SearchHeader from '../SearchHeader';
 
 /**
@@ -30,6 +31,9 @@ const SearchListPanel: React.FC<{
   onSearch: (query?: string) => void;
   onSelectSuggestion: (suggestion: Suggestion) => void;
   propertyListProps: PropertyListProps;
+  /** The search failed: say so above the list, with a retry. */
+  isSearchError: boolean;
+  onRetry: () => void;
 }> = (p) => (
   <div
     ref={p.panelRef}
@@ -51,6 +55,7 @@ const SearchListPanel: React.FC<{
             onSelectSuggestion={p.onSelectSuggestion}
           />
         )}
+        {p.isSearchError && <SearchErrorNotice onRetry={p.onRetry} />}
         <PropertyList {...p.propertyListProps} />
       </PanelFadeIn>
     )}

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Property } from '@/src/shared/types';
 import { PropertyInfo, PropertyContact } from '@/src/components/property';
-import { ExternalSourceBadge } from '@/src/features/properties';
+import { OriginalListingLink, originalListingUrl } from '@/src/features/properties';
 import { ListingEventBanner } from '@/src/features/listing-events';
 import { ListingResidenceBadge } from '@/src/features/developments';
 import AreaInsights from './AreaInsights';
@@ -25,9 +25,9 @@ const PropertyMainContent: React.FC<PropertyMainContentProps> = ({ property, isC
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
       <div className="lg:col-span-2 space-y-6 sm:space-y-8 lg:space-y-10 min-w-0">
         {/* Attribution for a listing imported from another site */}
-        {property.source && (
+        {originalListingUrl(property.sourceUrl) && (
           <div className="px-4 lg:px-0 animate-slide-up" style={delay(40)}>
-            <ExternalSourceBadge source={property.source} sourceUrl={property.sourceUrl} variant="link" />
+            <OriginalListingLink sourceUrl={property.sourceUrl} />
           </div>
         )}
 

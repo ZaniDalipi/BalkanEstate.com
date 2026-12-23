@@ -20,7 +20,7 @@ interface VillaMapPanelProps {
  */
 const VillaMapPanel: React.FC<VillaMapPanelProps> = ({ search, showViewToggle, listCollapse, mountMap, mapProps }) => {
     const { t } = useTranslation(['villas', 'search', 'common']);
-    const { mobileView, handleResetFilters, filters, villaProperties, handleFilterChange, handleFiltersPatch, handleSuggestionClick, handleSearch, isLoading, listProperties, listingMode } = search;
+    const { mobileView, handleResetFilters, filters, properties, handleFilterChange, handleFiltersPatch, handleSuggestionClick, handleSearch, isLoading, listProperties, matchCount, listingMode } = search;
 
     return (
         <>
@@ -39,12 +39,12 @@ const VillaMapPanel: React.FC<VillaMapPanelProps> = ({ search, showViewToggle, l
                         <MapSearchDock
                             shown={listCollapse.collapsed}
                             onReset={handleResetFilters}
-                            extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={null} />}
+                            extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : matchCount} propertyTypes={null} />}
                         >
                             <div className="flex-1 min-w-0">
                                 <VillaLocationBar
                                     query={filters.query}
-                                    properties={villaProperties}
+                                    properties={properties}
                                     onQueryChange={(value) => handleFilterChange('query', value)}
                                     onSelectSuggestion={handleSuggestionClick}
                                     onSearch={handleSearch}
@@ -55,7 +55,7 @@ const VillaMapPanel: React.FC<VillaMapPanelProps> = ({ search, showViewToggle, l
                         <ListCollapseTab
                             collapsed={listCollapse.collapsed}
                             onToggle={listCollapse.toggle}
-                            count={isLoading ? null : listProperties.length}
+                            count={isLoading ? null : matchCount}
                         />
                     </>
                 )}

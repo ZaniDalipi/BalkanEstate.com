@@ -1,7 +1,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import { extractEmbeddedSpaListings, readJsonObjectAt } from '../../services/listingAdapters/embeddedState';
-import { FEED_SYNC_MAX, parseListingLimit } from '../../utils/listingFetchLimit';
+import { parseListingLimit } from '../../utils/listingFetchLimit';
 
 const listing = (n: number) => ({ id: n, title: `Kuća ${n}`, price: 90000 + n, city: 'Mostar', description: 'x'.repeat(200) });
 
@@ -26,13 +26,15 @@ describe('extractEmbeddedSpaListings', () => {
 });
 
 describe('parseListingLimit', () => {
-  it('fetches the whole feed when no limit is asked for', () => {
-    expect(parseListingLimit(undefined, FEED_SYNC_MAX)).toEqual({ ok: true, value: FEED_SYNC_MAX });
+  it('fetches the whole feed, with no cap, when no limit is asked for', () => {
+    expect(parseListingLimit(undefined)).toEqual({ ok: true, value: undefined });
+    expect(parseListingLimit('')).toEqual({ ok: true, value: undefined });
   });
 
-  it('caps and rejects bad limits', () => {
-    expect(parseListingLimit('99999', 2000)).toEqual({ ok: true, value: 2000 });
-    expect(parseListingLimit('24.7', 2000)).toEqual({ ok: true, value: 24 });
-    expect(parseListingLimit('0', 2000)).toEqual({ ok: false, error: 'limit must be a positive integer between 1 and 2000' });
+  it('keeps large limits as asked and rejects bad ones', () => {
+    expect(parseListingLimit('99999')).toEqual({ ok: true, value: 99999 });
+    expect(parseListingLimit('24.7')).toEqual({ ok: true, value: 24 });
+    expect(parseListingLimit('0')).toEqual({ ok: false, error: 'limit must be a positive integer' });
+    expect(parseListingLimit('abc')).toEqual({ ok: false, error: 'limit must be a positive integer' });
   });
 });

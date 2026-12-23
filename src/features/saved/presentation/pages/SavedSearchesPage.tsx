@@ -8,7 +8,9 @@ import { SEO } from '@/src/components/seo';
 import { exampleSearch } from '../../domain/exampleSearch';
 import { canUseSearchAlerts } from '../../domain/searchAlerts';
 import { sortedSearches as sortSearches, type SearchSort } from '../../domain/savedSearches';
-import { useSavedSearches, useSavedSearchesCache } from '../hooks/useSavedSearches';
+import { useNotification } from '@/src/shared/hooks/useNotification';
+import { useAddSavedSearch, useSavedSearches } from '../hooks/useSavedSearches';
+import { useSavedSearchCounts } from '../hooks/useSavedSearchResults';
 import { useSavedSearchesBulk } from '../hooks/useSavedSearchesBulk';
 import SavedSearchAccordion from '../components/SavedSearchAccordion';
 import GlassPanel from '../components/searches/GlassPanel';
@@ -17,20 +19,18 @@ import NoSavedSearches from '../components/searches/NoSavedSearches';
 /** /saved-searches: the saved searches with sorting, alerts for all, and delete all. */
 const SavedSearchesPage: React.FC = () => {
   const { t } = useTranslation(['saved']);
-  const { state, dispatch, fetchProperties } = useAppContext();
+  const { state, dispatch } = useAppContext();
   const { isAuthenticated, currentUser } = state;
   const savedSearches = useSavedSearches();
-  const searchesCache = useSavedSearchesCache();
+  const addSavedSearch = useAddSavedSearch();
+  const { error: showError } = useNotification();
+  const savedIds = useMemo(() => savedSearches.map((search) => search.id), [savedSearches]);
+  const { counts, isLoading: isCounting } = useSavedSearchCounts(savedIds);
+  const [isSavingExample, setIsSavingExample] = useState(false);
   const [sortBy, setSortBy] = useState<SearchSort>('createdAt');
   const isPro = useMemo(() => canUseSearchAlerts(currentUser), [currentUser]);
   const bulk = useSavedSearchesBulk(savedSearches, isPro);
   const sortedSearches = useMemo(() => sortSearches(savedSearches, sortBy), [savedSearches, sortBy]);
-
-  // Always fetch ALL properties (sale and rent): the buy page loads only sale
-  // properties, so saved rental searches would otherwise find no matches.
-  useEffect(() => {
-    fetchProperties();
-  }, [fetchProperties]);
 
   // Scroll to top on mount and when the sort changes.
   useEffect(() => {
@@ -51,13 +51,22 @@ const SavedSearchesPage: React.FC = () => {
       );
     }
     if (sortedSearches.length === 0) {
-      return <NoSavedSearches onSaveExample={() => searchesCache.add(exampleSearch(t('example.name'), Date.now()))} />;
+      const saveExample = async () => {
+        setIsSavingExample(true);
+        try {
+          await addSavedSearch(exampleSearch(t('example.name'), Date.now()));
+        } catch {
+          await showError(t('common:error', 'Error'), t('example.saveFailed', "We couldn't save the example. Please try again."));
+        } finally {
+          setIsSavingExample(false);
+        }
+      };
+      return <NoSavedSearches onSaveExample={() => void saveExample()} isSaving={isSavingExample} />;
     }
     return (
       <div className="space-y-4">
         {sortedSearches.map(search => (
-          // The accordion records the visit itself when it opens.
-          <SavedSearchAccordion key={search.id} search={search} onOpen={() => {}} />
+          <SavedSearchAccordion key={search.id} search={search} counts={counts?.get(search.id)} isCounting={isCounting} />
         ))}
       </div>
     );

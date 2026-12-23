@@ -43,8 +43,8 @@ const isSkipped = (stub: RawListing, skip: ReadonlySet<string>): boolean =>
 
 /** Default cap for concurrent detail-page fetches against the same source. */
 const DEFAULT_DETAIL_CONCURRENCY = 4;
-const DEFAULT_MAX_PAGES = 500;
-const DEFAULT_MAX_DURATION_MS = 15 * 60_000;
+/** No page cap: paging stops on the last page, a page with nothing new, or a loop. */
+const DEFAULT_MAX_PAGES = Number.POSITIVE_INFINITY;
 
 /**
  * Scrapes a listings index page by page (every page, not just the first),
@@ -69,7 +69,8 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     const followDetails = cfg.followDetails === true;
     const fetchHtml = this.htmlFetcher(cfg, usePlaywright, options.signal);
 
-    const deadline = Date.now() + (cfg.maxDurationMs ?? DEFAULT_MAX_DURATION_MS);
+    // No time cap by default: the whole catalogue is read, however long it takes.
+    const deadline = cfg.maxDurationMs ? Date.now() + cfg.maxDurationMs : undefined;
     const stubs = await this.crawlAllIndexes(cfg, followDetails, limit, deadline, fetchHtml, options);
     options.onProgress?.(stubs.length, 0);
 
@@ -115,7 +116,7 @@ export class HtmlScrapeAdapter implements SourceAdapter {
     cfg: HtmlScrapeAdapterConfig,
     followDetails: boolean,
     limit: number | undefined,
-    deadline: number,
+    deadline: number | undefined,
     fetchHtml: (url: string) => Promise<string>,
     options: FetchOptions
   ): Promise<RawListing[]> {

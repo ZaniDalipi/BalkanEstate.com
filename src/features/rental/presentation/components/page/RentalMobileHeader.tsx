@@ -17,7 +17,7 @@ interface RentalMobileHeaderProps {
 /** The floating search bar on phones and tablets: menu, search box, filters and account. */
 const RentalMobileHeader: React.FC<RentalMobileHeaderProps> = ({ search, onToggleSidebar, onOpenFilters }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
-    const { isMobile, isTablet, filters, handleFilterChange, handleSelectSuggestion, handleSearch, rentalProperties, mapCentre, isAuthenticated, state } = search;
+    const { isMobile, isTablet, filters, handleFilterChange, handleSelectSuggestion, handleSearch, properties, mapCentre, isAuthenticated, currentUser } = search;
 
     return (
         <>
@@ -55,7 +55,7 @@ const RentalMobileHeader: React.FC<RentalMobileHeaderProps> = ({ search, onToggl
                                 onValueChange={(value) => handleFilterChange('query', value)}
                                 onSelect={handleSelectSuggestion}
                                 onSubmit={handleSearch}
-                                properties={rentalProperties}
+                                properties={properties}
                                 country={filters.country !== 'any' ? filters.country : undefined}
                                 near={mapCentre}
                                 variant="bare"
@@ -70,17 +70,17 @@ const RentalMobileHeader: React.FC<RentalMobileHeaderProps> = ({ search, onToggl
                             >
                                 <AdjustmentsHorizontalIcon className="w-6 h-6 text-neutral-800"/>
                             </button>
-                            {isAuthenticated && state.currentUser && (
+                            {isAuthenticated && currentUser && (
                                 <button
                                     onClick={() => navigate(paths.account())}
                                     className="min-h-[44px] min-w-[44px] flex items-center justify-center flex-shrink-0 rounded-full hover:bg-neutral-100 active:bg-neutral-200 transition-colors touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50 mr-0.5"
                                     aria-label={t('common:aria.myAccount')}
                                 >
                                     <div className="w-8 h-8 rounded-full overflow-hidden">
-                                        {state.currentUser.avatarUrl ? (
-                                            <img src={optimizeImageUrl(state.currentUser.avatarUrl, { width: 64 }) || state.currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
+                                        {currentUser.avatarUrl ? (
+                                            <img src={optimizeImageUrl(currentUser.avatarUrl, { width: 64 }) || currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
                                         ) : (
-                                            <DefaultAvatar gender={state.currentUser.gender} seed={state.currentUser.id || state.currentUser.name} avatarOptions={state.currentUser.avatarOptions} />
+                                            <DefaultAvatar gender={currentUser.gender} seed={currentUser.id || currentUser.name} avatarOptions={currentUser.avatarOptions} />
                                         )}
                                     </div>
                                 </button>

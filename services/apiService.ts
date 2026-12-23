@@ -12,6 +12,7 @@
  * This file is maintained for backward compatibility only.
  */
 
+import { getSavedSearches } from '../src/features/saved';
 import { Property, Seller, User, UserRole, SavedSearch, Message, Conversation, Filters } from '../types';
 import {
   encryptSensitiveFields,
@@ -658,11 +659,6 @@ export const getProperties = async (filters?: Filters, options?: { limit?: numbe
   return response.properties.map(transformBackendProperty);
 };
 
-export const getProperty = async (id: string): Promise<Property> => {
-  const response = await apiRequest<{ property: any }>(`/properties/${id}`);
-  return transformBackendProperty(response.property);
-};
-
 export const createListing = async (propertyData: Property): Promise<{ property: Property; updatedSubscription?: any }> => {
   const backendPropertyData = transformToBackendProperty(propertyData);
 
@@ -862,16 +858,6 @@ export const getFavorites = async (): Promise<Property[]> => {
   return response.favorites
     .filter((fav) => fav.propertyId)
     .map((fav) => transformBackendProperty(fav.propertyId));
-};
-
-// --- SAVED SEARCHES API ---
-
-export const getSavedSearches = async (): Promise<SavedSearch[]> => {
-  const response = await apiRequest<{ savedSearches: any[] }>('/saved-searches', {
-    requiresAuth: true,
-  });
-
-  return response.savedSearches.map(transformBackendSavedSearch);
 };
 
 // --- CONVERSATIONS/MESSAGING API ---
@@ -1275,22 +1261,6 @@ function transformToBackendProperty(frontendProp: Property): any {
   }
 
   return result;
-}
-
-// Transform backend saved search to frontend SavedSearch type
-function transformBackendSavedSearch(backendSearch: any): SavedSearch {
-  return {
-    id: backendSearch.id || backendSearch._id,
-    name: backendSearch.name,
-    filters: backendSearch.filters,
-    drawnBoundsJSON: backendSearch.drawnBoundsJSON,
-    createdAt: new Date(backendSearch.createdAt).getTime(),
-    lastAccessed: new Date(backendSearch.lastAccessed).getTime(),
-    seenPropertyIds: backendSearch.seenPropertyIds || [],
-    // Alert settings - default to enabled with instant frequency
-    alertsEnabled: backendSearch.alertsEnabled ?? true,
-    alertFrequency: backendSearch.alertFrequency || 'instant',
-  };
 }
 
 function transformBackendConversation(backendConv: any): Conversation {

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Filters } from '@/src/shared/types';
-import { initialVillaFilters } from '../domain/villaSearch';
+import { initialFilters } from '@/src/shared/types';
+// The villa page's old starting filters, kept as the fixture.
+const initialVillaFilters = (_: string): Filters => ({ ...initialFilters, listingType: 'rent', propertyType: 'luxury-villa' });
 import { hasActiveVillaFilters, parseVillaPrice, toggleAmenityTag, villaPriceInvalid } from '../domain/villaFilterOptions';
 
 const base = (over: Partial<Filters> = {}) => ({ ...initialVillaFilters(''), ...over }) as Filters;

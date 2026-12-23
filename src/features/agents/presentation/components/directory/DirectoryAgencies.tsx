@@ -1,19 +1,15 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agency } from '@/types';
+import { AgencyBadge } from '@/src/features/agencies';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { AgencyBadge } from '@/src/features/agencies';
+import type { Agency } from '@/src/shared/types';
 
-interface Props {
-  agencies: Agency[];
-  onOpenAgency: (agencyId: string) => void;
-}
-
-/** Up to 8 agencies as badges, and a link to all of them. */
-const DirectoryAgencies: React.FC<Props> = ({ agencies, onOpenAgency }) => {
-  const { t } = useTranslation(['agents']);
+/** A few agencies under the agents, with the way to all of them. */
+const DirectoryAgencies: React.FC<{ agencies: Agency[] }> = ({ agencies }) => {
+  const { t } = useTranslation('agents');
   if (agencies.length === 0) return null;
+
   return (
     <div className="mb-12 sm:mb-16">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
@@ -31,7 +27,7 @@ const DirectoryAgencies: React.FC<Props> = ({ agencies, onOpenAgency }) => {
       <div className="flex flex-wrap gap-3 sm:gap-4">
         {agencies.slice(0, 8).map((agency) => (
           <AgencyBadge
-            key={agency.id || agency._id}
+            key={agency._id}
             agencyName={agency.name}
             agencyLogo={agency.logo}
             type={agency.type || 'standard'}
@@ -41,7 +37,7 @@ const DirectoryAgencies: React.FC<Props> = ({ agencies, onOpenAgency }) => {
             showText={true}
             clickable={true}
             asLink={false}
-            onClick={() => onOpenAgency(agency.id || agency._id || '')}
+            onClick={() => navigate(paths.agencyOf(agency), { state: { agency } })}
             className="bg-white border border-neutral-200 hover:border-primary hover:shadow-md transition-all"
           />
         ))}

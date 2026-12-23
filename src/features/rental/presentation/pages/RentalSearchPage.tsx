@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWarmMap } from '@/src/features/map';
 import Toast from '@/components/shared/Toast';
@@ -32,13 +32,12 @@ interface RentalSearchPageProps {
 const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
     const search = useRentalSearch();
-    const { isLoading, activeFilters, mobileView, isMobile, isTablet, listProperties, toast, setToast } = search;
+    const { isLoading, criteria, mobileView, isMobile, isTablet, listProperties, toast, setToast, isFiltersOpen, setIsFiltersOpen } = search;
 
-    const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const fold = useListChromeFold();
     const animateCards = useLoadEntrance(isLoading);
     // Keyed on the applied filters, not the boxes: a half-typed place name must not flash the placeholders.
-    const filtersKey = useMemo(() => JSON.stringify(activeFilters), [activeFilters]);
+    const filtersKey = useMemo(() => JSON.stringify(criteria), [criteria]);
     const pages = useListPages(listProperties.length, filtersKey);
     const { isSearchFiltering, animateFilteredCards } = useFilterShimmer(filtersKey, 800);
 
@@ -51,9 +50,10 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
     const mapProps = {
         // The same set the list is drawn from, so a search never lists rentals over a map with no pins.
         properties: search.mapProperties,
+        clusters: search.mapClusters,
         onMapMove: search.handleMapMove,
         userLocation: search.userLocation,
-        onSaveSearch: search.handleSaveSearchArea,
+        onSaveSearch: search.handleSaveSearch,
         isSaving: search.isSaving,
         isAuthenticated: search.isAuthenticated,
         mapBounds: search.mapBounds,

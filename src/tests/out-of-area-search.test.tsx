@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import L from 'leaflet';
 import type { Property } from '@/types';
 import { outOfAreaFallback, OUT_OF_AREA_RADIUS_KM } from '@/src/features/search/domain/outOfArea';
-import { narrowToMapView } from '@/src/features/search/domain/mapList';
+import { listInView } from '@/src/features/search/presentation/listInView';
 import { validateActivePromotion } from '@/shared/utils/validation';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 
@@ -164,23 +164,23 @@ describe('outOfAreaFallback', () => {
     });
 });
 
-describe('narrowToMapView (rent and villa pages)', () => {
+describe('listInView (buy, rent and villa pages)', () => {
     const budvaView = L.latLngBounds([42.25, 18.8], [42.33, 18.9]);
 
     it('lists what is in view and reports no out-of-area state', () => {
         const inBudva = listing('budva', { lat: 42.29, lng: 18.84, city: 'Budva' });
-        const result = narrowToMapView({ properties: [inBudva, listing('durres')], drawnBounds: null, mapBounds: budvaView, ready: true });
+        const result = listInView([inBudva, listing('durres')], { drawnBounds: null, mapBounds: budvaView, showAll: false, isLoading: false });
         expect(ids(result.listProperties)).toEqual(['budva']);
         expect(result.outOfArea).toBeNull();
         expect(result.fallbackLocation).toBeNull();
     });
 
     it('answers an empty view with the shared out-of-area rule', () => {
-        const result = narrowToMapView({
-            properties: [listing('plain', KOTOR), promoted('premium', 'premium', BELGRADE)],
+        const result = listInView([listing('plain', KOTOR), promoted('premium', 'premium', BELGRADE)], {
             drawnBounds: null,
             mapBounds: budvaView,
-            ready: true,
+            showAll: false,
+            isLoading: false,
         });
         expect(result.outOfArea).toBe('promoted');
         expect(ids(result.listProperties)).toEqual(['premium']);

@@ -7,7 +7,9 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { Filters } from '@/types';
-import { initialVillaFilters } from '../domain/villaSearch';
+import { initialFilters } from '@/src/shared/types';
+// The villa page's old starting filters, kept as the fixture.
+const initialVillaFilters = (_: string): Filters => ({ ...initialFilters, listingType: 'rent', propertyType: 'luxury-villa' });
 
 const translate = (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key);
 vi.mock('react-i18next', async (importOriginal) => ({
@@ -86,8 +88,9 @@ describe.each([true, false])('VillaFilters (compact=%s)', (compact) => {
   it('changes the country', () => {
     show(base(), compact);
     const select = compact ? screen.getByLabelText('Country') : screen.getAllByRole('combobox')[0];
-    fireEvent.change(select, { target: { value: 'Albania' } });
-    expect(onFilterChange).toHaveBeenLastCalledWith('country', 'Albania');
+    // Main's search-in-URL change: the options carry the country key, not its name.
+    fireEvent.change(select, { target: { value: 'albania' } });
+    expect(onFilterChange).toHaveBeenLastCalledWith('country', 'albania');
   });
 
   it('saves the search', () => {

@@ -1,5 +1,5 @@
 import type { Filters } from '@/src/shared/types';
-import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
+import { PROPERTY_TYPE_OPTIONS } from '@/src/shared/constants/propertyTypes';
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 

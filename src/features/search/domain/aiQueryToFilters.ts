@@ -1,8 +1,8 @@
 import { initialFilters } from '@/src/shared/types';
 import type { AiSearchQuery, Filters } from '@/src/shared/types';
 import { BALKAN_COUNTRIES, normalizeCountryKey } from '@/src/shared/geo/countries';
-import { CONSTRUCTION_STATUSES } from '@/shared/property/construction';
-import { PROPERTY_TYPES } from '@/shared/types/property.types';
+import { CONSTRUCTION_STATUSES } from '@/src/shared/property/construction';
+import { PROPERTY_TYPES } from '@/src/shared/types/property.types';
 import { amenityAlternatives } from '@/src/shared/property/amenityMatch';
 
 /**

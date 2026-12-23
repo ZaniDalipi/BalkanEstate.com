@@ -24,7 +24,7 @@ interface VillaMobileHeaderProps {
  */
 const VillaMobileHeader: React.FC<VillaMobileHeaderProps> = ({ search, headerRef, activeFilterCount, onToggleSidebar, onOpenFilters }) => {
     const { t } = useTranslation(['villas', 'search', 'common']);
-    const { isMobile, isTablet, filters, villaProperties, handleFilterChange, handleSuggestionClick, handleSearch, isAuthenticated, state, mobileView } = search;
+    const { isMobile, isTablet, filters, properties, handleFilterChange, handleSuggestionClick, handleSearch, isAuthenticated, currentUser, mobileView } = search;
 
     return (
         <>
@@ -66,7 +66,7 @@ const VillaMobileHeader: React.FC<VillaMobileHeaderProps> = ({ search, headerRef
                             <div className="flex-1 min-w-0">
                                 <VillaLocationBar
                                     query={filters.query}
-                                    properties={villaProperties}
+                                    properties={properties}
                                     onQueryChange={(value) => handleFilterChange('query', value)}
                                     onSelectSuggestion={handleSuggestionClick}
                                     onSearch={handleSearch}
@@ -88,17 +88,17 @@ const VillaMobileHeader: React.FC<VillaMobileHeaderProps> = ({ search, headerRef
                                     </span>
                                 )}
                             </div>
-                            {isAuthenticated && state.currentUser && (
+                            {isAuthenticated && currentUser && (
                                 <button
                                     onClick={() => navigate(paths.account())}
                                     className="min-h-[44px] min-w-[44px] flex items-center justify-center flex-shrink-0 rounded-full hover:bg-neutral-100 active:bg-neutral-200 transition-colors touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary/50 mr-0.5"
                                     aria-label={t('common:aria.myAccount')}
                                 >
                                     <div className="w-8 h-8 rounded-full overflow-hidden">
-                                        {state.currentUser.avatarUrl ? (
-                                            <img src={optimizeImageUrl(state.currentUser.avatarUrl, { width: 64 }) || state.currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
+                                        {currentUser.avatarUrl ? (
+                                            <img src={optimizeImageUrl(currentUser.avatarUrl, { width: 64 }) || currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
                                         ) : (
-                                            <DefaultAvatar gender={state.currentUser.gender} seed={state.currentUser.id || state.currentUser.name} avatarOptions={state.currentUser.avatarOptions} />
+                                            <DefaultAvatar gender={currentUser.gender} seed={currentUser.id || currentUser.name} avatarOptions={currentUser.avatarOptions} />
                                         )}
                                     </div>
                                 </button>

@@ -24,7 +24,7 @@
         "subtitle": "Prioritet u pretrazi",
         "feature1": "Na vrhu pretrage",
         "feature2": "Oznaka istaknutog",
-        "feature3": "2x vidljivost"
+        "feature3": "Више видљивости од стандардног огласа"
       },
       "highlight": {
         "title": "Naglašeno",
@@ -32,14 +32,14 @@
         "popular": "Popularno",
         "feature1": "Prednosti istaknutog",
         "feature2": "Označeno bojom",
-        "feature3": "3x vidljivost"
+        "feature3": "Више видљивости од стандардног огласа"
       },
       "premium": {
         "title": "Premium",
         "subtitle": "Na naslovnoj strani",
         "feature1": "Prednosti naglašenog",
         "feature2": "Karusel na naslovnoj",
-        "feature3": "5x vidljivost"
+        "feature3": "Наша највећа видљивост"
       },
       "duration": "7-90 dana",
       "howItWorks": "Kako funkcioniše:",
@@ -72,7 +72,7 @@
     "playForDiscount": "Igraj za Popust!",
     "messageDynamic": "Достигли сте ограничење нивоа {{tierName}} од {{limit}} активних огласа.",
     "draftSaved": "Без бриге! Ваш оглас је сачуван као нацрт.",
-    "gameDescription": "Одиграјте брзу игру и освојите попуст на Pro претплату. До 250 огласа + промоције!",
+    "gameDescription": "Odigrajte kratku igru i osvojite popust na Pro pretplatu: više oglasa i promocija!",
     "maybeLater": "Можда касније",
     "draftNote": "Ваш нацрт ће вас чекати када се вратите.",
     "messageMonthly": "Искористили сте свих {{limit}} огласа у плану {{tierName}} овог месеца.",

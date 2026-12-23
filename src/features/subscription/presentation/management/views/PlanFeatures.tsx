@@ -6,7 +6,7 @@ import type { SubscriptionManagementModel } from '../hooks/useSubscriptionManage
 /** What the plan includes (listings, searches, coupons, analytics, support, badge), with an upgrade call for free plans. */
 const PlanFeatures: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
   const { t } = useTranslation('subscription');
-  const { user, subscriptionDetails, currentProduct, isYearlyPlan, agencyOwnerProductFromDB } = m;
+  const { user, subscriptionDetails, currentProduct, agencyOwnerProductFromDB } = m;
   return (
     <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm">
       <h3 className="text-lg font-bold text-neutral-800 mb-4 flex items-center gap-2">
@@ -24,10 +24,10 @@ const PlanFeatures: React.FC<{ m: SubscriptionManagementModel }> = ({ m }) => {
             <p className="text-sm text-neutral-500">
               {(user.subscription?.tier === 'agency_agent' || user.subscription?.tier === 'agency_owner')
                 ? t('management.perMonthPerAgent', 'Per month, per agent')
-                : isYearlyPlan ? t('management.perYearLabel', 'Per year') : t('management.perMonthLabel', 'Per month')}
+                : t('management.perMonthLabel', 'Per month')}
             </p>
             {(user.subscription?.tier === 'agency_agent' || user.subscription?.tier === 'agency_owner') && (
-              <p className="text-xs text-neutral-400 mt-0.5">{t('management.agencyPoolDesc', '{{count}} listing pool / year across the agency', { count: agencyOwnerProductFromDB?.listingsLimit ?? 750 })}</p>
+              <p className="text-xs text-neutral-400 mt-0.5">{t('management.agencyPoolDesc', '{{count}} listing pool / month across the agency', { count: agencyOwnerProductFromDB?.listingsLimit })}</p>
             )}
           </div>
         </div>

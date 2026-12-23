@@ -36,7 +36,7 @@
         "benefits": {
           "topResults": "Top of search results",
           "badge": "Featured badge",
-          "visibility": "2x visibility boost"
+          "visibility": "More visibility than a standard listing"
         }
       },
       "highlight": {
@@ -48,7 +48,7 @@
         "benefits": {
           "allFeatured": "All Featured benefits",
           "coloredBg": "Colored background",
-          "visibility": "3x visibility boost"
+          "visibility": "More visibility than a standard listing"
         }
       },
       "premium": {
@@ -59,7 +59,7 @@
         "benefits": {
           "allHighlight": "All Highlight benefits",
           "carousel": "Homepage carousel",
-          "visibility": "5x visibility boost"
+          "visibility": "Our highest visibility"
         }
       }
     },
@@ -110,7 +110,7 @@
     "perMonthPerAgent": "Per month, per agent",
     "perMonthLabel": "Per month",
     "totalAvailable": "Total available",
-    "agencyPoolDesc": "{{count}} listing pool / year across the agency",
+    "agencyPoolDesc": "{{count}} listing pool / month across the agency",
     "unlimitedSavedSearches": "Unlimited Saved Searches",
     "savedSearchesCount": "{{count}} Saved Searches",
     "sharedPool": "Shared Agency Pool",
@@ -333,7 +333,7 @@
       "description": "Continue enjoying enhanced visibility and top placement in search results.",
       "renewNow": "Renew Now"
     },
-    "visibilityTip": "Featured agencies get up to 5x more visibility and appear at the top of search results!"
+    "visibilityTip": "Featured agencies get a featured badge and a place in the featured agencies showcase."
   },
   "featuredDialog": {
     "title": "Featured Agency Subscription",
@@ -418,7 +418,7 @@
   "noSubscription": {
     "title": "Upgrade Your Listings",
     "subtitle": "Publish more listings, boost visibility, and grow your business",
-    "benefit1": "250 Listings/Year",
+    "benefit1": "More listings every month",
     "benefit2": "3 Promo Coupons/Month",
     "benefit3": "Unlimited AI Chat",
     "benefit4": "20 Insights/Month",
@@ -441,6 +441,7 @@
     "year": "year"
   },
   "metrics": {
+    "listingsMonth": "Listings/Month",
     "listings": "Listings",
     "promoCoupons": "Coupons"
   },

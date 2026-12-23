@@ -86,28 +86,28 @@ const PROMOTED_MESSAGES: Record<number, MessageTemplate[]> = {
  */
 const NON_PROMOTED_MESSAGES: Record<number, MessageTemplate[]> = {
   25: [
-    { title: "Getting noticed! 👀", message: "25 views already! Imagine 5x more with promotion! Your listing has potential!", icon: "eye" },
-    { title: "Heads are turning! 🔄", message: "25 people checked out your listing! Promote it to reach 125+ views!", icon: "trending" },
+    { title: "Getting noticed! 👀", message: "25 views already! Promote it to move it above standard listings in search.", icon: "eye" },
+    { title: "Heads are turning! 🔄", message: "25 people checked out your listing! Promote it to put it in front of even more buyers.", icon: "trending" },
   ],
   50: [
-    { title: "Halfway to triple digits! 📈", message: "50 views without promotion! Promote now and watch it explode to 250+!", icon: "chart" },
-    { title: "Organic superstar! 🌱", message: "50 views purely organically! Promoted listings get 5x more. Just saying... 😉", icon: "sparkles" },
+    { title: "Halfway to triple digits! 📈", message: "50 views without promotion! A promotion puts it above standard listings in search.", icon: "chart" },
+    { title: "Organic superstar! 🌱", message: "50 views purely organically! Promoted listings are placed higher in search. Just saying... 😉", icon: "sparkles" },
   ],
   100: [
-    { title: "Natural talent! 🎯", message: "100 views with no promotion! You're leaving views on the table. Promote for 500+!", icon: "target" },
-    { title: "Hidden gem alert! 💎", message: "100 people found your hidden gem! Promote it and let 500+ discover it!", icon: "gem" },
+    { title: "Natural talent! 🎯", message: "100 views with no promotion! Promote it to reach buyers who haven't found it yet.", icon: "target" },
+    { title: "Hidden gem alert! 💎", message: "100 people found your hidden gem! Promote it and let more buyers discover it!", icon: "gem" },
   ],
   250: [
-    { title: "Seriously impressive! 🏅", message: "250 organic views! Imagine 1,250+ with promotion. Your listing deserves the spotlight!", icon: "medal" },
+    { title: "Seriously impressive! 🏅", message: "250 organic views! Your listing deserves the spotlight: a promotion puts it there.", icon: "medal" },
   ],
   500: [
-    { title: "You're doing this on hard mode! 💪", message: "500 views without help! Promote and hit 2,500+. You've earned it!", icon: "muscle" },
+    { title: "You're doing this on hard mode! 💪", message: "500 views without help! Promote it to go further. You've earned it!", icon: "muscle" },
   ],
   1000: [
-    { title: "Organic legend! 🌟", message: "1,000 views unpromoted?! You're a natural! Promote and go viral with 5,000+!", icon: "star" },
+    { title: "Organic legend! 🌟", message: "1,000 views unpromoted?! You're a natural! Imagine it at the top of search.", icon: "star" },
   ],
   2500: [
-    { title: "Unstoppable force! 🚀", message: "2,500 organic views! With promotion, you could hit 10,000+. World domination awaits!", icon: "rocket" },
+    { title: "Unstoppable force! 🚀", message: "2,500 organic views! With a promotion it would sit at the top of search too.", icon: "rocket" },
   ],
   5000: [
     { title: "Mythical status! 🦄", message: "5,000 views without promotion?! You're a unicorn! Imagine the possibilities with a boost!", icon: "unicorn" },
@@ -313,7 +313,7 @@ async function sendMilestoneEmail(
           ${!isPromoted ? `
           <div style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); padding: 16px; border-radius: 8px; margin-bottom: 24px;">
             <p style="margin: 0; color: #92400E; font-size: 14px;">
-              <strong>💡 Pro tip:</strong> Promoted listings get an average of 5x more views!
+              <strong>💡 Pro tip:</strong> Promoted listings are placed above standard listings in search.
               Your listing is already popular - imagine what it could do with a boost!
             </p>
           </div>

@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "BalkanEstate - Gjeni Pronën Tuaj të Ëndrrave në Ballkan",
-    "description": "Zbuloni prona për shitje dhe qira në 11 vende të Ballkanit. Kërkim i fuqizuar nga AI, agjentë të verifikuar dhe lista në 10 gjuhë."
+    "description": "Zbuloni prona për shitje dhe qira në 10 vende të Ballkanit. Kërkoni në gjuhën tuaj dhe flisni drejtpërdrejt me agjentë vendas."
   },
   "hero": {
-    "badge": "Platforma #1 e Pasurive të Patundshme në Ballkan",
+    "badge": "Prona në gjithë Ballkanin",
     "title": "Gjeni",
     "titleHighlight": "Shtëpinë e Ëndrrave",
     "typewriterWord2": "Vilë Perfekte",
     "typewriterWord3": "Apartamentin Ideal",
     "typewriterWord4": "fillimet e Reja",
     "titleEnd": "në Ballkan",
-    "subtitle": "Zbuloni prona në 11 vende. Kërkim i mundësuar nga AI, agjentë të verifikuar dhe lista në 10 gjuhë.",
-    "subtitleCount_one": "Zbuloni {{count}} pronë në 11 vende. Kërkim i mundësuar nga AI, agjentë të verifikuar dhe lista në 10 gjuhë.",
-    "subtitleCount_other": "Zbuloni {{count}} prona në 11 vende. Kërkim i mundësuar nga AI, agjentë të verifikuar dhe lista në 10 gjuhë.",
+    "subtitle": "Zbuloni prona në 10 vende. Kërkoni në gjuhën tuaj dhe flisni drejtpërdrejt me agjentë vendas.",
+    "subtitleCount_one": "Zbuloni {{count}} pronë në 10 vende. Kërkoni në gjuhën tuaj dhe flisni drejtpërdrejt me agjentë vendas.",
+    "subtitleCount_other": "Zbuloni {{count}} prona në 10 vende. Kërkoni në gjuhën tuaj dhe flisni drejtpërdrejt me agjentë vendas.",
     "searchPlaceholder": "Kërko sipas qytetit, lagjes ose adresës...",
     "searchButton": "Kërko",
     "popularSearches": "Vende popullore:",
@@ -24,7 +24,7 @@
   "stats": {
     "properties": "Listime Aktive",
     "countries": "Vende",
-    "agents": "Agjentë të Verifikuar",
+    "agents": "Agjentë",
     "languages": "Gjuhë"
   },
   "quickAccess": {
@@ -95,7 +95,7 @@
     "subtitle": "Të fillosh është e thjeshtë — pavarësisht nëse blini, shisni ose jepni me qira",
     "stepLabel": "Hapi",
     "step1Title": "Kërko & Zbulo",
-    "step1Desc": "Përdorni kërkimin tonë me AI ose filtrat për të gjetur prona në 11 vende të Ballkanit.",
+    "step1Desc": "Përdorni kërkimin tonë me AI ose filtrat për të gjetur prona në 10 vende të Ballkanit.",
     "step2Title": "Lidhuni me Agjentë",
     "step2Desc": "Dërgoni mesazhe direkt agjentëve, planifikoni vizita dhe merrni udhëzime lokale.",
     "step3Title": "Mbyllni Marrëveshjen",
@@ -123,7 +123,7 @@
     "badge": "Lajme të Pasurive",
     "title": "Më të Fundit nga",
     "titleHighlight": "Tregu Ballkanik",
-    "subtitle": "Lajme të kuruara me AI nga i gjithë rajoni. Klikoni çdo artikull për të lexuar historinë e plotë nga burimi origjinal.",
+    "subtitle": "Lajme për pronat nga i gjithë rajoni, të mbledhura nga burime vendase dhe ndërkombëtare. Hapni çdo artikull për ta lexuar të plotë në burimin origjinal.",
     "readOriginal": "Lexo Origjinalin",
     "filterAll": "Të Gjitha",
     "noNews": "Nuk ka lajme për këtë vend ende.",
@@ -147,35 +147,35 @@
     "explore": "Eksploro",
     "tabAll": "Të Gjitha",
     "feature_aiSearch_title": "Kërkim me AI",
-    "feature_aiSearch_desc": "Përshkruani pronën tuaj të ëndrrave në gjuhë natyrale dhe lëreni AI të gjejë përputhje perfekte në 11 vende.",
+    "feature_aiSearch_desc": "Përshkruani pronën tuaj të ëndrrave në gjuhë natyrale dhe lëreni AI të gjejë përputhje perfekte në 10 vende.",
     "feature_3dMap_title": "Hartë Interaktive 3D",
     "feature_3dMap_desc": "Eksploroni listat në një hartë 3D me dritë dielli në kohë reale, kërkim me vizatim dhe pika interesi.",
     "feature_messaging_title": "Mesazhe në Kohë Reale",
-    "feature_messaging_desc": "Bisedoni direkt me agjentë dhe shitës të verifikuar. Planifikoni vizita dhe negocioni në aplikacion.",
+    "feature_messaging_desc": "Bisedoni direkt me agjentë dhe shitës. Planifikoni vizita dhe negocioni në aplikacion.",
     "feature_valuation_title": "Vlerësim i Pronës",
     "feature_valuation_desc": "Vlerësime çmimesh me AI, trende tregu, rezultate lagjesh dhe projeksione ROI investimi.",
     "feature_calculators_title": "Kalkulatorë Financiarë",
     "feature_calculators_desc": "Kalkulator hipoteke, krahasim qira vs blerje dhe mjete ROI investimi për vendime të informuara.",
     "feature_promotions_title": "Promovime Listash",
-    "feature_promotions_desc": "Rritni dukshmërinë me nivelet Highlight, Featured ose Premium. Deri në 5x më shumë shikime.",
+    "feature_promotions_desc": "Rritni dukshmërinë me nivelet Highlight, Featured ose Premium. Shpallja juaj shfaqet më lart dhe dallohet në rezultatet e kërkimit.",
     "feature_languages_title": "10 Gjuhë",
-    "feature_languages_desc": "Shfletoni të gjithë platformën në gjuhën tuaj amtare. Mbështetje e plotë për të gjitha gjuhët ballkanike.",
+    "feature_languages_desc": "Shfletoni të gjithë platformën në gjuhën tuaj amtare. Anglisht dhe nëntë gjuhë të rajonit.",
     "feature_profiles_title": "Profile Agjencish & Agjentësh",
     "feature_profiles_desc": "Bashkohuni si agjent i pavarur ose krijoni agjenci. Menaxhoni ekipe, kupona dhe analitikë."
   },
   "topAgents": {
-    "badge": "Agjentët Kryesorë të Javës",
+    "badge": "Agjentët Kryesorë",
     "title": "Njihuni me Agjentët Tanë Më të Mirë",
-    "subtitle": "Renditur sipas shitjeve, vlerësimeve dhe kënaqësisë së klientëve këtë javë",
+    "subtitle": "Renditur sipas vlerësimeve të klientëve, shitjeve, shpalljeve aktive dhe recensioneve",
     "sold": "shitur",
     "active": "aktive",
     "pts": "pikë",
     "ptsToTop": "{{gap}} pikë deri te #1"
   },
   "topAgencies": {
-    "badge": "Agjencitë e Muajit",
+    "badge": "Agjencitë Kryesore",
     "title": "Agjencitë Kryesore të Pasurive",
-    "subtitle": "Agjencitë me performancën më të lartë me më shumë lista, agjentë dhe besim të klientëve",
+    "subtitle": "Renditur sipas shpalljeve, madhësisë së ekipit dhe viteve të veprimtarisë",
     "listings": "lista",
     "agents": "agjentë",
     "years": "vite",
@@ -220,36 +220,6 @@
       "noArticlesPublishedYet": "Ende nuk ka artikuj të publikuar",
       "checkBackSoonForExpert": "Kthehuni së shpejti për analiza nga ekspertët",
       "viewAllArticles": "Shiko të gjithë artikujt"
-    },
-    "topAgentsSection": {
-      "howPointsAreCalculated": "Si llogariten pikët",
-      "maxPossible180Pts": "Maksimumi i mundshëm: 180 pikë",
-      "metrics": {
-        "rating": {
-          "label": "Vlerësimi i klientëve",
-          "formula": "20 pikë për ★",
-          "desc": "Çdo yll që ju japin klientët vlen 20 pikë. Një vlerësim i përsosur me 5 yje ju jep vetëm 100 pikë.",
-          "cap": "Maks. 100 pikë"
-        },
-        "sales": {
-          "label": "Prona të shitura",
-          "formula": "5 pikë për shitje",
-          "desc": "Çdo transaksion i përfunduar shton 5 pikë. Mbyllni 10 shitje dhe e arrini maksimumin në këtë kategori.",
-          "cap": "Maks. 50 pikë"
-        },
-        "active": {
-          "label": "Shpallje aktive",
-          "formula": "2 pikë për shpallje",
-          "desc": "Një portofol aktiv tregon se jeni në treg. Çdo shpallje aktive fiton 2 pikë.",
-          "cap": "Maks. 20 pikë"
-        },
-        "reviews": {
-          "label": "Vlerësimet e klientëve",
-          "formula": "1 pikë për vlerësim",
-          "desc": "Numri i vlerësimeve tregon besueshmëri. Çdo vlerësim që mblidhni shton 1 pikë pavarësisht notës.",
-          "cap": "Maks. 10 pikë"
-        }
-      }
     },
     "recentlyViewedSection": {
       "scrollLeft": "Lëviz majtas",

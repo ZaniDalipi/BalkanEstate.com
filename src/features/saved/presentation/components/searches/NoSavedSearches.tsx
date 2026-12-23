@@ -5,7 +5,7 @@ import { paths } from '@/src/app/router/paths';
 import GlassPanel from './GlassPanel';
 
 /** Empty state: offers the example search and a way to start searching. */
-const NoSavedSearches: React.FC<{ onSaveExample: () => void }> = ({ onSaveExample }) => {
+const NoSavedSearches: React.FC<{ onSaveExample: () => void; isSaving: boolean }> = ({ onSaveExample, isSaving }) => {
   const { t } = useTranslation(['saved']);
   return (
     <GlassPanel title={t('empty.title')} text={t('empty.description')}>
@@ -16,6 +16,7 @@ const NoSavedSearches: React.FC<{ onSaveExample: () => void }> = ({ onSaveExampl
         <p className="font-semibold text-neutral-700">{t('example.label')}: {t('example.name')}</p>
         <button
           onClick={onSaveExample}
+          disabled={isSaving}
           className="px-4 py-2 bg-secondary text-white font-medium rounded-xl shadow-sm hover:bg-opacity-90 transition-colors text-sm"
         >
           + {t('example.save')}

@@ -34,7 +34,12 @@ vi.mock('@/src/features/saved', () => ({ useSavedHomes: () => h.saved.list, useT
 vi.mock('@/src/features/properties', () => ({
   useProperty: () => ({ property: h.fresh.value }),
   useRealtimeProperties: (options: Record<string, (data: { propertyId: string }) => void>) => { h.realtime.options = options; return { isConnected: false }; },
-  ExternalSourceBadge: () => null,
+  // Main replaced the source badge with the original-listing link and the seller's
+  // other listings with a server query (harness: the new exports, inert).
+  useRelatedListings: () => ({ listings: [], isLoading: false }),
+  otherActive: () => [],
+  originalListingUrl: () => null,
+  OriginalListingLink: () => null,
 }));
 vi.mock('@/services/apiService', () => ({ markPropertyAsRented: h.api.rented, markPropertyAsAvailable: h.api.available }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.nav.navigate, goBack: h.nav.goBack, localizePath: (p: string) => p }));

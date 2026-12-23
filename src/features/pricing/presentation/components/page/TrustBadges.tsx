@@ -13,7 +13,7 @@ const TrustBadges: React.FC<{ t: PricingT }> = ({ t }) => (
       </Animated>
       <Animated variant="fadeInUp" delay={100} className="flex flex-col items-center text-center p-6 rounded-2xl bg-white/50 backdrop-blur-sm border border-gray-100 hover-lift">
         <SoftIcon name="chart" className="w-14 h-14 mb-4" />
-        <h4 className="font-bold text-gray-900">{t('pricing:benefits.moreViews', '3x More Views')}</h4>
+        <h4 className="font-bold text-gray-900">{t('pricing:benefits.moreViews', 'More Views')}</h4>
         <p className="text-sm text-gray-600 mt-1">{t('pricing:benefits.moreViewsDesc', 'Premium listings get more exposure')}</p>
       </Animated>
       <Animated variant="fadeInUp" delay={200} className="flex flex-col items-center text-center p-6 rounded-2xl bg-white/50 backdrop-blur-sm border border-gray-100 hover-lift">

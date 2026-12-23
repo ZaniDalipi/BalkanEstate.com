@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { bedroomOptionLabel } from '@/utils/bedroomFilter';
 import {
   RENTAL_BATH_COUNTS, RENTAL_BED_COUNTS, RENTAL_FURNISHING, RENTAL_PROPERTY_TYPES, RENTAL_SORTS,
@@ -13,7 +13,7 @@ export const CountryOptions: React.FC = () => {
   return (
     <>
       <option value="any">{t('rental:filters.allCountries')}</option>
-      {BALKAN_LOCATIONS.map(country => <option key={country.code} value={country.name}>{country.name}</option>)}
+      {Object.entries(BALKAN_COUNTRIES).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
     </>
   );
 };

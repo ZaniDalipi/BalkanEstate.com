@@ -2,7 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
 import { SoftIcon, ListingTypePicture } from '@/src/shared/illustrations';
-import { ExternalSourceBadge } from '@/src/features/properties';
 import { EventRibbon } from '@/src/features/listing-events';
 import { resolveConstruction } from '@/shared/property/construction';
 import { priceTrend, type CardFlags } from '../../../domain/cardFlags';
@@ -127,7 +126,6 @@ const CardBadges: React.FC<CardBadgesProps> = ({ property, flags }) => {
         </div>
       )}
 
-      {property.source && <ExternalSourceBadge source={property.source} sourceUrl={property.sourceUrl} />}
     </div>
   );
 };

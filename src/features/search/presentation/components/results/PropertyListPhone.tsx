@@ -13,7 +13,7 @@ import type { ResultsPaging } from './resultsPaging';
  * here wait for the fetch only, not the filter refresh.
  */
 const PropertyListPhone: React.FC<{ props: PropertyListProps; paging: ResultsPaging }> = ({ props, paging }) => {
-  const { properties, filters, searchMode, showFilters, showList, outOfArea = null } = props;
+  const { properties, matchCount = properties.length, filters, searchMode, showFilters, showList, outOfArea = null } = props;
   return (
     // The 70px clears the phone's floating search bar over the results. Inside
     // the filter sheet (no list) there is no such bar, only the sheet's own header.
@@ -52,7 +52,7 @@ const PropertyListPhone: React.FC<{ props: PropertyListProps; paging: ResultsPag
             <div className="flex-grow min-h-0 overflow-y-auto relative z-0" data-scroll-container>
               <ResultsHeader
                 variant="phone"
-                count={properties.length}
+                count={matchCount}
                 filters={filters}
                 showScopeNote={!outOfArea}
                 isTextRelaxed={props.isTextRelaxed ?? false}
@@ -61,6 +61,7 @@ const PropertyListPhone: React.FC<{ props: PropertyListProps; paging: ResultsPag
               <ResultsGrid
                 variant="phone"
                 properties={properties}
+                matchCount={matchCount}
                 isLoading={props.isLoadingProperties ?? false}
                 visibleCount={paging.visibleCount}
                 loadMoreRef={paging.loadMoreRef}

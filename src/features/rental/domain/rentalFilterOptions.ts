@@ -9,9 +9,9 @@ export const RENTAL_PROPERTY_TYPES = ['apartment', 'house', 'villa', 'other'] as
 export const RENTAL_FURNISHING = ['furnished', 'semi-furnished', 'unfurnished'] as const;
 export const RENTAL_SORTS: { value: Filters['sortBy']; labelKey: string }[] = [
   { value: 'newest',     labelKey: 'rental:filters.newest' },
-  { value: 'price-low',  labelKey: 'rental:filters.priceLow' },
-  { value: 'price-high', labelKey: 'rental:filters.priceHigh' },
-  { value: 'sqft-high',  labelKey: 'rental:filters.sqftHigh' },
+  { value: 'price_asc',  labelKey: 'rental:filters.priceLow' },
+  { value: 'price_desc', labelKey: 'rental:filters.priceHigh' },
+  { value: 'sqft_desc',  labelKey: 'rental:filters.sqftHigh' },
 ];
 export const RENTAL_BED_COUNTS = [1, 2, 3, 4, 5];
 export const RENTAL_BATH_COUNTS = [1, 2, 3, 4];

@@ -14,13 +14,13 @@ export const COUNTRY_CODES = ['AL', 'MK', 'XK', 'ME', 'RS', 'BA', 'HR', 'GR', 'B
 export type CountryCode = (typeof COUNTRY_CODES)[number];
 
 const COUNTRY_NAMES: Record<CountryCode, string[]> = {
-  AL: ['Albania', 'Shqipëri', 'Shqipëria', 'Албанија'],
+  AL: ['Albania', 'Shqipëri', 'Shqipëria', 'Албанија', 'Albanija', 'Албания', 'Αλβανία'],
   MK: ['North Macedonia', 'Macedonia', 'Северна Македонија', 'Maqedonia e Veriut', 'Βόρεια Μακεδονία'],
   XK: ['Kosovo', 'Kosova', 'Косово'],
-  ME: ['Montenegro', 'Crna Gora', 'Црна Гора', 'Mali i Zi'],
-  RS: ['Serbia', 'Srbija', 'Србија', 'Serbie'],
-  BA: ['Bosnia and Herzegovina', 'Bosna i Hercegovina', 'Босна и Херцеговина', 'Bosnia', 'BiH'],
-  HR: ['Croatia', 'Hrvatska'],
+  ME: ['Montenegro', 'Crna Gora', 'Црна Гора', 'Mali i Zi', 'Черна гора', 'Μαυροβούνιο', 'Muntenegru'],
+  RS: ['Serbia', 'Srbija', 'Србија', 'Serbie', 'Сърбия', 'Σερβία'],
+  BA: ['Bosnia and Herzegovina', 'Bosna i Hercegovina', 'Босна и Херцеговина', 'Bosnia', 'BiH', 'Bosna', 'Bosnja', 'Босна', 'Βοσνία'],
+  HR: ['Croatia', 'Hrvatska', 'Хрватска', 'Хърватия', 'Kroacia', 'Κροατία', 'Croația'],
   GR: ['Greece', 'Ελλάδα', 'Hellas', 'Greqia'],
   BG: ['Bulgaria', 'България', 'Bullgaria'],
   RO: ['Romania', 'România'],
@@ -75,14 +75,14 @@ export const CITIES: readonly CityRecord[] = [
   { id: 'me-herceg-novi', country: 'ME', names: ['Herceg Novi', 'Херцег Нови'], lat: 42.4531, lng: 18.5375, profile: 'coastal' },
   { id: 'me-tivat', country: 'ME', names: ['Tivat', 'Тиват'], lat: 42.4364, lng: 18.6961, profile: 'coastal' },
   { id: 'me-zabljak', country: 'ME', names: ['Žabljak', 'Zabljak', 'Жабљак'], lat: 43.1542, lng: 19.1236, profile: 'mountain' },
-  { id: 'rs-belgrade', country: 'RS', names: ['Belgrade', 'Beograd', 'Београд', 'Beogradi'], lat: 44.7866, lng: 20.4489, profile: 'capital' },
+  { id: 'rs-belgrade', country: 'RS', names: ['Belgrade', 'Beograd', 'Београд', 'Beogradi', 'Белград', 'Belgrad', 'Βελιγράδι'], lat: 44.7866, lng: 20.4489, profile: 'capital' },
   { id: 'rs-novi-sad', country: 'RS', names: ['Novi Sad', 'Нови Сад'], lat: 45.2671, lng: 19.8335, profile: 'urban' },
   { id: 'rs-nis', country: 'RS', names: ['Niš', 'Nis', 'Ниш'], lat: 43.3209, lng: 21.8958, profile: 'urban' },
   { id: 'rs-kopaonik', country: 'RS', names: ['Kopaonik', 'Копаоник'], lat: 43.2858, lng: 20.8086, profile: 'mountain' },
   { id: 'ba-sarajevo', country: 'BA', names: ['Sarajevo', 'Сарајево'], lat: 43.8563, lng: 18.4131, profile: 'capital' },
   { id: 'ba-banja-luka', country: 'BA', names: ['Banja Luka', 'Бања Лука'], lat: 44.7722, lng: 17.191, profile: 'urban' },
   { id: 'ba-mostar', country: 'BA', names: ['Mostar', 'Мостар'], lat: 43.3438, lng: 17.8078, profile: 'urban' },
-  { id: 'hr-zagreb', country: 'HR', names: ['Zagreb'], lat: 45.815, lng: 15.9819, profile: 'capital' },
+  { id: 'hr-zagreb', country: 'HR', names: ['Zagreb', 'Загреб', 'Ζάγκρεμπ'], lat: 45.815, lng: 15.9819, profile: 'capital' },
   { id: 'hr-split', country: 'HR', names: ['Split'], lat: 43.5081, lng: 16.4402, profile: 'coastal' },
   { id: 'hr-dubrovnik', country: 'HR', names: ['Dubrovnik'], lat: 42.6507, lng: 18.0944, profile: 'coastal' },
   { id: 'hr-rijeka', country: 'HR', names: ['Rijeka'], lat: 45.3271, lng: 14.4422, profile: 'coastal' },
@@ -120,6 +120,15 @@ export function citySpellings(cityId: string): string[] {
 export function cityKey(name: string | undefined | null, country: CountryCode | null): string | undefined {
   if (!name || !country) return undefined;
   return resolveCity(name, country)?.id ?? `${country.toLowerCase()}-${foldPlaceName(name).replace(/ /g, '-')}`;
+}
+
+/** Every spelling of the country or city a text names, in all our alphabets; none for other text. */
+export function placeSpellings(text: string): string[] {
+  const key = foldPlaceName(text);
+  if (!key) return [];
+  const country = countryIndex.get(key);
+  const cities = CITIES.filter((city) => city.names.some((name) => foldPlaceName(name) === key));
+  return [...(country ? COUNTRY_NAMES[country] : []), ...cities.flatMap((city) => city.names)];
 }
 
 export function haversineMetres(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {

@@ -24,8 +24,8 @@ const VillaDesktopHeader: React.FC<VillaDesktopHeaderProps> = ({
 }) => {
     const { t } = useTranslation(['villas', 'search', 'common']);
     const {
-        listProperties, listingMode, filters, villaProperties, handleFilterChange, handleSuggestionClick, handleSearch,
-        handleResetFilters, handleSaveSearchArea, isSaving,
+        matchCount, listingMode, filters, properties, handleFilterChange, handleSuggestionClick, handleSearch,
+        handleResetFilters, handleSaveSearch, isSaving,
     } = search;
     const hasActiveFilters = activeFilterCount > 0;
 
@@ -53,11 +53,11 @@ const VillaDesktopHeader: React.FC<VillaDesktopHeaderProps> = ({
                         <span className="text-neutral-900 font-semibold text-base tracking-[-0.01em] flex-shrink-0">
                             {t('villas:title', 'Luxury Villas')}
                         </span>
-                        {listProperties.length > 0 && (
+                        {matchCount > 0 && (
                             <>
                                 <span className="text-neutral-300 text-sm flex-shrink-0">·</span>
                                 <span className="text-neutral-500 text-sm flex-shrink-0">
-                                    {listProperties.length} {listProperties.length === 1 ? t('villas:villa', 'villa') : t('villas:villas', 'villas')}
+                                    {matchCount} {matchCount === 1 ? t('villas:villa', 'villa') : t('villas:villas', 'villas')}
                                 </span>
                                 {minResultPrice != null && (
                                     <>
@@ -88,7 +88,7 @@ const VillaDesktopHeader: React.FC<VillaDesktopHeaderProps> = ({
                 >
                     <VillaLocationBar
                         query={filters.query}
-                        properties={villaProperties}
+                        properties={properties}
                         onQueryChange={(value) => handleFilterChange('query', value)}
                         onSelectSuggestion={handleSuggestionClick}
                         onSearch={handleSearch}
@@ -109,7 +109,7 @@ const VillaDesktopHeader: React.FC<VillaDesktopHeaderProps> = ({
                             onFilterChange={handleFilterChange}
                             onSearch={handleSearch}
                             onReset={handleResetFilters}
-                            onSaveSearch={handleSaveSearchArea}
+                            onSaveSearch={handleSaveSearch}
                             isSaving={isSaving}
                             compact
                             hideActions
@@ -123,7 +123,7 @@ const VillaDesktopHeader: React.FC<VillaDesktopHeaderProps> = ({
                             </button>
                         )}
                         <button
-                            onClick={handleSaveSearchArea}
+                            onClick={handleSaveSearch}
                             disabled={isSaving}
                             className="text-[11px] text-primary hover:text-primary-dark py-1.5 px-2 border border-primary/30 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
                         >

@@ -1,73 +1,80 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import AgenciesHeroBanner from '../components/directory/AgenciesHeroBanner';
 import Footer from '@/components/shared/Footer';
+import { useAppContext } from '@/context/AppContext';
 import { SEO } from '@/src/components/seo';
-import { directoryTotals, type DirectoryFilter, type DirectorySort } from '../../domain/agencyDirectory';
-import AgenciesHeroBanner from '../components/list/AgenciesHeroBanner';
-import AgenciesListStyles from '../components/list/AgenciesListStyles';
-import AgencyDirectoryGrid from '../components/list/AgencyDirectoryGrid';
-import AgencyDirectoryHeader from '../components/list/AgencyDirectoryHeader';
-import { AgencyDirectoryEmpty, AgencyDirectoryError, AgencyDirectoryLoading } from '../components/list/AgencyDirectoryStates';
-import AgencyDirectoryToolbar from '../components/list/AgencyDirectoryToolbar';
-import CreateAgencyCta from '../components/list/CreateAgencyCta';
-import { useAgencyDirectory } from '../hooks/list/useAgencyDirectory';
-import { useCreateAgencyGate } from '../hooks/list/useCreateAgencyGate';
+import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
+import { useAgencyDirectory } from '../hooks/useAgencyDirectory';
+import { useAgencySearch } from '../hooks/useAgencySearch';
+import { useCreateAgency } from '../hooks/useCreateAgency';
+import AgencyFilterBar from '../components/directory/AgencyFilterBar';
+import AgencyResults from '../components/directory/AgencyResults';
+import AgencyStatsRow from '../components/directory/AgencyStatsRow';
+import CreateAgencyCta from '../components/directory/CreateAgencyCta';
 
-const POPULAR_SEARCHES = ['belgrade', 'zagreb', 'luxury', 'tirana', 'commercial', 'residential'] as const;
+const POPULAR = ['belgrade', 'zagreb', 'luxury', 'tirana', 'commercial', 'residential'];
 
-/** The agencies directory: search, filters and order, the ranked agencies, and creating one. */
+/** Every agency: searched, filtered and ordered through the link, answered by the database. */
 const AgenciesListPage: React.FC = () => {
-  const { t } = useTranslation(['agents']);
-  const { state } = useAppContext();
-  const [filter, setFilter] = useState<DirectoryFilter>('all');
-  const [sortBy, setSortBy] = useState<DirectorySort>('properties');
-  // Searches name, city, country, description and specialties.
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const currentUser = state.currentUser;
-  const hasAgency = currentUser?.role === 'agent' && !!currentUser?.agencyId;
-  const { agencies, loading, error, refetch } = useAgencyDirectory({ filter, search: searchQuery, sortBy, myAgencyId: currentUser?.agencyId });
-  const createAgency = useCreateAgencyGate(() => setFilter('myAgency'));
-  const totals = directoryTotals(agencies);
-
-  let content: React.ReactNode;
-  if (error) content = <AgencyDirectoryError error={error} onRetry={refetch} />;
-  else if (loading) content = <AgencyDirectoryLoading />;
-  else if (agencies.length === 0) content = <AgencyDirectoryEmpty filter={filter} searchQuery={searchQuery} onCreate={createAgency} />;
-  else content = <AgencyDirectoryGrid agencies={agencies} />;
+  const { t } = useTranslation('agents');
+  const { currentUser } = useAppContext().state;
+  const ownAgencyId = currentUser?.role === 'agent' ? currentUser.agencyId || undefined : undefined;
+  const { search, update } = useAgencySearch();
+  const found = useAgencyDirectory(search, ownAgencyId);
+  const createAgency = useCreateAgency(() => update({ show: 'mine' }));
+  const box = useSearchBox(search.q, (text, history) => update({ q: text || null }, history));
+  // A link to "my agency" opened by someone without one lists them all.
+  const mine = search.show === 'mine' && Boolean(ownAgencyId);
+  const featured = search.show === 'featured';
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 relative overflow-x-hidden">
       <SEO
         title={t('agencies.pageTitle')}
-        description={t('agencies.pageDescription', { count: agencies.length })}
-        canonical={`${typeof window !== 'undefined' ? window.location.origin : ''}/agencies`}
+        description={t('agencies.pageDescription', { count: found.total ?? 0 })}
+        canonical={`${window.location.origin}/agencies`}
+        // Filtered views are internal search results; only the plain page is indexed.
+        noindex={window.location.search.length > 1}
         type="website"
       />
-      <AgenciesListStyles />
-
       <AgenciesHeroBanner
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onSearch={refetch}
-        totalAgencies={agencies.length}
-        totalAgents={totals.totalAgents}
-        totalProperties={totals.totalProperties}
-        popularSearches={POPULAR_SEARCHES.map(key => t(`agencies.popularSearch.${key}`))}
+        searchQuery={box.text}
+        onSearchChange={box.type}
+        onSearch={box.submit}
+        totalAgencies={found.total}
+        totalAgents={found.summary?.totalAgents}
+        totalProperties={found.summary?.totalProperties}
+        popularSearches={POPULAR.map((key) => t(`agencies.popularSearch.${key}`))}
       />
 
       <main className="w-full flex-grow">
         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-          <AgencyDirectoryToolbar filter={filter} onFilter={setFilter} sortBy={sortBy} onSort={setSortBy} showMyAgency={hasAgency} />
+          <AgencyFilterBar search={search} update={update} hasAgency={Boolean(ownAgencyId)} />
+
           <div className="mb-8 sm:mb-12">
-            <AgencyDirectoryHeader agencies={agencies} filter={filter} searchQuery={searchQuery} />
-            {content}
+            <div className="mb-5 sm:mb-8">
+              <div className="flex items-center gap-3 mb-1.5 sm:mb-2">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-neutral-900">
+                  {t(mine ? 'agencies.yourAgency' : featured ? 'agencies.featuredAgencies' : 'agencies.topRealEstateAgencies')}
+                </h2>
+                {!found.isLoading && found.total !== undefined && (
+                  <span className="text-xs sm:text-sm text-white bg-primary px-2.5 py-1 rounded-full font-semibold">{found.total}</span>
+                )}
+              </div>
+              <p className="min-h-5 text-neutral-500 text-xs sm:text-sm" aria-live="polite">
+                {!search.q || mine
+                  ? t('agencies.browseAgencies')
+                  : !found.isLoading && t('agencies.showingMatching', { count: found.total ?? 0, query: search.q })}
+              </p>
+              {found.summary && found.agencies.length > 0 && <AgencyStatsRow summary={found.summary} />}
+            </div>
+            <AgencyResults found={found} searching={Boolean(search.q)} mine={mine} onCreate={createAgency} />
           </div>
+
           <CreateAgencyCta onCreate={createAgency} />
         </div>
       </main>
-
       <Footer />
     </div>
   );

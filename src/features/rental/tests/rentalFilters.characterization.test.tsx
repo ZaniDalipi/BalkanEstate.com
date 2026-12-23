@@ -7,7 +7,7 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { Filters } from '@/types';
-import { initialRentalFilters } from '../domain/rentalFilters';
+import { RENT_DEFAULTS } from '@/src/features/search/search.page';
 
 const translate = (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key);
 vi.mock('react-i18next', async (importOriginal) => ({
@@ -22,7 +22,7 @@ const onSearch = vi.fn();
 const onReset = vi.fn();
 const onSaveSearch = vi.fn();
 
-const base = (over: Partial<Filters> = {}) => ({ ...initialRentalFilters(null, ''), ...over }) as Filters;
+const base = (over: Partial<Filters> = {}) => ({ ...RENT_DEFAULTS, ...over }) as Filters;
 const show = (filters: Filters, compact: boolean, extra: Record<string, unknown> = {}) =>
   render(<RentalFilters filters={filters} onFilterChange={onFilterChange} onSearch={onSearch} onReset={onReset}
     onSaveSearch={onSaveSearch} compact={compact} {...extra} />);
@@ -39,14 +39,14 @@ describe.each([true, false])('RentalFilters (compact=%s)', (compact) => {
 
   it('sets country, type, furnishing and sort', () => {
     show(base(), compact);
-    fireEvent.change(selectWith('Albania'), { target: { value: 'Albania' } });
-    expect(onFilterChange).toHaveBeenLastCalledWith('country', 'Albania');
+    fireEvent.change(selectWith('albania'), { target: { value: 'albania' } });
+    expect(onFilterChange).toHaveBeenLastCalledWith('country', 'albania');
     fireEvent.change(selectWith('apartment'), { target: { value: 'house' } });
     expect(onFilterChange).toHaveBeenLastCalledWith('propertyType', 'house');
     fireEvent.change(selectWith('semi-furnished'), { target: { value: 'furnished' } });
     expect(onFilterChange).toHaveBeenLastCalledWith('furnishing', 'furnished');
-    fireEvent.change(selectWith('price-low'), { target: { value: 'price-high' } });
-    expect(onFilterChange).toHaveBeenLastCalledWith('sortBy', 'price-high');
+    fireEvent.change(selectWith('price_asc'), { target: { value: 'price_desc' } });
+    expect(onFilterChange).toHaveBeenLastCalledWith('sortBy', 'price_desc');
   });
 
   it('turns prices, beds and baths into numbers, and empty into null', () => {

@@ -14,7 +14,7 @@ interface RentalDesktopHeaderProps {
 /** The list's sticky header on desktop: title and counts, the search box and the quick chips. */
 const RentalDesktopHeader: React.FC<RentalDesktopHeaderProps> = ({ search, tuckListChrome, onCreateRental }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
-    const { isTablet, listProperties, filters, handleFilterChange, handleSelectSuggestion, handleSearch, rentalProperties, mapCentre } = search;
+    const { isTablet, listProperties, filters, handleFilterChange, handleSelectSuggestion, handleSearch, properties, mapCentre, matchCount } = search;
 
     return (
         <>
@@ -33,9 +33,10 @@ const RentalDesktopHeader: React.FC<RentalDesktopHeaderProps> = ({ search, tuckL
                         <p className="text-xs mt-0.5 text-neutral-500">
                             {listProperties.length > 0 ? (
                                 <>
-                                    <span className="font-semibold text-neutral-700">{listProperties.length}</span>
+                                    <span className="font-semibold text-neutral-700">{matchCount}</span>
                                     {' '}{t('rental:propertiesFound', 'properties available')}
-                                    {listProperties.some(p => p.price) && (
+                                    {/* The lowest rent is only known once every match is listed. */}
+                                    {matchCount === listProperties.length && listProperties.some(p => p.price) && (
                                         <> · {t('rental:from', 'from')} <span className="font-semibold text-neutral-700">€{Math.min(...listProperties.filter(p => p.price).map(p => p.price!)).toLocaleString()}</span>{t('rental:perMonth', '/mo')}</>
                                     )}
                                 </>
@@ -63,7 +64,7 @@ const RentalDesktopHeader: React.FC<RentalDesktopHeaderProps> = ({ search, tuckL
                         onValueChange={(value) => handleFilterChange('query', value)}
                         onSelect={handleSelectSuggestion}
                         onSubmit={handleSearch}
-                        properties={rentalProperties}
+                        properties={properties}
                         country={filters.country !== 'any' ? filters.country : undefined}
                         near={mapCentre}
                         placeholder={t('rental:filters.searchCity', 'Search by location...')}

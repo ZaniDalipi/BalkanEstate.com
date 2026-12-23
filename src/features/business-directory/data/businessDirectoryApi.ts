@@ -9,7 +9,8 @@ import type {
 } from '@/src/shared/types/businessListing.types';
 
 export const getBusinessListings = async (
-  filters?: BusinessListingFilters
+  filters?: BusinessListingFilters,
+  signal?: AbortSignal
 ): Promise<BusinessListingsResponse> => {
   const params = new URLSearchParams();
   if (filters?.category) params.append('category', filters.category);
@@ -21,7 +22,7 @@ export const getBusinessListings = async (
   if (filters?.page) params.append('page', String(filters.page));
   if (filters?.limit) params.append('limit', String(filters.limit));
 
-  return apiRequest<BusinessListingsResponse>(`/business-listings?${params.toString()}`);
+  return apiRequest<BusinessListingsResponse>(`/business-listings?${params.toString()}`, { signal });
 };
 
 export const getBusinessListing = async (

@@ -4,7 +4,7 @@ import type { PricingT } from '../shared/pricingT';
 
 /** The sticky top bar: back, the title and a spinner while the plans refresh. */
 const PricingHeader: React.FC<{ t: PricingT; isRefetching: boolean; onBack: () => void }> = ({ t, isRefetching, onBack }) => (
-  <div className="bg-white/80 backdrop-blur-md border-b border-gray-200/50 sticky top-0 z-10 relative">
+  <div className="bg-white border-b border-gray-200/50 sticky top-0 z-30">
     <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4">
       <div className="flex items-center justify-between">
         <button

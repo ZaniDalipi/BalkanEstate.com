@@ -4,10 +4,8 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { readRentHandoff } from './domain/rentHandoff';
 export { frameSearchTarget } from './domain/frameSearch';
 export { useFeatureMatches } from './presentation/hooks/useFeatureMatches';
-export { narrowToMapView } from './domain/mapList';
 export type { OutOfAreaKind } from './domain/outOfArea';
 export { default as ListCollapseTab } from './presentation/components/splitView/ListCollapseTab';
 export { default as MapSearchDock } from './presentation/components/splitView/MapSearchDock';
@@ -21,12 +19,12 @@ export { applyQueryToFilters } from './domain/queryToFilters';
 export { rememberSearch } from './data/recentSearches';
 export type { Suggestion } from './domain/suggestion';
 export { useUniversalSearch } from './presentation/components/universal/useUniversalSearch';
-export { useListingSearchCore, REGION_VIEW } from './presentation/hooks/listing-search/useListingSearchCore';
-export { useListingFilters } from './presentation/hooks/listing-search/useListingFilters';
-export { useLoadedListings } from './presentation/hooks/listing-search/useLoadedListings';
-export { useListingSaveSearch } from './presentation/hooks/listing-search/useListingSaveSearch';
 export type { FlyTarget } from './domain/mapBounds';
 export { useListPages, LIST_PAGE_SIZE } from './presentation/hooks/listing-page/useListPages';
 export { useFilterShimmer } from './presentation/hooks/listing-page/useFilterShimmer';
 export { useListChromeFold } from './presentation/hooks/listing-page/useListChromeFold';
 export { useSplitPanels } from './presentation/hooks/listing-page/useSplitPanels';
+export { openSavedSearch } from './presentation/openSavedSearch';
+export { areaTarget } from './domain/frameSearch';
+export { parseBounds } from './presentation/mapBounds';
+export { lastSearchFilters, openSearch, openUnfilteredSearch } from './presentation/openSearch';

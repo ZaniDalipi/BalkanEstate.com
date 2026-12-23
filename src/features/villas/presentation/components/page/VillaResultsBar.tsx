@@ -1,4 +1,5 @@
 import React from 'react';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { useTranslation } from 'react-i18next';
 import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
 import { XMarkIcon } from '@/constants';
@@ -21,7 +22,7 @@ interface VillaResultsBarProps {
 const VillaResultsBar: React.FC<VillaResultsBarProps> = ({ search, minResultPrice, hasActiveFilters, statusOptionLabels }) => {
     const { t } = useTranslation(['villas', 'search', 'common']);
     const {
-        listProperties, isSearchingLocation, filters, handleFilterChange, listingMode, handleResetFilters, handleSortChange,
+        listProperties, matchCount, isSearchingLocation, filters, handleFilterChange, listingMode, handleResetFilters, handleSortChange,
         handleListingModeChange,
     } = search;
 
@@ -42,7 +43,7 @@ const VillaResultsBar: React.FC<VillaResultsBarProps> = ({ search, minResultPric
                             the whole list — announcing every card on
                             each filter change is unusable. */}
                         <p className="text-xs font-semibold text-gray-700 flex-shrink-0 whitespace-nowrap" role="status" aria-live="polite" aria-atomic="true">
-                            {listProperties.length}{' '}
+                            {matchCount}{' '}
                             <span className="text-gray-400 font-normal">
                                 {t('villas:exclusiveVillas', 'exclusive villas')}
                             </span>
@@ -65,7 +66,7 @@ const VillaResultsBar: React.FC<VillaResultsBarProps> = ({ search, minResultPric
                         )}
                         {filters.country && filters.country !== 'any' && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--color-villa-gold-bright)]/10 text-[var(--color-primary)] text-[11px] font-medium">
-                                <span>{filters.country}</span>
+                                <span>{BALKAN_COUNTRIES[filters.country]?.name ?? filters.country}</span>
                                 <button
                                     onClick={() => handleFilterChange('country', 'any')}
                                     className="flex-shrink-0 hover:text-red-400 transition-colors"

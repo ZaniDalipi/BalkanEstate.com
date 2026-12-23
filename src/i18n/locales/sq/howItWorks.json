@@ -71,7 +71,7 @@
       },
       "agents": {
         "name": "Agjentët",
-        "desc": "Gjeni agjentë të verifikuar të pasurive të paluajtshme"
+        "desc": "Gjeni agjentë të pasurive të paluajtshme"
       },
       "agencies": {
         "name": "Agjencitë",
@@ -426,44 +426,39 @@
       },
       "highlight": {
         "title": "E Theksuar",
-        "price": "€10 / 7 ditë",
         "features": {
           "border": "Kufi theksimi blu",
           "position": "Klasifikim më i mirë në kërkim",
-          "views": "2x më shumë shikime",
+          "views": "Më shumë dukshmëri se një shpallje standarde",
           "badge": "Shenjë theksimi"
         }
       },
       "featured": {
         "title": "E Veçuar",
-        "price": "€15 / 7 ditë",
         "features": {
           "border": "Kufi i artë & shkëlqim",
           "position": "Në krye të rezultateve të kërkimit",
-          "views": "3x më shumë shikime",
+          "views": "Më shumë dukshmëri se një shpallje standarde",
           "badge": "Shenjë e veçuar",
           "homepage": "Dukshmëri në faqen kryesore"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25 / 7 ditë",
-        "popular": "MË E POPULLARIZUAR",
         "features": {
           "border": "Efekt premium zjarri",
           "position": "Pozicionim me prioritet",
-          "views": "5x më shumë shikime",
+          "views": "Dukshmëria jonë më e lartë",
           "badge": "Shenjë premium zjarri",
-          "homepage": "E veçuar në faqen kryesore",
-          "social": "Promovim në rrjete sociale"
+          "homepage": "E veçuar në faqen kryesore"
         }
       }
     },
     "benefits": {
       "title": "Pse të Promovoni Listimen Tuaj?",
       "faster": {
-        "title": "Shisni më Shpejt",
-        "desc": "Listimet e promovuara shiten mesatarisht 60% më shpejt se listimet standarde"
+        "title": "Vihuni Re Më Shpejt",
+        "desc": "Shpalljet e promovuara janë ndër të parat që shohin blerësit në kërkim"
       },
       "visibility": {
         "title": "Dukshmëri Maksimale",
@@ -484,12 +479,12 @@
     "subtitle": "Merrni më shumë dukshmëri dhe klientë potencialë me një listime Agjencie e Veçuar",
     "benefits": {
       "visibility": {
-        "title": "5x Më Shumë Dukshmëri",
+        "title": "Më Shumë Dukshmëri",
         "desc": "Agjencitë e veçuara shfaqen në mënyrë të spikatur në faqen e agjencive me vendosje të theksuar"
       },
       "badge": {
         "title": "Shenjë Premium",
-        "desc": "Dallohuni me një shenjë të verifikuar të veçuar që krijon besim me klientët"
+        "desc": "Dalloni me një shenjë të veçuar në profilin e agjencisë"
       },
       "priority": {
         "title": "Listime me Prioritet",
@@ -497,7 +492,7 @@
       },
       "leads": {
         "title": "Më Shumë Klientë Potencialë të Kualifikuar",
-        "desc": "Blerësit kërkojnë aktivisht agjenci të veçuara për besueshmërinë e tyre"
+        "desc": "Blerësit që shfletojnë agjencitë e shohin tuajën në vitrinën e veçuar"
       },
       "branding": {
         "title": "Markë e Përmirësuar",
@@ -524,11 +519,11 @@
       }
     },
     "stats": {
-      "title": "Statistikat e Agjencisë së Veçuar",
-      "views": "5x më shumë shikime profili",
-      "inquiries": "3x më shumë pyetje",
-      "trust": "Rezultat më i lartë i besimit të klientit",
-      "retention": "Mbajtje më e mirë e agjentëve"
+      "title": "Çfarë Merrni",
+      "views": "Shenjë e veçuar",
+      "inquiries": "Vend në vitrinë",
+      "trust": "Karusel në faqen kryesore",
+      "retention": "Analitika të Agjencisë"
     }
   },
   "agencies": {
@@ -541,7 +536,7 @@
       "tagline": "Gjithçka që ju nevojitet për të drejtuar një agjenci të suksesshme",
       "whatsIncluded": "Çfarë Përfshihet",
       "features": {
-        "listings": "500 listime pronash (të zgjerohem)",
+        "listings": "Kuotë mujore shpalljesh",
         "teamMembers": "5 anëtarë ekipi të përfshirë",
         "promotions": "5 kupona promovimi/muaj",
         "branding": "Faqe e markës së agjencisë",
@@ -578,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Kuponat e Abonimit të Agjentëve",
-        "desc": "Gjeneroni kode kuponash që u japin agjentëve një abonim FALAS vjetor Pro kur bashkohen me agjencinë tuaj. Çdo agjent merr 20 listime/muaj."
+        "desc": "Gjeneroni kode kuponash që u japin agjentëve një abonim FALAS vjetor Pro kur bashkohen me agjencinë tuaj."
       }
     }
   },
@@ -592,7 +587,7 @@
       "period": "/muaj",
       "yearlyNote": "ose €200/vit (kurseni 33%)",
       "features": {
-        "listings": "20 listime/muaj ose 250/vit",
+        "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
         "profile": "Profil personal i agjentit",
         "ai": "Chat & njohuri AI të pakufizuara",
@@ -607,7 +602,7 @@
       "price": "€0",
       "period": "/vit",
       "features": {
-        "listings": "20 listime aktive në muaj",
+        "listings": "Kuotë mujore shpalljesh",
         "promotions": "Ndani grupin e promovimit të agjencisë",
         "branding": "Marka e agjencisë në listime",
         "collaboration": "Bashkëpunim i ekipit",
@@ -689,7 +684,7 @@
       },
       "agentProfiles": {
         "title": "Profile Agjentësh",
-        "desc": "Shfletoni agjentë dhe agjenci të verifikuar për të gjetur profesionistë të besueshëm"
+        "desc": "Shfletoni profilet e agjentëve dhe agjencive, me vlerësime dhe recensione, për të gjetur profesionistin e duhur"
       }
     },
     "journey": {
@@ -756,7 +751,7 @@
       "yearlyNote": "ose €200/vit (kurseni 33%)",
       "tagline": "Për shitës seriozë që dëshirojnë ekspozim maksimal",
       "features": {
-        "listings": "20 listime/muaj ose 250/vit",
+        "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
         "ai": "Chat & njohuri AI të pakufizuara",
         "searches": "Kërkime të ruajtura të pakufizuara",
@@ -788,33 +783,29 @@
       "title": "Rrisni Dukshmërinë e Listimes Tuaj",
       "featured": {
         "title": "E Veçuar",
-        "price": "€15",
         "duration": "7 ditë",
         "features": {
           "border": "Kufi i artë",
           "position": "Në krye të rezultateve të kërkimit",
-          "views": "3x më shumë shikime"
+          "views": "Më shumë dukshmëri se një shpallje standarde"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25",
         "duration": "7 ditë",
         "features": {
           "badge": "Shenjë zjarri",
           "position": "Pozicionim premium",
-          "views": "5x më shumë shikime",
-          "social": "Veçori në mediat sociale"
+          "views": "Dukshmëria jonë më e lartë"
         }
       },
       "highlight": {
         "title": "Theksuar",
-        "price": "€10",
         "duration": "7 ditë",
         "features": {
           "highlight": "Theksim blu",
           "position": "Dallohu në lista",
-          "views": "2x më shumë shikime"
+          "views": "Më shumë dukshmëri se një shpallje standarde"
         }
       }
     },
@@ -848,7 +839,7 @@
     },
     "q2": {
       "question": "Si funksionojnë kodet e kuponave të agjencisë?",
-      "answer": "Pronarët e agjencive mund të gjenerojnë deri në 5 kode kuponash. Kur një agjent shpërblen një kod, ata marrin një abonim vjetor Pro falas (20 listime/muaj) dhe bashkohen me atë agjenci."
+      "answer": "Pronarët e agjencive mund të gjenerojnë deri në 5 kode kuponash. Kur një agjent shpërblen një kod, ata marrin një abonim vjetor Pro falas dhe bashkohen me atë agjenci."
     },
     "q3": {
       "question": "A mund të kaloj nga agjent i pavarur në agjent të agjencisë?",

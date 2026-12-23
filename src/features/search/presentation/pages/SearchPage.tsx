@@ -85,6 +85,8 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
           onSearch={s.handleSearch}
           onSelectSuggestion={s.handleSelectSuggestion}
           propertyListProps={propertyListProps}
+          isSearchError={s.isSearchError}
+          onRetry={() => void s.retrySearch()}
         />
 
         <SearchMapPanel
@@ -96,10 +98,10 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
           mapProps={mapProps}
           isLoading={s.isLoadingProperties}
           dockSearch={locationBar}
-          dockExtras={<QuickFilterBar filters={filters} onFiltersChange={s.handleFiltersPatch} onResetAll={s.handleResetFilters} resultCount={s.isLoadingProperties ? null : s.listProperties.length} propertyTypes={SALE_QUICK_TYPES} />}
+          dockExtras={<QuickFilterBar filters={filters} onFiltersChange={s.handleFiltersPatch} onResetAll={s.handleResetFilters} resultCount={s.isLoadingProperties ? null : s.matchCount} propertyTypes={SALE_QUICK_TYPES} />}
           onReset={s.handleResetFilters}
           onToggleCollapse={panels.listCollapse.toggle}
-          listCount={s.listProperties.length}
+          listCount={s.matchCount}
         >
           {s.showDrawHint && !s.isDrawing && !s.drawnBounds && <DrawHint onDismiss={() => s.setShowDrawHint(false)} />}
         </SearchMapPanel>
@@ -137,7 +139,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
           localFilters={s.localFilters}
           onLocalFilterChange={s.handleLocalFilterChange}
           onReset={s.handleResetFilters}
-          onSave={() => s.handleSaveSearch(false)}
+          onSave={s.handleSaveSearch}
           isSaving={s.isSaving}
           onApply={s.handleApplyFiltersFromModal}
           searchMode={s.searchMode}

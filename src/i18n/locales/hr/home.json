@@ -1,20 +1,20 @@
 {
   "seo": {
     "title": "BalkanEstate - Pronađite Nekretninu iz Snova na Balkanu",
-    "description": "Otkrijte nekretnine za prodaju i najam u 11 balkanskih zemalja. AI pretraživanje, verificirani agenti i oglasi na 10 jezika."
+    "description": "Otkrijte nekretnine za prodaju i najam u 10 balkanskih zemalja. Pretražujte na svom jeziku i razgovarajte izravno s lokalnim agentima."
   },
   "hero": {
-    "badge": "Platforma #1 za Nekretnine na Balkanu",
+    "badge": "Nekretnine diljem Balkana",
     "title": "Pronađite",
     "titleHighlight": "Dom iz Snova",
     "typewriterWord2": "Savršena Vila",
     "typewriterWord3": "Idealan Stan",
     "typewriterWord4": "Novi Početak",
     "titleEnd": "na Balkanu",
-    "subtitle": "Otkrijte nekretnine u 11 zemalja. AI pretraživanje, verificirani agenti i oglasi na 10 jezika.",
-    "subtitleCount_one": "Otkrijte {{count}} nekretninu u 11 zemalja. AI pretraživanje, verificirani agenti i oglasi na 10 jezika.",
-    "subtitleCount_few": "Otkrijte {{count}} nekretnine u 11 zemalja. AI pretraživanje, verificirani agenti i oglasi na 10 jezika.",
-    "subtitleCount_other": "Otkrijte {{count}} nekretnina u 11 zemalja. AI pretraživanje, verificirani agenti i oglasi na 10 jezika.",
+    "subtitle": "Otkrijte nekretnine u 10 zemalja. Pretražujte na svom jeziku i razgovarajte izravno s lokalnim agentima.",
+    "subtitleCount_one": "Otkrijte {{count}} nekretninu u 10 zemalja. Pretražujte na svom jeziku i razgovarajte izravno s lokalnim agentima.",
+    "subtitleCount_few": "Otkrijte {{count}} nekretnine u 10 zemalja. Pretražujte na svom jeziku i razgovarajte izravno s lokalnim agentima.",
+    "subtitleCount_other": "Otkrijte {{count}} nekretnina u 10 zemalja. Pretražujte na svom jeziku i razgovarajte izravno s lokalnim agentima.",
     "searchPlaceholder": "Pretražite po gradu, četvrti ili adresi...",
     "searchButton": "Pretraži",
     "popularSearches": "Popularno:",
@@ -25,7 +25,7 @@
   "stats": {
     "properties": "Aktivni Oglasi",
     "countries": "Zemalja",
-    "agents": "Verificiranih Agenata",
+    "agents": "Agenata",
     "languages": "Jezika"
   },
   "quickAccess": {
@@ -96,9 +96,9 @@
     "subtitle": "Početak je jednostavan — bez obzira kupujete li, prodajete ili iznajmljujete",
     "stepLabel": "Korak",
     "step1Title": "Pretražujte & Otkrijte",
-    "step1Desc": "Koristite naše AI pretraživanje ili filtre za pronalaženje nekretnina u 11 balkanskih zemalja.",
+    "step1Desc": "Koristite naše AI pretraživanje ili filtre za pronalaženje nekretnina u 10 balkanskih zemalja.",
     "step2Title": "Povežite Se s Agentima",
-    "step2Desc": "Šaljite poruke verificiranim agentima, zakažite preglede i dobijte stručne savjete.",
+    "step2Desc": "Šaljite poruke agentima, zakažite preglede i dobijte stručne savjete.",
     "step3Title": "Zaključite Posao",
     "step3Desc": "Koristite naše alate — kalkulator kredita, procjenu i vodiče.",
     "learnMore": "Saznajte Više",
@@ -117,14 +117,14 @@
     "sellerSubtitle": "Oglasite nekretninu i dođite do kupaca diljem Balkana.",
     "sellerButton": "Oglasi Nekretninu",
     "agentTitle": "Jeste Li Agent za Nekretnine?",
-    "agentSubtitle": "Pridružite se našoj mreži verificiranih agenata. Dobijte kontakte i rastite.",
+    "agentSubtitle": "Pridružite se našoj mreži agenata. Dobijte kontakte i rastite.",
     "agentButton": "Pridružite Se kao Agent"
   },
   "news": {
     "badge": "Vijesti o Nekretninama",
     "title": "Najnovije s",
     "titleHighlight": "Balkanskog Tržišta",
-    "subtitle": "AI kurirane vijesti o nekretninama iz cijele regije. Kliknite na bilo koji članak za čitanje cijele priče iz izvornog izvora.",
+    "subtitle": "Vijesti o nekretninama iz cijele regije, prikupljene iz domaćih i međunarodnih izvora. Otvorite bilo koji članak i pročitajte ga u cijelosti na stranici izvora.",
     "readOriginal": "Čitaj Izvornik",
     "filterAll": "Sve",
     "noNews": "Nema vijesti za ovu zemlju trenutno.",
@@ -148,35 +148,35 @@
     "explore": "Istraži",
     "tabAll": "Sve",
     "feature_aiSearch_title": "AI Pretraživanje",
-    "feature_aiSearch_desc": "Opišite nekretninu iz snova prirodnim jezikom i pustite AI da pronađe savršene rezultate u 11 zemalja.",
+    "feature_aiSearch_desc": "Opišite nekretninu iz snova prirodnim jezikom i pustite AI da pronađe savršene rezultate u 10 zemalja.",
     "feature_3dMap_title": "3D Interaktivna Karta",
     "feature_3dMap_desc": "Istražite oglase na 3D karti sa sunčevom svjetlošću u stvarnom vremenu, pretragom crtanjem i točkama interesa.",
     "feature_messaging_title": "Poruke u Stvarnom Vremenu",
-    "feature_messaging_desc": "Razgovarajte izravno s verificiranim agentima i prodavačima. Zakažite preglede i pregovarajte u aplikaciji.",
+    "feature_messaging_desc": "Razgovarajte izravno s agentima i prodavačima. Zakažite preglede i pregovarajte u aplikaciji.",
     "feature_valuation_title": "Procjena Nekretnina",
     "feature_valuation_desc": "AI procjene cijena, tržišni trendovi, ocjene naselja i projekcije povrata investicija.",
     "feature_calculators_title": "Financijski Kalkulatori",
     "feature_calculators_desc": "Kalkulator kredita, usporedba najma i kupnje te alati za povrat investicija.",
     "feature_promotions_title": "Promocije Oglasa",
-    "feature_promotions_desc": "Povećajte vidljivost s razinama Highlight, Featured ili Premium. Do 5x više pregleda.",
+    "feature_promotions_desc": "Povećajte vidljivost s razinama Highlight, Featured ili Premium. Vaš se oglas prikazuje više i ističe se u rezultatima pretraživanja.",
     "feature_languages_title": "10 Jezika",
-    "feature_languages_desc": "Pretražujte cijelu platformu na svom materinjem jeziku. Potpuna podrška za sve balkanske jezike.",
+    "feature_languages_desc": "Pretražujte cijelu platformu na svom materinjem jeziku. Engleski i devet jezika regije.",
     "feature_profiles_title": "Profili Agencija i Agenata",
     "feature_profiles_desc": "Pridružite se kao samostalni agent ili kreirajte agenciju. Upravljajte timovima, kuponima i analitikom."
   },
   "topAgents": {
-    "badge": "Najbolji Agenti Tjedna",
+    "badge": "Najbolji Agenti",
     "title": "Upoznajte Naše Najbolje Agente",
-    "subtitle": "Rangirani po prodaji, ocjenama i zadovoljstvu klijenata ovog tjedna",
+    "subtitle": "Rangirani po ocjenama klijenata, prodaji, aktivnim oglasima i recenzijama",
     "sold": "prodano",
     "active": "aktivno",
     "pts": "bod.",
     "ptsToTop": "{{gap}} bod. do #1"
   },
   "topAgencies": {
-    "badge": "Agencije Mjeseca",
+    "badge": "Najbolje Agencije",
     "title": "Vodeće Agencije za Nekretnine",
-    "subtitle": "Agencije s najboljim performansama s najviše oglasa, agenata i povjerenja klijenata",
+    "subtitle": "Rangirane po broju oglasa, veličini tima i godinama poslovanja",
     "listings": "oglasa",
     "agents": "agenata",
     "years": "god.",
@@ -221,36 +221,6 @@
       "noArticlesPublishedYet": "Još nema objavljenih članaka",
       "checkBackSoonForExpert": "Uskoro provjerite stručne analize",
       "viewAllArticles": "Pogledaj sve članke"
-    },
-    "topAgentsSection": {
-      "howPointsAreCalculated": "Kako se izračunavaju bodovi",
-      "maxPossible180Pts": "Najviše: 180 bodova",
-      "metrics": {
-        "rating": {
-          "label": "Ocjena klijenata",
-          "formula": "20 bodova po ★",
-          "desc": "Svaka zvjezdica koju vam daju klijenti vrijedi 20 bodova. Savršena ocjena od 5 zvjezdica sama donosi 100 bodova.",
-          "cap": "Najviše 100 bodova"
-        },
-        "sales": {
-          "label": "Prodane nekretnine",
-          "formula": "5 bodova po prodaji",
-          "desc": "Svaka završena transakcija dodaje 5 bodova. Zaključite 10 prodaja i dosegnut ćete maksimum u ovoj kategoriji.",
-          "cap": "Najviše 50 bodova"
-        },
-        "active": {
-          "label": "Aktivni oglasi",
-          "formula": "2 boda po oglasu",
-          "desc": "Aktivan portfelj pokazuje da ste na tržištu. Svaki aktivan oglas donosi 2 boda.",
-          "cap": "Najviše 20 bodova"
-        },
-        "reviews": {
-          "label": "Recenzije klijenata",
-          "formula": "1 bod po recenziji",
-          "desc": "Broj recenzija pokazuje povjerenje. Svaka recenzija dodaje 1 bod bez obzira na ocjenu.",
-          "cap": "Najviše 10 bodova"
-        }
-      }
     },
     "recentlyViewedSection": {
       "scrollLeft": "Pomakni ulijevo",

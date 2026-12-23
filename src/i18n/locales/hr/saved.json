@@ -27,7 +27,8 @@
   "example": {
     "label": "Primjer",
     "name": "Beograd, ispod €400k",
-    "save": "Spremi"
+    "save": "Spremi",
+    "saveFailed": "Nismo mogli spremiti primjer. Molimo pokušajte ponovno."
   },
   "sort": {
     "newest": "Najnovije",
@@ -59,7 +60,11 @@
     "alertSettings": "Postavke obavijesti",
     "upgradeForAlerts": "Nadogradite kako biste uključili obavijesti",
     "emailAlerts": "Obavijesti e-poštom",
-    "frequency": "Učestalost"
+    "frequency": "Učestalost",
+    "loadFailed": "Nismo mogli učitati oglase ove pretrage.",
+    "tryAgain": "Pokušaj ponovno",
+    "showing": "Prikazano {{shown}} od {{total}}",
+    "openSearch": "Otvori ovu pretragu"
   },
   "stats": {
     "savedSearches": "Spremljene pretrage",

@@ -14,10 +14,10 @@ const RentalQuickChips: React.FC<RentalQuickChipsProps> = ({ filters, handleFilt
             {/* Quick-filter chips (view type + key amenities) */}
             <div className="px-4 pb-3 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
                 {[
-                    { icon: 'mountain' as SoftIconName, label: 'Mountain', field: 'viewType' as const, value: 'mountain' },
-                    { icon: 'sea' as SoftIconName, label: 'Sea View', field: 'viewType' as const, value: 'sea' },
-                    { icon: 'tree' as SoftIconName, label: 'Lake / Forest', field: 'viewType' as const, value: 'park' },
-                    { icon: 'city' as SoftIconName, label: 'City View', field: 'viewType' as const, value: 'city' },
+                    { icon: 'mountain' as SoftIconName, label: 'Mountain', field: 'viewType' as const, value: 'mountain' as const },
+                    { icon: 'sea' as SoftIconName, label: 'Sea View', field: 'viewType' as const, value: 'sea' as const },
+                    { icon: 'tree' as SoftIconName, label: 'Lake / Forest', field: 'viewType' as const, value: 'park' as const },
+                    { icon: 'city' as SoftIconName, label: 'City View', field: 'viewType' as const, value: 'city' as const },
                     { icon: 'pool' as SoftIconName, label: 'Pool', field: 'hasPool' as const, value: true },
                     { icon: 'leaf' as SoftIconName, label: 'Garden', field: 'hasGarden' as const, value: true },
                     { icon: 'spa' as SoftIconName, label: 'Sauna', field: 'amenities' as const, value: 'sauna' },
@@ -37,8 +37,10 @@ const RentalQuickChips: React.FC<RentalQuickChipsProps> = ({ filters, handleFilt
                                         ? current.filter((a: string) => a !== chip.value)
                                         : [...current, chip.value as string]
                                     );
+                                } else if (chip.field === 'viewType') {
+                                    handleFilterChange('viewType', isActive ? 'any' : chip.value);
                                 } else {
-                                    handleFilterChange(chip.field, isActive ? (chip.field === 'viewType' ? 'any' : null) : chip.value);
+                                    handleFilterChange(chip.field, isActive ? null : chip.value);
                                 }
                             }}
                             className={`flex-shrink-0 inline-flex items-center gap-1 pl-1.5 pr-3 py-1 rounded-full text-xs font-semibold border transition-all whitespace-nowrap ${

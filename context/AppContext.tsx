@@ -1,6 +1,6 @@
 import React, { createContext, useReducer, useContext, Dispatch, useCallback, useEffect, useRef, useMemo } from 'react';
 import { returnAfterSignIn } from '@/src/app/router/returnAfterSignIn';
-import { User, Property, Conversation, AppState, AppAction, Filters, Message, AuthModalView, initialFilters, SearchPageState } from '../types';
+import { User, Property, Conversation, AppState, AppAction, Filters, Message, AuthModalView, SearchPageState } from '../types';
 import {
   checkAuth as apiCheckAuth,
   getMyData as apiGetMyData,
@@ -31,10 +31,7 @@ import { seedSavedLists, clearSavedLists } from '../src/features/saved';
 import { refreshResidenceViews } from '../src/features/developments';
 
 const initialSearchPageState: SearchPageState = {
-    filters: initialFilters,
-    activeFilters: initialFilters,
     mapBoundsJSON: null,
-    drawnBoundsJSON: null,
     // Mobile/tablet defaults to the map view so the first thing users see is the
     // map (e.g. when navigating in from the sidebar). They can toggle to List.
     mobileView: 'map',

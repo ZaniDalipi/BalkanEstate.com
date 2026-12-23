@@ -1,59 +1,13 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { type PropertyType } from '../config/propertyTypes';
-
-export interface IFilters {
-  query: string;
-  country: string;
-  listingType: 'any' | 'sale' | 'rent';
-  minPrice: number | null;
-  maxPrice: number | null;
-  beds: number | null;
-  baths: number | null;
-  livingRooms: number | null;
-  minSqft: number | null;
-  maxSqft: number | null;
-  sortBy: string;
-  sellerType: 'any' | 'agent' | 'private';
-  propertyType: 'any' | PropertyType;
-  // Advanced filters
-  minYearBuilt: number | null;
-  maxYearBuilt: number | null;
-  minParking: number | null;
-  furnishing: string;
-  heatingType: string;
-  condition: string;
-  viewType: string;
-  energyRating: string;
-  hasBalcony: boolean | null;
-  hasTerrace?: boolean | null;
-  hasBasement?: boolean | null;
-  hasGarden: boolean | null;
-  hasElevator: boolean | null;
-  hasSecurity: boolean | null;
-  hasAirConditioning: boolean | null;
-  hasPool: boolean | null;
-  petsAllowed: boolean | null;
-  minFloorNumber: number | null;
-  maxFloorNumber: number | null;
-  maxDistanceToCenter: number | null;
-  maxDistanceToSea: number | null;
-  maxDistanceToSchool: number | null;
-  maxDistanceToHospital: number | null;
-  amenities: string[];
-  /** Absent on searches saved before it existed; read as 'any'. */
-  constructionStatus?: 'any' | 'ready' | 'under-construction';
-  /** Absent on searches saved before it existed. */
-  minKitchens?: number | null;
-  /** Set by AI search: a listing with an unknown distance does not match a distance filter. */
-  requireKnownDistances?: boolean;
-  /** Most bedrooms; equal to `beds` for an exact count. Set by AI search. */
-  maxBeds?: number | null;
-}
+import type { SavedFilters } from '../modules/savedSearches/domain/savedFilters';
 
 export interface ISavedSearch extends Document {
   userId: mongoose.Types.ObjectId;
   name: string;
-  filters: IFilters;
+  /** As stored: read it through `modules/savedSearches`, which checks it. */
+  filters: SavedFilters;
+  /** The rules it was saved under; absent on searches from before version 2. */
+  criteriaVersion?: number;
   drawnBoundsJSON: string | null;
   lastAccessed: Date;
   seenPropertyIds: string[];
@@ -80,6 +34,9 @@ const SavedSearchSchema: Schema = new Schema(
     filters: {
       type: Schema.Types.Mixed,
       default: {},
+    },
+    criteriaVersion: {
+      type: Number,
     },
     drawnBoundsJSON: {
       type: String,

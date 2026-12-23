@@ -1,4 +1,5 @@
 import React from 'react';
+import { MoreMatchesNote } from '@/src/features/search/search.page';
 import { useTranslation } from 'react-i18next';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 import { PropertyCardSkeleton } from '@/src/features/property-details';
@@ -30,8 +31,8 @@ const VillaResultsBody: React.FC<VillaResultsBodyProps> = ({
 }) => {
     const { t } = useTranslation(['villas', 'search', 'common']);
     const {
-        outOfArea, filters, isQueryUnmatched, fallbackLocation, handleResetFilters, isTextRelaxed, isLoading, error,
-        handleSearch, listProperties, setHoveredPropertyId,
+        outOfArea, filters, isQueryUnmatched, fallbackLocation, handleResetFilters, isTextRelaxed, isLoading, isError, retry,
+        listProperties, matchCount, setHoveredPropertyId,
     } = search;
 
     return (
@@ -82,10 +83,10 @@ const VillaResultsBody: React.FC<VillaResultsBodyProps> = ({
                             {[...Array(6)].map((_, i) => <PropertyCardSkeleton key={i} index={i} />)}
                         </div>
                     </>
-                ) : error ? (
+                ) : isError && listProperties.length === 0 ? (
                     <div className="text-center py-12">
-                        <p className="text-sm text-red-400 mb-2">{error}</p>
-                        <button onClick={handleSearch} className="text-sm text-[var(--color-primary)] hover:underline">
+                        <p className="text-sm text-red-400 mb-2" role="alert">{t('villas:fetchError', 'Failed to fetch villas')}</p>
+                        <button onClick={() => void retry()} className="text-sm text-[var(--color-primary)] hover:underline min-h-[44px] px-4">
                             {t('common:tryAgain')}
                         </button>
                     </div>
@@ -123,6 +124,7 @@ const VillaResultsBody: React.FC<VillaResultsBodyProps> = ({
                         hero={hero}
                     />
                 )}
+                {!isLoading && listProperties.length > 0 && visibleCount >= listProperties.length && <MoreMatchesNote shown={listProperties.length} total={matchCount} />}
                 <div className="mt-8 overflow-x-hidden">
                     <Footer contained />
                 </div>

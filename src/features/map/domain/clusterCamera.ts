@@ -35,6 +35,9 @@ export interface BoundsLiteral {
 /** Google's world is 256px square at zoom 0; every zoom level doubles it. */
 export const WORLD_SIZE = 256;
 
+/** Room kept around a cluster's listings when the camera frames them, in px. */
+export const CLUSTER_FIT_PADDING = 72;
+
 /** Mercator is undefined at the poles — Google clamps here. */
 const MAX_LATITUDE = 85.05112878;
 

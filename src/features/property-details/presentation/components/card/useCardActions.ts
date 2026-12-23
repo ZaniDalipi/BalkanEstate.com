@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
 import { useAppContext } from '@/context/AppContext';
 import { BALKAN_COUNTRIES } from '@/constants/countries';
-import { navigate } from '@/src/app/router/navigation';
-import { paths } from '@/src/app/router/paths';
+import { openSearch } from '@/src/features/search';
 import { openPropertyPage } from './openPropertyPage';
 import { useSaveHomeAction } from './useSaveHomeAction';
 
@@ -19,9 +18,9 @@ type ShowToast = (message: string, type: 'success' | 'error') => void;
  */
 export function useCardActions(property: Property, showToast?: ShowToast) {
   const { t } = useTranslation();
-  const { state, dispatch, updateSearchPageState } = useAppContext();
-  const latest = useRef({ state, updateSearchPageState });
-  latest.current = { state, updateSearchPageState };
+  const { state, dispatch } = useAppContext();
+  const latest = useRef({ state });
+  latest.current = { state };
 
   const onCardClick = useCallback((e: React.MouseEvent | React.KeyboardEvent) => {
     e.stopPropagation();
@@ -47,11 +46,8 @@ export function useCardActions(property: Property, showToast?: ShowToast) {
     e.stopPropagation();
     const country = Object.keys(BALKAN_COUNTRIES).find(
       key => BALKAN_COUNTRIES[key].name.toLowerCase() === property.country.toLowerCase(),
-    ) || '';
-    const query = type === 'city' ? property.city : '';
-    const filters = { ...latest.current.state.searchPageState.filters, query, country };
-    latest.current.updateSearchPageState({ filters, activeFilters: filters });
-    navigate(type === 'city' ? paths.search({ city: property.city, country }) : paths.search({ country }), { direction: 'back' });
+    ) ?? 'any';
+    openSearch({ query: type === 'city' ? property.city : '', country }, { direction: 'back' });
   }, [property.city, property.country]);
 
   const onContextMenu = useCallback((e: React.MouseEvent) => e.stopPropagation(), []);

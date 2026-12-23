@@ -30,6 +30,8 @@ export interface PropertyListProps {
   fallbackLocation?: string | null;
   /** True when the typed text matched nothing and the map view is answering. */
   isTextRelaxed?: boolean;
+  /** Every match the list stands for; more than `properties` when the area is crowded. */
+  matchCount?: number;
   /** Set when nothing was in the searched area: which rule chose the listings from elsewhere. */
   outOfArea?: OutOfAreaKind | null;
   /** True when the typed text matched no listing at all. */

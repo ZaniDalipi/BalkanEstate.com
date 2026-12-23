@@ -13,7 +13,7 @@ interface RentalFiltersSheetProps {
 /** The full-screen filter sheet on phones and tablets. */
 const RentalFiltersSheet: React.FC<RentalFiltersSheetProps> = ({ search, onClose }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
-    const { filters, handleFilterChange, handleSearch, handleResetFilters, handleSaveSearchArea, isSaving } = search;
+    const { localFilters, handleLocalFilterChange, applySheet, handleResetFilters, handleSaveSearch, isSaving } = search;
 
     return (
         <>
@@ -30,11 +30,11 @@ const RentalFiltersSheet: React.FC<RentalFiltersSheetProps> = ({ search, onClose
                                 </Button>
                             </div>
                             <RentalFilters
-                                filters={filters}
-                                onFilterChange={handleFilterChange}
-                                onSearch={() => { handleSearch(); onClose(); }}
+                                filters={localFilters}
+                                onFilterChange={handleLocalFilterChange}
+                                onSearch={applySheet}
                                 onReset={handleResetFilters}
-                                onSaveSearch={handleSaveSearchArea}
+                                onSaveSearch={handleSaveSearch}
                                 isSaving={isSaving}
                             />
                         </div>

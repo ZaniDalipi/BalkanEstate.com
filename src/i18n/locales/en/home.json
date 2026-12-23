@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "BalkanEstate - Find Your Dream Property Across the Balkans",
-    "description": "Discover properties for sale and rent across 11 Balkan countries. AI-powered search, verified agents, and real-time listings in 10 languages."
+    "description": "Discover properties for sale and rent across 10 Balkan countries. Search in your own language and talk directly to local agents."
   },
   "hero": {
-    "badge": "The #1 Balkan Real Estate Platform",
+    "badge": "Real estate across the Balkans",
     "title": "Find Your",
     "titleHighlight": "Dream Home",
     "typewriterWord2": "Perfect Villa",
     "typewriterWord3": "Ideal Apartment",
     "typewriterWord4": "New Beginning",
     "titleEnd": "in the Balkans",
-    "subtitle": "Discover properties across 11 countries. AI-powered search, verified agents, and listings in 10 languages.",
-    "subtitleCount_one": "Discover {{count}} property across 11 countries. AI-powered search, verified agents, and listings in 10 languages.",
-    "subtitleCount_other": "Discover {{count}} properties across 11 countries. AI-powered search, verified agents, and listings in 10 languages.",
+    "subtitle": "Discover properties across 10 Balkan countries. Search in your own language and talk directly to local agents.",
+    "subtitleCount_one": "Discover {{count}} property across 10 Balkan countries. Search in your own language and talk directly to local agents.",
+    "subtitleCount_other": "Discover {{count}} properties across 10 Balkan countries. Search in your own language and talk directly to local agents.",
     "searchPlaceholder": "Search by city, neighborhood, or address...",
     "searchButton": "Search",
     "popularSearches": "Popular:",
@@ -24,7 +24,7 @@
   "stats": {
     "properties": "Active Listings",
     "countries": "Countries",
-    "agents": "Verified Agents",
+    "agents": "Agents",
     "languages": "Languages"
   },
   "quickAccess": {
@@ -95,9 +95,9 @@
     "subtitle": "Getting started is simple — whether you're buying, selling, or renting",
     "stepLabel": "Step",
     "step1Title": "Search & Discover",
-    "step1Desc": "Use our AI-powered search or filters to find properties that match your criteria across 11 Balkan countries.",
+    "step1Desc": "Use our AI-powered search or filters to find properties that match your criteria across 10 Balkan countries.",
     "step2Title": "Connect with Agents",
-    "step2Desc": "Message verified agents directly, schedule viewings, and get expert local guidance.",
+    "step2Desc": "Message agents directly, schedule viewings, and get expert local guidance.",
     "step3Title": "Close the Deal",
     "step3Desc": "Use our tools — mortgage calculator, property valuation, and guides — to make informed decisions.",
     "learnMore": "Learn More",
@@ -116,14 +116,14 @@
     "sellerSubtitle": "List your property and reach buyers across the Balkans. Get started in minutes.",
     "sellerButton": "List Your Property",
     "agentTitle": "Are You a Real Estate Agent?",
-    "agentSubtitle": "Join our network of verified agents. Get leads, manage listings, and grow your business.",
+    "agentSubtitle": "Join our network of agents across the Balkans. Get leads, manage listings, and grow your business.",
     "agentButton": "Join as Agent"
   },
   "news": {
     "badge": "Real Estate News",
     "title": "Latest from the",
     "titleHighlight": "Balkan Market",
-    "subtitle": "AI-curated real estate news from across the region. Click any article to read the full story from the original source.",
+    "subtitle": "Property news from across the region, gathered from local and international sources. Open any story to read it in full at the original source.",
     "readOriginal": "Read Original",
     "filterAll": "All",
     "noNews": "No news available for this country yet.",
@@ -147,35 +147,35 @@
     "explore": "Explore",
     "tabAll": "All",
     "feature_aiSearch_title": "AI-Powered Search",
-    "feature_aiSearch_desc": "Describe your dream property in natural language and let AI find perfect matches across 11 countries.",
+    "feature_aiSearch_desc": "Describe your dream property in natural language and let AI find perfect matches across 10 countries.",
     "feature_3dMap_title": "3D Interactive Map",
     "feature_3dMap_desc": "Explore listings on a 3D map with real-time sunlight, draw-to-search, and points of interest.",
     "feature_messaging_title": "Real-Time Messaging",
-    "feature_messaging_desc": "Chat directly with verified agents and sellers. Schedule viewings and negotiate in-app.",
+    "feature_messaging_desc": "Chat directly with agents and sellers. Schedule viewings and negotiate in-app.",
     "feature_valuation_title": "Property Valuation",
     "feature_valuation_desc": "AI-powered price estimates, market trends, neighbourhood scores, and investment ROI projections.",
     "feature_calculators_title": "Financial Calculators",
     "feature_calculators_desc": "Mortgage calculator, rent vs buy comparison, and investment ROI tools to make informed decisions.",
     "feature_promotions_title": "Listing Promotions",
-    "feature_promotions_desc": "Boost visibility with Highlight, Featured, or Premium tiers. Up to 5x more views.",
+    "feature_promotions_desc": "Boost visibility with Highlight, Featured, or Premium tiers. Your listing shows up higher and stands out in search results.",
     "feature_languages_title": "10 Languages",
-    "feature_languages_desc": "Browse the entire platform in your native language. Full support for all Balkan languages.",
+    "feature_languages_desc": "Browse the entire platform in your native language. English plus nine languages of the region.",
     "feature_profiles_title": "Agency & Agent Profiles",
     "feature_profiles_desc": "Join as independent agent or create an agency. Manage teams, coupons, and analytics."
   },
   "topAgents": {
-    "badge": "Top Agents of the Week",
+    "badge": "Top Agents",
     "title": "Meet Our Best Performing Agents",
-    "subtitle": "Ranked by sales, ratings, and client satisfaction this week",
+    "subtitle": "Ranked by client ratings, sales, active listings and reviews",
     "sold": "sold",
     "active": "active",
     "pts": "pts",
     "ptsToTop": "{{gap}} pts to #1"
   },
   "topAgencies": {
-    "badge": "Agencies of the Month",
+    "badge": "Top Agencies",
     "title": "Leading Real Estate Agencies",
-    "subtitle": "Top-performing agencies with the most listings, agents, and client trust",
+    "subtitle": "Ranked by listings, team size and years in business",
     "listings": "listings",
     "agents": "agents",
     "years": "yrs",
@@ -220,36 +220,6 @@
       "noArticlesPublishedYet": "No articles published yet",
       "checkBackSoonForExpert": "Check back soon for expert insights",
       "viewAllArticles": "View all articles"
-    },
-    "topAgentsSection": {
-      "howPointsAreCalculated": "How points are calculated",
-      "maxPossible180Pts": "Max possible: 180 pts",
-      "metrics": {
-        "rating": {
-          "label": "Client Rating",
-          "formula": "20 pts per ★",
-          "desc": "Each star your clients give you is worth 20 points. A perfect 5-star rating earns you 100 pts alone.",
-          "cap": "Max 100 pts"
-        },
-        "sales": {
-          "label": "Properties Sold",
-          "formula": "5 pts per sale",
-          "desc": "Every closed transaction adds 5 points. Close 10 sales and you max out this category.",
-          "cap": "Max 50 pts"
-        },
-        "active": {
-          "label": "Active Listings",
-          "formula": "2 pts per listing",
-          "desc": "An active portfolio signals you're in the market. Each live listing earns 2 points.",
-          "cap": "Max 20 pts"
-        },
-        "reviews": {
-          "label": "Client Reviews",
-          "formula": "1 pt per review",
-          "desc": "Volume of reviews shows trust. Every review you collect adds 1 point regardless of score.",
-          "cap": "Max 10 pts"
-        }
-      }
     },
     "recentlyViewedSection": {
       "scrollLeft": "Scroll left",

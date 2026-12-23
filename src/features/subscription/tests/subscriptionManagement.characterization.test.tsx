@@ -141,7 +141,7 @@ describe('SubscriptionManagement: no subscription', () => {
     reply('GET /subscriptions/current', { subscription: null });
     await showEmpty();
     expect(screen.getByText('management.upgradeListings')).toBeTruthy();
-    for (const b of ['250 Listings/Year', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month']) expect(screen.getByText(b)).toBeTruthy();
+    for (const b of ['{listingsLimit} listings per month', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month']) expect(screen.getByText(b)).toBeTruthy();
     expect(screen.getByText('management.viewPlans').closest('a')?.getAttribute('href')).toBe('/subscribe');
   });
 
@@ -221,13 +221,14 @@ describe('SubscriptionManagement: listing usage', () => {
     await waitFor(() => expect(remainingOf()).toBe('3'));
   });
 
-  it('a yearly plan counts active listings and offers no request button', async () => {
+  // Main (99fd66c2d) made every plan's limit monthly: a yearly plan counts this month's listings too.
+  it('a yearly plan counts the listings created this month and offers the request button near the limit', async () => {
     h.user = { ...SELLER, subscription: { listingsLimit: 10, listingsCreatedThisMonth: 9, activeListingsCount: 4 } };
     reply('GET /subscriptions/current', { subscription: sub({ productId: 'pro_yearly', price: 200 }) });
     await show();
-    expect(screen.getByText('management.listingLimitYearly')).toBeTruthy();
-    expect(remainingOf()).toBe('6');
-    expect(screen.queryByText('subscription:ui.subscriptionManagement.requestMoreListings')).toBeNull();
+    expect(screen.getByText('management.listingLimit')).toBeTruthy();
+    expect(remainingOf()).toBe('1');
+    expect(screen.getByText('subscription:ui.subscriptionManagement.requestMoreListings')).toBeTruthy();
   });
 
   it('at the limit it says so', async () => {

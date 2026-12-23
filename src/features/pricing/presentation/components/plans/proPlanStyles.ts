@@ -25,7 +25,7 @@ export const PRO_YEARLY_STYLE: ProPlanStyle = {
   buttonDisabled: 'bg-gray-200 text-gray-500 cursor-not-allowed shadow-none',
   fallbackDescription: 'Best value for serious sellers',
   fallbackFeatures: [
-    '250 listings per year',
+    '{listingsLimit} listings per month',
     '3 promo coupons/month',
     'Unlimited AI chat',
     'Unlimited saved searches',
@@ -46,7 +46,7 @@ export const PRO_MONTHLY_STYLE: ProPlanStyle = {
   buttonDisabled: 'bg-gray-200 text-gray-500 cursor-not-allowed border-2 border-gray-200 shadow-none',
   fallbackDescription: 'Great for getting started',
   fallbackFeatures: [
-    '20 listings per month',
+    '{listingsLimit} listings per month',
     '3 promo coupons/month',
     'Unlimited AI chat',
     'Unlimited saved searches',

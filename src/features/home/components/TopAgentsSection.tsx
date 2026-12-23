@@ -3,12 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { getTopAgents } from '@/src/features/agents';
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import { nameInitials } from '../utils/nameInitials';
 import type { Agent } from '@/src/shared/types';
-import { calcScore, getAchievementBadge, SCORING_METRIC_DEFS } from '@/src/features/agents';
+import { calcScore, getAchievementBadge } from '@/src/features/agents';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { HomeEyebrow } from './HomeEyebrow';
 
 const MEDAL = {
   0: {
@@ -42,48 +43,6 @@ const MEDAL = {
 
 const PODIUM_HEIGHTS = [280, 340, 240]; // visual positions: 2nd, 1st, 3rd
 const PODIUM_ORDER   = [1, 0, 2];       // data indices in visual left→right order
-
-// Fallback text for the home-page scoring panel (no i18n hook available at this level)
-const HOME_METRIC_LABELS: Record<string, { label: string; formula: string; desc: string; cap: string }> = {
-  rating:  { label: 'Client Rating',     formula: '20 pts per ★',    desc: 'Each star your clients give you is worth 20 points. A perfect 5-star rating earns you 100 pts alone.',  cap: 'Max 100 pts' },
-  sales:   { label: 'Properties Sold',   formula: '5 pts per sale',  desc: 'Every closed transaction adds 5 points. Close 10 sales and you max out this category.',                   cap: 'Max 50 pts'  },
-  active:  { label: 'Active Listings',   formula: '2 pts per listing', desc: 'An active portfolio signals you\'re in the market. Each live listing earns 2 points.',                 cap: 'Max 20 pts'  },
-  reviews: { label: 'Client Reviews',    formula: '1 pt per review',  desc: 'Volume of reviews shows trust. Every review you collect adds 1 point regardless of score.',              cap: 'Max 10 pts'  },
-};
-
-const ScoringPanel: React.FC = () => {
-  const { t } = useTranslation();
-  return (
-  <div style={{ maxWidth: '820px', margin: '2rem auto 0', padding: '0 1rem' }}>
-    <div style={{
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.4rem',
-    }}>
-      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0f172a', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-        <SoftIcon name="chart" className="inline-block w-4 h-4 mr-1.5 align-[-3px]" />{t('home:ui.topAgentsSection.howPointsAreCalculated', 'How points are calculated')}
-      </span>
-      <span style={{ fontSize: '0.65rem', fontWeight: 600, color: '#94a3b8', background: 'rgba(148,163,184,0.1)', borderRadius: '999px', padding: '2px 10px', border: '1px solid rgba(148,163,184,0.2)' }}>
-        {t('home:ui.topAgentsSection.maxPossible180Pts', 'Max possible: 180 pts')}
-      </span>
-    </div>
-
-    <div className="tas-scoring-grid" style={{ display: 'grid', gap: '0.65rem' }}>
-      {SCORING_METRIC_DEFS.map(m => {
-        const text = HOME_METRIC_LABELS[m.key];
-        return (
-          <div key={m.key} style={{ background: m.bg, border: `1px solid ${m.border}`, borderRadius: '16px', padding: '1rem 1rem 0.85rem', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '0.3rem' }}>
-            <SoftIcon name={m.icon} className="w-10 h-10" />
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0f172a' }}>{t(`home:ui.topAgentsSection.metrics.${m.key}.label`, text.label)}</span>
-            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: m.color, background: `${m.color}14`, borderRadius: '8px', padding: '2px 8px' }}>{t(`home:ui.topAgentsSection.metrics.${m.key}.formula`, text.formula)}</span>
-            <p style={{ fontSize: '0.63rem', color: '#64748b', lineHeight: 1.5, margin: '0.1rem 0 0.3rem' }}>{t(`home:ui.topAgentsSection.metrics.${m.key}.desc`, text.desc)}</p>
-            <span style={{ fontSize: '0.6rem', fontWeight: 700, color: m.color, background: `${m.color}12`, border: `1px solid ${m.color}25`, borderRadius: '999px', padding: '1px 9px' }}>{t(`home:ui.topAgentsSection.metrics.${m.key}.cap`, text.cap)}</span>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-);
-};
 
 /* ─── Single agent podium card ─── */
 const AgentPodiumCard: React.FC<{
@@ -199,8 +158,13 @@ const AgentPodiumCard: React.FC<{
               loading="eager"
             />
           ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <DefaultAvatar gender={agent.gender} seed={agent.id || agentName} avatarOptions={agent.avatarOptions} show3d />
+            // No photo: the agent's initials as plain text, not a generated avatar.
+            <div
+              aria-label={agentName}
+              role="img"
+              style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isChamp ? '1.6rem' : '1.25rem', fontWeight: 700, color: '#475569' }}
+            >
+              {nameInitials(agentName)}
             </div>
           )}
         </div>
@@ -361,28 +325,11 @@ const TopAgentsSection: React.FC = () => {
           0%, 100% { transform: translateX(-50%) translateY(0px); }
           50%       { transform: translateX(-50%) translateY(-5px); }
         }
-        .tas-scoring-grid {
-          grid-template-columns: repeat(4, 1fr);
-        }
-        @media (max-width: 640px) {
-          .tas-scoring-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
       `}</style>
 
       {/* Header */}
       <div style={{ maxWidth: '72rem', margin: '0 auto', textAlign: 'center', marginBottom: '2rem', padding: '0 1rem' }}>
-        <div style={{
-          display: 'inline-flex', alignItems: 'center', gap: '8px',
-          padding: '6px 16px', borderRadius: '20px',
-          background: 'rgba(255,215,0,0.12)', border: '1px solid rgba(255,215,0,0.25)',
-          marginBottom: '0.75rem',
-        }}>
-          <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#92710A', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-            {t('topAgents.badge', 'Top Agents of the Week')}
-          </span>
-        </div>
+        <HomeEyebrow>{t('topAgents.badge', 'Top Agents')}</HomeEyebrow>
 
         <h2 style={{
           fontSize: 'clamp(1.25rem, 4vw, 2.25rem)',
@@ -393,12 +340,9 @@ const TopAgentsSection: React.FC = () => {
         </h2>
 
         <p style={{ fontSize: 'clamp(0.8rem, 2vw, 0.95rem)', color: '#64748b', maxWidth: '500px', margin: '0 auto' }}>
-          {t('topAgents.subtitle', 'Ranked by sales, ratings, and client satisfaction this week')}
+          {t('topAgents.subtitle', 'Ranked by client ratings, sales, active listings and reviews')}
         </p>
       </div>
-
-      {/* Scoring explanation panel */}
-      <ScoringPanel />
 
       {/* Loading skeleton */}
       {isLoading && (

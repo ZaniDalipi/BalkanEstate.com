@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { HomeEyebrow } from './HomeEyebrow';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRealEstateNews, NewsItem } from '../hooks/useRealEstateNews';
@@ -235,9 +236,7 @@ const NewsSection: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-8 sm:mb-10"
         >
-          <span className="inline-block px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-100 text-emerald-700 mb-3 sm:mb-4">
-            {t('news.badge', 'Real Estate News')}
-          </span>
+          <HomeEyebrow>{t('news.badge', 'Real Estate News')}</HomeEyebrow>
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900">
             {t('news.title', 'Latest from the')}{' '}
             <span className="text-primary">
@@ -245,7 +244,7 @@ const NewsSection: React.FC = () => {
             </span>
           </h2>
           <p className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base text-slate-500 max-w-2xl mx-auto px-2">
-            {t('news.subtitle', 'AI-curated real estate news from across the region. Click any article to read the full story from the original source.')}
+            {t('news.subtitle', 'Property news from across the region, gathered from local and international sources. Open any story to read it in full at the original source.')}
           </p>
         </motion.div>
 

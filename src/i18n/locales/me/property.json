@@ -676,9 +676,8 @@
     "requested": "Zatraženo"
   },
   "source": {
-    "listedOn": "Objavljeno na {{source}}",
-    "viewOriginal": "Pogledaj na {{source}}",
-    "importedAt": "Uvezeno {{date}}"
+    "importedAt": "Uvezeno {{date}}",
+    "viewOriginalListing": "Pogledaj originalni oglas"
   },
   "imageViewer": {
     "annotate": {

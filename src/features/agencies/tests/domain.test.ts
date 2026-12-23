@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { agencyCreatedMessage, agencyForCreate, canSkipAgencyPayment, DEFAULT_CHECKOUT_PLAN, discountedPrice } from '../domain/agencyCheckout';
 import { isAgentCouponCode, mergePromotionCoupons, normalizeJoinCode, redeemErrorMessage, userAfterCouponRedeem } from '../domain/agencyCoupons';
-import { directoryLeaders, directoryTotals, isDirectorySort, rankBannerCss, rankMedal, sortAgencies } from '../domain/agencyDirectory';
+import { agencyRequest } from '../domain/agencySearch';
 import { editFormFromAgency, emptyEditForm, sanitizeEditForm, validateEditForm } from '../domain/agencyEditForm';
 import { firstHitPosition, geocodeQuery } from '../domain/agencyGeocode';
 import { DEFAULT_GRADIENT_CSS, GRADIENT_PRESETS, presetGradientCss, resolveGradientCss } from '../domain/agencyGradient';
@@ -153,32 +153,14 @@ describe('agency management', () => {
   });
 });
 
-describe('directory', () => {
-  const list = [
-    { name: 'Besa', totalProperties: 2, totalAgents: 9, yearsInBusiness: 1 },
-    { name: 'Alba', totalProperties: 40, totalAgents: 1, yearsInBusiness: 12 },
-  ];
-
-  it('sorts by each order without changing the input', () => {
-    expect(sortAgencies(list, 'properties')[0].name).toBe('Alba');
-    expect(sortAgencies(list, 'agents')[0].name).toBe('Besa');
-    expect(sortAgencies(list, 'years')[0].name).toBe('Alba');
-    expect(sortAgencies(list, 'name').map(a => a.name)).toEqual(['Alba', 'Besa']);
-    expect(list[0].name).toBe('Besa');
-    expect(isDirectorySort('agents')).toBe(true);
-    expect(isDirectorySort('price')).toBe(false);
+describe('directory request', () => {
+  it('asks for one page in the chosen order, with typed text and the featured switch', () => {
+    const params = agencyRequest({ q: '  Tirana ', show: 'featured', sort: 'agents' }, 2, 12);
+    expect(Object.fromEntries(params)).toEqual({ sort: 'agents', page: '2', limit: '12', search: 'Tirana', featured: 'true' });
   });
 
-  it('totals and leaders (zeros for an empty list)', () => {
-    expect(directoryTotals(list)).toEqual({ totalAgents: 10, totalProperties: 42 });
-    expect(directoryLeaders(list)).toEqual({ mostProperties: 40, mostAgents: 9, mostExperience: 12 });
-    expect(directoryLeaders([])).toEqual({ mostProperties: 0, mostAgents: 0, mostExperience: 0 });
-  });
-
-  it('medals and banners by rank', () => {
-    expect([0, 1, 2, 3].map(rankMedal)).toEqual(['medal1', 'medal2', 'medal3', null]);
-    expect(rankBannerCss(9)).toBe(rankBannerCss(20));
-    expect(rankBannerCss(0)).not.toBe(rankBannerCss(9));
+  it('leaves out empty text and the featured switch for every agency', () => {
+    expect(Object.fromEntries(agencyRequest({ q: ' ', show: 'all', sort: 'name' }, 1, 24))).toEqual({ sort: 'name', page: '1', limit: '24' });
   });
 });
 

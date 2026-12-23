@@ -58,7 +58,8 @@
   "example": {
     "label": "Shembull",
     "name": "Beograd, nën €400k",
-    "save": "Ruaj"
+    "save": "Ruaj",
+    "saveFailed": "Nuk mundëm ta ruajmë shembullin. Ju lutemi provoni përsëri."
   },
   "sort": {
     "newest": "Më të Rejat",
@@ -90,7 +91,11 @@
     "alertSettings": "Cilësimet e njoftimeve",
     "upgradeForAlerts": "Kaloni në plan më të lartë për njoftime",
     "emailAlerts": "Njoftime me email",
-    "frequency": "Frekuenca"
+    "frequency": "Frekuenca",
+    "loadFailed": "Nuk mundëm t'i ngarkojmë pronat e këtij kërkimi.",
+    "tryAgain": "Provo përsëri",
+    "showing": "Po shfaqen {{shown}} nga {{total}}",
+    "openSearch": "Hape këtë kërkim"
   },
   "favorites": {
     "badge": "Koleksioni juaj i të preferuarave",

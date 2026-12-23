@@ -339,7 +339,7 @@ const FeaturedSubscriptionCard: React.FC<FeaturedSubscriptionCardProps> = React.
             <div className="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-3">
               <p className="text-sm text-amber-800">
                 <SoftIcon name="lightbulb" className="inline-block w-5 h-5 mr-1 align-[-4px]" />
-                {t('agencies:featured.subscription.proTip', 'Pro Tip: Featured agencies get up to 5x more visibility and appear at the top of search results!')}
+                {t('agencies:featured.subscription.proTip', 'Pro Tip: Featured agencies get a featured badge and a place in the featured agencies showcase.')}
               </p>
             </div>
           </div>

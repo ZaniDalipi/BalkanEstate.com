@@ -4,7 +4,6 @@ import { isSavedHome, toggledHomes } from '../domain/savedHomes';
 import {
   markedSeen, replacedSearch, sortedSearches, toSavedSearch, withSearch, withoutSearch,
 } from '../domain/savedSearches';
-import { areaView, isInArea, parseSearchArea } from '../domain/searchArea';
 import { canUseSearchAlerts } from '../domain/searchAlerts';
 import { groupHomesByPlace } from '../domain/groupHomes';
 import { exampleSearch } from '../domain/exampleSearch';
@@ -77,37 +76,7 @@ describe('saved searches', () => {
   });
 });
 
-describe('search area', () => {
-  const area = { _southWest: { lat: 41, lng: 19 }, _northEast: { lat: 42, lng: 20 } };
-  const decode = (t: string) => t.replace(/&quot;/g, '"');
-
-  it('reads the area from JSON, encoded JSON or an object', () => {
-    expect(parseSearchArea(JSON.stringify(area), decode)).toEqual(area);
-    expect(parseSearchArea(JSON.stringify(area).replace(/"/g, '&quot;'), decode)).toEqual(area);
-    expect(parseSearchArea(area, decode)).toEqual(area);
-  });
-
-  it('gives null for nothing or broken data', () => {
-    for (const raw of [null, '', 'null', 'undefined', '{bad', '{"_southWest":{"lat":1}}', 42]) {
-      expect(parseSearchArea(raw, decode)).toBeNull();
-    }
-  });
-
-  it('tests points with the edges included, whichever corner came first', () => {
-    const flipped = { _southWest: area._northEast, _northEast: area._southWest };
-    expect(isInArea(area, 41.5, 19.5)).toBe(true);
-    expect(isInArea(area, 42, 20)).toBe(true);
-    expect(isInArea(flipped, 41.5, 19.5)).toBe(true);
-    expect(isInArea(area, 43, 19.5)).toBe(false);
-  });
-
-  it('centres the map on the area, one zoom level out', () => {
-    expect(areaView(area)).toEqual({ center: [41.5, 19.5], zoom: 8 });
-    expect(areaView({ _southWest: { lat: 41, lng: 19 }, _northEast: { lat: 41.01, lng: 19.01 } }).zoom).toBe(13);
-    expect(areaView({ _southWest: { lat: 30, lng: 10 }, _northEast: { lat: 40, lng: 20 } }).zoom).toBe(6);
-  });
-});
-
+// 'search area' retired: the server now finds a saved search's listings (main's /saved-searches/:id/listings).
 describe('search alerts', () => {
   it('needs a buyer plan or higher that is still running', () => {
     expect(canUseSearchAlerts(null)).toBe(false);

@@ -119,7 +119,7 @@
   "benefits": {
     "moneyBack": "Garancija povrata novca",
     "moneyBackDesc": "7 dana za mjesečnu, 30 dana za godišnju",
-    "moreViews": "3x više pregleda",
+    "moreViews": "Više pregleda",
     "moreViewsDesc": "Premium oglasi dobivaju veću vidljivost",
     "instantActivation": "Trenutna aktivacija",
     "instantActivationDesc": "Počnite prodavati odmah",
@@ -177,21 +177,21 @@
         "description": "Prioritet u pretrazi",
         "topOfSearch": "Vrh pretrage",
         "featuredBadge": "Oznaka istaknuto",
-        "visibility": "2x vidljivost"
+        "visibility": "Više vidljivosti od standardnog oglasa"
       },
       "highlight": {
         "title": "Naglašeno",
         "description": "Istaknite se",
         "featuredBenefits": "Prednosti istaknutog",
         "coloredHighlight": "Obojena pozadina",
-        "visibility": "3x vidljivost"
+        "visibility": "Više vidljivosti od standardnog oglasa"
       },
       "premium": {
         "title": "Premium",
         "description": "Istaknuto na početnoj",
         "highlightBenefits": "Prednosti naglašenog",
         "homepageCarousel": "Karusel na početnoj stranici",
-        "visibility": "5x vidljivost"
+        "visibility": "Naša najveća vidljivost"
       }
     }
   },
@@ -213,7 +213,7 @@
     "limitedAiInsights": "{{count}} uvida mjesečno",
     "unlimitedAiImageDescriptions": "Neograničeni AI opisi slika mjesečno",
     "limitedAiImageDescriptions": "{{count}} AI opisa slika mjesečno",
-    "unlimitedSavedSearches": "Neograničene spremljene pretrage mjesečno",
+    "unlimitedSavedSearches": "Neograničene spremljene pretrage",
     "limitedSavedSearches": "{{count}} spremljenih pretraga mjesečno",
     "specialAgencyPage": "Posebna stranica agencije s banerom i logotipom",
     "weekFreeAgencyFeaturing": "1 tjedan besplatnog isticanja agencije",
@@ -246,7 +246,7 @@
       "priorityInSearch": "Prioritet u rezultatima pretrage",
       "homepageCarousel": "Karusel agencija na početnoj stranici",
       "featuredBadge": "Oznaka istaknuto na profilu",
-      "boostedVisibility": "Pojačana vidljivost svuda (3x)",
+      "boostedVisibility": "Pojačana vidljivost svuda",
       "mapMarker": "Oznaka agencije na karti nekretnina"
     },
     "mapMarker": {

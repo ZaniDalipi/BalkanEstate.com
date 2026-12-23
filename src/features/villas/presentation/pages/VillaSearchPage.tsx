@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWarmMap } from '@/src/features/map';
 import Toast from '@/components/shared/Toast';
@@ -8,7 +8,10 @@ import { paths } from '@/src/app/router/paths';
 import {
     SEARCH_LIST_PANEL_ID, splitListPanelClass, useFilterShimmer, useListChromeFold, useListPages, useSplitPanels,
 } from '@/src/features/search';
-import { lowestCollectionPrice, lowestListedPrice, villaActiveFilterCount } from '../../domain/villaSearch';
+import type { Filters } from '@/types';
+import { lowestListedPrice } from '../../domain/villaSearch';
+import { villaFilterCount } from '../../domain/villaFilterCount';
+import { useVillaCollection } from '../flows/useVillaCollection';
 import { useVillaSearch } from '../hooks/useVillaSearch';
 import { useFirstLoadEntrance } from '../hooks/useFirstLoadEntrance';
 import { useMeasuredHeight } from '../hooks/useMeasuredHeight';
@@ -36,25 +39,29 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
     const floatingHeader = useMeasuredHeight<HTMLDivElement>(56);
     const search = useVillaSearch();
     const {
-        isLoading, filters, activeFilters, listingMode, mobileView, isMobile, isTablet, villaProperties, totalVillaCount,
-        listProperties, toast, setToast, handleDestinationSelect,
+        isLoading, filters, criteria, listingMode, mobileView, isMobile, isTablet, matchCount, localFilters,
+        listProperties, toast, setToast, handleDestinationSelect, isFiltersOpen, setIsFiltersOpen,
     } = search;
 
-    const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const fold = useListChromeFold();
     const animateCards = useFirstLoadEntrance(isLoading);
     // Keyed on the applied filters, not the boxes: a half-typed place name must not flash the placeholders.
-    const filtersKey = useMemo(() => JSON.stringify(activeFilters), [activeFilters]);
+    const filtersKey = useMemo(() => JSON.stringify(criteria), [criteria]);
     const { isSearchFiltering, animateFilteredCards } = useFilterShimmer(filtersKey, 600);
     const pages = useListPages(listProperties.length, filtersKey);
 
-    const activeFilterCount = useMemo(() => villaActiveFilterCount(filters, listingMode), [filters, listingMode]);
-    const minResultPrice = useMemo(() => lowestListedPrice(listProperties), [listProperties]);
-    // The hero shows the whole collection (the server's own count); the results bar shows the filtered one.
-    const collectionMinPrice = useMemo(() => lowestCollectionPrice(villaProperties), [villaProperties]);
+    const activeFilterCount = villaFilterCount(filters);
+    const sheetFilterCount = villaFilterCount(localFilters);
+    // Only known once every match is listed.
+    const minResultPrice = useMemo(
+        () => (matchCount > listProperties.length ? null : lowestListedPrice(listProperties)),
+        [listProperties, matchCount],
+    );
+    // The hero shows the whole collection; the results bar shows the filtered one.
+    const collection = useVillaCollection();
     const hero = {
-        count: totalVillaCount || villaProperties.length,
-        minPrice: collectionMinPrice,
+        count: collection?.count ?? 0,
+        minPrice: collection?.minPrice ?? null,
         isNightly: listingMode === 'rent',
         activeQuery: filters.query ?? '',
         onDestinationClick: handleDestinationSelect,
@@ -68,9 +75,10 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
     const mapProps = {
         // The same set the list is drawn from, so a search never lists villas over a map with no pins.
         properties: search.mapProperties,
+        clusters: search.mapClusters,
         onMapMove: search.handleMapMove,
         userLocation: search.userLocation,
-        onSaveSearch: search.handleSaveSearchArea,
+        onSaveSearch: search.handleSaveSearch,
         isSaving: search.isSaving,
         isAuthenticated: search.isAuthenticated,
         mapBounds: search.mapBounds,
@@ -87,14 +95,14 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
         hoveredPropertyId: search.hoveredPropertyId,
     };
 
-    const statusOptionLabels: StatusOptionLabels = {
+    const statusLabelsFor = (market: Filters['listingType']): StatusOptionLabels => ({
         available: t('villas:filters.statusAvailable', 'Available'),
         closed:
-            listingMode === 'rent' ? t('villas:filters.statusRented', 'Rented')
-            : listingMode === 'sale' ? t('villas:filters.statusSold', 'Sold')
+            market === 'rent' ? t('villas:filters.statusRented', 'Rented')
+            : market === 'sale' ? t('villas:filters.statusSold', 'Sold')
             : t('villas:filters.statusSoldOrRented', 'Sold & rented'),
         all: t('villas:filters.statusBoth', 'Both'),
-    };
+    });
 
     return (
         <div className="relative flex h-full w-full flex-col lg:flex-row">
@@ -150,7 +158,7 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
                             search={search}
                             minResultPrice={minResultPrice}
                             hasActiveFilters={activeFilterCount > 0}
-                            statusOptionLabels={statusOptionLabels}
+                            statusOptionLabels={statusLabelsFor(listingMode)}
                         />
                         <VillaResultsBody
                             search={search}
@@ -185,8 +193,8 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
             {(isMobile || isTablet) && isFiltersOpen && (
                 <VillaFiltersSheet
                     search={search}
-                    activeFilterCount={activeFilterCount}
-                    statusOptionLabels={statusOptionLabels}
+                    activeFilterCount={sheetFilterCount}
+                    statusOptionLabels={statusLabelsFor(localFilters.listingType)}
                     onClose={() => setIsFiltersOpen(false)}
                 />
             )}

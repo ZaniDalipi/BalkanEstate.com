@@ -4,15 +4,19 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { getMyListings, getProperties, getPropertiesBySellerId, getProperty } from './data/propertyApi';
+export { getMapClusters, getMyListings, getProperties, getPropertiesBySellerId, getProperty } from './data/propertyApi';
+export type { MapClustersAnswer } from './data/propertyApi';
 export { getSearchListings } from './data/searchListingsApi';
 export type { SearchListingsQuery } from './data/searchListingsApi';
 export { propertyKeys } from './data/propertyKeys';
 export { transformBackendProperty } from './domain/propertyFromRecord';
 export type { PropertyRecord } from './domain/propertyRecord';
 export type { MyListingsCounts } from './domain/myListings';
-export { default as ExternalSourceBadge } from './presentation/components/ExternalSourceBadge';
-export { useClosedProperties } from './presentation/hooks/useClosedProperties';
+export { default as OriginalListingLink } from './presentation/components/OriginalListingLink';
+export { originalListingUrl } from './domain/originalListingUrl';
+export { mostSimilar, otherActive } from './domain/similarListings';
+export { useRelatedListings } from './presentation/hooks/useRelatedListings';
+export type { RelatedScope } from './presentation/hooks/useRelatedListings';
 export { useMyListings } from './presentation/hooks/useMyListings';
 export { useMyListingsInfinite } from './presentation/hooks/useMyListingsInfinite';
 export { useProperty } from './presentation/hooks/useProperty';

@@ -119,7 +119,7 @@
   "benefits": {
     "moneyBack": "Garancia e Kthimit të Parave",
     "moneyBackDesc": "7 ditë për mujore, 30 ditë për vjetore",
-    "moreViews": "3x Më Shumë Shikime",
+    "moreViews": "Më shumë shikime",
     "moreViewsDesc": "Listimet premium marrin më shumë ekspozim",
     "instantActivation": "Aktivizim i Menjëhershëm",
     "instantActivationDesc": "Filloni të shisni menjëherë",
@@ -177,21 +177,21 @@
         "description": "Prioritet në kërkim",
         "topOfSearch": "Në krye të kërkimit",
         "featuredBadge": "Distinktiv i veçantë",
-        "visibility": "2x dukshmëri"
+        "visibility": "Më shumë dukshmëri se një shpallje standarde"
       },
       "highlight": {
         "title": "I Theksuar",
         "description": "Dallohuni",
         "featuredBenefits": "Përfitimet e veçantë",
         "coloredHighlight": "Theksim me ngjyrë",
-        "visibility": "3x dukshmëri"
+        "visibility": "Më shumë dukshmëri se një shpallje standarde"
       },
       "premium": {
         "title": "Premium",
         "description": "Në faqen kryesore",
         "highlightBenefits": "Përfitimet e theksuar",
         "homepageCarousel": "Karusel në faqen kryesore",
-        "visibility": "5x dukshmëri"
+        "visibility": "Dukshmëria jonë më e lartë"
       }
     }
   },
@@ -218,7 +218,7 @@
     "limitedAiInsights": "{{count}} analiza në muaj",
     "unlimitedAiImageDescriptions": "Përshkrime imazhesh AI pa limit në muaj",
     "limitedAiImageDescriptions": "{{count}} përshkrime imazhesh AI në muaj",
-    "unlimitedSavedSearches": "Kërkime të ruajtura pa limit në muaj",
+    "unlimitedSavedSearches": "Kërkime të ruajtura pa limit",
     "limitedSavedSearches": "{{count}} kërkime të ruajtura në muaj",
     "specialAgencyPage": "Faqe speciale agjencisë me baner dhe logo",
     "weekFreeAgencyFeaturing": "1 javë falas veçim i agjencisë",
@@ -254,7 +254,7 @@
       "priorityInSearch": "Prioritet në rezultatet e kërkimit",
       "homepageCarousel": "Karusel i agjencive në faqen kryesore",
       "featuredBadge": "Distinktiv i veçantë në profil",
-      "boostedVisibility": "Dukshmëri e rritur kudo (3x)",
+      "boostedVisibility": "Dukshmëri e rritur kudo",
       "mapMarker": "Shënues i agjencisë në hartën e pronave"
     },
     "mapMarker": {

@@ -1,5 +1,7 @@
 import { Request, Response } from 'express';
 import { escapeRegex } from '../utils/escapeRegex';
+import { businessCounts, businessText } from '../modules/directory';
+import { pagingOf } from '../utils/paging';
 import BusinessListing, { BUSINESS_CATEGORIES, LISTING_TYPES } from '../models/BusinessListing';
 import { IUser } from '../models/User';
 import { uploadImage, deleteImage } from '../services/mediaService';
@@ -23,9 +25,7 @@ export const getBusinessListings = async (
   res: Response
 ): Promise<void> => {
   try {
-    const page = Math.max(1, parseInt(req.query.page as string) || 1);
-    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit as string) || 20));
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = pagingOf(req.query, 20, 50);
 
     // Build filter
     const filter: Record<string, any> = { isActive: true };
@@ -48,14 +48,13 @@ export const getBusinessListings = async (
     }
 
     // City filter
-    const city = req.query.city as string;
-    if (city) {
+    const { city, country } = req.query;
+    if (typeof city === 'string' && city) {
       filter.city = { $regex: new RegExp(`^${escapeRegex(city)}$`, 'i') };
     }
 
     // Country filter
-    const country = req.query.country as string;
-    if (country) {
+    if (typeof country === 'string' && country) {
       filter.country = { $regex: new RegExp(`^${escapeRegex(country)}$`, 'i') };
     }
 
@@ -66,29 +65,22 @@ export const getBusinessListings = async (
     }
 
     // Text search
-    const search = req.query.search as string;
-    if (search) {
-      const searchRegex = new RegExp(escapeRegex(search), 'i');
-      filter.$or = [
-        { name: searchRegex },
-        { description: searchRegex },
-        { services: searchRegex },
-      ];
-    }
+    Object.assign(filter, businessText(req.query.search));
 
-    const [listings, total] = await Promise.all([
+    const [listings, { total, ...counts }] = await Promise.all([
       BusinessListing.find(filter)
-        .sort({ isVerified: -1, views: -1, createdAt: -1 })
+        .sort({ isVerified: -1, views: -1, createdAt: -1, _id: -1 })
         .skip(skip)
         .limit(limit)
         .populate('owner', 'name avatarUrl avatarOptions gender')
         .lean(),
-      BusinessListing.countDocuments(filter),
+      businessCounts(filter),
     ]);
 
     res.status(200).json({
       listings: listings.map(transformLean),
       total,
+      counts,
       page,
       totalPages: Math.ceil(total / limit),
     });

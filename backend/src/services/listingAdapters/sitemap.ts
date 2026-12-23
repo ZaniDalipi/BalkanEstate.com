@@ -19,9 +19,6 @@ const LOCALE_RE = /^([a-z]{2}|[a-z]{2}-[a-z]{2})$/i;
  * kept (useful when the user pastes an agency-specific URL).
  */
 const SITEMAP_TIMEOUT = 8_000;
-const SITEMAP_MAX_TOTAL_URLS = 50_000;
-const SITEMAP_MAX_INDEX_CHILDREN = 60;
-const SITEMAP_RETURN_LIMIT = 5_000;
 
 const fetchTextWithBrowserUa = async (url: string): Promise<string | null> => {
   try {
@@ -50,7 +47,6 @@ const parseSitemapXml = (xml: string): { kind: 'index' | 'urlset'; locs: string[
   const re = /<loc>\s*([^<\s]+)\s*<\/loc>/gi;
   let match: RegExpExecArray | null;
   while ((match = re.exec(xml)) !== null) {
-    if (locs.length >= SITEMAP_MAX_TOTAL_URLS) break;
     locs.push(match[1].trim());
   }
   return { kind: isIndex ? 'index' : 'urlset', locs };
@@ -105,7 +101,6 @@ export const discoverSitemapUrls = async (pageUrl: string): Promise<{
   let usedSitemap = '';
 
   for (const sitemapUrl of candidates) {
-    if (allListingUrls.length >= SITEMAP_RETURN_LIMIT) break;
     const xml = await fetchTextWithBrowserUa(sitemapUrl);
     if (!xml || (!xml.includes('<urlset') && !xml.includes('<sitemapindex'))) continue;
     usedSitemap ||= sitemapUrl;
@@ -113,24 +108,21 @@ export const discoverSitemapUrls = async (pageUrl: string): Promise<{
     const parsed = parseSitemapXml(xml);
     if (parsed.kind === 'index') {
       // Visit child sitemaps. Prefer ones whose URL hints at listings/properties.
-      const ranked = parsed.locs
-        .slice(0, SITEMAP_MAX_INDEX_CHILDREN)
+      const ranked = [...parsed.locs]
         .sort((a, b) => {
           const score = (s: string) =>
             /(oglas|nekretnin|listing|propert|imovin|agency|agencij|stan|kuca|apartman|advert)/i.test(s) ? -1 : 0;
           return score(a) - score(b);
         });
       for (const childUrl of ranked) {
-        if (allListingUrls.length >= SITEMAP_RETURN_LIMIT) break;
-        const childXml = await fetchTextWithBrowserUa(childUrl);
+            const childXml = await fetchTextWithBrowserUa(childUrl);
         if (!childXml) continue;
         const child = parseSitemapXml(childXml);
         for (const loc of child.locs) {
           try {
             if (isListingLoc(loc)) allListingUrls.push(loc);
           } catch {/* ignore */}
-          if (allListingUrls.length >= SITEMAP_RETURN_LIMIT) break;
-        }
+              }
       }
     } else {
       // Direct urlset
@@ -138,8 +130,7 @@ export const discoverSitemapUrls = async (pageUrl: string): Promise<{
         try {
           if (isListingLoc(loc)) allListingUrls.push(loc);
         } catch {/* ignore */}
-        if (allListingUrls.length >= SITEMAP_RETURN_LIMIT) break;
-      }
+          }
     }
   }
 
@@ -157,6 +148,6 @@ export const discoverSitemapUrls = async (pageUrl: string): Promise<{
     filtered = scopeToSearchPath(unique, scopedPath);
   }
 
-  return { urls: filtered.slice(0, SITEMAP_RETURN_LIMIT), source: usedSitemap };
+  return { urls: filtered, source: usedSitemap };
 };
 

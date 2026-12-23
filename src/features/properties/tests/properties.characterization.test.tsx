@@ -32,7 +32,7 @@ vi.mock('@/src/infrastructure/realtime/socketService', () => {
 
 import {
   getProperties, getPropertiesBySellerId, getMyListings, getProperty, propertyKeys,
-  useClosedProperties, useProperty, useRealtimeProperties,
+  useProperty, useRealtimeProperties,
 } from '@/src/features/properties';
 
 type Sent = { method: string; path: string; params: URLSearchParams; raw: string };
@@ -85,7 +85,8 @@ describe('reading listings', () => {
       minSqft: 40, maxSqft: 120, sortBy: 'price_asc', sellerType: 'agent', propertyType: 'apartment',
       listingType: 'rent', minPricePerSqm: 0, maxPricePerSqm: 3000, maxDaysListed: 7, hasDiscount: true, hasPriceIncrease: true,
     };
-    await getProperties(filters, { limit: 3000, status: 'sold' });
+    // Main moved the status from its own option into the extra params; the request is the same.
+    await getProperties(filters, { limit: 3000, extra: { status: 'sold' } });
     expect([...sent[0].params.entries()]).toEqual([
       ['limit', '3000'], ['status', 'sold'], ['query', 'sea view'], ['minPrice', '50000'], ['maxPrice', '0'],
       ['beds', '2'], ['baths', '1'], ['livingRooms', '1'], ['minSqft', '40'], ['maxSqft', '120'],
@@ -147,31 +148,6 @@ describe('the detail query', () => {
     expect(result.current.isNotFound).toBe(false);
     expect(sent.filter(r => r.path === '/properties/missing')).toHaveLength(4);
   }, 20_000);
-});
-
-describe('sold and rented homes', () => {
-  it('asks only once enabled; "sale" asks for sold homes', async () => {
-    const client = newClient();
-    const { result, rerender } = renderHook(({ on }) => useClosedProperties(on, { listingType: 'sale' }), {
-      wrapper: wrapperFor(client), initialProps: { on: false },
-    });
-    expect(sent).toHaveLength(0);
-    expect(result.current.isLoadingClosed).toBe(false);
-    rerender({ on: true });
-    await waitFor(() => expect(result.current.closedProperties).toHaveLength(1));
-    expect(sent).toHaveLength(1);
-    expect(sent[0].params.get('status')).toBe('sold');
-    expect(sent[0].params.get('limit')).toBe('3000');
-    expect(sent[0].params.get('listingType')).toBe('sale');
-    expect(client.getQueryCache().find({ queryKey: ['properties', 'list', { filters: { status: 'closed', listingType: 'sale', propertyType: 'any' } }] })).toBeDefined();
-  });
-
-  it('"any" asks for sold and rented homes of one type', async () => {
-    const { result } = renderHook(() => useClosedProperties(true, { listingType: 'any', propertyType: 'luxury-villa' }), { wrapper: wrapperFor(newClient()) });
-    await waitFor(() => expect(result.current.closedProperties).toHaveLength(2));
-    expect(sent.map(r => r.params.get('status'))).toEqual(['sold', 'rented']);
-    expect(sent.every(r => r.params.get('propertyType') === 'luxury-villa' && !r.params.has('listingType'))).toBe(true);
-  });
 });
 
 describe('realtime updates', () => {

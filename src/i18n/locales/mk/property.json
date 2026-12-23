@@ -917,8 +917,7 @@
   },
   "viewDetails": "Види детали",
   "source": {
-    "viewOriginal": "Види на {{source}}",
-    "listedOn": "Објавено на {{source}}"
+    "viewOriginalListing": "Види го оригиналниот оглас"
   },
   "inquiry": {
     "nameRequired": "Името е задолжително",

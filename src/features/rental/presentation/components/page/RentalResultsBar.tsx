@@ -7,7 +7,7 @@ import type { RentalSearchState } from './rentalPageTypes';
 /** The bar the results scroll under: the count, the place chip, Reset and sort. */
 const RentalResultsBar: React.FC<{ search: RentalSearchState }> = ({ search }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
-    const { listProperties, isSearchingLocation, filters, handleResetFilters, handleSortChange } = search;
+    const { matchCount, isSearchingLocation, filters, handleResetFilters, handleSortChange } = search;
 
     return (
         <>
@@ -15,7 +15,7 @@ const RentalResultsBar: React.FC<{ search: RentalSearchState }> = ({ search }) =
             <div className="sticky top-0 bg-white z-[100] border-b border-neutral-200">
                 <div className="px-4 py-2.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                        <p className="text-xs text-neutral-500 font-semibold flex-shrink-0 whitespace-nowrap">{t('search:resultsFound', { count: listProperties.length })}</p>
+                        <p className="text-xs text-neutral-500 font-semibold flex-shrink-0 whitespace-nowrap">{t('search:resultsFound', { count: matchCount })}</p>
                         {isSearchingLocation && (
                             <span className="animate-spin rounded-full h-3 w-3 border-b-2 border-primary flex-shrink-0" aria-hidden="true" />
                         )}

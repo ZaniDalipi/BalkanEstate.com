@@ -36,7 +36,7 @@
         "benefits": {
           "topResults": "На врху резултата претраге",
           "badge": "Значка истакнутог",
-          "visibility": "2x повећање видљивости"
+          "visibility": "Више видљивости од стандардног огласа"
         }
       },
       "highlight": {
@@ -48,7 +48,7 @@
         "benefits": {
           "allFeatured": "Све погодности Истакнутог",
           "coloredBg": "Обојена позадина",
-          "visibility": "3x повећање видљивости"
+          "visibility": "Више видљивости од стандардног огласа"
         }
       },
       "premium": {
@@ -59,7 +59,7 @@
         "benefits": {
           "allHighlight": "Све погодности Истакнутог Бојом",
           "carousel": "Каруел на насловној страници",
-          "visibility": "5x повећање видљивости"
+          "visibility": "Наша највећа видљивост"
         }
       }
     },
@@ -205,7 +205,7 @@
     "perMonthPerAgent": "Месечно, по агенту",
     "perMonthLabel": "Месечно",
     "totalAvailable": "Укупно доступно",
-    "agencyPoolDesc": "Фонд од {{count}} огласа / годишње за агенцију",
+    "agencyPoolDesc": "Fond od {{count}} oglasa / mesečno za celu agenciju",
     "unlimitedSavedSearches": "Неограничене сачуване претраге",
     "savedSearchesCount": "Сачуваних претрага: {{count}}",
     "sharedPool": "Заједнички фонд агенције",
@@ -335,7 +335,7 @@
       "description": "Наставите да уживате у побољшаној видљивости и врхунској позицији у резултатима претраге.",
       "renewNow": "Обнови Сада"
     },
-    "visibilityTip": "Истакнуте агенције добијају до 5x већу видљивост и појављују се на врху резултата претраге!"
+    "visibilityTip": "Истакнуте агенције добијају значку и место у излогу истакнутих агенција."
   },
   "featuredDialog": {
     "title": "Претплата Истакнуте Агенције",
@@ -420,7 +420,7 @@
   "noSubscription": {
     "title": "Унапредите своје огласе",
     "subtitle": "Објављујте више огласа, повећајте видљивост и развијте посао",
-    "benefit1": "250 огласа/годишње",
+    "benefit1": "Više oglasa svakog meseca",
     "benefit2": "3 промотивна купона/месечно",
     "benefit3": "Неограничено AI ћаскање",
     "benefit4": "20 анализа/месечно",
@@ -443,6 +443,7 @@
     "year": "година"
   },
   "metrics": {
+    "listingsMonth": "Oglasi/Mesečno",
     "listings": "Огласи",
     "promoCoupons": "Купони"
   },

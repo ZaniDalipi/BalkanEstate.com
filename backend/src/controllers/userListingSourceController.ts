@@ -19,7 +19,7 @@ import {
 } from '../services/listingDetectorService';
 import { feedCoverage } from '../services/listingAttributes/feedCoverage';
 import { resolveId } from '../utils/idObfuscation';
-import { FEED_PREVIEW_MAX, FEED_SYNC_MAX, parseListingLimit } from '../utils/listingFetchLimit';
+import { parseListingLimit } from '../utils/listingFetchLimit';
 import { feedConfigOrRespond } from '../middleware/feedConfigValidation';
 import type { RawListing } from '../services/listingAdapters/types';
 
@@ -299,7 +299,7 @@ export const runNow = async (req: Request, res: Response): Promise<void> => {
 
   // Validate query params at the API boundary
   const fullRefresh = req.query.fullRefresh === 'true';
-  const parsedLimit = parseListingLimit(req.query.limit, FEED_SYNC_MAX);
+  const parsedLimit = parseListingLimit(req.query.limit);
   if (parsedLimit.ok === false) {
     res.status(400).json({ message: parsedLimit.error, code: 'INVALID_LIMIT' });
     return;
@@ -323,7 +323,7 @@ export const runNow = async (req: Request, res: Response): Promise<void> => {
  * Start fetching listings from the adapter, without saving anything. Answers
  * 202 with a job to poll; once done the job carries a previewId and the
  * display items so the user can review/select before importing.
- * Fetches the whole feed (every page) by default, up to FEED_PREVIEW_MAX;
+ * Fetches the whole feed (every page, every listing) by default;
  * `?limit=N` fetches a batch, `&newOnly=true` the next batch of listings not
  * imported yet.
  */
@@ -346,7 +346,7 @@ export const preview = async (req: Request, res: Response): Promise<void> => {
     return;
   }
 
-  const parsedLimit = parseListingLimit(req.query.limit, FEED_PREVIEW_MAX);
+  const parsedLimit = parseListingLimit(req.query.limit);
   if (parsedLimit.ok === false) {
     res.status(400).json({ message: parsedLimit.error, code: 'INVALID_LIMIT' });
     return;

@@ -4,6 +4,7 @@ import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/features/property-details';
 import { interleaveInFeedAds } from '@/features/promo';
 import { LIST_PAGE_SIZE as ITEMS_PER_PAGE } from '@/src/features/search';
+import { MoreMatchesNote } from '@/src/features/search/search.page';
 import Footer from '@/components/shared/Footer';
 import { SoftIcon } from '@/src/shared/illustrations';
 import AnimatedRentalCard from './AnimatedRentalCard';
@@ -29,8 +30,8 @@ const RentalResultsBody: React.FC<RentalResultsBodyProps> = ({
 }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
     const {
-        outOfArea, filters, isQueryUnmatched, fallbackLocation, handleResetFilters, isTextRelaxed, isLoading, error,
-        handleSearch, listProperties, setHoveredPropertyId,
+        outOfArea, filters, isQueryUnmatched, fallbackLocation, handleResetFilters, isTextRelaxed, isLoading, isError, retry,
+        listProperties, matchCount, setHoveredPropertyId,
     } = search;
 
     return (
@@ -67,10 +68,10 @@ const RentalResultsBody: React.FC<RentalResultsBodyProps> = ({
                         <PropertyCardSkeleton key={i} index={i} />
                     ))}
                 </div>
-            ) : error ? (
+            ) : isError && listProperties.length === 0 ? (
                 <div className="text-center py-12">
-                    <p className="text-sm text-red-400 mb-2">{error}</p>
-                    <button onClick={() => handleSearch()} className="text-sm text-blue-600 hover:underline">
+                    <p className="text-sm text-red-400 mb-2" role="alert">{t('rental:fetchError', 'Failed to fetch rental properties')}</p>
+                    <button onClick={() => void retry()} className="text-sm text-blue-600 hover:underline min-h-[44px] px-4">
                         {t('common:tryAgain')}
                     </button>
                 </div>
@@ -116,6 +117,7 @@ const RentalResultsBody: React.FC<RentalResultsBodyProps> = ({
                     )}
                 </>
             )}
+            {!isLoading && visibleCount >= listProperties.length && <MoreMatchesNote shown={listProperties.length} total={matchCount} />}
             {/* Footer - Integrated at bottom of property list */}
             <div className="mt-8 overflow-x-hidden">
                 <Footer contained />

@@ -12,6 +12,7 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { rememberSearch } from '@/src/features/search/data/lastSearch';
 
 const h = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -32,7 +33,6 @@ vi.mock('@/context/AppContext', () => ({
     state: {
       isAuthenticated: h.authed, currentUser: h.authed ? { id: 'u1' } : null,
       savedSearches: [], savedHomes: [], conversations: [],
-      searchPageState: { filters: { country: 'any', propertyType: 'any' } },
     },
   }),
 }));
@@ -86,6 +86,7 @@ const renderHome = async () => {
 };
 
 beforeEach(() => {
+  rememberSearch('');
   vi.clearAllMocks();
   h.authed = false;
   h.explorerShown = true;
@@ -132,7 +133,8 @@ describe('HomePage (characterization)', () => {
     act(() => h.categories!.onCategoryClick('apartment', 'rent'));
     expect(h.navigate).toHaveBeenLastCalledWith('/rentals', { direction: 'forward' });
     act(() => h.categories!.onCategoryClick('house', 'sale'));
-    expect(h.navigate).toHaveBeenLastCalledWith('/search', { direction: 'forward' });
+    // The tile's type is in the link, so it survives a reload.
+    expect(h.navigate).toHaveBeenLastCalledWith('/search?propertyType=house', { direction: 'forward' });
   });
 
   it('forwards the hero navigation unchanged', async () => {
@@ -153,7 +155,7 @@ describe('HomePage with the Balkan explorer', () => {
     expect(order.indexOf('explorer')).toBeLessThan(order.indexOf('ad-slot'));
   });
 
-  it('opens the explorer\'s results and resets stale search state to match them', async () => {
+  it('opens the explorer\'s results from the link alone', async () => {
     await renderHome();
     await waitFor(() => expect(h.explorer).not.toBeNull());
     act(() => h.explorer!.onNavigate('/search?country=albania&city=Tirana', {
@@ -161,10 +163,7 @@ describe('HomePage with the Balkan explorer', () => {
     }));
     expect(h.dispatch).toHaveBeenCalledWith({
       type: 'UPDATE_SEARCH_PAGE_STATE',
-      payload: expect.objectContaining({
-        filters: expect.objectContaining({ query: 'Tirana', country: 'albania', propertyType: 'any', listingType: 'sale' }),
-        mobileView: 'map', focusMapOnProperty: null,
-      }),
+      payload: { mobileView: 'map', focusMapOnProperty: null },
     });
     expect(h.navigate).toHaveBeenLastCalledWith('/search?country=albania&city=Tirana', { direction: 'forward' });
   });

@@ -290,7 +290,7 @@ async function seed10kListings() {
 
     log.info(`\n🚀 Starting to seed ${TOTAL_LISTINGS} properties...`);
     log.info(`📦 Batch size: ${BATCH_SIZE}`);
-    log.info(`📍 Locations: ${BALKAN_LOCATIONS.length} cities across 11 countries\n`);
+    log.info(`📍 Locations: ${BALKAN_LOCATIONS.length} cities across ${new Set(BALKAN_LOCATIONS.map((l) => l.country)).size} countries\n`);
 
     const startTime = Date.now();
     let totalCreated = 0;

@@ -1,42 +1,32 @@
 import React, { useMemo, useState } from 'react';
 import type { SavedSearch } from '@/types';
 import { useAppContext } from '@/context/AppContext';
-import { areaView } from '../../domain/searchArea';
 import { canUseSearchAlerts } from '../../domain/searchAlerts';
-import { useMarkSavedSearchSeen } from '../hooks/useSavedSearches';
+import type { SavedSearchCounts } from '../../data/savedApi';
 import { useSavedSearchActions } from '../hooks/useSavedSearchActions';
-import { useSearchMatches } from '../hooks/useSearchMatches';
 import SearchSummary from './accordion/SearchSummary';
 import SearchActions from './accordion/SearchActions';
-import SearchResults from './accordion/SearchResults';
+import SavedSearchResults from './results/SavedSearchResults';
 
 interface SavedSearchAccordionProps {
   search: SavedSearch;
-  onOpen: () => void;
+  /** Undefined while they are counted, or when that failed. */
+  counts: SavedSearchCounts | undefined;
+  isCounting: boolean;
 }
 
 /**
  * One saved search: its name, counts and actions; opened, it shows the area
- * on a map and the homes it finds, and records which of them were seen.
+ * on a map and the newest homes the server finds for it.
  */
-const SavedSearchAccordion: React.FC<SavedSearchAccordionProps> = ({ search, onOpen }) => {
-  const { state } = useAppContext();
-  const { isLoadingProperties, properties, currentUser } = state;
+const SavedSearchAccordion: React.FC<SavedSearchAccordionProps> = ({ search, counts, isCounting }) => {
+  const { state: { currentUser } } = useAppContext();
   const [isOpen, setIsOpen] = useState(false);
-  const [flyTarget, setFlyTarget] = useState<{ center: [number, number]; zoom: number } | null>(null);
-  const markSeen = useMarkSavedSearchSeen();
   const actions = useSavedSearchActions(search);
-  const { area, mapBounds, matching, newCount } = useSearchMatches(search, properties);
   const canUseAlerts = useMemo(() => canUseSearchAlerts(currentUser), [currentUser]);
 
-  const handleToggle = async () => {
-    if (!isOpen) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      // Opening marks every matching home as seen.
-      await markSeen(search.id, matching.map(p => p.id));
-      onOpen();
-      if (area) setFlyTarget(areaView(area));
-    }
+  const handleToggle = () => {
+    if (!isOpen) window.scrollTo({ top: 0, behavior: 'smooth' });
     setIsOpen(!isOpen);
   };
 
@@ -44,13 +34,14 @@ const SavedSearchAccordion: React.FC<SavedSearchAccordionProps> = ({ search, onO
     <div className="bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
       <div className="w-full p-4">
         <div className="flex items-start sm:items-center gap-3">
-          <button onClick={handleToggle} className="flex-1 min-w-0">
+          <button onClick={handleToggle} aria-expanded={isOpen} className="flex-1 min-w-0">
             <SearchSummary
               name={search.name}
               isRental={search.filters?.listingType === 'rent'}
               rename={actions.rename}
-              newCount={newCount}
-              count={isLoadingProperties || properties.length === 0 ? null : matching.length}
+              newCount={counts?.fresh ?? 0}
+              count={counts?.total}
+              isCounting={isCounting}
               isOpen={isOpen}
             />
           </button>
@@ -59,13 +50,9 @@ const SavedSearchAccordion: React.FC<SavedSearchAccordionProps> = ({ search, onO
       </div>
 
       {isOpen && (
-        <SearchResults
-          matching={matching}
-          mapBounds={mapBounds}
-          flyTarget={flyTarget}
-          onFlyComplete={() => setFlyTarget(null)}
-          isLoading={isLoadingProperties}
-        />
+        <div className="p-4 bg-neutral-50/70 border-t border-neutral-200 animate-fade-in">
+          <SavedSearchResults search={search} />
+        </div>
       )}
     </div>
   );

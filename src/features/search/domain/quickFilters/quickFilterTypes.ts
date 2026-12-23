@@ -1,5 +1,5 @@
 import type { Filters } from '@/src/shared/types';
-import { PROPERTY_TYPES } from '@/shared/types/property.types';
+import { PROPERTY_TYPES } from '@/src/shared/types/property.types';
 
 type PropertyTypeFilter = Filters['propertyType'];
 

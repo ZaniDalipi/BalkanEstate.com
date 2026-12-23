@@ -36,7 +36,7 @@
         "benefits": {
           "topResults": "În topul rezultatelor căutării",
           "badge": "Insignă de promovat",
-          "visibility": "2x creștere a vizibilității"
+          "visibility": "Mai multă vizibilitate decât un anunț standard"
         }
       },
       "highlight": {
@@ -48,7 +48,7 @@
         "benefits": {
           "allFeatured": "Toate beneficiile Promovat",
           "coloredBg": "Fundal colorat",
-          "visibility": "3x creștere a vizibilității"
+          "visibility": "Mai multă vizibilitate decât un anunț standard"
         }
       },
       "premium": {
@@ -59,7 +59,7 @@
         "benefits": {
           "allHighlight": "Toate beneficiile Evidențiat",
           "carousel": "Carusel pe pagina principală",
-          "visibility": "5x creștere a vizibilității"
+          "visibility": "Cea mai mare vizibilitate a noastră"
         }
       }
     },
@@ -205,7 +205,7 @@
     "perMonthPerAgent": "Pe lună, per agent",
     "perMonthLabel": "Pe lună",
     "totalAvailable": "Total disponibile",
-    "agencyPoolDesc": "Fond de {{count}} anunțuri / an pentru agenție",
+    "agencyPoolDesc": "Total de {{count}} anunțuri / lună pentru agenție",
     "unlimitedSavedSearches": "Căutări salvate nelimitate",
     "savedSearchesCount": "{{count}} căutări salvate",
     "sharedPool": "Fond comun al agenției",
@@ -335,7 +335,7 @@
       "description": "Continuați să vă bucurați de vizibilitate îmbunătățită și poziție de top în rezultatele căutării.",
       "renewNow": "Reînnoiți Acum"
     },
-    "visibilityTip": "Agențiile promovate primesc până la 5x mai multă vizibilitate și apar în topul rezultatelor căutării!"
+    "visibilityTip": "Agențiile recomandate primesc o insignă și un loc în vitrina agențiilor recomandate."
   },
   "featuredDialog": {
     "title": "Abonament Agenție Promovată",
@@ -420,7 +420,7 @@
   "noSubscription": {
     "title": "Îmbunătățește-ți anunțurile",
     "subtitle": "Publică mai multe anunțuri, crește vizibilitatea și dezvoltă-ți afacerea",
-    "benefit1": "250 de anunțuri/an",
+    "benefit1": "Mai multe anunțuri în fiecare lună",
     "benefit2": "3 cupoane promoționale/lună",
     "benefit3": "Chat AI nelimitat",
     "benefit4": "20 analize/lună",
@@ -443,6 +443,7 @@
     "year": "an"
   },
   "metrics": {
+    "listingsMonth": "Anunțuri/Lună",
     "listings": "Anunțuri",
     "promoCoupons": "Cupoane"
   },

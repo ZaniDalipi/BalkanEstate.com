@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { BATH_STEPS, BED_STEPS } from '../../../domain/villaFilterOptions';
 import type { VillaFilterControls } from '../../hooks/filters/useVillaFilterControls';
 import ViewTypeChips from './ViewTypeChips';
@@ -45,9 +45,7 @@ const VillaFiltersCompact: React.FC<Props> = ({ c, onReset, onSaveSearch, isSavi
         aria-label={t('villas:filters.country', 'Country')}
       >
         <option value="any">{t('villas:filters.allCountries', 'All')}</option>
-        {BALKAN_LOCATIONS.map(country => (
-          <option key={country.code} value={country.name}>{country.name}</option>
-        ))}
+        {Object.entries(BALKAN_COUNTRIES).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
       </select>
 
       {(['minPrice', 'maxPrice'] as const).map(key => (

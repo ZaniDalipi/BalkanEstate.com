@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { escapeRegex } from '../utils/escapeRegex';
+import { agencyText, ranksAgencies, searchAgencies } from '../modules/directory';
 import Agency from '../models/Agency';
 import User, { IUser } from '../models/User';
 import Agent from '../models/Agent';
@@ -448,16 +449,7 @@ export const getAgencies = async (
 
     // Universal search - searches across multiple fields
     if (search && typeof search === 'string' && search.trim()) {
-      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
-      filter.$or = [
-        { name: searchRegex },
-        { city: searchRegex },
-        { country: searchRegex },
-        { address: searchRegex },
-        { description: searchRegex },
-        { specialties: { $elemMatch: { $regex: searchRegex } } },
-        { type: searchRegex },
-      ];
+      Object.assign(filter, agencyText(search));
       agencyLogger.info(`🔍 Universal search for agencies: "${search}"`);
     } else {
       // Legacy individual field filters (for backward compatibility)
@@ -500,15 +492,19 @@ export const getAgencies = async (
 
     agencyLogger.info(`📄 Fetching agencies: page ${pageNum}, limit ${limitNum}, skip ${skip}`);
 
-    // Get agencies sorted by rotation order for featured ones
-    const agencies = await Agency.find(filter)
+    // The directory page asks for an order; it is worked out over everything that matches.
+    const ranked = ranksAgencies(req.query.sort) ? await searchAgencies(req.query.sort, filter, skip, limitNum) : null;
+
+    const found = await Agency.find(ranked ? { _id: { $in: ranked.ids } } : filter)
       .populate('ownerId', 'name email phone avatarUrl avatarOptions gender')
       .populate('agents', 'name email phone avatarUrl avatarOptions gender role agencyName licenseNumber agentId city country stats.activeListings stats.totalSalesValue stats.propertiesSold stats.rating')
       .populate('admins', 'name email phone avatarUrl avatarOptions gender')
-      .sort({ score: -1, isFeatured: -1 })
-      .skip(skip)
+      .sort({ score: -1, isFeatured: -1, _id: -1 })
+      .skip(ranked ? 0 : skip)
       .limit(limitNum)
       .lean(); // Use lean() for better performance when we don't need document methods
+    const place = new Map(ranked?.ids.map((id, index) => [id, index]));
+    const agencies = ranked ? found.sort((a, b) => (place.get(String(a._id)) ?? 0) - (place.get(String(b._id)) ?? 0)) : found;
 
     // Import Property model at the top if not already imported
     const Property = (await import('../models/Property')).default;
@@ -536,12 +532,13 @@ export const getAgencies = async (
       return { ...agency, totalProperties, totalAgents: agency.agents?.length || 0 };
     });
 
-    const total = await Agency.countDocuments(filter);
+    const total = ranked ? ranked.total : await Agency.countDocuments(filter);
 
     agencyLogger.info(`✅ Found ${agencies.length} agencies out of ${total} total`);
 
     res.json({
       agencies: agenciesWithCounts,
+      ...(ranked ? { summary: ranked.summary } : {}),
       pagination: {
         page: pageNum,
         limit: limitNum,

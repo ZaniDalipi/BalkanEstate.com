@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Gjeni Agjentë Imobiliarë në Ballkan",
-    "description": "Shfletoni {{count}}+ agjentë të verifikuar në Serbi, Mal të Zi, Kroaci dhe Ballkan. Gjeni profesionistë të besuar për t'ju ndihmuar të blini ose shisni pronë."
+    "description": "Shfletoni {{count}}+ agjentë në Serbi, Mal të Zi, Kroaci dhe Ballkan. Gjeni profesionistë të besuar për t'ju ndihmuar të blini ose shisni pronë."
   },
   "loading": "Duke ngarkuar agjentët...",
   "hero": {
@@ -12,7 +12,7 @@
   },
   "search": {
     "title": "Gjeni Agjentin Tuaj Ideal",
-    "subtitle": "Kërkoni {{count}}+ profesionistë të verifikuar në Ballkan",
+    "subtitle": "Kërkoni {{count}}+ profesionistë në Ballkan",
     "tabs": {
       "location": "Vendndodhja",
       "name": "Emri i Agjentit",
@@ -146,6 +146,7 @@
     "beFirstAgency": "Bëhuni i pari që krijon një agjenci dhe prezanton pronat tuaja!",
     "createAgency": "Krijo Agjenci",
     "moreAgencies": "Më Shumë Agjenci",
+    "showMore": "Shfaq më shumë ({{count}})",
     "readyToGrow": "Gati të Zgjeroni Agjëncinë Tuaj?",
     "joinNetwork": "Bashkohuni me rrjetin tonë të agjencive të pasurive të paluajtshme dhe shfaquni para blerësve dhe qiramarrësve në të gjithë Ballkanin.",
     "createAgencyToday": "Krijoni Agjëncinë Tuaj Sot",
@@ -979,7 +980,7 @@
   },
   "seo": {
     "agentTitle": "{{name}} - Agjent i pasurive të paluajtshme në {{location}}",
-    "agentDescription": "{{name}} është agjent i verifikuar i pasurive të paluajtshme në {{location}} në BalkanEstateAI. {{sales}} prona të shitura, {{listings}} shpallje aktive. Kontaktoni sot."
+    "agentDescription": "{{name}} është agjent i pasurive të paluajtshme në {{location}} në BalkanEstateAI. {{sales}} prona të shitura, {{listings}} shpallje aktive. Kontaktoni sot."
   },
   "agencyCreation": {
     "steps": {

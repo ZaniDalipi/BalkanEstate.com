@@ -1,20 +1,20 @@
 {
   "seo": {
     "title": "BalkanEstate - Găsește Proprietatea Visurilor Tale în Balcani",
-    "description": "Descoperă proprietăți de vânzare și închiriere în 11 țări balcanice. Căutare AI, agenți verificați și anunțuri în 10 limbi."
+    "description": "Descoperă proprietăți de vânzare și închiriere în 10 țări balcanice. Caută în limba ta și vorbește direct cu agenți locali."
   },
   "hero": {
-    "badge": "Platforma #1 pentru Imobiliare în Balcani",
+    "badge": "Imobiliare în toți Balcanii",
     "title": "Găsește",
     "titleHighlight": "Casa Visurilor",
     "typewriterWord2": "Vila Perfectă",
     "typewriterWord3": "Apartamentul Ideal",
     "typewriterWord4": "Un Nou Început",
     "titleEnd": "în Balcani",
-    "subtitle": "Descoperă proprietăți în 11 țări. Căutare AI, agenți verificați și anunțuri în 10 limbi.",
-    "subtitleCount_one": "Descoperă {{count}} proprietate în 11 țări. Căutare AI, agenți verificați și anunțuri în 10 limbi.",
-    "subtitleCount_few": "Descoperă {{count}} proprietăți în 11 țări. Căutare AI, agenți verificați și anunțuri în 10 limbi.",
-    "subtitleCount_other": "Descoperă {{count}} de proprietăți în 11 țări. Căutare AI, agenți verificați și anunțuri în 10 limbi.",
+    "subtitle": "Descoperă proprietăți în 10 țări. Caută în limba ta și vorbește direct cu agenți locali.",
+    "subtitleCount_one": "Descoperă {{count}} proprietate în 10 țări. Caută în limba ta și vorbește direct cu agenți locali.",
+    "subtitleCount_few": "Descoperă {{count}} proprietăți în 10 țări. Caută în limba ta și vorbește direct cu agenți locali.",
+    "subtitleCount_other": "Descoperă {{count}} de proprietăți în 10 țări. Caută în limba ta și vorbește direct cu agenți locali.",
     "searchPlaceholder": "Caută după oraș, cartier sau adresă...",
     "searchButton": "Caută",
     "popularSearches": "Populare:",
@@ -25,7 +25,7 @@
   "stats": {
     "properties": "Anunțuri Active",
     "countries": "Țări",
-    "agents": "Agenți Verificați",
+    "agents": "Agenți",
     "languages": "Limbi"
   },
   "quickAccess": {
@@ -96,9 +96,9 @@
     "subtitle": "Începutul este simplu — fie că cumperi, vinzi sau închiriezi",
     "stepLabel": "Pasul",
     "step1Title": "Caută & Descoperă",
-    "step1Desc": "Folosește căutarea noastră AI sau filtrele pentru a găsi proprietăți în 11 țări balcanice.",
+    "step1Desc": "Folosește căutarea noastră AI sau filtrele pentru a găsi proprietăți în 10 țări balcanice.",
     "step2Title": "Conectează-te cu Agenții",
-    "step2Desc": "Trimite mesaje agenților verificați, programează vizionări și primește ghidare expertă.",
+    "step2Desc": "Trimite mesaje agenților, programează vizionări și primește ghidare expertă.",
     "step3Title": "Încheie Tranzacția",
     "step3Desc": "Folosește instrumentele noastre — calculator ipotecar, evaluare și ghiduri.",
     "learnMore": "Află Mai Multe",
@@ -117,14 +117,14 @@
     "sellerSubtitle": "Listează proprietatea și ajunge la cumpărători din Balcani.",
     "sellerButton": "Listează Proprietatea",
     "agentTitle": "Ești Agent Imobiliar?",
-    "agentSubtitle": "Alătură-te rețelei noastre de agenți verificați. Obține contacte și crește-ți afacerea.",
+    "agentSubtitle": "Alătură-te rețelei noastre de agenți. Obține contacte și crește-ți afacerea.",
     "agentButton": "Alătură-te ca Agent"
   },
   "news": {
     "badge": "Știri Imobiliare",
     "title": "Ultimele de pe",
     "titleHighlight": "Piața Balcanică",
-    "subtitle": "Știri imobiliare curate AI din întreaga regiune. Faceți clic pe orice articol pentru a citi povestea completă din sursa originală.",
+    "subtitle": "Știri imobiliare din întreaga regiune, adunate din surse locale și internaționale. Deschide orice articol pentru a-l citi integral la sursa originală.",
     "readOriginal": "Citește Originalul",
     "filterAll": "Toate",
     "noNews": "Nu sunt știri disponibile pentru această țară momentan.",
@@ -148,35 +148,35 @@
     "explore": "Explorează",
     "tabAll": "Toate",
     "feature_aiSearch_title": "Căutare AI",
-    "feature_aiSearch_desc": "Descrie proprietatea visurilor în limbaj natural și lasă AI să găsească potriviri perfecte în 11 țări.",
+    "feature_aiSearch_desc": "Descrie proprietatea visurilor în limbaj natural și lasă AI să găsească potriviri perfecte în 10 țări.",
     "feature_3dMap_title": "Hartă Interactivă 3D",
     "feature_3dMap_desc": "Explorează anunțuri pe o hartă 3D cu lumină solară în timp real, căutare prin desen și puncte de interes.",
     "feature_messaging_title": "Mesaje în Timp Real",
-    "feature_messaging_desc": "Conversează direct cu agenți și vânzători verificați. Programează vizionări și negociază în aplicație.",
+    "feature_messaging_desc": "Conversează direct cu agenți și vânzători. Programează vizionări și negociază în aplicație.",
     "feature_valuation_title": "Evaluare Proprietăți",
     "feature_valuation_desc": "Estimări AI ale prețurilor, tendințe de piață, scoruri de cartier și proiecții ROI.",
     "feature_calculators_title": "Calculatoare Financiare",
     "feature_calculators_desc": "Calculator ipotecar, comparație chirie vs cumpărare și instrumente ROI pentru decizii informate.",
     "feature_promotions_title": "Promovări Anunțuri",
-    "feature_promotions_desc": "Crește vizibilitatea cu nivelurile Highlight, Featured sau Premium. Până la 5x mai multe vizualizări.",
+    "feature_promotions_desc": "Crește vizibilitatea cu nivelurile Highlight, Featured sau Premium. Anunțul tău apare mai sus și iese în evidență în rezultatele căutării.",
     "feature_languages_title": "10 Limbi",
-    "feature_languages_desc": "Răsfoiește întreaga platformă în limba ta maternă. Suport complet pentru toate limbile balcanice.",
+    "feature_languages_desc": "Răsfoiește întreaga platformă în limba ta maternă. Engleză și nouă limbi din regiune.",
     "feature_profiles_title": "Profile Agenții & Agenți",
     "feature_profiles_desc": "Alătură-te ca agent independent sau creează o agenție. Gestionează echipe, cupoane și analitica."
   },
   "topAgents": {
-    "badge": "Cei Mai Buni Agenți ai Săptămânii",
+    "badge": "Cei Mai Buni Agenți",
     "title": "Cunoaște Cei Mai Performanți Agenți",
-    "subtitle": "Clasați după vânzări, evaluări și satisfacția clienților în această săptămână",
+    "subtitle": "Clasați după evaluările clienților, vânzări, anunțuri active și recenzii",
     "sold": "vândut",
     "active": "activ",
     "pts": "pct.",
     "ptsToTop": "{{gap}} pct. până la #1"
   },
   "topAgencies": {
-    "badge": "Agențiile Lunii",
+    "badge": "Agenții de Top",
     "title": "Agenții Imobiliare de Top",
-    "subtitle": "Agenții cu cele mai bune performanțe cu cele mai multe anunțuri, agenți și încrederea clienților",
+    "subtitle": "Clasate după anunțuri, mărimea echipei și anii de activitate",
     "listings": "anunțuri",
     "agents": "agenți",
     "years": "ani",
@@ -221,36 +221,6 @@
       "noArticlesPublishedYet": "Încă nu există articole publicate",
       "checkBackSoonForExpert": "Revino curând pentru analize de specialitate",
       "viewAllArticles": "Vezi toate articolele"
-    },
-    "topAgentsSection": {
-      "howPointsAreCalculated": "Cum se calculează punctele",
-      "maxPossible180Pts": "Maxim posibil: 180 puncte",
-      "metrics": {
-        "rating": {
-          "label": "Evaluarea clienților",
-          "formula": "20 puncte per ★",
-          "desc": "Fiecare stea primită de la clienți valorează 20 de puncte. Un rating perfect de 5 stele îți aduce singur 100 de puncte.",
-          "cap": "Max. 100 puncte"
-        },
-        "sales": {
-          "label": "Proprietăți vândute",
-          "formula": "5 puncte per vânzare",
-          "desc": "Fiecare tranzacție finalizată adaugă 5 puncte. Încheie 10 vânzări și atingi maximul la această categorie.",
-          "cap": "Max. 50 puncte"
-        },
-        "active": {
-          "label": "Anunțuri active",
-          "formula": "2 puncte per anunț",
-          "desc": "Un portofoliu activ arată că ești prezent pe piață. Fiecare anunț activ aduce 2 puncte.",
-          "cap": "Max. 20 puncte"
-        },
-        "reviews": {
-          "label": "Recenziile clienților",
-          "formula": "1 punct per recenzie",
-          "desc": "Numărul de recenzii arată încrederea. Fiecare recenzie adaugă 1 punct, indiferent de notă.",
-          "cap": "Max. 10 puncte"
-        }
-      }
     },
     "recentlyViewedSection": {
       "scrollLeft": "Derulează la stânga",

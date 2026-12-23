@@ -52,7 +52,8 @@ interface JsonFeedAdapterConfig {
   limit?: number;
 }
 
-const DEFAULT_MAX_PAGES = 200;
+/** No page cap: paging stops on the last page, a page with nothing new, or a loop. */
+const DEFAULT_MAX_PAGES = Number.POSITIVE_INFINITY;
 
 const withParams = (endpoint: string, params: Record<string, string | number>): string => {
   const u = new URL(endpoint);
@@ -158,6 +159,7 @@ export class JsonFeedAdapter implements SourceAdapter {
     const p = cfg.pagination;
     const out: RawListing[] = [];
     let cursor: string | undefined;
+    const usedCursors = new Set<string>();
     for (let i = 0; i < (p?.maxPages ?? DEFAULT_MAX_PAGES); i++) {
       const url = cursor && p?.cursorParam ? withParams(endpoint, { [p.cursorParam]: cursor }) : endpoint;
       const response = await httpGet<unknown>(url, this.requestOpts(cfg));
@@ -166,7 +168,8 @@ export class JsonFeedAdapter implements SourceAdapter {
       out.push(...toListings(items, out.length));
       if (limit && out.length >= limit) return out.slice(0, limit);
       const next = p?.cursorPath ? (queryFirst(response.data, p.cursorPath) as string | undefined) : undefined;
-      if (!next || next === cursor) break;
+      if (!next || usedCursors.has(next)) break;
+      usedCursors.add(next);
       cursor = next;
     }
     return out;

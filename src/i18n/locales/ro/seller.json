@@ -1073,19 +1073,25 @@
     },
     "marketInsightsAnimation": {
       "analyzingYourProperty": "Îți analizăm proprietatea...",
-      "whileOurAiWorksLearn": "În timp ce AI-ul nostru lucrează, află despre piața",
-      "realEstateMarket": "imobiliară",
       "avgPriceM": "Preț mediu/m²",
       "daysToSell": "Zile până la vânzare",
       "yoyGrowth": "Creștere anuală",
       "liveMarketDataPoweredBy": "Date de piață live cu AI • Actualizat",
-      "marketTrends": "Tendințe de piață",
       "timeOnMarket": "Timp pe piață",
       "proTip": "Sfat profesionist",
-      "successRate": "Rata de succes",
       "bestPractice": "Cea mai bună practică",
       "yearOverYear": "De la an la an",
-      "pricingStrategy": "Strategia de preț"
+      "pricingStrategy": "Strategia de preț",
+      "typeMarket": "Piață",
+      "typeTip": "Sfat",
+      "tipPhotos": "Fotografiile luminoase și clare ale fiecărei camere îi ajută pe cumpărători să-și imagineze locuința.",
+      "tipTour": "Un tur virtual sau o schiță a locuinței răspunde întrebărilor cumpărătorilor înainte să sune.",
+      "tipPricing": "Un preț apropiat de cel al locuințelor similare din zonă aduce de obicei solicitări mai devreme.",
+      "averagePriceIn": "Prețul mediu pe m² în {{city}}",
+      "averageDaysToSell": "Numărul mediu de zile în care un anunț rămâne pe piață în {{city}}",
+      "priceChangeYear": "Cum s-au schimbat prețurile în {{city}} în ultimul an",
+      "learnAboutCity": "Cât timp lucrează AI-ul, află despre piața imobiliară din {{city}}",
+      "whileAiWorksTips": "Cât timp lucrează AI-ul, iată câteva sfaturi pentru un anunț bun."
     },
     "roleSelector": {
       "promotionCoupons": "Cupoane de promovare",
@@ -1106,7 +1112,7 @@
     },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "De încredere pentru agențiile de top din Balcani",
-      "n11Countries50CitiesAi": "11 țări • 50+ orașe • căutare cu AI • anunțuri în 10 limbi"
+      "n11Countries50CitiesAi": "10 țări • căutare cu AI • anunțuri în 10 limbi"
     },
     "aiAnalyzingAnimation": {
       "claimYourDiscount": "Revendică-ți reducerea!",

@@ -71,7 +71,8 @@ export interface PublicListFilters {
 }
 
 export const listPublicDevelopments = async (
-  filters: PublicListFilters = {}
+  filters: PublicListFilters = {},
+  signal?: AbortSignal
 ): Promise<Paginated<Development>> => {
   const qs = new URLSearchParams();
   Object.entries(filters).forEach(([k, v]) => {
@@ -79,7 +80,8 @@ export const listPublicDevelopments = async (
   });
   const query = qs.toString();
   const raw = await apiRequest<{ developments: Development[]; total: number }>(
-    `${PUBLIC}${query ? `?${query}` : ''}`
+    `${PUBLIC}${query ? `?${query}` : ''}`,
+    { signal }
   );
   return { items: raw.developments ?? [], total: raw.total ?? 0 };
 };

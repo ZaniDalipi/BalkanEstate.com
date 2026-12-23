@@ -1,7 +1,7 @@
 import type { Property } from '@/src/shared/types';
 import type { PropertyPromotionTier } from '@/src/shared/types/property.types';
-import { validateActivePromotion, validateCoordinates } from '@/shared/utils/validation';
-import { haversineDistanceKm, type Coordinates } from '@/shared/geo';
+import { validateActivePromotion, validateCoordinates } from '@/src/shared/utils/validation';
+import { haversineDistanceKm, type Coordinates } from '@/src/shared/geo';
 
 /**
  * Nothing in the searched area: what is worth showing from elsewhere.

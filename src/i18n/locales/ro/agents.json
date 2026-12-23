@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Găsește agenți imobiliari în Balcani",
-    "description": "Explorează peste {{count}} agenți imobiliari verificați din Serbia, Muntenegru, Croația și Balcani. Găsește profesioniști de încredere care să te ajute să cumperi sau să vinzi o proprietate."
+    "description": "Explorează peste {{count}} agenți imobiliari din Serbia, Muntenegru, Croația și Balcani. Găsește profesioniști de încredere care să te ajute să cumperi sau să vinzi o proprietate."
   },
   "loading": "Se încarcă agenții...",
   "hero": {
@@ -12,7 +12,7 @@
   },
   "search": {
     "title": "Găsește agentul ideal",
-    "subtitle": "Caută printre peste {{count}} profesioniști verificați din Balcani",
+    "subtitle": "Caută printre peste {{count}} profesioniști din Balcani",
     "tabs": {
       "location": "Locație",
       "name": "Numele agentului",
@@ -146,6 +146,7 @@
     "beFirstAgency": "Fii primul care creează o agenție și își prezintă proprietățile!",
     "createAgency": "Creează agenție",
     "moreAgencies": "Mai multe agenții",
+    "showMore": "Arată mai multe ({{count}})",
     "readyToGrow": "Ești gata să-ți dezvolți agenția?",
     "joinNetwork": "Alătură-te rețelei noastre de agenții imobiliare și fii vizibil pentru cumpărători și chiriași din toți Balcanii. Prezintă-ți proprietățile, conectează-te cu cumpărători și extinde-ți acoperirea.",
     "createAgencyToday": "Creează-ți agenția astăzi",
@@ -980,7 +981,7 @@
   },
   "seo": {
     "agentTitle": "{{name}} - Agent imobiliar în {{location}}",
-    "agentDescription": "{{name}} este agent imobiliar verificat în {{location}} pe BalkanEstateAI. {{sales}} proprietăți vândute, {{listings}} anunțuri active. Contactează-l astăzi."
+    "agentDescription": "{{name}} este agent imobiliar în {{location}} pe BalkanEstateAI. {{sales}} proprietăți vândute, {{listings}} anunțuri active. Contactează-l astăzi."
   },
   "agencyCreation": {
     "steps": {

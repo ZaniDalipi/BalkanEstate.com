@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { Button } from '@/components/ui/liquid-glass-button';
 import { BATH_STEPS, BED_STEPS } from '../../../domain/villaFilterOptions';
 import type { VillaFilterControls } from '../../hooks/filters/useVillaFilterControls';
@@ -37,9 +37,7 @@ const VillaFiltersFull: React.FC<Props> = ({ c, onSearch, onReset, onSaveSearch,
           <label className={FULL_LABEL}>{t('villas:filters.country', 'Country')}</label>
           <select value={filters.country} onChange={(e) => onFilterChange('country', e.target.value)} className={FULL_SELECT}>
             <option value="any">{t('villas:filters.allCountries', 'All Countries')}</option>
-            {BALKAN_LOCATIONS.map(country => (
-              <option key={country.code} value={country.name}>{country.name}</option>
-            ))}
+            {Object.entries(BALKAN_COUNTRIES).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
           </select>
         </div>
         <div>

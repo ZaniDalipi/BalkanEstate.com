@@ -4,7 +4,7 @@ import { daysListed, listingAgeMessage } from '../domain/listingAge';
 import { propertySeoText } from '../domain/propertySeo';
 import { shareText } from '../domain/shareText';
 import { isBeforeToday, isRentedUntilInPast } from '../domain/rentalStatus';
-import { otherAgentListings } from '../domain/agentListings';
+import { otherActive } from '@/src/features/properties';
 
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 2, 22, 12);
@@ -73,11 +73,10 @@ describe('rented-until dates', () => {
 });
 
 describe("the agent's other listings", () => {
-  it('lists up to six other active listings of the same agent', () => {
-    const agentHome = home({ seller: { type: 'agent', name: 'A', phone: '' } });
+  // The server now answers with the agent's listings (useRelatedListings); the page keeps the other active ones.
+  it('lists up to six other active listings', () => {
     const others = Array.from({ length: 8 }, (_, i) => home({ id: `o${i}` }));
-    const all = [agentHome, ...others, home({ id: 'sold', status: 'sold' }), home({ id: 'x', sellerId: 'other' })];
-    expect(otherAgentListings(all, agentHome).map(p => p.id)).toEqual(['o0', 'o1', 'o2', 'o3', 'o4', 'o5']);
-    expect(otherAgentListings(all, home())).toEqual([]);
+    const all = [home(), ...others, home({ id: 'sold', status: 'sold' })];
+    expect(otherActive('p1', all, 6).map(p => p.id)).toEqual(['o0', 'o1', 'o2', 'o3', 'o4', 'o5']);
   });
 });

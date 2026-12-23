@@ -7,6 +7,8 @@ import HeroSection from './HeroSection';
 import en from '@/src/i18n/locales/en/home.json';
 import hr from '@/src/i18n/locales/hr/home.json';
 import ro from '@/src/i18n/locales/ro/home.json';
+import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { SUPPORTED_LANGUAGES } from '@/src/i18n/config';
 
 const h = vi.hoisted(() => ({ total: 55 as number | Error }));
 
@@ -60,5 +62,16 @@ describe('HeroSection subtitle', () => {
     expect(say('hr', 52)).toMatch(/^Otkrijte 52 nekretnine /);
     expect(say('hr', 55)).toMatch(/^Otkrijte 55 nekretnina /);
     expect(say('ro', 55)).toMatch(/^Descoperă 55 de proprietăți /);
+  });
+
+  it('names the real number of countries in every language', async () => {
+    const countries = String(Object.keys(BALKAN_COUNTRIES).length);
+    for (const { code } of SUPPORTED_LANGUAGES) {
+      const { default: home } = await import(`@/src/i18n/locales/${code}/home.json`);
+      for (const text of [home.hero.subtitle, home.seo.description]) {
+        expect(text, code).toContain(` ${countries} `);
+        expect(text, code).not.toMatch(/\b11\b/);
+      }
+    }
   });
 });

@@ -7,6 +7,7 @@ import { interleaveInFeedAds } from '@/src/features/promo';
 import type { OutOfAreaKind } from '../../../domain/outOfArea';
 import { ITEMS_PER_PAGE } from '../../hooks/property-list/usePagedResults';
 import AnimatedPropertyCard from './AnimatedPropertyCard';
+import MoreMatchesNote from '../MoreMatchesNote';
 import EmptyResults from './EmptyResults';
 import PropertyListStyles from './PropertyListStyles';
 
@@ -39,6 +40,8 @@ const Skeletons: React.FC<{ className: string; count: number }> = ({ className, 
 const ResultsGrid: React.FC<{
   variant: 'desktop' | 'phone';
   properties: Property[];
+  /** Every match the list stands for; more than `properties` when the area is crowded. */
+  matchCount: number;
   isLoading: boolean;
   visibleCount: number;
   isLoadingMore: boolean;
@@ -94,6 +97,7 @@ const ResultsGrid: React.FC<{
       ) : (
         <EmptyResults variant={p.variant} onResetFilters={p.onResetFilters} />
       )}
+      {!p.isLoading && p.visibleCount >= p.properties.length && <MoreMatchesNote shown={p.properties.length} total={p.matchCount} />}
       <div className="mt-8 overflow-x-hidden">
         <Footer contained />
       </div>

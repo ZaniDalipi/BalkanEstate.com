@@ -109,7 +109,8 @@ describe('upgrades', () => {
   it('turns offers into cards, enterprise with the agency features', () => {
     const cards = toUpgradeCards(upgradeOptions(subscriptionDetails(sub({ productId: 'buyer_monthly' }), plans, false, NOW), plans, true, { primaryRole: 'buyer' }), [product('agency_yearly', { listingsLimit: 500 })], null);
     expect(cards.map((c) => [c.key, c.isEnterprise, c.period])).toEqual([['pro_monthly', false, 'month'], ['pro_yearly', false, 'year'], ['agency_yearly', true, 'month']]);
-    expect(cards[2].features[0]).toBe('500 Active Listings');
+    // Listing numbers come from the product (main 99fd66c2d).
+    expect(cards[2].features[0]).toBe('500 listings per month');
     expect(cards[2].listingsLimit).toBe(500);
     expect(toUpgradeCards([{ key: 'x', plan: FREE_PLAN, pricing: { originalPrice: 1, discount: 0, finalPrice: -1, savings: '' } }], [], null)).toEqual([]);
   });
@@ -117,10 +118,11 @@ describe('upgrades', () => {
 
 describe('listing usage', () => {
   it('takes the first limit that is set and counts by period', () => {
-    expect(listingUsage({ listingsLimit: 10, listingsCreatedThisMonth: 8 }, null, 3, false)).toMatchObject({ limit: 10, used: 8, remaining: 2, barColor: 'bg-amber-500', canRequestMore: true });
-    expect(listingUsage(undefined, { listingsLimit: 40 }, 3, false).limit).toBe(40);
-    expect(listingUsage(undefined, null, 0, false).limit).toBe(30);
-    expect(listingUsage({ activeListingsCount: 5, listingsCreatedThisMonth: 9, listingsLimit: 5 }, null, 3, true)).toMatchObject({ used: 5, isOverLimit: true, barColor: 'bg-red-500', canRequestMore: false });
+    expect(listingUsage({ listingsLimit: 10, listingsCreatedThisMonth: 8 }, null, 3)).toMatchObject({ limit: 10, used: 8, remaining: 2, barColor: 'bg-amber-500', canRequestMore: true });
+    expect(listingUsage(undefined, { listingsLimit: 40 }, 3).limit).toBe(40);
+    expect(listingUsage(undefined, null, 0).limit).toBe(30);
+    // Every plan counts the listings created this month (main 99fd66c2d dropped the yearly count).
+    expect(listingUsage({ listingsCreatedThisMonth: 5, listingsLimit: 5 }, null, 3)).toMatchObject({ used: 5, isOverLimit: true, barColor: 'bg-red-500', canRequestMore: true });
   });
 });
 

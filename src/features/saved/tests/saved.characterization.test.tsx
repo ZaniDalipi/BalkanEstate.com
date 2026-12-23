@@ -64,6 +64,9 @@ beforeEach(() => {
     if (path === '/favorites' && method === 'GET') return json({ favorites: favorites.map(p => ({ propertyId: p })) });
     if (path === '/saved-searches' && method === 'GET') return json({ savedSearches: searches });
     if (path === '/saved-searches' && method === 'POST') return json({ savedSearch: backendSearch('s-new', 'From server') });
+    // Main's server-side matching: the per-search counts and one search's listings (harness: the new endpoints).
+    if (path === '/saved-searches/counts') return json({ counts: [] });
+    if (/^\/saved-searches\/[^/]+\/listings/.test(path)) return json({ properties: [], pagination: { total: 0 } });
     if (path === '/favorites/toggle') return failToggle ? json({ message: 'down' }, 500) : json({ success: true });
     if (path === '/conversations') return json({ conversations: [] });
     if (path === '/saved-agents') return json({ savedAgents: [] });
@@ -167,16 +170,19 @@ describe('saved searches', () => {
     expect(sent('PATCH', '/saved-searches/s1/access')[0].body).toEqual({ seenPropertyIds: [] });
   });
 
-  it('offers an example search when there are none, and adds it locally', async () => {
+  // Main saves the example on the server (it was only added locally), so its matches can be counted there.
+  it('offers an example search when there are none, and saves it on the server', async () => {
     searches = [];
     renderSignedIn(<SavedSearchesPage />);
     await waitFor(() => expect(loadRequests()).toHaveLength(2));
     const before = calls.length;
     fireEvent.click(await screen.findByRole('button', { name: /example/i }));
-    // The empty state goes and the example is listed under its name.
+    // The empty state goes and the saved search is listed under the name the server gives it.
     await waitFor(() => expect(screen.queryByText('empty.title')).toBeNull());
-    expect(screen.getAllByText('example.name').length).toBeGreaterThan(0);
-    expect(calls.slice(before).filter(c => c.path.startsWith('/saved-searches'))).toEqual([]);
+    expect(screen.getAllByText('From server').length).toBeGreaterThan(0);
+    const posted = calls.slice(before).filter(c => c.method === 'POST' && c.path === '/saved-searches');
+    expect(posted).toHaveLength(1);
+    expect(posted[0].body).toMatchObject({ name: 'example.name' });
   });
 
   it('forgets the searches at sign-out', async () => {

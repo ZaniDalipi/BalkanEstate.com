@@ -76,8 +76,8 @@ export const paths = {
   createAgencyPayment: () => '/create-agency/payment',
   createAgencyConfirm: () => '/create-agency/confirm',
 
-  businessDirectory: (tab?: BusinessDirectoryTab) =>
-    tab ? `/business-directory/${tab}` : '/business-directory',
+  businessDirectory: (tab?: BusinessDirectoryTab, query?: QueryInit) =>
+    withQuery(tab ? `/business-directory/${tab}` : '/business-directory', query),
   /** The create form; `type` preselects Business or Individual (e.g. "Offer your services" → individual). */
   businessListingNew: (type?: 'business' | 'individual') => withQuery('/business-directory/new', type ? { type } : undefined),
   businessListing: (slugOrId: string) => `/business-directory/${seg(slugOrId)}`,

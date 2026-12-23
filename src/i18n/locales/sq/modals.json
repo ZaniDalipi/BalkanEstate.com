@@ -34,7 +34,7 @@
         "subtitle": "Prioritet në kërkim",
         "feature1": "Në krye të kërkimit",
         "feature2": "Distinktiv i veçantë",
-        "feature3": "2x dukshmëri"
+        "feature3": "Më shumë dukshmëri se një shpallje standarde"
       },
       "highlight": {
         "title": "I Theksuar",
@@ -42,14 +42,14 @@
         "popular": "Popullor",
         "feature1": "Përfitimet e veçantë",
         "feature2": "Theksim me ngjyrë",
-        "feature3": "3x dukshmëri"
+        "feature3": "Më shumë dukshmëri se një shpallje standarde"
       },
       "premium": {
         "title": "Premium",
         "subtitle": "I veçantë në faqen kryesore",
         "feature1": "Përfitimet e theksuar",
         "feature2": "Karusel në faqen kryesore",
-        "feature3": "5x dukshmëri"
+        "feature3": "Dukshmëria jonë më e lartë"
       },
       "duration": "7-90 ditë",
       "howItWorks": "Si funksionon:",
@@ -72,7 +72,7 @@
     "playForDiscount": "Luaj për një Zbritje!",
     "messageDynamic": "Keni arritur kufirin e nivelit {{tierName}} prej {{limit}} shpalljesh aktive.",
     "draftSaved": "Mos u shqetësoni! Shpallja juaj u ruajt si draft.",
-    "gameDescription": "Luani një lojë të shpejtë për të fituar zbritje në abonimin Pro. Deri në 250 shpallje + promovime!",
+    "gameDescription": "Luani një lojë të shpejtë për të fituar zbritje në abonimin Pro: më shumë shpallje dhe promovime!",
     "maybeLater": "Ndoshta më vonë",
     "draftNote": "Drafti juaj do t'ju presë kur të ktheheni.",
     "messageMonthly": "Keni përdorur të gjitha {{limit}} shpalljet e planit {{tierName}} këtë muaj.",

@@ -71,7 +71,7 @@
       },
       "agents": {
         "name": "Agenți",
-        "desc": "Găsește agenți imobiliari verificați"
+        "desc": "Găsește agenți imobiliari"
       },
       "agencies": {
         "name": "Agenții",
@@ -426,44 +426,39 @@
       },
       "highlight": {
         "title": "Evidențiat",
-        "price": "€10 / 7 zile",
         "features": {
           "border": "Margine evidențiată albastră",
           "position": "Clasament mai bun în căutare",
-          "views": "De 2 ori mai multe vizualizări",
+          "views": "Mai multă vizibilitate decât un anunț standard",
           "badge": "Insignă evidențiere"
         }
       },
       "featured": {
         "title": "Recomandat",
-        "price": "€15 / 7 zile",
         "features": {
           "border": "Margine aurie și strălucire",
           "position": "În vârful rezultatelor de căutare",
-          "views": "De 3 ori mai multe vizualizări",
+          "views": "Mai multă vizibilitate decât un anunț standard",
           "badge": "Insignă recomandat",
           "homepage": "Vizibilitate pe pagina principală"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25 / 7 zile",
-        "popular": "CEL MAI POPULAR",
         "features": {
           "border": "Efect de flăcări premium",
           "position": "Poziționare prioritară",
-          "views": "De 5 ori mai multe vizualizări",
+          "views": "Cea mai mare vizibilitate a noastră",
           "badge": "Insignă premium cu flăcări",
-          "homepage": "Recomandat pe pagina principală",
-          "social": "Promovare pe rețelele sociale"
+          "homepage": "Recomandat pe pagina principală"
         }
       }
     },
     "benefits": {
       "title": "De Ce să Promovați Anunțul?",
       "faster": {
-        "title": "Vindeți Mai Rapid",
-        "desc": "Anunțurile promovate se vând în medie cu 60% mai rapid decât anunțurile standard"
+        "title": "Fii Observat Mai Repede",
+        "desc": "Anunțurile promovate sunt printre primele pe care cumpărătorii le văd în căutare"
       },
       "visibility": {
         "title": "Vizibilitate Maximă",
@@ -484,12 +479,12 @@
     "subtitle": "Obțineți mai multă vizibilitate și clienți potențiali cu un anunț de Agenție Evidențiată",
     "benefits": {
       "visibility": {
-        "title": "De 5 Ori Mai Multă Vizibilitate",
+        "title": "Mai Multă Vizibilitate",
         "desc": "Agențiile evidențiate apar proeminent pe pagina agențiilor cu plasare evidențiată"
       },
       "badge": {
         "title": "Insignă Premium",
-        "desc": "Ieșiți în evidență cu o insignă verificată de agenție evidențiată care construiește încredere cu clienții"
+        "desc": "Ieși în evidență cu o insignă pe profilul agenției"
       },
       "priority": {
         "title": "Anunț Prioritar",
@@ -497,7 +492,7 @@
       },
       "leads": {
         "title": "Mai Mulți Clienți Potențiali Calificați",
-        "desc": "Cumpărătorii caută activ agenții evidențiate pentru fiabilitatea lor"
+        "desc": "Cumpărătorii care caută agenții o văd pe a ta în vitrina agențiilor recomandate"
       },
       "branding": {
         "title": "Branding Îmbunătățit",
@@ -524,11 +519,11 @@
       }
     },
     "stats": {
-      "title": "Statistici Agenție Evidențiată",
-      "views": "De 5 ori mai multe vizualizări profil",
-      "inquiries": "De 3 ori mai multe întrebări",
-      "trust": "Scor de încredere clienți mai mare",
-      "retention": "Retenție mai bună agenți"
+      "title": "Ce Primești",
+      "views": "Insignă de agenție recomandată",
+      "inquiries": "Loc în vitrină",
+      "trust": "Carusel pe pagina principală",
+      "retention": "Analize Agenție"
     }
   },
   "agencies": {
@@ -541,7 +536,7 @@
       "tagline": "Tot ce ai nevoie pentru a conduce o agenție de succes",
       "whatsIncluded": "Ce este Inclus",
       "features": {
-        "listings": "500 anunțuri de proprietăți (extensibil)",
+        "listings": "Cotă lunară de anunțuri",
         "teamMembers": "5 membri ai echipei incluși",
         "promotions": "5 cupoane de promovare/lună",
         "branding": "Pagină de branding pentru agenție",
@@ -578,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Cupoane de Abonament pentru Agenți",
-        "desc": "Generează coduri de cupon care oferă agenților un abonament Pro anual GRATUIT când se alătură agenției tale. Fiecare agent primește 20 anunțuri/lună."
+        "desc": "Generează coduri de cupon care oferă agenților un abonament Pro anual GRATUIT când se alătură agenției tale."
       }
     }
   },
@@ -592,7 +587,7 @@
       "period": "/lună",
       "yearlyNote": "sau €200/an (economisești 33%)",
       "features": {
-        "listings": "20 anunțuri/lună sau 250/an",
+        "listings": "Cotă lunară de anunțuri",
         "promotions": "3 cupoane de promovare/lună",
         "profile": "Profil personal de agent",
         "ai": "Chat și informații AI nelimitate",
@@ -607,7 +602,7 @@
       "price": "€0",
       "period": "/an",
       "features": {
-        "listings": "20 anunțuri active pe lună",
+        "listings": "Cotă lunară de anunțuri",
         "promotions": "Împarte pool-ul de promovare al agenției",
         "branding": "Branding agenție pe anunțuri",
         "collaboration": "Colaborare în echipă",
@@ -689,7 +684,7 @@
       },
       "agentProfiles": {
         "title": "Profile Agenți",
-        "desc": "Răsfoiește agenți și agenții verificate pentru a găsi profesioniști de încredere"
+        "desc": "Răsfoiește profilurile agenților și agențiilor, cu evaluări și recenzii, pentru a găsi profesionistul potrivit"
       }
     },
     "journey": {
@@ -756,7 +751,7 @@
       "yearlyNote": "sau €200/an (economisești 33%)",
       "tagline": "Pentru vânzători serioși care vor expunere maximă",
       "features": {
-        "listings": "20 anunțuri/lună sau 250/an",
+        "listings": "Cotă lunară de anunțuri",
         "promotions": "3 cupoane de promovare/lună",
         "ai": "Chat și informații AI nelimitate",
         "searches": "Căutări salvate nelimitate",
@@ -788,33 +783,29 @@
       "title": "Crește Vizibilitatea Anunțului",
       "featured": {
         "title": "Evidențiat",
-        "price": "€15",
         "duration": "7 zile",
         "features": {
           "border": "Margine aurie",
           "position": "În vârful rezultatelor de căutare",
-          "views": "De 3 ori mai multe vizualizări"
+          "views": "Mai multă vizibilitate decât un anunț standard"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25",
         "duration": "7 zile",
         "features": {
           "badge": "Insignă flacără",
           "position": "Poziționare premium",
-          "views": "De 5 ori mai multe vizualizări",
-          "social": "Promovare pe social media"
+          "views": "Cea mai mare vizibilitate a noastră"
         }
       },
       "highlight": {
         "title": "Evidențiere",
-        "price": "€10",
         "duration": "7 zile",
         "features": {
           "highlight": "Evidențiere albastră",
           "position": "Iese în evidență în liste",
-          "views": "De 2 ori mai multe vizualizări"
+          "views": "Mai multă vizibilitate decât un anunț standard"
         }
       }
     },
@@ -848,7 +839,7 @@
     },
     "q2": {
       "question": "Cum funcționează codurile de cupon pentru agenții?",
-      "answer": "Proprietarii de agenții pot genera până la 5 coduri de cupon. Când un agent valorifică un cod, primește un abonament Pro anual gratuit (20 anunțuri/lună) și se alătură acelei agenții."
+      "answer": "Proprietarii de agenții pot genera până la 5 coduri de cupon. Când un agent valorifică un cod, primește un abonament Pro anual gratuit și se alătură acelei agenții."
     },
     "q3": {
       "question": "Pot trece de la agent independent la agent de agenție?",

@@ -254,3 +254,9 @@ export interface LeaveAgencyResult {
 
 export const leaveAgency = (): Promise<LeaveAgencyResult> =>
   apiRequest('/agents/leave-agency', { method: 'POST', requiresAuth: true, encryptResponse: true });
+
+/** The monthly listing allowance of the agency agent plan (set by admins on the product). */
+export async function getAgentListingsLimit(): Promise<number | null> {
+  const data = await apiRequest<{ products?: Array<{ productId?: string; listingsLimit?: number }> }>('/products?role=agent');
+  return data.products?.find(p => p.productId === 'agency_agent_yearly')?.listingsLimit || null;
+}

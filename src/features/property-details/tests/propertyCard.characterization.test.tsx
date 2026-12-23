@@ -183,11 +183,12 @@ describe('what the card does', () => {
     expect(showToast).toHaveBeenCalledWith('property:ui.propertyCard.youCanCompareAMaximum', 'error');
   });
 
-  it("searches the listing's city, keeping the other filters", () => {
+  // Main's search-in-URL change: the card opens the buy page through `openSearch`, with
+  // the city and country in the link (on top of the last search), not through app state.
+  it("searches the listing's city", () => {
     render(<PropertyCard property={home()} />);
     fireEvent.click(screen.getByRole('button', { name: 'View all properties in Durrës' }));
-    const filters = { query: 'Durrës', country: 'albania', beds: 2 };
-    expect(app.updateSearchPageState).toHaveBeenCalledWith({ filters, activeFilters: filters });
-    expect(nav.navigate).toHaveBeenCalledWith('/search?city=Durr%C3%ABs&country=albania', { direction: 'back' });
+    expect(app.updateSearchPageState).not.toHaveBeenCalled();
+    expect(nav.navigate).toHaveBeenCalledWith('/search?q=Durr%C3%ABs&country=albania', { direction: 'back' });
   });
 });

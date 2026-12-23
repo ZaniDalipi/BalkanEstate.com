@@ -18,6 +18,7 @@
  */
 
 import {
+  CLUSTER_FIT_PADDING,
   boundsOfPositions,
   cameraForBounds,
   createFlightPath,
@@ -36,7 +37,7 @@ const MAX_BLOOM_STAGGER_MS = 420;
 const BLOOM_DURATION_MS = 620;
 
 /** Clusters stop existing above the algorithm's maxZoom, so this is the ceiling. */
-export const CLUSTER_FIT_PADDING = 72;
+export { CLUSTER_FIT_PADDING };
 
 /**
  * A cluster whose listings land within this many pixels of each other, at the
@@ -259,52 +260,55 @@ export interface ClusterRendererOptions {
  * with a click handler is invisible to assistive tech), and carrying the ripple
  * anchor the activation animation writes into.
  */
+export function createClusterBubble(count: number, ariaLabel: string): HTMLDivElement {
+  injectClusterZoomStyles();
+
+  const size = count < 10 ? 30 : count < 50 ? 34 : count < 100 ? 38 : 44;
+  const bubble = document.createElement('div');
+  bubble.className = 'be-cluster cluster-marker';
+  bubble.dataset.clusterCount = String(count);
+  bubble.style.width = `${size}px`;
+  bubble.style.height = `${size}px`;
+  bubble.style.fontSize = `${count < 100 ? 12 : 11}px`;
+
+  const halo = document.createElement('span');
+  halo.className = 'be-cluster__halo';
+  halo.setAttribute('aria-hidden', 'true');
+
+  const label = document.createElement('span');
+  label.className = 'be-cluster__count';
+  label.textContent = String(count);
+
+  bubble.append(halo, label);
+
+  bubble.setAttribute('role', 'button');
+  bubble.tabIndex = 0;
+  bubble.setAttribute('aria-label', ariaLabel);
+  // The clusterer listens for a click on the bubble; keyboard users get the
+  // same entry point by re-issuing one.
+  bubble.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    bubble.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+  });
+  return bubble;
+}
+
+/** Draws a cluster as its bubble, above the individual pins. */
 export function createClusterRenderer({ getAriaLabel }: ClusterRendererOptions) {
   return {
-    render: ({ count, position }: { count: number; position: google.maps.LatLng }) => {
-      injectClusterZoomStyles();
-
-      const size = count < 10 ? 30 : count < 50 ? 34 : count < 100 ? 38 : 44;
-      const bubble = document.createElement('div');
-      bubble.className = 'be-cluster cluster-marker';
-      bubble.dataset.clusterCount = String(count);
-      bubble.style.width = `${size}px`;
-      bubble.style.height = `${size}px`;
-      bubble.style.fontSize = `${count < 100 ? 12 : 11}px`;
-
-      const halo = document.createElement('span');
-      halo.className = 'be-cluster__halo';
-      halo.setAttribute('aria-hidden', 'true');
-
-      const label = document.createElement('span');
-      label.className = 'be-cluster__count';
-      label.textContent = String(count);
-
-      bubble.append(halo, label);
-
-      bubble.setAttribute('role', 'button');
-      bubble.tabIndex = 0;
-      bubble.setAttribute('aria-label', getAriaLabel(count));
-      // The clusterer listens for a click on the bubble; keyboard users get the
-      // same entry point by re-issuing one.
-      bubble.addEventListener('keydown', (event) => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        bubble.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-      });
-
-      return new google.maps.marker.AdvancedMarkerElement({
+    render: ({ count, position }: { count: number; position: google.maps.LatLng | LatLngLiteral }) =>
+      new google.maps.marker.AdvancedMarkerElement({
         position,
-        content: bubble,
+        content: createClusterBubble(count, getAriaLabel(count)),
         // Above individual pins: a bubble buried under a price pill is unclickable.
         zIndex: 1000 + Math.min(count, 500),
-      });
-    },
+      }),
   };
 }
 
 /** Presses the bubble in and throws one expanding ring from it. */
-function playActivationFeedback(bubble: HTMLElement | null): void {
+export function playActivationFeedback(bubble: HTMLElement | null): void {
   if (!bubble || prefersReducedMotion()) return;
 
   bubble.classList.remove('be-cluster--activated');

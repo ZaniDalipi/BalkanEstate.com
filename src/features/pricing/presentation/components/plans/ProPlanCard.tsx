@@ -1,5 +1,5 @@
 import React from 'react';
-import { translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
+import { replacePlaceholders, translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import { Animated } from '@/src/components/ui/Animations';
 import { CheckIcon } from '@/constants';
 import { formatLimit } from '../../../domain/pricingFormat';
@@ -36,7 +36,7 @@ const ProPlanCard: React.FC<Props> = ({
     <div className={style.card}>
       <div className="text-center pt-2">
         <h3 className="text-2xl font-bold text-gray-900">{product.name}</h3>
-        <p className="mt-2 text-sm text-gray-600">{product.description || style.fallbackDescription}</p>
+        <p className="mt-2 text-sm text-gray-600">{replacePlaceholders(product.description || style.fallbackDescription, product)}</p>
         <PlanPrice price={product.price} percent={discountPercent} period={period} t={t} />
         {note}
       </div>

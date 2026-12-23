@@ -1,5 +1,6 @@
 import type { Filters } from '@/types';
 import { getCurrencySymbol } from '@/utils/currency';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import {
   hasActiveVillaFilters, parseVillaPrice, toggleAmenityTag, villaPriceInvalid,
 } from '../../../domain/villaFilterOptions';
@@ -15,7 +16,7 @@ export function useVillaFilterControls(filters: Filters, onFilterChange: VillaFi
   return {
     filters,
     onFilterChange,
-    currencySymbol: getCurrencySymbol(filters.country !== 'any' ? filters.country : ''),
+    currencySymbol: getCurrencySymbol(BALKAN_COUNTRIES[filters.country]?.name ?? ''),
     activeViewType,
     activeAmenities,
     pickViewType: (value: Filters['viewType']) => onFilterChange('viewType', activeViewType === value ? 'any' : value),

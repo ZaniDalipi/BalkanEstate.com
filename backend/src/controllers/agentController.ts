@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { escapeRegex } from '../utils/escapeRegex';
+import { agentTotals, searchAgents } from '../modules/directory';
 import Agent from '../models/Agent';
 import User, { IUser } from '../models/User';
 import { calcAgentScoreBreakdown } from '../utils/scoringUtils';
@@ -21,92 +22,22 @@ import { recalculateAgencyAttributes } from '../services/agencyAttributeSyncServ
 // @access  Public
 export const getAgents = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { search, page = 1, limit = 50, licensed } = req.query;
-
-    let filter: any = { isActive: true };
-
-    // Filter by verified license status
-    if (licensed === 'true') {
-      filter.licenseVerified = true;
-    } else if (licensed === 'false') {
-      filter.licenseVerified = { $ne: true };
-    }
-
-    // Universal search - searches across multiple fields
-    if (search && typeof search === 'string' && search.trim()) {
-      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
-      filter.$or = [
-        { agencyName: searchRegex },
-        { bio: searchRegex },
-        { officeAddress: searchRegex },
-        { specializations: { $elemMatch: { $regex: searchRegex } } },
-        { serviceAreas: { $elemMatch: { $regex: searchRegex } } },
-        { languages: { $elemMatch: { $regex: searchRegex } } },
-      ];
-      apiLogger.info(`🔍 Universal search for agents: "${search}"`);
-    }
-
-    const pageNum = Number(page);
-    const limitNum = Number(limit);
-    const skip = (pageNum - 1) * limitNum;
-
-    let agents = await Agent.find(filter)
-      .populate('userId', 'name email phone avatarUrl avatarOptions gender city country address')
-      .populate('agencyId', 'name logo coverGradient coverImage slug type')
-      .populate('testimonials.userId', 'name avatarUrl avatarOptions gender')
-      .sort({ score: -1, rating: -1 })
-      .skip(skip)
-      .limit(limitNum);
-
-    // If search is provided, also filter by populated user fields (name, city, country)
-    if (search && typeof search === 'string' && search.trim()) {
-      const searchLower = search.trim().toLowerCase();
-      agents = agents.filter(agent => {
-        const user = agent.userId as any;
-        if (!user) return true; // Keep agents that matched on Agent model fields
-
-        const userName = (user.name || '').toLowerCase();
-        const userCity = (user.city || '').toLowerCase();
-        const userCountry = (user.country || '').toLowerCase();
-        const userAddress = (user.address || '').toLowerCase();
-        const agencyName = (agent.agencyName || '').toLowerCase();
-        const bio = (agent.bio || '').toLowerCase();
-        const officeAddress = (agent.officeAddress || '').toLowerCase();
-        const specializations = (agent.specializations || []).map((s: string) => s.toLowerCase());
-        const serviceAreas = (agent.serviceAreas || []).map((s: string) => s.toLowerCase());
-        const languages = (agent.languages || []).map((l: string) => l.toLowerCase());
-
-        return (
-          userName.includes(searchLower) ||
-          userCity.includes(searchLower) ||
-          userCountry.includes(searchLower) ||
-          userAddress.includes(searchLower) ||
-          agencyName.includes(searchLower) ||
-          bio.includes(searchLower) ||
-          officeAddress.includes(searchLower) ||
-          specializations.some((s: string) => s.includes(searchLower)) ||
-          serviceAreas.some((s: string) => s.includes(searchLower)) ||
-          languages.some((l: string) => l.includes(searchLower))
-        );
-      });
-    }
-
-    const total = await Agent.countDocuments(filter);
-
-    apiLogger.info(`✅ Found ${agents.length} agents${search ? ` matching "${search}"` : ''}`);
-
-    res.json({
-      agents,
-      pagination: {
-        page: pageNum,
-        limit: limitNum,
-        total,
-        pages: Math.ceil(total / limitNum),
-      },
-    });
+    res.json(await searchAgents(req.query));
   } catch (error: any) {
     apiLogger.error('Get agents error:', error);
     res.status(500).json({ message: 'Error fetching agents' });
+  }
+};
+
+// @desc    The whole directory in figures
+// @route   GET /api/agents/totals
+// @access  Public
+export const getAgentTotals = async (_req: Request, res: Response): Promise<void> => {
+  try {
+    res.json(await agentTotals());
+  } catch (error: any) {
+    apiLogger.error('Get agent totals error:', error);
+    res.status(500).json({ message: 'Error fetching agent totals' });
   }
 };
 

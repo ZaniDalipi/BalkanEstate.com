@@ -21,9 +21,10 @@ export function useSearchPanelProps(s: SearchPageState, listMemory: {
 
   const mapProps = useMemo(() => ({
     properties: s.mapProperties,
+    clusters: s.mapClusters,
     onMapMove: s.handleMapMove,
     userLocation: s.userLocation,
-    onSaveSearch: s.handleSaveSearchArea,
+    onSaveSearch: s.handleSaveSearch,
     isSaving: s.isSaving,
     isAuthenticated: s.isAuthenticated,
     mapBounds: s.mapBounds,
@@ -39,7 +40,7 @@ export function useSearchPanelProps(s: SearchPageState, listMemory: {
     searchMode: s.searchMode,
     hoveredPropertyId: s.hoveredPropertyId,
   }), [
-    s.mapProperties, s.handleMapMove, s.userLocation, s.handleSaveSearchArea, s.isSaving, s.isAuthenticated,
+    s.mapProperties, s.mapClusters, s.handleMapMove, s.userLocation, s.handleSaveSearch, s.isSaving, s.isAuthenticated,
     s.mapBounds, s.drawnBounds, s.handleDrawComplete, s.isDrawing, s.toggleDrawing, s.flyToTarget,
     s.onFlyComplete, s.handleRecenterOnUser, s.handleResetView, s.isMobile, s.searchMode, s.hoveredPropertyId,
   ]);
@@ -47,12 +48,13 @@ export function useSearchPanelProps(s: SearchPageState, listMemory: {
   const { initialVisibleCount, onVisibleCountChange } = listMemory;
   const propertyListProps = useMemo(() => ({
     properties: s.listProperties,
+    matchCount: s.matchCount,
     filters: s.filters,
     onFilterChange: s.handleFilterChange,
     onSearchClick: s.handleSearchClick,
     onResetFilters: s.handleResetFilters,
     onSortChange: s.handleSortChange,
-    onSaveSearch: s.handleSaveSearchFilters,
+    onSaveSearch: s.handleSaveSearch,
     isSaving: s.isSaving,
     isMobile: s.isMobile,
     showFilters: !s.isMobile,
@@ -79,8 +81,8 @@ export function useSearchPanelProps(s: SearchPageState, listMemory: {
     initialVisibleCount,
     onVisibleCountChange,
   }), [
-    s.listProperties, s.filters, s.handleFilterChange, s.handleSearchClick, s.handleResetFilters, s.handleSortChange,
-    s.handleSaveSearchFilters, s.isSaving, s.isMobile, s.searchMode, s.handleSearchModeChange, s.handleApplyAiFilters,
+    s.listProperties, s.matchCount, s.filters, s.handleFilterChange, s.handleSearchClick, s.handleResetFilters, s.handleSortChange,
+    s.handleSaveSearch, s.isSaving, s.isMobile, s.searchMode, s.handleSearchModeChange, s.handleApplyAiFilters,
     s.drawnBounds, s.aiChatHistory, s.handleAiChatHistoryChange, s.toggleDrawing, s.isDrawing, s.isSearchingLocation,
     s.setHoveredPropertyId, s.handleSelectSuggestion, s.fallbackLocation, s.isTextRelaxed, s.outOfArea,
     s.isQueryUnmatched, s.isLoadingProperties, s.isAuthenticated, onOpenAuthModal, initialVisibleCount, onVisibleCountChange,

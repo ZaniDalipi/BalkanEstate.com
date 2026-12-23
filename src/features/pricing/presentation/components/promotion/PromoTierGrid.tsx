@@ -53,17 +53,17 @@ const PromoTierGrid: React.FC<Props> = ({ t, selectedTier, duration, priceOf, on
       {card('featured', t('pricing:listing.tiers.featured.title', 'Featured'), t('pricing:listing.tiers.featured.description', 'Priority in search'), [
         t('pricing:listing.tiers.featured.topOfSearch', 'Top of search'),
         t('pricing:listing.tiers.featured.featuredBadge', 'Featured badge'),
-        t('pricing:listing.tiers.featured.visibility', '2x visibility'),
+        t('pricing:listing.tiers.featured.visibility', 'More visibility than a standard listing'),
       ])}
       {card('highlight', t('pricing:listing.tiers.highlight.title', 'Highlight'), t('pricing:listing.tiers.highlight.description', 'Stand out'), [
         t('pricing:listing.tiers.highlight.featuredBenefits', 'Featured benefits'),
         t('pricing:listing.tiers.highlight.coloredHighlight', 'Colored highlight'),
-        t('pricing:listing.tiers.highlight.visibility', '3x visibility'),
+        t('pricing:listing.tiers.highlight.visibility', 'More visibility than a standard listing'),
       ], t('pricing:badges.popular', 'Popular'))}
       {card('premium', t('pricing:listing.tiers.premium.title', 'Premium'), t('pricing:listing.tiers.premium.description', 'Homepage featured'), [
         t('pricing:listing.tiers.premium.highlightBenefits', 'Highlight benefits'),
         t('pricing:listing.tiers.premium.homepageCarousel', 'Homepage carousel'),
-        t('pricing:listing.tiers.premium.visibility', '5x visibility'),
+        t('pricing:listing.tiers.premium.visibility', 'Our highest visibility'),
       ])}
     </div>
   );

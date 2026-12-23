@@ -17,7 +17,7 @@ interface VillaFiltersSheetProps {
 /** The full-screen filter sheet on phones and tablets, with the market and status toggles folded in. */
 const VillaFiltersSheet: React.FC<VillaFiltersSheetProps> = ({ search, activeFilterCount, statusOptionLabels, onClose }) => {
     const { t } = useTranslation(['villas', 'search', 'common']);
-    const { listingMode, handleListingModeChange, filters, handleFilterChange, handleSearch, handleResetFilters, handleSaveSearchArea, isSaving } = search;
+    const { localFilters, handleLocalFilterChange, applySheet, handleResetFilters, handleSaveSearch, isSaving } = search;
 
     return (
         <>
@@ -59,23 +59,23 @@ const VillaFiltersSheet: React.FC<VillaFiltersSheetProps> = ({ search, activeFil
                                     touch so the list gets the screen. */}
                                 <div className="px-4 pt-4 space-y-3">
                                     <VillaListingModeToggle
-                                        mode={listingMode}
-                                        onChange={handleListingModeChange}
+                                        mode={localFilters.listingType}
+                                        onChange={(mode) => handleLocalFilterChange('listingType', mode)}
                                         className="w-full"
                                     />
                                     <ListingStatusToggle
-                                        value={filters.saleStatus}
-                                        onChange={(value) => handleFilterChange('saleStatus', value)}
+                                        value={localFilters.saleStatus}
+                                        onChange={(value) => handleLocalFilterChange('saleStatus', value)}
                                         label={t('villas:filters.status', 'Show')}
                                         optionLabels={statusOptionLabels}
                                     />
                                 </div>
                                 <VillaFilters
-                                    filters={filters}
-                                    onFilterChange={handleFilterChange}
-                                    onSearch={() => { handleSearch(); onClose(); }}
+                                    filters={localFilters}
+                                    onFilterChange={handleLocalFilterChange}
+                                    onSearch={applySheet}
                                     onReset={handleResetFilters}
-                                    onSaveSearch={handleSaveSearchArea}
+                                    onSaveSearch={handleSaveSearch}
                                     isSaving={isSaving}
                                 />
                             </div>

@@ -1,4 +1,4 @@
-import type { SavedSearch } from '@/src/shared/types';
+import { initialFilters, type SavedSearch } from '@/src/shared/types';
 
 /** A saved search as the API sends it. */
 export interface SavedSearchRow {
@@ -18,7 +18,8 @@ export interface SavedSearchRow {
 export const toSavedSearch = (row: SavedSearchRow): SavedSearch => ({
   id: row.id || row._id || '',
   name: row.name,
-  filters: row.filters,
+  // Filters added since it was saved are at their default.
+  filters: { ...initialFilters, ...row.filters },
   drawnBoundsJSON: row.drawnBoundsJSON,
   createdAt: new Date(row.createdAt).getTime(),
   lastAccessed: new Date(row.lastAccessed).getTime(),

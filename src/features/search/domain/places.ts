@@ -26,8 +26,8 @@ import {
   placeSearchValue,
   type Coordinates,
   type PlaceLabel,
-} from '@/shared/geo';
-import { createSearchIndex, type SearchResult } from '@/shared/search';
+} from '@/src/shared/geo';
+import { createSearchIndex, type SearchResult } from '@/src/shared/search';
 
 export type PlaceKind = 'country' | 'city' | 'locality';
 

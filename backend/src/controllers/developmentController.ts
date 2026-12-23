@@ -383,7 +383,8 @@ export const listPublic = async (req: Request, res: Response): Promise<void> => 
     if (typeof req.query.category === 'string') query.category = req.query.category;
 
     const [items, total] = await Promise.all([
-      Development.find(query).sort({ publishedAt: -1 }).skip(skip).limit(limit),
+      // `_id` settles equal dates, so no residence is on two pages or on none.
+      Development.find(query).sort({ publishedAt: -1, _id: -1 }).skip(skip).limit(limit),
       Development.countDocuments(query),
     ]);
     const [previews, facts] = await Promise.all([listPreviewImages(items), loadResidenceCardFacts(items.map((d) => d._id))]);

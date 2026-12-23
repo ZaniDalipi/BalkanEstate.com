@@ -7,7 +7,8 @@ import { usableAdapterConfig } from './adapterConfig';
 import { itemsAt, queryFirst, resolveItemId } from './jsonFeed/items';
 import type { FetchOptions, RawListing, SourceAdapter } from './types';
 
-const DEFAULT_MAX_PAGES = 200;
+/** No page cap: paging stops on the last page, a page with nothing new, or a loop. */
+const DEFAULT_MAX_PAGES = Number.POSITIVE_INFINITY;
 
 interface CustomApiAdapterConfig {
   endpoint?: string;

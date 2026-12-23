@@ -71,7 +71,7 @@
       },
       "agents": {
         "name": "Agents",
-        "desc": "Find verified real estate agents"
+        "desc": "Find real estate agents"
       },
       "agencies": {
         "name": "Agencies",
@@ -426,44 +426,39 @@
       },
       "highlight": {
         "title": "Highlighted",
-        "price": "€10 / 7 days",
         "features": {
           "border": "Blue highlight border",
           "position": "Better search ranking",
-          "views": "2x more views",
+          "views": "More visibility than a standard listing",
           "badge": "Highlight badge"
         }
       },
       "featured": {
         "title": "Featured",
-        "price": "€15 / 7 days",
         "features": {
           "border": "Golden border & glow",
           "position": "Top of search results",
-          "views": "3x more views",
+          "views": "More visibility than a standard listing",
           "badge": "Featured badge",
           "homepage": "Homepage visibility"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25 / 7 days",
-        "popular": "MOST POPULAR",
         "features": {
           "border": "Premium fire effect",
           "position": "Priority positioning",
-          "views": "5x more views",
+          "views": "Our highest visibility",
           "badge": "Premium fire badge",
-          "homepage": "Featured on homepage",
-          "social": "Social media promotion"
+          "homepage": "Featured on homepage"
         }
       }
     },
     "benefits": {
       "title": "Why Promote Your Listing?",
       "faster": {
-        "title": "Sell Faster",
-        "desc": "Promoted listings sell on average 60% faster than standard listings"
+        "title": "Get Noticed Sooner",
+        "desc": "Promoted listings are among the first buyers see in search"
       },
       "visibility": {
         "title": "Maximum Visibility",
@@ -484,12 +479,12 @@
     "subtitle": "Get more visibility and leads with a Featured Agency listing",
     "benefits": {
       "visibility": {
-        "title": "5x More Visibility",
+        "title": "More Visibility",
         "desc": "Featured agencies appear prominently on the agencies page with highlighted placement"
       },
       "badge": {
         "title": "Premium Badge",
-        "desc": "Stand out with a verified featured badge that builds trust with clients"
+        "desc": "Stand out with a featured badge on your agency profile"
       },
       "priority": {
         "title": "Priority Listing",
@@ -497,7 +492,7 @@
       },
       "leads": {
         "title": "More Qualified Leads",
-        "desc": "Buyers actively seek out featured agencies for their reliability"
+        "desc": "Buyers browsing agencies see yours in the featured showcase"
       },
       "branding": {
         "title": "Enhanced Branding",
@@ -524,11 +519,11 @@
       }
     },
     "stats": {
-      "title": "Featured Agency Stats",
-      "views": "5x more profile views",
-      "inquiries": "3x more inquiries",
-      "trust": "Higher client trust score",
-      "retention": "Better agent retention"
+      "title": "What You Get",
+      "views": "Featured badge",
+      "inquiries": "Featured showcase",
+      "trust": "Homepage carousel",
+      "retention": "Agency Analytics"
     }
   },
   "agencies": {
@@ -541,7 +536,7 @@
       "tagline": "Everything you need to run a successful agency",
       "whatsIncluded": "What's Included",
       "features": {
-        "listings": "500 property listings (expandable)",
+        "listings": "Monthly listing allowance",
         "teamMembers": "5 team members included",
         "promotions": "5 promotion coupons/month",
         "branding": "Agency branding page",
@@ -578,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Agent Subscription Coupons",
-        "desc": "Generate coupon codes that give agents a FREE yearly Pro subscription when they join your agency. Each agent gets 20 listings/month."
+        "desc": "Generate coupon codes that give agents a FREE yearly Pro subscription when they join your agency."
       }
     }
   },
@@ -592,7 +587,7 @@
       "period": "/month",
       "yearlyNote": "or €200/year (save 33%)",
       "features": {
-        "listings": "20 listings/month or 250/year",
+        "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
         "profile": "Personal agent profile",
         "ai": "Unlimited AI chat & insights",
@@ -607,7 +602,7 @@
       "price": "€0",
       "period": "/year",
       "features": {
-        "listings": "20 active listings per month",
+        "listings": "Monthly listing allowance",
         "promotions": "Share agency promotion pool",
         "branding": "Agency branding on listings",
         "collaboration": "Team collaboration",
@@ -689,7 +684,7 @@
       },
       "agentProfiles": {
         "title": "Agent Profiles",
-        "desc": "Browse verified agents and agencies to find trusted professionals"
+        "desc": "Browse agent and agency profiles, with ratings and reviews, to find the right professional"
       }
     },
     "journey": {
@@ -756,7 +751,7 @@
       "yearlyNote": "or €200/year (save 33%)",
       "tagline": "For serious sellers who want maximum exposure",
       "features": {
-        "listings": "20 listings/month or 250/year",
+        "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
         "ai": "Unlimited AI chat & insights",
         "searches": "Unlimited saved searches",
@@ -788,33 +783,29 @@
       "title": "Boost Your Listing Visibility",
       "featured": {
         "title": "Featured",
-        "price": "€15",
         "duration": "7 days",
         "features": {
           "border": "Golden border",
           "position": "Top of search results",
-          "views": "3x more views"
+          "views": "More visibility than a standard listing"
         }
       },
       "premium": {
         "title": "Premium",
-        "price": "€25",
         "duration": "7 days",
         "features": {
           "badge": "Fire badge",
           "position": "Premium positioning",
-          "views": "5x more views",
-          "social": "Social media feature"
+          "views": "Our highest visibility"
         }
       },
       "highlight": {
         "title": "Highlight",
-        "price": "€10",
         "duration": "7 days",
         "features": {
           "highlight": "Blue highlight",
           "position": "Stand out in lists",
-          "views": "2x more views"
+          "views": "More visibility than a standard listing"
         }
       }
     },
@@ -848,7 +839,7 @@
     },
     "q2": {
       "question": "How do agency coupon codes work?",
-      "answer": "Agency owners can generate up to 5 coupon codes. When an agent redeems a code, they get a free yearly Pro subscription (20 listings/month) and join that agency."
+      "answer": "Agency owners can generate up to 5 coupon codes. When an agent redeems a code, they get a free yearly Pro subscription and join that agency."
     },
     "q3": {
       "question": "Can I switch from independent agent to agency agent?",

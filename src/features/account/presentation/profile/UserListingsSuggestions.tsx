@@ -1,6 +1,7 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useRelatedListings } from '@/src/features/properties';
+import ListingCardsSkeleton from '@/src/components/property/ListingCardsSkeleton';
 import { PropertyCard } from '@/src/features/property-details';
 import { UserRole } from '@/types';
 
@@ -20,45 +21,14 @@ const UserListingsSuggestions: React.FC<UserListingsSuggestionsProps> = ({
   agencyName,
 }) => {
   const { t } = useTranslation(['property', 'account']);
-  const { state } = useAppContext();
+  const isAgencyAgent = userRole === UserRole.AGENT && Boolean(agencyId);
+  const { listings, isLoading } = useRelatedListings(isAgencyAgent && agencyId ? { agencyId } : { sellerId: userId });
+  const userListings = listings.filter(p => p.status === 'active').slice(0, 4);
 
-  // Get user's listings or agency listings
-  const userListings = useMemo(() => {
-    if (!state.properties?.length) return [];
-
-    try {
-      const filtered = state.properties.filter(p => {
-        if (!p?.id) return false;
-        if (p.status !== 'active') return false;
-
-        // If agent with agency, show agency listings
-        if (userRole === UserRole.AGENT && agencyId && p.seller?.agencyId === agencyId) {
-          return true;
-        }
-
-        // If agent with agency (by name), show agency listings
-        if (userRole === UserRole.AGENT && agencyName && p.seller?.agencyName === agencyName) {
-          return true;
-        }
-
-        // Otherwise show only user's own listings
-        if (p.seller?.id === userId || p.sellerId === userId) {
-          return true;
-        }
-
-        return false;
-      });
-
-      return filtered.slice(0, 4); // Show up to 4 listings
-    } catch (error) {
-      console.error('UserListingsSuggestions: Error filtering listings', error);
-      return [];
-    }
-  }, [state.properties, userId, userRole, agencyId, agencyName]);
-
+  if (isLoading) return <ListingCardsSkeleton />;
   if (userListings.length === 0) return null;
 
-  const hasAgency = userRole === UserRole.AGENT && (agencyId || agencyName);
+  const hasAgency = isAgencyAgent;
 
   const title = hasAgency
     ? t('account:suggestions.agencyListings', 'More from {{agency}}', { agency: agencyName || 'this agency' })

@@ -28,6 +28,8 @@ import { usePoiTiles } from '../poi/usePoiTiles';
 import { usePoiGoogleMarkers } from '../poi/usePoiGoogleMarkers';
 import { MarkerClusterer } from '@googlemaps/markerclusterer';
 import { SmoothMarkerClusterer, ViewportClusterAlgorithm } from '../dom/smoothClusterer';
+import type { MapCluster } from '@/src/shared/geo/mapCluster';
+import { useServerClusters } from '../hooks/useServerClusters';
 import { runInChunks } from '../dom/chunkedWork';
 import { nextMarkerArea, isInArea, type Area } from '../../domain/markerArea';
 import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM } from '@/config/cadastreLayers';
@@ -121,7 +123,9 @@ if (typeof window !== 'undefined') {
 // Props interface matching the Leaflet-based MapComponent for seamless switching
 export interface GoogleMapComponentProps {
   properties: Property[];
-  onMapMove: (bounds: L.LatLngBounds, center: L.LatLng) => void;
+  /** Bubbles standing in for listings too many to draw; `properties` then holds the rest. */
+  clusters?: readonly MapCluster[];
+  onMapMove: (bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => void;
   userLocation: [number, number] | null;
   onSaveSearch: () => void;
   isSaving: boolean;
@@ -144,12 +148,15 @@ export interface GoogleMapComponentProps {
   onReady?: () => void;
 }
 
+const NO_CLUSTERS: readonly MapCluster[] = [];
+
 /** Pins built per animation frame on the first load of the map. */
 const MARKER_BUILD_CHUNK = 60;
 
 export function useGoogleMap(props: GoogleMapComponentProps) {
   const {
     properties,
+    clusters = NO_CLUSTERS,
     onMapMove,
     userLocation,
     isAuthenticated,
@@ -673,7 +680,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
           [ne.lat(), ne.lng()]
         );
         const leafletCenter = L.latLng(center.lat(), center.lng());
-        onMapMoveRef.current(leafletBounds, leafletCenter);
+        onMapMoveRef.current(leafletBounds, leafletCenter, mapInstance.getZoom() ?? DEFAULT_ZOOM);
       }
     };
 
@@ -759,7 +766,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
       const view = { south: sw.lat(), west: sw.lng(), north: ne.lat(), east: ne.lng() };
       setMarkerArea((current) => nextMarkerArea(current, view));
 
-      onMapMove(leafletBounds, leafletCenter);
+      onMapMove(leafletBounds, leafletCenter, currentZoom);
     }
   }, [map, onMapMove]);
 
@@ -1369,6 +1376,9 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
     readyReportedRef.current = true;
     onReadyRef.current?.();
   }, [tilesPainted, pinsSettled]);
+
+  // With "only promoted" on, those are all pins already.
+  useServerClusters(map, clusters, markersReady && !showOnlyPromoted);
 
   // Animated "you are here" marker — created once permission is granted and a
   // valid fix is available, removed the moment location becomes unavailable

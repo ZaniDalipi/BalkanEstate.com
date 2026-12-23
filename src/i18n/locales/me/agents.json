@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Pronađite Agente za Nekretnine na Balkanu",
-    "description": "Pregledajte {{count}}+ verificiranih agenata za nekretnine širom Srbije, Crne Gore, Hrvatske i Balkana. Pronađite pouzdane profesionalce koji će Vam pomoći da kupite ili prodate nekretninu."
+    "description": "Pregledajte {{count}}+ agenata za nekretnine širom Srbije, Crne Gore, Hrvatske i Balkana. Pronađite pouzdane profesionalce koji će Vam pomoći da kupite ili prodate nekretninu."
   },
   "loading": "Učitavanje agenata...",
   "hero": {
@@ -12,7 +12,7 @@
   },
   "search": {
     "title": "Pronađite Vašeg Idealnog Agenta",
-    "subtitle": "Pretražite {{count}}+ verificiranih profesionalaca širom Balkana",
+    "subtitle": "Pretražite {{count}}+ profesionalaca širom Balkana",
     "tabs": {
       "location": "Lokacija",
       "name": "Ime Agenta",
@@ -146,6 +146,7 @@
     "beFirstAgency": "Budite prvi koji će kreirati agenciju i prikazati svoje nekretnine!",
     "createAgency": "Kreirajte Agenciju",
     "moreAgencies": "Više Agencija",
+    "showMore": "Prikaži više ({{count}})",
     "readyToGrow": "Spremni da Razvijete Vašu Agenciju?",
     "joinNetwork": "Pridružite se našoj mreži agencija za nekretnine i predstavite se kupcima i zakupcima širom Balkana. Prikažite svoje nekretnine, povežite se sa kupcima i proširite svoj domet.",
     "createAgencyToday": "Kreirajte Vašu Agenciju Danas",
@@ -983,7 +984,7 @@
   },
   "seo": {
     "agentTitle": "{{name}} - Agent za nekretnine u {{location}}",
-    "agentDescription": "{{name}} je verifikovani agent za nekretnine u {{location}} na BalkanEstateAI. Prodatih nekretnina: {{sales}}, aktivnih oglasa: {{listings}}. Kontaktirajte danas."
+    "agentDescription": "{{name}} je agent za nekretnine u {{location}} na BalkanEstateAI. Prodatih nekretnina: {{sales}}, aktivnih oglasa: {{listings}}. Kontaktirajte danas."
   },
   "agencyCreation": {
     "steps": {

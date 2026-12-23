@@ -39,10 +39,12 @@ const CheckoutPlanFeatures: React.FC<Props> = ({ plan, finalPrice, busy, onPay }
             <SoftIcon name="users" className="w-6 h-6 flex-shrink-0" />
             <span>{t('payment.teamSupport', 'Team Support')}</span>
           </div>
-          <div className="flex items-center gap-2 text-sm text-neutral-600">
-            <SoftIcon name="home" className="w-6 h-6 flex-shrink-0" />
-            <span>{t('payment.unlimitedProperties', '750 Listings')}</span>
-          </div>
+          {!!plan.listingsLimit && (
+            <div className="flex items-center gap-2 text-sm text-neutral-600">
+              <SoftIcon name="home" className="w-6 h-6 flex-shrink-0" />
+              <span>{t('pricing:featureTranslations.listingsPerMonth', '{{count}} listings per month', { count: plan.listingsLimit })}</span>
+            </div>
+          )}
           <div className="flex items-center gap-2 text-sm text-neutral-600">
             <SoftIcon name="chart" className="w-6 h-6 flex-shrink-0" />
             <span>{t('payment.fullAnalytics', 'Full Analytics')}</span>

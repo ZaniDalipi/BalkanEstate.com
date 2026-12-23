@@ -1,3 +1,4 @@
+import { replacePlaceholders, type ProductValues } from '@/src/shared/utils/featurePlaceholders';
 import type { UpgradeOptionRaw } from './upgrades';
 import type { ProductData } from './subscriptionTypes';
 
@@ -18,28 +19,25 @@ export interface UpgradeOption {
   originalPrice?: number;
 }
 
-type ProductLimits = Pick<ProductData, 'productId' | 'listingsLimit' | 'promotionCoupons' | 'description'>;
+type ProductLimits = Pick<ProductData, 'productId' | 'listingsLimit' | 'promotionCoupons' | 'description'> & ProductValues;
 
-const DEFAULT_ENTERPRISE_LISTINGS = 750;
-const DEFAULT_ENTERPRISE_COUPONS = 5;
-
-function enterpriseFeatures(product: ProductLimits | undefined, owner: ProductLimits | null | undefined): string[] {
-  return [
-    `${product?.listingsLimit ?? owner?.listingsLimit ?? DEFAULT_ENTERPRISE_LISTINGS} Active Listings`,
-    'Create Your Own Agency',
-    `${product?.promotionCoupons ?? owner?.promotionCoupons ?? DEFAULT_ENTERPRISE_COUPONS} Agent Invitation Coupons`,
-    'Unlimited Saved Searches',
-    'Full Analytics Dashboard',
-    'Priority Support',
-    'Monthly Promotion Coupons',
-    'Team Management Tools',
-  ];
-}
+/** Enterprise cards list the agency features; the numbers come from the product, in place of the placeholders. */
+const ENTERPRISE_FEATURES = [
+  '{listingsLimit} listings per month',
+  'Create Your Own Agency',
+  '{agentCoupons} Agent Invitation Coupons',
+  'Unlimited Saved Searches',
+  'Full Analytics Dashboard',
+  'Priority Support',
+  'Monthly Promotion Coupons',
+  'Team Management Tools',
+];
 
 /**
  * The upgrade cards: the plan with its pro-rated price and the product's limits.
  * Offers with a missing key, a negative price or no pricing are left out.
- * Enterprise cards list the agency features instead of the plan's own.
+ * Enterprise cards list the agency features instead of the plan's own. Listing
+ * numbers in any product text come from the database limit.
  */
 export function toUpgradeCards(
   raw: UpgradeOptionRaw[],
@@ -51,13 +49,18 @@ export function toUpgradeCards(
     if (!pricing || typeof pricing.finalPrice !== 'number' || pricing.finalPrice < 0) return [];
     const product = products.find((p) => p?.productId === key);
     const isEnterprise = key.includes('enterprise') || key.includes('agency_yearly');
-    const features = (isEnterprise ? enterpriseFeatures(product, agencyOwnerProduct) : Array.isArray(plan.features) ? plan.features : [])
+    const values: ProductValues = {
+      ...product,
+      listingsLimit: product?.listingsLimit ?? agencyOwnerProduct?.listingsLimit ?? plan.listingLimit,
+    };
+    const features = (isEnterprise ? ENTERPRISE_FEATURES : Array.isArray(plan.features) ? plan.features : [])
       .filter((f) => typeof f === 'string' && f.length > 0)
+      .map((f) => replacePlaceholders(f, values))
       .slice(0, 10);
     return [{
       key,
       planName: String(plan.name || 'Plan'),
-      description: product?.description,
+      description: product?.description ? replacePlaceholders(product.description, values) : undefined,
       price: Math.max(0, pricing.finalPrice),
       period: plan.period === 'year' ? 'year' : 'month',
       badge: plan.badge,

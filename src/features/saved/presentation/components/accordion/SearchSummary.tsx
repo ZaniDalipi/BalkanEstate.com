@@ -7,13 +7,14 @@ interface Props {
   isRental: boolean;
   rename: { isRenaming: boolean; newName: string; setNewName: (name: string) => void };
   newCount: number;
-  /** Null while the listings are still loading. */
-  count: number | null;
+  /** Undefined when counting failed. */
+  count: number | undefined;
+  isCounting: boolean;
   isOpen: boolean;
 }
 
 /** The accordion's title row: name (or the rename field), buy/rent tag, new and total counts. */
-const SearchSummary: React.FC<Props> = ({ name, isRental, rename, newCount, count, isOpen }) => {
+const SearchSummary: React.FC<Props> = ({ name, isRental, rename, newCount, count, isCounting, isOpen }) => {
   const { t } = useTranslation(['saved']);
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -46,7 +47,9 @@ const SearchSummary: React.FC<Props> = ({ name, isRental, rename, newCount, coun
         )}
         <div className="flex items-center bg-indigo-600 text-white rounded-full transition-colors hover:bg-indigo-700">
           <span className="text-xs sm:text-sm font-bold px-2.5 py-1 sm:px-3 sm:py-1.5 text-center min-w-[1.75rem] sm:min-w-[2rem]">
-            {count === null ? '...' : count}
+            {isCounting
+              ? <span data-testid="count-loading" className="inline-block h-3 w-4 rounded bg-gradient-to-r from-indigo-400 via-indigo-200 to-indigo-400 bg-[length:200%_100%] align-middle animate-shimmer motion-reduce:animate-none" />
+              : count ?? '–'}
           </span>
           <div className="border-l border-indigo-400 p-1 sm:p-1.5">
             {isOpen ? <ChevronUpIcon className="w-4 h-4 sm:w-5 sm:h-5" /> : <ChevronDownIcon className="w-4 h-4 sm:w-5 sm:h-5" />}

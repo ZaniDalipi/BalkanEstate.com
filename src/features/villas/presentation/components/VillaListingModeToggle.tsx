@@ -1,7 +1,9 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { VillaListingMode } from '../../domain/villaSearch';
+import type { Filters } from '@/types';
 import { ListingTypePicture } from '@/src/shared/illustrations';
+
+type VillaListingMode = Filters['listingType'];
 
 interface VillaListingModeToggleProps {
   mode: VillaListingMode;

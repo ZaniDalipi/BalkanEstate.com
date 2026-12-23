@@ -15,7 +15,7 @@ interface RentalMapPanelProps {
 /** The map side: the map (built at idle when off screen), and the search box and list tab when the list is folded away. */
 const RentalMapPanel: React.FC<RentalMapPanelProps> = ({ search, showSplitView, listCollapse, mountMap, mapProps }) => {
     const { t } = useTranslation(['rental', 'search', 'common']);
-    const { mobileView, handleResetFilters, filters, handleFilterChange, handleFiltersPatch, handleSelectSuggestion, handleSearch, rentalProperties, mapCentre, isLoading, listProperties } = search;
+    const { mobileView, handleResetFilters, filters, handleFilterChange, handleFiltersPatch, handleSelectSuggestion, handleSearch, properties, mapCentre, isLoading, matchCount } = search;
     const showViewToggle = !showSplitView;
 
     return (
@@ -35,14 +35,14 @@ const RentalMapPanel: React.FC<RentalMapPanelProps> = ({ search, showSplitView, 
                         <MapSearchDock
                             shown={listCollapse.collapsed}
                             onReset={handleResetFilters}
-                            extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={RENTAL_QUICK_TYPES} />}
+                            extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : matchCount} propertyTypes={RENTAL_QUICK_TYPES} />}
                         >
                             <UniversalSearchBox
                                 value={filters.query}
                                 onValueChange={(value) => handleFilterChange('query', value)}
                                 onSelect={handleSelectSuggestion}
                                 onSubmit={handleSearch}
-                                properties={rentalProperties}
+                                properties={properties}
                                 country={filters.country !== 'any' ? filters.country : undefined}
                                 near={mapCentre}
                                 variant="bare"
@@ -54,7 +54,7 @@ const RentalMapPanel: React.FC<RentalMapPanelProps> = ({ search, showSplitView, 
                         <ListCollapseTab
                             collapsed={listCollapse.collapsed}
                             onToggle={listCollapse.toggle}
-                            count={isLoading ? null : listProperties.length}
+                            count={isLoading ? null : matchCount}
                         />
                     </>
                 )}

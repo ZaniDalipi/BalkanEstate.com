@@ -15,7 +15,7 @@ import type { BusinessListingFilters, CreateBusinessListingData } from '@/src/sh
 export function useBusinessListings(filters?: BusinessListingFilters) {
   const { data, isLoading, isPlaceholderData, error, refetch } = useQuery({
     queryKey: businessDirectoryKeys.list(filters),
-    queryFn: () => getBusinessListings(filters),
+    queryFn: ({ signal }) => getBusinessListings(filters, signal),
     staleTime: 3 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
   });
@@ -23,6 +23,7 @@ export function useBusinessListings(filters?: BusinessListingFilters) {
   return {
     listings: data?.listings || [],
     total: data?.total || 0,
+    counts: data?.counts,
     page: data?.page || 1,
     totalPages: data?.totalPages || 1,
     isLoading,

@@ -7,3 +7,4 @@
 export { usePromotionPlans } from './presentation/hooks/usePricingData';
 export type { PromotionPlan, Product } from './domain/pricingTypes';
 export { pricingKeys } from './data/pricingKeys';
+export { default as PromotionWeeklyPrice } from './presentation/components/plans/PromotionWeeklyPrice';
