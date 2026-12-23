@@ -14,6 +14,7 @@
  */
 
 import React, { lazy } from 'react';
+import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
 import { createBrowserRouter, useParams, type RouteObject } from 'react-router-dom';
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
 import type { RouteHandle } from './useRouteView';
@@ -48,7 +49,7 @@ const SavedPropertiesPage = lazy(() => import('@/src/features/saved/components/S
 const InboxPage = lazy(() => import('@/src/features/messaging/components/InboxPage'));
 const MyAccountPage = lazy(() => import('@/components/shared/MyAccountPage'));
 const AgentsPage = lazy(() => import('@/src/features/agents/components/AgentsPage'));
-const AgenciesListPage = lazy(() => import('@/components/AgenciesListPage'));
+const AgenciesListPage = lazy(() => import('@/src/features/agencies/components/AgenciesListPage'));
 const BusinessDirectoryPage = lazy(() => import('@/src/features/business-directory/components/BusinessDirectoryPage'));
 const AdminDashboard = lazy(() => import('@/src/features/admin/components/AdminDashboard'));
 const AgencyDashboardPage = lazy(() => import('@/src/features/agency-dashboard/components/AgencyDashboardPage'));
@@ -222,7 +223,8 @@ export function appRoutes(shell: React.ReactNode): RouteObject[] {
   return [
     {
       path: '/',
-      element: shell,
+      // Lets pages read and write their query string with nuqs.
+      element: <NuqsAdapter>{shell}</NuqsAdapter>,
       errorElement: <RouteErrorPage />,
       children: [
         { index: true, element: <LanguageRedirect /> },

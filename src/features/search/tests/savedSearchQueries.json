@@ -1,0 +1,19 @@
+[
+  { "name": "nothing chosen", "filters": { "listingType": "sale" }, "query": { "listingType": "sale", "excludePropertyType": "luxury-villa" } },
+  {
+    "name": "numbers and choices",
+    "filters": { "listingType": "sale", "country": "bosnia-herzegovina", "beds": 5, "maxBeds": 5, "baths": 2, "minPrice": 100000, "maxPrice": 300000, "minSqft": 60, "maxPricePerSqm": 2500, "maxDaysListed": 30, "propertyType": "apartment", "sellerType": "private", "furnishing": "furnished", "orientation": "south", "constructionStatus": "ready" },
+    "query": { "listingType": "sale", "country": "Bosnia and Herzegovina", "beds": "5", "maxBeds": "5", "baths": "2", "minPrice": "100000", "maxPrice": "300000", "minSqft": "60", "maxPricePerSqm": "2500", "maxDaysListed": "30", "propertyType": "apartment", "sellerType": "private", "furnishing": "furnished", "orientation": "south", "constructionStatus": "ready" }
+  },
+  {
+    "name": "features, amenities and events",
+    "filters": { "listingType": "sale", "hasPool": true, "hasBalcony": true, "amenities": ["sauna", "floor heating"], "has360Tour": true, "hasDiscount": true, "hasOpenHouse": true, "auctionWithinDays": 7 },
+    "query": { "listingType": "sale", "flags": "hasBalcony,hasPool", "features": ["floor heating", "sauna"], "has360Tour": "true", "hasDiscount": "true", "hasOpenHouse": "true", "auctionWithinDays": "7", "excludePropertyType": "luxury-villa" }
+  },
+  { "name": "a place", "filters": { "listingType": "sale", "query": "in Novi Sad" }, "query": { "listingType": "sale", "query": "\"Novi\" \"Sad\"", "excludePropertyType": "luxury-villa" } },
+  { "name": "a country typed", "filters": { "listingType": "sale", "query": "North Macedonia" }, "query": { "listingType": "sale", "country": "North Macedonia", "excludePropertyType": "luxury-villa" } },
+  { "name": "rentals, let or not", "filters": { "listingType": "rent", "saleStatus": "all", "beds": 2 }, "query": { "listingType": "rent", "saleStatus": "all", "beds": "2", "excludePropertyType": "luxury-villa" } },
+  { "name": "rentals still free", "filters": { "listingType": "rent", "saleStatus": "available" }, "query": { "listingType": "rent", "saleStatus": "available", "excludePropertyType": "luxury-villa" } },
+  { "name": "luxury villas", "filters": { "listingType": "any", "propertyType": "luxury-villa", "maxDistanceToSea": 2 }, "query": { "propertyType": "luxury-villa", "maxDistanceToSea": "2" } },
+  { "name": "known distances only", "filters": { "listingType": "sale", "maxDistanceToSea": 1, "requireKnownDistances": true }, "query": { "listingType": "sale", "maxDistanceToSea": "1", "requireKnownDistances": "true", "excludePropertyType": "luxury-villa" } }
+]

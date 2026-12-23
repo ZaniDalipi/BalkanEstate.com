@@ -187,6 +187,7 @@
     "eventsSoonest": "Dita e hapur / ankandi më i afërt"
   },
   "results": {
+    "firstOfMany": "Këto janë {{shown}} të parat nga {{total}}. Zmadhoni hartën ose shtoni një filtër për të parë të tjerat.",
     "showing": "Duke treguar {{count}} prona",
     "showingOf": "Duke treguar {{start}}-{{end}} nga {{total}} prona",
     "noResults": "Nuk u gjetën prona",
@@ -642,7 +643,9 @@
       "myAccount": "Llogaria ime",
       "tapMap": "Prek \"Harta\"",
       "viewToggle": "Ndrysho pamjen",
-      "recoveredFromCrash": "Faqja u rindez për të liruar memorie. Harta ngarkohet kur prek Harta."
+      "recoveredFromCrash": "Faqja u rindez për të liruar memorie. Harta ngarkohet kur prek Harta.",
+      "loadFailed": "Nuk mundëm t'i ngarkojmë shpalljet për këtë kërkim.",
+      "tryAgain": "Provo përsëri"
     },
     "aiSearch": {
       "agent": "Agjent",

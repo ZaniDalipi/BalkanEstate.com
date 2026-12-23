@@ -2,7 +2,8 @@ import React, { useState, useCallback, useRef, useEffect, lazy, Suspense } from 
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import { SEO } from '@/src/components/seo';
-import { Property } from '@/types';
+import type { Property, SearchPageState } from '@/types';
+import { isPropertyTypeFilter } from '@/src/shared/types/property.types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getProperties } from '@/src/features/properties/api/propertyApi';
 import { getAllAgents } from '@/src/features/agents/api/agentApi';
@@ -19,6 +20,7 @@ import Footer from '@/components/shared/Footer';
 import { AdSlot, SideRailAds } from '@/src/features/promo';
 import { paths } from '@/src/app/router/paths';
 import { navigate, localizePath } from '@/src/app/router/navigation';
+import { lastSearchFilters, openSearch } from '@/src/features/search';
 import { useDeferredMount } from '@/src/shared/hooks/useDeferredMount';
 import { ExplorerFallback, useExplorerShown, type ExplorerNavigateOptions } from '@/src/features/balkan-explorer';
 
@@ -161,6 +163,10 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
     }
   }, [queryClient]);
 
+  const setSearchView = useCallback((payload: Partial<SearchPageState>) => {
+    dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload });
+  }, [dispatch]);
+
   const handleSearchChange = useCallback((value: string) => {
     setSearchQuery(value);
     searchQueryRef.current = value;
@@ -182,45 +188,24 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
     focus?: { lat: number; lng: number; zoom?: number } | null,
   ) => {
     const query = (searchText ?? searchQueryRef.current).trim();
-    const updatedFilters = {
-      ...state.searchPageState.filters,
-      query,
-    };
-    dispatch({
-      type: 'UPDATE_SEARCH_PAGE_STATE',
-      payload: {
-        filters: updatedFilters,
-        activeFilters: updatedFilters,
-        mobileView: 'map',
-        // Cleared when there is no picked place, so a plain text search does
-        // not fly to wherever the last pick was.
-        focusMapOnProperty: focus
-          ? { lat: focus.lat, lng: focus.lng, zoom: focus.zoom, address: query }
-          : null,
-      },
+    setSearchView({
+      mobileView: 'map',
+      // Cleared when there is no picked place, so a plain text search does
+      // not fly to wherever the last pick was.
+      focusMapOnProperty: focus
+        ? { lat: focus.lat, lng: focus.lng, zoom: focus.zoom, address: query }
+        : null,
     });
-    navigate(paths.search({ q: query || undefined }), { direction: 'forward' });
-  }, [dispatch, state.searchPageState.filters]);
+    openSearch({ query }, { direction: 'forward' });
+  }, [setSearchView]);
 
   /**
-   * Open the results the explorer built. The URL carries the whole search, so
-   * the stored search state is reset to match it: a query left from an earlier
-   * search would otherwise be applied on top of the new country.
+   * Open the results the explorer built. The URL carries the whole search.
    */
-  const handleExplorerNavigate = useCallback((path: string, { mapFirst, filters: choice }: ExplorerNavigateOptions) => {
-    const filters = {
-      ...state.searchPageState.filters,
-      query: choice.city,
-      country: choice.countryKey ?? 'any',
-      propertyType: choice.propertyType,
-      listingType: choice.deal,
-    };
-    dispatch({
-      type: 'UPDATE_SEARCH_PAGE_STATE',
-      payload: { filters, activeFilters: filters, mobileView: mapFirst ? 'map' : 'list', focusMapOnProperty: null },
-    });
+  const handleExplorerNavigate = useCallback((path: string, { mapFirst }: ExplorerNavigateOptions) => {
+    setSearchView({ mobileView: mapFirst ? 'map' : 'list', focusMapOnProperty: null });
     navigate(path, { direction: 'forward' });
-  }, [dispatch, state.searchPageState.filters]);
+  }, [setSearchView]);
 
   const handleNavigate = useCallback((path: string) => {
     navigate(path, { direction: 'forward' });
@@ -237,31 +222,23 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
 
   /** Search: this week's open houses, soonest first. */
   const handleSeeUpcomingEvents = useCallback(() => {
-    const filters = { ...state.searchPageState.filters, openHouseThisWeek: true, sortBy: 'events_soonest' };
-    dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload: { filters, activeFilters: filters } });
-    navigate(paths.search(), { direction: 'forward' });
-  }, [state.searchPageState.filters, dispatch]);
+    openSearch({ openHouseThisWeek: true, sortBy: 'events_soonest' }, { direction: 'forward' });
+  }, []);
 
   const handleSeeUpcomingAuctions = useCallback(() => {
-    const filters = { ...state.searchPageState.filters, hasOpenHouse: null, openHouseWeekend: null, openHouseThisWeek: null, hasAuction: true, auctionWithinDays: null, sortBy: 'events_soonest' };
-    dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload: { filters, activeFilters: filters } });
-    navigate(paths.search(), { direction: 'forward' });
-  }, [state.searchPageState.filters, dispatch]);
+    openSearch({
+      hasOpenHouse: null, openHouseWeekend: null, openHouseThisWeek: null,
+      hasAuction: true, auctionWithinDays: null, sortBy: 'events_soonest',
+    }, { direction: 'forward' });
+  }, []);
 
   const handleCategoryClick = useCallback((propertyType: string, listingType?: string) => {
-    const filters = { ...state.searchPageState.filters };
-    if (propertyType !== 'any') {
-      filters.propertyType = propertyType as any;
+    if (listingType === 'rent') {
+      navigate(paths.rentals(), { direction: 'forward' });
+      return;
     }
-    if (listingType) {
-      filters.listingType = listingType as any;
-    }
-    dispatch({
-      type: 'UPDATE_SEARCH_PAGE_STATE',
-      payload: { filters, activeFilters: filters },
-    });
-    navigate(listingType === 'rent' ? paths.rentals() : paths.search(), { direction: 'forward' });
-  }, [dispatch, state.searchPageState]);
+    openSearch(isPropertyTypeFilter(propertyType) && propertyType !== 'any' ? { propertyType } : {}, { direction: 'forward' });
+  }, []);
 
   const isAuthenticated = state.isAuthenticated;
   const currentUser = state.currentUser;
@@ -321,7 +298,7 @@ const HomePage: React.FC<HomePageProps> = ({ onToggleSidebar }) => {
 
       {/* Open houses this week and auctions coming up — each hidden when there are none */}
       <Suspense fallback={null}>
-        <HomeEventsSection country={state.searchPageState.filters.country} onSeeAll={handleSeeUpcomingEvents} onSeeAllAuctions={handleSeeUpcomingAuctions} />
+        <HomeEventsSection country={lastSearchFilters().country} onSeeAll={handleSeeUpcomingEvents} onSeeAllAuctions={handleSeeUpcomingAuctions} />
       </Suspense>
 
       <div className="content-below-fold">

@@ -1,7 +1,9 @@
 // Properties API module
 // Handles all property-related API calls
 
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, tokenService, uploadRequest } from '@/src/shared/api';
+import { BALKAN_COUNTRIES } from '@/constants/countries';
+import type { MapCluster } from '@/src/shared/geo/mapCluster';
 import type { Property, Filters, UserRole } from '@/src/shared/types';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
@@ -256,55 +258,87 @@ export function transformToBackendProperty(frontendProp: Property): any {
 
 // --- API Functions ---
 
+type ExtraParams = Record<string, string | string[]>;
+
+/** Adds the listing search's query parameters; an extra that is a list repeats its parameter. */
+function addSearchParams(params: URLSearchParams, filters?: Filters, extra: ExtraParams = {}): void {
+  for (const [key, value] of Object.entries(extra)) {
+    for (const one of [value].flat()) params.append(key, one);
+  }
+  if (!filters) return;
+  if (filters.query) params.append('query', filters.query);
+  // Listings store the country's name, filters hold its key.
+  const country = BALKAN_COUNTRIES[filters.country];
+  if (country) params.append('country', country.name);
+  if (filters.minPrice != null) params.append('minPrice', filters.minPrice.toString());
+  if (filters.maxPrice != null) params.append('maxPrice', filters.maxPrice.toString());
+  if (filters.beds != null) params.append('beds', filters.beds.toString());
+  if (filters.baths != null) params.append('baths', filters.baths.toString());
+  if (filters.livingRooms != null) params.append('livingRooms', filters.livingRooms.toString());
+  if (filters.minSqft != null) params.append('minSqft', filters.minSqft.toString());
+  if (filters.maxSqft != null) params.append('maxSqft', filters.maxSqft.toString());
+  if (filters.sortBy) params.append('sortBy', filters.sortBy);
+  if (filters.sellerType && filters.sellerType !== 'any')
+    params.append('sellerType', filters.sellerType);
+  if (filters.propertyType && filters.propertyType !== 'any')
+    params.append('propertyType', filters.propertyType);
+  if (filters.listingType && filters.listingType !== 'any')
+    params.append('listingType', filters.listingType);
+  if (filters.minPricePerSqm !== null && filters.minPricePerSqm !== undefined)
+    params.append('minPricePerSqm', filters.minPricePerSqm.toString());
+  if (filters.maxPricePerSqm !== null && filters.maxPricePerSqm !== undefined)
+    params.append('maxPricePerSqm', filters.maxPricePerSqm.toString());
+  if (filters.maxDaysListed !== null && filters.maxDaysListed !== undefined)
+    params.append('maxDaysListed', filters.maxDaysListed.toString());
+  if (filters.hasDiscount === true)
+    params.append('hasDiscount', 'true');
+  if (filters.hasPriceIncrease === true)
+    params.append('hasPriceIncrease', 'true');
+  // Optional open house / auction filters
+  for (const [key, value] of eventSearchParams(filters, new Date())) params.append(key, value);
+}
+
 export const getProperties = async (
   filters?: Filters,
-  options?: { limit?: number; status?: 'sold' | 'rented' }
-): Promise<Property[]> => {
-  const params = new URLSearchParams();
-
-  // Add limit parameter - default to 1000 to get all properties for map/saved searches
-  params.append('limit', String(options?.limit || 1000));
-  if (options?.status) params.append('status', options.status);
-
-  if (filters) {
-    if (filters.query) params.append('query', filters.query);
-    if (filters.minPrice != null) params.append('minPrice', filters.minPrice.toString());
-    if (filters.maxPrice != null) params.append('maxPrice', filters.maxPrice.toString());
-    if (filters.beds != null) params.append('beds', filters.beds.toString());
-    if (filters.baths != null) params.append('baths', filters.baths.toString());
-    if (filters.livingRooms != null) params.append('livingRooms', filters.livingRooms.toString());
-    if (filters.minSqft != null) params.append('minSqft', filters.minSqft.toString());
-    if (filters.maxSqft != null) params.append('maxSqft', filters.maxSqft.toString());
-    if (filters.sortBy) params.append('sortBy', filters.sortBy);
-    if (filters.sellerType && filters.sellerType !== 'any')
-      params.append('sellerType', filters.sellerType);
-    if (filters.propertyType && filters.propertyType !== 'any')
-      params.append('propertyType', filters.propertyType);
-    if (filters.listingType && filters.listingType !== 'any')
-      params.append('listingType', filters.listingType);
-    if (filters.minPricePerSqm !== null && filters.minPricePerSqm !== undefined)
-      params.append('minPricePerSqm', filters.minPricePerSqm.toString());
-    if (filters.maxPricePerSqm !== null && filters.maxPricePerSqm !== undefined)
-      params.append('maxPricePerSqm', filters.maxPricePerSqm.toString());
-    if (filters.maxDaysListed !== null && filters.maxDaysListed !== undefined)
-      params.append('maxDaysListed', filters.maxDaysListed.toString());
-    if (filters.hasDiscount === true)
-      params.append('hasDiscount', 'true');
-    if (filters.hasPriceIncrease === true)
-      params.append('hasPriceIncrease', 'true');
-    // Optional open house / auction filters
-    for (const [key, value] of eventSearchParams(filters, new Date())) params.append(key, value);
+  options?: {
+    limit?: number;
+    extra?: ExtraParams;
+    signal?: AbortSignal;
   }
+): Promise<Property[]> => {
+  // Add limit parameter - default to 1000 to get all properties for map/saved searches
+  const params = new URLSearchParams({ limit: String(options?.limit || 1000) });
+  addSearchParams(params, filters, options?.extra);
 
-  const queryString = params.toString();
-  const endpoint = `/properties${queryString ? `?${queryString}` : ''}`;
-  const response = await apiRequest<{ properties: any[]; pagination: any }>(endpoint);
-
+  const response = await apiRequest<{ properties: any[]; pagination: any }>(`/properties?${params}`, { signal: options?.signal });
   return response.properties.map(transformBackendProperty);
 };
 
+export interface MapClustersAnswer {
+  /** Every match in the area, drawn as a pin or counted in a cluster. */
+  total: number;
+  clusters: MapCluster[];
+  /** Matches with a pin of their own: promoted, or alone in their spot. */
+  listings: Property[];
+}
+
+/** Counts per spot for a map view with too many matches to draw one by one. */
+export const getMapClusters = async (
+  filters: Filters,
+  options: { extra?: ExtraParams; signal?: AbortSignal } = {}
+): Promise<MapClustersAnswer> => {
+  const params = new URLSearchParams();
+  addSearchParams(params, filters, options.extra);
+  const answer = await apiRequest<{ total: number; clusters: MapCluster[]; listings: unknown[] }>(
+    `/properties/map-clusters?${params}`,
+    { signal: options.signal }
+  );
+  return { ...answer, listings: answer.listings.map(transformBackendProperty) };
+};
+
 export const getProperty = async (id: string): Promise<Property> => {
-  const response = await apiRequest<{ property: any }>(`/properties/${id}`);
+  // Sellers see their own drafts and listings awaiting review.
+  const response = await apiRequest<{ property: any }>(`/properties/${id}`, { requiresAuth: tokenService.isSignedIn() });
   return transformBackendProperty(response.property);
 };
 

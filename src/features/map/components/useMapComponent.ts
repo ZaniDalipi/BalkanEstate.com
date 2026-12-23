@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
+import type { MapCluster } from '@/src/shared/geo/mapCluster';
 import L from 'leaflet';
 import { type Season } from './SunArcAnimation';
 import { MapOptionType, ClimateRiskType } from './MapOptionsPanel';
@@ -143,7 +144,10 @@ export const USE_GOOGLE_MAPS = !!GOOGLE_MAPS_API_KEY;
 
 export interface MapComponentProps {
   properties: Property[];
-  onMapMove: (bounds: L.LatLngBounds, center: L.LatLng) => void;
+  /** Bubbles standing in for listings too many to draw; `properties` then holds the rest. */
+  clusters?: readonly MapCluster[];
+  /** Told when the map comes to rest, never while it is dragged. */
+  onMapMove: (bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => void;
   userLocation: [number, number] | null;
   onSaveSearch: () => void;
   isSaving: boolean;
@@ -298,9 +302,9 @@ export function useMapComponent(props: MapComponentProps) {
   }, [show3DBuildings]);
 
   // Update map center coordinates when map moves (debounced to prevent popup autoPan loops)
-  const handleMapMoveWithCenter = useCallback((bounds: L.LatLngBounds, center: L.LatLng) => {
+  const handleMapMoveWithCenter = useCallback((bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => {
     // Always call the parent callback immediately for search updates
-    onMapMoveRef.current(bounds, center);
+    onMapMoveRef.current(bounds, center, zoom);
 
     // Debounce the internal state updates to prevent infinite loops
     // when popup autoPan triggers moveend events

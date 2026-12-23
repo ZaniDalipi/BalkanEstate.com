@@ -187,6 +187,7 @@
     "eventsSoonest": "Cea mai apropiată zi a porților deschise / licitație"
   },
   "results": {
+    "firstOfMany": "Acestea sunt primele {{shown}} din {{total}}. Măriți harta sau adăugați un filtru pentru a le vedea pe celelalte.",
     "showing": "Se afișează {{count}} proprietăți",
     "showingOf": "Se afișează {{start}}-{{end}} din {{total}} proprietăți",
     "noResults": "Nu s-au găsit proprietăți",
@@ -642,7 +643,9 @@
       "myAccount": "Contul meu",
       "tapMap": "Atinge „Hartă”",
       "viewToggle": "Comută vizualizarea",
-      "recoveredFromCrash": "Pagina a repornit pentru a elibera memorie. Harta se încarcă când atingi Hartă."
+      "recoveredFromCrash": "Pagina a repornit pentru a elibera memorie. Harta se încarcă când atingi Hartă.",
+      "loadFailed": "Nu am putut încărca anunțurile pentru această căutare.",
+      "tryAgain": "Încearcă din nou"
     },
     "aiSearch": {
       "agent": "Agent",

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Filters } from '@/types';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { getCurrencySymbol } from '@/utils/currency';
 import { Button } from '@/components/ui/liquid-glass-button';
 import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
@@ -22,7 +22,7 @@ interface RentalFiltersProps {
 
 const RentalFilters: React.FC<RentalFiltersProps> = ({ filters, onFilterChange, onSearch, onReset, onSaveSearch, isSaving, compact, hideActions }) => {
     const { t } = useTranslation(['rental', 'seller', 'common']);
-    const currencySymbol = getCurrencySymbol(filters.country !== 'any' ? filters.country : '');
+    const currencySymbol = getCurrencySymbol(BALKAN_COUNTRIES[filters.country]?.name ?? '');
 
     const selectClasses = 'glass-select block w-full text-xs px-2 py-1.5';
     const inputClasses = 'glass-input block w-full text-xs px-2 py-1.5';
@@ -43,7 +43,7 @@ const RentalFilters: React.FC<RentalFiltersProps> = ({ filters, onFilterChange, 
                         <label className={`${labelClasses} flex items-center gap-1`}><SoftIcon name="globe" className="w-4 h-4 flex-shrink-0" />{t('rental:filters.country')}</label>
                         <select value={filters.country} onChange={(e) => onFilterChange('country', e.target.value)} className={selectClasses}>
                             <option value="any">{t('rental:filters.allCountries')}</option>
-                            {BALKAN_LOCATIONS.map(c => <option key={c.code} value={c.name}>{c.name}</option>)}
+                            {Object.entries(BALKAN_COUNTRIES).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
                         </select>
                     </div>
                     <div>
@@ -105,9 +105,9 @@ const RentalFilters: React.FC<RentalFiltersProps> = ({ filters, onFilterChange, 
                         <label className={`${labelClasses} flex items-center gap-1`}><SoftIcon name="sliders" className="w-4 h-4 flex-shrink-0" />{t('rental:filters.sortBy')}</label>
                         <select value={filters.sortBy} onChange={(e) => onFilterChange('sortBy', e.target.value)} className={selectClasses}>
                             <option value="newest">{t('rental:filters.newest')}</option>
-                            <option value="price-low">{t('rental:filters.priceLow')}</option>
-                            <option value="price-high">{t('rental:filters.priceHigh')}</option>
-                            <option value="sqft-high">{t('rental:filters.sqftHigh')}</option>
+                            <option value="price_asc">{t('rental:filters.priceLow')}</option>
+                            <option value="price_desc">{t('rental:filters.priceHigh')}</option>
+                            <option value="sqft_desc">{t('rental:filters.sqftHigh')}</option>
                         </select>
                     </div>
                 </div>
@@ -172,7 +172,7 @@ const RentalFilters: React.FC<RentalFiltersProps> = ({ filters, onFilterChange, 
                 <label className="flex items-center gap-1.5 text-xs font-medium text-gray-400 mb-1"><SoftIcon name="globe" className="w-5 h-5 flex-shrink-0" />{t('rental:filters.country')}</label>
                 <select value={filters.country} onChange={(e) => onFilterChange('country', e.target.value)} className={selectClasses}>
                     <option value="any">{t('rental:filters.allCountries')}</option>
-                    {BALKAN_LOCATIONS.map(country => <option key={country.code} value={country.name}>{country.name}</option>)}
+                    {Object.entries(BALKAN_COUNTRIES).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
                 </select>
             </div>
 
@@ -273,9 +273,9 @@ const RentalFilters: React.FC<RentalFiltersProps> = ({ filters, onFilterChange, 
                 <label className="flex items-center gap-1.5 text-xs font-medium text-gray-400 mb-1"><SoftIcon name="sliders" className="w-5 h-5 flex-shrink-0" />{t('rental:filters.sortBy')}</label>
                 <select value={filters.sortBy} onChange={(e) => onFilterChange('sortBy', e.target.value)} className={selectClasses}>
                     <option value="newest">{t('rental:filters.newest')}</option>
-                    <option value="price-low">{t('rental:filters.priceLow')}</option>
-                    <option value="price-high">{t('rental:filters.priceHigh')}</option>
-                    <option value="sqft-high">{t('rental:filters.sqftHigh')}</option>
+                    <option value="price_asc">{t('rental:filters.priceLow')}</option>
+                    <option value="price_desc">{t('rental:filters.priceHigh')}</option>
+                    <option value="sqft_desc">{t('rental:filters.sqftHigh')}</option>
                 </select>
             </div>
 

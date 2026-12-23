@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
+import { parseAsString, useQueryState } from 'nuqs';
 import type { PublicUnit } from '../../types';
 import { AVAILABILITY_ORDER } from '../../utils/availability';
 import { UnitCard } from './UnitCard';
@@ -37,13 +38,16 @@ export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slu
   const reduced = useReducedMotion();
   const unitsById = useMemo(() => new Map((allUnits ?? units).map((u) => [u.id, u])), [allUnits, units]);
   const { t } = useTranslation('developments');
-  const [building, setBuilding] = useState('all');
+  // In the link like the filters (`?block=`), so a reload or a shared link lists the same homes.
+  const [chosenBuilding, setBuilding] = useQueryState('block', parseAsString);
   const [limit, setLimit] = useState(PAGE);
 
   const buildingNames = useMemo(
     () => Array.from(new Set(units.map((u) => u.buildingName).filter((b): b is string => !!b))),
     [units]
   );
+  // Judged by every home: a filter that empties the building must not list the others.
+  const building = chosenBuilding && (allUnits ?? units).some((u) => u.buildingName === chosenBuilding) ? chosenBuilding : 'all';
 
   const shown = useMemo(() => {
     const rank = (u: PublicUnit) => AVAILABILITY_ORDER.indexOf(u.availability);
@@ -63,11 +67,11 @@ export const UnitsBrowser: React.FC<UnitsBrowserProps> = ({ units, allUnits, slu
 
   return (
     <div>
-      {buildingNames.length > 1 && (
+      {(buildingNames.length > 1 || building !== 'all') && (
         <div className="mb-4 flex justify-end">
           <select
             value={building}
-            onChange={(e) => setBuilding(e.target.value)}
+            onChange={(e) => void setBuilding(e.target.value === 'all' ? null : e.target.value)}
             className="thumb-glass relative min-h-[44px] rounded-full px-4 text-sm font-medium text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={t('detail.buildings', 'Buildings')}
           >

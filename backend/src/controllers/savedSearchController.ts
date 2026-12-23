@@ -1,8 +1,12 @@
 import { Request, Response } from 'express';
-import SavedSearch from '../models/SavedSearch';
+import SavedSearch, { type ISavedSearch } from '../models/SavedSearch';
 import { IUser } from '../models/User';
 import { apiLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
+import { MAX_NAME, publicSavedSearch, readNewSavedSearch, seenWith } from '../modules/savedSearches';
+
+/** A saved search as the client gets it. */
+const shown = (search: ISavedSearch) => publicSavedSearch(search.toJSON() as unknown as ISavedSearch);
 
 // @desc    Get user's saved searches
 // @route   GET /api/saved-searches
@@ -21,7 +25,7 @@ export const getSavedSearches = async (
       lastAccessed: -1,
     });
 
-    res.json({ savedSearches });
+    res.json({ savedSearches: savedSearches.map(shown) });
   } catch (error: any) {
     apiLogger.error('Get saved searches error:', error);
     res.status(500).json({ message: 'Error fetching saved searches' });
@@ -41,33 +45,15 @@ export const createSavedSearch = async (
       return;
     }
 
-    const { name, filters, drawnBoundsJSON } = req.body;
-
-    apiLogger.info('[savedSearchController] Creating saved search:', {
-      name,
-      drawnBoundsJSON,
-      drawnBoundsType: typeof drawnBoundsJSON,
-      hasFilters: !!filters,
-    });
-
-    if (!name || !filters) {
-      res.status(400).json({ message: 'Name and filters are required' });
+    const asked = readNewSavedSearch(req.body);
+    if (asked.ok === false) {
+      res.status(400).json({ message: asked.error });
       return;
     }
 
-    const savedSearch = await SavedSearch.create({
-      userId: String((req.user as IUser)._id),
-      name,
-      filters,
-      drawnBoundsJSON: drawnBoundsJSON || null,
-    });
+    const savedSearch = await SavedSearch.create({ userId: String((req.user as IUser)._id), ...asked.value });
 
-    apiLogger.info('[savedSearchController] Created saved search:', {
-      id: savedSearch._id,
-      drawnBoundsJSON: savedSearch.drawnBoundsJSON,
-    });
-
-    res.status(201).json({ savedSearch });
+    res.status(201).json({ savedSearch: shown(savedSearch) });
   } catch (error: any) {
     apiLogger.error('Create saved search error:', error);
     res.status(500).json({ message: 'Error creating saved search' });
@@ -107,12 +93,12 @@ export const updateAccessTime = async (
 
     // Update seen property IDs if provided
     if (req.body.seenPropertyIds && Array.isArray(req.body.seenPropertyIds)) {
-      savedSearch.seenPropertyIds = req.body.seenPropertyIds;
+      savedSearch.seenPropertyIds = seenWith(savedSearch.seenPropertyIds ?? [], req.body.seenPropertyIds);
     }
 
     await savedSearch.save();
 
-    res.json({ savedSearch });
+    res.json({ savedSearch: shown(savedSearch) });
   } catch (error: any) {
     apiLogger.error('Update access time error:', error);
     res.status(500).json({ message: 'Error updating access time' });
@@ -151,18 +137,18 @@ export const updateSavedSearch = async (
     const { name } = req.body;
 
     if (name !== undefined) {
-      if (!name || name.trim().length === 0) {
+      if (typeof name !== 'string' || name.trim().length === 0) {
         res.status(400).json({ message: 'Name cannot be empty' });
         return;
       }
-      savedSearch.name = name;
+      savedSearch.name = name.trim().slice(0, MAX_NAME);
     }
 
     await savedSearch.save();
 
     res.json({
       message: 'Saved search updated successfully',
-      savedSearch,
+      savedSearch: shown(savedSearch),
     });
   } catch (error: any) {
     apiLogger.error('Update saved search error:', error);
@@ -227,7 +213,7 @@ export const updateAlertSettings = async (
 
     res.json({
       message: 'Alert settings updated successfully',
-      savedSearch,
+      savedSearch: shown(savedSearch),
     });
   } catch (error: any) {
     apiLogger.error('Update alert settings error:', error);

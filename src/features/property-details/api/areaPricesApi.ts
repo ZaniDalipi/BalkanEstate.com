@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest, tokenService } from '@/src/shared/api';
 
 export type NeighbourStatus = 'active' | 'sold' | 'rented';
 
@@ -85,7 +85,7 @@ export async function getAreaPrices(propertyId: string): Promise<AreaPricesRespo
   if (!propertyId || propertyId.trim() === '') {
     throw new Error('Property ID is required');
   }
-  const data = await apiRequest<AreaPricesResponse>(`/properties/${propertyId}/area-prices`);
+  const data = await apiRequest<AreaPricesResponse>(`/properties/${propertyId}/area-prices`, { requiresAuth: tokenService.isSignedIn() });
   return validateAreaPricesResponse(data);
 }
 

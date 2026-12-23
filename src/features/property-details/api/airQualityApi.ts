@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest, tokenService } from '@/src/shared/api';
 
 export type Season = 'summer' | 'winter';
 
@@ -22,7 +22,7 @@ export async function getAirQuality(propertyId: string): Promise<AirQualityRespo
   if (!propertyId || propertyId.trim() === '') {
     throw new Error('Property ID is required');
   }
-  const data = await apiRequest<unknown>(`/properties/${propertyId}/air-quality`);
+  const data = await apiRequest<unknown>(`/properties/${propertyId}/air-quality`, { requiresAuth: tokenService.isSignedIn() });
   return validateAirQualityResponse(data);
 }
 

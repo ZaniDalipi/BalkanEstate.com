@@ -3,7 +3,6 @@
 
 import { User } from '../entities/User';
 import { Agent } from '../entities/Agent';
-import { SavedSearch } from '../entities/SavedSearch';
 
 export interface UpdateUserDTO {
   name?: string;
@@ -23,12 +22,6 @@ export interface UpdateUserDTO {
   linkedinUrl?: string;
   officeAddress?: string;
   officePhone?: string;
-}
-
-export interface SavedSearchDTO {
-  name: string;
-  filters: any;
-  drawnBoundsJSON: string | null;
 }
 
 /**
@@ -69,26 +62,6 @@ export interface IUserRepository {
    * Upload user avatar
    */
   uploadAvatar(userId: string, file: File): Promise<string>;
-
-  /**
-   * Get user's saved searches
-   */
-  getSavedSearches(userId: string): Promise<SavedSearch[]>;
-
-  /**
-   * Add a saved search
-   */
-  addSavedSearch(userId: string, data: SavedSearchDTO): Promise<SavedSearch>;
-
-  /**
-   * Delete a saved search
-   */
-  deleteSavedSearch(userId: string, searchId: string): Promise<void>;
-
-  /**
-   * Update saved search last accessed time
-   */
-  updateSavedSearchAccessTime(userId: string, searchId: string): Promise<void>;
 
   /**
    * Verify user's license

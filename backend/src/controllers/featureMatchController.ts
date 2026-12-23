@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import Property from '../models/Property';
+import { PUBLIC_STATUSES } from '../modules/properties';
 import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../services/featureMatch';
 import { apiLogger } from '../utils/logger';
 
@@ -24,6 +25,7 @@ export const getFeatureMatches = async (req: Request, res: Response): Promise<vo
 
   try {
     const docs = await Property.find({
+      status: { $in: PUBLIC_STATUSES },
       ...(listingType ? { listingType } : {}),
       $and: buildFeatureMatchClauses(request),
     })

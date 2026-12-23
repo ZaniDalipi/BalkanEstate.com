@@ -3,6 +3,7 @@
 
 import { apiRequest } from '@/src/shared/api';
 import type { Property, SavedSearch } from '@/src/shared/types';
+import { initialFilters } from '@/src/shared/types/property.types';
 import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
 
 // --- Transformers ---
@@ -11,7 +12,8 @@ function transformBackendSavedSearch(backendSearch: any): SavedSearch {
   return {
     id: backendSearch.id || backendSearch._id,
     name: backendSearch.name,
-    filters: backendSearch.filters,
+    // Filters added since it was saved are at their default.
+    filters: { ...initialFilters, ...backendSearch.filters },
     drawnBoundsJSON: backendSearch.drawnBoundsJSON,
     createdAt: new Date(backendSearch.createdAt).getTime(),
     lastAccessed: new Date(backendSearch.lastAccessed).getTime(),
@@ -143,24 +145,44 @@ export const deleteSavedSearch = async (searchId: string): Promise<void> => {
   });
 };
 
-// --- User Data API ---
+export const updateSavedSearchAlerts = async (
+  searchId: string,
+  alertsEnabled: boolean,
+  alertFrequency: 'instant' | 'daily' | 'weekly',
+): Promise<SavedSearch> => {
+  const response = await apiRequest<{ savedSearch: any }>(`/saved-searches/${searchId}/alerts`, {
+    method: 'PATCH',
+    requiresAuth: true,
+    body: { alertsEnabled, alertFrequency },
+  });
 
-export const getMyData = async (): Promise<{
-  savedHomes: Property[];
-  savedSearches: SavedSearch[];
-  conversations: any[];
-}> => {
-  const [favorites, savedSearches, conversations] = await Promise.all([
-    getFavorites(),
-    getSavedSearches(),
-    apiRequest<{ conversations: any[] }>('/conversations', { requiresAuth: true }).then(
-      (res) => res.conversations || []
-    ),
-  ]);
+  return transformBackendSavedSearch(response.savedSearch);
+};
 
-  return {
-    savedHomes: favorites,
-    savedSearches,
-    conversations,
-  };
+export const deleteAllSavedSearches = async (): Promise<{ message: string }> =>
+  apiRequest<{ message: string }>('/saved-searches/all', { method: 'DELETE', requiresAuth: true });
+
+export interface SavedSearchCounts {
+  id: string;
+  /** Listings the search finds now. */
+  total: number;
+  /** Those listed since it was last opened. */
+  fresh: number;
+}
+
+export const getSavedSearchCounts = async (signal?: AbortSignal): Promise<SavedSearchCounts[]> =>
+  (await apiRequest<{ counts: SavedSearchCounts[] }>('/saved-searches/counts', { requiresAuth: true, signal })).counts;
+
+export interface SavedSearchListings {
+  listings: Property[];
+  total: number;
+}
+
+/** What a saved search finds, by the same rules as its email alerts. */
+export const getSavedSearchListings = async (searchId: string, signal?: AbortSignal): Promise<SavedSearchListings> => {
+  const { properties, pagination } = await apiRequest<{ properties: unknown[]; pagination: { total: number } }>(
+    `/saved-searches/${searchId}/listings`,
+    { requiresAuth: true, signal },
+  );
+  return { listings: properties.map(transformBackendProperty), total: pagination.total };
 };

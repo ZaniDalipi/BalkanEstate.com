@@ -187,6 +187,7 @@
     "eventsSoonest": "Najskoriji dan otvorenih vrata / dražba"
   },
   "results": {
+    "firstOfMany": "Ovo je prvih {{shown}} od {{total}}. Približite kartu ili dodajte filtar da vidite ostale.",
     "showing": "Prikazano {{count}} nekretnina",
     "showingOf": "Prikazano {{start}}-{{end}} od {{total}} nekretnina",
     "noResults": "Nema pronađenih nekretnina",
@@ -642,7 +643,9 @@
       "myAccount": "Moj račun",
       "tapMap": "Dodirnite „Karta“",
       "viewToggle": "Promijeni prikaz",
-      "recoveredFromCrash": "Stranica se ponovno pokrenula radi oslobađanja memorije. Karta se učitava kad dodirnete Karta."
+      "recoveredFromCrash": "Stranica se ponovno pokrenula radi oslobađanja memorije. Karta se učitava kad dodirnete Karta.",
+      "loadFailed": "Nismo uspjeli učitati oglase za ovu pretragu.",
+      "tryAgain": "Pokušaj ponovno"
     },
     "aiSearch": {
       "agent": "Agent",

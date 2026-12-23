@@ -1,6 +1,5 @@
 import express from 'express';
 import {
-  getProperties,
   getProperty,
   createProperty,
   updateProperty,
@@ -19,7 +18,9 @@ import {
   getPropertyAirQuality,
   getPropertySurroundings,
 } from '../controllers/propertyController';
-import { protect } from '../middleware/auth';
+import { optionalAuth, protect } from '../middleware/auth';
+import { visibleListing } from '../modules/properties';
+import { getMapClusters, getProperties, listingQuery } from '../modules/properties';
 import { getFeatureMatches } from '../controllers/featureMatchController';
 import { upload } from '../utils/upload';
 import { mutationRateLimiter } from '../middleware/security';
@@ -102,11 +103,14 @@ const router = express.Router();
  *                 pagination:
  *                   $ref: '#/components/schemas/Pagination'
  */
-router.get('/', getProperties);
+router.get('/', listingQuery, getProperties);
 
 // Which listings have every requested feature, read from the full listing text.
 // Registered before '/:id' so the path is not taken for a property id.
 router.get('/feature-matches', getFeatureMatches);
+
+// How many listings are where on the map, for a view too full to draw one by one.
+router.get('/map-clusters', listingQuery, getMapClusters);
 
 // Open houses and auctions coming up near the visitor (before '/:id' too).
 router.get('/events/nearby', getNearbyListingEvents);
@@ -134,7 +138,8 @@ router.get('/events/nearby', getNearbyListingEvents);
  *       404:
  *         $ref: '#/components/responses/NotFound'
  */
-router.get('/:id', getProperty);
+// Signed in or not: a listing that is not public is shown to its seller and admins only.
+router.get('/:id', optionalAuth, getProperty);
 
 /**
  * @swagger
@@ -219,9 +224,9 @@ router.patch('/:id/reassign-role', protect, mutationRateLimiter, reassignPropert
 router.patch('/:id/renew', protect, mutationRateLimiter, indexNowOnSuccess(), renewProperty);
 router.post('/:id/rental-history', protect, mutationRateLimiter, addRentalHistoryEntry);
 router.delete('/:id/rental-history/:entryId', protect, mutationRateLimiter, deleteRentalHistoryEntry);
-router.get('/:id/price-history', validatePropertyId, getPropertyPriceHistory);
-router.get('/:id/area-prices', validatePropertyId, getAreaPrices);
-router.get('/:id/air-quality', validatePropertyId, getPropertyAirQuality);
-router.get('/:id/surroundings', validatePropertyId, getPropertySurroundings);
+router.get('/:id/price-history', validatePropertyId, optionalAuth, visibleListing, getPropertyPriceHistory);
+router.get('/:id/area-prices', validatePropertyId, optionalAuth, visibleListing, getAreaPrices);
+router.get('/:id/air-quality', validatePropertyId, optionalAuth, visibleListing, getPropertyAirQuality);
+router.get('/:id/surroundings', validatePropertyId, optionalAuth, visibleListing, getPropertySurroundings);
 
 export default router;

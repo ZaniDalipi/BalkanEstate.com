@@ -112,6 +112,8 @@ export interface BusinessListingFilters {
 export interface BusinessListingsResponse {
   listings: BusinessListing[];
   total: number;
+  /** Among everything that matches, not only this page. */
+  counts?: { businesses: number; individuals: number; categories: number };
   page: number;
   totalPages: number;
 }

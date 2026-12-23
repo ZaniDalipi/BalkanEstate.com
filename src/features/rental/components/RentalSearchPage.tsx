@@ -14,6 +14,7 @@ import CollapsibleFilterPanel from '@/src/shared/components/CollapsibleFilterPan
 import { useScrollDirection } from '@/src/shared/hooks/useScrollDirection';
 import { useShortLandscape } from '@/src/hooks/useMediaQuery';
 import Toast from '@/components/shared/Toast';
+import { MoreMatchesNote } from '@/src/features/search/search.page';
 import { useRentalSearch } from '../hooks/useRentalSearch';
 import UniversalSearchBox from '@/src/features/search/universal/UniversalSearchBox';
 import { Squares2x2Icon, MapIcon, AdjustmentsHorizontalIcon, XMarkIcon, Bars3Icon } from '@/constants';
@@ -85,13 +86,19 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
     const { t } = useTranslation(['rental', 'search', 'common']);
 
     const {
-        state,
+        currentUser,
         isLoading,
-        error,
+        isError,
+        retry,
         filters,
-        activeFilters,
-        rentalProperties,
+        criteria,
+        properties: rentalProperties,
         isAuthenticated,
+        isFiltersOpen,
+        setIsFiltersOpen,
+        localFilters,
+        handleLocalFilterChange,
+        applySheet,
         mobileView,
         setMobileView,
         isMobile,
@@ -104,6 +111,8 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
         mapBounds,
         drawnBounds,
         mapProperties,
+        mapClusters,
+        matchCount,
         listProperties,
         toggleDrawing,
         handleDrawComplete,
@@ -126,13 +135,12 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
         handleSelectSuggestion,
         // Save search
         isSaving,
-        handleSaveSearchArea,
+        handleSaveSearch,
         // Toast
         toast,
         setToast,
     } = useRentalSearch();
 
-    const [isFiltersOpen, setIsFiltersOpen] = React.useState(false);
     // Desktop filter panel starts folded and folds itself away again once the
     // visitor scrolls down through the results.
     const [isDesktopFiltersCollapsed, setIsDesktopFiltersCollapsed] = useState(true);
@@ -165,7 +173,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
 
     // Stable filter key for change detection. Keyed on the *applied* filters,
     // not the boxes: a half-typed place name should not flash the skeletons.
-    const filtersKey = useMemo(() => JSON.stringify(activeFilters), [activeFilters]);
+    const filtersKey = useMemo(() => JSON.stringify(criteria), [criteria]);
 
     // Reset pagination when filters change
     useEffect(() => {
@@ -239,9 +247,10 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
         // The same set the list is drawn from, so a search never lists
         // properties over a map with no pins on it.
         properties: mapProperties,
+        clusters: mapClusters,
         onMapMove: handleMapMove,
         userLocation,
-        onSaveSearch: handleSaveSearchArea,
+        onSaveSearch: handleSaveSearch,
         isSaving,
         isAuthenticated,
         mapBounds,
@@ -302,9 +311,10 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 <p className="text-xs mt-0.5 text-neutral-500">
                                     {listProperties.length > 0 ? (
                                         <>
-                                            <span className="font-semibold text-neutral-700">{listProperties.length}</span>
+                                            <span className="font-semibold text-neutral-700">{matchCount}</span>
                                             {' '}{t('rental:propertiesFound', 'properties available')}
-                                            {listProperties.some(p => p.price) && (
+                                            {/* The lowest rent is only known once every match is listed. */}
+                                            {matchCount === listProperties.length && listProperties.some(p => p.price) && (
                                                 <> · {t('rental:from', 'from')} <span className="font-semibold text-neutral-700">€{Math.min(...listProperties.filter(p => p.price).map(p => p.price!)).toLocaleString()}</span>{t('rental:perMonth', '/mo')}</>
                                             )}
                                         </>
@@ -343,10 +353,10 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                         {/* Quick-filter chips (view type + key amenities) */}
                         <div className="px-4 pb-3 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
                             {[
-                                { icon: 'mountain' as SoftIconName, label: 'Mountain', field: 'viewType' as const, value: 'mountain' },
-                                { icon: 'sea' as SoftIconName, label: 'Sea View', field: 'viewType' as const, value: 'sea' },
-                                { icon: 'tree' as SoftIconName, label: 'Lake / Forest', field: 'viewType' as const, value: 'park' },
-                                { icon: 'city' as SoftIconName, label: 'City View', field: 'viewType' as const, value: 'city' },
+                                { icon: 'mountain' as SoftIconName, label: 'Mountain', field: 'viewType' as const, value: 'mountain' as const },
+                                { icon: 'sea' as SoftIconName, label: 'Sea View', field: 'viewType' as const, value: 'sea' as const },
+                                { icon: 'tree' as SoftIconName, label: 'Lake / Forest', field: 'viewType' as const, value: 'park' as const },
+                                { icon: 'city' as SoftIconName, label: 'City View', field: 'viewType' as const, value: 'city' as const },
                                 { icon: 'pool' as SoftIconName, label: 'Pool', field: 'hasPool' as const, value: true },
                                 { icon: 'leaf' as SoftIconName, label: 'Garden', field: 'hasGarden' as const, value: true },
                                 { icon: 'spa' as SoftIconName, label: 'Sauna', field: 'amenities' as const, value: 'sauna' },
@@ -366,8 +376,10 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                                     ? current.filter((a: string) => a !== chip.value)
                                                     : [...current, chip.value as string]
                                                 );
+                                            } else if (chip.field === 'viewType') {
+                                                handleFilterChange('viewType', isActive ? 'any' : chip.value);
                                             } else {
-                                                handleFilterChange(chip.field, isActive ? (chip.field === 'viewType' ? 'any' : null) : chip.value);
+                                                handleFilterChange(chip.field, isActive ? null : chip.value);
                                             }
                                         }}
                                         className={`flex-shrink-0 inline-flex items-center gap-1 pl-1.5 pr-3 py-1 rounded-full text-xs font-semibold border transition-all whitespace-nowrap ${
@@ -413,7 +425,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 onFilterChange={handleFilterChange}
                                 onSearch={handleSearch}
                                 onReset={handleResetFilters}
-                                onSaveSearch={handleSaveSearchArea}
+                                onSaveSearch={handleSaveSearch}
                                 isSaving={isSaving}
                                 compact
                                 hideActions
@@ -425,7 +437,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 {t('rental:filters.reset')}
                             </button>
                             <button
-                                onClick={handleSaveSearchArea}
+                                onClick={handleSaveSearch}
                                 disabled={isSaving}
                                 className="text-[11px] text-primary hover:text-primary-dark py-1.5 px-2 border border-primary/30 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
                             >
@@ -443,7 +455,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                         <div className="sticky top-0 bg-white z-[100] border-b border-neutral-200">
                             <div className="px-4 py-2.5 flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2 min-w-0">
-                                    <p className="text-xs text-neutral-500 font-semibold flex-shrink-0 whitespace-nowrap">{t('search:resultsFound', { count: listProperties.length })}</p>
+                                    <p className="text-xs text-neutral-500 font-semibold flex-shrink-0 whitespace-nowrap">{t('search:resultsFound', { count: matchCount })}</p>
                                     {isSearchingLocation && (
                                         <span className="animate-spin rounded-full h-3 w-3 border-b-2 border-primary flex-shrink-0" aria-hidden="true" />
                                     )}
@@ -525,10 +537,10 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                     <PropertyCardSkeleton key={i} index={i} />
                                 ))}
                             </div>
-                        ) : error ? (
+                        ) : isError && listProperties.length === 0 ? (
                             <div className="text-center py-12">
-                                <p className="text-sm text-red-400 mb-2">{error}</p>
-                                <button onClick={() => handleSearch()} className="text-sm text-blue-600 hover:underline">
+                                <p className="text-sm text-red-400 mb-2" role="alert">{t('rental:fetchError', 'Failed to fetch rental properties')}</p>
+                                <button onClick={() => void retry()} className="text-sm text-blue-600 hover:underline min-h-[44px] px-4">
                                     {t('common:tryAgain')}
                                 </button>
                             </div>
@@ -575,6 +587,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 )}
                             </>
                         )}
+                        {!isLoading && visibleCount >= listProperties.length && <MoreMatchesNote shown={listProperties.length} total={matchCount} />}
                         {/* Footer - Integrated at bottom of property list */}
                         <div className="mt-8 overflow-x-hidden">
                             <Footer contained />
@@ -598,7 +611,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                             <MapSearchDock
                                 shown={listCollapse.collapsed}
                                 onReset={handleResetFilters}
-                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : listProperties.length} propertyTypes={RENTAL_QUICK_TYPES} />}
+                                extras={<QuickFilterBar filters={filters} onFiltersChange={handleFiltersPatch} onResetAll={handleResetFilters} resultCount={isLoading ? null : matchCount} propertyTypes={RENTAL_QUICK_TYPES} />}
                             >
                                 <UniversalSearchBox
                                     value={filters.query}
@@ -617,7 +630,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                             <ListCollapseTab
                                 collapsed={listCollapse.collapsed}
                                 onToggle={listCollapse.toggle}
-                                count={isLoading ? null : listProperties.length}
+                                count={isLoading ? null : matchCount}
                             />
                         </>
                     )}
@@ -675,17 +688,17 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                         >
                                             <AdjustmentsHorizontalIcon className="w-6 h-6 text-neutral-800"/>
                                         </button>
-                                        {isAuthenticated && state.currentUser && (
+                                        {isAuthenticated && currentUser && (
                                             <button
                                                 onClick={() => navigate(paths.account())}
                                                 className="min-h-[44px] min-w-[44px] flex items-center justify-center flex-shrink-0 rounded-full hover:bg-neutral-100 active:bg-neutral-200 transition-colors touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50 mr-0.5"
                                                 aria-label={t('common:aria.myAccount')}
                                             >
                                                 <div className="w-8 h-8 rounded-full overflow-hidden">
-                                                    {state.currentUser.avatarUrl ? (
-                                                        <img src={optimizeImageUrl(state.currentUser.avatarUrl, { width: 64 }) || state.currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
+                                                    {currentUser.avatarUrl ? (
+                                                        <img src={optimizeImageUrl(currentUser.avatarUrl, { width: 64 }) || currentUser.avatarUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" aria-hidden="true" />
                                                     ) : (
-                                                        <DefaultAvatar gender={state.currentUser.gender} seed={state.currentUser.id || state.currentUser.name} avatarOptions={state.currentUser.avatarOptions} />
+                                                        <DefaultAvatar gender={currentUser.gender} seed={currentUser.id || currentUser.name} avatarOptions={currentUser.avatarOptions} />
                                                     )}
                                                 </div>
                                             </button>
@@ -727,11 +740,11 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 </Button>
                             </div>
                             <RentalFilters
-                                filters={filters}
-                                onFilterChange={handleFilterChange}
-                                onSearch={() => { handleSearch(); setIsFiltersOpen(false); }}
+                                filters={localFilters}
+                                onFilterChange={handleLocalFilterChange}
+                                onSearch={applySheet}
                                 onReset={handleResetFilters}
-                                onSaveSearch={handleSaveSearchArea}
+                                onSaveSearch={handleSaveSearch}
                                 isSaving={isSaving}
                             />
                         </div>
