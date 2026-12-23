@@ -111,6 +111,24 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 
 ## Phase 3 — current state (resume here)
 
+**B8d — promotions + promo (2026-12-23).**
+- `5eb312100`: characterization tests on the old code — promotions: the selector (21: loading, pricing, coupon, checkout, free, allowance, hand-back, extension, urgent badge, ended, modal) and My Promotions + history (18); promo: the slot, sticky bar and preview indicator (16). They pass after the refactor. Edits: path only (the move), and harness only: the selector and history tests render inside a `QueryClientProvider` (their data are queries now); assertions unchanged.
+- `f5e6fb288` promotions:
+  - `domain/`: `promotionTypes`, `promotionMapper` (the `GET /promotions` cards and counts, the tab filter), `promotionPricing`, `purchaseRoute`, `promotionTimeline`. 17 unit tests.
+  - `data/promotionApi` (live functions only, same requests; the list and auto-extend calls keep `encryptResponse`), `promotionKeys` (same shapes + `tiers`, `allocation`).
+  - `presentation/`: `PromotionSelector` (546 → 109 lines) = header, notices, options, urgent section, tier grid, summary, skip actions over `usePromotionSelector` = `usePromotionOptions` + `useCouponCheck` + `usePromotionPurchase`; the card (310 → 56) = banners, sections, controls, countdown; the history dialog = `usePromotionHistory` + totals/entry parts; `MyPromotions` (520 → 63) = `useMyPromotions` (one dialog union) + toast, overview parts, listing picker, dialogs. `dom/goToPayment`.
+  - The index exports `PromotionModal`, `PromotionSelector` and types only. The promotion functions left in `services/apiService` had no users and are deleted.
+  - Intended changes: tiers, allocation and history are queries (same requests; history cached on reopen); a stale coupon result is ignored; the owner's listings load only while the listing picker is open; the history, listing-picker and full-screen promotion dialogs close on Esc and have labels; icon-only buttons have names; the never-shown "payments coming soon" banner and the dead hooks/API functions are removed.
+- `afe96f9c2` promo:
+  - `domain/`: `promoTypes`, `adFormats` (box shape), `placement`, `sideRails`, `inFeed` (break positions), `adsenseVerdict`. 7 unit tests.
+  - `data/`: `bannerApi`, `promoKeys` (`adBannerKeys` moved from `src/shared/query/queryKeys`, same shape), `promoStorage` (same sessionStorage keys).
+  - `presentation/`: `Slot` (335 → 117) = `AdvertisePlaceholder` + `BookedBanner`; `StickyBar` (341 → 67) = `useStickyBar` + `StickyParts`; shared `BannerParts`; `NetworkFill` + `adsenseConfig`; hooks `useImpression`, `useIsDesktop`, `useImageAspect`; `dom/adsenseDebug`. Behaviour unchanged.
+  - Rental and villas import `@/src/features/promo` instead of `@/features/promo`.
+  - Test edits, path only: `ad-placeholder`, `gallery-frame-fit`, `gallery-frame-size`, `property-gallery-slides`, `networkAd`, `inFeedAds`, `sideRailAds` (→ `domain/sideRails`), the promo characterization test.
+- Registered both in `MIGRATED`/`MODULES` (legacy: promotions `constants`, `config/mediaConfig`, `utils/currency`; promo `config/mediaConfig`).
+- Validation: type-check, lint, boundaries (47 public APIs, promotions and promo layered) clean; vitest 677 files / 5,357 tests (1 skipped), 0 failing; build OK (285 prerendered, 152 sitemap URLs, entry 221,646 B (−1,261 B), up-front 1,900,332 B (−581 B) vs B8c); 59/59 smoke routes. Not checked signed in in a browser (buying, extending, auto-extend, history).
+- Next: B8e cities + market-pages.
+
 **B8c — messaging + conversations (2026-12-23).**
 - `a4620fde7`: 27 characterization tests (`messaging/tests/messaging.characterization.test.tsx`) on the old code. They pass after the refactor. Edits: path only (the four imports, the `pwa` mock, `@/src/shared/types`); harness: a test token is set (the photo upload now goes through `uploadRequest`, which needs one) and the direct conversation's fixture has `propertyId: undefined` instead of `null` cast to a string (same lookup).
 - Refactor:
