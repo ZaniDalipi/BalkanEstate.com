@@ -23,6 +23,9 @@ import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import User from '../models/User';
 
+// The shared setup empties the database after every test; this suite seeds once, so it brings its own.
+process.env.SKIP_TEST_DB = 'true';
+
 // ── Constants ────────────────────────────────────────────────────────
 
 const TOTAL_PROPERTIES = 100_000;
@@ -217,24 +220,17 @@ function generatePropertyBatch(batchStart: number, batchSize: number, sellerIds:
 
 // ── Tests ────────────────────────────────────────────────────────────
 
-// The shared setup.ts already creates a MongoMemoryServer and connects mongoose.
-// We rely on that connection here. If it failed (no binary available), all tests
-// will fail at the seeding stage and that's the expected behavior — the test
-// reports that MongoDB is required.
-
 describe('Large Dataset Performance Tests', () => {
   let userIds: mongoose.Types.ObjectId[] = [];
   let agencyIds: mongoose.Types.ObjectId[] = [];
   let seeded = false;
+  let server: MongoMemoryServer | undefined;
 
   jest.setTimeout(600_000); // 10 minutes for seeding 100k + all tests
 
   beforeAll(async () => {
-    // Check if mongoose is connected (from shared setup.ts)
-    if (mongoose.connection.readyState !== 1) {
-      console.warn('\n⚠ MongoDB not connected. Skipping large dataset tests.\n');
-      return;
-    }
+    server = process.env.MONGO_URI ? undefined : await MongoMemoryServer.create();
+    await mongoose.connect(process.env.MONGO_URI ?? server!.getUri());
 
     console.log('\n=== Seeding large dataset ===');
     console.log(`  Properties: ${TOTAL_PROPERTIES.toLocaleString()}`);
@@ -287,6 +283,11 @@ describe('Large Dataset Performance Tests', () => {
 
     console.log('\n=== Seeding complete ===\n');
     seeded = true;
+  });
+
+  afterAll(async () => {
+    await mongoose.disconnect();
+    await server?.stop();
   });
 
   function skipIfNotSeeded() {
