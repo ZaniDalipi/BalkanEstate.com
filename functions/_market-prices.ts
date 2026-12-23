@@ -17,9 +17,9 @@ import {
   type RenderedPage,
 } from './_og-utils';
 import { marketTranslator } from './_market-i18n';
-import type { PriceTable, PriceTableRow } from '../src/features/market-pages/types';
-import { marketPath } from '../src/features/market-pages/utils/marketRoutes';
-import { countryLabel, formatCount, formatDate, marketHeading } from '../src/features/market-pages/utils/marketPageText';
+import type { PriceTable, PriceTableRow } from '../src/features/market-pages/domain/marketTypes';
+import { marketPath } from '../src/features/market-pages/domain/marketRoutes';
+import { countryLabel, formatCount, formatDate, marketHeading } from '../src/features/market-pages/domain/marketPageText';
 import {
   PRICES_CSV_URL,
   PRICES_PATH,
@@ -28,7 +28,7 @@ import {
   priceDatasetJsonLd,
   priceHeadText,
   priceMethod,
-} from '../src/features/market-pages/utils/priceTableText';
+} from '../src/features/market-pages/domain/priceTableText';
 
 const link = (lang: string, path: string, text: string): string =>
   `<a href="${escapeHtml(pageUrl(lang, path))}">${escapeHtml(text)}</a>`;

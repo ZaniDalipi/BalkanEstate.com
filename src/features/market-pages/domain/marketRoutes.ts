@@ -10,7 +10,7 @@
  * and does not know the app's `@/` alias. Mirrors
  * backend/src/services/marketPages/marketPlaces.ts.
  */
-import type { MarketDeal } from '../types';
+import type { MarketDeal } from './marketTypes';
 import { MARKET_COUNTRY_SLUGS, marketCountrySlug } from './marketCountries.js';
 
 export const MARKET_SEGMENT: Record<MarketDeal, string> = {

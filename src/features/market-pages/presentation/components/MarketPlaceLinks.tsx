@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
-import type { MarketDeal, MarketPlaceSummary } from '../types';
+import type { MarketDeal, MarketPlaceSummary } from '../../domain/marketTypes';
 
 interface MarketPlaceLinksProps {
   deal: MarketDeal;

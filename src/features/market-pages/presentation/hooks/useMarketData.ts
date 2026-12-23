@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { marketPageKeys } from '@/src/shared/query/queryKeys';
-import { fetchMarketHub, fetchMarketPage, fetchPriceTable } from '../api/marketPagesApi';
-import { shouldRetry } from '../utils/marketApiResult';
-import type { MarketDeal } from '../types';
+import { marketPageKeys } from '../../data/marketPageKeys';
+import { fetchMarketHub, fetchMarketPage, fetchPriceTable } from '../../data/marketPagesApi';
+import { shouldRetry } from '../../data/marketApiResult';
+import type { MarketDeal } from '../../domain/marketTypes';
 
 /** Listings change through the day; a few minutes is fresh enough for a landing page. */
 const STALE_MS = 5 * 60 * 1000;

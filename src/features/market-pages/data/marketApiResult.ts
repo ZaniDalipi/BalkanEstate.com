@@ -3,7 +3,7 @@
  * app: a page with the fields the screen reads, or the 404 answer that says
  * which place is unknown. Anything else is an error the page offers to retry.
  */
-import type { MarketCountryRef, MarketHub, MarketPageData, MarketPageResult, PriceTable } from '../types';
+import type { MarketCountryRef, MarketHub, MarketPageData, MarketPageResult, PriceTable } from '../domain/marketTypes';
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 

@@ -8,20 +8,20 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { marketTranslator } from '@/functions/_market-i18n';
 import { buildPricesPage, handlePricesRequest } from '@/functions/_market-prices';
-import { isPriceTable } from '@/src/features/market-pages/utils/marketApiResult';
-import { priceCell, priceDatasetJsonLd, priceHeadText } from '@/src/features/market-pages/utils/priceTableText';
-import type { PriceFigures, PriceTable } from '@/src/features/market-pages/types';
+import { isPriceTable } from '@/src/features/market-pages/data/marketApiResult';
+import { priceCell, priceDatasetJsonLd, priceHeadText } from '@/src/features/market-pages/domain/priceTableText';
+import type { PriceFigures, PriceTable } from '@/src/features/market-pages/domain/marketTypes';
 
 const apiRequest = vi.fn();
 const seo = vi.fn();
 vi.mock('@/src/infrastructure/api', () => ({ apiRequest: (...args: unknown[]) => apiRequest(...args) }));
-vi.mock('@/src/features/market-pages/hooks/useMarketText', () => ({
+vi.mock('@/src/features/market-pages/presentation/hooks/useMarketText', () => ({
   useMarketText: () => ({ t: marketTranslator('en'), lang: 'en' }),
 }));
 vi.mock('@/src/components/seo', () => ({ SEO: (props: Record<string, unknown>) => { seo(props); return null; } }));
 vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
 
-import PriceTablePage from '@/src/features/market-pages/components/prices/PriceTablePage';
+import PriceTablePage from '@/src/features/market-pages/presentation/pages/PriceTablePage';
 
 const figures = (overrides: Partial<PriceFigures> = {}): PriceFigures => ({
   listingCount: 0, pricedCount: 0, priceMedian: null, pricePerSqmMedian: null, pricePerSqmCount: 0, ...overrides,

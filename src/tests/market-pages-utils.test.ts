@@ -10,18 +10,18 @@ import {
   marketCountrySlug,
   marketPath,
   otherDeal,
-} from '@/src/features/market-pages/utils/marketRoutes';
+} from '@/src/features/market-pages/domain/marketRoutes';
 import {
   formatEuro,
   marketFacts,
   marketHeadText,
   placeLabel,
   typeLabel,
-} from '@/src/features/market-pages/utils/marketPageText';
-import { isMarketHub, isMarketPageData, notFoundResult, shouldRetry } from '@/src/features/market-pages/utils/marketApiResult';
-import { marketCollectionJsonLd } from '@/src/features/market-pages/utils/marketJsonLd';
+} from '@/src/features/market-pages/domain/marketPageText';
+import { isMarketHub, isMarketPageData, notFoundResult, shouldRetry } from '@/src/features/market-pages/data/marketApiResult';
+import { marketCollectionJsonLd } from '@/src/features/market-pages/domain/marketJsonLd';
 import { marketTranslator } from '@/functions/_market-i18n';
-import type { MarketStats } from '@/src/features/market-pages/types';
+import type { MarketStats } from '@/src/features/market-pages/domain/marketTypes';
 
 const en = marketTranslator('en');
 const albania = { slug: 'albania', name: 'Albania', code: 'AL' };

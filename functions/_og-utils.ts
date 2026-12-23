@@ -28,8 +28,8 @@
  */
 
 import { optimizeImageUrl, MEDIA_CDN_URL } from '../config/mediaConfig';
-import { marketCountrySlug, marketPath } from '../src/features/market-pages/utils/marketRoutes';
-import { countryLabel, typeLabel } from '../src/features/market-pages/utils/marketPageText';
+import { marketCountrySlug, marketPath } from '../src/features/market-pages/domain/marketRoutes';
+import { countryLabel, typeLabel } from '../src/features/market-pages/domain/marketPageText';
 import { marketTranslator } from './_market-i18n';
 import { isCloudinaryPhotoUrl } from '../config/legacyCloudinary';
 import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../backend/src/config/mediaVariants';

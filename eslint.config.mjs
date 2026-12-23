@@ -33,6 +33,7 @@ export const MIGRATED = [
   'src/features/messaging',
   'src/features/promotions',
   'src/features/promo',
+  'src/features/market-pages',
   'src/features/legal',
   'src/features/listing-events',
   'src/features/listing-sources',

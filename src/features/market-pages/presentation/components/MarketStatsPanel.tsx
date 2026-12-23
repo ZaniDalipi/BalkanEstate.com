@@ -1,6 +1,6 @@
 import React from 'react';
-import type { MarketDeal, MarketStats } from '../types';
-import { formatDate, marketFacts, typeLabel } from '../utils/marketPageText';
+import type { MarketDeal, MarketStats } from '../../domain/marketTypes';
+import { formatDate, marketFacts, typeLabel } from '../../domain/marketPageText';
 import { useMarketText } from '../hooks/useMarketText';
 
 interface MarketStatsPanelProps {

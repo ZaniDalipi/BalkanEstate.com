@@ -8,7 +8,7 @@
  * `t`, in the Pages Function a lookup over the same locale files. Relative
  * imports only (see marketRoutes.ts).
  */
-import type { MarketCountryRef, MarketDeal, MarketStats } from '../types';
+import type { MarketCountryRef, MarketDeal, MarketStats } from './marketTypes';
 import { countryNameKey } from './marketRoutes';
 
 export type TranslateOptions = { defaultValue?: string } & Record<string, string | number | undefined>;

@@ -1,6 +1,6 @@
 import React from 'react';
-import { formatDate } from '../../utils/marketPageText';
-import { PRICES_CSV_URL, priceMethod } from '../../utils/priceTableText';
+import { formatDate } from '../../../domain/marketPageText';
+import { PRICES_CSV_URL, priceMethod } from '../../../domain/priceTableText';
 import { useMarketText } from '../../hooks/useMarketText';
 
 interface PriceMethodologyProps {

@@ -2,15 +2,15 @@ import React from 'react';
 import { SEO } from '@/src/components/seo';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
-import { marketBreadcrumbJsonLd } from '../../utils/marketJsonLd';
-import { marketHeading } from '../../utils/marketPageText';
-import { priceDatasetJsonLd, priceHeadText } from '../../utils/priceTableText';
-import { usePriceTable } from '../../hooks/useMarketData';
-import { useMarketText } from '../../hooks/useMarketText';
-import MarketHeader, { type MarketCrumb } from '../MarketHeader';
-import { MarketError, MarketLoading, MarketShell } from '../MarketPageStates';
-import PriceCountryTable from './PriceCountryTable';
-import PriceMethodology from './PriceMethodology';
+import { marketBreadcrumbJsonLd } from '../../domain/marketJsonLd';
+import { marketHeading } from '../../domain/marketPageText';
+import { priceDatasetJsonLd, priceHeadText } from '../../domain/priceTableText';
+import { usePriceTable } from '../hooks/useMarketData';
+import { useMarketText } from '../hooks/useMarketText';
+import MarketHeader, { type MarketCrumb } from '../components/MarketHeader';
+import { MarketError, MarketLoading, MarketShell } from '../components/MarketPageStates';
+import PriceCountryTable from '../components/prices/PriceCountryTable';
+import PriceMethodology from '../components/prices/PriceMethodology';
 
 /**
  * `/:lang/property-prices`: median asking prices and rents of the live

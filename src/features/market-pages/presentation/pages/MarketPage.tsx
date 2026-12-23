@@ -2,11 +2,11 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { Redirect } from '@/src/app/router/routeElements';
 import { paths } from '@/src/app/router/paths';
-import type { MarketDeal } from '../types';
-import { isMarketSlug } from '../utils/marketRoutes';
-import MarketHubView from './MarketHubView';
-import MarketPlaceView from './MarketPlaceView';
-import { MarketNotFound } from './MarketPageStates';
+import type { MarketDeal } from '../../domain/marketTypes';
+import { isMarketSlug } from '../../domain/marketRoutes';
+import MarketHubView from '../components/MarketHubView';
+import MarketPlaceView from '../components/MarketPlaceView';
+import { MarketNotFound } from '../components/MarketPageStates';
 
 interface MarketPageProps {
   deal: MarketDeal;

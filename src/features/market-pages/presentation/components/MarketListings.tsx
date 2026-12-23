@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { PropertyCard } from '@/src/features/property-details';
 import { transformBackendProperty, type PropertyRecord } from '@/src/features/properties';
 import { AppLink } from '@/src/app/router/AppLink';
-import type { MarketDeal, MarketListingRow } from '../types';
+import type { MarketDeal, MarketListingRow } from '../../domain/marketTypes';
 import { useMarketText } from '../hooks/useMarketText';
 
 interface MarketListingsProps {

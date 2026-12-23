@@ -1,9 +1,9 @@
 import React from 'react';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
-import type { PriceTableCountry, PriceTableRow } from '../../types';
-import { countryLabel, formatCount } from '../../utils/marketPageText';
-import { priceCell, priceColumns } from '../../utils/priceTableText';
+import type { PriceTableCountry, PriceTableRow } from '../../../domain/marketTypes';
+import { countryLabel, formatCount } from '../../../domain/marketPageText';
+import { priceCell, priceColumns } from '../../../domain/priceTableText';
 import { useMarketText } from '../../hooks/useMarketText';
 
 const CELL = 'px-3 py-2 text-right tabular-nums whitespace-nowrap';

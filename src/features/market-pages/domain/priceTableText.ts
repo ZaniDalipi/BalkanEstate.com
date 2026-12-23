@@ -3,7 +3,7 @@
  * shared by the React page and the crawler HTML (relative imports only, like
  * marketPageText.ts).
  */
-import type { PriceFigures, PriceTable } from '../types';
+import type { PriceFigures, PriceTable } from './marketTypes';
 import { formatDate, formatEuro, type Translate } from './marketPageText';
 import { MARKET_SITE_URL, siteUrl } from './marketJsonLd';
 

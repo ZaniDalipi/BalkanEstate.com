@@ -207,6 +207,7 @@ const MODULES = [
   frontendFeature('messaging', ['context/AppContext', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar', 'utils/currency', 'utils/slug']),
   frontendFeature('promotions', ['constants', 'config/mediaConfig', 'utils/currency']),
   frontendFeature('promo', ['config/mediaConfig']),
+  frontendFeature('market-pages', ['components/shared/Footer']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

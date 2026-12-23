@@ -4,7 +4,7 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export type { MarketDeal, MarketHub, MarketCountrySummary, MarketPlaceSummary, PriceFigures, PriceTable } from './types';
-export { MARKET_SEGMENT, marketCountrySlug, marketPath } from './utils/marketRoutes';
-export { useMarketHub, usePriceTable } from './hooks/useMarketData';
-export { formatEuro } from './utils/marketPageText';
+export type { MarketDeal, MarketHub, MarketCountrySummary, MarketPlaceSummary, PriceFigures, PriceTable } from './domain/marketTypes';
+export { MARKET_SEGMENT, marketCountrySlug, marketPath } from './domain/marketRoutes';
+export { useMarketHub, usePriceTable } from './presentation/hooks/useMarketData';
+export { formatEuro } from './domain/marketPageText';

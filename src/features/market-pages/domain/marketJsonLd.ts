@@ -3,7 +3,7 @@
  * entity is the list of listings on it, and its breadcrumb trail. Shared by
  * the React page and the crawler HTML (relative imports only).
  */
-import type { MarketListingRow } from '../types';
+import type { MarketListingRow } from './marketTypes';
 
 export const MARKET_SITE_URL = 'https://balkanestateai.com';
 

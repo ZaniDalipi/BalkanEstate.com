@@ -12,7 +12,7 @@ import {
   marketNotFoundPage,
 } from '@/functions/_market-pages';
 import { marketTranslator } from '@/functions/_market-i18n';
-import type { MarketHub, MarketPageData } from '@/src/features/market-pages/types';
+import type { MarketHub, MarketPageData } from '@/src/features/market-pages/domain/marketTypes';
 
 const stats = {
   listingCount: 42,

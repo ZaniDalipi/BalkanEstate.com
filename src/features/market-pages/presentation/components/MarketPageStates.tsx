@@ -4,8 +4,8 @@ import { SEO } from '@/src/components/seo';
 import Footer from '@/components/shared/Footer';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
-import type { MarketCountryRef, MarketDeal } from '../types';
-import { countryLabel, marketHeading } from '../utils/marketPageText';
+import type { MarketCountryRef, MarketDeal } from '../../domain/marketTypes';
+import { countryLabel, marketHeading } from '../../domain/marketPageText';
 import { useMarketText } from '../hooks/useMarketText';
 
 const PRIMARY_LINK =

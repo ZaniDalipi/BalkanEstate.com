@@ -1,5 +1,5 @@
 import React from 'react';
-import type { MarketDeal } from '../types';
+import type { MarketDeal } from '../../domain/marketTypes';
 import { useMarketPage } from '../hooks/useMarketData';
 import MarketPlaceContent from './MarketPlaceContent';
 import { MarketError, MarketLoading, MarketNotFound } from './MarketPageStates';

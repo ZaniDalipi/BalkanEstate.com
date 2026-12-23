@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BALKAN_COUNTRIES } from '@/constants/countries';
-import { marketCountrySlug } from '@/src/features/market-pages/utils/marketRoutes';
+import { marketCountrySlug } from '@/src/features/market-pages/domain/marketRoutes';
 import { COVERAGE_LINKS, EXPLORER_COUNTRIES, HUB_COUNTRY_CODE, findExplorerCountry, flagEmoji } from '../../domain/explorerCountries';
 
 const TEN = ['AL', 'BA', 'BG', 'HR', 'GR', 'XK', 'ME', 'MK', 'RO', 'RS'];

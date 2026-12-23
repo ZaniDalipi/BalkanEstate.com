@@ -1,6 +1,6 @@
 import { apiRequest } from '@/src/infrastructure/api';
-import type { MarketDeal, MarketHub, MarketPageResult, PriceTable } from '../types';
-import { isMarketHub, isMarketPageData, isPriceTable, notFoundResult } from '../utils/marketApiResult';
+import type { MarketDeal, MarketHub, MarketPageResult, PriceTable } from '../domain/marketTypes';
+import { isMarketHub, isMarketPageData, isPriceTable, notFoundResult } from './marketApiResult';
 
 /** GET /market-pages/:deal — every country with its biggest cities. */
 export async function fetchMarketHub(deal: MarketDeal): Promise<MarketHub> {

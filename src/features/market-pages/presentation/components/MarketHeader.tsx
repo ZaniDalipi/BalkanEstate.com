@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppLink } from '@/src/app/router/AppLink';
-import type { MarketDeal } from '../types';
+import type { MarketDeal } from '../../domain/marketTypes';
 import { useMarketText } from '../hooks/useMarketText';
 
 export interface MarketCrumb {

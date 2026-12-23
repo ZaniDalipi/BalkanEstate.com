@@ -10,13 +10,13 @@ import { render, screen, fireEvent, waitFor, within } from '@testing-library/rea
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { marketTranslator } from '@/functions/_market-i18n';
-import type { MarketHub, MarketPageData } from '@/src/features/market-pages/types';
+import type { MarketHub, MarketPageData } from '@/src/features/market-pages/domain/marketTypes';
 
 const apiRequest = vi.fn();
 const seo = vi.fn();
 
 vi.mock('@/src/infrastructure/api', () => ({ apiRequest: (...args: unknown[]) => apiRequest(...args) }));
-vi.mock('@/src/features/market-pages/hooks/useMarketText', () => ({
+vi.mock('@/src/features/market-pages/presentation/hooks/useMarketText', () => ({
   useMarketText: () => ({ t: marketTranslator('en'), lang: 'en' }),
 }));
 vi.mock('@/src/components/seo', () => ({
@@ -34,7 +34,7 @@ vi.mock('@/src/features/property-details/presentation/components/PropertyCard', 
   default: ({ property }: { property: { title: string } }) => <article>{property.title}</article>,
 }));
 
-import MarketPage from '@/src/features/market-pages/components/MarketPage';
+import MarketPage from '@/src/features/market-pages/presentation/pages/MarketPage';
 
 const stats = {
   listingCount: 42,

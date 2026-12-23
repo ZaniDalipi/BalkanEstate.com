@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Translate } from '../utils/marketPageText';
+import type { Translate } from '../../domain/marketPageText';
 
 /**
  * i18next's `t` in the shape the shared text builders take, and the current

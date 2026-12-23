@@ -46,7 +46,7 @@ import {
 } from './lib/page-shell.mjs';
 import { COUNTRY_GUIDES, GUIDES_LAST_UPDATED } from '../src/features/guides/data/countryGuides.js';
 import { buildLlmsTxt, buildLlmsFullTxt } from './lib/llms-text.mjs';
-import { marketCountrySlug } from '../src/features/market-pages/utils/marketCountries.js';
+import { marketCountrySlug } from '../src/features/market-pages/domain/marketCountries.js';
 
 /**
  * Each page's title and description in every language

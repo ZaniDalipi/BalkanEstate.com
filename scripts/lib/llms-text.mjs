@@ -13,7 +13,7 @@
  */
 
 import { COUNTRY_GUIDES, GUIDES_LAST_UPDATED } from '../../src/features/guides/data/countryGuides.js';
-import { marketCountrySlug } from '../../src/features/market-pages/utils/marketCountries.js';
+import { marketCountrySlug } from '../../src/features/market-pages/domain/marketCountries.js';
 import { SITE_URL, SITE_NAME } from './page-shell.mjs';
 
 const url = (path) => `${SITE_URL}/en${path === '/' ? '' : path}`;

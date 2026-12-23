@@ -4,7 +4,7 @@
  * crawler reads exactly the words a visitor sees. English fills any gap,
  * then the defaultValue the caller passes.
  */
-import type { Translate, TranslateOptions } from '../src/features/market-pages/utils/marketPageText';
+import type { Translate, TranslateOptions } from '../src/features/market-pages/domain/marketPageText';
 
 import enMarket from '../src/i18n/locales/en/marketPages.json';
 import sqMarket from '../src/i18n/locales/sq/marketPages.json';

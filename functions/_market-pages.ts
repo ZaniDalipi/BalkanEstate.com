@@ -37,9 +37,9 @@ import type {
   MarketListingRow,
   MarketPageData,
   MarketPlaceSummary,
-} from '../src/features/market-pages/types';
-import { isMarketCountrySlug, isMarketSlug, marketPath, otherDeal } from '../src/features/market-pages/utils/marketRoutes';
-import { listingPath, marketCollectionJsonLd } from '../src/features/market-pages/utils/marketJsonLd';
+} from '../src/features/market-pages/domain/marketTypes';
+import { isMarketCountrySlug, isMarketSlug, marketPath, otherDeal } from '../src/features/market-pages/domain/marketRoutes';
+import { listingPath, marketCollectionJsonLd } from '../src/features/market-pages/domain/marketJsonLd';
 import {
   countryLabel,
   formatDate,
@@ -50,7 +50,7 @@ import {
   placeLabel,
   typeLabel,
   type Translate,
-} from '../src/features/market-pages/utils/marketPageText';
+} from '../src/features/market-pages/domain/marketPageText';
 
 /** Guides are written in English and canonical under /en. */
 const GUIDE_LANG = 'en';
