@@ -12,7 +12,7 @@ import {
   isUsablePricePerSqm,
   formatTypicalSize,
   APARTMENT_TYPES,
-} from '../features/cities/utils/priceEstimates';
+} from '../features/cities/domain/priceEstimates';
 
 describe('isUsablePricePerSqm', () => {
   it('accepts a plausible €/m²', () => {

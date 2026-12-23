@@ -208,6 +208,10 @@ const MODULES = [
   frontendFeature('promotions', ['constants', 'config/mediaConfig', 'utils/currency']),
   frontendFeature('promo', ['config/mediaConfig']),
   frontendFeature('market-pages', ['components/shared/Footer']),
+  frontendFeature('cities', [
+    'components/shared/Footer', 'utils/currency', 'constants', 'config/mediaConfig', 'config/mapStyles',
+    'context/AppContext', 'services/osmService',
+  ]),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

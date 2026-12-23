@@ -14,7 +14,7 @@ vi.mock('../../../../../data/developmentsApi', () => ({
   getPublicViews: (_slug: string, type: string, id?: string) =>
     Promise.resolve({ views: views.byTarget[`${type}:${id ?? ''}`] ?? [] }),
 }));
-vi.mock('@/src/features/cities/api/cityApi', () => ({
+vi.mock('@/src/features/cities/data/cityApi', () => ({
   getCityMarketData: () => (market.price ? Promise.resolve({ avgPricePerSqm: market.price }) : Promise.reject(new Error('404'))),
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn() }));

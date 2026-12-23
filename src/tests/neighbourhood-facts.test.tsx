@@ -12,14 +12,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { NeighbourhoodFacts } from '../shared/types/suburb.types';
 import {
   factsFor, pickSummary, populationDensity, visibleAmenities,
-} from '../features/cities/utils/neighbourhoodFacts';
+} from '../features/cities/domain/neighbourhoodFacts';
 
 const apiRequest = vi.fn();
 vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (...args: unknown[]) => apiRequest(...args),
 }));
 
-import NeighbourhoodFactsSection from '../features/cities/components/neighbourhoodFacts/NeighbourhoodFactsSection';
+import NeighbourhoodFactsSection from '../features/cities/presentation/components/suburb-detail/neighbourhoodFacts/NeighbourhoodFactsSection';
 
 const skele: NeighbourhoodFacts = {
   name: 'Skelë',

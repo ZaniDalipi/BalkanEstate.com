@@ -13,7 +13,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import { cityImageSources } from '../features/cities/utils/cityImage';
+import { cityImageSources } from '../features/cities/presentation/media/cityImage';
 import { validateCityPhoto } from '../shared/utils/validation';
 
 const apiRequest = vi.fn();

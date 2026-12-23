@@ -111,6 +111,20 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 
 ## Phase 3 — current state (resume here)
 
+**B8e — market-pages + cities (2026-12-23).**
+- `971e1d219` market-pages: layered (`domain/`, `data/` + `marketPageKeys` moved from `src/shared/query/queryKeys`, same shapes, `presentation/`); the `functions/` and `scripts/` imports follow the move. Test edits: path only.
+- `57960770c`: characterization tests on the old cities code — the dashboard (10), the neighbourhood map (10) and the explore page (9). They pass after the refactor. Edits: path only, and harness only in the explore test and `src/tests/explore-cities-page.test.tsx`: the page now asks through the feature's `apiRequest` instead of `apiService.getFeaturedCities`, so the `apiRequest` mock answers `/cities/featured?limit=N` from the same `getFeaturedCities` mock; assertions unchanged.
+- cities refactor:
+  - `domain/`: `cityMetrics` (figures, health score, demand/investment/health bands, trend tone, budget, rent, country bars), `searchBounds`, `suburbMapColors`, `suburbMatching`, `suburbProfile` (investment grade, rank, vs-average, demand level), `exploreCities`, plus the moved `priceEstimates`, `priceHistoryChart`, `neighbourhoodFacts`, `sourceSiteName`, `districtTessellation`. 19 new unit tests.
+  - `data/`: `cityApi`, `cityInsightsApi`, `savedCitiesApi`, `suburbApi`, `cityKeys` (`cityKeys`, `suburbKeys`, `cityInsightsKeys` moved from the shared `queryKeys`, plus `savedCityKeys`; same shapes), `wikipediaImage` (same fetch sequence).
+  - `presentation/`: `CityDashboard` (1,319 → 114 lines) = `useCityDashboard` + `dashboard/*` cards + `neighbourhoods/*`; `CitySuburbMap` = `useSuburbMapData` + layers, overlays, legend; `CityRecommendations` = `useExploreCities`, `useSelectedCountry`, `useOpenCitySearch` (shared by both pages) + `explore/*`; `CityMarketCard` = `useCityCardImage` + `city-card/*`; `SuburbDetailPanel` (302 → 66) = header, price figures, profile details. `ExploreCitiesHeroBanner` moved in from `components/shared` (its only user).
+  - Deleted: the three unused barrels; dead hooks `useFeaturedCities`, `usePrefetchFeaturedCities`, `useInvalidateCityQueries`, `useTriggerMarketDataUpdate` and `triggerMarketDataUpdate`; the city functions and `CityMarketData` copy in `services/apiService` (no users left).
+  - Registered in `MIGRATED`/`MODULES` (legacy: `components/shared/Footer`, `utils/currency`, `constants`, `config/mediaConfig`, `config/mapStyles`, `context/AppContext`, `services/osmService`).
+- Intended changes: the explore list is a TanStack query (`cityKeys.featured(100)`, same request, `retry: false`, cached for 5 min, so going back to the page shows it at once). Everything else (requests, markup, texts) is unchanged.
+- Open item (pinned by a test, not fixed): a boundary whose own name has no Latin letters normalises to `''` and matches the first neighbourhood.
+- Validation: type-check, lint, boundaries (47 public APIs, cities and market-pages layered) clean; vitest 681 files / 5,405 tests (1 skipped), 0 failing; build OK (285 prerendered, 152 sitemap URLs, entry 224,386 B (+2,740 B), up-front 1,900,456 B (+124 B) vs B8d — the entry grew by Rollup moving shared code between eager chunks; no cities code is in it); 59/59 smoke routes. Not checked in a browser beyond the smoke run.
+- Next: B8f home.
+
 **B8d — promotions + promo (2026-12-23).**
 - `5eb312100`: characterization tests on the old code — promotions: the selector (21: loading, pricing, coupon, checkout, free, allowance, hand-back, extension, urgent badge, ended, modal) and My Promotions + history (18); promo: the slot, sticky bar and preview indicator (16). They pass after the refactor. Edits: path only (the move), and harness only: the selector and history tests render inside a `QueryClientProvider` (their data are queries now); assertions unchanged.
 - `f5e6fb288` promotions:

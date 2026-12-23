@@ -9,18 +9,27 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { CityMarketData } from '@/services/apiService';
+import type { CityMarketData } from '@/src/shared/types';
 
 const apiRequest = vi.fn();
 const getFeaturedCities = vi.fn();
 const appState = { isAuthenticated: true, currentUser: { id: 'u1', name: 'Ana' } };
 
-vi.mock('@/src/infrastructure/api', () => ({
-  apiRequest: (...args: unknown[]) => apiRequest(...args),
-}));
+/**
+ * Harness: the page asks for its cities through the feature's own API
+ * (`/cities/featured?limit=N`); those requests go to `getFeaturedCities`, the
+ * rest (saved cities) to `apiRequest`.
+ */
+const routeRequest = async (path: string, ...rest: unknown[]) => {
+  if (path.startsWith('/cities/featured')) {
+    const limit = Number(new URL(path, 'http://x').searchParams.get('limit'));
+    return { cities: await getFeaturedCities(limit) };
+  }
+  return apiRequest(path, ...rest);
+};
 
-vi.mock('@/services/apiService', () => ({
-  getFeaturedCities: (...args: unknown[]) => getFeaturedCities(...args),
+vi.mock('@/src/infrastructure/api', () => ({
+  apiRequest: (path: string, ...rest: unknown[]) => routeRequest(path, ...rest),
 }));
 
 vi.mock('@/context/AppContext', () => ({
@@ -36,7 +45,7 @@ vi.mock('@/src/utils/languageRouting', () => ({ navigateWithLanguage: vi.fn() })
 vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
 vi.mock('react-helmet-async', () => ({ Helmet: () => null }));
-vi.mock('@/components/shared/ExploreCitiesHeroBanner', () => ({ default: () => <div data-testid="hero" /> }));
+vi.mock('@/src/features/cities/presentation/components/explore/ExploreCitiesHeroBanner', () => ({ default: () => <div data-testid="hero" /> }));
 vi.mock('@/components/shared/Decorative3D', () => ({
   FloatingSphere: () => null,
   Decorative3DStyles: () => null,
@@ -48,7 +57,7 @@ vi.mock('@/config/mediaConfig', () => ({
   getCityFallbackGradient: () => 'linear-gradient(#fff,#000)',
 }));
 
-import CityRecommendations from '../features/cities/components/CityRecommendations';
+import CityRecommendations from '../features/cities/presentation/pages/CityRecommendations';
 
 const city = (overrides: Partial<CityMarketData> = {}): CityMarketData => ({
   _id: 'c1',

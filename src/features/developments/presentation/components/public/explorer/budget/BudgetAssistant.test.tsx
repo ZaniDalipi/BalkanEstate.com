@@ -6,7 +6,7 @@ import { BudgetAssistant } from './BudgetAssistant';
 import type { PublicUnit } from '../../../../../domain/types';
 
 vi.mock('react-i18next', async () => (await import('../__tests__/i18nMock')).default);
-vi.mock('@/src/features/cities/api/cityApi', () => ({ getCityMarketData: () => Promise.reject(new Error('404')) }));
+vi.mock('@/src/features/cities/data/cityApi', () => ({ getCityMarketData: () => Promise.reject(new Error('404')) }));
 
 const unit = (id: string, over: Partial<PublicUnit>): PublicUnit =>
   ({ id, unitNumber: id, unitType: 'apartment', availability: 'available', buildingId: 'b', floorId: 'f', listingIds: [], ...over }) as PublicUnit;

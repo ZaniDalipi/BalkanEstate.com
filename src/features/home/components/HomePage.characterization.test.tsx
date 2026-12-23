@@ -40,7 +40,7 @@ vi.mock('@/src/components/seo', () => ({ SEO: ({ title }: { title: string }) => 
 vi.mock('@/src/features/properties/data/propertyApi', () => ({ getProperties: h.getProperties }));
 vi.mock('@/src/features/agents/data/agentApi', () => ({ getAllAgents: vi.fn().mockResolvedValue({ agents: [] }) }));
 vi.mock('@/src/features/agencies/data/agencyApi', () => ({ getAgencies: vi.fn().mockResolvedValue({ agencies: [] }) }));
-vi.mock('@/src/features/cities/api/cityApi', () => ({ getFeaturedCities: vi.fn().mockResolvedValue([]) }));
+vi.mock('@/src/features/cities/data/cityApi', () => ({ getFeaturedCities: vi.fn().mockResolvedValue([]) }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate, localizePath: (p: string) => p }));
 vi.mock('@/shared/utils/pwa', () => ({ shouldOpenInNewTab: () => false }));
 vi.mock('@/utils/slug', () => ({ generatePropertySlug: (p: { id: string }) => p.id }));

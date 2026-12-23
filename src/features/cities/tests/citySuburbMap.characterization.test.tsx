@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { SuburbEntry } from '@/src/shared/types/suburb.types';
-import type { GeoJSONFeatureCollection } from '@/src/features/cities/api/suburbApi';
+import type { GeoJSONFeatureCollection } from '@/src/features/cities/data/suburbApi';
 
 interface CapturedFeature {
   properties: Record<string, unknown>;
@@ -31,7 +31,7 @@ vi.mock('react-leaflet', () => ({
   useMap: () => ({ fitBounds: vi.fn() }),
 }));
 
-import CitySuburbMap from '@/src/features/cities/components/CitySuburbMap';
+import CitySuburbMap from '@/src/features/cities/presentation/components/suburb-map/CitySuburbMap';
 
 class FakeLayer {
   tooltip = '';

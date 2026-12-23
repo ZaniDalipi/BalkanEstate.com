@@ -40,7 +40,7 @@ const viewImporters: Partial<Record<AppView, () => Promise<unknown>>> = {
   search: () => import('@/features/search/SearchPage.page'),
   rentals: () => import('@/features/rental/RentalSearchPage.page'),
   villas: () => import('@/features/villas/VillaSearchPage.page'),
-  'explore-cities': () => import('@/features/cities/CityRecommendations.page'),
+  'explore-cities': () => import('@/src/features/cities/CityRecommendations.page'),
   'saved-searches': () => import('@/features/saved/SavedSearchesPage.page'),
   'saved-properties': () => import('@/features/saved/SavedHomesPage.page'),
   agents: () => import('@/features/agents/AgentsPage.page'),

@@ -8,7 +8,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import SuburbDetailPanel from '../features/cities/components/SuburbDetailPanel';
+import SuburbDetailPanel from '../features/cities/presentation/components/suburb-detail/SuburbDetailPanel';
 import type { SuburbEntry } from '../shared/types/suburb.types';
 
 const suburb = (sourceUrl?: string): SuburbEntry => ({

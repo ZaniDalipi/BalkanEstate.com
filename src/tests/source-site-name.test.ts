@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sourceSiteName } from '../features/cities/utils/sourceSiteName';
+import { sourceSiteName } from '../features/cities/domain/sourceSiteName';
 
 describe('sourceSiteName', () => {
   it('names the three sources the backend links to', () => {

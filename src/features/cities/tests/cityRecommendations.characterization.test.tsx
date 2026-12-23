@@ -18,12 +18,22 @@ const searchLocation = vi.fn();
 const findPlace = vi.fn();
 const openUnfilteredSearch = vi.fn();
 
+/**
+ * Harness: the page asks for its cities through the feature's own API
+ * (`/cities/featured?limit=N`); those requests go to `getFeaturedCities`, the
+ * rest (saved cities) to `apiRequest`.
+ */
+const routeRequest = async (path: string, ...rest: unknown[]) => {
+  if (path.startsWith('/cities/featured')) {
+    const limit = Number(new URL(path, 'http://x').searchParams.get('limit'));
+    return { cities: await getFeaturedCities(limit) };
+  }
+  return apiRequest(path, ...rest);
+};
+
 vi.mock('@/src/infrastructure/api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/infrastructure/api')>()),
-  apiRequest: (...args: unknown[]) => apiRequest(...args),
-}));
-vi.mock('@/services/apiService', () => ({
-  getFeaturedCities: (...args: unknown[]) => getFeaturedCities(...args),
+  apiRequest: (path: string, ...rest: unknown[]) => routeRequest(path, ...rest),
 }));
 vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: false, currentUser: null }, dispatch: vi.fn(), updateSearchPageState }),
@@ -37,7 +47,7 @@ vi.mock('@/src/features/search', () => ({
 vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
 vi.mock('react-helmet-async', () => ({ Helmet: () => null }));
-vi.mock('@/components/shared/ExploreCitiesHeroBanner', () => ({
+vi.mock('@/src/features/cities/presentation/components/explore/ExploreCitiesHeroBanner', () => ({
   default: (props: { totalCities: number; totalListings: number; avgGrowth: number; selectedCountry: string }) => (
     <div data-testid="hero">
       {`${props.totalCities}|${props.totalListings}|${props.avgGrowth}|${props.selectedCountry}`}
@@ -45,7 +55,7 @@ vi.mock('@/components/shared/ExploreCitiesHeroBanner', () => ({
   ),
 }));
 
-import CityRecommendations from '@/src/features/cities/components/CityRecommendations';
+import CityRecommendations from '@/src/features/cities/presentation/pages/CityRecommendations';
 
 const city = (overrides: Partial<CityMarketData> = {}): CityMarketData => ({
   _id: 'c1',

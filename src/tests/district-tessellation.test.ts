@@ -12,7 +12,7 @@ import {
   clipBoxForSites,
   ringContains,
   type TessellationSite,
-} from '../features/cities/utils/districtTessellation';
+} from '../features/cities/domain/districtTessellation';
 
 const site = (name: string, lat: number, lng: number): TessellationSite<string> => ({
   center: { lat, lng },

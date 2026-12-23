@@ -21,8 +21,8 @@ vi.mock('react-i18next', () => ({
 const navigateMock = vi.fn();
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (...args: unknown[]) => navigateMock(...args) }));
 
-import PriceHistoryChart from '../features/cities/components/price-history/PriceHistoryChart';
-import PriceHistorySection from '../features/cities/components/price-history/PriceHistorySection';
+import PriceHistoryChart from '../features/cities/presentation/components/price-history/PriceHistoryChart';
+import PriceHistorySection from '../features/cities/presentation/components/price-history/PriceHistorySection';
 import type { QuarterlyPricePoint } from '../shared/types/cityInsights.types';
 
 const point = (period: string, pricePerSqm: number, extra: Partial<QuarterlyPricePoint> = {}): QuarterlyPricePoint => {

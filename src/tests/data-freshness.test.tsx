@@ -9,7 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import DataFreshness, { describeAge, parseFetchedAt } from '../features/cities/components/DataFreshness';
+import DataFreshness, { describeAge, parseFetchedAt } from '../features/cities/presentation/components/DataFreshness';
 
 const NOW = new Date('2026-09-02T12:00:00.000Z');
 const minutesAgo = (n: number) => new Date(NOW.getTime() - n * 60 * 1000);

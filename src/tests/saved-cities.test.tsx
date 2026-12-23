@@ -9,7 +9,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { CityMarketData } from '@/services/apiService';
+import type { CityMarketData } from '@/src/shared/types';
 
 const apiRequest = vi.fn();
 
@@ -17,11 +17,11 @@ vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (...args: unknown[]) => apiRequest(...args),
 }));
 
-import ExploreCitiesTabs from '../features/cities/components/ExploreCitiesTabs';
-import SavedCitiesPanel from '../features/cities/components/SavedCitiesPanel';
-import SaveCityButton from '../features/cities/components/SaveCityButton';
-import { useSavedCities } from '../features/cities/hooks/useSavedCities';
-import { savedCityKey } from '../features/cities/api/savedCitiesApi';
+import ExploreCitiesTabs from '../features/cities/presentation/components/ExploreCitiesTabs';
+import SavedCitiesPanel from '../features/cities/presentation/components/SavedCitiesPanel';
+import SaveCityButton from '../features/cities/presentation/components/SaveCityButton';
+import { useSavedCities } from '../features/cities/presentation/hooks/useSavedCities';
+import { savedCityKey } from '../features/cities/data/savedCitiesApi';
 
 const renderWithQuery = (ui: React.ReactElement) => {
   const client = new QueryClient({

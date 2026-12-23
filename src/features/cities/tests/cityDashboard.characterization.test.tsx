@@ -42,7 +42,7 @@ vi.mock('@/src/components/seo', () => ({
     <meta data-testid="seo" data-title={props.title} data-noindex={String(!!props.noindex)} />
   ),
 }));
-vi.mock('@/src/features/cities/components/CitySuburbMap', () => ({
+vi.mock('@/src/features/cities/presentation/components/suburb-map/CitySuburbMap', () => ({
   default: (props: { suburbs: SuburbEntry[]; onSuburbSelect: (s: SuburbEntry) => void }) => (
     <div data-testid="suburb-map">
       {props.suburbs.map((s) => (
@@ -54,7 +54,7 @@ vi.mock('@/src/features/cities/components/CitySuburbMap', () => ({
   ),
 }));
 
-import CityDashboard from '@/src/features/cities/components/CityDashboard';
+import CityDashboard from '@/src/features/cities/presentation/pages/CityDashboard';
 
 const city = (overrides: Partial<CityMarketData> = {}): CityMarketData => ({
   _id: 'c1',

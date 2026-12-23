@@ -16,7 +16,7 @@ import {
   historyGrowth,
   officialPriceSummary,
   percentChange,
-} from '../features/cities/utils/priceHistoryChart';
+} from '../features/cities/domain/priceHistoryChart';
 import type { QuarterlyPricePoint } from '../shared/types/cityInsights.types';
 
 /** `n` consecutive quarters ending 2026-Q4, price rising by `step` each quarter. */
