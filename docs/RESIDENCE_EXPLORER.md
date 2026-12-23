@@ -554,7 +554,7 @@ two seeded feature strings for placeholders.
 - Agency subscription changes trigger `recomputeAgencyResidences` from the
   `Agency` save hook; the daily job does the same.
 
-**Admin › Residences** (`/admin/residences`, `features/admin/components/residences/`)
+**Admin › Residences** (`/admin/residences`, `features/admin/presentation/components/residences/`)
 
 - Lists every residence with its plan, public-until date and buildings
   used/limit. Search and filter by plan. Cards on phones and tablets, a table on

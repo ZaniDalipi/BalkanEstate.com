@@ -8,7 +8,7 @@
 import React, { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import AdminPropertyLocationEditor, { type AdminPropertyLocation } from '../features/admin/components/AdminPropertyLocationEditor';
+import AdminPropertyLocationEditor, { type AdminPropertyLocation } from '../features/admin/presentation/components/AdminPropertyLocationEditor';
 
 /**
  * Leaflet needs a real layout box and tile requests, neither of which jsdom

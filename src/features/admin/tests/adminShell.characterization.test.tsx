@@ -24,7 +24,7 @@ vi.mock('@/src/infrastructure/api/tokenService', async (orig) => {
 });
 
 // The layout: shows the section and offers a sidebar change.
-vi.mock('../components/AdminLayout', () => ({
+vi.mock('../presentation/components/AdminLayout', () => ({
   default: ({ children, activeSection, onSectionChange }: { children: React.ReactNode; activeSection: string; onSectionChange: (s: string) => void }) => (
     <div>
       <p data-testid="active">{activeSection}</p>
@@ -34,36 +34,36 @@ vi.mock('../components/AdminLayout', () => ({
     </div>
   ),
 }));
-vi.mock('../components/AnalyticsDashboard', () => stub('AnalyticsDashboard'));
-vi.mock('../components/ScoreManagementPanel', () => stub('ScoreManagementPanel'));
-vi.mock('../components/InteractionHeatmap', () => stub('InteractionHeatmap'));
-vi.mock('../components/InquiryManager', () => stub('InquiryManager'));
-vi.mock('../components/AgentRequestManager', () => stub('AgentRequestManager'));
-vi.mock('../components/ActivityLog', () => stub('ActivityLog'));
-vi.mock('../components/PricingManager', () => stub('PricingManager'));
-vi.mock('../components/PromotionPlansManager', () => stub('PromotionPlansManager'));
-vi.mock('../components/DiscountCodeManager', () => stub('DiscountCodeManager'));
-vi.mock('../components/PromotionCouponManager', () => stub('PromotionCouponManager'));
-vi.mock('../components/UserManager', () => stub('UserManager'));
-vi.mock('../components/PendingLicenses', () => stub('PendingLicenses'));
-vi.mock('../components/VillaApprovals', () => stub('VillaApprovals'));
-vi.mock('../components/VillaDestinationsManager', () => stub('VillaDestinationsManager'));
-vi.mock('../components/CityShowcaseManager', () => stub('CityShowcaseManager'));
-vi.mock('../components/CityPhotosManager', () => stub('CityPhotosManager'));
-vi.mock('../components/PropertyManager', () => stub('PropertyManager'));
-vi.mock('../components/AgencyManager', () => stub('AgencyManager'));
-vi.mock('../components/SystemSettings', () => stub('SystemSettings'));
-vi.mock('../components/HowItWorksManager', () => stub('HowItWorksManager'));
-vi.mock('../components/EmailManager', () => stub('EmailManager'));
-vi.mock('../components/SiteSettingsManager', () => stub('SiteSettingsManager'));
-vi.mock('../components/BusinessListingManager', () => stub('BusinessListingManager'));
-vi.mock('../components/AdBannerManager', () => stub('AdBannerManager'));
-vi.mock('../components/archive/ArchivedListingsManager', () => ({ ArchivedListingsManager: () => <p>ArchivedListingsManager</p> }));
-vi.mock('../components/residences/ResidencesAdmin', () => ({ ResidencesAdmin: () => <p>ResidencesAdmin</p> }));
+vi.mock('../presentation/components/AnalyticsDashboard', () => stub('AnalyticsDashboard'));
+vi.mock('../presentation/components/ScoreManagementPanel', () => stub('ScoreManagementPanel'));
+vi.mock('../presentation/components/InteractionHeatmap', () => stub('InteractionHeatmap'));
+vi.mock('../presentation/components/InquiryManager', () => stub('InquiryManager'));
+vi.mock('../presentation/components/AgentRequestManager', () => stub('AgentRequestManager'));
+vi.mock('../presentation/components/ActivityLog', () => stub('ActivityLog'));
+vi.mock('../presentation/components/PricingManager', () => stub('PricingManager'));
+vi.mock('../presentation/components/PromotionPlansManager', () => stub('PromotionPlansManager'));
+vi.mock('../presentation/components/DiscountCodeManager', () => stub('DiscountCodeManager'));
+vi.mock('../presentation/components/PromotionCouponManager', () => stub('PromotionCouponManager'));
+vi.mock('../presentation/components/UserManager', () => stub('UserManager'));
+vi.mock('../presentation/components/PendingLicenses', () => stub('PendingLicenses'));
+vi.mock('../presentation/components/VillaApprovals', () => stub('VillaApprovals'));
+vi.mock('../presentation/components/VillaDestinationsManager', () => stub('VillaDestinationsManager'));
+vi.mock('../presentation/components/CityShowcaseManager', () => stub('CityShowcaseManager'));
+vi.mock('../presentation/components/CityPhotosManager', () => stub('CityPhotosManager'));
+vi.mock('../presentation/components/PropertyManager', () => stub('PropertyManager'));
+vi.mock('../presentation/components/AgencyManager', () => stub('AgencyManager'));
+vi.mock('../presentation/components/SystemSettings', () => stub('SystemSettings'));
+vi.mock('../presentation/components/HowItWorksManager', () => stub('HowItWorksManager'));
+vi.mock('../presentation/components/EmailManager', () => stub('EmailManager'));
+vi.mock('../presentation/components/SiteSettingsManager', () => stub('SiteSettingsManager'));
+vi.mock('../presentation/components/BusinessListingManager', () => stub('BusinessListingManager'));
+vi.mock('../presentation/components/AdBannerManager', () => stub('AdBannerManager'));
+vi.mock('../presentation/components/archive/ArchivedListingsManager', () => ({ ArchivedListingsManager: () => <p>ArchivedListingsManager</p> }));
+vi.mock('../presentation/components/residences/ResidencesAdmin', () => ({ ResidencesAdmin: () => <p>ResidencesAdmin</p> }));
 vi.mock('@/src/features/blog/ArticleManager.page', () => stub('ArticleManager'));
 vi.mock('@/src/features/valuation/ValuationIntelligence.lazy', () => ({ ValuationIntelligencePanel: () => <p>ValuationIntelligencePanel</p> }));
 
-import AdminDashboard from '../components/AdminDashboard';
+import AdminDashboard from '../presentation/pages/AdminDashboard';
 
 const admin = { id: 'a1', name: 'Ada', role: 'admin' };
 

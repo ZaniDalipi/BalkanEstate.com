@@ -7,7 +7,12 @@
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render as rtlRender, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+// Harness (B8h): the views read through queries now, so they render in a fresh client.
+const render = (ui: React.ReactElement) =>
+  rtlRender(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{ui}</QueryClientProvider>);
 
 const h = vi.hoisted(() => ({
   state: {} as Record<string, unknown>,
@@ -22,20 +27,20 @@ vi.mock('@/src/infrastructure/api/tokenService', async (orig) => {
   const real = await orig<{ tokenService: object }>();
   return { ...real, tokenService: { ...real.tokenService, getAccessToken: () => 'tok' } };
 });
-vi.mock('../components/AdminHeader', () => ({
+vi.mock('../presentation/components/AdminHeader', () => ({
   default: (props: Record<string, unknown>) => {
     h.header.props = props;
     return <button onClick={props.onBackToSite as () => void}>back to site</button>;
   },
 }));
-vi.mock('../components/AdminSidebar', () => ({
+vi.mock('../presentation/components/AdminSidebar', () => ({
   default: (props: Record<string, unknown>) => { h.sidebar.props = props; return null; },
 }));
 vi.mock('@/components/shared/UserAvatar', () => ({ default: () => null }));
 
-import AdminLayout from '../components/AdminLayout';
-import AnalyticsDashboard from '../components/AnalyticsDashboard';
-import InteractionHeatmap from '../components/InteractionHeatmap';
+import AdminLayout from '../presentation/components/AdminLayout';
+import AnalyticsDashboard from '../presentation/components/AnalyticsDashboard';
+import InteractionHeatmap from '../presentation/components/InteractionHeatmap';
 
 type Reply = { status?: number; body?: unknown };
 let replies: Record<string, Reply> = {};

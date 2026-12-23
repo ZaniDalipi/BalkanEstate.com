@@ -9,7 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
 import { getCountryCities, getCountryCityNames, findCountryCentre } from '../shared/geo';
-import { buildCityPickerOptions } from '../features/admin/components/cityShowcaseOptions';
+import { buildCityPickerOptions } from '../features/admin/domain/cityShowcaseOptions';
 
 const montenegro = BALKAN_LOCATIONS.find(c => c.name === 'Montenegro');
 

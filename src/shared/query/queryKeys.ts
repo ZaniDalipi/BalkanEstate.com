@@ -168,40 +168,6 @@ export const promotionPlanKeys = {
 };
 
 // ============================================================================
-// Backward Compatibility - Admin Keys Alias
-// Used by existing admin hooks
-// ============================================================================
-
-export const adminKeys = {
-  all: ['admin'] as const,
-  products: () => productKeys.adminAll(),
-  users: (params?: { page?: number; limit?: number; role?: string; search?: string }) =>
-    userKeys.adminList(params),
-  discountCodes: () => discountKeys.adminList(),
-  analytics: () => analyticsKeys.dashboard(),
-  properties: (params?: { page?: number; limit?: number; status?: string }) =>
-    propertyKeys.adminList(params),
-  coupons: () => couponKeys.adminList(),
-  featured: (params?: { status?: string; page?: number; limit?: number }) =>
-    featuredKeys.adminList(params),
-  promotionPlans: () => promotionPlanKeys.adminList(),
-  /** Residences admin: list per filters, and an agency's free residences. */
-  residences: (params?: { search?: string; filter?: string; page?: number }) => ['admin', 'residences', params ?? {}] as const,
-  residencesAll: () => ['admin', 'residences'] as const,
-  /** Unlock codes for Residence Passes and extra buildings (per filters). */
-  residenceCodes: (params?: { status?: string; search?: string; page?: number }) => ['admin', 'residence-codes', params ?? {}] as const,
-  residenceCodesAll: () => ['admin', 'residence-codes'] as const,
-  agencyResidenceAllowance: (agencyId: string) => ['admin', 'agencyResidenceAllowance', agencyId] as const,
-  /** Who gets the admin alert emails. */
-  alertSettings: () => ['admin', 'alert-settings'] as const,
-  /** Whether the site has a super admin yet (for claiming the first one). */
-  superAdminStatus: () => ['admin', 'super-admin-status'] as const,
-  /** Removed, sold and rented listings (per filters). */
-  archivedListings: (params?: { reason?: string; deletedBy?: string; search?: string; page?: number }) =>
-    ['admin', 'archived-listings', params ?? {}] as const,
-};
-
-// ============================================================================
 // Invalidation Helpers
 // Helper functions to get all related keys that should be invalidated
 // ============================================================================

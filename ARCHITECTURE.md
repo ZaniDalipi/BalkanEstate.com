@@ -1538,7 +1538,7 @@ how-tos — is in [`docs/RESIDENCE_EXPLORER.md`](docs/RESIDENCE_EXPLORER.md).
     subscribed plus a 15-day grace (`billing/agencyResidences.ts`).
   - The numbers come from the `Product` documents (`residenceTerms()`), so the
     admin pricing screen changes both the rules and the texts.
-  - Admin › Residences (`features/admin/components/residences/`) sets building
+  - Admin › Residences (`features/admin/presentation/components/residences/`) sets building
     limits, gives passes and adds agency free residences.
   - See *Residence Pass* in `docs/RESIDENCE_EXPLORER.md`.
 

@@ -15,6 +15,7 @@ export const MIGRATED = [
   'src/features/account',
   'src/features/achievements',
   'src/features/analytics',
+  'src/features/admin',
   'src/features/agencies',
   'src/features/agency-dashboard',
   'src/features/agents',
@@ -102,6 +103,8 @@ const LEGACY_EXCEPTIONS = [
   'context/AlertContext',
   // map (B7b): the cadastre WMS layer table; see TRANSITIONAL_LEGACY.
   'config/cadastreLayers',
+  // admin (B8h): the seeded city photo list the villa destination form offers; see TRANSITIONAL_LEGACY.
+  'config/seededCityImages',
 ];
 /** Aliased legacy imports, minus the exceptions. */
 const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;

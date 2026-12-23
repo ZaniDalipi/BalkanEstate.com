@@ -106,6 +106,7 @@ const TRANSITIONAL_LEGACY = {
   'components/ui/liquid-glass-button': 'shared glass button, moves to src/shared/components in B9',
   'components/ui/image-stream-hero': 'villa destination corridor (home is its only user), moves with the legacy roots in B9',
   'context/AlertContext': 'the app-wide alert provider (App.tsx), moves to src/app in B9',
+  'config/seededCityImages': 'seeded city photo list (admin villa destinations, its tests), moves to src/infrastructure/media in B9',
 };
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
@@ -214,6 +215,10 @@ const MODULES = [
   ]),
   frontendFeature('auth', [
     'context/AppContext', 'constants', 'constants/phoneCountryCodes', 'types',
+  ]),
+  frontendFeature('admin', [
+    'context/AppContext', 'constants', 'constants/countries', 'config/mediaConfig',
+    'config/seededCityImages', 'components/shared/UserAvatar', 'types',
   ]),
   frontendFeature('home', [
     'context/AppContext', 'components/shared/Footer', 'config/mediaConfig', 'constants/countries',

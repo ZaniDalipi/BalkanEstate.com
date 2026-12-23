@@ -396,8 +396,8 @@ export default defineConfig(({ mode }) => {
                 // The admin's banner screens are named after what they manage,
                 // so they would ship as AdBannerManager.*.js and take the admin
                 // dashboard down with them when blocked.
-                /\/features\/admin\/components\/Ad(BannerManager|LocationPreview|BannerManagerForm)/.test(id) ||
-                id.includes('/features/admin/components/useAdBannerManager')
+                /\/features\/admin\/presentation\/components\/Ad(BannerManager|LocationPreview|BannerManagerForm)/.test(id) ||
+                id.includes('/features/admin/presentation/hooks/useAdBannerManager')
               ) {
                 return 'promo-slots';
               }

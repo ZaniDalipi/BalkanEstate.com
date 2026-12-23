@@ -7,8 +7,8 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import CityShowcaseForm, { emptyCityDraft, type CityShowcaseDraft } from '../features/admin/components/CityShowcaseForm';
-import type { CityDirectoryEntry } from '../features/admin/api/adminApi';
+import CityShowcaseForm, { emptyCityDraft, type CityShowcaseDraft } from '../features/admin/presentation/components/CityShowcaseForm';
+import type { CityDirectoryEntry } from '../features/admin/data/adminApi';
 
 const suggestions: CityDirectoryEntry[] = [
     { city: 'Budva', country: 'Montenegro' },
