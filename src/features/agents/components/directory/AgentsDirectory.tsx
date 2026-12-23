@@ -40,6 +40,8 @@ const AgentsDirectory: React.FC = () => {
         title={t('page.title')}
         description={t('page.description', { count: totals?.agents ?? found.total })}
         canonical={`${window.location.origin}/agents`}
+        // Filtered views are internal search results; only the plain page is indexed.
+        noindex={window.location.search.length > 1}
         type="website"
       />
       <AgentsHeroBanner

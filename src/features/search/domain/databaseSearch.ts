@@ -20,7 +20,7 @@ const DATABASE_KEYS = [
     ...SERVER_KEYS, ...FEATURE_FLAGS, 'amenities',
     'country', 'propertyType', 'saleStatus', 'sellerType', 'sortBy', 'has360Tour', 'hasDiscount', 'hasPriceIncrease',
     'minPrice', 'maxPrice', 'beds', 'baths', 'livingRooms', 'minSqft', 'maxSqft', 'minPricePerSqm', 'maxPricePerSqm',
-    'maxDaysListed', 'hasOpenHouse', 'openHouseWeekend', 'openHouseThisWeek', 'hasAuction', 'auctionWithinDays',
+    'maxDaysListed', 'requireKnownDistances', 'hasOpenHouse', 'openHouseWeekend', 'openHouseThisWeek', 'hasAuction', 'auctionWithinDays',
 ] as const satisfies readonly (keyof Filters)[];
 
 /**
@@ -45,6 +45,7 @@ export function extraSearchParams(filters: Filters): Record<string, string | str
     // Left out where it is what the server answers anyway.
     if (filters.saleStatus && (filters.saleStatus !== 'available' || filters.listingType === 'rent')) extra.saleStatus = filters.saleStatus;
     if (filters.has360Tour === true) extra.has360Tour = 'true';
+    if (filters.requireKnownDistances === true) extra.requireKnownDistances = 'true';
     const flags = FEATURE_FLAGS.filter((flag) => filters[flag] === true);
     if (flags.length > 0) extra.flags = flags.join(',');
     if (filters.amenities.length > 0) extra.features = [...filters.amenities].sort();
@@ -73,6 +74,13 @@ export function databaseText(query: string): string | null {
     const words = parseSearchQuery(query).text.split(/[^\p{L}\p{N}]+/u)
         .filter((word) => word.length > 1 && !isStopWord(foldText(word)) && !COUNTRY_WORDS.has(foldText(word)));
     return words.length > 0 ? words.map((word) => `"${word}"`).join(' ') : null;
+}
+
+/** The part of the typed text that is searched for: "3 bed villa in Budva" moves filters and leaves "in Budva". */
+export function searchedText(query: string): string {
+    const { text, phrases, exclusions, hasIntent } = parseSearchQuery(query);
+    if (!hasIntent) return query.trim();
+    return [text, ...phrases.map((phrase) => `"${phrase}"`), ...exclusions.map((word) => `-${word}`)].filter(Boolean).join(' ');
 }
 
 export interface SearchArea {

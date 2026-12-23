@@ -25,7 +25,7 @@ const PARAMETERS = new Map<string, Clean>([
     'query', 'city', 'country', 'propertyType', 'excludePropertyType', 'listingType', 'furnishing', 'heatingType', 'condition', 'viewType',
     'energyRating', 'orientation', 'sellerId', 'agencyId', 'status', 'sortBy', 'openHouseFrom', 'openHouseTo',
   ], text),
-  ...all(['hasDiscount', 'hasPriceIncrease', 'has360Tour', 'hasOpenHouse', 'hasAuction'], yes),
+  ...all(['hasDiscount', 'hasPriceIncrease', 'has360Tour', 'hasOpenHouse', 'hasAuction', 'requireKnownDistances'], yes),
   ['saleStatus', oneOf(['available', 'closed', 'all'])],
   ['sellerType', oneOf(['agent', 'private'])],
   ['createdAsRole', oneOf(['agent', 'private_seller'])],

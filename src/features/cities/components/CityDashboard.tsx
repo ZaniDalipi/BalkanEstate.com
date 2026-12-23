@@ -111,11 +111,10 @@ const CityDashboard: React.FC = () => {
 
     updateSearchPageState({
       searchBoxText: displayName,
-      drawnBoundsJSON,
       focusMapOnProperty: { lat, lng, address: displayName, zoom: 12 },
       mobileView: 'map',
     });
-    openUnfilteredSearch();
+    openUnfilteredSearch(drawnBoundsJSON);
   };
 
   // Navigate to search focused on a specific neighbourhood —
@@ -139,7 +138,6 @@ const CityDashboard: React.FC = () => {
 
     updateSearchPageState({
       searchBoxText: searchQuery,
-      drawnBoundsJSON,
       focusMapOnProperty: {
         lat: suburb.center.lat,
         lng: suburb.center.lng,
@@ -148,7 +146,7 @@ const CityDashboard: React.FC = () => {
       },
       mobileView: 'map',
     });
-    openUnfilteredSearch();
+    openUnfilteredSearch(drawnBoundsJSON);
   };
 
   // Trend helpers

@@ -1,9 +1,11 @@
 import React, { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import Footer from '@/components/shared/Footer';
 import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { SEO } from '@/src/components/seo';
 import { AdSlot } from '@/src/features/promo';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
@@ -30,6 +32,7 @@ const openListing = (listing: BusinessListing) => navigate(paths.businessListing
 
 /** The directory's list: the tab is the link's path, the rest of the search its query. */
 const BusinessDirectory: React.FC<{ tab: DirectoryTab }> = ({ tab }) => {
+  const { t } = useTranslation('businessDirectory');
   const { state, dispatch } = useAppContext();
   const signedIn = Boolean(state.currentUser);
   const { search, update } = useBusinessSearch();
@@ -63,6 +66,14 @@ const BusinessDirectory: React.FC<{ tab: DirectoryTab }> = ({ tab }) => {
 
   return (
     <div className="bg-neutral-50 min-h-screen">
+      <SEO
+        title={t('hero.title')}
+        description={t('hero.subtitle')}
+        canonical={`${window.location.origin}/business-directory`}
+        // Filtered views are internal search results; only the plain page is indexed.
+        noindex={tab === 'mine' || window.location.search.length > 1}
+        type="website"
+      />
       <DirectoryHero total={found.total} counts={found.counts} box={box} onCategory={(category) => update({ category })} />
 
       {/* Ad — horizontal leaderboard between the hero/stats and the listings */}

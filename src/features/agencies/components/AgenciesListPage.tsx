@@ -34,6 +34,8 @@ const AgenciesListPage: React.FC = () => {
         title={t('agencies.pageTitle')}
         description={t('agencies.pageDescription', { count: found.total ?? 0 })}
         canonical={`${window.location.origin}/agencies`}
+        // Filtered views are internal search results; only the plain page is indexed.
+        noindex={window.location.search.length > 1}
         type="website"
       />
       <AgenciesHeroBanner

@@ -1,10 +1,10 @@
-import { matchesCountry } from '../domain/countryMatch';
+import { COUNTRY_NAMES, countryNamedBy, countryNameOf } from '../domain/countryMatch';
 
 process.env.SKIP_TEST_DB = 'true';
 
-describe('matchesCountry', () => {
-  it.each(['any', 'all', '', undefined, null])('lets every listing through when no country is chosen (%s)', (wanted) => {
-    expect(matchesCountry('Kosovo', wanted)).toBe(true);
+describe('countryNameOf', () => {
+  it.each(['any', 'all', '', undefined, null])('names no country when none is chosen (%s)', (wanted) => {
+    expect(countryNameOf(wanted)).toBeNull();
   });
 
   // Every key of the search page's country menu, with the name listings store.
@@ -20,12 +20,22 @@ describe('matchesCountry', () => {
     ['romania', 'Romania'],
     ['serbia', 'Serbia'],
   ])('reads the menu key %s as %s', (key, name) => {
-    expect(matchesCountry(name, key)).toBe(true);
-    expect(matchesCountry(name, name)).toBe(true);
+    expect(countryNameOf(key)).toBe(name);
+    expect(countryNameOf(name)).toBe(name);
+    expect(COUNTRY_NAMES).toContain(name);
   });
 
-  it('keeps other countries out', () => {
-    expect(matchesCountry('Serbia', 'albania')).toBe(false);
-    expect(matchesCountry(undefined, 'albania')).toBe(false);
+  it('keeps a country it does not know, which then finds only that', () => {
+    expect(countryNameOf('Slovenia')).toBe('Slovenia');
+  });
+});
+
+describe('countryNamedBy', () => {
+  it('needs words that single one country out', () => {
+    expect(countryNamedBy(['herzegovina'])).toBe('Bosnia and Herzegovina');
+    expect(countryNamedBy(['north', 'macedonia'])).toBe('North Macedonia');
+    expect(countryNamedBy(['north'])).toBeNull();
+    expect(countryNamedBy(['serbia', 'kosovo'])).toBeNull();
+    expect(countryNamedBy([])).toBeNull();
   });
 });

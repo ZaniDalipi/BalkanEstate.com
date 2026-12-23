@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import SavedSearchAccordion from './SavedSearchAccordion';
 import { MagnifyingGlassPlusIcon, TrashIcon } from '@/constants';
-import { SavedSearch, Filters, SellerType } from '@/types';
+import { initialFilters, type SavedSearch } from '@/types';
 import AdvertisementBanner from '@/src/features/seller/components/AdvertisementBanner';
 import Footer from '@/components/shared/Footer';
 import FeaturedAgencies from '@/components/FeaturedAgencies';
@@ -15,52 +15,7 @@ import { useNotification } from '@/src/shared/hooks/useNotification';
 import SavedSearchesHeroBanner from '@/components/shared/SavedSearchesHeroBanner';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-
-const initialFilters: Filters = {
-    query: '',
-    country: '',
-    listingType: 'sale',
-    minPrice: null,
-    maxPrice: null,
-    beds: null,
-    baths: null,
-    livingRooms: null,
-    minSqft: null,
-    maxSqft: null,
-    sortBy: 'newest',
-    sellerType: 'any',
-    propertyType: 'any',
-    minYearBuilt: null,
-    maxYearBuilt: null,
-    minParking: null,
-    furnishing: 'any',
-    heatingType: 'any',
-    condition: 'any',
-    viewType: 'any',
-    energyRating: 'any',
-    hasBalcony: null,
-    hasTerrace: null,
-    hasBasement: null,
-    hasGarden: null,
-    hasElevator: null,
-    hasSecurity: null,
-    hasAirConditioning: null,
-    hasPool: null,
-    petsAllowed: null,
-    minFloorNumber: null,
-    maxFloorNumber: null,
-    maxDistanceToCenter: null,
-    maxDistanceToSea: null,
-    maxDistanceToSchool: null,
-    maxDistanceToHospital: null,
-    amenities: [],
-    has360Tour: null,
-    hasDiscount: null,
-    hasPriceIncrease: null,
-    minPricePerSqm: null,
-    maxPricePerSqm: null,
-    maxDaysListed: null,
-};
+import { useSavedSearchCounts } from '../hooks/useSavedSearchResults';
 
 // Helper to validate a saved search has basic required fields
 // Note: drawnBoundsJSON validation happens in SavedSearchAccordion - corrupted bounds just won't show map area
@@ -72,8 +27,11 @@ const isValidSavedSearch = (search: SavedSearch): boolean => {
 
 const SavedSearchesPage: React.FC = () => {
   const { t } = useTranslation(['saved']);
-  const { state, dispatch, fetchProperties } = useAppContext();
-  const { savedSearches, isAuthenticated, properties, currentUser } = state;
+  const { state, dispatch, addSavedSearch } = useAppContext();
+  const { savedSearches, isAuthenticated, currentUser } = state;
+  const savedIds = useMemo(() => savedSearches.map((search) => search.id), [savedSearches]);
+  const { counts, isLoading: isCounting } = useSavedSearchCounts(savedIds);
+  const [isSavingExample, setIsSavingExample] = useState(false);
   const [sortBy, setSortBy] = useState<'createdAt' | 'name' | 'lastAccessed'>('createdAt');
   const [isClearing, setIsClearing] = useState(false);
   const [isTogglingAlerts, setIsTogglingAlerts] = useState(false);
@@ -163,13 +121,6 @@ const SavedSearchesPage: React.FC = () => {
     }
   };
 
-  // Always fetch ALL properties (both sale and rent) on mount.
-  // The buy page loads only sale properties into state.properties, so saved rental
-  // searches would find 0 matches if we skip this fetch.
-  useEffect(() => {
-    fetchProperties();
-  }, [fetchProperties]);
-
   // Scroll to top on mount and when sort changes
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -257,7 +208,7 @@ const SavedSearchesPage: React.FC = () => {
     }
 
     if (sortedSearches.length === 0) {
-        const handleSaveExample = () => {
+        const handleSaveExample = async () => {
             const now = Date.now();
             const exampleSearch: SavedSearch = {
                 id: 'ss-example',
@@ -268,7 +219,14 @@ const SavedSearchesPage: React.FC = () => {
                 lastAccessed: now,
                 seenPropertyIds: [],
             };
-            dispatch({ type: 'ADD_SAVED_SEARCH', payload: exampleSearch });
+            setIsSavingExample(true);
+            try {
+                await addSavedSearch(exampleSearch);
+            } catch {
+                await showError(t('common:error', 'Error'), t('example.saveFailed', "We couldn't save the example. Please try again."));
+            } finally {
+                setIsSavingExample(false);
+            }
         };
 
         return (
@@ -298,6 +256,7 @@ const SavedSearchesPage: React.FC = () => {
                       <p className="font-semibold text-neutral-700">{t('example.label')}: {t('example.name')}</p>
                       <button
                           onClick={handleSaveExample}
+                          disabled={isSavingExample}
                           className="px-4 py-2 bg-secondary text-white font-medium rounded-xl shadow-sm hover:bg-opacity-90 transition-colors text-sm"
                       >
                           + {t('example.save')}
@@ -321,7 +280,8 @@ const SavedSearchesPage: React.FC = () => {
             <SavedSearchAccordion
                 key={search.id}
                 search={search}
-                onOpen={() => {}} // SavedSearchAccordion handles updating access time itself
+                counts={counts?.get(search.id)}
+                isCounting={isCounting}
             />
           ))}
         </div>

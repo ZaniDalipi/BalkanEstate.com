@@ -112,3 +112,17 @@ const frameOf = (points: [number, number][], minZoom: number, maxZoom: number): 
         zoom: Math.max(minZoom, Math.min(maxZoom, zoomForSpan(span))),
     };
 };
+
+/** A phone's width of map, in the 256px tiles zoom levels are counted in. */
+const TILES_ACROSS = 390 / 256;
+
+/** Where a drawn area is seen whole, on a phone too. */
+export const areaTarget = (boundsJSON: string | null): MapTarget | null => {
+    if (!boundsJSON) return null;
+    const { _southWest: sw, _northEast: ne } = JSON.parse(boundsJSON);
+    const center: [number, number] = [(sw.lat + ne.lat) / 2, (sw.lng + ne.lng) / 2];
+    // A degree of latitude is drawn taller than one of longitude, by this much.
+    const taller = 1 / Math.cos((center[0] * Math.PI) / 180);
+    const span = Math.max(ne.lng - sw.lng, (ne.lat - sw.lat) * taller);
+    return { center, zoom: Math.max(5, Math.min(17, Math.floor(Math.log2((360 * TILES_ACROSS) / span)))) };
+};

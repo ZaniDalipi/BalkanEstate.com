@@ -135,7 +135,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
         handleSelectSuggestion,
         // Save search
         isSaving,
-        handleSaveSearchArea,
+        handleSaveSearch,
         // Toast
         toast,
         setToast,
@@ -250,7 +250,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
         clusters: mapClusters,
         onMapMove: handleMapMove,
         userLocation,
-        onSaveSearch: handleSaveSearchArea,
+        onSaveSearch: handleSaveSearch,
         isSaving,
         isAuthenticated,
         mapBounds,
@@ -425,7 +425,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 onFilterChange={handleFilterChange}
                                 onSearch={handleSearch}
                                 onReset={handleResetFilters}
-                                onSaveSearch={handleSaveSearchArea}
+                                onSaveSearch={handleSaveSearch}
                                 isSaving={isSaving}
                                 compact
                                 hideActions
@@ -437,7 +437,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 {t('rental:filters.reset')}
                             </button>
                             <button
-                                onClick={handleSaveSearchArea}
+                                onClick={handleSaveSearch}
                                 disabled={isSaving}
                                 className="text-[11px] text-primary hover:text-primary-dark py-1.5 px-2 border border-primary/30 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
                             >
@@ -744,7 +744,7 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
                                 onFilterChange={handleLocalFilterChange}
                                 onSearch={applySheet}
                                 onReset={handleResetFilters}
-                                onSaveSearch={handleSaveSearchArea}
+                                onSaveSearch={handleSaveSearch}
                                 isSaving={isSaving}
                             />
                         </div>

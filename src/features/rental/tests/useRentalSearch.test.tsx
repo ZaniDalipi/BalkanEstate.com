@@ -177,7 +177,7 @@ describe('useRentalSearch: searching', () => {
 
   it('saves the search as one for rentals', async () => {
     const { result } = await open('?beds=2');
-    await act(() => result.current.handleSaveSearchArea());
+    await act(() => result.current.handleSaveSearch());
     expect(addSavedSearch.mock.lastCall?.[0].filters).toMatchObject({ listingType: 'rent', beds: 2 });
   });
 });

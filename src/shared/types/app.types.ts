@@ -64,7 +64,6 @@ export interface SearchPageState {
   /** A place to show in the search box without searching for its name; read once. */
   searchBoxText?: string | null;
   mapBoundsJSON: string | null;
-  drawnBoundsJSON: string | null;
   mobileView: 'map' | 'list';
   searchMode: 'manual' | 'ai';
   aiChatHistory: ChatMessage[];

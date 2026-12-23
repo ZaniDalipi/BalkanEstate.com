@@ -58,7 +58,8 @@
   "example": {
     "label": "Example",
     "name": "Belgrade, under €400k",
-    "save": "Save"
+    "save": "Save",
+    "saveFailed": "We couldn't save the example. Please try again."
   },
   "sort": {
     "newest": "Newest",
@@ -90,7 +91,11 @@
     "alertSettings": "Alert settings",
     "upgradeForAlerts": "Upgrade to enable alerts",
     "emailAlerts": "Email alerts",
-    "frequency": "Frequency"
+    "frequency": "Frequency",
+    "loadFailed": "We couldn't load the listings of this search.",
+    "tryAgain": "Try again",
+    "showing": "Showing {{shown}} of {{total}}",
+    "openSearch": "Open this search"
   },
   "favorites": {
     "badge": "Your Favorites Collection",

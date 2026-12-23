@@ -10,13 +10,13 @@
  * - Tracks user activity times to identify optimal email delivery windows
  * - Analyzes search patterns to send relevant property suggestions
  * - Sends price drop alerts for saved properties
- * - Delivers new listing alerts matching saved searches
  */
 
 import User from '../models/User';
 import Property from '../models/Property';
 import SavedSearch from '../models/SavedSearch';
-import { sendPropertyAlert, sendPriceDropAlert, sendNewListingsDigest } from './emailService';
+import { sendPropertyAlert, sendPriceDropAlert } from './emailService';
+import { newestMatches } from '../modules/savedSearches';
 import { emailLogger } from '../utils/logger';
 
 // Track user activity patterns (in-memory, consider Redis for production)
@@ -111,10 +111,8 @@ export const findMatchingProperties = async (
     alertsEnabled: true,
   }).lean();
 
-  // Build query from activity pattern and saved searches
-  const queries: any[] = [];
-
   // From activity pattern
+  let fromPattern: any[] = [];
   if (pattern?.lastSearchCriteria) {
     const criteria = pattern.lastSearchCriteria;
     const query: any = { status: 'active' };
@@ -129,51 +127,16 @@ export const findMatchingProperties = async (
     }
     if (criteria.minBeds) query.beds = { $gte: criteria.minBeds };
 
-    queries.push(query);
+    fromPattern = await Property.find(query).sort({ createdAt: -1 }).limit(limit).lean();
   }
 
   // From saved searches
-  for (const search of savedSearches) {
-    const query: any = { status: 'active' };
-    const filters = search.filters as any;
+  const fromSearches = await newestMatches(savedSearches, limit);
 
-    if (filters) {
-      // IFilters uses 'query' for text search and 'country' for country filter
-      if (filters.query) {
-        query.$or = [
-          { city: { $regex: filters.query, $options: 'i' } },
-          { country: { $regex: filters.query, $options: 'i' } },
-          { title: { $regex: filters.query, $options: 'i' } },
-        ];
-      }
-      if (filters.country && filters.country !== '') {
-        query.country = { $regex: filters.country, $options: 'i' };
-      }
-      if (filters.propertyType && filters.propertyType !== 'any') {
-        query.propertyType = filters.propertyType;
-      }
-      if (filters.minPrice || filters.maxPrice) {
-        query.price = {};
-        if (filters.minPrice) query.price.$gte = filters.minPrice;
-        if (filters.maxPrice) query.price.$lte = filters.maxPrice;
-      }
-      if (filters.beds) query.beds = { $gte: filters.beds };
-    }
-
-    queries.push(query);
-  }
-
-  if (queries.length === 0) {
-    return [];
-  }
-
-  // Find properties matching any of the queries, prioritize newer ones
-  const properties = await Property.find({
-    $or: queries,
-  })
-    .sort({ createdAt: -1 })
-    .limit(limit)
-    .lean();
+  // Each listing once, newer ones first
+  const properties = [...new Map([...fromPattern, ...fromSearches].map((p) => [String(p._id), p])).values()]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, limit);
 
   return properties;
 };
@@ -301,150 +264,6 @@ export const sendPriceDropAlerts = async (
 };
 
 /**
- * Process saved searches and send alerts for new matches
- */
-export const processSavedSearchAlerts = async (): Promise<{
-  searchesProcessed: number;
-  alertsSent: number;
-  errors: number;
-}> => {
-  const stats = { searchesProcessed: 0, alertsSent: 0, errors: 0 };
-
-  // Find all active saved searches with alerts enabled
-  const savedSearches = await SavedSearch.find({
-    alertsEnabled: true,
-  })
-    .populate('userId', 'email name isEmailVerified')
-    .lean();
-
-  for (const search of savedSearches) {
-    try {
-      const user = search.userId as any;
-      if (!user?.isEmailVerified) {
-        continue;
-      }
-
-      // Build query from search filters
-      const query: any = {
-        status: 'active',
-        createdAt: { $gt: search.lastAlertSentAt || new Date(0) },
-      };
-
-      const filters = search.filters as any;
-      if (filters) {
-        // IFilters uses 'query' for text search and 'country' for country filter
-        if (filters.query) {
-          query.$or = [
-            { city: { $regex: filters.query, $options: 'i' } },
-            { country: { $regex: filters.query, $options: 'i' } },
-            { title: { $regex: filters.query, $options: 'i' } },
-          ];
-        }
-        if (filters.country && filters.country !== '') {
-          query.country = { $regex: filters.country, $options: 'i' };
-        }
-        if (filters.propertyType && filters.propertyType !== 'any') {
-          query.propertyType = filters.propertyType;
-        }
-        if (filters.minPrice || filters.maxPrice) {
-          query.price = {};
-          if (filters.minPrice) query.price.$gte = filters.minPrice;
-          if (filters.maxPrice) query.price.$lte = filters.maxPrice;
-        }
-        if (filters.beds) query.beds = { $gte: filters.beds };
-      }
-
-      // Find new matching properties
-      const newProperties = await Property.find(query)
-        .sort({ createdAt: -1 })
-        .limit(10)
-        .lean();
-
-      stats.searchesProcessed++;
-
-      if (newProperties.length === 0) {
-        continue;
-      }
-
-      // Check alert frequency
-      const now = new Date();
-      const lastAlert = search.lastAlertSentAt ? new Date(search.lastAlertSentAt) : new Date(0);
-      const hoursSinceLastAlert = (now.getTime() - lastAlert.getTime()) / (1000 * 60 * 60);
-
-      let shouldSend = false;
-      switch (search.alertFrequency) {
-        case 'instant':
-          shouldSend = true;
-          break;
-        case 'daily':
-          shouldSend = hoursSinceLastAlert >= 24;
-          break;
-        case 'weekly':
-          shouldSend = hoursSinceLastAlert >= 168; // 7 days
-          break;
-        default:
-          shouldSend = hoursSinceLastAlert >= 24;
-      }
-
-      if (!shouldSend) {
-        continue;
-      }
-
-      // Send digest if multiple properties, or single alert
-      if (newProperties.length > 1) {
-        await sendNewListingsDigest({
-          recipientEmail: user.email,
-          recipientName: user.name,
-          searchName: search.name,
-          properties: newProperties.slice(0, 5).map((p) => ({
-            id: String(p._id),
-            title: p.title || 'Property Listing',
-            address: p.address || '',
-            city: p.city,
-            price: p.price,
-            beds: p.beds || 0,
-            baths: p.baths || 0,
-            sqft: p.sqft || 0,
-            imageUrl: p.imageUrl || '',
-          })),
-          frequency: search.alertFrequency || 'daily',
-        });
-      } else {
-        await sendPropertyAlert({
-          recipientEmail: user.email,
-          recipientName: user.name,
-          searchName: search.name,
-          property: {
-            id: String(newProperties[0]._id),
-            title: newProperties[0].title || 'Property Listing',
-            address: newProperties[0].address || '',
-            city: newProperties[0].city,
-            price: newProperties[0].price,
-            beds: newProperties[0].beds || 0,
-            baths: newProperties[0].baths || 0,
-            sqft: newProperties[0].sqft || 0,
-            imageUrl: newProperties[0].imageUrl || '',
-          },
-        });
-      }
-
-      // Update last alert sent time
-      await SavedSearch.findByIdAndUpdate(search._id, {
-        lastAlertSentAt: now,
-      });
-
-      stats.alertsSent++;
-      // Sent saved search alert
-    } catch (error) {
-      emailLogger.error(`[proBuyerEmailService] Error processing saved search:`, error);
-      stats.errors++;
-    }
-  }
-
-  return stats;
-};
-
-/**
  * Cleanup old activity patterns (run periodically)
  */
 export const cleanupOldPatterns = (): void => {
@@ -464,6 +283,5 @@ export default {
   findMatchingProperties,
   sendHotHourRecommendations,
   sendPriceDropAlerts,
-  processSavedSearchAlerts,
   cleanupOldPatterns,
 };

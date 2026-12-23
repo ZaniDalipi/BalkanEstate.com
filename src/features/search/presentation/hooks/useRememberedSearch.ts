@@ -2,35 +2,42 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import type { Filters } from '@/types';
 import { recallSearch, rememberSearch } from '../../data/lastSearch';
+import { AREA_PARAM, readAreaParam, writeAreaParam } from '../../domain/drawnArea';
 import { filtersFromSearch, hasSearchParams, searchFromFilters } from '../../domain/searchCriteria';
 
-interface Handlers {
+interface Search {
+    criteria: Filters;
+    drawnBoundsJSON: string | null;
     /** A bare `/search` (the sidebar) brings back the last search. */
-    restore: (filters: Filters) => void;
-    /** A link that names its own search was opened. */
-    onLinked: () => void;
+    restore: (filters: Filters, drawnBoundsJSON: string | null) => void;
 }
 
 const isSearchPath = () => /\/search\/?$/.test(window.location.pathname);
+
+const asLink = (criteria: Filters, drawnBoundsJSON: string | null): string => {
+    const params = new URLSearchParams(searchFromFilters(criteria));
+    const area = writeAreaParam(drawnBoundsJSON);
+    if (area) params.set(AREA_PARAM, area);
+    return params.toString();
+};
 
 /**
  * Coming to the page through a bare link continues the last search; Back never
  * does, since that entry's URL already says what it showed. Returns false
  * until it is known which search is open, so nothing is asked for too early.
  */
-export function useRememberedSearch(criteria: Filters, handlers: Handlers): boolean {
+export function useRememberedSearch({ criteria, drawnBoundsJSON, restore }: Search): boolean {
     const { key, search } = useLocation();
     const isBack = useNavigationType() === 'POP';
     const [openedKey, setOpenedKey] = useState<string | null>(null);
-    const handlersRef = useRef(handlers);
-    handlersRef.current = handlers;
+    const restoreRef = useRef(restore);
+    restoreRef.current = restore;
     const isReady = openedKey === key;
 
     useEffect(() => {
-        if (!isBack) {
-            const last = recallSearch();
-            if (hasSearchParams(search)) handlersRef.current.onLinked();
-            else if (last) handlersRef.current.restore(filtersFromSearch(last));
+        const last = recallSearch();
+        if (!isBack && last && !hasSearchParams(search)) {
+            restoreRef.current(filtersFromSearch(last), readAreaParam(new URLSearchParams(last).get(AREA_PARAM)));
         }
         setOpenedKey(key);
         // `key` is one opening of the page; the rest describes that opening.
@@ -39,8 +46,8 @@ export function useRememberedSearch(criteria: Filters, handlers: Handlers): bool
 
     useEffect(() => {
         // While leaving, the address bar already belongs to the next page.
-        if (isReady && isSearchPath()) rememberSearch(searchFromFilters(criteria));
-    }, [criteria, isReady]);
+        if (isReady && isSearchPath()) rememberSearch(asLink(criteria, drawnBoundsJSON));
+    }, [criteria, drawnBoundsJSON, isReady]);
 
     return isReady;
 }

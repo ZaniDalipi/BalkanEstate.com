@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const navigate = vi.hoisted(() => vi.fn());
 vi.mock('@/src/app/router/navigation', () => ({ navigate }));
 
-import { initialFilters } from '@/types';
-import { lastSearchFilters, openSearch, openUnfilteredSearch } from '../index';
+import { initialFilters, type Filters } from '@/types';
+import { lastSearchFilters, openSavedSearch, openSearch, openUnfilteredSearch } from '../index';
 import { openRentals } from '../presentation/openSearch';
 import { recallSearch, rememberSearch } from '../data/lastSearch';
 
@@ -39,5 +39,39 @@ describe('openSearch', () => {
         rememberSearch('beds=3');
         openUnfilteredSearch();
         expect(recallSearch()).toBe('');
+    });
+
+    it('opens an area without filters', () => {
+        openUnfilteredSearch(AREA);
+        expect(navigate).toHaveBeenLastCalledWith('/search?area=42%2C18%2C43%2C19');
+        expect(recallSearch()).toBe('area=42%2C18%2C43%2C19');
+    });
+});
+
+const AREA = '{"_southWest":{"lat":42,"lng":18},"_northEast":{"lat":43,"lng":19}}';
+
+describe('openSavedSearch', () => {
+    const opened = (filters: Partial<Filters>, drawnBoundsJSON: string | null = null) => {
+        openSavedSearch({ filters: { ...initialFilters, ...filters }, drawnBoundsJSON });
+        const { pathname, searchParams } = new URL(navigate.mock.lastCall![0], 'http://x');
+        return [pathname, Object.fromEntries(searchParams)];
+    };
+    beforeEach(() => { rememberSearch('beds=9'); navigate.mockClear(); });
+
+    it('restores every filter and the area on the buy page, and nothing of the last search', () => {
+        expect(opened({ query: 'Budva', maxPrice: 200000, hasPool: true, amenities: ['sauna'], sortBy: 'price_asc' }, AREA))
+            .toEqual(['/search', { q: 'Budva', maxPrice: '200000', hasPool: 'true', amenities: 'sauna', sortBy: 'price_asc', area: '42,18,43,19' }]);
+        expect(lastSearchFilters()).toMatchObject({ query: 'Budva', beds: null });
+    });
+
+    it('opens rentals and luxury villas on their own pages', () => {
+        expect(opened({ listingType: 'rent', saleStatus: 'available', beds: 2 })).toEqual(['/rentals', { saleStatus: 'available', beds: '2' }]);
+        expect(opened({ listingType: 'sale', propertyType: 'luxury-villa' })).toEqual(['/villas', { listingType: 'sale' }]);
+        expect(recallSearch()).toBe('beds=9');
+    });
+
+    it('opens a search from before some filters existed, and leaves an unreadable area out', () => {
+        openSavedSearch({ filters: { beds: 3 } as Filters, drawnBoundsJSON: 'broken' });
+        expect(navigate).toHaveBeenLastCalledWith('/search?beds=3');
     });
 });

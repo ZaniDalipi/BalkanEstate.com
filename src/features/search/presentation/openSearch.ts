@@ -3,6 +3,7 @@ import { paths } from '@/src/app/router/paths';
 import type { Filters } from '@/src/shared/types/property.types';
 import { recallSearch, rememberSearch } from '../data/lastSearch';
 import { RENT_DEFAULTS } from '../domain/searchDefaults';
+import { AREA_PARAM, writeAreaParam } from '../domain/drawnArea';
 import { filtersFromSearch, searchFromFilters } from '../domain/searchCriteria';
 
 /** The filters last chosen on the buy page. */
@@ -25,8 +26,9 @@ export function openRentals(filters: Filters, options?: NavigateOptions): void {
     navigate(paths.rentals(Object.fromEntries(new URLSearchParams(searchFromFilters(filters, '', RENT_DEFAULTS)))), options);
 }
 
-/** Opens the buy page with no filters, whatever was searched before. */
-export function openUnfilteredSearch(options?: NavigateOptions): void {
-    rememberSearch('');
-    navigate(paths.search(), options);
+/** Opens the buy page with no filters, whatever was searched before; on an area, when one is given. */
+export function openUnfilteredSearch(drawnBoundsJSON: string | null = null): void {
+    const area = writeAreaParam(drawnBoundsJSON);
+    rememberSearch(area ? new URLSearchParams({ [AREA_PARAM]: area }).toString() : '');
+    navigate(paths.search({ [AREA_PARAM]: area }));
 }

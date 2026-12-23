@@ -27,7 +27,8 @@
   "example": {
     "label": "Exemplu",
     "name": "Belgrad, sub €400k",
-    "save": "Salvare"
+    "save": "Salvare",
+    "saveFailed": "Nu am putut salva exemplul. Încearcă din nou."
   },
   "sort": {
     "newest": "Cele mai noi",
@@ -59,7 +60,11 @@
     "alertSettings": "Setări alerte",
     "upgradeForAlerts": "Treci la un plan superior pentru alerte",
     "emailAlerts": "Alerte pe email",
-    "frequency": "Frecvență"
+    "frequency": "Frecvență",
+    "loadFailed": "Nu am putut încărca anunțurile acestei căutări.",
+    "tryAgain": "Încearcă din nou",
+    "showing": "Se afișează {{shown}} din {{total}}",
+    "openSearch": "Deschide această căutare"
   },
   "stats": {
     "savedSearches": "Căutări salvate",

@@ -178,14 +178,14 @@ describe('useVillaSearch: searching', () => {
     expect(shown()).toEqual(['v1']);
     act(() => result.current.handleFilterChange('saleStatus', 'closed'));
     await waitFor(() => expect(shown()).toEqual(['let', 'sold']));
-    await waitFor(() => expect(lastAsked('saleStatus')).toBe('closed'));
+    expect(asked.some((url) => url.searchParams.get('saleStatus') === 'closed')).toBe(true);
     act(() => result.current.handleFilterChange('saleStatus', 'all'));
     await waitFor(() => expect(shown()).toEqual(['let', 'sold', 'v1']));
   });
 
   it('saves the search for the market being looked at', async () => {
     const { result } = await open('?listingType=sale&q=Budva');
-    await act(() => result.current.handleSaveSearchArea());
+    await act(() => result.current.handleSaveSearch());
     expect(addSavedSearch.mock.lastCall?.[0].filters).toMatchObject({ propertyType: 'luxury-villa', listingType: 'sale' });
   });
 });

@@ -9,10 +9,9 @@
  */
 
 import Property, { IProperty } from '../models/Property';
-import SavedSearch, { IFilters } from '../models/SavedSearch';
+import SavedSearch from '../models/SavedSearch';
 import { cronLogger } from '../utils/logger';
-import { normalizeConstructionStatus } from '../utils/constructionStatus';
-import { matchesCountry } from '../modules/properties';
+import { hasSeen, matchesFor } from '../modules/savedSearches';
 import Favorite from '../models/Favorite';
 import PropertyAlert from '../models/PropertyAlert';
 import PriceHistory from '../models/PriceHistory';
@@ -68,152 +67,6 @@ async function sendPriceChangePush(userId: string, propertyId: string, propertyT
     sendPushToUser(userId, notification).catch(() => {});
   } catch (err) {
     cronLogger.error('Failed to send price change push notification:', err);
-  }
-}
-
-/**
- * Check if a property matches saved search filters
- */
-export function propertyMatchesFilters(property: IProperty, filters: IFilters): boolean {
-  // Listing type (sale vs rent)
-  if (filters.listingType && filters.listingType !== 'any' && property.listingType !== filters.listingType) return false;
-
-  // Price range
-  if (filters.minPrice && property.price < filters.minPrice) return false;
-  if (filters.maxPrice && property.price > filters.maxPrice) return false;
-
-  // Beds, baths, living rooms. A type that carries no room counts at all — land,
-  // parking — reads as zero here, so a search asking for two bedrooms skips it
-  // rather than matching on a missing field.
-  if (filters.beds && (property.beds ?? 0) < filters.beds) return false;
-  if (filters.maxBeds != null && (property.beds ?? 0) > filters.maxBeds) return false;
-  if (filters.baths && (property.baths ?? 0) < filters.baths) return false;
-  if (filters.livingRooms && (property.livingRooms ?? 0) < filters.livingRooms) return false;
-  if (filters.minKitchens && (property.kitchens ?? 0) < filters.minKitchens) return false;
-
-  // Construction status. A listing without the field is a finished one.
-  if (filters.constructionStatus && filters.constructionStatus !== 'any'
-    && normalizeConstructionStatus(property.constructionStatus) !== filters.constructionStatus) return false;
-
-  // Square footage
-  if (filters.minSqft && property.sqft < filters.minSqft) return false;
-  if (filters.maxSqft && property.sqft > filters.maxSqft) return false;
-
-  // Country
-  if (!matchesCountry(property.country, filters.country)) return false;
-
-  // Seller. Same reading as the search page: only the agent role is an agent.
-  if (filters.sellerType === 'agent' && property.createdAsRole !== 'agent') return false;
-  if (filters.sellerType === 'private' && property.createdAsRole === 'agent') return false;
-
-  // Property type
-  if (filters.propertyType && filters.propertyType !== 'any' && property.propertyType !== filters.propertyType) return false;
-
-  // Year built
-  if (filters.minYearBuilt && property.yearBuilt < filters.minYearBuilt) return false;
-  if (filters.maxYearBuilt && property.yearBuilt > filters.maxYearBuilt) return false;
-
-  // Parking
-  if (filters.minParking && property.parking < filters.minParking) return false;
-
-  // Furnishing, heating, condition, etc.
-  if (filters.furnishing && filters.furnishing !== 'any' && property.furnishing !== filters.furnishing) return false;
-  if (filters.heatingType && filters.heatingType !== 'any' && property.heatingType !== filters.heatingType) return false;
-  if (filters.condition && filters.condition !== 'any' && property.condition !== filters.condition) return false;
-  if (filters.viewType && filters.viewType !== 'any' && property.viewType !== filters.viewType) return false;
-  if (filters.energyRating && filters.energyRating !== 'any' && property.energyRating !== filters.energyRating) return false;
-  if (filters.orientation && filters.orientation !== 'any' && property.orientation !== filters.orientation) return false;
-
-  // Boolean amenities
-  // A balcony may be ticked or only counted; terraces and basements are counted.
-  if (filters.hasBalcony === true && !property.hasBalcony && !(Number(property.balconies) > 0)) return false;
-  if (filters.hasTerrace === true && !(Number(property.terraces) > 0)) return false;
-  if (filters.hasBasement === true && !(Number(property.basementRooms) > 0)) return false;
-  if (filters.hasGarden === true && !property.hasGarden) return false;
-  if (filters.hasElevator === true && !property.hasElevator) return false;
-  if (filters.hasSecurity === true && !property.hasSecurity) return false;
-  if (filters.hasAirConditioning === true && !property.hasAirConditioning) return false;
-  if (filters.hasPool === true && !property.hasPool) return false;
-  if (filters.petsAllowed === true && !property.petsAllowed) return false;
-
-  if (filters.has360Tour === true && !property.hasVirtualTour360) return false;
-
-  // Floor number
-  if (filters.minFloorNumber && property.floorNumber && property.floorNumber < filters.minFloorNumber) return false;
-  if (filters.maxFloorNumber && property.floorNumber && property.floorNumber > filters.maxFloorNumber) return false;
-
-  // Distance filters. An unknown distance passes, unless the search asks for
-  // known distances only (an AI search does).
-  const withinDistance = (value: number | null | undefined, max: number | null | undefined): boolean => {
-    if (!max) return true;
-    if (value == null || !Number.isFinite(value)) return filters.requireKnownDistances !== true;
-    return value <= max;
-  };
-  if (!withinDistance(property.distanceToCenter, filters.maxDistanceToCenter)) return false;
-  if (!withinDistance(property.distanceToSea, filters.maxDistanceToSea)) return false;
-  if (!withinDistance(property.distanceToSchool, filters.maxDistanceToSchool)) return false;
-  if (!withinDistance(property.distanceToHospital, filters.maxDistanceToHospital)) return false;
-
-  // Text query (search in address, city, description)
-  if (filters.query && filters.query.trim()) {
-    const query = filters.query.toLowerCase();
-    const searchableText = `${property.address} ${property.city} ${property.description || ''} ${property.title || ''}`.toLowerCase();
-    if (!searchableText.includes(query)) return false;
-  }
-
-  return true;
-}
-
-/**
- * Check if property is within drawn bounds
- * Supports two formats:
- * 1. Leaflet bounds: { _southWest: { lat, lng }, _northEast: { lat, lng } }
- * 2. GeoJSON polygon: { coordinates: [[[lng, lat], ...]] }
- */
-function propertyInBounds(property: IProperty, drawnBoundsJSON: string | null): boolean {
-  if (!drawnBoundsJSON) return true; // No bounds = match all
-
-  try {
-    const bounds = JSON.parse(drawnBoundsJSON);
-    if (!bounds) return true;
-
-    // Handle Leaflet bounds format (rectangle)
-    if (bounds._southWest && bounds._northEast) {
-      const sw = bounds._southWest;
-      const ne = bounds._northEast;
-
-      // Check if property is within the rectangle
-      const lat = property.lat;
-      const lng = property.lng;
-
-      const inLatRange = lat >= sw.lat && lat <= ne.lat;
-      const inLngRange = lng >= sw.lng && lng <= ne.lng;
-
-      return inLatRange && inLngRange;
-    }
-
-    // Handle GeoJSON polygon format
-    if (bounds.coordinates && Array.isArray(bounds.coordinates[0])) {
-      const point = [property.lng, property.lat];
-      const polygon = bounds.coordinates[0];
-
-      // Ray casting algorithm for point-in-polygon
-      let inside = false;
-      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-        const xi = polygon[i][0], yi = polygon[i][1];
-        const xj = polygon[j][0], yj = polygon[j][1];
-
-        if (((yi > point[1]) !== (yj > point[1])) &&
-            (point[0] < (xj - xi) * (point[1] - yi) / (yj - yi) + xi)) {
-          inside = !inside;
-        }
-      }
-      return inside;
-    }
-
-    return true; // Unknown format, include the property
-  } catch {
-    return true; // If bounds parsing fails, include the property
   }
 }
 
@@ -292,6 +145,8 @@ export async function processNewListingAlerts(frequency: 'instant' | 'daily' | '
 
     cronLogger.info(`   Found ${newProperties.length} new properties, checking ${eligibleSearches.length} eligible saved searches`);
 
+    const matches = await matchesFor(eligibleSearches, newProperties.map(property => property._id));
+
     // Process each saved search (only for users with active subscriptions)
     for (const search of eligibleSearches) {
       const user = search.userId as any;
@@ -299,12 +154,8 @@ export async function processNewListingAlerts(frequency: 'instant' | 'daily' | '
 
       // Find matching properties
       const matchingProperties = newProperties.filter(property => {
-        // Skip if already seen
-        if (search.seenPropertyIds.includes(String(property._id))) return false;
-
-        // Check filters and bounds
-        return propertyMatchesFilters(property, search.filters) &&
-               propertyInBounds(property, search.drawnBoundsJSON);
+        const id = String(property._id);
+        return matches.get(search)?.has(id) && !hasSeen(search.seenPropertyIds, id);
       });
 
       if (matchingProperties.length === 0) continue;
@@ -615,14 +466,13 @@ async function processSavedSearchPriceDropAlerts(): Promise<void> {
 
       const alertType = isPriceDrop ? 'price_drop' : 'price_increase';
       const changeLabel = isPriceDrop ? 'drop' : 'increase';
+      const matches = await matchesFor(eligibleSearches, [property._id]);
 
       for (const search of eligibleSearches) {
         const user = search.userId as any;
         if (!user?.email) continue;
 
-        // Check if property matches this saved search filters and bounds
-        if (!propertyMatchesFilters(property, search.filters)) continue;
-        if (!propertyInBounds(property, search.drawnBoundsJSON)) continue;
+        if (!matches.get(search)?.size) continue;
 
         // Check if we already sent an alert for this price change (avoid duplicates)
         const existingAlert = await PropertyAlert.findOne({
@@ -895,6 +745,7 @@ export async function processInstantAlertsForProperty(propertyId: string): Promi
     }
 
     let alertsSent = 0;
+    const matches = await matchesFor(eligibleSearches, [property._id]);
 
     // Process each saved search
     for (const search of eligibleSearches) {
@@ -902,22 +753,13 @@ export async function processInstantAlertsForProperty(propertyId: string): Promi
       if (!user || !user.email) continue;
 
       // Skip if already seen
-      if (search.seenPropertyIds.includes(String(property._id))) {
+      if (hasSeen(search.seenPropertyIds, String(property._id))) {
         cronLogger.info(`   ⏭️ Search "${search.name}" - property already seen`);
         continue;
       }
 
-      // Check if property matches filters
-      const matchesFilters = propertyMatchesFilters(property, search.filters);
-      if (!matchesFilters) {
-        cronLogger.info(`   ⏭️ Search "${search.name}" - property doesn't match filters`);
-        continue;
-      }
-
-      // Check if property is within bounds
-      const inBounds = propertyInBounds(property, search.drawnBoundsJSON);
-      if (!inBounds) {
-        cronLogger.info(`   ⏭️ Search "${search.name}" - property not in bounds (drawnBoundsJSON: ${search.drawnBoundsJSON ? 'exists' : 'null'})`);
+      if (!matches.get(search)?.size) {
+        cronLogger.info(`   ⏭️ Search "${search.name}" - property doesn't match`);
         continue;
       }
 
@@ -1097,6 +939,8 @@ export async function processInstantPriceDropForProperty(
         .map(f => String((f.userId as any)._id))
     );
 
+    const matches = await matchesFor(savedSearches, [property._id]);
+
     for (const search of savedSearches) {
       const user = search.userId as any;
       if (!user?.email || !user?.subscription) continue;
@@ -1107,9 +951,7 @@ export async function processInstantPriceDropForProperty(
       const { tier, status } = user.subscription;
       if (!ALERT_ELIGIBLE_TIERS.includes(tier) || !ALERT_ELIGIBLE_STATUSES.includes(status)) continue;
 
-      // Check if property matches this saved search filters and bounds
-      if (!propertyMatchesFilters(property, search.filters)) continue;
-      if (!propertyInBounds(property, search.drawnBoundsJSON)) continue;
+      if (!matches.get(search)?.size) continue;
 
       try {
         await PropertyAlert.create({

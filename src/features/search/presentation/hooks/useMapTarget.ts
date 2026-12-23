@@ -4,7 +4,8 @@ import { readMapView } from '@/src/features/map/mapViewMemory';
 import { normalizeCountryKey } from '@/src/shared/geo/countries';
 import type { Filters } from '@/types';
 import { readPosition } from '../../domain/mapPosition';
-import type { MapTarget } from '../../frameSearch';
+import { AREA_PARAM, readAreaParam } from '../../domain/drawnArea';
+import { areaTarget, type MapTarget } from '../../frameSearch';
 import { countryTarget, locatePlace, type LocatePlace } from '../placeLookup';
 
 const DRAW_HINT_MS = 8000;
@@ -39,9 +40,10 @@ export function useMapTarget({ country, query }: Filters, locate: LocatePlace = 
         // Back on this page the map reopens where it was left.
         if (hasExplicitFocus.current || readMapView()) return;
         const position = readPosition(window.location.search);
-        if (position) {
+        const area = areaTarget(readAreaParam(new URLSearchParams(window.location.search).get(AREA_PARAM)));
+        if (position || area) {
             hasExplicitFocus.current = true;
-            setFlyToTarget({ center: [position.lat, position.lng], zoom: position.zoom });
+            setFlyToTarget(position ? { center: [position.lat, position.lng], zoom: position.zoom } : area);
         } else if (query) {
             const zoom = country === 'any' ? 13 : 12;
             void locate(query, country, zoom).then((place) => {

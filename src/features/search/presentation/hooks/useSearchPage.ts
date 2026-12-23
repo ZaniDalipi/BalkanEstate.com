@@ -29,7 +29,7 @@ interface Toast {
 export function useSearchPage() {
     const { t } = useTranslation(['search', 'common']);
     const { state, dispatch, updateSearchPageState } = useAppContext();
-    const { mapBoundsJSON, drawnBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
+    const { mapBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
 
     const { isMobile, isTablet } = useSearchScreen();
     const [toast, setToast] = useState<Toast>({ show: false, message: '', type: 'success' });
@@ -41,8 +41,8 @@ export function useSearchPage() {
     const searchWrapperRef = useRef<HTMLDivElement>(null);
 
     const setMapBoundsJSON = useCallback((json: string) => updateSearchPageState({ mapBoundsJSON: json }), [updateSearchPageState]);
-    const clearDrawnArea = useCallback(() => updateSearchPageState({ drawnBoundsJSON: null }), [updateSearchPageState]);
-    const { criteria, filters, isReady, applyFilters, typeText, showText } = useSearchFilters(clearDrawnArea);
+    const { criteria, filters, isReady, applyFilters, typeText, showText, drawnBoundsJSON, setDrawnArea } = useSearchFilters();
+    const clearDrawnArea = useCallback(() => setDrawnArea(null), [setDrawnArea]);
     const { flyToTarget, flyTo, onFlyComplete, hasExplicitFocus, showDrawHint, setShowDrawHint } = useMapTarget(criteria);
     const { userLocation, handleRecenterOnUser } = useUserLocation({ flyTo, showToast, hasExplicitFocus });
 
@@ -69,15 +69,15 @@ export function useSearchPage() {
     }, [applyFilters, clearDrawnArea]);
     /** The list follows the drawn area at once, before the map has flown to the country. */
     const drawCountry = useCallback(({ bounds: [southWest, northEast] }: CountryData) => {
-        updateSearchPageState({ drawnBoundsJSON: serializeBounds(L.latLngBounds(southWest, northEast)) });
-    }, [updateSearchPageState]);
+        setDrawnArea(serializeBounds(L.latLngBounds(southWest, northEast)));
+    }, [setDrawnArea]);
     const { isSearchingLocation, handleSearch, handleSelectSuggestion } = usePlaceSearch({ filters, search, flyTo, defaults: initialFilters });
     const { handleFilterChange, handleFiltersPatch, handleSortChange, resetFilters } = useFilterActions({
         filters, applyFilters, typeText, flyTo, clearDrawnArea, defaults: initialFilters, onCountryChosen: drawCountry,
     });
     const { localFilters, setLocalFilters, handleLocalFilterChange } = useFilterSheet(isFiltersOpen, filters);
-    const { isSaving, handleSaveSearch, handleSaveSearchArea, handleSaveSearchFilters } = useSaveSearch({ filters, mapBounds, drawnBounds, showToast });
-    const handleApplyAiFilters = useAiFilters({ applyFilters, flyTo });
+    const { isSaving, handleSaveSearch } = useSaveSearch({ criteria, mapBounds, drawnBounds, showToast });
+    const handleApplyAiFilters = useAiFilters({ applyFilters, flyTo, setDrawnArea });
     const { seoTitle, seoDescription } = useSearchSeo(filters);
 
     const handleResetFilters = useCallback(() => {
@@ -103,9 +103,9 @@ export function useSearchPage() {
     /** A drawn area searches by itself: the typed place stays in the box but is not searched for. */
     const handleDrawComplete = useCallback((bounds: L.LatLngBounds | null) => {
         applyFilters({ ...filters, query: '' }, filters.query);
-        updateSearchPageState({ drawnBoundsJSON: bounds ? serializeBounds(bounds) : null });
+        setDrawnArea(bounds ? serializeBounds(bounds) : null);
         setIsDrawing(false);
-    }, [filters, applyFilters, updateSearchPageState]);
+    }, [filters, applyFilters, setDrawnArea]);
 
     const handleMapMove = useCallback((bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => {
         if (isMobile && isFiltersOpen) return;
@@ -127,8 +127,8 @@ export function useSearchPage() {
         mapBounds, mapCentre, drawnBounds, userLocation, seoTitle, seoDescription,
         ...results, isLoadingProperties, isSearchError, retrySearch,
         handleSelectSuggestion, toggleDrawing, handleDrawComplete, handleFilterChange, handleFiltersPatch, handleSearch,
-        handleLocalFilterChange, handleResetFilters, handleSortChange, handleSaveSearch, handleSaveSearchArea,
-        handleSaveSearchFilters, handleSearchClick, handleSearchModeChange, handleAiChatHistoryChange, handleMapMove,
+        handleLocalFilterChange, handleResetFilters, handleSortChange, handleSaveSearch,
+        handleSearchClick, handleSearchModeChange, handleAiChatHistoryChange, handleMapMove,
         handleRecenterOnUser, handleResetView, handleApplyAiFilters, handleApplyFiltersFromModal, onFlyComplete,
     };
 }

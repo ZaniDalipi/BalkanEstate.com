@@ -26,5 +26,11 @@ export const findListings = (conditions: Condition[], limit: number, { sort = {}
 export const countListings = (conditions: Condition[]): Promise<number> =>
   Property.countDocuments({ $and: conditions }).collation(COLLATION).exec();
 
+/** Which of the listings `ids` meet the conditions. */
+export const idsAmong = async (ids: readonly unknown[], conditions: Condition[]): Promise<string[]> => {
+  const found = await Property.find({ $and: [{ _id: { $in: ids } }, ...conditions] }).select('_id').collation(COLLATION).lean().exec();
+  return found.map((listing) => String(listing._id));
+};
+
 /** Every listing there is, from the collection's own figures. */
 export const countAll = (): Promise<number> => Property.estimatedDocumentCount().exec();

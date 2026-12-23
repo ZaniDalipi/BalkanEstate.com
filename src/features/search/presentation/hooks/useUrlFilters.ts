@@ -13,11 +13,8 @@ const committedText = (text: string) => readText(text) ?? '';
 /**
  * A search page's filters. The URL holds the search; the only thing kept beside
  * it is the text in the box while it differs (being typed, or only shown).
- *
- * `onReplaced` is told when a search arrives from outside the page's own
- * controls (Back, a link), so what belonged to the old one can be dropped.
  */
-export function useUrlFilters(onReplaced: () => void, defaults: Filters = initialFilters) {
+export function useUrlFilters(defaults: Filters = initialFilters) {
     const [criteria, setCriteria] = useSearchCriteria(defaults);
     const [draft, setDraft] = useState<TextDraft | null>(null);
     const filters = useMemo<Filters>(
@@ -25,8 +22,8 @@ export function useUrlFilters(onReplaced: () => void, defaults: Filters = initia
         [criteria, draft],
     );
 
-    const latest = useRef({ criteria, filters, onReplaced });
-    latest.current = { criteria, filters, onReplaced };
+    const latest = useRef({ criteria, filters });
+    latest.current = { criteria, filters };
     const typing = useRef<number | undefined>(undefined);
     const lastChange = useRef<FilterChange | null>(null);
     const expectedUrl = useRef(searchFromFilters(criteria, '', defaults));
@@ -59,13 +56,13 @@ export function useUrlFilters(onReplaced: () => void, defaults: Filters = initia
         setDraft({ text, before: query, after: query });
     }, []);
 
+    // A search from outside the page's own controls (Back, a link): what was being typed belonged to the old one.
     const url = searchFromFilters(criteria, '', defaults);
     useEffect(() => {
         if (url === expectedUrl.current) return;
         expectedUrl.current = url;
         lastChange.current = null;
         window.clearTimeout(typing.current);
-        latest.current.onReplaced();
     }, [url]);
     useEffect(() => setDraft((current) => settleDraft(current, criteria.query)), [criteria.query]);
     useEffect(() => () => window.clearTimeout(typing.current), []);

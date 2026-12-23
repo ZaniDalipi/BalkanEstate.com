@@ -125,8 +125,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         handleFiltersPatch,
         handleSortChange,
         handleSaveSearch,
-        handleSaveSearchArea,
-        handleSaveSearchFilters,
         handleSearchClick,
         handleSearchModeChange,
         handleAiChatHistoryChange,
@@ -194,7 +192,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         clusters: mapClusters,
         onMapMove: handleMapMove,
         userLocation: userLocation,
-        onSaveSearch: handleSaveSearchArea,
+        onSaveSearch: handleSaveSearch,
         isSaving: isSaving,
         isAuthenticated: isAuthenticated,
         mapBounds: mapBounds,
@@ -219,7 +217,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         onSearchClick: handleSearchClick,
         onResetFilters: handleResetFilters,
         onSortChange: handleSortChange,
-        onSaveSearch: handleSaveSearchFilters,
+        onSaveSearch: handleSaveSearch,
         isSaving: isSaving,
         isMobile: isMobile,
         showFilters: !isMobile,
@@ -568,7 +566,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                                 localFilters={localFilters}
                                 onLocalFilterChange={handleLocalFilterChange}
                                 onReset={handleResetFilters}
-                                onSave={() => handleSaveSearch(false)}
+                                onSave={handleSaveSearch}
                                 isSaving={isSaving}
                                 onApply={handleApplyFiltersFromModal}
                                 searchMode={searchMode}

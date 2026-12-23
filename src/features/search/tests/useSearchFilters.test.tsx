@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { rememberSearch } from '../data/lastSearch';
 import { useSearchFilters } from '../presentation/hooks/useSearchFilters';
 
@@ -12,16 +12,15 @@ let router: Router | null = null;
 
 const open = async (url: string) => {
     window.history.replaceState(null, '', url);
-    const onReplaced = vi.fn();
     let children_: ReactNode = null;
     router = createBrowserRouter([{ path: '*', Component: () => <NuqsAdapter>{children_}</NuqsAdapter> }]);
     const wrapper = ({ children }: { children: ReactNode }) => {
         children_ = children;
         return <RouterProvider router={router!} />;
     };
-    const { result } = renderHook(() => useSearchFilters(onReplaced), { wrapper });
+    const { result } = renderHook(() => useSearchFilters(), { wrapper });
     await waitFor(() => expect(result.current.isReady).toBe(true));
-    return { result, onReplaced };
+    return { result };
 };
 const url = () => window.location.search;
 
@@ -33,15 +32,13 @@ describe('useSearchFilters', () => {
     });
 
     it('writes a choice into the link, and Back undoes it', async () => {
-        const { result, onReplaced } = await open('/en/search?beds=2');
+        const { result } = await open('/en/search?beds=2');
         expect(result.current.filters.beds).toBe(2);
         act(() => result.current.applyFilters({ ...result.current.filters, baths: 2 }));
         await waitFor(() => expect(url()).toBe('?beds=2&baths=2'));
-        expect(onReplaced).not.toHaveBeenCalled();
         act(() => window.history.back());
         await waitFor(() => expect(result.current.criteria.baths).toBeNull());
         expect(url()).toBe('?beds=2');
-        await waitFor(() => expect(onReplaced).toHaveBeenCalledTimes(1));
     });
 
     it('shows typing at once and searches for it when it settles', async () => {
@@ -85,9 +82,29 @@ describe('useSearchFilters', () => {
     });
 
     it('follows a new link to the page', async () => {
-        const { result, onReplaced } = await open('/en/search?beds=2');
+        const { result } = await open('/en/search?beds=2');
         await act(() => router!.navigate('/en/search?q=Bar'));
         await waitFor(() => expect(result.current.filters).toMatchObject({ query: 'Bar', beds: null }));
-        expect(onReplaced).toHaveBeenCalled();
+    });
+
+    it('keeps the drawn area in the link: Back takes it off, a new link drops it', async () => {
+        const area = (json: string | null) => json && Object.values(JSON.parse(json)).flatMap((corner) => Object.values(corner as object));
+        const { result } = await open('/en/search?beds=2');
+        act(() => {
+            result.current.applyFilters({ ...result.current.filters, beds: 3 });
+            result.current.setDrawnArea('{"_southWest":{"lat":42.123456,"lng":18},"_northEast":{"lat":43,"lng":19}}');
+        });
+        await waitFor(() => expect(Object.fromEntries(new URLSearchParams(url()))).toEqual({ beds: '3', area: '42.12346,18,43,19' }));
+        expect(area(result.current.drawnBoundsJSON)).toEqual([42.12346, 18, 43, 19]);
+        act(() => window.history.back());
+        await waitFor(() => expect(url()).toBe('?beds=2'));
+        expect(result.current.drawnBoundsJSON).toBeNull();
+        act(() => window.history.forward());
+        await waitFor(() => expect(area(result.current.drawnBoundsJSON)).toEqual([42.12346, 18, 43, 19]));
+        // The sidebar's bare link brings the whole search back, a link to another search does not.
+        await act(() => router!.navigate('/en/search'));
+        await waitFor(() => expect(new URLSearchParams(url()).get('area')).toBe('42.12346,18,43,19'));
+        await act(() => router!.navigate('/en/search?q=Bar'));
+        await waitFor(() => expect(result.current.drawnBoundsJSON).toBeNull());
     });
 });

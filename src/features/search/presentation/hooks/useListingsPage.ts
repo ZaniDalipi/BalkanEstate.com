@@ -1,9 +1,10 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type L from 'leaflet';
 import { useAppContext } from '@/context/AppContext';
 import type { Filters } from '@/types';
 import { serializeBounds } from '../mapBounds';
 import type { LocatePlace } from '../placeLookup';
+import { useDrawnArea } from './useDrawnArea';
 import { useFilterActions } from './useFilterActions';
 import { useFilterSheet } from './useFilterSheet';
 import { useMapTarget } from './useMapTarget';
@@ -45,10 +46,10 @@ export function useListingsPage({ defaults, opensOn, locate }: Options) {
     const [isDrawing, setIsDrawing] = useState(false);
     const [hoveredPropertyId, setHoveredPropertyId] = useState<string | null>(null);
     const [mapBoundsJSON, setMapBoundsJSON] = useState<string | null>(null);
-    const [drawnBoundsJSON, setDrawnBoundsJSON] = useState<string | null>(null);
-    const clearDrawnArea = useCallback(() => setDrawnBoundsJSON(null), []);
+    const [drawnBoundsJSON, setDrawnArea] = useDrawnArea();
+    const clearDrawnArea = useCallback(() => setDrawnArea(null), [setDrawnArea]);
 
-    const { criteria, filters, applyFilters, typeText } = useUrlFilters(clearDrawnArea, defaults);
+    const { criteria, filters, applyFilters, typeText } = useUrlFilters(defaults);
     const { flyToTarget, flyTo, onFlyComplete, hasExplicitFocus } = useMapTarget(criteria, locate);
     const { userLocation, handleRecenterOnUser } = useUserLocation({ flyTo, showToast, hasExplicitFocus, isQuiet: true });
     const { reportView: handleMapMove, ...view } = useMapView({ mapBoundsJSON, drawnBoundsJSON, setMapBoundsJSON, userLocation });
@@ -65,9 +66,7 @@ export function useListingsPage({ defaults, opensOn, locate }: Options) {
     const { handleFilterChange, handleFiltersPatch, handleSortChange, resetFilters } = useFilterActions({
         filters, applyFilters, typeText, flyTo, clearDrawnArea, defaults, onCountryChosen: clearDrawnArea,
     });
-    // An area is saved for the market being looked at.
-    const areaDefaults = useMemo(() => ({ ...defaults, listingType: filters.listingType }), [defaults, filters.listingType]);
-    const { isSaving, handleSaveSearchArea } = useSaveSearch({ filters, mapBounds, drawnBounds, defaults: areaDefaults, showToast });
+    const { isSaving, handleSaveSearch } = useSaveSearch({ criteria, mapBounds, drawnBounds, defaults, showToast });
 
     // The phone sheet edits a draft; nothing is searched until it is applied.
     const { localFilters, setLocalFilters, handleLocalFilterChange } = useFilterSheet(isFiltersOpen, filters);
@@ -86,11 +85,11 @@ export function useListingsPage({ defaults, opensOn, locate }: Options) {
         setIsDrawing((drawing) => !drawing);
     }, [clearDrawnArea]);
     const handleDrawComplete = useCallback((bounds: L.LatLngBounds | null) => {
-        setDrawnBoundsJSON(bounds ? serializeBounds(bounds) : null);
+        setDrawnArea(bounds ? serializeBounds(bounds) : null);
         // The area does the searching from here on.
         if (bounds) applyFilters({ ...filters, query: '' });
         setIsDrawing(false);
-    }, [filters, applyFilters]);
+    }, [filters, applyFilters, setDrawnArea]);
     const handleResetView = useCallback(() => flyTo({ center: [42.5, 20.5], zoom: 6 }), [flyTo]);
 
     return {
@@ -101,6 +100,6 @@ export function useListingsPage({ defaults, opensOn, locate }: Options) {
         flyTo, flyToTarget, onFlyComplete, isDrawing, toggleDrawing, handleDrawComplete, handleMapMove, handleResetView,
         userLocation, handleRecenterOnUser, mapBounds, mapCentre, drawnBounds, hoveredPropertyId, setHoveredPropertyId,
         isSearchingLocation, handleSearch, handleSelectSuggestion,
-        handleFilterChange, handleFiltersPatch, handleSortChange, handleResetFilters, isSaving, handleSaveSearchArea,
+        handleFilterChange, handleFiltersPatch, handleSortChange, handleResetFilters, isSaving, handleSaveSearch,
     };
 }

@@ -34,7 +34,6 @@ import { propertyKeys } from '../src/features/properties/api/propertyKeys';
 
 const initialSearchPageState: SearchPageState = {
     mapBoundsJSON: null,
-    drawnBoundsJSON: null,
     // Mobile/tablet defaults to the map view so the first thing users see is the
     // map (e.g. when navigating in from the sidebar). They can toggle to List.
     mobileView: 'map',

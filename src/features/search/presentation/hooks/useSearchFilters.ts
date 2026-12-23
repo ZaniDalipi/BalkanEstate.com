@@ -1,12 +1,18 @@
+import { useDrawnArea } from './useDrawnArea';
 import { useRememberedSearch } from './useRememberedSearch';
 import { useUrlFilters } from './useUrlFilters';
 
-/** The buy page's filters: those in the URL, and the last search when a bare link opens the page. */
-export function useSearchFilters(onReplaced: () => void) {
-    const { commit, ...filters } = useUrlFilters(onReplaced);
-    const isReady = useRememberedSearch(filters.criteria, {
-        restore: (last) => commit(last, 'replace'),
-        onLinked: onReplaced,
+/** The buy page's search: the one in the URL, and the last one when a bare link opens the page. */
+export function useSearchFilters() {
+    const { commit, ...filters } = useUrlFilters();
+    const [drawnBoundsJSON, setDrawnArea] = useDrawnArea();
+    const isReady = useRememberedSearch({
+        criteria: filters.criteria,
+        drawnBoundsJSON,
+        restore: (last, area) => {
+            commit(last, 'replace');
+            setDrawnArea(area, 'replace');
+        },
     });
-    return { ...filters, isReady };
+    return { ...filters, drawnBoundsJSON, setDrawnArea, isReady };
 }

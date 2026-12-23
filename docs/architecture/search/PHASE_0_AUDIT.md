@@ -146,8 +146,7 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
 ### Progress
 
 - **Finding 1 (alerts): fixed.** Country is compared through `backend/src/modules/properties`. Seller type, 360° tour
-  and orientation, which alerts ignored, now count too. Still different from the search page: amenities, price per m²,
-  price-change, open-house and auction filters are ignored by alerts, and typed text must appear exactly (Phase 6).
+  and orientation, which alerts ignored, now count too. The filters alerts still ignored then were added in Phase 6.
 - **Phase 1: done.** nuqs and its adapter; `domain/searchCriteria` and `domain/databaseSearch`; `useSearchCriteria`;
   request keys that ignore filters the page applies itself; a test that keeps `domain/` pure.
   Shared parsers wait for a second page that needs them (Phase 4).
@@ -213,6 +212,24 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   ids; now they find nothing. `page=0`, an unknown seller and a huge `maxDaysListed` gave a 500. The total ignored
   the case-insensitive comparison the list uses. The `cursor` parameters are gone: the cursor in our answers never held
   an id, so following it always failed. Which indexes are used is recorded in [PHASE_5_QUERY_PLANS.md](PHASE_5_QUERY_PLANS.md).
+
+- **Phase 6 (saved searches, SEO): done.** Alerts, the hourly email and the saved searches page have no matching rules of
+  their own any more. `backend/src/modules/savedSearches` turns a saved search into the question the search page would ask,
+  and `modules/properties` answers it. `src/features/search/tests/savedSearchQueries.json` holds examples that a frontend
+  and a backend test both check, so the two sides cannot drift apart unnoticed.
+  Saved filters are versioned (`criteriaVersion: 2`) and checked: one that cannot be used is refused with the reason.
+  Older searches are read by the same rules, leaving out what cannot be used; nothing is migrated.
+  The drawn area is part of the search, so the link holds it: `area=south,west,north,east`. Back, reload and a shared link
+  bring it back. "Open this search" restores a saved search on the page it was made on.
+  The saved searches page gets counts (`GET /api/saved-searches/counts`) and listings (`/:id/listings`) from the server
+  instead of filtering up to 1,000 listings in the browser. "New" means listed since the search was last opened.
+  Filtered views of agents, agencies and businesses are `noindex` with a clean canonical, as Buy, Rent and Villas were.
+  Fixed on the way: saved areas are stored with `&quot;`, which alerts could not read, so they were sent for homes
+  everywhere; listings already seen on the page were still sent, as ids were compared in two forms; saving with only, say,
+  "pool" chosen saved the map view without it.
+  Known limits: a misspelt place finds listings the page has loaded, but alerts need the words as written; a sentence saved
+  before this phase ("3 bed villa") is searched as words, not read as filters; an open house planned after a listing was
+  published sends no alert.
 
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and

@@ -26,9 +26,8 @@ const RANGES: ReadonlyArray<[field: string, least: string | null, most: string |
   ['floorNumber', 'minFloorNumber', 'maxFloorNumber'],
 ];
 
-/** Upper limits that a listing without the value still passes. */
-const LENIENT_MAXIMUMS: ReadonlyArray<[field: string, param: string]> = [
-  ['beds', 'maxBeds'],
+/** Upper limits that a listing without the value still passes, unless known distances are asked for. */
+const DISTANCES: ReadonlyArray<[field: string, param: string]> = [
   ['distanceToCenter', 'maxDistanceToCenter'],
   ['distanceToSea', 'maxDistanceToSea'],
   ['distanceToSchool', 'maxDistanceToSchool'],
@@ -59,9 +58,12 @@ export function searchConditions(query: Record<string, unknown>): Condition[] {
     if (Object.keys(range).length > 0) conditions.push({ [field]: range });
   }
 
-  for (const [field, param] of LENIENT_MAXIMUMS) {
+  const mostBeds = asNumber(query.maxBeds);
+  if (mostBeds !== null) conditions.push({ beds: { $not: { $gt: mostBeds } } });
+  for (const [field, param] of DISTANCES) {
     const most = asNumber(query[param]);
-    if (most !== null) conditions.push({ [field]: { $not: { $gt: most } } });
+    if (most === null) continue;
+    conditions.push({ [field]: query.requireKnownDistances === 'true' ? { $lte: most } : { $not: { $gt: most } } });
   }
 
   for (const field of CHOICES) {

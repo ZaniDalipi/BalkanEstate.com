@@ -6,4 +6,5 @@ export { mapClusters } from './application/mapClusters';
 export { listingQuery } from './presentation/listingQuery';
 export { getProperties } from './presentation/listingsController';
 export { getMapClusters } from './presentation/mapClustersController';
-export { matchesCountry } from './domain/countryMatch';
+export { COUNTRY_NAMES, countryNamedBy, countryNameOf } from './domain/countryMatch';
+export { countListings, findListings, idsAmong } from './infrastructure/listingRepository';

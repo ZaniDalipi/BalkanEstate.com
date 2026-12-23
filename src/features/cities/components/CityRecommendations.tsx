@@ -116,11 +116,10 @@ const CityRecommendations: React.FC = () => {
 
     updateSearchPageState({
       searchBoxText: displayName,
-      drawnBoundsJSON,
       focusMapOnProperty: { lat, lng, address: displayName, zoom: 12 },
       mobileView: 'map',
     });
-    openUnfilteredSearch();
+    openUnfilteredSearch(drawnBoundsJSON);
   };
 
   if (loading) {

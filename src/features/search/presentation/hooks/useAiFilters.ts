@@ -8,24 +8,27 @@ import { aiQueryToFilters, countryKeyFromAi } from '../../ai/aiQueryToFilters';
 import type { MapTarget } from '../../frameSearch';
 import { serializeBounds } from '../mapBounds';
 import { openRentals } from '../openSearch';
+import type { SetDrawnArea } from './useDrawnArea';
 import { countryTarget } from '../placeLookup';
 
 interface Options {
     applyFilters: (next: Filters) => void;
     flyTo: (target: MapTarget) => void;
+    setDrawnArea: SetDrawnArea;
 }
 
 /** Turns what the AI understood into filters, and shows the place it names. */
-export function useAiFilters({ applyFilters, flyTo }: Options) {
+export function useAiFilters({ applyFilters, flyTo, setDrawnArea }: Options) {
     const { updateSearchPageState } = useAppContext();
 
     const showCountry = useCallback((country: string) => {
         const target = countryTarget(country);
         if (!target) return;
         const [southWest, northEast] = BALKAN_COUNTRIES[country].bounds;
-        updateSearchPageState({ drawnBoundsJSON: serializeBounds(L.latLngBounds(southWest, northEast)) });
+        // Part of the search just made, not a step of its own.
+        setDrawnArea(serializeBounds(L.latLngBounds(southWest, northEast)), 'replace');
         flyTo(target);
-    }, [updateSearchPageState, flyTo]);
+    }, [setDrawnArea, flyTo]);
 
     const showPlace = useCallback(async (location: string, country: string) => {
         const countryName = BALKAN_COUNTRIES[country]?.name;
@@ -34,9 +37,10 @@ export function useAiFilters({ applyFilters, flyTo }: Options) {
         if (!best) return;
         const [south, north, west, east] = best.boundingbox.map(Number);
         const area = serializeBounds(L.latLngBounds([south, west], [north, east]));
-        updateSearchPageState({ mapBoundsJSON: area, drawnBoundsJSON: area });
+        updateSearchPageState({ mapBoundsJSON: area });
+        setDrawnArea(area, 'replace');
         flyTo({ center: [Number(best.lat), Number(best.lon)], zoom: 12 });
-    }, [updateSearchPageState, flyTo]);
+    }, [updateSearchPageState, setDrawnArea, flyTo]);
 
     return useCallback(async (aiQuery: AiSearchQuery) => {
         const next = aiQueryToFilters(aiQuery);

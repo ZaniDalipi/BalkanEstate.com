@@ -18,6 +18,7 @@
  * This file is maintained for backward compatibility only.
  */
 
+import { initialFilters } from '../src/shared/types/property.types';
 import { Property, Seller, User, UserRole, SavedSearch, Message, Conversation, Filters } from '../types';
 import {
   encryptSensitiveFields,
@@ -1448,7 +1449,8 @@ function transformBackendSavedSearch(backendSearch: any): SavedSearch {
   return {
     id: backendSearch.id || backendSearch._id,
     name: backendSearch.name,
-    filters: backendSearch.filters,
+    // Filters added since it was saved are at their default.
+    filters: { ...initialFilters, ...backendSearch.filters },
     drawnBoundsJSON: backendSearch.drawnBoundsJSON,
     createdAt: new Date(backendSearch.createdAt).getTime(),
     lastAccessed: new Date(backendSearch.lastAccessed).getTime(),

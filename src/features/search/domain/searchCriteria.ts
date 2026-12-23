@@ -7,6 +7,7 @@
  */
 import { initialFilters, isPropertyTypeFilter, type Filters } from '@/src/shared/types/property.types';
 import { BALKAN_COUNTRIES, normalizeCountryKey } from '@/src/shared/geo/countries';
+import { AREA_PARAM } from './drawnArea';
 import { CONSTRUCTION_STATUSES } from '@/src/shared/property/construction';
 
 /** Reads one URL value; `undefined` means "not usable, leave the default". */
@@ -123,7 +124,7 @@ export function writeFilter(key: UrlKey, value: Filters[UrlKey], defaults: Filte
 /** True when the URL says anything about what to search for. */
 export function hasSearchParams(search: string): boolean {
     const params = new URLSearchParams(search);
-    return [...TEXT_PARAMS, ...urlKeys(initialFilters)].some((key) => params.has(key));
+    return [...TEXT_PARAMS, AREA_PARAM, ...urlKeys(initialFilters)].some((key) => params.has(key));
 }
 
 /** The search a URL describes; anything it does not mention is at its default. */
