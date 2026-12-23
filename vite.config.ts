@@ -532,15 +532,12 @@ export default defineConfig(({ mode }) => {
               // to reach them. Like AboutPage, each legal page is now its own
               // lazy chunk (named after its `*.page.ts` entry), fetched only when
               // its route is visited.
-              // Homepage below-fold sections (lazy-loaded)
-              if (id.includes('/features/home/components/CategoriesSection') ||
-                  id.includes('/features/home/components/PopularCitiesSection') ||
-                  id.includes('/features/home/components/NewsSection') ||
-                  id.includes('/features/home/components/HowItWorksSection') ||
-                  id.includes('/features/home/components/TestimonialsSection') ||
-                  id.includes('/features/home/components/CTASection')) {
-                return 'home-below-fold';
-              }
+              // The home page's below-fold sections are not a manual chunk any
+              // more. As one (`home-below-fold`) Rollup moved their shared
+              // dependencies into it, and the entry then preloaded it, with the
+              // avatar art, on every page (~200 kB). Each section is a lazy
+              // import, so it arrives as a chunk of its own when the home page
+              // renders it, like the legal pages above.
               // i18n language bundles - each language in its own chunk (loaded on demand)
               if (id.includes('/i18n/locales/') && id.includes('/bundle')) {
                 const langMatch = id.match(/\/locales\/([a-z]{2})\/bundle/);

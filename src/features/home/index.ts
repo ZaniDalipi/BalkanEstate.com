@@ -4,5 +4,5 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { VILLA_DESTINATIONS } from './data/villaDestinations';
-export { showcaseCitiesQuery } from './hooks/useShowcaseCities';
+export { VILLA_DESTINATIONS } from './domain/villaDestinations';
+export { showcaseCitiesQuery } from './presentation/hooks/useShowcaseCities';

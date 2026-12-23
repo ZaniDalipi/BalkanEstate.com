@@ -1,2 +1,2 @@
 /** Lazy page entry (router and route preloading). */
-export { default } from './components/HomePage';
+export { default } from './presentation/pages/HomePage';

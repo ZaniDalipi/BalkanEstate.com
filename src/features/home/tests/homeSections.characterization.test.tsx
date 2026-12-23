@@ -8,7 +8,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { paths } from '@/src/app/router/paths';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
 
 const h = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -16,6 +15,7 @@ const h = vi.hoisted(() => ({
   getTopAgencies: vi.fn(),
   getFeaturedCities: vi.fn(),
   fetchLatestNews: vi.fn(),
+  testimonials: vi.fn(),
 }));
 
 vi.mock('@/src/app/router/navigation', async (importOriginal) => ({
@@ -34,16 +34,23 @@ vi.mock('@/src/features/cities/data/cityApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/features/cities/data/cityApi')>()),
   getFeaturedCities: h.getFeaturedCities,
 }));
+// Harness (B8f): the testimonials go through the API client now, so its
+// answer for `/testimonials?limit=10` comes from `h.testimonials`, which
+// replays what the old test's fetch stub returned.
+vi.mock('@/src/infrastructure/api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/src/infrastructure/api')>()),
+  apiRequest: (path: string, options?: unknown) => h.testimonials(path, options),
+}));
 vi.mock('@/src/features/blog', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/features/blog')>()),
   fetchLatestNews: h.fetchLatestNews,
 }));
 
-import TopAgentsSection from '../components/TopAgentsSection';
-import TopAgenciesSection from '../components/TopAgenciesSection';
-import PopularCitiesSection from '../components/PopularCitiesSection';
-import { useTestimonials } from '../hooks/useTestimonials';
-import { useRealEstateNews } from '../hooks/useRealEstateNews';
+import TopAgentsSection from '../presentation/components/TopAgentsSection';
+import TopAgenciesSection from '../presentation/components/TopAgenciesSection';
+import PopularCitiesSection from '../presentation/components/PopularCitiesSection';
+import { useTestimonials } from '../presentation/hooks/useTestimonials';
+import { useRealEstateNews } from '../presentation/hooks/useRealEstateNews';
 
 let client: QueryClient;
 const wrapper = ({ children }: { children: React.ReactNode }) => (
@@ -171,16 +178,13 @@ describe('PopularCitiesSection (characterization)', () => {
 
 describe('useTestimonials (characterization)', () => {
   it('reads 10 testimonials and maps them, clamping the rating to 1–5', async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      json: async () => ({ testimonials: [
+    h.testimonials.mockResolvedValue(({ testimonials: [
         { _id: 'a', name: 'Ana', rating: 7, quote: 'Great', source: 'platform', createdAt: '2026-01-01' },
         { _id: 'b', name: 'Ben', rating: 0, quote: 'Ok', source: 'google', createdAt: '2026-01-02', profession: 'Chef', country: 'Serbia' },
-      ] }),
-    });
+      ] }));
     const { result } = renderHook(() => useTestimonials(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-    expect(fetchMock).toHaveBeenCalledWith(`${API_CONFIG.BASE_URL}/testimonials?limit=10`);
+    expect(h.testimonials).toHaveBeenCalledWith('/testimonials?limit=10', { requiresAuth: false });
     expect(result.current.testimonials).toEqual([
       { id: 'a', name: 'Ana', avatarUrl: undefined, profession: 'User', country: '', rating: 5, quote: 'Great', source: 'platform', createdAt: '2026-01-01' },
       { id: 'b', name: 'Ben', avatarUrl: undefined, profession: 'Chef', country: 'Serbia', rating: 1, quote: 'Ok', source: 'google', createdAt: '2026-01-02' },
@@ -189,9 +193,9 @@ describe('useTestimonials (characterization)', () => {
   });
 
   it.each([
-    ['a failed response', () => fetchMock.mockResolvedValue({ ok: false, json: async () => ({}) })],
-    ['an empty list', () => fetchMock.mockResolvedValue({ ok: true, json: async () => ({ testimonials: [] }) })],
-    ['a network error', () => fetchMock.mockRejectedValue(new Error('offline'))],
+    ['a failed response', () => h.testimonials.mockRejectedValue(Object.assign(new Error('Server error'), { statusCode: 500 }))],
+    ['an empty list', () => h.testimonials.mockResolvedValue({ testimonials: [] })],
+    ['a network error', () => h.testimonials.mockRejectedValue(new Error('offline'))],
   ])('shows the six sample testimonials after %s', async (_label, arrange) => {
     arrange();
     const { result } = renderHook(() => useTestimonials(), { wrapper });

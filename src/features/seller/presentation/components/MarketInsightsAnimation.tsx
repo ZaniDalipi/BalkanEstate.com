@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from 'framer-motion';
-import { getFeaturedCities } from '@/src/features/cities';
+import { featuredCityPoolQuery } from '@/src/features/cities';
 import type { CityMarketData } from '@/src/shared/types';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { buildMarketInsights, findCityMarket } from '../../domain/marketInsights';
@@ -28,8 +28,7 @@ const MarketInsightsAnimation: React.FC<MarketInsightsAnimationProps> = ({ city 
   const [fading, setFading] = useState(false);
 
   const { data: cities, isLoading } = useQuery<CityMarketData[]>({
-    queryKey: ['featuredCities'],
-    queryFn: () => getFeaturedCities(50),
+    ...featuredCityPoolQuery,
     staleTime: 10 * 60 * 1000,
     retry: 1,
   });

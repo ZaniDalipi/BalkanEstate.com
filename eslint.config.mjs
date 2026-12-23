@@ -35,6 +35,7 @@ export const MIGRATED = [
   'src/features/promo',
   'src/features/market-pages',
   'src/features/cities',
+  'src/features/home',
   'src/features/legal',
   'src/features/listing-events',
   'src/features/listing-sources',
@@ -96,6 +97,8 @@ const LEGACY_EXCEPTIONS = [
   'utils/bedroomFilter', 'utils/featureMatchRequest', 'services/geminiService',
   // rental + villas (B6d): the shared glass button; see TRANSITIONAL_LEGACY.
   'components/ui/liquid-glass-button',
+  // home (B8f): the villa destination corridor; see TRANSITIONAL_LEGACY.
+  'components/ui/image-stream-hero',
   // seller (B6e): the app-wide alert provider; see TRANSITIONAL_LEGACY.
   'context/AlertContext',
   // map (B7b): the cadastre WMS layer table; see TRANSITIONAL_LEGACY.

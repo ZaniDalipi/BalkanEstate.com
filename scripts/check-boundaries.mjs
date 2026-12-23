@@ -105,6 +105,7 @@ const TRANSITIONAL_LEGACY = {
   'config/legacyCloudinary': 'URLs of photos still on Cloudinary, moves to src/infrastructure/media in B9',
   'utils/priceUtils': 'price-drop display helpers, shared with src/components/property; move to src/shared in B9',
   'components/ui/liquid-glass-button': 'shared glass button, moves to src/shared/components in B9',
+  'components/ui/image-stream-hero': 'villa destination corridor (home is its only user), moves with the legacy roots in B9',
   'context/AlertContext': 'the app-wide alert provider (App.tsx), moves to src/app in B9',
 };
 
@@ -211,6 +212,10 @@ const MODULES = [
   frontendFeature('cities', [
     'components/shared/Footer', 'utils/currency', 'constants', 'config/mediaConfig', 'config/mapStyles',
     'context/AppContext', 'services/osmService',
+  ]),
+  frontendFeature('home', [
+    'context/AppContext', 'components/shared/Footer', 'config/mediaConfig', 'constants/countries',
+    'utils/slug', 'components/shared/UserAvatar', 'components/ui/image-stream-hero', 'types',
   ]),
   {
     name: 'backend module: content',

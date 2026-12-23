@@ -10,6 +10,8 @@ export const cityKeys = {
   byCountry: (country: string) => [...cityKeys.all, 'country', country] as const,
   marketData: (city: string, country: string) =>
     [...cityKeys.all, 'marketData', city, country] as const,
+  /** The 50-city pool the home page's popular cities and the seller's market tips read. */
+  featuredPool: () => ['featuredCities'] as const,
 };
 
 export const suburbKeys = {
