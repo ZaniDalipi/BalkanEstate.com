@@ -3,9 +3,9 @@
 import type { PipelineStage } from 'mongoose';
 import Agent from '../../../models/Agent';
 import User from '../../../models/User';
+import { pagingOf } from '../../../utils/paging';
 import { placeSpellings } from '../../valuation';
 import { agentConditions, agentSort, searchedFields } from '../domain/agentConditions';
-import { pagingOf } from '../domain/paging';
 import { textPattern } from '../domain/textPattern';
 
 /** Alphabetical as people read it: "Žana" next to "Zana", whatever the case. */
@@ -16,25 +16,38 @@ const withPerson: PipelineStage.Lookup = {
   $lookup: { from: User.collection.name, localField: 'userId', foreignField: '_id', as: 'person' },
 };
 
+const PERSON = 'person.';
+
+/**
+ * Agents holding the text. The people are looked up first and in one go:
+ * joining every agent to their account to read a name takes several times as long.
+ */
+async function textCondition(pattern: RegExp, fields: string[]): Promise<Record<string, unknown>> {
+  const onAgent = fields.filter((field) => !field.startsWith(PERSON)).map((field) => ({ [field]: pattern }));
+  const onPerson = fields.filter((field) => field.startsWith(PERSON)).map((field) => ({ [field.slice(PERSON.length)]: pattern }));
+  if (onPerson.length === 0) return { $or: onAgent };
+  const accounts = await Agent.distinct('userId', { isActive: true });
+  const people = await User.find({ _id: { $in: accounts }, $or: onPerson }).select('_id').lean();
+  return { $or: [{ userId: { $in: people.map(({ _id }) => _id) } }, ...onAgent] };
+}
+
 export async function searchAgents(query: Record<string, unknown>) {
   const { page, limit, skip } = pagingOf(query, 50);
-  const conditions: PipelineStage.Match = { $match: { $and: agentConditions(query) } };
   const pattern = textPattern(query.search, placeSpellings);
-  const matching: PipelineStage[] = pattern
-    ? [conditions, withPerson, { $match: { $or: searchedFields(query.in).map((field) => ({ [field]: pattern })) } }]
-    : [conditions];
+  const text = pattern ? [await textCondition(pattern, searchedFields(query.in))] : [];
+  const matching: PipelineStage.Match = { $match: { $and: [...agentConditions(query), ...text] } };
   const byName = query.sort === 'name';
 
   const inOrder = Agent.aggregate<{ _id: unknown }>([
-    ...matching,
-    ...(byName && !pattern ? [withPerson] : []),
+    matching,
+    ...(byName ? [withPerson] : []),
     { $sort: agentSort(query.sort) },
     { $skip: skip },
     { $limit: limit },
     { $project: { _id: 1 } },
   ]);
   if (byName) inOrder.collation(READING_ORDER);
-  const [ids, [counted]] = await Promise.all([inOrder, Agent.aggregate<{ total: number }>([...matching, { $count: 'total' }])]);
+  const [ids, [counted]] = await Promise.all([inOrder, Agent.aggregate<{ total: number }>([matching, { $count: 'total' }])]);
 
   const found = await Agent.find({ _id: { $in: ids.map(({ _id }) => _id) } })
     .populate('userId', 'name email phone avatarUrl avatarOptions gender city country address')

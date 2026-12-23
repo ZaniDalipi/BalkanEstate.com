@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { escapeRegex } from '../utils/escapeRegex';
-import { businessCounts, businessText, pagingOf } from '../modules/directory';
+import { businessCounts, businessText } from '../modules/directory';
+import { pagingOf } from '../utils/paging';
 import BusinessListing, { BUSINESS_CATEGORIES, LISTING_TYPES } from '../models/BusinessListing';
 import { IUser } from '../models/User';
 import { uploadImage, deleteImage } from '../services/mediaService';

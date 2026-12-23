@@ -88,10 +88,19 @@ describe('GET /api/properties search', () => {
     expect(res.body.pagination.total).toBeUndefined();
   });
 
-  it('reads the search from an index, not the whole collection', async () => {
+  it.each([
+    ['search_newest', { listingType: 'sale', beds: { $gte: 5 } }],
+    ['search_type', { propertyType: 'luxury-villa' }],
+    ['search_city', { city: 'durres' }],
+    ['search_any', {}],
+  ])('reads the search from an index, not the whole collection: %s', async (index, filter) => {
     await Property.init();
-    const plan = JSON.stringify(await Property.find({ listingType: 'sale', beds: { $gte: 5 } })
+    const plan = JSON.stringify(await Property.find({ status: { $in: ['active', 'sold'] }, ...filter })
       .collation({ locale: 'en', strength: 2 }).sort({ status: -1, lastRenewed: -1 }).explain('queryPlanner'));
-    expect(plan).toContain('search_newest');
+    expect(plan).toContain(index);
+  });
+
+  it('leaves room under the 64 indexes a collection may have', () => {
+    expect(Property.schema.indexes().length + 1).toBeLessThan(64);
   });
 });

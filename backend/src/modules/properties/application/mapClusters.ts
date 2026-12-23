@@ -1,6 +1,7 @@
 import { chooseGrid, joinOverlapping, snapToGrid, type MapGroup } from '../domain/mapGrid';
 import { chosenStatuses, mapArea } from '../domain/searchConditions';
-import { countByCell, findListings } from '../infrastructure/mapGroups';
+import { findListings } from '../infrastructure/listingRepository';
+import { countByCell } from '../infrastructure/mapGroups';
 import { toListingCards } from './listingCards';
 import { buildSearchFilter } from './searchFilter';
 

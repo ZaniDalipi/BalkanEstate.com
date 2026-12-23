@@ -78,6 +78,9 @@ export function searchConditions(query: Record<string, unknown>): Condition[] {
   return conditions;
 }
 
+/** What the public may see. Drafts and listings awaiting review are their owner's business. */
+export const PUBLIC_STATUSES: readonly string[] = ['active', 'sold', 'rented'];
+
 /** The statuses a visitor asks for beyond what is on the market; null when they do not. */
 export function chosenStatuses(saleStatus: unknown): string[] | null {
   if (saleStatus === 'closed') return ['sold', 'rented'];

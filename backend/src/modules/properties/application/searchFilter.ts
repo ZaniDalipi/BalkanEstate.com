@@ -3,7 +3,7 @@ import { parseEventSearch } from '../../../services/listingEvents/eventSearchFil
 import { propertyIdsWithOpenHouseBetween } from '../../../services/openHouse/openHouseService';
 import { escapeRegex } from '../../../utils/escapeRegex';
 import { resolveId } from '../../../utils/idObfuscation';
-import { chosenStatuses, searchConditions } from '../domain/searchConditions';
+import { chosenStatuses, PUBLIC_STATUSES, searchConditions } from '../domain/searchConditions';
 import { agencySellerIds } from '../infrastructure/agencySellers';
 
 type Condition = Record<string, unknown>;
@@ -20,22 +20,21 @@ export interface SearchFilter {
   soonestFirst: boolean;
 }
 
+/** A condition no listing meets. */
+const NOTHING: Condition = { _id: { $in: [] } };
+
 /**
  * `saleStatus` is the visitor's choice: on the market, sold or let, or both.
  * Without it: on the market, plus what sold in the last day, and on the rental
- * search the homes that are let.
+ * search the homes that are let. A `status` the public may not see finds nothing.
  */
 function statusCondition({ status, saleStatus, listingType }: Query): Condition {
-  if (status && status !== 'active') return { status };
+  if (status && status !== 'active') return PUBLIC_STATUSES.includes(String(status)) ? { status } : NOTHING;
   const chosen = chosenStatuses(saleStatus);
   if (chosen) return { status: { $in: chosen } };
-  return {
-    $or: [
-      { status: 'active' },
-      { status: 'sold', soldAt: { $gte: new Date(Date.now() - DAY_MS) } },
-      ...(listingType === 'rent' && saleStatus !== 'available' ? [{ status: 'rented' }] : []),
-    ],
-  };
+  const onOffer = ['active', 'sold', ...(listingType === 'rent' && saleStatus !== 'available' ? ['rented'] : [])];
+  // The statuses stand on their own, so that one index gives both the matches and their order.
+  return { status: { $in: onOffer }, $or: [{ status: { $ne: 'sold' } }, { soldAt: { $gte: new Date(Date.now() - DAY_MS) } }] };
 }
 
 function typeConditions({ propertyType, excludePropertyType, listingType }: Query): Condition[] {
@@ -69,7 +68,10 @@ function pricePerSqmConditions({ minPricePerSqm, maxPricePerSqm }: Query): Condi
 
 async function sellerConditions({ sellerId, agencyId, createdAsRole }: Query): Promise<Condition[]> {
   const role = createdAsRole ? [{ createdAsRole }] : [];
-  if (sellerId) return [...role, { sellerId: resolveId(String(sellerId)) ?? String(sellerId) }];
+  if (sellerId) {
+    const id = resolveId(String(sellerId));
+    return [...role, id ? { sellerId: id } : NOTHING];
+  }
   if (typeof agencyId === 'string' && agencyId) {
     // An agency's own page counts only what was listed in the agent role.
     return [{ createdAsRole: 'agent' }, { sellerId: { $in: await agencySellerIds(agencyId) } }];

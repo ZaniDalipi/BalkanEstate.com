@@ -1,5 +1,4 @@
 import { Request, Response } from 'express';
-import { buildSearchFilter, chosenStatuses, searchSort, toListingCards } from '../modules/properties';
 import { parseAuctionField } from '../services/auction/auctionRules';
 import { refreshEventDates } from '../services/listingEvents/listingEventDates';
 import { alertSavers } from '../services/listingEvents/savedHomeEventAlerts';
@@ -23,15 +22,12 @@ import {
   deleteListingMedia,
   organizeListingMedia,
 } from '../services/mediaService';
-import { sortPropertiesWithHighlighting, getHighlightingStats } from '../utils/highlightingUtils';
 import { recordPriceChange, processInstantAlertsForProperty, processInstantPriceDropForProperty } from '../jobs/propertyAlertsJob';
-import { trackUserActivity } from '../services/proBuyerEmailService';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../config/subscriptionConstants';
 import ArchivedListing from '../models/ArchivedListing';
 import { notifyAdmins } from '../services/adminNotificationService';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../services/listingArchiveService';
 import { sanitizeProperty } from '../utils/responseSanitizer';
-import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS } from '../services/propertyListing/propertyListQuery';
 import {
   emitPropertyCreated,
   emitPropertyUpdated,
@@ -157,150 +153,6 @@ export const ALLOWED_UPDATE_FIELDS = ALLOWED_PROPERTY_FIELDS.filter(
  *
  * ═══════════════════════════════════════════════════════════════════════════
  */
-
-// @desc    Get all properties with filters
-// @route   GET /api/properties
-// @access  Public
-export const getProperties = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  try {
-    const {
-      minPrice,
-      maxPrice,
-      beds,
-      sortBy,
-      propertyType,
-      city,
-      country,
-      page = 1,
-      limit = 20,
-      cursor, // Cursor-based pagination: pass last item's _id from previous page
-      cursorCreatedAt, // Companion to cursor: the createdAt of the last item
-    } = req.query;
-
-    const { conditions, isUnfiltered, soonestFirst } = await buildSearchFilter(req.query as Record<string, unknown>);
-
-    // Build sort object
-    // Priority order: Premium > Highlight > Featured > Urgent > Standard, then sold properties, then apply user-selected sorting
-    let sort: any = {};
-
-    // First priority: Promoted properties (Premium > Highlight > Featured)
-    // We'll handle this with a custom sort after fetching
-
-    // Add status sorting (sold first among non-promoted)
-    // Asked for by status, sold and let homes take their place in the chosen order instead:
-    // put first, they would fill the answer and hide what is available.
-    if (!chosenStatuses(req.query.saleStatus)) sort.status = -1; // 'sold' > 'active' alphabetically (reversed)
-
-    // Then apply user's preferred sorting
-    Object.assign(sort, searchSort(sortBy));
-
-    // Pagination
-    const pageNum = Number(page);
-    const limitNum = Number(limit);
-    const useCursor = cursor && cursorCreatedAt;
-
-    // Cursor-based pagination: more efficient for deep pages
-    // Instead of skip(N), we filter by "createdAt < cursorCreatedAt OR (createdAt == cursorCreatedAt AND _id < cursor)"
-    if (useCursor) {
-      const cursorDate = new Date(cursorCreatedAt as string);
-      const cursorId = new (mongoose.Types.ObjectId as any)(cursor as string);
-      const cursorCondition = {
-        $or: [
-          { createdAt: { $lt: cursorDate } },
-          { createdAt: cursorDate, _id: { $lt: cursorId } },
-        ],
-      };
-      conditions.push(cursorCondition);
-    }
-    const filter = { $and: conditions };
-
-    const skip = useCursor ? 0 : (pageNum - 1) * limitNum;
-
-    if (soonestFirst) {
-      // Soonest event first, ahead of the default order.
-      for (const key of Object.keys(sort)) delete sort[key];
-      sort.nextEventAt = 1;
-      sort._id = 1;
-    }
-
-    // Execute query with .lean() for 5-10x faster reads (plain JS objects, no Mongoose overhead)
-    // Fetch more than needed to allow for promoted property sorting
-    const fetchLimit = Math.min(limitNum + 20, limitNum * 2); // Fetch slightly extra for promotion sort, capped
-    const [rawProperties, total] = await Promise.all([
-      Property.find(filter)
-        .select(PROPERTY_LIST_PROJECTION)
-        .populate('sellerId', PROPERTY_LIST_SELLER_FIELDS)
-        .collation({ locale: 'en', strength: 2 }) // Case-insensitive matching for city/country
-        .sort(sort)
-        .skip(skip)
-        .limit(fetchLimit)
-        .lean(),
-      // Run count in parallel — skip for cursor mode (expensive on large datasets)
-      // For offset pagination on first page, use faster estimatedDocumentCount when no filters applied
-      // `count=false`: the caller has no use for the total, so it is not worked out.
-      useCursor || req.query.count === 'false'
-        ? Promise.resolve(undefined)
-        : (isUnfiltered && pageNum === 1)
-          ? Property.estimatedDocumentCount()
-          : Property.countDocuments(filter),
-    ]);
-
-    let properties = rawProperties as any[];
-
-    // Use centralized highlighting utility for sorting
-    const currentHour = new Date().getHours();
-    // "Soonest open house / auction" is a date order the visitor asked for:
-    // keep it as the database returned it.
-    if (!soonestFirst) properties = sortPropertiesWithHighlighting(properties, currentHour);
-
-    // Log highlighting stats for monitoring
-    const stats = getHighlightingStats(properties);
-    if (stats.activePromotions > 0) {
-      propertyLogger.info(`Highlighting stats: ${stats.premium} premium, ${stats.highlight} highlight, ${stats.featured} featured (rotation hour: ${currentHour})`);
-    }
-
-    // Trim to requested limit after sorting
-    properties = properties.slice(0, limitNum);
-
-    // Track user activity for pro buyer email recommendations
-    // Only track if user is authenticated (req.user from auth middleware)
-    if (req.user) {
-      const userId = String((req.user as any)._id || (req.user as any).id);
-      trackUserActivity(userId, {
-        city: city as string,
-        country: country as string,
-        propertyType: propertyType as string,
-        minPrice: minPrice ? Number(minPrice) : undefined,
-        maxPrice: maxPrice ? Number(maxPrice) : undefined,
-        minBeds: beds ? Number(beds) : undefined,
-      });
-    }
-
-    const sanitizedProperties = await toListingCards(properties);
-
-    // Build cursor for next page (last item in current results)
-    const lastItem = sanitizedProperties[sanitizedProperties.length - 1];
-    const nextCursor = lastItem ? { id: String(lastItem._id), createdAt: lastItem.createdAt } : null;
-
-    res.json({
-      properties: sanitizedProperties,
-      pagination: {
-        page: useCursor ? undefined : pageNum,
-        limit: limitNum,
-        total: total as number | undefined,
-        pages: total ? Math.ceil((total as number) / limitNum) : undefined,
-        nextCursor,
-        hasMore: sanitizedProperties.length === limitNum,
-      },
-    });
-  } catch (error: any) {
-    propertyLogger.error('Get properties error:', error);
-    res.status(500).json({ message: 'Error fetching properties' });
-  }
-};
 
 // @desc    Get single property
 // @route   GET /api/properties/:id

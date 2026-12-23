@@ -205,6 +205,15 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
 - The three share `src/shared/hooks/useSearchBox.ts`: typing is searched after a 400 ms pause; the first search is a step
   Back undoes, refining it replaces the link.
 
+- **Phase 5 (backend): done.** `GET /api/properties` and `/map-clusters` pass through `listingQuery`, an
+  `express-validator` chain with every parameter the search knows; nothing else reaches it. A filter that cannot be used is
+  left out rather than refused, so old and hand-edited links still open. `limit` stops at 1,000 (what an agent's profile
+  asks for). The list moved out of `propertyController` into `modules/properties` (`listListings`).
+  Fixed on the way: `status=draft` and `status=pending` gave anyone the unpublished listings, and `/feature-matches` their
+  ids; now they find nothing. `page=0`, an unknown seller and a huge `maxDaysListed` gave a 500. The total ignored
+  the case-insensitive comparison the list uses. The `cursor` parameters are gone: the cursor in our answers never held
+  an id, so following it always failed. Which indexes are used is recorded in [PHASE_5_QUERY_PLANS.md](PHASE_5_QUERY_PLANS.md).
+
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
 villas folders when the two meet.

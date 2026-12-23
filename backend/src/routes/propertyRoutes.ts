@@ -1,6 +1,5 @@
 import express from 'express';
 import {
-  getProperties,
   getProperty,
   createProperty,
   updateProperty,
@@ -20,7 +19,7 @@ import {
   getPropertySurroundings,
 } from '../controllers/propertyController';
 import { protect } from '../middleware/auth';
-import { getMapClusters } from '../modules/properties';
+import { getMapClusters, getProperties, listingQuery } from '../modules/properties';
 import { getFeatureMatches } from '../controllers/featureMatchController';
 import { upload } from '../utils/upload';
 import { mutationRateLimiter } from '../middleware/security';
@@ -103,14 +102,14 @@ const router = express.Router();
  *                 pagination:
  *                   $ref: '#/components/schemas/Pagination'
  */
-router.get('/', getProperties);
+router.get('/', listingQuery, getProperties);
 
 // Which listings have every requested feature, read from the full listing text.
 // Registered before '/:id' so the path is not taken for a property id.
 router.get('/feature-matches', getFeatureMatches);
 
 // How many listings are where on the map, for a view too full to draw one by one.
-router.get('/map-clusters', getMapClusters);
+router.get('/map-clusters', listingQuery, getMapClusters);
 
 // Open houses and auctions coming up near the visitor (before '/:id' too).
 router.get('/events/nearby', getNearbyListingEvents);

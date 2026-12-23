@@ -419,7 +419,6 @@ const PropertySchema: Schema = new Schema(
     city: {
       type: String,
       required: true,
-      index: true,
     },
     country: {
       type: String,
@@ -636,7 +635,6 @@ const PropertySchema: Schema = new Schema(
       type: String,
       enum: [...PROPERTY_TYPES],
       required: true,
-      index: true,
     },
     floorNumber: {
       type: Number,
@@ -1130,8 +1128,10 @@ PropertySchema.index(
   { listingType: 1, lat: 1, lng: 1, beds: 1, price: 1, propertyType: 1 },
   { name: 'search_area', collation: { locale: 'en', strength: 2 } }
 );
-// Default sort order (lastRenewed) with status filter — covers the most common query
-PropertySchema.index({ status: 1, lastRenewed: -1 });
+// The same, when neither sale nor rent is chosen: everything, one type (the villas page), one city.
+PropertySchema.index({ status: -1, lastRenewed: -1 }, { name: 'search_any', collation: { locale: 'en', strength: 2 } });
+PropertySchema.index({ propertyType: 1, status: -1, lastRenewed: -1 }, { name: 'search_type', collation: { locale: 'en', strength: 2 } });
+PropertySchema.index({ city: 1, status: -1, lastRenewed: -1 }, { name: 'search_city', collation: { locale: 'en', strength: 2 } });
 
 // Idempotent upsert key for externally ingested listings.
 // Partial filter ensures the unique constraint only applies to imported docs (those with `source` set).

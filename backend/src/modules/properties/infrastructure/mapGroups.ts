@@ -1,24 +1,11 @@
 import type { Types } from 'mongoose';
 import Property from '../../../models/Property';
-import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS } from '../../../services/propertyListing/propertyListQuery';
 import type { Grid, MapGroup } from '../domain/mapGrid';
+import { COLLATION } from './listingRepository';
 
 type Condition = Record<string, unknown>;
 
-/** The searches' text comparisons ignore case, and their indexes are built the same way. */
-const COLLATION = { locale: 'en', strength: 2 };
-
 export type FoundGroup = MapGroup & { firstId: Types.ObjectId };
-
-/** Listings for the public cards, at most `limit`. */
-export const findListings = (conditions: Condition[], limit: number): Promise<any[]> =>
-  Property.find({ $and: conditions })
-    .select(PROPERTY_LIST_PROJECTION)
-    .populate('sellerId', PROPERTY_LIST_SELLER_FIELDS)
-    .collation(COLLATION)
-    .limit(limit)
-    .lean()
-    .exec();
 
 /** Counts the matching listings per grid cell. */
 export async function countByCell(conditions: Condition[], grid: Grid): Promise<FoundGroup[]> {
