@@ -17,84 +17,8 @@ import Property from '../models/Property';
 import SavedSearch from '../models/SavedSearch';
 import { sendPropertyAlert, sendPriceDropAlert } from './emailService';
 import { newestMatches } from '../modules/savedSearches';
+import { activityPatternOf, isHotHour } from './userActivity';
 import { emailLogger } from '../utils/logger';
-
-// Track user activity patterns (in-memory, consider Redis for production)
-interface UserActivityPattern {
-  userId: string;
-  activityHours: Map<number, number>; // hour (0-23) -> activity count
-  lastSearchCriteria: SearchCriteria | null;
-  lastActiveAt: Date;
-}
-
-interface SearchCriteria {
-  city?: string;
-  country?: string;
-  propertyType?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  minBeds?: number;
-  maxBeds?: number;
-}
-
-const userActivityPatterns = new Map<string, UserActivityPattern>();
-
-/**
- * Track user activity for hot hours analysis
- */
-export const trackUserActivity = (userId: string, searchCriteria?: SearchCriteria): void => {
-  const currentHour = new Date().getHours();
-
-  let pattern = userActivityPatterns.get(userId);
-  if (!pattern) {
-    pattern = {
-      userId,
-      activityHours: new Map(),
-      lastSearchCriteria: null,
-      lastActiveAt: new Date(),
-    };
-    userActivityPatterns.set(userId, pattern);
-  }
-
-  // Increment activity count for current hour
-  const currentCount = pattern.activityHours.get(currentHour) || 0;
-  pattern.activityHours.set(currentHour, currentCount + 1);
-
-  // Update search criteria if provided
-  if (searchCriteria) {
-    pattern.lastSearchCriteria = searchCriteria;
-  }
-
-  pattern.lastActiveAt = new Date();
-};
-
-/**
- * Get user's hot hours (most active times)
- */
-export const getUserHotHours = (userId: string): number[] => {
-  const pattern = userActivityPatterns.get(userId);
-  if (!pattern || pattern.activityHours.size === 0) {
-    // Default hot hours if no data: 9am, 12pm, 6pm, 8pm
-    return [9, 12, 18, 20];
-  }
-
-  // Sort hours by activity count and return top 3
-  const sortedHours = [...pattern.activityHours.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([hour]) => hour);
-
-  return sortedHours.length > 0 ? sortedHours : [9, 12, 18, 20];
-};
-
-/**
- * Check if current time is a hot hour for the user
- */
-export const isHotHour = (userId: string): boolean => {
-  const hotHours = getUserHotHours(userId);
-  const currentHour = new Date().getHours();
-  return hotHours.includes(currentHour);
-};
 
 /**
  * Find matching properties for a user based on their search patterns
@@ -103,7 +27,7 @@ export const findMatchingProperties = async (
   userId: string,
   limit: number = 5
 ): Promise<any[]> => {
-  const pattern = userActivityPatterns.get(userId);
+  const pattern = activityPatternOf(userId);
 
   // Also check saved searches
   const savedSearches = await SavedSearch.find({
@@ -168,7 +92,7 @@ export const sendHotHourRecommendations = async (): Promise<{
       }
 
       // Check if user has been active recently (within last 7 days)
-      const pattern = userActivityPatterns.get(userId);
+      const pattern = activityPatternOf(userId);
       if (pattern) {
         const daysSinceActive = (Date.now() - pattern.lastActiveAt.getTime()) / (1000 * 60 * 60 * 24);
         if (daysSinceActive > 7) {
@@ -261,27 +185,4 @@ export const sendPriceDropAlerts = async (
       emailLogger.error('[proBuyerEmailService] Error sending price drop alert:', error);
     }
   }
-};
-
-/**
- * Cleanup old activity patterns (run periodically)
- */
-export const cleanupOldPatterns = (): void => {
-  const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
-
-  for (const [userId, pattern] of userActivityPatterns.entries()) {
-    if (pattern.lastActiveAt.getTime() < thirtyDaysAgo) {
-      userActivityPatterns.delete(userId);
-    }
-  }
-};
-
-export default {
-  trackUserActivity,
-  getUserHotHours,
-  isHotHour,
-  findMatchingProperties,
-  sendHotHourRecommendations,
-  sendPriceDropAlerts,
-  cleanupOldPatterns,
 };
