@@ -28,7 +28,8 @@ export interface ConversationParticipant {
 
 export interface Conversation {
   id: string;
-  propertyId: string;
+  /** Absent for a direct conversation with an agent or seller. */
+  propertyId?: string;
   property?: Property;
   buyerId: string;
   sellerId: string;
@@ -37,6 +38,8 @@ export interface Conversation {
   participants?: string[];
   messages: Message[];
   lastMessage?: Message;
+  /** When the last message was sent (the list sorts and labels by it). */
+  lastMessageAt?: string | number;
   createdAt: number;
   isRead: boolean;
   buyerUnreadCount: number;

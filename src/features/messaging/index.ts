@@ -4,4 +4,5 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export {};
+export { sendMessage } from './data/conversationApi';
+export type { OutgoingMessage, SentMessage } from './data/conversationApi';

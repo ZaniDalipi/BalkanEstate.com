@@ -8,11 +8,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { Conversation, Message, Property } from '@/types';
-import ConversationView from '@/src/features/messaging/components/ConversationView';
-import ConversationListItem from '@/src/features/messaging/components/ConversationListItem';
-import InboxPage from '@/src/features/messaging/components/InboxPage';
-import MessageInput from '@/src/features/messaging/components/MessageInput';
+import type { Conversation, Message, Property } from '@/src/shared/types';
+import ConversationView from '@/src/features/messaging/presentation/conversation/ConversationView';
+import ConversationListItem from '@/src/features/messaging/presentation/list/ConversationListItem';
+import InboxPage from '@/src/features/messaging/presentation/pages/InboxPage';
+import { tokenService } from '@/src/infrastructure/api/tokenService';
+import MessageInput from '@/src/features/messaging/presentation/compose/MessageInput';
 
 type Handler<T> = (data: T) => void;
 const h = vi.hoisted(() => ({
@@ -46,7 +47,7 @@ vi.mock('@/src/infrastructure/realtime/socketService', () => ({
 vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({ confirm: h.confirm }) }));
 vi.mock('@/src/shared/hooks/useNotification', () => ({ useNotification: () => ({ error: h.error }) }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate }));
-vi.mock('@/shared/utils/pwa', async (orig) => ({ ...(await orig<object>()), shouldOpenInNewTab: () => h.newTab }));
+vi.mock('@/src/shared/utils/pwa', async (orig) => ({ ...(await orig<object>()), shouldOpenInNewTab: () => h.newTab }));
 vi.mock('@/src/features/property-details', () => ({ PropertyCard: ({ property }: { property: Property }) => <div data-testid="card">{property.id}</div> }));
 vi.mock('@/src/components/seo', () => ({ SEO: ({ noindex }: { noindex?: boolean }) => <meta data-testid="seo" data-noindex={String(noindex)} /> }));
 
@@ -63,13 +64,15 @@ const conv = (over: Partial<Conversation> = {}): Conversation => ({
   buyer: { id: 'u1', name: 'Bora Buyer' }, seller: { id: 'u2', name: 'Sali Seller' },
   messages: [], createdAt: Date.now(), isRead: true, buyerUnreadCount: 0, sellerUnreadCount: 0, ...over,
 } as unknown as Conversation);
-const direct = conv({ id: 'c2', propertyId: null as unknown as string, property: undefined, seller: { id: 'u3', name: 'Ana Agent', role: 'agent' } as Conversation['seller'] });
+const direct = conv({ id: 'c2', propertyId: undefined, property: undefined, seller: { id: 'u3', name: 'Ana Agent', role: 'agent' } as Conversation['seller'] });
 
 // jsdom has no scrolling; the view scrolls to the newest message.
 Element.prototype.scrollIntoView = vi.fn();
 
 beforeEach(() => {
   calls = [];
+  // Signed in: the photo upload goes through the HTTP client, which needs a token (harness, after the split).
+  tokenService.setAccessToken('test-token');
   h.state = { currentUser: { id: 'u1' }, properties: [], conversations: [], isAuthenticated: true, activeConversationId: null, isLoadingProperties: false };
   [h.dispatch, h.deleteConversation, h.fetchProperties, h.navigate, h.socket.join, h.socket.leave, h.socket.typing].forEach((f) => f.mockClear());
   h.confirm.mockReset().mockResolvedValue(true);
@@ -95,6 +98,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.unstubAllGlobals();
+  tokenService.clearTokens();
   vi.useRealTimers();
 });
 

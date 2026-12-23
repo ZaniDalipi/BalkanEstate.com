@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PaperAirplaneIcon, PhotoIcon, XMarkIcon } from '@/constants';
-import { convertToUploadableImage, isHeicFile } from '@/shared/utils/imageConversion';
+import { convertToUploadableImage, isHeicFile } from '@/src/shared/utils/imageConversion';
 
 interface MessageInputProps {
     onSendMessage: (text: string, imageFile?: File) => Promise<void>;
@@ -73,7 +73,7 @@ const MessageInput: React.FC<MessageInputProps> = ({ onSendMessage, onTyping, di
                 await onSendMessage(text.trim(), imageFile || undefined);
                 setText('');
                 handleRemoveImage();
-            } catch (error) {
+            } catch {
                 // Error removed
             } finally {
                 setIsSending(false);

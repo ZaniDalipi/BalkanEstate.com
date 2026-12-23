@@ -204,6 +204,7 @@ const MODULES = [
   ]),
   frontendFeature('agency-dashboard', ['context/AppContext', 'types', 'constants', 'components/shared/UserAvatar']),
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
+  frontendFeature('messaging', ['context/AppContext', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar', 'utils/currency', 'utils/slug']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

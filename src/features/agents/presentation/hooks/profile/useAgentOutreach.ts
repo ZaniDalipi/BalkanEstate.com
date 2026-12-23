@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { sendMessage } from '@/src/features/conversations';
+import { sendMessage } from '@/src/features/messaging';
 import type { Agent } from '@/types';
 import {
   agentSellerId, appraisalMessage, consultationMessage, EMPTY_APPRAISAL, EMPTY_CONSULTATION,
