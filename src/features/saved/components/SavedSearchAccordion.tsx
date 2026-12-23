@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SavedSearch } from '@/types';
 import { ChevronUpIcon, ChevronDownIcon, TrashIcon, PencilIcon, CheckCircleIcon, XMarkIcon } from '@/constants';
 import { useAppContext } from '@/context/AppContext';
-import * as api from '@/services/apiService';
+import * as api from '../api';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import type { SavedSearchCounts } from '../api';

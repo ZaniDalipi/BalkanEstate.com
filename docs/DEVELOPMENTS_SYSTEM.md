@@ -22,7 +22,7 @@
 **Frontend** (`/`, Vite + React 18 + TS strict)
 - Feature-Sliced Design: `src/features/<feature>/{api,components,hooks,types}`; shared UI in `src/components/`, shared logic in `src/shared/`.
 - Routing: React Router 7, **URL is the only source of page state**. Every path is built in `src/app/router/paths.ts`; routes declared in `src/app/router/routes.tsx` (+ `routeElements.tsx`, lazy via `lazyWithRetry`). Navigate with `navigate(paths.x())` / `goBack()` from `src/app/router/navigation.ts`.
-- Server state: **TanStack Query v5**, query keys centralised in `src/shared/query/queryKeys.ts`. Client state: **Zustand** (`filterStore` persisted, `uiStore`). Never fetch in `useEffect`.
+- Server state: **TanStack Query v5**, query keys centralised in `src/shared/query/queryKeys.ts`. Client state: **Zustand** (`uiStore`). Never fetch in `useEffect`.
 - HTTP: everything through `src/shared/api/httpClient.ts` (in-memory access token, 401→refresh rotation, CSRF double-submit `X-CSRF-Token`, payload encryption for sensitive endpoints, `session-expired` DOM event).
 - Error handling: `ErrorBoundary` → `QueryErrorBoundary` → component. Validation centralised in `src/shared/utils/validation.ts` (`{ isValid, error? }`). `sanitizeText` (DOMPurify) before rendering user HTML.
 - i18n: `src/i18n/locales/{lang}/{namespace}.json`, **10 languages** (en, sq, bs, bg, hr, el, mk, me, ro, sr). Every key must land in all 10.

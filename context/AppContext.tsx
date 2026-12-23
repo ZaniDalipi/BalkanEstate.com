@@ -13,15 +13,17 @@ import {
   loginWithSocial as apiLoginWithSocial,
   getProperties as apiGetProperties,
   toggleSavedHome as apiToggleSavedHome,
-  addSavedSearch as apiAddSavedSearch,
   createConversation as apiCreateConversation,
   deleteConversation as apiDeleteConversation,
   sendMessage as apiSendMessage,
   createListing as apiCreateListing,
   updateListing as apiUpdateListing,
-  updateUser as apiUpdateUser,
-  updateSavedSearchAccessTime as apiUpdateSavedSearchAccessTime
+  updateUser as apiUpdateUser
 } from '../services/apiService';
+import {
+  addSavedSearch as apiAddSavedSearch,
+  updateSavedSearchAccessTime as apiUpdateSavedSearchAccessTime,
+} from '../src/features/saved/api/savedApi';
 import { MUNICIPALITY_DATA } from '../services/propertyService';
 import { socketService } from '../services/socketService';
 import { notificationService } from '../services/notificationService';

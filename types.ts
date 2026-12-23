@@ -33,6 +33,11 @@ export type ListingType = 'sale' | 'rent';
 export type RentPeriod = 'monthly' | 'weekly' | 'daily';
 
 export type { PropertyImageTag } from './src/shared/types/property.types';
+export { initialFilters } from './src/shared/types/property.types';
+import type { Filters } from './src/shared/types/property.types';
+import type { SavedSearch } from './src/shared/types/saved.types';
+import type { SearchPageState } from './src/shared/types/app.types';
+export type { Filters, SavedSearch, SearchPageState };
 import type { PropertyImageTag, SaleStatusFilter, ListingAuction } from './src/shared/types/property.types';
 export type { ListingAuction } from './src/shared/types/property.types';
 export type { SaleStatusFilter } from './src/shared/types/property.types';
@@ -572,143 +577,6 @@ export interface Conversation {
     sellerUnreadCount: number;
 }
 
-export interface Filters {
-    query: string;
-    country: string;
-    listingType: 'any' | ListingType;
-    minPrice: number | null;
-    maxPrice: number | null;
-    beds: number | null;
-    baths: number | null;
-    livingRooms: number | null;
-    minSqft: number | null;
-    maxSqft: number | null;
-    sortBy: string;
-    sellerType: SellerType;
-    propertyType: 'any' | 'house' | 'apartment' | 'villa' | 'luxury-villa' | 'commercial' | 'parking' | 'land' | 'other';
-    // Advanced filters
-    minYearBuilt: number | null;
-    maxYearBuilt: number | null;
-    minParking: number | null;
-    furnishing: FurnishingStatus;
-    heatingType: HeatingType;
-    condition: PropertyCondition;
-    viewType: ViewType;
-    energyRating: EnergyRating;
-    hasBalcony: boolean | null;
-    /** Absent on searches saved before it existed: read as null. */
-    hasTerrace?: boolean | null;
-    hasBasement?: boolean | null;
-    hasGarden: boolean | null;
-    hasElevator: boolean | null;
-    hasSecurity: boolean | null;
-    hasAirConditioning: boolean | null;
-    hasPool: boolean | null;
-    petsAllowed: boolean | null;
-    /** Optional: only listings with a terrace. Unset in filters saved before it existed. */
-    hasTerrace?: boolean | null;
-    /** Optional: only listings with a basement / cellar. Unset in filters saved before it existed. */
-    hasBasement?: boolean | null;
-    has360Tour: boolean | null; // Filter for properties with 360 virtual tour
-    hasDiscount: boolean | null; // Filter for properties with price reduction
-    hasPriceIncrease: boolean | null; // Filter for properties with price increase
-    hasOpenHouse?: boolean | null; // Optional: only homes with an upcoming open house
-    openHouseWeekend?: boolean | null; // Optional: an open house this weekend (visitor's weekend)
-    openHouseThisWeek?: boolean | null; // Optional: an open house from now to the end of Sunday
-    hasAuction?: boolean | null; // Optional: only homes going to auction
-    auctionWithinDays?: number | null; // Optional: auction within N days
-    minPricePerSqm: number | null; // Filter by min price per square meter
-    maxPricePerSqm: number | null; // Filter by max price per square meter
-    maxDaysListed: number | null; // Filter by max days since listing (e.g., 1, 3, 7, 30)
-    minFloorNumber: number | null;
-    maxFloorNumber: number | null;
-    maxDistanceToCenter: number | null; // in km
-    maxDistanceToSea: number | null; // in km
-    maxDistanceToSchool: number | null; // in km
-    maxDistanceToHospital: number | null; // in km
-    amenities: string[]; // Array of amenity tags to filter by
-    saleStatus?: SaleStatusFilter; // Unset in filters saved before it existed; read as 'available'
-    /** Unset in filters saved before it existed; read as 'any'. */
-    constructionStatus?: 'any' | ConstructionStatus;
-    /** Minimum number of kitchens. Unset in filters saved before it existed. */
-    minKitchens?: number | null;
-    /** Leave out listings whose distance is unknown when a distance filter is set. Set by AI search. */
-    requireKnownDistances?: boolean;
-    /** Direction the property faces. Unset in filters saved before it existed; read as 'any'. */
-    orientation?: Orientation;
-    /** Most bedrooms; equal to `beds` for an exact count. Set by AI search; cleared when bedrooms are picked by hand. */
-    maxBeds?: number | null;
-}
-
-export const initialFilters: Filters = {
-    query: '',
-    country: 'any',
-    listingType: 'sale',
-    minPrice: null,
-    maxPrice: null,
-    beds: null,
-    baths: null,
-    livingRooms: null,
-    minSqft: null,
-    maxSqft: null,
-    sortBy: 'newest',
-    sellerType: 'any',
-    propertyType: 'any',
-    // Advanced filters
-    minYearBuilt: null,
-    maxYearBuilt: null,
-    minParking: null,
-    furnishing: 'any',
-    heatingType: 'any',
-    condition: 'any',
-    viewType: 'any',
-    energyRating: 'any',
-    hasBalcony: null,
-    hasTerrace: null,
-    hasBasement: null,
-    hasGarden: null,
-    hasElevator: null,
-    hasSecurity: null,
-    hasAirConditioning: null,
-    hasPool: null,
-    hasTerrace: null,
-    hasBasement: null,
-    petsAllowed: null,
-    has360Tour: null,
-    hasDiscount: null,
-    hasPriceIncrease: null,
-    hasOpenHouse: null,
-    openHouseWeekend: null,
-    openHouseThisWeek: null,
-    hasAuction: null,
-    auctionWithinDays: null,
-    minPricePerSqm: null,
-    maxPricePerSqm: null,
-    maxDaysListed: null,
-    minFloorNumber: null,
-    maxFloorNumber: null,
-    maxDistanceToCenter: null,
-    maxDistanceToSea: null,
-    maxDistanceToSchool: null,
-    maxDistanceToHospital: null,
-    amenities: [],
-    saleStatus: 'available',
-};
-
-export interface SavedSearch {
-    id: string;
-    name: string;
-    filters: Filters;
-    drawnBoundsJSON: string | null;
-    createdAt: number;
-    lastAccessed: number;
-    seenPropertyIds?: string[];
-    // Alert settings
-    alertsEnabled?: boolean;
-    alertFrequency?: 'instant' | 'daily' | 'weekly';
-    lastAlertSentAt?: string;
-}
-
 export interface ChatMessage {
     sender: 'user' | 'ai';
     text: string;
@@ -888,18 +756,6 @@ export interface NominatimResult {
 }
 
 // --- App State Management ---
-
-export interface SearchPageState {
-    /** A place to show in the search box without searching for its name; read once. */
-    searchBoxText?: string | null;
-    mapBoundsJSON: string | null;
-    mobileView: 'map' | 'list';
-    searchMode: 'manual' | 'ai';
-    aiChatHistory: ChatMessage[];
-    isAiChatModalOpen: boolean;
-    isFiltersOpen: boolean;
-    focusMapOnProperty: { lat: number; lng: number; address: string; zoom?: number } | null; // Property location to focus map on
-}
 
 export interface PendingSubscription {
     planName: string;

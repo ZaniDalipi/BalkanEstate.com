@@ -4,14 +4,11 @@
 import {
   IUserRepository,
   UpdateUserDTO,
-  SavedSearchDTO,
 } from '../../domain/repositories/IUserRepository';
 import { User } from '../../domain/entities/User';
 import { Agent } from '../../domain/entities/Agent';
-import { SavedSearch } from '../../domain/entities/SavedSearch';
 import { userApiClient } from '../api/UserApiClient';
 import { UserMapper } from '../mappers/UserMapper';
-import { SavedSearchMapper } from '../mappers/SavedSearchMapper';
 
 export class UserRepository implements IUserRepository {
   async getUserById(id: string): Promise<User> {
@@ -48,24 +45,6 @@ export class UserRepository implements IUserRepository {
   async uploadAvatar(userId: string, file: File): Promise<string> {
     const response = await userApiClient.uploadAvatar(file);
     return response.avatarUrl;
-  }
-
-  async getSavedSearches(userId: string): Promise<SavedSearch[]> {
-    const response = await userApiClient.getSavedSearches();
-    return response.savedSearches.map((dto: any) => SavedSearchMapper.toDomain(dto));
-  }
-
-  async addSavedSearch(userId: string, data: SavedSearchDTO): Promise<SavedSearch> {
-    const response = await userApiClient.addSavedSearch(data);
-    return SavedSearchMapper.toDomain(response.savedSearch);
-  }
-
-  async deleteSavedSearch(userId: string, searchId: string): Promise<void> {
-    await userApiClient.deleteSavedSearch(searchId);
-  }
-
-  async updateSavedSearchAccessTime(userId: string, searchId: string): Promise<void> {
-    await userApiClient.updateSavedSearchAccessTime(searchId);
   }
 
   async verifyLicense(userId: string, licenseNumber: string): Promise<boolean> {

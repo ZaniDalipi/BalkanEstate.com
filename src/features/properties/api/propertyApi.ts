@@ -1,7 +1,7 @@
 // Properties API module
 // Handles all property-related API calls
 
-import { apiRequest, uploadRequest } from '@/src/shared/api';
+import { apiRequest, tokenService, uploadRequest } from '@/src/shared/api';
 import { BALKAN_COUNTRIES } from '@/constants/countries';
 import type { MapCluster } from '@/src/shared/geo/mapCluster';
 import type { Property, Filters, UserRole } from '@/src/shared/types';
@@ -337,7 +337,8 @@ export const getMapClusters = async (
 };
 
 export const getProperty = async (id: string): Promise<Property> => {
-  const response = await apiRequest<{ property: any }>(`/properties/${id}`);
+  // Sellers see their own drafts and listings awaiting review.
+  const response = await apiRequest<{ property: any }>(`/properties/${id}`, { requiresAuth: tokenService.isSignedIn() });
   return transformBackendProperty(response.property);
 };
 

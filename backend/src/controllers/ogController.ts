@@ -15,6 +15,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { Types } from 'mongoose';
 import Property, { IProperty } from '../models/Property';
+import { isPublicListing, type ViewedListing } from '../modules/properties';
 import Article from '../models/Article';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
@@ -187,9 +188,11 @@ async function fetchPropertyForOg(
   const resolvedId = resolveId(slug);
   if (!resolvedId || !isValidObjectId(resolvedId)) return null;
 
-  return Property.findById(resolvedId)
-    .select(PROPERTY_OG_SELECT)
-    .lean<PropertyOgProjection>();
+  const property = await Property.findById(resolvedId)
+    .select(`${PROPERTY_OG_SELECT} status villaApprovalStatus`)
+    .lean<PropertyOgProjection & ViewedListing>();
+  // A preview is for anyone: a draft has none.
+  return property && isPublicListing(property) ? property : null;
 }
 
 // ─── Route handlers ───────────────────────────────────────────────────────────

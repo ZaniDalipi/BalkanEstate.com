@@ -6,7 +6,7 @@
 Browser
   └── React SPA (Vite)
         ├── React Router 7 (the URL decides the page)
-        ├── TanStack Query (server data) · Zustand (filters, UI)
+        ├── TanStack Query (server data) · nuqs (search filters in the URL) · Zustand (UI)
         ├── AppContext (useReducer — session, user data, modals)
         ├── react-i18next (10 languages, prefixed in the URL)
         └── Feature modules
@@ -118,7 +118,7 @@ To add a page: a builder in `paths.ts`, a lazy import and a route in
 | Page | React Router | which page, ids, tabs, sections |
 | Server data | TanStack Query | properties, agents, listings |
 | Client state | Zustand | `uiStore` |
-| Buy page filters | the URL (nuqs) | `useSearchFilters`; open the page with `openSearch(...)` from `src/features/search` |
+| Search filters | the URL (nuqs) | Buy: `useSearchFilters`; Rent and Villas: `useListingsPage`. Open Buy with `openSearch(...)`, a saved search with `openSavedSearch(...)`, from `src/features/search`. See [Search](docs/architecture/search/README.md) |
 | App state | `AppContext` (`useReducer`) | session and user, saved homes, comparison list, conversations, modals, alerts |
 
 ### Data Fetching

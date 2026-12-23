@@ -31,26 +31,6 @@ export class UserApiClient {
     return await httpClient.uploadFile('/users/upload-avatar', formData, true);
   }
 
-  async getSavedSearches(): Promise<any> {
-    return await httpClient.get('/users/saved-searches', true);
-  }
-
-  async addSavedSearch(data: {
-    name: string;
-    filters: any;
-    drawnBoundsJSON: string | null;
-  }): Promise<any> {
-    return await httpClient.post('/users/saved-searches', data, true);
-  }
-
-  async deleteSavedSearch(searchId: string): Promise<void> {
-    await httpClient.delete(`/users/saved-searches/${searchId}`, true);
-  }
-
-  async updateSavedSearchAccessTime(searchId: string): Promise<void> {
-    await httpClient.patch(`/users/saved-searches/${searchId}/access`, undefined, true);
-  }
-
   async verifyLicense(licenseNumber: string): Promise<any> {
     return await httpClient.post('/users/verify-license', { licenseNumber }, true);
   }

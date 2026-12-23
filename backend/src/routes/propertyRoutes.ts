@@ -18,7 +18,8 @@ import {
   getPropertyAirQuality,
   getPropertySurroundings,
 } from '../controllers/propertyController';
-import { protect } from '../middleware/auth';
+import { optionalAuth, protect } from '../middleware/auth';
+import { visibleListing } from '../modules/properties';
 import { getMapClusters, getProperties, listingQuery } from '../modules/properties';
 import { getFeatureMatches } from '../controllers/featureMatchController';
 import { upload } from '../utils/upload';
@@ -137,7 +138,8 @@ router.get('/events/nearby', getNearbyListingEvents);
  *       404:
  *         $ref: '#/components/responses/NotFound'
  */
-router.get('/:id', getProperty);
+// Signed in or not: a listing that is not public is shown to its seller and admins only.
+router.get('/:id', optionalAuth, getProperty);
 
 /**
  * @swagger
@@ -222,9 +224,9 @@ router.patch('/:id/reassign-role', protect, mutationRateLimiter, reassignPropert
 router.patch('/:id/renew', protect, mutationRateLimiter, indexNowOnSuccess(), renewProperty);
 router.post('/:id/rental-history', protect, mutationRateLimiter, addRentalHistoryEntry);
 router.delete('/:id/rental-history/:entryId', protect, mutationRateLimiter, deleteRentalHistoryEntry);
-router.get('/:id/price-history', validatePropertyId, getPropertyPriceHistory);
-router.get('/:id/area-prices', validatePropertyId, getAreaPrices);
-router.get('/:id/air-quality', validatePropertyId, getPropertyAirQuality);
-router.get('/:id/surroundings', validatePropertyId, getPropertySurroundings);
+router.get('/:id/price-history', validatePropertyId, optionalAuth, visibleListing, getPropertyPriceHistory);
+router.get('/:id/area-prices', validatePropertyId, optionalAuth, visibleListing, getAreaPrices);
+router.get('/:id/air-quality', validatePropertyId, optionalAuth, visibleListing, getPropertyAirQuality);
+router.get('/:id/surroundings', validatePropertyId, optionalAuth, visibleListing, getPropertySurroundings);
 
 export default router;

@@ -206,6 +206,9 @@ export const tokenService = {
     return inMemoryAccessToken;
   },
 
+  /** For reads that show a signed-in user more than a visitor: `requiresAuth: tokenService.isSignedIn()`. */
+  isSignedIn: (): boolean => inMemoryAccessToken !== null,
+
   /**
    * Store access token in memory only.
    * The token is NOT written to localStorage/sessionStorage.

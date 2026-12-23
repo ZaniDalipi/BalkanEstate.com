@@ -36,6 +36,7 @@ import {
 import { propertyLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
 import { isDraftListingKey } from '../services/media/mediaKeys';
+import { mayView, type Viewer } from '../modules/properties';
 import { getObjectIdParam, getParam } from '../utils/validateParams';
 import { renewListing, reassignListingRole, isListingRole, RENEW_COOLDOWN_HOURS } from '../services/listingQuickActionsService';
 import { respondIfValidationError } from '../middleware/propertyValidation';
@@ -170,7 +171,7 @@ export const getProperty = async (
       'name email phone avatarUrl avatarOptions gender role agencyName agencyId agentId licenseNumber'
     );
 
-    if (!property) {
+    if (!property || !mayView(property, req.user as Viewer | undefined)) {
       res.status(404).json({ message: 'Property not found' });
       return;
     }

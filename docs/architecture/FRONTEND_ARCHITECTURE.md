@@ -49,7 +49,6 @@ src/
 │   │   └── QueryProvider.tsx           # Query provider component
 │   ├── store/
 │   │   ├── uiStore.ts                  # UI state (Zustand)
-│   │   └── filterStore.ts              # Filter state (Zustand)
 │   └── components/
 │       ├── ErrorBoundary.tsx           # Error handling
 │       ├── QueryErrorBoundary.tsx      # Query errors

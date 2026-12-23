@@ -3,7 +3,6 @@
 
 export const savedKeys = {
   all: ['saved'] as const,
-  searches: () => [...savedKeys.all, 'searches'] as const,
   /** `ids` of the searches counted, so a new one is counted too. */
   searchCounts: (ids?: readonly string[]) => [...savedKeys.all, 'search-counts', ...(ids ? [[...ids].sort()] : [])] as const,
   searchListings: (id: string) => [...savedKeys.all, 'search-listings', id] as const,

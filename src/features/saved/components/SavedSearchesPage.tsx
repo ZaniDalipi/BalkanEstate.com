@@ -8,7 +8,7 @@ import AdvertisementBanner from '@/src/features/seller/components/AdvertisementB
 import Footer from '@/components/shared/Footer';
 import FeaturedAgencies from '@/components/FeaturedAgencies';
 import { SEO } from '@/src/components/seo';
-import * as api from '@/services/apiService';
+import * as api from '../api';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 // Decorative3D imports removed - using liquid glass style instead

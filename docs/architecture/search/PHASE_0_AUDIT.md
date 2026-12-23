@@ -231,6 +231,15 @@ The target architecture there says "no new runtime dependency"; [ADR-0001](ADR-0
   before this phase ("3 bed villa") is searched as words, not read as filters; an open house planned after a listing was
   published sends no alert.
 
+- **Phase 7 (clean-up): done.** Saved searches have one set of API functions (`src/features/saved/api`) and `Filters`,
+  `initialFilters`, `SavedSearch` and `SearchPageState` one definition (`src/shared/types`; `types.ts` passes them on).
+  Unused copies are gone: the `useSavedSearches` hooks, and the saved searches of `src/data` and `src/domain`, which called
+  addresses the API never had. How search works now is described in [README.md](README.md).
+  Fixed on the way: a draft, a listing awaiting review or an unapproved luxury villa could be read by anyone with its id,
+  its price history and share preview included. They now answer "not found" to all but the seller and admins.
+  Left alone, as it reaches far beyond search: `services/apiService.ts` and `features/properties/api` each still turn an
+  API listing into a `Property`, with different fields.
+
 **Where it is built.** On `fix/search-filters-in-url`, from `main`, by the project owner's decision. Only the rules of
 `refactor/modular-architecture` are followed; that branch is not merged. Expect conflicts in the search, rental and
 villas folders when the two meet.

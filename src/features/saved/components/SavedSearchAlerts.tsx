@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BellDotIcon } from 'lucide-react';
 import { BellIcon } from '@/constants';
 import { useAppContext } from '@/context/AppContext';
-import * as api from '@/services/apiService';
+import * as api from '../api';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useNotification } from '@/src/shared/hooks/useNotification';

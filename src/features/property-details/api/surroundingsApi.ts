@@ -1,4 +1,4 @@
-import { apiRequest } from '@/src/shared/api';
+import { apiRequest, tokenService } from '@/src/shared/api';
 
 export type RoadKind = 'motorway' | 'trunk' | 'primary' | 'secondary' | 'tertiary';
 export type SourceKind = RoadKind | 'street' | 'railway' | 'tram' | 'airport' | 'nightclub' | 'bar';
@@ -47,7 +47,7 @@ export async function getSurroundings(propertyId: string): Promise<SurroundingsR
   if (!propertyId || propertyId.trim() === '') {
     throw new Error('Property ID is required');
   }
-  const data = await apiRequest<unknown>(`/properties/${propertyId}/surroundings`);
+  const data = await apiRequest<unknown>(`/properties/${propertyId}/surroundings`, { requiresAuth: tokenService.isSignedIn() });
   return validateSurroundingsResponse(data);
 }
 

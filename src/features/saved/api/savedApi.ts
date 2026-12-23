@@ -145,6 +145,23 @@ export const deleteSavedSearch = async (searchId: string): Promise<void> => {
   });
 };
 
+export const updateSavedSearchAlerts = async (
+  searchId: string,
+  alertsEnabled: boolean,
+  alertFrequency: 'instant' | 'daily' | 'weekly',
+): Promise<SavedSearch> => {
+  const response = await apiRequest<{ savedSearch: any }>(`/saved-searches/${searchId}/alerts`, {
+    method: 'PATCH',
+    requiresAuth: true,
+    body: { alertsEnabled, alertFrequency },
+  });
+
+  return transformBackendSavedSearch(response.savedSearch);
+};
+
+export const deleteAllSavedSearches = async (): Promise<{ message: string }> =>
+  apiRequest<{ message: string }>('/saved-searches/all', { method: 'DELETE', requiresAuth: true });
+
 export interface SavedSearchCounts {
   id: string;
   /** Listings the search finds now. */
@@ -168,26 +185,4 @@ export const getSavedSearchListings = async (searchId: string, signal?: AbortSig
     { requiresAuth: true, signal },
   );
   return { listings: properties.map(transformBackendProperty), total: pagination.total };
-};
-
-// --- User Data API ---
-
-export const getMyData = async (): Promise<{
-  savedHomes: Property[];
-  savedSearches: SavedSearch[];
-  conversations: any[];
-}> => {
-  const [favorites, savedSearches, conversations] = await Promise.all([
-    getFavorites(),
-    getSavedSearches(),
-    apiRequest<{ conversations: any[] }>('/conversations', { requiresAuth: true }).then(
-      (res) => res.conversations || []
-    ),
-  ]);
-
-  return {
-    savedHomes: favorites,
-    savedSearches,
-    conversations,
-  };
 };
