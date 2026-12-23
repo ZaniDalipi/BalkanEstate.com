@@ -3,6 +3,7 @@
 import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 import type { Message } from '@/src/shared/types';
 import { toMessage, type BackendMessage } from '../domain/messageMapper';
+import { isUsableConversation, type ConversationRow } from '../domain/conversationMapper';
 
 const auth = { requiresAuth: true } as const;
 
@@ -67,4 +68,24 @@ export async function getSecurityWarning(): Promise<string> {
 
 export async function markConversationRead(conversationId: string): Promise<void> {
   await apiRequest(`/conversations/${conversationId}/read`, { ...auth, method: 'PATCH' });
+}
+
+/** The user's conversations as the server sends them; none when they can't be loaded. */
+export async function getConversationRows(): Promise<ConversationRow[]> {
+  try {
+    const reply = await apiRequest<{ conversations?: (ConversationRow | null)[] }>('/conversations', auth);
+    return (reply.conversations || []).filter(isUsableConversation);
+  } catch {
+    return [];
+  }
+}
+
+/** Opens (or reopens) a conversation about a listing, or with a seller directly. */
+export async function createConversationRow(about: string | { propertyId?: string; sellerId?: string }): Promise<ConversationRow> {
+  const body = typeof about === 'string' ? { propertyId: about } : about;
+  return (await apiRequest<{ conversation: ConversationRow }>('/conversations', { ...auth, method: 'POST', body })).conversation;
+}
+
+export async function deleteConversation(conversationId: string): Promise<void> {
+  await apiRequest(`/conversations/${conversationId}`, { ...auth, method: 'DELETE' });
 }

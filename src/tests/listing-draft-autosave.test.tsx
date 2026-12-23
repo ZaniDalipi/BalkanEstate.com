@@ -22,7 +22,6 @@ vi.mock('@/services/geminiService', () => ({
     calculatePropertyDistances: vi.fn(),
 }));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
-vi.mock('@/services/apiService', () => ({}));
 
 const appState: Record<string, unknown> = {
     currentUser: { id: 'user-1', role: 'private_seller', subscription: {} },

@@ -21,8 +21,8 @@ import { PropertyCard } from '@/src/features/property-details';
 import { ConfirmationProvider } from '@/src/shared/hooks/useConfirmation';
 import type { Property } from '@/types';
 
-vi.mock('@/services/apiService', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/services/apiService')>()),
+vi.mock('@/src/features/auth', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/src/features/auth')>()),
   checkAuth: vi.fn(async () => ({ id: 'u1', name: 'Ana', email: 'ana@example.com', role: 'buyer', isEmailVerified: true })),
   logout: vi.fn(async () => undefined),
 }));

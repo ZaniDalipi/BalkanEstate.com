@@ -16,10 +16,11 @@ const h = vi.hoisted(() => ({
 }));
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: h.dispatch }) }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate }));
-vi.mock('@/services/apiService', () => ({
+vi.mock('@/src/features/messaging', async (orig) => ({
+  ...(await orig<object>()),
   createConversation: h.createConversation,
-  uploadMessageImage: h.uploadMessageImage,
-  sendMessage: h.sendMessage,
+  uploadChatImage: h.uploadMessageImage,
+  sendChatMessage: h.sendMessage,
 }));
 
 import { useSendToChat } from '../presentation/components/image-viewer/useSendToChat';
@@ -48,9 +49,8 @@ describe('useSendToChat', () => {
     expect(convId).toBe('c-new');
     expect((file as File).name).toBe('annotated-property.png');
     expect((file as File).type).toBe('image/png');
-    expect(h.sendMessage).toHaveBeenCalledWith('c-new', expect.objectContaining({
-      text: '', imageUrl: 'https://cdn/img.png', senderId: 'u1', isRead: false,
-    }));
+    // Only the text and image are sent (the old client dropped the rest of the draft message).
+    expect(h.sendMessage).toHaveBeenCalledWith('c-new', { text: '', imageUrl: 'https://cdn/img.png' });
     expect(h.dispatch).toHaveBeenCalledWith({ type: 'SET_ACTIVE_CONVERSATION', payload: 'c-new' });
     expect(h.navigate).toHaveBeenCalledTimes(1);
   });

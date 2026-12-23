@@ -2,13 +2,13 @@
 // Seller contact sidebar with calculators and quick actions
 
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property, Agency } from '../../../types';
+import { Property } from '../../../types';
 import { PhoneIcon, BuildingOfficeIcon, ChevronRightIcon } from '../../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAppContext } from '../../../context/AppContext';
-import * as api from '../../../services/apiService';
+import { useAgency } from '@/src/features/agencies';
 import { ListingFinancing } from '@/src/features/financing';
 import { RentVsBuyCalculator } from '@/src/features/calculators';
 import { PropertyInquiryModal } from '@/src/features/inquiries';
@@ -60,20 +60,9 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
 
   const isRental = property.listingType === 'rent';
 
-  // Fetch agency data for properties listed by an agent belonging to an agency
-  const [agencyData, setAgencyData] = useState<Agency | null>(null);
+  // The agency of an agent who belongs to one (its card and link).
   const agencyId = property.seller?.agencyId;
-
-  useEffect(() => {
-    if (!agencyId) return;
-    let cancelled = false;
-    api.getAgency(agencyId).then((res: any) => {
-      if (!cancelled) {
-        setAgencyData(res.agency || res);
-      }
-    }).catch(() => {});
-    return () => { cancelled = true; };
-  }, [agencyId]);
+  const { agency: agencyData } = useAgency(agencyId);
 
   const handleVisitAgency = useCallback(() => {
     if (!agencyData) return;

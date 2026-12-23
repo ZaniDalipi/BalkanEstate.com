@@ -116,6 +116,7 @@ export interface User {
   role: UserRole;
   provider?: 'local' | 'google' | 'facebook' | 'apple';
   hasPassword?: boolean;
+  isEmailVerified?: boolean;
   city?: string;
   country?: string;
   address?: string;
@@ -139,7 +140,7 @@ export interface User {
   subscriptionExpiresAt?: string | Date;
   subscriptionStartedAt?: string | Date;
   subscriptionRenewalDate?: string | Date;
-  subscriptionSource?: 'google' | 'apple' | 'web';
+  subscriptionSource?: 'google' | 'apple' | 'stripe' | 'web';
   subscriptionPrice?: number;
   subscriptionAutoRenewing?: boolean;
   subscriptionCurrency?: string;

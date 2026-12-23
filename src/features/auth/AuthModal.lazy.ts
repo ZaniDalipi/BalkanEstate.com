@@ -1,2 +1,2 @@
 /** Lazy entry: loaded on demand by other features. */
-export { default } from './components/AuthModal';
+export { default } from './presentation/components/AuthModal';

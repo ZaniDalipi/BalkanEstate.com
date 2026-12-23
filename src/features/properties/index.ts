@@ -6,6 +6,11 @@
  */
 export { getMapClusters, getMyListings, getProperties, getPropertiesBySellerId, getProperty } from './data/propertyApi';
 export type { MapClustersAnswer } from './data/propertyApi';
+export {
+  addRentalHistoryEntry, createListing, deleteProperty, deleteRentalHistoryEntry, markPropertyAsAvailable,
+  markPropertyAsRented, markPropertyAsSold, reassignPropertyRole, renewProperty, updateListing, uploadPropertyImages,
+} from './data/listingWriteApi';
+export type { RenewAnswer, RentalHistoryEntryInput, SubscriptionUsage, UploadedImage } from './data/listingWriteApi';
 export { getSearchListings } from './data/searchListingsApi';
 export type { SearchListingsQuery } from './data/searchListingsApi';
 export { propertyKeys } from './data/propertyKeys';

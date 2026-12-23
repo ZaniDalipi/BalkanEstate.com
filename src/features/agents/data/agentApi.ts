@@ -47,6 +47,11 @@ const optional = (error: unknown) => {
   return status === 404 || status === 403;
 };
 
+/** Leaves a review on an agent (stars and a quote, optionally about one listing). */
+export const addAgentReview = async (agentId: string, review: { quote: string; rating: number; propertyId?: string }): Promise<void> => {
+  await apiRequest(`/agents/${agentId}/reviews`, { method: 'POST', body: review, requiresAuth: true });
+};
+
 export const toggleSavedAgent = (agentId: string): Promise<{ isSaved: boolean; message: string }> =>
   apiRequest('/saved-agents/toggle', { method: 'POST', body: { agentId }, requiresAuth: true });
 

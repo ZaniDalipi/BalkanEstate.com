@@ -9,9 +9,8 @@ export function transformToBackendProperty(frontendProp: Property): PropertyPayl
   const result: PropertyPayload = {
     status: frontendProp.status,
     title: frontendProp.title,
-    // Both are sent by services/apiService.ts's transformer; without them here
-    // the "By Negotiation" price label and the seller's own reference ID are
-    // silently lost on whichever path uses this module.
+    // Without these the "By Negotiation" price label and the seller's own
+    // reference ID would be lost on save.
     propertyId: frontendProp.propertyId,
     isNegotiable: frontendProp.isNegotiable,
     price: frontendProp.price,
@@ -63,7 +62,7 @@ export function transformToBackendProperty(frontendProp: Property): PropertyPayl
     }
   }
 
-  // Luxury-villa daily-rental fields (kept in sync with services/apiService.ts)
+  // Luxury-villa daily-rental fields
   if (frontendProp.propertyType === 'luxury-villa' && frontendProp.listingType === 'rent') {
     result.checkInTime = frontendProp.checkInTime || '14:00';
     result.checkOutTime = frontendProp.checkOutTime || '11:00';

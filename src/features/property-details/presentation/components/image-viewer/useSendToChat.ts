@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
-import { createConversation, sendMessage, uploadMessageImage } from '@/services/apiService';
+import { createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 
@@ -36,14 +36,7 @@ export function useSendToChat(
           }
           const file = new File([blob], 'annotated-property.png', { type: 'image/png' });
           const imageUrl = await uploadMessageImage(convId, file);
-          await sendMessage(convId, {
-            id: `msg-${Date.now()}`,
-            text: '',
-            imageUrl,
-            senderId: state.currentUser?.id || '',
-            timestamp: Date.now(),
-            isRead: false,
-          } as Parameters<typeof sendMessage>[1]);
+          await sendMessage(convId, { text: '', imageUrl });
           dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: convId });
           navigate(paths.inbox());
           onClose();

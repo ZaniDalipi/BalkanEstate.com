@@ -19,7 +19,7 @@ export interface PropertySellerRecord {
 }
 
 type RecordDates = 'soldAt' | 'rentedAt' | 'rentedUntil' | 'createdAt' | 'lastRenewed' | 'availableFrom'
-  | 'promotionStartDate' | 'promotionEndDate' | 'sourceFetchedAt';
+  | 'promotionStartDate' | 'promotionEndDate' | 'sourceFetchedAt' | 'priceReducedAt';
 
 /**
  * A listing as the API returns it: the client's `Property` fields, with Mongo's `_id`,

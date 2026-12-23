@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readOAuthProviders } from '@/services/apiService';
+import { readOAuthProviders } from '@/src/features/auth';
 
 describe('readOAuthProviders', () => {
   it('reads the providers the server switched on', () => {

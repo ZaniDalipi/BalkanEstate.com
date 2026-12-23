@@ -18,7 +18,6 @@ vi.mock('@/services/geminiService', () => ({
 }));
 vi.mock('@/context/AppContext', () => ({ useAppContext: vi.fn() }));
 vi.mock('@/context/AlertContext', () => ({ useAlert: vi.fn() }));
-vi.mock('@/services/apiService', () => ({}));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
 
 const { buildPreviewProperty } = await import('@/src/features/seller/domain/listingPayload');

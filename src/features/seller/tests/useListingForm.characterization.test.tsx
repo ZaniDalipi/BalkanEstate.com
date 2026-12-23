@@ -27,7 +27,8 @@ vi.mock('@/services/geminiService', () => ({
 }));
 vi.mock('browser-image-compression', () => ({ default: async (file: File) => file }));
 const uploadPropertyImages = vi.fn();
-vi.mock('@/services/apiService', () => ({
+vi.mock('@/src/features/properties', async (orig) => ({
+    ...(await orig<object>()),
     uploadPropertyImages: (...a: unknown[]) => uploadPropertyImages(...a),
 }));
 const apiRequest = vi.fn();

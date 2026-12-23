@@ -15,10 +15,11 @@ vi.mock('react-i18next', () => ({
 vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: true, currentUser: { id: 'u1' } }, dispatch: vi.fn() }),
 }));
-vi.mock('../../services/apiService', () => ({
+vi.mock('@/src/features/messaging', async (orig) => ({
+  ...(await orig<object>()),
   createConversation: vi.fn(),
-  sendMessage: vi.fn(),
-  uploadMessageImage: vi.fn(),
+  sendChatMessage: vi.fn(),
+  uploadChatImage: vi.fn(),
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn() }));
 

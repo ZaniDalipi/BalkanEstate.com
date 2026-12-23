@@ -31,11 +31,11 @@ vi.mock('@/src/infrastructure/api/payloadEncryption', () => ({
   isEncryptedPayload: () => false,
 }));
 
-import VerifyEmailPage from '../components/VerifyEmailPage';
-import ResetPasswordPage from '../components/ResetPasswordPage';
-import EmailVerificationBanner from '../components/EmailVerificationBanner';
-import EmailVerificationRequired from '../components/EmailVerificationRequired';
-import SessionExpiredModal from '../components/SessionExpiredModal';
+import VerifyEmailPage from '../presentation/components/VerifyEmailPage';
+import ResetPasswordPage from '../presentation/components/ResetPasswordPage';
+import EmailVerificationBanner from '../presentation/components/EmailVerificationBanner';
+import EmailVerificationRequired from '../presentation/components/EmailVerificationRequired';
+import SessionExpiredModal from '../presentation/components/SessionExpiredModal';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 
 type Call = { method: string; path: string; body?: unknown };

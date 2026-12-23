@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/types';
 import { getCurrencySymbol } from '@/utils/currency';
-import * as api from '@/services/apiService';
+import { addRentalHistoryEntry, deleteRentalHistoryEntry } from '@/src/features/properties';
 import {
   EMPTY_HISTORY_FORM, entryDuration, entryIncome, formatHistoryMoney, groupByYear, historyDateLocale,
   historyEntries, historyEntryPayload, historyFormComplete, totalIncome, yearsNewestFirst,
@@ -35,7 +35,7 @@ export function useRentalHistory(property: Property, onPropertyUpdate?: (propert
     if (!historyFormComplete(form)) return;
     setIsSubmitting(true);
     try {
-      const updated = await api.addRentalHistoryEntry(property.id, historyEntryPayload(form));
+      const updated = await addRentalHistoryEntry(property.id, historyEntryPayload(form));
       onPropertyUpdate?.(updated);
       setForm(EMPTY_HISTORY_FORM);
       setShowAddForm(false);
@@ -48,7 +48,7 @@ export function useRentalHistory(property: Property, onPropertyUpdate?: (propert
 
   const deleteEntry = async (entryId: string) => {
     try {
-      const updated = await api.deleteRentalHistoryEntry(property.id, entryId);
+      const updated = await deleteRentalHistoryEntry(property.id, entryId);
       onPropertyUpdate?.(updated);
     } catch {
       // Error handled silently

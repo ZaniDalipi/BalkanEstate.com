@@ -23,6 +23,8 @@ export function transformBackendProperty(record: PropertyRecord): Property {
     title: record.title,
     soldAt: record.soldAt ? new Date(record.soldAt).getTime() : undefined,
     price: record.price,
+    originalPrice: record.originalPrice,
+    priceReducedAt: record.priceReducedAt ? new Date(record.priceReducedAt).getTime() : undefined,
     isNegotiable: record.isNegotiable,
     address: record.address,
     city: record.city,
@@ -52,6 +54,8 @@ export function transformBackendProperty(record: PropertyRecord): Property {
     virtualTour360Url: record.virtualTour360Url,
     hasVirtualTour360: record.hasVirtualTour360 || false,
     videoUrl: record.videoUrl,
+    generatedVideoUrl: record.generatedVideoUrl,
+    hasGeneratedVideo: record.hasGeneratedVideo || false,
     imageUrl: record.imageUrl,
     images: record.images || [],
     lat: record.lat,
@@ -116,7 +120,7 @@ export function transformBackendProperty(record: PropertyRecord): Property {
     hasUrgentBadge: record.hasUrgentBadge || false,
     orientation: record.orientation,
     visitAvailability: record.visitAvailability,
-    // Luxury-villa daily-rental fields (kept in sync with services/apiService.ts)
+    // Luxury-villa daily-rental fields
     checkInTime: record.checkInTime,
     checkOutTime: record.checkOutTime,
     cleaningFee: record.cleaningFee,

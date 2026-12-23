@@ -9,3 +9,5 @@ export { savedKeys } from './data/savedKeys';
 export { useSavedHomes, useIsSavedHome, useToggleSavedHome } from './presentation/hooks/useSavedHomes';
 export { useSavedSearches, useAddSavedSearch } from './presentation/hooks/useSavedSearches';
 export { seedSavedLists, clearSavedLists } from './presentation/hooks/savedCache';
+export { loadSavedLists } from './presentation/api/savedLists';
+export type { SavedLists } from './presentation/api/savedLists';

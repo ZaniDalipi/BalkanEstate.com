@@ -17,10 +17,6 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-// Mock apiService
-vi.mock('@/services/apiService', () => ({
-  sendContactInquiry: vi.fn().mockResolvedValue({ message: 'Success', inquiryId: '123' }),
-}));
 
 // Mock contact config
 vi.mock('@/src/shared/config/contact', () => ({

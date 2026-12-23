@@ -82,7 +82,6 @@ const TRANSITIONAL_LEGACY = {
   'types': 'shared Property/AppView types, move to src/shared in B9',
   'context/AppContext': 'session state, replaced by the auth feature in B8',
   'services/osmService': 'geocoding client, moves to src/infrastructure in B9',
-  'services/apiService': 'session API mocked by characterization tests, moves to the auth feature in B8',
   'components/shared/Decorative3D': 'shared decorative shapes, move to src/shared in B9',
   'components/shared/DefaultAvatar': 'shared avatar fallback, moves to src/shared in B9',
   'components/shared/StarRating': 'shared rating stars, move to src/shared in B9',
@@ -154,7 +153,7 @@ const MODULES = [
   frontendFeature('saved', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/propertyUtils', 'utils/slug',
     'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
-    'components/shared/Footer', 'components/shared/StarRating', 'components/shared/Toast', 'services/apiService',
+    'components/shared/Footer', 'components/shared/StarRating', 'components/shared/Toast',
   ]),
   frontendFeature('business-directory', [
     'context/AppContext', 'constants', 'config/mediaConfig', 'utils/slug', 'utils/balkanLocations',
@@ -169,7 +168,7 @@ const MODULES = [
   ]),
   frontendFeature('property-details', [
     'context/AppContext', 'types', 'constants', 'constants/countries', 'config/mediaConfig', 'config/galleryImages',
-    'config/mapStyles', 'config/legacyCloudinary', 'utils/currency', 'utils/slug', 'utils/priceUtils', 'services/apiService',
+    'config/mapStyles', 'config/legacyCloudinary', 'utils/currency', 'utils/slug', 'utils/priceUtils',
     'components/shared/Modal', 'components/shared/Footer', 'components/shared/DefaultAvatar',
   ]),
   frontendFeature('agencies', [
@@ -185,7 +184,7 @@ const MODULES = [
   ]),
   frontendFeature('rental', [
     'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/slug',
-    'utils/balkanLocations', 'utils/bedroomFilter', 'services/apiService', 'services/geminiService', 'services/osmService',
+    'utils/balkanLocations', 'utils/bedroomFilter', 'services/geminiService', 'services/osmService',
     'components/shared/DefaultAvatar', 'components/shared/Footer', 'components/shared/Toast', 'components/ui/liquid-glass-button',
   ]),
   frontendFeature('villas', [
@@ -195,7 +194,7 @@ const MODULES = [
   ]),
   frontendFeature('seller', [
     'context/AppContext', 'context/AlertContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency',
-    'utils/balkanLocations', 'services/apiService', 'services/geminiService', 'services/osmService',
+    'utils/balkanLocations', 'services/geminiService', 'services/osmService',
     'components/shared/Modal', 'components/shared/Footer', 'components/ui/liquid-glass-button',
   ]),
   frontendFeature('credentials', ['constants', 'constants/phoneCountryCodes']),
@@ -212,6 +211,9 @@ const MODULES = [
   frontendFeature('cities', [
     'components/shared/Footer', 'utils/currency', 'constants', 'config/mediaConfig', 'config/mapStyles',
     'context/AppContext', 'services/osmService',
+  ]),
+  frontendFeature('auth', [
+    'context/AppContext', 'constants', 'constants/phoneCountryCodes', 'types',
   ]),
   frontendFeature('home', [
     'context/AppContext', 'components/shared/Footer', 'config/mediaConfig', 'constants/countries',

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Property } from '@/src/shared/types';
 import { useAppContext } from '@/context/AppContext';
-import * as api from '@/services/apiService';
+import { markPropertyAsAvailable, markPropertyAsRented } from '@/src/features/properties';
 import { isBeforeToday, isRentalExpired } from '../../../domain/rentalStatus';
 
 const announce = (name: string, detail?: unknown) => window.dispatchEvent(new CustomEvent(name, detail === undefined ? undefined : { detail }));
@@ -55,7 +55,7 @@ export function useRentalStatus(property: Property) {
     const notes = rentalNotes.trim();
     resetForm();
     try {
-      await api.markPropertyAsRented(property.id, rentedUntilDate || undefined, tenant || undefined, notes || undefined);
+      await markPropertyAsRented(property.id, rentedUntilDate || undefined, tenant || undefined, notes || undefined);
       fetchProperties?.();
       announce('property-status-changed');
     } catch {
@@ -70,7 +70,7 @@ export function useRentalStatus(property: Property) {
     dispatch({ type: 'MARK_PROPERTY_AVAILABLE', payload: property.id });
     announce('property-status-update', { id: property.id, status: 'active', rentedAt: undefined, rentedUntil: undefined });
     try {
-      await api.markPropertyAsAvailable(property.id);
+      await markPropertyAsAvailable(property.id);
       fetchProperties?.();
       announce('property-status-changed');
     } catch {

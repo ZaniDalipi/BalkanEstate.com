@@ -4,7 +4,7 @@
  * nearby places when the address is new.
  */
 import type { Property, PropertyImage } from '@/types';
-import * as api from '@/services/apiService';
+import { uploadPropertyImages } from '@/src/features/properties';
 import { calculatePropertyDistances } from '@/services/geminiService';
 import type { FloorPlanDraft, ImageData, ListingData } from '../../domain/listingForm';
 import { listingFloorplanLevels, listingImageUrls, type ListingDistances } from '../../domain/listingPayload';
@@ -22,7 +22,7 @@ export const uploadListingPhotos = async (
     if (files.length === 0) return { ok: true, imageUrls: listingImageUrls(listingData, images, []) };
     try {
         onUpload.start();
-        const uploaded = await api.uploadPropertyImages(files);
+        const uploaded = await uploadPropertyImages(files);
         onUpload.done();
         return { ok: true, imageUrls: listingImageUrls(listingData, images, uploaded) };
     } catch (err) {
@@ -37,7 +37,7 @@ export const uploadListingFloorplans = async (
 ): Promise<{ ok: true; levels: { url: string; label: string }[] } | { ok: false; message?: string }> => {
     try {
         const files = floorplans.filter(f => f.file).map(f => f.file as File);
-        const uploaded = files.length > 0 ? await api.uploadPropertyImages(files) : [];
+        const uploaded = files.length > 0 ? await uploadPropertyImages(files) : [];
         return { ok: true, levels: listingFloorplanLevels(floorplans, uploaded, defaultLabel) };
     } catch (err) {
         return { ok: false, message: err instanceof Error ? err.message : undefined };

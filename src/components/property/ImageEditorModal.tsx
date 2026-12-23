@@ -5,7 +5,7 @@ import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../../types';
 import { useAppContext } from '../../../context/AppContext';
-import { createConversation, sendMessage, uploadMessageImage } from '../../../services/apiService';
+import { createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
 import { ArrowUturnLeftIcon, XMarkIcon, ArrowDownTrayIcon } from '../../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
@@ -243,12 +243,8 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
           const uploadedImageUrl = await uploadMessageImage(conversationId, file);
 
           await sendMessage(conversationId, {
-            id: `msg-${Date.now()}`,
             text: t('property:ui.imageEditorModal.iHaveSomeQuestionsAbout', 'I have some questions about this property. Please see my annotations:'),
             imageUrl: uploadedImageUrl,
-            senderId: state.currentUser?.id || '',
-            timestamp: Date.now(),
-            isRead: false,
           });
 
           setSentConversationId(conversationId);

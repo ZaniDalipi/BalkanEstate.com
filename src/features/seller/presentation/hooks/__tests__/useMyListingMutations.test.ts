@@ -11,7 +11,7 @@ const api = vi.hoisted(() => ({
   reassignPropertyRole: vi.fn(),
   deleteProperty: vi.fn(),
 }));
-vi.mock('@/services/apiService', () => api);
+vi.mock('@/src/features/properties', async (orig) => ({ ...(await orig<object>()), ...api }));
 const dispatch = vi.hoisted(() => vi.fn());
 vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: { subscription: { tier: 'free', agentCount: 0 } } }, dispatch }),

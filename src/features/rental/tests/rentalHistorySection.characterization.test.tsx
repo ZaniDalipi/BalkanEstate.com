@@ -11,7 +11,8 @@ import type { Property } from '@/types';
 import { getCurrencySymbol } from '@/utils/currency';
 
 const h = vi.hoisted(() => ({ add: vi.fn(), remove: vi.fn() }));
-vi.mock('@/services/apiService', () => ({
+vi.mock('@/src/features/properties', async (orig) => ({
+  ...(await orig<object>()),
   addRentalHistoryEntry: (...a: unknown[]) => h.add(...a),
   deleteRentalHistoryEntry: (...a: unknown[]) => h.remove(...a),
 }));

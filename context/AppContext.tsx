@@ -3,7 +3,6 @@ import { returnAfterSignIn } from '@/src/app/router/returnAfterSignIn';
 import { User, Property, Conversation, AppState, AppAction, Filters, Message, AuthModalView, SearchPageState } from '../types';
 import {
   checkAuth as apiCheckAuth,
-  getMyData as apiGetMyData,
   login as apiLogin,
   signup as apiSignup,
   logout as apiLogout,
@@ -11,14 +10,19 @@ import {
   requestPasswordReset as apiRequestPasswordReset,
   resetPassword as apiResetPassword,
   loginWithSocial as apiLoginWithSocial,
+  updateUser as apiUpdateUser,
+} from '../src/features/auth';
+import {
   getProperties as apiGetProperties,
-  createConversation as apiCreateConversation,
-  deleteConversation as apiDeleteConversation,
-  sendMessage as apiSendMessage,
   createListing as apiCreateListing,
   updateListing as apiUpdateListing,
-  updateUser as apiUpdateUser
-} from '../services/apiService';
+} from '../src/features/properties';
+import {
+  getConversations,
+  createConversation as apiCreateConversation,
+  deleteConversation as apiDeleteConversation,
+  sendChatMessage as apiSendMessage,
+} from '../src/features/messaging';
 import { MUNICIPALITY_DATA } from '../services/propertyService';
 import { socketService } from '../src/infrastructure/realtime/socketService';
 import { notificationService } from '../src/features/notifications';
@@ -27,7 +31,7 @@ import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';
 import { queryClient } from '../src/app/config/queryClient';
 import { propertyKeys } from '../src/features/properties';
-import { seedSavedLists, clearSavedLists } from '../src/features/saved';
+import { seedSavedLists, clearSavedLists, loadSavedLists } from '../src/features/saved';
 import { refreshResidenceViews } from '../src/features/developments';
 
 const initialSearchPageState: SearchPageState = {
@@ -358,6 +362,12 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+/** What the sign-in loads for the user: both saved lists and the conversations. */
+const apiGetMyData = async () => {
+  const [lists, conversations] = await Promise.all([loadSavedLists(), getConversations()]);
+  return { ...lists, conversations };
+};
+
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
@@ -587,7 +597,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const fetchProperties = useCallback(async (filters?: Filters) => {
       dispatch({ type: 'PROPERTIES_LOADING' });
       try {
-          const properties = await apiGetProperties(filters);
+          const properties = await apiGetProperties(filters, { limit: 3000 });
           dispatch({ type: 'PROPERTIES_SUCCESS', payload: properties });
       } catch (e: any) {
           dispatch({ type: 'PROPERTIES_ERROR', payload: e.message || 'Failed to fetch properties.'});

@@ -9,6 +9,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const h = vi.hoisted(() => ({
   ctx: {
@@ -35,7 +36,7 @@ vi.mock('@/src/infrastructure/api/payloadEncryption', () => ({
   isEncryptedPayload: () => false,
 }));
 
-import AuthModal from '../components/AuthModal';
+import AuthModal from '../presentation/components/AuthModal';
 
 let providers: unknown;
 let providersFail: boolean;
@@ -44,7 +45,8 @@ const json = (body: unknown, status = 200) =>
 
 const renderModal = (view = 'login', path = '/') => {
   h.ctx.state = { isAuthModalOpen: true, authModalView: view };
-  return render(<MemoryRouter initialEntries={[path]}><AuthModal /></MemoryRouter>);
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><AuthModal /></MemoryRouter></QueryClientProvider>);
 };
 const type = (id: string, value: string) => fireEvent.change(document.getElementById(id)!, { target: { value } });
 const submit = () => fireEvent.click(document.querySelector('button[type="submit"]')!);

@@ -111,6 +111,34 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 
 ## Phase 3 — current state (resume here)
 
+**B8g — auth + `services/apiService` retired (2026-12-23).**
+- `be1326ceb`: 60 characterization tests on the old code (`auth/tests/`): `appAuth` (25: the real `AppProvider` sign-in, sign-up, session restore, sign-out, reset, OAuth callback, profile, conversations, listings, the property list query), `authModal` (18: validation, tabs, sign-up phone detection, reset steps, providers, closing) and `authPages` (17: verify email, reset password, the banners, session expired). They pass after the refactor. Edit, harness only: the sign-in window test renders inside a `QueryClientProvider` (the OAuth providers are now a query).
+- auth refactor:
+  - `domain/`: `passwordRules`, `authValidation` (translator in, English otherwise), `oauthProviders`, `embeddedWebView` (user agent passed in). 11 unit tests (`authDomain.test.ts`).
+  - `data/`: `authApi` (moved from `api/`; gains `verifyEmail`, `resendVerificationEmail`; phone stubs and `setPublicKey` removed), `authKeys` (+ `oauthProviders()`).
+  - `presentation/`: `AuthModal` (1,015 → 130 lines) = `useAuthFields`, `useAuthActions`, `useSocialSignIn`, `useOAuthProviders`, `usePhoneCountryCode` + `auth-modal/*` (frame, tabs, credentials form, fields, password input and requirements, social sign-in, forgot-password views); `ResetPasswordPage` (298 → 80) = `useResetPassword` + `reset-password/*`; `VerifyEmailPage` (244 → 70) = `useVerifyEmail` + `verify-email/*`; `EmailVerificationRequired` = `useResendVerification`; the shared `AuthCard`.
+  - Deleted: the barrels and the unused hooks `useCurrentUser`, `useLogin`, `useLogout`, `usePasswordReset`, `usePhoneAuth`, `useSignup`; the README rewritten.
+  - Registered in `MIGRATED`/`MODULES` (legacy: `context/AppContext`, `constants`, `constants/phoneCountryCodes`, `types`).
+- `services/apiService.ts` (1,868 lines) deleted. Its last users moved to the owning features, with the same paths and bodies:
+  - properties `data/listingWriteApi` (create, update, delete, mark sold/rented/available, reassign, renew, rental history, photo upload): used by `AppContext`, seller, rental, property-details.
+  - messaging: `getConversations`, `createConversation` (`domain/conversationMapper`, the listing mapped in presentation), `deleteConversation`; send-to-chat uses `sendChatMessage`/`uploadChatImage`.
+  - saved: `loadSavedLists` (favourites + saved searches) for the sign-in load.
+  - agents: `addAgentReview`. `PropertyContact` uses the agencies `useAgency` query.
+  - `AppContext` now calls the auth, properties, messaging and saved indexes. Its state is unchanged; moving it out is left for B9.
+  - The shared `User` type gains `isEmailVerified` and the `stripe` subscription source (both already in the legacy type).
+- Intended changes:
+  - These calls now go through the shared HTTP client, so a 401 refreshes the session (the old client's refresh never ran: its refresh token was always null). The photo and chat-image uploads show the server's message on failure instead of the old fixed English text.
+  - `logout` sends `{}` instead of `{ refreshToken: null }` (the server reads the cookie).
+  - The OAuth providers are a cached query instead of a request per opening.
+  - The property mapper keeps `originalPrice`, `priceReducedAt`, `generatedVideoUrl` and `hasGeneratedVideo`, which the detail page can now show (the `apiService` copy had them, the properties one didn't).
+  - Accessibility: Esc closes the sign-in window, which is a labelled `role="dialog"`; field and form errors are `role="alert"`; the password show/hide buttons on the reset page are named.
+  - Timers: the reset page's and the verify page's redirect timers, and the resend cooldown, are cleared on unmount.
+  - `PropertyContact`'s agency is a query (`useAgency`, cached) instead of an effect fetch.
+- Test edits: the mocks of `@/services/apiService` in 8 test files now mock the owning feature's index (harness only; same mock functions). `useSendToChat.test` now expects `sendChatMessage(id, { text, imageUrl })` (the request body is unchanged; the old function took a whole draft message and dropped the rest). The empty or unused `apiService` mocks in 5 tests (4 empty, `contact-components`' unused `sendContactInquiry`) were removed. `oauth-providers.test` imports from the auth index (path only).
+- Open items (pinned, not fixed): without a translator the password messages show `{{match}}` literally (the sign-up submit uses English); the reset page navigates to search and then home.
+- Validation: type-check, lint, boundaries (47 public APIs, auth layered) clean; vitest 689 files / 5,510 tests (1 skipped): the first full run found one test file with a duplicate module mock (fixed, see test edits; 24/24 after); the second full run had 0 failures in B8g's files and one failure in `villas/tests/useVillaSearch.test.tsx` ("keeps the market in the link": `'rent'` instead of `'sale'`), which passed in the first full run and in 3 runs on its own and touches no B8g code: recorded as timing-dependent under load; build OK (285 prerendered, 152 sitemap URLs; entry 219,343 B (−6,333 B), up-front 1,694,598 B (−6,365 B) vs B8f); 59/59 smoke routes. Not checked by hand in a browser beyond the smoke run.
+- Next: B8h admin, the full E2E, B9 (including moving the session and listing state out of `AppContext`).
+
 **B8f — home (2026-12-23).**
 - `98be0dfc9`: 14 characterization tests on the old sections (`home/tests/homeSections.characterization.test.tsx`): the agent and agency leaderboards (request, ranking, cache, podium order, click), popular cities (request, one city per country, Wikipedia lookup order, clicks), testimonials (request, mapping, fallbacks) and the news (request, mapping, fallbacks, country filter). They pass after the refactor. Edit, harness only: the testimonials now go through `apiRequest`, so the cases mock it for `/testimonials?limit=10` instead of stubbing `fetch` (same answers; a failed response is now a rejected request with `statusCode: 500`; the request assertion now expects `apiRequest('/testimonials?limit=10', { requiresAuth: false })` instead of a one-argument `fetch` to the full URL; the mapping and fallback assertions are unchanged).
 - home refactor:

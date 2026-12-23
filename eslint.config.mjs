@@ -19,6 +19,7 @@ export const MIGRATED = [
   'src/features/agency-dashboard',
   'src/features/agents',
   'src/features/auctions',
+  'src/features/auth',
   'src/features/blog',
   'src/features/business-directory',
   'src/features/calculators',
@@ -91,8 +92,6 @@ const LEGACY_EXCEPTIONS = [
   // property-details (B6b): the gallery sources, map tile styles, old Cloudinary photos and
   // price-drop helpers; see TRANSITIONAL_LEGACY.
   'config/galleryImages', 'config/mapStyles', 'config/legacyCloudinary', 'utils/priceUtils',
-  // property-details (B6b): mark rented/available and send-to-chat; moves to the auth feature in B8.
-  'services/apiService',
   // search (B6c): listing filter helpers and the AI client; see TRANSITIONAL_LEGACY.
   'utils/bedroomFilter', 'utils/featureMatchRequest', 'services/geminiService',
   // rental + villas (B6d): the shared glass button; see TRANSITIONAL_LEGACY.
