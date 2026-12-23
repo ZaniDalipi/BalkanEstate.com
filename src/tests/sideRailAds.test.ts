@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { pickRail, MIN_RAIL_SECTION_HEIGHT } from '@/features/promo/components/SideRails';
+import { pickRail, MIN_RAIL_SECTION_HEIGHT } from '@/src/features/promo/domain/sideRails';
 
 /** What the podium sections actually centre: 72rem. */
 const CONTENT = 1152;

@@ -27,7 +27,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@/src/features/promo/components/Slot', () => ({ default: () => null }));
+vi.mock('@/src/features/promo/presentation/components/slot/Slot', () => ({ default: () => null }));
 
 const LANDSCAPE = 4 / 3;
 const PORTRAIT = 9 / 16;

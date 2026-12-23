@@ -28,7 +28,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@/src/features/promo/components/Slot', () => ({ default: () => null }));
+vi.mock('@/src/features/promo/presentation/components/slot/Slot', () => ({ default: () => null }));
 
 const photo = (n: number) => `https://media.test/listing/p${n}/original.jpg`;
 

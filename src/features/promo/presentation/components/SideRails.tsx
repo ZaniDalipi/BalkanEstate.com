@@ -1,7 +1,8 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import AdSlot from './Slot';
+import AdSlot from './slot/Slot';
 import { useAdPreview } from '../hooks/usePreview';
-import type { AdPage } from '../types';
+import type { AdPage } from '../../domain/promoTypes';
+import { DEFAULT_CONTENT_WIDTH, MIN_RAIL_SECTION_HEIGHT, RAIL_GAP, pickRail, type RailUnit } from '../../domain/sideRails';
 
 interface SideRailAdsProps {
   page: AdPage;
@@ -9,51 +10,6 @@ interface SideRailAdsProps {
   contentMaxWidth?: number;
   children: React.ReactNode;
 }
-
-const RAIL_HEIGHT = 600;
-/** Clear space kept above and below a centred rail, so it never touches the edges. */
-const RAIL_MARGIN = 40;
-const GAP = 20;
-
-/**
- * The vertical units a rail may use, widest first. A half-page needs an
- * ultra-wide screen; a 1920px monitor (whose content area is ~1840px once the
- * desktop icon rail is subtracted) only has room for a skyscraper. Stepping
- * down rather than giving up is what puts rails on a Full-HD screen without
- * them clipping the section they sit beside.
- */
-const RAIL_UNITS = [
-  { format: 'halfpage', width: 300 },
-  { format: 'skyscraper', width: 160 },
-] as const;
-
-/**
- * A rail is absolutely positioned, so a section shorter than the rail cannot
- * contain it: the rail spills out of its own box and lands on whatever follows
- * — and when a section renders nothing at all (these podium sections return
- * null with no data), two sets of rails end up drawn over each other. Below
- * this height the rails are not shown.
- */
-const MIN_SECTION_HEIGHT = RAIL_MARGIN + RAIL_HEIGHT;
-
-/** The widest rail that fits beside the content in the space actually available. */
-export const pickRail = (availableWidth: number, contentMaxWidth: number, gap: number = GAP) =>
-  RAIL_UNITS.find(u => availableWidth >= contentMaxWidth + 2 * (u.width + gap)) ?? null;
-
-/** Shortest a section may be and still contain a rail. Exported for tests. */
-export const MIN_RAIL_SECTION_HEIGHT = MIN_SECTION_HEIGHT;
-
-/**
- * Width of the column the sections actually centre — 72rem, the max-width the
- * podium sections declare.
- *
- * This used to default to 1280, which is 128px wider than anything on the page.
- * On a 1920px screen (≈1840px of content area once the icon rail is subtracted)
- * that overstatement was the difference between a half-page fitting and not, so
- * rails stepped down to a 160px skyscraper and, taking the creative's shape,
- * came out half the height they should be. 1152 + 2 × (300 + 20) = 1792 fits.
- */
-const DEFAULT_CONTENT_WIDTH = 1152;
 
 /**
  * Wraps a section and floats a vertical ad in each side margin.
@@ -65,7 +21,7 @@ const DEFAULT_CONTENT_WIDTH = 1152;
  * (by order within the placement).
  */
 const SideRailAds: React.FC<SideRailAdsProps> = ({ page, contentMaxWidth = DEFAULT_CONTENT_WIDTH, children }) => {
-  const [rail, setRail] = useState<(typeof RAIL_UNITS)[number] | null>(null);
+  const [rail, setRail] = useState<RailUnit | null>(null);
   const [isTallEnough, setIsTallEnough] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const preview = useAdPreview();
@@ -85,11 +41,11 @@ const SideRailAds: React.FC<SideRailAdsProps> = ({ page, contentMaxWidth = DEFAU
 
     // In preview mode the gap is dropped so the admin can see the rails
     // without an ultra-wide monitor.
-    const gap = preview.active ? 0 : GAP;
+    const gap = preview.active ? 0 : RAIL_GAP;
 
     const measure = () => {
       setRail(pickRail(el.offsetWidth, contentMaxWidth, gap));
-      setIsTallEnough(el.offsetHeight >= MIN_SECTION_HEIGHT);
+      setIsTallEnough(el.offsetHeight >= MIN_RAIL_SECTION_HEIGHT);
     };
     measure();
 
@@ -122,7 +78,7 @@ const SideRailAds: React.FC<SideRailAdsProps> = ({ page, contentMaxWidth = DEFAU
               // read as a lopsided column rather than a matched pair.
               top: '50%',
               transform: 'translateY(-50%)',
-              left: GAP,
+              left: RAIL_GAP,
               width: rail.width,
               zIndex: 1,
             }}
@@ -136,7 +92,7 @@ const SideRailAds: React.FC<SideRailAdsProps> = ({ page, contentMaxWidth = DEFAU
               position: 'absolute',
               top: '50%',
               transform: 'translateY(-50%)',
-              right: GAP,
+              right: RAIL_GAP,
               width: rail.width,
               zIndex: 1,
             }}

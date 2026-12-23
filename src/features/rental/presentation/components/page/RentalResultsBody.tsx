@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/features/property-details';
-import { interleaveInFeedAds } from '@/features/promo';
+import { interleaveInFeedAds } from '@/src/features/promo';
 import { LIST_PAGE_SIZE as ITEMS_PER_PAGE } from '@/src/features/search';
 import { MoreMatchesNote } from '@/src/features/search/search.page';
 import Footer from '@/components/shared/Footer';

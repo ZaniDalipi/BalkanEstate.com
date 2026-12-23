@@ -4,8 +4,8 @@
  * Re-exports only: no code with side effects (the build treats this file as
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
-export { interleaveInFeedAds } from './components/InFeedSlot';
-export { default as SideRailAds } from './components/SideRails';
-export { default as AdSlot, default as Slot } from './components/Slot';
-export { installAdsenseDebug } from './debug';
-export type { AdBannerAdmin, AdPage, AdPlacement } from './types';
+export { interleaveInFeedAds } from './presentation/components/InFeedSlot';
+export { default as SideRailAds } from './presentation/components/SideRails';
+export { default as AdSlot, default as Slot } from './presentation/components/slot/Slot';
+export { installAdsenseDebug } from './presentation/dom/adsenseDebug';
+export type { AdBannerAdmin, AdPage, AdPlacement } from './domain/promoTypes';

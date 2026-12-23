@@ -6,6 +6,7 @@
  * can be told apart from a slot that asked Google and got no ad back — the
  * two look identical on screen but mean completely different things.
  */
+import { adsenseVerdict, type AdsenseFacts, type SlotReport } from '../../domain/adsenseVerdict';
 
 /**
  * Running tally of what AdSense answered.
@@ -22,30 +23,11 @@ export const recordNetworkAdOutcome = (status: 'filled' | 'unfilled') => {
   outcomes[status] += 1;
 };
 
-interface SlotReport {
-  client: string | null;
-  slot: string | null;
-  /** AdSense's own verdict: "filled", "unfilled", or null if it never answered. */
-  adStatus: string | null;
-  /** Set by AdSense once it has claimed the element. */
-  claimed: boolean;
-  testMode: boolean;
-  size: string;
-}
-
-export interface AdsenseDebugReport {
-  /** Did the tag in index.html actually load? */
-  tagLoaded: boolean;
-  /** 1 = ad requests are held pending consent; 0 = released. */
-  pauseAdRequests: number | 'no queue';
-  /** Slots currently on the page. Empty means none rendered — check consent and slot ids. */
-  slots: SlotReport[];
-  /** What AdSense answered over this page's lifetime, including slots since collapsed. */
-  answered: { filled: number; unfilled: number };
+export interface AdsenseDebugReport extends AdsenseFacts {
   verdict: string;
 }
 
-const readReport = (): AdsenseDebugReport => {
+const readFacts = (): AdsenseFacts => {
   const w = window as unknown as {
     adsbygoogle?: unknown[] & { pauseAdRequests?: number; loaded?: boolean };
   };
@@ -69,28 +51,7 @@ const readReport = (): AdsenseDebugReport => {
   });
 
   const pauseAdRequests = queue ? (queue.pauseAdRequests ?? 0) : ('no queue' as const);
-
-  let verdict: string;
-  if (!tagLoaded) {
-    verdict =
-      'The AdSense tag did not load. An ad blocker is the usual cause; otherwise check the script in index.html and the Network tab for adsbygoogle.js.';
-  } else if (pauseAdRequests === 1) {
-    verdict =
-      'Tag loaded, but ad requests are paused — marketing cookies have not been accepted. Accept them in the cookie banner and reload.';
-  } else if (outcomes.filled > 0 || slots.some(s => s.adStatus === 'filled')) {
-    verdict = 'Connected and serving: AdSense filled at least one slot.';
-  } else if (outcomes.unfilled > 0 || (slots.length > 0 && slots.every(s => s.adStatus === 'unfilled'))) {
-    verdict =
-      `Connected: Google answered "unfilled" for ${outcomes.unfilled || slots.length} slot(s). The connection works, there is just no ad to serve — expected until the account is approved, or if the slot id does not belong to this publisher. Those slots have fallen back to the "Your Ad Here" placeholder.`;
-  } else if (slots.length === 0) {
-    verdict =
-      'Tag loaded and requests are live, but no ad unit rendered and Google was never asked. The slot ids are probably unset (VITE_ADSENSE_SLOT_LEADERBOARD / _SIDEBAR), so the slots fall back to the "Your Ad Here" placeholder.';
-  } else {
-    verdict =
-      'Slots are on the page but Google has not answered yet. Give it a few seconds and run this again; if it never answers, check the Network tab for requests to pagead2.googlesyndication.com.';
-  }
-
-  return { tagLoaded, pauseAdRequests, slots, answered: { ...outcomes }, verdict };
+  return { tagLoaded, pauseAdRequests, slots, answered: { ...outcomes } };
 };
 
 /**
@@ -107,11 +68,10 @@ export const installAdsenseDebug = () => {
   const requested = window.location.search.includes('adsdebug');
   if (!import.meta.env.DEV && !requested) return;
   (window as unknown as { __adsenseDebug: () => AdsenseDebugReport }).__adsenseDebug = () => {
-    const report = readReport();
+    const facts = readFacts();
+    const report = { ...facts, verdict: adsenseVerdict(facts) };
     // eslint-disable-next-line no-console
     console.log('%cAdSense', 'font-weight:bold', report.verdict, report);
     return report;
   };
 };
-
-export default installAdsenseDebug;

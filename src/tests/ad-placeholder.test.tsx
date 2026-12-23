@@ -10,14 +10,14 @@ import React from 'react';
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (_k: string, fallback?: string) => fallback ?? _k }),
 }));
-vi.mock('@/src/features/promo/hooks/useBanners', () => ({
+vi.mock('@/src/features/promo/presentation/hooks/useBanners', () => ({
   useAdBanners: () => ({ data: [] }),
   selectByPlacement: () => [],
 }));
-vi.mock('@/src/features/promo/hooks/usePreview', () => ({
+vi.mock('@/src/features/promo/presentation/hooks/usePreview', () => ({
   useAdPreview: () => ({ active: false }),
 }));
-vi.mock('@/src/features/promo/components/NetworkFill', () => ({
+vi.mock('@/src/features/promo/presentation/components/network/NetworkFill', () => ({
   default: () => null,
   useNetworkAdFill: () => false,
 }));
@@ -26,7 +26,7 @@ vi.mock('@/src/app/router/navigation', () => ({
   localizePath: (p: string) => `/en${p}`,
 }));
 
-import AdSlot from '@/src/features/promo/components/Slot';
+import AdSlot from '@/src/features/promo/presentation/components/slot/Slot';
 
 describe('AdSlot placeholder', () => {
   it('shows "Your Ad Here", linking to the advertising contact form, on the page\'s main slot', () => {

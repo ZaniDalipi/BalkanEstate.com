@@ -9,12 +9,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import AdSlot from '@/src/features/promo/components/Slot';
+import AdSlot from '@/src/features/promo/presentation/components/slot/Slot';
 import StickyAdBanner, { STICKY_AD_HEIGHT_VAR } from '@/src/features/promo/StickyBar.lazy';
 import AdPreviewIndicator from '@/src/features/promo/PreviewIndicator.lazy';
 
 const h = vi.hoisted(() => ({ fill: false, stickySlot: undefined as string | undefined, replaceQuery: vi.fn() }));
-vi.mock('@/src/features/promo/components/NetworkFill', () => ({
+vi.mock('@/src/features/promo/presentation/components/network/NetworkFill', () => ({
   default: ({ onUnfilled }: { onUnfilled?: () => void }) => <button type="button" onClick={onUnfilled}>network-ad</button>,
   useNetworkAdFill: () => h.fill,
   stickyNetworkSlot: () => h.stickySlot,

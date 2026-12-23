@@ -1,6 +1,6 @@
 import React from 'react';
 import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/features/property-details';
-import { interleaveInFeedAds } from '@/features/promo';
+import { interleaveInFeedAds } from '@/src/features/promo';
 import { LIST_PAGE_SIZE as ITEMS_PER_PAGE } from '@/src/features/search';
 import type { Property } from '@/types';
 import AnimatedVillaCard from './AnimatedVillaCard';

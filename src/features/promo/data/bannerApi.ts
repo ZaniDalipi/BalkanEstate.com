@@ -1,5 +1,5 @@
 import { apiRequest } from '@/src/infrastructure/api';
-import type { AdBanner, AdPage, AdPlacement } from '../types';
+import type { AdBanner, AdPage, AdPlacement } from '../domain/promoTypes';
 
 interface PublicBannersResponse {
   banners: AdBanner[];

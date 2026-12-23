@@ -206,6 +206,7 @@ const MODULES = [
   frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
   frontendFeature('messaging', ['context/AppContext', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar', 'utils/currency', 'utils/slug']),
   frontendFeature('promotions', ['constants', 'config/mediaConfig', 'utils/currency']),
+  frontendFeature('promo', ['config/mediaConfig']),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

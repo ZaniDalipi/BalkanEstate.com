@@ -1,3 +1,3 @@
 /** Lazy entry: loaded on demand by other features. */
-export * from './components/StickyBar';
-export { default } from './components/StickyBar';
+export * from './presentation/components/sticky/StickyBar';
+export { default } from './presentation/components/sticky/StickyBar';
