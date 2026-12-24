@@ -39,7 +39,7 @@ vi.mock('@/src/features/search', () => ({
   updateSearchPageState: (...args: unknown[]) => updateSearchPageState(...args),
 }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
-vi.mock('@/src/components/seo', () => ({
+vi.mock('@/src/shared/components/seo', () => ({
   SEO: (props: { title: string; noindex?: boolean }) => (
     <meta data-testid="seo" data-title={props.title} data-noindex={String(!!props.noindex)} />
   ),

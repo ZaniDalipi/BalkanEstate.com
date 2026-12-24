@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import AgenciesHeroBanner from '../components/directory/AgenciesHeroBanner';
 import Footer from '@/src/shared/components/layout/Footer';
 import { useAppContext } from '@/src/app/providers/AppContext';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
 import { useAgencyDirectory } from '../hooks/useAgencyDirectory';
 import { useAgencySearch } from '../hooks/useAgencySearch';

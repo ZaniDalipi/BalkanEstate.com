@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
+import { useRecentlyViewed } from '@/src/shared/hooks/useRecentlyViewed';
 import { PropertyCard } from '@/src/features/property-details';
 import { SoftIcon } from '@/src/shared/illustrations';
 

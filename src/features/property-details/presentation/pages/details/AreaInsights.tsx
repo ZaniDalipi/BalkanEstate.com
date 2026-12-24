@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Property } from '@/src/shared/types';
 import { QueryErrorBoundary } from '@/src/app/components';
-import { NeighborhoodInsights } from '@/src/components/property';
+import { NeighborhoodInsights } from '@/src/features/property-details/presentation/components/listing';
 import AirQualityCard from '../../components/area-insights/AirQualityCard';
 import NoiseCard from '../../components/area-insights/NoiseCard';
 import TrafficCard from '../../components/area-insights/TrafficCard';

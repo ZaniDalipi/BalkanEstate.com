@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Clock } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import type { DevelopmentStatus } from '../../../../domain/types';
 import { useResidenceBilling } from '../../../hooks/useResidenceBilling';
 import { planBanner } from '../../../../domain/residencePlanView';

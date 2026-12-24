@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Download, FileSpreadsheet } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { downloadTemplate } from './downloadTemplate';
 import type { SheetError } from './useCsvSheet';
 

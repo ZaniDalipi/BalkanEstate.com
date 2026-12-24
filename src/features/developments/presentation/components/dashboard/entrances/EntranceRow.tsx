@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Accessibility, Pencil, Trash2 } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { ENTRANCE_KIND_STYLE, useEntranceKindLabel } from '../../shared/entranceKind';
 import type { DevelopmentEntrance } from '../../../../domain/types';
 

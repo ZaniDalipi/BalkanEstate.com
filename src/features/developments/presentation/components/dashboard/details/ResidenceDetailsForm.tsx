@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { useUpdateDevelopment } from '../../../hooks/useDevelopmentMutations';
 import type { Development } from '../../../../domain/types';

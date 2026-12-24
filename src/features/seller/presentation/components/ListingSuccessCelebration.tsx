@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { useReducedMotion } from '@/src/hooks/useMediaQuery';
+import { useReducedMotion } from '@/src/shared/hooks/useMediaQuery';
 import { SUCCESS_REDIRECT_MS } from '@/src/features/seller/domain/listingForm';
 
 /**

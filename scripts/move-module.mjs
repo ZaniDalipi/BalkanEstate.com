@@ -30,7 +30,7 @@ if (pairs.length === 0 || pairs.length % 2 !== 0) {
 const SCAN = ['src', 'components', 'context', 'hooks', 'services', 'utils', 'config', 'constants', 'App.tsx', 'index.tsx', 'types.ts', 'constants.ts', 'functions', 'scripts', 'e2e'];
 const SKIP = new Set(['node_modules', 'dist', '.git', 'coverage', 'playwright-report', 'test-results']);
 const EXTS = ['.ts', '.tsx', '.js', '.mjs', '.jsx', '.json'];
-const SRC_ALIASES = ['shared', 'features', 'hooks', 'lib', 'app', 'i18n'];
+const SRC_ALIASES = ['shared', 'features', 'app', 'i18n'];
 
 const toPosix = p => p.split(sep).join('/');
 const rel = abs => toPosix(relative(ROOT, abs));

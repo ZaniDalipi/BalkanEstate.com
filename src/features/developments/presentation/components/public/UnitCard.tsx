@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { PublicUnit } from '../../../domain/types';
 import { AvailabilityBadge } from '../shared/Badges';
 import { CompanionNote } from './explorer/CompanionNote';

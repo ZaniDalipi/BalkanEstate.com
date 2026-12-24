@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { Input } from '@/src/shared/components/ui/Input';
 import type { BuildingKind, CreateBuildingPayload } from '../../../../domain/types';
 

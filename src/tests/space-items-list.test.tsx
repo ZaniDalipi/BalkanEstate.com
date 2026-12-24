@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@/src/tests/test-utils';
-import { SpaceItemsList } from '@/src/components/property/SpaceItemsList';
+import { SpaceItemsList } from '@/src/features/property-details/presentation/components/listing/SpaceItemsList';
 
 vi.mock('react-i18next', () => {
   const t = (key: string, option?: string | { defaultValue?: string } & Record<string, unknown>) => {

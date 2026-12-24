@@ -1,7 +1,7 @@
 import React from 'react';
 import { Building2 } from 'lucide-react';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 
 /** The builder's logo in a white tile, or its initial when there is no logo. */
 export const BuilderLogo: React.FC<{ name: string; url?: string; size: number; className?: string }> = ({ name, url, size, className }) => (

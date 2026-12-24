@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CrosshairsIcon, PencilIcon } from '@/src/shared/icons';
-import XmarkIcon from '@/src/components/ui/XmarkIcon';
+import XmarkIcon from '@/src/features/map/presentation/components/XmarkIcon';
 import type { MapStyleType } from '../googleMapConstants';
 import { DESKTOP_MAP_STYLES, planStyleChange } from '../../../domain/mapStyleOptions';
 

@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CircleDot, Globe2, Save, EyeOff } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
-import { cn } from '@/src/lib/utils';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
+import { cn } from '@/src/shared/utils/cn';
 import type { Hotspot, Scene } from '../../../../domain/types';
 import type { SceneSync } from './useSceneSync';
 import { SyncNoticeBanner } from './SyncNoticeBanner';

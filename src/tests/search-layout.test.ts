@@ -5,7 +5,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { getSearchLayout } from '@/src/shared/utils/searchLayout';
-import { SHORT_LANDSCAPE_QUERY } from '@/src/hooks/useMediaQuery';
+import { SHORT_LANDSCAPE_QUERY } from '@/src/shared/hooks/useMediaQuery';
 
 function fakeWindow(width: number, height: number, matchMediaThrows = false): Window {
     return {

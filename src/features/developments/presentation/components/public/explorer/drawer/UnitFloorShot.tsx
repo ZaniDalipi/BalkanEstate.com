@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { PublicUnit } from '../../../../../domain/types';
 import { useUnitText } from '../useUnitText';
 import { FloorShotView } from './showcase/FloorShotView';

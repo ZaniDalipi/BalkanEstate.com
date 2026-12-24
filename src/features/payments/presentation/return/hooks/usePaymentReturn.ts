@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { loadListings, propertyKeys } from '@/src/features/properties';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
-import { trackEcommerce, trackEvent } from '@/src/components/marketing/Analytics';
+import { trackEcommerce, trackEvent } from '@/src/shared/components/marketing/Analytics';
 import { isAgencyPlan, paymentDetailsFrom, readPaymentReturn, type PaymentDetails, type VerifyPaymentResponse } from '../../../domain/paymentReturn';
 import { verifyPayment } from '../../../data/paymentApi';
 import { clearPendingPayment } from '../../../data/pendingPaymentStorage';

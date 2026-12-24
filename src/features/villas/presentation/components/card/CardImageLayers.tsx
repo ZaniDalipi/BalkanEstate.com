@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Property } from '@/src/shared/types/models';
-import PropertyImage from '@/src/components/ui/PropertyImage';
+import PropertyImage from '@/src/shared/components/ui/PropertyImage';
 import { isNeighbourImage } from '../../../domain/villaCard';
 import type { CardCarousel } from '../../hooks/card/useCardCarousel';
 

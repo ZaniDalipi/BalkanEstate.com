@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/src/shared/components/ui/Modal';
-import { SocialShare } from '@/src/components/marketing/SocialShare';
+import { SocialShare } from '@/src/shared/components/marketing/SocialShare';
 import type { ResidenceShareLinks } from '../../../../domain/residenceShare';
 
 interface ShareResidenceDialogProps {

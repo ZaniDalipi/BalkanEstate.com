@@ -36,7 +36,7 @@ vi.mock('@/src/app/providers/AppContext', () => ({
     },
   }),
 }));
-vi.mock('@/src/components/seo', () => ({ SEO: ({ title }: { title: string }) => <meta data-testid="seo" content={title} /> }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: ({ title }: { title: string }) => <meta data-testid="seo" content={title} /> }));
 vi.mock('@/src/features/properties/data/propertyApi', () => ({ getProperties: h.getProperties }));
 vi.mock('@/src/features/agents/data/agentApi', () => ({ getAllAgents: vi.fn().mockResolvedValue({ agents: [] }) }));
 vi.mock('@/src/features/agencies/data/agencyApi', () => ({ getAgencies: vi.fn().mockResolvedValue({ agencies: [] }) }));
@@ -49,7 +49,7 @@ vi.mock('@/src/features/promo', () => ({
   AdSlot: () => <div data-testid="ad-slot" />,
   SideRailAds: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
-vi.mock('@/src/components/ui/glass-cards', () => ({ StackedCards: () => <div data-testid="stacked-cards" /> }));
+vi.mock('@/src/features/home/presentation/components/effects/glass-cards', () => ({ StackedCards: () => <div data-testid="stacked-cards" /> }));
 vi.mock('../presentation/components/HeroSection', () => ({
   default: (props: { onSearch: (q?: string) => void; onNavigate: (p: string) => void }) => { h.hero = props; return <div data-testid="hero" />; },
 }));

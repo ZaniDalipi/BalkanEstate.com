@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { UnitPhoto } from '../unitGallery';
 
 interface PhotoDockProps {

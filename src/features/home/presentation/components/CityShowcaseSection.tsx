@@ -4,7 +4,7 @@ import {
     ElasticGallery,
     type ElasticGalleryAction,
     type ElasticGalleryItem,
-} from '@/src/components/ui/elastic-gallery';
+} from '@/src/features/home/presentation/components/effects/elastic-gallery';
 import { CITY_SHOWCASE_MAX_PANELS } from '@/src/shared/constants/app.constants';
 import { useShowcaseCities } from '../hooks/useShowcaseCities';
 import { pickShowcaseCities } from '../../domain/pickShowcaseCities';

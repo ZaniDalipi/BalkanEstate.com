@@ -1,5 +1,5 @@
 import React from 'react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { useCenteredScroll } from './useCenteredScroll';
 
 interface PhonePanoramaProps {

@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Map as MapIcon, Building2, CheckCircle2 } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { useDevelopmentStructure } from '../../hooks/useDevelopment';
 import { useScenes } from '../../hooks/useScenes';
 import type { Scene, SceneTargetType } from '../../../domain/types';

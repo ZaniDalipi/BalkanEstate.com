@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/src/shared/types/models';
 import { EventFilterChips } from '@/src/features/listing-events';
-import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
+import ListingStatusToggle from '@/src/shared/components/ui/ListingStatusToggle';
 import UniversalSearchBox from '../../universal/UniversalSearchBox';
 import type { Suggestion } from '../../../../domain/suggestion';
 import { DAYS_LISTED_OPTIONS } from '../../../../domain/filterOptions';

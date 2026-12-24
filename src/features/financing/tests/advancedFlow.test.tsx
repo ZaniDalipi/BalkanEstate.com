@@ -6,9 +6,9 @@ import { MemoryRouter } from 'react-router-dom';
 import ListingFinancing from '../presentation/components/ListingFinancing';
 import HomeFinancingPage from '../presentation/pages/HomeFinancingPage';
 
-vi.mock('@/src/components/marketing', () => ({ trackEvent: vi.fn() }));
+vi.mock('@/src/shared/components/marketing', () => ({ trackEvent: vi.fn() }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
-vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: () => null }));
 
 const listing = { id: 'p1', price: 132000, currency: 'EUR', country: 'Greece' };
 const open = (id: string) => {

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Property } from '@/src/shared/types/models';
 import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/features/property-details';
-import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
+import OutOfAreaBanner from '@/src/features/search/presentation/components/results/OutOfAreaBanner';
 import Footer from '@/src/shared/components/layout/Footer';
 import { interleaveInFeedAds } from '@/src/features/promo';
 import type { OutOfAreaKind } from '../../../domain/outOfArea';

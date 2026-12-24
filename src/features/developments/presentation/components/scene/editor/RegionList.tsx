@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ChevronDown, ChevronUp, Eye, EyeOff } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Hotspot } from '../../../../domain/types';
 import type { PolygonEditor } from '../../../hooks/usePolygonEditor';
 import { issueText, type AnyIssueCode } from './issueText';

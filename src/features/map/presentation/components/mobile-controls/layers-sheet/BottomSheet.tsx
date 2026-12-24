@@ -7,7 +7,7 @@ import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { useSheetFocus } from '@/src/shared/hooks/useSheetFocus';
 import { shouldDismissSheet } from '@/src/shared/interaction/sheetDismiss';
 import SheetErrorFallback from './SheetErrorFallback';
-import XmarkIcon from '@/src/components/ui/XmarkIcon';
+import XmarkIcon from '@/src/features/map/presentation/components/XmarkIcon';
 
 interface BottomSheetProps {
   title: string;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import type { BusinessListingFormState } from '../../hooks/useBusinessListingForm';
 import { FIELD_LABEL, PLAIN_INPUT, SECTION_CARD, SECTION_TITLE } from './formStyles';

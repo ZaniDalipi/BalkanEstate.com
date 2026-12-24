@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ListingType } from '@/src/shared/types/businessListing.types';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { SECTION_CARD, SECTION_TITLE } from './formStyles';
 

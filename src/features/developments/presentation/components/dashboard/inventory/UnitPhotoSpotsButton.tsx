@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PhotoSpotsCallout } from '@/src/components/property/PhotoSpotsCallout';
+import { PhotoSpotsCallout } from '@/src/shared/components/property/PhotoSpotsCallout';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { useUnitAdmin } from '../../../hooks/useUnitAdmin';

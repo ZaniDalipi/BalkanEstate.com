@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { EyeOff } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { AVAILABILITY_META } from '../../../../domain/availability';
 import { formatArea, formatPrice } from '../../../../domain/format';
 import type { DashboardUnit, UnitAvailability } from '../../../../domain/types';

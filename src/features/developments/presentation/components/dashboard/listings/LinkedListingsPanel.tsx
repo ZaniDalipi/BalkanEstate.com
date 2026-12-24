@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link2, Search } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { developmentKeys } from '../../../../data/developmentKeys';

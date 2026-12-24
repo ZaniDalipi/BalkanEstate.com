@@ -1,7 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { ExplorerCanvas } from './ExplorerCanvas';
 import { PhonePanorama } from './PhonePanorama';
 import { PHONE_CANVAS_WIDTH } from './canvasSize';

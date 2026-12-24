@@ -72,13 +72,15 @@ const HEAVY = ['maplibre-gl', 'leaflet', 'react-leaflet', '@react-google-maps/ap
 // scripts/check-boundaries.mjs, which resolves them properly.
 const LEGACY_PATTERNS = [
   '@/components/*', '@/context/*', '@/services/*', '@/utils/*', '@/config/*', '@/constants', '@/constants/*', '@/types',
+  '@/hooks/*', '@/lib/*', '@/src/components/*', '@/src/hooks/*', '@/src/context/*', '@/src/utils/*', '@/src/lib/*',
 ];
 
 /**
- * The legacy root folders are gone (Phase 3, B9): nothing may import them, so the
- * pattern below has no exceptions. It stays so the folders are not brought back.
+ * The legacy root folders are gone (Phase 3, B9), and so are the unlayered src/
+ * folders (src/components, src/hooks, src/context, src/utils, src/lib): nothing may
+ * import them, so the pattern below has no exceptions. It stays so the folders are not brought back.
  */
-const LEGACY_REGEX = '^@/(components|context|services|utils|config|constants|types)(/|$)';
+const LEGACY_REGEX = '^@/(components|context|services|utils|config|constants|types|hooks|lib|src/(components|context|hooks|lib|utils))(/|$)';
 
 const BOUNDARY_SETTINGS = {
   'import/resolver': { typescript: { project: './tsconfig.json' } },

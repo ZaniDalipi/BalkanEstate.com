@@ -1,7 +1,7 @@
 import React from 'react';
 import { MoreMatchesNote } from '@/src/features/search/search.page';
 import { useTranslation } from 'react-i18next';
-import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
+import { OutOfAreaBanner } from '@/src/features/search';
 import { PropertyCardSkeleton } from '@/src/features/property-details';
 import Footer from '@/src/shared/components/layout/Footer';
 import { SoftIcon } from '@/src/shared/illustrations';

@@ -2,7 +2,7 @@ import React, { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { FloorplanSpot } from '@/src/shared/types/models';
 import FloorPlanPhotoPlacer from './FloorPlanPhotoPlacer';
-import { PhotoSpotsCallout } from '@/src/components/property/PhotoSpotsCallout';
+import { PhotoSpotsCallout } from '@/src/shared/components/property/PhotoSpotsCallout';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { XMarkIcon } from '@/src/shared/icons';
 import { ImageData, FloorPlanDraft, ALL_VALID_TAGS } from '@/src/features/seller/domain/listingForm';

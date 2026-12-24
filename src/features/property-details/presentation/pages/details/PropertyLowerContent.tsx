@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
 import { QueryErrorBoundary } from '@/src/app/components';
-import SimilarProperties from '@/src/components/property/SimilarProperties';
+import SimilarProperties from '@/src/features/property-details/presentation/components/listing/SimilarProperties';
 import { FeaturedAgencies } from '@/src/features/agencies';
 import { RentalTermsSection, RentalHistorySection, RentalRulesByCountry } from '@/src/features/rental';
 import { AdSlot } from '@/src/features/promo';

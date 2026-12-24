@@ -28,7 +28,7 @@ vi.mock('@/src/infrastructure/api', () => ({
 vi.mock('@/src/features/search/presentation/components/universal/useUniversalSearch', () => ({
   useUniversalSearch: () => ({ groups: [], suggestions: [], isSearching: false, resolvePlace: vi.fn() }),
 }));
-vi.mock('@/src/components/ui/typewriter', () => ({ Typewriter: () => null }));
+vi.mock('@/src/features/home/presentation/components/effects/typewriter', () => ({ Typewriter: () => null }));
 
 const renderHero = () =>
   render(

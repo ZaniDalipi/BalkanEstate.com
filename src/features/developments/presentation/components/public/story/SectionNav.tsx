@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { NavSection } from '../hero/ResidenceNav';
 import { useActiveSection } from './useActiveSection';
 import { useScrollEdges } from './useScrollEdges';

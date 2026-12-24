@@ -1,4 +1,4 @@
-import { SHORT_LANDSCAPE_QUERY } from '@/src/hooks/useMediaQuery';
+import { SHORT_LANDSCAPE_QUERY } from '@/src/shared/hooks/useMediaQuery';
 
 /**
  * Which layout the Search, Rentals and Villas pages use.

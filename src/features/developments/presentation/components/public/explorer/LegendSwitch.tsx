@@ -1,5 +1,5 @@
 import React from 'react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 
 interface LegendSwitchProps {
   /** What it shows, e.g. "Show availability" or "Show names". */

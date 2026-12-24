@@ -1,5 +1,5 @@
 import React from 'react';
-import { FadeIn, Skeleton } from '@/src/components/ui/Animations';
+import { FadeIn, Skeleton } from '@/src/shared/components/ui/Animations';
 
 /** Three plan-card placeholders while the catalogue loads. */
 const PlansSkeleton: React.FC = () => (

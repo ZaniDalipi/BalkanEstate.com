@@ -61,7 +61,7 @@ vi.mock('@/src/shared/hooks/useNotification', () => ({ useNotification: () => ({
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate }));
 vi.mock('@/src/shared/utils/pwa', async (orig) => ({ ...(await orig<object>()), shouldOpenInNewTab: () => h.newTab }));
 vi.mock('@/src/features/property-details', () => ({ PropertyCard: ({ property }: { property: Property }) => <div data-testid="card">{property.id}</div> }));
-vi.mock('@/src/components/seo', () => ({ SEO: ({ noindex }: { noindex?: boolean }) => <meta data-testid="seo" data-noindex={String(noindex)} /> }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: ({ noindex }: { noindex?: boolean }) => <meta data-testid="seo" data-noindex={String(noindex)} /> }));
 
 type Call = { method: string; path: string; body: unknown };
 let calls: Call[] = [];

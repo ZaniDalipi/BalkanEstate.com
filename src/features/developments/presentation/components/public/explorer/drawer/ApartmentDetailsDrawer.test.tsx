@@ -35,7 +35,7 @@ vi.mock('@/src/app/providers/AppContext', () => ({
 vi.mock('@/src/features/properties/presentation/hooks/useProperty', () => ({
   useProperty: (id: string) => ({ property: id ? { id, title: 'Listing', imageUrl: '' } : null }),
 }));
-vi.mock('@/src/components/marketing/SocialShare', () => ({ SocialShare: () => <button type="button">Share</button> }));
+vi.mock('@/src/shared/components/marketing/SocialShare', () => ({ SocialShare: () => <button type="button">Share</button> }));
 
 const detail = (over: Partial<PublicUnitDetail['unit']> = {}, allowUnitInquiries = true): PublicUnitDetail => ({
   unit: {

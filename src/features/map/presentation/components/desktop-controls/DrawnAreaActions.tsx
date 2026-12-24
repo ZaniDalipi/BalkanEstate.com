@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SearchPlusIcon } from '@/src/shared/icons';
-import XmarkIcon from '@/src/components/ui/XmarkIcon';
+import XmarkIcon from '@/src/features/map/presentation/components/XmarkIcon';
 
 export interface DrawnAreaActionsProps {
   isAuthenticated: boolean;

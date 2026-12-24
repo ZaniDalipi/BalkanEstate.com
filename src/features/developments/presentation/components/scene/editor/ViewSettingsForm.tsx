@@ -1,6 +1,6 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { SCENE_VIEW_DIRECTIONS, type Scene, type SceneViewDirection } from '../../../../domain/types';
 import { useSceneMutations } from '../../../hooks/useScenes';
 import { fieldCls } from './ViewUploadForm';

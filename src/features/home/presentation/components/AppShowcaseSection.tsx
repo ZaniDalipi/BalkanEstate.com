@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import { HomeEyebrow } from './HomeEyebrow';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ContainerScroll } from '@/src/components/ui/ContainerScroll';
+import { ContainerScroll } from '@/src/features/home/presentation/components/effects/ContainerScroll';
 import { useHowItWorksContent } from '../hooks/useHowItWorksContent';
 import { BrandWordmark } from '@/src/shared/components/brand/BrandWordmark';
 import { ShowcaseFeatureTile } from './showcase/ShowcaseFeatureTile';
@@ -10,7 +10,7 @@ import { ShowcaseSteps } from './showcase/ShowcaseSteps';
 import { ShowcaseCmsContent } from './showcase/ShowcaseCmsContent';
 import { SHOWCASE_FEATURES, type ShowcaseAction } from './showcase/showcaseFeatures';
 import { updateSearchPageState } from '@/src/features/search';
-import LanguageSwitcher from '@/src/components/LanguageSwitcher';
+import LanguageSwitcher from '@/src/shared/components/layout/LanguageSwitcher';
 
 interface AppShowcaseSectionProps {
   onNavigate: (path: string) => void;

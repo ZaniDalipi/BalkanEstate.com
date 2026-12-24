@@ -1,6 +1,6 @@
 import React from 'react';
 import { Accessibility } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { DevelopmentEntrance, Hotspot } from '../../../../domain/types';
 import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { ENTRANCE_KIND_STYLE } from '../../shared/entranceKind';

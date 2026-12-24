@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { replaceQueryString } from '@/src/app/router/navigation';
 
 export interface ManageTab<T extends string> {

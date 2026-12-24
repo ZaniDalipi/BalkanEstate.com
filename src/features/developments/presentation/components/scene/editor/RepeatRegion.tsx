@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CopyPlus } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import type { Hotspot } from '../../../../domain/types';
 import type { PolygonEditor } from '../../../hooks/usePolygonEditor';
 import type { Point } from '@/src/shared/geo/polygonGeometry';

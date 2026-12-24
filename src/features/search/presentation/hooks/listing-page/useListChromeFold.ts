@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useScrollDirection } from '@/src/shared/hooks/useScrollDirection';
-import { useShortLandscape } from '@/src/hooks/useMediaQuery';
+import { useShortLandscape } from '@/src/shared/hooks/useMediaQuery';
 
 /**
  * The list header folding out of the way. The desktop filter panel starts

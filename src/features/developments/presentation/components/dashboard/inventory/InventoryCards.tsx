@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { InventorySortField } from '../../../hooks/useInventoryQuery';
 import type { InventoryViewProps } from './InventoryGrid';
 import { AvailabilityCell, ListingsCell, PriceCell, RelativeTime, VisibilityChip, areaText } from './InventoryCells';

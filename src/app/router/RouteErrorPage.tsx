@@ -9,7 +9,7 @@ import React, { useEffect, useMemo } from 'react';
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 import { ErrorFallback } from '@/src/app/components/ErrorBoundary';
 import { captureError } from '@/src/infrastructure/monitoring/sentry';
-import { isChunkLoadError, recoverFromStaleChunk } from '@/src/utils/chunkRecovery';
+import { isChunkLoadError, recoverFromStaleChunk } from '@/src/app/router/chunkRecovery';
 
 function toError(value: unknown): Error {
   if (value instanceof Error) return value;

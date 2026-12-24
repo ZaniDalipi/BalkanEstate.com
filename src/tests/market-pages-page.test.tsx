@@ -19,7 +19,7 @@ vi.mock('@/src/infrastructure/api', () => ({ apiRequest: (...args: unknown[]) =>
 vi.mock('@/src/features/market-pages/presentation/hooks/useMarketText', () => ({
   useMarketText: () => ({ t: marketTranslator('en'), lang: 'en' }),
 }));
-vi.mock('@/src/components/seo', () => ({
+vi.mock('@/src/shared/components/seo', () => ({
   SEO: (props: Record<string, unknown>) => {
     seo(props);
     return null;

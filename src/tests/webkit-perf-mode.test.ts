@@ -23,7 +23,7 @@ async function bootAs(userAgent: string, vendor: string): Promise<boolean> {
   Object.defineProperty(window.navigator, 'userAgent', { value: userAgent, configurable: true });
   Object.defineProperty(window.navigator, 'vendor', { value: vendor, configurable: true });
 
-  const { initPerfMode } = await import('@/src/utils/perfMode');
+  const { initPerfMode } = await import('@/src/shared/utils/perfMode');
   initPerfMode();
   return document.documentElement.classList.contains('is-webkit');
 }

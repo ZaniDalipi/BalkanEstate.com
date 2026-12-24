@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion, type PanInfo, type Variants 
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { imageSrcSet, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { FRAME_DRIVEN } from '../../../motion/frameDriven';
 import type { UnitPhoto } from '../unitGallery';
 

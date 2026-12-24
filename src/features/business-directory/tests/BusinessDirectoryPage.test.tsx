@@ -13,7 +13,7 @@ vi.mock('react-i18next', async (original) => ({
 const dispatch = vi.fn();
 vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: null }, dispatch }) }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => null }));
-vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: () => null }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('../presentation/components/BusinessCard', () => ({ default: ({ listing }: { listing: { name: string } }) => <p>{listing.name}</p> }));
 vi.mock('../presentation/components/BusinessDirectoryMap', () => ({ default: () => <p>the map</p> }));

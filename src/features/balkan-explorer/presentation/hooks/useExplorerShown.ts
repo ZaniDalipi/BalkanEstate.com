@@ -1,4 +1,4 @@
-import { useMediaQuery, useShortLandscape } from '@/src/hooks/useMediaQuery';
+import { useMediaQuery, useShortLandscape } from '@/src/shared/hooks/useMediaQuery';
 
 /** From the `md` breakpoint up: phones (portrait, or held sideways) do not get the explorer. Keep in step with `.bx-desktop-only` in src/index.css. */
 export const EXPLORER_MIN_WIDTH_QUERY = '(min-width: 768px)';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 
 /** The dark stage's shimmer (the app's `animate-shimmer`, in the stage's own colours). */
 export const DARK_SHIMMER = 'animate-shimmer bg-gradient-to-r from-slate-800 via-slate-700/70 to-slate-800 bg-[length:200%_100%] motion-reduce:animate-none';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { DEVELOPMENT_CONSTRUCTION_STATUSES, type DevelopmentConstructionStatus } from '../../../../domain/types';
 import { constructionStage } from '../../../../domain/residenceStory';
 

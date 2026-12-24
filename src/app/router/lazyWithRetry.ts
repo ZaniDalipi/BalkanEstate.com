@@ -1,5 +1,5 @@
 import { lazy, type ComponentType } from 'react';
-import { recoverFromStaleChunk } from '@/src/utils/chunkRecovery';
+import { recoverFromStaleChunk } from '@/src/app/router/chunkRecovery';
 
 /**
  * `React.lazy` that survives a deploy.

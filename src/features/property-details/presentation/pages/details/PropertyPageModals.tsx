@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Property } from '@/src/shared/types';
-import { ImageEditorModal } from '@/src/components/property';
+import { ImageEditorModal } from '@/src/features/property-details/presentation/components/listing';
 import { PromotionModal } from '@/src/features/promotions';
 import ImageViewerModal from '../../components/ImageViewerModal';
 import FloorPlanViewerModal from '../../components/FloorPlanViewerModal';

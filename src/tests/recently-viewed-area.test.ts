@@ -10,7 +10,7 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
+import { useRecentlyViewed } from '@/src/shared/hooks/useRecentlyViewed';
 
 const STORAGE_KEY = 'balkan_recently_viewed';
 

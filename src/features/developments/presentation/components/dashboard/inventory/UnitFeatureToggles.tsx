@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { UNIT_FEATURES } from '../../../../domain/types';
 
 /** The "big terrace / duplex …" feature chips buyers filter on. */

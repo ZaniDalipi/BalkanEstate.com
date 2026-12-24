@@ -7,7 +7,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ElasticGallery, type ElasticGalleryItem } from '@/src/components/ui/elastic-gallery';
+import { ElasticGallery, type ElasticGalleryItem } from '@/src/features/home/presentation/components/effects/elastic-gallery';
 import { validateCityShowcase } from '@/src/shared/utils/validation';
 import { pickShowcaseCities } from '../domain/pickShowcaseCities';
 import type { ShowcaseCity } from '../data/cityShowcaseApi';

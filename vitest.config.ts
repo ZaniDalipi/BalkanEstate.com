@@ -36,11 +36,8 @@ export default defineConfig({
     alias: {
       '@/shared': path.resolve(__dirname, 'src/shared'),
       '@/features': path.resolve(__dirname, 'src/features'),
-      '@/hooks': path.resolve(__dirname, 'src/hooks'),
-      '@/lib': path.resolve(__dirname, 'src/lib'),
       '@/app': path.resolve(__dirname, 'src/app'),
       '@/i18n': path.resolve(__dirname, 'src/i18n'),
-      '@/context': path.resolve(__dirname, 'context'),
       '@': path.resolve(__dirname, '.'),
     },
   },

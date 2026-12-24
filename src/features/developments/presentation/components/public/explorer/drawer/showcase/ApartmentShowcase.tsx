@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { PublicUnit } from '../../../../../../domain/types';
 import { FRAME_DRIVEN } from '../../../motion/frameDriven';
 import { DIVE_PAPER } from '../../dive/diveStyle';

@@ -35,7 +35,7 @@ vi.mock('@/src/infrastructure/api', () => ({
     return Promise.resolve(h.hubs[url.split('/').pop() as string]);
   },
 }));
-vi.mock('@/src/components/marketing', () => ({ trackEvent: h.track }));
+vi.mock('@/src/shared/components/marketing', () => ({ trackEvent: h.track }));
 vi.mock('framer-motion', async (importOriginal) => ({ ...(await importOriginal<typeof import('framer-motion')>()), useReducedMotion: () => h.reduce }));
 
 import BalkanExplorerSection from '../presentation/components/BalkanExplorerSection';

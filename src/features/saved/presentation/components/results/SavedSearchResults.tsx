@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import ListingCardsSkeleton from '@/src/components/property/ListingCardsSkeleton';
+import ListingCardsSkeleton from '@/src/shared/components/property/ListingCardsSkeleton';
 import { PropertyCard } from '@/src/features/property-details';
 import { openSavedSearch } from '@/src/features/search';
 import type { SavedSearch } from '@/src/shared/types/models';

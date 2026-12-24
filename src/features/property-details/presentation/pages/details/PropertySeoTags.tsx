@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { propertySeoText } from '../../../domain/propertySeo';
 import type { Message } from '../../../domain/message';
 

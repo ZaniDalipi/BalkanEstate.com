@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import type { FollowFilters } from '../../../../domain/types';
 import { FOLLOW_PREF_KEYS } from '../../../../domain/followForm';
 import { NumRange } from './NumRange';

@@ -24,7 +24,7 @@ const render = (ui: React.ReactElement) => rtlRender(ui, { wrapper: WithQueryCli
 
 
 const h = vi.hoisted(() => ({ redirect: vi.fn((_url: string): string | null => null) }));
-vi.mock('@/src/utils/security', async (orig) => ({ ...(await orig<object>()), validatePaymentRedirectUrl: h.redirect }));
+vi.mock('@/src/shared/utils/security', async (orig) => ({ ...(await orig<object>()), validatePaymentRedirectUrl: h.redirect }));
 
 type Call = { method: string; path: string; body: unknown };
 let calls: Call[] = [];

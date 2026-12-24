@@ -6,7 +6,7 @@ import type { Property } from '@/src/shared/types/models';
 import { outOfAreaFallback, OUT_OF_AREA_RADIUS_KM } from '@/src/features/search/domain/outOfArea';
 import { listInView } from '@/src/features/search/presentation/listInView';
 import { validateActivePromotion } from '@/shared/utils/validation';
-import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
+import OutOfAreaBanner from '@/src/features/search/presentation/components/results/OutOfAreaBanner';
 
 /**
  * Searching a place with no listings in it ("Budva").

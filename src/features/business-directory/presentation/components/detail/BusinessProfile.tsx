@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { API_URL } from '@/src/infrastructure/api/config';
 import Footer from '@/src/shared/components/layout/Footer';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { useNow } from '../../hooks/useNow';
 import { useScrolledPast } from '../../hooks/useScrolledPast';

@@ -12,7 +12,7 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import { PropertyGallery } from '@/src/components/property/PropertyGallery';
+import { PropertyGallery } from '@/src/features/property-details/presentation/components/listing/PropertyGallery';
 import { GALLERY_WIDTHS } from '@/src/infrastructure/media/galleryImages';
 import { snapImageWidth } from '@/src/infrastructure/media/mediaConfig';
 import type { Property } from '@/src/shared/types/models';

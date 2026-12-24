@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { useAuditLog, type AuditFamily } from '../../../hooks/useAuditLog';
 import { EmptyState, ErrorState, LoadingState, SkeletonList } from '../../shared/States';
 import { ActivityEntryRow } from './ActivityEntryRow';

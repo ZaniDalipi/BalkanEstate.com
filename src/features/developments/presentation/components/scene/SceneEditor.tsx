@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Hotspot, HotspotLinkType, Scene, SceneTargetType } from '../../../domain/types';
 import { usePolygonEditor } from '../../hooks/usePolygonEditor';
 import { EditorCanvas } from './editor/EditorCanvas';

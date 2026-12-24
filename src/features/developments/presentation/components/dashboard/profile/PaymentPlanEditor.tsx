@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Development } from '../../../../domain/types';
 import { PROFILE_LIMITS, paymentTotal, validatePaymentPlan, type PaymentStepRow } from '../../../../domain/validation/residenceProfileValidation';
 import { ProfileCard } from './ProfileCard';

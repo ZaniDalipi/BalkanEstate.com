@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { StructureDeleteImpact, StructureKind } from '../../../../data/developmentsApi';
 import { useStructureActions } from '../../../hooks/useStructureActions';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';

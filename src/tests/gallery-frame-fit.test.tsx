@@ -13,7 +13,7 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
-import { PropertyGallery } from '@/src/components/property/PropertyGallery';
+import { PropertyGallery } from '@/src/features/property-details/presentation/components/listing/PropertyGallery';
 import { coveredFraction, shouldCoverFrame, MIN_VISIBLE_ON_COVER } from '@/src/infrastructure/media/galleryImages';
 import type { Property } from '@/src/shared/types/models';
 

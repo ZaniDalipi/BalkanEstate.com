@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useMediaQuery } from '@/src/hooks/useMediaQuery';
+import { useMediaQuery } from '@/src/shared/hooks/useMediaQuery';
 import type { Hotspot } from '../../../../domain/types';
 import { FLY_MS } from '../../../hooks/usePanZoom';
 import { polygonBounds, toPolygon, type Bounds, type Point } from '@/src/shared/geo/polygonGeometry';

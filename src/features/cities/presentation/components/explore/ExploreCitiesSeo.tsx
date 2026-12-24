@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import type { CityMarketData } from '@/src/shared/types';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 
 /** The page's meta tags and the ItemList schema of the first 15 cities shown. */
 const ExploreCitiesSeo: React.FC<{ cityCount: number; countryCount: number; shown: CityMarketData[] }> = ({

@@ -34,7 +34,7 @@ vi.mock('@/src/app/providers/AppContext', () => ({
   }),
 }));
 vi.mock('@/src/features/properties/presentation/hooks/useProperty', () => ({ useProperty: () => ({ property: null }) }));
-vi.mock('@/src/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
+vi.mock('@/src/shared/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
 
 const PLAN = { url: 'https://media.test/plan.png', width: 1200, height: 900 };
 const detail = (over: Partial<PublicUnitDetail['unit']> = {}): PublicUnitDetail => ({

@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import type { Property } from '@/src/shared/types';
 import { loadListings, useRealtimeProperties, useProperty } from '@/src/features/properties';
 import { useTrackView } from '@/src/features/analytics';
-import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
+import { useRecentlyViewed } from '@/src/shared/hooks/useRecentlyViewed';
 import { paths } from '@/src/app/router/paths';
 import { navigate } from '@/src/app/router/navigation';
 

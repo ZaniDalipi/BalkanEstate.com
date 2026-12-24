@@ -14,7 +14,7 @@ import {
 } from '@/app/navigation/sidebarNavigation';
 import { createLogger } from '../../infrastructure/monitoring/logger';
 import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '../../shared/icons';
-import LanguageSwitcher from '../../components/LanguageSwitcher';
+import LanguageSwitcher from '../../shared/components/layout/LanguageSwitcher';
 import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { useHintsStore } from '@/src/features/hints';
 import { updateSearchPageState } from '@/src/features/search';

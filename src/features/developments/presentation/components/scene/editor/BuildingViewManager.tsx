@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, ImageUp, Plus, Settings2, Trash2 } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Scene, SceneTargetType } from '../../../../domain/types';
 import { ViewUploadForm } from './ViewUploadForm';
 import { ViewSettingsForm } from './ViewSettingsForm';

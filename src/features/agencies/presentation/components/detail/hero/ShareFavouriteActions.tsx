@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SocialShare } from '@/src/components/marketing/SocialShare';
+import { SocialShare } from '@/src/shared/components/marketing/SocialShare';
 import type { AgencyDetail } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
+import { OutOfAreaBanner } from '@/src/features/search';
 import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/features/property-details';
 import { interleaveInFeedAds } from '@/src/features/promo';
 import { LIST_PAGE_SIZE as ITEMS_PER_PAGE } from '@/src/features/search';

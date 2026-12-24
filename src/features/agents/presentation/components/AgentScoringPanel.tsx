@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SCORING_METRIC_DEFS, MAX_SCORE } from '../../domain/agentScoring';
 import { ChevronDownIcon } from '@/src/shared/icons';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { SoftIconName } from '@/src/shared/illustrations';
 

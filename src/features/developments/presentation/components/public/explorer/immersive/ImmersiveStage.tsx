@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { BuildingChips } from '../BuildingChips';
 import { ExplorerCanvas } from '../ExplorerCanvas';
 import { ExplorerLegend } from '../ExplorerLegend';

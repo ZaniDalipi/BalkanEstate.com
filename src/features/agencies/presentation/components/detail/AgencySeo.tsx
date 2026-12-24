@@ -1,5 +1,5 @@
 import React from 'react';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import type { AgencyDetail } from '../../../domain/agencyTypes';
 import { useAgencyT } from '../../hooks/detail/useAgencyT';
 

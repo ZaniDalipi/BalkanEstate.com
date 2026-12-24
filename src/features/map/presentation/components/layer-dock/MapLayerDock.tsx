@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import MacOSDock from '@/src/components/ui/mac-os-dock';
-import { useShortLandscape } from '@/src/hooks/useMediaQuery';
+import MacOSDock from '@/src/features/map/presentation/components/dock/mac-os-dock';
+import { useShortLandscape } from '@/src/shared/hooks/useMediaQuery';
 import type { ClimateRiskType } from '../googleMapConstants';
 import ClimateRiskMenu from './ClimateRiskMenu';
 import { useLayerDockItems, type LayerId } from './useLayerDockItems';

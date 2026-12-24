@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMediaQuery } from '@/src/hooks/useMediaQuery';
+import { useMediaQuery } from '@/src/shared/hooks/useMediaQuery';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { useDevelopmentStructure } from '../../../hooks/useDevelopment';
 import { useInventoryQuery } from '../../../hooks/useInventoryQuery';

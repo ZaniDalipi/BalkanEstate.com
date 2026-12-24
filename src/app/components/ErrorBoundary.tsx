@@ -4,7 +4,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { captureError, addBreadcrumb } from '@/src/infrastructure/monitoring/sentry';
-import { isChunkLoadError, recoverFromStaleChunk } from '@/src/utils/chunkRecovery';
+import { isChunkLoadError, recoverFromStaleChunk } from '@/src/app/router/chunkRecovery';
 
 interface Props {
   children: ReactNode;

@@ -65,14 +65,14 @@ vi.mock('@/src/shared/components/classic/Toast', () => ({
   default: ({ show, message, onClose }: { show: boolean; message: string; onClose: () => void }) =>
     show ? <div role="status">{message}<button onClick={onClose}>close-toast</button></div> : null,
 }));
-vi.mock('@/src/components/seo', () => ({
+vi.mock('@/src/shared/components/seo', () => ({
   SEO: (p: { title: string; description: string; canonical: string; noindex: boolean }) => (
     <meta data-testid="seo" data-title={p.title} data-description={p.description} data-canonical={p.canonical} data-noindex={String(p.noindex)} />
   ),
 }));
 vi.mock('react-helmet-async', () => ({ Helmet: ({ children }: { children: React.ReactNode }) => <div data-testid="helmet">{children}</div> }));
 vi.mock('@/src/shared/components/avatar/DefaultAvatar', () => ({ default: () => null }));
-vi.mock('@/src/components/ui/LiquidGlassSwitch', () => ({
+vi.mock('@/src/shared/components/ui/LiquidGlassSwitch', () => ({
   LiquidGlassSwitch: ({ options, value, onChange }: { options: Array<{ value: string; label: string }>; value: string; onChange: (v: string) => void }) => (
     <div>{options.map(o => <button key={o.value} aria-pressed={o.value === value} onClick={() => onChange(o.value)}>{o.label}</button>)}</div>
   ),

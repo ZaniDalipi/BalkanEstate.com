@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { relatedArticles } from '../../domain/articleQuery';

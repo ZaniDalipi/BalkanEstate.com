@@ -25,8 +25,8 @@ vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn() }));
 
 // Photos never finish loading in jsdom; each test decides how a load ends.
 const loadTextureImage = vi.fn((_src: string) => new Promise<HTMLImageElement>(() => {}));
-vi.mock('@/src/components/ui/morph-gallery/morphGl', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/src/components/ui/morph-gallery/morphGl')>();
+vi.mock('@/src/features/property-details/presentation/components/morph-gallery/morphGl', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/src/features/property-details/presentation/components/morph-gallery/morphGl')>();
   return { ...actual, loadTextureImage: (src: string) => loadTextureImage(src) };
 });
 

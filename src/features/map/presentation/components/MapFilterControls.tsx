@@ -11,7 +11,7 @@ import SunPositionControl from './SunPositionControl';
 import SunArcAnimation, { type Season } from './SunArcAnimation';
 import MapOptionsPanel, { MapOptionType, ClimateRiskType } from './MapOptionsPanel';
 import { ClimateRiskLegend } from './ClimateRiskLayer';
-import { Legend } from '@/src/components/map/MapPropertyMarker';
+import { Legend } from '@/src/features/map/presentation/components/markers/MapPropertyMarker';
 import { TILE_LAYERS, type TileLayerType } from './useMapComponent';
 import { SoftIcon } from '@/src/shared/illustrations';
 

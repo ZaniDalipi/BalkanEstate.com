@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link2, Unlink } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import type { DashboardUnit } from '../../../../domain/types';
 
 interface LinkedUnitRowProps {

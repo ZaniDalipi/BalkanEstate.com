@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Typewriter } from '@/src/components/ui/typewriter';
+import { Typewriter } from '@/src/features/home/presentation/components/effects/typewriter';
 
 /** The heading with its typed word, and the subtitle (with the live listing count once known). */
 const HeroTitle: React.FC<{ propertyCount: number | undefined }> = ({ propertyCount }) => {

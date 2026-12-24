@@ -1,5 +1,5 @@
 import React from 'react';
-import PropertyImage from '@/src/components/ui/PropertyImage';
+import PropertyImage from '@/src/shared/components/ui/PropertyImage';
 import type { useAutoplayCarousel } from './useAutoplayCarousel';
 
 // Chevron Icons

@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImagePlus, Upload } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { SCENE_VIEW_DIRECTIONS, type Scene, type SceneTargetType, type SceneViewDirection } from '../../../../domain/types';
 import { useSceneMutations } from '../../../hooks/useScenes';
 import { ACCEPTED_IMAGE_TYPES, uniqueViewKey } from './imageFile';

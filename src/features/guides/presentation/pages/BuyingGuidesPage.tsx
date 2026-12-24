@@ -4,7 +4,7 @@ import { findCountryGuide } from '../../data/countryGuides';
 import GuidesIndex from '../components/GuidesIndex';
 import CountryGuideView from '../components/CountryGuideView';
 
-const NotFoundPage = lazy(() => import('@/src/components/ui/not-found-2').then(m => ({ default: m.NotFound })));
+const NotFoundPage = lazy(() => import('@/src/shared/components/ui/not-found-2').then(m => ({ default: m.NotFound })));
 
 /**
  * `/guides` — the index of country buying guides — and `/guides/:country`,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import type { PricingT } from '../shared/pricingT';
 
 /** The catalogue failed to load: the message and a reload. */

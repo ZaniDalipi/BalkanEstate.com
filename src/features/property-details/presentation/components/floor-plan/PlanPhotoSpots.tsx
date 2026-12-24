@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { PropertyImage } from '@/src/shared/types/models';
 import { spotFloor } from '@/shared/utils/floorplans';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { PhotoSpotSquare } from '@/src/components/property/PhotoSpotMarker';
+import { PhotoSpotSquare } from '@/src/shared/components/property/PhotoSpotMarker';
 
 interface Props {
   photos: PropertyImage[];

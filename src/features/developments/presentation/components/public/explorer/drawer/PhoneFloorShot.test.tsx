@@ -29,7 +29,7 @@ vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: false, savedHomes: [], comparisonList: [], currentUser: null }, dispatch: vi.fn(), toggleSavedHome: vi.fn() }),
 }));
 vi.mock('@/src/features/properties/presentation/hooks/useProperty', () => ({ useProperty: () => ({ property: null }) }));
-vi.mock('@/src/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
+vi.mock('@/src/shared/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
 
 const floorView: PublicSceneView = {
   viewKey: 'ground', viewDirection: 'custom', sortOrder: 0, imageUrl: 'https://media.test/ground.jpg', imageWidth: 1600, imageHeight: 900,

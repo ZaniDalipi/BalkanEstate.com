@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PAYMENT_METHODS, PRICE_RANGES, type PriceRange } from '@/src/shared/types/businessListing.types';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import type { ListingFields } from '../../hooks/useListingFields';
 import { SECTION_CARD, SECTION_TITLE } from './formStyles';
 

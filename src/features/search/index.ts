@@ -7,6 +7,7 @@
 export { frameSearchTarget } from './domain/frameSearch';
 export { useFeatureMatches } from './presentation/hooks/useFeatureMatches';
 export type { OutOfAreaKind } from './domain/outOfArea';
+export { default as OutOfAreaBanner } from './presentation/components/results/OutOfAreaBanner';
 export { default as ListCollapseTab } from './presentation/components/splitView/ListCollapseTab';
 export { default as MapSearchDock } from './presentation/components/splitView/MapSearchDock';
 export { default as QuickFilterBar } from './presentation/components/quickFilters/QuickFilterBar';

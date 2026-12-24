@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { planIconName } from '../shared/planIcon';
 import { daysLeft, offerColorPreset } from '../../../domain/offerColors';

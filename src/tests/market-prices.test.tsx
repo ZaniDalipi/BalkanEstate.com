@@ -18,7 +18,7 @@ vi.mock('@/src/infrastructure/api', () => ({ apiRequest: (...args: unknown[]) =>
 vi.mock('@/src/features/market-pages/presentation/hooks/useMarketText', () => ({
   useMarketText: () => ({ t: marketTranslator('en'), lang: 'en' }),
 }));
-vi.mock('@/src/components/seo', () => ({ SEO: (props: Record<string, unknown>) => { seo(props); return null; } }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: (props: Record<string, unknown>) => { seo(props); return null; } }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 
 import PriceTablePage from '@/src/features/market-pages/presentation/pages/PriceTablePage';

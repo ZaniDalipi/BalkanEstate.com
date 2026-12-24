@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { tapHaptic } from '@/shared/utils/haptics';
 import type { ClimateRiskType } from '../../googleMapConstants';
-import XmarkIcon from '@/src/components/ui/XmarkIcon';
+import XmarkIcon from '@/src/features/map/presentation/components/XmarkIcon';
 import { CLIMATE_RISK_ICONS } from '../../layer-dock/ClimateRiskMenu';
 import { CLIMATE_RISKS, CLIMATE_RISK_FALLBACK, climateRiskLabelKey, isClimateRisk } from '../../../../domain/climateRisk';
 

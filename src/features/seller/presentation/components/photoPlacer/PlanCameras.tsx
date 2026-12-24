@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { spotFloor } from '@/shared/utils/floorplans';
-import PhotoSpotMarker, { PHOTO_SPOT_SIZE } from '@/src/components/property/PhotoSpotMarker';
+import PhotoSpotMarker, { PHOTO_SPOT_SIZE } from '@/src/shared/components/property/PhotoSpotMarker';
 import { handleOffset, type Spots } from '@/src/features/seller/domain/photoPlacer';
 import type { FloorplanSpot } from '@/src/shared/types/models';
 import type { PlanPointer } from '../../hooks/photoPlacer/usePlanPointer';

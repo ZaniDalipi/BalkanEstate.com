@@ -8,8 +8,8 @@ import PropertyAddressLabels from './PropertyAddressLabels';
 import MeasurementTool from './MeasurementTool';
 import ClimateRiskLayer from './ClimateRiskLayer';
 import { ClimateRiskType } from './MapOptionsPanel';
-import { Markers, HighlightedPropertyMarkers } from '@/src/components/map/MapPropertyMarker';
-import { MapAgentAvatarInner } from '@/src/components/map/MapAgentAvatar';
+import { Markers, HighlightedPropertyMarkers } from '@/src/features/map/presentation/components/markers/MapPropertyMarker';
+import { MapAgentAvatarInner } from '@/src/features/map/presentation/components/markers/MapAgentAvatar';
 import { TileLayerType } from './useMapComponent';
 import UserLocationMarker from './UserLocationMarker';
 

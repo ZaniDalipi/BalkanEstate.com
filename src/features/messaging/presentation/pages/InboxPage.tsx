@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { useLoadedListings, useLoadingListings } from '@/src/features/properties';
 import { useActiveConversationId, useConversations } from '../state/conversationsStore';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { inboxState } from '../../domain/inboxLayout';
 import ConversationList from '../list/ConversationList';
 import ConversationView from '../conversation/ConversationView';

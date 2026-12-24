@@ -159,7 +159,7 @@ const resolveSpec = (spec, fromFile) => {
   if (spec.startsWith('@/')) {
     const rest = spec.slice(2);
     // Same order as vite.config.ts: src/ aliases first, then the repo root.
-    const srcAliases = ['shared', 'features', 'hooks', 'lib', 'app', 'i18n'];
+    const srcAliases = ['shared', 'features', 'app', 'i18n'];
     if (srcAliases.includes(rest.split('/')[0])) return resolveFile(join(ROOT, 'src', rest));
     return resolveFile(join(ROOT, rest));
   }
@@ -170,6 +170,17 @@ const resolveSpec = (spec, fromFile) => {
 
 const problems = [];
 const allFiles = SCAN.flatMap(p => walk(p));
+
+/**
+ * Folders retired in Phase 3: the old root folders and the unlayered src/ folders
+ * (components, hooks, context, utils, lib). No code may live in them again.
+ */
+const RETIRED_DIRS = [...LEGACY_ROOTS, 'src/components', 'src/hooks', 'src/context', 'src/utils', 'src/lib'];
+for (const dir of RETIRED_DIRS) {
+  for (const file of walk(dir)) {
+    problems.push(`[retired] ${rel(file)}: ${dir}/ is retired; put it in a feature, src/shared, src/app or src/infrastructure`);
+  }
+}
 
 for (const mod of MODULES) {
   const inModule = abs => rel(abs).startsWith(mod.root + '/');

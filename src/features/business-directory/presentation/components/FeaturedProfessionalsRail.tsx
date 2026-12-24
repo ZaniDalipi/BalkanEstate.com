@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import TeamLanyardRail from '@/src/components/ui/team-lanyard-rail';
+import TeamLanyardRail from '@/src/features/business-directory/presentation/components/lanyard/team-lanyard-rail';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { localizePath, navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

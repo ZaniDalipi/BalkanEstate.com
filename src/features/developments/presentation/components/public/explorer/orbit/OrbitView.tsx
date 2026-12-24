@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { FRAME_DRIVEN } from '../../motion/frameDriven';
 import { FADE, type SceneMove } from './sceneMove';
 

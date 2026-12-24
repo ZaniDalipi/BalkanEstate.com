@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link2 } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { DashboardUnit } from '../../../../domain/types';
 import { useExtraUnits } from '../../../hooks/useExtraUnits';
 import { isExtraUnit } from '../../../../domain/unitCompanions';

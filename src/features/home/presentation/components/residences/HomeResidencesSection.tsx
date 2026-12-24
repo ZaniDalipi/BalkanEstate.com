@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
-import { StickyStackSlot } from '@/src/components/ui/StickyStackSlot';
+import { StickyStackSlot } from '@/src/features/home/presentation/components/effects/StickyStackSlot';
 import { usePublicDevelopments } from '@/src/features/developments';
 import { HomeSectionHeader } from '../HomeSectionHeader';
 import { ResidenceStackCard } from './ResidenceStackCard';

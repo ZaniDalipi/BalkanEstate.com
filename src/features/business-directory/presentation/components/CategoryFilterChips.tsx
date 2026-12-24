@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import ChipScroller from '@/src/components/ui/ChipScroller';
+import ChipScroller from '@/src/shared/components/ui/ChipScroller';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useBusinessCategories } from '../hooks/useBusinessCategories';
 import { categoryChoices } from '../../domain/categoryChoices';

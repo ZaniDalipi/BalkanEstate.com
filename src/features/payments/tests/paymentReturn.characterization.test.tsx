@@ -18,7 +18,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { trackEvent } from '@/src/components/marketing/Analytics';
+import { trackEvent } from '@/src/shared/components/marketing/Analytics';
 import PaymentSuccess from '@/src/features/payments/PaymentSuccess.page';
 import PaymentCancel from '@/src/features/payments/PaymentCancel.page';
 // The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
@@ -48,7 +48,7 @@ vi.mock('@/src/infrastructure/api/payloadEncryption', async (orig) => ({
   encryptSensitiveFields: async (body: Record<string, unknown>) => body,
   generateResponseKey: async () => null,
 }));
-vi.mock('@/src/components/marketing/Analytics', () => ({ trackEvent: vi.fn(), trackEcommerce: { subscribe: vi.fn() } }));
+vi.mock('@/src/shared/components/marketing/Analytics', () => ({ trackEvent: vi.fn(), trackEcommerce: { subscribe: vi.fn() } }));
 
 type Sent = { method: string; path: string; body: unknown };
 let sent: Sent[] = [];

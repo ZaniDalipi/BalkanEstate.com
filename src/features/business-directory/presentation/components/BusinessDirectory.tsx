@@ -5,7 +5,7 @@ import Footer from '@/src/shared/components/layout/Footer';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { AdSlot } from '@/src/features/promo';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';

@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { GripVertical, X } from 'lucide-react';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { arrowStep } from './dragOrder';
 
 interface UnitGalleryTileProps {

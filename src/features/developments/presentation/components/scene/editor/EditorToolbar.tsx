@@ -14,7 +14,7 @@ import {
   Tag,
   Undo2,
 } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { EditorTool, PolygonEditor } from '../../../hooks/usePolygonEditor';
 
 interface EditorToolbarProps {

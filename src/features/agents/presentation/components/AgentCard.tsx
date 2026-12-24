@@ -9,7 +9,7 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import { formatPrice } from '@/src/shared/utils/currency';
 import { slugify } from '@/src/shared/utils/slug';
 import { getPublicAgency } from '@/src/features/agencies';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { calcScore, getAchievementBadge, MAX_SCORE } from '../../domain/agentScoring';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { IGNORE, IMPORT_FIELDS, type ColumnTarget } from '../../../../../domain/csvImport';
 import { fieldLabel } from './fieldLabels';
 

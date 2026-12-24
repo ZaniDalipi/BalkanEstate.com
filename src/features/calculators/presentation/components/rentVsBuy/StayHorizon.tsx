@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import TouchSlider, { TONE_GOOD, TONE_WARN } from '@/src/components/ui/TouchSlider';
+import TouchSlider, { TONE_GOOD, TONE_WARN } from '@/src/features/calculators/presentation/components/TouchSlider';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Verdict } from '../../../domain/rentVsBuy';
 

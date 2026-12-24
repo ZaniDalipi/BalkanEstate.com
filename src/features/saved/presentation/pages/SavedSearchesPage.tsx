@@ -4,7 +4,7 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import Footer from '@/src/shared/components/layout/Footer';
 import { FeaturedAgencies } from '@/src/features/agencies';
 import SavedSearchesHeroBanner from '@/src/features/saved/presentation/components/SavedSearchesHeroBanner';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { exampleSearch } from '../../domain/exampleSearch';
 import { canUseSearchAlerts } from '../../domain/searchAlerts';
 import { sortedSearches as sortSearches, type SearchSort } from '../../domain/savedSearches';

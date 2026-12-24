@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { AnimatedNumber } from '@/src/components/ui/Animations';
+import { AnimatedNumber } from '@/src/shared/components/ui/Animations';
 import type { BusinessListingsResponse } from '@/src/shared/types/businessListing.types';
 import DirectorySearchBox, { type DirectorySearchBoxProps } from './DirectorySearchBox';
 

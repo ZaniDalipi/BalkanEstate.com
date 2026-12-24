@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { SearchPlusIcon } from '@/src/shared/icons';
-import XmarkIcon from '@/src/components/ui/XmarkIcon';
+import XmarkIcon from '@/src/features/map/presentation/components/XmarkIcon';
 
 interface MobileDrawnAreaBarProps {
   isAuthenticated: boolean;

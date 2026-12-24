@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { EXPLORER_COUNTRIES, findExplorerCountry } from '../../domain/explorerCountries';
 import { explorerSearchPath } from '../explorerSearchPath';
 import { FULL_VIEW, WIDE_ASPECT, WIDE_VIEW, boundsToRect, focusView } from '../../domain/mapProjection';
-import { useMediaQuery } from '@/src/hooks/useMediaQuery';
+import { useMediaQuery } from '@/src/shared/hooks/useMediaQuery';
 import type { ExplorerFilters } from '../../domain/explorerTypes';
 import { useCountryStatistics } from './useCountryStatistics';
 import { useExplorerAnalytics } from './useExplorerAnalytics';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import { SECTION_CARD, SECTION_TITLE } from './formStyles';
 
 /** Edit form only: whether the listing shows in the directory. */

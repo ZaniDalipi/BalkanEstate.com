@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import { ChevronsUpDown } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 
 export interface SelectOption {
   value: string;

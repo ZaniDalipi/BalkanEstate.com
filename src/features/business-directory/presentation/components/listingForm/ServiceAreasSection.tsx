@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import type { ListingFields } from '../../hooks/useListingFields';
 import { ADD_BUTTON, SECTION_CARD, SECTION_TITLE } from './formStyles';
 

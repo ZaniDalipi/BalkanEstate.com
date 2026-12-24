@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bell, BellOff } from 'lucide-react';
 import { useAppContext } from '@/src/app/providers/AppContext';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { useFollow, useFollowAfterSignIn } from '../../hooks';
 import { DEFAULT_FOLLOW_PREFS } from '../../../domain/followForm';
 import { GLASS_CARD } from './story/glassButtons';

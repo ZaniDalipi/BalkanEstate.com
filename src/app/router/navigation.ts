@@ -14,7 +14,7 @@
  */
 
 import type { DataRouter } from 'react-router-dom';
-import { buildLocalizedPath, getCurrentLanguageFromUrl, parseLanguageFromPath } from '@/src/utils/languageRouting';
+import { buildLocalizedPath, getCurrentLanguageFromUrl, parseLanguageFromPath } from '@/src/shared/utils/languageRouting';
 import type { LanguageCode } from '@/src/i18n';
 import { canNavigateBack, setNavigationDirection, type NavigationDirection } from '@/src/app/navigation/navHistory';
 

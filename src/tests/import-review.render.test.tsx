@@ -21,10 +21,10 @@ vi.mock('react-i18next', () => ({
 
 // The shared listing components are covered by their own tests; stubs keep
 // this suite on what the review adds — which values reach them.
-vi.mock('@/src/components/property', () => ({
-    PropertyGallery: () => <div data-testid="gallery" />,
-    PropertyPhotos: () => <div data-testid="photos" />,
-    PropertyMapLink: () => null,
+vi.mock('@/src/features/property-details/presentation/components/listing/PropertyGallery', () => ({ PropertyGallery: () => <div data-testid="gallery" /> }));
+vi.mock('@/src/features/property-details/presentation/components/listing/PropertyPhotos', () => ({ PropertyPhotos: () => <div data-testid="photos" /> }));
+vi.mock('@/src/features/property-details/presentation/components/listing/PropertyMapLink', () => ({ PropertyMapLink: () => null }));
+vi.mock('@/src/features/property-details/presentation/components/listing/PropertyInfo', () => ({
     PropertyInfo: ({ property }: { property: { title?: string; city?: string; price: number } }) => (
         <div data-testid="listing">{`${property.title} | ${property.city} | ${property.price}`}</div>
     ),

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import { SoftIcon } from '@/src/shared/illustrations';
 import DurationPills from '../shared/DurationPills';
 import ListingPickerPanel from '../shared/ListingPickerPanel';

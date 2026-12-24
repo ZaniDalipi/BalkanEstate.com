@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import type { DockApp } from '@/src/components/ui/mac-os-dock';
+import type { DockApp } from '@/src/features/map/presentation/components/dock/mac-os-dock';
 
 export type LayerId = 'climate' | 'premium' | '3d' | 'poi' | 'measure' | 'terrain' | 'cadastre' | 'legend';
 

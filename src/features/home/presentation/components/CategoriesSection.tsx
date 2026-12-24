@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ScrollAssemble, ScrollAssembleItem } from '@/src/components/ui/scroll-assemble';
+import { ScrollAssemble, ScrollAssembleItem } from '@/src/features/home/presentation/components/effects/scroll-assemble';
 import { CategoryPicture } from '@/src/shared/illustrations';
 
 interface CategoryTile {

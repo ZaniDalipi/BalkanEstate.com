@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { trackEvent } from '@/src/components/marketing';
+import { trackEvent } from '@/src/shared/components/marketing';
 import { safeEventProps, type ValuationEvent } from '../../domain/analyticsEvents';
 
 /** Tracks a funnel event with only coarse, non-identifying properties. */

@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { viewPictureSources } from './orbit/viewSources';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { DARK_SHIMMER } from './StagePlaceholder';
 
 interface ViewPictureProps {

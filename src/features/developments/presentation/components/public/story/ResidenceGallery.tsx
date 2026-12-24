@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Images } from 'lucide-react';
 import { imageSrcSet, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { ResidencePhotoViewer } from '../gallery/ResidencePhotoViewer';
 import { ACCENT } from './AccentTitle';
 import { Reveal } from './Reveal';

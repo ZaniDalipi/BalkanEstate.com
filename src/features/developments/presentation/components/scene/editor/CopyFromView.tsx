@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Layers } from 'lucide-react';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { MAX_HOTSPOTS_PER_SCENE, type Scene } from '../../../../domain/types';
 import { useScenes } from '../../../hooks/useScenes';
 import type { PolygonEditor } from '../../../hooks/usePolygonEditor';

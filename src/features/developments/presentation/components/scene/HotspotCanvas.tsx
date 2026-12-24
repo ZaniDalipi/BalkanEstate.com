@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Hotspot, HotspotShape } from '../../../domain/types';
 
 export type Tool = 'select' | 'rect' | 'polygon';

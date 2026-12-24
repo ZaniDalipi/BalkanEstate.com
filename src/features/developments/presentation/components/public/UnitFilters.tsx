@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { PublicUnit } from '../../../domain/types';
 import { EMPTY_CRITERIA, hasActiveCriteria, toggleIn, type UnitCriteria } from '../../../domain/unitFilters';
 import { formatPrice } from '../../../domain/format';

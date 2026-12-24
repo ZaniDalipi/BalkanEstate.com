@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 
 /** Card-shaped placeholders while the cities load. */
 export const ExploreCitiesSkeleton: React.FC = () => {

@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { SHORT_LANDSCAPE_QUERY } from '@/src/hooks/useMediaQuery';
+import { SHORT_LANDSCAPE_QUERY } from '@/src/shared/hooks/useMediaQuery';
 
 describe('SHORT_LANDSCAPE_QUERY', () => {
     it('matches the landscape: Tailwind variant', () => {

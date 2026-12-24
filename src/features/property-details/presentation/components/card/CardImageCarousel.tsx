@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import PropertyImage from '@/src/components/ui/PropertyImage';
+import PropertyImage from '@/src/shared/components/ui/PropertyImage';
 import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS } from './cardImageSizes';
 import type { useCardCarousel } from './useCardCarousel';
 

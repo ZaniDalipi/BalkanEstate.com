@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MapIcon, Squares2x2Icon } from '@/src/shared/icons';
-import { LiquidGlassSwitch } from '@/src/components/ui/LiquidGlassSwitch';
+import { LiquidGlassSwitch } from '@/src/shared/components/ui/LiquidGlassSwitch';
 
 /** The floating List / Map switch on phones and tablets, with the "Tap Map" hint above it. */
 const ViewToggle: React.FC<{ view: 'list' | 'map'; showMapHint: boolean; onChange: (view: 'list' | 'map') => void }> = ({ view, showMapHint, onChange }) => {

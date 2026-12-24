@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Phone } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { telHref } from '../../../../../domain/builderLinks';
 
 /** "Prefer to talk? 📞 +389 …" — the sales number as a link beside the inquiry form. Nothing without a number. */

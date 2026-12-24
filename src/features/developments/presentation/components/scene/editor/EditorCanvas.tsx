@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Maximize, Minus, Plus } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Hotspot, HotspotLinkType, UnitAvailability } from '../../../../domain/types';
 import type { PolygonEditor } from '../../../hooks/usePolygonEditor';
 import { useEditorViewport } from '../../../hooks/useEditorViewport';

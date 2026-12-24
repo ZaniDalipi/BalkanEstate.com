@@ -55,15 +55,15 @@ vi.mock('@/src/features/properties', () => ({
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.nav.navigate, goBack: h.nav.goBack, localizePath: (p: string) => p }));
 vi.mock('@/src/app/router/AppLink', () => ({ AppLink: ({ children }: { children?: React.ReactNode }) => <a>{children}</a> }));
 vi.mock('@/src/features/analytics/presentation/hooks/useTrackView', () => ({ useTrackView: vi.fn() }));
-vi.mock('@/src/hooks/useRecentlyViewed', () => ({ useRecentlyViewed: () => ({ trackView: vi.fn() }) }));
+vi.mock('@/src/shared/hooks/useRecentlyViewed', () => ({ useRecentlyViewed: () => ({ trackView: vi.fn() }) }));
 vi.mock('@/src/shared/hooks/useNotification', () => ({ useNotification: () => ({ error: h.notify.error }) }));
-vi.mock('@/src/components/seo', () => ({
+vi.mock('@/src/shared/components/seo', () => ({
   SEO: (props: Props) => { h.seo.props = props; return null; },
   Breadcrumbs: () => null,
   generatePropertyBreadcrumbs: () => [],
 }));
-vi.mock('@/src/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
-vi.mock('@/src/components/property', () => ({
+vi.mock('@/src/shared/components/marketing/SocialShare', () => ({ SocialShare: () => null }));
+vi.mock('@/src/features/property-details/presentation/components/listing', () => ({
   ImageEditorModal: () => null,
   PropertyGallery: () => <div data-testid="gallery" />,
   PropertyInfo: () => null,
@@ -71,7 +71,7 @@ vi.mock('@/src/components/property', () => ({
   PropertyMapLink: () => null,
   NeighborhoodInsights: () => null,
 }));
-vi.mock('@/src/components/property/SimilarProperties', () => ({ default: () => null }));
+vi.mock('@/src/features/property-details/presentation/components/listing/SimilarProperties', () => ({ default: () => null }));
 vi.mock('@/src/features/agencies', () => ({ FeaturedAgencies: () => null }));
 vi.mock('@/src/features/rental', () => ({
   RentalTermsSection: () => null,

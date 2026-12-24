@@ -33,7 +33,7 @@ vi.mock('@/src/infrastructure/api/payloadEncryption', async (orig) => ({
   encryptSensitiveFields: async (body: Record<string, unknown>) => body,
   generateResponseKey: async () => null,
 }));
-vi.mock('@/src/components/marketing/Analytics', () => ({
+vi.mock('@/src/shared/components/marketing/Analytics', () => ({
   trackEvent: vi.fn(),
   trackEcommerce: { subscribe: vi.fn() },
 }));

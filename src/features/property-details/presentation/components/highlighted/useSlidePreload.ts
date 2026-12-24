@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getPropertyImageSources } from '@/src/components/ui/PropertyImage';
+import { getPropertyImageSources } from '@/src/shared/components/ui/PropertyImage';
 
 /**
  * Preload every slide up front. The card auto-advances through all photos (and lets the

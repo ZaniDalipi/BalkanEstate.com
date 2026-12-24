@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Lock } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import type { ResidenceBilling } from '../../../../domain/types';
 import { formatCharge } from '../../../../domain/format';
 import { extrasNeedPass } from '../../../../domain/residencePlanView';

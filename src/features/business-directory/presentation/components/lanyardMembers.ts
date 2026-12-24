@@ -1,4 +1,4 @@
-import type { LanyardMember } from '@/src/components/ui/team-lanyard-rail';
+import type { LanyardMember } from '@/src/features/business-directory/presentation/components/lanyard/team-lanyard-rail';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { toneIndex } from '../../domain/shareCardData';
 

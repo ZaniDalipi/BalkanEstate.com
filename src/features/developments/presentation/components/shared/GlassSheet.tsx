@@ -1,7 +1,7 @@
 import React, { useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from 'framer-motion';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { SheetCloseButton } from '../public/explorer/drawer/SheetCloseButton';

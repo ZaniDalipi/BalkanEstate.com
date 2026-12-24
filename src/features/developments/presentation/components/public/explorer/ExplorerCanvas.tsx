@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { useIsPresent } from 'framer-motion';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { DevelopmentBuilding, DevelopmentEntrance, Hotspot, PublicSceneView, PublicUnit } from '../../../../domain/types';
 import { usePanZoom } from '../../../hooks/usePanZoom';
 import { linkedHotspotIds } from '../../../../domain/unitCompanions';

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type React from 'react';
-import { useShortLandscape } from '@/src/hooks/useMediaQuery';
+import { useShortLandscape } from '@/src/shared/hooks/useMediaQuery';
 
 /**
  * The desktop column's folding on scroll.

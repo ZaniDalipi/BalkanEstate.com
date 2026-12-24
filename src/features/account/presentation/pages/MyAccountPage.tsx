@@ -4,7 +4,7 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import Footer from '@/src/shared/components/layout/Footer';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { usePendingImportCount } from '@/src/features/listing-sources';
 import { hasSellerTabs } from '../../domain/accountTabs';
 import AccountNav from './AccountNav';

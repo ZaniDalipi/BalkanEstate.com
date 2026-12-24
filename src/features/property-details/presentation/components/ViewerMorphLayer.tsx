@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { MorphStage, supportsWebGL } from '@/src/components/ui/morph-gallery';
+import { MorphStage, supportsWebGL } from '@/src/features/property-details/presentation/components/morph-gallery';
 import { getGallerySources, VIEWER_SIZES } from '@/src/infrastructure/media/galleryImages';
 
 interface ViewerMorphLayerProps {

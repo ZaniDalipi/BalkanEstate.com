@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { cn } from '@/src/lib/utils';
-import { useMediaQuery } from '@/src/hooks/useMediaQuery';
+import { cn } from '@/src/shared/utils/cn';
+import { useMediaQuery } from '@/src/shared/hooks/useMediaQuery';
 import { FRAME_DRIVEN } from '../../motion/frameDriven';
 import { DesktopBackdrop } from './DesktopBackdrop';
 import { detailsCardMotion } from './detailsCardMotion';

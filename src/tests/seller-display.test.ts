@@ -17,7 +17,7 @@ import {
   hasSellerName,
 } from '@/shared/utils/seller';
 import { validateSellerDisplayName } from '@/shared/utils/validation';
-import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
+import { useRecentlyViewed } from '@/src/shared/hooks/useRecentlyViewed';
 
 const LABELS = { agent: 'Agent', private: 'Private Seller' };
 

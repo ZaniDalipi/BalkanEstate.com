@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import LegalFooter from '../components/LegalFooter';
 import LegalPageHeader from '../components/LegalPageHeader';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 
 const TermsOfServicePage: React.FC = () => {
   const { t } = useTranslation(['legal', 'common']);

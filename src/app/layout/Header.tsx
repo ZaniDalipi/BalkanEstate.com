@@ -7,7 +7,7 @@ import { useAppContext } from '../providers/AppContext';
 import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { useShortLandscape } from '@/src/hooks/useMediaQuery';
+import { useShortLandscape } from '@/src/shared/hooks/useMediaQuery';
 import { useHideOnScroll } from '@/src/shared/hooks/useHideOnScroll';
 import { dialogActions } from '@/src/app/store/dialogsStore';
 

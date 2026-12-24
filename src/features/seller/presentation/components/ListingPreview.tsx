@@ -6,7 +6,7 @@ import {
     PropertyInfo,
     PropertyPhotos,
     PropertyMapLink,
-} from '@/src/components/property';
+} from '@/src/features/property-details';
 import { RentalTermsSection } from '@/src/features/rental';
 import { ImageViewerModal } from '@/src/features/property-details';
 import { FloorPlanViewerModal } from '@/src/features/property-details';

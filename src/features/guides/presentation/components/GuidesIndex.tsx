@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { paths } from '@/src/app/router/paths';
 import Footer from '@/src/shared/components/layout/Footer';
 import { AdSlot } from '@/src/features/promo';

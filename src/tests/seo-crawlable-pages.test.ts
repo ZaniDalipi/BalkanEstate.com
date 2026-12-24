@@ -12,7 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import { buildOgHtml, buildPropertyPage, isCrawler } from '@/functions/_og-utils';
 import { renderPage, buildHead, pageUrl } from '@/scripts/lib/page-shell.mjs';
-import { canonicalFor, stripLanguage } from '@/src/components/seo/SEO';
+import { canonicalFor, stripLanguage } from '@/src/shared/components/seo/SEO';
 
 const listing = {
   id: 'AbCdEfGh12345678',

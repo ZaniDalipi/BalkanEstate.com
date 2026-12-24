@@ -15,8 +15,8 @@ import {
   MapEvents,
   ZoomBasedTileSwitch,
   MapDrawEvents,
-} from '@/src/components/map/MapHelpers';
-import { HighlightedPropertiesProvider } from '@/src/context/HighlightedPropertiesContext';
+} from '@/src/features/map/presentation/components/markers/MapHelpers';
+import { HighlightedPropertiesProvider } from '@/src/features/map/presentation/context/HighlightedPropertiesContext';
 import { useMapComponent, USE_GOOGLE_MAPS, TILE_LAYERS, type MapComponentProps } from './useMapComponent';
 import MapPropertyMarkers from './MapPropertyMarkers';
 import ServerClusterMarkers from './ServerClusterMarkers';

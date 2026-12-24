@@ -24,7 +24,7 @@ import {
   OverlayView,
   OverlayViewF,
 } from '@react-google-maps/api';
-import { HighlightedPropertiesProvider } from '@/src/context/HighlightedPropertiesContext';
+import { HighlightedPropertiesProvider } from '@/src/features/map/presentation/context/HighlightedPropertiesContext';
 
 // Extracted hook, sub-components, and constants
 import { useGoogleMap, type GoogleMapComponentProps } from './useGoogleMap';

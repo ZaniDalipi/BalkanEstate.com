@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
+import ListingStatusToggle from '@/src/shared/components/ui/ListingStatusToggle';
 import { XMarkIcon } from '@/src/shared/icons';
 import { NavPicture } from '@/src/shared/illustrations';
 import VillaFilters from '../VillaFilters';

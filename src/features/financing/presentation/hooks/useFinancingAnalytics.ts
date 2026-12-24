@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { trackEvent } from '@/src/components/marketing';
+import { trackEvent } from '@/src/shared/components/marketing';
 
 export type FinancingEvent =
   | 'mortgage_calculator_opened'

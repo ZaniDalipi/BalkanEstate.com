@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ChevronsRight } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { PublicUnit } from '../../../../../domain/types';
 import { useUnitText } from '../useUnitText';
 import { FRAME_DRIVEN } from '../../motion/frameDriven';

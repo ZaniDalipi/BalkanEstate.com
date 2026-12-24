@@ -27,7 +27,7 @@ vi.mock('@/src/app/router/navigation', () => ({
   localizePath: (p: string) => p,
 }));
 vi.mock('@/shared/utils/pwa', () => ({ shouldOpenInNewTab: () => false }));
-vi.mock('@/src/components/ui/PropertyImage', () => ({
+vi.mock('@/src/shared/components/ui/PropertyImage', () => ({
   default: ({ src }: { src?: string }) => <img data-testid="layer" src={src} alt="" />,
 }));
 vi.mock('../presentation/components/VillaBookingModal', () => ({

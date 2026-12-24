@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import AgentsHeroBanner from '@/src/features/agents/presentation/components/directory/AgentsHeroBanner';
 import Footer from '@/src/shared/components/layout/Footer';
 import { AdSlot } from '@/src/features/promo';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
 import { NO_AGENT_FILTERS, activeAgentFilters, type AgentQuickSearch } from '../../../domain/agentSearch';
 import { useAgentDirectory, useAgentTotals } from '../../hooks/directory/useAgentDirectoryPages';

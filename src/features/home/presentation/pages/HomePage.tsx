@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { useConversations } from '@/src/features/messaging';
 import { useSavedHomes, useSavedSearches } from '@/src/features/saved';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import Footer from '@/src/shared/components/layout/Footer';
 import { AdSlot } from '@/src/features/promo';
 import { lastSearchFilters } from '@/src/features/search';

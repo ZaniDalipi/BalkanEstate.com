@@ -36,7 +36,7 @@ vi.mock('@/src/features/business-directory/presentation/hooks/useBusinessListing
 vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: !!h.user, currentUser: h.user }, dispatch: vi.fn() }),
 }));
-vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: () => null }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@/src/features/notifications/presentation/components/NotificationCenter', () => ({ default: () => null }));
 vi.mock('../presentation/components/EditBusinessListingForm', () => ({

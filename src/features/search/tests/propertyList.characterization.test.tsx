@@ -17,7 +17,7 @@ vi.mock('@/src/features/property-details', () => ({
   HighlightedPropertiesSection: () => <div data-testid="highlighted" />,
 }));
 vi.mock('@/src/features/search/presentation/components/ai/AiSearch', () => ({ default: () => <div data-testid="ai-search" /> }));
-vi.mock('@/src/components/search/OutOfAreaBanner', () => ({
+vi.mock('@/src/features/search/presentation/components/results/OutOfAreaBanner', () => ({
   default: (p: { kind: string; query: string; location: string | null; isQueryUnmatched: boolean }) => (
     <div data-testid="out-of-area">{`${p.kind}|${p.query}|${p.location}|${p.isQueryUnmatched}`}</div>
   ),
@@ -30,7 +30,7 @@ vi.mock('@/src/features/search/presentation/components/universal/UniversalSearch
     <input aria-label="where" value={p.value} onChange={e => p.onValueChange(e.target.value)} onKeyDown={e => e.key === 'Enter' && p.onSubmit()} />
   ),
 }));
-vi.mock('@/src/hooks/useMediaQuery', () => ({ useShortLandscape: () => false }));
+vi.mock('@/src/shared/hooks/useMediaQuery', () => ({ useShortLandscape: () => false }));
 
 import PropertyList from '../presentation/components/results/PropertyList';
 

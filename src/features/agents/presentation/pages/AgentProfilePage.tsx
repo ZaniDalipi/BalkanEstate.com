@@ -5,8 +5,8 @@ import {
     CheckCircleIcon,
 } from '@/src/shared/icons';
 import { FeaturedAgencies } from '@/src/features/agencies';
-import { SEO, Breadcrumbs, generateAgentBreadcrumbs } from '@/src/components/seo';
-import { PageTransition, Animated } from '@/src/components/ui/Animations';
+import { SEO, Breadcrumbs, generateAgentBreadcrumbs } from '@/src/shared/components/seo';
+import { PageTransition, Animated } from '@/src/shared/components/ui/Animations';
 
 // Extracted sub-components
 import { useAgentProfile } from '../hooks/useAgentProfile';

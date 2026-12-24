@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { EyeOff, Info } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { HIDE_WHEN_IMMERSED } from '../dive/diveStyle';
 import { useOverlayPrefs } from '../overlayPrefsStore';
 

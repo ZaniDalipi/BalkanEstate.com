@@ -31,7 +31,7 @@ const appContext = {
 vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => appContext }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn(), localizePath: (path: string) => path }));
 
-const { PropertyInfo } = await import('@/src/components/property/PropertyInfo');
+const { PropertyInfo } = await import('@/src/features/property-details/presentation/components/listing/PropertyInfo');
 
 const listing = (overrides: Partial<Property>): Property => ({
     id: 'p1', sellerId: 's1', status: 'active', title: 'A listing',

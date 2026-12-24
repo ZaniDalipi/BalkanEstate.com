@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share2 } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { API_URL } from '@/src/infrastructure/api/config';
-import { getCurrentLanguageFromUrl } from '@/src/utils/languageRouting';
+import { getCurrentLanguageFromUrl } from '@/src/shared/utils/languageRouting';
 import { residenceShareLinks } from '../../../../domain/residenceShare';
 import { ShareResidenceDialog } from './ShareResidenceDialog';
 

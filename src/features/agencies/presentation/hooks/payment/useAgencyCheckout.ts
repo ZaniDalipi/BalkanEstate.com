@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { validatePaymentRedirectUrl } from '@/src/utils/security';
+import { validatePaymentRedirectUrl } from '@/src/shared/utils/security';
 import { createAgency, getSignedInUser, startAgencyCheckout } from '../../../data/agencyApi';
 import { agencyCreatedMessage, agencyForCreate, type CheckoutPlan, type PendingAgencyData } from '../../../domain/agencyCheckout';
 import { clearAgencyDraft } from '../../drafts/agencyDraft';

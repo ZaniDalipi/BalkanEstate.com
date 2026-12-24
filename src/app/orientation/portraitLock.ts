@@ -1,4 +1,4 @@
-import { SHORT_LANDSCAPE_QUERY } from '@/src/hooks/useMediaQuery';
+import { SHORT_LANDSCAPE_QUERY } from '@/src/shared/hooks/useMediaQuery';
 
 /**
  * A phone held sideways: the short-landscape viewport, driven by a fingertip.

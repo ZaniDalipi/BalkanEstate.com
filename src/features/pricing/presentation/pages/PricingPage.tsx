@@ -1,6 +1,6 @@
 import React from 'react';
 import Footer from '@/src/shared/components/layout/Footer';
-import { PageTransition } from '@/src/components/ui/Animations';
+import { PageTransition } from '@/src/shared/components/ui/Animations';
 import { usePricingPage } from '../hooks/usePricingPage';
 import PricingHeader from '../components/page/PricingHeader';
 import PricingHero from '../components/page/PricingHero';

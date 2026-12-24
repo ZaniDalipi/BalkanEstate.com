@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { UnitAvailability } from '../../../../domain/types';
 import { AVAILABILITY_META } from '../../../../domain/availability';
 import { useAvailabilityLabel } from '../../shared/Badges';

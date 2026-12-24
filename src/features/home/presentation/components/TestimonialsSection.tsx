@@ -7,7 +7,7 @@ import {
   CardsContainer,
   CardTransformed,
   ReviewStars,
-} from '@/src/components/blocks/animated-cards-stack';
+} from '@/src/features/home/presentation/components/effects/animated-cards-stack';
 import { useTestimonials, Testimonial } from '../hooks/useTestimonials';
 
 /* ─── Single testimonial card ─── */

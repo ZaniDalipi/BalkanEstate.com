@@ -346,12 +346,8 @@ export default defineConfig(({ mode }) => {
           // Folders in src/
           '@/shared': path.resolve(__dirname, 'src/shared'),
           '@/features': path.resolve(__dirname, 'src/features'),
-          '@/hooks': path.resolve(__dirname, 'src/hooks'),
-          '@/lib': path.resolve(__dirname, 'src/lib'),
           '@/app': path.resolve(__dirname, 'src/app'),
           '@/i18n': path.resolve(__dirname, 'src/i18n'),
-          // Root-level folders left from before the feature modules
-          '@/context': path.resolve(__dirname, 'context'),
           // Fallback for anything else
           '@': path.resolve(__dirname, '.'),
         }

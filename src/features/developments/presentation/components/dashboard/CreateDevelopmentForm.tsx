@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { goBack } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { Input } from '@/src/shared/components/ui/Input';
 import { WebAddressInput } from '../shared/WebAddressInput';
 import { FormSelect } from '../shared/FormSelect';

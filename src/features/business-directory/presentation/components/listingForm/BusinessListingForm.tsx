@@ -3,7 +3,7 @@ import DraftRestoredNotice from '@/src/shared/components/ui/DraftRestoredNotice'
 import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import type { BusinessListingFormState } from '../../hooks/useBusinessListingForm';
 import type { ListingFormVariant } from './listingFormVariant';
 import ListingFormHeader from './ListingFormHeader';

@@ -41,9 +41,9 @@ vi.mock('@/src/app/providers/AppContext', () => ({
 }));
 
 vi.mock('@/src/infrastructure/geo/osmService', () => ({ searchLocation: vi.fn().mockResolvedValue([]) }));
-vi.mock('@/src/utils/languageRouting', () => ({ navigateWithLanguage: vi.fn() }));
+vi.mock('@/src/shared/utils/languageRouting', () => ({ navigateWithLanguage: vi.fn() }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
-vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: () => null }));
 vi.mock('react-helmet-async', () => ({ Helmet: () => null }));
 vi.mock('@/src/features/cities/presentation/components/explore/ExploreCitiesHeroBanner', () => ({ default: () => <div data-testid="hero" /> }));
 

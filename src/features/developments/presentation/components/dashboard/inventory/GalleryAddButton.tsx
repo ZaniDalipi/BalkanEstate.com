@@ -1,7 +1,7 @@
 import React, { forwardRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImagePlus } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { GALLERY_TYPES } from './galleryFiles';
 
 interface GalleryAddButtonProps {

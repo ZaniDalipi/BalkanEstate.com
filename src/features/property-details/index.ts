@@ -8,4 +8,9 @@ export { default as FloorPlanViewerModal } from './presentation/components/Floor
 export { default as HighlightedPropertiesSection } from './presentation/components/HighlightedPropertiesSection';
 export { default as ImageViewerModal } from './presentation/components/ImageViewerModal';
 export { default as PropertyCard } from './presentation/components/PropertyCard';
+// The listing's gallery, facts and map link, shown again by the seller's and the import's previews.
+export { PropertyGallery } from './presentation/components/listing/PropertyGallery';
+export { PropertyInfo } from './presentation/components/listing/PropertyInfo';
+export { PropertyPhotos } from './presentation/components/listing/PropertyPhotos';
+export { PropertyMapLink } from './presentation/components/listing/PropertyMapLink';
 export { default as PropertyCardSkeleton } from './presentation/components/PropertyCardSkeleton';

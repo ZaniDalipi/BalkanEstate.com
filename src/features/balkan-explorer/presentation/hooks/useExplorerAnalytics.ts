@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { trackEvent } from '@/src/components/marketing';
+import { trackEvent } from '@/src/shared/components/marketing';
 import type { ExplorerFilters } from '../../domain/explorerTypes';
 
 /**

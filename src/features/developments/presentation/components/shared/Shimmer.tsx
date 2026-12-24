@@ -1,5 +1,5 @@
 import React from 'react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 
 /** A placeholder block with the app's shimmer (`animate-shimmer`); still with reduced motion. Size and shape come from `className`. */
 export const Shimmer: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => (

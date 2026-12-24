@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Skeleton } from '@/src/components/ui/Animations';
+import { Skeleton } from '@/src/shared/components/ui/Animations';
 
 const BAR = 'motion-reduce:animate-none';
 

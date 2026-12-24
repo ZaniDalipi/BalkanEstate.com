@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDesktopPointer } from '@/src/hooks/useMediaQuery';
+import { useDesktopPointer } from '@/src/shared/hooks/useMediaQuery';
 import { CircleSpinner } from './CircleSpinner';
 import { FloatingLogoLoader } from './FloatingLogoLoader';
 

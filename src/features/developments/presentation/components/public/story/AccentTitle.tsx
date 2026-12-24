@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { splitAtToken } from '../../../../domain/splitAtToken';
 
 /** Stands in for the highlighted words in a translated title: `t(key, { accent: ACCENT })`. */

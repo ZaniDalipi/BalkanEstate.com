@@ -16,7 +16,7 @@ import { Helmet } from 'react-helmet-async';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { UserRole, type Agency, type Property } from '@/src/shared/types/models';
 import { isLanguageSupported, type LanguageCode } from '@/src/i18n';
-import { activateLanguage, detectPreferredLanguage } from '@/src/utils/languageRouting';
+import { activateLanguage, detectPreferredLanguage } from '@/src/shared/utils/languageRouting';
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 import { getProperty, propertyKeys } from '@/src/features/properties';
@@ -35,7 +35,7 @@ const PropertyDetailsPage = lazyWithRetry(routeImporters.propertyDetails);
 const AgencyDetailPage = lazyWithRetry(routeImporters.agencyDetail);
 const SellerDashboard = lazy(() => import('@/src/features/seller/SellerDashboard.page'));
 const SearchPage = lazy(() => import('@/src/features/search/SearchPage.page').then(m => ({ default: m.SearchPage })));
-const NotFoundPage = lazy(() => import('@/src/components/ui/not-found-2').then(m => ({ default: m.NotFound })));
+const NotFoundPage = lazy(() => import('@/src/shared/components/ui/not-found-2').then(m => ({ default: m.NotFound })));
 
 /** Navigation state a page may be handed by the link that opened it. */
 export interface RouteState {

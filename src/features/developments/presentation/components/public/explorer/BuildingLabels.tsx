@@ -1,5 +1,5 @@
 import React from 'react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { DevelopmentBuilding, Hotspot } from '../../../../domain/types';
 import { toPolygon, type Point } from '@/src/shared/geo/polygonGeometry';
 import { tagScale } from '../../../../domain/nameTags';

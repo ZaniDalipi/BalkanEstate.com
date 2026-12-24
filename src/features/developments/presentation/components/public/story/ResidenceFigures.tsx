@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { ResidenceFigures as Figures } from '../../../../domain/residenceStory';
 import { formatNumber, formatPrice } from '../../../../domain/format';
 import { useCountUp } from './useCountUp';

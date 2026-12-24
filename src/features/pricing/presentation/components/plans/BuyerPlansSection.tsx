@@ -1,6 +1,6 @@
 import React from 'react';
 import { translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import { CheckIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Product } from '../../../domain/pricingTypes';

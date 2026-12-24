@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { render } from '@testing-library/react';
-import { ViewTransition } from '@/src/components/ui/ViewTransition';
+import { ViewTransition } from '@/src/app/components/ViewTransition';
 import { setNavigationDirection } from '@/app/navigation/navHistory';
 
 function renderView(view: string) {

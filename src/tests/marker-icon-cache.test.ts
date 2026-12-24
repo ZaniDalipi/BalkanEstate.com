@@ -12,7 +12,7 @@
  * object, and anything a marker actually shows changes it.
  */
 import { describe, it, expect } from 'vitest';
-import { getMarkerIcon } from '@/src/components/map/MapPropertyMarker';
+import { getMarkerIcon } from '@/src/features/map/presentation/components/markers/MapPropertyMarker';
 import type { Property } from '@/src/shared/types/models';
 
 const listing = {

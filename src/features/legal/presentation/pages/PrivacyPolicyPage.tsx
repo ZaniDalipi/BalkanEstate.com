@@ -4,7 +4,7 @@ import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import LegalFooter from '../components/LegalFooter';
 import LegalPageHeader from '../components/LegalPageHeader';
 import PrivacyLocationSection from '../components/PrivacyLocationSection';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t } = useTranslation(['legal', 'common']);

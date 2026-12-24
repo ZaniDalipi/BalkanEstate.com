@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { isNotFoundError } from '@/src/infrastructure/api';
 import Footer from '@/src/shared/components/layout/Footer';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { cityFigures } from '../../domain/cityMetrics';

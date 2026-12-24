@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated } from '@/src/components/ui/Animations';
+import { Animated } from '@/src/shared/components/ui/Animations';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 /** The form's error line, kept in view while the form scrolls. */

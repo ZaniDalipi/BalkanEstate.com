@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LiquidGlassSwitch } from '@/src/components/ui/LiquidGlassSwitch';
+import { LiquidGlassSwitch } from '@/src/shared/components/ui/LiquidGlassSwitch';
 import { MapIcon, Squares2x2Icon } from '@/src/shared/icons';
 
 interface VillaViewToggleProps {

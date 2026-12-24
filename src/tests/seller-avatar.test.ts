@@ -10,7 +10,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { transformBackendProperty } from '@/src/features/properties/domain/propertyFromRecord';
 import type { PropertyRecord } from '@/src/features/properties/domain/propertyRecord';
-import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
+import { useRecentlyViewed } from '@/src/shared/hooks/useRecentlyViewed';
 import type { Property } from '@/src/shared/types/models';
 
 const avatarOptions = JSON.stringify({ skinColor: 'edb98a', top: 'bob' });

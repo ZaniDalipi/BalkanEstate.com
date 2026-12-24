@@ -60,7 +60,7 @@ vi.mock('@/src/infrastructure/api/payloadEncryption', async (orig) => ({
   encryptSensitiveFields: async (body: Record<string, unknown>) => body,
   generateResponseKey: async () => null,
 }));
-vi.mock('@/src/components/seo', async (orig) => ({ ...(await orig<object>()), SEO: () => null }));
+vi.mock('@/src/shared/components/seo', async (orig) => ({ ...(await orig<object>()), SEO: () => null }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@/src/shared/components/avatar/DefaultAvatar', () => ({ default: () => <span>default-avatar</span> }));
 

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import { useAllPublicDevelopments } from '../../hooks';
 import { GLASS_BUTTON } from './story/glassButtons';
 import { DevelopmentCard } from '../shared/DevelopmentCard';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Skeleton } from '@/src/components/ui/Animations';
+import { Skeleton } from '@/src/shared/components/ui/Animations';
 
 const SHIMMER = 'motion-reduce:animate-none';
 

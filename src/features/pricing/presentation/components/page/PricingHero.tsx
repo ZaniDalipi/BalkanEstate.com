@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated, SlideIn } from '@/src/components/ui/Animations';
+import { Animated, SlideIn } from '@/src/shared/components/ui/Animations';
 import type { PricingT } from '../shared/pricingT';
 
 const PricingHero: React.FC<{ t: PricingT }> = ({ t }) => (

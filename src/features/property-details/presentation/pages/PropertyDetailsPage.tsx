@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Property } from '@/src/shared/types';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { useSavedHomes } from '@/src/features/saved';
-import { PropertyGallery, PropertyMapLink } from '@/src/components/property';
+import { PropertyGallery, PropertyMapLink } from '@/src/features/property-details/presentation/components/listing';
 import { ScheduleViewingModal } from '@/src/features/rental';
 import { AdSlot } from '@/src/features/promo';
 import Footer from '@/src/shared/components/layout/Footer';

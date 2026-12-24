@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getPropertyImageSources } from '@/src/components/ui/PropertyImage';
+import { getPropertyImageSources } from '@/src/shared/components/ui/PropertyImage';
 import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS } from './cardImageSizes';
 
 /**

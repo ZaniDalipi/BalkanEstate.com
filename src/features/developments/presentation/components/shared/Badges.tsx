@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { AVAILABILITY_META } from '../../../domain/availability';
 import type { UnitAvailability, DevelopmentStatus } from '../../../domain/types';
 

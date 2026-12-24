@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Copy, Trash2 } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import type { Hotspot, HotspotLinkType } from '../../../../domain/types';
 import type { PolygonEditor } from '../../../hooks/usePolygonEditor';
 import { ListingLinkPicker } from '../ListingLinkPicker';

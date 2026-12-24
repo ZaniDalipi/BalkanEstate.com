@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import ChipScroller from '@/src/components/ui/ChipScroller';
+import ChipScroller from '@/src/shared/components/ui/ChipScroller';
 import { ListingTypePicture, SoftIcon } from '@/src/shared/illustrations';
 import type { PropertyStatus } from '@/src/shared/types/models';
 

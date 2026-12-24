@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import type { Property } from '@/src/shared/types/models';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { searchItemList } from '../../../domain/searchJsonLd';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Building2 } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
 import type { Development } from '../../../../domain/types';
 import { useBuilderImages } from '../../../hooks/useBuilderImages';
 import { BuilderFields } from './BuilderFields';

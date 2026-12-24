@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BadgeCheck, Building2, Clock, Gift, PauseCircle, Star } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
-import { cn } from '@/src/lib/utils';
+import { Button } from '@/src/features/developments/presentation/components/ui/button';
+import { cn } from '@/src/shared/utils/cn';
 import type { ResidenceAccessState, ResidenceBilling } from '../../../../domain/types';
 import { formatCharge } from '../../../../domain/format';
 import { BuyResidenceDialog } from './BuyResidenceDialog';

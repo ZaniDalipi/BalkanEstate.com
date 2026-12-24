@@ -47,7 +47,7 @@ vi.mock('@/src/features/search', () => ({
   updateSearchPageState: (...args: unknown[]) => updateSearchPageState(...args),
 }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
-vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
+vi.mock('@/src/shared/components/seo', () => ({ SEO: () => null }));
 vi.mock('react-helmet-async', () => ({ Helmet: () => null }));
 vi.mock('@/src/features/cities/presentation/components/explore/ExploreCitiesHeroBanner', () => ({
   default: (props: { totalCities: number; totalListings: number; avgGrowth: number; selectedCountry: string }) => (

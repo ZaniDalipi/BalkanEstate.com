@@ -1,7 +1,7 @@
 import React, { useCallback, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { ArrowLeft } from 'lucide-react';
 import { goBack } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

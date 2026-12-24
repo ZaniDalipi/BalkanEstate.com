@@ -50,7 +50,7 @@ import { suppressConsoleLogs } from './src/infrastructure/monitoring/consoleSupp
 suppressConsoleLogs();
 
 // Initialize security measures
-import { initSecurity } from './src/utils/security';
+import { initSecurity } from './src/shared/utils/security';
 initSecurity();
 
 // Dev-only: exposes __adsenseDebug() for checking the AdSense connection.
@@ -61,7 +61,7 @@ installAdsenseDebug();
 // uses to disable heavy decorative animations on mobile / reduced-motion and to
 // pause ALL animation while the app is backgrounded — the main cause of the PWA
 // heating up the device.
-import { initPerfMode } from './src/utils/perfMode';
+import { initPerfMode } from './src/shared/utils/perfMode';
 initPerfMode();
 
 // Global tap/click acknowledgement (ripple + press scale) for every button,
@@ -76,7 +76,7 @@ import { installCdnImageFallback } from './src/shared/utils/cdnImageFallback';
 installCdnImageFallback();
 
 // Shared stale-deploy chunk recovery (unregister SW + clear caches + reload once)
-import { recoverFromStaleChunk } from './src/utils/chunkRecovery';
+import { recoverFromStaleChunk } from './src/app/router/chunkRecovery';
 
 /**
  * Warm the home page's city gallery before React mounts.

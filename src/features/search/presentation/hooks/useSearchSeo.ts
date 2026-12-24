@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { generateSearchSEODescription, generateSearchSEOTitle } from '@/src/components/seo/seoKeywords';
+import { generateSearchSEODescription, generateSearchSEOTitle } from '@/src/shared/components/seo/seoKeywords';
 import type { Filters } from '@/src/shared/types/models';
 
 /** The page's title and description for the search it shows. */

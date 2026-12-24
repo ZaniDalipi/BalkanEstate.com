@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Property } from '@/src/shared/types';
-import { PropertyInfo, PropertyContact } from '@/src/components/property';
+import { PropertyInfo, PropertyContact } from '@/src/features/property-details/presentation/components/listing';
 import { OriginalListingLink, originalListingUrl } from '@/src/features/properties';
 import { ListingEventBanner } from '@/src/features/listing-events';
 import { ListingResidenceBadge } from '@/src/features/developments';

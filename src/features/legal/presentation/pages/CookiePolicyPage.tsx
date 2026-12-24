@@ -9,7 +9,7 @@ import {
 } from '@/src/shared/utils/cookieConsent';
 import LegalFooter from '../components/LegalFooter';
 import LegalPageHeader from '../components/LegalPageHeader';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 
 const CookiePolicyPage: React.FC = () => {
   const { t } = useTranslation(['legal', 'common']);

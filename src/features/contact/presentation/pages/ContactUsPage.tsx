@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { LegalFooter } from '@/src/features/legal';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import DraftRestoredNotice from '@/src/shared/components/ui/DraftRestoredNotice';
 import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import ContactForm from '../components/ContactForm';

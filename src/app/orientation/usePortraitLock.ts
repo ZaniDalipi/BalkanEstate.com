@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useMediaQuery } from '@/src/hooks/useMediaQuery';
+import { useMediaQuery } from '@/src/shared/hooks/useMediaQuery';
 import { PHONE_LANDSCAPE_QUERY, isPhoneScreen, lockPortrait } from './portraitLock';
 
 /**

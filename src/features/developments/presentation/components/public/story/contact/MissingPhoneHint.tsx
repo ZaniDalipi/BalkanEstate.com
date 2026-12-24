@@ -4,7 +4,7 @@ import { PhoneOff } from 'lucide-react';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Development } from '../../../../../domain/types';
 import { ownsResidence, salesPhone } from '../../../../../domain/salesPhone';
 

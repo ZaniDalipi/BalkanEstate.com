@@ -18,8 +18,8 @@ import { QueryProvider } from './src/app/providers/QueryProvider';
 import { ListingIngestProgressProvider } from './src/features/listing-sources';
 import { ListingIngestDock } from './src/features/listing-sources';
 import { ErrorBoundary } from './src/app/components/ErrorBoundary';
-import { AnimationProvider } from './src/components/ui/Animations';
-import { ViewTransition } from './src/components/ui/ViewTransition';
+import { AnimationProvider } from './src/shared/components/ui/Animations';
+import { ViewTransition } from './src/app/components/ViewTransition';
 import { takePendingScrollRestore, applyScrollSnapshot } from './src/app/navigation/navHistory';
 import { preloadRouteWhenIdle } from './src/app/navigation/routePreload';
 import { createAppRouter } from './src/app/router/routes';
@@ -32,19 +32,19 @@ import { useZoomCompensation } from './src/app/hooks/useZoomCompensation';
 import { usePWALinkInterceptor } from './src/shared/hooks/usePWALinkInterceptor';
 import { useCookieConsent } from './src/shared/utils/cookieConsent';
 // Lazy load SEO components (don't block initial render)
-const OrganizationSchema = lazy(() => import('./src/components/seo').then(m => ({ default: m.OrganizationSchema })));
+const OrganizationSchema = lazy(() => import('./src/shared/components/seo').then(m => ({ default: m.OrganizationSchema })));
 // Static: the page outlet's default <SEO> must mount before the page's own,
 // which a lazy component would not guarantee.
-import { SEO, RouteNoindexContext } from './src/components/seo';
+import { SEO, RouteNoindexContext } from './src/shared/components/seo';
 
 // Lazy load Analytics (only loads if env vars exist)
-const Analytics = lazy(() => import('./src/components/marketing/Analytics'));
+const Analytics = lazy(() => import('./src/shared/components/marketing/Analytics'));
 
 // Initialize i18n
 import './src/i18n';
 
 // Initialize security measures (clickjacking protection, console warning, dev tools)
-import { initSecurity } from './src/utils/security';
+import { initSecurity } from './src/shared/utils/security';
 initSecurity();
 
 import type { GameReward } from './src/app/components/DiscountGameModal';
@@ -76,7 +76,7 @@ const ConsentBanner = lazy(() => import('./src/shared/components/ConsentBanner')
 const PushNotificationPrompt = lazy(() => import('./src/features/notifications/PushNotificationPrompt.lazy'));
 
 // Splash screen (lazy loaded - shown on initial app load to hide loading)
-const SplashScreen = lazy(() => import('./src/components/ui/SplashScreen'));
+const SplashScreen = lazy(() => import('./src/app/components/SplashScreen'));
 
 // Global liquid glass SVG filter (needed for glass buttons & controls)
 import { LiquidGlassFilter } from './src/shared/components/ui/liquid-glass-button';

@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import ListingFinancing from '../presentation/components/ListingFinancing';
 
 const trackEvent = vi.fn();
-vi.mock('@/src/components/marketing', () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
+vi.mock('@/src/shared/components/marketing', () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
 
 // i18n is mocked in tests: t() returns the key, so text assertions use keys.
 const listing = { id: 'p1', price: 132000, currency: 'EUR', isNegotiable: false, country: 'North Macedonia' };

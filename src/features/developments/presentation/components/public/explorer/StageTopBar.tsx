@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { Maximize2, Minimize2, SlidersHorizontal } from 'lucide-react';
 import { ExplorerBreadcrumb, type Crumb } from './ExplorerBreadcrumb';
 import { EXPLORER_PILL } from './explorerPill';

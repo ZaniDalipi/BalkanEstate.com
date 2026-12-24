@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Camera, RotateCcw, RotateCw } from 'lucide-react';
 import type { PropertyImage } from '@/src/shared/types/models';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import { FloorPlanModel } from './FloorPlanModel';
 import type { ScreenBox } from './showcaseMotion';
 import { PlanWalls } from './walls/PlanWalls';

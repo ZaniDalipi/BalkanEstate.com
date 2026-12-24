@@ -5,8 +5,8 @@ import { ShareResidenceButton } from './ShareResidenceButton';
 
 vi.mock('react-i18next', async () => (await import('../explorer/__tests__/i18nMock')).default);
 vi.mock('@/src/infrastructure/api/config', () => ({ API_URL: 'https://api.test/api' }));
-vi.mock('@/src/utils/languageRouting', () => ({ getCurrentLanguageFromUrl: () => 'sq' }));
-vi.mock('@/src/components/marketing/SocialShare', () => ({
+vi.mock('@/src/shared/utils/languageRouting', () => ({ getCurrentLanguageFromUrl: () => 'sq' }));
+vi.mock('@/src/shared/components/marketing/SocialShare', () => ({
   SocialShare: ({ url, title }: { url: string; title: string }) => <p data-testid="social">{`${title} | ${url}`}</p>,
 }));
 

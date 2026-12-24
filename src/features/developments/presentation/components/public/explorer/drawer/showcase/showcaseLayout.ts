@@ -1,4 +1,4 @@
-import { SHORT_LANDSCAPE_QUERY } from '@/src/hooks/useMediaQuery';
+import { SHORT_LANDSCAPE_QUERY } from '@/src/shared/hooks/useMediaQuery';
 
 /**
  * Where the apartment details card sits beside the showcase (tablet and up):

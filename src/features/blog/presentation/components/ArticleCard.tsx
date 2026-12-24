@@ -3,7 +3,7 @@ import { countryFlag, type ArticleListItem } from '../../domain/article';
 import { articleDateLabel } from '../../domain/articleDates';
 import { categoryStyle } from './categoryStyles';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

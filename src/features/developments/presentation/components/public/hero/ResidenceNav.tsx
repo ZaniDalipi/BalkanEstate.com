@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowDown, ArrowLeft } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/src/shared/utils/cn';
 import type { Development } from '../../../../domain/types';
 import { residencePhotos } from '../../../../domain/residencePhotos';
 import { salesPhone } from '../../../../domain/salesPhone';

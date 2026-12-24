@@ -1,7 +1,7 @@
 import React from 'react';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { useTranslation } from 'react-i18next';
-import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
+import ListingStatusToggle from '@/src/shared/components/ui/ListingStatusToggle';
 import { XMarkIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import VillaListingModeToggle from '../VillaListingModeToggle';

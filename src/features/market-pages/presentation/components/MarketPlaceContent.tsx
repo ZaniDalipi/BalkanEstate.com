@@ -1,5 +1,5 @@
 import React from 'react';
-import { SEO } from '@/src/components/seo';
+import { SEO } from '@/src/shared/components/seo';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import { AdSlot } from '@/src/features/promo';

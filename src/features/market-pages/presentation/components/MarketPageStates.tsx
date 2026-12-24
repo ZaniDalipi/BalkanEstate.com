@@ -1,6 +1,6 @@
 import React from 'react';
-import { SkeletonCard } from '@/src/components/ui/Animations';
-import { SEO } from '@/src/components/seo';
+import { SkeletonCard } from '@/src/shared/components/ui/Animations';
+import { SEO } from '@/src/shared/components/seo';
 import Footer from '@/src/shared/components/layout/Footer';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
