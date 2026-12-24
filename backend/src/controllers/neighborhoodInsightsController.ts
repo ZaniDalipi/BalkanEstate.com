@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getNeighborhoodInsights as getNeighborhoodInsightsFromGemini } from '../services/geminiService';
+import { isClaudeConfigured, writeNeighbourhoodInsights } from '../modules/ai';
 import User from '../models/User';
 import Product from '../models/Product';
 import { apiLogger } from '../utils/logger';
@@ -9,13 +9,6 @@ import {
   ENTERPRISE_TIER_LIMITS,
   PRO_BUYER_LIMITS,
 } from '../config/subscriptionConstants';
-
-/**
- * Check if the GOOGLE_AI_API_KEY is configured
- */
-const isApiKeyConfigured = (): boolean => {
-  return !!process.env.GOOGLE_AI_API_KEY;
-};
 
 // Usage limits
 const FREE_USER_MONTHLY_LIMIT = FREE_TIER_LIMITS.AI_INSIGHTS; // Free users get 3 insights per month
@@ -29,7 +22,7 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
     const { lat, lng, address, city, country, language } = req.body;
 
     // Check if AI service is available
-    if (!isApiKeyConfigured()) {
+    if (!isClaudeConfigured()) {
       return res.status(503).json({
         message: 'AI service is temporarily unavailable. Please try again later.',
       });
@@ -125,14 +118,10 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
       });
     }
 
-    // Get insights from Gemini
+    // Get insights from Claude
     try {
-      const insights = await getNeighborhoodInsightsFromGemini(
-        Number(lat),
-        Number(lng),
-        String(address),
-        String(city),
-        String(country),
+      const insights = await writeNeighbourhoodInsights(
+        { lat, lng, address: String(address), city: String(city), country: String(country) },
         responseLanguage
       );
 
