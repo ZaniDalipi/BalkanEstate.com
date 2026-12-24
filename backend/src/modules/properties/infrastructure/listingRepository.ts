@@ -1,5 +1,5 @@
-import Property from '../../../models/Property';
-import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS } from '../../../services/propertyListing/propertyListQuery';
+import Property from './models/Property';
+import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS } from './propertyListQuery';
 
 type Condition = Record<string, unknown>;
 

@@ -10,10 +10,10 @@
 
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import User from '../models/User';
-import Agent from '../models/Agent';
-import Agency from '../models/Agency';
-import { scriptLogger } from '../utils/logger';
+import User from '../modules/users/infrastructure/models/User';
+import Agent from '../modules/agencies/infrastructure/models/Agent';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SyncAgents');
 

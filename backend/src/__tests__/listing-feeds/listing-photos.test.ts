@@ -3,8 +3,8 @@ process.env.SKIP_TEST_DB = 'true';
 import * as cheerio from 'cheerio';
 import {
   MAX_LISTING_PHOTOS, isJunkPhotoUrl, keepListingFolder, photoKey, selectListingPhotos,
-} from '../../services/listingAttributes/listingPhotos';
-import { photosOnPage } from '../../services/listingAttributes/pagePhotos';
+} from '../../modules/property-feeds/domain/attributes/listingPhotos';
+import { photosOnPage } from '../../modules/property-feeds/domain/attributes/pagePhotos';
 
 const site = 'https://agency.example';
 

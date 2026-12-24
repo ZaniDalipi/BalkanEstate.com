@@ -1,6 +1,6 @@
 /**
  * Residence Pass, as the dashboard sees it. Mirrors
- * backend/src/services/developments/billing/residenceBillingSummary.ts.
+ * backend/src/modules/residences/application/billing/residenceBillingSummary.ts.
  */
 export type ResidenceAccessState = 'none' | 'trial' | 'active' | 'included' | 'agency' | 'expired';
 export type ResidencePurchaseKind = 'pass' | 'extra_building';

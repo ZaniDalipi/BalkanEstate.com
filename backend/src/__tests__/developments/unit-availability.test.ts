@@ -3,7 +3,7 @@ process.env.SKIP_TEST_DB = 'true';
 import {
   resolveEffectiveAvailability,
   availabilityFromListingStatus,
-} from '../../services/developments/unitAvailability';
+} from '../../modules/residences/domain/unitAvailability';
 
 describe('availabilityFromListingStatus', () => {
   it.each([

@@ -5,12 +5,12 @@ process.env.SKIP_TEST_DB = 'true';
 import type { Request, Response } from 'express';
 import sharp from 'sharp';
 
-jest.mock('../../../models/User', () => ({ __esModule: true, default: { findById: jest.fn() } }));
-jest.mock('../../../models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
+jest.mock('../../users/infrastructure/models/User', () => ({ __esModule: true, default: { findById: jest.fn() } }));
+jest.mock('../../billing/infrastructure/models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
 
-import User from '../../../models/User';
-import { calculateDistances, generateDescription } from '../../../controllers/aiController';
-import { getNeighborhoodInsights } from '../../../controllers/neighborhoodInsightsController';
+import User from '../../users/infrastructure/models/User';
+import { calculateDistances, generateDescription } from '../presentation/aiController';
+import { getNeighborhoodInsights } from '../presentation/neighborhoodInsightsController';
 import { say, sent, useFakeClaude, type Sent } from './fakeClaude';
 
 const run = async (handler: (req: Request, res: Response) => unknown, req: object) => {

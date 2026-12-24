@@ -4,7 +4,7 @@ import {
   parseAdminEmails,
   resolveAlertRecipients,
   validateAdminEmailList,
-} from '../utils/adminAlert';
+} from '../modules/notifications/domain/adminAlert';
 
 describe('buildAdminAlert', () => {
   it('describes a new user and links to the users page', () => {

@@ -13,14 +13,17 @@ dotenv.config({ path: '.env.development' });
 dotenv.config();
 
 import mongoose from 'mongoose';
-import connectDB from '../src/config/database';
-import { processNewListingAlerts, processPriceDropAlerts, recordPriceChange } from '../src/jobs/propertyAlertsJob';
-import SavedSearch from '../src/models/SavedSearch';
-import Favorite from '../src/models/Favorite';
-import Property from '../src/models/Property';
-import PriceHistory from '../src/models/PriceHistory';
-import PropertyAlert from '../src/models/PropertyAlert';
-import { scriptLogger } from '../src/utils/logger';
+import connectDB from '../src/infrastructure/database/database';
+import { initializeDatabase } from '../src/app/bootstrap/initDatabase';
+import { processNewListingAlerts } from '../src/modules/saved-searches/application/newListingAlerts';
+import { processPriceDropAlerts } from '../src/modules/saved-searches/application/priceDropAlerts';
+import { recordPriceChange } from '../src/modules/properties/application/priceHistoryService';
+import SavedSearch from '../src/modules/saved-searches/infrastructure/models/SavedSearch';
+import Favorite from '../src/modules/saved-items/infrastructure/models/Favorite';
+import Property from '../src/modules/properties/infrastructure/models/Property';
+import PriceHistory from '../src/modules/properties/infrastructure/models/PriceHistory';
+import PropertyAlert from '../src/modules/saved-searches/infrastructure/models/PropertyAlert';
+import { scriptLogger } from '../src/infrastructure/logging/logger';
 
 async function testPropertyAlerts() {
   const log = scriptLogger.child('TestAlerts');
@@ -30,7 +33,7 @@ async function testPropertyAlerts() {
 
   try {
     // Connect to database
-    await connectDB();
+    await connectDB(initializeDatabase);
     log.info('✅ Connected to database\n');
 
     // Get some stats

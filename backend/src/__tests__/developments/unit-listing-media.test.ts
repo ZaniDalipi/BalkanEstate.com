@@ -1,4 +1,4 @@
-import { listingCover, listingPhotoSpot, listingPlans, listingUnitFacts } from '../../services/developments/unitListingMedia';
+import { listingCover, listingPhotoSpot, listingPlans, listingUnitFacts } from '../../modules/residences/domain/unitListingMedia';
 
 describe('unit listing media', () => {
   it('takes the listing cover, else its first photo', () => {

@@ -6,13 +6,13 @@
 
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
-import User from '../../../models/User';
-import Agent from '../../../models/Agent';
+import { User } from '../../users/models';
+import { Agent } from '../../agencies/models';
 import { AppError } from '../../../shared/http/coded';
-import { decryptField, encryptField } from '../../../utils/fieldEncryption';
+import { decryptField, encryptField } from '../../../infrastructure/security/fieldEncryption';
 import { CONTACT_METHODS, CONTACT_TIMES, SELLING_TIMEFRAMES, validateConsent } from '../domain/consent';
 import { transition, type ReferralStatus, type StatusEvent } from '../domain/referralLifecycle';
-import type { CountryCode } from '../domain/places';
+import type { CountryCode } from '../../../shared/places/places';
 import AgentReferral from '../infrastructure/models/AgentReferral';
 import SellerRequest from '../infrastructure/models/SellerRequest';
 import { audit } from './audit';

@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { apiLogger } from '../../../utils/logger';
+import { apiLogger } from '../../../infrastructure/logging/logger';
 
 /**
  * The one place that talks to Claude.

@@ -4,7 +4,7 @@ process.env.SKIP_TEST_DB = 'true';
 
 import type { Request, Response } from 'express';
 
-import { aiChat, generateSearchName } from '../../../controllers/aiController';
+import { aiChat, generateSearchName } from '../presentation/aiController';
 import { say, sent, useFakeClaude } from './fakeClaude';
 
 useFakeClaude();

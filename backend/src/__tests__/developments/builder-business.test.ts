@@ -1,7 +1,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { businessAsBuilder } from '../../services/developments/builderBusiness';
-import { resolveCompany } from '../../services/developments/residenceCompany';
+import { businessAsBuilder } from '../../modules/residences/application/builderBusiness';
+import { resolveCompany } from '../../modules/residences/application/residenceCompany';
 
 const NOW = new Date('2026-11-09');
 const business = {

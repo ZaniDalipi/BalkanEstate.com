@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import Agency from '../models/Agency';
-import User from '../models/User';
-import { scriptLogger } from '../utils/logger';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
+import User from '../modules/users/infrastructure/models/User';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SeedAgencies');
 

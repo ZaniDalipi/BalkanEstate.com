@@ -6,12 +6,12 @@ process.env.SKIP_TEST_DB = 'true';
 
 import axios, { type AxiosResponse } from 'axios';
 import type { Request, Response } from 'express';
-import { poiCategoryOf } from '../services/pois/poiCategories';
-import { MAX_POIS_PER_TILE, parsePoiTile, tileFeaturesToPois } from '../services/pois/poiTile';
-import { clearPoiCache, getTilePois, PoisUnavailableError } from '../services/pois/poiService';
-import { clearTileCaches } from '../services/surroundings/vectorTileClient';
-import type { TileFeature } from '../services/surroundings/tileSources';
-import { getPoiTile } from '../controllers/poiController';
+import { poiCategoryOf } from '../modules/geo/domain/poiCategories';
+import { MAX_POIS_PER_TILE, parsePoiTile, tileFeaturesToPois } from '../modules/geo/domain/poiTile';
+import { clearPoiCache, getTilePois, PoisUnavailableError } from '../modules/geo/application/poiService';
+import { clearTileCaches } from '../modules/geo/application/surroundings/vectorTileClient';
+import type { TileFeature } from '../modules/geo/application/surroundings/tileSources';
+import { getPoiTile } from '../modules/geo/presentation/poiController';
 
 const TIRANA = { x: '9093', y: '6122' };
 

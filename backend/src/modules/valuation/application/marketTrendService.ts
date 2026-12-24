@@ -4,9 +4,9 @@
  * with fewer than four well-sampled quarters no chart is offered.
  */
 
-import CityPriceQuarter from '../../../models/CityPriceQuarter';
-import { escapeRegex } from '../../../utils/escapeRegex';
-import { citySpellings } from '../domain/places';
+import { CityPriceQuarter } from '../../market/models';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
+import { citySpellings } from '../../../shared/places/places';
 import { loadOwned, type Requester } from './valuationService';
 
 export async function trendForValuation(id: string, requester: Requester) {

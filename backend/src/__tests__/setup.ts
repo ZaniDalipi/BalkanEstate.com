@@ -23,6 +23,13 @@ let mongoServer: MongoMemoryServer | undefined;
  */
 const usesDatabase = () => process.env.SKIP_TEST_DB !== 'true';
 
+/**
+ * A suite that seeds once in `beforeAll` and only reads afterwards sets
+ * `process.env.KEEP_TEST_DATA = 'true'`: the database is then emptied after
+ * the whole file instead of after every test.
+ */
+const keepsData = () => process.env.KEEP_TEST_DATA === 'true';
+
 // Setup before all tests
 beforeAll(async () => {
   if (!usesDatabase()) return;
@@ -37,7 +44,7 @@ beforeAll(async () => {
 
 // Cleanup after each test
 afterEach(async () => {
-  if (!usesDatabase()) return;
+  if (!usesDatabase() || keepsData()) return;
 
   // Clear all collections after each test
   const collections = mongoose.connection.collections;
@@ -56,6 +63,8 @@ afterAll(async () => {
 
 // Set environment variables for testing
 process.env.NODE_ENV = 'test';
+// A site built in ./dist would answer unknown URLs with its index.html instead of a 404.
+process.env.FRONTEND_DIST_PATH = '/no-built-site-in-tests';
 process.env.JWT_SECRET = 'test-jwt-secret';
 process.env.JWT_REFRESH_SECRET = 'test-jwt-refresh-secret';
 process.env.JWT_EXPIRES_IN = '1d';
@@ -88,7 +97,10 @@ export const createSignupPayload = (overrides: Record<string, any> = {}) => ({
   ...overrides,
 });
 
-/** Name of the refresh-token cookie (utils/cookieUtils.ts). */
+/** A matching CSRF cookie and header, for mutations sent to the whole app (`createApp`). */
+export const csrfHeaders = { Cookie: '__csrf=test-csrf-token', 'X-CSRF-Token': 'test-csrf-token' };
+
+/** Name of the refresh-token cookie (modules/identity/presentation/cookieUtils.ts). */
 const REFRESH_COOKIE = 'balkan_rt';
 
 /**

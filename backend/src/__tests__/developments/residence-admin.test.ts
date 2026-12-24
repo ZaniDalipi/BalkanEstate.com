@@ -1,15 +1,15 @@
 /** Admin controls for residences: list, building limit, grants, agency extras. */
-import Development from '../../models/Development';
+import Development from '../../modules/residences/infrastructure/models/Development';
 import express from 'express';
 import request from 'supertest';
-import Agency from '../../models/Agency';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
+import Agency from '../../modules/agencies/infrastructure/models/Agency';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
 import { makeUser, setupDevelopment, tokenFor } from './helpers/explorerHarness';
 
 const app = express();
 app.use(express.json());
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-app.use('/api/admin', require('../../routes/adminRoutes').default);
+app.use('/api/admin', require('../../modules/administration/presentation/adminRoutes').default);
 const DAY = 86_400_000;
 const auth = (token: string) => ({ Authorization: `Bearer ${token}` });
 

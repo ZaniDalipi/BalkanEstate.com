@@ -10,7 +10,7 @@ import {
   reminderDue,
   residenceAccess,
   trialWindow,
-} from '../../services/developments/billing/residencePlan';
+} from '../../modules/residences/domain/billing/residencePlan';
 
 const DAY = 24 * 60 * 60 * 1000;
 const now = new Date('2026-06-15T12:00:00Z');

@@ -5,7 +5,7 @@
  */
 
 import mongoose from 'mongoose';
-import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../services/featureMatch';
+import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../modules/properties/domain/featureMatch';
 
 const collection = () => mongoose.connection.collection('feature_match_probe');
 

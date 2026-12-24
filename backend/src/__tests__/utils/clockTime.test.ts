@@ -1,4 +1,4 @@
-import { clockMinutes, isOptionalClockTime, viewingSlots } from '../../utils/clockTime';
+import { clockMinutes, isOptionalClockTime, viewingSlots } from '../../shared/utils/clockTime';
 
 describe('clock times (24-hour hh:mm)', () => {
   it('reads real times only', () => {

@@ -4,7 +4,7 @@ import type { CityDirectoryEntry } from '../domain/cityDirectory';
 
 // The same place is curated in `CityMarketData` (Explore Cities), the home
 // City Gallery and the villas corridor, and the backend resolves them in one
-// documented order (see `backend/src/services/cityPhotoService.ts`). This
+// documented order (see `backend/src/modules/market/application/cityPhotoService.ts`). This
 // screen shows what each of those holds for a city and lets an admin either
 // adopt one of them or override with an upload of their own.
 

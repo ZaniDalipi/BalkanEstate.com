@@ -4,7 +4,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import { unitMatchesFilters } from '../../services/developments/developmentAlertService';
+import { unitMatchesFilters } from '../../modules/residences/application/developmentAlertService';
 
 const unit = (overrides: Record<string, unknown> = {}) =>
   ({ beds: 2, price: 150000, netArea: 80, totalArea: 80, grossArea: 90, ...overrides } as never);

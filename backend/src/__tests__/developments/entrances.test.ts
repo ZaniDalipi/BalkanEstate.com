@@ -1,11 +1,11 @@
 /** Entrances: added, changed and removed with codes; units assigned; imported; shown to buyers with what they serve. */
 import request from 'supertest';
-import DevelopmentEntrance from '../../models/DevelopmentEntrance';
-import DevelopmentScene from '../../models/DevelopmentScene';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import { createBuilding, createUnit } from '../../services/developments/developmentInventoryService';
-import { normalizeEntranceInput } from '../../services/developments/entranceRules';
+import DevelopmentEntrance from '../../modules/residences/infrastructure/models/DevelopmentEntrance';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import { createBuilding, createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { normalizeEntranceInput } from '../../modules/residences/application/entranceRules';
 import { addMember, buildApp, setupDevelopment } from './helpers/explorerHarness';
 
 const app = buildApp();

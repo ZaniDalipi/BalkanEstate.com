@@ -16,7 +16,7 @@ import {
   verifyRefreshToken,
   verifyToken,
   decodeToken,
-} from '../utils/jwt';
+} from '../modules/identity/infrastructure/jwt';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;

@@ -4,7 +4,7 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-import CityMarketData from '../models/CityMarketData';
+import CityMarketData from '../modules/market/infrastructure/models/CityMarketData';
 
 const FEATURED_CITIES = [
   // Kosovo

@@ -5,7 +5,7 @@
  * categories (land, luxury) scale them out.
  */
 
-import type { MarketProfile } from './places';
+import type { MarketProfile } from '../../../shared/places/places';
 
 export type RingKind = 'building' | 'radius' | 'neighbourhood' | 'segment-in-city' | 'city';
 

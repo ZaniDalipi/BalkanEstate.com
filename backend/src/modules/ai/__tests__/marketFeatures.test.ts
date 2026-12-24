@@ -5,7 +5,7 @@ process.env.SKIP_TEST_DB = 'true';
 const findOneAndUpdate = jest.fn();
 const saved = jest.fn();
 
-jest.mock('../../../models/CityMarketData', () => ({
+jest.mock('../../market/infrastructure/models/CityMarketData', () => ({
   __esModule: true,
   default: {
     exists: async () => ({ _id: 'x' }),
@@ -13,25 +13,25 @@ jest.mock('../../../models/CityMarketData', () => ({
     findOneAndUpdate: (...args: unknown[]) => findOneAndUpdate(...args),
   },
 }));
-jest.mock('../../../models/Property', () => {
+jest.mock('../../properties/infrastructure/models/Property', () => {
   const none = Object.assign(Promise.resolve([]), { sort: () => none, limit: () => none, lean: async () => [] });
   return { __esModule: true, default: { find: () => none } };
 });
-jest.mock('../../../models/PropertyValuation', () => ({
+jest.mock('../../valuation/infrastructure/models/PropertyValuation', () => ({
   __esModule: true,
   default: class {
     constructor(fields: object) { Object.assign(this, fields); }
     save() { saved(); }
   },
 }));
-jest.mock('../../../services/officialPriceDataService', () => ({
+jest.mock('../../market/infrastructure/officialPriceDataService', () => ({
   fetchLiveCityPrice: async () => null,
   getOfficialSourceInfo: () => ({ name: 'Source', url: 'https://example.org' }),
 }));
-jest.mock('../../../services/cityPriceQuarterService', () => ({ recordCityPriceSample: async () => undefined }));
+jest.mock('../../market/application/cityPriceQuarterService', () => ({ recordCityPriceSample: async () => undefined }));
 
-import { createPropertyValuation } from '../../../services/propertyValuationService';
-import { updateAllCityMarketData } from '../../../services/cityMarketDataService';
+import { createPropertyValuation } from '../../valuation/application/propertyValuationService';
+import { updateAllCityMarketData } from '../../market/application/cityMarketRefresh';
 import { say, sent, useFakeClaude } from './fakeClaude';
 
 useFakeClaude();

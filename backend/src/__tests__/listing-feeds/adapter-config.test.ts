@@ -1,13 +1,13 @@
 process.env.SKIP_TEST_DB = 'true';
 
-jest.mock('../../services/listingAdapters/httpClient', () => ({ httpGet: jest.fn() }));
+jest.mock('../../modules/property-feeds/infrastructure/adapters/httpClient', () => ({ httpGet: jest.fn() }));
 
 import type { Response } from 'express';
-import { httpGet } from '../../services/listingAdapters/httpClient';
-import { CustomApiAdapter } from '../../services/listingAdapters/CustomApiAdapter';
-import { checkAdapterConfig, FeedConfigError } from '../../services/listingAdapters/adapterConfig';
-import { feedConfigOrRespond } from '../../middleware/feedConfigValidation';
-import type { IListingSource } from '../../models/ListingSource';
+import { httpGet } from '../../modules/property-feeds/infrastructure/adapters/httpClient';
+import { CustomApiAdapter } from '../../modules/property-feeds/infrastructure/adapters/CustomApiAdapter';
+import { checkAdapterConfig, FeedConfigError } from '../../modules/property-feeds/infrastructure/adapters/adapterConfig';
+import { feedConfigOrRespond } from '../../modules/property-feeds/presentation/feedConfigValidation';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 /**
  * A feed whose settings can't work is refused when saved, with the setting

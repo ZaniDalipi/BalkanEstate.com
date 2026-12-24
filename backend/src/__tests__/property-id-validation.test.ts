@@ -6,8 +6,8 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import type { NextFunction, Request, Response } from 'express';
-import { validatePropertyId } from '../middleware/propertyValidation';
-import { encodeId } from '../utils/idObfuscation';
+import { validatePropertyId } from '../modules/properties/presentation/propertyValidation';
+import { encodeId } from '../shared/utils/idObfuscation';
 
 const HEX = '65f1a2b3c4d5e6f708192a3b';
 

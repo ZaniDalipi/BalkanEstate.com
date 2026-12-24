@@ -4,10 +4,10 @@
  * name the same builder, with no account ids or storage keys.
  */
 import request from 'supertest';
-import Agency from '../../models/Agency';
-import { createDevelopment } from '../../services/developments/developmentService';
-import ResidencePurchase from '../../models/ResidencePurchase';
-import { recomputeBilling, setResidenceStatus } from '../../services/developments/billing/residenceBillingService';
+import Agency from '../../modules/agencies/infrastructure/models/Agency';
+import { createDevelopment } from '../../modules/residences/application/developmentService';
+import ResidencePurchase from '../../modules/residences/infrastructure/models/ResidencePurchase';
+import { recomputeBilling, setResidenceStatus } from '../../modules/residences/application/billing/residenceBillingService';
 import { buildApp, setupDevelopment, makeUser, encodeId, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();

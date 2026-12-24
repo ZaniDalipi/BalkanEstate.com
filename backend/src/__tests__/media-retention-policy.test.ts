@@ -9,7 +9,7 @@ import {
   readMediaRetentionPolicy,
   retentionCutoff,
   validateRetentionYears,
-} from '../services/media/mediaRetentionPolicy';
+} from '../modules/media/domain/mediaRetentionPolicy';
 
 describe('validateRetentionYears', () => {
   it('accepts positive years up to 20, and unset', () => {

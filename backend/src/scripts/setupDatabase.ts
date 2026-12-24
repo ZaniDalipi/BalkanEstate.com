@@ -18,7 +18,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SetupDatabase');
 
@@ -28,30 +28,30 @@ const envFile = env === 'development' ? '.env' : `.env.${env}`;
 dotenv.config({ path: path.resolve(__dirname, '../../', envFile) });
 
 // Import all models to ensure indexes are created
-import User from '../models/User';
-import Property from '../models/Property';
-import Agency from '../models/Agency';
-import Agent from '../models/Agent';
-import Subscription from '../models/Subscription';
-import Product from '../models/Product';
-import Message from '../models/Message';
-import Conversation from '../models/Conversation';
-import Favorite from '../models/Favorite';
-import SavedSearch from '../models/SavedSearch';
-import SavedAgent from '../models/SavedAgent';
-import Notification from '../models/Notification';
-import PageView from '../models/PageView';
-import Promotion from '../models/Promotion';
-import PromotionCoupon from '../models/PromotionCoupon';
-import DiscountCode from '../models/DiscountCode';
-import PaymentRecord from '../models/PaymentRecord';
-import SalesHistory from '../models/SalesHistory';
-import SubscriptionEvent from '../models/SubscriptionEvent';
-import CityMarketData from '../models/CityMarketData';
-import BankExport from '../models/BankExport';
-import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
-import AgencyJoinRequest from '../models/AgencyJoinRequest';
-import AgentRequest from '../models/AgentRequest';
+import User from '../modules/users/infrastructure/models/User';
+import Property from '../modules/properties/infrastructure/models/Property';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
+import Agent from '../modules/agencies/infrastructure/models/Agent';
+import Subscription from '../modules/billing/infrastructure/models/Subscription';
+import Product from '../modules/billing/infrastructure/models/Product';
+import Message from '../modules/messaging/infrastructure/models/Message';
+import Conversation from '../modules/messaging/infrastructure/models/Conversation';
+import Favorite from '../modules/saved-items/infrastructure/models/Favorite';
+import SavedSearch from '../modules/saved-searches/infrastructure/models/SavedSearch';
+import SavedAgent from '../modules/saved-items/infrastructure/models/SavedAgent';
+import Notification from '../modules/notifications/infrastructure/models/Notification';
+import PageView from '../modules/analytics/infrastructure/models/PageView';
+import Promotion from '../modules/promotions/infrastructure/models/Promotion';
+import PromotionCoupon from '../modules/billing/infrastructure/models/PromotionCoupon';
+import DiscountCode from '../modules/billing/infrastructure/models/DiscountCode';
+import PaymentRecord from '../modules/billing/infrastructure/models/PaymentRecord';
+import SalesHistory from '../modules/properties/infrastructure/models/SalesHistory';
+import SubscriptionEvent from '../modules/billing/infrastructure/models/SubscriptionEvent';
+import CityMarketData from '../modules/market/infrastructure/models/CityMarketData';
+import BankExport from '../modules/billing/infrastructure/models/BankExport';
+import AgencyFeaturedSubscription from '../modules/billing/infrastructure/models/AgencyFeaturedSubscription';
+import AgencyJoinRequest from '../modules/agencies/infrastructure/models/AgencyJoinRequest';
+import AgentRequest from '../modules/agencies/infrastructure/models/AgentRequest';
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/balkanestate';
 

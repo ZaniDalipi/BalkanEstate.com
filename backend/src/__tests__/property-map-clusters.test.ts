@@ -1,9 +1,9 @@
 import express from 'express';
 import request from 'supertest';
 import mongoose from 'mongoose';
-import Property from '../models/Property';
-import propertyRoutes from '../routes/propertyRoutes';
-import { encodeId } from '../utils/idObfuscation';
+import Property from '../modules/properties/infrastructure/models/Property';
+import propertyRoutes from '../modules/properties/presentation/propertyRoutes';
+import { encodeId } from '../shared/utils/idObfuscation';
 
 const app = express().use('/api/properties', propertyRoutes);
 

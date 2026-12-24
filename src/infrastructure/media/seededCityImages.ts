@@ -1,7 +1,7 @@
 /**
  * The cities whose photographs are seeded into R2 (cities/convention/).
  *
- * Mirrors the `CITIES` table in `backend/src/scripts/seedCityImages.ts`, which
+ * Mirrors the `CITIES` table in `backend/src/shared/places/conventionCityPhotos.ts`, which
  * is what actually uploads them. A destination that has no photo of its own
  * borrows one of these, so the admin needs the list to offer a choice — and a
  * name that is not in this table resolves to a 404 and leaves the

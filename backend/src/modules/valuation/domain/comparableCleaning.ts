@@ -5,7 +5,7 @@
 
 import { priceEur, type EvidenceRecord } from './evidence';
 import type { Methodology } from './methodology';
-import { haversineMetres } from './places';
+import { haversineMetres } from '../../../shared/places/places';
 import { mad, median, robustLogZ } from './stats';
 import type { Subject } from './subject';
 import type { EngineConfig } from './config';

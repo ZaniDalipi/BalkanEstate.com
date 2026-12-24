@@ -11,7 +11,7 @@ process.env.SKIP_TEST_DB = 'true';
  * hook calls this on every write; these tests pin what it should compute.
  */
 
-import { resolveTotalArea } from '../config/propertyArea';
+import { resolveTotalArea } from '../shared/listing/propertyArea';
 
 describe('resolveTotalArea', () => {
   it('prefers the breakdown over a stored total that disagrees with it', () => {

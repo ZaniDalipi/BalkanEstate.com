@@ -1,12 +1,12 @@
 process.env.SKIP_TEST_DB = 'true';
 
-jest.mock('../../services/listingAdapters/httpClient', () => ({ httpGet: jest.fn() }));
-jest.mock('../../services/listingAdapters/browserClient', () => ({ fetchWithBrowser: jest.fn() }));
+jest.mock('../../modules/property-feeds/infrastructure/adapters/httpClient', () => ({ httpGet: jest.fn() }));
+jest.mock('../../modules/property-feeds/infrastructure/adapters/browserClient', () => ({ fetchWithBrowser: jest.fn() }));
 
-import { httpGet } from '../../services/listingAdapters/httpClient';
-import { JsonFeedAdapter } from '../../services/listingAdapters/JsonFeedAdapter';
-import { CustomApiAdapter } from '../../services/listingAdapters/CustomApiAdapter';
-import type { IListingSource } from '../../models/ListingSource';
+import { httpGet } from '../../modules/property-feeds/infrastructure/adapters/httpClient';
+import { JsonFeedAdapter } from '../../modules/property-feeds/infrastructure/adapters/JsonFeedAdapter';
+import { CustomApiAdapter } from '../../modules/property-feeds/infrastructure/adapters/CustomApiAdapter';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 const listing = (n: number) => ({ id: n, title: `Stan ${n}`, price: 100000 + n, city: 'Split', url: `https://site.example/oglas/${n}` });
 const range = (from: number, count: number) => Array.from({ length: count }, (_, i) => listing(from + i));

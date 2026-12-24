@@ -27,8 +27,8 @@ jest.mock('@aws-sdk/client-s3', () => {
   return { S3Client, PutObjectCommand, DeleteObjectsCommand, CopyObjectCommand, GetObjectCommand };
 });
 
-jest.mock('../services/mediaService', () => {
-  const actual = jest.requireActual('../services/mediaService');
+jest.mock('../modules/media/application/mediaService', () => {
+  const actual = jest.requireActual('../modules/media/application/mediaService');
   const sharpLib = jest.requireActual('sharp');
   return {
     ...actual,
@@ -53,9 +53,11 @@ process.env.CLOUDINARY_API_KEY = 'k';
 process.env.CLOUDINARY_API_SECRET = 's';
 
 import mongoose from 'mongoose';
-import MediaAsset from '../models/MediaAsset';
-import { runMigration, cloudinaryApiDownloadUrl } from '../scripts/migrateCloudinaryToR2';
-import { migratedPhotoId } from '../services/media/cloudinaryMigration';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
+import { runMigration, cloudinaryApiDownloadUrl } from '../modules/media/application/cloudinaryToR2';
+// Registers every model with image references, as the CLI does.
+import '../scripts/migrateCloudinaryToR2';
+import { migratedPhotoId } from '../modules/media/application/cloudinaryMigration';
 
 const CLD = 'https://res.cloudinary.com/demo/image/upload';
 const USER = new mongoose.Types.ObjectId();

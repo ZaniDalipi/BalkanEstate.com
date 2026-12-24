@@ -4,14 +4,14 @@
  */
 
 const runSourceMock = jest.fn();
-jest.mock('../../services/listingIngestService', () => ({
+jest.mock('../../modules/property-feeds/application/listingIngestService', () => ({
   runSource: (...args: unknown[]) => runSourceMock(...args),
 }));
 
-import ListingSource from '../../models/ListingSource';
-import { enqueueImport, loadImportQueue } from '../../services/feedResume/importQueue';
-import { getImportJob, startImportJob } from '../../services/listingRunJobs';
-import type { RawListing } from '../../services/listingAdapters/types';
+import ListingSource from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import { enqueueImport, loadImportQueue } from '../../modules/property-feeds/infrastructure/feedResume/importQueue';
+import { getImportJob, startImportJob } from '../../modules/property-feeds/application/listingRunJobs';
+import type { RawListing } from '../../modules/property-feeds/infrastructure/adapters/types';
 
 const raw = (id: string): RawListing => ({ id, url: `https://x/${id}`, raw: { title: id } });
 const waitFor = async (check: () => boolean | Promise<boolean>) => {

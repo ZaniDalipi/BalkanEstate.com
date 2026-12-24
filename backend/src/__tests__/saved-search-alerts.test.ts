@@ -1,14 +1,14 @@
 /** A saved search emails its owner about a new listing that matches, and only then. */
 import mongoose from 'mongoose';
 
-jest.mock('../services/emailService');
-jest.mock('../services/pushNotificationService', () => ({ sendPushToUser: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('../modules/notifications/infrastructure/emailService');
+jest.mock('../modules/notifications/application/pushNotificationService', () => ({ sendPushToUser: jest.fn().mockResolvedValue(undefined) }));
 
-import Property from '../models/Property';
-import SavedSearch from '../models/SavedSearch';
-import User from '../models/User';
-import { sendPropertyAlert } from '../services/emailService';
-import { processNewListingAlerts } from '../jobs/propertyAlertsJob';
+import Property from '../modules/properties/infrastructure/models/Property';
+import SavedSearch from '../modules/saved-searches/infrastructure/models/SavedSearch';
+import User from '../modules/users/infrastructure/models/User';
+import { sendPropertyAlert } from '../modules/notifications/infrastructure/emailService';
+import { processNewListingAlerts } from '../modules/saved-searches/application/newListingAlerts';
 
 const sent = sendPropertyAlert as jest.Mock;
 

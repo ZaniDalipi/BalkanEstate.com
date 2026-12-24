@@ -1,6 +1,6 @@
 /**
  * Interior design styles for the AI Room Styler UI.
- * `id` must match the backend catalog in backend/src/data/roomStyles.ts.
+ * `id` must match the backend catalog in backend/src/modules/ai/domain/roomStyles.ts.
  * The authoritative prompt lives on the backend; here we only need the
  * display label and a short blurb. Styles are based on Zillow's guide.
  */

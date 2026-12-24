@@ -1,5 +1,5 @@
-import Agency from '../../../models/Agency';
-import { resolveId } from '../../../utils/idObfuscation';
+import { Agency } from '../../agencies/models';
+import { resolveId } from '../../../shared/utils/idObfuscation';
 
 /** The accounts whose listings belong to an agency: its owner and its agents. */
 export async function agencySellerIds(agencyId: string): Promise<unknown[]> {

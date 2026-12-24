@@ -2,7 +2,7 @@
  * Blog article business rules. Pure: no Express, no Mongoose.
  *
  * Every rule here was moved verbatim from the former route handlers
- * (`routes/articleRoutes.ts`, `routes/adminRoutes.ts`), including the quirks
+ * (`routes/articleRoutes.ts`, `modules/administration/presentation/adminRoutes.ts`), including the quirks
  * the admin form depends on (see `articlePatch`). The contract tests in
  * `../__tests__/content.contract.test.ts` pin the resulting API behaviour.
  */

@@ -20,7 +20,7 @@
 
 import dotenv from 'dotenv';
 import path from 'path';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SendTestEmails');
 
@@ -33,7 +33,7 @@ import {
   sendAgentRegistrationCouponsEmail,
   sendEnterpriseWelcomeEmail,
   sendMonthlyCouponEmail
-} from '../services/emailService';
+} from '../modules/notifications/infrastructure/emailService';
 
 // =============================================================================
 // Configuration - Change this email to test

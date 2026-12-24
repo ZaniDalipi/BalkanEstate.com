@@ -15,13 +15,13 @@ import { SEEDED_CITY_IMAGES } from '@/src/infrastructure/media/seededCityImages'
  */
 describe('seeded city images', () => {
     const source = readFileSync(
-        resolve(__dirname, '../../backend/src/scripts/seedCityImages.ts'),
+        resolve(__dirname, '../../backend/src/shared/places/conventionCityPhotos.ts'),
         'utf8',
     );
 
     const block = (() => {
         const start = source.indexOf('const CITIES');
-        expect(start, 'CITIES table not found in seedCityImages.ts').toBeGreaterThan(-1);
+        expect(start, 'CITIES table not found in conventionCityPhotos.ts').toBeGreaterThan(-1);
         const rest = source.slice(start);
         return rest.slice(0, rest.indexOf('\n];'));
     })();

@@ -7,13 +7,12 @@
 
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
-import Agency from '../../../models/Agency';
-import Agent from '../../../models/Agent';
-import Property from '../../../models/Property';
+import { Agency, Agent } from '../../agencies/models';
+import { Property } from '../../properties/models';
 import { AppError } from '../../../shared/http/coded';
-import { decryptField } from '../../../utils/fieldEncryption';
+import { decryptField } from '../../../infrastructure/security/fieldEncryption';
 import { parseDecimalToMinor, percentToBasisPoints } from '../domain/money';
-import type { CountryCode } from '../domain/places';
+import type { CountryCode } from '../../../shared/places/places';
 import { CONTACT_VISIBLE, allowedNext, transition, type ActorRole, type ReferralStatus, REFERRAL_STATUSES } from '../domain/referralLifecycle';
 import { resolvePricing, snapshotOf, successFee, type CommissionBasis, type PricingRule, type PricingSnapshot } from '../domain/referralPricing';
 import type { ValuationOutcome } from '../domain/valuationEngine';

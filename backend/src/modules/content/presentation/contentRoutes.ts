@@ -3,7 +3,7 @@
  * as before the move:
  * - `articleRouter` is mounted at `/api/articles` (public),
  * - `newsRouter` at `/api/news` (public),
- * - `adminContentRouter` inside `routes/adminRoutes.ts` under `/api/admin`,
+ * - `adminContentRouter` inside `modules/administration/presentation/adminRoutes.ts` under `/api/admin`,
  *   after that router's `protect` + `checkAdminRole`.
  */
 import express from 'express';

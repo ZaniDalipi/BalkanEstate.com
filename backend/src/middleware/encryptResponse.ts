@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
-import { decryptPayloadRaw } from '../utils/payloadEncryption';
+import { decryptPayloadRaw } from '../infrastructure/security/payloadEncryption';
 
 /**
  * Response Encryption Middleware

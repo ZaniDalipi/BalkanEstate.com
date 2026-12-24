@@ -6,44 +6,33 @@
  */
 
 import request from 'supertest';
-import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import app from '../server';
-import User from '../models/User';
-import Product from '../models/Product';
-import Subscription from '../models/Subscription';
+import { createApp } from '../app/composition/createApp';
+import User from '../modules/users/infrastructure/models/User';
+import Product from '../modules/billing/infrastructure/models/Product';
 import {
   TEST_USERS,
   TEST_PRODUCTS,
   TEST_PAYMENT_REQUESTS,
   createMockUser,
 } from './fixtures/payment-fixtures';
+import { csrfHeaders } from './setup';
 
-let mongoServer: MongoMemoryServer;
-let authToken: string;
-let testUserId: string;
+// Outside development and production the payment limiter allows no request at all
+// (max: 0); limits are covered by general-rate-limit.test.ts.
+jest.mock('express-rate-limit', () => {
+  const pass = () => (_req: unknown, _res: unknown, next: () => void) => next();
+  return Object.assign(pass, { __esModule: true, default: pass, rateLimit: pass, ipKeyGenerator: (ip: string) => ip });
+});
+
+const app = createApp();
 
 // ============================================================
 // SETUP & TEARDOWN
 // ============================================================
 
-beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create();
-  await mongoose.connect(mongoServer.getUri());
-
-  // Seed products
-  await Product.insertMany(Object.values(TEST_PRODUCTS));
-});
-
-afterAll(async () => {
-  await mongoose.disconnect();
-  await mongoServer.stop();
-});
-
 beforeEach(async () => {
-  // Clear users and subscriptions before each test
-  await User.deleteMany({});
-  await Subscription.deleteMany({});
+  // setup.ts empties the database after every test
+  await Product.insertMany(Object.values(TEST_PRODUCTS));
 });
 
 // Helper to create and authenticate a user
@@ -61,7 +50,7 @@ async function createAuthenticatedUser(userData: any) {
 
   return {
     user,
-    token: loginRes.body.token,
+    token: loginRes.body.accessToken,
   };
 }
 
@@ -96,24 +85,24 @@ describe('Public Payment Endpoints', () => {
 
   describe('GET /api/payments/providers/:countryCode', () => {
 
-    it('returns web for Greece (EU)', async () => {
+    it('returns Paysera for Greece (EU)', async () => {
       const res = await request(app)
         .get('/api/payments/providers/GR')
         .expect(200);
 
       expect(res.body.success).toBe(true);
-      expect(res.body.provider).toBe('web');
+      expect(res.body.provider).toBe('paysera');
       expect(res.body.countryName).toBe('Greece');
       expect(res.body.isEU).toBe(true);
     });
 
-    it('returns web for Serbia (non-EU)', async () => {
+    it('returns Paysera for Serbia (non-EU)', async () => {
       const res = await request(app)
         .get('/api/payments/providers/RS')
         .expect(200);
 
       expect(res.body.success).toBe(true);
-      expect(res.body.provider).toBe('web');
+      expect(res.body.provider).toBe('paysera');
       expect(res.body.countryName).toBe('Serbia');
       expect(res.body.isEU).toBe(false);
     });
@@ -123,7 +112,7 @@ describe('Public Payment Endpoints', () => {
         .get('/api/payments/providers/rs')
         .expect(200);
 
-      expect(res.body.provider).toBe('web');
+      expect(res.body.provider).toBe('paysera');
     });
   });
 });
@@ -139,6 +128,7 @@ describe('Authenticated Payment Endpoints', () => {
     it('requires authentication', async () => {
       await request(app)
         .post('/api/payments/create-payment')
+        .set(csrfHeaders)
         .send(TEST_PAYMENT_REQUESTS.webPaymentEU)
         .expect(401);
     });
@@ -148,6 +138,7 @@ describe('Authenticated Payment Endpoints', () => {
 
       const res = await request(app)
         .post('/api/payments/create-payment')
+        .set(csrfHeaders)
         .set('Authorization', `Bearer ${token}`)
         .send({})
         .expect(400);
@@ -193,6 +184,7 @@ describe('Authenticated Payment Endpoints', () => {
     it('requires authentication', async () => {
       await request(app)
         .post('/api/payments/cancel-subscription')
+        .set(csrfHeaders)
         .expect(401);
     });
   });
@@ -217,6 +209,7 @@ describe('Error Handling', () => {
 
     const res = await request(app)
       .post('/api/payments/create-payment')
+      .set(csrfHeaders)
       .set('Authorization', `Bearer ${token}`)
       .send({ amount: -100 }) // Invalid amount
       .expect(400);

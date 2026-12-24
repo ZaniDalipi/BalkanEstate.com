@@ -5,10 +5,10 @@
  */
 
 import mongoose from 'mongoose';
-import Agency from '../models/Agency';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
 import dotenv from 'dotenv';
 import path from 'path';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('TestFindAgency');
 

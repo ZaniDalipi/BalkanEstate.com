@@ -6,14 +6,14 @@
  */
 import request from 'supertest';
 import mongoose from 'mongoose';
-import Agency from '../../models/Agency';
-import Development from '../../models/Development';
-import Notification from '../../models/Notification';
-import ResidencePurchase from '../../models/ResidencePurchase';
-import { addAgencyExtra } from '../../services/developments/billing/agencyResidences';
-import { recomputeAgencyResidences, recomputeBilling } from '../../services/developments/billing/residenceBillingService';
-import { runResidenceBillingJob } from '../../services/developments/billing/residenceBillingJob';
-import { grant } from '../../services/developments/billing/residencePurchaseService';
+import Agency from '../../modules/agencies/infrastructure/models/Agency';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import Notification from '../../modules/notifications/infrastructure/models/Notification';
+import ResidencePurchase from '../../modules/residences/infrastructure/models/ResidencePurchase';
+import { addAgencyExtra } from '../../modules/residences/application/billing/agencyResidences';
+import { recomputeAgencyResidences, recomputeBilling } from '../../modules/residences/application/billing/residenceBillingService';
+import { runResidenceBillingJob } from '../../modules/residences/application/billing/residenceBillingJob';
+import { grant } from '../../modules/residences/application/billing/residencePurchaseService';
 import { buildApp, makeUser, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();

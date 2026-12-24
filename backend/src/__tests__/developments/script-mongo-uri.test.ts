@@ -1,4 +1,4 @@
-import { resolveScriptMongoUri, redactMongoUri, DEFAULT_MONGO_URI } from '../../utils/scriptMongoUri';
+import { resolveScriptMongoUri, redactMongoUri, DEFAULT_MONGO_URI } from '../../scripts/support/scriptMongoUri';
 
 describe('script Mongo URI', () => {
   it('uses the server variable first so scripts and the app share a database', () => {

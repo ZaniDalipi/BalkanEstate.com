@@ -8,8 +8,8 @@
  */
 
 import { Request, Response } from 'express';
-import User from '../models/User';
-import DiscountCode from '../models/DiscountCode';
+import User from '../modules/users/infrastructure/models/User';
+import DiscountCode from '../modules/billing/infrastructure/models/DiscountCode';
 import {
   claimGameReward,
   getGameRewardStatus,
@@ -17,8 +17,8 @@ import {
   GAME_CODE_PLANS,
   discountForHits,
   MAX_GAME_DISCOUNT,
-} from '../controllers/gameRewardController';
-import listingLimitService from '../services/listingLimitService';
+} from '../modules/gamification/presentation/gameRewardController';
+import listingLimitService from '../modules/billing/application/listingLimitService';
 import { createMockUser } from './setup';
 
 const makeRes = () => {

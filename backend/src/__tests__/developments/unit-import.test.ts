@@ -1,9 +1,9 @@
 import request from 'supertest';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
-import DevelopmentFloor from '../../models/DevelopmentFloor';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import { importUnits, MAX_IMPORT_ROWS } from '../../services/developments/unitImportService';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentFloor from '../../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import { importUnits, MAX_IMPORT_ROWS } from '../../modules/residences/application/unitImportService';
 import { buildApp, setupDevelopment, addMember } from './helpers/explorerHarness';
 
 const app = buildApp();

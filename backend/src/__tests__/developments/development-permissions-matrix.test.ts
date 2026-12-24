@@ -13,7 +13,7 @@ import {
   ROLE_PERMISSIONS,
   DEVELOPMENT_PERMISSIONS,
   DEVELOPMENT_ROLES,
-} from '../../config/developments';
+} from '../../modules/residences/domain/developments';
 
 describe('development permission matrix', () => {
   it('grants an owner every permission', () => {

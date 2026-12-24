@@ -6,9 +6,9 @@
 
 import { Types } from 'mongoose';
 import type { Request, Response } from 'express';
-import ListingSource from '../../models/ListingSource';
-import { list, resumeImport } from '../../controllers/userListingSourceController';
-import { enqueueImport } from '../../services/feedResume/importQueue';
+import ListingSource from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import { list, resumeImport } from '../../modules/property-feeds/presentation/userListingSourceController';
+import { enqueueImport } from '../../modules/property-feeds/infrastructure/feedResume/importQueue';
 
 const call = async (handler: (req: Request, res: Response) => Promise<void>, req: Partial<Request>) => {
   const out: { status: number; body?: unknown } = { status: 200 };

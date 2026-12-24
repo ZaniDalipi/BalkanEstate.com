@@ -23,9 +23,9 @@ import '../config/loadEnv';
 import path from 'path';
 import fs from 'fs';
 import mongoose from 'mongoose';
-import MediaAsset from '../models/MediaAsset';
-import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE, CITY_CONVENTION_FOLDER } from '../config/mediaVariants';
-import { CITIES, publicId as cityPublicId } from './seedCityImages';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
+import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE, CITY_CONVENTION_FOLDER } from '../shared/media/mediaVariants';
+import { CITIES, publicId as cityPublicId } from '../shared/places/conventionCityPhotos';
 
 const CLOUDINARY_URL = /https?:\/\/res\.cloudinary\.com\/[^\s"'<>()\\]+/g;
 const SKIP_COLLECTIONS = new Set(['activitylogs', 'pageviews', 'analytics', 'sessions']);

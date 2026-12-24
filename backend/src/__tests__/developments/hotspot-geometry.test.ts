@@ -16,7 +16,7 @@ import {
   DUPLICATE_EPSILON,
   type HotspotShapeKind,
   type Point,
-} from '../../services/developments/hotspotGeometry';
+} from '../../modules/residences/domain/hotspotGeometry';
 
 interface Case {
   name: string;

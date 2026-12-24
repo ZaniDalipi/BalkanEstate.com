@@ -1,22 +1,18 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { detectXmlFeed } from '../../services/listingAdapters/xmlFeed/detectXmlFeed';
-import { buildJsonFieldMap } from '../../services/listingAttributes/buildJsonFieldMap';
-import { feedCoverage } from '../../services/listingAttributes/feedCoverage';
-import { fieldForFeedKey } from '../../services/listingAttributes/labelMap';
+import { detectXmlFeed } from '../../modules/property-feeds/infrastructure/adapters/xmlFeed/detectXmlFeed';
+import { buildJsonFieldMap } from '../../modules/property-feeds/domain/attributes/buildJsonFieldMap';
+import { feedCoverage } from '../../modules/property-feeds/application/feedCoverage';
+import { fieldForFeedKey } from '../../modules/property-feeds/domain/attributes/labelMap';
 import {
   coordinatePairOf,
   splitJoinedUrls,
   taxonomyTerms,
-} from '../../services/listingAttributes/joinedValues';
-import {
-  collectImageUrls,
-  explicitListingType,
-  extractMappedFields,
-  parsePriceAmount,
-  resolvePropertyType,
-} from '../../services/listingNormalizerService';
-import type { IListingSource } from '../../models/ListingSource';
+} from '../../modules/property-feeds/domain/attributes/joinedValues';
+import { explicitListingType, resolvePropertyType } from '../../modules/property-feeds/domain/feedFields/listingKind';
+import { collectImageUrls, extractMappedFields } from '../../modules/property-feeds/application/mapFields';
+import { parsePriceAmount } from '../../modules/property-feeds/domain/feedFields/price';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 /**
  * A WordPress site on the RealHomes theme, exported with WP All Export: the

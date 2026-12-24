@@ -13,7 +13,7 @@ import {
   routeCacheKey,
   validateRouteQuery,
   RoutingUnavailableError,
-} from '../services/routing/routingService';
+} from '../modules/geo/infrastructure/routing/routingService';
 
 describe('validateRouteQuery', () => {
   it('accepts two coordinates and defaults to driving', () => {

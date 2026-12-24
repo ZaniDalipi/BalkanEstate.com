@@ -1,11 +1,11 @@
 /** The residence photo gallery: up to 15 photos in R2, removed and reordered with codes, public without storage keys. */
 import request from 'supertest';
-import Development from '../../models/Development';
-import { isGalleryPermutation } from '../../services/developments/residenceGallery';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import { isGalleryPermutation } from '../../modules/residences/application/residenceGallery';
 import { addMember, buildApp, setupDevelopment } from './helpers/explorerHarness';
 
-jest.mock('../../services/mediaService', () => {
-  const actual = jest.requireActual('../../services/mediaService');
+jest.mock('../../modules/media/application/mediaService', () => {
+  const actual = jest.requireActual('../../modules/media/application/mediaService');
   return {
     ...actual,
     isMediaStorageConfigured: jest.fn(() => true),
@@ -17,7 +17,7 @@ jest.mock('../../services/mediaService', () => {
   };
 });
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const media = require('../../services/mediaService');
+const media = require('../../modules/media/application/mediaService');
 
 const app = buildApp();
 const DASH = '/api/dashboard/developments';
@@ -108,7 +108,7 @@ describe('residence gallery', () => {
 describe('preview photo in the residence list', () => {
   it('uses the cover, else the first gallery photo, else the first published picture of the residence', async () => {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const DevelopmentScene = require('../../models/DevelopmentScene').default;
+    const DevelopmentScene = require('../../modules/residences/infrastructure/models/DevelopmentScene').default;
     const a = await setupDevelopment({ published: true, name: 'Preview A' });
     const b = await setupDevelopment({ published: true, name: 'Preview B' });
     const c = await setupDevelopment({ published: true, name: 'Preview C' });

@@ -40,15 +40,15 @@ import fs from 'fs';
 import path from 'path';
 import mongoose from 'mongoose';
 import sharp from 'sharp';
-import MediaAsset from '../models/MediaAsset';
-import User from '../models/User';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
+import User from '../modules/users/infrastructure/models/User';
 import {
   uploadImage,
   uploadMedia,
   uploadPropertyImages,
   uploadFromUrl,
   type UploadType,
-} from '../services/mediaService';
+} from '../modules/media/application/mediaService';
 
 const USER = new mongoose.Types.ObjectId().toString();
 const LISTING = new mongoose.Types.ObjectId().toString();
@@ -142,9 +142,9 @@ describe('every upload goes to R2', () => {
 
   it('names folders after the user and listing', async () => {
     await User.collection.insertOne({ _id: new mongoose.Types.ObjectId(USER), name: 'Zani Dalipi' });
-    const { default: Property } = await import('../models/Property');
+    const { default: Property } = await import('../modules/properties/infrastructure/models/Property');
     await Property.collection.insertOne({ _id: new mongoose.Types.ObjectId(LISTING), title: 'House in Split', propertyId: 'AB-123' });
-    const { clearMediaNameCache } = await import('../services/media/mediaNames');
+    const { clearMediaNameCache } = await import('../modules/media/infrastructure/mediaNames');
     clearMediaNameCache();
 
     const result = await uploadImage(await photo(), { userId: USER, propertyId: LISTING, type: 'property' });
@@ -161,11 +161,12 @@ describe('no Cloudinary left in the code', () => {
    * None of them can upload to Cloudinary (see the upload API test below).
    */
   const allowed = [
-    'config/legacyCloudinary.ts',
+    'src/infrastructure/media/legacyCloudinary.ts',
     'backend/src/config/imageHosts.ts',
     'src/shared/utils/validation.ts',
+    'backend/src/modules/media/application/cloudinaryToR2.ts',
     'backend/src/scripts/migrateCloudinaryToR2.ts',
-    'backend/src/services/media/cloudinaryMigration.ts',
+    'backend/src/modules/media/application/cloudinaryMigration.ts',
     'backend/src/scripts/checkMediaLinks.ts',
   ];
 

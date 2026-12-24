@@ -146,19 +146,6 @@ jobs:
   # =============================================================================
   # Uses mongodb-memory-server (in-memory MongoDB, no service container). The
   # mongod binary is cached between runs. Placeholder secrets only.
-  #
-  # These suites already failed before the modular migration and are excluded
-  # until they are fixed; they are NOT deleted or weakened
-  # (see docs/architecture/BASELINE_VALIDATION.md §2.3):
-  #   storage-access-policy        harness: setup.ts afterEach wipes users seeded in beforeAll (H1)
-  #   large-dataset-performance    harness: same H1 wipe; also memory-heavy
-  #   payment-services             stale: expects provider "web", factory now returns "paysera"
-  #   security-cookie-flow         stale: expects the refresh token in the response body
-  #   market-pages-api             harness: "User" model not registered in the test (H2)
-  #   payment-integration          harness: connects mongoose a second time
-  #   payments.test                harness: connects mongoose a second time
-  #   propertyImageUpload          harness: incomplete sharp mock
-  #   renewalBugTest               stale: calls removed subscription APIs
   test-backend:
     name: Test Backend
     runs-on: ubuntu-latest
@@ -186,18 +173,7 @@ jobs:
 
       - name: Run tests
         working-directory: ./backend
-        run: >-
-          npx jest --detectOpenHandles --forceExit
-          --testPathIgnorePatterns
-          storage-access-policy
-          large-dataset-performance
-          payment-services
-          security-cookie-flow
-          market-pages-api
-          payment-integration
-          'payments\.test'
-          propertyImageUpload
-          renewalBugTest
+        run: npx jest --detectOpenHandles --forceExit
         env:
           NODE_ENV: test
           JWT_SECRET: ci-placeholder-secret-not-real

@@ -42,8 +42,8 @@ Not part of the six phases. It needs separate approval. These are small, behavio
 
 | Fix | Files | Test |
 |---|---|---|
-| Run `mongoSanitization` after the body parser (or re-apply it after `express.json`) | `backend/src/server.ts`, `middleware/security.ts` | supertest: `POST` with `{ "email": { "$gt": "" } }` reaches the controller sanitized |
-| Admin-or-owner checks on agent-request read and update | `routes/agentRequestRoutes.ts`, `controllers/agentRequestController.ts` | Non-admin gets 403 on `GET /api/agent-requests`, `/stats`, `PATCH /:id/status` |
+| ✅ *Done in Phase 4.* Run `mongoSanitization` after the body parser (or re-apply it after `express.json`) | `backend/src/server.ts`, `middleware/security.ts` | supertest: `POST` with `{ "email": { "$gt": "" } }` reaches the controller sanitized |
+| ✅ *Done in Phase 4.* Admin-or-owner checks on agent-request read and update | `routes/agentRequestRoutes.ts`, `controllers/agentRequestController.ts` | Non-admin gets 403 on `GET /api/agent-requests`, `/stats`, `PATCH /:id/status` |
 | `activate-test-pro` only when `NODE_ENV==='development'` (allowlist, not denylist) | `controllers/subscriptionController.ts` | 403 when `NODE_ENV=staging` |
 | Exempt `/payments/paysera/webhook` from CSRF (signature verified in the handler) | `middleware/csrf.ts` | `POST` without the cookie reaches the handler; still 403 for other `/payments/*` |
 | `escapeRegex` in public `$regex` queries | `inquiryController.ts:264`, `agentRequestController.ts:107` (+ the others listed in the audit) | Input `.*` matches literally |
@@ -108,6 +108,8 @@ Not part of the six phases. It needs separate approval. These are small, behavio
 - **DoD:** the frontend matches TARGET §2; shims are listed for Phase 6.
 
 ## Phase 4 — Backend domain modularization
+> Implemented 2026-12-24; what was done differently and what is left: [MIGRATION_PROGRESS.md](MIGRATION_PROGRESS.md) → Phase 4.
+
 - **Objectives:** thin controllers, services with transactions, modules with public APIs, consistent errors and validation, a safe process model.
 - **Batches:**
   1. **Process:** split `server.ts` into `app.ts` + `server.ts`; start workers after the DB connects; graceful shutdown; a single `workers/index.ts`.

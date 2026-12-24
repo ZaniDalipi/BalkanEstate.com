@@ -7,23 +7,23 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
-import User from '../../../models/User';
-import Property from '../../../models/Property';
-import DevelopmentMembership from '../../../models/DevelopmentMembership';
-import { createDevelopment } from '../../../services/developments/developmentService';
-import { setResidenceStatus } from '../../../services/developments/billing/residenceBillingService';
-import { createBuilding, createFloor, createUnit } from '../../../services/developments/developmentInventoryService';
-import { encodeId } from '../../../utils/idObfuscation';
+import User from '../../../modules/users/infrastructure/models/User';
+import Property from '../../../modules/properties/infrastructure/models/Property';
+import DevelopmentMembership from '../../../modules/residences/infrastructure/models/DevelopmentMembership';
+import { createDevelopment } from '../../../modules/residences/application/developmentService';
+import { setResidenceStatus } from '../../../modules/residences/application/billing/residenceBillingService';
+import { createBuilding, createFloor, createUnit } from '../../../modules/residences/application/developmentInventoryService';
+import { encodeId } from '../../../shared/utils/idObfuscation';
 import { createMockUser } from '../../setup';
-import type { DevelopmentRole } from '../../../config/developments';
+import type { DevelopmentRole } from '../../../modules/residences/domain/developments';
 
 export const buildApp = (): express.Express => {
   const app = express();
   app.use(express.json());
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  app.use('/api/dashboard/developments', require('../../../routes/developmentDashboardRoutes').default);
+  app.use('/api/dashboard/developments', require('../../../modules/residences/presentation/developmentDashboardRoutes').default);
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  app.use('/api/developments', require('../../../routes/developmentRoutes').default);
+  app.use('/api/developments', require('../../../modules/residences/presentation/developmentRoutes').default);
   return app;
 };
 

@@ -10,7 +10,7 @@ import {
   buildFrontendRedirectUrl,
   buildSafeHttpsRedirect,
   getFrontendUrl,
-} from '../utils/redirectValidation';
+} from '../shared/utils/redirectValidation';
 
 describe('Redirect URL Validation', () => {
   const originalEnv = process.env;

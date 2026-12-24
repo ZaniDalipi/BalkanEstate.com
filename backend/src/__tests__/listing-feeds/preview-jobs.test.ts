@@ -1,7 +1,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { getPreviewJob, startPreviewJob, type PreviewRunner } from '../../services/listingPreviewJobs';
-import type { IListingSource } from '../../models/ListingSource';
+import { getPreviewJob, startPreviewJob, type PreviewRunner } from '../../modules/property-feeds/application/listingPreviewJobs';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 const source = (id: string) => ({ _id: id } as unknown as IListingSource);
 const result = { previewId: 'prev-1', items: [], fetched: 3 };

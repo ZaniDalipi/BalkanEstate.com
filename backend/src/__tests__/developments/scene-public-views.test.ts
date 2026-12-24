@@ -10,25 +10,25 @@ import express from 'express';
 import request from 'supertest';
 
 const uploadImageMock = jest.fn();
-jest.mock('../../services/mediaService', () => ({
-  ...jest.requireActual('../../services/mediaService'),
+jest.mock('../../modules/media/application/mediaService', () => ({
+  ...jest.requireActual('../../modules/media/application/mediaService'),
   uploadImage: (...args: unknown[]) => uploadImageMock(...args),
   deleteImage: jest.fn().mockResolvedValue(undefined),
   isMediaStorageConfigured: () => true,
 }));
 
-import developmentDashboardRoutes from '../../routes/developmentDashboardRoutes';
-import developmentRoutes from '../../routes/developmentRoutes';
-import Development from '../../models/Development';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
-import DevelopmentFloor from '../../models/DevelopmentFloor';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentScene from '../../models/DevelopmentScene';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import Property from '../../models/Property';
-import User from '../../models/User';
-import { encodeId } from '../../utils/idObfuscation';
-import { generateAccessToken } from '../../utils/jwt';
+import developmentDashboardRoutes from '../../modules/residences/presentation/developmentDashboardRoutes';
+import developmentRoutes from '../../modules/residences/presentation/developmentRoutes';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentFloor from '../../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import Property from '../../modules/properties/infrastructure/models/Property';
+import User from '../../modules/users/infrastructure/models/User';
+import { encodeId } from '../../shared/utils/idObfuscation';
+import { generateAccessToken } from '../../modules/identity/infrastructure/jwt';
 import { createMockUser } from '../setup';
 
 const app = express();

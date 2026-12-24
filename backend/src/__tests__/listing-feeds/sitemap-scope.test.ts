@@ -1,6 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { scopeToSearchPath } from '../../services/listingAdapters/sitemapScope';
+import { scopeToSearchPath } from '../../modules/property-feeds/infrastructure/adapters/sitemapScope';
 
 const site = 'https://agency.example';
 const zagrebFlats = [1, 2, 3, 4].map((n) => `${site}/nekretnina/prodaja-stan-zagreb-tresnjevka-${n}/`);

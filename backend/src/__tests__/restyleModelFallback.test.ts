@@ -11,7 +11,7 @@ jest.mock('@google/genai', () => ({
   GoogleGenAI: jest.fn().mockImplementation(() => ({ models: { generateContent: mockGenerateContent } })),
 }));
 
-import { restyleRoomImage, RestyleError, restyleFailureReason } from '../services/geminiService';
+import { restyleRoomImage, RestyleError, restyleFailureReason } from '../modules/ai/infrastructure/geminiService';
 
 const gone = () => Object.assign(new Error('models/x is not found for API version v1beta'), { status: 404 });
 

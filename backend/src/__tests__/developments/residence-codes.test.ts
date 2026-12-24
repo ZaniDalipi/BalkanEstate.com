@@ -1,6 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { codeStatus, kindOf, newResidenceCode, parseCreateCodes, statusQuery, CODE_LIMITS } from '../../services/developments/billing/residenceCodes';
+import { codeStatus, kindOf, newResidenceCode, parseCreateCodes, statusQuery, CODE_LIMITS } from '../../modules/residences/application/billing/residenceCodes';
 
 const NOW = new Date('2026-11-09T10:00:00Z');
 

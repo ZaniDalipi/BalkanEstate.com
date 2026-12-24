@@ -1,8 +1,8 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { applyProgress, getImportJob, startImportJob, type ImportRunner } from '../../services/listingRunJobs';
-import type { IListingSource } from '../../models/ListingSource';
-import type { IngestStats } from '../../services/listingIngestService';
+import { applyProgress, getImportJob, startImportJob, type ImportRunner } from '../../modules/property-feeds/application/listingRunJobs';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import type { IngestStats } from '../../modules/property-feeds/application/listingIngestService';
 
 const source = (id: string) => ({ _id: id } as unknown as IListingSource);
 const counts = { fetched: 3, processed: 0, imported: 0, updated: 0, failed: 0, deferred: 0 };

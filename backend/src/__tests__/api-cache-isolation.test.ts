@@ -8,7 +8,8 @@ process.env.SKIP_TEST_DB = 'true';
 
 import request from 'supertest';
 import express from 'express';
-import { apiCache, clearCache, invalidateCache, isPersonalPath } from '../middleware/cache';
+import { clearCache, invalidateCache } from '../infrastructure/cache/responseCache';
+import { apiCache, isPersonalPath } from '../middleware/cache';
 
 /** An app whose answers say who asked and how many times the handler really ran. */
 const createApp = () => {

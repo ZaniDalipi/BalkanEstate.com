@@ -16,7 +16,7 @@ export type RentPeriod = 'monthly' | 'weekly' | 'daily';
 /**
  * The room/area tags a listing photo may carry, in the order the tag picker
  * shows them. Mirrors `PROPERTY_IMAGE_TAGS` in
- * `backend/src/config/propertyImageTags.ts` (the Mongoose enum).
+ * `backend/src/shared/listing/propertyImageTags.ts` (the Mongoose enum).
  */
 export const PROPERTY_IMAGE_TAGS = [
   'exterior', 'living_room', 'kitchen', 'dining_room', 'bedroom', 'kids_room',

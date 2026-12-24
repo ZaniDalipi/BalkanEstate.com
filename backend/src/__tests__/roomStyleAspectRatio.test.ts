@@ -1,4 +1,4 @@
-import { nearestSupportedAspectRatio, restyleOutputSize } from '../services/geminiService';
+import { nearestSupportedAspectRatio, restyleOutputSize } from '../modules/ai/infrastructure/geminiService';
 
 /**
  * The room styler asks the image model for the aspect ratio closest to the

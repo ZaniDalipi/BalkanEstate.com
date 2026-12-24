@@ -7,28 +7,28 @@ import express from 'express';
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 import { createMockUser } from '../setup';
-import '../../models/User';
-import '../../models/OpenHouse';
-import '../../models/Favorite';
-import '../../models/Notification';
-import { nearestWithin, parseNearbyQuery } from '../../services/listingEvents/nearbyEventRules';
-import { distanceMeters } from '../../services/areaPricesService';
+import '../../modules/users/infrastructure/models/User';
+import '../../modules/visits/infrastructure/models/OpenHouse';
+import '../../modules/saved-items/infrastructure/models/Favorite';
+import '../../modules/notifications/infrastructure/models/Notification';
+import { nearestWithin, parseNearbyQuery } from '../../modules/properties/domain/nearbyEventRules';
+import { distanceMeters } from '../../modules/properties/domain/areaPricesService';
 
-jest.mock('../../services/openHouse/openHouseEmails', () => {
-  const actual = jest.requireActual('../../services/openHouse/openHouseEmails');
+jest.mock('../../modules/visits/application/openHouseEmails', () => {
+  const actual = jest.requireActual('../../modules/visits/application/openHouseEmails');
   return { ...actual, sendOpenHouseRsvpConfirmation: jest.fn(), sendOpenHouseHostNotice: jest.fn(), sendOpenHouseCancelled: jest.fn().mockResolvedValue(undefined), sendOpenHouseReminder: jest.fn() };
 });
-jest.mock('../../services/listingEvents/listingEventEmails', () => ({
+jest.mock('../../modules/visits/application/listingEventEmails', () => ({
   sendSavedHomeEventEmail: jest.fn().mockResolvedValue(undefined),
   sendAuctionReminderEmail: jest.fn().mockResolvedValue(undefined),
 }));
-jest.mock('../../services/pushNotificationService', () => ({ sendPushToUser: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('../../modules/notifications/application/pushNotificationService', () => ({ sendPushToUser: jest.fn().mockResolvedValue(undefined) }));
 
 const app = (() => {
   const a = express();
   a.use(express.json());
-  a.use('/api/properties', require('../../routes/propertyRoutes').default);
-  a.use('/api/open-houses', require('../../routes/openHouseRoutes').default);
+  a.use('/api/properties', require('../../modules/properties/presentation/propertyRoutes').default);
+  a.use('/api/open-houses', require('../../modules/visits/presentation/openHouseRoutes').default);
   return a;
 })();
 

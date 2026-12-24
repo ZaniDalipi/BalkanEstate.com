@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
-import Development from '../../models/Development';
-import DevelopmentMembership from '../../models/DevelopmentMembership';
-import User from '../../models/User';
-import { resolveDevelopmentRole } from '../../middleware/developmentAuth';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentMembership from '../../modules/residences/infrastructure/models/DevelopmentMembership';
+import User from '../../modules/users/infrastructure/models/User';
+import { resolveDevelopmentRole } from '../../modules/residences/presentation/developmentAuth';
 import { createMockUser } from '../setup';
 
 /**

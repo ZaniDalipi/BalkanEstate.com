@@ -1,6 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { agencyAsBuilder } from '../../services/developments/residenceCompany';
+import { agencyAsBuilder } from '../../modules/residences/application/residenceCompany';
 
 describe('agencyAsBuilder', () => {
   it('shows the publishing agency as the company, from its public page fields', () => {

@@ -4,13 +4,13 @@
  */
 
 import mongoose from 'mongoose';
-import User, { IUser } from '../models/User';
-import { changeUserRole, claimFirstSuperAdmin, superAdminStatus } from '../services/userRoleService';
-import { decideAccountDeletion, decideRoleChange, decideSuperAdminClaim, roleFieldsFor } from '../utils/roleChangePolicy';
+import User, { IUser } from '../modules/users/infrastructure/models/User';
+import { changeUserRole, claimFirstSuperAdmin, superAdminStatus } from '../modules/users/application/userRoleService';
+import { decideAccountDeletion, decideRoleChange, decideSuperAdminClaim, roleFieldsFor } from '../modules/users/domain/roleChangePolicy';
 
-jest.mock('../services/adminNotificationService', () => ({ notifyAdmins: jest.fn() }));
+jest.mock('../modules/notifications/application/adminNotificationService', () => ({ notifyAdmins: jest.fn() }));
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { notifyAdmins } = require('../services/adminNotificationService') as { notifyAdmins: jest.Mock };
+const { notifyAdmins } = require('../modules/notifications/application/adminNotificationService') as { notifyAdmins: jest.Mock };
 
 const base = { actorId: 'a', targetId: 't', superAdminCount: 2 };
 

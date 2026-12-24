@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
-import Development from '../../models/Development';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentScene from '../../models/DevelopmentScene';
-import Property from '../../models/Property';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import Property from '../../modules/properties/infrastructure/models/Property';
 
 /**
  * Phase 2 — data foundation. These tests pin the invariants the rest of the

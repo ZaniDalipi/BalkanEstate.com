@@ -8,7 +8,7 @@ export { localDateTime };
 
 /**
  * The seller's form fields → a draft the API accepts. Mirrors the server's
- * rules (backend/src/services/openHouse/openHouseRules.ts) so mistakes show
+ * rules (backend/src/modules/visits/domain/openHouseRules.ts) so mistakes show
  * next to the field before anything is sent; the server checks again.
  */
 

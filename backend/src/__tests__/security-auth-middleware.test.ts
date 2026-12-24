@@ -17,7 +17,7 @@ const createTestApp = () => {
   const app = express();
   app.use(express.json());
 
-  const authRoutes = require('../routes/authRoutes').default;
+  const authRoutes = require('../modules/identity/presentation/authRoutes').default;
   app.use('/api/auth', authRoutes);
 
   // A simple protected endpoint for testing the middleware directly

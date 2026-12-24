@@ -40,7 +40,7 @@ function deterministicPick<T>(arr: T[], seed: number, offset: number): T {
 /**
  * The face a person gets before they ever open the customiser.
  *
- * Exported because the backend mirrors it (backend/src/utils/defaultAvatar.ts)
+ * Exported because the backend mirrors it (backend/src/modules/users/domain/defaultAvatar.ts)
  * to persist these options on the user, so every surface reads one saved
  * character instead of each re-deriving one from whichever id its payload
  * happened to carry. `src/tests/avatar-parity.test.ts` holds the two in sync.

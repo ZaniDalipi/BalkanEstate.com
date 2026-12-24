@@ -2,8 +2,8 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
 import crypto from 'crypto';
-import User from '../models/User';
-import { scriptLogger } from '../utils/logger';
+import User from '../modules/users/infrastructure/models/User';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SeedDevAdmin');
 

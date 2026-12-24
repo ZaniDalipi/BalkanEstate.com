@@ -1,8 +1,8 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import mongoose, { Schema } from 'mongoose';
-import { encodeRefsOnJSON } from '../../utils/encodeRefsOnJSON';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeRefsOnJSON } from '../../shared/utils/encodeRefsOnJSON';
+import { encodeId } from '../../shared/utils/idObfuscation';
 
 describe('encodeRefsOnJSON', () => {
   it('encodes top-level and nested references, and leaves a missing one alone', () => {

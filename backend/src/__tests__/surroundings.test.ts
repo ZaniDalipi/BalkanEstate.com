@@ -6,22 +6,22 @@ process.env.SKIP_TEST_DB = 'true';
 
 // These tests cover the Overpass path: the vector tiles are made unreachable so
 // every lookup falls back to it.
-jest.mock('../services/surroundings/vectorTileClient', () => ({
-  ...jest.requireActual('../services/surroundings/vectorTileClient'),
+jest.mock('../modules/geo/application/surroundings/vectorTileClient', () => ({
+  ...jest.requireActual('../modules/geo/application/surroundings/vectorTileClient'),
   featuresAround: jest.fn().mockRejectedValue(new Error('tiles off in this test')),
 }));
 
 import axios, { type AxiosResponse } from 'axios';
 import mongoose from 'mongoose';
-import Property from '../models/Property';
-import { getPropertySurroundings } from '../controllers/propertyController';
-import { kindOf, polylineDistance, toSources, type NoiseSource } from '../services/surroundings/osmSources';
-import { addLevels, bandFor, estimateNoise, estimateTraffic, levelAt } from '../services/surroundings/noiseModel';
-import { buildOverpassQuery, clearSurroundingsCache, getSurroundings, getSurroundingsWithin } from '../services/surroundings/surroundingsService';
-import { describeHttpError } from '../utils/describeHttpError';
+import Property from '../modules/properties/infrastructure/models/Property';
+import { getPropertySurroundings } from '../modules/properties/presentation/propertyInsightController';
+import { kindOf, polylineDistance, toSources, type NoiseSource } from '../modules/geo/application/surroundings/osmSources';
+import { addLevels, bandFor, estimateNoise, estimateTraffic, levelAt } from '../modules/geo/application/surroundings/noiseModel';
+import { buildOverpassQuery, clearSurroundingsCache, getSurroundings, getSurroundingsWithin } from '../modules/geo/application/surroundings/surroundingsService';
+import { describeHttpError } from '../infrastructure/http/describeHttpError';
 import { AxiosError } from 'axios';
-import { createPromiseCache } from '../utils/promiseCache';
-import { hasUsableLocation } from '../utils/coordinates';
+import { createPromiseCache } from '../shared/utils/promiseCache';
+import { hasUsableLocation } from '../shared/utils/coordinates';
 
 // Korçë centre; 0.001° of latitude is ~111 m
 const HOME = { lat: 40.618, lng: 20.78 };

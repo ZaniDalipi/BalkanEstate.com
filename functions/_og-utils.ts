@@ -32,7 +32,7 @@ import { marketCountrySlug, marketPath } from '../src/features/market-pages/doma
 import { countryLabel, typeLabel } from '../src/features/market-pages/domain/marketPageText';
 import { marketTranslator } from './_market-i18n';
 import { isCloudinaryPhotoUrl } from '../src/infrastructure/media/legacyCloudinary';
-import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../backend/src/config/mediaVariants';
+import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../backend/src/shared/media/mediaVariants';
 import {
   SITE_URL,
   SITE_NAME,

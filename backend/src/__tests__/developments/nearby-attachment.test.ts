@@ -1,7 +1,7 @@
 import request from 'supertest';
-import Development from '../../models/Development';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import Property from '../../models/Property';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import Property from '../../modules/properties/infrastructure/models/Property';
 import { buildApp, setupDevelopment, makeListing, linkListing, makeUser, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();

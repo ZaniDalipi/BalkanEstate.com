@@ -1,14 +1,14 @@
-import type { IListingSource } from '../../models/ListingSource';
-import User from '../../models/User';
-import { fieldForFeedKey, fieldForLabel } from '../../services/listingAttributes/labelMap';
-import { fillFromRecordAttributes } from '../../services/listingAttributes/recordAttributes';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import User from '../../modules/users/infrastructure/models/User';
+import { fieldForFeedKey, fieldForLabel } from '../../modules/property-feeds/domain/attributes/labelMap';
+import { fillFromRecordAttributes } from '../../modules/property-feeds/domain/attributes/recordAttributes';
 import {
   extractSpaceFromText,
   parseSpaceValue,
   readExtraSpaces,
-} from '../../services/listingAttributes/extraSpaces';
-import { enrichFromDetailHtml } from '../../services/listingHtmlEnricher';
-import { normalize } from '../../services/listingNormalizerService';
+} from '../../modules/property-feeds/domain/attributes/extraSpaces';
+import { enrichFromDetailHtml } from '../../modules/property-feeds/application/listingHtmlEnricher';
+import { normalize } from '../../modules/property-feeds/application/listingNormalizerService';
 
 /**
  * Imported listings state balconies, terraces and basements as labelled

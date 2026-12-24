@@ -4,15 +4,15 @@
  * cleanup of unit links when listings are hard-deleted.
  */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import Property from '../../models/Property';
-import { createUnit } from '../../services/developments/developmentInventoryService';
-import { createDevelopment } from '../../services/developments/developmentService';
-import { MAX_UNIT_GALLERY } from '../../services/developments/unitAdminService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import Property from '../../modules/properties/infrastructure/models/Property';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { createDevelopment } from '../../modules/residences/application/developmentService';
+import { MAX_UNIT_GALLERY } from '../../modules/residences/application/unitAdminService';
 import { buildApp, setupDevelopment, addMember, makeListing, linkListing, makeUser } from './helpers/explorerHarness';
 
-jest.mock('../../services/mediaService', () => {
-  const actual = jest.requireActual('../../services/mediaService');
+jest.mock('../../modules/media/application/mediaService', () => {
+  const actual = jest.requireActual('../../modules/media/application/mediaService');
   return {
     ...actual,
     isMediaStorageConfigured: jest.fn(() => true),
@@ -25,7 +25,7 @@ jest.mock('../../services/mediaService', () => {
 });
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const media = require('../../services/mediaService');
+const media = require('../../modules/media/application/mediaService');
 
 const app = buildApp();
 const DASH = '/api/dashboard/developments';

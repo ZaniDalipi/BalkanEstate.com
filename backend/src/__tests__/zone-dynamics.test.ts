@@ -3,8 +3,8 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import type { Neighbour } from '../services/areaPricesService';
-import { buildZoneDynamics, scoreFor, verdictFor } from '../services/zoneDynamicsService';
+import type { Neighbour } from '../modules/properties/domain/areaPricesService';
+import { buildZoneDynamics, scoreFor, verdictFor } from '../modules/properties/domain/zoneDynamicsService';
 
 const NOW = new Date('2026-11-10T12:00:00Z');
 const daysAgo = (d: number) => new Date(NOW.getTime() - d * 86_400_000).toISOString();

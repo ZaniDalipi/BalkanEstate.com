@@ -44,37 +44,7 @@ src/features/blog/
 
 ## 2. Backend module (`backend/src/modules/<module>/`)
 
-```text
-backend/src/modules/content/
-├── index.ts                 # routers + functions other code may use
-├── domain/                  # pure rules: no imports outside domain/, no packages
-│   ├── articleRules.ts      #   criteria, paging, create/patch/publish rules
-│   ├── newsRules.ts         #   categorise, detect country, feed relevance, cleanup age
-│   └── newsCover.ts
-├── application/             # use cases: orchestrate domain + infrastructure; no Express
-│   ├── articleService.ts
-│   ├── newsService.ts
-│   └── newsIngestion.ts     #   scheduled jobs' work (fetch, cleanup)
-├── infrastructure/          # the only place that touches Mongoose models, axios, storage
-│   ├── articleRepository.ts
-│   ├── newsRepository.ts
-│   ├── newsFeeds.ts
-│   └── mediaGateway.ts
-├── presentation/            # HTTP only
-│   ├── articleController.ts
-│   ├── newsController.ts
-│   └── contentRoutes.ts     #   routers with the same paths and middleware as before
-└── __tests__/               # contract (supertest), domain unit tests
-```
-
-### Rules of thumb
-- **Contract tests first.** They mount the routers like `server.ts` does and snapshot normalised JSON bodies (ids and dates masked). The module must pass them unchanged.
-- **Controllers** are `handle(async (req, res) => …, 'Failed to …')` from `backend/src/shared/http`. Throw `AppError.notFound/badRequest/conflict` from services. `handle` keeps each endpoint's old 500 message; pass `{ exposeError: true }` only where the old body had `error`.
-- **Services** call the repositories directly; there are no interfaces. There is one implementation, and the tests use the in-memory MongoDB.
-- **Models stay in `backend/src/models/`** for now, with the same model names (they decide collection names). Only the repository imports them.
-- **Mount points stay where they were:** public routers in `server.ts`; admin routers inside `routes/adminRoutes.ts` with `router.use(<module>AdminRouter)` at the old position (after `protect` + `checkAdminRole`).
-- **Jobs:** cron imports the job functions from the module's `index.ts`.
-- **Tests live in `<module>/__tests__/`** (that's where jest's `testMatch` looks). Create fixtures in `beforeEach`: the shared setup empties every collection after each test. Pure tests set `process.env.SKIP_TEST_DB = 'true'`.
+See [BACKEND_MODULE_GUIDE.md](BACKEND_MODULE_GUIDE.md).
 
 ## 3. Migration checklist (one PR per batch)
 1. Tier A (done for every feature in P3-B2): curated `index.ts` and `*.page.ts` / `*.lazy.ts` entries; callers point at them.

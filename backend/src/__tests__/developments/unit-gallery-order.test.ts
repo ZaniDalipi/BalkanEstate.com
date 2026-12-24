@@ -1,6 +1,6 @@
 /** Putting a unit's photos in a new order (PATCH …/gallery/order). */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
 import { buildApp, setupDevelopment, addMember } from './helpers/explorerHarness';
 
 const app = buildApp();

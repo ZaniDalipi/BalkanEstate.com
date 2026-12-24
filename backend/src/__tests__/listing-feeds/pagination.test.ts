@@ -1,10 +1,10 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import * as cheerio from 'cheerio';
-import { findNextPageUrl } from '../../services/listingAdapters/pagination/nextPageLink';
-import { pageUrlFor, pageUrlPatterns } from '../../services/listingAdapters/pagination/pageUrlGuesses';
-import { walkPages } from '../../services/listingAdapters/pagination/walkPages';
-import { nextLinkInPayload } from '../../services/listingAdapters/jsonFeed/nextLinkInPayload';
+import { findNextPageUrl } from '../../modules/property-feeds/infrastructure/adapters/pagination/nextPageLink';
+import { pageUrlFor, pageUrlPatterns } from '../../modules/property-feeds/infrastructure/adapters/pagination/pageUrlGuesses';
+import { walkPages } from '../../modules/property-feeds/infrastructure/adapters/pagination/walkPages';
+import { nextLinkInPayload } from '../../modules/property-feeds/infrastructure/adapters/jsonFeed/nextLinkInPayload';
 
 const BASE = 'https://agency.example/nekretnine/';
 

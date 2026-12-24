@@ -6,13 +6,13 @@
  * the Wikipedia/Wikidata pages the neighbourhood's own OSM tags point to.
  */
 
-jest.mock('../services/geoDataService', () => ({ getCityGeoData: jest.fn() }));
-jest.mock('../services/neighbourhoods/fetchCityOsm', () => ({ runOverpass: jest.fn() }));
-jest.mock('../services/neighbourhoods/facts/wikiClient', () => ({
+jest.mock('../modules/geo/application/geoDataService', () => ({ getCityGeoData: jest.fn() }));
+jest.mock('../modules/geo/infrastructure/fetchCityOsm', () => ({ runOverpass: jest.fn() }));
+jest.mock('../modules/geo/infrastructure/wikiClient', () => ({
   fetchWikidata: jest.fn(),
   fetchSummary: jest.fn(),
 }));
-jest.mock('../models/NeighbourhoodFacts', () => ({
+jest.mock('../modules/geo/infrastructure/models/NeighbourhoodFacts', () => ({
   __esModule: true,
   default: {
     findOne: jest.fn(() => ({ lean: () => Promise.resolve(null) })),
@@ -20,18 +20,18 @@ jest.mock('../models/NeighbourhoodFacts', () => ({
   },
 }));
 
-import { getCityGeoData } from '../services/geoDataService';
-import { runOverpass } from '../services/neighbourhoods/fetchCityOsm';
-import { fetchSummary, fetchWikidata } from '../services/neighbourhoods/facts/wikiClient';
-import { getNeighbourhoodFacts } from '../services/neighbourhoodFactsService';
-import { parsePopulation } from '../services/neighbourhoods/overpassToPlaces';
-import { buildAmenityQuery, parseAmenityResponse } from '../services/neighbourhoods/facts/amenityQuery';
-import { countAmenities } from '../services/neighbourhoods/facts/countAmenities';
+import { getCityGeoData } from '../modules/geo/application/geoDataService';
+import { runOverpass } from '../modules/geo/infrastructure/fetchCityOsm';
+import { fetchSummary, fetchWikidata } from '../modules/geo/infrastructure/wikiClient';
+import { getNeighbourhoodFacts } from '../modules/geo/application/neighbourhoodFactsService';
+import { parsePopulation } from '../modules/geo/domain/neighbourhoods/overpassToPlaces';
+import { buildAmenityQuery, parseAmenityResponse } from '../modules/geo/domain/neighbourhoods/facts/amenityQuery';
+import { countAmenities } from '../modules/geo/domain/neighbourhoods/facts/countAmenities';
 import {
   commonsThumbUrl, parseSummary, parseWikidataEntity, parseWikipediaTag,
-} from '../services/neighbourhoods/facts/wikiParsing';
-import { areaKm2 } from '../services/neighbourhoods/planarGeometry';
-import type { AreaGeometry } from '../services/neighbourhoods/types';
+} from '../modules/geo/domain/neighbourhoods/facts/wikiParsing';
+import { areaKm2 } from '../modules/geo/domain/neighbourhoods/planarGeometry';
+import type { AreaGeometry } from '../modules/geo/domain/neighbourhoods/types';
 
 const square = (lng: number, lat: number, size: number): AreaGeometry => ({
   type: 'Polygon',

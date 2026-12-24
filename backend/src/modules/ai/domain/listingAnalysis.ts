@@ -1,5 +1,5 @@
-import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../../../config/propertyImageTags';
-import type { PropertyType } from '../../../config/propertyTypes';
+import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../../../shared/listing/propertyImageTags';
+import type { PropertyType } from '../../../shared/listing/propertyTypes';
 
 export interface LocationContext {
   country?: string;

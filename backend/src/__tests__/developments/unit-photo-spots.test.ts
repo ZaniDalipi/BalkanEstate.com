@@ -1,7 +1,7 @@
 /** Placing unit gallery photos on the unit's floor plan (PATCH …/gallery/spots) and the pure parser behind it. */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import { parseUnitPhotoSpots } from '../../services/developments/unitPhotoSpots';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import { parseUnitPhotoSpots } from '../../modules/residences/application/unitPhotoSpots';
 import { buildApp, setupDevelopment, addMember } from './helpers/explorerHarness';
 
 const app = buildApp();

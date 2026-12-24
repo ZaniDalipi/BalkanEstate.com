@@ -5,13 +5,13 @@
  */
 
 import mongoose from 'mongoose';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import {
   MAX_SPACE_NAME_LENGTH,
   parseSpaceItems,
   spaceItemTotals,
   spaceItemsForType,
-} from '../services/listingAttributes/spaceItems';
+} from '../shared/listing/spaceItems';
 
 describe('parseSpaceItems', () => {
   it('leaves the stored list alone when nothing is sent, and clears it on null', () => {

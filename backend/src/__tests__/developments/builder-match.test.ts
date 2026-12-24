@@ -1,6 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { normalizeBuilderName, sameBuilderName } from '../../services/developments/builderMatch';
+import { normalizeBuilderName, sameBuilderName } from '../../modules/residences/domain/builderMatch';
 
 describe('sameBuilderName', () => {
   it('matches the same company however its name was typed', () => {

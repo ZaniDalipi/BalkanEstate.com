@@ -4,7 +4,7 @@ import { validateDmyDate, withHttps } from '@/src/shared/utils/validation';
 
 /**
  * The seller's auction fields → what the API takes. Mirrors the server's
- * rules (backend/src/services/auction/auctionRules.ts) so a mistake shows
+ * rules (backend/src/modules/visits/domain/auctionRules.ts) so a mistake shows
  * next to its field before anything is sent; the server checks again.
  */
 

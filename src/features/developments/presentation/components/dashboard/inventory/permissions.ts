@@ -1,6 +1,6 @@
 /**
  * Client mirror of the backend permission matrix
- * (backend/src/config/developments.ts → ROLE_PERMISSIONS), used ONLY to
+ * (backend/src/modules/residences/domain/developments.ts → ROLE_PERMISSIONS), used ONLY to
  * disable controls a role cannot use. The server stays authoritative and
  * answers 403 regardless of what the UI allows.
  */

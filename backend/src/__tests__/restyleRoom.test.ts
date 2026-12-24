@@ -6,28 +6,28 @@ import type { Request, Response } from 'express';
 import sharp from 'sharp';
 
 // Mock the Gemini service so no real API call is made.
-jest.mock('../services/geminiService', () => ({
+jest.mock('../modules/ai/infrastructure/geminiService', () => ({
   restyleRoomImage: jest.fn(),
-  RestyleError: jest.requireActual('../services/geminiService').RestyleError,
+  RestyleError: jest.requireActual('../modules/ai/infrastructure/geminiService').RestyleError,
 }));
 
 // Mock the Mongoose models so no DB connection is required.
-jest.mock('../models/User', () => ({
+jest.mock('../modules/users/infrastructure/models/User', () => ({
   __esModule: true,
   default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
 }));
 // An unrecognised photo is checked against the listings' photos; none match here.
-jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn().mockResolvedValue(null) } }));
-jest.mock('../models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
-jest.mock('../models/Subscription', () => ({
+jest.mock('../modules/properties/infrastructure/models/Property', () => ({ __esModule: true, default: { exists: jest.fn().mockResolvedValue(null) } }));
+jest.mock('../modules/billing/infrastructure/models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
+jest.mock('../modules/billing/infrastructure/models/Subscription', () => ({
   __esModule: true,
   default: { findOne: jest.fn(() => ({ sort: () => ({ lean: () => Promise.resolve(null) }) })) },
 }));
 
-import * as geminiService from '../services/geminiService';
-import User from '../models/User';
-import Product from '../models/Product';
-import { restyleRoom, getRoomStyleUsage } from '../controllers/aiController';
+import * as geminiService from '../modules/ai/infrastructure/geminiService';
+import User from '../modules/users/infrastructure/models/User';
+import Product from '../modules/billing/infrastructure/models/Product';
+import { restyleRoom, getRoomStyleUsage } from '../modules/ai/presentation/aiController';
 
 const PHOTO_URL = 'https://media.example.com/users/u_1/listings/flat_2/photos/p1/original.jpg';
 const FUTURE = new Date(Date.now() + 86_400_000);

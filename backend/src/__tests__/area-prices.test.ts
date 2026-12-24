@@ -5,8 +5,8 @@
  */
 
 import mongoose from 'mongoose';
-import Property from '../models/Property';
-import { getAreaPrices } from '../controllers/propertyController';
+import Property from '../modules/properties/infrastructure/models/Property';
+import { getAreaPrices } from '../modules/properties/presentation/propertyInsightController';
 
 const sellerId = new mongoose.Types.ObjectId();
 const subjectId = new mongoose.Types.ObjectId();

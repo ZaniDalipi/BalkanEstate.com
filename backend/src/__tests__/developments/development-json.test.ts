@@ -4,11 +4,11 @@
  * client compares them directly (e.g. `floors.filter(f => f.buildingId === b.id)`).
  */
 import mongoose from 'mongoose';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
-import DevelopmentFloor from '../../models/DevelopmentFloor';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentScene from '../../models/DevelopmentScene';
-import { encodeId } from '../../utils/idObfuscation';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentFloor from '../../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import { encodeId } from '../../shared/utils/idObfuscation';
 
 const oid = () => new mongoose.Types.ObjectId();
 const json = (doc: { toJSON: () => unknown }) => JSON.parse(JSON.stringify(doc)) as Record<string, unknown>;

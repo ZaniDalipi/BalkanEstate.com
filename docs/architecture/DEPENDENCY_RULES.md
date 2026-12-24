@@ -1,7 +1,7 @@
 # Dependency Rules — BalkanEstateAI
 
 > Phase 1 deliverable, updated in Phase 2 with what the pilot implemented. These rules apply to **new and migrated code** from Phase 2 onwards. Existing violations are listed in [DEPENDENCY_ANALYSIS.md](DEPENDENCY_ANALYSIS.md) and are removed batch by batch, not all at once.
-> Until a checker exists (§5), reviewers enforce them in PRs.
+> The backend part (§2) was rewritten in Phase 4 to match what is enforced now.
 
 ## 1. Frontend layers
 
@@ -46,47 +46,82 @@ Rules:
 | data | ✓ | ✓ | ✗ |
 | presentation | ✓ | ✓ | ✓ |
 
-## 2. Backend layers
+## 2. Backend
+
+Enforced by `scripts/boundaries/backend.mjs` (part of `npm run check:boundaries`) and ESLint.
 
 ```mermaid
 flowchart TB
-  server[server.ts / app.ts<br/>composition]
-  modules[modules/*<br/>routes → controller → service]
-  shared[shared/<br/>http errors · validate · ids · db helpers]
-  infra[infrastructure/<br/>mail · storage · ai · payments · geo · push · realtime]
-  models[models/ - Mongoose]
-  workers[workers/]
+  app[app/<br/>composition root]
+  modules[modules/*]
   mw[middleware/]
-  server --> modules
-  server --> workers
-  server --> mw
-  workers -->|module index.ts| modules
-  modules --> shared
+  infra[infrastructure/]
+  shared[shared/ · config/]
+  app -->|module.ts| modules
+  app --> mw
+  modules -->|index.ts| modules
+  modules -->|presentation only| mw
   modules --> infra
-  modules --> models
-  modules --> mw
+  mw --> infra
   infra --> shared
   mw --> shared
-  mw --> models
+  modules --> shared
 ```
 
-Rules:
-1. **B1 — Routes are thin.** A route line holds path, middleware and handler, nothing else. No `await Model.` in route files.
-2. **B2 — Controllers map HTTP.** They read `req`, call one service function, and shape `res`. Errors are handled by `handle(fn, fallbackMessage)` from `backend/src/shared/http` (implemented in Phase 2 instead of a bare `asyncHandler`): an `AppError` becomes its status and body, anything else a 500 with the endpoint's existing message. No model imports in **new or migrated** controllers.
-3. **B3 — Services own rules and transactions.** A write that touches more than one document goes through `withOptionalTransaction`. Services don't import `express`.
-4. **B4 — Modules talk through `index.ts`.** Module A may call module B's exported service functions. It may not import B's controller or routes, and should avoid importing B's models directly (call B's service instead) unless B exposes a read helper.
-5. **B5 — Infrastructure is replaceable.** Email, storage, AI, payments, geo and push are called only through `infrastructure/<x>/index.ts`. No vendor SDK imports outside `infrastructure/`.
-6. **B6 — Models stay low.** Models don't import services (`models/hooks/surroundingsWarmup.ts` is a known violation). Model names never change.
-7. **B7 — Validation at the edge.** Every new or migrated route that takes a body or query gets a `validate(...)` chain (express-validator). Services validate invariants again.
-8. **B8 — No unescaped user input in `$regex`.** Use `escapeRegex`. Never spread `req.body` into `create`/`update`; use explicit allowlists.
-   Responses built from `.lean()` results must encode ids (`encodeId`/`encodeRefsOnJSON`), because the global `toJSON` obfuscation does not run on lean documents (audit S12).
-9. **B9 — Jobs.** Scheduling lives only in `workers/`. A job body is a module service function. Workers start after the DB connects.
-10. **B10 — Logging.** Use `utils/logger` named loggers, never `console.*`, and never log tokens or secrets.
+### Entries of a module
+| File | Holds | Imported by |
+|---|---|---|
+| `index.ts` | functions and types for other modules | any module's `application`, `infrastructure`, `presentation` |
+| `models.ts` | its collections | tracked exception; `app/`, tests and scripts freely |
+| `module.ts` | routers, jobs, start-up tasks | `app/` and `administration` only |
+
+### Layers inside a module
+| From \ may import → | domain | infrastructure | application | presentation | middleware | other modules' `index.ts` | web packages |
+|---|---|---|---|---|---|---|---|
+| domain | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| infrastructure | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | ✗ |
+| application | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ |
+| presentation | ✓ | ✓, not `models/` | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+Every layer may import `shared/` and `config/`; all but the domain may import `backend/src/infrastructure/`.
+The domain may use `crypto`, `cheerio`, `domhandler` and `polygon-clipping`: they compute and call nobody.
+Web packages are `express`, `multer`, `express-validator` and `express-rate-limit`.
+
+### Rules
+1. **B1 — Routes only route.** Path, middleware, handler.
+2. **B2 — Controllers map HTTP.** Read `req`, call a service, shape `res`. New controllers use `handle` and `AppError` from `shared/http` and import no model.
+3. **B3 — Modules talk through `index.ts`.** No cycle between modules, and none between a module's files. Inside a module, import the file, never the own index.
+4. **B4 — Composition only in `app/`.** No module starts a job, opens a connection or mounts a router by itself.
+5. **B5 — Shared code knows no module.** `shared/`, `config/`, `infrastructure/` and `middleware/` import none. Exceptions: `auth.ts` and `adminAuth.ts` read the user.
+6. **B6 — Runtime code never imports `scripts/` or `migrations/`.**
+7. **B7 — `import type` is free** from an entry of another module or any layer of the own one: it is gone after compiling.
+8. **B8 — No unescaped input in `$regex`; no `req.body` spread into a query, `create` or `update`.**
+9. **B9 — Lean results encode their ids** (`encodeId`, `encodeRefsOnJSON`).
+10. **B10 — Log through `infrastructure/logging/logger`**, never tokens or secrets.
+
+B1, B2 (the `handle` part) and B8–B10 are for reviewers; the script checks the others.
+
+### Known exceptions
+`scripts/boundaries/backend-exceptions.json` lists the 494 imports that broke a rule when the check was introduced.
+The check fails on a new one **and** on one that is fixed but still listed, so the list only shrinks. After fixing some:
+
+```bash
+node scripts/check-boundaries.mjs --write-backend-exceptions
+```
+
+Review the diff: it may only remove lines, or move one with the code it belongs to.
+
+| Kind | Count | Meaning |
+|---|---|---|
+| `foreign-models` | 331 | reads another module's collection; 143 of them `User`, 76 `properties`, 55 `agencies` |
+| `presentation-models` | 153 | a controller queries models itself |
+| `domain-uses-module` | 6 | a pure rule imports another module's pure rule |
+| `layer`, `shared-uses-module` | 2, 2 | single cases |
 
 ## 3. Cross-boundary contracts
 - **API contract.** For the paths a module serves, its URL, method, status codes and JSON shape are frozen during Phases 2–4. Consumers: the SPA, `functions/*.ts` and `scripts/prerender.mjs`. A contract test per migrated endpoint group is required (see the pilot).
-- **Socket events.** Event names and payloads in `sockets/chatSocket.ts` and `sockets/propertySocket.ts` are frozen. The frontend gets one typed event map in `src/infrastructure/realtime`.
-- **IDs.** `id` obfuscation (`utils/idObfuscation`, global `toJSON`) stays in place. The frontend never sees raw `_id`, except in the existing admin paths that already use `_id`.
+- **Socket events.** Event names and payloads in `modules/messaging/presentation/chatSocket.ts` and `modules/properties/infrastructure/propertySocket.ts` are frozen. The frontend gets one typed event map in `src/infrastructure/realtime`.
+- **IDs.** `id` obfuscation (`shared/utils/idObfuscation`, global `toJSON`) stays in place. The frontend never sees raw `_id`, except in the existing admin paths that already use `_id`.
 
 ## 4. Allowed exceptions (time-boxed)
 - Legacy re-export shims at old paths (`types.ts`, `constants.ts`, moved components). Each shim has a `@deprecated` JSDoc and is removed once its importer count reaches 0.
@@ -99,14 +134,14 @@ Rules:
 | Check | Example it reports |
 |---|---|
 | Public API: outside code imports only `index.ts` or `*.page.ts` | `src/x.ts → '@/src/features/blog/data/articlesApi'` |
-| Layer direction and allowed packages per layer | blog `domain` importing `react`; content `domain` importing `mongoose`; `application` importing `express` |
+| Layer direction and allowed packages per layer | blog `domain` importing `react`; a backend `application` file importing `express` |
 | Code outside the module, per layer | blog `data` may only use `src/shared/api` |
 | Legacy root imports, with a listed exception and its reason | blog → `components/shared/UserAvatar` (allowed until Phase 3) |
 | Import cycles inside the module | `domain/a.ts → domain/b.ts → domain/a.ts` |
 
 It scans the whole repo (about 3,200 files), so legacy code is checked only for how it reaches into migrated modules. It was verified by planting four violations, all reported, then removing them. Add each newly migrated module to `MODULES`.
 
-**Not yet:** it doesn't run in CI (CI changes are a Phase 3 decision, D7), and there is no ESLint. Adopting `eslint-plugin-boundaries` or `dependency-cruiser` remains a Phase 3 decision; the script's config maps directly onto either.
+Both run in CI (`.github/workflows/ci.yml`) with `npm run lint`, which covers `src/` and the backend's composition root, shared folders and domain layers.
 
 ### Test locations
 - Frontend: `src/features/<f>/tests/` (vitest includes `src/**`).

@@ -21,7 +21,7 @@ import {
   valueOf,
   TREND_QUARTERS,
   type AreaListing,
-} from '../services/areaPricesService';
+} from '../modules/properties/domain/areaPricesService';
 
 const SALE = basisFor('sale');
 const MONTHLY = basisFor('rent', 'monthly');

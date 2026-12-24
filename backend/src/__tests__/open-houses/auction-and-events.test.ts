@@ -1,8 +1,8 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { parseAuction, parseAuctionField } from '../../services/auction/auctionRules';
-import { pickNextEvent } from '../../services/listingEvents/pickNextEvent';
-import { parseEventSearch } from '../../services/listingEvents/eventSearchFilters';
+import { parseAuction, parseAuctionField } from '../../modules/visits/domain/auctionRules';
+import { pickNextEvent } from '../../modules/visits/domain/pickNextEvent';
+import { parseEventSearch } from '../../modules/visits/domain/eventSearchFilters';
 
 const now = new Date('2026-11-15T10:00:00Z');
 const H = 3_600_000;

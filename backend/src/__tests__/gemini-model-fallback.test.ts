@@ -1,4 +1,4 @@
-import { isModelGone } from '../services/geminiModels';
+import { isModelGone } from '../infrastructure/ai/geminiModels';
 
 describe('isModelGone', () => {
   it('recognises a retired model but not a quota error', () => {

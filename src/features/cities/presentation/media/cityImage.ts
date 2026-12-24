@@ -6,7 +6,7 @@
  *   - `city.imageUrl` — resolved on the server across the three collections
  *     that curate the same place (an admin override, the City Gallery panel,
  *     a villa destination, or the auto-seeded one). See
- *     `backend/src/services/cityPhotoService.ts`.
+ *     `backend/src/modules/market/application/cityPhotoService.ts`.
  *   - a curated photo in R2 named by convention, `city-{country}-{city}`, which
  *     predates the field and is still how most cities have a picture at all.
  *

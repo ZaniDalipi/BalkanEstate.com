@@ -1,8 +1,8 @@
 /**
  * /sitemap-listings.xml — listings, agency profiles and blog articles.
  *
- * The API builds this sitemap from the database (backend/src/routes/
- * sitemapRoutes.ts); this function serves it from the site's own host, where
+ * The API builds this sitemap from the database (backend/src/modules/
+ * seo/presentation/sitemapRoutes.ts); this function serves it from the site's own host, where
  * robots.txt points to it, so search engines accept the URLs in it without a
  * cross-host sitemap verification.
  */

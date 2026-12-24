@@ -5,11 +5,11 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import axios, { type AxiosResponse } from 'axios';
-import { tileFor, tilesCovering } from '../services/surroundings/tileMath';
-import { tileFeaturesToSources, tileKindOf, type TileFeature } from '../services/surroundings/tileSources';
-import { osmRoadLines, tileRoadLines } from '../services/surroundings/roadLines';
-import { clearTileCaches, featuresAround, isTrustedTemplate, TilesUnavailableError } from '../services/surroundings/vectorTileClient';
-import { clearSurroundingsCache, getSurroundings } from '../services/surroundings/surroundingsService';
+import { tileFor, tilesCovering } from '../modules/geo/domain/tileMath';
+import { tileFeaturesToSources, tileKindOf, type TileFeature } from '../modules/geo/application/surroundings/tileSources';
+import { osmRoadLines, tileRoadLines } from '../modules/geo/application/surroundings/roadLines';
+import { clearTileCaches, featuresAround, isTrustedTemplate, TilesUnavailableError } from '../modules/geo/application/surroundings/vectorTileClient';
+import { clearSurroundingsCache, getSurroundings } from '../modules/geo/application/surroundings/surroundingsService';
 
 const HOME = { lat: 41.3275, lng: 19.8187 };
 const north = (m: number) => HOME.lat + m / 111_320;

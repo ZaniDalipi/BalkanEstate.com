@@ -230,7 +230,7 @@ villa destination (`VillaDestination`, the villas corridor). Each had its own
 upload, so the same photo of Tirana was being sourced and stored three times,
 and none of them was what Explore Cities actually drew.
 
-`backend/src/services/cityPhotoService.ts` resolves them in one documented
+`backend/src/modules/market/application/cityPhotoService.ts` resolves them in one documented
 order, keyed on a normalised (city, country) pair — `placeKey` is NFD,
 accent-stripped, lowercased and punctuation-collapsed, so "Prishtinë",
 "PRISHTINA " and "prishtina" are one place:
@@ -338,7 +338,7 @@ years, so each city's price is also **recorded by quarter and never deleted**.
 
 ```
 updateAllCityMarketData()  (refresh job: 1st & 15th)
-  └── recordCityPriceSample()          services/cityPriceQuarterService.ts
+  └── recordCityPriceSample()          modules/market/application/cityPriceQuarterService.ts
         ├── mergeSample · summarizeSamples   utils/cityPriceQuarters.ts (pure)
         └── CityPriceQuarter                 one row per city per quarter (UTC)
               avg · median · min · max · closing €/m², avg rental yield, readings
@@ -382,7 +382,7 @@ Key decisions:
 ### Official price sources
 
 Every "Source" link next to a city or country price comes from one registry,
-`backend/src/config/officialPriceSources.ts` (`citedSourceUrl(country)`): the
+`backend/src/modules/market/domain/officialPriceSources.ts` (`citedSourceUrl(country)`): the
 FRED copy of the BIS series where the BIS publishes one, otherwise the
 statistics office's own property/dwelling price page. The valuation page's
 list (`src/features/valuation/data/officialMarketData.ts`) uses the same pages.
@@ -474,11 +474,11 @@ Key decisions:
   documented default instead of poisoning the job, and `significant` is clamped
   so it can never be looser than `material`.
 
-Files — backend: `services/cityMarketChangeService.ts` (capture + diff),
-`services/cityMarketDigestService.ts` (audience + orchestration),
-`services/savedCityService.ts` (follows), `jobs/cityMarketDigestJob.ts`
-(cron/admin entry points), `models/CityMarketSnapshot.ts`,
-`models/CityMarketDigestRun.ts`, `models/SavedCity.ts`,
+Files — backend: `modules/market/application/cityMarketChangeService.ts` (capture + diff),
+`modules/market/application/cityMarketDigestService.ts` (audience + orchestration),
+`modules/saved-items/application/savedCityService.ts` (follows), `modules/market/application/cityMarketDigestJob.ts`
+(cron/admin entry points), `modules/market/infrastructure/models/CityMarketSnapshot.ts`,
+`modules/market/infrastructure/models/CityMarketDigestRun.ts`, `modules/saved-items/infrastructure/models/SavedCity.ts`,
 `config/cityMarketDigest.ts`, `emailService.sendCityMarketUpdateDigest`.
 Frontend: `features/cities/components/{CityMarketCard,ExploreCitiesTabs,
 SavedCitiesPanel,SaveCityButton}.tsx`, `hooks/useSavedCities.ts`,
@@ -757,7 +757,7 @@ downhill — that casts a real shadow on the land.
 
 Key decisions:
 - **Heights come from Terrain Tiles** (AWS Open Data, Terrarium PNGs, free, no
-  key). The backend (`backend/src/services/terrain/`) reads them, decodes with
+  key). The backend (`backend/src/modules/geo/infrastructure/terrain/`) reads them, decodes with
   sharp, caches 64 in memory, and returns a height grid (8 m at the finest, at
   most 10 000 cells, boxes up to 8 km a side). Rate limited per IP. The 3D model
   is built from that same grid. `TERRAIN_TILES_URL`
@@ -916,7 +916,7 @@ Buyer:  PropertyGallery mini-plan ⇄ FloorPlanViewerModal
 ```
 
 - **Storage** — the spot lives on the image itself (`images[].floorplanSpot`,
-  a validated sub-schema in `backend/src/models/Property.ts`), so it travels
+  a validated sub-schema in `backend/src/modules/properties/infrastructure/models/Property.ts`), so it travels
   with the photo through reorder, delete and edit round-trips. On create,
   `organizeListingMedia` returns images 1:1 in order, and spots are carried
   across by index.
@@ -987,7 +987,7 @@ src/shared/property/construction.ts          ← read side (pure, no imports)
         ├── ListingFormHelpers.validateListing   ← form-submit boundary
         ├── apiService / propertyApi transformers ← API ingestion boundary
         ├── PropertyCard badge · PropertyInfo details row
-        └── backend/src/utils/constructionStatus.ts (mirror) → Property pre('validate')
+        └── backend/src/modules/properties/domain/constructionStatus.ts (mirror) → Property pre('validate')
 ```
 
 Key decisions:
@@ -1023,7 +1023,7 @@ Key decisions:
   or unusable. Falling back to 'ready' there would quietly republish an
   unfinished building as a finished one — the opposite of what the flag is
   for.
-- **The server is the last word.** `backend/src/utils/constructionStatus.ts` is
+- **The server is the last word.** `backend/src/modules/properties/domain/constructionStatus.ts` is
   a deliberate mirror rather than a shared import (the backend compiles from
   its own `rootDir`, and the importer and other API clients never run the
   client's copy). `Property.pre('validate')` applies it on every write path —
@@ -1059,7 +1059,7 @@ src/shared/property/area.ts                  ← the rule (pure)
         ├── apiService / propertyApi transformers ← API ingestion boundary
         ├── PropertyInfo · PropertyCard · HighlightedPropertyCard · glass-cards
         ├── map popups · MapPropertyMarker     (raw rows: cannot trust `sqft`)
-        ├── backend/src/config/propertyArea.ts (mirror) → Property pre('validate')
+        ├── backend/src/shared/listing/propertyArea.ts (mirror) → Property pre('validate')
         └── scripts/backfillPropertyAreas.ts   one-off, to make the stored field agree
 ```
 
@@ -1200,9 +1200,9 @@ Key decisions:
   current session are skipped until the list refetches, so a fast reviewer
   can't be shown a listing they just published.
 
-Backend: `models/ImportedListingDraft.ts`, `services/importReviewService.ts`,
-`services/importReviewFields.ts` (diff, fingerprint, patch validation),
-`controllers/importReviewController.ts`, routes under
+Backend: `modules/property-feeds/infrastructure/models/ImportedListingDraft.ts`, `modules/property-feeds/application/importReviewService.ts`,
+`modules/property-feeds/domain/importReviewFields.ts` (diff, fingerprint, patch validation),
+`modules/property-feeds/presentation/importReviewController.ts`, routes under
 `/api/listing-sources/review`. Frontend: `src/features/listing-sources/`
 (`api/importReviewApi.ts`, `hooks/useImportReview*.ts`, `hooks/useDraftViewer.ts`,
 `hooks/useDraftForm.ts`, `hooks/useDraftListingForm.ts`, `components/review/`),
@@ -1243,7 +1243,7 @@ Fetch / import (minutes for a big site)
   mapping by `feed-template.test.ts`; every field must import.
 - **Long work runs as a job.** Fetching every page and importing hundreds of
   listings outlive a request behind a proxy, and the socket isn't relied on:
-  `services/backgroundJobs.ts` keeps jobs in memory (per server process),
+  `infrastructure/jobs/backgroundJobs.ts` keeps jobs in memory (per server process),
   the page polls them.
 
 ---
@@ -1322,7 +1322,7 @@ Map pins
 Property page → NeighborhoodPrices (src/features/property-details/components/area-prices/)
   └── useAreaPrices(id) → propertyKeys.areaPrices(id)
         └── GET /api/properties/:id/area-prices        getAreaPrices (propertyController)
-              ├── basisFor(listingType, rentPeriod)      services/areaPricesService.ts
+              ├── basisFor(listingType, rentPeriod)      modules/properties/domain/areaPricesService.ts
               ├── nearby: 1 → 2 → 4 → 8 km until 8 homes, then wider types
               ├── closedEvents: the sale, or every let (rentalHistory + current)
               └── neighbours · stats · 12-quarter trend
@@ -1368,7 +1368,7 @@ like. All work from the listing's coordinates and never block the page.
 Neighbourhood section (src/features/property-details/components/area-insights/)
   ├── AirQualityCard → useAirQuality(id) → propertyKeys.airQuality(id)
   │     └── GET /api/properties/:id/air-quality     getPropertyAirQuality
-  │           └── services/airQualityService.ts
+  │           └── modules/geo/application/airQualityService.ts
   │                 ├── seasonWindows: latest full summer (Jun–Aug) and winter (Dec–Feb)
   │                 ├── Open-Meteo air-quality API (Copernicus CAMS): hourly european_aqi + pm2_5
   │                 └── cache: ~5 km grid cell, 7 days
@@ -1379,21 +1379,21 @@ Neighbourhood section (src/features/property-details/components/area-insights/)
                                   ├── vectorTileClient.ts     OpenFreeMap vector tiles (z14 roads/poi, z10 airports), ~0.2–1 s
                                   ├── tileSources.ts · roadLines.ts · tileMath.ts   tiles → noise sources and map road lines
                                   ├── osmSources.ts           Overpass answer → sources (fallback when tiles fail)
-                                  ├── surroundingsWarmer.ts   new listings / moved pins looked up ahead (models/hooks/surroundingsWarmup.ts)
+                                  ├── surroundingsWarmer.ts   new listings / moved pins looked up ahead (modules/properties/infrastructure/surroundingsWarmup.ts)
                                   ├── overpassClient.ts       hedged across mirrors: next joins after 3 s, first answer wins
                                   ├── osmSources.ts           OSM roads/rail/airports/bars → sources + distance
                                   └── noiseModel.ts           estimateNoise (day/night dB) · estimateTraffic
         TrafficCard → traffic/TrafficExplorer: day pattern chart · weekday/weekend + hour slider
                       · TypicalTrafficMap (lazy Leaflet, roads coloured for that hour) · TrafficMapDialog (full screen)
 Area prices section → ZoneDynamicsCard (shares useAreaPrices — no extra request)
-  └── area-prices response .dynamics = buildZoneDynamics(neighbours)   services/zoneDynamicsService.ts
+  └── area-prices response .dynamics = buildZoneDynamics(neighbours)   modules/properties/domain/zoneDynamicsService.ts
         └── months of supply = on the market ÷ (closed in last 12 months / 12)
 ```
 
 Shared pieces: `InsightCard` (frame, icon, title, ⓘ), `InsightStatus` (no data
 / failure with `role="alert"` and *Try again*), `InfoPopover` (the ⓘ: Esc via
 `useEscapeLayer`, click outside, slides back on screen), `BandBadge`;
-`backend/src/utils/promiseCache.ts` (TTL cache that shares in-flight calls and
+`backend/src/shared/utils/promiseCache.ts` (TTL cache that shares in-flight calls and
 never caches a failure) and `utils/coordinates.ts` (`hasUsableLocation`).
 
 | Answer | Card shows |
@@ -1497,7 +1497,7 @@ Key decisions:
 
 New-build residences live in `src/features/developments` (API, hooks, types,
 validation and `components/{dashboard,public,scene,shared}`) with thin
-controllers and services under `backend/src/services/developments`. The full
+controllers and services under `backend/src/modules/residences`. The full
 design — data model, endpoints, permission matrix, the interactive explorer and
 how-tos — is in [`docs/RESIDENCE_EXPLORER.md`](docs/RESIDENCE_EXPLORER.md).
 
@@ -1605,7 +1605,7 @@ URLs with real content, in all ten languages:
 ```
 
 **One response, two renderers.** `GET /api/market-pages/:deal[/:country[/:city]]`
-(`backend/src/services/marketPages/`) returns the page: live listing count,
+(`backend/src/modules/market/`) returns the page: live listing count,
 asking-price median, typical range (10th–90th percentile), median price per m²,
 property-type mix, up to 24 listing cards (our own listings first), and the
 cities to link to. The React page (`src/features/market-pages/`) and the
@@ -1639,7 +1639,7 @@ visitor sees.
 `/:lang/property-prices` is the table journalists, analysts and answer engines
 can quote: for every country and each city with at least 10 live listings,
 the median asking price, median price per m², median monthly rent and rent
-per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
+per m² (`GET /api/market-prices`, `modules/market/domain/marketPriceTable.ts`).
 
 - **Only defensible figures.** A median is shown from `PRICE_TABLE_MIN_SAMPLE`
   (10) listings; below that the cell reads "–". Rows use the market pages'
@@ -1664,8 +1664,8 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 |---|---|---|
 | Neighbourhood insights, AI listing creator (photos → form), listing distances | Claude | `backend/src/modules/ai/` |
 | AI search chat, saved-search names | Claude | `backend/src/modules/ai/` |
-| Property valuation, city market data | Claude | `propertyValuationService.ts`, `cityMarketDataService.ts`, through `askForJson` |
-| Room styler (images; Claude makes none) | Gemini | `backend/src/services/geminiService.ts` |
+| Property valuation, city market data | Claude | `modules/valuation/application/propertyValuationService.ts`, `modules/market/application/cityMarketRefresh.ts`, through `askForJson` |
+| Room styler (images; Claude makes none) | Gemini | `backend/src/modules/ai/infrastructure/gemini/` |
 
 - **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
   feature answers 503; the others keep working. Two don't need it to answer: a valuation uses our own
@@ -2082,7 +2082,7 @@ behaves exactly as before (no empty boxes, no badges, nothing extra sent).
 | What | Time windows anyone may drop by; visitors RSVP | Information only — date, online or in person, place or link, starting price, deposit note. Bidding happens elsewhere (bank, notary, auction house) |
 | Stored in | `OpenHouse` collection (with `rsvps[]`) | `Property.auction` subdocument |
 | Set by the owner | Listing form (new listings; a live edited listing gets the live manager) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings) and My Listings → "Auction" (`PUT /properties/:id` with only `{ auction }`); `null` removes it |
-| Rules | `backend/src/services/openHouse/openHouseRules.ts` | `backend/src/services/auction/auctionRules.ts` |
+| Rules | `backend/src/modules/visits/domain/openHouseRules.ts` | `backend/src/modules/visits/domain/auctionRules.ts` |
 | Client mirror | `features/open-houses/utils/openHouseDraft.ts` | `features/auctions/utils/auctionDraft.ts` |
 
 ```
@@ -2145,7 +2145,7 @@ GET /api/properties
   `ClockTimeField` in feature forms and `ClockTimeInput` where a form has its
   own styling (listing form: check-in/out, viewing hours). Counts and prices are
   digits only (`digitsOnly`). The drafts and the server still check everything.
-- **Listing clock times on the server.** `backend/src/utils/clockTime.ts`:
+- **Listing clock times on the server.** `backend/src/shared/utils/clockTime.ts`:
   `checkInTime`, `checkOutTime` and `visitAvailability.startTime/endTime` must be
   real times (end after start), `slotDurationMinutes` 10–240 and `days` 0–6
   (Mongoose validators → 400 with the field). `viewingSlots()` returns no slots
@@ -2153,13 +2153,13 @@ GET /api/properties
 - **People who saved the home** (`Favorite`, alerts on, never the owner) are told
   about a new open house or auction and reminded the day before
   (`savedHomeEventAlerts.ts`, `listingEventReminderJob.ts`, every 15 minutes in
-  `cron/index.ts`, which also moves `nextEventAt` on once an event has passed).
+  `modules/visits/application/visitJobs.ts`, which also moves `nextEventAt` on once an event has passed).
   RSVPs get their own reminders (`openHouseReminderJob.ts`). Each reminder is
   claimed with a flag before it is sent, so two runs never send it twice.
 - **Privacy.** Visitors never see who else is coming; a guest cancels only their
   own sign-up (by its id); only http(s) auction links are rendered.
 - **Auction links** get `https://` filled in when typed without it (`withHttps`,
-  client and `backend/src/utils/withHttps.ts`); the home page's auction row shows
+  client and `backend/src/shared/utils/withHttps.ts`); the home page's auction row shows
   each card's link under it.
 - **Telling sellers.** `listing-events/announcement/EventsAnnouncementDialog`
   (mounted once in `App.tsx`) opens when a signed-in user with listings

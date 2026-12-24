@@ -35,13 +35,15 @@ describe('every server refusal has a text in all 10 languages', () => {
 function serverCodes(): Set<string> {
   const backend = join(ROOT, 'backend/src');
   const files = [
-    ...readdirSync(join(backend, 'services/developments'), { recursive: true }).map((f) => join(backend, 'services/developments', String(f))),
-    ...['controllers', 'middleware', 'routes'].flatMap((dir) =>
-      readdirSync(join(backend, dir))
-        .filter((f) => /^(development|residence|adminResidence|upload)/.test(f))
-        .map((f) => join(backend, dir, f))
-    ),
-  ].filter((f) => f.endsWith('.ts'));
+    join(backend, 'modules/residences'),
+    join(backend, 'middleware'),
+  ].flatMap((dir) =>
+    readdirSync(dir, { recursive: true })
+      .map(String)
+      .filter((f) => f.endsWith('.ts') && !f.includes('__tests__'))
+      .filter((f) => dir.endsWith('residences') || /^(development|residence|upload)/.test(f))
+      .map((f) => join(dir, f))
+  );
   const codes = new Set<string>();
   for (const f of files) {
     const src = readFileSync(f, 'utf8');

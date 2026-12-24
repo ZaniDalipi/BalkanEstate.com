@@ -13,7 +13,7 @@ const mockSourceFindOne = jest.fn();
 const mockSourceUpdateOne = jest.fn();
 const mockGetMonthlyUsage = jest.fn();
 
-jest.mock('../models/Property', () => ({
+jest.mock('../modules/properties/infrastructure/models/Property', () => ({
   __esModule: true,
   default: {
     findOne: (...a: unknown[]) => mockPropertyFindOne(...a),
@@ -22,7 +22,7 @@ jest.mock('../models/Property', () => ({
     exists: (...a: unknown[]) => mockPropertyExists(...a),
   },
 }));
-jest.mock('../models/ImportedListingDraft', () => ({
+jest.mock('../modules/property-feeds/infrastructure/models/ImportedListingDraft', () => ({
   __esModule: true,
   default: {
     findOne: (...a: unknown[]) => mockDraftFindOne(...a),
@@ -30,7 +30,7 @@ jest.mock('../models/ImportedListingDraft', () => ({
     create: (...a: unknown[]) => mockDraftCreate(...a),
   },
 }));
-jest.mock('../models/ListingSource', () => ({
+jest.mock('../modules/property-feeds/infrastructure/models/ListingSource', () => ({
   __esModule: true,
   default: {
     findOne: (...a: unknown[]) => ({ select: () => mockSourceFindOne(...a) }),
@@ -38,26 +38,26 @@ jest.mock('../models/ListingSource', () => ({
     updateOne: (...a: unknown[]) => mockSourceUpdateOne(...a),
   },
 }));
-jest.mock('../models/User', () => ({
+jest.mock('../modules/users/infrastructure/models/User', () => ({
   __esModule: true,
   default: {
     findById: () => ({ select: () => ({ lean: async () => ({ role: 'agent' }) }) }),
     updateOne: jest.fn(async () => ({})),
   },
 }));
-jest.mock('../services/listingLimitService', () => ({
+jest.mock('../modules/billing/application/listingLimitService', () => ({
   __esModule: true,
   default: { getMonthlyUsage: (...a: unknown[]) => mockGetMonthlyUsage(...a) },
 }));
-jest.mock('../services/geocodingService', () => ({ geocodeAddress: jest.fn(async () => null) }));
-jest.mock('../sockets/propertySocket', () => ({
+jest.mock('../modules/geo/infrastructure/geocodingService', () => ({ geocodeAddress: jest.fn(async () => null) }));
+jest.mock('../modules/properties/infrastructure/propertySocket', () => ({
   emitPropertyCreated: jest.fn(),
   emitPropertyUpdated: jest.fn(),
 }));
-jest.mock('../middleware/cache', () => ({ invalidateCache: jest.fn(async () => undefined) }));
+jest.mock('../infrastructure/cache/responseCache', () => ({ invalidateCache: jest.fn(async () => undefined) }));
 
-import { acceptDraft, getDraft, linkPublishedDraft, queueForReview } from '../services/importReviewService';
-import { hashReviewFields } from '../services/importReviewFields';
+import { acceptDraft, getDraft, linkPublishedDraft, queueForReview } from '../modules/property-feeds/application/importReviewService';
+import { hashReviewFields } from '../modules/property-feeds/domain/importReviewFields';
 
 const userId = new Types.ObjectId();
 const source = { _id: new Types.ObjectId(), slug: 'user-feed', userId } as never;

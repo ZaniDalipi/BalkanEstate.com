@@ -28,7 +28,7 @@ jest.mock('mongoose', () => ({
   },
 }));
 
-jest.mock('../models/Property', () => ({
+jest.mock('../modules/properties/infrastructure/models/Property', () => ({
   __esModule: true,
   default: {
     find: () => ({

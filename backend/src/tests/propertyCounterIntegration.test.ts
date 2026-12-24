@@ -8,8 +8,8 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../app'; // Your Express app
-import User from '../models/User';
-import Property from '../models/Property';
+import User from '../modules/users/infrastructure/models/User';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { generateToken } from '../utils/auth';
 
 let mongoServer: MongoMemoryServer;

@@ -4,7 +4,7 @@
  */
 
 import type { Known, LocationPrecision } from './evidence';
-import type { CountryCode } from './places';
+import type { CountryCode } from '../../../shared/places/places';
 import type { SubjectType } from './methodology';
 
 export const CONDITIONS = ['new', 'excellent', 'good', 'fair', 'needs-renovation'] as const;

@@ -8,11 +8,11 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import Property from '../models/Property';
-import { getMarketHubController, getMarketPageController } from '../controllers/marketPageController';
-import { MIN_INDEXABLE_LISTINGS } from '../services/marketPages/marketStats';
+import Property from '../modules/properties/infrastructure/models/Property';
+import { getMarketHubController, getMarketPageController } from '../modules/market/presentation/marketPageController';
+import { MIN_INDEXABLE_LISTINGS } from '../modules/market/domain/marketStats';
 
-jest.mock('../models/Agency', () => ({
+jest.mock('../modules/agencies/infrastructure/models/Agency', () => ({
   __esModule: true,
   default: { find: jest.fn(() => ({ lean: () => Promise.resolve([]) })) },
 }));

@@ -5,12 +5,12 @@
  * pure enough to test without a database.
  */
 
-jest.mock('../config/r2', () => ({ isR2Enabled: () => true }));
-jest.mock('../services/media/r2MediaStore', () => ({
+jest.mock('../infrastructure/storage/r2', () => ({ isR2Enabled: () => true }));
+jest.mock('../modules/media/infrastructure/r2MediaStore', () => ({
   storedUrlFor: (key: string) => `https://media.example.com/${key}/original.jpg`,
 }));
 const mockFindOne = jest.fn();
-jest.mock('../models/MediaAsset', () => ({
+jest.mock('../modules/media/infrastructure/models/MediaAsset', () => ({
   __esModule: true,
   default: { findOne: (...args: unknown[]) => mockFindOne(...args) },
 }));
@@ -21,7 +21,7 @@ import {
   isUsablePhotoUrl,
   cityKey,
   type ImportableCity,
-} from '../services/cityShowcaseImportService';
+} from '../modules/market/application/cityShowcaseImportService';
 
 /** What MediaAsset.findOne(...).select(...).lean() resolves to. */
 const libraryHas = (asset: { key: string; bucket: string } | null) =>

@@ -1,6 +1,6 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import sharp from 'sharp';
-import { apiLogger } from '../../../utils/logger';
+import { apiLogger } from '../../../infrastructure/logging/logger';
 
 /**
  * Long edge of the photos sent to Claude. Plenty to recognise a room and its

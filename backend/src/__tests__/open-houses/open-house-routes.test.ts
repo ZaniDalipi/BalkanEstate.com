@@ -7,25 +7,25 @@ import express from 'express';
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 import { createMockUser } from '../setup';
-import '../../models/User';
-import '../../models/Property';
-import '../../models/OpenHouse';
-import '../../models/Notification';
+import '../../modules/users/infrastructure/models/User';
+import '../../modules/properties/infrastructure/models/Property';
+import '../../modules/visits/infrastructure/models/OpenHouse';
+import '../../modules/notifications/infrastructure/models/Notification';
 
-jest.mock('../../services/openHouse/openHouseEmails', () => ({
+jest.mock('../../modules/visits/application/openHouseEmails', () => ({
   sendOpenHouseRsvpConfirmation: jest.fn().mockResolvedValue(undefined),
   sendOpenHouseHostNotice: jest.fn().mockResolvedValue(undefined),
   sendOpenHouseCancelled: jest.fn().mockResolvedValue(undefined),
   sendOpenHouseReminder: jest.fn().mockResolvedValue(undefined),
 }));
-jest.mock('../../services/pushNotificationService', () => ({
+jest.mock('../../modules/notifications/application/pushNotificationService', () => ({
   sendPushToUser: jest.fn().mockResolvedValue(undefined),
 }));
 
 const app = (() => {
   const a = express();
   a.use(express.json());
-  a.use('/api/open-houses', require('../../routes/openHouseRoutes').default);
+  a.use('/api/open-houses', require('../../modules/visits/presentation/openHouseRoutes').default);
   return a;
 })();
 
@@ -150,7 +150,7 @@ describe('Open house API', () => {
 describe('Open house service helpers for search', () => {
   it('lists only properties with an upcoming, scheduled open house', async () => {
     const { propertyIdsWithOpenHouseBetween, nextOpenHouseByProperty, insertDrafts } =
-      require('../../services/openHouse/openHouseService');
+      require('../../modules/visits/application/openHouseService');
     const OpenHouse = mongoose.model('OpenHouse');
     const { owner, property } = await setup();
     const other = await makeProperty(owner._id);
@@ -168,7 +168,7 @@ describe('Open house service helpers for search', () => {
     const ids = (await propertyIdsWithOpenHouseBetween(new Date(), new Date(Date.now() + 7 * 86_400_000))).map(String);
     expect(ids).toEqual([String(property._id)]);
     // The listing's own date for search and sorting follows its soonest open house.
-    const fresh = await (await import('../../models/Property')).default.findById(property._id).lean();
+    const fresh = await (await import('../../modules/properties/infrastructure/models/Property')).default.findById(property._id).lean();
     expect(fresh?.nextOpenHouseAt?.toISOString()).toBe(soon.startsAt);
 
     const next = await nextOpenHouseByProperty([String(property._id), String(other._id)]);
@@ -181,7 +181,7 @@ describe('Optional open houses on listing creation', () => {
   const propertyApp = (() => {
     const a = express();
     a.use(express.json());
-    a.use('/api/properties', require('../../routes/propertyRoutes').default);
+    a.use('/api/properties', require('../../modules/properties/presentation/propertyRoutes').default);
     return a;
   })();
 

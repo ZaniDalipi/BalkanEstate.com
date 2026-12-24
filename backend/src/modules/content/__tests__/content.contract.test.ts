@@ -14,12 +14,12 @@ import express, { Express } from 'express';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import axios from 'axios';
-import User from '../../../models/User';
-import Article from '../../../models/Article';
-import News from '../../../models/News';
-import * as mediaService from '../../../services/mediaService';
-import adminRoutes from '../../../routes/adminRoutes';
-import { articleRouter, newsRouter } from '..';
+import User from '../../users/infrastructure/models/User';
+import Article from '../infrastructure/models/Article';
+import News from '../infrastructure/models/News';
+import * as mediaService from '../../media/application/mediaService';
+import adminRoutes from '../../administration/presentation/adminRoutes';
+import { articleRouter, newsRouter } from '../module';
 import { createMockUser } from '../../../__tests__/setup';
 
 const OBJECT_ID = /^[0-9a-f]{24}$/;

@@ -1,0 +1,127 @@
+import type { Application } from 'express';
+import { aiRateLimiter, paymentRateLimiter, sensitiveRateLimiter } from '../../middleware/security';
+import { ogRoutes, sitemapRoutes } from '../../modules/seo/module';
+import { authRoutes } from '../../modules/identity/module';
+import { propertyRoutes, salesHistoryRoutes } from '../../modules/properties/module';
+import { developmentRoutes, developmentDashboardRoutes } from '../../modules/residences/module';
+import { villaDestinationRoutes, cityShowcaseRoutes, cityMarketDataRoutes, marketPageRoutes, marketPriceRouter } from '../../modules/market/module';
+import { favoriteRoutes, savedAgentRoutes, savedCityRoutes, agencyFavoriteRoutes } from '../../modules/saved-items/module';
+import { savedSearchRoutes } from '../../modules/saved-searches/module';
+import { conversationRoutes, inquiryRoutes } from '../../modules/messaging/module';
+import { paymentRoutes, subscriptionRoutes, webhookRoutes, productRoutes, bankExportRoutes, couponRoutes, discountCodeRoutes, agencyFeaturedSubscriptionRoutes } from '../../modules/billing/module';
+import { promotionRoutes, promotionPlanRoutes, adBannerRoutes } from '../../modules/promotions/module';
+import { agencyRoutes, agencyJoinRequestRoutes, agentRoutes, agentRequestRoutes, licenseRoutes, credentialRoutes, agencyDashboardRoutes } from '../../modules/agencies/module';
+import { geocodingRoutes, poiRoutes, measurementRoutes, cadastreRoutes, routingRoutes, terrainRoutes, mapProxyRoutes } from '../../modules/geo/module';
+import { neighborhoodInsightsRoutes, videoRoutes, aiRoutes } from '../../modules/ai/module';
+import { gameRewardRoutes, achievementRoutes } from '../../modules/gamification/module';
+import { adminRoutes } from '../../modules/administration/module';
+import { viewStatsRoutes, analyticsRoutes } from '../../modules/analytics/module';
+import { notificationRoutes, pushRoutes } from '../../modules/notifications/module';
+import { propertyValuationRoutes, valuationV2Router, sellerRequestRouter, referralRouter } from '../../modules/valuation/module';
+import { viewingRoutes, openHouseRoutes } from '../../modules/visits/module';
+import { articleRouter, newsRouter, siteContentRoutes, testimonialRoutes } from '../../modules/content/module';
+import { fileRoutes, imageProxyRoutes } from '../../modules/media/module';
+import { businessListingRoutes } from '../../modules/business-directory/module';
+import { listingSourceRoutes, userListingSourceRoutes } from '../../modules/property-feeds/module';
+import { healthHandler } from './health';
+
+/** Routes at the site root: probes and SEO files. */
+export const registerRootRoutes = (app: Application): void => {
+  // Health check route (non-API, for Docker/infrastructure probes)
+  app.get('/health', healthHandler);
+
+  // SEO routes (sitemap.xml, robots.txt) - at root level, not under /api
+  app.use('/', sitemapRoutes);
+};
+
+/** Every /api route. The order is part of the contract: see the notes at the mounts. */
+export const registerApiRoutes = (app: Application): void => {
+  // OG share routes (/api/og/property/:slug).
+  // /api/* is always proxied nginx → Express, so social media bots are
+  // guaranteed to reach this endpoint even when nginx serves frontend routes
+  // from static files.
+  app.use('/api/og', ogRoutes);
+
+  // Sensitive routes with stricter rate limiting (auth, password reset, etc.)
+  app.use('/api/auth', sensitiveRateLimiter, authRoutes);
+
+  // Payment routes with payment-specific rate limiting
+  app.use('/api/payments', paymentRateLimiter, paymentRoutes);
+  app.use('/api/subscriptions', paymentRateLimiter, subscriptionRoutes);
+  app.use('/api/webhooks', webhookRoutes); // Webhooks from payment provider - no rate limit needed
+
+  // Standard API routes
+  app.use('/api/properties', propertyRoutes);
+  // Residences / Developments — public discovery and authored dashboard.
+  // Register the dashboard (authored) routes before the public slug route so
+  // '/api/developments/:slug' never shadows the dashboard mount.
+  app.use('/api/dashboard/developments', developmentDashboardRoutes);
+  app.use('/api/developments', developmentRoutes);
+  app.use('/api/villa-destinations', villaDestinationRoutes);
+  app.use('/api/city-showcase', cityShowcaseRoutes);
+  app.use('/api/favorites', favoriteRoutes);
+  app.use('/api/saved-agents', savedAgentRoutes);
+  app.use('/api/saved-cities', savedCityRoutes); // Explore-Cities follows (drive the market digest)
+  app.use('/api/saved-searches', savedSearchRoutes);
+  app.use('/api/conversations', conversationRoutes);
+  app.use('/api/products', productRoutes);
+  app.use('/api/bank-exports', bankExportRoutes);
+  app.use('/api/promotions', promotionRoutes);
+  app.use('/api/coupons', couponRoutes);
+  app.use('/api', agencyFeaturedSubscriptionRoutes); // Register BEFORE agencyRoutes to prevent conflicts
+  app.use('/api/agencies', agencyRoutes);
+  app.use('/api/agency-dashboard', agencyDashboardRoutes);
+  app.use('/api/agency-favorites', agencyFavoriteRoutes);
+  app.use('/api/agency-join-requests', agencyJoinRequestRoutes);
+  app.use('/api/agents', agentRoutes);
+  app.use('/api/agent-requests', agentRequestRoutes);
+  app.use('/api/geocoding', geocodingRoutes);
+  app.use('/api/pois', poiRoutes); // Places of interest for the search map
+  app.use('/api/neighborhood-insights', aiRateLimiter, neighborhoodInsightsRoutes); // AI-powered - rate limited
+  app.use('/api/ai', aiRateLimiter, aiRoutes); // AI-powered endpoints (description, distances, chat, search names)
+  app.use('/api/sales-history', salesHistoryRoutes);
+  app.use('/api/discount-codes', discountCodeRoutes);
+  app.use('/api/game-rewards', gameRewardRoutes);
+  app.use('/api/cities', cityMarketDataRoutes); // City market data and recommendations
+  app.use('/api/market-pages', marketPageRoutes); // Country/city landing pages (property for sale / rent in …)
+  app.use('/api/market-prices', marketPriceRouter); // Property prices by country and city (JSON + CSV)
+  app.use('/api/admin', sensitiveRateLimiter, adminRoutes); // Admin panel routes (VPN + admin role required)
+  app.use('/api/license', licenseRoutes); // Agent license verification
+  app.use('/api/credentials', credentialRoutes); // Agent credentials management
+  app.use('/api/view-stats', viewStatsRoutes); // View statistics tracking
+  app.use('/api/notifications', notificationRoutes); // User notifications
+  // Valuation V2 (feature-flagged per market) — mounted before V1 so /v2 is never read as a V1 id.
+  app.use('/api/valuations/v2', valuationV2Router);
+  app.use('/api/seller-requests', sellerRequestRouter);
+  app.use('/api/referrals', referralRouter);
+  app.use('/api/valuations', aiRateLimiter, propertyValuationRoutes); // AI-powered - rate limited
+  app.use('/api/inquiries', inquiryRoutes); // Buyer-to-agent inquiries (rate limited)
+  app.use('/api/viewings', viewingRoutes); // Property viewing scheduling (rate limited)
+  app.use('/api/open-houses', openHouseRoutes); // Optional open houses + RSVPs
+  app.use('/api/measurements', measurementRoutes); // User land measurements
+  app.use('/api/analytics', analyticsRoutes); // Analytics and activity tracking
+  app.use('/api/site-content', siteContentRoutes); // Public site content (how it works videos)
+  app.use('/api/achievements', achievementRoutes); // User and agency achievements
+  app.use('/api/promotion-plans', promotionPlanRoutes); // Listing promotion and agency feature plans
+  app.use('/api/videos', videoRoutes); // Property video generation (FFmpeg-based)
+  app.use('/api/cadastre', cadastreRoutes); // Cadastre WMS proxy (GetFeatureInfo)
+  app.use('/api/routing', routingRoutes); // Travel routes visitor → business (OSRM proxy, IP rate limited)
+  app.use('/api/terrain', terrainRoutes); // Elevation grid for the map's slope tool (Terrain Tiles, IP rate limited)
+  app.use('/api/map', mapProxyRoutes); // Weather tile & FIRMS WMS proxy (API keys server-side)
+  app.use('/api/files', fileRoutes); // File access with storage access policy (ownership-based)
+  app.use('/api/news', newsRouter); // Public real estate news (modules/content)
+  app.use('/api/articles', articleRouter); // Public blog articles (modules/content)
+  app.use('/api/testimonials', testimonialRoutes); // User testimonials (submit + public list)
+  app.use('/api/push', pushRoutes); // Push notification subscriptions
+  app.use('/api/business-listings', businessListingRoutes); // Business directory listings
+  app.use('/api/admin/listing-sources', sensitiveRateLimiter, listingSourceRoutes); // Universal external-listing ingestion (admin only)
+  app.use('/api/listing-sources', sensitiveRateLimiter, userListingSourceRoutes); // Per-user external-listing feeds
+  app.use('/api/image-proxy', imageProxyRoutes); // Proxy external scraped images to avoid CORS
+  // Advertising banners (public list + impression/click tracking).
+  // Served under a neutral path: ad blockers match "/ad-banners" and abort the
+  // request, which would take out the *directly sold* banners too — first-party
+  // inventory the site is paid for. The old path stays mounted so anything still
+  // pointing at it keeps working.
+  app.use('/api/promo-slots', adBannerRoutes);
+  app.use('/api/ad-banners', adBannerRoutes);
+};

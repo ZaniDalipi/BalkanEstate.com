@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import Agent from '../models/Agent';
-import User from '../models/User';
-import { scriptLogger } from '../utils/logger';
+import Agent from '../modules/agencies/infrastructure/models/Agent';
+import User from '../modules/users/infrastructure/models/User';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('RemoveAgents');
 

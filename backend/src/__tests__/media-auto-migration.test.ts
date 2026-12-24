@@ -10,8 +10,8 @@ process.env.R2_BUCKET = 'media';
 process.env.R2_PUBLIC_URL = 'https://media.example.com';
 
 import mongoose from 'mongoose';
-import { startAutoMediaMigration, MIGRATION_STATE_COLLECTION } from '../services/media/autoMigration';
-import type { Stats, MigrationOptions } from '../scripts/migrateCloudinaryToR2';
+import { startAutoMediaMigration, MIGRATION_STATE_COLLECTION } from '../modules/media/application/autoMigration';
+import type { Stats, MigrationOptions } from '../modules/media/application/cloudinaryToR2';
 
 const stats = (migrated: number): Stats => ({
   migrated,

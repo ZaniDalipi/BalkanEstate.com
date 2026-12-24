@@ -1,15 +1,17 @@
 import mongoose from 'mongoose';
-import Development from '../models/Development';
-import DevelopmentBuilding from '../models/DevelopmentBuilding';
-import DevelopmentEntrance from '../models/DevelopmentEntrance';
-import DevelopmentFloor from '../models/DevelopmentFloor';
-import DevelopmentUnit from '../models/DevelopmentUnit';
-import DevelopmentMembership from '../models/DevelopmentMembership';
-import DevelopmentClaim from '../models/DevelopmentClaim';
-import DevelopmentScene from '../models/DevelopmentScene';
-import DevelopmentAuditLog from '../models/DevelopmentAuditLog';
-import Property from '../models/Property';
-import { logger } from '../utils/logger';
+import {
+  Development,
+  DevelopmentBuilding,
+  DevelopmentEntrance,
+  DevelopmentFloor,
+  DevelopmentUnit,
+  DevelopmentMembership,
+  DevelopmentClaim,
+  DevelopmentScene,
+  DevelopmentAuditLog,
+} from '../modules/residences/models';
+import { Property } from '../modules/properties/models';
+import { logger } from '../infrastructure/logging/logger';
 
 /**
  * Migration: Developments / Residences foundation.

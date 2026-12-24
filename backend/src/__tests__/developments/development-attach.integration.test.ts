@@ -1,18 +1,18 @@
 import mongoose from 'mongoose';
-import Property from '../../models/Property';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import User from '../../models/User';
-import { createDevelopment } from '../../services/developments/developmentService';
+import Property from '../../modules/properties/infrastructure/models/Property';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import User from '../../modules/users/infrastructure/models/User';
+import { createDevelopment } from '../../modules/residences/application/developmentService';
 import {
   createBuilding,
   createFloor,
   createUnit,
-} from '../../services/developments/developmentInventoryService';
+} from '../../modules/residences/application/developmentInventoryService';
 import {
   attachListingToUnit,
   detachListingFromUnit,
   ConflictError,
-} from '../../services/developments/developmentListingService';
+} from '../../modules/residences/application/developmentListingService';
 import { createMockUser } from '../setup';
 
 /**

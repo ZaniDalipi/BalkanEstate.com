@@ -1,9 +1,9 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { fieldForFeedKey, fieldForLabel } from '../../services/listingAttributes/labelMap';
-import { enrichFromDetailHtml } from '../../services/listingHtmlEnricher';
-import { propertyTypeFromText } from '../../services/listingNormalizerService';
-import { extractRecordAttributes, fillFromRecordAttributes } from '../../services/listingAttributes/recordAttributes';
+import { fieldForFeedKey, fieldForLabel } from '../../modules/property-feeds/domain/attributes/labelMap';
+import { enrichFromDetailHtml } from '../../modules/property-feeds/application/listingHtmlEnricher';
+import { propertyTypeFromText } from '../../modules/property-feeds/domain/feedFields/listingKind';
+import { extractRecordAttributes, fillFromRecordAttributes } from '../../modules/property-feeds/domain/attributes/recordAttributes';
 
 /**
  * Every feed names the same attributes differently. Each key must land on the

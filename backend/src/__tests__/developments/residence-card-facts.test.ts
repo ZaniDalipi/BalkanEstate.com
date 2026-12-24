@@ -1,7 +1,7 @@
 import request from 'supertest';
-import { residenceCardFacts, type CardListing } from '../../services/developments/residenceCardFacts';
-import Property from '../../models/Property';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
+import { residenceCardFacts, type CardListing } from '../../modules/residences/application/residenceCardFacts';
+import Property from '../../modules/properties/infrastructure/models/Property';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
 import { buildApp, linkListing, makeListing, setupDevelopment } from './helpers/explorerHarness';
 
 const unit = (o: Record<string, unknown> = {}) => ({ developmentId: 'd', unitType: 'apartment', availability: 'available', ...o });

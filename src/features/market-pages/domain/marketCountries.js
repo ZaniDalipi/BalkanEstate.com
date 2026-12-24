@@ -4,7 +4,7 @@
  * Plain ESM (not TypeScript) on purpose, like the guides data: the build
  * script (scripts/prerender.mjs, run on Node 20) imports it as well as the app
  * and the Pages Functions. Mirrors MARKET_COUNTRIES in
- * backend/src/services/marketPages/marketPlaces.ts.
+ * backend/src/shared/places/marketPlaces.ts.
  */
 
 /** Market page slug by country name as listings and guides store it (lower-case). */

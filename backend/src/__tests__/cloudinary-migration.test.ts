@@ -10,7 +10,7 @@ import {
   classifyReference,
   planMigration,
   migratedPhotoId,
-} from '../services/media/cloudinaryMigration';
+} from '../modules/media/application/cloudinaryMigration';
 
 const USER = '64a1b2c3d4e5f6a7b8c9d0e1';
 const LISTING = '6650aa11bb22cc33dd44ee55';

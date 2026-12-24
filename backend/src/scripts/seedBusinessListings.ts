@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import BusinessListing from '../models/BusinessListing';
-import User from '../models/User';
-import { scriptLogger } from '../utils/logger';
+import BusinessListing from '../modules/business-directory/infrastructure/models/BusinessListing';
+import User from '../modules/users/infrastructure/models/User';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SeedBusinessListings');
 

@@ -1,9 +1,9 @@
 /** Residence notifications carry a link, so clicking one opens something useful. */
-import Notification from '../../models/Notification';
-import Development from '../../models/Development';
-import DevelopmentFollow from '../../models/DevelopmentFollow';
-import { notifyFollowersUnitAvailable, unitActionUrl } from '../../services/developments/developmentAlertService';
-import { runResidenceBillingJob } from '../../services/developments/billing/residenceBillingJob';
+import Notification from '../../modules/notifications/infrastructure/models/Notification';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentFollow from '../../modules/residences/infrastructure/models/DevelopmentFollow';
+import { notifyFollowersUnitAvailable, unitActionUrl } from '../../modules/residences/application/developmentAlertService';
+import { runResidenceBillingJob } from '../../modules/residences/application/billing/residenceBillingJob';
 import { encodeId, linkListing, makeListing, makeUser, setupDevelopment } from './helpers/explorerHarness';
 
 describe('notification links', () => {

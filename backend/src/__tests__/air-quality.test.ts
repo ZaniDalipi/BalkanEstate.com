@@ -6,8 +6,8 @@ process.env.SKIP_TEST_DB = 'true';
 
 import axios, { AxiosError, type AxiosResponse } from 'axios';
 import mongoose from 'mongoose';
-import Property from '../models/Property';
-import { getPropertyAirQuality } from '../controllers/propertyController';
+import Property from '../modules/properties/infrastructure/models/Property';
+import { getPropertyAirQuality } from '../modules/properties/presentation/propertyInsightController';
 import {
   clearAirQualityCache,
   coveredMean,
@@ -15,7 +15,7 @@ import {
   hoursIn,
   seasonWindows,
   snapToGrid,
-} from '../services/airQualityService';
+} from '../modules/geo/application/airQualityService';
 
 const hourly = (aqi: number, pm25: number, hours = 2208) => ({
   data: {

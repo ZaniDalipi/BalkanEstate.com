@@ -1,4 +1,4 @@
-import type { PropertyType } from '../../../config/propertyTypes';
+import type { PropertyType } from '../../../shared/listing/propertyTypes';
 import { listingAnalysisSchema, withKnownPhotosOnly, type ListingAnalysis, type LocationContext } from '../domain/listingAnalysis';
 import { listingPrompt } from '../domain/listingPrompt';
 import { askForJson } from '../infrastructure/claudeClient';

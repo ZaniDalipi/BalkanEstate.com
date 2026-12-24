@@ -1,7 +1,7 @@
 import { AppError } from '../../../shared/http/coded';
 import { recommendAgents, type Recommendation } from '../domain/agentMatching';
 import { methodologyFor, type SubjectType } from '../domain/methodology';
-import type { CountryCode } from '../domain/places';
+import type { CountryCode } from '../../../shared/places/places';
 import type { ValuationOutcome } from '../domain/valuationEngine';
 import { findAgentCandidates } from '../infrastructure/agentRepository';
 import { loadOwned, type Requester } from './valuationService';

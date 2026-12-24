@@ -13,7 +13,7 @@ import {
   marketPagePath,
   parseMarketParams,
   placeSlug,
-} from '../services/marketPages/marketPlaces';
+} from '../shared/places/marketPlaces';
 import {
   MIN_INDEXABLE_LISTINGS,
   askingPrice,
@@ -21,8 +21,8 @@ import {
   isIndexable,
   percentile,
   type MarketStatsRow,
-} from '../services/marketPages/marketStats';
-import { hreflangOf, indexableMarketPaths, marketSitemapEntries } from '../services/marketPages/marketSitemap';
+} from '../modules/market/domain/marketStats';
+import { hreflangOf, indexableMarketPaths, marketSitemapEntries } from '../modules/market/application/marketSitemap';
 
 describe('placeSlug', () => {
   it('drops accents, lower-cases and joins words with hyphens', () => {

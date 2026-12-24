@@ -1,5 +1,5 @@
-import { withHttps } from '../../utils/withHttps';
-import { parseAuction } from '../../services/auction/auctionRules';
+import { withHttps } from '../../shared/utils/withHttps';
+import { parseAuction } from '../../modules/visits/domain/auctionRules';
 
 describe('withHttps', () => {
   it('fills in https:// when the scheme is missing', () => {

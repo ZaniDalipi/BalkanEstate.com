@@ -17,6 +17,13 @@ npm run test:coverage
 ```bash
 npm run dev          # Express server on :5001
 npm test             # Jest + mongodb-memory-server
+npm run build        # tsc
+```
+
+### Both (root)
+```bash
+npm run check:boundaries  # module boundaries, frontend and backend
+npm run lint
 ```
 
 ### Single test
@@ -40,7 +47,7 @@ Three layers — pick the right one:
 | Page | React Router | which page, ids, tabs — never duplicated in state |
 | Local state | `useState` | Component-only ephemeral state |
 
-### Feature modules (modular architecture, Phase 2)
+### Feature modules (modular architecture, Phases 2–4)
 The migration to feature modules is under way: see `docs/architecture/` (plan, rules, progress).
 **Reference implementation:** the blog, `src/features/blog/` + `backend/src/modules/content/`.
 Follow `docs/architecture/FEATURE_MODULE_GUIDE.md` for new and migrated code:
@@ -53,17 +60,12 @@ src/features/<f>/
   data/                 API calls via src/shared/api/httpClient + <f>Keys.ts (query keys)
   presentation/         pages/, components/, hooks/ (queries, mutations, flows)
   tests/
-backend/src/modules/<m>/
-  index.ts              routers + job functions
-  domain/  application/  infrastructure/ (only place touching models/axios)  presentation/
-  __tests__/            contract tests (supertest + normalised snapshots), unit tests
 ```
 
 - Other code imports a migrated feature/module **only** through `index.ts` or a `*.page.ts`
   entry. Run `npm run check:boundaries` after changing a migrated module.
 - No raw `fetch` to our API: use `apiRequest`/`uploadRequest` (`signal` is supported).
 - Errors: read `statusCode`, never match on message text.
-- Backend controllers: `handle(fn, 'Failed to …')` + `AppError` from `backend/src/shared/http`.
 - Migrating a feature: write characterization/contract tests against the old code first and
   keep them passing; change a test only for an intended behaviour change, and say so.
 - All 47 features are layered and registered (`MIGRATED` in `eslint.config.mjs`, `MODULES` in
@@ -74,6 +76,28 @@ backend/src/modules/<m>/
   `src/infrastructure/` (`api/` http client, `media/` image URLs, `ai/`, `geo/`, `realtime/`, `storage/`).
   The old root folders (`components/`, `context/`, `services/`, `utils/`, `config/`, `constants*`,
   `types.ts`) were removed in Phase 3; the lint and boundary checks reject imports of them.
+
+### Backend modules (Phase 4)
+Everything is in `backend/src/modules/<m>/` (24 modules). How-to: `docs/architecture/BACKEND_MODULE_GUIDE.md`;
+who owns what: `BACKEND_MODULE_INVENTORY.md`.
+
+```
+modules/<m>/
+  index.ts       functions and types other modules may use
+  models.ts      collections others still read directly: add no new use
+  module.ts      routers, jobs, start-up tasks: for src/app/ only
+  domain/  application/  infrastructure/ (models/, queries, providers)  presentation/  __tests__/
+app/             composition root: createApp (starts nothing), routes, middleware, jobs, workers, shutdown
+infrastructure/  database, logging, cache, jobs, realtime, storage, security      shared/  pure helpers
+```
+
+- Controllers: `handle(fn, 'Failed to …')` + `AppError` from `shared/http`; no models, no rules.
+- Another module: import its `index.ts`. Would it close a circle? Observer in `app/composition/composeModules.ts`,
+  or pass the function in.
+- Jobs: a `ScheduledJob` in the module's `application/<x>Jobs.ts`, added in `app/composition/registerJobs.ts`.
+- `scripts/boundaries/backend-exceptions.json` lists old violations. It may only shrink; never add one for new code.
+- A new or changed endpoint, model or schedule changes `appContract.test.ts`'s snapshot: check that only yours moved.
+- Never change a Mongoose model name (it decides the collection). Admin endpoints get `checkAdminRole` on the route.
 
 Query keys: a migrated feature owns its keys in `data/<f>Keys.ts` (keep existing key shapes when
 moving). Elsewhere use `src/shared/query/queryKeys.ts` — never inline strings.
@@ -169,10 +193,10 @@ Every new translation key must be added to all 10 locale files simultaneously.
 Images are stored in Cloudflare R2 — there is no Cloudinary. Always use `optimizeImageUrl(url, { width })`
 (add `height` for a box) and `imageSrcSet()` from `src/infrastructure/media/mediaConfig.ts` — never raw image URLs and never
 hand-built size file names. Each photo's sizes are made once at upload (`w160…w1920.webp`, `lqip.webp`,
-`original.jpg`, see `backend/src/config/mediaVariants.ts`); the helper picks one and never asks for a size the
+`original.jpg`, see `backend/src/shared/media/mediaVariants.ts`); the helper picks one and never asks for a size the
 photo doesn't have. External feed images go through the resizing `/api/image-proxy`. Placeholders:
 `{ width: 40, blur: 400 }`. Backend uploads go through `uploadImage`/`uploadMedia` in
-`backend/src/services/mediaService.ts` (indexed in the `MediaAsset` collection) — see docs/MEDIA_STORAGE.md.
+`backend/src/modules/media/application/mediaService.ts` (indexed in the `MediaAsset` collection) — see docs/MEDIA_STORAGE.md.
 
 
 # BalkanEstate — working rules
@@ -212,7 +236,7 @@ holds the detailed React/TypeScript guidance.
   enter/exit animation, always respecting `useReducedMotion()`.
 - **Express + Mongoose:** thin controllers, logic in services; validate input
   on the server even when the client already did. New and migrated backend code goes into
-  `backend/src/modules/<m>/` (see Feature modules above).
+  `backend/src/modules/<m>/` (see Backend modules above).
 
 ## Every change
 

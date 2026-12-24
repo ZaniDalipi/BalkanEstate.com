@@ -5,13 +5,13 @@
  */
 
 import mongoose from 'mongoose';
-import Agent from '../../../models/Agent';
-import Inquiry from '../../../models/Inquiry';
-import Property from '../../../models/Property';
-import User from '../../../models/User';
-import { escapeRegex } from '../../../utils/escapeRegex';
+import { Agent } from '../../agencies/models';
+import { Inquiry } from '../../messaging/models';
+import { Property } from '../../properties/models';
+import { User } from '../../users/models';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import type { AgentCandidate } from '../domain/agentMatching';
-import { citySpellings, resolveCity, type CountryCode } from '../domain/places';
+import { citySpellings, resolveCity, type CountryCode } from '../../../shared/places/places';
 import AgentReferral from './models/AgentReferral';
 import MarketTransaction from './models/MarketTransaction';
 import ReferralParticipant from './models/ReferralParticipant';

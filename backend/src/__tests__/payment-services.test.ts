@@ -2,11 +2,11 @@
  * Payment Services Unit Tests
  *
  * Tests for payment provider factory
- * All countries use 'web' as payment provider (pending new provider integration)
+ * Paysera is the payment provider for every country
  * Run: npm test -- --testPathPattern=payment-services
  */
 
-import { paymentProviderFactory, COUNTRY_PROVIDER_MAP } from '../services/paymentProviderFactory';
+import { paymentProviderFactory, COUNTRY_PROVIDER_MAP } from '../modules/billing/infrastructure/paymentProviderFactory';
 
 // ============================================================
 // PAYMENT PROVIDER FACTORY TESTS
@@ -18,24 +18,24 @@ describe('PaymentProviderFactory', () => {
 
     const allCountries = ['GR', 'HR', 'BG', 'RO', 'SI', 'RS', 'AL', 'BA', 'MK', 'ME', 'XK'];
 
-    test.each(allCountries)('returns web for country %s', (countryCode) => {
+    test.each(allCountries)('returns paysera for country %s', (countryCode) => {
       const provider = paymentProviderFactory.getProviderForCountry(countryCode);
-      expect(provider).toBe('web');
+      expect(provider).toBe('paysera');
     });
 
-    test('returns web for unknown country (default)', () => {
+    test('returns paysera for unknown country (default)', () => {
       const provider = paymentProviderFactory.getProviderForCountry('XX');
-      expect(provider).toBe('web');
+      expect(provider).toBe('paysera');
     });
 
     test('handles lowercase country codes', () => {
-      expect(paymentProviderFactory.getProviderForCountry('rs')).toBe('web');
-      expect(paymentProviderFactory.getProviderForCountry('gr')).toBe('web');
+      expect(paymentProviderFactory.getProviderForCountry('rs')).toBe('paysera');
+      expect(paymentProviderFactory.getProviderForCountry('gr')).toBe('paysera');
     });
 
     test('handles empty string', () => {
       const provider = paymentProviderFactory.getProviderForCountry('');
-      expect(provider).toBe('web');
+      expect(provider).toBe('paysera');
     });
   });
 
@@ -45,7 +45,7 @@ describe('PaymentProviderFactory', () => {
       const info = paymentProviderFactory.getCountryMapping('RS');
       expect(info).toBeDefined();
       expect(info?.countryName).toBe('Serbia');
-      expect(info?.provider).toBe('web');
+      expect(info?.provider).toBe('paysera');
       expect(info?.currency).toBe('EUR');
       expect(info?.isEU).toBe(false);
     });
@@ -54,7 +54,7 @@ describe('PaymentProviderFactory', () => {
       const info = paymentProviderFactory.getCountryMapping('GR');
       expect(info).toBeDefined();
       expect(info?.countryName).toBe('Greece');
-      expect(info?.provider).toBe('web');
+      expect(info?.provider).toBe('paysera');
       expect(info?.isEU).toBe(true);
     });
 

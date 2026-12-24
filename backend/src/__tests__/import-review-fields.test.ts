@@ -5,7 +5,7 @@ import {
   diffReviewFields,
   hashReviewFields,
   sanitizeDraftPatch,
-} from '../services/importReviewFields';
+} from '../modules/property-feeds/domain/importReviewFields';
 
 /**
  * A synced feed item is compared with the live listing to decide whether the

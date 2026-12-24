@@ -9,7 +9,7 @@
 
 import type { LocationPrecision } from './evidence';
 import { isSubjectType, type SubjectType } from './methodology';
-import { resolveCity, resolveCountryCode, type CountryCode } from './places';
+import { resolveCity, resolveCountryCode, type CountryCode } from '../../../shared/places/places';
 import { CONDITIONS, type Condition, type Subject } from './subject';
 
 export const SELLING_INTENTS = ['curious', 'considering', 'within-12-months', 'within-6-months', 'within-3-months', 'ready', 'professional-valuation'] as const;

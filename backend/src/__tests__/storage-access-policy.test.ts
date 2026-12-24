@@ -20,9 +20,9 @@ import request from 'supertest';
 import express, { Express } from 'express';
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
-import User from '../models/User';
-import FileRecord from '../models/FileRecord';
-import fileRoutes from '../routes/fileRoutes';
+import User from '../modules/users/infrastructure/models/User';
+import FileRecord from '../modules/media/infrastructure/models/FileRecord';
+import fileRoutes from '../modules/media/presentation/fileRoutes';
 import { createMockUser } from './setup';
 import {
   registerFileUpload,
@@ -32,7 +32,10 @@ import {
   removeFileRecord,
   removeAllUserFileRecords,
   batchGetSignedUrls,
-} from '../services/storageAccessPolicy';
+} from '../modules/media/application/storageAccessPolicy';
+
+// The users are created once in beforeAll and shared by every test.
+process.env.KEEP_TEST_DATA = 'true';
 
 // Mock Cloudinary to avoid real API calls
 
@@ -358,7 +361,8 @@ describe('Storage Access Policy', () => {
 
       expect(res.status).toBe(200);
       expect(res.body).toHaveProperty('url');
-      expect(res.body.url).toContain('upload'); // avatar is a public asset
+      // No R2 asset behind the record in this test: the URL stored on the record is returned.
+      expect(res.body.url).toBe('https://example.com/img1');
       expect(res.body.fileType).toBe('avatar');
       expect(res.body.expiresIn).toBe(3600);
     });
@@ -536,7 +540,7 @@ describe('Storage Access Policy', () => {
   describe('Security: publicId validation', () => {
     it('should reject publicId with path traversal (..)', async () => {
       const res = await request(app)
-        .get('/api/files/signed-url/balkan-estate/../../../etc/passwd')
+        .get('/api/files/signed-url/balkan-estate/%2E%2E%2F%2E%2E%2Fetc/passwd') // encoded: a plain ../ is resolved by the client before sending
         .set('Authorization', `Bearer ${tokenA}`);
 
       expect(res.status).toBe(400);
@@ -623,7 +627,7 @@ describe('Storage Access Policy', () => {
         .set('Authorization', `Bearer ${tokenA}`);
 
       expect(res.status).toBe(200);
-      expect(res.body.url).toContain('video');
+      expect(res.body.url).toBe('https://example.com/rt');
     });
 
     it('should default to "image" for invalid resourceType', async () => {
@@ -634,7 +638,7 @@ describe('Storage Access Policy', () => {
         .set('Authorization', `Bearer ${tokenA}`);
 
       expect(res.status).toBe(200);
-      expect(res.body.url).toContain('image');
+      expect(res.body.url).toBe('https://example.com/rt');
     });
   });
 });

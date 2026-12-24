@@ -1,7 +1,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { extractEmbeddedSpaListings, readJsonObjectAt } from '../../services/listingAdapters/embeddedState';
-import { parseListingLimit } from '../../utils/listingFetchLimit';
+import { extractEmbeddedSpaListings, readJsonObjectAt } from '../../modules/property-feeds/infrastructure/adapters/embeddedState';
+import { parseListingLimit } from '../../modules/property-feeds/domain/listingFetchLimit';
 
 const listing = (n: number) => ({ id: n, title: `Kuća ${n}`, price: 90000 + n, city: 'Mostar', description: 'x'.repeat(200) });
 

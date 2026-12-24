@@ -9,11 +9,11 @@
 
 import request from 'supertest';
 import express from 'express';
-import CityMarketData from '../models/CityMarketData';
-import CityMarketSnapshot from '../models/CityMarketSnapshot';
-import CityMarketDigestRun from '../models/CityMarketDigestRun';
-import User from '../models/User';
-import emailService, { CityMarketDigestParams } from '../services/emailService';
+import CityMarketData from '../modules/market/infrastructure/models/CityMarketData';
+import CityMarketSnapshot from '../modules/market/infrastructure/models/CityMarketSnapshot';
+import CityMarketDigestRun from '../modules/market/infrastructure/models/CityMarketDigestRun';
+import User from '../modules/users/infrastructure/models/User';
+import emailService, { CityMarketDigestParams } from '../modules/notifications/infrastructure/emailService';
 import {
   captureCityMarketSnapshots,
   computeCityMarketChanges,
@@ -22,14 +22,14 @@ import {
   fingerprintMetrics,
   toSnapshotInput,
   pruneCityMarketSnapshots,
-} from '../services/cityMarketChangeService';
+} from '../modules/market/application/cityMarketChangeService';
 import {
   runCityMarketDigest,
   rankChangesForFocus,
   emptyFocus,
   toDigestCity,
   previewCityMarketDigest,
-} from '../services/cityMarketDigestService';
+} from '../modules/market/application/cityMarketDigestService';
 import { createMockUser } from './setup';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -595,7 +595,7 @@ describe('Scoped unsubscribe', () => {
     const app = express();
     app.use(express.json());
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const authRoutes = require('../routes/authRoutes').default;
+    const authRoutes = require('../modules/identity/presentation/authRoutes').default;
     app.use('/api/auth', authRoutes);
     return app;
   };

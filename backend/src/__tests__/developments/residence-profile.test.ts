@@ -9,7 +9,7 @@ import {
   normalizeNearby,
   normalizePaymentPlan,
   normalizeSpecifications,
-} from '../../services/developments/residenceProfile';
+} from '../../modules/residences/application/residenceProfile';
 import { buildApp, setupDevelopment } from './helpers/explorerHarness';
 
 const refusal = (fn: () => unknown): { code?: string; field?: string; params?: unknown } => {

@@ -17,7 +17,7 @@ import {
   isUsableCompletionYear,
   normalizeConstructionFields,
   normalizeConstructionStatus,
-} from '../utils/constructionStatus';
+} from '../modules/properties/domain/constructionStatus';
 
 const NOW = new Date('2026-06-15T00:00:00Z');
 const YEAR = NOW.getFullYear();
@@ -130,7 +130,7 @@ describe('normalizeConstructionFields', () => {
  */
 describe("Property pre('validate')", () => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const Property = require('../models/Property').default;
+  const Property = require('../modules/properties/infrastructure/models/Property').default;
 
   const base = () => ({
     sellerId: new (require('mongoose').Types.ObjectId)(),

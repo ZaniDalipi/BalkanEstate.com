@@ -9,25 +9,25 @@
 import request from 'supertest';
 import express from 'express';
 import axios from 'axios';
-import CityPriceQuarter from '../models/CityPriceQuarter';
-import CityMarketSnapshot from '../models/CityMarketSnapshot';
-import CityMarketData from '../models/CityMarketData';
-import { isValidPlaceName } from '../utils/validateParams';
+import CityPriceQuarter from '../modules/market/infrastructure/models/CityPriceQuarter';
+import CityMarketSnapshot from '../modules/market/infrastructure/models/CityMarketSnapshot';
+import CityMarketData from '../modules/market/infrastructure/models/CityMarketData';
+import { isValidPlaceName } from '../shared/utils/validateParams';
 import {
   QuarterSample,
   isQuarterComplete,
   mergeSample,
   quarterOf,
   summarizeSamples,
-} from '../utils/cityPriceQuarters';
-import { mergeCityPriceHistory, QuarterlyPricePoint } from '../utils/mergeCityPriceHistory';
+} from '../modules/market/domain/cityPriceQuarters';
+import { mergeCityPriceHistory, QuarterlyPricePoint } from '../modules/market/domain/mergeCityPriceHistory';
 import {
   backfillCityPriceQuartersFromSnapshots,
   backfillCityPriceQuartersIfEmpty,
   getRecordedQuarters,
   recordCityPriceSample,
-} from '../services/cityPriceQuarterService';
-import { getCityHistoryController } from '../controllers/cityMarketDataController';
+} from '../modules/market/application/cityPriceQuarterService';
+import { getCityHistoryController } from '../modules/market/presentation/cityMarketDataController';
 
 jest.mock('axios');
 const mockedAxios = axios as jest.Mocked<typeof axios>;

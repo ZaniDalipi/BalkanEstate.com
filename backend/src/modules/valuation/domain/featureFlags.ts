@@ -5,7 +5,7 @@
  * for billing, approved for the market's jurisdiction and entity.
  */
 
-import { COUNTRY_CODES, type CountryCode } from './places';
+import { COUNTRY_CODES, type CountryCode } from '../../../shared/places/places';
 
 export interface MarketFlags {
   valuationV2: boolean;

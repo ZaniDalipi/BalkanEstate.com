@@ -5,8 +5,8 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import sharp from 'sharp';
-import { BADGE_TONES, buildIndividualCard, fitSize, initials, toneIndex } from '../services/businessShare/individualShareLayout';
-import { profileUrl, qrPath, renderIndividualCard } from '../services/businessShare/individualShareImage';
+import { BADGE_TONES, buildIndividualCard, fitSize, initials, toneIndex } from '../modules/business-directory/domain/individualShareLayout';
+import { profileUrl, qrPath, renderIndividualCard } from '../modules/business-directory/application/individualShareImage';
 
 const input = {
   name: 'Z360VirtualTours', category: '360virtualtours', place: 'Resen, North Macedonia', tone: BADGE_TONES[2],

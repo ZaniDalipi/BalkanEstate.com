@@ -4,15 +4,15 @@
  * alerts from the general unit edit / bulk paths.
  */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import DevelopmentFollow from '../../models/DevelopmentFollow';
-import { createUnit } from '../../services/developments/developmentInventoryService';
-import { csvCell } from '../../services/developments/unitAdminService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import DevelopmentFollow from '../../modules/residences/infrastructure/models/DevelopmentFollow';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { csvCell } from '../../modules/residences/application/unitAdminService';
 import { buildApp, setupDevelopment, makeListing, linkListing, makeUser } from './helpers/explorerHarness';
 
-jest.mock('../../services/mediaService', () => {
-  const actual = jest.requireActual('../../services/mediaService');
+jest.mock('../../modules/media/application/mediaService', () => {
+  const actual = jest.requireActual('../../modules/media/application/mediaService');
   return {
     ...actual,
     isMediaStorageConfigured: jest.fn(() => true),
@@ -28,14 +28,14 @@ jest.mock('../../services/mediaService', () => {
   };
 });
 
-jest.mock('../../services/engagementService', () => ({
+jest.mock('../../modules/notifications/application/engagementService', () => ({
   createNotificationWithPush: jest.fn(async () => undefined),
 }));
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const media = require('../../services/mediaService');
+const media = require('../../modules/media/application/mediaService');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const engagement = require('../../services/engagementService');
+const engagement = require('../../modules/notifications/application/engagementService');
 
 const app = buildApp();
 const DASH = '/api/dashboard/developments';

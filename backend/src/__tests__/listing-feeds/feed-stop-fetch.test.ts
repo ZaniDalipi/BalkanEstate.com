@@ -7,14 +7,14 @@
 
 import { Types } from 'mongoose';
 import type { Request, Response } from 'express';
-import ListingSource from '../../models/ListingSource';
-import { stopPreview } from '../../controllers/userListingSourceController';
-import { getPreviewJob, isPreviewRunning, previewWithCheckpoint, startPreviewJob } from '../../services/listingPreviewJobs';
-import { createJobStore } from '../../services/backgroundJobs';
-import { FETCH_STOPPED_CODE, JOB_CANCELLED_CODE, isJobCancelled, throwIfCancelled } from '../../services/jobCancellation';
-import { resumeStateOf } from '../../services/feedResume/resumeState';
-import * as previewService from '../../services/listingPreviewService';
-import type { PreviewResult } from '../../services/listingPreviewService';
+import ListingSource from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import { stopPreview } from '../../modules/property-feeds/presentation/userListingSourceController';
+import { getPreviewJob, isPreviewRunning, previewWithCheckpoint, startPreviewJob } from '../../modules/property-feeds/application/listingPreviewJobs';
+import { createJobStore } from '../../infrastructure/jobs/backgroundJobs';
+import { FETCH_STOPPED_CODE, JOB_CANCELLED_CODE, isJobCancelled, throwIfCancelled } from '../../infrastructure/jobs/jobCancellation';
+import { resumeStateOf } from '../../modules/property-feeds/domain/resumeState';
+import * as previewService from '../../modules/property-feeds/application/listingPreviewService';
+import type { PreviewResult } from '../../modules/property-feeds/application/listingPreviewService';
 
 const call = async (handler: (req: Request, res: Response) => Promise<void>, req: unknown) => {
   const out: { status: number; body?: unknown } = { status: 200 };

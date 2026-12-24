@@ -1,10 +1,10 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import * as cheerio from 'cheerio';
-import { enrichFromDetailHtml } from '../../services/listingHtmlEnricher';
-import { listingJsonLdNodes } from '../../services/listingAttributes/jsonLdNodes';
-import { coordinatesFromMapUrl, extractMapCoordinates } from '../../services/listingAttributes/mapCoordinates';
-import { resolveLocation } from '../../services/listingAttributes/resolveLocation';
+import { enrichFromDetailHtml } from '../../modules/property-feeds/application/listingHtmlEnricher';
+import { listingJsonLdNodes } from '../../modules/property-feeds/domain/attributes/jsonLdNodes';
+import { coordinatesFromMapUrl, extractMapCoordinates } from '../../modules/property-feeds/domain/attributes/mapCoordinates';
+import { resolveLocation } from '../../modules/property-feeds/domain/attributes/resolveLocation';
 
 /** Shaped like a WordPress real-estate theme page (agency in Istria). */
 const WP_THEME_PAGE = `<html lang="en"><body>

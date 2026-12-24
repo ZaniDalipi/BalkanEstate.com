@@ -14,7 +14,7 @@
  * This is the one place that says what to show instead: `sqft` itself when it
  * is a real measurement, otherwise the type's own breakdown, combined into the
  * single figure a buyer compares listings by. Read side only, mirrored by
- * `resolveTotalArea` in `backend/src/config/propertyArea.ts` for the write
+ * `resolveTotalArea` in `backend/src/shared/listing/propertyArea.ts` for the write
  * side, the same split as `construction.ts` and its `buildConstructionFields`.
  */
 
