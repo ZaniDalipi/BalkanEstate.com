@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/src/app/providers/AppContext';
-import { useRealtimeProperties, useProperty } from '@/src/features/properties';
+import { loadListings, useRealtimeProperties, useProperty } from '@/src/features/properties';
 import { useTrackView } from '@/src/features/analytics';
 import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
 import { paths } from '@/src/app/router/paths';
@@ -14,7 +13,6 @@ import { navigate } from '@/src/app/router/navigation';
  * an update refreshes, a delete goes back to the list it came from.
  */
 export function useLiveProperty(cached: Property): Property {
-  const { fetchProperties } = useAppContext();
   const { property: fresh } = useProperty(cached?.id, { enablePolling: false });
   const property = useMemo(() => (fresh ? { ...cached, ...fresh } : cached), [fresh, cached]);
 
@@ -29,7 +27,7 @@ export function useLiveProperty(cached: Property): Property {
 
   useRealtimeProperties({
     onPropertyUpdated: (data) => {
-      if (data.propertyId === property.id) fetchProperties?.();
+      if (data.propertyId === property.id) void loadListings();
     },
     onPropertyDeleted: (data) => {
       if (data.propertyId === property.id) {

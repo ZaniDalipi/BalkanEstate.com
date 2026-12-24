@@ -20,6 +20,9 @@ const h = vi.hoisted(() => ({
     createConversation: vi.fn(async () => ({ id: 'c1' })),
     fetchProperties: vi.fn(),
   },
+  // The loaded listings moved from AppContext into the properties feature (after B8): the
+  // marks go through its listingActions and the reload through loadListings, spied here.
+  listings: { markRented: vi.fn(), markAvailable: vi.fn() },
   saved: { list: [] as { id: string }[], toggle: vi.fn(async () => undefined) },
   fresh: { value: undefined as undefined | Record<string, unknown> },
   realtime: { options: {} as Record<string, (data: { propertyId: string }) => void> },
@@ -35,6 +38,8 @@ vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => h.app })
 vi.mock('@/src/features/messaging', async (orig) => ({ ...(await orig<object>()), openConversation: (id: string) => (h.app.createConversation as unknown as (id: string) => Promise<{ id: string }>)(id) }));
 vi.mock('@/src/features/saved', () => ({ useSavedHomes: () => h.saved.list, useToggleSavedHome: () => h.saved.toggle }));
 vi.mock('@/src/features/properties', () => ({
+  listingActions: h.listings,
+  loadListings: () => h.app.fetchProperties(),
   useProperty: () => ({ property: h.fresh.value }),
   useRealtimeProperties: (options: Record<string, (data: { propertyId: string }) => void>) => { h.realtime.options = options; return { isConnected: false }; },
   // Main replaced the source badge with the original-listing link and the seller's
@@ -119,6 +124,8 @@ beforeEach(() => {
   h.app.dispatch.mockReset();
   h.app.createConversation.mockReset().mockResolvedValue({ id: 'c1' });
   h.app.fetchProperties.mockReset();
+  h.listings.markRented.mockReset();
+  h.listings.markAvailable.mockReset();
   h.saved.list = [];
   h.saved.toggle.mockReset();
   h.fresh.value = undefined;
@@ -192,10 +199,7 @@ describe('rental status', () => {
     fireEvent.change(dialog().querySelector('input[type="date"]') as HTMLInputElement, { target: { value: until } });
     fireEvent.click(form.getByRole('button', { name: 'rental:status.markAsRented' }));
 
-    expect(h.app.dispatch).toHaveBeenCalledWith({
-      type: 'MARK_PROPERTY_RENTED',
-      payload: { id: 'p1', rentedAt: expect.any(Number), rentedUntil: new Date(until).getTime() },
-    });
+    expect(h.listings.markRented).toHaveBeenCalledWith('p1', expect.any(Number), new Date(until).getTime());
     await waitFor(() => expect(h.api.rented).toHaveBeenCalledWith('p1', until, 'Ilir', '1 year'));
     await waitFor(() => expect(h.app.fetchProperties).toHaveBeenCalled());
     expect(events.map(e => e.type)).toEqual(['property-status-update', 'property-status-changed']);
@@ -228,7 +232,7 @@ describe('rental status', () => {
     show(home({ listingType: 'rent', price: 600 }));
     fireEvent.click(button('rental:status.markAsRented'));
     fireEvent.click(within(dialog()).getByRole('button', { name: 'rental:status.markAsRented' }));
-    await waitFor(() => expect(h.app.dispatch).toHaveBeenCalledWith({ type: 'MARK_PROPERTY_AVAILABLE', payload: 'p1' }));
+    await waitFor(() => expect(h.listings.markAvailable).toHaveBeenCalledWith('p1'));
     expect(screen.queryByText('property:status.rentedBanner')).toBeNull();
     expect(h.app.fetchProperties).not.toHaveBeenCalled();
   });
@@ -239,7 +243,7 @@ describe('rental status', () => {
     expect(screen.getByText('property:status.rentedBanner')).toBeInTheDocument();
     fireEvent.click(button('rental:status.markAsAvailable'));
     fireEvent.click(within(dialog()).getByRole('button', { name: 'rental:status.markAsAvailable' }));
-    expect(h.app.dispatch).toHaveBeenCalledWith({ type: 'MARK_PROPERTY_AVAILABLE', payload: 'p1' });
+    expect(h.listings.markAvailable).toHaveBeenCalledWith('p1');
     await waitFor(() => expect(h.api.available).toHaveBeenCalledWith('p1'));
     await waitFor(() => expect(h.app.fetchProperties).toHaveBeenCalled());
     expect(screen.queryByText('property:status.rentedBanner')).toBeNull();
@@ -251,7 +255,7 @@ describe('rental status', () => {
     show(home({ listingType: 'rent', price: 600, status: 'rented' }));
     fireEvent.click(button('rental:status.markAsAvailable'));
     fireEvent.click(within(dialog()).getByRole('button', { name: 'rental:status.markAsAvailable' }));
-    await waitFor(() => expect(h.app.dispatch).toHaveBeenCalledWith({ type: 'MARK_PROPERTY_RENTED', payload: { id: 'p1' } }));
+    await waitFor(() => expect(h.listings.markRented).toHaveBeenCalledWith('p1'));
     expect(screen.getByText('property:status.rentedBanner')).toBeInTheDocument();
   });
 

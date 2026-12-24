@@ -99,34 +99,8 @@ describe('appReducer: dialogs (characterization)', () => {
   });
 });
 
-describe('appReducer: listings (characterization)', () => {
-  it('loads the listings', () => {
-    const s1 = appReducer(base({ propertiesError: 'x' }), { type: 'PROPERTIES_LOADING' });
-    expect(s1).toMatchObject({ isLoadingProperties: true, propertiesError: null });
-    expect(appReducer(s1, { type: 'PROPERTIES_SUCCESS', payload: [prop('p1')] })).toMatchObject({ isLoadingProperties: false, properties: [{ id: 'p1' }] });
-    expect(appReducer(s1, { type: 'PROPERTIES_ERROR', payload: 'boom' })).toMatchObject({ isLoadingProperties: false, propertiesError: 'boom' });
-  });
-
-  it('adds, updates and deletes a listing', () => {
-    const s1 = appReducer(base({ properties: [prop('p1')] }), { type: 'ADD_PROPERTY', payload: prop('p2') });
-    expect(s1.properties.map((p) => p.id)).toEqual(['p2', 'p1']);
-    const s2 = appReducer(s1, { type: 'UPDATE_PROPERTY', payload: prop('p1', { price: 9 } as Partial<Property>) });
-    expect(s2.properties[1]).toMatchObject({ id: 'p1', price: 9 });
-    expect(appReducer(s2, { type: 'DELETE_PROPERTY', payload: 'p2' }).properties.map((p) => p.id)).toEqual(['p1']);
-  });
-
-  it('renews and changes a listing\'s status', () => {
-    vi.spyOn(Date, 'now').mockReturnValue(1234);
-    const s = base({ properties: [prop('p1'), prop('p2')] });
-    expect(appReducer(s, { type: 'RENEW_PROPERTY', payload: 'p1' }).properties[0]).toMatchObject({ lastRenewed: 1234 });
-    expect(appReducer(s, { type: 'MARK_PROPERTY_SOLD', payload: 'p1' }).properties[0].status).toBe('sold');
-    const rented = appReducer(s, { type: 'MARK_PROPERTY_RENTED', payload: { id: 'p2', rentedAt: 1, rentedUntil: 2 } });
-    expect(rented.properties[1]).toMatchObject({ status: 'rented', rentedAt: 1, rentedUntil: 2 });
-    const back = appReducer(rented, { type: 'MARK_PROPERTY_AVAILABLE', payload: 'p2' });
-    expect(back.properties[1]).toMatchObject({ status: 'active', rentedAt: undefined, rentedUntil: undefined });
-    vi.restoreAllMocks();
-  });
-});
+// The loaded listings moved out of the app state into the properties feature;
+// the assertions are in src/features/properties/tests/loadedListingsStore.test.ts.
 
 // The comparison list moved out of the app state into the comparison feature;
 // its assertions are in src/features/comparison/tests/comparedList.test.tsx.
@@ -145,7 +119,7 @@ describe('appReducer: the rest (characterization)', () => {
 
   it('starts from the documented defaults', () => {
     expect(initialState).toMatchObject({
-      user: null, onboardingComplete: true, isAuthModalOpen: false, authModalView: 'login', properties: [],
+      user: null, onboardingComplete: true, isAuthModalOpen: false, authModalView: 'login',
       alertDialog: null, isSessionExpiredModalOpen: false,
     });
   });

@@ -1,5 +1,5 @@
 import React, { createContext, useReducer, useContext, Dispatch, useMemo } from 'react';
-import type { User, Property, AppState, AppAction, Filters } from '../../shared/types/models';
+import type { User, Property, AppState, AppAction } from '../../shared/types/models';
 import { appReducer } from './app-state/appReducer';
 import { initialState } from './app-state/initialAppState';
 import { useSessionActions, type SignupOptions } from './app-state/useSessionActions';
@@ -20,7 +20,6 @@ interface AppContextType {
   resetPassword: (token: string, newPassword: string) => Promise<User>;
   loginWithSocial: (provider: 'google' | 'apple') => void;
   handleOAuthCallback: (token: string, refreshToken?: string) => void;
-  fetchProperties: (filters?: Filters) => Promise<void>;
   createListing: (property: Property) => Promise<Property>;
   updateListing: (property: Property) => Promise<Property>;
   updateUser: (userData: Partial<User>) => Promise<User>;

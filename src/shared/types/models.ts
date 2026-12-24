@@ -773,9 +773,6 @@ export interface AppState {
     subscriptionEmail: string | null; // Email entered in subscription form
     isAuthModalOpen: boolean;
     authModalView: AuthModalView;
-    properties: Property[];
-    isLoadingProperties: boolean;
-    propertiesError: string | null;
     isAuthenticated: boolean;
     isLoadingUserData: boolean;
     currentUser: User | null;
@@ -813,19 +810,9 @@ export type AppAction =
     | { type: 'TOGGLE_ENTERPRISE_MODAL', payload: boolean }
     | { type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: boolean, view?: AuthModalView } }
     | { type: 'SET_AUTH_MODAL_VIEW', payload: AuthModalView }
-    | { type: 'PROPERTIES_LOADING' }
-    | { type: 'PROPERTIES_SUCCESS', payload: Property[] }
-    | { type: 'PROPERTIES_ERROR', payload: string }
     | { type: 'USER_DATA_LOADING' }
     | { type: 'USER_DATA_SUCCESS' }
     | { type: 'SET_AUTH_STATE', payload: { isAuthenticated: boolean, user: User | null } }
-    | { type: 'ADD_PROPERTY', payload: Property }
-    | { type: 'UPDATE_PROPERTY', payload: Property }
-    | { type: 'RENEW_PROPERTY', payload: string }
-    | { type: 'MARK_PROPERTY_SOLD', payload: string }
-    | { type: 'MARK_PROPERTY_RENTED', payload: { id: string; rentedAt?: number; rentedUntil?: number } }
-    | { type: 'MARK_PROPERTY_AVAILABLE', payload: string }
-    | { type: 'DELETE_PROPERTY', payload: string }
     | { type: 'UPDATE_USER', payload: Partial<User> }
     | { type: 'SET_PENDING_PROPERTY', payload: Property | null }
     | { type: 'SET_PENDING_SUBSCRIPTION', payload: PendingSubscription | null }

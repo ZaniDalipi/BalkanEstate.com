@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Conversation } from '@/src/shared/types';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useLoadedListings } from '@/src/features/properties';
 import { conversationActions } from '../state/conversationsStore';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { markConversationRead } from '../../data/conversationApi';
@@ -20,7 +21,8 @@ interface ConversationListItemProps {
 const ConversationListItem: React.FC<ConversationListItemProps> = ({ conversation, isSelected, onSelect }) => {
   const { t } = useTranslation(['messages']);
   const { state } = useAppContext();
-  const property = conversation.property || state.properties.find((p) => p.id === conversation.propertyId);
+  const listings = useLoadedListings();
+  const property = conversation.property || listings.find((p) => p.id === conversation.propertyId);
   const currentUserId = state.currentUser?.id;
   const status = rowStatus(conversation, currentUserId);
   const isBuyer = isBuyerIn(conversation, currentUserId);

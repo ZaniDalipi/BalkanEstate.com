@@ -39,6 +39,7 @@ import { queryClient } from '@/src/app/config/queryClient';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import type { User } from '@/src/shared/types/models';
 // The conversations moved from AppContext into the messaging feature (same requests).
+import { loadListings, loadedListingsNow, resetLoadedListings } from '@/src/features/properties';
 import { conversationActions, conversationsNow, openConversation, postMessage, removeConversation, resetConversations } from '@/src/features/messaging';
 
 type Call = { method: string; path: string; body?: unknown };
@@ -73,6 +74,7 @@ beforeEach(() => {
   routes = { ...myDataRoutes };
   queryClient.clear();
   resetConversations();
+  resetLoadedListings();
   tokenService.clearTokens();
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input), 'http://localhost');
@@ -339,6 +341,7 @@ describe('AppProvider: listings (characterization)', () => {
     expect(api()[0]).toMatchObject({ method: 'POST', path: '/properties' });
     expect(api()[0].body).toMatchObject({ title: 'Flat', price: 100000 });
     expect(created?.id).toBe('p1');
+    expect(loadedListingsNow().properties.map((p) => p.id)).toEqual(['p1']);
     expect(result.current.state.currentUser?.subscription).toMatchObject({ plan: 'pro', listingsUsed: 3 });
   });
 
@@ -353,11 +356,12 @@ describe('AppProvider: listings (characterization)', () => {
 
   it('loads up to 3000 listings for the given filters', async () => {
     routes['GET /properties'] = () => json({ properties: [record], pagination: {} });
-    const { result } = renderApp();
+    renderApp();
     await act(async () => {
-      await result.current.fetchProperties({ query: 'Tirana', minPrice: null, maxPrice: 200000, beds: null, baths: null, livingRooms: null, minSqft: null, maxSqft: null, sortBy: 'newest', sellerType: 'any', propertyType: 'apartment', listingType: 'any' } as never);
+      // Loading moved from AppContext into the properties feature (same request).
+      await loadListings({ query: 'Tirana', minPrice: null, maxPrice: 200000, beds: null, baths: null, livingRooms: null, minSqft: null, maxSqft: null, sortBy: 'newest', sellerType: 'any', propertyType: 'apartment', listingType: 'any' } as never);
     });
-    await waitFor(() => expect(result.current.state.properties.map((p) => p.id)).toEqual(['p1']));
+    await waitFor(() => expect(loadedListingsNow().properties.map((p) => p.id)).toEqual(['p1']));
     expect(paths()[0]).toBe('GET /properties?limit=3000&query=Tirana&maxPrice=200000&sortBy=newest&propertyType=apartment');
   });
 });

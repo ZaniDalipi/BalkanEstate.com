@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
-import { useRealtimeProperties } from '@/src/features/properties';
+import { useLoadedListings, useRealtimeProperties } from '@/src/features/properties';
 import type { Property } from '@/src/shared/types/models';
 import { HeartIcon } from '@/src/shared/icons';
 import { ComparisonBar, ComparisonModal, useComparedIds, useCompareActions } from '@/src/features/comparison';
@@ -25,7 +25,8 @@ type Tab = 'properties' | 'agents' | 'agencies';
 const SavedPropertiesPage: React.FC = () => {
   const { t } = useTranslation(['property', 'nav', 'agents']);
   const { state, dispatch } = useAppContext();
-  const { properties, isAuthenticated, isLoadingUserData } = state;
+  const { isAuthenticated, isLoadingUserData } = state;
+  const properties = useLoadedListings();
   const comparisonList = useComparedIds();
   const compare = useCompareActions();
   const savedHomes = useSavedHomes();

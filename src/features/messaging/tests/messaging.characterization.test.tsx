@@ -17,6 +17,7 @@ import MessageInput from '@/src/features/messaging/presentation/compose/MessageI
 // The conversations moved from AppContext into the messaging store (after B8c):
 // the tests set and read the store, and spy on its actions, instead of state and dispatch.
 import { conversationActions, resetConversations } from '@/src/features/messaging';
+import { listingActions, resetLoadedListings } from '@/src/features/properties';
 
 type Handler<T> = (data: T) => void;
 const h = vi.hoisted(() => ({
@@ -35,8 +36,12 @@ const h = vi.hoisted(() => ({
     unsubscribed: 0,
   },
 }));
+// The loaded listings moved from AppContext into the properties feature (after B8):
+// loadListings is mocked with the same stub, and the
+// loaded homes are set in its store.
+vi.mock('@/src/features/properties', async (orig) => ({ ...(await orig<object>()), loadListings: () => h.fetchProperties() }));
 vi.mock('@/src/app/providers/AppContext', () => ({
-  useAppContext: () => ({ state: h.state, dispatch: h.dispatch, deleteConversation: h.deleteConversation, fetchProperties: h.fetchProperties }),
+  useAppContext: () => ({ state: h.state, dispatch: h.dispatch, deleteConversation: h.deleteConversation }),
 }));
 vi.mock('@/src/infrastructure/realtime/socketService', () => ({
   socketService: {
@@ -76,7 +81,8 @@ beforeEach(() => {
   calls = [];
   // Signed in: the photo upload goes through the HTTP client, which needs a token (harness, after the split).
   tokenService.setAccessToken('test-token');
-  h.state = { currentUser: { id: 'u1' }, properties: [], isAuthenticated: true, isLoadingProperties: false };
+  h.state = { currentUser: { id: 'u1' }, isAuthenticated: true };
+  resetLoadedListings();
   resetConversations();
   vi.restoreAllMocks();
   for (const name of ['addMessage', 'markRead', 'setActive'] as const) vi.spyOn(conversationActions, name);
@@ -296,10 +302,12 @@ describe('inbox page', () => {
   });
 
   it('with no conversations loads homes and features three', () => {
-    render(<InboxPage />);
+    const first = render(<InboxPage />);
     expect(h.fetchProperties).toHaveBeenCalledTimes(1);
     expect(screen.getByText('messages:inbox.emptyInbox')).toBeTruthy();
-    h.state = { ...h.state, properties: ['a', 'b', 'c', 'd'].map((id) => ({ ...property, id })) };
+    // The store updates every reader, so the first render goes before the second.
+    first.unmount();
+    ['d', 'c', 'b', 'a'].forEach((id) => listingActions.add({ ...property, id }));
     render(<InboxPage />);
     expect(screen.getAllByTestId('card').map((c) => c.textContent)).toEqual(['a', 'b', 'c']);
   });

@@ -8,7 +8,7 @@
 
 import { useCallback } from 'react';
 import { useAppContext } from '@/src/app/providers/AppContext';
-import { deleteProperty, markPropertyAsAvailable, markPropertyAsRented, markPropertyAsSold, reassignPropertyRole, renewProperty } from '@/src/features/properties';
+import { deleteProperty, listingActions, markPropertyAsAvailable, markPropertyAsRented, markPropertyAsSold, reassignPropertyRole, renewProperty } from '@/src/features/properties';
 import type { Property, PropertyStatus, UserRole } from '@/src/shared/types/models';
 import type { MyListingsCounts } from '@/src/features/properties';
 import { useListingTasks } from './useListingTasks';
@@ -52,7 +52,7 @@ export function useMyListingMutations({ listings, setListings, setCounts, refetc
         const result = await renewProperty(id);
         const renewedAt = result.lastRenewed ? new Date(result.lastRenewed).getTime() : Date.now();
         patch(id, { lastRenewed: Number.isFinite(renewedAt) ? renewedAt : Date.now() });
-        dispatch({ type: 'RENEW_PROPERTY', payload: id });
+        listingActions.renew(id);
       }, {
         // The server knows a renewal this screen didn't: start the countdown from it.
         onFailure: (failure) => {
@@ -61,7 +61,7 @@ export function useMyListingMutations({ listings, setListings, setCounts, refetc
           if (Number.isFinite(last)) patch(id, { lastRenewed: last });
         },
       }),
-    [run, patch, dispatch]
+    [run, patch]
   );
 
   const markSold = useCallback(
@@ -69,10 +69,10 @@ export function useMyListingMutations({ listings, setListings, setCounts, refetc
       run(id, 'markSold', async () => {
         await markPropertyAsSold(id);
         patch(id, { status: 'sold' as PropertyStatus });
-        dispatch({ type: 'MARK_PROPERTY_SOLD', payload: id });
+        listingActions.markSold(id);
         announceStatusChange();
       }),
-    [run, patch, dispatch]
+    [run, patch]
   );
 
   const markRented = useCallback(
@@ -82,10 +82,10 @@ export function useMyListingMutations({ listings, setListings, setCounts, refetc
         const rentedAt = Date.now();
         const rentedUntil = rentedUntilDate ? new Date(rentedUntilDate).getTime() : undefined;
         patch(id, { status: 'rented' as PropertyStatus, rentedAt, rentedUntil });
-        dispatch({ type: 'MARK_PROPERTY_RENTED', payload: { id, rentedAt, rentedUntil } });
+        listingActions.markRented(id, rentedAt, rentedUntil);
         announceStatusChange({ id, status: 'rented', rentedAt, rentedUntil });
       }),
-    [run, patch, dispatch]
+    [run, patch]
   );
 
   const markAvailable = useCallback(
@@ -93,10 +93,10 @@ export function useMyListingMutations({ listings, setListings, setCounts, refetc
       run(id, 'markAvailable', async () => {
         await markPropertyAsAvailable(id);
         patch(id, { status: 'active' as PropertyStatus, rentedAt: undefined, rentedUntil: undefined });
-        dispatch({ type: 'MARK_PROPERTY_AVAILABLE', payload: id });
+        listingActions.markAvailable(id);
         announceStatusChange({ id, status: 'active', rentedAt: undefined, rentedUntil: undefined });
       }),
-    [run, patch, dispatch]
+    [run, patch]
   );
 
   const reassign = useCallback(
@@ -128,12 +128,12 @@ export function useMyListingMutations({ listings, setListings, setCounts, refetc
             agent: Math.max(0, prev.agent - (deleted.createdAsRole === 'agent' ? 1 : 0)),
           }));
         }
-        dispatch({ type: 'DELETE_PROPERTY', payload: id });
+        listingActions.remove(id);
         window.dispatchEvent(new CustomEvent('property-deleted', { detail: { id } }));
         announceStatusChange();
         applySubscription(result.updatedSubscription);
       }),
-    [run, listings, setListings, setCounts, dispatch, applySubscription]
+    [run, listings, setListings, setCounts, applySubscription]
   );
 
   return { pending, feedback, dismiss, renew, markSold, markRented, markAvailable, reassign, remove };

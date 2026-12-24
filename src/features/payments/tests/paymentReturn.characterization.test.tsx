@@ -33,9 +33,11 @@ vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { currentUser: h.signedIn ? { id: 'u1' } : null, isAuthenticated: h.signedIn, pendingAgencyData: h.pendingAgencyData },
     dispatch: h.dispatch,
-    fetchProperties: h.fetchProperties,
   }),
 }));
+// The loaded listings moved from AppContext into the properties feature (after B8):
+// loadListings is mocked with the same stub.
+vi.mock('@/src/features/properties', async (orig) => ({ ...(await orig<object>()), loadListings: () => h.fetchProperties() }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: vi.fn(), goBack: vi.fn() }));
 vi.mock('@/src/infrastructure/api/payloadEncryption', async (orig) => ({
   ...(await orig<object>()),
