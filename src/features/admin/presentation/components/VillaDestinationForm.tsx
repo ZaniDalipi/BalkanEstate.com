@@ -1,17 +1,14 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
-import { uploadVillaDestinationImage } from '../../data/villaDestinationAdminApi';
-import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/src/infrastructure/media/seededCityImages';
 import { validateVillaDestination } from '@/src/shared/utils/validation';
 import { findCityCentre, findCountryCentre } from '@/shared/geo';
 import { FALLBACK_CENTRE, parseCoordinate, parseZoom, DestinationDraft } from '../../domain/villaDestinationDraft';
-
-// Leaflet and its tile layers are a heavy import, and an admin who only
-// renames a destination or swaps its photo never needs them, so the picker is
-// fetched the first time the map is actually revealed.
-const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
+import { fieldClass, labelClass } from './villa-destination/destinationFieldStyles';
+import { useDestinationPhotoUpload } from './villa-destination/useDestinationPhotoUpload';
+import DestinationIdentityFields from './villa-destination/DestinationIdentityFields';
+import DestinationPositionSection from './villa-destination/DestinationPositionSection';
+import DestinationPhotoSection from './villa-destination/DestinationPhotoSection';
 
 interface Props {
     draft: DestinationDraft;
@@ -40,8 +37,8 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
     const { t } = useTranslation(['admin']);
     const panelRef = useRef<HTMLDivElement>(null);
     const firstFieldRef = useRef<HTMLInputElement>(null);
-    const [uploading, setUploading] = useState(false);
-    const [uploadError, setUploadError] = useState<string | null>(null);
+    const set = (patch: Partial<DestinationDraft>) => onChange({ ...draft, ...patch });
+    const { uploading, uploadError, handleFile } = useDestinationPhotoUpload(set);
 
     const pinnedLat = parseCoordinate(draft.lat);
     const pinnedLng = parseCoordinate(draft.lng);
@@ -76,9 +73,6 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
     const result = validateVillaDestination(draft);
     const problem = result.isValid ? null : result.error ?? null;
 
-    const field = 'w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-[var(--color-villa-gold)] focus:outline-none';
-    const label = 'block text-xs font-medium text-gray-600 mb-1';
-    const set = (patch: Partial<DestinationDraft>) => onChange({ ...draft, ...patch });
 
     /*
      * Focus the first field once, when the dialog opens — and only then.
@@ -103,40 +97,6 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
     }, [onCancel, saving]);
-
-    /**
-     * Uploads straight into the draft rather than saving the row.
-     *
-     * The row-level button patches an existing destination immediately, which
-     * cannot work here: a destination being created has no id yet. Holding the
-     * returned URL in the draft means the photo is chosen and previewed before
-     * the first save, and it is written with everything else.
-     */
-    const handleFile = async (file: File) => {
-        setUploading(true);
-        setUploadError(null);
-        try {
-            const form = new FormData();
-            form.append('image', file);
-            const data = await uploadVillaDestinationImage(form);
-            // Their own picture now, so any inherited credit goes with the
-            // photo it belonged to.
-            set({ imageUrl: data.url, imagePublicId: data.publicId, imageCredit: '', imageCreditUrl: '' });
-        } catch {
-            setUploadError(t('admin:villaDestinations.uploadError', 'Photo upload failed'));
-        } finally {
-            setUploading(false);
-        }
-    };
-
-    // Cities of the destination's own country first — that is the one an admin
-    // wants in almost every case — with the rest still reachable below.
-    const ownCountry = SEEDED_CITY_IMAGES.filter(c => c.country === draft.country);
-    const otherCountries = SEEDED_COUNTRIES.filter(c => c !== draft.country);
-
-    const preview = draft.imageUrl
-        ? optimizeImageUrl(draft.imageUrl, { width: 216, height: 300, crop: 'fill', gravity: 'auto' }) || draft.imageUrl
-        : null;
 
     return createPortal(
         <div
@@ -175,231 +135,23 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
                     </div>
 
                     <div className="max-h-[70vh] space-y-4 overflow-y-auto px-5 py-4">
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                            <div>
-                                <label className={label} htmlFor="vd-name">{t('admin:villaDestinations.name', 'Name')}</label>
-                                <input ref={firstFieldRef} id="vd-name" className={field} value={draft.name} onChange={e => set({ name: e.target.value })} maxLength={80} />
-                            </div>
-                            <div>
-                                <label className={label} htmlFor="vd-query">{t('admin:villaDestinations.query', 'Search term')}</label>
-                                <input id="vd-query" className={field} value={draft.query} onChange={e => set({ query: e.target.value })} maxLength={80} />
-                                <p className="mt-1 text-[11px] text-gray-400">
-                                    {t('admin:villaDestinations.queryHint', 'Sent to the villas page as the location search.')}
-                                </p>
-                            </div>
-                            <div>
-                                <label className={label} htmlFor="vd-country">{t('admin:villaDestinations.country', 'Country')}</label>
-                                {/* A list, not free text: the country is matched
-                                    against the seeded photo table and shown on the
-                                    card, so a typo silently costs the photo. */}
-                                <select
-                                    id="vd-country"
-                                    className={field}
-                                    value={draft.country}
-                                    onChange={e => {
-                                        const country = e.target.value;
-                                        // Keep the photo country in step unless the
-                                        // admin has deliberately borrowed another.
-                                        const keep = draft.imageCountry && draft.imageCountry !== draft.country;
-                                        set({
-                                            country,
-                                            ...(keep ? {} : { imageCountry: country, imageCity: '' }),
-                                        });
-                                    }}
-                                >
-                                    <option value="">{t('admin:villaDestinations.choose', 'Choose…')}</option>
-                                    {SEEDED_COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
-                                </select>
-                            </div>
-                        </div>
+                        <DestinationIdentityFields draft={draft} set={set} firstFieldRef={firstFieldRef} />
 
-                        {/* ── Position ── */}
-                        <div className="rounded-xl border border-gray-200 p-4">
-                            <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-                                <div>
-                                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-                                        {t('admin:villaDestinations.position', 'Map position')}
-                                    </p>
-                                    <p className="mt-1 text-[11px] text-gray-400">
-                                        {isPinned
-                                            ? t('admin:villaDestinations.positionPinned', 'Where the villas map flies when a visitor opens this card.')
-                                            : t('admin:villaDestinations.positionMissing', 'No position yet — search for the place on the map, or tap it, to set one.')}
-                                    </p>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={toggleMap}
-                                    className="whitespace-nowrap rounded-lg bg-neutral-100 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-neutral-200"
-                                >
-                                    {mapSession
-                                        ? t('admin:villaDestinations.hideMap', 'Hide map')
-                                        : t('admin:villaDestinations.pickOnMap', 'Set on map')}
-                                </button>
-                            </div>
-
-                            {mapSession && (
-                                <Suspense
-                                    fallback={
-                                        <div className="flex h-96 items-center justify-center rounded-lg border-2 border-dashed border-gray-200">
-                                            <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                                        </div>
-                                    }
-                                >
-                                    <MapLocationPicker
-                                        lat={mapCentre.lat}
-                                        lng={mapCentre.lng}
-                                        zoom={mapSession.zoom}
-                                        address={[draft.name, draft.country].filter(Boolean).join(', ')}
-                                        country={draft.country}
-                                        title={t('admin:villaDestinations.position', 'Map position')}
-                                        onLocationChange={(lat, lng) =>
-                                            // Six decimals is ~11cm — past the point
-                                            // where more digits mean anything for a
-                                            // card that frames a whole town.
-                                            set({ lat: lat.toFixed(6), lng: lng.toFixed(6) })
-                                        }
-                                        onZoomChange={zoom => set({ zoom: String(zoom) })}
-                                    />
-                                </Suspense>
-                            )}
-
-                            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                                <div>
-                                    <label className={label} htmlFor="vd-lat">{t('admin:villaDestinations.lat', 'Latitude')}</label>
-                                    <input id="vd-lat" className={field} value={draft.lat} onChange={e => set({ lat: e.target.value })} inputMode="decimal" />
-                                </div>
-                                <div>
-                                    <label className={label} htmlFor="vd-lng">{t('admin:villaDestinations.lng', 'Longitude')}</label>
-                                    <input id="vd-lng" className={field} value={draft.lng} onChange={e => set({ lng: e.target.value })} inputMode="decimal" />
-                                </div>
-                                <div>
-                                    <label className={label} htmlFor="vd-zoom">{t('admin:villaDestinations.zoom', 'Zoom')}</label>
-                                    <input id="vd-zoom" className={field} value={draft.zoom} onChange={e => set({ zoom: e.target.value })} inputMode="numeric" />
-                                </div>
-                            </div>
-                            <p className="mt-1 text-[11px] text-gray-400">
-                                {t('admin:villaDestinations.positionHint', 'Filled in by the map. Type here only when you already have the exact pair.')}
-                            </p>
-                        </div>
+                        <DestinationPositionSection
+                            draft={draft}
+                            set={set}
+                            isPinned={isPinned}
+                            mapSession={mapSession}
+                            toggleMap={toggleMap}
+                            mapCentre={mapCentre}
+                        />
 
                         <div className="sm:w-40">
-                            <label className={label} htmlFor="vd-order">{t('admin:villaDestinations.order', 'Order')}</label>
-                            <input id="vd-order" className={field} value={draft.displayOrder} onChange={e => set({ displayOrder: e.target.value })} inputMode="numeric" />
+                            <label className={labelClass} htmlFor="vd-order">{t('admin:villaDestinations.order', 'Order')}</label>
+                            <input id="vd-order" className={fieldClass} value={draft.displayOrder} onChange={e => set({ displayOrder: e.target.value })} inputMode="numeric" />
                         </div>
 
-                        {/* ── Photo ── */}
-                        <div className="rounded-xl border border-gray-200 p-4">
-                            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                                {t('admin:villaDestinations.photo', 'Photo')}
-                            </p>
-                            <div className="flex flex-col gap-4 sm:flex-row">
-                                <div className="h-40 w-28 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-neutral-100">
-                                    {preview ? (
-                                        <img src={preview} alt="" className="h-full w-full object-cover" />
-                                    ) : (
-                                        <div className="flex h-full items-center justify-center px-2 text-center text-[10px] text-gray-400">
-                                            {t('admin:villaDestinations.noPhoto', 'Using the city photo')}
-                                        </div>
-                                    )}
-                                </div>
-
-                                <div className="min-w-0 flex-1 space-y-3">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <label className="cursor-pointer rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-dark">
-                                            {uploading
-                                                ? t('admin:villaDestinations.uploading', 'Uploading…')
-                                                : draft.imageUrl
-                                                    ? t('admin:villaDestinations.replacePhotoLong', 'Replace photo')
-                                                    : t('admin:villaDestinations.uploadPhoto', 'Upload photo')}
-                                            <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                disabled={uploading}
-                                                onChange={e => {
-                                                    const f = e.target.files?.[0];
-                                                    e.target.value = ''; // allow re-picking the same file
-                                                    if (f) void handleFile(f);
-                                                }}
-                                            />
-                                        </label>
-                                        {draft.imageUrl && (
-                                            <button
-                                                type="button"
-                                                onClick={() => set({ imageUrl: '', imagePublicId: '', imageCredit: '', imageCreditUrl: '' })}
-                                                className="rounded-lg bg-neutral-100 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-neutral-200"
-                                            >
-                                                {t('admin:villaDestinations.removePhoto', 'Remove')}
-                                            </button>
-                                        )}
-                                    </div>
-                                    {uploadError && <p className="text-xs text-red-600" role="alert">{uploadError}</p>}
-
-                                    <div>
-                                        <label className={label} htmlFor="vd-city">
-                                            {t('admin:villaDestinations.imageCity', 'Fallback photo city')}
-                                        </label>
-                                        {/* Only cities that actually have a seeded
-                                            photo — a free-text name that is not in
-                                            the table resolves to a 404 and leaves
-                                            the card on its gradient. */}
-                                        <select
-                                            id="vd-city"
-                                            className={field}
-                                            value={draft.imageCity ? `${draft.imageCity}|${draft.imageCountry}` : ''}
-                                            onChange={e => {
-                                                const [city, country] = e.target.value.split('|');
-                                                set({ imageCity: city ?? '', imageCountry: country ?? '' });
-                                            }}
-                                        >
-                                            <option value="">{t('admin:villaDestinations.noCityPhoto', 'None')}</option>
-                                            {ownCountry.length > 0 && (
-                                                <optgroup label={draft.country}>
-                                                    {ownCountry.map(c => (
-                                                        <option key={`${c.city}|${c.country}`} value={`${c.city}|${c.country}`}>{c.city}</option>
-                                                    ))}
-                                                </optgroup>
-                                            )}
-                                            {otherCountries.map(co => (
-                                                <optgroup key={co} label={co}>
-                                                    {SEEDED_CITY_IMAGES.filter(c => c.country === co).map(c => (
-                                                        <option key={`${c.city}|${c.country}`} value={`${c.city}|${c.country}`}>{c.city}</option>
-                                                    ))}
-                                                </optgroup>
-                                            ))}
-                                        </select>
-                                        <p className="mt-1 text-[11px] text-gray-400">
-                                            {t('admin:villaDestinations.imageCityHint', 'Used only until you upload a photo for this place.')}
-                                        </p>
-                                    </div>
-
-                                    {/* Free text, shown on the card exactly as
-                                        typed. Stock libraries word their
-                                        attribution their own way, and a field
-                                        that only took a name would force every
-                                        one of them into ours. */}
-                                    <div>
-                                        <label className={label} htmlFor="vd-credit">
-                                            {t('admin:villaDestinations.imageCredit', 'Photo credit (optional)')}
-                                        </label>
-                                        <input
-                                            id="vd-credit"
-                                            className={field}
-                                            value={draft.imageCredit}
-                                            onChange={e => set({ imageCredit: e.target.value })}
-                                            maxLength={120}
-                                            placeholder={t('admin:villaDestinations.imageCreditPlaceholder', 'Photo by Jane Doe on Unsplash')}
-                                        />
-                                        <p className="mt-1 text-[11px] text-gray-400">
-                                            {t(
-                                                'admin:villaDestinations.imageCreditHint',
-                                                'If the photo came from Unsplash, Pexels or anywhere else, paste their credit line here — most sites show one next to the download button. It appears as a small caption on the card.',
-                                            )}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <DestinationPhotoSection draft={draft} set={set} uploading={uploading} uploadError={uploadError} handleFile={handleFile} />
 
                         <label className="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" checked={draft.isActive} onChange={e => set({ isActive: e.target.checked })} />
