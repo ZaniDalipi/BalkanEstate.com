@@ -83,15 +83,15 @@ const DISCLAIMER_TEXT = 'VIRTUALLY STAGED · AI-GENERATED · FOR DEMONSTRATION O
  * on a minimal deploy container is none — the caption then rasterises as a row
  * of empty "tofu" boxes. We resolve a real font file and hand it to sharp.
  *
- * `__dirname` is `.../src/modules/ai/infrastructure` under ts-node and the same folder in
- * `dist` once compiled, so `../../../../assets/fonts` finds the font in the repo layout
- * and `../../../assets/fonts` finds the copy that `npm run build` places inside `dist`.
+ * `__dirname` is `.../src/modules/ai/infrastructure/gemini` under ts-node and the same folder in
+ * `dist` once compiled, so `../../../../../assets/fonts` finds the font in the repo layout
+ * and `../../../../assets/fonts` finds the copy that `npm run build` places inside `dist`.
  * Between them a deploy works whether it ships the backend folder or `dist`
  * alone; disclaimerCaption.test.ts guards both routes plus the Dockerfiles.
  */
 const DISCLAIMER_FONT_CANDIDATES = [
+  path.resolve(__dirname, '../../../../../assets/fonts/DejaVuSans-Bold.ttf'),
   path.resolve(__dirname, '../../../../assets/fonts/DejaVuSans-Bold.ttf'),
-  path.resolve(__dirname, '../../../assets/fonts/DejaVuSans-Bold.ttf'),
   // System copies, if the host happens to have DejaVu installed. Alpine (our
   // production base) puts it under ttf-dejavu; Debian/Ubuntu under truetype.
   '/usr/share/fonts/ttf-dejavu/DejaVuSans-Bold.ttf',

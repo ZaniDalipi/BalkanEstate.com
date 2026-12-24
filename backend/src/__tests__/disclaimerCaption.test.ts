@@ -17,6 +17,8 @@ describe('disclaimer caption', () => {
     expect(fontPath).toBeDefined();
     expect(fs.existsSync(fontPath as string)).toBe(true);
     expect(fs.statSync(fontPath as string).size).toBeGreaterThan(10_000);
+    // The app's own copy, not one this machine happens to have installed.
+    expect(fontPath).toBe(path.join(REPO_ROOT, 'backend/assets/fonts/DejaVuSans-Bold.ttf'));
   });
 
   it('draws a caption bar without changing the image size', async () => {
