@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { ArrowPathIcon } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { useActivityLog, filterOptions, dateRangeOptions } from '../hooks/useActivityLog';
-import { AnalyticsDashboard, HeatmapPanel, ActivityList } from './ActivityLogContent';
+import { AnalyticsDashboard } from './activity/ActivityAnalytics';
+import { HeatmapPanel } from './activity/HeatmapPanel';
+import { ActivityList } from './activity/ActivityList';
 
 const ActivityLog: React.FC = () => {
   const { t } = useTranslation(['admin', 'common']);

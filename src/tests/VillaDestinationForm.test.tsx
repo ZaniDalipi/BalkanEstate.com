@@ -10,7 +10,8 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
-import VillaDestinationForm, { emptyDraft, type DestinationDraft } from '../features/admin/presentation/components/VillaDestinationForm';
+import VillaDestinationForm from '../features/admin/presentation/components/VillaDestinationForm';
+import { emptyDraft, type DestinationDraft } from '../features/admin/domain/villaDestinationDraft';
 import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/config/seededCityImages';
 
 vi.mock('@/src/infrastructure/api/httpClient', () => ({

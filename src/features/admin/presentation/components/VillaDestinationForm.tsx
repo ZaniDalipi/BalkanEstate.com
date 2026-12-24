@@ -6,64 +6,12 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/config/seededCityImages';
 import { validateVillaDestination } from '@/src/shared/utils/validation';
 import { findCityCentre, findCountryCentre } from '@/shared/geo';
+import { FALLBACK_CENTRE, parseCoordinate, parseZoom, DestinationDraft } from '../../domain/villaDestinationDraft';
 
 // Leaflet and its tile layers are a heavy import, and an admin who only
 // renames a destination or swaps its photo never needs them, so the picker is
 // fetched the first time the map is actually revealed.
 const MapLocationPicker = lazy(() => import('@/src/features/seller/MapLocationPicker.lazy'));
-
-/** Where the map opens when neither the destination nor its country is known. */
-const FALLBACK_CENTRE = { lat: 42.0, lng: 21.0 } as const;
-
-/** The zoom a destination gets when it has none yet — a town, not a continent. */
-const DEFAULT_ZOOM = 12;
-
-/**
- * A coordinate field's value as a number, or null when it is empty or not yet
- * a number. Empty is not 0: 0/0 is a real point in the Gulf of Guinea, and
- * treating a blank field as pinned there is how a destination ends up with a
- * map that flies into the ocean.
- */
-const parseCoordinate = (value: string): number | null => {
-    if (!value.trim()) return null;
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-};
-
-/** Leaflet only has tiles for 1–20; anything else opens the map at the default. */
-const parseZoom = (value: string): number => {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) && parsed >= 1 && parsed <= 20 ? parsed : DEFAULT_ZOOM;
-};
-
-/**
- * Numbers are held as strings while editing so a half-typed "-" or "42."
- * doesn't get coerced to NaN mid-keystroke and wipe the field.
- */
-export interface DestinationDraft {
-    _id?: string;
-    name: string;
-    query: string;
-    country: string;
-    imageUrl: string;
-    imagePublicId: string;
-    /** Carried through edits so a name change cannot strip the photographer. */
-    imageCredit: string;
-    imageCreditUrl: string;
-    imageCity: string;
-    imageCountry: string;
-    lat: string;
-    lng: string;
-    zoom: string;
-    displayOrder: string;
-    isActive: boolean;
-}
-
-export const emptyDraft = (order: number): DestinationDraft => ({
-    name: '', query: '', country: '',
-    imageUrl: '', imagePublicId: '', imageCredit: '', imageCreditUrl: '', imageCity: '', imageCountry: '',
-    lat: '', lng: '', zoom: '12', displayOrder: String(order), isActive: true,
-});
 
 interface Props {
     draft: DestinationDraft;

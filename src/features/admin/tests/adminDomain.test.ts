@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { messageOf } from '../domain/errorMessage';
 import { adminKeys } from '../data/adminKeys';
+import { parseCoordinate, parseZoom, emptyDraft, DEFAULT_ZOOM } from '../domain/villaDestinationDraft';
 
 describe('messageOf', () => {
   it('reads the message of an Error or an error-shaped object', () => {
@@ -38,5 +39,30 @@ describe('adminKeys keep the shapes the two old factories used', () => {
   it('the new stats keys sit under admin', () => {
     expect(adminKeys.pendingLicenses()).toEqual(['admin', 'pendingLicenses']);
     expect(adminKeys.heatmap('week')).toEqual(['admin', 'heatmap', 'week']);
+  });
+});
+
+describe('villa destination draft', () => {
+  it('reads a coordinate, keeping empty and half-typed values apart from 0', () => {
+    expect(parseCoordinate('42.5')).toBe(42.5);
+    expect(parseCoordinate('0')).toBe(0);
+    expect(parseCoordinate('')).toBeNull();
+    expect(parseCoordinate('  ')).toBeNull();
+    expect(parseCoordinate('-')).toBeNull();
+  });
+
+  it('keeps the zoom within the tiles Leaflet has, else the default', () => {
+    expect(parseZoom('15')).toBe(15);
+    expect(parseZoom('0')).toBe(DEFAULT_ZOOM);
+    expect(parseZoom('21')).toBe(DEFAULT_ZOOM);
+    expect(parseZoom('x')).toBe(DEFAULT_ZOOM);
+  });
+
+  it('starts an empty draft at the given order, active, zoom 12', () => {
+    const d = emptyDraft(3);
+    expect(d.displayOrder).toBe('3');
+    expect(d.isActive).toBe(true);
+    expect(d.zoom).toBe('12');
+    expect(d.lat).toBe('');
   });
 });

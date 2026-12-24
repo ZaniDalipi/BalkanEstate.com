@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import { getSystemSettings, verifyPassword, saveSystemSettings, resetSystemSettings } from '../../data/systemSettingsApi';
 import { ArrowPathIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AdminAlertEmailsCard } from './settings/AdminAlertEmailsCard';
 import type { SystemSettingsData } from '../../domain/systemSettings';
+import { DEFAULT_SETTINGS } from './settings/systemSettingsDefaults';
 
 interface SettingsSection {
   id: string;
@@ -13,38 +13,6 @@ interface SettingsSection {
   description: string;
   icon: React.ReactNode;
 }
-
-const DEFAULT_SETTINGS: SystemSettingsData = {
-  siteName: 'BalkanEstateAI',
-  siteDescription: 'Your trusted real estate platform in the Balkans',
-  contactEmail: CONTACT_CONFIG.email.contact,
-  supportEmail: CONTACT_CONFIG.email.support,
-  timezone: 'Europe/Belgrade',
-  dateFormat: 'DD/MM/YYYY',
-  currency: 'EUR',
-  smtpHost: 'smtp.gmail.com',
-  smtpPort: '587',
-  smtpSecure: true,
-  emailFromName: 'BalkanEstateAI',
-  emailFromAddress: 'noreply@balkanestateai.com',
-  requireEmailVerification: true,
-  requireAgentVerification: true,
-  sessionTimeout: 30,
-  maxLoginAttempts: 5,
-  enableTwoFactor: false,
-  adminVPNRequired: true,
-  notifyNewUser: true,
-  notifyNewProperty: true,
-  notifyNewInquiry: true,
-  notifyAgentVerification: true,
-  dailyDigest: false,
-  weeklyReport: true,
-  defaultCurrency: 'EUR',
-  enableDiscounts: true,
-  enablePromotions: true,
-  maxDiscountPercent: 50,
-  minListingPrice: 1000,
-};
 
 const SystemSettings: React.FC = () => {
   const { t } = useTranslation(['admin']);

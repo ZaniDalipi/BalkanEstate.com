@@ -16,7 +16,8 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { usePromotionPlansManager } from '../hooks/usePromotionPlansManager';
-import { PlanCard, EditPlanModal } from './PromotionPlansManagerForm';
+import { PlanCard } from './promotion-plans/PlanCard';
+import { EditPlanModal } from './promotion-plans/EditPlanModal';
 
 const PromotionPlansManager: React.FC = () => {
   const { t } = useTranslation(['admin', 'common']);

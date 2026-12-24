@@ -121,7 +121,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
   - Deleted (no users, reference-checked): the 3 barrels; 20 hooks in `useAdminQueries`, `useInvalidateAllData`, 5 email-config and 3 promotion-coupon hooks with their request functions, and 6 `adminApi` functions (`getAllFeaturedSubscriptions`, `checkExpiredSubscriptions`, `getAdminAnalytics`, `getAgencySubscription`, `deactivateUserSubscription`, `getPublicPromotionPlans`).
   - Lint: the feature is in `MIGRATED`, so 177 problems were fixed without changing rules: `any` typed (responses, select values, cache updates, settings fields), unused imports and variables removed (destructured-away fields renamed `_x`), the two empty `catch {}` commented, effect dependencies made honest (the list loads moved below their functions and called through `useLatestRef`, so they run on the same changes as before; `codes`/`emails` memoized; `t` added where used).
   - Registered in `MODULES` (legacy: `context/AppContext`, `constants`, `constants/countries`, `config/mediaConfig`, `config/seededCityImages` (new transitional reason), `components/shared/UserAvatar`, `types`). `vite.config.ts`'s `promo-slots` rule follows the new paths of the ad-banner screens (same chunk, same size).
-  - 9 new unit tests (`adminDomain.test.ts`: `messageOf`, the key shapes).
+  - 5 new unit tests (`adminDomain.test.ts`: `messageOf`, the key shapes). (The B8h commit message said 9; the count was 5.)
 - Intended changes:
   - The header figures, the dashboard and the heatmap go through the shared HTTP client, so a 401 refreshes the session.
   - The header and the dashboard share one stats query: one `/admin/stats` request every 30 s instead of two while both are shown. Heatmap ranges are cached per range.

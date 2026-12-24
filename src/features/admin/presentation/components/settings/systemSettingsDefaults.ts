@@ -1,0 +1,35 @@
+/** What the system settings screen shows before the server answers, and resets to. */
+import { CONTACT_CONFIG } from '@/src/shared/config/contact';
+import type { SystemSettingsData } from '../../../domain/systemSettings';
+
+export const DEFAULT_SETTINGS: SystemSettingsData = {
+  siteName: 'BalkanEstateAI',
+  siteDescription: 'Your trusted real estate platform in the Balkans',
+  contactEmail: CONTACT_CONFIG.email.contact,
+  supportEmail: CONTACT_CONFIG.email.support,
+  timezone: 'Europe/Belgrade',
+  dateFormat: 'DD/MM/YYYY',
+  currency: 'EUR',
+  smtpHost: 'smtp.gmail.com',
+  smtpPort: '587',
+  smtpSecure: true,
+  emailFromName: 'BalkanEstateAI',
+  emailFromAddress: 'noreply@balkanestateai.com',
+  requireEmailVerification: true,
+  requireAgentVerification: true,
+  sessionTimeout: 30,
+  maxLoginAttempts: 5,
+  enableTwoFactor: false,
+  adminVPNRequired: true,
+  notifyNewUser: true,
+  notifyNewProperty: true,
+  notifyNewInquiry: true,
+  notifyAgentVerification: true,
+  dailyDigest: false,
+  weeklyReport: true,
+  defaultCurrency: 'EUR',
+  enableDiscounts: true,
+  enablePromotions: true,
+  maxDiscountPercent: 50,
+  minListingPrice: 1000,
+};

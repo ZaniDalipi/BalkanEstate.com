@@ -12,7 +12,9 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useEmailManager } from '../hooks/useEmailManager';
-import { EditEmailModal, PreviewEmailModal, TestEmailModal } from './EmailManagerForm';
+import { EditEmailModal } from './email/EditEmailModal';
+import { PreviewEmailModal } from './email/PreviewEmailModal';
+import { TestEmailModal } from './email/TestEmailModal';
 
 // Category colors for visual differentiation
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
