@@ -27,6 +27,7 @@ import { getRoomStyle } from '../data/roomStyles';
 import { withMonthlyQuota } from '../utils/monthlyQuota';
 import { resolvePlanLimit } from '../utils/planLimits';
 import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
+import { isCloudflareImagesConfigured, usesCloudflareImages } from '../services/roomStyler/cloudflareImages';
 import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedPhotoSource';
 
 /**
@@ -36,6 +37,10 @@ import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedP
 const isApiKeyConfigured = (): boolean => {
   return !!process.env.GOOGLE_AI_API_KEY;
 };
+
+/** The room styler runs on Gemini, or on Cloudflare when ROOM_STYLER_PROVIDER says so. */
+const isRoomStylerConfigured = (): boolean =>
+  usesCloudflareImages() ? isCloudflareImagesConfigured() : isApiKeyConfigured();
 
 /** What the seller typed as the location, sent as JSON next to the photos; null when it can't be read. */
 const readLocation = (raw: unknown): LocationContext | null => {
@@ -304,8 +309,8 @@ const fetchOwnPhoto = async (originalUrl: string): Promise<OwnPhotoResult> => {
 
 export const restyleRoom = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!isApiKeyConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. GOOGLE_AI_API_KEY is not configured.' });
+    if (!isRoomStylerConfigured()) {
+      res.status(503).json({ message: 'AI service is not available. The room styler has no API key.' });
       return;
     }
 
