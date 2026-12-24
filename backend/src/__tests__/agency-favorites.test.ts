@@ -11,7 +11,7 @@ import { createMockUser } from './setup';
 
 // Import models to register them with mongoose
 import '../modules/users/infrastructure/models/User';
-import '../models/Agency';
+import '../modules/agencies/infrastructure/models/Agency';
 import '../modules/saved-items/infrastructure/models/AgencyFavorite';
 
 const createTestApp = () => {

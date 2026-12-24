@@ -2,7 +2,7 @@ import * as cron from 'node-cron';
 import mongoose from 'mongoose';
 import { cronLogger } from '../../infrastructure/logging/logger';
 import AgencyFeaturedSubscription from '../../models/AgencyFeaturedSubscription';
-import Agency from '../../models/Agency';
+import { Agency } from '../../modules/agencies/models';
 import { User } from '../../modules/users/models';
 import Subscription from '../../models/Subscription';
 import PromotionCoupon from '../../models/PromotionCoupon';
@@ -19,7 +19,7 @@ import { startPropertyStatsJob, stopPropertyStatsJob } from '../../jobs/computeP
 import { processExpiredRentals } from '../../jobs/rentalExpiryJob';
 import { processOpenHouseReminders, processListingEventReminders, refreshPassedEventDates } from '../../modules/visits/module';
 import { processListingIngest, processDeferredListingReplay } from '../../modules/property-feeds/module';
-import { runScoreFullRefresh } from '../../jobs/scoreBackfillJob';
+import { runScoreFullRefresh } from '../../modules/agencies/module';
 import { runMonthlyCityMarketDigest } from '../../modules/market/module';
 import { runResidenceBillingJob } from '../../services/developments/billing/residenceBillingJob';
 

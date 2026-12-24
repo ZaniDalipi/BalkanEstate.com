@@ -1,9 +1,9 @@
 import { startTrialManagementJob } from '../../jobs/trialManagementJob';
 import { startCityMarketDataUpdateJob } from '../../modules/market/module';
-import { cleanupAllExpiredTokens } from '../../services/refreshTokenService';
+import { cleanupAllExpiredTokens } from '../../modules/identity/module';
 import { serverLogger } from '../../infrastructure/logging/logger';
 import { startMonthlyResetWorker } from '../../workers/monthlyResetWorker';
-import { startPromotionRefreshWorker } from '../../workers/promotionRefreshWorker';
+import { startPromotionRefreshWorker } from '../../modules/promotions/module';
 import { scheduleReconciliation } from '../../workers/reconciliationWorker';
 import { scheduleExpirationWorker } from '../../workers/subscriptionExpirationWorker';
 

@@ -87,18 +87,9 @@ import {
   getAllProducts,
   updateUserListingCounter,
 } from '../controllers/adminSubscriptionController';
-import {
-  getAllBusinessListingsAdmin,
-  adminDeleteBusinessListing,
-} from '../controllers/businessListingController';
+import { getAllBusinessListingsAdmin, adminDeleteBusinessListing } from '../modules/business-directory/module';
 import { getAllContent, createContent, updateContent, deleteContent, adminContentRouter } from '../modules/content/module';
-import {
-  getAllAdBanners,
-  createAdBanner,
-  updateAdBanner,
-  deleteAdBanner,
-  uploadAdBannerImage,
-} from '../controllers/adBannerController';
+import { getAllAdBanners, createAdBanner, updateAdBanner, deleteAdBanner, uploadAdBannerImage } from '../modules/promotions/module';
 import {
   getSiteSettings,
   updateSiteSettings,

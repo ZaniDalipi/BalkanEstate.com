@@ -7,7 +7,7 @@
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
 import { User } from '../../users/models';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import { AppError } from '../../../shared/http/coded';
 import { decryptField, encryptField } from '../../../infrastructure/security/fieldEncryption';
 import { CONTACT_METHODS, CONTACT_TIMES, SELLING_TIMEFRAMES, validateConsent } from '../domain/consent';

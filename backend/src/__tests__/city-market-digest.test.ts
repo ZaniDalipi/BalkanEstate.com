@@ -595,7 +595,7 @@ describe('Scoped unsubscribe', () => {
     const app = express();
     app.use(express.json());
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const authRoutes = require('../routes/authRoutes').default;
+    const authRoutes = require('../modules/identity/presentation/authRoutes').default;
     app.use('/api/auth', authRoutes);
     return app;
   };

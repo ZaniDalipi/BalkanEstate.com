@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import Agency from '../models/Agency';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('AddOwners');

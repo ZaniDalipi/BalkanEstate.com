@@ -20,7 +20,7 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-import Agency from '../models/Agency';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
 import PageView from '../modules/analytics/infrastructure/models/PageView';
 import { sendAgencyWeeklyStats } from '../modules/analytics/application/weeklyStatsJob';
 

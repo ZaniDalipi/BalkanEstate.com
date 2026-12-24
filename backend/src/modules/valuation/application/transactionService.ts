@@ -6,7 +6,7 @@
 
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import { AppError } from '../../../shared/http/coded';
 import { parseDecimalToMinor } from '../domain/money';
 import { cityKey, resolveCountryCode } from '../../../shared/places/places';

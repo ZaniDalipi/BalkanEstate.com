@@ -4,7 +4,7 @@
  * agency page (never its registration number, team, billing or storage keys).
  * Residences owned by a person have no such fallback.
  */
-import Agency from '../../models/Agency';
+import { Agency } from '../../modules/agencies/models';
 import type { IDevelopment } from '../../models/Development';
 import { BUILDER_LIMITS as L } from './builderProfile';
 import { businessAsBuilder } from './builderBusiness';

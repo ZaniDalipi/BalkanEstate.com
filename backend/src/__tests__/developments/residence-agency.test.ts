@@ -6,7 +6,7 @@
  */
 import request from 'supertest';
 import mongoose from 'mongoose';
-import Agency from '../../models/Agency';
+import Agency from '../../modules/agencies/infrastructure/models/Agency';
 import Development from '../../models/Development';
 import Notification from '../../modules/notifications/infrastructure/models/Notification';
 import ResidencePurchase from '../../models/ResidencePurchase';

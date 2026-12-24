@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
-import Agency from '../models/Agency';
+import { Agency } from '../modules/agencies/models';
 import PromotionCoupon from '../models/PromotionCoupon';
 import { agencyLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';

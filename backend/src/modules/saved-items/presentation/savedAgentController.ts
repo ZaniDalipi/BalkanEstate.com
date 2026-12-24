@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import SavedAgent from '../infrastructure/models/SavedAgent';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import { IUser } from '../../users/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { isValidObjectId } from '../../../shared/utils/validateParams';

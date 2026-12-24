@@ -1,5 +1,5 @@
 import connectDB from '../../infrastructure/database/database';
-import { runScoreBackfill } from '../../jobs/scoreBackfillJob';
+import { runScoreBackfill } from '../../modules/agencies/module';
 import { removeDuplicateCities, ensureAllFeaturedCitiesExist } from '../../modules/market/module';
 import { startAutoMediaMigration } from '../../modules/media/module';
 import { initializeDatabase } from './initDatabase';

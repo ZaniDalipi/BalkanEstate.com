@@ -9,7 +9,7 @@ import {
   groupCustomCategories,
   normalizeCustomCategory,
   summarizeCategoryRows,
-} from '../services/businessCategories/businessCategories';
+} from '../modules/business-directory/application/businessCategories';
 
 describe('groupCustomCategories', () => {
   it('merges spellings and shows the most used one, busiest first', () => {

@@ -4,7 +4,7 @@ import Subscription from '../models/Subscription';
 import PaymentRecord from '../models/PaymentRecord';
 import SubscriptionEvent from '../models/SubscriptionEvent';
 import Product from '../models/Product';
-import Agency from '../models/Agency';
+import { Agency } from '../modules/agencies/models';
 import PromotionCoupon from '../models/PromotionCoupon';
 import { sendAgentRegistrationCouponsEmail, sendEnterpriseWelcomeEmail, sendSubscriptionInvoice, sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionExpired, sendSubscriptionExpiringSoon, sendRenewalReminderEmail, createNotificationWithPush } from '../modules/notifications';
 import { generateSecureRandomString } from '../shared/utils/secureRandom';

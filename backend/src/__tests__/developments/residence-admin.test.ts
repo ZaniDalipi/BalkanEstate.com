@@ -2,7 +2,7 @@
 import Development from '../../models/Development';
 import express from 'express';
 import request from 'supertest';
-import Agency from '../../models/Agency';
+import Agency from '../../modules/agencies/infrastructure/models/Agency';
 import DevelopmentBuilding from '../../models/DevelopmentBuilding';
 import { makeUser, setupDevelopment, tokenFor } from './helpers/explorerHarness';
 

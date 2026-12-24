@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import Development, { IDevelopment } from '../models/Development';
 import DevelopmentMembership from '../models/DevelopmentMembership';
-import Agency from '../models/Agency';
+import { Agency } from '../modules/agencies/models';
 import { IUser } from '../modules/users/models';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { createLogger } from '../infrastructure/logging/logger';

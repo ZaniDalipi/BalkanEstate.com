@@ -1,7 +1,7 @@
 /** Voluntary referral-programme enrolment. Never automatic, never part of a subscription. */
 
 import mongoose from 'mongoose';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import { AppError } from '../../../shared/http/coded';
 import ReferralParticipant from '../infrastructure/models/ReferralParticipant';
 import { audit } from './audit';

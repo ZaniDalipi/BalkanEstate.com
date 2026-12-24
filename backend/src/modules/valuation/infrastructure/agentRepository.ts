@@ -5,7 +5,7 @@
  */
 
 import mongoose from 'mongoose';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import { Inquiry } from '../../messaging/models';
 import Property from '../../../models/Property';
 import { User } from '../../users/models';

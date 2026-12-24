@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { applyErrorMeta, type ErrorDetails, type ErrorMeta } from './errorMeta';
 import Property, { IProperty } from '../../models/Property';
-import Agency from '../../models/Agency';
+import { Agency } from '../../modules/agencies/models';
 import DevelopmentUnit, { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
 import { IUser } from '../../modules/users/models';

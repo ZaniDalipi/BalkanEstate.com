@@ -7,8 +7,7 @@
 
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
-import Agency from '../../../models/Agency';
-import Agent from '../../../models/Agent';
+import { Agency, Agent } from '../../agencies/models';
 import Property from '../../../models/Property';
 import { AppError } from '../../../shared/http/coded';
 import { decryptField } from '../../../infrastructure/security/fieldEncryption';

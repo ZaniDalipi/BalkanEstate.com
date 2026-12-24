@@ -11,7 +11,7 @@ import Subscription from '../models/Subscription';
 import PaymentRecord from '../models/PaymentRecord';
 import SubscriptionEvent from '../models/SubscriptionEvent';
 import { User } from '../modules/users/models';
-import Agency from '../models/Agency';
+import { Agency } from '../modules/agencies/models';
 import Product from '../models/Product';
 import { adminLogger } from '../infrastructure/logging/logger';
 import { invalidateCache } from '../middleware/cache';

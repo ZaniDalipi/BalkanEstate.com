@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import AgencyFavorite from '../infrastructure/models/AgencyFavorite';
-import Agency from '../../../models/Agency';
+import { Agency } from '../../agencies/models';
 import { IUser } from '../../users/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';

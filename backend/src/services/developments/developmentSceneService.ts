@@ -18,7 +18,7 @@ import DevelopmentFloor from '../../models/DevelopmentFloor';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
 import DevelopmentEntrance from '../../models/DevelopmentEntrance';
 import Property from '../../models/Property';
-import Agency from '../../models/Agency';
+import { Agency } from '../../modules/agencies/models';
 import type { IUser } from '../../modules/users/models';
 import { encodeId } from '../../shared/utils/idObfuscation';
 import { createLogger } from '../../infrastructure/logging/logger';

@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
-import PromotionPlan from '../models/PromotionPlan';
+import PromotionPlan from '../modules/promotions/infrastructure/models/PromotionPlan';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SeedPromoPlans');

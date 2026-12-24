@@ -9,7 +9,7 @@
  * server: buyers get the business's public page address only.
  */
 import mongoose from 'mongoose';
-import BusinessListing from '../../models/BusinessListing';
+import { BusinessListing } from '../../modules/business-directory/models';
 import type { IDevelopment } from '../../models/Development';
 import { encodeId, resolveId } from '../../shared/utils/idObfuscation';
 import { NotFoundError } from './developmentListingService';

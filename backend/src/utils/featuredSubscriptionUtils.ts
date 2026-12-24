@@ -2,7 +2,7 @@ import PromotionCoupon from '../models/PromotionCoupon';
 import AgencyFeaturedSubscription, {
   FeaturedSubscriptionInterval,
 } from '../models/AgencyFeaturedSubscription';
-import Agency from '../models/Agency';
+import { Agency } from '../modules/agencies/models';
 import { subscriptionLogger } from '../infrastructure/logging/logger';
 
 /**

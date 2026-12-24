@@ -1,4 +1,4 @@
-import Agency from '../../../models/Agency';
+import { Agency } from '../../agencies/models';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 
 /** The accounts whose listings belong to an agency: its owner and its agents. */

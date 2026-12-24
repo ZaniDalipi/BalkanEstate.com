@@ -1,8 +1,7 @@
 import { Request, Response } from 'express';
 import { deleteAgencyMedia, deleteListingMedia, deleteUserPersonalMedia } from '../modules/media';
 import { User } from '../modules/users/models';
-import Agent from '../models/Agent';
-import Agency from '../models/Agency';
+import { Agent, Agency } from '../modules/agencies/models';
 import Property from '../models/Property';
 import DiscountCode from '../models/DiscountCode';
 import { Inquiry } from '../modules/messaging/models';

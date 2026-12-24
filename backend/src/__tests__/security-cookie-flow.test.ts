@@ -13,7 +13,7 @@ const createTestApp = () => {
   const app = express();
   app.use(express.json());
   app.use(cookieParser());
-  const authRoutes = require('../routes/authRoutes').default;
+  const authRoutes = require('../modules/identity/presentation/authRoutes').default;
   app.use('/api/auth', authRoutes);
   return app;
 };

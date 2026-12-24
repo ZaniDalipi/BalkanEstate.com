@@ -1,6 +1,6 @@
 import express, { Request, Response } from 'express';
 import Property from '../../../models/Property';
-import Agency from '../../../models/Agency';
+import { Agency } from '../../agencies/models';
 import { Article } from '../../content/models';
 import { encodeId } from '../../../shared/utils/idObfuscation';
 import { apiLogger } from '../../../infrastructure/logging/logger';

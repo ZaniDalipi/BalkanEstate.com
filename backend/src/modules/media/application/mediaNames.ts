@@ -62,7 +62,7 @@ export const resolveMediaNames = async (ctx: MediaKeyContext): Promise<MediaKeyC
 
   if (ctx.agencyId && !out.agencyName) {
     const agency = await lookup('agency', ctx.agencyId, async (id) => {
-      const { default: Agency } = await import('../../../models/Agency');
+      const { Agency } = await import('../../agencies/models');
       return Agency.findById(id).select('name').lean();
     });
     out.agencyName = str(agency?.name);
@@ -70,7 +70,7 @@ export const resolveMediaNames = async (ctx: MediaKeyContext): Promise<MediaKeyC
 
   if (ctx.businessListingId && !out.businessName) {
     const business = await lookup('business', ctx.businessListingId, async (id) => {
-      const { default: BusinessListing } = await import('../../../models/BusinessListing');
+      const { BusinessListing } = await import('../../business-directory/models');
       return BusinessListing.findById(id).select('name').lean();
     });
     out.businessName = str(business?.name);

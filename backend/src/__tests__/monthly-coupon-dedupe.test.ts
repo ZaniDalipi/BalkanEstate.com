@@ -59,7 +59,7 @@ jest.mock('../modules/users/infrastructure/models/User', () => ({
     find: jest.fn(async () => []),
   },
 }));
-jest.mock('../models/Agency', () => ({
+jest.mock('../modules/agencies/infrastructure/models/Agency', () => ({
   __esModule: true,
   default: { findById: jest.fn(async () => agencyDoc) },
 }));

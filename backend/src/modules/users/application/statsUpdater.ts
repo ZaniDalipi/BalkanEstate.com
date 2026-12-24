@@ -199,7 +199,7 @@ export const syncUserStats = async (userId: string): Promise<void> => {
     // hook that computes the average (see Agent.calculateAverageRating).
     // We read the already-computed rating from the Agent document if available.
     let rating = 0;
-    const agentDoc = await (await import('../../../models/Agent')).default.findOne({ userId }).select('rating').lean();
+    const agentDoc = await (await import('../../agencies/models')).Agent.findOne({ userId }).select('rating').lean();
     if (agentDoc && typeof agentDoc.rating === 'number' && agentDoc.rating > 0) {
       rating = agentDoc.rating;
     }

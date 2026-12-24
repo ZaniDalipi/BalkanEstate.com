@@ -7,7 +7,7 @@
  */
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
-import '../models/Agency';
+import '../modules/agencies/infrastructure/models/Agency';
 import OpenHouse from '../modules/visits/infrastructure/models/OpenHouse';
 import Property from '../models/Property';
 import User from '../modules/users/infrastructure/models/User';

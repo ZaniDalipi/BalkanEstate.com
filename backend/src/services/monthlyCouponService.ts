@@ -1,5 +1,5 @@
 import { User } from '../modules/users/models';
-import Agency from '../models/Agency';
+import { Agency } from '../modules/agencies/models';
 import Product, { IProduct } from '../models/Product';
 import Subscription from '../models/Subscription';
 import MonthlyCouponDelivery, { MonthlyCouponDeliveryKind } from '../models/MonthlyCouponDelivery';

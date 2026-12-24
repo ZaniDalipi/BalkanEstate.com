@@ -5,7 +5,7 @@
  * period has a fixed start.
  */
 import mongoose from 'mongoose';
-import Agency from '../../../models/Agency';
+import { Agency } from '../../../modules/agencies/models';
 import AgencyResidenceYear from '../../../models/AgencyResidenceYear';
 import { addMonths } from './residencePlan';
 import { agencyCoverageEnd, agencySubscribed, agencyYearStart, type AgencySubscriptionFacts } from './agencyYear';

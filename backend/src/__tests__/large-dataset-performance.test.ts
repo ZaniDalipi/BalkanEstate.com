@@ -19,8 +19,8 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import Property from '../models/Property';
-import Agent from '../models/Agent';
-import Agency from '../models/Agency';
+import Agent from '../modules/agencies/infrastructure/models/Agent';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
 import User from '../modules/users/infrastructure/models/User';
 
 // The shared setup empties the database after every test; this suite seeds once, so it brings its own.

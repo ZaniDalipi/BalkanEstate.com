@@ -243,7 +243,7 @@ describe('Saved cities API', () => {
     const app = express();
     app.use(express.json());
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const authRoutes = require('../routes/authRoutes').default;
+    const authRoutes = require('../modules/identity/presentation/authRoutes').default;
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const savedCityRoutes = require('../modules/saved-items/presentation/savedCityRoutes').default;
     app.use('/api/auth', authRoutes);

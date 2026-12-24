@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { getUnitPrefill } from '../services/developments/unitPrefillService';
 import { IUser } from '../modules/users/models';
 import Property from '../models/Property';
-import Agency from '../models/Agency';
+import { Agency } from '../modules/agencies/models';
 import DevelopmentUnit from '../models/DevelopmentUnit';
 import { getObjectIdParam, isValidObjectId } from '../shared/utils/validateParams';
 import { resolveId, encodeId } from '../shared/utils/idObfuscation';

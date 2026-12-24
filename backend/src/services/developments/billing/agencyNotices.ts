@@ -3,7 +3,7 @@
  * tell the agency when they are in the grace period and when they go offline
  * (each once per lapse; a renewal resets it).
  */
-import Agency from '../../../models/Agency';
+import { Agency } from '../../../modules/agencies/models';
 import Development from '../../../models/Development';
 import { createLogger } from '../../../infrastructure/logging/logger';
 import { agencySubscribed } from './agencyYear';

@@ -3,7 +3,7 @@
  * listings (search results, market landing pages), so a card shows the same
  * fields whichever list it came from.
  */
-import Agency from '../../models/Agency';
+import { Agency } from '../../modules/agencies/models';
 
 /** List-view projection: heavy fields no card shows are left out. */
 export const PROPERTY_LIST_PROJECTION = {

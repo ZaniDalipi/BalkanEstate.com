@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import Conversation from '../infrastructure/models/Conversation';
 import Message from '../infrastructure/models/Message';
 import Property from '../../../models/Property';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import { User, IUser } from '../../users/models';
 import { SECURITY_WARNING } from '../domain/messageFilter';
 import { compressImageForUpload, uploadMedia, deleteImage } from '../../media';

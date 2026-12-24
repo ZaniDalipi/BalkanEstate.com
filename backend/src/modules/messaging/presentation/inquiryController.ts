@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { sendAgentInquiry, sendEmail } from '../../notifications';
 import { User } from '../../users/models';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import Property from '../../../models/Property';
 import Inquiry from '../infrastructure/models/Inquiry';
 import { apiLogger } from '../../../infrastructure/logging/logger';

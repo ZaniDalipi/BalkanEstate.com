@@ -6,7 +6,7 @@
 
 import mongoose from 'mongoose';
 import { User } from '../../users/models';
-import Agency from '../../../models/Agency';
+import { Agency } from '../../agencies/models';
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import Property from '../../../models/Property';
 import PageView from '../infrastructure/models/PageView';

@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { User, IUser } from '../../users/models';
-import Agency from '../../../models/Agency';
+import { Agency } from '../../agencies/models';
 import crypto from 'crypto';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getParam, getObjectIdParam } from '../../../shared/utils/validateParams';

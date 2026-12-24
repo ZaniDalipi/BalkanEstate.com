@@ -1,7 +1,7 @@
 import express from 'express';
 import request from 'supertest';
 import mongoose from 'mongoose';
-import Agency from '../models/Agency';
+import Agency from '../modules/agencies/infrastructure/models/Agency';
 import Property from '../models/Property';
 import propertyRoutes from '../routes/propertyRoutes';
 import { searchConditions } from '../modules/properties';

@@ -5,7 +5,7 @@
  * residence linked to it; the business page lists them too.
  */
 import request from 'supertest';
-import BusinessListing from '../../models/BusinessListing';
+import BusinessListing from '../../modules/business-directory/infrastructure/models/BusinessListing';
 import { buildApp, setupDevelopment, makeUser, tokenFor, encodeId } from './helpers/explorerHarness';
 
 const app = buildApp();

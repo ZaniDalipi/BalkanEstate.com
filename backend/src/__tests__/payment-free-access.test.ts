@@ -7,7 +7,7 @@ import express from 'express';
 import request from 'supertest';
 import mongoose from 'mongoose';
 import Product from '../models/Product';
-import Promotion from '../models/Promotion';
+import Promotion from '../modules/promotions/infrastructure/models/Promotion';
 import Subscription from '../models/Subscription';
 import User from '../modules/users/infrastructure/models/User';
 import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
@@ -18,7 +18,7 @@ app.use(express.json());
 /* eslint-disable @typescript-eslint/no-var-requires */
 app.use('/api/payments', require('../routes/paymentRoutes').default);
 app.use('/api/subscriptions', require('../routes/subscriptionRoutes').default);
-app.use('/api/promotions', require('../routes/promotionRoutes').default);
+app.use('/api/promotions', require('../modules/promotions/presentation/promotionRoutes').default);
 app.use('/api', require('../routes/agencyFeaturedSubscriptionRoutes').default);
 /* eslint-enable @typescript-eslint/no-var-requires */
 

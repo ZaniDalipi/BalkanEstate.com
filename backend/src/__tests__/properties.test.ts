@@ -14,7 +14,7 @@ const createTestApp = () => {
 
   // Import routes dynamically
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const authRoutes = require('../routes/authRoutes').default;
+  const authRoutes = require('../modules/identity/presentation/authRoutes').default;
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const propertyRoutes = require('../routes/propertyRoutes').default;
 

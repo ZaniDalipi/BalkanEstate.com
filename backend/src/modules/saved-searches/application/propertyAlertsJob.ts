@@ -17,7 +17,7 @@ import { Favorite, SavedAgent, AgencyFavorite } from '../../saved-items/models';
 import PropertyAlert from '../infrastructure/models/PropertyAlert';
 import PriceHistory from '../../../models/PriceHistory';
 import { Notification } from '../../notifications/models';
-import Agent from '../../../models/Agent';
+import { Agent } from '../../agencies/models';
 import { User } from '../../users/models';
 import { sendPropertyAlert, sendPriceDropAlert, sendSavedSearchPriceDropAlert, sendNewListingsDigest, sendPushToUser } from '../../notifications';
 

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { apiLogger } from '../../../infrastructure/logging/logger';
-import { BusinessNotFoundError, businessShareImage } from '../../../services/businessShare/businessShareImage';
+import { BusinessNotFoundError, businessShareImage } from '../../business-directory';
 
 /** Ids, encoded ids and SEO slugs — nothing that could be a path trick. */
 const PARAM = /^[A-Za-z0-9_-]{1,200}$/;

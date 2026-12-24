@@ -28,7 +28,7 @@ import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
 import Property from '../../models/Property';
 import User from '../../modules/users/infrastructure/models/User';
 import { encodeId } from '../../shared/utils/idObfuscation';
-import { generateAccessToken } from '../../utils/jwt';
+import { generateAccessToken } from '../../modules/identity/infrastructure/jwt';
 import { createMockUser } from '../setup';
 
 const app = express();
