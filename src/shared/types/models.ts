@@ -762,14 +762,13 @@ export interface ImportDraftToPublish {
     property: Property;
 }
 
+/** The signed-in session (owned by the auth feature's session store). */
 export interface AppState {
-    user: any;
     onboardingComplete: boolean;
     isAuthenticating: boolean;
     isAuthenticated: boolean;
     isLoadingUserData: boolean;
     currentUser: User | null;
-    allMunicipalities: Record<string, MunicipalityData[]>;
     pendingRedirect: AppView | null; // View to redirect to after auth
     pendingEmailVerification: string | null; // Email requiring verification after signup
     // Session expired modal

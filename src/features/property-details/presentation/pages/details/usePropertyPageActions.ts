@@ -33,7 +33,7 @@ export function usePropertyPageActions(property: Property) {
   }, [property.listingType]);
 
   const toggleFavorite = async () => {
-    if (!state.isAuthenticated && !state.user) {
+    if (!state.isAuthenticated) {
       askToSignIn();
       return;
     }

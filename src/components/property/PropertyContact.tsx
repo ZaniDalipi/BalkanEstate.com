@@ -73,7 +73,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
 
   const isInComparison = useIsCompared(property.id);
   const compare = useCompareActions();
-  const currentUser = state.currentUser || state.user;
+  const currentUser = state.currentUser;
 
   const handleCompare = () => {
     if (isInComparison) {

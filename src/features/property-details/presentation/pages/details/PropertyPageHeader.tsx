@@ -10,7 +10,8 @@ import ActionDeck from './ActionDeck';
 
 interface PropertyPageHeaderProps {
   property: Property;
-  currentUser: User | null | undefined;
+  /** Only what the account button shows. */
+  currentUser: Pick<User, 'id' | 'name' | 'avatarUrl' | 'gender' | 'avatarOptions'> | null | undefined;
   isFavorited: boolean;
   /** The owner's buttons, shown before the action deck. */
   ownerActions: React.ReactNode;

@@ -1,5 +1,5 @@
-import { Dispatch, useEffect } from 'react';
-import type { AppAction, AppState } from '../../../shared/types/models';
+import { useEffect } from 'react';
+import { dispatchSession as dispatch, useSessionValue } from '../../../features/auth';
 import { socketService } from '../../../infrastructure/realtime/socketService';
 import { tokenService } from '../../../infrastructure/api/tokenService';
 import { notificationService } from '../../../features/notifications';
@@ -7,8 +7,8 @@ import { conversationActions, useActiveConversationId, useConversations } from '
 import { senderIdOf, userChangeFor, type UserUpdateEvent } from './realtimeEvents';
 
 /** Session expiry, incoming messages and agency events for the signed-in user. */
-export const useAppRealtime = (state: AppState, dispatch: Dispatch<AppAction>) => {
-  const { currentUser } = state;
+export const useAppRealtime = () => {
+  const currentUser = useSessionValue((s) => s.currentUser);
   const conversations = useConversations();
   const activeConversationId = useActiveConversationId();
 
@@ -20,7 +20,7 @@ export const useAppRealtime = (state: AppState, dispatch: Dispatch<AppAction>) =
         body: 'Your session has expired. Please log in again.', tag: 'session-expired',
       });
     });
-  }, [dispatch]);
+  }, []);
 
   // A message in any conversation: count it unread unless the user is reading
   // that conversation, and show a browser notification when allowed.
@@ -65,5 +65,5 @@ export const useAppRealtime = (state: AppState, dispatch: Dispatch<AppAction>) =
         body: data.message || 'You have left your agency', tag: 'agency-left',
       });
     });
-  }, [currentUser, dispatch]);
+  }, [currentUser]);
 };

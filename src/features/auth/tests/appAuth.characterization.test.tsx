@@ -41,6 +41,9 @@ import type { User } from '@/src/shared/types/models';
 // The conversations moved from AppContext into the messaging feature (same requests).
 import { loadListings, loadedListingsNow, resetLoadedListings } from '@/src/features/properties';
 import { conversationActions, conversationsNow, openConversation, postMessage, removeConversation, resetConversations } from '@/src/features/messaging';
+// The session moved from AppContext's reducer into the auth feature's store: each test starts signed out,
+// as a fresh AppProvider used to.
+import { resetSession } from '@/src/features/auth';
 
 type Call = { method: string; path: string; body?: unknown };
 let calls: Call[];
@@ -76,6 +79,7 @@ beforeEach(() => {
   resetConversations();
   resetLoadedListings();
   tokenService.clearTokens();
+  resetSession();
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input), 'http://localhost');
     const path = url.pathname.replace(/^\/api/, '') + url.search;

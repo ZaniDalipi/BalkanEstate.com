@@ -18,7 +18,7 @@ export function useSaveHomeAction(property: Property, onFailed: () => void) {
   return useCallback(async (e: React.MouseEvent) => {
     e.stopPropagation();
     const { state: now } = latest.current;
-    if (!now.isAuthenticated && !now.user) {
+    if (!now.isAuthenticated) {
       dialogActions.openAuth();
       return;
     }

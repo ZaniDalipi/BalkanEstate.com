@@ -1,12 +1,15 @@
 /**
  * Characterization of the app-wide reducer as it was before its split into
  * slices: every action's effect on the state. Kept unchanged by the split.
+ * The last slice, the session, now lives in the auth feature (sessionReducer
+ * behind its store), so the test moved here and imports it under the old name.
  */
-import { describe, expect, it, vi } from 'vitest';
-import { appReducer, initialState } from '@/src/app/providers/AppContext';
+import { describe, expect, it } from 'vitest';
+import { sessionReducer as appReducer, signedOutSession } from '@/src/features/auth';
 import type { AppState, User } from '@/src/shared/types/models';
 
 const user = { id: 'u1', name: 'Ana', email: 'ana@example.com' } as unknown as User;
+const initialState = signedOutSession(false);
 const base = (over: Partial<AppState> = {}): AppState => ({ ...initialState, ...over });
 
 describe('appReducer: session (characterization)', () => {
@@ -78,7 +81,8 @@ describe('appReducer: the rest (characterization)', () => {
 
   it('starts from the documented defaults', () => {
     expect(initialState).toMatchObject({
-      user: null, onboardingComplete: true, isSessionExpiredModalOpen: false,
+      // The never-set `user: null` field is gone from the session (readers used currentUser).
+      onboardingComplete: true, isSessionExpiredModalOpen: false,
     });
   });
 });

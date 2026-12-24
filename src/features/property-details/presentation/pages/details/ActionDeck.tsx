@@ -10,7 +10,8 @@ const SLOT = 'w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-f
 interface ActionDeckProps {
   isSold: boolean;
   isFavorited: boolean;
-  currentUser: User | null | undefined;
+  /** Only what the account button shows. */
+  currentUser: Pick<User, 'id' | 'name' | 'avatarUrl' | 'gender' | 'avatarOptions'> | null | undefined;
   onShare: () => void;
   onFavorite: () => void;
   onAccount: () => void;
