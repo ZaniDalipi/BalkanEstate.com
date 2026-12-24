@@ -4,11 +4,13 @@ import {
   getUsageStats,
 } from '../controllers/neighborhoodInsightsController';
 import { protect } from '../middleware/auth';
+import { aiRateLimiter } from '../middleware/security';
 
 const router = express.Router();
 
-// All routes require authentication
-router.use(protect);
+// All routes require authentication; the hourly limit counts per user, so it
+// has to come after protect
+router.use(protect, aiRateLimiter);
 
 // POST /api/neighborhood-insights - Get insights for a location
 router.post('/', getNeighborhoodInsights);

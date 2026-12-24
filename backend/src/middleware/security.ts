@@ -433,6 +433,10 @@ export const paymentRateLimiter = rateLimit({
  * Rate limiter for AI endpoints (neighborhood insights, valuations, etc.)
  * Protects against AI quota abuse while allowing reasonable usage
  * More permissive than payment but stricter than general
+ *
+ * Keyed per account, or per IP for anonymous callers. Apply it inside a router,
+ * after `protect` / `optionalAuth`: mounted before them (in server.ts) there is
+ * no req.user yet and signed-in users would be counted by IP.
  */
 export const aiRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour window
@@ -446,16 +450,10 @@ export const aiRateLimiter = rateLimit({
   legacyHeaders: false,
   skip: () => isDevelopment, // Skip rate limiting in development
   keyGenerator: (req: Request) => {
-    // Rate limit by user ID if authenticated, otherwise by IP
-    const userId = (req as any).user?.id;
-    if (userId) {
-      return `ai_user_${userId}`;
-    }
-    // Use default key generator behavior for IP-based limiting
-    return 'unknown';
+    const userId = (req as any).user?.id || (req as any).user?._id;
+    return userId ? `ai_user_${userId}` : ipKeyGenerator(req.ip || 'unknown');
   },
-  // Disable IPv6 validation since we use user ID primarily
-  validate: { xForwardedForHeader: false },
+  validate: { xForwardedForHeader: false, keyGeneratorIpFallback: false },
 });
 
 /**

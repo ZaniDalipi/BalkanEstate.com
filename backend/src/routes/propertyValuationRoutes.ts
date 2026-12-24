@@ -6,11 +6,16 @@ import {
   getCityStatsController,
 } from '../controllers/propertyValuationController';
 import { protect, optionalAuth } from '../middleware/auth';
+import { aiRateLimiter } from '../middleware/security';
 
 const router = express.Router();
 
-// Public routes (optionalAuth allows both authenticated and unauthenticated users)
-router.post('/', optionalAuth, createValuationController);
+// Every route is rate limited: per user when signed in, per IP for anonymous
+// visitors. optionalAuth identifies the user first without requiring a login.
+router.use(optionalAuth, aiRateLimiter);
+
+// Public routes
+router.post('/', createValuationController);
 router.get('/stats/:city/:country', getCityStatsController);
 router.get('/:id', getValuationController);
 
