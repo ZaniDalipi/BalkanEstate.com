@@ -670,8 +670,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
                                 userSelect: 'none',
                                 pointerEvents: 'none',
                                 opacity: imageLoaded ? 1 : 0,
-                                transform: imageLoaded ? 'scale(1)' : 'scale(1.02)',
-                                transition: 'opacity 320ms ease-out, transform 320ms ease-out',
+                                transition: 'opacity 180ms ease-out',
                             }}
                             onLoad={() => setImageLoaded(true)}
                             onError={() => setImageError(true)}
