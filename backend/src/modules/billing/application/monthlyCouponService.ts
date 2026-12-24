@@ -4,7 +4,7 @@ import Product, { IProduct } from '../infrastructure/models/Product';
 import Subscription from '../infrastructure/models/Subscription';
 import MonthlyCouponDelivery, { MonthlyCouponDeliveryKind } from '../infrastructure/models/MonthlyCouponDelivery';
 import { sendMonthlyCouponEmail } from '../../notifications';
-import { generateProSubscriptionCoupons } from './subscriptionPaymentService';
+import { generateProSubscriptionCoupons } from './planCoupons';
 import { promotionLogger } from '../../../infrastructure/logging/logger';
 
 /**

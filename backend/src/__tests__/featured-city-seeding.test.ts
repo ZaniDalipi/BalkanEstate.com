@@ -17,7 +17,7 @@ jest.mock('../modules/market/infrastructure/officialPriceDataService', () => ({
   getOfficialSourceInfo: jest.fn().mockReturnValue({ name: 'Source', url: 'https://example.org' }),
 }));
 
-import { ensureAllFeaturedCitiesExist } from '../modules/market/application/cityMarketDataService';
+import { ensureAllFeaturedCitiesExist } from '../modules/market/application/cityMarketRefresh';
 
 describe('ensureAllFeaturedCitiesExist', () => {
   beforeEach(() => {

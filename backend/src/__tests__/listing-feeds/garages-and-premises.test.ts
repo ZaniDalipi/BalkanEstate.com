@@ -3,11 +3,8 @@ import Property from '../../modules/properties/infrastructure/models/Property';
 import User from '../../modules/users/infrastructure/models/User';
 import { typeSafeUpdate } from '../../shared/listing/typeAttributes';
 import { nonResidentialTypeIn } from '../../modules/property-feeds/domain/attributes/nonResidentialType';
-import {
-  normalize,
-  propertyTypeFromText,
-  resolvePropertyType,
-} from '../../modules/property-feeds/application/listingNormalizerService';
+import { normalize } from '../../modules/property-feeds/application/listingNormalizerService';
+import { propertyTypeFromText, resolvePropertyType } from '../../modules/property-feeds/domain/feedFields/listingKind';
 
 /**
  * Garages and business premises used to be imported as 'other', which keeps

@@ -8,7 +8,7 @@ import Property from '../modules/properties/infrastructure/models/Property';
 import SavedSearch from '../modules/saved-searches/infrastructure/models/SavedSearch';
 import User from '../modules/users/infrastructure/models/User';
 import { sendPropertyAlert } from '../modules/notifications/infrastructure/emailService';
-import { processNewListingAlerts } from '../modules/saved-searches/application/propertyAlertsJob';
+import { processNewListingAlerts } from '../modules/saved-searches/application/newListingAlerts';
 
 const sent = sendPropertyAlert as jest.Mock;
 

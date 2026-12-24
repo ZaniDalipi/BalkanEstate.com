@@ -9,13 +9,9 @@ import {
   splitJoinedUrls,
   taxonomyTerms,
 } from '../../modules/property-feeds/domain/attributes/joinedValues';
-import {
-  collectImageUrls,
-  explicitListingType,
-  extractMappedFields,
-  parsePriceAmount,
-  resolvePropertyType,
-} from '../../modules/property-feeds/application/listingNormalizerService';
+import { explicitListingType, resolvePropertyType } from '../../modules/property-feeds/domain/feedFields/listingKind';
+import { collectImageUrls, extractMappedFields } from '../../modules/property-feeds/domain/feedFields/mapFields';
+import { parsePriceAmount } from '../../modules/property-feeds/domain/feedFields/price';
 import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 /**

@@ -1,6 +1,6 @@
 import { parseStringPromise } from 'xml2js';
 import type { IListingSource } from '../models/ListingSource';
-import { isValidListingItem } from '../../application/listingNormalizerService';
+import { isValidListingItem } from '../../domain/feedFields/validItem';
 import { httpGet } from './httpClient';
 import { queryArray, queryFirst, resolveItemId } from './jsonFeed/items';
 import { XML_PARSER_OPTIONS, detectXmlFeed } from './xmlFeed/detectXmlFeed';

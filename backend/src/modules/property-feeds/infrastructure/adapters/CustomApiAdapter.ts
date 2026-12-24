@@ -1,5 +1,5 @@
 import type { IListingSource } from '../models/ListingSource';
-import { isValidListingItem } from '../../application/listingNormalizerService';
+import { isValidListingItem } from '../../domain/feedFields/validItem';
 import { httpGet } from './httpClient';
 import { nextLinkInPayload } from './jsonFeed/nextLinkInPayload';
 import { walkPages } from './pagination/walkPages';

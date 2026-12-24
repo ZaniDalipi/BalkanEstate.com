@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { looksLikeListingPath } from '../../application/listingDetectorService';
+import { looksLikeListingPath } from '../../application/detection/listingPaths';
 import { looksLikeIndexPath } from './htmlScrape/indexPages';
 import { scopeToSearchPath } from './sitemapScope';
 

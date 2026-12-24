@@ -1,19 +1,19 @@
 import express from 'express';
 import {
   createSubscription,
-  getUserSubscriptions,
-  getCurrentSubscription,
-  getSubscriptionById,
-  cancelSubscription,
-  restoreSubscription,
-  getSubscriptionEvents,
-  getSubscriptionPayments,
   verifySubscription,
   activateTestProSubscription,
   syncProSubscription,
+} from './purchaseController';
+import { cancelSubscription, restoreSubscription, requestMoreListings } from './subscriptionController';
+import {
+  getUserSubscriptions,
+  getCurrentSubscription,
+  getSubscriptionById,
+  getSubscriptionEvents,
+  getSubscriptionPayments,
   getExpiryCheck,
-  requestMoreListings,
-} from './subscriptionController';
+} from './subscriptionReadController';
 import { protect } from '../../../middleware/auth';
 
 const router = express.Router();

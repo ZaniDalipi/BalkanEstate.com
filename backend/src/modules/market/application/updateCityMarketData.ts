@@ -1,5 +1,5 @@
 import cron, { ScheduledTask } from 'node-cron';
-import { updateAllCityMarketData } from './cityMarketDataService';
+import { updateAllCityMarketData } from './cityMarketRefresh';
 import { refreshAllCityImages, seedMissingCityImages } from './cityImageService';
 import { runSourceUpdateCityMarketDigest } from './cityMarketDigestJob';
 import { backfillCityPriceQuartersIfEmpty } from './cityPriceQuarterService';

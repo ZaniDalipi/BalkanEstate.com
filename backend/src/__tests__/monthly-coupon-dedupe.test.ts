@@ -63,7 +63,7 @@ jest.mock('../modules/agencies/infrastructure/models/Agency', () => ({
   __esModule: true,
   default: { findById: jest.fn(async () => agencyDoc) },
 }));
-jest.mock('../modules/billing/application/subscriptionPaymentService', () => ({
+jest.mock('../modules/billing/application/planCoupons', () => ({
   generateProSubscriptionCoupons: jest.fn(async () => []),
 }));
 jest.mock('../modules/notifications/infrastructure/emailService', () => ({

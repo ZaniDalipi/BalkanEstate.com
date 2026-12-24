@@ -4,7 +4,7 @@ import { expireAgencySubscriptions } from './agencySubscriptionExpiry';
 import { expireFeaturedSubscriptions, remindExpiringFeaturedSubscriptions } from './featuredSubscriptionExpiry';
 import { processMonthlyCouponRefresh } from './monthlyCouponService';
 import { sendSubscriptionReminders } from './subscriptionReminders';
-import { updateExpiredSubscriptions } from './subscriptionPaymentService';
+import { updateExpiredSubscriptions } from './subscriptionExpiry';
 
 export const billingJobs: ScheduledJob[] = [
   {

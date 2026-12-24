@@ -1,5 +1,5 @@
 import * as cheerio from 'cheerio';
-import { isValidListingItem } from '../../application/listingNormalizerService';
+import { isValidListingItem } from '../../domain/feedFields/validItem';
 
 export interface EmbeddedListings {
   items: Record<string, unknown>[];

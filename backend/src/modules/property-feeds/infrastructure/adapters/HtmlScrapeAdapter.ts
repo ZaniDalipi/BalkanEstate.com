@@ -1,7 +1,7 @@
 import type { IListingSource } from '../models/ListingSource';
 import { httpGet } from './httpClient';
 import { fetchWithBrowser } from './browserClient';
-import { isValidListingItem } from '../../application/listingNormalizerService';
+import { isValidListingItem } from '../../domain/feedFields/validItem';
 import { BotChallengeError, crawlIndexPages } from './htmlScrape/crawlIndexPages';
 import { isBotChallengePage } from './htmlScrape/indexPages';
 import { discoverSitemapUrls } from './sitemap';

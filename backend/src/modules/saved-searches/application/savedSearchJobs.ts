@@ -1,7 +1,8 @@
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import type { ScheduledJob } from '../../../infrastructure/jobs/scheduledJob';
 import { sendHotHourRecommendations } from './proBuyerEmailService';
-import { processNewListingAlerts, processPriceDropAlerts } from './propertyAlertsJob';
+import { processNewListingAlerts } from './newListingAlerts';
+import { processPriceDropAlerts } from './priceDropAlerts';
 
 export const savedSearchJobs: ScheduledJob[] = [
   {

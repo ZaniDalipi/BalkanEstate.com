@@ -2,7 +2,7 @@ process.env.SKIP_TEST_DB = 'true';
 
 import { fieldForFeedKey, fieldForLabel } from '../../modules/property-feeds/domain/attributes/labelMap';
 import { enrichFromDetailHtml } from '../../modules/property-feeds/application/listingHtmlEnricher';
-import { propertyTypeFromText } from '../../modules/property-feeds/application/listingNormalizerService';
+import { propertyTypeFromText } from '../../modules/property-feeds/domain/feedFields/listingKind';
 import { extractRecordAttributes, fillFromRecordAttributes } from '../../modules/property-feeds/domain/attributes/recordAttributes';
 
 /**

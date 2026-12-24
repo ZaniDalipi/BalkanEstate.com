@@ -4,14 +4,11 @@ import {
   getAgentTotals,
   getAgent,
   getAgentByUserId,
-  updateAgentProfile,
-  addTestimonial,
-  addReview,
-  leaveAgency,
   getAgentMarketInsights,
   getTopAgents,
-  recomputeAgentScores,
 } from './agentController';
+import { updateAgentProfile, leaveAgency } from './agentProfileController';
+import { addTestimonial, addReview, recomputeAgentScores } from './agentReviewController';
 import { protect } from '../../../middleware/auth';
 import { decryptPayload } from '../../../middleware/decryptPayload';
 

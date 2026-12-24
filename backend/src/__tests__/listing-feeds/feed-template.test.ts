@@ -17,11 +17,12 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import axios from 'axios';
 import { httpGet } from '../../modules/property-feeds/infrastructure/adapters/httpClient';
-import { detectFeedForUrl, detectFromJsonSample } from '../../modules/property-feeds/application/listingDetectorService';
+import { detectFromJsonSample } from '../../modules/property-feeds/application/detection/jsonDetection';
+import { detectFeedForUrl } from '../../modules/property-feeds/application/listingDetectorService';
 import { getAdapter } from '../../modules/property-feeds/infrastructure/adapters';
-import {
-  collectImageUrls, explicitListingType, extractMappedFields, parsePriceAmount, resolvePropertyType,
-} from '../../modules/property-feeds/application/listingNormalizerService';
+import { explicitListingType, resolvePropertyType } from '../../modules/property-feeds/domain/feedFields/listingKind';
+import { collectImageUrls, extractMappedFields } from '../../modules/property-feeds/domain/feedFields/mapFields';
+import { parsePriceAmount } from '../../modules/property-feeds/domain/feedFields/price';
 import { resolveLocation } from '../../modules/property-feeds/domain/attributes/resolveLocation';
 import { feedCoverage } from '../../modules/property-feeds/domain/attributes/feedCoverage';
 import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';

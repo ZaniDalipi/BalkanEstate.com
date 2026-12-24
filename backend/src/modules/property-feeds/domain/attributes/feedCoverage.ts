@@ -1,12 +1,8 @@
 import type { IListingSource } from '../../infrastructure/models/ListingSource';
 import type { RawListing } from '../../infrastructure/adapters/types';
-import {
-  collectImageUrls,
-  explicitListingType,
-  extractMappedFields,
-  parsePriceAmount,
-  resolvePropertyType,
-} from '../../application/listingNormalizerService';
+import { explicitListingType, resolvePropertyType } from '../feedFields/listingKind';
+import { collectImageUrls, extractMappedFields } from '../feedFields/mapFields';
+import { parsePriceAmount } from '../feedFields/price';
 import { resolveLocation } from './resolveLocation';
 
 /**

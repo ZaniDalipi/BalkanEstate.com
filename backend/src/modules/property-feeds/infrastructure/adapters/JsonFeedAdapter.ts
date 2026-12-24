@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { IListingSource } from '../models/ListingSource';
-import { isValidListingItem } from '../../application/listingNormalizerService';
+import { isValidListingItem } from '../../domain/feedFields/validItem';
 import { fetchWithBrowser } from './browserClient';
 import { extractEmbeddedSpaListings } from './embeddedState';
 import { httpGet } from './httpClient';

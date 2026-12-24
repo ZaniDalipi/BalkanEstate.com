@@ -7,10 +7,8 @@ export {
   sendTestMonthlyCouponEmail,
 } from './application/monthlyCouponJob';
 export { getRoomStyleUsageStats } from './application/roomStyleLimits';
-export {
-  generateProSubscriptionCoupons,
-  revokeAgencyCouponSubscription,
-} from './application/subscriptionPaymentService';
+export { generateProSubscriptionCoupons } from './application/planCoupons';
+export { revokeAgencyCouponSubscription } from './application/subscriptionCancellation';
 export {
   ENTERPRISE_TIER_LIMITS,
   FREE_TIER_LIMITS,

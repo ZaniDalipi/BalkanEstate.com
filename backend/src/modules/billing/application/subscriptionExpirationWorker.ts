@@ -1,4 +1,4 @@
-import { updateExpiredSubscriptions, checkExpiringSoonSubscriptions } from './subscriptionPaymentService';
+import { updateExpiredSubscriptions, checkExpiringSoonSubscriptions } from './subscriptionExpiry';
 
 /**
  * Subscription Expiration Worker

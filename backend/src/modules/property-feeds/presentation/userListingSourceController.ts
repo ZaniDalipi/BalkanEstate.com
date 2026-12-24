@@ -11,12 +11,9 @@ import { cancelImportJobs, getImportJob, isImportRunning, startImportJob } from 
 import { clearImportQueue, enqueueImport, loadImportQueue, queuedImportCounts } from '../infrastructure/feedResume/importQueue';
 import { clearPageCaches } from '../infrastructure/feedResume/pageCache';
 import { resumeStateOf } from '../domain/resumeState';
-import {
-  detectFeedForUrl,
-  detectFromJsonSample,
-  detectFeedForUrlWithAuth,
-  type DetectResult,
-} from '../application/listingDetectorService';
+import { type DetectResult } from '../application/detection/feedFetch';
+import { detectFromJsonSample } from '../application/detection/jsonDetection';
+import { detectFeedForUrl, detectFeedForUrlWithAuth } from '../application/listingDetectorService';
 import { feedCoverage } from '../domain/attributes/feedCoverage';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 import { parseListingLimit } from '../domain/listingFetchLimit';

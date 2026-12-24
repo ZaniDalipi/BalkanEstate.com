@@ -1,5 +1,5 @@
 import { parseStringPromise } from 'xml2js';
-import { isValidListingItem } from '../../../application/listingNormalizerService';
+import { isValidListingItem } from '../../../domain/feedFields/validItem';
 
 /** Parser options shared by detection and the adapter, so paths line up. */
 export const XML_PARSER_OPTIONS = { explicitArray: false, mergeAttrs: true } as const;

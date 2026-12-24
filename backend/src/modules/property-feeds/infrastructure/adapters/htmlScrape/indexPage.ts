@@ -1,7 +1,7 @@
 import type * as cheerio from 'cheerio';
 import type { AnyNode } from 'domhandler';
-import { looksLikeListingPath } from '../../../application/listingDetectorService';
-import { isValidListingItem } from '../../../application/listingNormalizerService';
+import { looksLikeListingPath } from '../../../application/detection/listingPaths';
+import { isValidListingItem } from '../../../domain/feedFields/validItem';
 import { isUsableHref, resolveUrl } from '../pagination/nextPageLink';
 import type { RawListing } from '../types';
 import { placeBesideMarkerIcon } from '../../../domain/attributes/htmlPatterns';

@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio';
 import type { IListingSource } from '../models/ListingSource';
-import { isValidListingItem } from '../../application/listingNormalizerService';
-import { looksLikeListingPath } from '../../application/listingDetectorService';
+import { isValidListingItem } from '../../domain/feedFields/validItem';
+import { looksLikeListingPath } from '../../application/detection/listingPaths';
 import { listingJsonLdNodes } from '../../domain/attributes/jsonLdNodes';
 import { isBotChallengePage } from './htmlScrape/indexPages';
 import { nextHrefFromSelector } from './htmlScrape/crawlIndexPages';

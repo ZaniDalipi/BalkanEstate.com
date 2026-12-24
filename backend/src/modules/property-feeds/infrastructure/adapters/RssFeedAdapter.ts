@@ -1,6 +1,6 @@
 import Parser from 'rss-parser';
 import type { IListingSource } from '../models/ListingSource';
-import { isValidRssItem } from '../../application/listingNormalizerService';
+import { isValidRssItem } from '../../domain/feedFields/validItem';
 import { httpGet } from './httpClient';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, RawListing, SourceAdapter } from './types';
