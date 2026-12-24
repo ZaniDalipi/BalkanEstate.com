@@ -6,7 +6,7 @@ import { listingHasBalcony, spaceFilterMatches } from './extraSpaceMatch';
 import { listingHasAmenity } from '@/src/shared/property/amenityMatch';
 import { bedsWithinRange } from './bedroomFilter';
 import { hasFeatureRequest } from './featureMatchRequest';
-import { matchesEventFilters, nextEventTime } from '@/src/features/listing-events';
+import { matchesEventFilters, nextEventTime } from '@/src/shared/search/events/listingEvents';
 
 /**
  * `base` plus every listing of `extra` it does not already hold. Used to fold

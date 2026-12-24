@@ -46,11 +46,6 @@ vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
 vi.mock('react-helmet-async', () => ({ Helmet: () => null }));
 vi.mock('@/src/features/cities/presentation/components/explore/ExploreCitiesHeroBanner', () => ({ default: () => <div data-testid="hero" /> }));
-vi.mock('@/src/shared/components/decorative/Decorative3D', () => ({
-  FloatingSphere: () => null,
-  Decorative3DStyles: () => null,
-  RandomCityBubbles: () => null,
-}));
 
 vi.mock('@/src/infrastructure/media/mediaConfig', () => ({
   getCityImageUrl: () => 'https://img.test/city.jpg',
