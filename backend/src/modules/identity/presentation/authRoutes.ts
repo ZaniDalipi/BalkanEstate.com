@@ -16,6 +16,7 @@ import {
 } from './sessionController';
 import { signup } from './signupController';
 import { getUserStats, getAllAgents, syncStats, syncAllSubscriptionCounters } from './userController';
+import { checkAdminRole } from '../../../middleware/adminAuth';
 import { protect } from '../../../middleware/auth';
 import passport, { oauthStrategies } from '../infrastructure/passport';
 import {
@@ -184,7 +185,7 @@ router.post('/set-public-key', protect, setPublicKey);
 router.post('/switch-role', protect, switchRole);
 router.get('/my-stats', protect, getUserStats);
 router.post('/sync-stats', protect, syncStats);
-router.post('/sync-all-subscriptions', protect, syncAllSubscriptionCounters);
+router.post('/sync-all-subscriptions', protect, checkAdminRole, syncAllSubscriptionCounters);
 router.get('/agents', getAllAgents);
 router.post('/upload-avatar', protect, upload.single('avatar'), uploadAvatar);
 router.post('/save-avatar-options', protect, saveAvatarOptions);

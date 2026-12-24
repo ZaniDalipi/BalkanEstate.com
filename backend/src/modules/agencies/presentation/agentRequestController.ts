@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import AgentRequest from '../infrastructure/models/AgentRequest';
 import Agent from '../infrastructure/models/Agent';
+import type { IUser } from '../../users/models';
 import Agency from '../infrastructure/models/Agency';
 import { emailService } from '../../notifications';
 import { geocodeFreeformLocation, calculateDistanceKm } from '../../geo';
@@ -344,6 +345,13 @@ export const getAgentRequests = async (req: Request, res: Response): Promise<voi
     if (!agent) {
        res.status(404).json({ message: 'Agent not found' });
         return;
+    }
+
+    // The requests hold visitors' contact details: only their agent and admins may read them
+    const user = req.user as IUser;
+    if (String(agent.userId) !== String(user._id) && !['admin', 'super_admin'].includes(user.role)) {
+      res.status(403).json({ message: 'Not authorized to view these requests' });
+      return;
     }
 
     const agentRequests = await AgentRequest.find({

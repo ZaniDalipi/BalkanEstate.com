@@ -22,6 +22,7 @@ import { getAgencies, getAgency, getFeaturedAgencies, getAgencyAgents, getTopAge
 import { updateAgency, uploadAgencyLogo, uploadAgencyCover } from './agencyUpdateController';
 import { generateAgentCoupons, redeemAgentCoupon } from './agentCouponController';
 import { createAgency } from './createAgencyController';
+import { checkAdminRole } from '../../../middleware/adminAuth';
 import { protect, optionalAuth } from '../../../middleware/auth';
 
 const router = express.Router();
@@ -73,7 +74,7 @@ router.post('/:id/coupons/send-promotion-email', protect, sendPromotionCouponsEm
 router.get('/:id/agents', protect, getAgencyAgents); // Get agent list with details (owner only)
 
 // Migration route (run once to fix existing agents)
-router.post('/migrate-agent-subscriptions', protect, migrateAgentSubscriptions);
+router.post('/migrate-agent-subscriptions', protect, checkAdminRole, migrateAgentSubscriptions);
 
 // Leaderboard and admin routes (must be before catch-all /:country/:name)
 router.get('/leaderboard', getTopAgencies);
