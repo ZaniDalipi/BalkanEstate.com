@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import L from 'leaflet';
-import { useAppContext } from '@/src/app/providers/AppContext';
+import { updateSearchPageState } from './searchPageStore';
 import { searchLocation } from '@/src/infrastructure/geo/osmService';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import type { AiSearchQuery, Filters } from '@/src/shared/types/models';
@@ -19,8 +19,6 @@ interface Options {
 
 /** Turns what the AI understood into filters, and shows the place it names. */
 export function useAiFilters({ applyFilters, flyTo, setDrawnArea }: Options) {
-    const { updateSearchPageState } = useAppContext();
-
     const showCountry = useCallback((country: string) => {
         const target = countryTarget(country);
         if (!target) return;
@@ -40,7 +38,7 @@ export function useAiFilters({ applyFilters, flyTo, setDrawnArea }: Options) {
         updateSearchPageState({ mapBoundsJSON: area });
         setDrawnArea(area, 'replace');
         flyTo({ center: [Number(best.lat), Number(best.lon)], zoom: 12 });
-    }, [updateSearchPageState, setDrawnArea, flyTo]);
+    }, [setDrawnArea, flyTo]);
 
     return useCallback(async (aiQuery: AiSearchQuery) => {
         const next = aiQueryToFilters(aiQuery);
@@ -56,5 +54,5 @@ export function useAiFilters({ applyFilters, flyTo, setDrawnArea }: Options) {
         const isCountryNamed = countryKeyFromAi(aiQuery.location) !== null;
         if (aiQuery.location && !isCountryNamed) await showPlace(aiQuery.location, next.country);
         else if (next.country !== 'any') showCountry(next.country);
-    }, [applyFilters, updateSearchPageState, showPlace, showCountry]);
+    }, [applyFilters, showPlace, showCountry]);
 }

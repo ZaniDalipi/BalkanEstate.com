@@ -4,10 +4,9 @@ import { sessionReducer } from './sessionReducer';
 import { dialogsReducer } from './dialogsReducer';
 import { listingsReducer } from './listingsReducer';
 import { conversationsReducer } from './conversationsReducer';
-import { searchPageReducer } from './searchPageReducer';
 
 const SLICES: readonly SliceReducer[] = [
-  sessionReducer, dialogsReducer, listingsReducer, conversationsReducer, searchPageReducer,
+  sessionReducer, dialogsReducer, listingsReducer, conversationsReducer,
 ];
 
 /** The app-wide reducer: the first part that owns the action decides; unknown actions change nothing. */

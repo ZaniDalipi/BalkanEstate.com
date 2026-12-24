@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import type L from 'leaflet';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { searchPageStateNow } from './searchPageStore';
 import type { Filters } from '@/src/shared/types/models';
 import { serializeBounds } from '../mapBounds';
 import type { LocatePlace } from '../placeLookup';
@@ -39,7 +40,7 @@ export function useListingsPage({ defaults, opensOn, locate }: Options) {
     const { state } = useAppContext();
     const { isMobile, isTablet } = useSearchScreen();
     // Sent here to see one home on the map: show the map.
-    const [mobileView, setMobileView] = useState<'list' | 'map'>(() => (state.searchPageState.focusMapOnProperty ? 'map' : opensOn));
+    const [mobileView, setMobileView] = useState<'list' | 'map'>(() => (searchPageStateNow().focusMapOnProperty ? 'map' : opensOn));
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const [toast, setToast] = useState<Toast>({ show: false, message: '', type: 'success' });
     const showToast = useCallback((message: string, type: Toast['type']) => setToast({ show: true, message, type }), []);

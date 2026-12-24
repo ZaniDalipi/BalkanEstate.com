@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { updateSearchPageState, useSearchPageState } from './searchPageStore';
 import type { CountryData } from '@/src/shared/geo/countries';
 import { initialFilters, type ChatMessage, type Filters } from '@/src/shared/types/models';
 import { serializeBounds } from '../mapBounds';
@@ -28,8 +29,8 @@ interface Toast {
 /** The buy page, put together: each hook below owns one job, this only connects them. */
 export function useSearchPage() {
     const { t } = useTranslation(['search', 'common']);
-    const { state, dispatch, updateSearchPageState } = useAppContext();
-    const { mapBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
+    const { state, dispatch } = useAppContext();
+    const { mapBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = useSearchPageState();
 
     const { isMobile, isTablet } = useSearchScreen();
     const [toast, setToast] = useState<Toast>({ show: false, message: '', type: 'success' });
@@ -40,7 +41,7 @@ export function useSearchPage() {
     const [showMapHint, setShowMapHint] = useMapHint(isMobile && mobileView === 'list');
     const searchWrapperRef = useRef<HTMLDivElement>(null);
 
-    const setMapBoundsJSON = useCallback((json: string) => updateSearchPageState({ mapBoundsJSON: json }), [updateSearchPageState]);
+    const setMapBoundsJSON = useCallback((json: string) => updateSearchPageState({ mapBoundsJSON: json }), []);
     const { criteria, filters, isReady, applyFilters, typeText, showText, drawnBoundsJSON, setDrawnArea } = useSearchFilters();
     const clearDrawnArea = useCallback(() => setDrawnArea(null), [setDrawnArea]);
     const { flyToTarget, flyTo, onFlyComplete, hasExplicitFocus, showDrawHint, setShowDrawHint } = useMapTarget(criteria);
@@ -51,7 +52,7 @@ export function useSearchPage() {
         if (!searchBoxText || !isReady) return;
         showText(searchBoxText);
         updateSearchPageState({ searchBoxText: null });
-    }, [searchBoxText, isReady, showText, updateSearchPageState]);
+    }, [searchBoxText, isReady, showText]);
 
     const { reportView, ...view } = useMapView({ mapBoundsJSON, drawnBoundsJSON, setMapBoundsJSON, userLocation });
     const { mapBounds, drawnBounds, mapCentre } = view;
@@ -86,12 +87,12 @@ export function useSearchPage() {
         if (!isMobile) return;
         setShowAll(true);
         updateSearchPageState({ isFiltersOpen: false });
-    }, [resetFilters, setLocalFilters, isMobile, updateSearchPageState]);
+    }, [resetFilters, setLocalFilters, isMobile]);
 
     const handleApplyFiltersFromModal = useCallback(() => {
         search(localFilters);
         updateSearchPageState({ isFiltersOpen: false });
-    }, [search, localFilters, updateSearchPageState]);
+    }, [search, localFilters]);
 
     /** Starting a new area replaces the old one; cancelling clears it too. */
     const toggleDrawing = useCallback(() => {
@@ -115,8 +116,8 @@ export function useSearchPage() {
 
     const handleResetView = useCallback(() => flyTo({ center: [42.5, 20.5], zoom: 6 }), [flyTo]);
     const handleSearchClick = useCallback(() => handleSearch(), [handleSearch]);
-    const handleSearchModeChange = useCallback((mode: 'manual' | 'ai') => updateSearchPageState({ searchMode: mode }), [updateSearchPageState]);
-    const handleAiChatHistoryChange = useCallback((history: ChatMessage[]) => updateSearchPageState({ aiChatHistory: history }), [updateSearchPageState]);
+    const handleSearchModeChange = useCallback((mode: 'manual' | 'ai') => updateSearchPageState({ searchMode: mode }), []);
+    const handleAiChatHistoryChange = useCallback((history: ChatMessage[]) => updateSearchPageState({ aiChatHistory: history }), []);
 
     return {
         t, dispatch, updateSearchPageState,

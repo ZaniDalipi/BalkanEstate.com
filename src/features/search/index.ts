@@ -28,3 +28,5 @@ export { openSavedSearch } from './presentation/openSavedSearch';
 export { areaTarget } from './domain/frameSearch';
 export { parseBounds } from './presentation/mapBounds';
 export { lastSearchFilters, openSearch, openUnfilteredSearch } from './presentation/openSearch';
+export { initialSearchPageState } from './domain/searchPageDefaults';
+export { updateSearchPageState, useSearchPageState, searchPageStateNow, resetSearchPageState } from './presentation/hooks/searchPageStore';

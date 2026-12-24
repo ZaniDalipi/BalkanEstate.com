@@ -7,7 +7,7 @@ import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { paths } from '@/src/app/router/paths';
 import { navigate, localizePath } from '@/src/app/router/navigation';
-import { openSearch } from '@/src/features/search';
+import { openSearch, updateSearchPageState } from '@/src/features/search';
 import type { ExplorerNavigateOptions } from '@/src/features/balkan-explorer';
 
 type Focus = { lat: number; lng: number; zoom?: number } | null;
@@ -16,9 +16,7 @@ type Focus = { lat: number; lng: number; zoom?: number } | null;
 export function useHomeNavigation(searchText: () => string) {
   const { dispatch } = useAppContext();
 
-  const setSearchView = useCallback((payload: Partial<SearchPageState>) => {
-    dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload });
-  }, [dispatch]);
+  const setSearchView = useCallback((payload: Partial<SearchPageState>) => updateSearchPageState(payload), []);
 
   /**
    * Open the search page for what was typed or picked. `focus` is the

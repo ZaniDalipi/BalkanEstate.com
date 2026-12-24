@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAppContext } from '@/src/app/providers/AppContext';
+import { updateSearchPageState, useSearchPageState } from './searchPageStore';
 import { readMapView } from '@/src/features/map';
 import { normalizeCountryKey } from '@/src/shared/geo/countries';
 import type { Filters } from '@/src/shared/types/models';
@@ -12,8 +12,7 @@ const DRAW_HINT_MS = 8000;
 
 /** Where the map should fly: a handed-over position, the link's place, or a newly chosen country. */
 export function useMapTarget({ country, query }: Filters, locate: LocatePlace = locatePlace) {
-    const { state, updateSearchPageState } = useAppContext();
-    const { focusMapOnProperty } = state.searchPageState;
+    const { focusMapOnProperty } = useSearchPageState();
     const [flyToTarget, setFlyToTarget] = useState<MapTarget | null>(null);
     const [showDrawHint, setShowDrawHint] = useState(false);
     /** A position was handed over: neither a slower place lookup nor the visitor's location may replace it. */
@@ -27,7 +26,7 @@ export function useMapTarget({ country, query }: Filters, locate: LocatePlace = 
         // A city-wide view (the city pages): suggest drawing an area.
         if (zoom <= 14) setShowDrawHint(true);
         updateSearchPageState({ focusMapOnProperty: null });
-    }, [focusMapOnProperty, updateSearchPageState]);
+    }, [focusMapOnProperty]);
 
     useEffect(() => {
         if (!showDrawHint) return;

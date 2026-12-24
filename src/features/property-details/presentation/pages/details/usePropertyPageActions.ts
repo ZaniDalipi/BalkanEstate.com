@@ -7,6 +7,7 @@ import { useNotification } from '@/src/shared/hooks/useNotification';
 import { buildMapFocusTarget, resolveMapDestination } from '@/shared/map/mapDestination';
 import { paths } from '@/src/app/router/paths';
 import { navigate, goBack } from '@/src/app/router/navigation';
+import { updateSearchPageState } from '@/src/features/search';
 
 /** Wait for the scroll to the map before opening the 360° tour. */
 const TOUR_DELAY_MS = 500;
@@ -65,9 +66,9 @@ export function usePropertyPageActions(property: Property) {
    */
   const openMap = useCallback(() => {
     const focusMapOnProperty = buildMapFocusTarget(property);
-    if (focusMapOnProperty) dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload: { focusMapOnProperty } });
+    if (focusMapOnProperty) updateSearchPageState({ focusMapOnProperty });
     navigate(resolveMapDestination(property).path);
-  }, [property, dispatch]);
+  }, [property]);
 
   const open3DTour = () => {
     scrollToMap();

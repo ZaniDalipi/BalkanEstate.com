@@ -9,7 +9,7 @@ import { ShowcaseFeatureTile } from './showcase/ShowcaseFeatureTile';
 import { ShowcaseSteps } from './showcase/ShowcaseSteps';
 import { ShowcaseCmsContent } from './showcase/ShowcaseCmsContent';
 import { SHOWCASE_FEATURES, type ShowcaseAction } from './showcase/showcaseFeatures';
-import { useAppContext } from '@/src/app/providers/AppContext';
+import { updateSearchPageState } from '@/src/features/search';
 import LanguageSwitcher from '@/src/components/LanguageSwitcher';
 
 interface AppShowcaseSectionProps {
@@ -20,12 +20,11 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
   const { t } = useTranslation(['home', 'howItWorks']);
   const { content, isLoading } = useHowItWorksContent();
   const hasCMSContent = content.length > 0;
-  const { updateSearchPageState } = useAppContext();
   // Opens the page that has the feature, set up to show it (AI search open, the map showing).
   const handleFeatureClick = useCallback((action: Extract<ShowcaseAction, { kind: 'page' }>) => {
     if (action.search) updateSearchPageState(action.search);
     onNavigate(action.path);
-  }, [onNavigate, updateSearchPageState]);
+  }, [onNavigate]);
 
   const handleCMSClick = useCallback(() => {
     onNavigate('/how-it-works');

@@ -43,6 +43,8 @@ vi.mock('@/src/infrastructure/geo/osmService', () => ({ searchLocation: (...args
 vi.mock('@/src/features/search', () => ({
   findPlace: (...args: unknown[]) => findPlace(...args),
   openUnfilteredSearch: (...args: unknown[]) => openUnfilteredSearch(...args),
+  // The search page's view state moved from AppContext into the search feature.
+  updateSearchPageState: (...args: unknown[]) => updateSearchPageState(...args),
 }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));

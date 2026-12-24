@@ -1,9 +1,8 @@
 import { useCallback } from 'react';
 import type { CityMarketData } from '@/src/shared/types';
 import type { SuburbEntry } from '@/src/shared/types/suburb.types';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { searchLocation } from '@/src/infrastructure/geo/osmService';
-import { findPlace, openUnfilteredSearch } from '@/src/features/search';
+import { findPlace, openUnfilteredSearch, updateSearchPageState } from '@/src/features/search';
 import { boundsFromBoundingBox, boundsFromRing } from '../../domain/searchBounds';
 
 type CityRef = Pick<CityMarketData, 'city' | 'country'>;
@@ -13,8 +12,6 @@ type CityRef = Pick<CityMarketData, 'city' | 'country'>;
  * of its neighbourhoods.
  */
 export function useOpenCitySearch() {
-  const { updateSearchPageState } = useAppContext();
-
   /**
    * The app already holds the coordinates of every city it lists, so the map
    * opens on the tap rather than after a geocoder round trip. The geocoder is
@@ -34,7 +31,7 @@ export function useOpenCitySearch() {
       mobileView: 'map',
     });
     openUnfilteredSearch(boundsFromBoundingBox(bestResult?.boundingbox));
-  }, [updateSearchPageState]);
+  }, []);
 
   /** The neighbourhood's own centre and polygon bounds, so no geocoder call is needed. */
   const openNeighbourhood = useCallback((suburb: SuburbEntry, city: CityRef) => {
@@ -45,7 +42,7 @@ export function useOpenCitySearch() {
       mobileView: 'map',
     });
     openUnfilteredSearch(boundsFromRing(suburb.polygon.coordinates[0] ?? []));
-  }, [updateSearchPageState]);
+  }, []);
 
   return { openCity, openNeighbourhood };
 }

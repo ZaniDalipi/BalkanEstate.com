@@ -77,6 +77,10 @@ vi.mock('@/src/features/balkan-explorer/BalkanExplorerSection.lazy', () => ({
 }));
 
 import HomePage from '../presentation/pages/HomePage';
+import { searchPageStateNow, updateSearchPageState } from '@/src/features/search';
+
+/** A view state the home page's searches must replace. */
+const staleSearchView = () => updateSearchPageState({ mobileView: 'list', focusMapOnProperty: { lat: 1, lng: 1, address: 'old' } });
 
 const renderHome = async () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -122,9 +126,11 @@ describe('HomePage (characterization)', () => {
 
   it('opens the search page with the typed text', async () => {
     await renderHome();
+    staleSearchView();
     act(() => h.hero!.onSearch('Tirana'));
     expect(h.navigate).toHaveBeenCalledWith('/search?q=Tirana', { direction: 'forward' });
-    expect(h.dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'UPDATE_SEARCH_PAGE_STATE' }));
+    // The search page's view state moved from AppContext into the search feature.
+    expect(searchPageStateNow()).toMatchObject({ mobileView: 'map', focusMapOnProperty: null });
   });
 
   it('sends a rental category tile to /rentals and a sale one to /search', async () => {
@@ -158,13 +164,11 @@ describe('HomePage with the Balkan explorer', () => {
   it('opens the explorer\'s results from the link alone', async () => {
     await renderHome();
     await waitFor(() => expect(h.explorer).not.toBeNull());
+    staleSearchView();
     act(() => h.explorer!.onNavigate('/search?country=albania&city=Tirana', {
       mapFirst: true, filters: { deal: 'sale', countryKey: 'albania', city: 'Tirana', propertyType: 'any' },
     }));
-    expect(h.dispatch).toHaveBeenCalledWith({
-      type: 'UPDATE_SEARCH_PAGE_STATE',
-      payload: { mobileView: 'map', focusMapOnProperty: null },
-    });
+    expect(searchPageStateNow()).toMatchObject({ mobileView: 'map', focusMapOnProperty: null });
     expect(h.navigate).toHaveBeenLastCalledWith('/search?country=albania&city=Tirana', { direction: 'forward' });
   });
 

@@ -17,6 +17,7 @@ import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { useHintsStore } from '@/src/features/hints';
+import { updateSearchPageState } from '@/src/features/search';
 import { SoftIcon, NavPicture, type NavPictureName } from '@/src/shared/illustrations';
 
 const navLogger = createLogger('SidebarNav');
@@ -205,7 +206,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         // sidebar. The rentals view manages its own mobileView (defaults
         // to map).
         if (view === 'search') {
-            dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload: { mobileView: 'map' } });
+            updateSearchPageState({ mobileView: 'map' });
         }
 
         navigate(route.path, { direction });

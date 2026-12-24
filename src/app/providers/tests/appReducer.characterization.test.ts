@@ -179,12 +179,9 @@ describe('appReducer: conversations (characterization)', () => {
   });
 });
 
-describe('appReducer: search page and the rest (characterization)', () => {
-  it('merges the search page state', () => {
-    const s = appReducer(base(), { type: 'UPDATE_SEARCH_PAGE_STATE', payload: { isFiltersOpen: true } });
-    expect(s.searchPageState).toMatchObject({ isFiltersOpen: true, mobileView: 'map', searchMode: 'manual' });
-  });
-
+// The search page's view state moved into the search feature; its assertions
+// are in src/features/search/tests/searchPageStore.test.ts.
+describe('appReducer: the rest (characterization)', () => {
   it('leaves the state alone for an unknown action', () => {
     const s = base();
     expect(appReducer(s, { type: 'NOPE' } as unknown as Parameters<typeof appReducer>[1])).toBe(s);
@@ -194,7 +191,6 @@ describe('appReducer: search page and the rest (characterization)', () => {
     expect(initialState).toMatchObject({
       user: null, onboardingComplete: true, isAuthModalOpen: false, authModalView: 'login', properties: [],
       conversations: [], activeConversationId: null, alertDialog: null, isSessionExpiredModalOpen: false,
-      searchPageState: { mapBoundsJSON: null, mobileView: 'map', searchMode: 'manual', isAiChatModalOpen: false, isFiltersOpen: false, focusMapOnProperty: null },
     });
   });
 });

@@ -1,5 +1,5 @@
-import React, { createContext, useReducer, useContext, Dispatch, useCallback, useMemo } from 'react';
-import type { User, Property, Conversation, AppState, AppAction, Filters, Message, SearchPageState } from '../../shared/types/models';
+import React, { createContext, useReducer, useContext, Dispatch, useMemo } from 'react';
+import type { User, Property, Conversation, AppState, AppAction, Filters, Message } from '../../shared/types/models';
 import { appReducer } from './app-state/appReducer';
 import { initialState } from './app-state/initialAppState';
 import { useSessionActions, type SignupOptions } from './app-state/useSessionActions';
@@ -28,7 +28,6 @@ interface AppContextType {
   createListing: (property: Property) => Promise<Property>;
   updateListing: (property: Property) => Promise<Property>;
   updateUser: (userData: Partial<User>) => Promise<User>;
-  updateSearchPageState: (newState: Partial<SearchPageState>) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -44,14 +43,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const conversations = useConversationActions(dispatch);
   useAppRealtime(state, dispatch);
 
-  const updateSearchPageState = useCallback((newState: Partial<SearchPageState>) => {
-    dispatch({ type: 'UPDATE_SEARCH_PAGE_STATE', payload: newState });
-  }, []);
-
   // Each group of actions is memoized, so the value changes only with the state.
   const value = useMemo<AppContextType>(
-    () => ({ state, dispatch, ...session, ...listings, ...conversations, updateSearchPageState }),
-    [state, session, listings, conversations, updateSearchPageState],
+    () => ({ state, dispatch, ...session, ...listings, ...conversations }),
+    [state, session, listings, conversations],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

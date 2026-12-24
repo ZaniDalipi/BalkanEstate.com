@@ -1,18 +1,6 @@
-import type { AppState, SearchPageState } from '../../../shared/types/models';
+import type { AppState } from '../../../shared/types/models';
 import { MUNICIPALITY_DATA } from '../../../shared/geo/municipalities';
 import { hasLikelyValidSession } from '../../../infrastructure/api/tokenService';
-
-export const initialSearchPageState: SearchPageState = {
-  mapBoundsJSON: null,
-  // Mobile/tablet defaults to the map view so the first thing users see is the
-  // map (e.g. when navigating in from the sidebar). They can toggle to List.
-  mobileView: 'map',
-  searchMode: 'manual',
-  aiChatHistory: [{ sender: 'ai', text: "Hello! Welcome to Balkan Estate. How can I help you find a property today?" }],
-  isAiChatModalOpen: false,
-  isFiltersOpen: false,
-  focusMapOnProperty: null,
-};
 
 // Show the FullScreenLoader immediately when the backend has redirected back to
 // /auth/callback with an access token. Without this, the main layout flashes for
@@ -48,7 +36,6 @@ export const initialState: AppState = {
   pendingProperty: null,
   pendingSubscription: null,
   pendingAgencyData: null,
-  searchPageState: initialSearchPageState,
   activeDiscount: null,
   isListingLimitWarningOpen: false,
   isDiscountGameOpen: false,
