@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Property } from '@/types';
-import { generatePropertySlug } from '@/utils/slug';
+import type { Property } from '@/src/shared/types/models';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

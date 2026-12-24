@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { SalesStats } from '../../../../domain/agencyStats';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';

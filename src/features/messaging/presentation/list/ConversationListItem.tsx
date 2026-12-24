@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Conversation } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { markConversationRead } from '../../data/conversationApi';
 import { isBuyerIn, rowStatus } from '../../domain/participants';

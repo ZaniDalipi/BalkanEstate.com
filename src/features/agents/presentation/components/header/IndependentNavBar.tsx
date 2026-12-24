@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeftIcon, HeartIcon, PencilIcon, ShareIcon } from '@/constants';
+import { ArrowLeftIcon, HeartIcon, PencilIcon, ShareIcon } from '@/src/shared/icons';
 import { NotificationCenter } from '@/src/features/notifications';
 import AccountButton from './AccountButton';
 import { useHeaderNav } from './useHeaderNav';

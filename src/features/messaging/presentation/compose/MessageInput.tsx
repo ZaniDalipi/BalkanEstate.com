@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PaperAirplaneIcon, PhotoIcon, XMarkIcon } from '@/constants';
+import { PaperAirplaneIcon, PhotoIcon, XMarkIcon } from '@/src/shared/icons';
 import { convertToUploadableImage, isHeicFile } from '@/src/shared/utils/imageConversion';
 
 interface MessageInputProps {

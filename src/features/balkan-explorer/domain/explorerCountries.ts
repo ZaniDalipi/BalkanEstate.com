@@ -1,4 +1,4 @@
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import type { ExplorerCountry } from './explorerTypes';
 
 /** Regional-indicator flag for an ISO code (XK renders as Kosovo's flag). */

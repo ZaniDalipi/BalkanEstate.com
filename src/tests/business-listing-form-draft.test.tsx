@@ -9,7 +9,7 @@ import { formDraftKey, readFormDraft, writeFormDraft } from '../shared/utils/for
 
 const createListing = vi.fn();
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: { id: 'u1', email: 'me@example.com', phone: '' } }, dispatch: vi.fn() }),
 }));
 

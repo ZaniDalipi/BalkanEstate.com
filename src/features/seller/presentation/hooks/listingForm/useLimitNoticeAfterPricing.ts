@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef } from 'react';
 import type { TFunction } from 'i18next';
-import type { Property, User } from '@/types';
+import type { Property, User } from '@/src/shared/types/models';
 import { PLAN_LISTING_LIMITS } from '@/shared/utils/subscriptionHelpers';
 import type { SubscriptionPlan } from '@/shared/types/user.types';
 

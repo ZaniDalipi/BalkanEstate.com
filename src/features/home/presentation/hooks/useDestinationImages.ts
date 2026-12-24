@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getCityImageUrl, optimizeImageUrl } from '@/config/mediaConfig';
+import { getCityImageUrl, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { VillaDestination } from '../../domain/villaDestinations';
 
 /**

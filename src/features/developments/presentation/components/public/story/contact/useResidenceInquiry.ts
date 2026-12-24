@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { sendResidenceInquiry } from '../../../../../data/developmentsApi';
 import { useApiErrorText } from '../../../../hooks/useApiErrorText';
 import type { ResidenceInquiryPayload } from '../../../../../domain/types';

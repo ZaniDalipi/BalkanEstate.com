@@ -1,4 +1,4 @@
-import type { AiSearchQuery, ChatMessage, Filters, Property } from '@/types';
+import type { AiSearchQuery, ChatMessage, Filters, Property } from '@/src/shared/types/models';
 import type { OutOfAreaKind } from '../../../domain/outOfArea';
 import type { Suggestion } from '../../../domain/suggestion';
 

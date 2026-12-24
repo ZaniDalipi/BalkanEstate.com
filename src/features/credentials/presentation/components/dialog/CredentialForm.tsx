@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExclamationTriangleIcon } from '@/constants';
+import { ExclamationTriangleIcon } from '@/src/shared/icons';
 import type { CredentialEditor } from '../../hooks/useCredentialEditor';
 import TypePicker from './TypePicker';
 import FormField from './FormField';

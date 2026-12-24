@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { navigate } from '@/src/app/router/navigation';
 
 import { useTranslation } from 'react-i18next';

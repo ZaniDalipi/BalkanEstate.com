@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/src/shared/components/classic/Modal';
-import { useAppContext } from '@/context/AppContext';
-import { UserRole } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { UserRole } from '@/src/shared/types/models';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';

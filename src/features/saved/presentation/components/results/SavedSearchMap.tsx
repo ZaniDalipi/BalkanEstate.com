@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { LazyMap as MapComponent } from '@/src/features/map';
 import { areaTarget, parseBounds } from '@/src/features/search';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const nothing = () => {};
 

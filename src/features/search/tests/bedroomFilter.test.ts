@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { initialFilters } from '@/types';
-import { applyFilterChange, bedroomOptionLabel, bedsWithinRange } from '@/utils/bedroomFilter';
+import { initialFilters } from '@/src/shared/types/models';
+import { applyFilterChange, bedroomOptionLabel, bedsWithinRange } from '@/src/shared/property/bedroomFilter';
 
 describe('bedroomOptionLabel', () => {
     it('reads "2" for exactly two, "2–3" for a range and "2+" otherwise', () => {
@@ -34,14 +34,14 @@ describe('applyFilterChange', () => {
 
 describe('applyFilterPatch', () => {
     it('changes several fields in one go, so a price range is one search', async () => {
-        const { applyFilterPatch } = await import('@/utils/bedroomFilter');
+        const { applyFilterPatch } = await import('@/src/shared/property/bedroomFilter');
         const next = applyFilterPatch({ ...initialFilters, minPrice: 5 }, { minPrice: 100_000, maxPrice: 300_000 });
         expect(next.minPrice).toBe(100_000);
         expect(next.maxPrice).toBe(300_000);
     });
 
     it('keeps the rule that a hand-picked bedroom count drops any maximum', async () => {
-        const { applyFilterPatch } = await import('@/utils/bedroomFilter');
+        const { applyFilterPatch } = await import('@/src/shared/property/bedroomFilter');
         expect(applyFilterPatch({ ...initialFilters, beds: 2, maxBeds: 3 }, { beds: 1 }).maxBeds).toBeNull();
     });
 });

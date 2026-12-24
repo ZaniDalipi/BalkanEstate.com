@@ -8,7 +8,7 @@ import { paths } from '@/src/app/router/paths';
 import {
     SEARCH_LIST_PANEL_ID, splitListPanelClass, useFilterShimmer, useListChromeFold, useListPages, useSplitPanels,
 } from '@/src/features/search';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { lowestListedPrice } from '../../domain/villaSearch';
 import { villaFilterCount } from '../../domain/villaFilterCount';
 import { useVillaCollection } from '../flows/useVillaCollection';

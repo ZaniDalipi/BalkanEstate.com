@@ -1,7 +1,7 @@
 import React from 'react';
 import { replacePlaceholders, translateAndReplacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import { Animated } from '@/src/components/ui/Animations';
-import { CheckIcon } from '@/constants';
+import { CheckIcon } from '@/src/shared/icons';
 import { formatLimit } from '../../../domain/pricingFormat';
 import { discounted } from '../../../domain/gameDiscount';
 import PlanPrice from './PlanPrice';

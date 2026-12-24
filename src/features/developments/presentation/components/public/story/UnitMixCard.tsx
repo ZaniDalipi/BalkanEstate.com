@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, LayoutGrid } from 'lucide-react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { UnitMixRow } from '../../../../domain/residenceStory';
 import { formatArea, formatNumber, formatPrice } from '../../../../domain/format';
 

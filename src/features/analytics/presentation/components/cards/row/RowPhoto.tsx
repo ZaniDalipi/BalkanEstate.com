@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import { notLiveStatus } from '../../../../domain/analyticsFormat';
 
 const MEDALS: SoftIconName[] = ['medal1', 'medal2', 'medal3'];

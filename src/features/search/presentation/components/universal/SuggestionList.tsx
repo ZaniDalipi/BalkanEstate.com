@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ClockIcon, GlobeAltIcon, HomeIcon, MapPinIcon, SearchIcon, XMarkIcon } from '@/constants';
+import { ClockIcon, GlobeAltIcon, HomeIcon, MapPinIcon, SearchIcon, XMarkIcon } from '@/src/shared/icons';
 import { splitHighlights } from '@/shared/search';
 import type { Suggestion, SuggestionGroup } from '../../../domain/suggestion';
 

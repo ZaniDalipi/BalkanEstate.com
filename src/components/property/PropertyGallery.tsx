@@ -4,16 +4,16 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Property, PropertyImageTag } from '../../../types';
+import { Property, PropertyImageTag } from '../../shared/types/models';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   BuildingOfficeIcon,
-} from '../../../constants';
-import { optimizeImageUrl, imageSrcSet, getPropertyImagePlaceholder } from '../../../config/mediaConfig';
+} from '../../shared/icons';
+import { optimizeImageUrl, imageSrcSet, getPropertyImagePlaceholder } from '../../infrastructure/media/mediaConfig';
 import PhotoSpotMarker, { PHOTO_SPOT_SIZE } from './PhotoSpotMarker';
 import { getFloorPlans, spotFloor } from '@/shared/utils/floorplans';
-import { getGallerySources, warmGallery, shouldCoverFrame, GALLERY_QUALITY } from '../../../config/galleryImages';
+import { getGallerySources, warmGallery, shouldCoverFrame, GALLERY_QUALITY } from '../../infrastructure/media/galleryImages';
 import { Slot as AdSlot } from '@/src/features/promo';
 import { LiquidGlassSwitch } from '../ui/LiquidGlassSwitch';
 import { useMediaQuery } from '@/src/hooks/useMediaQuery';

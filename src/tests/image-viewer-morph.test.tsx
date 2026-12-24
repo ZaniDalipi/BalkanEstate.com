@@ -12,7 +12,7 @@ import { render, cleanup, waitFor, fireEvent, screen } from '@testing-library/re
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (_key: string, fallback?: string) => fallback ?? _key }),
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: true, currentUser: { id: 'u1' } }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/features/messaging', async (orig) => ({

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ALL_PHONE_COUNTRY_CODES, formatPhoneNumber } from '@/constants/phoneCountryCodes';
+import { ALL_PHONE_COUNTRY_CODES, formatPhoneNumber } from '@/src/shared/constants/phoneCountryCodes';
 import { checkPasswordRequirements, meetsAllRequirements, type PasswordRequirements } from '../../domain/passwordRules';
 import { validateEmail, validatePassword, validatePhone, phoneDigits, type Translate } from '../../domain/authValidation';
 import { usePhoneCountryCode } from './usePhoneCountryCode';

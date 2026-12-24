@@ -58,7 +58,7 @@ export interface ChatMessage {
 }
 
 // One definition, shared with the root types: see `AiSearchQuery` there.
-export type { AiSearchQuery } from '../../../types';
+export type { AiSearchQuery } from './models';
 
 export interface SearchPageState {
   /** A place to show in the search box without searching for its name; read once. */

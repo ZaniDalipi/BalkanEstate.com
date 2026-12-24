@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { NewsItem } from '../../hooks/useRealEstateNews';
 import { CATEGORY_COLORS, COUNTRY_FLAGS } from './newsStyles';

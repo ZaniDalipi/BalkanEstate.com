@@ -7,7 +7,7 @@ import { ClaimSuperAdminCard } from '../presentation/components/roles/ClaimSuper
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const ctx = vi.hoisted(() => ({ role: 'admin', dispatch: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: { id: 'me', role: ctx.role } }, dispatch: ctx.dispatch }),
 }));
 

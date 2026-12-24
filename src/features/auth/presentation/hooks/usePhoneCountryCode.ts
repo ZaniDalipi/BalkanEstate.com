@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getDefaultPhoneCountryCode } from '@/constants/phoneCountryCodes';
+import { getDefaultPhoneCountryCode } from '@/src/shared/constants/phoneCountryCodes';
 
 /**
  * The phone country code for sign-up: guessed from the visitor's location each

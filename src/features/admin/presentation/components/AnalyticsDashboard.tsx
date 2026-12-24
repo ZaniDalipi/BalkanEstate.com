@@ -4,7 +4,7 @@ import {
   ChartBarIcon,
   ArrowTrendingUpIcon,
   ArrowTrendingDownIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { useAdminStats, usePendingLicenseAgents } from '../hooks/useAdminStats';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';

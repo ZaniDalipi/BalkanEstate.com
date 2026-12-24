@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { initialFilters, type AiSearchQuery, type Property } from '@/types';
-import { filterProperties } from '@/utils/propertyUtils';
+import { initialFilters, type AiSearchQuery, type Property } from '@/src/shared/types/models';
+import { filterProperties } from '@/src/shared/property/propertyUtils';
 import { aiQueryToFilters } from '../../../domain/aiQueryToFilters';
 import { useFeatureMatches } from '../useFeatureMatches';
 

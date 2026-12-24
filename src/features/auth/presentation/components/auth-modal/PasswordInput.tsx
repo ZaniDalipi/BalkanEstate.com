@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EyeIcon } from '@/constants';
+import { EyeIcon } from '@/src/shared/icons';
 import { EyeSlashIcon } from './authModalIcons';
 import { glassInputClasses } from './authInputStyles';
 

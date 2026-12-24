@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agent } from '@/types';
-import { UsersIcon } from '@/constants';
+import type { Agent } from '@/src/shared/types/models';
+import { UsersIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import CardSkeletons from './CardSkeletons';

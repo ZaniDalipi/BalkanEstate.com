@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { PropertyCard } from '@/src/features/property-details';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 // Animated property card — staggered fly-in entrance (matches buy page)
 const AnimatedRentalCard = memo<{

@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { User, UserRole } from '@/types';
+import { User, UserRole } from '@/src/shared/types/models';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { isRegisteredAgent, roleAllowance } from '../../domain/roleAllowance';
 import RoleCard from './roleSelector/RoleCard';

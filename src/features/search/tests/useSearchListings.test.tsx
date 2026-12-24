@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 import { useSearchListings } from '../presentation/hooks/useSearchListings';
 
 interface Asked { url: URL; signal?: AbortSignal }

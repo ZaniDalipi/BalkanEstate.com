@@ -1,4 +1,4 @@
-import type { Filters } from '../types';
+import type { Filters } from '../types/models';
 
 /**
  * What to ask the server's feature check (GET /properties/feature-matches)

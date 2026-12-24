@@ -54,7 +54,7 @@ vi.mock('leaflet', () => {
   return { default: L, ...L };
 });
 
-vi.mock('@/services/osmService', () => ({
+vi.mock('@/src/infrastructure/geo/osmService', () => ({
   reverseGeocode: vi.fn().mockResolvedValue({ display_name: 'Крани, Општина Ресен, Северна Македонија' }),
 }));
 

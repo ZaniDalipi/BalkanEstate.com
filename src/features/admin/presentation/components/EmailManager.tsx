@@ -9,7 +9,7 @@ import {
   CheckCircleIcon,
   XCircleIcon,
   ChevronDownIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useEmailManager } from '../hooks/useEmailManager';
 import { EditEmailModal } from './email/EditEmailModal';

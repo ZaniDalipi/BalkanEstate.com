@@ -5,7 +5,7 @@ import {
   CheckIcon,
   ArchiveBoxIcon,
   TrashIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Inquiry } from '../hooks/useInquiryManager';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';

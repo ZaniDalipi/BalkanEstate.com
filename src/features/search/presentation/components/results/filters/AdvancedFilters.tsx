@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { EnergyRating, Filters, FurnishingStatus, HeatingType, Orientation, PropertyCondition, ViewType } from '@/types';
+import type { EnergyRating, Filters, FurnishingStatus, HeatingType, Orientation, PropertyCondition, ViewType } from '@/src/shared/types/models';
 import {
   CONDITION_OPTIONS, CONSTRUCTION_OPTIONS, ENERGY_OPTIONS, FURNISHING_OPTIONS, HEATING_OPTIONS, ORIENTATION_OPTIONS, VIEW_OPTIONS,
 } from '../../../../domain/filterOptions';

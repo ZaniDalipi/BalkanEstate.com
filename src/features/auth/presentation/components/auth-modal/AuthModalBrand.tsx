@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LogoIcon } from '@/constants';
+import { LogoIcon } from '@/src/shared/icons';
 import type { AuthView } from '../../hooks/useAuthFields';
 
 /**

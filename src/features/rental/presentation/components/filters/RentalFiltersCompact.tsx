@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import type { RentalFilterFields } from '../../hooks/useRentalFilterFields';
 import RentalFilterField, { RENTAL_SELECT } from './RentalFilterField';
 import RentPriceInput from './RentPriceInput';

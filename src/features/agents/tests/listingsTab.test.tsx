@@ -2,7 +2,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import ListingsTab from '@/src/features/agents/presentation/components/tabs/listings/ListingsTab';
 
 vi.mock('@/src/features/property-details', () => ({

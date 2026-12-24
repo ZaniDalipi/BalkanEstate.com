@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LogoIcon, FacebookIcon, WhatsappIcon, InstagramIcon, TikTokIcon } from '../../../../../constants';
+import { LogoIcon, FacebookIcon, WhatsappIcon, InstagramIcon, TikTokIcon } from '../../../icons';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 
 const SOCIAL_LINKS = [

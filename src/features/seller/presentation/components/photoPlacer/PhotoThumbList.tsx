@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckIcon } from '@/constants';
+import { CheckIcon } from '@/src/shared/icons';
 import type { Spots } from '@/src/features/seller/domain/photoPlacer';
 import { useKeepSelectedVisible } from '../../hooks/photoPlacer/useKeepSelectedVisible';
 import { PLACER_NS, photoSrc } from './placerStyles';

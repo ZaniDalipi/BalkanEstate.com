@@ -10,7 +10,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ArrowPathIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { usePropertyManager, getPropertyImage } from '../hooks/usePropertyManager';
 import { PropertyViewModal, PropertyEditModal } from './PropertyManagerDetail';

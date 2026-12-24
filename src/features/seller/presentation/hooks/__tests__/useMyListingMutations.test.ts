@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { useMyListingMutations } from '../useMyListingMutations';
 
 const api = vi.hoisted(() => ({
@@ -13,7 +13,7 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock('@/src/features/properties', async (orig) => ({ ...(await orig<object>()), ...api }));
 const dispatch = vi.hoisted(() => vi.fn());
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: { subscription: { tier: 'free', agentCount: 0 } } }, dispatch }),
 }));
 

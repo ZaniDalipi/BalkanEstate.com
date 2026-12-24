@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { LICENSE_COUNTRIES, type LicenseSubmission } from '@/src/features/credentials';
 
 const FIELD = 'w-full px-3 py-2.5 border border-blue-200 rounded-xl text-sm bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all';

@@ -1,13 +1,13 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import SellerAvatar from '@/shared/components/property/SellerAvatar';
 import { getSellerDisplayName } from '@/src/shared/utils/seller';
-import { formatPrice } from '@/utils/currency';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { generatePropertySlug } from '@/utils/slug';
+import { formatPrice } from '@/src/shared/utils/currency';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { paths } from '@/src/app/router/paths';
 import { navigate } from '@/src/app/router/navigation';
 import type { SellerPreview } from './useSellerPreview';

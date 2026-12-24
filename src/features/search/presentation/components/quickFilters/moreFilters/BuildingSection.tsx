@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { EnergyRating, Filters, FurnishingStatus, HeatingType, Orientation, PropertyCondition } from '@/types';
+import type { EnergyRating, Filters, FurnishingStatus, HeatingType, Orientation, PropertyCondition } from '@/src/shared/types/models';
 import { ORIENTATION_OPTIONS } from '../../../../domain/orientationOptions';
 import FilterSelect from './FilterSelect';
 import RangeFields from './RangeFields';

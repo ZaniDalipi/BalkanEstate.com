@@ -3,7 +3,7 @@ import { matchRoutes } from 'react-router-dom';
 import type { RouteHandle } from '@/src/app/router/useRouteView';
 
 // The route table only needs its shape here — nothing is rendered.
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: vi.fn() }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: vi.fn() }) }));
 vi.mock('@sentry/react', () => ({
     ErrorBoundary: ({ children }: { children?: unknown }) => children,
     withProfiler: <T,>(c: T) => c,

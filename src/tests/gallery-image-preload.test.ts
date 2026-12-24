@@ -11,7 +11,7 @@
  */
 
 import { API_URL } from '../infrastructure/api/config';
-import { snapImageWidth } from '../../config/mediaConfig';
+import { snapImageWidth } from '../infrastructure/media/mediaConfig';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   getGallerySources,
@@ -20,7 +20,7 @@ import {
   GALLERY_WIDTHS,
   GALLERY_SIZES,
   VIEWER_SIZES,
-} from '@/config/galleryImages';
+} from '@/src/infrastructure/media/galleryImages';
 
 const CLOUDINARY = 'https://media.test/listing/photo/original.jpg';
 

@@ -10,7 +10,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 // Stable like the real `t`: the form re-checks flagged fields whenever `t` changes.
 const translation = { t: (key: string) => key, i18n: { language: 'en' } };
@@ -21,7 +21,7 @@ vi.mock('react-i18next', () => ({
 
 const generateDescriptionFromImages = vi.fn();
 const calculatePropertyDistances = vi.fn();
-vi.mock('@/services/geminiService', () => ({
+vi.mock('@/src/infrastructure/ai/geminiService', () => ({
     generateDescriptionFromImages: (...a: unknown[]) => generateDescriptionFromImages(...a),
     calculatePropertyDistances: (...a: unknown[]) => calculatePropertyDistances(...a),
 }));
@@ -48,11 +48,11 @@ const baseUser = {
     subscription: { tier: 'free', listingsLimit: 3, activeListingsCount: 0 },
 };
 const appState: Record<string, unknown> = {};
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
     useAppContext: () => ({ state: appState, dispatch, updateUser, createListing, updateListing }),
 }));
 const alerts = { showError: vi.fn(), showWarning: vi.fn(), showSuccess: vi.fn(), showInfo: vi.fn(), closeAlert: vi.fn() };
-vi.mock('@/context/AlertContext', () => ({ useAlert: () => alerts }));
+vi.mock('@/src/app/providers/AlertContext', () => ({ useAlert: () => alerts }));
 
 const { useListingForm } = await import('@/src/features/seller/presentation/hooks/useListingForm');
 

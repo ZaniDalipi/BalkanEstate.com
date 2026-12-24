@@ -1,5 +1,5 @@
 import React from 'react';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import { SelectableCadastreLayer } from './SelectableCadastreLayer';
 import HeatMapLayer from './HeatMapLayer';
 import Buildings3DLayer from './Buildings3DLayer';

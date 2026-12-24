@@ -8,7 +8,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent, act, within } from '@testing-library/react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 vi.mock('react-i18next', () => {
     const t = (key: string, fallback?: unknown, opts?: Record<string, unknown>) => {
@@ -70,7 +70,7 @@ const navigate = vi.fn();
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (...a: unknown[]) => navigate(...a), goBack: vi.fn() }));
 vi.mock('@/src/app/router/useRouteView', () => ({ useRouteView: () => ({ view: 'account' }) }));
 const appState = { currentUser: { id: 'u1', role: 'private_seller' as string, agencyName: undefined as string | undefined, agencyId: undefined as string | undefined } };
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: appState }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: appState }) }));
 
 const { default: MyListings } = await import('@/src/features/seller/presentation/components/MyListings');
 

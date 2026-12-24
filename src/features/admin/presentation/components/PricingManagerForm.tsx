@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ShieldCheckIcon, XMarkIcon } from '@/constants';
+import { ShieldCheckIcon, XMarkIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { PricingFormProps } from './pricing-form/pricingFormProps';
 import ProductBasicsSection from './pricing-form/ProductBasicsSection';

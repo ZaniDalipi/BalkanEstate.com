@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agent } from '@/types';
-import { ChatBubbleBottomCenterTextIcon } from '@/constants';
+import type { Agent } from '@/src/shared/types/models';
+import { ChatBubbleBottomCenterTextIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import MessengerLinks from './MessengerLinks';
 

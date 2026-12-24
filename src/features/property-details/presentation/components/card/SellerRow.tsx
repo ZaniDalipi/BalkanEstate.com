@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Seller } from '@/src/shared/types';
-import { optimizeImageUrl, retryWithOriginalImage } from '@/config/mediaConfig';
+import { optimizeImageUrl, retryWithOriginalImage } from '@/src/infrastructure/media/mediaConfig';
 import { getSellerDisplayName, getSellerRoleLabel } from '@/shared/utils/seller';
 import SellerAvatar from '@/shared/components/property/SellerAvatar';
 import { SoftIcon } from '@/src/shared/illustrations';

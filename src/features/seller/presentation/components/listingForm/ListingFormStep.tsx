@@ -3,7 +3,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ManageOpenHouses, OpenHouseDraftFields } from '@/src/features/open-houses';
 import { AuctionFields } from '@/src/features/auctions';
-import { getCurrencySymbol } from '@/utils/currency';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
 import { fieldAnchorId } from '../../../domain/listingValidation';
 import ListingFormFields from '../ListingFormFields';
 import ListingPropertyFeatures from '../ListingPropertyFeatures';

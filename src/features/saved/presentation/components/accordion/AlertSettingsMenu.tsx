@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BellDotIcon } from 'lucide-react';
-import { BellIcon } from '@/constants';
+import { BellIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { AlertFrequency } from '../../hooks/useSavedSearchActions';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { agencyCheckout, agencyPrice, offerCheckout, promotionCheckout, promotionPrice } from '../../domain/promotionPricing';
 import { offerFromSearch } from '../../domain/pricingFormat';
 import type { AgencyDuration, PromoDuration, PromoTier, PromotionPlan, SelectedPlan, UserListing } from '../../domain/pricingTypes';

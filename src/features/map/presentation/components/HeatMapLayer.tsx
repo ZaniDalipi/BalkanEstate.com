@@ -5,7 +5,7 @@ import React, { useEffect, useMemo } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet.heat';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 
 // Extend Leaflet types for heat layer
 declare module 'leaflet' {

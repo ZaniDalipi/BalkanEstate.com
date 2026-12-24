@@ -10,7 +10,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { TYPE_ATTRIBUTES } from '@/shared/property/typeAttributes';
 import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const shop = {
     id: 'shop-1', title: 'A shop', price: 120000, imageUrl: 'https://x/y.jpg',

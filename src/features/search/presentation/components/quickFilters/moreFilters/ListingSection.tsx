@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters, SellerType } from '@/types';
+import type { Filters, SellerType } from '@/src/shared/types/models';
 import { choiceClass } from '../quickFilterStyles';
 import FilterCheckbox from './FilterCheckbox';
 import FilterSelect from './FilterSelect';

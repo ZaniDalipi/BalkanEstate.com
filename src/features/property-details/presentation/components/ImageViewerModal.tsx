@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
-import { getGallerySources, warmGallery, VIEWER_SIZES } from '@/config/galleryImages';
-import { useAppContext } from '@/context/AppContext';
+import { getGallerySources, warmGallery, VIEWER_SIZES } from '@/src/infrastructure/media/galleryImages';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useZoomPan } from './image-viewer/useZoomPan';
 import { useAnnotationCanvas } from './image-viewer/useAnnotationCanvas';
 import { useSendToChat } from './image-viewer/useSendToChat';

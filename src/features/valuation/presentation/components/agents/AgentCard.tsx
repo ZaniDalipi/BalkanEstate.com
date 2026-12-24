@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { AgentRecommendation } from '../../../domain/valuationV2Types';
 import { reasonText } from './reasonText';
 

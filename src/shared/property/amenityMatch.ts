@@ -1,4 +1,4 @@
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 /**
  * Amenity filters. An amenity is one requirement that may be written several

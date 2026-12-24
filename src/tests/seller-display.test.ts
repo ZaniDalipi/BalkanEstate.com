@@ -10,7 +10,7 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import type { Seller } from '@/types';
+import type { Seller } from '@/src/shared/types/models';
 import {
   getSellerDisplayName,
   getSellerRoleLabel,

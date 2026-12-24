@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import type { ValuationV2 } from '../../../domain/valuationV2Types';
 import { useAgentRecommendations, useValuationAlert } from '../../hooks/useValuationV2';
 import { useValuationAnalytics } from '../../hooks/useValuationAnalytics';

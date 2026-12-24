@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useToggleSavedHome } from '@/src/features/saved';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { buildMapFocusTarget, resolveMapDestination } from '@/shared/map/mapDestination';

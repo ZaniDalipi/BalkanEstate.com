@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { searchLocation } from '@/services/osmService';
-import type { NominatimResult } from '@/types';
+import { searchLocation } from '@/src/infrastructure/geo/osmService';
+import type { NominatimResult } from '@/src/shared/types/models';
 import { canonicalPlaceName, formatGeocodedPlace } from '@/shared/geo';
 import type { PickedPlace } from '../../domain/valuationForm';
 

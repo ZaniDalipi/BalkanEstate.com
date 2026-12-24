@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { TrashIcon, PencilIcon, CheckCircleIcon, XMarkIcon } from '@/constants';
+import { TrashIcon, PencilIcon, CheckCircleIcon, XMarkIcon } from '@/src/shared/icons';
 import type { useSavedSearchActions } from '../../hooks/useSavedSearchActions';
 import AlertSettingsMenu from './AlertSettingsMenu';
 

@@ -38,7 +38,7 @@ const h = vi.hoisted(() => ({
   success: vi.fn(async () => undefined),
 }));
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { currentUser: h.user, isAuthenticated: !!h.user, isAuthenticating: false },
     dispatch: h.dispatch, updateUser: h.updateUser, logout: h.logout,

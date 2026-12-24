@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon } from '@/constants';
+import { ArrowPathIcon } from '@/src/shared/icons';
 import { searchDockMotion } from './tabMotion';
 import { useDockHeight } from './useDockHeight';
 

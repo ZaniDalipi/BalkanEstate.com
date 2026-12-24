@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property, User } from '@/src/shared/types';
-import { ArrowLeftIcon } from '@/constants';
+import { ArrowLeftIcon } from '@/src/shared/icons';
 import { Breadcrumbs, generatePropertyBreadcrumbs } from '@/src/components/seo';
 import { useFastTap } from '@/src/shared/interaction/useFastTap';
 import { useBreadcrumbCollapse } from './useBreadcrumbCollapse';

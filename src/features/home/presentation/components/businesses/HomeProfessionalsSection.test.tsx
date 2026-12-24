@@ -13,7 +13,7 @@ const h = vi.hoisted(() => ({
 vi.mock('@/src/features/business-directory/presentation/hooks/useBusinessListings', () => ({
   useBusinessListings: (filters: unknown) => { h.filters = filters; return h.state; },
 }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: h.user }, dispatch: h.dispatch }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: h.user }, dispatch: h.dispatch }) }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (...a: unknown[]) => h.navigate(...a), localizePath: (p: string) => `/en${p}` }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string, fallback?: string) => (typeof fallback === 'string' ? fallback : key) }),

@@ -1,14 +1,14 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useRealtimeProperties } from '@/src/features/properties';
-import type { Property } from '@/types';
-import { HeartIcon } from '@/constants';
+import type { Property } from '@/src/shared/types/models';
+import { HeartIcon } from '@/src/shared/icons';
 import { ComparisonBar, ComparisonModal } from '@/src/features/comparison';
 import Toast from '@/src/shared/components/classic/Toast';
 import { FeaturedAgencies } from '@/src/features/agencies';
 import Footer from '@/src/shared/components/layout/Footer';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import SavedItemsHeroBanner from '@/src/features/saved/presentation/components/SavedItemsHeroBanner';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

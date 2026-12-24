@@ -7,14 +7,14 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const h = vi.hoisted(() => ({
   navigate: vi.fn(), dispatch: vi.fn(), toggle: vi.fn(), remember: vi.fn(),
   auth: false, saved: false,
 }));
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: h.auth, currentUser: null }, dispatch: h.dispatch }),
 }));
 vi.mock('@/src/features/saved', () => ({

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
-import { formatPrice } from '@/utils/currency';
+import type { Property } from '@/src/shared/types/models';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 
 const GLASS_PANEL: React.CSSProperties = {

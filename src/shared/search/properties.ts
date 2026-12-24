@@ -17,7 +17,7 @@
  *     otherwise "3" and "300k" are searched for in street names.
  */
 
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { foldText } from './text';
 import { matchTerm } from './match';
 import { parseSearchQuery, type ParsedQuery } from './parseQuery';

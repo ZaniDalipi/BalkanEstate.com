@@ -3,7 +3,7 @@ import L from 'leaflet';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 import { serializeBounds } from '../presentation/mapBounds';
 import { useSearchResults } from '../presentation/hooks/useSearchResults';
 

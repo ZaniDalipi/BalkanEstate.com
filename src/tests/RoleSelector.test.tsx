@@ -7,10 +7,10 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import RoleSelector from '../features/seller/presentation/components/RoleSelector';
-import { User, UserRole } from '@/types';
+import { User, UserRole } from '@/src/shared/types/models';
 
 // Mock AppContext so RoleSelector can access dispatch without a full AppProvider
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     dispatch: vi.fn(),
     state: {},

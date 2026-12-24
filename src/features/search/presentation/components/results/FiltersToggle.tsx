@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDownIcon } from '@/constants';
+import { ChevronDownIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 /** Folds the desktop filter panel; while folded, a badge counts the basic filters set. */

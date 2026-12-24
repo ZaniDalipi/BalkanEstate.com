@@ -1,5 +1,5 @@
 import type L from 'leaflet';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { outOfAreaFallback, type OutOfAreaKind } from '../domain/outOfArea';
 
 export interface ListInView {

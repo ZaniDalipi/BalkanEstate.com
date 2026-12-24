@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useRealtimeProperties, useProperty } from '@/src/features/properties';
 import { useTrackView } from '@/src/features/analytics';
 import { useRecentlyViewed } from '@/src/hooks/useRecentlyViewed';

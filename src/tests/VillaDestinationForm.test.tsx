@@ -12,7 +12,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import VillaDestinationForm from '../features/admin/presentation/components/VillaDestinationForm';
 import { emptyDraft, type DestinationDraft } from '../features/admin/domain/villaDestinationDraft';
-import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/config/seededCityImages';
+import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/src/infrastructure/media/seededCityImages';
 
 vi.mock('@/src/infrastructure/api/httpClient', () => ({
     uploadRequest: vi.fn().mockResolvedValue({ url: 'https://example.com/a.jpg', publicId: 'a' }),

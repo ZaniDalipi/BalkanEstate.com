@@ -16,7 +16,7 @@
 
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import L from 'leaflet';
 import { isDrawnArea } from '../dom/drawTip';
 import { pixelToLatLng } from '../../domain/pixelToLatLng';
@@ -32,7 +32,7 @@ import type { MapCluster } from '@/src/shared/geo/mapCluster';
 import { useServerClusters } from '../hooks/useServerClusters';
 import { runInChunks } from '../dom/chunkedWork';
 import { nextMarkerArea, isInArea, type Area } from '../../domain/markerArea';
-import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM } from '@/config/cadastreLayers';
+import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM } from '@/src/shared/map/cadastreLayers';
 import { SaveMeasurementUseCase, GetMeasurementsUseCase } from '../../domain/measurement/usecases';
 import { measurementRepository } from '../../data/measurement/measurementRepository';
 import { MeasurementLimitExceededError, InvalidMeasurementError } from '../../domain/measurement/measurementRepositoryContract';

@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { getCountryCities, getCountryCityNames, findCountryCentre } from '../shared/geo';
 import { buildCityPickerOptions } from '../features/admin/domain/cityShowcaseOptions';
 

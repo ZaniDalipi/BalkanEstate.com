@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AiSearchQuery } from '@/types';
+import type { AiSearchQuery } from '@/src/shared/types/models';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { priceRangeLabel, propertyTypeIcon } from '../../../../domain/aiAssistant';
 

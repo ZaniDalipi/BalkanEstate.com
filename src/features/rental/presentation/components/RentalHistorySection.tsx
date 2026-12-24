@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { useRentalHistory } from '../hooks/history/useRentalHistory';
 import HistoryHeader from './history/HistoryHeader';
 import HistorySummary from './history/HistorySummary';

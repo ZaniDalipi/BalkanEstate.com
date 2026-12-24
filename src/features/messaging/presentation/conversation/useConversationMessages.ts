@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import type { Conversation, Message, Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { socketService } from '@/src/infrastructure/realtime/socketService';
 import { notificationService } from '@/src/features/notifications';
 import { getConversationMessages, getSecurityWarning } from '../../data/conversationApi';

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import L from 'leaflet';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { outOfAreaFallback, OUT_OF_AREA_RADIUS_KM } from '@/src/features/search/domain/outOfArea';
 import { listInView } from '@/src/features/search/presentation/listInView';
 import { validateActivePromotion } from '@/shared/utils/validation';

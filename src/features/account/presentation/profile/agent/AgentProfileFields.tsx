@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { MapLocationPicker } from '@/src/features/seller';
 import { BALKAN_CENTRE } from '../../../domain/accountConstants';
 import {

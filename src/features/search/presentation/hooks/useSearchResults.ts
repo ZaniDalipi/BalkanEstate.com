@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import type L from 'leaflet';
 import { useRealtimeProperties } from '@/src/features/properties';
-import { filterAndSortProperties } from '@/utils/propertyUtils';
-import type { Filters } from '@/types';
+import { filterAndSortProperties } from '@/src/shared/property/propertyUtils';
+import type { Filters } from '@/src/shared/types/models';
 import { canBeCounted, countWithin, crowdQuestion } from '../../domain/mapCrowd';
 import { listInView } from '../listInView';
 import { useMapClusters } from './useMapClusters';

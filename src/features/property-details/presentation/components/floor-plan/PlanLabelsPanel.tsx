@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { FloorplanLevel } from '@/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import type { FloorplanLevel } from '@/src/shared/types/models';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { namedNotes, notesOnFloor } from '../../../domain/floorPlanNotes';
 import { roomTypeStyle } from './roomTypeStyles';
 import type { FloorPlanNotes } from './useFloorPlanNotes';

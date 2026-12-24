@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import ConfirmationModal from '@/shared/components/ui/ConfirmationModal';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

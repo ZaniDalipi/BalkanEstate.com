@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useUpdateBusinessListing, useUploadBusinessLogo, useUploadBusinessBanner } from '../hooks';
 import { useBusinessListingForm } from '../hooks/useBusinessListingForm';
 import { buildUpdatePayload, listingToValues } from '../../domain/listingForm';

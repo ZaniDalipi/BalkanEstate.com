@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 import { filtersFromSearch, hasSearchParams, searchFromFilters, keepToPage } from '../domain/searchCriteria';
 import { RENT_DEFAULTS, VILLA_DEFAULTS } from '../domain/searchDefaults';
 import { databaseText, extraSearchParams, searchArea, serverSearchFilters } from '../domain/databaseSearch';

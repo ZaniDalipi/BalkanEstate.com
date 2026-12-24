@@ -1,13 +1,13 @@
 // PropertyContact Component
 // Seller contact sidebar with calculators and quick actions
 
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '../../../types';
-import { PhoneIcon, BuildingOfficeIcon, ChevronRightIcon } from '../../../constants';
+import { Property } from '../../shared/types/models';
+import { PhoneIcon, BuildingOfficeIcon, ChevronRightIcon } from '../../shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { useAppContext } from '../../../context/AppContext';
+import { useAppContext } from '../../app/providers/AppContext';
 import { useAgency } from '@/src/features/agencies';
 import { ListingFinancing } from '@/src/features/financing';
 import { RentVsBuyCalculator } from '@/src/features/calculators';

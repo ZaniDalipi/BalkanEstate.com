@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { markPropertyAsAvailable, markPropertyAsRented } from '@/src/features/properties';
 import { isBeforeToday, isRentalExpired } from '../../../domain/rentalStatus';
 

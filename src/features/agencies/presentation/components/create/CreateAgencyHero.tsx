@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { ArrowLeftIcon } from '@/constants';
+import { ArrowLeftIcon } from '@/src/shared/icons';
 
 /** The page's title band: back to the account, and whether Enterprise is already active. */
 const CreateAgencyHero: React.FC<{ canSkipPayment: boolean; onBack: () => void }> = ({ canSkipPayment, onBack }) => {

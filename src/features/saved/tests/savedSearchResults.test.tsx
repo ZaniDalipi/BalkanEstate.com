@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestQueryClient } from '@/src/tests/test-utils';
-import { initialFilters, type SavedSearch } from '@/types';
+import { initialFilters, type SavedSearch } from '@/src/shared/types/models';
 
 const { navigate, updateSavedSearchAccessTime } = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -13,7 +13,7 @@ const { navigate, updateSavedSearchAccessTime } = vi.hoisted(() => ({
 const api = vi.hoisted(() => ({ getSavedSearchCounts: vi.fn(), getSavedSearchListings: vi.fn() }));
 vi.mock('../data/savedApi', async (original) => ({ ...(await original<object>()), ...api, updateSavedSearchAccessTime }));
 vi.mock('@/src/app/router/navigation', async (original) => ({ ...(await original<object>()), navigate }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: null }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/features/property-details', async (original) => ({

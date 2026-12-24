@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useRef, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useSavedHomes, useSavedSearches } from '@/src/features/saved';
 import { SEO } from '@/src/components/seo';
 import Footer from '@/src/shared/components/layout/Footer';

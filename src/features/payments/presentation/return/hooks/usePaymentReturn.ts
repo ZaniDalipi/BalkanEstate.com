@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { propertyKeys } from '@/src/features/properties';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { trackEcommerce, trackEvent } from '@/src/components/marketing/Analytics';

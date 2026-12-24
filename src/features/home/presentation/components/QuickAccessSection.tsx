@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ScrollAssemble, ScrollAssembleItem } from '@/src/components/ui/scroll-assemble';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { NavPicture, type NavPictureName } from '@/src/shared/illustrations';
 
 interface QuickAccessSectionProps {

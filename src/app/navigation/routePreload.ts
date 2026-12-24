@@ -19,7 +19,7 @@
  * so both share one chunk and the second import is a cache hit.
  */
 
-import type { AppView } from '@/types';
+import type { AppView } from '@/src/shared/types/models';
 
 const importers = {
   propertyDetails: () => import('@/features/property-details/PropertyDetailsPage.page'),

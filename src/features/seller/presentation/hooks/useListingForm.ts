@@ -5,10 +5,10 @@
  */
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property, UserRole } from '@/types';
+import { Property, UserRole } from '@/src/shared/types/models';
 import type { PropertyType } from '@/shared/types/property.types';
-import { useAppContext } from '@/context/AppContext';
-import { useAlert } from '@/context/AlertContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { useAlert } from '@/src/app/providers/AlertContext';
 import type { OpenHouseDraft } from '@/src/features/open-houses';
 import { auctionToForm, type AuctionError, type AuctionFormValues } from '@/src/features/auctions';
 import { draftKey, fromStoredFloorplan, fromStoredImage, type ListingDraft } from '../../data/listingDraftStorage';

@@ -17,7 +17,7 @@ vi.mock('@/src/app/router/navigation', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/app/router/navigation')>()),
   navigate: nav.navigate,
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: null }, dispatch: vi.fn() }),
 }));
 

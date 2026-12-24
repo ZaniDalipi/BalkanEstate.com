@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Building2, MapPin } from 'lucide-react';
-import { imageSrcSet, optimizeImageUrl } from '@/config/mediaConfig';
+import { imageSrcSet, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import type { Development } from '@/src/features/developments';

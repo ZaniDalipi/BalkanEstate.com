@@ -11,7 +11,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PencilIcon, ArrowPathIcon, CheckIcon } from '@/constants';
+import { PencilIcon, ArrowPathIcon, CheckIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { usePricingManager } from '../hooks/usePricingManager';
 import PricingManagerForm from './PricingManagerForm';

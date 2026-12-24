@@ -1,5 +1,5 @@
 import React from 'react';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { GRADIENT_PRESETS, isPresetSelected } from '../../../../domain/agencyGradient';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 

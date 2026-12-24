@@ -15,7 +15,7 @@ const app = vi.hoisted(() => ({
   dispatch: vi.fn(),
   updateSearchPageState: vi.fn(),
 }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => app }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => app }));
 const saved = vi.hoisted(() => ({ isSaved: false, toggle: vi.fn(async () => undefined) }));
 vi.mock('@/src/features/saved', () => ({
   useIsSavedHome: () => saved.isSaved,

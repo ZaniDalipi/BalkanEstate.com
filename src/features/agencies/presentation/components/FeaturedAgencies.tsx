@@ -1,10 +1,10 @@
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React, { useRef, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRightIcon } from '@/constants';
+import { ArrowRightIcon } from '@/src/shared/icons';
 import { useFeaturedAgencies } from '../hooks/useFeaturedAgencies';
 import { presetGradientCss } from '../../domain/agencyGradient';
-import { Agency } from '@/types';
+import { Agency } from '@/src/shared/types/models';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { NavPicture, SoftIcon, type SoftIconName } from '@/src/shared/illustrations';

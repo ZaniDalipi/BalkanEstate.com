@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

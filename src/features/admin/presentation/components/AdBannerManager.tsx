@@ -1,4 +1,4 @@
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -9,7 +9,7 @@ import {
   XCircleIcon,
   EyeIcon,
   ArrowTopRightOnSquareIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAdBannerManager, PLACEMENT_OPTIONS, PAGE_OPTIONS } from '../hooks/useAdBannerManager';
 import AdBannerManagerForm from './AdBannerManagerForm';

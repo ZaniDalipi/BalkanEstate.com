@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { initialFilters } from '@/types';
-import { featureMatchRequest, hasFeatureRequest } from '@/utils/featureMatchRequest';
+import { initialFilters } from '@/src/shared/types/models';
+import { featureMatchRequest, hasFeatureRequest } from '@/src/shared/property/featureMatchRequest';
 
 describe('featureMatchRequest', () => {
     it('asks for nothing when no amenity or "yes" feature is set', () => {

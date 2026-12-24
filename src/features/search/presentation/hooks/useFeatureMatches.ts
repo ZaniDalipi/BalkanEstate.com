@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { propertyKeys } from '@/src/shared/query/queryKeys';
-import { featureMatchRequest } from '@/utils/featureMatchRequest';
+import { featureMatchRequest } from '@/src/shared/property/featureMatchRequest';
 import { fetchFeatureMatches } from '../../data/featureMatchesApi';
 
 /** Module-level so the Set is rebuilt only when the ids change. */

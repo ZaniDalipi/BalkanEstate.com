@@ -4,7 +4,7 @@
  */
 
 import React, { useMemo, useState } from 'react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { AreaNeighbour } from '../../../domain/areaPrices';

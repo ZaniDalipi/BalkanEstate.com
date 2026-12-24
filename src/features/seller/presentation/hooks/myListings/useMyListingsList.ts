@@ -4,7 +4,7 @@
  * listing change pushed over the socket and when the seller comes back here.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { PropertyStatus } from '@/types';
+import type { PropertyStatus } from '@/src/shared/types/models';
 import { useMyListingsInfinite, useRealtimeProperties } from '@/src/features/properties';
 import { useRouteView } from '@/src/app/router/useRouteView';
 import { visibleMyListings, type ListingTypeFilter, type RoleFilter } from '../../../domain/myListings';

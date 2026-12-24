@@ -1,8 +1,8 @@
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
-import { PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '@/constants';
+import { PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import MagneticTiltCard from './MagneticTiltCard';
 import { categoryGradient, categoryLabel } from './categoryStyle';

@@ -1,5 +1,5 @@
 import type { PublicUnit } from '../../../../../../domain/types';
-import type { PropertyImage } from '@/types';
+import type { PropertyImage } from '@/src/shared/types/models';
 import { planViewerPhotos, type UnitPhoto } from '../unitGallery';
 import type { FloorShot } from './floorShot';
 

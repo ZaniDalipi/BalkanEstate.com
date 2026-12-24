@@ -4,7 +4,7 @@
  */
 import { useCallback, useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { BALKAN_LOCATIONS, type CityData } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS, type CityData } from '@/src/shared/geo/balkanLocations';
 import type { ListingData } from '../../../domain/listingForm';
 
 const citiesOf = (countryName: string | undefined): CityData[] | null =>

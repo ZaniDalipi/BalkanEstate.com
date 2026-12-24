@@ -1,9 +1,9 @@
 import React, { useCallback, memo, lazy, Suspense, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bars3Icon } from '../../../constants';
+import { Bars3Icon } from '../../shared/icons';
 import { NavPicture } from '@/src/shared/illustrations';
-import { UserRole } from '../../../types';
-import { useAppContext } from '../../../context/AppContext';
+import { UserRole } from '../../shared/types/models';
+import { useAppContext } from '../providers/AppContext';
 import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

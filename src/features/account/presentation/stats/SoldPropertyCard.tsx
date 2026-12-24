@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { BathIcon, BedIcon, BuildingOfficeIcon, CalendarIcon, MapPinIcon, SqftIcon } from '@/constants';
-import { formatPrice } from '@/utils/currency';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { BathIcon, BedIcon, BuildingOfficeIcon, CalendarIcon, MapPinIcon, SqftIcon } from '@/src/shared/icons';
+import { formatPrice } from '@/src/shared/utils/currency';
 import type { SaleRecord } from '../../domain/profileStats';
 
 const Fact: React.FC<{ icon: React.ReactNode; value: number }> = ({ icon, value }) => (

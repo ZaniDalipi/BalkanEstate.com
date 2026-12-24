@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Conversation, Property } from '@/src/shared/types';
-import { formatPrice } from '@/utils/currency';
-import { ChevronLeftIcon, TrashIcon } from '@/constants';
+import { formatPrice } from '@/src/shared/utils/currency';
+import { ChevronLeftIcon, TrashIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 

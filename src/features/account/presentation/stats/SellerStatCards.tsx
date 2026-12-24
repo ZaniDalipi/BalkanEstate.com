@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChartBarIcon, EnvelopeIcon, EyeIcon, HeartIcon, HomeIcon } from '@/constants';
+import { ChartBarIcon, EnvelopeIcon, EyeIcon, HeartIcon, HomeIcon } from '@/src/shared/icons';
 import { formatCountShort, formatEuroShort, type UserStats } from '../../domain/profileStats';
 import StatCard from './StatCard';
 

@@ -13,7 +13,7 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { OverlayView, OverlayViewF } from '@react-google-maps/api';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import { validateCoordinates } from '@/shared/utils/validation';
 import GoogleMapPropertyPopup from './GoogleMapPropertyPopup';
 

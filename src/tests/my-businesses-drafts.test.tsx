@@ -18,7 +18,7 @@ const confirm = vi.fn();
 let listings: Array<Record<string, unknown>> = [];
 
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (...a: unknown[]) => navigate(...a), goBack: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: { id: 'u1' } }, dispatch: vi.fn() }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: { id: 'u1' } }, dispatch: vi.fn() }) }));
 vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({ confirm }) }));
 vi.mock('@/src/shared/hooks/useNotification', () => ({ useNotification: () => ({ success: vi.fn(), error: vi.fn() }) }));
 vi.mock('@/src/features/business-directory/presentation/hooks', () => ({

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from 'framer-motion';
-import { ChevronLeftIcon, ChevronRightIcon } from '@/constants';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/src/shared/icons';
 import { useHorizontalScroll } from '@/src/shared/hooks/useHorizontalScroll';
 
 interface ChipScrollerProps {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { LogoIcon } from '@/constants';
+import { LogoIcon } from '@/src/shared/icons';
 
 interface BrandWordmarkProps {
   /** Classes for the wrapper, e.g. the text size. */

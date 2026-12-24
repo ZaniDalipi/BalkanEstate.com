@@ -1,9 +1,9 @@
 import React, { useState, useCallback, useMemo, memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '@/types';
-import { useAppContext } from '@/context/AppContext';
+import { Property } from '@/src/shared/types/models';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useIsSavedHome, useToggleSavedHome } from '@/src/features/saved';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { rememberOpenedProperty } from '@/src/features/map';

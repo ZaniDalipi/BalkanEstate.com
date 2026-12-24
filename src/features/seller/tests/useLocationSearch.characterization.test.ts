@@ -19,7 +19,7 @@ vi.mock('@/shared/places', () => ({
     isPlacesAvailable: () => isPlacesAvailable(),
     createSessionToken: () => `token-${++tokens}`,
 }));
-vi.mock('@/services/osmService', () => ({
+vi.mock('@/src/infrastructure/geo/osmService', () => ({
     searchLocation: (...args: unknown[]) => searchLocation(...args),
     reverseGeocode: vi.fn(),
 }));

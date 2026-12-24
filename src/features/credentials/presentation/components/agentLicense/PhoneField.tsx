@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Phone } from 'lucide-react';
-import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, getPhonePlaceholder } from '@/constants/phoneCountryCodes';
+import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, getPhonePlaceholder } from '@/src/shared/constants/phoneCountryCodes';
 import type { AgentLicenseForm } from '../../hooks/useAgentLicenseForm';
 import ModalField from './ModalField';
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
-import { AdjustmentsHorizontalIcon } from '@/constants';
+import type { Filters } from '@/src/shared/types/models';
+import { AdjustmentsHorizontalIcon } from '@/src/shared/icons';
 import QuickFilterChip from './QuickFilterChip';
 import PriceQuickPanel from './PriceQuickPanel';
 import BedsBathsQuickPanel from './BedsBathsQuickPanel';

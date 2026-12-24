@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ArrowUpRight, Building2 } from 'lucide-react';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { usePublicUnit } from '../../hooks';

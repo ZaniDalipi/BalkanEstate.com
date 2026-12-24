@@ -18,7 +18,7 @@ const loadStyles = async (env: Record<string, string | undefined>) => {
     if (value === undefined) delete (import.meta.env as Record<string, unknown>)[key];
     else (import.meta.env as Record<string, unknown>)[key] = value;
   }
-  return import('../../config/mapStyles');
+  return import('../shared/map/mapStyles');
 };
 
 const ENV_KEYS = ['VITE_CARTO_API_KEY', 'VITE_STADIA_API_KEY', 'VITE_MAP_KEYLESS_PROVIDER'];

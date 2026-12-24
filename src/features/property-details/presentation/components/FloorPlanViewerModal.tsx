@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import type { FloorplanLevel, PropertyImage } from '@/types';
+import type { FloorplanLevel, PropertyImage } from '@/src/shared/types/models';
 import { spotFloor } from '@/shared/utils/floorplans';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { usePlanImage } from './floor-plan/usePlanImage';
 import { usePlanView } from './floor-plan/usePlanView';
 import { usePlanZoom } from './floor-plan/usePlanZoom';

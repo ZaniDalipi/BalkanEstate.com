@@ -8,8 +8,8 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import type { Filters, Property } from '@/types';
-import { initialFilters } from '@/types';
+import type { Filters, Property } from '@/src/shared/types/models';
+import { initialFilters } from '@/src/shared/types/models';
 
 vi.mock('@/src/features/property-details', () => ({
   PropertyCard: ({ property }: { property: Property }) => <div data-testid="card">{property.id}</div>,

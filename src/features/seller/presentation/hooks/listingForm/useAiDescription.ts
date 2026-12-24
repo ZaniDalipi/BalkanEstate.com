@@ -6,9 +6,9 @@
 import { useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { TFunction } from 'i18next';
-import type { PropertyImageTag } from '@/types';
+import type { PropertyImageTag } from '@/src/shared/types/models';
 import type { PropertyType } from '@/shared/types/property.types';
-import { generateDescriptionFromImages, type LocationContext } from '@/services/geminiService';
+import { generateDescriptionFromImages, type LocationContext } from '@/src/infrastructure/ai/geminiService';
 import { ALL_VALID_TAGS, type ImageData, type ListingData, type Step } from '../../../domain/listingForm';
 import { MAX_IMAGES } from './useListingImages';
 

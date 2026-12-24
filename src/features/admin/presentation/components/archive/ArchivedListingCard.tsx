@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { ArchivedListing } from '../../../data/archivedListingsAdminApi';
 import { REASON_LABEL, REASON_STYLE, REMOVED_BY_LABEL, archiveActorName, archivePlace, archivePrice } from '../../../domain/archiveDisplay';
 

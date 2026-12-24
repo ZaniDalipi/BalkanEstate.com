@@ -32,7 +32,7 @@ vi.mock('@/src/infrastructure/api', () => ({
   apiRequest: (path: string, ...rest: unknown[]) => routeRequest(path, ...rest),
 }));
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: appState,
     dispatch: vi.fn(),
@@ -40,7 +40,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 
-vi.mock('@/services/osmService', () => ({ searchLocation: vi.fn().mockResolvedValue([]) }));
+vi.mock('@/src/infrastructure/geo/osmService', () => ({ searchLocation: vi.fn().mockResolvedValue([]) }));
 vi.mock('@/src/utils/languageRouting', () => ({ navigateWithLanguage: vi.fn() }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
@@ -52,7 +52,7 @@ vi.mock('@/src/shared/components/decorative/Decorative3D', () => ({
   RandomCityBubbles: () => null,
 }));
 
-vi.mock('@/config/mediaConfig', () => ({
+vi.mock('@/src/infrastructure/media/mediaConfig', () => ({
   getCityImageUrl: () => 'https://img.test/city.jpg',
   getCityFallbackGradient: () => 'linear-gradient(#fff,#000)',
 }));

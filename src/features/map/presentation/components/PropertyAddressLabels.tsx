@@ -5,7 +5,7 @@
 import React, { useMemo } from 'react';
 import { useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 
 interface PropertyAddressLabelsProps {
   properties: Property[];

@@ -1,5 +1,5 @@
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
-import { BALKAN_PHONE_CODES } from '@/constants/phoneCountryCodes';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
+import { BALKAN_PHONE_CODES } from '@/src/shared/constants/phoneCountryCodes';
 
 /** The dial code of a catalog country ("Albania" → "+355"), for preselecting the phone field. */
 export const dialCodeForCountry = (country: string): string | undefined => {

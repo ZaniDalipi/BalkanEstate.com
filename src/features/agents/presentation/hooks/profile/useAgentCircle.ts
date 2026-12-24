@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { getAgencyAgents, getPublicAgency } from '@/src/features/agencies';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 import { searchAgents } from '../../../data/agentApi';
 import { agentKeys } from '../../../data/agentKeys';
 import { agencyColleagues, DEFAULT_HEADER_GRADIENT, nearbyAgents } from '../../../domain/agentProfile';

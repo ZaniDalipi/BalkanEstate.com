@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LiquidGlassSwitch } from '@/src/components/ui/LiquidGlassSwitch';
-import { MapIcon, Squares2x2Icon } from '@/constants';
+import { MapIcon, Squares2x2Icon } from '@/src/shared/icons';
 
 interface RentalViewToggleProps {
     mobileView: 'list' | 'map';

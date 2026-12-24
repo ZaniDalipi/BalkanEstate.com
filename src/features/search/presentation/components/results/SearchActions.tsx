@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SpinnerIcon } from '@/constants';
+import { SpinnerIcon } from '@/src/shared/icons';
 
 /** Search, Reset and Save search, under the desktop filter panel. */
 const SearchActions: React.FC<{

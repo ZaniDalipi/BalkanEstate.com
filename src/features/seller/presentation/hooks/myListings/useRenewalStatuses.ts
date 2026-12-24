@@ -1,6 +1,6 @@
 /** Each listing's renewal countdown, recalculated when the list changes and every minute. */
 import { useEffect, useState } from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { renewalStatusOf, type RenewalStatus } from '../../../domain/listingActions';
 
 export const useRenewalStatuses = (listings: Property[]) => {

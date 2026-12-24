@@ -1,6 +1,6 @@
 import React from 'react';
 import { Building2 } from 'lucide-react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { cn } from '@/src/lib/utils';
 
 /** The builder's logo in a white tile, or its initial when there is no logo. */

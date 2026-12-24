@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon, ArrowPathIcon } from '@/constants';
+import { PlusIcon, ArrowPathIcon } from '@/src/shared/icons';
 import { useDiscountCodeManager } from '../hooks/useDiscountCodeManager';
 import { CreateCodeModal, BulkGenerateModal } from './DiscountCodeManagerForm';
 

@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { formatPrice } from '@/utils/currency';
-import { getPriceReductionInfo } from '@/utils/priceUtils';
+import { formatPrice } from '@/src/shared/utils/currency';
+import { getPriceReductionInfo } from '@/src/shared/utils/priceUtils';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { pricePerDay, pricePerSquareMetre } from '../../../domain/cardPrice';
 

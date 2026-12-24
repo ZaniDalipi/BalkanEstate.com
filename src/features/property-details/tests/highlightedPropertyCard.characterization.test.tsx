@@ -11,7 +11,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { Property } from '@/src/shared/types';
 
 const app = vi.hoisted(() => ({ state: { isAuthenticated: true, user: { id: 'u1' } as unknown }, dispatch: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => app }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => app }));
 const saved = vi.hoisted(() => ({ isSaved: false, toggle: vi.fn(async () => undefined) }));
 vi.mock('@/src/features/saved', () => ({ useIsSavedHome: () => saved.isSaved, useToggleSavedHome: () => saved.toggle }));
 const nav = vi.hoisted(() => ({ navigate: vi.fn(), remember: vi.fn() }));

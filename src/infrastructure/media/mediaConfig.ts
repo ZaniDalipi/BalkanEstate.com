@@ -16,7 +16,7 @@
  * external images (listing feeds) go through our resizing proxy.
  */
 
-import { API_URL } from '../src/infrastructure/api/config';
+import { API_URL } from '../api/config';
 import {
   parseMediaUrl,
   parseR2PhotoUrl,
@@ -28,7 +28,7 @@ import {
   MEDIA_MASTER_FILE,
   MEDIA_LQIP_FILE,
   CITY_CONVENTION_FOLDER,
-} from '../backend/src/config/mediaVariants';
+} from '../../../backend/src/config/mediaVariants';
 import {
   cloudinaryPresetUrl,
   cloudinaryCityImageUrl,
@@ -328,7 +328,7 @@ export const optimizeImageUrl = (
   if (!/^https?:\/\//i.test(url)) return '';
 
   // Security: Reject URLs with embedded newlines or control characters
-  if (/[\r\n\x00-\x1f]/.test(url)) return '';
+  if ([...url].some(ch => ch.charCodeAt(0) < 0x20)) return '';
 
   // Clamp dimensions to reasonable values to prevent abuse
   const clampDimension = (val: number | undefined, max: number): number | undefined => {

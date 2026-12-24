@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import { formatCityPlace } from '@/shared/geo';
 import { resolveConstruction } from '@/shared/property/construction';
 import { statsForType, type StatKey } from '@/shared/property/typeAttributes';

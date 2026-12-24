@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Conversation } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { socketService } from '@/src/infrastructure/realtime/socketService';
 import MessageInput from '../compose/MessageInput';
 import ConversationHeader from './ConversationHeader';

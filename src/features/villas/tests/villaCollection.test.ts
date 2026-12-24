@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { initialFilters } from '@/types';
+import { initialFilters } from '@/src/shared/types/models';
 import { villaFilterCount } from '../domain/villaFilterCount';
 
 const apiRequest = vi.fn();

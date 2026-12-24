@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { DevelopmentBuilder } from '../../../../domain/types';
 import { BuilderContacts } from './BuilderContacts';
 import { BuilderFacts } from './BuilderFacts';

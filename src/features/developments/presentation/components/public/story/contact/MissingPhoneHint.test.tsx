@@ -6,7 +6,7 @@ import { MissingPhoneHint } from './MissingPhoneHint';
 
 vi.mock('react-i18next', async () => (await import('../../explorer/__tests__/i18nMock')).default);
 const h = vi.hoisted(() => ({ user: null as null | { id: string }, navigate: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: h.user } }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: h.user } }) }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (to: string) => h.navigate(to) }));
 
 const dev = { id: 'd1', ownerId: 'u1', builder: { name: 'Balkan Build' } } as Development;

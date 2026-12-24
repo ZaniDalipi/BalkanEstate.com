@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
-import type { User } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import type { User } from '@/src/shared/types/models';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { saveAvatarOptions, uploadAvatar } from '../../data/accountApi';
 import { SAVED_FLASH_MS } from '../../domain/accountConstants';

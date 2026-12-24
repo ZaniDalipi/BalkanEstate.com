@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDownIcon, ChevronUpIcon } from '@/constants';
+import { ChevronDownIcon, ChevronUpIcon } from '@/src/shared/icons';
 
 const QUESTIONS = ['findAgent', 'pickAgent', 'contactAgent', 'leaveReview', 'agentVsBroker'] as const;
 

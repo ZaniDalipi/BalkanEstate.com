@@ -15,7 +15,7 @@ const h = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: vi.fn() }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: vi.fn() }) }));
 vi.mock('react-router-dom', async (orig) => ({ ...(await orig<object>()), useParams: () => ({ section: h.section }) }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate }));
 vi.mock('@/src/infrastructure/api/tokenService', async (orig) => {

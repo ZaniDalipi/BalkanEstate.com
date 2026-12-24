@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useIsSavedHome } from '@/src/features/saved';
 import { useCardActions } from './card/useCardActions';
 import PropertyCardBody from './card/PropertyCardBody';

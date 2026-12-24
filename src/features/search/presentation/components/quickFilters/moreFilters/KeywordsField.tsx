@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import SectionTitle from './SectionTitle';
 import { addKeywords } from '../../../../domain/quickFilters/keywords';
 

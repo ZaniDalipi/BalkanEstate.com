@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import { createPortal } from 'react-dom';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { useBookingDialog } from '../hooks/booking/useBookingDialog';
 import { useVillaBooking } from '../hooks/booking/useVillaBooking';
 import BookingHeader from './booking/BookingHeader';

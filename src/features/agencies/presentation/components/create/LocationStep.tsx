@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { inputClasses, labelClasses, selectClasses } from './createFormStyles';
 import type { CreateAgencyForm } from '../../hooks/create/useCreateAgencyForm';
 

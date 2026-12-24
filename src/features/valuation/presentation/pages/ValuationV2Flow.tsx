@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useValuationFlow } from '../hooks/useValuationFlow';
 import { useValuationAnalytics } from '../hooks/useValuationAnalytics';
 import { ValuationWizard } from '../components/wizard/ValuationWizard';

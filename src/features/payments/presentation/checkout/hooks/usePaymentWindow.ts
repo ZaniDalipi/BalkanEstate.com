@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { trackEcommerce, trackEvent } from '@/src/components/marketing/Analytics';
 import { checkoutPrice, subscriptionConflict } from '../../../domain/checkout';

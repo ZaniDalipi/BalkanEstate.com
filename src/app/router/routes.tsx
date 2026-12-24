@@ -24,7 +24,7 @@ import { lazyWithRetry } from './lazyWithRetry';
 import { paths, type BusinessDirectoryTab } from './paths';
 import { registerRouter } from './navigation';
 import RouteErrorPage from './RouteErrorPage';
-import { businessIdFromSlug } from '@/utils/slug';
+import { businessIdFromSlug } from '@/src/shared/utils/slug';
 import {
   AdminRoute,
   AgencyRoute,

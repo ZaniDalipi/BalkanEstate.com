@@ -3,7 +3,7 @@
  * the P3-B5 move and kept unchanged after it.
  */
 import { describe, expect, it } from 'vitest';
-import type { Agency, Agent } from '@/types';
+import type { Agency, Agent } from '@/src/shared/types/models';
 import { calcAgencyScore, calcAgencyScoreBreakdown, getAgencyAchievementBadge } from '@/src/features/agencies/domain/agencyScoring';
 import { calcScore, calcScoreBreakdown, getAchievementBadge } from '@/src/features/agents/domain/agentScoring';
 

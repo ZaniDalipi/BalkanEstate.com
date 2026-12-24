@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => {
     const apiTarget = env.VITE_API_URL || 'http://localhost:5001';
     const wsTarget = env.VITE_WS_URL || 'ws://localhost:5001';
     const isProduction = mode === 'production';
-    // Same default as config/mediaConfig.ts when the variable isn't set where the build runs.
+    // Same default as src/infrastructure/media/mediaConfig.ts when the variable isn't set where the build runs.
     const mediaCdnOrigin = ((env.VITE_MEDIA_CDN_URL || '').trim() || (isProduction ? 'https://media.balkanestateai.com' : ''))
       .replace(/^["']|["']$/g, '').replace(/\/+$/, '').replace(/^(?!https?:\/\/)/i, 'https://');
 
@@ -350,12 +350,8 @@ export default defineConfig(({ mode }) => {
           '@/lib': path.resolve(__dirname, 'src/lib'),
           '@/app': path.resolve(__dirname, 'src/app'),
           '@/i18n': path.resolve(__dirname, 'src/i18n'),
-          // Folders at root level (most utils, context, components are here)
-          '@/utils': path.resolve(__dirname, 'utils'),
+          // Root-level folders left from before the feature modules
           '@/context': path.resolve(__dirname, 'context'),
-          '@/components': path.resolve(__dirname, 'components'),
-          '@/constants': path.resolve(__dirname, 'constants'),
-          '@/config': path.resolve(__dirname, 'config'),
           // Fallback for anything else
           '@': path.resolve(__dirname, '.'),
         }
@@ -376,9 +372,11 @@ export default defineConfig(({ mode }) => {
             chunkFileNames: chunk => `assets/${chunk.name.replace(/\.(page|lazy)$/, '')}.[hash].js`,
             assetFileNames: `assets/[name].[hash].[ext]`,
             manualChunks(id) {
-              // Absolute, so a `constants/` folder inside a feature is not
-              // mistaken for the shared one at the repository root.
-              const sharedConstantsDir = path.resolve(__dirname, 'constants') + path.sep;
+              // The shared icon set and the phone country codes (the old root
+              // `constants/` folder, moved in B9). Absolute, so a feature's own
+              // `icons/` folder is not mistaken for the shared one.
+              const sharedIconsDir = path.resolve(__dirname, 'src/shared/icons') + path.sep;
+              const phoneCodesFile = path.resolve(__dirname, 'src/shared/constants/phoneCountryCodes.ts');
 
               // ============================================================
               // ADVERTISING — must ship under a name no ad blocker matches
@@ -504,7 +502,7 @@ export default defineConfig(({ mode }) => {
               // happened when the icons were swallowed into `promo-slots` and
               // `auth` pulled them back out. Their own chunk is a leaf, so it
               // cannot take part in a cycle at all.
-              if (id.startsWith(sharedConstantsDir)) {
+              if (id.startsWith(sharedIconsDir) || id === phoneCodesFile) {
                 return 'app-constants';
               }
 

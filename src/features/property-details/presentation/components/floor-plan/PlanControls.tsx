@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { MagnifyingGlassPlusIcon, MagnifyingGlassMinusIcon, ArrowPathIcon, MapPinIcon } from '@/constants';
-import type { FloorplanLevel } from '@/types';
+import { MagnifyingGlassPlusIcon, MagnifyingGlassMinusIcon, ArrowPathIcon, MapPinIcon } from '@/src/shared/icons';
+import type { FloorplanLevel } from '@/src/shared/types/models';
 
 interface Props {
   zoom: (direction: 'in' | 'out') => void;

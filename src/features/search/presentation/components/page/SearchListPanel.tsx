@@ -1,6 +1,6 @@
 import React from 'react';
 import type { TFunction } from 'i18next';
-import type { Filters, Property } from '@/types';
+import type { Filters, Property } from '@/src/shared/types/models';
 import type { Coordinates } from '@/shared/geo';
 import type { Suggestion } from '../../../domain/suggestion';
 import { SEARCH_LIST_PANEL_ID, splitListPanelClass } from '@/src/shared/search/listCollapse';

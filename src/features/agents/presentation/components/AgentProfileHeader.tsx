@@ -1,6 +1,6 @@
 import React from 'react';
-import type { Agent, Agency, Property } from '@/types';
-import { useAppContext } from '@/context/AppContext';
+import type { Agent, Agency, Property } from '@/src/shared/types/models';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import type { AgentStats } from '../../domain/agentProfile';
 import AgencyNavBar from './header/AgencyNavBar';
 import IndependentNavBar from './header/IndependentNavBar';

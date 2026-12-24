@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { MicrophoneIcon } from '@/constants';
+import { MicrophoneIcon } from '@/src/shared/icons';
 import AiOrb from '../AiOrb';
 
 /** Before the first message: what the assistant does, the mic (when the browser can listen), and four example questions. */

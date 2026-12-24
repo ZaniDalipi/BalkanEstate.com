@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRightIcon } from '@/constants';
+import { ChevronRightIcon } from '@/src/shared/icons';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { RankBadge } from '../../../../domain/agencyStats';

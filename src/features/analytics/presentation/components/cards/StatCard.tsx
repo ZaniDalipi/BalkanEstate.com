@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowTrendingUpIcon, ArrowTrendingDownIcon } from '@/constants';
+import { ArrowTrendingUpIcon, ArrowTrendingDownIcon } from '@/src/shared/icons';
 import { STAT_CARD_COLORS, StatCardColor } from '../analyticsStyles';
 import MiniBarChart from '../charts/MiniBarChart';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';

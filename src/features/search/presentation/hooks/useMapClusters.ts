@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import type { Filters, Property } from '@/types';
+import type { Filters, Property } from '@/src/shared/types/models';
 import type { MapCluster } from '@/src/shared/geo/mapCluster';
 import { fetchMapClusters, mapClustersKey } from '../queries/mapClustersQuery';
 import { searchArea, serverSearchFilters } from '../../domain/databaseSearch';

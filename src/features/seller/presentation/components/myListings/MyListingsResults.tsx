@@ -1,7 +1,7 @@
 /** The listings, or what stands in for them: a load error, placeholders, or an empty state. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import ListingCardSkeleton from './ListingCardSkeleton';
 import type { ListingActionId, RenewalStatus } from '../../../domain/listingActions';
 import { MyListingCard } from './MyListingCard';

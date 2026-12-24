@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { OverlayViewF, OverlayView } from '@react-google-maps/api';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { categoryLabel } from '../categoryStyle';
 import type { GeocodedListing, LatLng } from '../../../domain/mapCoords';
 

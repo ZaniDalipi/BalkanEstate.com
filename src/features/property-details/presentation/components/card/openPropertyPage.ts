@@ -1,5 +1,5 @@
 import type { Property } from '@/src/shared/types';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { rememberOpenedProperty } from '@/src/features/map';

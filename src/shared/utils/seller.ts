@@ -18,7 +18,7 @@
  * testable — callers pass the already-translated strings from `useTranslation`.
  */
 
-import type { Seller } from '@/types';
+import type { Seller } from '@/src/shared/types/models';
 import { validateSellerDisplayName, sanitizeText } from './validation';
 
 export interface SellerDisplayLabels {

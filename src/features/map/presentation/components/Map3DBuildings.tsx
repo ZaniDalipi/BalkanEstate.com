@@ -18,7 +18,7 @@ import { mapFloorCount } from '../../domain/mapFloorCount';
 import Map3DControls from './Map3DControls';
 import Map3DTourViewer from './Map3DTourViewer';
 import SunIndicator from './SunIndicator';
-import { reverseGeocode } from '@/services/osmService';
+import { reverseGeocode } from '@/src/infrastructure/geo/osmService';
 
 /**
  * Map3DBuildings Component - OneGeo-style 3D map

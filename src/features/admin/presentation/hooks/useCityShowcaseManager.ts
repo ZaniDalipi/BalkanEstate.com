@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getCountryData } from '@/constants/countries';
+import { getCountryData } from '@/src/shared/geo/countries';
 import { cityShowcaseKeys, cityDirectoryKeys } from '@/src/shared/query/queryKeys';
 import { validateCityShowcase } from '@/src/shared/utils/validation';
 import { getAdminCityShowcase, createCityShowcase, updateCityShowcase, deleteCityShowcase, importCitiesIntoShowcase, type AdminCityShowcase } from '../../data/cityShowcaseAdminApi';

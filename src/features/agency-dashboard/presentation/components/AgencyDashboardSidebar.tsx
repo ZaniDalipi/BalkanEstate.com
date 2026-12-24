@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AgencyDashboardSection } from '@/types';
+import type { AgencyDashboardSection } from '@/src/shared/types/models';
 import type { OverviewData } from '../../domain/dashboardTypes';
 import { dashboardNavGroups, NAV_GROUP_IDS } from './sidebar/dashboardNav';
 import SidebarBrand from './sidebar/SidebarBrand';

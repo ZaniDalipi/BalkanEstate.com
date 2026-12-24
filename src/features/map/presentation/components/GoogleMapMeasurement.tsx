@@ -7,7 +7,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { XCircleIcon } from '@/constants';
+import { XCircleIcon } from '@/src/shared/icons';
 import {
   formatMeasureDistance,
   formatMeasureArea,

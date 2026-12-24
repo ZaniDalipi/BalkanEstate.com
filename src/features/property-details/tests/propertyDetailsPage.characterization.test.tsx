@@ -29,7 +29,7 @@ const h = vi.hoisted(() => ({
   notify: { error: vi.fn(async () => undefined) },
 }));
 
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => h.app }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => h.app }));
 vi.mock('@/src/features/saved', () => ({ useSavedHomes: () => h.saved.list, useToggleSavedHome: () => h.saved.toggle }));
 vi.mock('@/src/features/properties', () => ({
   useProperty: () => ({ property: h.fresh.value }),

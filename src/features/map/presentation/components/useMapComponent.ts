@@ -1,11 +1,11 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import type { MapCluster } from '@/src/shared/geo/mapCluster';
 import L from 'leaflet';
 import { type Season } from './SunArcAnimation';
 import { MapOptionType, ClimateRiskType } from './MapOptionsPanel';
-import { MAP_TILE_LAYERS } from '@/config/mapStyles';
+import { MAP_TILE_LAYERS } from '@/src/shared/map/mapStyles';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

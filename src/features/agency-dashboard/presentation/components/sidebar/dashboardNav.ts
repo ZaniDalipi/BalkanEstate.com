@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import type { AgencyDashboardSection } from '@/types';
+import type { AgencyDashboardSection } from '@/src/shared/types/models';
 import type { SoftIconName } from '@/src/shared/illustrations';
 import type { OverviewData } from '../../../domain/dashboardTypes';
 

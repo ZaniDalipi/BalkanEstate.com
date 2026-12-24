@@ -9,7 +9,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { AiSearchQuery, ChatMessage, Property } from '@/types';
+import type { AiSearchQuery, ChatMessage, Property } from '@/src/shared/types/models';
 
 const h = vi.hoisted(() => ({
   chat: vi.fn(),
@@ -18,7 +18,7 @@ const h = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock('@/services/geminiService', () => ({ getAiChatResponse: h.chat }));
+vi.mock('@/src/infrastructure/ai/geminiService', () => ({ getAiChatResponse: h.chat }));
 vi.mock('@/src/features/saved', () => ({ useSavedHomes: () => h.saved, useToggleSavedHome: () => h.toggleSaved }));
 vi.mock('@/src/features/search/presentation/hooks/useFeatureMatches', () => ({ useFeatureMatches: () => undefined }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate, localizePath: (p: string) => p }));

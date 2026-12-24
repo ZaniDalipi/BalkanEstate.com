@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '@/types';
-import { getCurrencySymbol } from '@/utils/currency';
+import { Property } from '@/src/shared/types/models';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface RentalDashboardStatsProps {

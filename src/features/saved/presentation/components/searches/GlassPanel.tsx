@@ -1,5 +1,5 @@
 import React from 'react';
-import { MagnifyingGlassPlusIcon } from '@/constants';
+import { MagnifyingGlassPlusIcon } from '@/src/shared/icons';
 
 const PANEL_STYLE: React.CSSProperties = {
   background: 'rgba(255, 255, 255, 0.55)',

@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { NotificationSettingsSection } from '@/src/features/notifications';
 import { SELLER_RENDERED_TABS, type AccountTab } from '../../domain/accountTabs';
 import ProfileSettings from '../profile/ProfileSettings';

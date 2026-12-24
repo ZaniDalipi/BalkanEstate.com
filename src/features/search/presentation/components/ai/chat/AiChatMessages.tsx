@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ChatMessage } from '@/types';
-import { SpeakerWaveIcon } from '@/constants';
+import type { ChatMessage } from '@/src/shared/types/models';
+import { SpeakerWaveIcon } from '@/src/shared/icons';
 import AiOrb from '../AiOrb';
 
 const AI_ROW = 'flex items-end gap-2.5 justify-start anim-msg-in';

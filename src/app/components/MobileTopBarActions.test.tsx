@@ -7,7 +7,7 @@ vi.mock('react-i18next', async () => (await import('@/src/features/developments/
 
 const nav = vi.hoisted(() => ({ navigate: vi.fn() }));
 vi.mock('@/src/app/router/navigation', () => nav);
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: true, currentUser: { _id: 'u1' } } }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: true, currentUser: { _id: 'u1' } } }) }));
 vi.mock('@/src/infrastructure/realtime/socketService', () => ({ socketService: { onNewNotification: () => () => undefined } }));
 vi.mock('@/src/features/notifications/presentation/dom/notificationService', () => ({ notificationService: { showNotification: vi.fn() } }));
 

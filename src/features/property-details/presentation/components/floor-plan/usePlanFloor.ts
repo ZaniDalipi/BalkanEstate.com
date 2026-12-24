@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { FloorplanLevel, PropertyImage } from '@/types';
+import type { FloorplanLevel, PropertyImage } from '@/src/shared/types/models';
 import { spotFloor } from '@/shared/utils/floorplans';
 
 /**

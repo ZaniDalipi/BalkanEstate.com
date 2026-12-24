@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CityMarketData } from '@/src/shared/types';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { MapPinIcon } from '@/constants';
+import { MapPinIcon } from '@/src/shared/icons';
 import { demandBand, investmentBand, type Band } from '../../../domain/cityMetrics';
 
 const ScoreRow: React.FC<{ label: React.ReactNode; score: number; band: Band }> = ({ label, score, band }) => {

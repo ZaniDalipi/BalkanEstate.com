@@ -1,10 +1,10 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TeamLanyardRail from '@/src/components/ui/team-lanyard-rail';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { localizePath, navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { generateBusinessSlug } from '@/utils/slug';
+import { generateBusinessSlug } from '@/src/shared/utils/slug';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { toLanyardMembers } from './lanyardMembers';

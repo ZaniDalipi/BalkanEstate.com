@@ -1,7 +1,7 @@
 /** The title with the listing count, and the buttons to start a sale or rental listing. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PencilIcon } from '@/constants';
+import { PencilIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

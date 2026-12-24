@@ -26,7 +26,7 @@ import {
   type RenderedPage,
 } from './_og-utils';
 import { ROBOTS_INDEX, ROBOTS_NOINDEX, buildHead, pageUrl, plainText, renderPage, truncate } from '../scripts/lib/page-shell.mjs';
-import { businessIdFromSlug } from '../utils/slug';
+import { businessIdFromSlug } from '../src/shared/utils/slug';
 
 export interface BusinessData {
   id?: string;

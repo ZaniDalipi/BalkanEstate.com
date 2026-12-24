@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MicrophoneIcon, SearchIcon } from '@/constants';
+import { MicrophoneIcon, SearchIcon } from '@/src/shared/icons';
 import type { useSearchBox } from '@/src/shared/hooks/useSearchBox';
 import type { BusinessCategory } from '@/src/shared/types/businessListing.types';
 import { useVoiceSearch } from '../../hooks/useVoiceSearch';

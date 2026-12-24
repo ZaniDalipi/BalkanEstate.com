@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XCircleIcon } from '@/constants';
+import { XCircleIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 const GLASS: React.CSSProperties = {

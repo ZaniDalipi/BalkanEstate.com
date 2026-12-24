@@ -4,7 +4,7 @@
  * fails, the frontend lists changed: run `npm run sync:places`.
  */
 import { describe, it, expect } from 'vitest';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { BALKAN_LOCALITIES } from '@/src/shared/geo/localities';
 import catalogue from '../../backend/src/data/placeCatalog.json';
 

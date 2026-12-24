@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { shouldAutoSelect } from '../../domain/inboxLayout';
 import { usePhoneWidth } from './usePhoneWidth';
 

@@ -1,6 +1,6 @@
 import React, { createContext, useReducer, useContext, Dispatch, useCallback, useEffect, useRef, useMemo } from 'react';
 import { returnAfterSignIn } from '@/src/app/router/returnAfterSignIn';
-import { User, Property, Conversation, AppState, AppAction, Filters, Message, AuthModalView, SearchPageState } from '../types';
+import { User, Property, Conversation, AppState, AppAction, Filters, Message, AuthModalView, SearchPageState } from '../../shared/types/models';
 import {
   checkAuth as apiCheckAuth,
   login as apiLogin,
@@ -11,28 +11,28 @@ import {
   resetPassword as apiResetPassword,
   loginWithSocial as apiLoginWithSocial,
   updateUser as apiUpdateUser,
-} from '../src/features/auth';
+} from '../../features/auth';
 import {
   getProperties as apiGetProperties,
   createListing as apiCreateListing,
   updateListing as apiUpdateListing,
-} from '../src/features/properties';
+} from '../../features/properties';
 import {
   getConversations,
   createConversation as apiCreateConversation,
   deleteConversation as apiDeleteConversation,
   sendChatMessage as apiSendMessage,
-} from '../src/features/messaging';
-import { MUNICIPALITY_DATA } from '../services/propertyService';
-import { socketService } from '../src/infrastructure/realtime/socketService';
-import { notificationService } from '../src/features/notifications';
-import { tokenService, hasLikelyValidSession } from '../src/infrastructure/api/tokenService';
-import { navigate } from '../src/app/router/navigation';
-import { paths, pathForView } from '../src/app/router/paths';
-import { queryClient } from '../src/app/config/queryClient';
-import { propertyKeys } from '../src/features/properties';
-import { seedSavedLists, clearSavedLists, loadSavedLists } from '../src/features/saved';
-import { refreshResidenceViews } from '../src/features/developments';
+} from '../../features/messaging';
+import { MUNICIPALITY_DATA } from '../../shared/geo/municipalities';
+import { socketService } from '../../infrastructure/realtime/socketService';
+import { notificationService } from '../../features/notifications';
+import { tokenService, hasLikelyValidSession } from '../../infrastructure/api/tokenService';
+import { navigate } from '../router/navigation';
+import { paths, pathForView } from '../router/paths';
+import { queryClient } from '../config/queryClient';
+import { propertyKeys } from '../../features/properties';
+import { seedSavedLists, clearSavedLists, loadSavedLists } from '../../features/saved';
+import { refreshResidenceViews } from '../../features/developments';
 
 const initialSearchPageState: SearchPageState = {
     mapBoundsJSON: null,

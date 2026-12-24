@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
-import type { User } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import type { User } from '@/src/shared/types/models';
 import { agencyOwnerProduct, buildPlans, enterpriseMaxAgents } from '../../../domain/plans';
 import {
   currentProductValues, formatSubscriptionDate, isYearlyProduct, statusColor, subscriptionDetails as detailsOf, subscriptionStanding,

@@ -27,11 +27,11 @@
  * (which also counts a listing view) never slows down or skews a human visit.
  */
 
-import { optimizeImageUrl, MEDIA_CDN_URL } from '../config/mediaConfig';
+import { optimizeImageUrl, MEDIA_CDN_URL } from '../src/infrastructure/media/mediaConfig';
 import { marketCountrySlug, marketPath } from '../src/features/market-pages/domain/marketRoutes';
 import { countryLabel, typeLabel } from '../src/features/market-pages/domain/marketPageText';
 import { marketTranslator } from './_market-i18n';
-import { isCloudinaryPhotoUrl } from '../config/legacyCloudinary';
+import { isCloudinaryPhotoUrl } from '../src/infrastructure/media/legacyCloudinary';
 import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../backend/src/config/mediaVariants';
 import {
   SITE_URL,

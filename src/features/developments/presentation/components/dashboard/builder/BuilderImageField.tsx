@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { cn } from '@/src/lib/utils';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_BYTES, checkImageFile } from '../../scene/editor/imageFile';

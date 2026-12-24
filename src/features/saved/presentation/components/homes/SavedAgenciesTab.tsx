@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { BuildingOfficeIcon } from '@/constants';
+import { BuildingOfficeIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { SavedAgency } from '../../../domain/savedAgency';

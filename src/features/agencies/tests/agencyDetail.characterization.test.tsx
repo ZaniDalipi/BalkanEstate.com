@@ -20,7 +20,7 @@ const h = vi.hoisted(() => ({
   dispatch: vi.fn(),
   confirm: vi.fn(async () => true),
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: h.user, isAuthenticated: !!h.user }, dispatch: h.dispatch }),
 }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: vi.fn(), goBack: vi.fn() }));

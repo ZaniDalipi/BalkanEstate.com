@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import RangeFields from './RangeFields';
 
 interface SizeSectionProps {

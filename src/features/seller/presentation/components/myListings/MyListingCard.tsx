@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { PencilIcon, TrashIcon } from '@/constants';
-import type { Property } from '@/types';
-import { formatPrice } from '@/utils/currency';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { PencilIcon, TrashIcon } from '@/src/shared/icons';
+import type { Property } from '@/src/shared/types/models';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import ListingEventControls from './ListingEventControls';

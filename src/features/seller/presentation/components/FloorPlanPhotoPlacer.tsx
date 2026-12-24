@@ -1,6 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import type { FloorplanSpot } from '@/types';
+import type { FloorplanSpot } from '@/src/shared/types/models';
 import { spotsForSave } from '@/src/features/seller/domain/photoPlacer';
 import { usePhotoSpots } from '../hooks/photoPlacer/usePhotoSpots';
 import { usePlacerLayer } from '../hooks/photoPlacer/usePlacerLayer';

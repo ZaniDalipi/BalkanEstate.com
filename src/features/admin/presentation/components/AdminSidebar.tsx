@@ -22,7 +22,7 @@ import {
   BuildingStorefrontIcon,
   PhotoIcon,
   ArchiveBoxIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import type { AdminView } from '../../domain/adminView';
 
 interface AdminSidebarProps {

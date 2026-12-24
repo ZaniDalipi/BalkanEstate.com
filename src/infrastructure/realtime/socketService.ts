@@ -1,5 +1,5 @@
 import { io, Socket } from 'socket.io-client';
-import { Message } from '../../../types';
+import { Message } from '../../shared/types/models';
 
 // Property event types for real-time updates
 export interface PropertyEvent {

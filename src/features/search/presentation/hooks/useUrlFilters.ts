@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 import { readText, searchFromFilters } from '../../domain/searchCriteria';
 import { changedFilters, historyMode, type FilterChange } from '../../domain/searchHistory';
 import { boxText, settleDraft, type TextDraft } from '../../domain/textDraft';

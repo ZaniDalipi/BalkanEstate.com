@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
-import { UserCircleIcon } from '@/constants';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { UserCircleIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { AGENT_SORTS, activeAgentFilters, type AgentSearch, type AgentSearchChange } from '../../../domain/agentSearch';

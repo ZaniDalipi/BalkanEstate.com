@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const searchLocation = vi.fn();
 const fetchPlacePredictions = vi.fn();
 const resolvePlaceDetails = vi.fn();
 const isPlacesAvailable = vi.fn();
 
-vi.mock('@/services/osmService', () => ({
+vi.mock('@/src/infrastructure/geo/osmService', () => ({
   searchLocation: (...args: unknown[]) => searchLocation(...args),
   getZoomFromBoundingBox: () => 12,
   reverseGeocode: vi.fn(),

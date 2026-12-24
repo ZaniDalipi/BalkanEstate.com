@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { initialFilters } from '@/types';
+import { initialFilters } from '@/src/shared/types/models';
 import { countMoreFilters } from '../../presentation/components/quickFilters/moreFilters/moreFilterFields';
 import { SALE_QUICK_TYPES } from '../../domain/quickFilters/quickFilterTypes';
 

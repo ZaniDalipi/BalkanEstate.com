@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import LuxuryVillaCard from '../LuxuryVillaCard';
 
 /* ── Animated luxury card with staggered entrance ── */

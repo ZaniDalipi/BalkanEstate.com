@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import type { AgencyMember } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 

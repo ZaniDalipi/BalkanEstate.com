@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const searchPlaces = vi.fn();
 const searchLocation = vi.fn();
@@ -17,9 +17,9 @@ vi.mock('@/src/features/search/domain/places', () => ({
     searchPlaces: (...args: unknown[]) => searchPlaces(...args),
 }));
 
-vi.mock('@/services/osmService', async () => {
+vi.mock('@/src/infrastructure/geo/osmService', async () => {
     // The zoom heuristic is real — the point of the test is which box it is given.
-    const actual = await vi.importActual<typeof import('@/services/osmService')>('@/services/osmService');
+    const actual = await vi.importActual<typeof import('@/src/infrastructure/geo/osmService')>('@/src/infrastructure/geo/osmService');
     return { ...actual, searchLocation: (...args: unknown[]) => searchLocation(...args) };
 });
 

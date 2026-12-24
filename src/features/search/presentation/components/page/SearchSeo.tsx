@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { SEO } from '@/src/components/seo';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { searchItemList } from '../../../domain/searchJsonLd';
 
 /** The thin progress bar across the top while listings load. */

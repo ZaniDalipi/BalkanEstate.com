@@ -6,7 +6,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { RENT_DEFAULTS } from '@/src/features/search/search.page';
 
 const translate = (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key);

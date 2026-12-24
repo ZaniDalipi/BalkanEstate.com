@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { HomeIcon } from '@/constants';
+import { HomeIcon } from '@/src/shared/icons';
 import { salesCsv, salesCsvName } from '../../domain/profileStats';
 import { downloadCsv } from '../dom/downloadCsv';
 import SalesFiltersBar from './SalesFiltersBar';

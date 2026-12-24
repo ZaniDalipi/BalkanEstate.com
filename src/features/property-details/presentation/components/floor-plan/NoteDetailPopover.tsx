@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { NOTES_MAX_LENGTH, ROOM_TYPES, type FloorPlanNote, type RoomType } from '../../../domain/floorPlanNotes';
 import { useRoomTypeLabel } from './roomTypeStyles';
 import type { FloorPlanNotes } from './useFloorPlanNotes';

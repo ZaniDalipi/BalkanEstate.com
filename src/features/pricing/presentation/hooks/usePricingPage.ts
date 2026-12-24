@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

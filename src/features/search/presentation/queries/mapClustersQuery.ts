@@ -1,5 +1,5 @@
 import { getMapClusters, propertyKeys } from '@/src/features/properties';
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 import { extraSearchParams, type SearchArea } from '../../domain/databaseSearch';
 
 export interface ClustersRequest {

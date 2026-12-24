@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
 import { Required, FieldError } from './DialogFieldParts';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { MapLocationPicker } from '@/src/features/seller';
 import type { AgencyCreationDialog } from '../../hooks/creation/useAgencyCreationDialog';
 import { dialogInputClass, DIALOG_LABEL as labelCls } from './dialogStyles';

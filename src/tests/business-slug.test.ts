@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { businessIdFromSlug, generateBusinessSlug } from '../../utils/slug';
+import { businessIdFromSlug, generateBusinessSlug } from '../shared/utils/slug';
 
 // A real encoded id that contains "_" (base64url uses it), as the API returns.
 const ID_WITH_UNDERSCORE = '6_M28TTqCJUl1TrM';

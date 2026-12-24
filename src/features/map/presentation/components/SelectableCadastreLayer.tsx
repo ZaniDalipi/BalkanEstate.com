@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
-import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM, type CadastreLayerConfig } from '@/config/cadastreLayers';
+import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM, type CadastreLayerConfig } from '@/src/shared/map/cadastreLayers';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 import { parcelFields, type CadastreFeature, type CadastreProps } from '../../domain/cadastreParcel';
 import { fetchWfsParcels, fetchWmsFeatureInfo } from '../../data/cadastreApi';

@@ -6,7 +6,7 @@ import {
   getPhonePlaceholder,
   detectPhoneCodeSync,
   getCachedDefaultPhoneCode,
-} from '@/constants/phoneCountryCodes';
+} from '@/src/shared/constants/phoneCountryCodes';
 
 import { useTranslation } from 'react-i18next';
 interface PhoneInputProps {

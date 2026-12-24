@@ -1,5 +1,5 @@
 import React from 'react';
-import { Filters, Property } from '@/types';
+import { Filters, Property } from '@/src/shared/types/models';
 import type { Coordinates } from '@/shared/geo';
 import UniversalSearchBox from './universal/UniversalSearchBox';
 import type { Suggestion } from '../../domain/suggestion';

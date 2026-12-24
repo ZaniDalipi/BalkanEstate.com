@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon } from '@/constants';
+import { ArrowPathIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useSiteSettingsFormContext } from './SiteSettingsFormContext';
 

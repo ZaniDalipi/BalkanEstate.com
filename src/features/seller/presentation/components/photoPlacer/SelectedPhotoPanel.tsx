@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { spotFloor } from '@/shared/utils/floorplans';
-import { ArrowUturnLeftIcon, ArrowUturnRightIcon, TrashIcon, CheckIcon } from '@/constants';
+import { ArrowUturnLeftIcon, ArrowUturnRightIcon, TrashIcon, CheckIcon } from '@/src/shared/icons';
 import type { PhotoSpotsState } from '../../hooks/photoPlacer/usePhotoSpots';
 import { PLACER_ICON_BUTTON, PLACER_NS, photoSrc } from './placerStyles';
 

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import type { Property, Filters, AiSearchQuery } from '@/types';
-import { initialFilters } from '@/types';
-import { filterProperties } from '@/utils/propertyUtils';
-import { featureMatchRequest } from '@/utils/featureMatchRequest';
+import type { Property, Filters, AiSearchQuery } from '@/src/shared/types/models';
+import { initialFilters } from '@/src/shared/types/models';
+import { filterProperties } from '@/src/shared/property/propertyUtils';
+import { featureMatchRequest } from '@/src/shared/property/featureMatchRequest';
 import { parseSearchQuery } from '@/shared/search';
 import { applyQueryToFilters } from '@/src/features/search/domain/queryToFilters';
 import { aiQueryToFilters } from '@/src/features/search/domain/aiQueryToFilters';

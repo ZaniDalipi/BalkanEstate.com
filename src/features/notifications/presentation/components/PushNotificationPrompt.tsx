@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bell, X, AlertCircle } from 'lucide-react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { usePushNotifications } from '../hooks/usePushNotifications';
 
 const DISMISS_KEY = 'balkanestate_push_prompt_dismissed';

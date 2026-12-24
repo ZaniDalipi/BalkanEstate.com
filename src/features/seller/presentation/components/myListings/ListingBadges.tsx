@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListingTypePicture, SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import type { PropertyStatus } from '@/types';
+import type { PropertyStatus } from '@/src/shared/types/models';
 
 const BADGE = 'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
 

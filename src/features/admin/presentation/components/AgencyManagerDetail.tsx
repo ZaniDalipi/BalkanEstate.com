@@ -1,9 +1,9 @@
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React, { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { Agency } from '@/types';
+import { Agency } from '@/src/shared/types/models';
 import { AgencyEditForm } from '../hooks/useAgencyManager';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { AgencyAllowanceCard } from './residences/AgencyAllowanceCard';

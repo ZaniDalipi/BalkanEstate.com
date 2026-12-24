@@ -55,6 +55,8 @@ const PURE_SHARED = [
   'src/shared/finance', 'src/shared/utils/clockTime',
   // Plan feature placeholders ("{listingsLimit} listings"): pure, no imports, checked in B8b.
   'src/shared/utils/featurePlaceholders',
+  // The bedroom and feature-match filter rules (from the root utils/ in B9): pure, type imports only.
+  'src/shared/property/bedroomFilter', 'src/shared/property/featureMatchRequest',
 ];
 
 /** The layers of a migrated frontend feature (the blog's layout). */
@@ -62,168 +64,74 @@ const FRONTEND_LAYERS = {
   // Pure rules: only other domain files and pure shared code.
   domain: { mayImport: ['domain'], packages: [], external: PURE_SHARED },
   // API calls: domain + the shared http client.
-  // Google Places (src/shared/places) is a network client like the http client.
-  data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api', 'src/shared/places', ...PURE_SHARED] },
+  // Google Places (src/shared/places) and the geocoder (src/infrastructure/geo, from the root
+  // services/ in B9) are network clients like the http client.
+  data: { mayImport: ['domain', 'data'], packages: [], external: ['src/infrastructure/api', 'src/infrastructure/geo', 'src/shared/places', ...PURE_SHARED] },
   presentation: { mayImport: ['domain', 'data', 'presentation'], packages: '*', external: '*' },
   tests: { mayImport: '*', packages: '*', external: '*' },
 };
 
 /**
- * Legacy root files migrated features may still import, until the shared code
- * moves (Phase 3, B9), with the reason. A feature lists the ones it uses.
+ * Legacy root files migrated features could import while the shared code moved.
+ * Empty since B9: the legacy root folders are gone, so no feature imports them.
  */
-const TRANSITIONAL_LEGACY = {
-  'components/shared/UserAvatar': 'shared avatar component, moves to src/shared in B9',
-  'components/shared/Footer': 'shared site footer, moves to src/shared in B9',
-  'components/shared/Modal': 'shared dialog, moves to src/shared in B9',
-  'utils/currency': 'shared price formatting, moves to src/shared in B9',
-  'constants': 'shared icon set, moves to src/shared in B9',
-  'config/mediaConfig': 'image URL helpers, move to src/infrastructure/media in B9',
-  'types': 'shared Property/AppView types, move to src/shared in B9',
-  'context/AppContext': 'session state, replaced by the auth feature in B8',
-  'services/osmService': 'geocoding client, moves to src/infrastructure in B9',
-  'components/shared/Decorative3D': 'shared decorative shapes, move to src/shared in B9',
-  'components/shared/DefaultAvatar': 'shared avatar fallback, moves to src/shared in B9',
-  'components/shared/StarRating': 'shared rating stars, move to src/shared in B9',
-  'components/shared/Toast': 'shared toast, moves to src/shared in B9',
-  'utils/propertyUtils': 'listing filter matching, shared by search, saved, rental and villas; any feature home makes a cycle (search↔saved, properties↔listing-events), so it moves to src/shared in B9',
-  'utils/bedroomFilter': 'bedroom filter rule used by propertyUtils (which imports it relatively), moves to src/shared with it in B9',
-  'utils/featureMatchRequest': 'feature-match request builder used by propertyUtils, moves to src/shared with it in B9',
-  'services/geminiService': 'AI client shared with seller and the hero, moves to src/infrastructure in B8',
-  'utils/slug': 'listing URL slugs, move to src/shared in B9',
-  'utils/balkanLocations': 'Balkan country and city lists, move to src/shared in B9',
-  'components/shared/AchievementsSection': 'awards list for agents and agencies, moves to the achievements feature in B9',
-  'constants/countries': 'Balkan country table, moves to src/shared in B9',
-  'components/shared/AgentsHeroBanner': 'agents page hero, moves into the agents feature in B9',
-  'components/shared/AgentReviewForm': 'review form for agents, moves into the agents feature in B9',
-  'constants/phoneCountryCodes': 'phone country codes and formatting, moves to src/shared in B9',
-  'lib/utils': 'class-name helper (cn), moves to src/shared in B9',
-  'config/galleryImages': 'photo gallery sources and cache warm-up, shared with src/components/property; moves to src/infrastructure/media in B9',
-  'config/mapStyles': 'map tile styles, shared with the map feature; moves to src/infrastructure in B9',
-  'config/cadastreLayers': 'cadastre WMS layer table, shared with the legacy property map; moves to src/infrastructure in B9',
-  'config/legacyCloudinary': 'URLs of photos still on Cloudinary, moves to src/infrastructure/media in B9',
-  'utils/priceUtils': 'price-drop display helpers, shared with src/components/property; move to src/shared in B9',
-  'components/ui/liquid-glass-button': 'shared glass button, moves to src/shared/components in B9',
-  'components/ui/image-stream-hero': 'villa destination corridor (home is its only user), moves with the legacy roots in B9',
-  'context/AlertContext': 'the app-wide alert provider (App.tsx), moves to src/app in B9',
-  'config/seededCityImages': 'seeded city photo list (admin villa destinations, its tests), moves to src/infrastructure/media in B9',
-};
+const TRANSITIONAL_LEGACY = {};
 
 /** A layered (Tier B) frontend feature and the transitional legacy imports it still has. */
-const frontendFeature = (feature, legacy = []) => ({
+const frontendFeature = feature => ({
   name: `frontend feature: ${feature}`,
   root: `src/features/${feature}`,
   // What other code may import: index.ts, *.page.ts, *.lazy.ts (see FEATURE_ENTRY).
   layers: FRONTEND_LAYERS,
-  legacyAllowed: Object.fromEntries(legacy.map(file => [file, TRANSITIONAL_LEGACY[file]])),
+  legacyAllowed: TRANSITIONAL_LEGACY,
 });
 
 const MODULES = [
-  frontendFeature('blog', ['components/shared/UserAvatar']),
-  frontendFeature('calculators', ['components/shared/Footer', 'utils/currency', 'constants']),
-  frontendFeature('financing', ['components/shared/Footer']),
-  frontendFeature('payments', ['context/AppContext', 'constants', 'components/shared/Modal']),
-  frontendFeature('subscription', ['context/AppContext', 'constants', 'types']),
-  frontendFeature('pricing', ['context/AppContext', 'constants', 'components/shared/Footer', 'config/mediaConfig']),
-  frontendFeature('analytics', ['context/AppContext', 'constants', 'utils/currency', 'config/mediaConfig']),
-  frontendFeature('valuation', [
-    'components/shared/Footer', 'utils/currency', 'types', 'context/AppContext', 'services/osmService',
-    // From main's valuation V2 (merged after B8b): agent photos, the comparables map, the city picker.
-    'config/mediaConfig', 'config/mapStyles', 'utils/balkanLocations',
-  ]),
-  frontendFeature('room-styler', ['constants', 'config/mediaConfig', 'config/legacyCloudinary', 'context/AppContext']),
-  frontendFeature('videos', ['types']),
-  frontendFeature('comparison', ['components/shared/Modal', 'types', 'utils/currency', 'constants', 'config/mediaConfig']),
-  frontendFeature('guides', ['components/shared/Footer']),
-  frontendFeature('legal', ['components/shared/Footer']),
+  frontendFeature('blog'),
+  frontendFeature('calculators'),
+  frontendFeature('financing'),
+  frontendFeature('payments'),
+  frontendFeature('subscription'),
+  frontendFeature('pricing'),
+  frontendFeature('analytics'),
+  frontendFeature('valuation'),
+  frontendFeature('room-styler'),
+  frontendFeature('videos'),
+  frontendFeature('comparison'),
+  frontendFeature('guides'),
+  frontendFeature('legal'),
   frontendFeature('hints'),
-  frontendFeature('achievements', ['constants']),
+  frontendFeature('achievements'),
   frontendFeature('auctions'),
-  frontendFeature('open-houses', ['config/mediaConfig']),
-  frontendFeature('listing-events', ['types', 'utils/currency', 'config/mediaConfig']),
-  frontendFeature('listing-sources', ['config/mediaConfig', 'types']),
-  frontendFeature('map', [
-    'types', 'constants', 'context/AppContext', 'config/mediaConfig', 'config/mapStyles', 'config/cadastreLayers',
-    'utils/currency', 'services/osmService',
-  ]),
-  frontendFeature('developments', [
-    'context/AppContext', 'types', 'config/mediaConfig', 'utils/balkanLocations', 'constants/phoneCountryCodes',
-  ]),
-  frontendFeature('contact', ['context/AppContext']),
-  frontendFeature('notifications', ['context/AppContext']),
-  frontendFeature('saved', [
-    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/propertyUtils', 'utils/slug',
-    'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
-    'components/shared/Footer', 'components/shared/StarRating', 'components/shared/Toast',
-  ]),
-  frontendFeature('business-directory', [
-    'context/AppContext', 'constants', 'config/mediaConfig', 'utils/slug', 'utils/balkanLocations',
-    'components/shared/Footer', 'components/shared/UserAvatar',
-  ]),
+  frontendFeature('open-houses'),
+  frontendFeature('listing-events'),
+  frontendFeature('listing-sources'),
+  frontendFeature('map'),
+  frontendFeature('developments'),
+  frontendFeature('contact'),
+  frontendFeature('notifications'),
+  frontendFeature('saved'),
+  frontendFeature('business-directory'),
   frontendFeature('properties'),
-  frontendFeature('search', [
-    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/slug', 'utils/currency',
-    'utils/propertyUtils', 'utils/bedroomFilter', 'utils/featureMatchRequest', 'components/ui/liquid-glass-button',
-    'services/geminiService', 'services/osmService',
-    'components/shared/Modal', 'components/shared/Toast', 'components/shared/Footer', 'components/shared/DefaultAvatar',
-  ]),
-  frontendFeature('property-details', [
-    'context/AppContext', 'types', 'constants', 'constants/countries', 'config/mediaConfig', 'config/galleryImages',
-    'config/mapStyles', 'config/legacyCloudinary', 'utils/currency', 'utils/slug', 'utils/priceUtils',
-    'components/shared/Modal', 'components/shared/Footer', 'components/shared/DefaultAvatar',
-  ]),
-  frontendFeature('agencies', [
-    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
-    'services/osmService', 'components/shared/Footer', 'components/shared/Modal', 'components/shared/UserAvatar',
-    'components/shared/Decorative3D', 'components/shared/AchievementsSection',
-  ]),
-  frontendFeature('agents', [
-    'context/AppContext', 'types', 'constants', 'constants/countries', 'config/mediaConfig', 'utils/currency', 'utils/slug',
-    'lib/utils', 'components/shared/DefaultAvatar', 'components/shared/AchievementsSection', 'components/shared/StarRating',
-    'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Decorative3D',
-    'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
-  ]),
-  frontendFeature('rental', [
-    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/slug',
-    'utils/balkanLocations', 'utils/bedroomFilter', 'services/geminiService', 'services/osmService',
-    'components/shared/DefaultAvatar', 'components/shared/Footer', 'components/shared/Toast', 'components/ui/liquid-glass-button',
-  ]),
-  frontendFeature('villas', [
-    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/slug',
-    'utils/balkanLocations', 'utils/propertyUtils', 'utils/bedroomFilter', 'services/geminiService', 'services/osmService',
-    'components/shared/DefaultAvatar', 'components/shared/Footer', 'components/shared/Toast', 'components/ui/liquid-glass-button',
-  ]),
-  frontendFeature('seller', [
-    'context/AppContext', 'context/AlertContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency',
-    'utils/balkanLocations', 'services/geminiService', 'services/osmService',
-    'components/shared/Modal', 'components/shared/Footer', 'components/ui/liquid-glass-button',
-  ]),
-  frontendFeature('credentials', ['constants', 'constants/phoneCountryCodes']),
-  frontendFeature('account', [
-    'context/AppContext', 'types', 'constants', 'config/mediaConfig', 'utils/currency', 'utils/balkanLocations',
-    'components/shared/Footer', 'components/shared/DefaultAvatar',
-  ]),
-  frontendFeature('agency-dashboard', ['context/AppContext', 'types', 'constants', 'components/shared/UserAvatar']),
-  frontendFeature('inquiries', ['context/AppContext', 'types', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar']),
-  frontendFeature('messaging', ['context/AppContext', 'constants', 'config/mediaConfig', 'components/shared/UserAvatar', 'utils/currency', 'utils/slug']),
-  frontendFeature('promotions', ['constants', 'config/mediaConfig', 'utils/currency']),
-  frontendFeature('promo', ['config/mediaConfig']),
-  frontendFeature('market-pages', ['components/shared/Footer']),
-  frontendFeature('cities', [
-    'components/shared/Footer', 'utils/currency', 'constants', 'config/mediaConfig', 'config/mapStyles',
-    'context/AppContext', 'services/osmService',
-  ]),
-  frontendFeature('auth', [
-    'context/AppContext', 'constants', 'constants/phoneCountryCodes', 'types',
-  ]),
-  frontendFeature('admin', [
-    'context/AppContext', 'constants', 'constants/countries', 'config/mediaConfig',
-    'config/seededCityImages', 'components/shared/UserAvatar', 'types',
-  ]),
-  frontendFeature('home', [
-    'context/AppContext', 'components/shared/Footer', 'config/mediaConfig', 'constants/countries',
-    'utils/slug', 'components/shared/UserAvatar', 'components/ui/image-stream-hero', 'types',
-  ]),
+  frontendFeature('search'),
+  frontendFeature('property-details'),
+  frontendFeature('agencies'),
+  frontendFeature('agents'),
+  frontendFeature('rental'),
+  frontendFeature('villas'),
+  frontendFeature('seller'),
+  frontendFeature('credentials'),
+  frontendFeature('account'),
+  frontendFeature('agency-dashboard'),
+  frontendFeature('inquiries'),
+  frontendFeature('messaging'),
+  frontendFeature('promotions'),
+  frontendFeature('promo'),
+  frontendFeature('market-pages'),
+  frontendFeature('cities'),
+  frontendFeature('auth'),
+  frontendFeature('admin'),
+  frontendFeature('home'),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

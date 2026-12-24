@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import type { Agent } from '@/types';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import type { Agent } from '@/src/shared/types/models';
 import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import StarRating from '@/src/shared/components/ui/StarRating';
 

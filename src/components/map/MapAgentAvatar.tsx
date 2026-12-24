@@ -13,8 +13,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMap } from 'react-leaflet';
 import { useHighlightedProperties, PROMOTION_TIER_COLORS } from '../../context/HighlightedPropertiesContext';
-import { formatPrice } from '../../../utils/currency';
-import { optimizeImageUrl } from '../../../config/mediaConfig';
+import { formatPrice } from '../../shared/utils/currency';
+import { optimizeImageUrl } from '../../infrastructure/media/mediaConfig';
 import { formatCityPlace } from '@/shared/geo';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 

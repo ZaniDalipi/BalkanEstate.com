@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppleIcon, GoogleIcon } from '@/constants';
+import { AppleIcon, GoogleIcon } from '@/src/shared/icons';
 import type { OAuthProviders, SocialProvider } from '../../../domain/oauthProviders';
 
 const SocialButton: React.FC<{ icon: React.ReactNode; label: string, onClick: () => void, disabled: boolean }> = ({ icon, label, onClick, disabled }) => (

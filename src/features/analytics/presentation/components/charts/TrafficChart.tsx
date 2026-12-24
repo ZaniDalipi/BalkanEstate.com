@@ -4,7 +4,7 @@ import {
   MagnifyingGlassIcon,
   ChatBubbleLeftRightIcon,
   EnvelopeIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 
 import { useTranslation } from 'react-i18next';
 interface TrafficChartProps {

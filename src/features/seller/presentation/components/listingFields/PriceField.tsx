@@ -1,7 +1,7 @@
 /** The asking price, or "by negotiation" instead of one. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { getCurrencySymbol } from '@/utils/currency';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { fieldAnchorId } from '../../../domain/listingValidation';
 import { inputBaseClasses, labelClasses, errorFieldClasses, errorLabelClasses } from '../form/listingFormStyles';

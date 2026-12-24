@@ -14,7 +14,7 @@ const h = vi.hoisted(() => ({
   uploadMessageImage: vi.fn(),
   sendMessage: vi.fn(),
 }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: h.dispatch }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: h.dispatch }) }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate }));
 vi.mock('@/src/features/messaging', async (orig) => ({
   ...(await orig<object>()),

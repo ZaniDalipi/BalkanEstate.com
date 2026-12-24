@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import ListingCardsSkeleton from '@/src/components/property/ListingCardsSkeleton';
 import { PropertyCard } from '@/src/features/property-details';
 import { openSavedSearch } from '@/src/features/search';
-import type { SavedSearch } from '@/types';
+import type { SavedSearch } from '@/src/shared/types/models';
 import { savedKeys } from '../../../data/savedKeys';
 import { useMarkSavedSearchSeen } from '../../hooks/useSavedSearches';
 import { useSavedSearchListings } from '../../hooks/useSavedSearchResults';

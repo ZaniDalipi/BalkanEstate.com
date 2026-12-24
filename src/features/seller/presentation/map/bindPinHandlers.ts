@@ -4,7 +4,7 @@
  * and report the settled zoom.
  */
 import type L from 'leaflet';
-import { reverseGeocode } from '@/services/osmService';
+import { reverseGeocode } from '@/src/infrastructure/geo/osmService';
 import { latLngLabel } from '../../domain/mapPicker';
 
 export interface PinCallbacks {

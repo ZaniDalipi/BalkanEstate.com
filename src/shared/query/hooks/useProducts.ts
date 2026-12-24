@@ -7,7 +7,7 @@
  */
 
 import { useQuery } from '@tanstack/react-query';
-import { fetchProducts, fetchProduct, Product } from '@/utils/api';
+import { fetchProducts, fetchProduct, Product } from '@/src/shared/query/hooks/productsApi';
 import { productKeys } from '../queryKeys';
 
 /**
@@ -199,4 +199,4 @@ export function useHowItWorksPrices() {
 }
 
 // Re-export Product type for convenience
-export type { Product } from '@/utils/api';
+export type { Product } from '@/src/shared/query/hooks/productsApi';

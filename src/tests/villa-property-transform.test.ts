@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { transformBackendProperty } from '../features/properties/domain/propertyFromRecord';
 import { transformToBackendProperty } from '../features/properties/domain/propertyToRecord';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const VILLA_FIELDS = [
   'checkInTime',

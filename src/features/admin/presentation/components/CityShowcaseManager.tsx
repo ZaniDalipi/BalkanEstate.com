@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { CITY_SHOWCASE_MAX_PANELS } from '@/src/shared/constants/app.constants';
 import { uploadCityShowcaseImage, type AdminCityShowcase } from '../../data/cityShowcaseAdminApi';
 import { type CityDirectoryEntry } from '../../data/cityDirectoryApi';

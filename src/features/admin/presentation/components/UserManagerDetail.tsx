@@ -4,7 +4,7 @@ import {
   XMarkIcon,
   CheckIcon,
   XCircleIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { User, UserEditForm } from '../hooks/useUserManager';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';

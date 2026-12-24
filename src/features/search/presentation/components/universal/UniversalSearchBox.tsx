@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SearchIcon, SpinnerIcon, XMarkIcon } from '@/constants';
-import type { Property } from '@/types';
+import { SearchIcon, SpinnerIcon, XMarkIcon } from '@/src/shared/icons';
+import type { Property } from '@/src/shared/types/models';
 import type { Coordinates } from '@/shared/geo';
 import { useUniversalSearch } from './useUniversalSearch';
 import { useSearchBoxState } from './useSearchBoxState';

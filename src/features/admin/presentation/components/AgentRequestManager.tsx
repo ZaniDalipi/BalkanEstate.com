@@ -4,7 +4,7 @@ import {
   MagnifyingGlassIcon,
   EyeIcon,
   XMarkIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { getAgentRequestPage, getAgentRequestStats, updateAgentRequest } from '../../data/agentRequestAdminApi';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';

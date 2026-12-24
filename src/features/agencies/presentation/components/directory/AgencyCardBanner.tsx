@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Agency } from '@/src/shared/types';
 import { presetGradientCss } from '../../../domain/agencyGradient';

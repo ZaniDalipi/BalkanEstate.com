@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { XMarkIcon } from '@/src/shared/icons';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { PLAIN_INPUT } from '../profileStyles';
 
 interface Props {

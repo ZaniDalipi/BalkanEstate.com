@@ -2,13 +2,13 @@
 import L from 'leaflet';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 
 const addSavedSearch = vi.fn(async (_search: unknown) => {});
 const context = { state: { isAuthenticated: true }, dispatch: vi.fn() };
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => context }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => context }));
 vi.mock('@/src/features/saved', () => ({ useAddSavedSearch: () => addSavedSearch }));
-vi.mock('@/services/geminiService', () => ({
+vi.mock('@/src/infrastructure/ai/geminiService', () => ({
   generateSearchName: vi.fn(async () => 'Search'),
   generateSearchNameFromCoords: vi.fn(async () => 'Area'),
 }));

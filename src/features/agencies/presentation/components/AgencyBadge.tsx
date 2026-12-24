@@ -8,7 +8,7 @@ import {
   BanknotesIcon,
   TrophyIcon,
   UserGroupIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 
 export type AgencyBadgeVariant = 'default' | 'inverted' | 'minimal' | 'ghost';
 export type AgencyBadgeSize = 'xs' | 'sm' | 'md' | 'lg';

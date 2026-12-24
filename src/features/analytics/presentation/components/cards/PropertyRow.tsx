@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronRightIcon } from '@/constants';
+import { ChevronRightIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import ProgressBar from '../charts/ProgressBar';
 import Sparkline from '../charts/Sparkline';
 import { getPerformanceColor, calculateTrend } from '../../../domain/analyticsFormat';

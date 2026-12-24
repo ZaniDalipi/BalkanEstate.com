@@ -29,7 +29,7 @@ const h = vi.hoisted(() => ({
   fetchProperties: vi.fn(),
 }));
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { currentUser: h.signedIn ? { id: 'u1' } : null, isAuthenticated: h.signedIn, pendingAgencyData: h.pendingAgencyData },
     dispatch: h.dispatch,

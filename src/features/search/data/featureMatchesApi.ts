@@ -1,5 +1,5 @@
 import { apiRequest } from '@/src/infrastructure/api';
-import type { FeatureMatchRequest } from '@/utils/featureMatchRequest';
+import type { FeatureMatchRequest } from '@/src/shared/property/featureMatchRequest';
 
 /** Ids of listings whose full text (tags, title, description) has every requested feature. */
 export const fetchFeatureMatches = async (request: FeatureMatchRequest): Promise<string[]> => {

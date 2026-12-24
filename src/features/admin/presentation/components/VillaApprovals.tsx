@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon, XCircleIcon } from '@/constants';
+import { CheckCircleIcon, XCircleIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { getVillaApprovals, approveVilla, rejectVilla, type VillaApprovalStatus } from '../../data/listingApprovalApi';
 import type { VillaRow } from '../../domain/villaApproval';
 

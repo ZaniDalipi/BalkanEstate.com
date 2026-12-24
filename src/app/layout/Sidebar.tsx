@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '../../../context/AppContext';
-import { AppView, UserRole } from '../../../types';
+import { useAppContext } from '../providers/AppContext';
+import { AppView, UserRole } from '../../shared/types/models';
 import type { NavigationDirection } from '@/app/navigation/navHistory';
 import { navigate } from '@/src/app/router/navigation';
 import { useRouteView } from '@/src/app/router/useRouteView';
@@ -13,7 +13,7 @@ import {
   resolveRoute,
 } from '@/app/navigation/sidebarNavigation';
 import { createLogger } from '../../infrastructure/monitoring/logger';
-import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '../../../constants';
+import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '../../shared/icons';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { useHintsStore } from '@/src/features/hints';

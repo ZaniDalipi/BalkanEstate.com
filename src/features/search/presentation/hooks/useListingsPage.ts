@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import type L from 'leaflet';
-import { useAppContext } from '@/context/AppContext';
-import type { Filters } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import type { Filters } from '@/src/shared/types/models';
 import { serializeBounds } from '../mapBounds';
 import type { LocatePlace } from '../placeLookup';
 import { useDrawnArea } from './useDrawnArea';

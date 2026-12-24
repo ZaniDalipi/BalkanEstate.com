@@ -7,7 +7,7 @@
  * missing key or a dead network is a thinner suggestion list, not a broken
  * search box.
  */
-import { getZoomFromBoundingBox, searchLocation } from '@/services/osmService';
+import { getZoomFromBoundingBox, searchLocation } from '@/src/infrastructure/geo/osmService';
 import {
   formatGeocodedPlace, formatPlaceLabel, getCountryCode, isSupportedCountryCode, placeSearchValue, type Coordinates,
 } from '@/shared/geo';

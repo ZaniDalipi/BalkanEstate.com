@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from 'framer-motion';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { PlacePrecision } from '../../../domain/businessPlace';
 import type { LatLng } from '../../../domain/travel';
 import { useBusinessMap, type MapLayer } from './map/useBusinessMap';

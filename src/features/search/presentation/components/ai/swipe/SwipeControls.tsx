@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { EyeIcon, HeartIcon, XMarkIcon } from '@/constants';
+import { EyeIcon, HeartIcon, XMarkIcon } from '@/src/shared/icons';
 import AiOrb from '../AiOrb';
 
 const glassButton = (rgb: string): React.CSSProperties => ({

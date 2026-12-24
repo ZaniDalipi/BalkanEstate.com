@@ -13,7 +13,7 @@ import {
   PlusIcon,
   ArrowPathIcon,
   CheckIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { usePromotionPlansManager } from '../hooks/usePromotionPlansManager';
 import { PlanCard } from './promotion-plans/PlanCard';

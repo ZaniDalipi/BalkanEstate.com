@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { getFloorPlans } from '@/shared/utils/floorplans';
 import type { PropertyGalleryState } from './usePropertyGallery';
 

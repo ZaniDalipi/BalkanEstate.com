@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agent } from '@/types';
-import { ArrowRightIcon, DocumentTextIcon } from '@/constants';
-import { formatPrice } from '@/utils/currency';
+import type { Agent } from '@/src/shared/types/models';
+import { ArrowRightIcon, DocumentTextIcon } from '@/src/shared/icons';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { MarketInsights } from '../../../../domain/agentProfile';
 

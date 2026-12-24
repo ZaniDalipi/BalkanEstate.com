@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
-import { HeartIcon } from '@/constants';
+import type { Property } from '@/src/shared/types/models';
+import { HeartIcon } from '@/src/shared/icons';
 import { PropertyCard, PropertyCardSkeleton } from '@/src/features/property-details';
 import type { GroupedHomes } from '../../../domain/groupHomes';
 import SavedEmptyState from './SavedEmptyState';

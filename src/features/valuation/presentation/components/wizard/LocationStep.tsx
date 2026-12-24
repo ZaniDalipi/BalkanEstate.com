@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { MapLocationPicker } from '@/src/features/seller';
 import type { StepError, WizardDraft } from '../../../domain/wizard';
 import { applyPin } from '../../../domain/neighbourhoods';

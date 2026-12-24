@@ -13,8 +13,8 @@ import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { useAppContext } from '@/context/AppContext';
-import { UserRole, type Agency, type Property } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { UserRole, type Agency, type Property } from '@/src/shared/types/models';
 import { isLanguageSupported, type LanguageCode } from '@/src/i18n';
 import { activateLanguage, detectPreferredLanguage } from '@/src/utils/languageRouting';
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
@@ -40,7 +40,7 @@ const NotFoundPage = lazy(() => import('@/src/components/ui/not-found-2').then(m
 export interface RouteState {
   property?: Property;
   agency?: Agency;
-  importDraft?: import('@/types').ImportDraftToPublish;
+  importDraft?: import('@/src/shared/types/models').ImportDraftToPublish;
 }
 
 export function useRouteState(): RouteState {

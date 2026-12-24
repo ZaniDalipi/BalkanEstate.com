@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Agent } from '@/src/shared/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { nameInitials } from '../../../domain/nameInitials';
 import { AGENT_MEDALS, GAP_PILL } from './podiumMedals';
 import { activateOnKey, revealStyle, useRevealOnScroll } from './useRevealOnScroll';

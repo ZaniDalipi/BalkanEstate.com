@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { decideDrawStart, shouldResumeDraw } from '../../../domain/drawLoginGate';
 
 interface DrawLoginGateInput {

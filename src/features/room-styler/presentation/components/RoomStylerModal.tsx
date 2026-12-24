@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { useAppContext } from '@/context/AppContext';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { UsageMeter } from '@/src/shared/components/ui';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

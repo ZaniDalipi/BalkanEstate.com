@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { PropertyCardSkeleton } from '@/src/features/property-details';
 import PaginatedListingGrid from './PaginatedListingGrid';
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
-import { ChevronDownIcon } from '@/constants';
+import type { Filters } from '@/src/shared/types/models';
+import { ChevronDownIcon } from '@/src/shared/icons';
 import FeatureTile from './FeatureTile';
 import FilterCheckbox from './FilterCheckbox';
 import SectionTitle from './SectionTitle';

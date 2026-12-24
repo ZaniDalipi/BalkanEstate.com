@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import ChipScroller from '@/src/components/ui/ChipScroller';
 import { ListingTypePicture, SoftIcon } from '@/src/shared/illustrations';
-import type { PropertyStatus } from '@/types';
+import type { PropertyStatus } from '@/src/shared/types/models';
 
 export type StatusFilter = PropertyStatus | 'all';
 export type ListingTypeFilter = 'all' | 'sale' | 'rent';

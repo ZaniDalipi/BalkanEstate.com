@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExclamationTriangleIcon } from '@/constants';
+import { ExclamationTriangleIcon } from '@/src/shared/icons';
 import type { FieldProblem } from '../../../domain/credentialForm';
 
 /** The reason a field can't be saved, under the field. */

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import type { AiSearchQuery, ChatMessage, Property } from '@/types';
+import type { AiSearchQuery, ChatMessage, Property } from '@/src/shared/types/models';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { orbStateOf } from '../../../domain/aiAssistant';

@@ -21,7 +21,7 @@ const h = vi.hoisted(() => ({
   sidebar: { props: {} as Record<string, unknown> },
 }));
 
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: vi.fn() }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: h.state, dispatch: vi.fn() }) }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate }));
 vi.mock('@/src/infrastructure/api/tokenService', async (orig) => {
   const real = await orig<{ tokenService: object }>();

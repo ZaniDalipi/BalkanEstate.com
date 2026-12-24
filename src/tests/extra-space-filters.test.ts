@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import type { Property } from '@/types';
-import { initialFilters } from '@/types';
-import { filterProperties } from '@/utils/propertyUtils';
+import type { Property } from '@/src/shared/types/models';
+import { initialFilters } from '@/src/shared/types/models';
+import { filterProperties } from '@/src/shared/property/propertyUtils';
 
 const property = (id: string, overrides: Partial<Property> = {}): Property => ({
   id,

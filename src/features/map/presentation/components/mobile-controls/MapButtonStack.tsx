@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CrosshairsIcon, PencilIcon } from '@/constants';
+import { CrosshairsIcon, PencilIcon } from '@/src/shared/icons';
 import XmarkIcon from '@/src/components/ui/XmarkIcon';
 import GlassIconButton from './GlassIconButton';
 

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
     XMarkIcon,
     PlusIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { AchievementsSection } from '@/src/features/achievements';
 import type { Achievement } from '@/src/features/achievements';
 import { CredentialsSection } from '@/src/features/credentials';

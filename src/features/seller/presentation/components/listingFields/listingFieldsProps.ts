@@ -1,6 +1,6 @@
 /** What every section of the main listing fields is given. */
 import type React from 'react';
-import type { CityData } from '@/utils/balkanLocations';
+import type { CityData } from '@/src/shared/geo/balkanLocations';
 import type { ListingData } from '../../../domain/listingForm';
 import type { FieldErrors } from '../../../domain/listingValidation';
 

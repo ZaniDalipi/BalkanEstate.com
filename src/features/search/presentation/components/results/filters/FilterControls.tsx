@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
-import { ChevronUpIcon, ChevronDownIcon } from '@/constants';
+import type { Filters } from '@/src/shared/types/models';
+import { ChevronUpIcon, ChevronDownIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Suggestion } from '../../../../domain/suggestion';
 import type { OnFilterChange } from '../propertyListProps';

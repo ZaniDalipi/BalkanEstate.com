@@ -25,7 +25,7 @@ vi.mock('../../../../../data/developmentsApi', () => ({
   getPublicUnit: () => Promise.resolve(h.detail),
   sendUnitInquiry: (...a: unknown[]) => h.sendUnitInquiry(...a),
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { isAuthenticated: false, savedHomes: [], comparisonList: [], currentUser: null },
     dispatch: vi.fn(),

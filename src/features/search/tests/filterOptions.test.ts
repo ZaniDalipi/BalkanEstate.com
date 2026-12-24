@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialFilters } from '@/types';
+import { initialFilters } from '@/src/shared/types/models';
 import {
   activeBasicFilterCount, digitsToNumber, formatAmount, SORT_OPTIONS, RELEVANCE_OPTION, ENERGY_OPTIONS, ORIENTATION_OPTIONS,
 } from '../domain/filterOptions';

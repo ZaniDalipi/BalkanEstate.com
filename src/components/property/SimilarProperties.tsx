@@ -1,5 +1,5 @@
 import React from 'react';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import { mostSimilar, otherActive, useRelatedListings } from '@/src/features/properties';
 import ListingCardsSkeleton from './ListingCardsSkeleton';
 import { PropertyCard } from '@/src/features/property-details';

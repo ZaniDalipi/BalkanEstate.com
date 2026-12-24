@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChartBarIcon } from '@/constants';
+import { ChartBarIcon } from '@/src/shared/icons';
 import { canDownloadSales } from '../../domain/profileStats';
 import AgencyPerformanceCard from './AgencyPerformanceCard';
 import SalesHistorySection from './SalesHistorySection';

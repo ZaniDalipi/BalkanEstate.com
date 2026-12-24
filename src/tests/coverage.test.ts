@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { SUPPORTED_COUNTRY_CODES, isSupportedCountryCode } from '@/shared/geo';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 
 describe('the countries this app covers', () => {
   it('is derived from the list a listing can be filed under, not written twice', () => {

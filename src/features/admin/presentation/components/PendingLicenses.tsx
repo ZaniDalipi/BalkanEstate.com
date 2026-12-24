@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   CheckCircleIcon,
   XCircleIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { getPendingLicenses, approveLicense, rejectLicense, PendingLicenseAgent } from '../../data/licenseAdminApi';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';

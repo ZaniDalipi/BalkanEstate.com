@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { forgetIntent, forgetReturnPath, rememberIntent, rememberReturnPath, takeIntent } from '@/src/shared/auth/authReturn';
 
 /**

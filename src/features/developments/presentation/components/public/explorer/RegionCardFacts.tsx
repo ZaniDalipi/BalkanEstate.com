@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { PublicUnit } from '../../../../domain/types';
 import { AvailabilityBadge } from '../../shared/Badges';
 import { useUnitText } from './useUnitText';

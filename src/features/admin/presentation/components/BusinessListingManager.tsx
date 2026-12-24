@@ -1,9 +1,9 @@
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getAdminBusinessListings, deleteAdminBusinessListing } from '../../data/businessListingAdminApi';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { TrashIcon, MagnifyingGlassIcon, ChevronLeftIcon, ChevronRightIcon } from '@/constants';
+import { TrashIcon, MagnifyingGlassIcon, ChevronLeftIcon, ChevronRightIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { messageOf } from '../../domain/errorMessage';

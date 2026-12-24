@@ -1,5 +1,5 @@
-import { isMediaCdnUrl, originalProxiedUrl, shouldProxyImage } from '@/config/mediaConfig';
-import { isCloudinaryPhotoUrl } from '@/config/legacyCloudinary';
+import { isMediaCdnUrl, originalProxiedUrl, shouldProxyImage } from '@/src/infrastructure/media/mediaConfig';
+import { isCloudinaryPhotoUrl } from '@/src/infrastructure/media/legacyCloudinary';
 import type { PhotoOwner } from '../domain/photoOwner';
 
 /**

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PencilIcon, TrashIcon, CheckIcon } from '@/constants';
+import { PencilIcon, TrashIcon, CheckIcon } from '@/src/shared/icons';
 import { PromotionPlan } from '../../../data/promotionPlanAdminApi';
 
 // ============================================================================

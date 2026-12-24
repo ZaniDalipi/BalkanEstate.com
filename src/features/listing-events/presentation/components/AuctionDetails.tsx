@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { safeHttpUrl } from '../../domain/eventFormat';
 import type { ListingEvent } from '../../domain/listingEvent';
 

@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { ImportedDraft } from '../../../data/importReviewApi';
 import { formatDraftValue } from '../../../domain/draftFormat';
 import DraftIssueList from './DraftIssueList';

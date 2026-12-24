@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { useRentalFilterFields, type RentalFilterChange } from '../hooks/useRentalFilterFields';
 import RentalFiltersCompact from './filters/RentalFiltersCompact';
 import RentalFiltersFull from './filters/RentalFiltersFull';

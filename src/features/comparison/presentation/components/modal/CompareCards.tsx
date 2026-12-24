@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { isBestValue } from '../../../domain/comparison';
 import type { ComparisonRow } from '../../hooks/useComparisonRows';
 import BestBadge from './BestBadge';

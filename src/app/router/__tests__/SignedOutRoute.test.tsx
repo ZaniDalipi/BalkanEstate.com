@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 const auth = vi.hoisted(() => ({ isAuthenticated: false }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: auth.isAuthenticated } }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: auth.isAuthenticated } }) }));
 
 const last = vi.hoisted(() => ({ page: null as string | null }));
 vi.mock('../lastPage', () => ({ readLastPage: () => last.page, rememberLastPage: vi.fn() }));

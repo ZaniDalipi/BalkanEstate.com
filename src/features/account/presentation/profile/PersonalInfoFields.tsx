@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { FLOATING_INPUT, FLOATING_LABEL } from './profileStyles';
 

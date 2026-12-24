@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import type { CountryData } from '@/src/shared/geo/countries';
-import { initialFilters, type ChatMessage, type Filters } from '@/types';
+import { initialFilters, type ChatMessage, type Filters } from '@/src/shared/types/models';
 import { serializeBounds } from '../mapBounds';
 import { useAiFilters } from './useAiFilters';
 import { useFilterActions } from './useFilterActions';

@@ -5,7 +5,7 @@
  */
 import { useRef, useState } from 'react';
 import type { TFunction } from 'i18next';
-import { Property, UserRole, type User } from '@/types';
+import { Property, UserRole, type User } from '@/src/shared/types/models';
 import type { ListingAuction } from '@/src/shared/types/property.types';
 import { draftAuction, type AuctionError, type AuctionFormValues } from '@/src/features/auctions';
 import type { FloorPlanDraft, ImageData, Step } from '../../../domain/listingForm';

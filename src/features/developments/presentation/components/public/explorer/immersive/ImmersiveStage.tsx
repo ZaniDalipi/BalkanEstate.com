@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { cn } from '@/src/lib/utils';
 import { BuildingChips } from '../BuildingChips';
 import { ExplorerCanvas } from '../ExplorerCanvas';

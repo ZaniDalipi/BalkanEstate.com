@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { ArrowLeftIcon, ArrowRightIcon } from '@/constants';
+import { ArrowLeftIcon, ArrowRightIcon } from '@/src/shared/icons';
 import type { CreateAgencyForm } from '../../hooks/create/useCreateAgencyForm';
 
 /** Back, Next, and on the last step Create (Enterprise active) or Continue to payment. */

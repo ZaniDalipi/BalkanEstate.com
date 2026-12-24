@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowTrendingUpIcon, ArrowTrendingDownIcon } from '@/constants';
+import { ArrowTrendingUpIcon, ArrowTrendingDownIcon } from '@/src/shared/icons';
 
 interface RowViewsProps {
   periodViews: number;

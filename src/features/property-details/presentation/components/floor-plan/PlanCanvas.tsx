@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { PropertyImage } from '@/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import type { PropertyImage } from '@/src/shared/types/models';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { notesOnFloor } from '../../../domain/floorPlanNotes';
 import PlanPhotoSpots from './PlanPhotoSpots';
 import NotePin from './NotePin';

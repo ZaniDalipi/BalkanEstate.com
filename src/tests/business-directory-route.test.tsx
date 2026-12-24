@@ -11,7 +11,7 @@ vi.mock('@/src/features/business-directory/presentation/pages/BusinessDirectoryP
     </div>
   ),
 }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: vi.fn() }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: vi.fn() }) }));
 vi.mock('@sentry/react', () => ({
   ErrorBoundary: ({ children }: { children?: unknown }) => children,
   withProfiler: <T,>(c: T) => c,

@@ -1,5 +1,5 @@
 import { useWarmMap } from '@/src/features/map';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { useDeferredMount } from '@/src/shared/hooks/useDeferredMount';
 import { useSettledHidden } from '@/src/shared/hooks/useSettledHidden';
 import { planPanels } from '../../../domain/panelHandoff';

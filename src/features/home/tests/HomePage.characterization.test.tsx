@@ -27,7 +27,7 @@ const h = vi.hoisted(() => ({
 
 // Harness: the migrated feature indexes this page imports reach src/i18n, which registers initReactI18next.
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k: string) => k, i18n: { language: 'en' } }), initReactI18next: { type: '3rdParty', init: () => {} } }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     dispatch: h.dispatch,
     state: {
@@ -43,7 +43,7 @@ vi.mock('@/src/features/agencies/data/agencyApi', () => ({ getAgencies: vi.fn().
 vi.mock('@/src/features/cities/data/cityApi', () => ({ getFeaturedCities: vi.fn().mockResolvedValue([]) }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate, localizePath: (p: string) => p }));
 vi.mock('@/shared/utils/pwa', () => ({ shouldOpenInNewTab: () => false }));
-vi.mock('@/utils/slug', () => ({ generatePropertySlug: (p: { id: string }) => p.id }));
+vi.mock('@/src/shared/utils/slug', () => ({ generatePropertySlug: (p: { id: string }) => p.id }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer data-testid="footer" /> }));
 vi.mock('@/src/features/promo', () => ({
   AdSlot: () => <div data-testid="ad-slot" />,

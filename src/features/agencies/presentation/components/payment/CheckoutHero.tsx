@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeftIcon } from '@/constants';
+import { ArrowLeftIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 /** The checkout page's title band, with the way back to the details. */

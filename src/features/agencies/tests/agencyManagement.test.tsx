@@ -9,10 +9,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { AgencyManagementSection } from '@/src/features/agencies';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 
 const h = vi.hoisted(() => ({ dispatch: vi.fn(), confirm: vi.fn(async () => true), success: vi.fn(async () => undefined) }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: h.dispatch }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: h.dispatch }) }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: vi.fn() }));
 vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({ confirm: h.confirm }) }));
 vi.mock('@/src/shared/hooks/useNotification', () => ({ useNotification: () => ({ success: h.success, error: vi.fn() }) }));

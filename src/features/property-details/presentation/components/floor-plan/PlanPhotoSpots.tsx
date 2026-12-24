@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { PropertyImage } from '@/types';
+import type { PropertyImage } from '@/src/shared/types/models';
 import { spotFloor } from '@/shared/utils/floorplans';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { PhotoSpotSquare } from '@/src/components/property/PhotoSpotMarker';
 
 interface Props {

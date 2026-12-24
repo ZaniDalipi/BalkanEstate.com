@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { imageSrcSet, optimizeImageUrl } from '@/config/mediaConfig';
+import { imageSrcSet, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { useScrollParent } from './useScrollParent';
 
 interface StoryPhotoProps {

@@ -3,8 +3,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property, PropertyImageTag } from '../../../types';
-import { optimizeImageUrl } from '../../../config/mediaConfig';
+import type { Property, PropertyImageTag } from '../../shared/types/models';
+import { optimizeImageUrl } from '../../infrastructure/media/mediaConfig';
 import { buildGalleryImages, groupGalleryImagesByTag, IMAGE_TAG_ICONS } from '@/shared/property/galleryImages';
 import { SoftIcon } from '@/src/shared/illustrations';
 

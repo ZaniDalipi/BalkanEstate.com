@@ -7,7 +7,7 @@ import {
   TrashIcon,
   XMarkIcon,
   CheckCircleIcon
-} from '@/constants';
+} from '@/src/shared/icons';
 import { autoFormatDate } from '@/src/shared/utils/dmyDate';
 
 // Achievement type matching backend schema

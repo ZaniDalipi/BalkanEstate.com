@@ -1,5 +1,5 @@
 import React from 'react';
-import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, getPhonePlaceholder } from '@/constants/phoneCountryCodes';
+import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, getPhonePlaceholder } from '@/src/shared/constants/phoneCountryCodes';
 import ValidationError from './ValidationError';
 import type { AuthFields } from '../../hooks/useAuthFields';
 

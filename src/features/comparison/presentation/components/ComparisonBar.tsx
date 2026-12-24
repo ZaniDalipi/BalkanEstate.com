@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '@/types';
-import { BuildingOfficeIcon, XMarkIcon } from '@/constants';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { Property } from '@/src/shared/types/models';
+import { BuildingOfficeIcon, XMarkIcon } from '@/src/shared/icons';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 const MAX_COMPARE = 5;
 

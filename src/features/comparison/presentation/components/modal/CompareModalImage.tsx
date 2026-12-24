@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import type { Property } from '@/types';
-import { BuildingOfficeIcon } from '@/constants';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import type { Property } from '@/src/shared/types/models';
+import { BuildingOfficeIcon } from '@/src/shared/icons';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 /** A compared home's photo (or a placeholder), title and place. */
 const CompareModalImage: React.FC<{ property: Property }> = ({ property }) => {

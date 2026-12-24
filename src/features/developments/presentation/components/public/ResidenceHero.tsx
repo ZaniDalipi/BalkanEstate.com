@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Globe, ArrowDown, CalendarClock } from 'lucide-react';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import { cn } from '@/src/lib/utils';
 import { residenceTimeline } from '../../../domain/timeline';
 import type { Development } from '../../../domain/types';

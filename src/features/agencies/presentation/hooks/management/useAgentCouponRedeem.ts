@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { useNotification } from '@/src/shared/hooks/useNotification';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { redeemAgentCoupon } from '../../../data/agencyApi';
 import { userAfterCouponRedeem } from '../../../domain/agencyCoupons';
 import { AGENT_COUPON_FORMAT, isAgentUser, managementRedeemError } from '../../../domain/agencyManagement';

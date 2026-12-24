@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated } from '@/src/components/ui/Animations';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import type { BusinessListingFormState } from '../../hooks/useBusinessListingForm';
 import MapPinField from './MapPinField';
 import { FIELD_LABEL, PLAIN_INPUT, SECTION_CARD, SECTION_TITLE, selectClasses } from './formStyles';

@@ -1,8 +1,8 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { getZoomFromBoundingBox, searchLocation } from '@/services/osmService';
-import { filterProperties } from '@/utils/propertyUtils';
+import { getZoomFromBoundingBox, searchLocation } from '@/src/infrastructure/geo/osmService';
+import { filterProperties } from '@/src/shared/property/propertyUtils';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
-import type { Filters, Property } from '@/types';
+import type { Filters, Property } from '@/src/shared/types/models';
 import { fetchSearchListings, searchListingsKey } from './queries/searchListingsQuery';
 import { areaAround, databaseText, serverSearchFilters } from '../domain/databaseSearch';
 import { frameSearchTarget, type MapTarget } from '../domain/frameSearch';

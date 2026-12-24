@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Filters } from '@/types';
-import { applyFilterChange } from '@/utils/bedroomFilter';
+import type { Filters } from '@/src/shared/types/models';
+import { applyFilterChange } from '@/src/shared/property/bedroomFilter';
 
 /** The phone filter sheet's choices: a draft that starts from the search and counts only once applied. */
 export function useFilterSheet(isOpen: boolean, filters: Filters) {

@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { imageSrcSet, optimizeImageUrl } from '@/config/mediaConfig';
+import { imageSrcSet, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { PLAN_POSES, riseFrom, type PlanPose, type ScreenBox } from './showcaseMotion';
 import { FRAME_DRIVEN } from '../../../motion/frameDriven';
 import type { Orbit } from './walls/planOrbit';

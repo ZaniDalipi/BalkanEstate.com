@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { TFunction } from 'i18next';
-import { searchLocation } from '@/services/osmService';
+import { searchLocation } from '@/src/infrastructure/geo/osmService';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { updateAgency } from '../../../data/agencyApi';
 import { firstHitPosition, geocodeQuery } from '../../../domain/agencyGeocode';

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { localizePath } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { generateBusinessSlug } from '@/utils/slug';
+import { generateBusinessSlug } from '@/src/shared/utils/slug';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { drawShareCard } from '../dom/drawShareCard';
 import { cardFileName, placeOf, toneFor } from '../../domain/shareCardData';

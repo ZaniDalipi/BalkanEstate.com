@@ -9,7 +9,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SuburbEntry } from '@/src/shared/types/suburb.types';
-import { MapPinIcon } from '@/constants';
+import { MapPinIcon } from '@/src/shared/icons';
 import { investmentGrade, rankAccent } from '../../../domain/suburbProfile';
 import NeighbourhoodFactsSection from './neighbourhoodFacts/NeighbourhoodFactsSection';
 import SuburbDetailHeader from './SuburbDetailHeader';

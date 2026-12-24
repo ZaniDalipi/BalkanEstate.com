@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import {
   Bars3Icon,
   ArrowLeftIcon,
-} from '@/constants';
-import { useAppContext } from '@/context/AppContext';
+} from '@/src/shared/icons';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import type { OverviewData } from '../../domain/dashboardTypes';
 import { SoftIcon } from '@/src/shared/illustrations';

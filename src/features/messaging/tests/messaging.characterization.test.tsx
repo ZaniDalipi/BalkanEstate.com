@@ -32,7 +32,7 @@ const h = vi.hoisted(() => ({
     unsubscribed: 0,
   },
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: h.state, dispatch: h.dispatch, deleteConversation: h.deleteConversation, fetchProperties: h.fetchProperties }),
 }));
 vi.mock('@/src/infrastructure/realtime/socketService', () => ({

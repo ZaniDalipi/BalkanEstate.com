@@ -1,6 +1,6 @@
 import React from 'react';
 import { User } from 'lucide-react';
-import { optimizeImageUrl } from '../../../../config/mediaConfig';
+import { optimizeImageUrl } from '../../../infrastructure/media/mediaConfig';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 

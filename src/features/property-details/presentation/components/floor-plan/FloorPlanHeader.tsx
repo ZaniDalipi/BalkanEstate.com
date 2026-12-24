@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon, ChevronLeftIcon } from '@/constants';
+import { XMarkIcon, ChevronLeftIcon } from '@/src/shared/icons';
 import type { PlanTab } from './usePlanPhotos';
 
 interface Props {

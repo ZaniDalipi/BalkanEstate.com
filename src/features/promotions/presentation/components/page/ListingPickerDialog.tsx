@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { formatPrice } from '@/utils/currency';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { TIER_CONFIG } from '../card/cardStyles';
 

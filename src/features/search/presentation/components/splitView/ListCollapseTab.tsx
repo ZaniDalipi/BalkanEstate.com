@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeftIcon, Squares2x2Icon } from '@/constants';
+import { ChevronLeftIcon, Squares2x2Icon } from '@/src/shared/icons';
 import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import { listCountBadge, SEARCH_LIST_PANEL_ID } from '@/src/shared/search/listCollapse';
 import { BADGE_DELAY_S, DOCK_PULSE_DELAY_S, revealTransition } from './tabMotion';

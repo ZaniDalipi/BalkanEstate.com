@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useMap, Polyline, Polygon, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
-import { useAppContext } from '../../../../../context/AppContext';
+import { useAppContext } from '../../../../app/providers/AppContext';
 import { measurementApiClient } from '../../data/measurement/measurementApi';
 import { replaceQueryString } from '@/src/app/router/navigation';
 

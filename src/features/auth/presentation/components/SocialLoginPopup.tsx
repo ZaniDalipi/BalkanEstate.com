@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { GoogleIcon, AppleIcon, SpinnerIcon, XMarkIcon } from '@/constants';
+import { GoogleIcon, AppleIcon, SpinnerIcon, XMarkIcon } from '@/src/shared/icons';
 import { isEmbeddedWebView } from '../../domain/embeddedWebView';
 
 import { useTranslation } from 'react-i18next';

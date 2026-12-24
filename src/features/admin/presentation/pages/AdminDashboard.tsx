@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useParams } from 'react-router-dom';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
@@ -33,7 +33,7 @@ import CityPhotosManager from '../components/CityPhotosManager';
 import BusinessListingManager from '../components/BusinessListingManager';
 import ArticleManager from '@/src/features/blog/ArticleManager.page';
 import AdBannerManager from '../components/AdBannerManager';
-import type { AdminSection } from '@/types';
+import type { AdminSection } from '@/src/shared/types/models';
 import { ValuationIntelligencePanel } from '@/src/features/valuation/ValuationIntelligence.lazy';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { SoftIcon } from '@/src/shared/illustrations';

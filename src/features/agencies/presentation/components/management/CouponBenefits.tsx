@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { TicketIcon } from '@/constants';
+import { TicketIcon } from '@/src/shared/icons';
 import { useAgentListingsLimit } from '../../hooks/management/useAgentListingsLimit';
 
 /** What joining with an agency coupon gives the agent. */

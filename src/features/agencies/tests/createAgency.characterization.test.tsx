@@ -11,7 +11,7 @@ import CreateAgencyPage from '@/src/features/agencies/CreateAgencyPage.page';
 
 type TestUser = Record<string, unknown>;
 const h = vi.hoisted(() => ({ user: null as null | Record<string, unknown>, dispatch: vi.fn(), navigate: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: h.user, isAuthenticated: !!h.user, pendingAgencyData: null }, dispatch: h.dispatch }),
 }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate, goBack: vi.fn() }));

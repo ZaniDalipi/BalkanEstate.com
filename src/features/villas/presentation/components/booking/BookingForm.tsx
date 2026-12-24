@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import DraftRestoredNotice from '@/src/shared/components/ui/DraftRestoredNotice';
 import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';

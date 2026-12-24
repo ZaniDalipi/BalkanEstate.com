@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { DocumentArrowDownIcon, ArrowLeftIcon } from '@/constants';
+import { DocumentArrowDownIcon, ArrowLeftIcon } from '@/src/shared/icons';
 import { goBack } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';

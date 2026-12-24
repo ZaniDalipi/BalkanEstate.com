@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { VideoGenerator } from '@/src/features/videos';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { API_URL } from '@/src/infrastructure/api/config';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 

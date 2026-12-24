@@ -5,7 +5,7 @@
  */
 import { useCallback, useState } from 'react';
 import type { TFunction } from 'i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { validateNotPastDate } from '@/src/shared/utils/validation';
 import { reassignTarget } from '../../../domain/myListings';
 import type { ListingActionId } from '../../../domain/listingActions';

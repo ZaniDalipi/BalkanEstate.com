@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type L from 'leaflet';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useAddSavedSearch } from '@/src/features/saved';
-import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
-import { initialFilters, type Filters, type SavedSearch } from '@/types';
+import { generateSearchName, generateSearchNameFromCoords } from '@/src/infrastructure/ai/geminiService';
+import { initialFilters, type Filters, type SavedSearch } from '@/src/shared/types/models';
 import { searchedText } from '../../domain/databaseSearch';
 import { changedFilters } from '../../domain/searchHistory';
 import { serializeBounds } from '../mapBounds';

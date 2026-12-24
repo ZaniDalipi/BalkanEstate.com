@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import type { Property, PropertyImageTag } from '@/types';
+import type { Property, PropertyImageTag } from '@/src/shared/types/models';
 import {
   PropertyGallery,
   PropertyInfo,

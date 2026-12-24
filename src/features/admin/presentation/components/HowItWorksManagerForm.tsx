@@ -5,7 +5,7 @@ import {
   TrashIcon,
   ChevronUpIcon,
   ChevronDownIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import {
   type SiteContent,

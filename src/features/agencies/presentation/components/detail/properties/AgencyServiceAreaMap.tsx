@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapContainer, Marker, Popup } from 'react-leaflet';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { AgencyDetail } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';

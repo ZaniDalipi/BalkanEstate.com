@@ -16,7 +16,7 @@ import CreateBusinessListingForm from '@/src/features/business-directory/present
 import EditBusinessListingForm from '@/src/features/business-directory/EditBusinessListingForm.lazy';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: { id: 'u1', email: 'me@example.com', phone: '' } }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/features/seller/MapLocationPicker.lazy', () => ({ default: () => null }));

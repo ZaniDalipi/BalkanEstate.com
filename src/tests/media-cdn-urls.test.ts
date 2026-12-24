@@ -11,13 +11,13 @@ const KEY = 'users/zani-dalipi_64a1b2c3d4e5f6a7b8c9d0e1/listings/house-in-split_
 const MASTER = `${MEDIA}/${KEY}/original.jpg`;
 const AVATAR_KEY = 'users/zani-dalipi_64a1b2c3d4e5f6a7b8c9d0e1/avatar/0mv436obnb88a74cc_w640';
 
-type Config = typeof import('../../config/mediaConfig');
+type Config = typeof import('../infrastructure/media/mediaConfig');
 let cfg: Config;
 
 beforeAll(async () => {
   vi.stubEnv('VITE_MEDIA_CDN_URL', `${MEDIA}/`);
   vi.resetModules();
-  cfg = await import('../../config/mediaConfig');
+  cfg = await import('../infrastructure/media/mediaConfig');
   const { installCdnImageFallback } = await import('../shared/utils/cdnImageFallback');
   installCdnImageFallback();
 });

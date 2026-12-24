@@ -14,7 +14,7 @@ import AgencyDashboardPage from '@/src/features/agency-dashboard/AgencyDashboard
 
 type TestUser = { id: string; role: string; agencyId?: string };
 const h = vi.hoisted(() => ({ user: null as null | TestUser, navigate: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: h.user, isAuthenticated: !!h.user }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate, goBack: vi.fn() }));

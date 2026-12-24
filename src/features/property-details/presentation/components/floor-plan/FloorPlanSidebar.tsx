@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { FloorplanLevel } from '@/types';
+import type { FloorplanLevel } from '@/src/shared/types/models';
 import FloorPlanMiniMap from '../FloorPlanMiniMap';
 import PlanLabelsPanel from './PlanLabelsPanel';
 import type { PlanPhotos } from './usePlanPhotos';

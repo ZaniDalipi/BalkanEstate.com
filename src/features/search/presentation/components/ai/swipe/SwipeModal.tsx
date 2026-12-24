@@ -1,7 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { useSwipeDeck } from '../../../hooks/ai/useSwipeDeck';
 import SwipeCard from './SwipeCard';
 import SwipeDone from './SwipeDone';

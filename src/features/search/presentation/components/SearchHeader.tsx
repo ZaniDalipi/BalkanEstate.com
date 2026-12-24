@@ -1,5 +1,5 @@
 import React from 'react';
-import { Filters, Property } from '@/types';
+import { Filters, Property } from '@/src/shared/types/models';
 import type { Coordinates } from '@/shared/geo';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import SearchLocationBar from './SearchLocationBar';

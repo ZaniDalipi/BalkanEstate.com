@@ -12,7 +12,7 @@ vi.mock('react-i18next', () => ({
     initReactI18next: { type: '3rdParty', init: () => {} },
     Trans: ({ children }: { children?: React.ReactNode }) => children,
 }));
-vi.mock('@/services/geminiService', () => ({ generateDescriptionFromImages: vi.fn(), calculatePropertyDistances: vi.fn() }));
+vi.mock('@/src/infrastructure/ai/geminiService', () => ({ generateDescriptionFromImages: vi.fn(), calculatePropertyDistances: vi.fn() }));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
 vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({ default: () => <div data-testid="map" /> }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
@@ -45,10 +45,10 @@ const appState = {
     currentUser: { id: 'u1', name: 'Agent', role: 'agent', phone: '+385' }, properties: [],
     isPricingModalOpen: false, pendingProperty: null, isAuthenticating: false, isLoadingUserData: false,
 };
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
     useAppContext: () => ({ state: appState, dispatch: vi.fn(), updateUser: vi.fn(), createListing: vi.fn(), updateListing: vi.fn() }),
 }));
-vi.mock('@/context/AlertContext', () => ({
+vi.mock('@/src/app/providers/AlertContext', () => ({
     useAlert: () => ({ showError: vi.fn(), showWarning: vi.fn(), showSuccess: vi.fn(), showInfo: vi.fn(), closeAlert: vi.fn() }),
 }));
 

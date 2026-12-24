@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { ALLOWED_PHOTO_HOSTS } from '@/src/shared/utils/validation';
 import { uploadCityPhoto, type AdminCityPhoto, type CityPhotoSource, type ResolvedCityPhoto } from '../../data/cityPhotoAdminApi';
 import type { CityPhotoSubmission } from '../hooks/useCityPhotosManager';

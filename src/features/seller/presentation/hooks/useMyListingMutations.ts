@@ -7,9 +7,9 @@
 // flipped at once and silently flipped back when the server said no.
 
 import { useCallback } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { deleteProperty, markPropertyAsAvailable, markPropertyAsRented, markPropertyAsSold, reassignPropertyRole, renewProperty } from '@/src/features/properties';
-import type { Property, PropertyStatus, UserRole } from '@/types';
+import type { Property, PropertyStatus, UserRole } from '@/src/shared/types/models';
 import type { MyListingsCounts } from '@/src/features/properties';
 import { useListingTasks } from './useListingTasks';
 

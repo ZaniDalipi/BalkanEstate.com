@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agent } from '@/types';
-import { ArrowLeftIcon, HeartIcon, PencilIcon, ShareIcon } from '@/constants';
+import type { Agent } from '@/src/shared/types/models';
+import { ArrowLeftIcon, HeartIcon, PencilIcon, ShareIcon } from '@/src/shared/icons';
 import { NotificationCenter } from '@/src/features/notifications';
 import AccountButton from './AccountButton';
 import AgencyBrandButton from './AgencyBrandButton';

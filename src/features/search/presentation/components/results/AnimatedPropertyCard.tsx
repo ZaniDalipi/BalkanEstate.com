@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { PropertyCard } from '@/src/features/property-details';
 
 /** A result card, flying in when asked; memoized so parent state changes don't re-render it. */

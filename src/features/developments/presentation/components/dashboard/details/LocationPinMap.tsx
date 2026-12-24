@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { formatCoordinate } from '../../../../domain/format';
 import type { LocationValue } from './useLocationFields';
 import { Shimmer } from '../../shared/Shimmer';

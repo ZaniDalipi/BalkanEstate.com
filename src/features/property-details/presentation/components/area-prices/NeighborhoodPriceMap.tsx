@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { Circle, MapContainer, Marker, TileLayer, Tooltip } from 'react-leaflet';
-import { getTileLayer } from '@/config/mapStyles';
+import { getTileLayer } from '@/src/shared/map/mapStyles';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { AreaNeighbour } from '../../../domain/areaPrices';

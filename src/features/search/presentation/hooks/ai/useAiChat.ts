@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AiSearchQuery, ChatMessage, Property } from '@/types';
-import { getAiChatResponse } from '@/services/geminiService';
+import type { AiSearchQuery, ChatMessage, Property } from '@/src/shared/types/models';
+import { getAiChatResponse } from '@/src/infrastructure/ai/geminiService';
 
 export interface AiLimitInfo { limit: number; used: number; remaining: number; resetDate: string }
 

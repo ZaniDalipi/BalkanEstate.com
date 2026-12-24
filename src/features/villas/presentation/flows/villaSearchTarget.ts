@@ -1,7 +1,7 @@
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { createPropertyMatcher } from '@/shared/search';
 import { searchPlaces } from '@/src/features/search';
-import { searchLocation, getZoomFromBoundingBox } from '@/services/osmService';
+import { searchLocation, getZoomFromBoundingBox } from '@/src/infrastructure/geo/osmService';
 
 /**
  * Where the map should go when someone searches the villas page.

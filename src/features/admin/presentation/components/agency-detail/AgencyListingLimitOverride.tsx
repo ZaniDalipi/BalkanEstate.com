@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Agency } from '@/types';
+import { Agency } from '@/src/shared/types/models';
 import { setAgencyListingLimit } from '../../../data/agencySubscriptionAdminApi';
 import { messageOf } from '../../../domain/errorMessage';
 

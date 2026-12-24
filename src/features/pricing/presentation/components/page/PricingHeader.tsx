@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeftIcon } from '@/constants';
+import { ArrowLeftIcon } from '@/src/shared/icons';
 import type { PricingT } from '../shared/pricingT';
 
 /** The sticky top bar: back, the title and a spinner while the plans refresh. */

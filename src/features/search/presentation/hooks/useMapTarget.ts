@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { readMapView } from '@/src/features/map';
 import { normalizeCountryKey } from '@/src/shared/geo/countries';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { readPosition } from '../../domain/mapPosition';
 import { AREA_PARAM, readAreaParam } from '../../domain/drawnArea';
 import { areaTarget, type MapTarget } from '../../domain/frameSearch';

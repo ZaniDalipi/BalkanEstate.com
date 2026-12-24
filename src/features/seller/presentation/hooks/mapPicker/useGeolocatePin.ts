@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import type L from 'leaflet';
-import { reverseGeocode } from '@/services/osmService';
+import { reverseGeocode } from '@/src/infrastructure/geo/osmService';
 import { geolocationMessageKey, PICKED_PLACE_FLIGHT, PICKED_PLACE_ZOOM } from '../../../domain/mapPicker';
 import type { PinCallbacks } from '../../map/bindPinHandlers';
 

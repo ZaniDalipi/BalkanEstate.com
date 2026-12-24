@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import type { SelectOption } from '../../shared/FormSelect';
 import { formatCoordinate } from '../../../../domain/format';
 

@@ -11,7 +11,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 const app = { state: { isAuthModalOpen: false }, dispatch: vi.fn() };
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => app }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => app }));
 
 const Harness: React.FC<{ isAuthenticated: boolean; isDrawing?: boolean; onDrawStart: () => void }> = ({
   isAuthenticated, isDrawing = false, onDrawStart,

@@ -10,7 +10,7 @@ import {
   normalizePlaceName,
   placeSearchValue,
 } from '@/shared/geo';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 
 describe('canonicalPlaceName', () => {
   it('restores the local spelling of a city the app stores in ASCII', () => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
-import type { User } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import type { User } from '@/src/shared/types/models';
 import { changeEmail } from '@/src/features/auth';
 import { updateAgentProfile } from '@/src/features/agents';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';

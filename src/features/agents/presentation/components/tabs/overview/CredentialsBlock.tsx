@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 import { CredentialsSection, type Credential } from '@/src/features/credentials';
 import { SoftIcon } from '@/src/shared/illustrations';
 

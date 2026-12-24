@@ -35,11 +35,11 @@ vi.mock('@/src/infrastructure/api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/infrastructure/api')>()),
   apiRequest: (path: string, ...rest: unknown[]) => routeRequest(path, ...rest),
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: false, currentUser: null }, dispatch: vi.fn(), updateSearchPageState }),
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (...args: unknown[]) => navigate(...args) }));
-vi.mock('@/services/osmService', () => ({ searchLocation: (...args: unknown[]) => searchLocation(...args) }));
+vi.mock('@/src/infrastructure/geo/osmService', () => ({ searchLocation: (...args: unknown[]) => searchLocation(...args) }));
 vi.mock('@/src/features/search', () => ({
   findPlace: (...args: unknown[]) => findPlace(...args),
   openUnfilteredSearch: (...args: unknown[]) => openUnfilteredSearch(...args),

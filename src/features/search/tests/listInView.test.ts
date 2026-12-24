@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import { describe, expect, it } from 'vitest';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { listInView } from '../presentation/listInView';
 import { parseBounds, serializeBounds } from '../presentation/mapBounds';
 

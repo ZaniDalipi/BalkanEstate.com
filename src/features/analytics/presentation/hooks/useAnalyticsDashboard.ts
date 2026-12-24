@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { errorStatus } from '@/src/infrastructure/api';
 import { useMyListings } from '@/src/features/properties';
 import type { Period } from '../../domain/viewStats';

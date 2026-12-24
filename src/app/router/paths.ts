@@ -10,7 +10,7 @@
  * cannot break out of its segment. `useParams()` decodes them again.
  */
 
-import type { AppView, AdminSection, AgencyDashboardSection, HowItWorksTab } from '@/types';
+import type { AppView, AdminSection, AgencyDashboardSection, HowItWorksTab } from '@/src/shared/types/models';
 import { marketPath } from '@/src/features/market-pages';
 import type { MarketDeal } from '@/src/features/market-pages';
 

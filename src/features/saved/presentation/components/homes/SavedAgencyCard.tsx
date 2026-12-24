@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { BuildingOfficeIcon } from '@/constants';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { BuildingOfficeIcon } from '@/src/shared/icons';
 import type { SavedAgency } from '../../../domain/savedAgency';
 
 /** One saved agency: logo, name, place, featured badge, listing and agent counts. */

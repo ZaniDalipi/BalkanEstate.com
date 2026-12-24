@@ -20,7 +20,7 @@ import { MapContainer, TileLayer } from 'react-leaflet';
 import { useTranslation } from 'react-i18next';
 import type { SuburbEntry } from '@/src/shared/types/suburb.types';
 import type { GeoJSONFeatureCollection } from '../../../data/suburbApi';
-import { getTileLayer } from '@/config/mapStyles';
+import { getTileLayer } from '@/src/shared/map/mapStyles';
 import { SUBURB_MAP_HEIGHT } from './suburbMapHeight';
 import { useSuburbMapData, type PriceMode } from './useSuburbMapData';
 import ShapeLayer from './ShapeLayer';

@@ -13,7 +13,7 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import GoogleMapPropertyPopup from '@/src/features/map/presentation/components/GoogleMapPropertyPopup';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 vi.mock('react-i18next', () => ({
   // Read when src/i18n loads (reached through a feature's public index).

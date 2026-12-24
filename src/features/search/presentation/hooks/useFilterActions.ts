@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { BALKAN_COUNTRIES, type CountryData } from '@/src/shared/geo/countries';
-import type { Filters } from '@/types';
-import { applyFilterChange, applyFilterPatch } from '@/utils/bedroomFilter';
+import type { Filters } from '@/src/shared/types/models';
+import { applyFilterChange, applyFilterPatch } from '@/src/shared/property/bedroomFilter';
 import type { MapTarget } from '../../domain/frameSearch';
 
 const WHOLE_REGION: MapTarget = { center: [44.2, 19.9], zoom: 7 };

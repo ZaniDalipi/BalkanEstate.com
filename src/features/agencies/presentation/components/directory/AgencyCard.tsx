@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { ChevronRightIcon } from '@/constants';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { ChevronRightIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { MagneticTiltCard } from '@/src/features/business-directory';

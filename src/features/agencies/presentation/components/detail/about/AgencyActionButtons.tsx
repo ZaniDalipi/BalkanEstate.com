@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRightIcon, PencilIcon } from '@/constants';
+import { ChevronRightIcon, PencilIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

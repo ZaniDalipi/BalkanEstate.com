@@ -16,7 +16,7 @@ const h = vi.hoisted(() => ({
   afterSignIn: null as null | { onFollow: () => void },
 }));
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: h.authed }, dispatch: vi.fn() }),
 }));
 vi.mock('../../hooks', () => ({

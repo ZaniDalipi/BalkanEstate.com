@@ -3,7 +3,7 @@
  * each refusal offers (upgrade, ask for more listings, add a phone, …).
  */
 import type { TFunction } from 'i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { ListingData, Step } from '../../domain/listingForm';

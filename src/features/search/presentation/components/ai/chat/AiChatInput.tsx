@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AiSearchQuery } from '@/types';
-import { MicrophoneIcon, PaperAirplaneIcon, StopCircleIcon } from '@/constants';
+import type { AiSearchQuery } from '@/src/shared/types/models';
+import { MicrophoneIcon, PaperAirplaneIcon, StopCircleIcon } from '@/src/shared/icons';
 import AiFilterPills from './AiFilterPills';
 
 /**

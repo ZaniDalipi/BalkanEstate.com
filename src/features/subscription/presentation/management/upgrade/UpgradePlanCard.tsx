@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon } from '@/constants';
+import { CheckCircleIcon } from '@/src/shared/icons';
 
 interface UpgradePlanCardProps {
   planKey: string;

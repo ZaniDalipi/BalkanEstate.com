@@ -12,12 +12,12 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { ListingData } from '@/src/features/seller/domain/listingForm';
 
-vi.mock('@/services/geminiService', () => ({
+vi.mock('@/src/infrastructure/ai/geminiService', () => ({
     generateDescriptionFromImages: vi.fn(),
     calculatePropertyDistances: vi.fn(),
 }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: vi.fn() }));
-vi.mock('@/context/AlertContext', () => ({ useAlert: vi.fn() }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: vi.fn() }));
+vi.mock('@/src/app/providers/AlertContext', () => ({ useAlert: vi.fn() }));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
 
 const { buildPreviewProperty } = await import('@/src/features/seller/domain/listingPayload');

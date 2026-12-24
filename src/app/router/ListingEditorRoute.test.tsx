@@ -28,7 +28,7 @@ vi.mock('@sentry/react', () => {
     withScope: vi.fn(), addBreadcrumb: vi.fn(), browserTracingIntegration: vi.fn(), replayIntegration: vi.fn(),
   };
 });
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: vi.fn() }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: {}, dispatch: vi.fn() }) }));
 
 const { ListingEditorRoute } = await import('./routeElements');
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Agent, Property } from '@/types';
+import type { Agent, Property } from '@/src/shared/types/models';
 import type { Achievement } from '@/src/features/achievements';
 import type { Credential } from '@/src/features/credentials';
 import type { AgentStats, MarketInsights } from '../../domain/agentProfile';

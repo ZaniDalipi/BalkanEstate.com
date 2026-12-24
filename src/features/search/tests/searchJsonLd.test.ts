@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { listingName, searchItemList } from '../domain/searchJsonLd';
 
 const home = (over: Partial<Property>): Property => ({

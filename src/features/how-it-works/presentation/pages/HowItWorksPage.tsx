@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { navigate } from '../../../../app/router/navigation';
 import { paths } from '../../../../app/router/paths';
 import { HOW_IT_WORKS_TABS } from '../../../../shared/constants/app.constants';
-import { HowItWorksTab } from '../../../../../types';
+import { HowItWorksTab } from '../../../../shared/types/models';
 import Footer from '../../../../shared/components/layout/Footer';
 import { API_URL } from '../../../../infrastructure/api/config';
 import { useHowItWorksPrices } from '../../../../shared/query/hooks';

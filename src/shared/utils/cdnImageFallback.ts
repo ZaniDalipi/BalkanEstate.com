@@ -1,5 +1,5 @@
-import { retryWithOriginalImage, parseMediaCdnUrl } from '@/config/mediaConfig';
-import { isCloudinaryPhotoUrl } from '@/config/legacyCloudinary';
+import { retryWithOriginalImage, parseMediaCdnUrl } from '@/src/infrastructure/media/mediaConfig';
+import { isCloudinaryPhotoUrl } from '@/src/infrastructure/media/legacyCloudinary';
 
 /**
  * App-wide safety net for resized images.

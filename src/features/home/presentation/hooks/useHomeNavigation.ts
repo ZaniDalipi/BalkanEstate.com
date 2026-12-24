@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import type { Property } from '@/src/shared/types';
 import type { SearchPageState } from '@/src/shared/types/app.types';
 import { isPropertyTypeFilter } from '@/src/shared/types/property.types';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import { paths } from '@/src/app/router/paths';
 import { navigate, localizePath } from '@/src/app/router/navigation';

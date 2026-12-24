@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { frameSearchTarget } from '@/src/features/search/domain/frameSearch';
 
 /**

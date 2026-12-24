@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { SEEDED_CITY_IMAGES } from '@/config/seededCityImages';
+import { SEEDED_CITY_IMAGES } from '@/src/infrastructure/media/seededCityImages';
 
 /**
  * The frontend needs the seeded-city table to offer a photo choice in the

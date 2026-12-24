@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
 import { usePublicProducts } from '@/src/shared/query/hooks/useProducts';
 import { canCreateAgency } from '@/src/shared/utils/subscriptionHelpers';

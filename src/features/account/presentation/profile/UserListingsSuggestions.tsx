@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useRelatedListings } from '@/src/features/properties';
 import ListingCardsSkeleton from '@/src/components/property/ListingCardsSkeleton';
 import { PropertyCard } from '@/src/features/property-details';
-import { UserRole } from '@/types';
+import { UserRole } from '@/src/shared/types/models';
 
 interface UserListingsSuggestionsProps {
   userId: string;

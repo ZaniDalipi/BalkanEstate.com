@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { leaveAgency } from '../../../data/agencyApi';
 import { userAfterLeavingAgency } from '../../../domain/leaveAgency';
 import { errorText } from '../../httpError';

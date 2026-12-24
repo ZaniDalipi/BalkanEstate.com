@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import { SoftIcon } from '@/src/shared/illustrations';
 

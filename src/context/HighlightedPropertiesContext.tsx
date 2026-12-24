@@ -11,7 +11,7 @@
  */
 
 import React, { createContext, useContext, useMemo, useState, useCallback, useEffect } from 'react';
-import { Property } from '../../types';
+import { Property } from '../shared/types/models';
 
 // Promotion tier priority scores (higher = more priority)
 export const PROMOTION_TIER_SCORES = {

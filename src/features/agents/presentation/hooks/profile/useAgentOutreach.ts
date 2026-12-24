@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { sendMessage } from '@/src/features/messaging';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 import {
   agentSellerId, appraisalMessage, consultationMessage, EMPTY_APPRAISAL, EMPTY_CONSULTATION,
   type AppraisalFormData, type ConsultationFormData,

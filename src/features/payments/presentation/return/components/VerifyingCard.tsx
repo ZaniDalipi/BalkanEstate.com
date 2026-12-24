@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LogoIcon } from '@/constants';
+import { LogoIcon } from '@/src/shared/icons';
 
 /** Verifying the payment, or creating the agency after it. */
 const VerifyingCard: React.FC<{ creatingAgency: boolean }> = ({ creatingAgency }) => {

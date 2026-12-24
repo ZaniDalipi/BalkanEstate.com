@@ -7,7 +7,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { FloorplanLevel, PropertyImage } from '@/types';
+import type { FloorplanLevel, PropertyImage } from '@/src/shared/types/models';
 import FloorPlanViewerModal from '../presentation/components/FloorPlanViewerModal';
 
 const KEY = 'floorplan-annotations-p1';

@@ -2,7 +2,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import MapLocationPicker from '../MapLocationPicker';
 import { labelClasses, selectClasses } from '../form/listingFormStyles';
 import { SelectChevron } from '../form/ListingFormControls';

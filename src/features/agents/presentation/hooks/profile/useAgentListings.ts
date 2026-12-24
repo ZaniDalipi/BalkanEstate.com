@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { getPropertiesBySellerId, useRealtimeProperties } from '@/src/features/properties';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 import { agentKeys } from '../../../data/agentKeys';
 import { mergeAgentProperties } from '../../../domain/agentProfile';
 

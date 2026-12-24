@@ -5,8 +5,8 @@ import {
   cancelSubscription, getSignedInUser, restoreSubscription, syncListingStats, unlessRefused,
 } from '../../../data/subscriptionApi';
 import type { SubscriptionData } from '../../../domain/subscriptionTypes';
-import { useAppContext } from '@/context/AppContext';
-import type { User } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import type { User } from '@/src/shared/types/models';
 
 interface Deps {
   subscription: SubscriptionData | null;

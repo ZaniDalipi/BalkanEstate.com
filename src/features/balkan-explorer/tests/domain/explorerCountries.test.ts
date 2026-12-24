@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { marketCountrySlug } from '@/src/features/market-pages/domain/marketRoutes';
 import { COVERAGE_LINKS, EXPLORER_COUNTRIES, HUB_COUNTRY_CODE, findExplorerCountry, flagEmoji } from '../../domain/explorerCountries';
 

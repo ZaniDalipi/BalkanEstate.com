@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters, SellerType } from '@/types';
-import { bedroomOptionLabel } from '@/utils/bedroomFilter';
+import type { Filters, SellerType } from '@/src/shared/types/models';
+import { bedroomOptionLabel } from '@/src/shared/property/bedroomFilter';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import type { OnFilterChange } from '../propertyListProps';
 import FilterButtonGroup from './FilterButtonGroup';

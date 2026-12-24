@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { initialFilters, type Filters, type Property } from '@/types';
-import { filterAndSortProperties } from '@/utils/propertyUtils';
+import { initialFilters, type Filters, type Property } from '@/src/shared/types/models';
+import { filterAndSortProperties } from '@/src/shared/property/propertyUtils';
 
 const at = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
 const home = (id: string, extra: Partial<Property> = {}): Property => ({

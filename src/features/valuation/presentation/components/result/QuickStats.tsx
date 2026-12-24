@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import type { MarketTrend, PropertyValuation } from '../../../domain/valuation';
 
 const TREND_ICON: Record<MarketTrend, SoftIconName> = { rising: 'trendUp', declining: 'trendDown', stable: 'scales' };

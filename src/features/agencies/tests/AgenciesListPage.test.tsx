@@ -11,7 +11,7 @@ vi.mock('react-i18next', async (original) => ({
   useTranslation: () => ({ t: (key: string, options?: { count?: number }) => (options?.count === undefined ? key : `${key} ${options.count}`) }),
 }));
 let currentUser: { role: string; agencyId?: string } | null = null;
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser }, dispatch: vi.fn() }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser }, dispatch: vi.fn() }) }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('../presentation/components/directory/AgencyCard', () => ({ default: ({ agency, index }: { agency: { name: string }; index: number }) => <p>{`#${index + 1} ${agency.name}`}</p> }));

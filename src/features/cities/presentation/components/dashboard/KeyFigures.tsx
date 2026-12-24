@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CityMarketData } from '@/src/shared/types';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { changeColor, changeIcon, signed, type CityFigures } from '../../../domain/cityMetrics';
 import type { OfficialPrice } from '../../hooks/useCityDashboard';
 import PriceCard from './PriceCard';

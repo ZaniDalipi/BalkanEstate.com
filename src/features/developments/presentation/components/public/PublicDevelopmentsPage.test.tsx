@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { createTestQueryClient } from '@/src/tests/test-utils';
 
 vi.mock('react-i18next', async () => (await import('./explorer/__tests__/i18nMock')).default);
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: false } }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { isAuthenticated: false } }) }));
 vi.mock('../shared/DevelopmentCard', () => ({ DevelopmentCard: ({ development }: { development: { name: string } }) => <p>{development.name}</p> }));
 const list = vi.hoisted(() => vi.fn());
 vi.mock('../../../data/developmentsApi', async (original) => ({ ...(await original<object>()), listPublicDevelopments: list }));

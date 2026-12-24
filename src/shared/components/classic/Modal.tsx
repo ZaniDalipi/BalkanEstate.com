@@ -1,6 +1,6 @@
 import React, { useEffect, useCallback, memo } from 'react';
 import { createPortal } from 'react-dom';
-import { XMarkIcon } from '../../../../constants';
+import { XMarkIcon } from '../../icons';
 
 import { useTranslation } from 'react-i18next';
 interface ModalProps {

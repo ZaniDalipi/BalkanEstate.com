@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 import { getAgent } from '../../../data/agentApi';
 import { agentKeys } from '../../../data/agentKeys';
 

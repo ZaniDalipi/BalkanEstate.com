@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserIcon } from '@/constants';
+import { UserIcon } from '@/src/shared/icons';
 import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { User } from '@/src/shared/types';
 
 const SLOT = 'w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full';

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
-import { PhoneIcon } from '@/constants';
-import { HERO_IMAGES } from '@/config/mediaConfig';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { PhoneIcon } from '@/src/shared/icons';
+import { HERO_IMAGES } from '@/src/infrastructure/media/mediaConfig';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { sendAgentRequest } from '../../../data/agentApi';
 

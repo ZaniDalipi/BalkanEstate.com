@@ -12,14 +12,14 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { AppProvider, useAppContext } from '@/context/AppContext';
+import { AppProvider, useAppContext } from '@/src/app/providers/AppContext';
 import { queryClient } from '@/src/app/config/queryClient';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import SavedHomesPage from '@/src/features/saved/SavedHomesPage.page';
 import SavedSearchesPage from '@/src/features/saved/SavedSearchesPage.page';
 import { PropertyCard } from '@/src/features/property-details';
 import { ConfirmationProvider } from '@/src/shared/hooks/useConfirmation';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 vi.mock('@/src/features/auth', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/features/auth')>()),

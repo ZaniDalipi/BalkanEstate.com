@@ -2,7 +2,7 @@ import React from 'react';
 import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/features/property-details';
 import { interleaveInFeedAds } from '@/src/features/promo';
 import { LIST_PAGE_SIZE as ITEMS_PER_PAGE } from '@/src/features/search';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import AnimatedVillaCard from './AnimatedVillaCard';
 import LuxuryHero from './LuxuryHero';
 import TrustStrip from './TrustStrip';

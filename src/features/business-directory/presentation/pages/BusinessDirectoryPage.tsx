@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { goBack, navigate } from '@/src/app/router/navigation';
 import { paths, type BusinessDirectoryTab } from '@/src/app/router/paths';
 import { listingTypeFromQuery } from '../../domain/listingTypeFromQuery';

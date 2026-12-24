@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon, StarIcon } from '@/constants';
+import { ArrowPathIcon, StarIcon } from '@/src/shared/icons';
 import type { PromotionFilter, PromotionStats } from '../../../domain/promotionTypes';
 import { TIER_CONFIG } from '../card/cardStyles';
 

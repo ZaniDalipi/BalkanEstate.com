@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { villaDestinationKeys } from '@/src/shared/query/queryKeys';
 import { validateVillaDestination } from '@/src/shared/utils/validation';
 import { getAdminVillaDestinations, createVillaDestination, updateVillaDestination, deleteVillaDestination, importDefaultVillaDestinations, uploadVillaDestinationImage, type AdminVillaDestination } from '../../data/villaDestinationAdminApi';

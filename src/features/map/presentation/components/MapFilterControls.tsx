@@ -6,7 +6,7 @@ import {
   XCircleIcon,
   SearchPlusIcon,
   CrosshairsIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import SunPositionControl from './SunPositionControl';
 import SunArcAnimation, { type Season } from './SunArcAnimation';
 import MapOptionsPanel, { MapOptionType, ClimateRiskType } from './MapOptionsPanel';

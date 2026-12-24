@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import ConfirmationModal from '@/src/shared/components/ui/ConfirmationModal';
 import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import { adaptAvatarToGender, randomAvatarOptions } from '../../domain/avatarChoices';

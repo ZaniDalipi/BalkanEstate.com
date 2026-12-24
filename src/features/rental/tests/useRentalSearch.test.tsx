@@ -10,12 +10,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestQueryClient } from '@/src/tests/test-utils';
 
 const searchLocation = vi.fn();
-vi.mock('@/services/osmService', () => ({
+vi.mock('@/src/infrastructure/geo/osmService', () => ({
   searchLocation: (...args: unknown[]) => searchLocation(...args),
   getZoomFromBoundingBox: () => 13,
   reverseGeocode: vi.fn(),
 }));
-vi.mock('@/services/geminiService', () => ({
+vi.mock('@/src/infrastructure/ai/geminiService', () => ({
   generateSearchName: vi.fn().mockResolvedValue('Search'),
   generateSearchNameFromCoords: vi.fn().mockResolvedValue('Area'),
 }));
@@ -35,7 +35,7 @@ const context = {
   updateSearchPageState: vi.fn(),
   addSavedSearch,
 };
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => context }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => context }));
 vi.mock('@/src/features/saved', () => ({ useAddSavedSearch: () => addSavedSearch }));
 
 const { useRentalSearch } = await import('../presentation/hooks/useRentalSearch');

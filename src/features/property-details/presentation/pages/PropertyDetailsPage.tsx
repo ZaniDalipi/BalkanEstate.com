@@ -3,13 +3,13 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useSavedHomes } from '@/src/features/saved';
 import { PropertyGallery, PropertyMapLink } from '@/src/components/property';
 import { ScheduleViewingModal } from '@/src/features/rental';
 import { AdSlot } from '@/src/features/promo';
 import Footer from '@/src/shared/components/layout/Footer';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 import PropertySectionNav from '../components/PropertySectionNav';
 import { useLiveProperty } from './details/useLiveProperty';
 import { usePropertyGallery } from './details/usePropertyGallery';

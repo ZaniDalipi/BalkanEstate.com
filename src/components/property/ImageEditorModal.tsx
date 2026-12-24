@@ -3,10 +3,10 @@
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '../../../types';
-import { useAppContext } from '../../../context/AppContext';
+import { Property } from '../../shared/types/models';
+import { useAppContext } from '../../app/providers/AppContext';
 import { createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
-import { ArrowUturnLeftIcon, XMarkIcon, ArrowDownTrayIcon } from '../../../constants';
+import { ArrowUturnLeftIcon, XMarkIcon, ArrowDownTrayIcon } from '../../shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
 // Aliased: this file's own `paths` are the strokes drawn on the image.

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Building2, Home } from 'lucide-react';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import { cn } from '@/src/lib/utils';
 import type { Development } from '../../../domain/types';
 import { StatusPill } from './Badges';

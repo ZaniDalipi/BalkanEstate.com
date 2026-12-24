@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
 import { formDraftKey } from '@/src/shared/utils/formDraftStorage';
 import { sendPropertyInquiry } from '@/src/features/inquiries';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import {
   blankBookingForm, bookingEstimate, bookingInquiryMessage, bookingProblem, checkOutAfter,
   isBookingForRent, nightsBetween, type BookingTranslate, type VillaBookingForm,

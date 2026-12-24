@@ -1,6 +1,6 @@
 import React from 'react';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { ScheduleViewingState } from '../../hooks/schedule-viewing/useScheduleViewing';
 
 /** Step 3: everything once more before sending. */

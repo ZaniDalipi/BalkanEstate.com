@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeftIcon, ChevronRightIcon } from '@/constants';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { DashboardProperty } from '../../../domain/dashboardTypes';
 

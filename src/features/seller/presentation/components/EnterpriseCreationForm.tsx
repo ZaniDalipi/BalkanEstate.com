@@ -1,6 +1,6 @@
 import React from 'react';
 import { AgencyCreationModal } from '@/src/features/agencies';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

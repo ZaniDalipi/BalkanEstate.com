@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { act, renderHook as renderBare, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 import { useAgentProfile } from '@/src/features/agents/presentation/hooks/useAgentProfile';
 
 type TestUser = { id: string; role: string };
@@ -20,7 +20,7 @@ const h = vi.hoisted(() => ({
   navigate: vi.fn(),
   createConversation: vi.fn(async () => ({ id: 'conv1' })),
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { currentUser: h.user, isAuthenticated: !!h.user, properties: [] },
     dispatch: h.dispatch,

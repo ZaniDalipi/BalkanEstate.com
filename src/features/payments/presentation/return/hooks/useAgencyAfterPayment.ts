@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { clearAgencyDraft, createAgency } from '@/src/features/agencies';
 import { fetchCurrentUser } from '@/src/features/auth';
 import { availableTeamCoupons, type TeamCoupon } from '../../../domain/paymentReturn';

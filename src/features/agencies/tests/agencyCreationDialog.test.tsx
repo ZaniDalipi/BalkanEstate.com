@@ -10,7 +10,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { AgencyCreationModal } from '@/src/features/agencies';
 
 const h = vi.hoisted(() => ({ user: null as null | Record<string, unknown> }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { currentUser: h.user, isAuthenticated: !!h.user, pendingAgencyData: null },
     dispatch: vi.fn(),

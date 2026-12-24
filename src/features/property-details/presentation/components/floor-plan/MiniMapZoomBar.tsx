@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from '@/constants';
+import { MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from '@/src/shared/icons';
 import { MINI_MAX_ZOOM as MAX_ZOOM, type MiniMapView } from './useMiniMapView';
 
 /**

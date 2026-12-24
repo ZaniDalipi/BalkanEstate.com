@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { AdBanner } from '../../../domain/promoTypes';
 import NetworkAd, { stickyNetworkSlot } from '../network/NetworkFill';
 import { BannerLink, BlurredFill, CloseIcon, SponsoredLabel } from '../banner/BannerParts';

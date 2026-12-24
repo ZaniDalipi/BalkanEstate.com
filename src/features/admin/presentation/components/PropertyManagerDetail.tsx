@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { type Property, type PropertyEditForm, getAllPropertyImages } from '../hooks/usePropertyManager';
 import AdminPropertyLocationEditor from './AdminPropertyLocationEditor';

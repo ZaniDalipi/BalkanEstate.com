@@ -14,7 +14,7 @@
 
 import React, { Suspense, lazy, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { useAreaPrices } from '../../hooks/useAreaPrices';
 import type { AreaPricesResponse } from '../../../domain/areaPrices';
 import AreaPriceSummary from './AreaPriceSummary';

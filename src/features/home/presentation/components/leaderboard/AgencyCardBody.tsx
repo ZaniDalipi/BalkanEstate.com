@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Agency } from '@/src/shared/types';
 import { getAgencyAchievementBadge } from '@/src/features/agencies';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 import StatChip from './StatChip';
 

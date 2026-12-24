@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { SUPPORTED_LANGUAGES } from '@/src/i18n/config';
 import { homeKeys } from '../../../data/homeKeys';
 import { getPlatformCounts } from '../../../data/platformStatsApi';

@@ -1,6 +1,6 @@
 import React, { useState, useCallback, memo, useRef, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import { useIsSavedHome } from '@/src/features/saved';
 import { highlightImageCount, highlightImageUrls } from '../../domain/highlightedCard';
 import { openPropertyPage } from './card/openPropertyPage';

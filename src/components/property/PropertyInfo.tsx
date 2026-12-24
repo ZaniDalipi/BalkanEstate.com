@@ -3,21 +3,21 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '../../../types';
+import { Property } from '../../shared/types/models';
 import { validateCoordinates } from '../../shared/utils/validation';
 import { resolveConstruction } from '../../shared/property/construction';
 import { attributeEntries, statsForType, type TypeAttribute } from '../../shared/property/typeAttributes';
 import { ATTRIBUTE_DISPLAY, PARKING_TYPE_FALLBACKS, isParkingTypeValue } from '../../shared/property/attributeDisplay';
 import { openExternalUrl } from '../../shared/utils/pwa';
 import { getFloorPlans } from '../../shared/utils/floorplans';
-import { optimizeImageUrl } from '../../../config/mediaConfig';
-import { formatPrice } from '../../../utils/currency';
-import { getPriceReductionInfo } from '../../../utils/priceUtils';
+import { optimizeImageUrl } from '../../infrastructure/media/mediaConfig';
+import { formatPrice } from '../../shared/utils/currency';
+import { getPriceReductionInfo } from '../../shared/utils/priceUtils';
 import { DetailItem } from './PropertyCommon';
 import { SpaceItemsList } from './SpaceItemsList';
 import { attributesShownBySpaceGroups } from '@/src/shared/property/spaceItems';
 import { SpecIllustration, SoftIcon, NavPicture, type SpecIllustrationName, type SoftIconName } from '@/src/shared/illustrations';
-import { BALKAN_COUNTRIES } from '../../../constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { openSearch } from '@/src/features/search';
 import { ListingTypePicture } from '@/src/shared/illustrations';
 

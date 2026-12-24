@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExclamationTriangleIcon } from '@/constants';
-import type { User } from '@/types';
+import { ExclamationTriangleIcon } from '@/src/shared/icons';
+import type { User } from '@/src/shared/types/models';
 import { isAgentUser } from '../../../domain/agencyManagement';
 import { useAgencyManagement } from '../../hooks/management/useAgencyManagement';
 import CouponJoinForm from './CouponJoinForm';

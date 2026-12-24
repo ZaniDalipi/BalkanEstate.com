@@ -3,9 +3,9 @@
  * (stored as drafts until the listing exists), and work out the distances to
  * nearby places when the address is new.
  */
-import type { Property, PropertyImage } from '@/types';
+import type { Property, PropertyImage } from '@/src/shared/types/models';
 import { uploadPropertyImages } from '@/src/features/properties';
-import { calculatePropertyDistances } from '@/services/geminiService';
+import { calculatePropertyDistances } from '@/src/infrastructure/ai/geminiService';
 import type { FloorPlanDraft, ImageData, ListingData } from '../../domain/listingForm';
 import { listingFloorplanLevels, listingImageUrls, type ListingDistances } from '../../domain/listingPayload';
 import { distancesOf, placeChanged, usableDistances, type ListingPlace } from '../../domain/listingSubmitRules';

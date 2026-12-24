@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeftIcon } from '@/constants';
+import { ArrowLeftIcon } from '@/src/shared/icons';
 import { Breadcrumbs, generateAgencyBreadcrumbs } from '@/src/components/seo';
 import { goBack } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

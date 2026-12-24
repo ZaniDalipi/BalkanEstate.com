@@ -5,7 +5,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { apiRequest } from '@/src/infrastructure/api';
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 import { fetchSearchListings } from '../presentation/queries/searchListingsQuery';
 import { databaseText, searchedText, serverSearchFilters } from '../domain/databaseSearch';
 import { areaTarget } from '../domain/frameSearch';

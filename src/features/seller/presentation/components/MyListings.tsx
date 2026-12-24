@@ -1,7 +1,7 @@
 /** The My Listings tab: the seller's listings with their filters, actions and dialogs. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { canActAsAgent } from '../../domain/myListings';
 import { useMyListingMutations } from '../hooks/useMyListingMutations';
 import { useUnfinishedListingDrafts } from '../hooks/useUnfinishedListingDrafts';

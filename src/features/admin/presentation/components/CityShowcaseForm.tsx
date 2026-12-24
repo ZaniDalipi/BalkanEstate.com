@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { XMarkIcon } from '@/src/shared/icons';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { validateCityShowcase } from '@/src/shared/utils/validation';
 import type { CityDirectoryEntry } from '../../data/cityDirectoryApi';
 import { buildCityPickerOptions } from '../../domain/cityShowcaseOptions';

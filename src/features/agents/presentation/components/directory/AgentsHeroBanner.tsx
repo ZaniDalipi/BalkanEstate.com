@@ -6,7 +6,7 @@ import {
 import type { SoftIconName } from '@/src/shared/illustrations';
 import {
   MagnifyingGlassIcon
-} from '@/constants';
+} from '@/src/shared/icons';
 
 import HeroFigure from '@/src/shared/components/HeroFigure';
 import { AGENT_QUICK_SEARCHES, type AgentQuickSearch, type AgentSearchField as SearchTab } from '@/src/features/agents';

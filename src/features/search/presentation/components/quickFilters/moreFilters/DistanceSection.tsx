@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import FilterSelect from './FilterSelect';
 import SectionTitle from './SectionTitle';
 import { DISTANCE_FIELDS, DISTANCE_KM } from './moreFilterFields';

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PencilIcon } from '@/constants';
+import { PencilIcon } from '@/src/shared/icons';
 import type { AgencyDetail, ImageKind } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 import GradientPicker from './GradientPicker';

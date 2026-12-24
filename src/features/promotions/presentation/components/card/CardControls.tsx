@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChartBarIcon, ClockIcon } from '@/constants';
+import { ChartBarIcon, ClockIcon } from '@/src/shared/icons';
 
 /** Renew automatically when it ends; locked once the promotion has ended. */
 export const AutoExtendToggle: React.FC<{ checked: boolean; isExpired: boolean; onChange: (on: boolean) => void }> = ({ checked, isExpired, onChange }) => {

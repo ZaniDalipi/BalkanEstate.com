@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '../../../types';
+import { Property } from '../../shared/types/models';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 
 interface PropertyGuideProps {

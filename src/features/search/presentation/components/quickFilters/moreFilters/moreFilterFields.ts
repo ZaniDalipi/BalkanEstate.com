@@ -1,4 +1,4 @@
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import type { SoftIconName } from '@/src/shared/illustrations';
 
 /** A yes/no filter, with its label in `search:`. */

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AiSearchQuery, ChatMessage, Property } from '@/types';
+import type { AiSearchQuery, ChatMessage, Property } from '@/src/shared/types/models';
 import Modal from '@/src/shared/components/classic/Modal';
 import AiSearch from '../ai/AiSearch';
 

@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import L from 'leaflet';
-import { useAppContext } from '@/context/AppContext';
-import { searchLocation } from '@/services/osmService';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { searchLocation } from '@/src/infrastructure/geo/osmService';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
-import type { AiSearchQuery, Filters } from '@/types';
+import type { AiSearchQuery, Filters } from '@/src/shared/types/models';
 import { aiQueryToFilters, countryKeyFromAi } from '../../domain/aiQueryToFilters';
 import type { MapTarget } from '../../domain/frameSearch';
 import { serializeBounds } from '../mapBounds';

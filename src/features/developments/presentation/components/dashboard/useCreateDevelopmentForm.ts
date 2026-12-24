@@ -9,7 +9,7 @@ import { validateCreateDevelopment, type CreateDevelopmentErrors } from '../../.
 import { useApiErrorText } from '../../hooks/useApiErrorText';
 import { holdImportFile } from './inventory/import/pendingImport';
 import { toWebUrl } from '../../../domain/webAddress';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
 import { useSubmitGuard } from '@/src/shared/hooks/useSubmitGuard';
 import { formDraftKey } from '@/src/shared/utils/formDraftStorage';

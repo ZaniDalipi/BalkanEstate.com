@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { findWalls, paintMask, wallHeightShare, type WallMask } from './wallMask';
 
 /** The walls as pictures: their sides in tones from base to top, and their tops. */

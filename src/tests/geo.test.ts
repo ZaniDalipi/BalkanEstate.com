@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import {
   BALKAN_LOCALITIES,
   findCityCentre,

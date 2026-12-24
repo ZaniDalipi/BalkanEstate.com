@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { parseAvatarOptions, type AvatarOptions } from '../../domain/avatarOptions';
 import AvatarCustomizer from '../avatar/AvatarCustomizer';

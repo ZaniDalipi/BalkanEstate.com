@@ -14,11 +14,11 @@ import { API_URL } from '@/src/infrastructure/api/config';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 
 const app = vi.hoisted(() => ({ isAuthenticated: false }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: app.isAuthenticated }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
-vi.mock('@/services/osmService', () => ({
+vi.mock('@/src/infrastructure/geo/osmService', () => ({
   searchLocation: vi.fn(async () => [{
     place_id: 1, lat: '41.3275', lon: '19.8187', display_name: 'Rruga Myslym Shyri, Tirana, 1001, Albania',
     address: { road: 'Rruga Myslym Shyri', city: 'Tirana', country: 'Albania' },

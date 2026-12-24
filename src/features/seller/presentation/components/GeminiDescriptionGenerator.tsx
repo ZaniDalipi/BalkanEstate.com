@@ -4,7 +4,7 @@
  * The sections live in ./listingForm.
  */
 import React from 'react';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import { PromotionSelector } from '@/src/features/promotions';
 import Modal from '@/src/shared/components/ui/Modal';
 import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';

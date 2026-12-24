@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import type { FloorplanSpot } from '@/types';
+import type { FloorplanSpot } from '@/src/shared/types/models';
 import { normalizeAngle } from '@/shared/utils/validation';
 import { spotFloor } from '@/shared/utils/floorplans';
 import {

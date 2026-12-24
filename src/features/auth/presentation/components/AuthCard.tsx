@@ -1,5 +1,5 @@
 import React from 'react';
-import { LogoIcon } from '@/constants';
+import { LogoIcon } from '@/src/shared/icons';
 
 /** The plain card with the logo that the account pages (reset, verify) sit in. */
 const AuthCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (

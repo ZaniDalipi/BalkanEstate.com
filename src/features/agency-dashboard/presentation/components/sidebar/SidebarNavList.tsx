@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDownIcon } from '@/constants';
-import type { AgencyDashboardSection } from '@/types';
+import { ChevronDownIcon } from '@/src/shared/icons';
+import type { AgencyDashboardSection } from '@/src/shared/types/models';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { NavGroup } from './dashboardNav';
 

@@ -7,8 +7,8 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import type { Property } from '@/types';
-import { getCurrencySymbol } from '@/utils/currency';
+import type { Property } from '@/src/shared/types/models';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
 
 const translate = (key: string, fallback?: unknown) => {
   if (typeof fallback === 'string') return fallback;

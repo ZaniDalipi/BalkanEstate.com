@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import {
   dialogFormFromStored, dialogWithProfile, emptyDialogForm, type DialogFormData, type DialogTextField,
 } from '../../../domain/agencyDialogForm';

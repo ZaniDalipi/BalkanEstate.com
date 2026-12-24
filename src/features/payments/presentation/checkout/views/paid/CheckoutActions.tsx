@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon, ArrowTopRightOnSquareIcon } from '@/constants';
+import { CheckCircleIcon, ArrowTopRightOnSquareIcon } from '@/src/shared/icons';
 import type { PaymentWindowModel } from '../../hooks/usePaymentWindow';
 
 /** Pay (or activate for free), or cancel. */

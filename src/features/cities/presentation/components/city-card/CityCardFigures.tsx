@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CityMarketData } from '@/src/shared/types';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 
 const toggleClass = (active: boolean, activeText: string) =>
   `text-[9px] font-semibold px-1.5 py-0.5 rounded-full transition-colors ${active ? `bg-white ${activeText} shadow-sm` : 'text-neutral-400 hover:text-neutral-600'}`;

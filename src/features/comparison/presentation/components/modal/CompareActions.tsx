@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
-import { XMarkIcon } from '@/constants';
+import type { Property } from '@/src/shared/types/models';
+import { XMarkIcon } from '@/src/shared/icons';
 
 interface CompareActionsProps {
     property: Property;

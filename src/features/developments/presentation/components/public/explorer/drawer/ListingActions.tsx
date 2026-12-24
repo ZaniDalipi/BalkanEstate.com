@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRight, CalendarDays, GitCompareArrows, Heart, MessageSquare } from 'lucide-react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useIsSavedHome, useToggleSavedHome } from '@/src/features/saved';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

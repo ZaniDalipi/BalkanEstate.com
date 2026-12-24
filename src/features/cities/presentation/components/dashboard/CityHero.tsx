@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CityMarketData } from '@/src/shared/types';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { getCityFallbackGradient } from '@/config/mediaConfig';
+import { getCityFallbackGradient } from '@/src/infrastructure/media/mediaConfig';
 import { cityImageSources } from '../../media/cityImage';
 import { trendTone } from '../../../domain/cityMetrics';
 

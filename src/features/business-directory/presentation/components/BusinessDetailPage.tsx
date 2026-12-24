@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useBusinessListing } from '../hooks';
 import { BusinessProfile } from './detail/BusinessProfile';
 import { BusinessDetailSkeleton, BusinessNotFound } from './detail/BusinessDetailStates';

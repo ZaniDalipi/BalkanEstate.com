@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agent } from '@/types';
-import { ChevronRightIcon, StarIcon } from '@/constants';
+import type { Agent } from '@/src/shared/types/models';
+import { ChevronRightIcon, StarIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

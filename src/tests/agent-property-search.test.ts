@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { filterPropertiesByQuery, matchesPropertyQuery, parseSearchTerms } from '@/src/features/agents/domain/propertySearch';
 
 const property = (over: Partial<Property> = {}): Property => ({

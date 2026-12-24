@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   MagnifyingGlassIcon
-} from '@/constants';
+} from '@/src/shared/icons';
 import HeroFigure from '@/src/shared/components/HeroFigure';
 
 interface AgenciesHeroBannerProps {

@@ -9,7 +9,7 @@ import { ShowcaseFeatureTile } from './showcase/ShowcaseFeatureTile';
 import { ShowcaseSteps } from './showcase/ShowcaseSteps';
 import { ShowcaseCmsContent } from './showcase/ShowcaseCmsContent';
 import { SHOWCASE_FEATURES, type ShowcaseAction } from './showcase/showcaseFeatures';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import LanguageSwitcher from '@/src/components/LanguageSwitcher';
 
 interface AppShowcaseSectionProps {

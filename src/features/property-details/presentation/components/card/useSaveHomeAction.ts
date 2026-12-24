@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useToggleSavedHome } from '@/src/features/saved';
 
 /**

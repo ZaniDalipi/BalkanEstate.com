@@ -1,7 +1,7 @@
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon, PhotoIcon } from '@/constants';
+import { XMarkIcon, PhotoIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { AdBannerAdmin } from '@/src/features/promo';
 import { AdBannerFormData, PLACEMENT_OPTIONS, PAGE_OPTIONS } from '../hooks/useAdBannerManager';

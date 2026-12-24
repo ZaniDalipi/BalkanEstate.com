@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import Footer from '@/src/shared/components/layout/Footer';
 import { FeaturedAgencies } from '@/src/features/agencies';
 import SavedSearchesHeroBanner from '@/src/features/saved/presentation/components/SavedSearchesHeroBanner';

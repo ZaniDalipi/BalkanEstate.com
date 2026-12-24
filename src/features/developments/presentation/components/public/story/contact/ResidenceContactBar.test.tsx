@@ -6,7 +6,7 @@ import type { Development } from '../../../../../domain/types';
 import { ResidenceContactBar } from './ResidenceContactBar';
 
 vi.mock('react-i18next', async () => (await import('../../explorer/__tests__/i18nMock')).default);
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: null } }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: null } }) }));
 const h = vi.hoisted(() => ({ visible: true, scroll: vi.fn(), send: vi.fn() }));
 vi.mock('./useContactBarVisible', () => ({ useContactBarVisible: () => h.visible }));
 vi.mock('../../hero/useResidenceSections', () => ({ scrollToSection: (id: string) => h.scroll(id) }));

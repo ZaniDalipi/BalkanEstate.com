@@ -5,7 +5,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ResidenceInquiryForm } from './ResidenceInquiryForm';
 
 vi.mock('react-i18next', async () => (await import('../../explorer/__tests__/i18nMock')).default);
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: null } }),
 }));
 const api = vi.hoisted(() => ({ sendResidenceInquiry: vi.fn() }));

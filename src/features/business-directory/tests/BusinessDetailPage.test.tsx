@@ -33,7 +33,7 @@ vi.mock('@/src/features/business-directory/presentation/hooks/useBusinessListing
     useUploadBusinessBanner: () => ({ uploadBanner: vi.fn(), ...mutation }),
   };
 });
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: !!h.user, currentUser: h.user }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheckIcon, XMarkIcon } from '@/constants';
+import { ShieldCheckIcon, XMarkIcon } from '@/src/shared/icons';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 
 const SMALL = 'inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold rounded-md transition-colors';

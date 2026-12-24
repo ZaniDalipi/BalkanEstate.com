@@ -9,9 +9,9 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AgentInquiryModal, PropertyInquiryModal } from '@/src/features/inquiries';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: null }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/shared/components/avatar/UserAvatar', () => ({ default: () => null }));

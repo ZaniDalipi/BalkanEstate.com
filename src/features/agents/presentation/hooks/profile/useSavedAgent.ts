@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { checkSavedAgent, toggleSavedAgent } from '../../../data/agentApi';
 import { agentKeys } from '../../../data/agentKeys';

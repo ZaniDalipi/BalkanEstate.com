@@ -1,11 +1,11 @@
 import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useParams } from 'react-router-dom';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import AgencyDashboardLayout from '../components/AgencyDashboardLayout';
-import type { AgencyDashboardSection } from '@/types';
+import type { AgencyDashboardSection } from '@/src/shared/types/models';
 import { AGENCY_DASHBOARD_SECTIONS } from '@/src/shared/constants/app.constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 

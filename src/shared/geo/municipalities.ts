@@ -1,4 +1,4 @@
-import type { MunicipalityData } from '../types';
+import type { MunicipalityData } from '../types/models';
 
 export const MUNICIPALITY_DATA: Record<string, MunicipalityData[]> = {
     "Serbia": [

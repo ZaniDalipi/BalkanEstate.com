@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { getSignedInUser } from '../../../data/subscriptionApi';
 
 /**

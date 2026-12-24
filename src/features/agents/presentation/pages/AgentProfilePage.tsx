@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Agent } from '@/types';
+import { Agent } from '@/src/shared/types/models';
 import {
     CheckCircleIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { FeaturedAgencies } from '@/src/features/agencies';
 import { SEO, Breadcrumbs, generateAgentBreadcrumbs } from '@/src/components/seo';
 import { PageTransition, Animated } from '@/src/components/ui/Animations';

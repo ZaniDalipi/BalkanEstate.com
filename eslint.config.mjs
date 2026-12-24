@@ -65,7 +65,7 @@ const filesOf = dirs => dirs.map(d => `${d}/**/*.{ts,tsx}`);
 /** Libraries too heavy to load from a feature's public entry or its domain. */
 const HEAVY = ['maplibre-gl', 'leaflet', 'react-leaflet', '@react-google-maps/api', 'three', 'gsap', 'lenis'];
 
-/** Legacy root folders: no new imports from migrated code. */
+/** Legacy root folders (removed in B9): no imports of them. */
 // Aliased imports only: relative paths into the legacy folders are caught by
 // scripts/check-boundaries.mjs, which resolves them properly.
 const LEGACY_PATTERNS = [
@@ -73,41 +73,10 @@ const LEGACY_PATTERNS = [
 ];
 
 /**
- * Legacy imports migrated code may still use, until the shared code moves (B9).
- * scripts/check-boundaries.mjs checks which feature uses which (TRANSITIONAL_LEGACY).
+ * The legacy root folders are gone (Phase 3, B9): nothing may import them, so the
+ * pattern below has no exceptions. It stays so the folders are not brought back.
  */
-const LEGACY_EXCEPTIONS = [
-  'components/shared/UserAvatar', 'components/shared/Footer', 'components/shared/Modal',
-  'utils/currency', 'constants', 'config/mediaConfig', 'types', 'context/AppContext', 'services/osmService',
-  // saved (B4): shared UI and helpers, each with its move in check-boundaries.mjs TRANSITIONAL_LEGACY.
-  'components/shared/Decorative3D', 'components/shared/DefaultAvatar',
-  'components/shared/StarRating', 'components/shared/Toast', 'utils/propertyUtils', 'utils/slug',
-  // business-directory (B5a): country/city lists.
-  'utils/balkanLocations',
-  // agencies (B5b): the awards list agents and agencies show; moves to achievements in B9.
-  'components/shared/AchievementsSection',
-  // agents (B5b): the country table, the page hero and the review form; see TRANSITIONAL_LEGACY.
-  'constants/countries', 'components/shared/AgentsHeroBanner', 'components/shared/AgentReviewForm',
-  // credentials (B5b): the phone country codes of the become-an-agent form; see TRANSITIONAL_LEGACY.
-  'constants/phoneCountryCodes',
-  // property-details (B6b): the gallery sources, map tile styles, old Cloudinary photos and
-  // price-drop helpers; see TRANSITIONAL_LEGACY.
-  'config/galleryImages', 'config/mapStyles', 'config/legacyCloudinary', 'utils/priceUtils',
-  // search (B6c): listing filter helpers and the AI client; see TRANSITIONAL_LEGACY.
-  'utils/bedroomFilter', 'utils/featureMatchRequest', 'services/geminiService',
-  // rental + villas (B6d): the shared glass button; see TRANSITIONAL_LEGACY.
-  'components/ui/liquid-glass-button',
-  // home (B8f): the villa destination corridor; see TRANSITIONAL_LEGACY.
-  'components/ui/image-stream-hero',
-  // seller (B6e): the app-wide alert provider; see TRANSITIONAL_LEGACY.
-  'context/AlertContext',
-  // map (B7b): the cadastre WMS layer table; see TRANSITIONAL_LEGACY.
-  'config/cadastreLayers',
-  // admin (B8h): the seeded city photo list the villa destination form offers; see TRANSITIONAL_LEGACY.
-  'config/seededCityImages',
-];
-/** Aliased legacy imports, minus the exceptions. */
-const LEGACY_REGEX = `^@/(?!(?:${LEGACY_EXCEPTIONS.join('|')})$)(components|context|services|utils|config|constants|types)(/|$)`;
+const LEGACY_REGEX = '^@/(components|context|services|utils|config|constants|types)(/|$)';
 
 const BOUNDARY_SETTINGS = {
   'import/resolver': { typescript: { project: './tsconfig.json' } },

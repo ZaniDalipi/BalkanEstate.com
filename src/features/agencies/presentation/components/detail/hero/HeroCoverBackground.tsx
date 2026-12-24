@@ -1,5 +1,5 @@
 import React from 'react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { resolveGradientCss } from '../../../../domain/agencyGradient';
 import type { AgencyDetail } from '../../../../domain/agencyTypes';
 import type { ImageReposition } from '../../../hooks/detail/useImageReposition';

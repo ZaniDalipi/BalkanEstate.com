@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ClipboardDocumentIcon } from '@/constants';
+import { ClipboardDocumentIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { TeamCoupon } from '../../../domain/paymentReturn';
 import { useCopiedIndex } from '../hooks/useCopiedIndex';

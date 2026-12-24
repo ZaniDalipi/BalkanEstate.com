@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { initialFilters } from '@/types';
-import type { Property } from '@/types';
-import { filterProperties } from '@/utils/propertyUtils';
+import { initialFilters } from '@/src/shared/types/models';
+import type { Property } from '@/src/shared/types/models';
+import { filterProperties } from '@/src/shared/property/propertyUtils';
 import { aiQueryToFilters, countryKeyFromAi } from '../domain/aiQueryToFilters';
 
 const tiranaRequest = {

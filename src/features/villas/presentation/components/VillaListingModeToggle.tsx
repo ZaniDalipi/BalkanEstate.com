@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { ListingTypePicture } from '@/src/shared/illustrations';
 
 type VillaListingMode = Filters['listingType'];

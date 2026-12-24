@@ -34,10 +34,10 @@ vi.mock('@/src/app/router/navigation', async (importOriginal) => ({
 }));
 vi.mock('@/src/app/router/returnAfterSignIn', () => ({ returnAfterSignIn: h.returnAfterSignIn }));
 
-import { AppProvider, useAppContext } from '@/context/AppContext';
+import { AppProvider, useAppContext } from '@/src/app/providers/AppContext';
 import { queryClient } from '@/src/app/config/queryClient';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 
 type Call = { method: string; path: string; body?: unknown };
 let calls: Call[];

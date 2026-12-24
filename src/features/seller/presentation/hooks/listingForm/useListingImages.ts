@@ -6,7 +6,7 @@ import { useCallback, useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { TFunction } from 'i18next';
 import imageCompression from 'browser-image-compression';
-import type { FloorplanSpot } from '@/types';
+import type { FloorplanSpot } from '@/src/shared/types/models';
 import { convertToUploadableImage, needsConversion } from '@/shared/utils/imageConversion';
 import { FILE_LIMITS } from '@/src/shared/constants/app.constants';
 import type { ImageData, ListingData } from '../../../domain/listingForm';

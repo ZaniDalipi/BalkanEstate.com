@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
-import { getCurrencySymbol } from '@/utils/currency';
+import type { Filters } from '@/src/shared/types/models';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { numberOrNull, type RentalSwitchKey } from '../../domain/rentalFilterOptions';
 

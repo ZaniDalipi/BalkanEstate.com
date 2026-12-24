@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { canReimaginePhoto } from '../presentation/canReimaginePhoto';
-import { buildImageProxyUrl } from '@/config/mediaConfig';
+import { buildImageProxyUrl } from '@/src/infrastructure/media/mediaConfig';
 
 const FEED = 'https://feeds.example.com/photos/123/living.jpg';
 const LISTING = { kind: 'property', id: '64b7f0c2a1b2c3d4e5f60718' } as const;

@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExclamationTriangleIcon } from '@/constants';
+import { ExclamationTriangleIcon } from '@/src/shared/icons';
 import { LICENSE_COUNTRIES } from '../../../domain/license';
 import type { LicenseSubmission } from '../../hooks/useLicenseSubmission';
 

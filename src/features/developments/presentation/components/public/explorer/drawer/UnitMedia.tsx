@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Building2, LayoutGrid, Images } from 'lucide-react';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import type { LinkedListing, PublicUnit } from '../../../../../domain/types';
 import { planViewerPhotos, unitPhotos } from './unitGallery';
 

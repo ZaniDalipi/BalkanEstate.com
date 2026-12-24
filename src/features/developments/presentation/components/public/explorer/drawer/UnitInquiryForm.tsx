@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Send } from 'lucide-react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { sendUnitInquiry } from '../../../../../data/developmentsApi';
 import type { UnitInquiryPayload } from '../../../../../domain/types';
 import { validateInquiry, type InquiryErrors, type InquiryField } from './validateInquiry';

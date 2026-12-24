@@ -1,5 +1,5 @@
 import React from 'react';
-import { XMarkIcon } from '../../../../constants';
+import { XMarkIcon } from '../../icons';
 
 import { useTranslation } from 'react-i18next';
 export type AlertType = 'error' | 'warning' | 'success' | 'info';

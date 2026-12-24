@@ -12,7 +12,7 @@ import { RoomStylerUsageCard } from '@/src/features/room-styler';
 import { API_URL } from '@/src/infrastructure/api/config';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: true }, dispatch: vi.fn() }),
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn(), goBack: vi.fn() }));

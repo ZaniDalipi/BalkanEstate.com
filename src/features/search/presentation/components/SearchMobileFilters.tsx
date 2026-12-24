@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 import React from 'react';
-import { Filters, Property, AiSearchQuery, ChatMessage } from '@/types';
-import { XMarkIcon } from '@/constants';
+import { Filters, Property, AiSearchQuery, ChatMessage } from '@/src/shared/types/models';
+import { XMarkIcon } from '@/src/shared/icons';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import PropertyList from './results/PropertyList';
 

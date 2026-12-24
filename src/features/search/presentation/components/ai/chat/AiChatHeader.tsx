@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SpeakerWaveIcon, SpeakerXMarkIcon } from '@/constants';
+import { SpeakerWaveIcon, SpeakerXMarkIcon } from '@/src/shared/icons';
 import type { OrbState } from '../../../../domain/aiAssistant';
 import AiOrb from '../AiOrb';
 

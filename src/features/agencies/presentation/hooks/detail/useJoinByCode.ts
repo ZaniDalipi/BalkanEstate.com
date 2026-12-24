@@ -1,4 +1,4 @@
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { createJoinRequest, getSignedInUser, redeemAgentCoupon, verifyInvitationCode } from '../../../data/agencyApi';

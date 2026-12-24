@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { PlusIcon } from '@/constants';
+import { PlusIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 export interface DirectoryEmptyProps {

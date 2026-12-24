@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XCircleIcon } from '@/constants';
+import { XCircleIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { validateSearchQuery } from '@/shared/utils/validation';
 import type { OutOfAreaKind } from '@/src/features/search';

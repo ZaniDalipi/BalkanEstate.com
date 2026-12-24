@@ -1,6 +1,6 @@
 import React from 'react';
 import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { hasUserDismissedWarning, markWarningDismissed } from '../../data/expiryWarningStorage';
 import type { ExpiryCheckResult } from '../../domain/subscriptionTypes';
 import { useReactivation } from './useReactivation';

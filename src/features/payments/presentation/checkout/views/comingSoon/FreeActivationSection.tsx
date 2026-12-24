@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon } from '@/constants';
+import { CheckCircleIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { PaymentWindowModel } from '../../hooks/usePaymentWindow';
 

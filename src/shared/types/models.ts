@@ -1,5 +1,5 @@
-import type { SpaceItem } from './src/shared/property/spaceItems';
-import type { ParkingType } from './src/shared/property/typeAttributes';
+import type { SpaceItem } from '../property/spaceItems';
+import type { ParkingType } from '../property/typeAttributes';
 /**
  * @deprecated Import from '@/src/shared/types' instead for better code organization.
  * This file re-exports all types for backward compatibility.
@@ -32,15 +32,15 @@ export type PropertyStatus = 'active' | 'pending' | 'sold' | 'rented' | 'draft';
 export type ListingType = 'sale' | 'rent';
 export type RentPeriod = 'monthly' | 'weekly' | 'daily';
 
-export type { PropertyImageTag } from './src/shared/types/property.types';
-export { initialFilters } from './src/shared/types/property.types';
-import type { Filters } from './src/shared/types/property.types';
-import type { SavedSearch } from './src/shared/types/saved.types';
-import type { SearchPageState } from './src/shared/types/app.types';
+export type { PropertyImageTag } from './property.types';
+export { initialFilters } from './property.types';
+import type { Filters } from './property.types';
+import type { SavedSearch } from './saved.types';
+import type { SearchPageState } from './app.types';
 export type { Filters, SavedSearch, SearchPageState };
-import type { PropertyImageTag, SaleStatusFilter, ListingAuction } from './src/shared/types/property.types';
-export type { ListingAuction } from './src/shared/types/property.types';
-export type { SaleStatusFilter } from './src/shared/types/property.types';
+import type { PropertyImageTag, SaleStatusFilter, ListingAuction } from './property.types';
+export type { ListingAuction } from './property.types';
+export type { SaleStatusFilter } from './property.types';
 
 export type AppView = 'home' | 'search' | 'explore-cities' | 'city-dashboard' | 'saved-searches' | 'saved-properties' | 'inbox' | 'account' | 'create-listing' | 'create-rental' | 'rentals' | 'villas' | 'my-listings' | 'agents' | 'agencies' | 'agentProfile' | 'agencyDetail' | 'admin' | 'agency-dashboard' | 'analytics' | 'reset-password' | 'verify-email' | 'valuation' | 'mortgage-calculator' | 'pricing' | 'how-it-works' | 'privacy' | 'terms' | 'cookies' | 'refund' | 'contact' | 'createAgency' | 'createAgencyPayment' | 'createAgencyConfirm' | 'guides' | 'about' | 'business-directory' | 'blog' | 'developments' | 'development-dashboard' | 'market' | 'not-found';
 

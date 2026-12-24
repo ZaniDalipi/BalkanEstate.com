@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon, CheckCircleIcon, XCircleIcon, ClockIcon } from '@/constants';
+import { XMarkIcon, CheckCircleIcon, XCircleIcon, ClockIcon } from '@/src/shared/icons';
 import { useAgencyJoinRequests } from '../hooks/useAgencyJoinRequests';
 import { filterJoinRequests, pendingCount as countPending, type JoinRequestFilter } from '../../domain/joinRequest';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 

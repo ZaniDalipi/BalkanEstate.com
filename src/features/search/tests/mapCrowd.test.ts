@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialFilters } from '@/types';
+import { initialFilters } from '@/src/shared/types/models';
 import { serverSearchFilters } from '../domain/databaseSearch';
 import { canBeCounted, countableText, countWithin, crowdQuestion, zoomForArea, type CrowdFacts } from '../domain/mapCrowd';
 

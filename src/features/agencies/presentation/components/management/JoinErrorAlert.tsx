@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRightIcon, ExclamationTriangleIcon } from '@/constants';
+import { ArrowRightIcon, ExclamationTriangleIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { isSubscriptionError } from '../../../domain/agencyManagement';

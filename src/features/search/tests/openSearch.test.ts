@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const navigate = vi.hoisted(() => vi.fn());
 vi.mock('@/src/app/router/navigation', () => ({ navigate }));
 
-import { initialFilters, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/src/shared/types/models';
 import { lastSearchFilters, openSavedSearch, openSearch, openUnfilteredSearch } from '../index';
 import { openRentals } from '../presentation/openSearch';
 import { recallSearch, rememberSearch } from '../data/lastSearch';

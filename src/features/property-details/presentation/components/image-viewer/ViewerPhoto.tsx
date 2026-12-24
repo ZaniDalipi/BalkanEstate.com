@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import type { getGallerySources } from '@/config/galleryImages';
+import type { getGallerySources } from '@/src/infrastructure/media/galleryImages';
 
 interface Props {
   url: string;

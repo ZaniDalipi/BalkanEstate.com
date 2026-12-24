@@ -1,6 +1,6 @@
 import React from 'react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { formatPrice } from '@/utils/currency';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { AgencyProperty } from '../../../../domain/agencyTypes';

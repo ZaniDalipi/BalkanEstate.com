@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import AgenciesHeroBanner from '../components/directory/AgenciesHeroBanner';
 import Footer from '@/src/shared/components/layout/Footer';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { SEO } from '@/src/components/seo';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
 import { useAgencyDirectory } from '../hooks/useAgencyDirectory';

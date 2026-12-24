@@ -4,7 +4,7 @@ import {
   MagnifyingGlassIcon,
   EyeIcon,
   TrashIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useInquiryManager } from '../hooks/useInquiryManager';
 import InquiryManagerDetail from './InquiryManagerDetail';

@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useCallback, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Footer from '@/src/shared/components/layout/Footer';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import MarketReferencePanel from '../components/MarketReferencePanel';
 import LegacyValuationSection from '../components/LegacyValuationSection';
 import { useValuationConfig } from '../hooks/useValuationConfig';

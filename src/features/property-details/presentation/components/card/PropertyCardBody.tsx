@@ -2,7 +2,7 @@ import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
 import { preloadRoute } from '@/app/navigation/routePreload';
-import { formatPrice } from '@/utils/currency';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { canonicalPlaceName } from '@/shared/geo';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { cardFlags } from '../../../domain/cardFlags';

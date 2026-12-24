@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/src/shared/components/ui/liquid-glass-button';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import RentalFilters from '../RentalFilters';
 import type { RentalSearchState } from './rentalPageTypes';
 

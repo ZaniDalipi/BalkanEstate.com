@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PencilIcon, TrashIcon } from '@/constants';
+import { PencilIcon, TrashIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { openPrivateDocument } from '../../data/credentialApi';
 import { isPrivateDocumentUrl, type Credential } from '../../domain/credential';

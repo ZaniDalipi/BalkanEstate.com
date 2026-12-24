@@ -6,7 +6,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { PropertyImage } from '@/types';
+import type { PropertyImage } from '@/src/shared/types/models';
 import FloorPlanMiniMap from '../presentation/components/FloorPlanMiniMap';
 
 const photos = [

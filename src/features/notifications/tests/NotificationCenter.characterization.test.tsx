@@ -34,7 +34,7 @@ vi.mock('@/src/app/router/navigation', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/app/router/navigation')>()),
   navigate: h.navigate,
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: h.isAuthenticated }, checkAuthStatus: h.checkAuthStatus }),
 }));
 

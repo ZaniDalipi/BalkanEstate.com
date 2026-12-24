@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { openSearch } from '@/src/features/search';
 import { openPropertyPage } from './openPropertyPage';
 import { useSaveHomeAction } from './useSaveHomeAction';

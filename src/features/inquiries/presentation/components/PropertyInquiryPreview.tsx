@@ -1,7 +1,7 @@
 import React from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 /** The listing the inquiry is about: photo, title, reference, place and price. */
 const PropertyInquiryPreview: React.FC<{ property: Property }> = ({ property }) => (

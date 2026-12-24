@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon } from '@/constants';
+import { ArrowPathIcon } from '@/src/shared/icons';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { useActivityLog, filterOptions, dateRangeOptions } from '../hooks/useActivityLog';
 import { AnalyticsDashboard } from './activity/ActivityAnalytics';

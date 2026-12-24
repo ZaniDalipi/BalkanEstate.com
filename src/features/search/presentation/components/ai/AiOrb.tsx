@@ -1,5 +1,5 @@
 import React from 'react';
-import { MicrophoneIcon, StarIcon } from '@/constants';
+import { MicrophoneIcon, StarIcon } from '@/src/shared/icons';
 import type { OrbState } from '../../../domain/aiAssistant';
 
 /** The assistant's face: glowing when idle, red while listening, bars while speaking, wobbling while thinking. */

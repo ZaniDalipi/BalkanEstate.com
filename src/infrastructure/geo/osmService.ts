@@ -1,5 +1,5 @@
-import { NominatimResult } from '../types';
-import { API_URL } from '../src/infrastructure/api/config';
+import { NominatimResult } from '../../shared/types/models';
+import { apiRequest } from '../api/httpClient';
 
 /**
  * Returns an appropriate map zoom level based on the geographic size of a
@@ -53,12 +53,7 @@ export const searchLocation = async (
   }
 
   try {
-    const response = await fetch(`${API_URL}/geocoding/search?${params.toString()}`);
-    if (!response.ok) {
-      throw new Error('Network response was not ok');
-    }
-    const data: NominatimResult[] = await response.json();
-    return data;
+    return await apiRequest<NominatimResult[]>(`/geocoding/search?${params.toString()}`);
   } catch {
     return [];
   }
@@ -71,11 +66,7 @@ export const reverseGeocode = async (lat: number, lng: number): Promise<Nominati
   });
 
   try {
-    const response = await fetch(`${API_URL}/geocoding/reverse?${params.toString()}`);
-    if (!response.ok) {
-      throw new Error('Network response was not ok');
-    }
-    const data: NominatimResult = await response.json();
+    const data = await apiRequest<NominatimResult>(`/geocoding/reverse?${params.toString()}`);
     return data;
   } catch {
     return null;

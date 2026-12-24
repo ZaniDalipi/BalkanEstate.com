@@ -5,7 +5,7 @@ import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { generateBusinessSlug } from '@/utils/slug';
+import { generateBusinessSlug } from '@/src/shared/utils/slug';
 import { useDeleteBusinessListing } from './index';
 
 /**

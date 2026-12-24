@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeftIcon, ChevronRightIcon } from '@/constants';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import type { getGallerySources } from '@/config/galleryImages';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/src/shared/icons';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import type { getGallerySources } from '@/src/infrastructure/media/galleryImages';
 import { ViewerMorphLayer } from '../ViewerMorphLayer';
 import ViewerPhoto from './ViewerPhoto';
 import type { ZoomPan } from './useZoomPan';

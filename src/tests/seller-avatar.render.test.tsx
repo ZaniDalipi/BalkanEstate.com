@@ -8,7 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import SellerAvatar from '@/shared/components/property/SellerAvatar';
-import type { Seller } from '@/types';
+import type { Seller } from '@/src/shared/types/models';
 
 const seller = (over: Partial<Seller> = {}): Partial<Seller> => ({
     type: 'private',

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Agent } from '@/types';
+import type { Agent } from '@/src/shared/types/models';
 
 const TOAST_MS = 3000;
 

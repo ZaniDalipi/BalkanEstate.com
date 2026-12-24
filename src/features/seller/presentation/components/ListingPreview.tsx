@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property, PropertyImageTag } from '@/types';
+import { Property, PropertyImageTag } from '@/src/shared/types/models';
 import {
     PropertyGallery,
     PropertyInfo,

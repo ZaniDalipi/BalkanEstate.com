@@ -1,5 +1,5 @@
 import type { ElasticGalleryItem } from '@/src/components/ui/elastic-gallery';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import type { ShowcaseCity } from '../../../domain/showcaseCity';
 
 /**

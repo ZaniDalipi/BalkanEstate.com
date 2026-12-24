@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { AppView } from '@/types';
+import type { AppView } from '@/src/shared/types/models';
 import {
   AUTH_REQUIRED_VIEWS,
   directionFor,

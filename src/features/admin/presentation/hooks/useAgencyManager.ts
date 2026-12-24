@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Agency } from '@/types';
+import { Agency } from '@/src/shared/types/models';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { getAdminAgencyPage, updateAdminAgency, deleteAdminAgency } from '../../data/agencyAdminApi';
 import { activateAgencySubscription, deactivateAgencySubscription } from '../../data/agencySubscriptionAdminApi';

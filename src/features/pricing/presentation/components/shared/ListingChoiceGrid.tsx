@@ -1,6 +1,6 @@
 import React from 'react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { CheckIcon } from '@/constants';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { CheckIcon } from '@/src/shared/icons';
 import type { UserListing } from '../../../domain/pricingTypes';
 
 interface Props {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SearchPlusIcon } from '@/constants';
+import { SearchPlusIcon } from '@/src/shared/icons';
 import XmarkIcon from '@/src/components/ui/XmarkIcon';
 
 export interface DrawnAreaActionsProps {

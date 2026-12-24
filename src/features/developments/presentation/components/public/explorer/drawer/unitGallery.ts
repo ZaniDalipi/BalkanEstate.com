@@ -1,4 +1,4 @@
-import type { PropertyImage } from '@/types';
+import type { PropertyImage } from '@/src/shared/types/models';
 import type { LinkedListing, PublicUnit, UnitPhotoSpot } from '../../../../../domain/types';
 
 /**

@@ -7,11 +7,11 @@ import {
   ArrowRightOnRectangleIcon,
   Cog6ToothIcon,
   HomeIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 
 interface AdminHeaderProps {
   stats?: {

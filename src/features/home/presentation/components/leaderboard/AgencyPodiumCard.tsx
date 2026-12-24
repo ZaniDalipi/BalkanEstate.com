@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Agency } from '@/src/shared/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AGENCY_MEDALS, GAP_PILL } from './podiumMedals';
 import { activateOnKey, revealStyle, useRevealOnScroll } from './useRevealOnScroll';

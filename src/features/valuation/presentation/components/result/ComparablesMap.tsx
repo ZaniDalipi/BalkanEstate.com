@@ -1,7 +1,7 @@
 import React from 'react';
 import { CircleMarker, MapContainer, TileLayer, Tooltip } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getTileLayer } from '@/config/mapStyles';
+import { getTileLayer } from '@/src/shared/map/mapStyles';
 import type { ComparableV2 } from '../../../domain/valuationV2Types';
 
 interface Props { items: ComparableV2[]; centre: { lat: number; lng: number } | null; label: string }

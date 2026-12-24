@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 /** A photo in a message: opens full size; says so when it cannot load. */
 const MessageImage: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {

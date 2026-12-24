@@ -3,7 +3,7 @@
  * new listing starts from (an imported feed listing).
  */
 import { useEffect, useRef } from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import type { FloorPlanDraft, ImageData, ListingData, Mode, Step } from '../../../domain/listingForm';
 import { floorplansFromProperty, imagesFromProperty, listingDataFromProperty } from '../../../domain/listingFromProperty';
 

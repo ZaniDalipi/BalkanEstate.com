@@ -7,8 +7,8 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { Property } from '@/types';
-import { formatPrice } from '@/utils/currency';
+import type { Property } from '@/src/shared/types/models';
+import { formatPrice } from '@/src/shared/utils/currency';
 
 const h = vi.hoisted(() => ({ send: vi.fn() }));
 
@@ -16,7 +16,7 @@ vi.mock('@/src/features/inquiries', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   sendPropertyInquiry: (...a: unknown[]) => h.send(...a),
 }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: null } }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: null } }) }));
 
 const translate = (key: string, fallback?: unknown, opts?: Record<string, unknown>) => {
   const text = typeof fallback === 'string' ? fallback : key;

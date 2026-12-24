@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExclamationTriangleIcon, TicketIcon } from '@/constants';
+import { ExclamationTriangleIcon, TicketIcon } from '@/src/shared/icons';
 import type { AgencyManagement } from '../../hooks/management/useAgencyManagement';
 import CouponBenefits from './CouponBenefits';
 import JoinErrorAlert from './JoinErrorAlert';

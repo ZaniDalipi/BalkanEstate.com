@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { agencyKeys, getAgencies } from '@/src/features/agencies';
-import { ALL_PHONE_COUNTRY_CODES, formatPhoneNumber } from '@/constants/phoneCountryCodes';
+import { ALL_PHONE_COUNTRY_CODES, formatPhoneNumber } from '@/src/shared/constants/phoneCountryCodes';
 import {
   agentLicensePayload, agentLicenseProblem, splitPhone, type AgentLicenseData, type AgentLicenseInput,
 } from '../../domain/agentLicenseForm';

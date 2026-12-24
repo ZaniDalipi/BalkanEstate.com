@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { amenityAlternatives, amenityLabel, listingHasAmenity } from '@/src/shared/property/amenityMatch';
 
 const listing = (fields: Partial<Property>) => ({ amenities: [], specialFeatures: [], ...fields }) as unknown as Property;

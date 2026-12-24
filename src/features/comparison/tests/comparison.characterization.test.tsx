@@ -6,7 +6,7 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ComparisonBar, ComparisonModal } from '@/src/features/comparison';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const home = (id: string, over: Record<string, unknown>) => ({
   id, title: `Home ${id}`, address: `Street ${id}`, city: 'Tirana', country: 'Albania',

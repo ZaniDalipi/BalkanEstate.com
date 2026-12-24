@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { formatPrice } from '@/utils/currency';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { formatPrice } from '@/src/shared/utils/currency';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { TIER_CONFIG, progressBar } from './cardStyles';
 import CountdownTimer from './CountdownTimer';

@@ -3,7 +3,7 @@
  * paid it is created and the promotion bought; it can also go out without.
  */
 import type { TFunction } from 'i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { promoteNewListing, type ListingPromotion } from '../../../data/listingPromotionApi';
 import type { Step } from '../../../domain/listingForm';
 

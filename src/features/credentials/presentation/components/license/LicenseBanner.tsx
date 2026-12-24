@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ShieldCheckIcon } from '@/constants';
+import { ShieldCheckIcon } from '@/src/shared/icons';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import type { LicenseStatus } from '../../../domain/credential';
 import { licenseCountryName } from '../../../domain/license';

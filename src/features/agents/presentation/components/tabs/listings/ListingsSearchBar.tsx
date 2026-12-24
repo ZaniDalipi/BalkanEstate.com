@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { MagnifyingGlassIcon } from '@/constants';
+import { MagnifyingGlassIcon } from '@/src/shared/icons';
 
 interface Props {
   firstName: string;

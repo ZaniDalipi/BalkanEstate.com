@@ -1,6 +1,6 @@
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { FieldProblem } from '../../../domain/credentialForm';
 import FieldError from './FieldError';

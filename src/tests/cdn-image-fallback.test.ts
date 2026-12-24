@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { originalImageUrl, originalProxiedUrl } from '../../config/mediaConfig';
+import { originalImageUrl, originalProxiedUrl } from '../infrastructure/media/mediaConfig';
 import { installCdnImageFallback } from '../shared/utils/cdnImageFallback';
 
 describe('image proxy fallback', () => {

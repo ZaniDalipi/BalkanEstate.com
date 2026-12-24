@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChartBarIcon } from '@/constants';
+import { ChartBarIcon } from '@/src/shared/icons';
 
 interface Props {
   agencyName: string;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { currentAgencyStatus } from '../../../domain/agencyManagement';
 import { useAgencyOptions } from './useAgencyOptions';
 import { useAgentCouponRedeem, type RedeemedCoupon } from './useAgentCouponRedeem';

@@ -20,7 +20,7 @@ const h = vi.hoisted(() => ({
   paymentProps: [] as Array<Record<string, unknown>>,
 }));
 
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { currentUser: h.user, isAuthenticated: !!h.user, activeDiscount: h.discount },
     dispatch: h.dispatch,

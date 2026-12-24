@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon } from '@/constants';
+import { CheckCircleIcon } from '@/src/shared/icons';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import type { RedeemedCoupon } from '../../hooks/management/useAgentCouponRedeem';

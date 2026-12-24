@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getTileLayer } from '@/config/mapStyles';
+import { getTileLayer } from '@/src/shared/map/mapStyles';
 import type { RoadLine } from '../../../../domain/surroundings';
 import { ROAD_WEIGHT, SHADES, roadIntensity, shadeFor, type DayType } from '../../../../domain/trafficProfile';
 

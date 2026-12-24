@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CityMarketData } from '@/src/shared/types';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { GlobeAltIcon, InformationCircleIcon, MapPinIcon } from '@/constants';
+import { GlobeAltIcon, InformationCircleIcon, MapPinIcon } from '@/src/shared/icons';
 import { safeFormatDate } from '../../../domain/cityMetrics';
 
 /** When the AI figures and the official price index were last refreshed, and their sources. */

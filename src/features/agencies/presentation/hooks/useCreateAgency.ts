@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { UserRole } from '@/types';
+import { UserRole } from '@/src/shared/types/models';
 
 /** "Create your agency": signs in, points to the agency one has, or opens the form. */
 export function useCreateAgency(showMine: () => void) {

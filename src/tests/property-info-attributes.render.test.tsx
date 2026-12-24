@@ -8,7 +8,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 vi.mock('react-i18next', () => ({
     useTranslation: () => ({
@@ -28,7 +28,7 @@ const appContext = {
     },
     dispatch: vi.fn(),
 };
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => appContext }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => appContext }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: vi.fn(), localizePath: (path: string) => path }));
 
 const { PropertyInfo } = await import('@/src/components/property/PropertyInfo');

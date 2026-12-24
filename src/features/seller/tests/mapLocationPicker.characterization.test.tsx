@@ -66,7 +66,7 @@ vi.mock('leaflet', () => {
 });
 
 const geo = vi.hoisted(() => ({ reverse: vi.fn() }));
-vi.mock('@/services/osmService', () => ({ reverseGeocode: geo.reverse }));
+vi.mock('@/src/infrastructure/geo/osmService', () => ({ reverseGeocode: geo.reverse }));
 
 const search = vi.hoisted(() => ({
     state: {

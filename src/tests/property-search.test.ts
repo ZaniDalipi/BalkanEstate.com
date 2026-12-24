@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import type { Property, Filters } from '@/types';
-import { initialFilters } from '@/types';
+import type { Property, Filters } from '@/src/shared/types/models';
+import { initialFilters } from '@/src/shared/types/models';
 import { createPropertyMatcher, rankProperties, sortByRelevance } from '@/shared/search';
-import { filterAndSortProperties, filterProperties } from '@/utils/propertyUtils';
+import { filterAndSortProperties, filterProperties } from '@/src/shared/property/propertyUtils';
 import { applyQueryToFilters } from '@/src/features/search/domain/queryToFilters';
 
 const property = (overrides: Partial<Property>): Property => ({

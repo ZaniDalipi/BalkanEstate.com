@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Agency } from '@/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { BuildingOfficeIcon, ChevronRightIcon } from '@/constants';
+import type { Agency } from '@/src/shared/types/models';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { BuildingOfficeIcon, ChevronRightIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface Props {

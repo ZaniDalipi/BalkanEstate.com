@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { recallSearch, rememberSearch } from '../../data/lastSearch';
 import { AREA_PARAM, readAreaParam, writeAreaParam } from '../../domain/drawnArea';
 import { filtersFromSearch, hasSearchParams, searchFromFilters } from '../../domain/searchCriteria';

@@ -1,6 +1,6 @@
 /** Admin › Agencies: the agency table, edits and removal. */
 import { apiRequest } from '@/src/infrastructure/api';
-import type { Agency } from '@/types';
+import type { Agency } from '@/src/shared/types/models';
 
 export const getAdminAgencyPage = (params: URLSearchParams) =>
   apiRequest<{ agencies?: Agency[]; pagination?: { totalPages?: number; totalItems?: number } }>(

@@ -7,7 +7,7 @@ import HeroSection from './HeroSection';
 import en from '@/src/i18n/locales/en/home.json';
 import hr from '@/src/i18n/locales/hr/home.json';
 import ro from '@/src/i18n/locales/ro/home.json';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { SUPPORTED_LANGUAGES } from '@/src/i18n/config';
 
 const h = vi.hoisted(() => ({ total: 55 as number | Error }));

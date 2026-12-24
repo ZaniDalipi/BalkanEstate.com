@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { optimizeImageUrl, retryWithOriginalImage } from '@/config/mediaConfig';
+import { optimizeImageUrl, retryWithOriginalImage } from '@/src/infrastructure/media/mediaConfig';
 import DefaultAvatar from './DefaultAvatar';
 
 interface UserAvatarProps {

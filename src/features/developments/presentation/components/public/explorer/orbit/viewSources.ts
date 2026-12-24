@@ -1,4 +1,4 @@
-import { imageSrcSet, optimizeImageUrl } from '@/config/mediaConfig';
+import { imageSrcSet, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 /** How a camera view's rendering is requested, so a preload fetches exactly what the picture will show. */
 export const viewPictureSources = (url: string) => ({

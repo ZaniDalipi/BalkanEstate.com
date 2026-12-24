@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
-import type { User } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import type { User } from '@/src/shared/types/models';
 import { AgencyManagementSection, getSignedInUser } from '@/src/features/agencies';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { openAgencyPage } from '../../openAgencyPage';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckIcon } from '@/constants';
+import { CheckIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { planIconName } from '../shared/planIcon';
 import { agencyColorPreset } from '../../../domain/agencyPlanColors';

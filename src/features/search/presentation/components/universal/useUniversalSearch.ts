@@ -14,7 +14,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import type { Coordinates } from '@/shared/geo';
 import { resolvePlaceDetails } from '@/shared/places';
 import { useGoogleMapLoader } from '@/src/features/map';

@@ -1,9 +1,9 @@
-import { Property, Filters } from '../types';
-import { BALKAN_COUNTRIES } from '../constants/countries';
-import { createPropertyMatcher, rankProperties } from '../src/shared/search';
-import { normalizeConstructionStatus } from '../src/shared/property/construction';
-import { listingHasBalcony, spaceFilterMatches } from '../src/shared/property/extraSpaceMatch';
-import { listingHasAmenity } from './amenityMatch';
+import { Property, Filters } from '../types/models';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
+import { createPropertyMatcher, rankProperties } from '../search';
+import { normalizeConstructionStatus } from './construction';
+import { listingHasBalcony, spaceFilterMatches } from './extraSpaceMatch';
+import { listingHasAmenity } from '@/src/shared/property/amenityMatch';
 import { bedsWithinRange } from './bedroomFilter';
 import { hasFeatureRequest } from './featureMatchRequest';
 import { matchesEventFilters, nextEventTime } from '@/src/features/listing-events';

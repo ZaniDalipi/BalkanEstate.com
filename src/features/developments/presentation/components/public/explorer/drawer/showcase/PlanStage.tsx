@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Camera, RotateCcw, RotateCw } from 'lucide-react';
-import type { PropertyImage } from '@/types';
+import type { PropertyImage } from '@/src/shared/types/models';
 import { cn } from '@/src/lib/utils';
 import { FloorPlanModel } from './FloorPlanModel';
 import type { ScreenBox } from './showcaseMotion';

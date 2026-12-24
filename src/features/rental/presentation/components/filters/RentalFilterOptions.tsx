@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
-import { bedroomOptionLabel } from '@/utils/bedroomFilter';
+import { bedroomOptionLabel } from '@/src/shared/property/bedroomFilter';
 import {
   RENTAL_BATH_COUNTS, RENTAL_BED_COUNTS, RENTAL_FURNISHING, RENTAL_PROPERTY_TYPES, RENTAL_SORTS,
 } from '../../../domain/rentalFilterOptions';

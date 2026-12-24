@@ -9,7 +9,7 @@
  */
 
 import { useMatches, useParams } from 'react-router-dom';
-import type { AppView } from '@/types';
+import type { AppView } from '@/src/shared/types/models';
 
 /** A detail page open "inside" its section — a listing, a profile, a residence. */
 export type DetailKind = 'property' | 'agency' | 'agent' | 'business-listing' | 'residence';

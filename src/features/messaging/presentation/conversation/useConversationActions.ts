@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { shouldOpenInNewTab } from '@/src/shared/utils/pwa';
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { generatePropertySlug } from '@/utils/slug';
+import { generatePropertySlug } from '@/src/shared/utils/slug';
 
 /** The header's actions: open the listing, and delete the conversation after a confirmation. */
 export function useConversationActions(conversationId: string, onBack?: () => void) {

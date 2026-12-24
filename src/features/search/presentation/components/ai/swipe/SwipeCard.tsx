@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
-import type { Property } from '@/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import type { Property } from '@/src/shared/types/models';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { swipeImages } from '../../../../domain/aiAssistant';
 import SwipeCardInfo from './SwipeCardInfo';
 import SwipeStamp from './SwipeStamp';

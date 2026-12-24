@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { XMarkIcon, PlusIcon, TrashIcon, EyeIcon, CheckIcon } from '@/constants';
+import { XMarkIcon, PlusIcon, TrashIcon, EyeIcon, CheckIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { PromotionPlan } from '../../../data/promotionPlanAdminApi';
 import { PlanCard } from './PlanCard';

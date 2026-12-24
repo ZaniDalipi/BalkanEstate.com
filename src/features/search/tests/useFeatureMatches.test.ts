@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createTestQueryClient } from '@/src/tests/test-utils';
-import { initialFilters } from '@/types';
+import { initialFilters } from '@/src/shared/types/models';
 
 vi.mock('../data/featureMatchesApi', () => ({ fetchFeatureMatches: vi.fn() }));
 

@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { CreateBusinessListingData, ListingType, PaymentMethod, PriceRange } from '@/src/shared/types/businessListing.types';
-import { BALKAN_LOCATIONS, type CityData } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS, type CityData } from '@/src/shared/geo/balkanLocations';
 import {
   LIST_LIMITS, hasPin, toggledPaymentMethods, withUniqueItem, type ListingFormValues,
 } from '../../domain/listingForm';

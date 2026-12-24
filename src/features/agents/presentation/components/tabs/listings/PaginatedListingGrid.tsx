@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { PropertyCard } from '@/src/features/property-details';
 import { pageSlice, pageWindow } from '../../../../domain/listingPagination';
 

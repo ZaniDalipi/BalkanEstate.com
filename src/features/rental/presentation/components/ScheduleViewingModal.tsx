@@ -1,6 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import ConfirmationModal from '@/src/shared/components/ui/ConfirmationModal';
 import { useScheduleViewing } from '../hooks/schedule-viewing/useScheduleViewing';
 import ViewingHeader from './schedule-viewing/ViewingHeader';

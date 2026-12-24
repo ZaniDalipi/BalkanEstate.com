@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
 const ctx = vi.hoisted(() => ({ state: { isAuthModalOpen: false }, dispatch: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ctx }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ctx }));
 
 import { useFollowAfterSignIn } from './useFollowAfterSignIn';
 

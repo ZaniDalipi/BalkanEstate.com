@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
-import type { User } from '@/types';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import type { User } from '@/src/shared/types/models';
 import { updateAgentProfile } from '@/src/features/agents';
 import { switchRole, type SwitchRoleData } from '@/src/features/auth';
 import { UserRole } from '@/src/shared/types';

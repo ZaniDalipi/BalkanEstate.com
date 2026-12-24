@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getSystemSettings, verifyPassword, saveSystemSettings, resetSystemSettings } from '../../data/systemSettingsApi';
-import { ArrowPathIcon } from '@/constants';
+import { ArrowPathIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AdminAlertEmailsCard } from './settings/AdminAlertEmailsCard';
 import type { SystemSettingsData } from '../../domain/systemSettings';

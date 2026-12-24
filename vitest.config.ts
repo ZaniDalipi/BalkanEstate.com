@@ -9,7 +9,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    // The R2 media CDN origin photo URLs are recognised by (config/mediaConfig.ts).
+    // The R2 media CDN origin photo URLs are recognised by (src/infrastructure/media/mediaConfig.ts).
     env: { VITE_MEDIA_CDN_URL: 'https://media.test' },
     setupFiles: ['./src/tests/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
@@ -40,11 +40,7 @@ export default defineConfig({
       '@/lib': path.resolve(__dirname, 'src/lib'),
       '@/app': path.resolve(__dirname, 'src/app'),
       '@/i18n': path.resolve(__dirname, 'src/i18n'),
-      '@/utils': path.resolve(__dirname, 'utils'),
       '@/context': path.resolve(__dirname, 'context'),
-      '@/components': path.resolve(__dirname, 'components'),
-      '@/constants': path.resolve(__dirname, 'constants'),
-      '@/config': path.resolve(__dirname, 'config'),
       '@': path.resolve(__dirname, '.'),
     },
   },

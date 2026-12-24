@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import { CircleSpinner } from '@/src/shared/components/ui/CircleSpinner';
 import ListingSection from './ListingSection';

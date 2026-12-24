@@ -2,11 +2,11 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { Agent, Agency } from '@/types';
+import type { Agent, Agency } from '@/src/shared/types/models';
 import AgentProfileHeader from '@/src/features/agents/presentation/components/AgentProfileHeader';
 
 const h = vi.hoisted(() => ({ dispatch: vi.fn() }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: null, isAuthenticated: false }, dispatch: h.dispatch }),
 }));
 vi.mock('@/src/features/notifications', () => ({ NotificationCenter: () => null }));

@@ -9,7 +9,7 @@ import {
   ShieldCheckIcon,
   EyeIcon,
   ArrowPathIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useUserManager } from '../hooks/useUserManager';
 import UserManagerDetail from './UserManagerDetail';

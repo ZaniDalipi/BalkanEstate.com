@@ -7,7 +7,7 @@ import {
   PencilIcon,
   CheckCircleIcon,
   XCircleIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { useHowItWorksManager, SUBSECTIONS, CATEGORIES, convertToYouTubeEmbedUrl, isYouTubeUrl } from '../hooks/useHowItWorksManager';
 import HowItWorksManagerForm from './HowItWorksManagerForm';

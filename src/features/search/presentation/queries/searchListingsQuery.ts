@@ -1,5 +1,5 @@
 import { getProperties, propertyKeys } from '@/src/features/properties';
-import type { Filters, Property } from '@/types';
+import type { Filters, Property } from '@/src/shared/types/models';
 import { extraSearchParams, type SearchArea } from '../../domain/databaseSearch';
 
 export interface ListingsRequest {

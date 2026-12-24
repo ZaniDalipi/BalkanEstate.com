@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ArrowPathIcon, MapIcon, PlusIcon } from '@/constants';
+import { ArrowPathIcon, MapIcon, PlusIcon } from '@/src/shared/icons';
 
 interface DirectoryActionsProps {
   view: 'grid' | 'map';

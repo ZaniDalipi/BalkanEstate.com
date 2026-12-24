@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { userAfterLeavingAgency } from '../domain/leaveAgency';
 
 type Subscription = NonNullable<User['subscription']>;

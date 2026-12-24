@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { useShareCard } from '../../hooks/useShareCard';

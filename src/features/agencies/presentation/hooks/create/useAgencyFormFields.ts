@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import {
   EMPTY_AGENCY_FORM, formFromStored, toggleValue, withProfile, type AgencyFormData, type BusinessHours,
 } from '../../../domain/agencyCreateForm';

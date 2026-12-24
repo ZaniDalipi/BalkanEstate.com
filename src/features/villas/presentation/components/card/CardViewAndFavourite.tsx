@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { VIEW_TYPE } from '../../../domain/villaCard';
 

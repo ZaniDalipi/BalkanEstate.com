@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { TicketIcon } from '@/constants';
+import { TicketIcon } from '@/src/shared/icons';
 import type { JoinMethod } from '../../hooks/management/useAgencyManagement';
 
 const tab = (active: boolean, activeColor: string) =>

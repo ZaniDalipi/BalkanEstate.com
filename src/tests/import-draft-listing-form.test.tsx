@@ -14,7 +14,7 @@ vi.mock('react-i18next', () => ({
     useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
     initReactI18next: { type: '3rdParty', init: () => {} },
 }));
-vi.mock('@/services/geminiService', () => ({
+vi.mock('@/src/infrastructure/ai/geminiService', () => ({
     generateDescriptionFromImages: vi.fn(),
     calculatePropertyDistances: vi.fn(),
 }));
@@ -29,7 +29,7 @@ const appState: Record<string, unknown> = {
     isAuthenticating: false,
     isLoadingUserData: false,
 };
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
     useAppContext: () => ({
         state: appState,
         dispatch: mockDispatch,
@@ -38,7 +38,7 @@ vi.mock('@/context/AppContext', () => ({
         updateListing: vi.fn(),
     }),
 }));
-vi.mock('@/context/AlertContext', () => ({
+vi.mock('@/src/app/providers/AlertContext', () => ({
     useAlert: () => ({
         showError: vi.fn(), showWarning: vi.fn(), showSuccess: vi.fn(), showInfo: vi.fn(), closeAlert: vi.fn(),
     }),

@@ -13,9 +13,9 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { PropertyGallery } from '@/src/components/property/PropertyGallery';
-import { GALLERY_WIDTHS } from '@/config/galleryImages';
-import { snapImageWidth } from '@/config/mediaConfig';
-import type { Property } from '@/types';
+import { GALLERY_WIDTHS } from '@/src/infrastructure/media/galleryImages';
+import { snapImageWidth } from '@/src/infrastructure/media/mediaConfig';
+import type { Property } from '@/src/shared/types/models';
 
 // The component calls t() both as t(key, 'fallback') and t(key, { defaultValue }).
 vi.mock('react-i18next', () => ({

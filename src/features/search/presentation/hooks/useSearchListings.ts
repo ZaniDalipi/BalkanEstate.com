@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { mergeById } from '@/utils/propertyUtils';
-import type { Filters, Property } from '@/types';
+import { mergeById } from '@/src/shared/property/propertyUtils';
+import type { Filters, Property } from '@/src/shared/types/models';
 import { NAMED_LIMIT, VIEW_LIMIT } from '../../domain/mapCrowd';
 import { databaseText, searchArea, serverSearchFilters } from '../../domain/databaseSearch';
 import { fetchSearchListings, searchListingsKey, type ListingsRequest } from '../queries/searchListingsQuery';

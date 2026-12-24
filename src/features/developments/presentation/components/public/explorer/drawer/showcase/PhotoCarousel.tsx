@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion, useReducedMotion, type PanInfo, type Variants } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { imageSrcSet, optimizeImageUrl } from '@/config/mediaConfig';
+import { imageSrcSet, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { cn } from '@/src/lib/utils';
 import { FRAME_DRIVEN } from '../../../motion/frameDriven';
 import type { UnitPhoto } from '../unitGallery';

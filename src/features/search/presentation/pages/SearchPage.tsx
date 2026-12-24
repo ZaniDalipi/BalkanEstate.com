@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ChatMessage } from '@/types';
+import type { ChatMessage } from '@/src/shared/types/models';
 import Toast from '@/src/shared/components/classic/Toast';
 import { useSearchPage } from '../hooks/useSearchPage';
 import { useSearchPanels } from '../hooks/search-page/useSearchPanels';

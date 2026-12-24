@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { convertToUploadableImage, isHeicFile } from '@/shared/utils/imageConversion';
-import { CloudArrowUpIcon } from '@/constants';
+import { CloudArrowUpIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 // ============================================================================

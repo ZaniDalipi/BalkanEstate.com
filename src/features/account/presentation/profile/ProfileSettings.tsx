@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { AgentLicenseModal } from '@/src/features/credentials';

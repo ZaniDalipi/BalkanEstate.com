@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MapPinIcon } from '@/constants';
+import { MapPinIcon } from '@/src/shared/icons';
 import type { ListingFields } from '../../hooks/useListingFields';
 import { hasPin } from '../../../domain/listingForm';
 

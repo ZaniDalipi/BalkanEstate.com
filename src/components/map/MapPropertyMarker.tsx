@@ -10,11 +10,11 @@ import { ALL_PROPERTY_TYPES, colorForType } from '@/shared/property/typeAttribut
 import { resolveDisplayArea } from '@/shared/property/area';
 import { Marker, Popup, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
-import { Property } from '@/types';
-import { formatPrice } from '@/utils/currency';
+import { Property } from '@/src/shared/types/models';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { formatMarkerPrice as formatShortPrice } from '@/shared/map/formatMarkerPrice';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { getPriceReductionInfo } from '@/utils/priceUtils';
+import { getPriceReductionInfo } from '@/src/shared/utils/priceUtils';
 import { validateCoordinates } from '@/shared/utils/validation';
 import { getVillaMarkerPalette, buildLuxuryVillaMarkerHTML } from '@/shared/map/villaMarker';
 import { formatCityPlace } from '@/shared/geo';

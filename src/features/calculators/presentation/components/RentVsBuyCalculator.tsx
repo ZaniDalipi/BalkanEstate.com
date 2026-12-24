@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getCurrencySymbol } from '@/utils/currency';
-import { ChevronDownIcon, ChevronUpIcon } from '@/constants';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
+import { ChevronDownIcon, ChevronUpIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { ADVANCED_DEFAULTS } from '../../domain/rentVsBuy';
 import { useRentVsBuy } from '../hooks/useRentVsBuy';

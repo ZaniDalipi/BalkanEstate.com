@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
-import { EyeIcon, PencilIcon } from '@/constants';
+import { EyeIcon, PencilIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { categoryGradient } from '../categoryStyle';
 

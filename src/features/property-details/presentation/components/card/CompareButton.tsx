@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScaleIcon } from '@/constants';
+import { ScaleIcon } from '@/src/shared/icons';
 
 interface CompareButtonProps {
   isInComparison: boolean;

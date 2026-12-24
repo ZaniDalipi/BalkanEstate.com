@@ -1,5 +1,5 @@
 import React from 'react';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { bannerBox, bannerImageWidth, type AdFormat } from '../../../domain/adFormats';
 import type { AdBanner } from '../../../domain/promoTypes';
 import { useImageAspect } from '../../hooks/useImageAspect';

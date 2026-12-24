@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PanInfo } from 'framer-motion';
-import type { PropertyImage } from '@/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import type { PropertyImage } from '@/src/shared/types/models';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 export type PlanTab = 'photos' | 'plan';
 

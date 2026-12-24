@@ -18,7 +18,7 @@
  * since deleted from storage.
  */
 
-import { getCityImageUrl, optimizeImageUrl } from '@/config/mediaConfig';
+import { getCityImageUrl, optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 /** Just enough of a city to find its photo. */
 export interface CityPhotoSubject {

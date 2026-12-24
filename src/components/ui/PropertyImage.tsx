@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { optimizeImageUrl, getPropertyImagePlaceholder } from '@/config/mediaConfig';
+import { optimizeImageUrl, getPropertyImagePlaceholder } from '@/src/infrastructure/media/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface PropertyImageProps {

@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import type { ImportDraftToPublish } from '@/types';
+import type { ImportDraftToPublish } from '@/src/shared/types/models';
 import { propertyKeys } from '@/src/shared/query/queryKeys';
 import { importReviewKeys } from '../../data/listingSourcesKeys';
 import type { ListingPrefill } from '@/src/features/seller';

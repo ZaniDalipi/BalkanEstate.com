@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EyeIcon } from '@/constants';
+import { EyeIcon } from '@/src/shared/icons';
 import { EyeSlashIcon } from '../auth-modal/authModalIcons';
 
 const inputClasses = "peer w-full px-4 pt-6 pb-2 text-base border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all";

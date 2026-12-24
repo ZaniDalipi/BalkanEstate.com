@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { listingsNamed, useListingsPage, VILLA_DEFAULTS } from '@/src/features/search/search.page';
 import type { Suggestion } from '@/src/features/search';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { resolveVillaSearchTarget } from '../flows/villaSearchTarget';
 
 interface Destination {

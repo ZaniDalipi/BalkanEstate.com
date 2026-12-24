@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@/constants';
+import { PlusIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@/src/shared/icons';
 import { availablePlaceholders, replacePlaceholders, hasPlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import type { PricingFormProps } from './pricingFormProps';
 

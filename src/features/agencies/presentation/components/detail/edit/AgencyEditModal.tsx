@@ -1,6 +1,6 @@
 import React from 'react';
 import { AchievementsSection, type Achievement } from '@/src/features/achievements';
-import { XMarkIcon } from '@/constants';
+import { XMarkIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
 import EditBasicInfo from './EditBasicInfo';

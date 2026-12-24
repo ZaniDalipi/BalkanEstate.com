@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, Loader2, MoveVertical } from 'lucide-react';
-import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
+import { optimizeImageUrl, imageSrcSet } from '@/src/infrastructure/media/mediaConfig';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { useBannerReposition } from '../../hooks/useBannerReposition';
 import { useBusinessImageUploads } from '../../hooks/useBusinessImageUploads';

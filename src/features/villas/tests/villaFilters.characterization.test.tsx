@@ -6,7 +6,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import { initialFilters } from '@/src/shared/types';
 // The villa page's old starting filters, kept as the fixture.
 const initialVillaFilters = (_: string): Filters => ({ ...initialFilters, listingType: 'rent', propertyType: 'luxury-villa' });

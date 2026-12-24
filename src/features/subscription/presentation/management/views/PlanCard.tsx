@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon, XCircleIcon } from '@/constants';
+import { CheckCircleIcon, XCircleIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { replacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
 import type { SubscriptionManagementModel } from '../hooks/useSubscriptionManagement';

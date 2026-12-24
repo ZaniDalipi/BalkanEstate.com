@@ -10,7 +10,7 @@ import ContactForm from '../features/contact/presentation/components/ContactForm
 import ContactSuccess from '../features/contact/presentation/components/ContactSuccess';
 
 // Mock AppContext
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { activeView: 'contact' },
     dispatch: vi.fn(),

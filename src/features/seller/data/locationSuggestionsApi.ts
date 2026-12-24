@@ -3,7 +3,7 @@
  * unreliable by nature (quota, network, missing key) and resolve to `[]` on
  * failure, so the merge carries on with whatever came back.
  */
-import { searchLocation } from '@/services/osmService';
+import { searchLocation } from '@/src/infrastructure/geo/osmService';
 import { fetchPlacePredictions, resolvePlaceDetails } from '@/shared/places';
 import type { Coordinates } from '@/shared/geo';
 import {

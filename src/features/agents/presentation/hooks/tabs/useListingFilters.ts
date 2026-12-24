@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { filterPropertiesByQuery, parseSearchTerms } from '../../../domain/propertySearch';
 import { listingTypeCounts, ofListingType, type ListingTypeFilter } from '../../../domain/agentListings';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
-import { AdjustmentsHorizontalIcon, Bars3Icon } from '@/constants';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { AdjustmentsHorizontalIcon, Bars3Icon } from '@/src/shared/icons';
 import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

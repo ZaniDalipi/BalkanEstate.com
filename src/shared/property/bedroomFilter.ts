@@ -1,4 +1,4 @@
-import type { Filters } from '../types';
+import type { Filters } from '../types/models';
 
 /**
  * Bedrooms are a minimum (`beds`) with an optional maximum (`maxBeds`): the AI

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '@/types';
+import type { Filters } from '@/src/shared/types/models';
 import type { SoftIconName } from '@/src/shared/illustrations';
 import { AmenityToggle } from './AmenityToggle';
 

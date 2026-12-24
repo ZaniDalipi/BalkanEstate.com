@@ -2,8 +2,8 @@
 // Reusable UI components for property displays
 
 import React from 'react';
-import { Property } from '../../../types';
-import { optimizeImageUrl } from '../../../config/mediaConfig';
+import { Property } from '../../shared/types/models';
+import { optimizeImageUrl } from '../../infrastructure/media/mediaConfig';
 import { SpecIllustration, type SpecIllustrationName } from '@/src/shared/illustrations';
 
 import { useTranslation } from 'react-i18next';

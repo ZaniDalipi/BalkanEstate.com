@@ -17,7 +17,7 @@
  * navigating for at all, and which direction the page should travel.
  */
 
-import type { AppView } from '@/types';
+import type { AppView } from '@/src/shared/types/models';
 import type { NavigationDirection } from './navHistory';
 import { pathForView } from '@/src/app/router/paths';
 import type { DetailKind } from '@/src/app/router/useRouteView';

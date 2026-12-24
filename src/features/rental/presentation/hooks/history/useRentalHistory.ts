@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
-import { getCurrencySymbol } from '@/utils/currency';
+import type { Property } from '@/src/shared/types/models';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
 import { addRentalHistoryEntry, deleteRentalHistoryEntry } from '@/src/features/properties';
 import {
   EMPTY_HISTORY_FORM, entryDuration, entryIncome, formatHistoryMoney, groupByYear, historyDateLocale,

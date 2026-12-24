@@ -1,7 +1,7 @@
 /** Country and city, then the map pin and nearby residences once both are set. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
+import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { ResidenceSuggestions } from '@/src/features/developments';
 import MapLocationPicker from '../MapLocationPicker';
 import { fieldAnchorId } from '../../../domain/listingValidation';

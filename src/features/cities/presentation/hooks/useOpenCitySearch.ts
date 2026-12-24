@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import type { CityMarketData } from '@/src/shared/types';
 import type { SuburbEntry } from '@/src/shared/types/suburb.types';
-import { useAppContext } from '@/context/AppContext';
-import { searchLocation } from '@/services/osmService';
+import { useAppContext } from '@/src/app/providers/AppContext';
+import { searchLocation } from '@/src/infrastructure/geo/osmService';
 import { findPlace, openUnfilteredSearch } from '@/src/features/search';
 import { boundsFromBoundingBox, boundsFromRing } from '../../domain/searchBounds';
 

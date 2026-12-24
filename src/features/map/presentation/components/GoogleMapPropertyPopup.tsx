@@ -3,11 +3,11 @@
  * Extracted from GoogleMapComponent.tsx
  */
 
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '@/types';
-import { formatPrice } from '@/utils/currency';
+import { Property } from '@/src/shared/types/models';
+import { formatPrice } from '@/src/shared/utils/currency';
 import { resolveDisplayArea } from '@/shared/property/area';
 import { PROMOTION_TIER_COLORS, PROMOTION_TIER_ICONS } from './googleMapConstants';
 import { SoftIcon } from '@/src/shared/illustrations';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { PlusIcon } from '@/constants';
+import { PlusIcon } from '@/src/shared/icons';
 
 interface ListBusinessFabProps {
   /** Shown only while the page's own "List Your Business" button is off screen. */

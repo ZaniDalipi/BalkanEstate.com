@@ -18,7 +18,7 @@ const h = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => h.ctx }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => h.ctx }));
 vi.mock('@/src/app/router/navigation', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/app/router/navigation')>()),
   navigate: h.navigate,

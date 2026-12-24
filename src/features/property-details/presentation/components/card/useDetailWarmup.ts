@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import type { Property } from '@/src/shared/types';
-import { getGallerySources, warmImage, warmGallery } from '@/config/galleryImages';
+import { getGallerySources, warmImage, warmGallery } from '@/src/infrastructure/media/galleryImages';
 import { detailImageUrls } from '../../../domain/cardPrice';
 
 /**

@@ -2,10 +2,10 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import type { Agent } from '@/types';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import type { Agent } from '@/src/shared/types/models';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
-import { EnvelopeIcon, PhoneIcon } from '@/constants';
+import { EnvelopeIcon, PhoneIcon } from '@/src/shared/icons';
 import MapInvalidator from '../MapInvalidator';
 import { colouredPin, GOOGLE_TILES } from '../mapMarkers';
 

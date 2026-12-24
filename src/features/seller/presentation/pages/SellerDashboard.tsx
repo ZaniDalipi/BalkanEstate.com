@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import GeminiDescriptionGenerator from '../components/GeminiDescriptionGenerator';
-import type { ImportDraftToPublish, Property } from '@/types';
+import type { ImportDraftToPublish, Property } from '@/src/shared/types/models';
 import Footer from '@/src/shared/components/layout/Footer';
 import { useImportDraftPrefill } from '@/src/features/listing-sources';
 

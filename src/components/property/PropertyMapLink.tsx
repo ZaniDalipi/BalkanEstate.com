@@ -3,7 +3,7 @@
 
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property } from '../../../types';
+import { Property } from '../../shared/types/models';
 import { resolveMapDestination } from '@/shared/map/mapDestination';
 import { SoftIcon } from '@/src/shared/illustrations';
 

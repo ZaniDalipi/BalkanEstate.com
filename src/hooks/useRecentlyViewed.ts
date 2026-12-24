@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Property } from '@/types';
+import { Property } from '@/src/shared/types/models';
 import { hasSellerName } from '@/src/shared/utils/seller';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';

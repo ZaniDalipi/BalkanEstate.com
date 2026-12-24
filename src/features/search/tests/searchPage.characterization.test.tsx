@@ -10,8 +10,8 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { Property } from '@/types';
-import { initialFilters } from '@/types';
+import type { Property } from '@/src/shared/types/models';
+import { initialFilters } from '@/src/shared/types/models';
 
 const h = vi.hoisted(() => ({
   page: {} as Record<string, unknown>,

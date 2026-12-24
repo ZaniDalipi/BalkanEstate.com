@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BALKAN_COUNTRIES } from '@/constants/countries';
+import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
 import { BALKAN_MAP_GEOMETRY as G } from '../../data/balkanMapGeometry.generated';
 import { countryGeometry, dotsFor } from '../../data/balkanMap';
 import {

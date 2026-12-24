@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths, pathForView, withQuery } from '@/src/app/router/paths';
-import type { AppView } from '@/types';
+import type { AppView } from '@/src/shared/types/models';
 
 const viewPath = (view: AppView) => pathForView(view) ?? paths.home();
 

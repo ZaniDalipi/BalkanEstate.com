@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { formDraftKey } from '@/src/shared/utils/formDraftStorage';
 import { readContactTopic, toContactInquiry, type ContactFormData } from '../../domain/contact';
 import { sendContactInquiry, uploadAdvertisingImage } from '../../data/contactApi';

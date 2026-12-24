@@ -1,8 +1,8 @@
 // AI Service - Routes all AI calls through the backend API
 // This ensures API keys are never exposed in the browser bundle
 
-import { Property, PropertyImageTag, ChatMessage, AiSearchQuery, Filters } from '../types';
-import { apiRequest, uploadRequest } from '../src/infrastructure/api';
+import { Property, PropertyImageTag, ChatMessage, AiSearchQuery, Filters } from '../../shared/types/models';
+import { apiRequest, uploadRequest } from '../api';
 import type { LatLngBounds } from 'leaflet';
 
 export interface ImageTag {
@@ -93,7 +93,7 @@ export const generateSearchName = async (filters: Filters): Promise<string> => {
             requiresAuth: true,
         });
         return result.name;
-    } catch (_e) {
+    } catch {
         // Fallback if AI is unavailable
         return filters.query || 'Saved Search';
     }
@@ -101,7 +101,7 @@ export const generateSearchName = async (filters: Filters): Promise<string> => {
 
 export const generateSearchNameFromCoords = async (lat: number, lng: number, bounds?: LatLngBounds): Promise<string> => {
     // Helper function to get the best location name from address
-    const getLocationName = (address: any): string | null => {
+    const getLocationName = (address: Partial<Record<string, string>>): string | null => {
         if (address.suburb) return address.suburb;
         if (address.neighbourhood) return address.neighbourhood;
         if (address.city) return address.city;
@@ -117,7 +117,7 @@ export const generateSearchNameFromCoords = async (lat: number, lng: number, bou
     // If bounds are provided, get location names for both corners via OSM
     if (bounds) {
         try {
-            const { reverseGeocode } = await import('./osmService');
+            const { reverseGeocode } = await import('../geo/osmService');
 
             const sw = bounds.getSouthWest();
             const swResult = await reverseGeocode(sw.lat, sw.lng);
@@ -138,21 +138,21 @@ export const generateSearchNameFromCoords = async (lat: number, lng: number, bou
 
             if (swName) return `Area near ${swName}`;
             if (neName) return `Area near ${neName}`;
-        } catch (_error) {
+        } catch {
             // Bounds reverse geocoding failed, trying center
         }
     }
 
     // Use reverse geocoding for center point
     try {
-        const { reverseGeocode } = await import('./osmService');
+        const { reverseGeocode } = await import('../geo/osmService');
         const result = await reverseGeocode(lat, lng);
 
         if (result && result.address) {
             const locationName = getLocationName(result.address);
             if (locationName) return locationName;
         }
-    } catch (_error) {
+    } catch {
         // Reverse geocoding failed, falling back to AI
     }
 
@@ -164,7 +164,7 @@ export const generateSearchNameFromCoords = async (lat: number, lng: number, bou
             requiresAuth: true,
         });
         return result.name;
-    } catch (_e) {
+    } catch {
         return `Search at ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
     }
 };

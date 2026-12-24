@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import AgencyDashboardSidebar from './AgencyDashboardSidebar';
 import AgencyDashboardHeader from './AgencyDashboardHeader';
 import { navigate } from '@/src/app/router/navigation';
@@ -7,7 +7,7 @@ import { paths } from '@/src/app/router/paths';
 import { useAgencyOverview } from '../hooks/useAgencyOverview';
 import { usePendingJoinRequestCount } from '../hooks/usePendingJoinRequestCount';
 import { useAgencyLiveUpdates } from '../hooks/useAgencyLiveUpdates';
-import type { AgencyDashboardSection } from '@/types';
+import type { AgencyDashboardSection } from '@/src/shared/types/models';
 
 interface AgencyDashboardLayoutProps {
   children: React.ReactNode;

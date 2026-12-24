@@ -1,7 +1,7 @@
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PencilIcon, TrashIcon, EyeIcon, CheckCircleIcon, XCircleIcon } from '@/constants';
+import { PencilIcon, TrashIcon, EyeIcon, CheckCircleIcon, XCircleIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useAgencyManager } from '../hooks/useAgencyManager';
 import AgencyManagerDetail from './AgencyManagerDetail';

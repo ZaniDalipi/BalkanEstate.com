@@ -7,8 +7,8 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { Property } from '@/types';
-import { getCurrencySymbol } from '@/utils/currency';
+import type { Property } from '@/src/shared/types/models';
+import { getCurrencySymbol } from '@/src/shared/utils/currency';
 
 const h = vi.hoisted(() => ({ add: vi.fn(), remove: vi.fn() }));
 vi.mock('@/src/features/properties', async (orig) => ({

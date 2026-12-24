@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Agent, Agency, User } from '@/types';
+import type { Agent, Agency, User } from '@/src/shared/types/models';
 import { AgentInquiryModal } from '@/src/features/inquiries';
 import { DEFAULT_HEADER_GRADIENT, type AppraisalFormData, type ConsultationFormData, type MarketInsights } from '../../domain/agentProfile';
 import ContactAgentCard from './contact/ContactAgentCard';

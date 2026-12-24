@@ -1,7 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeftIcon } from '@/constants';
-import { useAppContext } from '@/context/AppContext';
+import { ArrowLeftIcon } from '@/src/shared/icons';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { useMyBusinessListings } from '../../hooks';
 import { useBusinessDrafts } from '../../hooks/useBusinessDrafts';
 import { useMyBusinessActions } from '../../hooks/useMyBusinessActions';

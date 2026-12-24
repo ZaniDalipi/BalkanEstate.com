@@ -25,7 +25,7 @@ import { transformToBackendProperty } from '@/src/features/properties/domain/pro
 import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/controllers/propertyController';
 import { normalizeTypeAttributes } from '@/backend/src/config/typeAttributes';
 import { sanitizeProperty } from '@/backend/src/utils/responseSanitizer';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const commonFields = {
     id: 'listing-1', sellerId: 'seller-1', status: 'active' as const,

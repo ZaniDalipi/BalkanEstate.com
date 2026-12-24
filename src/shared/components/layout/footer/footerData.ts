@@ -7,9 +7,9 @@ import {
     UserCircleIcon,
     MapPinIcon,
     ChartBarIcon,
-} from '../../../../../constants';
+} from '../../../icons';
 import { paths } from '@/src/app/router/paths';
-import type { AppView } from '@/types';
+import type { AppView } from '@/src/shared/types/models';
 
 export interface FooterLink {
     icon: typeof SearchIcon;

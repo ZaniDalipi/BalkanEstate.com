@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { TFunction } from 'i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import { requestViewing } from '../../../data/viewingApi';
 import { bookedSlotKey, isValidEmail, type AvailabilityData, type Step } from '../../../domain/viewingSchedule';
 

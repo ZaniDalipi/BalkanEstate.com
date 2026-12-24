@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Seller } from '@/types';
+import type { Seller } from '@/src/shared/types/models';
 import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 interface SellerAvatarProps {

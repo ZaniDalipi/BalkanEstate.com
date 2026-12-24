@@ -11,7 +11,7 @@ import { ElasticGallery, type ElasticGalleryItem } from '@/src/components/ui/ela
 import { validateCityShowcase } from '@/src/shared/utils/validation';
 import { pickShowcaseCities } from '../domain/pickShowcaseCities';
 import type { ShowcaseCity } from '../data/cityShowcaseApi';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 
 vi.mock('@/src/infrastructure/api', () => ({
     apiRequest: vi.fn(),

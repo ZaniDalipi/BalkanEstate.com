@@ -13,7 +13,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { getMarkerIcon } from '@/src/components/map/MapPropertyMarker';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 
 const listing = {
   id: 'prop-1',

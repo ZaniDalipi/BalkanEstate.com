@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { searchLocation } from '@/services/osmService';
+import { searchLocation } from '@/src/infrastructure/geo/osmService';
 import { agencyKeys } from '../../../data/agencyKeys';
 import { firstHitPosition, geocodeQuery } from '../../../domain/agencyGeocode';
 import type { AgencyDetail } from '../../../domain/agencyTypes';

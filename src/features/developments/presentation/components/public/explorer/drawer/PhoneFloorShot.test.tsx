@@ -25,7 +25,7 @@ vi.mock('../../../../../data/developmentsApi', () => ({
   getPublicViews: () => h.views(),
   sendUnitInquiry: vi.fn(),
 }));
-vi.mock('@/context/AppContext', () => ({
+vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: false, savedHomes: [], comparisonList: [], currentUser: null }, dispatch: vi.fn(), toggleSavedHome: vi.fn() }),
 }));
 vi.mock('@/src/features/properties/presentation/hooks/useProperty', () => ({ useProperty: () => ({ property: null }) }));

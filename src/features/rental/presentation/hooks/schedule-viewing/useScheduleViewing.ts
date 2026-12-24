@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Property } from '@/types';
+import type { Property } from '@/src/shared/types/models';
 import {
     generateICSFile, listingLocation, slotsForDate, upcomingViewingDates,
 } from '../../../domain/viewingSchedule';

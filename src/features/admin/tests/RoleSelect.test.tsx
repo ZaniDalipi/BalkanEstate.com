@@ -6,7 +6,7 @@ import { RoleSelect } from '../presentation/components/roles/RoleSelect';
 vi.mock('react-i18next', async () => (await import('@/src/features/developments/presentation/components/public/explorer/__tests__/i18nMock')).default);
 
 const me = vi.hoisted(() => ({ current: { id: 'me', role: 'super_admin' } as { id: string; role: string } }));
-vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: me.current } }) }));
+vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: me.current } }) }));
 
 const option = (name: string) => screen.getByRole('option', { name }) as HTMLOptionElement;
 

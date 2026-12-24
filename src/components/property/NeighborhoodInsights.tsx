@@ -4,8 +4,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from 'i18next';
-import { useAppContext } from '../../../context/AppContext';
-import { StarIcon } from '../../../constants';
+import { useAppContext } from '../../app/providers/AppContext';
+import { StarIcon } from '../../shared/icons';
 import { parseMarkdown } from '../../utils/markdown';
 import { createSanitizedMarkup } from '../../shared/utils/sanitize';
 import { validateCoordinates } from '../../shared/utils/validation';

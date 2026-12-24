@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
-import type { User } from '@/types';
+import type { User } from '@/src/shared/types/models';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Role } from '../../domain/accountUser';
 import { openAgencyPage } from '../openAgencyPage';

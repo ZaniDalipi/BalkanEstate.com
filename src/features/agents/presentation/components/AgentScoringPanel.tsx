@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SCORING_METRIC_DEFS, MAX_SCORE } from '../../domain/agentScoring';
-import { ChevronDownIcon } from '@/constants';
+import { ChevronDownIcon } from '@/src/shared/icons';
 import { cn } from '@/lib/utils';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { SoftIconName } from '@/src/shared/illustrations';

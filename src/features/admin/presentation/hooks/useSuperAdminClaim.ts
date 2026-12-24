@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { userKeys } from '@/src/shared/query/queryKeys';
 import { adminKeys } from '../../data/adminKeys';
-import { UserRole } from '@/types';
+import { UserRole } from '@/src/shared/types/models';
 import { claimSuperAdmin, getSuperAdminStatus } from '../../data/superAdminApi';
 
 /** Whether I may become the first super admin, and the action to do it. */

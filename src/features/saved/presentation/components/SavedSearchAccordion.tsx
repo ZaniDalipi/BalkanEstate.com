@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import type { SavedSearch } from '@/types';
-import { useAppContext } from '@/context/AppContext';
+import type { SavedSearch } from '@/src/shared/types/models';
+import { useAppContext } from '@/src/app/providers/AppContext';
 import { canUseSearchAlerts } from '../../domain/searchAlerts';
 import type { SavedSearchCounts } from '../../data/savedApi';
 import { useSavedSearchActions } from '../hooks/useSavedSearchActions';

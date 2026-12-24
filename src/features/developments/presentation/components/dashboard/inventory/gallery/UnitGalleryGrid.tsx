@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { optimizeImageUrl } from '@/config/mediaConfig';
+import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { movePhoto } from '../../../../../domain/residencePhotos';
 import type { UnitImage } from '../../../../../domain/types';
 import { useGalleryDrag } from './useGalleryDrag';

@@ -9,7 +9,7 @@ import {
   StarIcon,
   CurrencyEuroIcon,
   EnvelopeIcon,
-} from '@/constants';
+} from '@/src/shared/icons';
 
 type AdminView = 'dashboard' | 'pricing' | 'discounts' | 'promotionCoupons' | 'users' | 'properties' | 'agencies' | 'inquiries';
 
