@@ -86,9 +86,7 @@ describe('PricingManagerForm wiring', () => {
     fireEvent.change(screen.getByDisplayValue('prod_1'), { target: { value: 'prod_2' } });
     expect(p.setEditingProduct).toHaveBeenLastCalledWith({ ...agencyPlan, externalProductId: 'prod_2' });
     fireEvent.change(screen.getByDisplayValue('50'), { target: { value: '60' } });
-    expect(p.handleNumberChange).toHaveBeenCalled();
-    const numberCalls = p.handleNumberChange.mock.calls.map(c => c[0]);
-    expect(numberCalls).toContain('listingsLimit');
+    expect(p.handleNumberChange).toHaveBeenCalledWith('listingsLimit', '60', -1);
   });
 
   it('feature list: start editing, insert a placeholder, add', () => {

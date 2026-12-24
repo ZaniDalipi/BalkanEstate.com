@@ -36,7 +36,7 @@ vi.mock('react-i18next', () => {
 });
 
 import CityPhotosManager from '../features/admin/presentation/components/CityPhotosManager';
-import type { AdminCityPhoto } from '../features/admin/data/adminApi';
+import type { AdminCityPhoto } from '../features/admin/data/cityPhotoAdminApi';
 
 const OUT = process.env.CITY_PHOTOS_HTML_OUT;
 
