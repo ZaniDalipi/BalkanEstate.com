@@ -54,7 +54,7 @@ const isOAuthCallbackInProgress =
   window.location.pathname.includes('auth/callback') &&
   !!new URLSearchParams(window.location.search).get('token');
 
-const initialState: AppState = {
+export const initialState: AppState = {
   user: null,
   onboardingComplete: true,
   // Show the loader when:
@@ -94,7 +94,7 @@ const initialState: AppState = {
 };
 
 
-const appReducer = (state: AppState, action: AppAction): AppState => {
+export const appReducer = (state: AppState, action: AppAction): AppState => {
   switch (action.type) {
     case 'AUTH_CHECK_START':
       return { ...state, isAuthenticating: true };
