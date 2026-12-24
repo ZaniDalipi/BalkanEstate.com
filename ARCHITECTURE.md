@@ -1669,8 +1669,12 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 - **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
   feature answers 503; the others keep working.
 - **Model:** `claude-haiku-5-5`, chosen for cost. `CLAUDE_TEXT_MODEL` picks another one without a deploy.
-- **Cost:** each call logs its token counts (`Claude listing analysis: … tokens in, … out`). Photos are shrunk to
-  1024px before they are sent, because a photo is billed by its pixels.
+- **Monthly budget:** `CLAUDE_MONTHLY_BUDGET_USD` (default 10, `0` switches Claude off) caps what the whole site
+  spends on Claude per calendar month (UTC). Each call's cost is added to the `ClaudeSpend` collection; once the
+  budget is spent the endpoints answer 503 `AI_BUDGET_REACHED` and sellers fill the form in by hand. When
+  `CLAUDE_TEXT_MODEL` names a new model, add its price in `domain/spend.ts`; an unlisted one is counted at a high price.
+- **Cost:** each call logs its tokens, its price and the month's total. Photos are shrunk to 1024px before they
+  are sent, because a photo is billed by its pixels.
 
 ## Search engines and AI crawlers — what they read
 

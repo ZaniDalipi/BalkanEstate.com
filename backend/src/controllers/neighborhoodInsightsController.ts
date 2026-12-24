@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { isClaudeConfigured, writeNeighbourhoodInsights } from '../modules/ai';
+import { ClaudeBudgetReachedError, isClaudeConfigured, writeNeighbourhoodInsights } from '../modules/ai';
 import User from '../models/User';
 import Product from '../models/Product';
 import { apiLogger } from '../utils/logger';
@@ -141,6 +141,12 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
       });
     } catch (error) {
       apiLogger.error('Error getting neighborhood insights:', error);
+      if (error instanceof ClaudeBudgetReachedError) {
+        return res.status(503).json({
+          code: 'AI_BUDGET_REACHED',
+          message: 'AI service is temporarily unavailable. Please try again later.',
+        });
+      }
       return res.status(500).json({
         message: 'Failed to generate neighborhood insights. Please try again later.',
       });

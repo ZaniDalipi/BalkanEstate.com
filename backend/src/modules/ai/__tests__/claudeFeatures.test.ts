@@ -10,7 +10,21 @@ import sharp from 'sharp';
 jest.mock('../../../models/User', () => ({ __esModule: true, default: { findById: jest.fn() } }));
 jest.mock('../../../models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
 
+// This month's spend, kept in memory instead of the database.
+let mockSpentUsd = 0;
+jest.mock('../../../models/ClaudeSpend', () => ({
+  __esModule: true,
+  default: {
+    findOne: () => ({ lean: async () => ({ costUsd: mockSpentUsd }) }),
+    findOneAndUpdate: (_month: object, update: { $inc: { costUsd: number } }) => {
+      mockSpentUsd += update.$inc.costUsd;
+      return { lean: async () => ({ costUsd: mockSpentUsd }) };
+    },
+  },
+}));
+
 import User from '../../../models/User';
+import Product from '../../../models/Product';
 import { calculateDistances, generateDescription } from '../../../controllers/aiController';
 import { getNeighborhoodInsights } from '../../../controllers/neighborhoodInsightsController';
 
@@ -65,6 +79,7 @@ beforeEach(() => {
   sent = [];
   process.env.ANTHROPIC_API_KEY = 'test-key';
   delete process.env.CLAUDE_TEXT_MODEL;
+  mockSpentUsd = 0;
 });
 
 describe('AI listing creator', () => {
@@ -124,6 +139,34 @@ describe('AI listing creator', () => {
   });
 });
 
+describe('the monthly photo limit of a plan', () => {
+  const user = {
+    imageDescriptionUsage: { monthlyCount: 0, monthResetDate: new Date(Date.now() + 86_400_000) },
+    isSubscribed: true, hasActiveSubscription: () => true, subscriptionPlan: 'pro', save: jest.fn(),
+  };
+  const describePhoto = async () => run(generateDescription, {
+    files: [{ buffer: await photo(30, 20) }], body: { language: 'Albanian', propertyType: 'apartment' }, user: { _id: 'u1' },
+  });
+  beforeEach(() => {
+    user.imageDescriptionUsage.monthlyCount = 0;
+    (User.findById as jest.Mock).mockResolvedValue(user);
+    (Product.findOne as jest.Mock).mockResolvedValue({ imageDescriptionLimit: 1 });
+  });
+
+  it('counts an analysis that worked and then refuses the next', async () => {
+    say(JSON.stringify(ANALYSIS));
+    expect((await describePhoto()).status).toBe(200);
+    expect(user.imageDescriptionUsage.monthlyCount).toBe(1);
+    expect((await describePhoto()).status).toBe(429);
+  });
+
+  it('does not count an analysis that failed', async () => {
+    say('', 'refusal');
+    expect((await describePhoto()).status).toBe(500);
+    expect(user.imageDescriptionUsage.monthlyCount).toBe(0);
+  });
+});
+
 describe('listing distances', () => {
   it('returns the four distances', async () => {
     const distances = { distanceToCenter: 1.2, distanceToSea: 33, distanceToSchool: 0.4, distanceToHospital: 2 };
@@ -157,5 +200,28 @@ describe('neighbourhood insights', () => {
     say('', 'refusal');
     expect((await report()).status).toBe(500);
     expect(user.neighborhoodInsights.monthlyCount).toBe(0);
+  });
+});
+
+describe('the monthly Claude budget', () => {
+  it('adds the cost of every call, an unusable answer included', async () => {
+    say('', 'refusal');
+    await run(calculateDistances, { body: PLACE });
+    expect(mockSpentUsd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1_000_000, 12);
+  });
+
+  it('stops all three features with a 503, without calling Claude, once it is spent', async () => {
+    mockSpentUsd = 10;
+    const user = { neighborhoodInsights: { monthlyCount: 0, monthResetDate: new Date(Date.now() + 86_400_000) }, save: jest.fn() };
+    (User.findById as jest.Mock).mockResolvedValue(user);
+
+    const answers = [
+      await run(calculateDistances, { body: PLACE }),
+      await run(generateDescription, { files: [{ buffer: await photo(30, 20) }], body: { language: 'Albanian', propertyType: 'apartment' } }),
+      await run(getNeighborhoodInsights, { body: PLACE, user: { _id: 'u1' } }),
+    ];
+    expect(answers.map(({ status, body }) => [status, body.code])).toEqual(Array(3).fill([503, 'AI_BUDGET_REACHED']));
+    expect(user.neighborhoodInsights.monthlyCount).toBe(0);
+    expect(sent).toHaveLength(0);
   });
 });

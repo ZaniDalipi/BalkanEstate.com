@@ -1026,7 +1026,9 @@ export const useListingForm = (
             scrollPageToTop();
         } catch (e) {
             setIsGenerating(false);
-            if (e instanceof Error) {
+            // 503: the AI service is off, or its monthly budget is spent.
+            const isUnavailable = (e as { statusCode?: number } | null)?.statusCode === 503;
+            if (e instanceof Error && !isUnavailable) {
                 showWarning(t('newListing:errors.aiGenerationFailed'), `${e.message}. ${t('newListing:errors.continueManualEntry')}`);
             } else {
                 showWarning(t('newListing:errors.aiTemporarilyUnavailable'), t('newListing:errors.continueManualEntry'));

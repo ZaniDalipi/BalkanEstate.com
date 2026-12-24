@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { apiLogger } from '../../../utils/logger';
+import { assertWithinBudget, recordSpend } from './spendGuard';
 
 /**
  * The one place that talks to Claude.
@@ -35,15 +35,19 @@ const ask = async (
   { feature, content }: ClaudeRequest,
   format?: Anthropic.JSONOutputFormat,
 ): Promise<string> => {
-  const response = await getClient().messages.create({
-    model: claudeModel(),
+  const claude = getClient();
+  const model = claudeModel();
+  await assertWithinBudget();
+  const response = await claude.messages.create({
+    model,
     max_tokens: MAX_TOKENS,
     output_config: { effort: 'low', ...(format && { format }) },
     messages: [{ role: 'user', content }],
   });
 
+  // Before the stop reason is looked at: an unusable answer is billed as well.
   const { input_tokens, output_tokens } = response.usage;
-  apiLogger.info(`Claude ${feature}: ${response.model}, ${input_tokens} tokens in, ${output_tokens} out`);
+  await recordSpend({ feature, model, inputTokens: input_tokens, outputTokens: output_tokens });
 
   // A refusal or a cut-off answer is a normal HTTP 200, so the stop reason decides.
   if (response.stop_reason !== 'end_turn') {

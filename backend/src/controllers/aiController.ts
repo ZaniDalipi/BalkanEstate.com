@@ -4,7 +4,13 @@ import { apiLogger } from '../utils/logger';
 import { originalMediaUrl, originalR2PhotoUrl } from '../utils/mediaUrl';
 import { cloudinaryOriginalUrl } from '../services/media/cloudinaryMigration';
 import * as geminiService from '../services/geminiService';
-import { analyseListingPhotos, estimateDistances, isClaudeConfigured, type LocationContext } from '../modules/ai';
+import {
+  analyseListingPhotos,
+  ClaudeBudgetReachedError,
+  estimateDistances,
+  isClaudeConfigured,
+  type LocationContext,
+} from '../modules/ai';
 import User from '../models/User';
 import Product from '../models/Product';
 import {
@@ -34,6 +40,15 @@ const isApiKeyConfigured = (): boolean => {
   return !!process.env.GOOGLE_AI_API_KEY;
 };
 
+/** 503 when this month's Claude budget is spent, otherwise 500 with `message`. */
+const sendClaudeError = (res: Response, error: unknown, message: string): void => {
+  if (error instanceof ClaudeBudgetReachedError) {
+    res.status(503).json({ code: 'AI_BUDGET_REACHED', message: 'AI service is temporarily unavailable. Please try again later.' });
+    return;
+  }
+  res.status(500).json({ message });
+};
+
 /**
  * POST /api/ai/generate-description
  * Generate property description and analysis from uploaded images
@@ -53,7 +68,8 @@ export const generateDescription = async (req: Request, res: Response): Promise<
       return;
     }
 
-    // Enforce imageDescriptionLimit per plan
+    // Enforce imageDescriptionLimit per plan. The photos are counted only once the analysis succeeded.
+    let countPhotos = async (): Promise<void> => {};
     const userId = (req.user as any)?._id;
     if (userId) {
       const user = await User.findById(userId);
@@ -90,10 +106,12 @@ export const generateDescription = async (req: Request, res: Response): Promise<
             }
           }
 
-          // Count the images used
           if (typeof limit === 'number' && limit !== -1) {
-            user.imageDescriptionUsage.monthlyCount += files.length;
-            await user.save();
+            const usage = user.imageDescriptionUsage;
+            countPhotos = async () => {
+              usage.monthlyCount += files.length;
+              await user.save();
+            };
           }
         }
       }
@@ -129,11 +147,12 @@ export const generateDescription = async (req: Request, res: Response): Promise<
     apiLogger.info(`Generating description from ${photos.length} images for ${propertyType} in ${language}`);
 
     const result = await analyseListingPhotos({ photos, propertyType, language, location });
+    await countPhotos();
 
     res.json(result);
   } catch (error) {
     apiLogger.error('Error in generateDescription:', error instanceof Error ? error.message : String(error));
-    res.status(500).json({ message: 'Failed to generate property description. Please try again later.' });
+    sendClaudeError(res, error, 'Failed to generate property description. Please try again later.');
   }
 };
 
@@ -167,7 +186,7 @@ export const calculateDistances = async (req: Request, res: Response): Promise<v
     res.json(result);
   } catch (error) {
     apiLogger.error('Error in calculateDistances:', error instanceof Error ? error.message : String(error));
-    res.status(500).json({ message: 'Failed to calculate distances. Please try again later.' });
+    sendClaudeError(res, error, 'Failed to calculate distances. Please try again later.');
   }
 };
 
