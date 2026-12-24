@@ -1,0 +1,19 @@
+import type { Server as HttpServer } from 'http';
+import { Server } from 'socket.io';
+import { getSocketCorsConfig } from '../../middleware/security';
+import { setupChatSocket } from '../../sockets/chatSocket';
+import { setupPropertySocket } from '../../sockets/propertySocket';
+import { setSocketInstance } from '../../utils/socketInstance';
+
+/** The one Socket.IO server: chat and live listing updates. */
+export const createRealtime = (httpServer: HttpServer): Server => {
+  const io = new Server(httpServer, { cors: getSocketCorsConfig() });
+
+  // Kept for code that emits outside a socket handler
+  setSocketInstance(io);
+
+  setupChatSocket(io);
+  setupPropertySocket(io);
+
+  return io;
+};

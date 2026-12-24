@@ -95,6 +95,9 @@ export const createSignupPayload = (overrides: Record<string, any> = {}) => ({
   ...overrides,
 });
 
+/** A matching CSRF cookie and header, for mutations sent to the whole app (`createApp`). */
+export const csrfHeaders = { Cookie: '__csrf=test-csrf-token', 'X-CSRF-Token': 'test-csrf-token' };
+
 /** Name of the refresh-token cookie (utils/cookieUtils.ts). */
 const REFRESH_COOKIE = 'balkan_rt';
 
