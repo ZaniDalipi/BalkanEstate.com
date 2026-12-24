@@ -122,11 +122,3 @@ export function startPropertyStatsJob(): void {
 
   cronLogger.info('Property stats job scheduled (hourly)');
 }
-
-export function stopPropertyStatsJob(): void {
-  if (statsJob) {
-    statsJob.stop();
-    statsJob = null;
-    cronLogger.info('Property stats job stopped');
-  }
-}

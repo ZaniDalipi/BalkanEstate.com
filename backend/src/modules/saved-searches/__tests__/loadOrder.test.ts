@@ -2,7 +2,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
 describe('loading the search modules', () => {
-  it.each(['../../properties', '../index', '../../seo/presentation/ogController', '../application/proBuyerEmailService'])('starts from %s', (first) => {
+  it.each(['../../properties', '../module', '../../seo/presentation/ogController', '../application/proBuyerEmailService'])('starts from %s', (first) => {
     jest.isolateModules(() => {
       jest.doMock('mongoose', () => jest.requireActual('mongoose'));
       expect(() => require(first)).not.toThrow();

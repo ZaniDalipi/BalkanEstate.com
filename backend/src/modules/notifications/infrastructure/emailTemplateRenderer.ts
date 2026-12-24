@@ -7,7 +7,7 @@
  * so changes in admin are reflected across all emails.
  */
 import EmailConfig, { IEmailConfig } from './models/EmailConfig';
-import SiteSettings, { ISiteSettings } from '../../../models/SiteSettings';
+import SiteSettings, { ISiteSettings } from './models/SiteSettings';
 
 // Cache site settings for 5 minutes to avoid DB calls on every email
 let _cachedSettings: ISiteSettings | null = null;

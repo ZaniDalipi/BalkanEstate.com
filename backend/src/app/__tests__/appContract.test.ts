@@ -53,8 +53,8 @@ describe('application contract', () => {
   it('keeps every cron schedule, each registered once', () => {
     jest.useFakeTimers();
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { startCronJobs } = require('../composition/cronJobs') as typeof import('../composition/cronJobs');
-    startCronJobs();
+    const { registerJobs } = require('../composition/registerJobs') as typeof import('../composition/registerJobs');
+    registerJobs();
     expect([...schedules].sort()).toMatchSnapshot();
     jest.useRealTimers();
   });

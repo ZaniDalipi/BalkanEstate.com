@@ -1628,6 +1628,14 @@ exports[`application contract keeps every model, collection and index 1`] = `
     "paths": "__v _id alertType createdAt emailSent emailSentAt newPrice percentageChange previousPrice propertyId readAt savedSearchId updatedAt userId",
   },
   {
+    "collection": "propertystats",
+    "indexes": [
+      "[{"key":1},{"unique":true,"background":true}]",
+    ],
+    "name": "PropertyStats",
+    "paths": "__v _id avgPriceByCity computedAt countByCountry countByType createdAt key totalActive totalPromoted totalRented totalSold updatedAt",
+  },
+  {
     "collection": "propertyvaluations",
     "indexes": [
       "[{"userId":1},{"background":true}]",

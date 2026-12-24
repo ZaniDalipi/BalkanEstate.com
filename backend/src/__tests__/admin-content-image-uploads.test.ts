@@ -52,7 +52,7 @@ import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
 const createTestApp = () => {
   const app = express();
   app.use(express.json());
-  app.use('/api/admin', require('../routes/adminRoutes').default);
+  app.use('/api/admin', require('../modules/administration/presentation/adminRoutes').default);
   return app;
 };
 

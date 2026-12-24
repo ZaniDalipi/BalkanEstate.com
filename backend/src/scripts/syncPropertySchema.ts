@@ -8,7 +8,7 @@
  */
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
-import { migratePropertySchema } from '../app/bootstrap/migratePropertySchema';
+import { migratePropertySchema } from '../modules/properties/application/migratePropertySchema';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SyncPropertySchema');

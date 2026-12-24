@@ -4,3 +4,5 @@
  */
 export { default as EmailConfig } from './infrastructure/models/EmailConfig';
 export { default as Notification } from './infrastructure/models/Notification';
+export { default as SiteSettings } from './infrastructure/models/SiteSettings';
+export { default as SystemSettings } from './infrastructure/models/SystemSettings';

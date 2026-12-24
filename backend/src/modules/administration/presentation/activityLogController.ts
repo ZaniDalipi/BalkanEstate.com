@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { activityLogger } from '../infrastructure/audit/activityLogger';
-import { ActivityCategory, ActivitySeverity } from '../infrastructure/audit/ActivityLog';
-import { getObjectIdParam } from '../shared/utils/validateParams';
+import { activityLogger } from '../../../infrastructure/audit/activityLogger';
+import { ActivityCategory, ActivitySeverity } from '../../../infrastructure/audit/ActivityLog';
+import { getObjectIdParam } from '../../../shared/utils/validateParams';
 
 /**
  * @desc    Get activity logs with filters

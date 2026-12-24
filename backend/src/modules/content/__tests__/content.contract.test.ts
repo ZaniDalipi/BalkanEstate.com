@@ -18,7 +18,7 @@ import User from '../../users/infrastructure/models/User';
 import Article from '../infrastructure/models/Article';
 import News from '../infrastructure/models/News';
 import * as mediaService from '../../media/application/mediaService';
-import adminRoutes from '../../../routes/adminRoutes';
+import adminRoutes from '../../administration/presentation/adminRoutes';
 import { articleRouter, newsRouter } from '../module';
 import { createMockUser } from '../../../__tests__/setup';
 

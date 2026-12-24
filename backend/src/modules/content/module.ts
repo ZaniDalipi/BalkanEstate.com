@@ -1,5 +1,5 @@
 /** content: what the composition root wires up (routers, scheduled jobs, start-up tasks). */
-export { cleanupOldNews, fetchAndStoreNews } from './application/newsIngestion';
+export { contentJobs } from './application/contentJobs';
 export { adminContentRouter, articleRouter, newsRouter } from './presentation/contentRoutes';
 export {
   createContent,

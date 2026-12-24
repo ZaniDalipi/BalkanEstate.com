@@ -1,6 +1,6 @@
 import { createServer } from 'http';
 import type { Application } from 'express';
-import { startCronJobs } from '../composition/cronJobs';
+import { registerJobs } from '../composition/registerJobs';
 import { connectDatabase, scheduleScoreBackfill } from '../bootstrap/connectDatabase';
 import { initializeProviders } from '../bootstrap/initializeProviders';
 import { createApp } from '../composition/createApp';
@@ -24,7 +24,7 @@ export const startServer = (): Application => {
   const port = process.env.PORT || 5001;
   httpServer.listen(port, () => {
     logStartupBanner(port);
-    startCronJobs();
+    registerJobs();
   });
 
   return app;

@@ -7,7 +7,7 @@
 
 import mongoose from 'mongoose';
 import Property from '../modules/properties/infrastructure/models/Property';
-import { matchesAmong } from '../modules/saved-searches';
+import { matchesAmong } from '../modules/saved-searches/application/matchSavedSearch';
 
 const base = (over: Record<string, unknown> = {}) => ({
   sellerId: new mongoose.Types.ObjectId(),

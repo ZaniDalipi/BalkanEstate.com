@@ -1,9 +1,8 @@
 /** billing: what the composition root wires up (routers, scheduled jobs, start-up tasks). */
-export { processMonthlyCouponRefresh } from './application/monthlyCouponService';
+export { billingJobs } from './application/billingJobs';
 export { startMonthlyResetWorker } from './application/monthlyResetWorker';
 export { scheduleReconciliation } from './application/reconciliationWorker';
 export { scheduleExpirationWorker } from './application/subscriptionExpirationWorker';
-export { updateExpiredSubscriptions } from './application/subscriptionPaymentService';
 export { startTrialManagementJob } from './application/trialManagementJob';
 export { initializeAppStoreService } from './infrastructure/appStoreService';
 export { initializeGooglePlayService } from './infrastructure/googlePlayService';

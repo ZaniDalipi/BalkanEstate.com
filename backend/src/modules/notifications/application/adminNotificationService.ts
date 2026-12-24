@@ -1,5 +1,5 @@
 import { User } from '../../users/models';
-import SystemSettings from '../../../models/SystemSettings';
+import SystemSettings from '../infrastructure/models/SystemSettings';
 import emailService, { sendEmail } from '../infrastructure/emailService';
 import { createNotificationWithPush } from './engagementService';
 import { adminLogger } from '../../../infrastructure/logging/logger';

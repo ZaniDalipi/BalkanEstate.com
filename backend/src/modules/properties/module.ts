@@ -1,7 +1,8 @@
 /** properties: what the composition root wires up (routers, scheduled jobs, start-up tasks). */
-export { startPropertyStatsJob, stopPropertyStatsJob } from './application/computePropertyStatsJob';
+export { propertyJobs } from './application/propertyJobs';
+export { startPropertyStatsJob } from './application/computePropertyStatsJob';
+export { ensurePropertySchemaSync, migratePropertySchema } from './application/migratePropertySchema';
 export { setListingObservers } from './application/listingObservers';
-export { processExpiredRentals } from './application/rentalExpiryJob';
 export { setupPropertySocket } from './infrastructure/propertySocket';
 export { getArchivedListingsAdmin } from './presentation/archivedListingController';
 export { default as propertyRoutes } from './presentation/propertyRoutes';

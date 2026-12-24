@@ -58,7 +58,7 @@ import '../modules/market/infrastructure/models/CityMarketSnapshot';
 import '../modules/market/infrastructure/models/CityShowcase';
 import '../modules/market/infrastructure/models/VillaDestination';
 import '../modules/promotions/infrastructure/models/AdBanner';
-import '../models/SiteSettings';
+import '../modules/notifications/infrastructure/models/SiteSettings';
 import '../modules/content/infrastructure/models/News';
 import '../modules/content/infrastructure/models/Article';
 import '../modules/content/infrastructure/models/SiteContent';

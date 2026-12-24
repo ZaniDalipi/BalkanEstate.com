@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
-import SystemSettings from '../models/SystemSettings';
-import type { IUser } from '../modules/users/models';
-import { adminLogger } from '../infrastructure/logging/logger';
-import { MAX_ADMIN_ALERT_EMAILS, validateAdminEmailList, adminAlertSettings, sendTestAdminAlert } from '../modules/notifications';
-import { activityLogger } from '../infrastructure/audit/activityLogger';
+import { SystemSettings } from '../../notifications/models';
+import type { IUser } from '../../users/models';
+import { adminLogger } from '../../../infrastructure/logging/logger';
+import { MAX_ADMIN_ALERT_EMAILS, validateAdminEmailList, adminAlertSettings, sendTestAdminAlert } from '../../notifications';
+import { activityLogger } from '../../../infrastructure/audit/activityLogger';
 
 const isSuperAdmin = (req: Request) => (req.user as IUser | undefined)?.role === 'super_admin';
 

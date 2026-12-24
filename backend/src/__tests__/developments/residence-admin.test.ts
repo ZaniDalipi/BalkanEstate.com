@@ -9,7 +9,7 @@ import { makeUser, setupDevelopment, tokenFor } from './helpers/explorerHarness'
 const app = express();
 app.use(express.json());
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-app.use('/api/admin', require('../../routes/adminRoutes').default);
+app.use('/api/admin', require('../../modules/administration/presentation/adminRoutes').default);
 const DAY = 86_400_000;
 const auth = (token: string) => ({ Authorization: `Bearer ${token}` });
 

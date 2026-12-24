@@ -1,9 +1,7 @@
 /** residences: what the composition root wires up (routers, scheduled jobs, start-up tasks). */
-export {
-  backfillPublishedResidences,
-  runResidenceBillingJob,
-} from './application/billing/residenceBillingJob';
+export { backfillPublishedResidences } from './application/billing/residenceBillingJob';
 export { migrateResidenceProducts } from './application/billing/residenceProductMigration';
+export { residenceJobs } from './application/residenceJobs';
 export {
   createResidenceCodesAdmin,
   deleteResidenceCodeAdmin,

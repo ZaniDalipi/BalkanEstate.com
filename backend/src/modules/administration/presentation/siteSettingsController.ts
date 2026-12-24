@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import SiteSettings from '../models/SiteSettings';
-import { apiLogger } from '../infrastructure/logging/logger';
-import { clearSiteSettingsCache } from '../modules/notifications';
-import { uploadImage, deleteImage } from '../modules/media';
+import { SiteSettings } from '../../notifications/models';
+import { apiLogger } from '../../../infrastructure/logging/logger';
+import { clearSiteSettingsCache } from '../../notifications';
+import { uploadImage, deleteImage } from '../../media';
 
 // Get site settings (singleton)
 export const getSiteSettings = async (_req: Request, res: Response): Promise<void> => {

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import SystemSettings from '../models/SystemSettings';
-import { adminLogger } from '../infrastructure/logging/logger';
+import { SystemSettings } from '../../notifications/models';
+import { adminLogger } from '../../../infrastructure/logging/logger';
 
 // @desc    Get system settings
 // @route   GET /api/admin/system-settings

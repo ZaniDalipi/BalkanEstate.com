@@ -3,7 +3,7 @@
  * "New user" / "New property" switches, and the test email.
  */
 
-import SystemSettings from '../models/SystemSettings';
+import SystemSettings from '../modules/notifications/infrastructure/models/SystemSettings';
 import User from '../modules/users/infrastructure/models/User';
 
 const email = { sendEmail: jest.fn().mockResolvedValue(undefined), sendEmailDirect: jest.fn().mockResolvedValue(undefined), isConfigured: true };

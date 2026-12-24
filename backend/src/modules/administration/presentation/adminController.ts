@@ -1,21 +1,21 @@
 import { Request, Response } from 'express';
-import { deleteAgencyMedia, deleteListingMedia, deleteUserPersonalMedia } from '../modules/media';
-import { User } from '../modules/users/models';
-import { Agent, Agency } from '../modules/agencies/models';
-import { Property } from '../modules/properties/models';
-import { DiscountCode } from '../modules/billing/models';
-import { Inquiry } from '../modules/messaging/models';
-import { geocodeAddressWithRateLimit } from '../modules/geo';
-import { getWhitelistConfig } from '../middleware/adminAuth';
-import { adminLogger } from '../infrastructure/logging/logger';
-import { invalidateCache } from '../middleware/cache';
-import { emitPropertyUpdated, archiveDeletedListing, archiveDeletedListings, archiveThumbnailPublicId, type ArchiveActor } from '../modules/properties';
-import { migratePropertySchema } from '../app/bootstrap/migratePropertySchema';
-import { getObjectIdParam } from '../shared/utils/validateParams';
-import { escapeRegex } from '../shared/utils/escapeRegex';
-import { sendLicenseRejectionEmail } from '../modules/notifications';
-import type { IUser } from '../modules/users/models';
-import { changeUserRole, claimFirstSuperAdmin, superAdminStatus, decideAccountDeletion } from '../modules/users';
+import { deleteAgencyMedia, deleteListingMedia, deleteUserPersonalMedia } from '../../media';
+import { User } from '../../users/models';
+import { Agent, Agency } from '../../agencies/models';
+import { Property } from '../../properties/models';
+import { DiscountCode } from '../../billing/models';
+import { Inquiry } from '../../messaging/models';
+import { geocodeAddressWithRateLimit } from '../../geo';
+import { getWhitelistConfig } from '../../../middleware/adminAuth';
+import { adminLogger } from '../../../infrastructure/logging/logger';
+import { invalidateCache } from '../../../middleware/cache';
+import { emitPropertyUpdated, archiveDeletedListing, archiveDeletedListings, archiveThumbnailPublicId, type ArchiveActor } from '../../properties';
+import { migratePropertySchema } from '../../properties/module';
+import { getObjectIdParam } from '../../../shared/utils/validateParams';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
+import { sendLicenseRejectionEmail } from '../../notifications';
+import type { IUser } from '../../users/models';
+import { changeUserRole, claimFirstSuperAdmin, superAdminStatus, decideAccountDeletion } from '../../users';
 
 /** The signed-in admin, as recorded on archived listings they remove. */
 const adminActor = (req: Request): ArchiveActor => {

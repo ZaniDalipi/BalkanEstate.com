@@ -3,7 +3,7 @@ import { CityMarketData } from '../../modules/market/models';
 import { EmailConfig, Notification } from '../../modules/notifications/models';
 import { updateAllCityMarketData, ensureAllFeaturedCitiesExist } from '../../modules/market/module';
 import { seedEmailConfigs } from '../../modules/notifications';
-import { ensurePropertySchemaSync } from './migratePropertySchema';
+import { ensurePropertySchemaSync } from '../../modules/properties/module';
 import { dbLogger } from '../../infrastructure/logging/logger';
 
 // Import ALL models so syncIndexes can create any missing indexes

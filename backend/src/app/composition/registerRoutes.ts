@@ -14,7 +14,7 @@ import { agencyRoutes, agencyJoinRequestRoutes, agentRoutes, agentRequestRoutes,
 import { geocodingRoutes, poiRoutes, measurementRoutes, cadastreRoutes, routingRoutes, terrainRoutes, mapProxyRoutes } from '../../modules/geo/module';
 import { neighborhoodInsightsRoutes, videoRoutes, aiRoutes } from '../../modules/ai/module';
 import { gameRewardRoutes, achievementRoutes } from '../../modules/gamification/module';
-import adminRoutes from '../../routes/adminRoutes';
+import { adminRoutes } from '../../modules/administration/module';
 import { viewStatsRoutes, analyticsRoutes } from '../../modules/analytics/module';
 import { notificationRoutes, pushRoutes } from '../../modules/notifications/module';
 import { propertyValuationRoutes, valuationV2Router, sellerRequestRouter, referralRouter } from '../../modules/valuation/module';
