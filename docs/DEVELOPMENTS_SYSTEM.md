@@ -27,7 +27,7 @@
 - Error handling: `ErrorBoundary` → `QueryErrorBoundary` → component. Validation centralised in `src/shared/utils/validation.ts` (`{ isValid, error? }`). `sanitizeText` (DOMPurify) before rendering user HTML.
 - i18n: `src/i18n/locales/{lang}/{namespace}.json`, **10 languages** (en, sq, bs, bg, hr, el, mk, me, ro, sr). Every key must land in all 10.
 - Maps: Leaflet + MapLibre GL + Google Maps already present. `earcut` (polygon triangulation) **already a dependency** — usable for hotspot geometry. `framer-motion`/`gsap`/`motion` for animation. `react-window` for virtualization. **No Konva/SVG-editor library yet** — the visual editor will be built on inline SVG + pointer events (no new heavy dependency).
-- Images: Cloudflare R2. Always `optimizeImageUrl(url,{width})` + `imageSrcSet()` from `config/mediaConfig.ts`. Variants minted once at upload (`backend/src/config/mediaVariants.ts`).
+- Images: Cloudflare R2. Always `optimizeImageUrl(url,{width})` + `imageSrcSet()` from `src/infrastructure/media/mediaConfig.ts`. Variants minted once at upload (`backend/src/config/mediaVariants.ts`).
 
 **Backend** (`/backend`, Express + Mongoose + TS)
 - `server.ts` mounts feature routers under `/api/<feature>`. Layering: routes → controllers → services (business logic in services). Jest + `mongodb-memory-server`.

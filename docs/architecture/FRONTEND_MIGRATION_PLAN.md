@@ -38,8 +38,8 @@
 | B5 | Participants: agencies, agents, agency-dashboard, business-directory, credentials, a new `account` feature | **Done**: B5a (business-directory), B5b (agencies, agents, agency-dashboard, credentials), B5c (the new `account` feature; its other tabs moved to seller, promotions, map and open-houses) |
 | B6 | Core marketplace: properties (+ property-details, rental, comparison), seller, search + villas | **Done**: B6a properties, B6b property-details, B6c search, B6d rental + villas, B6e seller; full E2E after B6: no new failure |
 | B7 | Advanced: developments, map, listing-sources (one socket client) | **Done**: B7a listing-sources (one socket client), B7b map, B7c developments |
-| B8 | Critical: auth, billing (pricing + subscription + payments), messaging + conversations, analytics + view-stats, admin, promotions/promo, cities/market-pages, home | In progress (B8a analytics, B8b-1 payments, B8b-2 subscription done) |
-| B9 | Legacy roots emptied, final validation, remaining docs, `CLAUDE.md` | Pending |
+| B8 | Critical: auth, billing (pricing + subscription + payments), messaging + conversations, analytics + view-stats, admin, promotions/promo, cities/market-pages, home | **Done**: B8a analytics, B8b payments/subscription/pricing, B8c messaging, B8d promotions + promo, B8e cities + market-pages, B8f home, B8g auth (`apiService` retired), B8h admin (+ B8h-3 splits); full E2E after B8: no new failure |
+| B9 | Legacy roots emptied, final validation, remaining docs, `CLAUDE.md` | **Done** except moving the session and listing state out of `AppContext` (the file moved to `src/app/providers/`; its state split is the one open Phase 3 item, see MIGRATION_PROGRESS.md) |
 
 ## Checks per batch
 

@@ -534,7 +534,7 @@ Key decisions:
   its own district and inside no one else's.
 - **Basemap keys are resolved centrally.** CARTO and Stadia now watermark
   keyless tiles with "API KEY REQUIRED" — which is what covered the map.
-  `config/mapStyles.ts` substitutes a keyless provider unless a key is set:
+  `src/shared/map/mapStyles.ts` substitutes a keyless provider unless a key is set:
   - `VITE_CARTO_API_KEY` / `VITE_STADIA_API_KEY` → use those providers, key appended
   - no key → OpenStreetMap (`VITE_MAP_KEYLESS_PROVIDER=esri` switches every map
     to Esri's light/dark grey canvas, which is closer to the CARTO look)
@@ -605,7 +605,7 @@ Key decisions:
 
 ### One villa mark everywhere
 
-`LuxuryVillaIcon` (`constants/icons.ts`) is a villa under a crown — the same
+`LuxuryVillaIcon` (`src/shared/icons/icons.ts`) is a villa under a crown — the same
 figure the map pins carry (`src/shared/map/villaMarker.ts`). It is used by the
 sidebar's Luxury Villas tab and by `PropertyInfo`'s property-type card, which
 previously fell through to the generic `CubeTransparentIcon` because
@@ -1254,7 +1254,7 @@ An agent can have hundreds of listings, so **My Listings never fetches them all
 at once**: it shows the first 20 and loads the next 20 as the seller scrolls.
 
 ```
-MyListings (components/shared/MyListings.tsx)
+MyListings (src/features/seller, `MyListings`)
   └── useMyListingsInfinite(filters)                 src/features/properties/hooks/
         └── useInfiniteQuery  propertyKeys.myListingsPages(filters)
               └── getMyListingsPage({ offset, limit: 20, status, listingType, role, search })
@@ -1313,7 +1313,7 @@ compares the home with what the homes around it ask, sold for and let for.
 ```
 Search (buy · rentals · luxury villas)
   └── ListingStatusToggle  src/components/shared/   filters.saleStatus: available | closed | all
-        ├── filterProperties (utils/propertyUtils.ts)   available = on the market · closed = sold or let
+        ├── filterProperties (src/shared/property/propertyUtils.ts)   available = on the market · closed = sold or let
         └── GET /api/properties?saleStatus=…            asked for by area, like every other filter
 Map pins
   └── src/shared/map/closedListing.ts → muted "Sold €…" / "Rented €…" pill (Leaflet + Google)
@@ -1713,7 +1713,7 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 
 ---
 
-## Icon System (`constants/icons.ts`)
+## Icon System (`src/shared/icons/icons.ts`)
 
 All icons are stroke-based SVG components built with `React.createElement` (the file uses `.ts` extension, not `.tsx`).
 
@@ -2005,7 +2005,7 @@ Height is handled separately:
   below) and fold away on the first move down the results.
 - **Listings go two (search) or three (rentals, villas) across** when the list
   is full-width on a sideways phone (`max-lg:landscape:grid-cols-*`).
-- **Floating header** (`components/shared/Header.tsx`): short labels and
+- **Floating header** (`src/app/layout/Header.tsx`): short labels and
   avatar-only account button under `landscape:`, and `useHideOnScroll` slides it
   away while page content scrolls down (back on the way up, always near the
   top). The hook listens to every scroll in the capture phase and ignores the
@@ -2075,7 +2075,7 @@ GET /api/properties
   └─ each card: nextOpenHouse + auction essentials incl. its link (sanitizer strips internals)
 ```
 
-- **Search runs in the browser too.** `utils/propertyUtils.ts` applies
+- **Search runs in the browser too.** `src/shared/property/propertyUtils.ts` applies
   `matchesEventFilters` and the `events_soonest` sort from
   `features/listing-events/utils/listingEvents.ts`; the API clients send the
   same filters through `eventSearchParams` (which works out "this weekend" in the

@@ -67,7 +67,7 @@ Boxes such as cards and thumbnails use these same files, cropped by CSS `object-
 
 Quality: WebP sizes are encoded at quality 78. The master is quality 82, or 90 with full colour detail for city and destination photos. Sizes are generated one after another with sharp's cache off, so an upload holds a single decoded image in memory at a time.
 
-The frontend (`optimizeImageUrl`, `imageSrcSet`, `getPropertyImagePlaceholder` in `config/mediaConfig.ts`) picks the file for each request.
+The frontend (`optimizeImageUrl`, `imageSrcSet`, `getPropertyImagePlaceholder` in `src/infrastructure/media/mediaConfig.ts`) picks the file for each request.
 
 ## MongoDB: `MediaAsset`
 

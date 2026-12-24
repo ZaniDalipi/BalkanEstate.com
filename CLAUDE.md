@@ -66,9 +66,14 @@ backend/src/modules/<m>/
 - Backend controllers: `handle(fn, 'Failed to …')` + `AppError` from `backend/src/shared/http`.
 - Migrating a feature: write characterization/contract tests against the old code first and
   keep them passing; change a test only for an intended behaviour change, and say so.
-- Not yet migrated features keep the older layout `src/features/[feature]/{api,components,hooks,types}`;
-  shared UI in `src/components/`, shared utilities in `src/shared/`. Don't add new code to the
-  legacy root folders (`components/`, `context/`, `services/`, `utils/`, `config/`, `types.ts`).
+- 45 of 47 features are layered and registered (`MIGRATED` in `eslint.config.mjs`, `MODULES` in
+  `scripts/check-boundaries.mjs`); `balkan-explorer` and `how-it-works` still have the flat layout.
+  A new feature starts layered and is registered in both lists.
+- Code that is not a feature: `src/app/` (router, providers incl. `AppContext`, layout, app-wide
+  dialogs), `src/shared/` (UI in `components/`, `icons/`, `types/`, `utils/`, `property/`, `geo/`, `map/`),
+  `src/infrastructure/` (`api/` http client, `media/` image URLs, `ai/`, `geo/`, `realtime/`, `storage/`).
+  The old root folders (`components/`, `context/`, `services/`, `utils/`, `config/`, `constants*`,
+  `types.ts`) were removed in Phase 3; the lint and boundary checks reject imports of them.
 
 Query keys: a migrated feature owns its keys in `data/<f>Keys.ts` (keep existing key shapes when
 moving). Elsewhere use `src/shared/query/queryKeys.ts` — never inline strings.
@@ -162,7 +167,7 @@ Every new translation key must be added to all 10 locale files simultaneously.
 ## Images
 
 Images are stored in Cloudflare R2 — there is no Cloudinary. Always use `optimizeImageUrl(url, { width })`
-(add `height` for a box) and `imageSrcSet()` from `config/mediaConfig.ts` — never raw image URLs and never
+(add `height` for a box) and `imageSrcSet()` from `src/infrastructure/media/mediaConfig.ts` — never raw image URLs and never
 hand-built size file names. Each photo's sizes are made once at upload (`w160…w1920.webp`, `lqip.webp`,
 `original.jpg`, see `backend/src/config/mediaVariants.ts`); the helper picks one and never asks for a size the
 photo doesn't have. External feed images go through the resizing `/api/image-proxy`. Placeholders:
