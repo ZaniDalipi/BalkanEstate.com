@@ -7,7 +7,7 @@
 import request from 'supertest';
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { createSignupPayload } from './setup';
+import { createSignupPayload, readRefreshCookie } from './setup';
 
 const createTestApp = () => {
   const app = express();
@@ -42,15 +42,14 @@ describe('Refresh Token Cookie Flow', () => {
       expect(cookie).toContain('Path=/api/auth');
     });
 
-    it('should also return refresh token in the response body for backward compat', async () => {
+    it('never puts the refresh token in the response body', async () => {
       const app = createTestApp();
       const res = await request(app)
         .post('/api/auth/signup')
         .send(createSignupPayload());
 
       expect(res.status).toBe(201);
-      expect(res.body.refreshToken).toBeDefined();
-      expect(typeof res.body.refreshToken).toBe('string');
+      expect(res.body).not.toHaveProperty('refreshToken');
     });
   });
 
@@ -111,7 +110,7 @@ describe('Refresh Token Cookie Flow', () => {
       // Send refresh token in body (old-style)
       const refreshRes = await request(app)
         .post('/api/auth/refresh-token')
-        .send({ refreshToken: signupRes.body.refreshToken });
+        .send({ refreshToken: readRefreshCookie(signupRes)!.token });
 
       expect(refreshRes.status).toBe(200);
       expect(refreshRes.body.accessToken).toBeDefined();

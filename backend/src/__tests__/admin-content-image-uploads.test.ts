@@ -30,6 +30,7 @@ jest.mock('../middleware/auth', () => ({
     req.user = { _id: 'aaaaaaaaaaaaaaaaaaaaaaaa', role: 'admin' };
     next();
   },
+  optionalAuth: (_req: any, _res: any, next: any) => next(),
 }));
 jest.mock('../middleware/adminAuth', () => ({
   checkAdminRole: (_req: any, _res: any, next: any) => next(),

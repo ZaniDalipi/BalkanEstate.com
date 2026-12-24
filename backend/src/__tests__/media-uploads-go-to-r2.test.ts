@@ -161,7 +161,7 @@ describe('no Cloudinary left in the code', () => {
    * None of them can upload to Cloudinary (see the upload API test below).
    */
   const allowed = [
-    'config/legacyCloudinary.ts',
+    'src/infrastructure/media/legacyCloudinary.ts',
     'backend/src/config/imageHosts.ts',
     'src/shared/utils/validation.ts',
     'backend/src/scripts/migrateCloudinaryToR2.ts',

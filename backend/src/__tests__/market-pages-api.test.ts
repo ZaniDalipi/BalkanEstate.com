@@ -4,6 +4,8 @@
  */
 import mongoose from 'mongoose';
 import Property from '../models/Property';
+// Registers "User": the page service populates the seller without importing the model itself.
+import '../models/User';
 import { getMarketHubController, getMarketPageController } from '../controllers/marketPageController';
 import { MIN_INDEXABLE_LISTINGS } from '../services/marketPages/marketStats';
 import { MARKET_LISTING_LIMIT } from '../services/marketPages/marketPageService';

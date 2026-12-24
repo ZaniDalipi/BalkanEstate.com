@@ -23,6 +23,13 @@ let mongoServer: MongoMemoryServer | undefined;
  */
 const usesDatabase = () => process.env.SKIP_TEST_DB !== 'true';
 
+/**
+ * A suite that seeds once in `beforeAll` and only reads afterwards sets
+ * `process.env.KEEP_TEST_DATA = 'true'`: the database is then emptied after
+ * the whole file instead of after every test.
+ */
+const keepsData = () => process.env.KEEP_TEST_DATA === 'true';
+
 // Setup before all tests
 beforeAll(async () => {
   if (!usesDatabase()) return;
@@ -37,7 +44,7 @@ beforeAll(async () => {
 
 // Cleanup after each test
 afterEach(async () => {
-  if (!usesDatabase()) return;
+  if (!usesDatabase() || keepsData()) return;
 
   // Clear all collections after each test
   const collections = mongoose.connection.collections;

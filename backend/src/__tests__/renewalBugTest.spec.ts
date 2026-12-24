@@ -1,184 +1,86 @@
 /**
- * TEST: Renewal & Listing Growth
+ * Renewing a subscription and the monthly listing allowance.
  *
- * Scenario:
- * 1. User subscribes on Day 1 → gets 30 listings
- * 2. Creates 20 listings
- * 3. Subscription expires after 1 day (Day 2)
- * 4. User renews on Day 2
- * 5. Expected: Max allowed should increase to 60 (or stay at 30 if still month 1?)
+ * The allowance is per calendar month: renewing inside the same month does not
+ * add listings, a new month starts the count again, and the total never grows
+ * with the number of months. (The earlier version of this file tested the
+ * cumulative model, whose API was removed.)
  */
 
-import { describe, it, expect, beforeEach, afterEach } from '@jest/globals';
 import User from '../models/User';
 import Product from '../models/Product';
 import listingLimitService from '../services/listingLimitService';
+import { createMockUser } from './setup';
 
-describe('CRITICAL BUG TEST: Renewal Not Adding More Listings', () => {
-  let testUser: any;
-  let agencyProduct: any;
+const ALLOWANCE = 30;
+const lastMonth = () => {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() - 1, 15);
+};
 
+const subscriber = (created: number, monthResetDate: Date, subscription: Record<string, unknown> = {}) =>
+  User.create(createMockUser({
+    role: 'agent',
+    subscriptionPlan: 'agency_monthly_test',
+    subscription: { tier: 'agency_agent', status: 'active', listingsLimit: ALLOWANCE, listingsCreatedThisMonth: created, monthResetDate, ...subscription },
+  }));
+
+describe('renewal and the monthly listing allowance', () => {
   beforeEach(async () => {
-    // Create product
-    agencyProduct = await Product.create({
-      productId: 'agency_monthly_test',
-      name: 'Agency Monthly',
-      tier: 'agency',
-      listingsLimit: 30,
-      billingPeriod: 'monthly',
-      price: 99,
-      currency: 'EUR',
-      isActive: true,
-      isVisible: true,
-      features: [],
-      targetRole: 'agent',
-      displayOrder: 1,
-      highlighted: false,
-    });
-
-    // Create user
-    testUser = await User.create({
-      email: 'test-renewal@example.com',
-      password: 'hashed_password',
-      name: 'Test Renewal User',
-      role: 'agent',
-      subscription: {
-        tier: 'agency_agent',
-        status: 'active',
-        subscriptionCycleStartDate: new Date('2024-01-01'),
-        subscriptionCycleEndDate: new Date('2024-01-02'), // Expires after 1 day!
-        activeListingsCount: 0,
-      },
-      subscriptionPlan: 'agency_monthly_test',
+    await Product.create({
+      productId: 'agency_monthly_test', name: 'Agency Monthly', tier: 'agency', listingsLimit: ALLOWANCE,
+      billingPeriod: 'monthly', price: 99, currency: 'EUR', isActive: true, isVisible: true, features: [],
+      targetRole: 'agent', displayOrder: 1, highlighted: false,
     });
   });
 
-  afterEach(async () => {
-    await User.deleteMany({});
-    await Product.deleteMany({});
-  });
+  it('keeps the same allowance and count when the user renews within the month', async () => {
+    const user = await subscriber(20, new Date());
+    const before = await listingLimitService.getMonthlyUsage(String(user._id));
 
-  it('BUG: User renews on Day 2 but still sees 30 listings max, not 60', async () => {
-    const user = testUser;
-
-    // Day 1: User creates 20 listings
-    const monthlyAllowance = await listingLimitService.getMonthlyAllowance(user.subscriptionPlan);
-    let maxAllowedDay1 = listingLimitService.getMaxAllowedListings(
-      user.subscription.subscriptionCycleStartDate,
-      monthlyAllowance
-    );
-
-    console.log('DAY 1:');
-    console.log(`  Monthly allowance: ${monthlyAllowance}`);
-    console.log(`  Max allowed: ${maxAllowedDay1}`);
-    console.log(`  Cycle start: ${user.subscription.subscriptionCycleStartDate}`);
-    console.log(`  Cycle end: ${user.subscription.subscriptionCycleEndDate}`);
-
-    expect(maxAllowedDay1).toBe(30); // Month 1: 30 max
-    user.subscription.activeListingsCount = 20;
+    user.subscription.expiresAt = new Date(Date.now() + 31 * 24 * 60 * 60 * 1000);
     await user.save();
 
-    // ===================================================================
-    // DAY 2: SUBSCRIPTION EXPIRES AND USER RENEWS
-    // ===================================================================
-    // Simulate renewal - subscription gets extended
-    const renewalDate = new Date('2024-01-02');
-    const newExpirationDate = new Date(renewalDate);
-    newExpirationDate.setMonth(newExpirationDate.getMonth() + 1); // Add 1 month
-
-    console.log('\nDAY 2 - RENEWAL:');
-    console.log(`  Renewal date: ${renewalDate}`);
-    console.log(`  New expiration: ${newExpirationDate}`);
-
-    // THE BUG: We need to check - does subscriptionCycleEndDate get updated?
-    // If it doesn't, then months elapsed is still calculated from Day 1
-    // Which means: (Day2 - Day1) / 30 = 1/30 = 0, + 1 = Month 1 still!
-
-    // Update subscription (this is what should happen on renewal)
-    user.subscription.subscriptionCycleEndDate = newExpirationDate;
-    await user.save();
-
-    const updatedUser = await User.findById(user._id);
-    const maxAllowedDay2 = listingLimitService.getMaxAllowedListings(
-      updatedUser!.subscription.subscriptionCycleStartDate,
-      monthlyAllowance
-    );
-
-    console.log('\nAFTER RENEWAL:');
-    console.log(`  Days since cycle start: ${(renewalDate.getTime() - updatedUser!.subscription.subscriptionCycleStartDate!.getTime()) / (24 * 60 * 60 * 1000)}`);
-    console.log(`  Max allowed: ${maxAllowedDay2}`);
-    console.log(`  ❌ BUG: Still 30, should be 60!`);
-
-    // The problem: We're only 1 day into the cycle
-    // So: Math.floor(1 / 30) + 1 = 0 + 1 = Month 1 still
-    // User is confused because they renewed but max didn't increase
-    expect(maxAllowedDay2).toBe(30); // Still month 1 because only 1 day has passed!
+    const after = await listingLimitService.getMonthlyUsage(String(user._id));
+    expect(before).toMatchObject({ monthlyAllowance: ALLOWANCE, created: 20, remaining: 10 });
+    expect(after).toEqual(before);
   });
 
-  it('CORRECT: User renews on Day 31 (1 month later) and sees 60 listings max', async () => {
-    const user = testUser;
+  it('starts again at the full allowance in a new month, without adding months up', async () => {
+    const user = await subscriber(ALLOWANCE, lastMonth());
+    const usage = await listingLimitService.getMonthlyUsage(String(user._id));
 
-    // Day 1: User creates 20 listings
-    const monthlyAllowance = 30;
-    let maxAllowedDay1 = listingLimitService.getMaxAllowedListings(
-      user.subscription.subscriptionCycleStartDate,
-      monthlyAllowance
-    );
-
-    console.log('\nDAY 1:');
-    console.log(`  Max allowed: ${maxAllowedDay1}`);
-    expect(maxAllowedDay1).toBe(30);
-
-    user.subscription.activeListingsCount = 20;
-    await user.save();
-
-    // ===================================================================
-    // DAY 31: 1 MONTH LATER - USER RENEWS
-    // ===================================================================
-    const renewalDate = new Date('2024-02-01'); // Day 31 (1 month later)
-
-    console.log('\nDAY 31 (1 MONTH LATER):');
-    console.log(`  Renewal date: ${renewalDate}`);
-    console.log(`  Days since start: ${(renewalDate.getTime() - user.subscription.subscriptionCycleStartDate!.getTime()) / (24 * 60 * 60 * 1000)}`);
-
-    const maxAllowedDay31 = listingLimitService.getMaxAllowedListings(
-      user.subscription.subscriptionCycleStartDate,
-      monthlyAllowance
-    );
-
-    console.log(`  Max allowed: ${maxAllowedDay31}`);
-    console.log(`  ✓ CORRECT: Now 60!`);
-
-    expect(maxAllowedDay31).toBe(60); // Month 2: 60 max
+    expect(usage).toMatchObject({ monthlyAllowance: ALLOWANCE, created: 0, remaining: ALLOWANCE });
+    expect(await listingLimitService.canCreateListing(String(user._id))).toBe(true);
   });
 
-  it('DIAGNOSIS: Calculate months correctly', () => {
-    const cycleStart = new Date('2024-01-01');
-    const monthlyAllowance = 30;
+  it('refuses a listing over the allowance and accepts one just under it', async () => {
+    const full = await subscriber(ALLOWANCE, new Date());
+    expect(await listingLimitService.canCreateListing(String(full._id))).toBe(false);
 
-    // Test at different days
-    const testDates = [
-      { day: 1, date: new Date('2024-01-01') },
-      { day: 2, date: new Date('2024-01-02') },
-      { day: 30, date: new Date('2024-01-30') },
-      { day: 31, date: new Date('2024-01-31') },
-      { day: 32, date: new Date('2024-02-02') },
-      { day: 60, date: new Date('2024-02-29') },
-      { day: 61, date: new Date('2024-03-01') },
-    ];
+    full.subscription.listingsCreatedThisMonth = ALLOWANCE - 1;
+    await full.save();
+    expect(await listingLimitService.canCreateListing(String(full._id))).toBe(true);
+  });
 
-    console.log('\nMONTHS ELAPSED CALCULATION:');
-    console.log('Day | Date       | Days Since | Months | Max Allowed');
-    console.log('----+------------+------------+--------+-------------');
+  it('prefers an allowance set on the account over the product default', async () => {
+    const user = await subscriber(ALLOWANCE, new Date(), { listingsLimit: ALLOWANCE + 5 });
+    expect(await listingLimitService.getMonthlyUsage(String(user._id))).toMatchObject({ monthlyAllowance: ALLOWANCE + 5, remaining: 5 });
 
-    testDates.forEach(({ day, date }) => {
-      const daysSince = Math.floor((date.getTime() - cycleStart.getTime()) / (24 * 60 * 60 * 1000));
-      const monthsElapsed = Math.floor(daysSince / 30) + 1;
-      const maxAllowed = Math.min(monthsElapsed * monthlyAllowance, 12 * monthlyAllowance);
+    user.subscription.listingsLimit = 0;
+    await user.save();
+    expect(await listingLimitService.getMonthlyUsage(String(user._id))).toMatchObject({ monthlyAllowance: ALLOWANCE });
+  });
 
-      console.log(
-        `${String(day).padEnd(3)} | ${date.toISOString().split('T')[0]} | ${String(daysSince).padEnd(10)} | ${String(monthsElapsed).padEnd(6)} | ${maxAllowed}`
-      );
-    });
+  it('counts a missing reset date as a new month', () => {
+    expect(listingLimitService.isMonthBoundaryPassed(undefined)).toBe(true);
+    expect(listingLimitService.isMonthBoundaryPassed(new Date())).toBe(false);
+    expect(listingLimitService.isMonthBoundaryPassed(lastMonth())).toBe(true);
+  });
+
+  it('puts the count back to zero on a monthly reset', async () => {
+    const user = await subscriber(12, new Date());
+    await listingLimitService.resetMonthlyCounter(String(user._id));
+    expect((await User.findById(user._id))!.subscription.listingsCreatedThisMonth).toBe(0);
   });
 });
