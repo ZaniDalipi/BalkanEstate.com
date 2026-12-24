@@ -5,8 +5,8 @@ import { apiLogger } from '../utils/logger';
  *
  * Google shuts text models down on a fixed date (gemini-1.5-flash, then
  * gemini-2.5-flash on 1 Dec 2026); a call to a retired model fails with a 404 /
- * "no longer available". Every text feature (AI listing creator, neighbourhood
- * report, AI search, valuations) asks the models below in order, so one
+ * "no longer available". Every text feature still on Gemini (AI search, search
+ * names, valuations, city market data) asks the models below in order, so one
  * retirement no longer takes them all down. GEMINI_TEXT_MODEL puts a model of
  * your choice first without a code deploy.
  */

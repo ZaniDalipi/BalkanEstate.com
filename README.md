@@ -81,7 +81,7 @@ Sellers and agencies go the other way: publish a listing, promote it, and follow
 
 ## 🛠️ Built with
 
-React · TypeScript · Tailwind CSS · Node.js · Express · MongoDB · Socket.io · Google Gemini · MapLibre & Leaflet · Cloudflare Pages & R2
+React · TypeScript · Tailwind CSS · Node.js · Express · MongoDB · Socket.io · Claude · Google Gemini · MapLibre & Leaflet · Cloudflare Pages & R2
 
 ---
 

@@ -1658,6 +1658,20 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 - Linked from the footer ("Property prices", "Property by country"), the
   crawler navigation, `llms.txt` and the sitemap.
 
+## AI providers — which feature runs on what
+
+| Feature | Provider | Code |
+|---|---|---|
+| Neighbourhood insights, AI listing creator (photos → form), listing distances | Claude | `backend/src/modules/ai/` |
+| AI search chat, saved-search names, room styler (images) | Gemini | `backend/src/services/geminiService.ts` |
+| Property valuation, city market data | Gemini | `propertyValuationService.ts`, `cityMarketDataService.ts` |
+
+- **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
+  feature answers 503; the others keep working.
+- **Model:** `claude-haiku-5-5`, chosen for cost. `CLAUDE_TEXT_MODEL` picks another one without a deploy.
+- **Cost:** each call logs its token counts (`Claude listing analysis: … tokens in, … out`). Photos are shrunk to
+  1024px before they are sent, because a photo is billed by its pixels.
+
 ## Search engines and AI crawlers — what they read
 
 - **Rendered HTML for every crawler.** `CRAWLER_USER_AGENTS` (`functions/_og-utils.ts`)

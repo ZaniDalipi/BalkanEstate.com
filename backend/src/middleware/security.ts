@@ -44,6 +44,7 @@ export const validateEnvironment = (): void => {
 
   // Optional but recommended variables - warn if missing but don't throw
   const optionalButRecommended = [
+    'ANTHROPIC_API_KEY', // neighbourhood insights and the AI listing creator
     'SENTRY_DSN',
     'GOOGLE_CLIENT_ID',
     'GOOGLE_CLIENT_SECRET',
@@ -100,7 +101,7 @@ export const validateEnvironment = (): void => {
   if (missingOptional.length > 0) {
     apiLogger.warn(
       `[ENV WARNING] Optional but recommended environment variables are not set: ${missingOptional.join(', ')}. ` +
-      'Some features (payments, error tracking, OAuth) may not work correctly.'
+      'Some features (AI listings and insights, payments, error tracking, OAuth) may not work correctly.'
     );
   }
 

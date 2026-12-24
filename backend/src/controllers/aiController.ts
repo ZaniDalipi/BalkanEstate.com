@@ -4,6 +4,7 @@ import { apiLogger } from '../utils/logger';
 import { originalMediaUrl, originalR2PhotoUrl } from '../utils/mediaUrl';
 import { cloudinaryOriginalUrl } from '../services/media/cloudinaryMigration';
 import * as geminiService from '../services/geminiService';
+import { analyseListingPhotos, estimateDistances, isClaudeConfigured, type LocationContext } from '../modules/ai';
 import User from '../models/User';
 import Product from '../models/Product';
 import {
@@ -26,7 +27,8 @@ function getNextMonthStart(): Date {
 }
 
 /**
- * Check if the GOOGLE_AI_API_KEY is configured
+ * Check if the GOOGLE_AI_API_KEY is configured (AI search, search names and the
+ * room styler; the listing endpoints run on Claude, see modules/ai)
  */
 const isApiKeyConfigured = (): boolean => {
   return !!process.env.GOOGLE_AI_API_KEY;
@@ -39,8 +41,8 @@ const isApiKeyConfigured = (): boolean => {
  */
 export const generateDescription = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!isApiKeyConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. GOOGLE_AI_API_KEY is not configured.' });
+    if (!isClaudeConfigured()) {
+      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
       return;
     }
 
@@ -110,7 +112,7 @@ export const generateDescription = async (req: Request, res: Response): Promise<
     }
 
     // Parse location if provided (sent as JSON string in form data)
-    let location: geminiService.LocationContext | undefined;
+    let location: LocationContext | undefined;
     if (req.body.location) {
       try {
         location = typeof req.body.location === 'string'
@@ -122,18 +124,11 @@ export const generateDescription = async (req: Request, res: Response): Promise<
       }
     }
 
-    const images = files.map(f => f.buffer);
-    const mimeTypes = files.map(f => f.mimetype);
+    const photos = files.map(f => f.buffer);
 
-    apiLogger.info(`Generating description from ${images.length} images for ${propertyType} in ${language}`);
+    apiLogger.info(`Generating description from ${photos.length} images for ${propertyType} in ${language}`);
 
-    const result = await geminiService.generateDescriptionFromImages(
-      images,
-      mimeTypes,
-      language,
-      propertyType,
-      location
-    );
+    const result = await analyseListingPhotos({ photos, propertyType, language, location });
 
     res.json(result);
   } catch (error) {
@@ -148,8 +143,8 @@ export const generateDescription = async (req: Request, res: Response): Promise<
  */
 export const calculateDistances = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!isApiKeyConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. GOOGLE_AI_API_KEY is not configured.' });
+    if (!isClaudeConfigured()) {
+      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
       return;
     }
 
@@ -167,7 +162,7 @@ export const calculateDistances = async (req: Request, res: Response): Promise<v
 
     apiLogger.info(`Calculating distances for ${address}, ${city}, ${country}`);
 
-    const result = await geminiService.calculatePropertyDistances(address, city, country, lat, lng);
+    const result = await estimateDistances({ lat, lng, address, city, country });
 
     res.json(result);
   } catch (error) {
