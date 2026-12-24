@@ -4,7 +4,7 @@
  * to prevent ReDoS attacks via user-supplied search strings.
  */
 
-import { escapeRegex } from '../utils/escapeRegex';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 
 describe('escapeRegex', () => {
   it('should escape dots', () => {

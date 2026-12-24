@@ -11,7 +11,7 @@
 import mongoose from 'mongoose';
 import BusinessListing from '../../models/BusinessListing';
 import type { IDevelopment } from '../../models/Development';
-import { encodeId, resolveId } from '../../utils/idObfuscation';
+import { encodeId, resolveId } from '../../shared/utils/idObfuscation';
 import { NotFoundError } from './developmentListingService';
 import { BUILDER_LIMITS as L } from './builderProfile';
 

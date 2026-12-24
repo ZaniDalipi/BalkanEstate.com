@@ -1,7 +1,7 @@
 import type { Application, NextFunction, Request, Response } from 'express';
-import { attachSentryErrorHandler } from '../../lib/sentry';
+import { attachSentryErrorHandler } from '../../infrastructure/monitoring/sentry';
 import { uploadErrorHandler } from '../../middleware/uploadErrors';
-import { serverLogger } from '../../utils/logger';
+import { serverLogger } from '../../infrastructure/logging/logger';
 
 /** Error handlers, after every route. */
 export const registerErrorHandlers = (app: Application): void => {

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import SiteSettings from '../models/SiteSettings';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { clearSiteSettingsCache } from '../utils/emailTemplateRenderer';
 import { uploadImage, deleteImage } from '../services/mediaService';
 

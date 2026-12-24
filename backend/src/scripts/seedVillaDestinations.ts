@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
 import VillaDestination from '../models/VillaDestination';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 import { DEFAULT_VILLA_DESTINATIONS } from '../data/defaultVillaDestinations';
 
 const log = scriptLogger.child('SeedVillaDestinations');

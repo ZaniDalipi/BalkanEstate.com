@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
 import SavedSearch from '../../../models/SavedSearch';
 import type { IUser } from '../../../models/User';
-import { apiLogger } from '../../../utils/logger';
-import { encodeId } from '../../../utils/idObfuscation';
-import { pagingOf } from '../../../utils/paging';
-import { getObjectIdParam } from '../../../utils/validateParams';
+import { apiLogger } from '../../../infrastructure/logging/logger';
+import { encodeId } from '../../../shared/utils/idObfuscation';
+import { pagingOf } from '../../../shared/utils/paging';
+import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { listListings } from '../../properties';
 import { inBatches } from '../application/inBatches';
 import { countMatches, queryOf } from '../application/matchSavedSearch';

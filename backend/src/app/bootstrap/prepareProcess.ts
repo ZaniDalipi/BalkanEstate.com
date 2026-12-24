@@ -7,11 +7,11 @@
  */
 import '../../config/loadEnv';
 import dotenv from 'dotenv';
-import { describeMediaStorage } from '../../config/r2';
-import { initSentry } from '../../lib/sentry';
+import { describeMediaStorage } from '../../infrastructure/storage/r2';
+import { initSentry } from '../../infrastructure/monitoring/sentry';
 import { validateEnvironment } from '../../middleware/security';
-import { serverLogger } from '../../utils/logger';
-import { initializeKeyPair } from '../../utils/payloadEncryption';
+import { serverLogger } from '../../infrastructure/logging/logger';
+import { initializeKeyPair } from '../../infrastructure/security/payloadEncryption';
 
 const envFile = process.env.NODE_ENV === 'production'
   ? '.env.production'

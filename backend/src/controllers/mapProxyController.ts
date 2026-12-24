@@ -6,7 +6,7 @@
  */
 
 import { Request, Response } from 'express';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 const OWM_API_KEY = process.env.OWM_API_KEY || '';
 const FIRMS_MAP_KEY = process.env.FIRMS_MAP_KEY || '';

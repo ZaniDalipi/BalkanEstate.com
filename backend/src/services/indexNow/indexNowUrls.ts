@@ -4,8 +4,8 @@
  * it feeds. Pure, so it is tested without a database or network.
  */
 import { SUPPORTED_LANG_CODES } from '../../config/ogConstants';
-import { canonicalCity } from '../listingAttributes/location';
-import { countryByStoredName, isPlaceSlug, marketPagePath, placeSlug, type MarketDeal } from '../marketPages/marketPlaces';
+import { canonicalCity } from '../../shared/places/location';
+import { countryByStoredName, isPlaceSlug, marketPagePath, placeSlug, type MarketDeal } from '../../shared/places/marketPlaces';
 
 export interface ChangedListing {
   /** The encoded id the site uses in URLs. */

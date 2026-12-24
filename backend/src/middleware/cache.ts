@@ -7,7 +7,7 @@
 
 import crypto from 'crypto';
 import { Request, Response, NextFunction } from 'express';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // ── Cache Store Interface ─────────────────────────────────────────
 

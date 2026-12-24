@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import path from 'path';
 import fs from 'fs';
-import { mediaLogger } from '../utils/logger';
+import { mediaLogger } from '../infrastructure/logging/logger';
 
 /**
  * Watermark Service - Applies agency logo + BalkanEstate branding to property photos

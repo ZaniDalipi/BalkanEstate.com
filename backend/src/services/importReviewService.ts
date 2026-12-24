@@ -19,9 +19,9 @@ import {
 } from './importReviewFields';
 import { emitPropertyCreated, emitPropertyUpdated } from '../sockets/propertySocket';
 import { invalidateCache } from '../middleware/cache';
-import { encodeId } from '../utils/idObfuscation';
-import { cronLogger } from '../utils/logger';
-import { typeSafeUpdate } from '../config/typeAttributes';
+import { encodeId } from '../shared/utils/idObfuscation';
+import { cronLogger } from '../infrastructure/logging/logger';
+import { typeSafeUpdate } from '../shared/listing/typeAttributes';
 
 /**
  * Review queue for listings fetched from user-owned external feeds.

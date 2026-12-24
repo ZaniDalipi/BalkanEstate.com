@@ -5,7 +5,7 @@
  * is not hammered by everyone panning the map.
  */
 
-import { createPromiseCache } from '../../utils/promiseCache';
+import { createPromiseCache } from '../../shared/utils/promiseCache';
 import type { TileId } from '../surroundings/tileMath';
 import { featuresInTile, TilesUnavailableError } from '../surroundings/vectorTileClient';
 import { tileFeaturesToPois, type Poi } from './poiTile';

@@ -14,10 +14,10 @@
  */
 
 import axios from 'axios';
-import { apiLogger } from '../utils/logger';
-import { createPromiseCache } from '../utils/promiseCache';
-import { describeHttpError } from '../utils/describeHttpError';
-import { readStored, writeStored } from '../utils/storedCache';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { createPromiseCache } from '../shared/utils/promiseCache';
+import { describeHttpError } from '../infrastructure/http/describeHttpError';
+import { readStored, writeStored } from '../infrastructure/cache/storedCache';
 
 export type Season = 'summer' | 'winter';
 

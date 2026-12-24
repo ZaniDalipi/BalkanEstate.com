@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import Agency, { IAgency } from '../models/Agency';
 import Agent from '../models/Agent';
 import User from '../models/User';
-import { agencyLogger } from '../utils/logger';
+import { agencyLogger } from '../infrastructure/logging/logger';
 
 /**
  * Sync an agent's attributes (languages, serviceAreas, specializations, certifications)

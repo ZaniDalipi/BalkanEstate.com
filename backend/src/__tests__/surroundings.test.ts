@@ -18,10 +18,10 @@ import { getPropertySurroundings } from '../controllers/propertyController';
 import { kindOf, polylineDistance, toSources, type NoiseSource } from '../services/surroundings/osmSources';
 import { addLevels, bandFor, estimateNoise, estimateTraffic, levelAt } from '../services/surroundings/noiseModel';
 import { buildOverpassQuery, clearSurroundingsCache, getSurroundings, getSurroundingsWithin } from '../services/surroundings/surroundingsService';
-import { describeHttpError } from '../utils/describeHttpError';
+import { describeHttpError } from '../infrastructure/http/describeHttpError';
 import { AxiosError } from 'axios';
-import { createPromiseCache } from '../utils/promiseCache';
-import { hasUsableLocation } from '../utils/coordinates';
+import { createPromiseCache } from '../shared/utils/promiseCache';
+import { hasUsableLocation } from '../shared/utils/coordinates';
 
 // Korçë centre; 0.001° of latitude is ~111 m
 const HOME = { lat: 40.618, lng: 20.78 };

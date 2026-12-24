@@ -1,10 +1,10 @@
-import { isR2Enabled } from '../config/r2';
+import { isR2Enabled } from '../infrastructure/storage/r2';
 import MediaAsset from '../models/MediaAsset';
-import { CITY_CONVENTION_FOLDER } from '../config/mediaVariants';
+import { CITY_CONVENTION_FOLDER } from '../shared/media/mediaVariants';
 import { storedUrlFor } from './media/r2MediaStore';
 import CityMarketData from '../models/CityMarketData';
 import CityShowcase from '../models/CityShowcase';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 /**
  * Brings the cities already in the database into the home-page gallery.

@@ -8,7 +8,7 @@
 import webpush from 'web-push';
 import PushSubscription, { IPushSubscription } from '../models/PushSubscription';
 import { INotification, NotificationPriority } from '../models/Notification';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // ============================================================================
 // VAPID Configuration

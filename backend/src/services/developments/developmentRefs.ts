@@ -10,8 +10,8 @@
  * development A from creating a unit inside development B's building.
  */
 import mongoose from 'mongoose';
-import { resolveId } from '../../utils/idObfuscation';
-import { isValidObjectId } from '../../utils/validateParams';
+import { resolveId } from '../../shared/utils/idObfuscation';
+import { isValidObjectId } from '../../shared/utils/validateParams';
 import { ValidationError } from './developmentService';
 import { NotFoundError } from './developmentListingService';
 

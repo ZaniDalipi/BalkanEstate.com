@@ -2,7 +2,7 @@ import type { Server as HttpServer } from 'http';
 import mongoose from 'mongoose';
 import { getTasks } from 'node-cron';
 import type { Server as SocketServer } from 'socket.io';
-import { serverLogger } from '../../utils/logger';
+import { serverLogger } from '../../infrastructure/logging/logger';
 
 /** Longer than a normal request, shorter than Docker's or Render's kill delay. */
 const FORCE_EXIT_MS = 9_000;

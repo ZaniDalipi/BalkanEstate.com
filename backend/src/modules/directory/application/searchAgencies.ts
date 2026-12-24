@@ -9,7 +9,7 @@ import Agency, { type IAgency } from '../../../models/Agency';
 import Property from '../../../models/Property';
 import { placeSpellings } from '../../valuation';
 import { compareAgencies, isAgencySort, type AgencyRow } from '../domain/agencyOrder';
-import { textPattern } from '../domain/textPattern';
+import { textPattern } from '../../../shared/utils/textPattern';
 
 const SEARCHED = ['name', 'city', 'country', 'address', 'description', 'specialties', 'specializations', 'type'];
 

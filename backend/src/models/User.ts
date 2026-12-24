@@ -1,7 +1,7 @@
 import mongoose, { Document, Schema } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import { encryptionPlugin } from '../utils/fieldEncryption';
+import { encryptionPlugin } from '../infrastructure/security/fieldEncryption';
 import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
 
 /**

@@ -28,7 +28,7 @@ import DevelopmentMembership from '../../models/DevelopmentMembership';
 import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
 import Property from '../../models/Property';
 import User from '../../models/User';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeId } from '../../shared/utils/idObfuscation';
 import { generateAccessToken } from '../../utils/jwt';
 import { createMockUser } from '../setup';
 

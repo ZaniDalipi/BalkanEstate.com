@@ -3,10 +3,10 @@
 import type { PipelineStage } from 'mongoose';
 import Agent from '../../../models/Agent';
 import User from '../../../models/User';
-import { pagingOf } from '../../../utils/paging';
+import { pagingOf } from '../../../shared/utils/paging';
 import { placeSpellings } from '../../valuation';
 import { agentConditions, agentSort, searchedFields } from '../domain/agentConditions';
-import { textPattern } from '../domain/textPattern';
+import { textPattern } from '../../../shared/utils/textPattern';
 
 /** Alphabetical as people read it: "Žana" next to "Zana", whatever the case. */
 const READING_ORDER = { locale: 'en', strength: 1 } as const;

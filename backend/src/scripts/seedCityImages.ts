@@ -18,8 +18,8 @@ import '../config/loadEnv';
 import mongoose from 'mongoose';
 import sharp from 'sharp';
 import axios from 'axios';
-import { isR2Enabled } from '../config/r2';
-import { CITY_CONVENTION_FOLDER } from '../config/mediaVariants';
+import { isR2Enabled } from '../infrastructure/storage/r2';
+import { CITY_CONVENTION_FOLDER } from '../shared/media/mediaVariants';
 import MediaAsset from '../models/MediaAsset';
 import { storeImage } from '../services/media/r2MediaStore';
 

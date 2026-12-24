@@ -1,7 +1,7 @@
 import { Server, Socket } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import Conversation from '../models/Conversation';
-import { resolveId, encodeId } from '../utils/idObfuscation';
+import { resolveId, encodeId } from '../shared/utils/idObfuscation';
 
 const isProduction = process.env.NODE_ENV === 'production';
 

@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
-import { dbLogger } from '../utils/logger';
-import { encodeId } from '../utils/idObfuscation';
+import { dbLogger } from '../logging/logger';
+import { encodeId } from '../../shared/utils/idObfuscation';
 
 // Global Mongoose toJSON transform:
 // 1. Strips internal __v field

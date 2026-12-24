@@ -11,10 +11,10 @@ import {
   emitPropertyUpdated,
   emitListingIngestProgress,
 } from '../sockets/propertySocket';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 import type { RawListing } from './listingAdapters/types';
-import { isJobCancelled, throwIfCancelled } from './jobCancellation';
-import { typeSafeUpdate } from '../config/typeAttributes';
+import { isJobCancelled, throwIfCancelled } from '../infrastructure/jobs/jobCancellation';
+import { typeSafeUpdate } from '../shared/listing/typeAttributes';
 
 export interface IngestStats {
   sourceSlug: string;

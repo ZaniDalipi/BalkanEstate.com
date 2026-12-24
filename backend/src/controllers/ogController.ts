@@ -20,9 +20,9 @@ import Article from '../models/Article';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import { resolveOgImage, DEFAULT_OG_IMAGE, type OgImage } from '../utils/ogImage';
-import { resolveId, encodeId } from '../utils/idObfuscation';
-import { isValidObjectId } from '../utils/validateParams';
-import { apiLogger } from '../utils/logger';
+import { resolveId, encodeId } from '../shared/utils/idObfuscation';
+import { isValidObjectId } from '../shared/utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
 import {
   OG_BASE_URL,
   SUPPORTED_LANG_CODES,

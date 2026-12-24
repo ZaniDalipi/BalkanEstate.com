@@ -9,7 +9,7 @@
  *  4. Agencies' free residences follow their subscriptions (agencyNotices).
  */
 import Development from '../../../models/Development';
-import { createLogger } from '../../../utils/logger';
+import { createLogger } from '../../../infrastructure/logging/logger';
 import { runAgencyResidenceUpkeep } from './agencyNotices';
 import { billingFacts, recomputeOwnerBilling } from './residenceBillingService';
 import { reminderDue, residenceAccess, trialWindow } from './residencePlan';

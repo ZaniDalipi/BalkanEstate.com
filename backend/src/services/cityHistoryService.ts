@@ -9,7 +9,7 @@
  */
 
 import axios from 'axios';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import CityMarketData from '../models/CityMarketData';
 import { fredSeriesUrl, getOfficialPriceSource } from '../config/officialPriceSources';
 import { getRecordedQuarters } from './cityPriceQuarterService';

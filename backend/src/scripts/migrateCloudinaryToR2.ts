@@ -42,7 +42,7 @@ import { loadedEnvFiles } from '../config/loadEnv';
 
 import mongoose from 'mongoose';
 import { createHash } from 'crypto';
-import { isR2Enabled, missingR2Vars } from '../config/r2';
+import { isR2Enabled, missingR2Vars } from '../infrastructure/storage/r2';
 import { CITIES, publicId as cityPublicId } from './seedCityImages';
 import MediaAsset from '../models/MediaAsset';
 // Imported for their collection names (classifyReference keys on model names).

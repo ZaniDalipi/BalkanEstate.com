@@ -3,7 +3,7 @@ import Favorite from '../../models/Favorite';
 import Property from '../../models/Property';
 import User from '../../models/User';
 import { createNotificationWithPush } from '../engagementService';
-import { apiLogger } from '../../utils/logger';
+import { apiLogger } from '../../infrastructure/logging/logger';
 import { formatOpenHouseWindow, formatInListingZone } from '../openHouse/openHouseTime';
 import { sendSavedHomeEventEmail } from './listingEventEmails';
 

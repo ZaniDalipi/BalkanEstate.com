@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import Property from '../models/Property';
 import { PUBLIC_STATUSES } from '../modules/properties';
 import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../services/featureMatch';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 /** More than any search page loads at once; the ids are only used to narrow it. */
 const MAX_IDS = 5000;

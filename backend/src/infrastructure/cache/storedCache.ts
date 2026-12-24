@@ -4,8 +4,8 @@
  * so a lookup still works, only uncached.
  */
 import mongoose from 'mongoose';
-import AreaInsightCache from '../models/AreaInsightCache';
-import { apiLogger } from './logger';
+import AreaInsightCache from './AreaInsightCache';
+import { apiLogger } from '../logging/logger';
 
 const dbReady = () => mongoose.connection.readyState === 1;
 

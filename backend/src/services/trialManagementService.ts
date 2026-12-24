@@ -1,7 +1,7 @@
 import User, { IUser } from '../models/User';
 import { sendEmail } from './emailService';
 import { TRIAL_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
-import { subscriptionLogger } from '../utils/logger';
+import { subscriptionLogger } from '../infrastructure/logging/logger';
 
 /**
  * Trial Management Service

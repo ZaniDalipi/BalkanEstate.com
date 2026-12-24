@@ -16,7 +16,7 @@ import crypto from 'crypto';
 import CityMarketData from '../models/CityMarketData';
 import CityMarketSnapshot, { ICityMarketSnapshot } from '../models/CityMarketSnapshot';
 import { getCityMarketDigestConfig } from '../config/cityMarketDigest';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // =============================================================================
 // Types

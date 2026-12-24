@@ -18,7 +18,7 @@ import SavedSearch from '../models/SavedSearch';
 import { sendPropertyAlert, sendPriceDropAlert } from './emailService';
 import { newestMatches } from '../modules/savedSearches';
 import { activityPatternOf, isHotHour } from './userActivity';
-import { emailLogger } from '../utils/logger';
+import { emailLogger } from '../infrastructure/logging/logger';
 
 /**
  * Find matching properties for a user based on their search patterns

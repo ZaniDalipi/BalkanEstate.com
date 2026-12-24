@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
+import { encodeRefsOnJSON } from '../shared/utils/encodeRefsOnJSON';
 import {
   BUILDING_KINDS,
   DEVELOPMENT_CONSTRUCTION_STATUSES,

@@ -5,7 +5,7 @@
 
 import Promotion from '../../models/Promotion';
 import Property from '../../models/Property';
-import { cronLogger } from '../../utils/logger';
+import { cronLogger } from '../../infrastructure/logging/logger';
 
 /**
  * Deactivate expired promotions and update property status

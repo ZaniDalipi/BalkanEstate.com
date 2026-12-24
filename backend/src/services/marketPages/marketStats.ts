@@ -7,7 +7,7 @@
  * Prices are asking prices from live listings, and the page says so.
  */
 import { basisFor, median, normalizePrice, roundMoney } from '../areaPricesService';
-import type { MarketDeal } from './marketPlaces';
+import type { MarketDeal } from '../../shared/places/marketPlaces';
 
 /**
  * Our own listings (not imported, with a description) a page needs before

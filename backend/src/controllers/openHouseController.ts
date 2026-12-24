@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { apiLogger } from '../utils/logger';
-import { resolveId } from '../utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { resolveId } from '../shared/utils/idObfuscation';
 import {
   cancelOpenHouse,
   cancelRsvp,

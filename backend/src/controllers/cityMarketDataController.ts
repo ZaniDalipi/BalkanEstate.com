@@ -9,8 +9,8 @@ import { getCityGeoData } from '../services/geoDataService';
 import { seedCityImages } from '../scripts/seedCityImages';
 import { triggerCityMarketDigest } from '../jobs/cityMarketDigestJob';
 import { previewCityMarketDigest } from '../services/cityMarketDigestService';
-import { apiLogger } from '../utils/logger';
-import { getParam, getPlaceParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getParam, getPlaceParam } from '../shared/utils/validateParams';
 
 /** Admin gate used by the write endpoints in this controller. */
 const isAdmin = (req: Request): boolean =>

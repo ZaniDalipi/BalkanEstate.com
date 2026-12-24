@@ -1,6 +1,6 @@
 import axios from 'axios';
 import * as jwt from 'jsonwebtoken';
-import { paymentLogger } from '../utils/logger';
+import { paymentLogger } from '../infrastructure/logging/logger';
 
 
 /**

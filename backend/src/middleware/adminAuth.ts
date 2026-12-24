@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { IUser } from '../models/User';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // Load allowed IPs from environment variable (comma-separated)
 // Example: ADMIN_ALLOWED_IPS=1.2.3.4,5.6.7.8

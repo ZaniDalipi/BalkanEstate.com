@@ -4,8 +4,8 @@ import User from '../models/User';
 import Agent from '../models/Agent';
 import Property from '../models/Property';
 import Inquiry from '../models/Inquiry';
-import { apiLogger } from '../utils/logger';
-import { resolveId } from '../utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { resolveId } from '../shared/utils/idObfuscation';
 import { uploadImage } from '../services/mediaService';
 import { originalMediaUrl } from '../utils/mediaUrl';
 

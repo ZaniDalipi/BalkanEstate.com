@@ -5,7 +5,7 @@ import Agency from '../models/Agency';
 import Property from '../models/Property';
 import propertyRoutes from '../routes/propertyRoutes';
 import { searchConditions } from '../modules/properties';
-import { encodeId } from '../utils/idObfuscation';
+import { encodeId } from '../shared/utils/idObfuscation';
 
 const app = express().use('/api/properties', propertyRoutes);
 

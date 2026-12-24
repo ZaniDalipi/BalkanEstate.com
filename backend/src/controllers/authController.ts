@@ -17,13 +17,13 @@ import { validatePassword, passwordContainsUserInfo } from '../utils/passwordVal
 import { sendVerificationEmail } from '../services/emailVerificationService';
 import { generateTokenPair } from '../services/refreshTokenService';
 import { loginRateLimiterAccount, resetLoginRateLimit } from '../middleware/rateLimiter';
-import { activityLogger } from '../services/activityLogger';
+import { activityLogger } from '../infrastructure/audit/activityLogger';
 import { notifyAdmins } from '../services/adminNotificationService';
-import { authLogger } from '../utils/logger';
-import { generateSecureAgentId } from '../utils/secureRandom';
+import { authLogger } from '../infrastructure/logging/logger';
+import { generateSecureAgentId } from '../shared/utils/secureRandom';
 import { setRefreshTokenCookie, clearRefreshTokenCookie, getRefreshTokenFromRequest } from '../utils/cookieUtils';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../config/subscriptionConstants';
-import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
+import { buildFrontendRedirectUrl } from '../shared/utils/redirectValidation';
 import { validateLicenseNumber } from '../utils/licenseValidation';
 import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
 

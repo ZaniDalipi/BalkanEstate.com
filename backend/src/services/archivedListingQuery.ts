@@ -1,6 +1,6 @@
 import type { FilterQuery } from 'mongoose';
 import ArchivedListing, { IArchivedListing } from '../models/ArchivedListing';
-import { escapeRegex } from '../utils/escapeRegex';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 
 /** What the admin archive list can be narrowed by. */
 export interface ArchiveListQuery {

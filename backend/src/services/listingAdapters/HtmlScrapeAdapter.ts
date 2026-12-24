@@ -8,7 +8,7 @@ import { discoverSitemapUrls } from './sitemap';
 import type { SelectorMap } from './htmlScrape/selectors';
 import { pMap } from './pMap';
 import { cachedPage } from './cachedPage';
-import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
+import { isJobCancelled, throwIfCancelled } from '../../infrastructure/jobs/jobCancellation';
 import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, RawListing, SourceAdapter } from './types';
 

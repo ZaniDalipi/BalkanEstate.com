@@ -1,10 +1,10 @@
-import connectDB from '../../config/database';
+import connectDB from '../../infrastructure/database/database';
 import { runScoreBackfill } from '../../jobs/scoreBackfillJob';
 import { removeDuplicateCities } from '../../services/cityDuplicateCleanup';
 import { ensureAllFeaturedCitiesExist } from '../../services/cityMarketDataService';
 import { startAutoMediaMigration } from '../../services/media/autoMigration';
-import { initializeDatabase } from '../../utils/initDatabase';
-import { serverLogger } from '../../utils/logger';
+import { initializeDatabase } from './initDatabase';
+import { serverLogger } from '../../infrastructure/logging/logger';
 
 const SCORE_BACKFILL_DELAY_MS = 5000;
 

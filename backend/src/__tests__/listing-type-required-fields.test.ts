@@ -3,7 +3,7 @@ process.env.SKIP_TEST_DB = 'true';
 import Property from '../models/Property';
 import { SUBSCRIPTION_STORES } from '../models/Subscription';
 import Subscription from '../models/Subscription';
-import { TYPE_ATTRIBUTES, attributesForType, normalizeTypeAttributes, MAX_ATTRIBUTE_AREA } from '../config/typeAttributes';
+import { TYPE_ATTRIBUTES, attributesForType, normalizeTypeAttributes, MAX_ATTRIBUTE_AREA } from '../shared/listing/typeAttributes';
 import { ALLOWED_PROPERTY_FIELDS, ALLOWED_UPDATE_FIELDS } from '../controllers/propertyController';
 
 /**

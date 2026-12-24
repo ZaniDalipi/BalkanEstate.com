@@ -3,7 +3,7 @@
  * service (Cloudflare R2). Loaded lazily, as the former handlers did, so the
  * module does not load the storage client until an image is touched.
  */
-import { adminLogger } from '../../../utils/logger';
+import { adminLogger } from '../../../infrastructure/logging/logger';
 
 const media = () => import('../../../services/mediaService');
 

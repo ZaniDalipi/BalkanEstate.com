@@ -9,7 +9,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
 import { updateAllCityMarketData } from '../src/services/cityMarketDataService';
-import { scriptLogger } from '../src/utils/logger';
+import { scriptLogger } from '../src/infrastructure/logging/logger';
 
 // Load environment-specific config
 const env = process.env.NODE_ENV || 'development';

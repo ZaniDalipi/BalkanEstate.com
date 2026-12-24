@@ -6,7 +6,7 @@ import {
   MEDIA_LQIP_FILE,
   widthVariantFile,
   variantWidthsFor,
-} from '../../config/mediaVariants';
+} from '../../shared/media/mediaVariants';
 
 /**
  * Turns an upload into the files stored for a photo (see

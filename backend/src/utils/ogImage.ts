@@ -8,7 +8,7 @@
  */
 
 import { OG_BASE_URL } from '../config/ogConstants';
-import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../config/mediaVariants';
+import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../shared/media/mediaVariants';
 
 export const DEFAULT_OG_IMAGE = `${OG_BASE_URL}/og-image.jpg`;
 

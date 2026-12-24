@@ -4,7 +4,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import { isNonPublicAddress, resolvePublicUrl, SsrfError } from '../utils/ssrfGuard';
+import { isNonPublicAddress, resolvePublicUrl, SsrfError } from '../infrastructure/security/ssrfGuard';
 import { snapProxyWidth, validateProxyRequest } from '../services/imageProxy/imageProxyService';
 import { SizedLru } from '../services/imageProxy/imageProxyCache';
 

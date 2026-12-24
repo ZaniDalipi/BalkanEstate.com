@@ -1,5 +1,5 @@
 import type { IListingSource } from '../models/ListingSource';
-import { createJobStore, type JobRecord } from './backgroundJobs';
+import { createJobStore, type JobRecord } from '../infrastructure/jobs/backgroundJobs';
 import { dequeueImport } from './feedResume/importQueue';
 import { runSource, type IngestProgress, type IngestStats } from './listingIngestService';
 import type { RawListing } from './listingAdapters/types';

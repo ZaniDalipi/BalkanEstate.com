@@ -10,9 +10,9 @@ import ListingSource from '../../models/ListingSource';
 import FeedPageCache from '../../models/FeedPageCache';
 import { remove } from '../../controllers/userListingSourceController';
 import { getPreviewJob, isPreviewRunning, startPreviewJob, previewWithCheckpoint } from '../../services/listingPreviewJobs';
-import { createJobStore } from '../../services/backgroundJobs';
+import { createJobStore } from '../../infrastructure/jobs/backgroundJobs';
 import { walkPages } from '../../services/listingAdapters/pagination/walkPages';
-import { isJobCancelled, JOB_CANCELLED_CODE } from '../../services/jobCancellation';
+import { isJobCancelled, JOB_CANCELLED_CODE } from '../../infrastructure/jobs/jobCancellation';
 import * as previewService from '../../services/listingPreviewService';
 import type { PreviewResult } from '../../services/listingPreviewService';
 

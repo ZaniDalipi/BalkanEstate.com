@@ -14,7 +14,7 @@ import DevelopmentEntrance, { IDevelopmentEntrance } from '../../models/Developm
 import DevelopmentFloor from '../../models/DevelopmentFloor';
 import DevelopmentScene from '../../models/DevelopmentScene';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeId } from '../../shared/utils/idObfuscation';
 import { recordDevelopmentAudit } from './developmentAudit';
 import { requireRefInDevelopment } from './developmentRefs';
 import { applyErrorMeta, type ErrorDetails } from './errorMeta';

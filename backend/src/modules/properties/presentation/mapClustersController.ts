@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { propertyLogger } from '../../../utils/logger';
+import { propertyLogger } from '../../../infrastructure/logging/logger';
 import { mapClusters } from '../application/mapClusters';
 import { askedOf } from './listingQuery';
 

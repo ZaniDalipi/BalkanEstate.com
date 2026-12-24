@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { getElevationGrid, validateGridQuery } from '../services/terrain/elevationGridService';
 import { TerrainUnavailableError } from '../services/terrain/terrainTileStore';
 

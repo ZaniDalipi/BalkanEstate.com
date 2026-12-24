@@ -2,8 +2,8 @@ import { Request, Response } from 'express';
 import { IUser } from '../models/User';
 import engagementService from '../services/engagementService';
 import { NotificationType } from '../models/Notification';
-import { apiLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 
 /**
  * @desc    Get user's notifications

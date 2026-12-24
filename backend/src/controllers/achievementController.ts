@@ -3,9 +3,9 @@ import mongoose from 'mongoose';
 import User, { IUser } from '../models/User';
 import Agency from '../models/Agency';
 import crypto from 'crypto';
-import { apiLogger } from '../utils/logger';
-import { getParam, getObjectIdParam } from '../utils/validateParams';
-import { resolveId } from '../utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getParam, getObjectIdParam } from '../shared/utils/validateParams';
+import { resolveId } from '../shared/utils/idObfuscation';
 
 // Generate unique ID for achievements
 const generateAchievementId = () => {

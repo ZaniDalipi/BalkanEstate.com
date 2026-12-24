@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { getNeighborhoodInsights as getNeighborhoodInsightsFromGemini } from '../services/geminiService';
 import User from '../models/User';
 import Product from '../models/Product';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import {
   FREE_TIER_LIMITS,
   PRO_TIER_LIMITS,

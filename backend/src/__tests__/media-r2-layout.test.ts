@@ -15,7 +15,7 @@ import {
   variantFilesFor,
   withSizeCap,
   sizeCapOf,
-} from '../config/mediaVariants';
+} from '../shared/media/mediaVariants';
 import {
   mediaFolder,
   listingMediaFolder,

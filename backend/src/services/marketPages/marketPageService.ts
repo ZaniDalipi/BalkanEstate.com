@@ -8,8 +8,8 @@
  * figures.
  */
 import Property from '../../models/Property';
-import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../config/typeAttributes';
-import { resolveTotalArea } from '../../config/propertyArea';
+import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../shared/listing/typeAttributes';
+import { resolveTotalArea } from '../../shared/listing/propertyArea';
 import { sanitizeProperty } from '../../utils/responseSanitizer';
 import { INDEXABLE_LISTING_EXPR, INDEXABLE_LISTING_FILTER } from '../../utils/indexableListing';
 import {
@@ -28,7 +28,7 @@ import {
   type MarketCountry,
   type MarketDeal,
   type MarketParams,
-} from './marketPlaces';
+} from '../../shared/places/marketPlaces';
 import { buildMarketStats, isIndexable, type MarketStats, type MarketStatsRow } from './marketStats';
 
 /** Country and city values are matched whatever their case. */

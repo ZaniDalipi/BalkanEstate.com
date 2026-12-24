@@ -13,10 +13,10 @@ import SubscriptionEvent from '../models/SubscriptionEvent';
 import User from '../models/User';
 import Agency from '../models/Agency';
 import Product from '../models/Product';
-import { adminLogger } from '../utils/logger';
+import { adminLogger } from '../infrastructure/logging/logger';
 import { invalidateCache } from '../middleware/cache';
-import { getObjectIdParam } from '../utils/validateParams';
-import { escapeRegex } from '../utils/escapeRegex';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 import { PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { createNotificationWithPush } from '../services/engagementService';
 

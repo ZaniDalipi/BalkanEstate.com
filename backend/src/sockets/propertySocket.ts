@@ -1,7 +1,7 @@
 import { Server } from 'socket.io';
 import mongoose from 'mongoose';
-import { socketLogger } from '../utils/logger';
-import { encodeId } from '../utils/idObfuscation';
+import { socketLogger } from '../infrastructure/logging/logger';
+import { encodeId } from '../shared/utils/idObfuscation';
 
 // Store the io instance for emitting from controllers
 let ioInstance: Server | null = null;

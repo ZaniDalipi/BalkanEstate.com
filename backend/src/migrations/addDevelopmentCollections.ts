@@ -9,7 +9,7 @@ import DevelopmentClaim from '../models/DevelopmentClaim';
 import DevelopmentScene from '../models/DevelopmentScene';
 import DevelopmentAuditLog from '../models/DevelopmentAuditLog';
 import Property from '../models/Property';
-import { logger } from '../utils/logger';
+import { logger } from '../infrastructure/logging/logger';
 
 /**
  * Migration: Developments / Residences foundation.

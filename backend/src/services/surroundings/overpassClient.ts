@@ -10,8 +10,8 @@
  */
 
 import axios from 'axios';
-import { apiLogger } from '../../utils/logger';
-import { describeHttpError } from '../../utils/describeHttpError';
+import { apiLogger } from '../../infrastructure/logging/logger';
+import { describeHttpError } from '../../infrastructure/http/describeHttpError';
 
 export const DEFAULT_OVERPASS_URLS = [
   'https://overpass-api.de/api/interpreter',

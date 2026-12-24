@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
+import { encodeRefsOnJSON } from '../shared/utils/encodeRefsOnJSON';
 
 /**
  * A buyer following a development, with their alert preferences and optional

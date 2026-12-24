@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // Allowed WMS base URLs to prevent open proxy abuse
 const ALLOWED_WMS_HOSTS = new Set([

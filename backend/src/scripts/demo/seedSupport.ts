@@ -14,7 +14,7 @@ import DevelopmentMembership from '../../models/DevelopmentMembership';
 import DevelopmentScene from '../../models/DevelopmentScene';
 import DevelopmentFollow from '../../models/DevelopmentFollow';
 import Property from '../../models/Property';
-import { scriptLogger as log } from '../../utils/logger';
+import { scriptLogger as log } from '../../infrastructure/logging/logger';
 
 export type Oid = mongoose.Types.ObjectId;
 export type Point = [number, number];

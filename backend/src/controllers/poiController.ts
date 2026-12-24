@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { getTilePois, PoisUnavailableError } from '../services/pois/poiService';
 import { parsePoiTile } from '../services/pois/poiTile';
 

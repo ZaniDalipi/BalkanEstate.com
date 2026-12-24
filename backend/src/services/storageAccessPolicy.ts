@@ -1,8 +1,8 @@
 import MediaAsset from '../models/MediaAsset';
 import { presignedMasterUrl, storedUrlFor } from './media/r2MediaStore';
-import { getR2Config } from '../config/r2';
+import { getR2Config } from '../infrastructure/storage/r2';
 import FileRecord, { IFileRecord } from '../models/FileRecord';
-import { mediaLogger } from '../utils/logger';
+import { mediaLogger } from '../infrastructure/logging/logger';
 
 /**
  * Storage Access Policy Service

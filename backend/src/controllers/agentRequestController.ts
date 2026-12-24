@@ -4,8 +4,8 @@ import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import emailService from '../services/emailService';
 import { geocodeFreeformLocation, calculateDistanceKm } from '../services/geocodingService';
-import { apiLogger } from '../utils/logger';
-import { getParam, getObjectIdParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getParam, getObjectIdParam } from '../shared/utils/validateParams';
 
 const SEARCH_RADIUS_KM = 25; // 20-25 km radius for finding nearby agents
 

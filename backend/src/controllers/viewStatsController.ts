@@ -7,9 +7,9 @@ import Agency from '../models/Agency';
 import { IUser } from '../models/User';
 import { incrementViewCount } from '../utils/statsUpdater';
 import { checkViewMilestone } from '../services/engagementService';
-import { apiLogger } from '../utils/logger';
-import { isValidObjectId, getParam, getObjectIdParam } from '../utils/validateParams';
-import { resolveId } from '../utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { isValidObjectId, getParam, getObjectIdParam } from '../shared/utils/validateParams';
+import { resolveId } from '../shared/utils/idObfuscation';
 
 /**
  * Helper function to hash IP address for privacy

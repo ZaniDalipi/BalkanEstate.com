@@ -1,4 +1,4 @@
-import { escapeRegex } from '../../utils/escapeRegex';
+import { escapeRegex } from '../../shared/utils/escapeRegex';
 import BusinessListing, { BUSINESS_CATEGORIES } from '../../models/BusinessListing';
 
 export const MAX_CUSTOM_CATEGORY_LENGTH = 100;

@@ -5,11 +5,11 @@ import Development, { IDevelopment } from '../models/Development';
 import DevelopmentMembership from '../models/DevelopmentMembership';
 import DevelopmentClaim from '../models/DevelopmentClaim';
 import Property from '../models/Property';
-import { isValidObjectId } from '../utils/validateParams';
-import { encodeId, resolveId } from '../utils/idObfuscation';
+import { isValidObjectId } from '../shared/utils/validateParams';
+import { encodeId, resolveId } from '../shared/utils/idObfuscation';
 import DevelopmentUnit from '../models/DevelopmentUnit';
 import DevelopmentBuilding from '../models/DevelopmentBuilding';
-import { createLogger } from '../utils/logger';
+import { createLogger } from '../infrastructure/logging/logger';
 import { roleHasPermission, type DevelopmentRole } from '../config/developments';
 import { sendServiceError } from './developmentController';
 import {

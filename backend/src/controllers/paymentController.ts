@@ -10,7 +10,7 @@ import SubscriptionEvent from '../models/SubscriptionEvent';
 import { processSubscriptionPayment } from '../services/subscriptionPaymentService';
 import { paymentProviderFactory } from '../services/paymentProviderFactory';
 import emailService from '../services/emailService';
-import { paymentLogger } from '../utils/logger';
+import { paymentLogger } from '../infrastructure/logging/logger';
 
 // Stripe is not used - Paddle and PaySera are the active payment providers
 // Keeping Stripe initialization for legacy webhook handling only

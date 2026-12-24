@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import SavedSearch, { type ISavedSearch } from '../models/SavedSearch';
 import { IUser } from '../models/User';
-import { apiLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 import { MAX_NAME, publicSavedSearch, readNewSavedSearch, seenWith } from '../modules/savedSearches';
 
 /** A saved search as the client gets it. */

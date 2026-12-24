@@ -4,7 +4,7 @@ import SubscriptionEvent from '../models/SubscriptionEvent';
 import User from '../models/User';
 import Property from '../models/Property';
 import Inquiry from '../models/Inquiry';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // Simple user agent parser (no external dependency)
 const parseUserAgent = (ua: string) => {

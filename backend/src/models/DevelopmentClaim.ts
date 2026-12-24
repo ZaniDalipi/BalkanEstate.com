@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
+import { encodeRefsOnJSON } from '../shared/utils/encodeRefsOnJSON';
 import { CLAIM_STATUSES, type ClaimStatus } from '../config/developments';
 
 /**

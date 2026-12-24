@@ -1,5 +1,5 @@
 import mongoose, { ClientSession } from 'mongoose';
-import { logger } from './logger';
+import { logger } from '../logging/logger';
 
 /**
  * Run a multi-document mutation inside a transaction when the connected

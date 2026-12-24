@@ -4,7 +4,7 @@ import Subscription from '../models/Subscription';
 import SubscriptionEvent from '../models/SubscriptionEvent';
 import PaymentRecord from '../models/PaymentRecord';
 import Product from '../models/Product';
-import { paymentLogger } from '../utils/logger';
+import { paymentLogger } from '../infrastructure/logging/logger';
 
 /**
  * App Store Server Notifications v2 webhook handler

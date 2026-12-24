@@ -13,7 +13,7 @@ import DevelopmentMembership from '../../../models/DevelopmentMembership';
 import { createDevelopment } from '../../../services/developments/developmentService';
 import { setResidenceStatus } from '../../../services/developments/billing/residenceBillingService';
 import { createBuilding, createFloor, createUnit } from '../../../services/developments/developmentInventoryService';
-import { encodeId } from '../../../utils/idObfuscation';
+import { encodeId } from '../../../shared/utils/idObfuscation';
 import { createMockUser } from '../../setup';
 import type { DevelopmentRole } from '../../../config/developments';
 

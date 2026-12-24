@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
 import SystemSettings from '../models/SystemSettings';
 import type { IUser } from '../models/User';
-import { adminLogger } from '../utils/logger';
+import { adminLogger } from '../infrastructure/logging/logger';
 import { MAX_ADMIN_ALERT_EMAILS, validateAdminEmailList } from '../utils/adminAlert';
 import { adminAlertSettings, sendTestAdminAlert } from '../services/adminNotificationService';
-import { activityLogger } from '../services/activityLogger';
+import { activityLogger } from '../infrastructure/audit/activityLogger';
 
 const isSuperAdmin = (req: Request) => (req.user as IUser | undefined)?.role === 'super_admin';
 

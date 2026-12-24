@@ -28,7 +28,7 @@ import {
   MEDIA_MASTER_FILE,
   MEDIA_LQIP_FILE,
   CITY_CONVENTION_FOLDER,
-} from '../../../backend/src/config/mediaVariants';
+} from '../../../backend/src/shared/media/mediaVariants';
 import {
   cloudinaryPresetUrl,
   cloudinaryCityImageUrl,

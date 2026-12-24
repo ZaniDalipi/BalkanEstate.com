@@ -9,8 +9,8 @@
  * where a source failed is retried after a day.
  */
 
-import { apiLogger } from '../utils/logger';
-import { createPromiseCache } from '../utils/promiseCache';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { createPromiseCache } from '../shared/utils/promiseCache';
 import NeighbourhoodFacts from '../models/NeighbourhoodFacts';
 import { getCityGeoData } from './geoDataService';
 import type { GeoJSONFeature } from './neighbourhoods/overpassToGeoJSON';

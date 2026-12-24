@@ -8,8 +8,8 @@ import Agency from '../models/Agency';
 import PromotionCoupon from '../models/PromotionCoupon';
 import { sendAgentRegistrationCouponsEmail, sendEnterpriseWelcomeEmail, sendSubscriptionInvoice, sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionExpired, sendSubscriptionExpiringSoon, sendRenewalReminderEmail } from './emailService';
 import { createNotificationWithPush } from './engagementService';
-import { generateSecureRandomString } from '../utils/secureRandom';
-import { paymentLogger } from '../utils/logger';
+import { generateSecureRandomString } from '../shared/utils/secureRandom';
+import { paymentLogger } from '../infrastructure/logging/logger';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../config/subscriptionConstants';
 
 const isProduction = process.env.NODE_ENV === 'production';

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { decryptRequestBody } from '../utils/payloadEncryption';
+import { decryptRequestBody } from '../infrastructure/security/payloadEncryption';
 
 /**
  * Middleware that decrypts encrypted fields in request body.

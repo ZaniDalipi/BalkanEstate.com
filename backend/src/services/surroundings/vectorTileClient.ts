@@ -12,9 +12,9 @@
 import axios from 'axios';
 import Pbf from 'pbf';
 import { VectorTile } from '@mapbox/vector-tile';
-import { createPromiseCache } from '../../utils/promiseCache';
-import { describeHttpError } from '../../utils/describeHttpError';
-import { apiLogger } from '../../utils/logger';
+import { createPromiseCache } from '../../shared/utils/promiseCache';
+import { describeHttpError } from '../../infrastructure/http/describeHttpError';
+import { apiLogger } from '../../infrastructure/logging/logger';
 import { tilesCovering, type TileId } from './tileMath';
 import { TILE_RADII, type TileFeature } from './tileSources';
 

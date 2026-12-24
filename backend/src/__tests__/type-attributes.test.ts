@@ -9,7 +9,7 @@ import {
   TYPE_ATTRIBUTES,
   attributesForType,
   normalizeTypeAttributes,
-} from '../config/typeAttributes';
+} from '../shared/listing/typeAttributes';
 
 describe('what may be stored for each type', () => {
   it('stores no bedrooms on a parking space — not a zero, no field at all', () => {

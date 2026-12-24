@@ -1,4 +1,4 @@
-import { withHttps } from '../../utils/withHttps';
+import { withHttps } from '../../shared/utils/withHttps';
 import { parseAuction } from '../../services/auction/auctionRules';
 
 describe('withHttps', () => {

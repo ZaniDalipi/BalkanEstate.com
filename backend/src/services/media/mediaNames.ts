@@ -1,4 +1,4 @@
-import { mediaLogger } from '../../utils/logger';
+import { mediaLogger } from '../../infrastructure/logging/logger';
 import type { MediaKeyContext } from './mediaKeys';
 
 /**

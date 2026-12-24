@@ -19,10 +19,9 @@ import {
   getPropertySurroundings,
 } from '../controllers/propertyController';
 import { optionalAuth, protect } from '../middleware/auth';
-import { visibleListing } from '../modules/properties';
-import { getMapClusters, getProperties, listingQuery } from '../modules/properties';
+import { visibleListing, getMapClusters, getProperties, listingQuery } from '../modules/properties';
 import { getFeatureMatches } from '../controllers/featureMatchController';
-import { upload } from '../utils/upload';
+import { upload } from '../middleware/upload';
 import { mutationRateLimiter } from '../middleware/security';
 import { validatePropertyId } from '../middleware/propertyValidation';
 import { withUploadErrors } from '../middleware/uploadErrors';

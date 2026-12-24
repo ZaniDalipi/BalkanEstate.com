@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { mediaLogger } from '../utils/logger';
+import { mediaLogger } from '../infrastructure/logging/logger';
 import {
   getProxiedImage,
   ImageProxyError,

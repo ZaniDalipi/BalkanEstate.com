@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import DiscountCode from '../models/DiscountCode';
 import User, { IUser } from '../models/User';
-import { generateSecureRandomString } from '../utils/secureRandom';
-import { apiLogger } from '../utils/logger';
+import { generateSecureRandomString } from '../shared/utils/secureRandom';
+import { apiLogger } from '../infrastructure/logging/logger';
 import listingLimitService from '../services/listingLimitService';
 
 /**

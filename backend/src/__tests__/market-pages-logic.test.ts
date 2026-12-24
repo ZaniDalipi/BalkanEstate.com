@@ -13,7 +13,7 @@ import {
   marketPagePath,
   parseMarketParams,
   placeSlug,
-} from '../services/marketPages/marketPlaces';
+} from '../shared/places/marketPlaces';
 import {
   MIN_INDEXABLE_LISTINGS,
   askingPrice,

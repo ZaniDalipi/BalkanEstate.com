@@ -6,8 +6,8 @@ import Product from '../models/Product';
 import User from '../models/User';
 import { getGooglePlayService } from '../services/googlePlayService';
 import { getAppStoreService } from '../services/appStoreService';
-import { subscriptionLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { subscriptionLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 
 /**
  * @desc    Create a new subscription (web purchases)

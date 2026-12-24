@@ -13,7 +13,7 @@ import DevelopmentUnit from '../../models/DevelopmentUnit';
 import Inquiry from '../../models/Inquiry';
 import Property from '../../models/Property';
 import User from '../../models/User';
-import { createLogger } from '../../utils/logger';
+import { createLogger } from '../../infrastructure/logging/logger';
 import { ValidationError } from './developmentService';
 import { NotFoundError } from './developmentListingService';
 import { toObjectId } from './developmentRefs';

@@ -2,8 +2,8 @@ import { Request, Response } from 'express';
 import AdBanner, { AD_PLACEMENTS, AD_PAGES, AdPage, AdPlacement } from '../models/AdBanner';
 import { IUser } from '../models/User';
 import { uploadImage, deleteImage } from '../services/mediaService';
-import { getObjectIdParam } from '../utils/validateParams';
-import { encodeId } from '../utils/idObfuscation';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { encodeId } from '../shared/utils/idObfuscation';
 
 /** Transform lean document → obfuscated id, strip internals. */
 const transformLean = (doc: any) => {

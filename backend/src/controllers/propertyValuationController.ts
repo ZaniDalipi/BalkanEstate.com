@@ -5,9 +5,9 @@ import {
   getValuationById,
   getCityValuationStats,
 } from '../services/propertyValuationService';
-import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
-import { apiLogger } from '../utils/logger';
-import { getObjectIdParam, getParam } from '../utils/validateParams';
+import { isPropertyType, PROPERTY_TYPES_LABEL } from '../shared/listing/propertyTypes';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam, getParam } from '../shared/utils/validateParams';
 
 /**
  * @desc    Create a new property valuation

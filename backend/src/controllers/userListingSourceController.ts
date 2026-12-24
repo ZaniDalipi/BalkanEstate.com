@@ -18,7 +18,7 @@ import {
   type DetectResult,
 } from '../services/listingDetectorService';
 import { feedCoverage } from '../services/listingAttributes/feedCoverage';
-import { resolveId } from '../utils/idObfuscation';
+import { resolveId } from '../shared/utils/idObfuscation';
 import { parseListingLimit } from '../utils/listingFetchLimit';
 import { feedConfigOrRespond } from '../middleware/feedConfigValidation';
 import type { RawListing } from '../services/listingAdapters/types';

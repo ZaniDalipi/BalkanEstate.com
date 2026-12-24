@@ -49,7 +49,7 @@ import emailService, {
 } from './emailService';
 import { getCityMarketDigestConfig } from '../config/cityMarketDigest';
 import { CITY_MARKET_DIGEST_EMAIL_TYPE } from './emailTypes';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 // =============================================================================
 // Types

@@ -5,7 +5,7 @@
  * pure enough to test without a database.
  */
 
-jest.mock('../config/r2', () => ({ isR2Enabled: () => true }));
+jest.mock('../infrastructure/storage/r2', () => ({ isR2Enabled: () => true }));
 jest.mock('../services/media/r2MediaStore', () => ({
   storedUrlFor: (key: string) => `https://media.example.com/${key}/original.jpg`,
 }));

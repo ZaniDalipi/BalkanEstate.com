@@ -5,7 +5,7 @@
  */
 import Agency from '../../../models/Agency';
 import Development from '../../../models/Development';
-import { createLogger } from '../../../utils/logger';
+import { createLogger } from '../../../infrastructure/logging/logger';
 import { agencySubscribed } from './agencyYear';
 import { recomputeAgencyResidences } from './residenceBillingService';
 import { sendResidenceNotice, type ResidenceNoticeKey } from './residenceNotices';

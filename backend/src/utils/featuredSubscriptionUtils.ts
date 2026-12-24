@@ -3,7 +3,7 @@ import AgencyFeaturedSubscription, {
   FeaturedSubscriptionInterval,
 } from '../models/AgencyFeaturedSubscription';
 import Agency from '../models/Agency';
-import { subscriptionLogger } from './logger';
+import { subscriptionLogger } from '../infrastructure/logging/logger';
 
 /**
  * Single source of truth for featured-agency subscription intervals.

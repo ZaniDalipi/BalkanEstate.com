@@ -1,5 +1,5 @@
 import EmailConfig from '../models/EmailConfig';
-import { dbLogger } from '../utils/logger';
+import { dbLogger } from '../infrastructure/logging/logger';
 
 // Default email configurations for all email types in the system
 export const defaultEmailConfigs = [

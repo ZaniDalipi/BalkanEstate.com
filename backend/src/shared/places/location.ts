@@ -1,4 +1,4 @@
-import { CITY_SLUG_MAP, COUNTRY_SLUG_MAP } from '../locationLookup';
+import { CITY_SLUG_MAP, COUNTRY_SLUG_MAP } from './locationLookup';
 
 /**
  * Location helpers for imported listings: recognise a known city or country

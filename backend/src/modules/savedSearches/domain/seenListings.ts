@@ -1,4 +1,4 @@
-import { resolveId } from '../../../utils/idObfuscation';
+import { resolveId } from '../../../shared/utils/idObfuscation';
 
 /** More than anyone opens; the oldest go first. */
 const MAX_SEEN = 5000;

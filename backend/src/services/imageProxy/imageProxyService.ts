@@ -2,8 +2,8 @@ import http from 'http';
 import https from 'https';
 import axios from 'axios';
 import sharp from 'sharp';
-import { mediaLogger } from '../../utils/logger';
-import { resolvePublicUrl, SsrfError } from '../../utils/ssrfGuard';
+import { mediaLogger } from '../../infrastructure/logging/logger';
+import { resolvePublicUrl, SsrfError } from '../../infrastructure/security/ssrfGuard';
 import { ImageProxyCache } from './imageProxyCache';
 
 /**

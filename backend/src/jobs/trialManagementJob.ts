@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { processTrialManagement } from '../services/trialManagementService';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 /**
  * Trial Management Cron Job

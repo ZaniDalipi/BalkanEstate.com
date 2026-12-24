@@ -11,7 +11,7 @@ import { usableAdapterConfig } from './adapterConfig';
 import type { FetchOptions, PageCache, RawListing, SourceAdapter } from './types';
 import { cachedPage } from './cachedPage';
 import { pagesToRead } from './pagesToRead';
-import { isJobCancelled, throwIfCancelled } from '../jobCancellation';
+import { isJobCancelled, throwIfCancelled } from '../../infrastructure/jobs/jobCancellation';
 
 interface JsonLdAdapterConfig {
   /** Listing-page URLs to crawl, OR an `indexUrl` + `linkSelector` to discover them. */

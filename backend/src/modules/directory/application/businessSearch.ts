@@ -3,7 +3,7 @@
 import type { FilterQuery } from 'mongoose';
 import BusinessListing, { type IBusinessListing } from '../../../models/BusinessListing';
 import { placeSpellings } from '../../valuation';
-import { textPattern } from '../domain/textPattern';
+import { textPattern } from '../../../shared/utils/textPattern';
 
 const SEARCHED = ['name', 'description', 'services', 'customCategory', 'address', 'city', 'country'];
 

@@ -1,4 +1,4 @@
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../logging/logger';
 
 /**
  * Which Gemini models to use, and what to do when Google retires one.

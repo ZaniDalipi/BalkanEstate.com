@@ -1,6 +1,6 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { clockMinutes, isOptionalClockTime, CLOCK_TIME_MESSAGE, MIN_SLOT_MINUTES, MAX_SLOT_MINUTES } from '../utils/clockTime';
-import { PROPERTY_TYPES, type PropertyType } from '../config/propertyTypes';
+import { clockMinutes, isOptionalClockTime, CLOCK_TIME_MESSAGE, MIN_SLOT_MINUTES, MAX_SLOT_MINUTES } from '../shared/utils/clockTime';
+import { PROPERTY_TYPES, type PropertyType } from '../shared/listing/propertyTypes';
 import {
   PARKING_TYPES,
   TYPE_ATTRIBUTES,
@@ -8,10 +8,10 @@ import {
   normalizeTypeAttributes,
   type ParkingType,
   type TypeAttribute,
-} from '../config/typeAttributes';
-import { resolveTotalArea } from '../config/propertyArea';
-import { MAX_SPACE_ITEM_AREA, MAX_SPACE_NAME_LENGTH, SPACE_ITEM_KINDS, spaceItemsForType, type SpaceItem } from '../services/listingAttributes/spaceItems';
-import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../config/propertyImageTags';
+} from '../shared/listing/typeAttributes';
+import { resolveTotalArea } from '../shared/listing/propertyArea';
+import { MAX_SPACE_ITEM_AREA, MAX_SPACE_NAME_LENGTH, SPACE_ITEM_KINDS, spaceItemsForType, type SpaceItem } from '../shared/listing/spaceItems';
+import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../shared/listing/propertyImageTags';
 import {
   CONSTRUCTION_STATUSES,
   ConstructionStatus,

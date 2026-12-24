@@ -5,7 +5,7 @@
  * category, cover) live in `../domain`.
  */
 import axios from 'axios';
-import { cronLogger as logger } from '../../../utils/logger';
+import { cronLogger as logger } from '../../../infrastructure/logging/logger';
 import type { NewsSource } from '../domain/newsRules';
 
 /** Google News RSS queries per country. */

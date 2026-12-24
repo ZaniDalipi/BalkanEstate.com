@@ -12,12 +12,12 @@ jest.mock('../../../middleware/auth', () => {
 });
 
 // Sets the ids clients see.
-import '../../../config/database';
+import '../../../infrastructure/database/database';
 import Property from '../../../models/Property';
 import SavedSearch from '../../../models/SavedSearch';
 import { xssSanitizer } from '../../../middleware/security';
 import savedSearchRoutes from '../../../routes/savedSearchRoutes';
-import { encodeId } from '../../../utils/idObfuscation';
+import { encodeId } from '../../../shared/utils/idObfuscation';
 import { listListings } from '../../properties';
 import { matchesAmong } from '../index';
 

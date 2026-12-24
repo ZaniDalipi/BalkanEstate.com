@@ -4,7 +4,7 @@
  * from the former route handlers.
  */
 import Article from '../../../models/Article';
-import { escapeRegex } from '../../../utils/escapeRegex';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import type { Paging, PublicArticleCriteria } from '../domain/articleRules';
 
 /** Author fields shown to readers. */

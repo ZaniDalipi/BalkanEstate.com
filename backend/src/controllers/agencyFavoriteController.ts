@@ -2,9 +2,9 @@ import { Request, Response } from 'express';
 import AgencyFavorite from '../models/AgencyFavorite';
 import Agency from '../models/Agency';
 import { IUser } from '../models/User';
-import { apiLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
-import { resolveId } from '../utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { resolveId } from '../shared/utils/idObfuscation';
 
 // @desc    Get user's favourite agencies
 // @route   GET /api/agency-favorites

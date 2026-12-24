@@ -11,8 +11,8 @@ import Property from '../models/Property';
 import User from '../models/User';
 import emailService from './emailService';
 import { sendPushToUser } from './pushNotificationService';
-import { getSocketInstance } from '../utils/socketInstance';
-import { apiLogger } from '../utils/logger';
+import { getSocketInstance } from '../infrastructure/realtime/socketInstance';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // ============================================================================
 // Configuration & Thresholds

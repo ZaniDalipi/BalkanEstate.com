@@ -4,7 +4,7 @@
  */
 
 import { Request, Response } from 'express';
-import { escapeRegex } from '../../utils/escapeRegex';
+import { escapeRegex } from '../../shared/utils/escapeRegex';
 import Promotion from '../../models/Promotion';
 import User, { IUser } from '../../models/User';
 import Agency from '../../models/Agency';
@@ -16,8 +16,8 @@ import {
   enrichPromotion,
   clearPropertyPromotion,
 } from '../../services/promotion/promotionService';
-import { promotionLogger } from '../../utils/logger';
-import { getObjectIdParam } from '../../utils/validateParams';
+import { promotionLogger } from '../../infrastructure/logging/logger';
+import { getObjectIdParam } from '../../shared/utils/validateParams';
 
 /**
  * @desc    Get available promotion tiers and pricing

@@ -1,7 +1,7 @@
 import User from '../models/User';
 import Property from '../models/Property';
 import Conversation from '../models/Conversation';
-import { apiLogger } from './logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 /**
  * Initialize stats object for a user if it doesn't exist

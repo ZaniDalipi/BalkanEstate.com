@@ -6,7 +6,7 @@
 
 import Promotion from '../../models/Promotion';
 import User from '../../models/User';
-import { cronLogger } from '../../utils/logger';
+import { cronLogger } from '../../infrastructure/logging/logger';
 import {
   getPromotionPrice,
   PromotionTierType,

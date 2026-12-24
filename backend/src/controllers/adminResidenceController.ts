@@ -5,7 +5,7 @@
 import { Request, Response } from 'express';
 import type { IUser } from '../models/User';
 import Development from '../models/Development';
-import { getObjectIdParam } from '../utils/validateParams';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 import { addAgencyExtra, agencyAllowance } from '../services/developments/billing/agencyResidences';
 import { listResidences, setBuildingLimit } from '../services/developments/billing/residenceAdminService';
 import { grant } from '../services/developments/billing/residencePurchaseService';

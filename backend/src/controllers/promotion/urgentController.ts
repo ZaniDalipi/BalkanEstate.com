@@ -10,8 +10,8 @@ import {
   URGENT_MODIFIER,
   verifyPromotionOwnership,
 } from '../../services/promotion/promotionService';
-import { promotionLogger } from '../../utils/logger';
-import { getObjectIdParam } from '../../utils/validateParams';
+import { promotionLogger } from '../../infrastructure/logging/logger';
+import { getObjectIdParam } from '../../shared/utils/validateParams';
 
 /**
  * @desc    Add urgent badge to existing promotion

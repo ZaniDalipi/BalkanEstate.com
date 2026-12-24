@@ -4,8 +4,8 @@ import { IUser } from '../models/User';
 import Property from '../models/Property';
 import Agency from '../models/Agency';
 import DevelopmentUnit from '../models/DevelopmentUnit';
-import { getObjectIdParam, isValidObjectId } from '../utils/validateParams';
-import { resolveId, encodeId } from '../utils/idObfuscation';
+import { getObjectIdParam, isValidObjectId } from '../shared/utils/validateParams';
+import { resolveId, encodeId } from '../shared/utils/idObfuscation';
 import { sendServiceError } from './developmentController';
 
 /**

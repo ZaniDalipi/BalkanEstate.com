@@ -4,7 +4,7 @@ import request from 'supertest';
 import '../../../__tests__/setup';
 import Property from '../../../models/Property';
 import propertyRoutes from '../../../routes/propertyRoutes';
-import { encodeId } from '../../../utils/idObfuscation';
+import { encodeId } from '../../../shared/utils/idObfuscation';
 
 const app = express().use('/api/properties', propertyRoutes);
 const seller = new mongoose.Types.ObjectId();

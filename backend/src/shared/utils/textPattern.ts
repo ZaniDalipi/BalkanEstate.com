@@ -1,6 +1,6 @@
 /** What a visitor typed → a pattern for stored text. */
 
-import { escapeRegex } from '../../../utils/escapeRegex';
+import { escapeRegex } from './escapeRegex';
 
 const MAX_TEXT = 100;
 

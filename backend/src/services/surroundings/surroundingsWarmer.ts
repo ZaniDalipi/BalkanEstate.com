@@ -9,8 +9,8 @@
  * Homes left over when the cap is reached are looked up when first visited.
  */
 
-import { apiLogger } from '../../utils/logger';
-import { hasUsableLocation } from '../../utils/coordinates';
+import { apiLogger } from '../../infrastructure/logging/logger';
+import { hasUsableLocation } from '../../shared/utils/coordinates';
 import { getSurroundings, hasStoredSurroundings, surroundingsKey } from './surroundingsService';
 
 const MAX_QUEUE = 2000;

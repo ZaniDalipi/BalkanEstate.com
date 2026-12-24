@@ -12,7 +12,7 @@
 import { refreshHighlightPromotions } from './refreshWorker';
 import { processAutoExtends } from './autoExtendWorker';
 import { deactivateExpiredPromotions } from './cleanupWorker';
-import { cronLogger } from '../../utils/logger';
+import { cronLogger } from '../../infrastructure/logging/logger';
 
 // Re-export individual workers
 export { refreshHighlightPromotions } from './refreshWorker';

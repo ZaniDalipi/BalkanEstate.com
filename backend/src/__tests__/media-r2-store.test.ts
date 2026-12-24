@@ -51,7 +51,7 @@ import sharp from 'sharp';
 import MediaAsset from '../models/MediaAsset';
 import Property from '../models/Property';
 import FileRecord from '../models/FileRecord';
-import { variantFilesFor } from '../config/mediaVariants';
+import { variantFilesFor } from '../shared/media/mediaVariants';
 
 /** A 1200px photo stores original + w160 w320 w640 w1280 + lqip. */
 const PHOTO_FILES = variantFilesFor(1200).length;

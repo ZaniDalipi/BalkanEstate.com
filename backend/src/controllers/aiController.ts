@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import sharp from 'sharp';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { originalMediaUrl, originalR2PhotoUrl } from '../utils/mediaUrl';
 import { cloudinaryOriginalUrl } from '../services/media/cloudinaryMigration';
 import * as geminiService from '../services/geminiService';
@@ -12,7 +12,7 @@ import {
   ENTERPRISE_TIER_LIMITS,
   PRO_BUYER_LIMITS,
 } from '../config/subscriptionConstants';
-import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
+import { isPropertyType, PROPERTY_TYPES_LABEL } from '../shared/listing/propertyTypes';
 import { getRoomStyle } from '../data/roomStyles';
 import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
 import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedPhotoSource';

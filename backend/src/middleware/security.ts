@@ -4,15 +4,15 @@
  */
 
 import helmet from 'helmet';
-import { missingR2Vars } from '../config/r2';
+import { missingR2Vars } from '../infrastructure/storage/r2';
 import hpp from 'hpp';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { Request, Response, NextFunction, Application } from 'express';
 import { IncomingMessage, ServerResponse } from 'http';
 import cors from 'cors';
 import crypto from 'crypto';
-import { apiLogger } from '../utils/logger';
-import { buildSafeHttpsRedirect } from '../utils/redirectValidation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { buildSafeHttpsRedirect } from '../shared/utils/redirectValidation';
 import { ALLOWED_PHOTO_HOSTS } from '../config/imageHosts';
 
 // Environment detection

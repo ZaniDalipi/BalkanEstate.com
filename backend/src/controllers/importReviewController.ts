@@ -16,7 +16,7 @@ import type {
   ImportedListingDraftKind,
   ImportedListingDraftStatus,
 } from '../models/ImportedListingDraft';
-import { resolveId } from '../utils/idObfuscation';
+import { resolveId } from '../shared/utils/idObfuscation';
 
 /**
  * Review queue for listings fetched from the caller's external feeds.

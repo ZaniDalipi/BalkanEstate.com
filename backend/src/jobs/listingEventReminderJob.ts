@@ -5,7 +5,7 @@ import User from '../models/User';
 import { createNotificationWithPush } from '../services/engagementService';
 import { formatInListingZone, formatOpenHouseWindow } from '../services/openHouse/openHouseTime';
 import { sendAuctionReminderEmail, sendSavedHomeEventEmail } from '../services/listingEvents/listingEventEmails';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

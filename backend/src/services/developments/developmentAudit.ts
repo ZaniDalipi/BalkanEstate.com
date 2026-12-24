@@ -9,7 +9,7 @@
  */
 import mongoose, { type ClientSession } from 'mongoose';
 import DevelopmentAuditLog, { type DevelopmentAuditAction } from '../../models/DevelopmentAuditLog';
-import { createLogger } from '../../utils/logger';
+import { createLogger } from '../../infrastructure/logging/logger';
 
 const log = createLogger('DevelopmentAudit');
 

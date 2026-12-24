@@ -2,11 +2,11 @@ import express, { Request, Response } from 'express';
 import Property from '../models/Property';
 import Agency from '../models/Agency';
 import Article from '../models/Article';
-import { encodeId } from '../utils/idObfuscation';
-import { apiLogger } from '../utils/logger';
-import { xmlEscape } from '../utils/xml';
+import { encodeId } from '../shared/utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { xmlEscape } from '../shared/utils/xml';
 import { INDEXABLE_LISTING_FILTER } from '../utils/indexableListing';
-import { MARKET_DEALS } from '../services/marketPages/marketPlaces';
+import { MARKET_DEALS } from '../shared/places/marketPlaces';
 import { loadMarketTree } from '../services/marketPages/marketPageService';
 import { indexableMarketPaths, marketSitemapEntries } from '../services/marketPages/marketSitemap';
 

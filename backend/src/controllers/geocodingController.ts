@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { geocodingLogger } from '../utils/logger';
+import { geocodingLogger } from '../infrastructure/logging/logger';
 
 const NOMINATIM_BASE_URL = 'https://nominatim.openstreetmap.org/search?';
 const NOMINATIM_REVERSE_URL = 'https://nominatim.openstreetmap.org/reverse?';

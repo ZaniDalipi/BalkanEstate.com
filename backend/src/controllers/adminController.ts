@@ -8,12 +8,12 @@ import DiscountCode from '../models/DiscountCode';
 import Inquiry from '../models/Inquiry';
 import { geocodeAddressWithRateLimit } from '../services/geocodingService';
 import { getWhitelistConfig } from '../middleware/adminAuth';
-import { adminLogger } from '../utils/logger';
+import { adminLogger } from '../infrastructure/logging/logger';
 import { invalidateCache } from '../middleware/cache';
 import { emitPropertyUpdated } from '../sockets/propertySocket';
-import { migratePropertySchema } from '../utils/migratePropertySchema';
-import { getObjectIdParam } from '../utils/validateParams';
-import { escapeRegex } from '../utils/escapeRegex';
+import { migratePropertySchema } from '../app/bootstrap/migratePropertySchema';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 import { sendLicenseRejectionEmail } from '../services/emailService';
 import {
   archiveDeletedListing,

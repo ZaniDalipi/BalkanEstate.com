@@ -7,9 +7,9 @@ import {
   validateDrafts,
 } from '../services/openHouse/openHouseService';
 import mongoose from 'mongoose';
-import { escapeRegex } from '../utils/escapeRegex';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 import Property from '../models/Property';
-import type { PropertyImageTag } from '../config/propertyImageTags';
+import type { PropertyImageTag } from '../shared/listing/propertyImageTags';
 import User, { IUser } from '../models/User';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
@@ -34,15 +34,15 @@ import {
   emitPropertyUpdated,
   emitPropertyDeleted,
 } from '../sockets/propertySocket';
-import { propertyLogger } from '../utils/logger';
+import { propertyLogger } from '../infrastructure/logging/logger';
 import { invalidateCache } from '../middleware/cache';
 import { isDraftListingKey } from '../services/media/mediaKeys';
 import { mayView, type Viewer } from '../modules/properties';
-import { getObjectIdParam, getParam } from '../utils/validateParams';
+import { getObjectIdParam, getParam } from '../shared/utils/validateParams';
 import { renewListing, reassignListingRole, isListingRole, RENEW_COOLDOWN_HOURS } from '../services/listingQuickActionsService';
 import { respondIfValidationError } from '../middleware/propertyValidation';
-import { TYPE_ATTRIBUTES } from '../config/typeAttributes';
-import { parseSpaceItems, spaceItemTotals } from '../services/listingAttributes/spaceItems';
+import { TYPE_ATTRIBUTES } from '../shared/listing/typeAttributes';
+import { parseSpaceItems, spaceItemTotals } from '../shared/listing/spaceItems';
 import {
   AREA_RADII_KM,
   MIN_NEIGHBOURS,
@@ -62,7 +62,7 @@ import {
 import { buildZoneDynamics } from '../services/zoneDynamicsService';
 import { getSeasonalAirQuality, AirQualityUnavailableError } from '../services/airQualityService';
 import { getSurroundingsWithin, SurroundingsUnavailableError } from '../services/surroundings/surroundingsService';
-import { hasUsableLocation } from '../utils/coordinates';
+import { hasUsableLocation } from '../shared/utils/coordinates';
 
 /**
  * Single source of truth for the client-settable property fields.

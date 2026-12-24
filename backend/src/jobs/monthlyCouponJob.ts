@@ -1,6 +1,6 @@
 import { processMonthlyCouponRefresh } from '../services/monthlyCouponService';
 import { sendMonthlyCouponEmail } from '../services/emailService';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 /**
  * Monthly coupon helpers for manual/admin use.

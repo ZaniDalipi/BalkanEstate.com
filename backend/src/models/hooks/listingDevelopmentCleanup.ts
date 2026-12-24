@@ -7,7 +7,7 @@
  * listings).
  */
 import mongoose, { type Schema, type Query } from 'mongoose';
-import { createLogger } from '../../utils/logger';
+import { createLogger } from '../../infrastructure/logging/logger';
 
 const log = createLogger('ListingDevelopmentCleanup');
 

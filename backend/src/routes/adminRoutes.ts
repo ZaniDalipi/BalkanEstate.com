@@ -3,9 +3,9 @@ import { protect } from '../middleware/auth';
 import { checkAdminRole, logAdminAction } from '../middleware/adminAuth';
 import { valuationAdminRouter } from '../modules/valuation';
 import { invalidateCache } from '../middleware/cache';
-import { getObjectIdParam } from '../utils/validateParams';
-import { escapeRegex } from '../utils/escapeRegex';
-import { adminLogger } from '../utils/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { escapeRegex } from '../shared/utils/escapeRegex';
+import { adminLogger } from '../infrastructure/logging/logger';
 import {
   getAdminStats,
   getAllUsers,

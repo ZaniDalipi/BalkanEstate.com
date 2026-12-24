@@ -5,7 +5,7 @@ import DevelopmentFollow, {
   type IFollowFilters,
   type IFollowPreferences,
 } from '../models/DevelopmentFollow';
-import { createLogger } from '../utils/logger';
+import { createLogger } from '../infrastructure/logging/logger';
 import { sendServiceError } from './developmentController';
 import { toPublicDevelopment } from '../services/developments/developmentPublicService';
 import { publicResidenceFilter } from '../services/developments/billing/publicResidenceFilter';

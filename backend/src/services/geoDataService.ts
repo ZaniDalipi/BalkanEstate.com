@@ -15,8 +15,8 @@
  *   6. Cache with the fetch time, which the UI shows
  */
 
-import { apiLogger } from '../utils/logger';
-import { createPromiseCache } from '../utils/promiseCache';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { createPromiseCache } from '../shared/utils/promiseCache';
 import CityGeoData, { CityBoundarySource } from '../models/CityGeoData';
 import {
   overpassToGeoJSON,

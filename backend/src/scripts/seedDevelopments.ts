@@ -22,9 +22,9 @@ import DevelopmentUnit from '../models/DevelopmentUnit';
 import DevelopmentMembership from '../models/DevelopmentMembership';
 import DevelopmentScene from '../models/DevelopmentScene';
 import Property from '../models/Property';
-import { encodeId } from '../utils/idObfuscation';
-import { scriptLogger as log } from '../utils/logger';
-import { resolveScriptMongoUri, redactMongoUri } from '../utils/scriptMongoUri';
+import { encodeId } from '../shared/utils/idObfuscation';
+import { scriptLogger as log } from '../infrastructure/logging/logger';
+import { resolveScriptMongoUri, redactMongoUri } from './support/scriptMongoUri';
 import { removeDemoDevelopment, resolveSeedOwner, round2 } from './demo/seedSupport';
 import { grant as grantResidence } from '../services/developments/billing/residencePurchaseService';
 

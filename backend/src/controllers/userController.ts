@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import User, { IUser } from '../models/User';
 import Property from '../models/Property';
 import { syncUserStats, initializeUserStats } from '../utils/statsUpdater';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // Get all agents with their statistics
 export const getAllAgents = async (req: Request, res: Response): Promise<void> => {

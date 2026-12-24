@@ -6,7 +6,7 @@
  *
  * Pure functions only, so they are unit-tested without a database.
  */
-import { canonicalCity, isPlausiblePlaceName } from '../listingAttributes/location';
+import { canonicalCity, isPlausiblePlaceName } from './location';
 
 export type MarketDeal = 'sale' | 'rent';
 export const MARKET_DEALS: readonly MarketDeal[] = ['sale', 'rent'];

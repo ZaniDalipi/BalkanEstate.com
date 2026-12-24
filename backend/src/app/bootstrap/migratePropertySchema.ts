@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { dbLogger } from './logger';
+import { dbLogger } from '../../infrastructure/logging/logger';
 
 /**
  * Ensures all property documents have every field defined in the schema

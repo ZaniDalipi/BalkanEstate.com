@@ -20,8 +20,8 @@ import DevelopmentEntrance from '../../models/DevelopmentEntrance';
 import Property from '../../models/Property';
 import Agency from '../../models/Agency';
 import type { IUser } from '../../models/User';
-import { encodeId } from '../../utils/idObfuscation';
-import { createLogger } from '../../utils/logger';
+import { encodeId } from '../../shared/utils/idObfuscation';
+import { createLogger } from '../../infrastructure/logging/logger';
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../mediaService';
 import {
   SCENE_TARGET_TYPES,

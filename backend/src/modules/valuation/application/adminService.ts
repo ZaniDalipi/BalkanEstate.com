@@ -6,7 +6,7 @@
 
 import mongoose from 'mongoose';
 import { AppError } from '../../../shared/http/coded';
-import { COUNTRY_CODES, resolveCountryCode } from '../domain/places';
+import { COUNTRY_CODES, resolveCountryCode } from '../../../shared/places/places';
 import { PRICING_MODELS } from '../domain/referralPricing';
 import AgentReferral from '../infrastructure/models/AgentReferral';
 import MarketTransaction from '../infrastructure/models/MarketTransaction';

@@ -7,7 +7,7 @@
 import mongoose from 'mongoose';
 import User from '../models/User';
 import Agency from '../models/Agency';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 import Property from '../models/Property';
 import PageView from '../models/PageView';
 import Conversation from '../models/Conversation';

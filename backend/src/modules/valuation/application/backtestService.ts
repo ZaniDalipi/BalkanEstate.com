@@ -8,7 +8,7 @@ import { DEFAULT_ENGINE_CONFIG } from '../domain/config';
 import { breakdown, computeMetrics, dedupeByProperty, leakFreeEvidence, priceBand, timeSplit, type BacktestCase } from '../domain/backtest';
 import { priceEur, type EvidenceRecord } from '../domain/evidence';
 import { methodologyFor, type SubjectType } from '../domain/methodology';
-import { CITIES, type CountryCode } from '../domain/places';
+import { CITIES, type CountryCode } from '../../../shared/places/places';
 import { median } from '../domain/stats';
 import { runValuation } from '../domain/valuationEngine';
 import { transactionToEvidence, type TransactionDoc } from '../infrastructure/evidenceMapping';

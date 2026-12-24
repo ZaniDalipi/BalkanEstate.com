@@ -3,7 +3,7 @@ import { Server } from 'socket.io';
 import { getSocketCorsConfig } from '../../middleware/security';
 import { setupChatSocket } from '../../sockets/chatSocket';
 import { setupPropertySocket } from '../../sockets/propertySocket';
-import { setSocketInstance } from '../../utils/socketInstance';
+import { setSocketInstance } from '../../infrastructure/realtime/socketInstance';
 
 /** The one Socket.IO server: chat and live listing updates. */
 export const createRealtime = (httpServer: HttpServer): Server => {

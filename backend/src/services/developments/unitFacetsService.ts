@@ -5,7 +5,7 @@
  */
 import mongoose from 'mongoose';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeId } from '../../shared/utils/idObfuscation';
 
 export interface UnitFacets {
   total: number;

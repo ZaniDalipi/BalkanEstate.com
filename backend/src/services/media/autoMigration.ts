@@ -1,8 +1,8 @@
 import os from 'os';
 import mongoose from 'mongoose';
-import { isR2Enabled, missingR2Vars } from '../../config/r2';
+import { isR2Enabled, missingR2Vars } from '../../infrastructure/storage/r2';
 import { runMigration, Stats } from '../../scripts/migrateCloudinaryToR2';
-import { mediaLogger } from '../../utils/logger';
+import { mediaLogger } from '../../infrastructure/logging/logger';
 
 /**
  * Moves every image still on Cloudinary to R2 from inside the running

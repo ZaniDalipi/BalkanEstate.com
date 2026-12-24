@@ -4,7 +4,7 @@ import { createNotificationWithPush } from '../services/engagementService';
 import { dueReminder } from '../services/openHouse/openHouseRules';
 import { formatOpenHouseWindow } from '../services/openHouse/openHouseTime';
 import { sendOpenHouseReminder } from '../services/openHouse/openHouseEmails';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

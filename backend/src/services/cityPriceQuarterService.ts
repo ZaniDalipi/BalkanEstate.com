@@ -10,7 +10,7 @@
 
 import CityPriceQuarter from '../models/CityPriceQuarter';
 import CityMarketSnapshot from '../models/CityMarketSnapshot';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import {
   PriceBasis,
   QuarterSample,

@@ -10,7 +10,7 @@ import sharp from 'sharp';
 import { getPublicDevelopmentDetail, listPublicUnits } from '../developmentPublicService';
 import { getPublishedScene } from '../developmentSceneService';
 import { getProxiedImage } from '../../imageProxy/imageProxyService';
-import { apiLogger } from '../../../utils/logger';
+import { apiLogger } from '../../../infrastructure/logging/logger';
 import { buildShareCardSvg, CARD_H, CARD_W, type CardRegion } from './shareCardLayout';
 import { SHARE_CARD_WORDS, fill, formatEuro } from './shareCardText';
 import type { SupportedLangCode } from '../../../config/ogConstants';

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { adminLogger } from '../utils/logger';
+import { adminLogger } from '../infrastructure/logging/logger';
 import { listArchivedListings, parseArchiveListQuery } from '../services/archivedListingQuery';
 
 // @desc    Removed, sold and rented listings, newest first

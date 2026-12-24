@@ -3,7 +3,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import Property from '../models/Property';
 import propertyRoutes from '../routes/propertyRoutes';
-import { encodeId } from '../utils/idObfuscation';
+import { encodeId } from '../shared/utils/idObfuscation';
 
 const app = express().use('/api/properties', propertyRoutes);
 

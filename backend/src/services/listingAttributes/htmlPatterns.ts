@@ -1,7 +1,7 @@
 import type * as cheerio from 'cheerio';
 import type { AnyNode } from 'domhandler';
 import { applyLabelValue, type MappedListing } from './applyAttribute';
-import { isPlausiblePlaceName } from './location';
+import { isPlausiblePlaceName } from '../../shared/places/location';
 
 /**
  * Detail-page layouts that carry no telling class names, so only their

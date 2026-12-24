@@ -15,7 +15,7 @@ import {
   runCityMarketDigest,
   CityMarketDigestResult,
 } from '../services/cityMarketDigestService';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 export async function runMonthlyCityMarketDigest(): Promise<CityMarketDigestResult> {
   cronLogger.info('🌍 Monthly Explore-Cities market digest starting...');

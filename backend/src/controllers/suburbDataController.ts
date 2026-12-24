@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import { getSuburbData, refreshSuburbData } from '../services/suburbDataService';
 import { getNeighbourhoodFacts } from '../services/neighbourhoodFactsService';
-import { apiLogger } from '../utils/logger';
-import { getParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getParam } from '../shared/utils/validateParams';
 
 /**
  * @desc    Get suburb data for a city (cached, auto-refresh if stale)

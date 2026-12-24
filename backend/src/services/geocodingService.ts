@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { geocodingLogger } from '../utils/logger';
+import { geocodingLogger } from '../infrastructure/logging/logger';
 
 interface GeocodeResult {
   lat: number;

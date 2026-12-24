@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import type { SavedFilters } from '../modules/savedSearches/domain/savedFilters';
+import type { SavedFilters } from '../modules/savedSearches';
 
 export interface ISavedSearch extends Document {
   userId: mongoose.Types.ObjectId;

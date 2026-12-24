@@ -3,7 +3,7 @@
  * elsewhere (bank, notary, auction house); we only show when and how.
  */
 import type { RuleResult } from '../openHouse/openHouseRules';
-import { withHttps } from '../../utils/withHttps';
+import { withHttps } from '../../shared/utils/withHttps';
 
 export const AUCTION_MAX_LEAD_MS = 366 * 24 * 60 * 60 * 1000;
 export const AUCTION_MAX_LENGTH_MS = 14 * 24 * 60 * 60 * 1000;

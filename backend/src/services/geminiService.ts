@@ -2,10 +2,10 @@ import { GoogleGenAI, Type } from '@google/genai';
 import sharp from 'sharp';
 import fs from 'fs';
 import path from 'path';
-import { apiLogger } from '../utils/logger';
-import { isModelGone, withTextModel } from './geminiModels';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { isModelGone, withTextModel } from '../infrastructure/ai/geminiModels';
 import { AI_SEARCH_QUERY_SCHEMA, AI_SEARCH_RULES, sanitizeAiSearchQuery } from './aiSearchQuery';
-import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../config/propertyImageTags';
+import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../shared/listing/propertyImageTags';
 
 // Target long-edge (px) for the high-quality downloadable restyle image.
 const HQ_LONG_EDGE = 2048;

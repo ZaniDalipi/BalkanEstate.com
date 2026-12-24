@@ -1,6 +1,6 @@
 /** Agent directory query → conditions on an agent. Pure; a value that does not parse is ignored. */
 
-import { escapeRegex } from '../../../utils/escapeRegex';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 
 type Condition = Record<string, unknown>;
 

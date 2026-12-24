@@ -6,8 +6,8 @@ import {
   isCitySaved,
   MAX_SAVED_CITIES_PER_USER,
 } from '../services/savedCityService';
-import { apiLogger } from '../utils/logger';
-import { getParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getParam } from '../shared/utils/validateParams';
 
 /** Routes are mounted behind `protect`, but never trust that alone. */
 const requireUser = (req: Request, res: Response): IUser | null => {

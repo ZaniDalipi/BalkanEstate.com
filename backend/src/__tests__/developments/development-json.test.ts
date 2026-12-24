@@ -8,7 +8,7 @@ import DevelopmentBuilding from '../../models/DevelopmentBuilding';
 import DevelopmentFloor from '../../models/DevelopmentFloor';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
 import DevelopmentScene from '../../models/DevelopmentScene';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeId } from '../../shared/utils/idObfuscation';
 
 const oid = () => new mongoose.Types.ObjectId();
 const json = (doc: { toJSON: () => unknown }) => JSON.parse(JSON.stringify(doc)) as Record<string, unknown>;

@@ -1,8 +1,8 @@
 import BankExport from '../models/BankExport';
 import PaymentRecord from '../models/PaymentRecord';
 import { SubscriptionStore } from '../models/Subscription';
-import { generateSecureRandomString } from '../utils/secureRandom';
-import { apiLogger } from '../utils/logger';
+import { generateSecureRandomString } from '../shared/utils/secureRandom';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 /**
  * Bank Export Service

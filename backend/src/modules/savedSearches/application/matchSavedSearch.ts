@@ -1,5 +1,5 @@
 import { buildSearchFilter, countListings, findListings, idsAmong } from '../../properties';
-import { cronLogger } from '../../../utils/logger';
+import { cronLogger } from '../../../infrastructure/logging/logger';
 import { listingQueryOf, type ListingQuery } from '../domain/listingQueryOf';
 import { readArea } from '../domain/savedArea';
 import { readFilters } from '../domain/savedFilters';

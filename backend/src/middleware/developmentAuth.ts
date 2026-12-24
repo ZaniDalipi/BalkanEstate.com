@@ -3,8 +3,8 @@ import Development, { IDevelopment } from '../models/Development';
 import DevelopmentMembership from '../models/DevelopmentMembership';
 import Agency from '../models/Agency';
 import { IUser } from '../models/User';
-import { getObjectIdParam } from '../utils/validateParams';
-import { createLogger } from '../utils/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { createLogger } from '../infrastructure/logging/logger';
 import {
   roleHasPermission,
   type DevelopmentRole,

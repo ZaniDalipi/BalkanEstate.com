@@ -1,4 +1,4 @@
-import { isPlausiblePlaceName } from './location';
+import { isPlausiblePlaceName } from '../../shared/places/location';
 
 export interface GeocodeHit { lat: number; lng: number }
 

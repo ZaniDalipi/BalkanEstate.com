@@ -1,43 +1,43 @@
 import mongoose from 'mongoose';
-import CityMarketData from '../models/CityMarketData';
-import EmailConfig from '../models/EmailConfig';
-import { updateAllCityMarketData, ensureAllFeaturedCitiesExist } from '../services/cityMarketDataService';
-import { seedEmailConfigs } from '../seeds/emailConfigSeed';
+import CityMarketData from '../../models/CityMarketData';
+import EmailConfig from '../../models/EmailConfig';
+import { updateAllCityMarketData, ensureAllFeaturedCitiesExist } from '../../services/cityMarketDataService';
+import { seedEmailConfigs } from '../../seeds/emailConfigSeed';
 import { ensurePropertySchemaSync } from './migratePropertySchema';
-import { dbLogger } from './logger';
+import { dbLogger } from '../../infrastructure/logging/logger';
 
 // Import ALL models so syncIndexes can create any missing indexes
-import User from '../models/User';
-import Property from '../models/Property';
-import Agency from '../models/Agency';
-import Agent from '../models/Agent';
-import Subscription from '../models/Subscription';
-import Product from '../models/Product';
-import Message from '../models/Message';
-import Conversation from '../models/Conversation';
-import Favorite from '../models/Favorite';
-import SavedSearch from '../models/SavedSearch';
-import SavedAgent from '../models/SavedAgent';
-import Notification from '../models/Notification';
-import PageView from '../models/PageView';
-import Promotion from '../models/Promotion';
-import PromotionCoupon from '../models/PromotionCoupon';
-import PromotionPlan from '../models/PromotionPlan';
-import DiscountCode from '../models/DiscountCode';
-import PaymentRecord from '../models/PaymentRecord';
-import SalesHistory from '../models/SalesHistory';
-import SubscriptionEvent from '../models/SubscriptionEvent';
-import BankExport from '../models/BankExport';
-import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
-import AgencyJoinRequest from '../models/AgencyJoinRequest';
-import AgentRequest from '../models/AgentRequest';
-import Inquiry from '../models/Inquiry';
-import PropertyAlert from '../models/PropertyAlert';
-import SiteContent from '../models/SiteContent';
-import PriceHistory from '../models/PriceHistory';
-import PropertyValuation from '../models/PropertyValuation';
-import ActivityLog from '../models/ActivityLog';
-import Analytics from '../models/Analytics';
+import User from '../../models/User';
+import Property from '../../models/Property';
+import Agency from '../../models/Agency';
+import Agent from '../../models/Agent';
+import Subscription from '../../models/Subscription';
+import Product from '../../models/Product';
+import Message from '../../models/Message';
+import Conversation from '../../models/Conversation';
+import Favorite from '../../models/Favorite';
+import SavedSearch from '../../models/SavedSearch';
+import SavedAgent from '../../models/SavedAgent';
+import Notification from '../../models/Notification';
+import PageView from '../../models/PageView';
+import Promotion from '../../models/Promotion';
+import PromotionCoupon from '../../models/PromotionCoupon';
+import PromotionPlan from '../../models/PromotionPlan';
+import DiscountCode from '../../models/DiscountCode';
+import PaymentRecord from '../../models/PaymentRecord';
+import SalesHistory from '../../models/SalesHistory';
+import SubscriptionEvent from '../../models/SubscriptionEvent';
+import BankExport from '../../models/BankExport';
+import AgencyFeaturedSubscription from '../../models/AgencyFeaturedSubscription';
+import AgencyJoinRequest from '../../models/AgencyJoinRequest';
+import AgentRequest from '../../models/AgentRequest';
+import Inquiry from '../../models/Inquiry';
+import PropertyAlert from '../../models/PropertyAlert';
+import SiteContent from '../../models/SiteContent';
+import PriceHistory from '../../models/PriceHistory';
+import PropertyValuation from '../../models/PropertyValuation';
+import ActivityLog from '../../infrastructure/audit/ActivityLog';
+import Analytics from '../../models/Analytics';
 
 const allModels = [
   { name: 'User', model: User },
@@ -82,7 +82,7 @@ const allModels = [
  */
 const syncProductPricing = async (): Promise<void> => {
   try {
-    const { PRODUCTS } = await import('../scripts/seedProducts');
+    const { PRODUCTS } = await import('../../scripts/seedProducts');
 
     let insertedCount = 0;
     let skippedCount = 0;
@@ -197,7 +197,7 @@ export const initializeDatabase = async (): Promise<void> => {
 
     // Residence numbers on products (included buildings, agency residences per year).
     try {
-      const { migrateResidenceProducts } = await import('../services/developments/billing/residenceProductMigration');
+      const { migrateResidenceProducts } = await import('../../services/developments/billing/residenceProductMigration');
       const updated = await migrateResidenceProducts();
       if (updated) dbLogger.info(`🏢 Residence numbers added to ${updated} product(s)`);
     } catch (error) {
@@ -207,7 +207,7 @@ export const initializeDatabase = async (): Promise<void> => {
     // Residence Pass: residences published before billing existed start their
     // free trial now, instead of dropping out of public pages on deploy.
     try {
-      const { backfillPublishedResidences } = await import('../services/developments/billing/residenceBillingJob');
+      const { backfillPublishedResidences } = await import('../../services/developments/billing/residenceBillingJob');
       const started = await backfillPublishedResidences();
       if (started) dbLogger.info(`🏢 Started the free trial for ${started} already-published residence(s)`);
     } catch (error) {
@@ -216,7 +216,7 @@ export const initializeDatabase = async (): Promise<void> => {
 
     // Initialize email configurations - seed missing configs on every startup
     try {
-      const { defaultEmailConfigs } = await import('../seeds/emailConfigSeed');
+      const { defaultEmailConfigs } = await import('../../seeds/emailConfigSeed');
       const emailConfigCount = await EmailConfig.countDocuments();
       const expectedCount = defaultEmailConfigs.length;
 

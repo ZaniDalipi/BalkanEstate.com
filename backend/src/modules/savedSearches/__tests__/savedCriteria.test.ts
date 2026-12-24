@@ -9,7 +9,7 @@ import { readArea } from '../domain/savedArea';
 import { readFilters } from '../domain/savedFilters';
 import { hasSeen, seenWith } from '../domain/seenListings';
 import { readTypedText } from '../domain/typedText';
-import { encodeId } from '../../../utils/idObfuscation';
+import { encodeId } from '../../../shared/utils/idObfuscation';
 
 process.env.SKIP_TEST_DB = 'true';
 

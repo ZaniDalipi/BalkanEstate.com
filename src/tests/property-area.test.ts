@@ -16,7 +16,7 @@ import {
   resolveTotalArea,
   typeHasMeasuredBreakdown,
 } from '@/shared/property/area';
-import { resolveTotalArea as resolveTotalAreaBackend } from '@/backend/src/config/propertyArea';
+import { resolveTotalArea as resolveTotalAreaBackend } from '@/backend/src/shared/listing/propertyArea';
 
 describe('resolveDisplayArea', () => {
   it('uses sqft when the type has no breakdown to prefer', () => {

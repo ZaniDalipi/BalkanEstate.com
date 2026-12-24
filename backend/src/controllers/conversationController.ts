@@ -9,12 +9,12 @@ import { SECURITY_WARNING } from '../utils/messageFilter';
 import { compressImageForUpload, uploadMedia, deleteImage } from '../services/mediaService';
 import { sendNewMessageNotification } from '../services/emailService';
 import { createNotificationWithPush } from '../services/engagementService';
-import { getSocketInstance } from '../utils/socketInstance';
+import { getSocketInstance } from '../infrastructure/realtime/socketInstance';
 import { incrementInquiryCount } from '../utils/statsUpdater';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { sanitizeConversation } from '../utils/responseSanitizer';
-import { getObjectIdParam } from '../utils/validateParams';
-import { resolveId, encodeId } from '../utils/idObfuscation';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { resolveId, encodeId } from '../shared/utils/idObfuscation';
 
 const { isValidObjectId } = mongoose;
 

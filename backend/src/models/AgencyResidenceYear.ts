@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
+import { encodeRefsOnJSON } from '../shared/utils/encodeRefsOnJSON';
 
 /**
  * One subscription year of an agency's free residences: how many it has used

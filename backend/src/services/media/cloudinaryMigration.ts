@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
 import type { MediaAssetKind } from '../../models/MediaAsset';
-import { CITY_CONVENTION_FOLDER } from '../../config/mediaVariants';
+import { CITY_CONVENTION_FOLDER } from '../../shared/media/mediaVariants';
 import { mediaFolder, legacyKey, photoKey, PRIVATE_MEDIA_KINDS, type MediaKeyContext } from './mediaKeys';
 
 /**

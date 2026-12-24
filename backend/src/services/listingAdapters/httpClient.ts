@@ -1,7 +1,7 @@
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
-import { throwIfCancelled } from '../jobCancellation';
+import { throwIfCancelled } from '../../infrastructure/jobs/jobCancellation';
 import robotsParser from 'robots-parser';
-import { cronLogger } from '../../utils/logger';
+import { cronLogger } from '../../infrastructure/logging/logger';
 
 // Realistic browser User-Agent — many Balkan portals (njuskalo.hr, halooglasi.com,
 // imot.bg) block obvious bot UAs with 403/Cloudflare challenges. Identifying as a

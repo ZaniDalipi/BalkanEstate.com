@@ -23,9 +23,9 @@ import DevelopmentFloor from '../models/DevelopmentFloor';
 import DevelopmentUnit from '../models/DevelopmentUnit';
 import DevelopmentMembership from '../models/DevelopmentMembership';
 import Property from '../models/Property';
-import { encodeId } from '../utils/idObfuscation';
-import { scriptLogger as log } from '../utils/logger';
-import { resolveScriptMongoUri, redactMongoUri } from '../utils/scriptMongoUri';
+import { encodeId } from '../shared/utils/idObfuscation';
+import { scriptLogger as log } from '../infrastructure/logging/logger';
+import { resolveScriptMongoUri, redactMongoUri } from './support/scriptMongoUri';
 import {
   createPublishedView,
   normalise,

@@ -7,8 +7,8 @@
  * cannot be read does it fall back to Overpass (often 17–30 s).
  */
 
-import { readStored, writeStored } from '../../utils/storedCache';
-import { createPromiseCache } from '../../utils/promiseCache';
+import { readStored, writeStored } from '../../infrastructure/cache/storedCache';
+import { createPromiseCache } from '../../shared/utils/promiseCache';
 import { toSources } from './osmSources';
 import { featuresAround } from './vectorTileClient';
 import { tileFeaturesToSources } from './tileSources';

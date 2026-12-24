@@ -5,7 +5,7 @@ import Subscription from '../models/Subscription';
 import MonthlyCouponDelivery, { MonthlyCouponDeliveryKind } from '../models/MonthlyCouponDelivery';
 import { sendMonthlyCouponEmail } from './emailService';
 import { generateProSubscriptionCoupons } from './subscriptionPaymentService';
-import { promotionLogger } from '../utils/logger';
+import { promotionLogger } from '../infrastructure/logging/logger';
 
 /**
  * Monthly Coupon Service

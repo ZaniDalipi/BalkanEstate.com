@@ -1,6 +1,6 @@
 import express, { Request, Response } from 'express';
 import CityShowcase from '../models/CityShowcase';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 const router = express.Router();
 

@@ -1,5 +1,5 @@
 import cron from 'node-cron';
-import { activityLogger } from '../services/activityLogger';
+import { activityLogger } from '../infrastructure/audit/activityLogger';
 import emailService from '../services/emailService';
 
 /**

@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
-import { escapeRegex } from '../utils/escapeRegex';
-import { propertyLogger } from '../utils/logger';
-import { withTextModel } from './geminiModels';
+import { escapeRegex } from '../shared/utils/escapeRegex';
+import { propertyLogger } from '../infrastructure/logging/logger';
+import { withTextModel } from '../infrastructure/ai/geminiModels';
 import PropertyValuation, {
   IPropertyValuation,
   IComparableProperty,

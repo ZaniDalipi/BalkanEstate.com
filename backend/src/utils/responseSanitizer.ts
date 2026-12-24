@@ -6,8 +6,8 @@
  * Used across controllers to ensure consistent data minimization.
  */
 
-import { encodeId } from './idObfuscation';
-import { resolveTotalArea } from '../config/propertyArea';
+import { encodeId } from '../shared/utils/idObfuscation';
+import { resolveTotalArea } from '../shared/listing/propertyArea';
 
 /** Fields that should NEVER appear in any public-facing API response */
 const ALWAYS_STRIP_FIELDS = ['__v', 'password', 'resetPasswordToken', 'resetPasswordExpires',

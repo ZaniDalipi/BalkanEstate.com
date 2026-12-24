@@ -6,7 +6,7 @@
 
 import { param, validationResult } from 'express-validator';
 import { Request, Response, NextFunction } from 'express';
-import { resolveId } from '../utils/idObfuscation';
+import { resolveId } from '../shared/utils/idObfuscation';
 
 /** Run express-validator chains and short-circuit with 400 on failure. */
 export function handleValidationErrors(req: Request, res: Response, next: NextFunction): void {

@@ -11,7 +11,7 @@ import {
   getConversationPublicKeys,
 } from '../controllers/conversationController';
 import { protect } from '../middleware/auth';
-import { upload } from '../utils/upload';
+import { upload } from '../middleware/upload';
 import { decryptPayload } from '../middleware/decryptPayload';
 import { messagingRateLimiter, uploadRateLimiter } from '../middleware/security';
 

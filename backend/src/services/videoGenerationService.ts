@@ -5,7 +5,7 @@ import fs from 'fs';
 import os from 'os';
 import https from 'https';
 import http from 'http';
-import { videoLogger } from '../utils/logger';
+import { videoLogger } from '../infrastructure/logging/logger';
 
 // Set FFmpeg path from installer
 ffmpeg.setFfmpegPath(ffmpegInstaller.path);

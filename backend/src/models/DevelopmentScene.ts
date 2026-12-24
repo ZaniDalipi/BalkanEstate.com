@@ -11,7 +11,7 @@ import {
   type HotspotShape,
   type SceneViewDirection,
 } from '../config/developments';
-import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
+import { encodeRefsOnJSON } from '../shared/utils/encodeRefsOnJSON';
 
 /**
  * A visual-editor scene: an interactive image (aerial render, building facade,

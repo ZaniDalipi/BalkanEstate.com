@@ -10,8 +10,8 @@
 import mongoose from 'mongoose';
 import SavedCity, { ISavedCity } from '../models/SavedCity';
 import CityMarketData from '../models/CityMarketData';
-import { escapeRegex } from '../utils/escapeRegex';
-import { apiLogger } from '../utils/logger';
+import { escapeRegex } from '../shared/utils/escapeRegex';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 export interface SavedCityView {
   city: string;

@@ -39,9 +39,9 @@ import {
   refreshTokenRateLimiterIP,
 } from '../middleware/rateLimiter';
 import { decryptPayload } from '../middleware/decryptPayload';
-import { getPublicKeyBase64 } from '../utils/payloadEncryption';
-import { upload } from '../utils/upload';
-import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
+import { getPublicKeyBase64 } from '../infrastructure/security/payloadEncryption';
+import { upload } from '../middleware/upload';
+import { buildFrontendRedirectUrl } from '../shared/utils/redirectValidation';
 
 
 const router = express.Router();

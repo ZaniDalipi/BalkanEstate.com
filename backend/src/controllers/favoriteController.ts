@@ -3,10 +3,10 @@ import Favorite from '../models/Favorite';
 import Property from '../models/Property';
 import { IUser } from '../models/User';
 import { incrementSaveCount, decrementSaveCount } from '../utils/statsUpdater';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { sanitizeProperty } from '../utils/responseSanitizer';
-import { getObjectIdParam } from '../utils/validateParams';
-import { resolveId } from '../utils/idObfuscation';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { resolveId } from '../shared/utils/idObfuscation';
 
 // @desc    Get user's favorites
 // @route   GET /api/favorites

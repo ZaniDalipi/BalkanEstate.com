@@ -5,7 +5,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import { encodeId, resolveId } from '../utils/idObfuscation';
+import { encodeId, resolveId } from '../shared/utils/idObfuscation';
 
 const HEX = 'a9c75a9a00844de651e14ea9';
 

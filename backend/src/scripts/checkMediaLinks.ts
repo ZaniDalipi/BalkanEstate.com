@@ -24,7 +24,7 @@ import path from 'path';
 import fs from 'fs';
 import mongoose from 'mongoose';
 import MediaAsset from '../models/MediaAsset';
-import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE, CITY_CONVENTION_FOLDER } from '../config/mediaVariants';
+import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE, CITY_CONVENTION_FOLDER } from '../shared/media/mediaVariants';
 import { CITIES, publicId as cityPublicId } from './seedCityImages';
 
 const CLOUDINARY_URL = /https?:\/\/res\.cloudinary\.com\/[^\s"'<>()\\]+/g;

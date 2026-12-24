@@ -13,8 +13,8 @@ import User from '../models/User';
 import Product from '../models/Product';
 import Subscription from '../models/Subscription';
 import DiscountCode from '../models/DiscountCode';
-import { paymentLogger } from '../utils/logger';
-import { getParam } from '../utils/validateParams';
+import { paymentLogger } from '../infrastructure/logging/logger';
+import { getParam } from '../shared/utils/validateParams';
 
 /**
  * PaySera callback status codes

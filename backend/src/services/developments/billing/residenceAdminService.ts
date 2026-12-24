@@ -7,7 +7,7 @@ import mongoose from 'mongoose';
 import Development from '../../../models/Development';
 import DevelopmentBuilding from '../../../models/DevelopmentBuilding';
 import { MAX_BUILDING_LIMIT } from '../../../config/residenceBilling';
-import { escapeRegex } from '../../../utils/escapeRegex';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { ValidationError } from '../developmentService';
 import { billingFacts } from './residenceBillingService';
 import { residenceAccess } from './residencePlan';

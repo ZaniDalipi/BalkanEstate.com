@@ -14,7 +14,7 @@ import Property from '../models/Property';
 import User from '../models/User';
 import SalesHistory from '../models/SalesHistory';
 import ArchivedListing from '../models/ArchivedListing';
-import { propertyLogger } from '../utils/logger';
+import { propertyLogger } from '../infrastructure/logging/logger';
 
 export const RENEW_COOLDOWN_HOURS = 24;
 export const RENEW_COOLDOWN_MS = RENEW_COOLDOWN_HOURS * 60 * 60 * 1000;

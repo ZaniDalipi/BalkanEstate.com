@@ -3,7 +3,7 @@ import { updateAllCityMarketData } from '../services/cityMarketDataService';
 import { refreshAllCityImages, seedMissingCityImages } from '../services/cityImageService';
 import { runSourceUpdateCityMarketDigest } from './cityMarketDigestJob';
 import { backfillCityPriceQuartersIfEmpty } from '../services/cityPriceQuarterService';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 /**
  * Biweekly City Market Data Update Job

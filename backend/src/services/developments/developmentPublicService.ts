@@ -17,7 +17,7 @@ import DevelopmentScene from '../../models/DevelopmentScene';
 import DevelopmentEntrance, { IDevelopmentEntrance } from '../../models/DevelopmentEntrance';
 import DevelopmentUnit, { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import Property from '../../models/Property';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeId } from '../../shared/utils/idObfuscation';
 import { NotFoundError } from './developmentListingService';
 import { linkMaps } from './unitLinks';
 import { toObjectId } from './developmentRefs';
@@ -25,7 +25,7 @@ import { resolveEffectiveAvailability } from './unitAvailability';
 import { publicResidenceFilter } from './billing/publicResidenceFilter';
 import { effectiveTour } from './unitTour';
 import { listingCover, listingPhotoSpot, listingPlans, listingUnitFacts, type ListingFactsSource, type ListingMediaSource } from './unitListingMedia';
-import { isPropertyImageTag } from '../../config/propertyImageTags';
+import { isPropertyImageTag } from '../../shared/listing/propertyImageTags';
 import { loadOwnerAgency, resolveCompany } from './residenceCompany';
 import { loadLinkedBusiness } from './builderBusiness';
 

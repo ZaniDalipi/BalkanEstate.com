@@ -1,9 +1,9 @@
 import type { IListingSource } from '../models/ListingSource';
-import { createJobStore, type JobRecord } from './backgroundJobs';
+import { createJobStore, type JobRecord } from '../infrastructure/jobs/backgroundJobs';
 import type { FetchOptions } from './listingAdapters/types';
 import { beginFetch } from './feedResume/fetchCheckpoint';
 import { rememberFetched } from './feedResume/fetchedListings';
-import { cancelReasonOf, isJobCancelled } from './jobCancellation';
+import { cancelReasonOf, isJobCancelled } from '../infrastructure/jobs/jobCancellation';
 import { previewSource, type PreviewPlan, type PreviewResult } from './listingPreviewService';
 
 /**

@@ -1,5 +1,5 @@
-import catalogue from '../../data/placeCatalog.json';
-import { CITY_SLUG_MAP } from '../locationLookup';
+import catalogue from './placeCatalog.json';
+import { CITY_SLUG_MAP } from './locationLookup';
 
 /**
  * The app's own place catalogue: the countries and cities a listing can be

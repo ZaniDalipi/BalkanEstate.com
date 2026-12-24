@@ -1,4 +1,4 @@
-import { canonicalCountry, findPlaceInText, fixSwappedCoordinates, isPlausiblePlaceName, locationSlug } from './location';
+import { canonicalCountry, findPlaceInText, fixSwappedCoordinates, isPlausiblePlaceName, locationSlug } from '../../shared/places/location';
 import {
   type CataloguePlace,
   catalogueCountry,
@@ -6,7 +6,7 @@ import {
   lookupCataloguePlace,
   nearestCataloguePlace,
   textMentionsPlace,
-} from './placeCatalog';
+} from '../../shared/places/placeCatalog';
 
 export interface ResolvedLocation {
   /** A city from the app's catalogue whenever one can be found — what the listing form's picker offers. */

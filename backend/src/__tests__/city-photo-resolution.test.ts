@@ -39,7 +39,7 @@ const modelFor = (source: { value: Row[]; error?: Error }) => ({
 jest.mock('../models/CityMarketData', () => modelFor(cityRows));
 jest.mock('../models/CityShowcase', () => modelFor(showcaseRows));
 jest.mock('../models/VillaDestination', () => modelFor(villaRows));
-jest.mock('../utils/logger', () => ({
+jest.mock('../infrastructure/logging/logger', () => ({
   apiLogger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

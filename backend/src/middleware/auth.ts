@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt, { TokenExpiredError, JsonWebTokenError } from 'jsonwebtoken';
 import User from '../models/User';
-import { verifyFingerprint, generateFingerprint } from '../utils/tokenFingerprint';
-import { activityLogger } from '../services/activityLogger';
+import { verifyFingerprint, generateFingerprint } from './tokenFingerprint';
+import { activityLogger } from '../infrastructure/audit/activityLogger';
 
 // Get JWT secret - MUST be set in environment variables
 const getJwtSecret = (): string => {

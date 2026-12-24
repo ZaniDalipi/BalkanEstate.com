@@ -1,9 +1,9 @@
 import sharp from 'sharp';
 import mongoose from 'mongoose';
-import { mediaLogger } from '../utils/logger';
+import { mediaLogger } from '../infrastructure/logging/logger';
 import { registerFileUpload, removeFileRecord, getUserFiles } from './storageAccessPolicy';
 import { applyWatermark, WatermarkOptions } from './watermarkService';
-import { isR2Enabled, missingR2Vars } from '../config/r2';
+import { isR2Enabled, missingR2Vars } from '../infrastructure/storage/r2';
 import MediaAsset, { type MediaAssetKind } from '../models/MediaAsset';
 import {
   storeImage,

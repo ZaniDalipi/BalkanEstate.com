@@ -1,6 +1,6 @@
 
 import { google } from 'googleapis';
-import { paymentLogger } from '../utils/logger';
+import { paymentLogger } from '../infrastructure/logging/logger';
 
 /**
  * Google Play Developer API Service

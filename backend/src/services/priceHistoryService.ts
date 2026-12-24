@@ -1,5 +1,5 @@
 import PriceHistory from '../models/PriceHistory';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 /**
  * Record price change in history

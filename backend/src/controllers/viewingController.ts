@@ -4,10 +4,10 @@ import User from '../models/User';
 import Viewing from '../models/Viewing';
 import { sendViewingConfirmation, sendViewingNotification, sendViewingApproved, sendViewingRejected } from '../services/emailService';
 import { createNotificationWithPush } from '../services/engagementService';
-import { apiLogger } from '../utils/logger';
-import { getObjectIdParam, isValidObjectId } from '../utils/validateParams';
-import { resolveId } from '../utils/idObfuscation';
-import { viewingSlots } from '../utils/clockTime';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam, isValidObjectId } from '../shared/utils/validateParams';
+import { resolveId } from '../shared/utils/idObfuscation';
+import { viewingSlots } from '../shared/utils/clockTime';
 
 /** Validate HH:MM time slot format */
 const TIME_SLOT_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;

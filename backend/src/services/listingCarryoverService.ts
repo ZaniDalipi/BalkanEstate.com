@@ -1,6 +1,6 @@
 import { IUser } from '../models/User';
 import Product from '../models/Product';
-import { logger } from '../utils/logger';
+import { logger } from '../infrastructure/logging/logger';
 
 /**
  * Deprecated: Listing Carryover Service

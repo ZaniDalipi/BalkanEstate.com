@@ -1,7 +1,7 @@
 import type { IListingSource } from '../../models/ListingSource';
 import Property from '../../models/Property';
 import User from '../../models/User';
-import { typeSafeUpdate } from '../../config/typeAttributes';
+import { typeSafeUpdate } from '../../shared/listing/typeAttributes';
 import { nonResidentialTypeIn } from '../../services/listingAttributes/nonResidentialType';
 import {
   normalize,

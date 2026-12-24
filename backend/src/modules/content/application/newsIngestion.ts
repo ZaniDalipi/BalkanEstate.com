@@ -3,7 +3,7 @@
  * cover link; clean up old items. Run by cron (`cron/index.ts`) and by the
  * admin "fetch" / "cleanup" buttons. Moved from `services/newsService.ts`.
  */
-import { cronLogger as logger } from '../../../utils/logger';
+import { cronLogger as logger } from '../../../infrastructure/logging/logger';
 import { categorizeNews, cleanupCutoff, feedItemCountry, newsExcerpt } from '../domain/newsRules';
 import { pickNewsCover, type GalleryCity } from '../domain/newsCover';
 import { newsRepository } from '../infrastructure/newsRepository';

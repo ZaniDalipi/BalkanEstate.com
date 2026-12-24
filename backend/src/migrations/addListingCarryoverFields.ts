@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import User from '../models/User';
-import { logger } from '../utils/logger';
+import { logger } from '../infrastructure/logging/logger';
 
 /**
  * Migration: Initialize monthly listing fields

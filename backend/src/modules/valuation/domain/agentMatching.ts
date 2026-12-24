@@ -7,7 +7,7 @@
  * the organic score. Sponsored placements are never mixed into this list.
  */
 
-import { haversineMetres } from './places';
+import { haversineMetres } from '../../../shared/places/places';
 
 export interface MatchingWeights {
   localExperience: number;

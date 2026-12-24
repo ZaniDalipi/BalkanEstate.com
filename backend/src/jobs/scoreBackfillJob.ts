@@ -1,7 +1,7 @@
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import { calcAgentScoreBreakdown, calcAgencyScoreBreakdown } from '../utils/scoringUtils';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 const BATCH_SIZE = 500;
 

@@ -21,7 +21,7 @@
 import CityMarketData from '../models/CityMarketData';
 import CityShowcase from '../models/CityShowcase';
 import VillaDestination from '../models/VillaDestination';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 export type CityPhotoSource = 'manual' | 'city-gallery' | 'villa-destination' | 'auto';
 

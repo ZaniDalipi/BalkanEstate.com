@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { authLogger } from './logger';
+import { authLogger } from '../logging/logger';
 
 /**
  * Payload Encryption Service

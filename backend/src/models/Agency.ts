@@ -1,7 +1,7 @@
 import mongoose, { Document, Schema } from 'mongoose';
 import { calcAgencyScoreBreakdown } from '../utils/scoringUtils';
-import { generateSecureRandomString, generateSecureAgencyCouponCode } from '../utils/secureRandom';
-import { encryptionPlugin } from '../utils/fieldEncryption';
+import { generateSecureRandomString, generateSecureAgencyCouponCode } from '../shared/utils/secureRandom';
+import { encryptionPlugin } from '../infrastructure/security/fieldEncryption';
 
 export interface IAgencyCoupon {
   code: string;

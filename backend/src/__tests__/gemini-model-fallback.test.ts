@@ -1,4 +1,4 @@
-import { withModelFallback, isModelGone, GEMINI_TEXT_MODELS } from '../services/geminiModels';
+import { withModelFallback, isModelGone, GEMINI_TEXT_MODELS } from '../infrastructure/ai/geminiModels';
 
 const gone = Object.assign(new Error('models/gemini-2.5-flash is no longer available'), { status: 404 });
 

@@ -2,9 +2,9 @@ import { Request, Response } from 'express';
 import SavedAgent from '../models/SavedAgent';
 import Agent from '../models/Agent';
 import { IUser } from '../models/User';
-import { apiLogger } from '../utils/logger';
-import { isValidObjectId } from '../utils/validateParams';
-import { resolveId } from '../utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { isValidObjectId } from '../shared/utils/validateParams';
+import { resolveId } from '../shared/utils/idObfuscation';
 
 // @desc    Get user's saved agents
 // @route   GET /api/saved-agents

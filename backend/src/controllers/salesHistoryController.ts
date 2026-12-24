@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import SalesHistory from '../models/SalesHistory';
 import { IUser } from '../models/User';
-import { apiLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 
 /**
  * Get sales history for the current user (agent/seller)

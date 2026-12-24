@@ -9,14 +9,14 @@ import { uploadFromUrl } from './mediaService';
 import { fillFromRecordAttributes } from './listingAttributes/recordAttributes';
 import { selectListingPhotos } from './listingAttributes/listingPhotos';
 import { splitJoinedList, splitJoinedUrls, taxonomyTerms } from './listingAttributes/joinedValues';
-import { canonicalCity, canonicalCountry } from './listingAttributes/location';
+import { canonicalCity, canonicalCountry } from '../shared/places/location';
 import { resolveLocation } from './listingAttributes/resolveLocation';
 import { enrichFromDetailHtml } from './listingHtmlEnricher';
 import { readExtraSpaces } from './listingAttributes/extraSpaces';
 import { nonResidentialTypeIn, wordsOf } from './listingAttributes/nonResidentialType';
-import { TYPE_ATTRIBUTES, normalizeTypeAttributes } from '../config/typeAttributes';
+import { TYPE_ATTRIBUTES, normalizeTypeAttributes } from '../shared/listing/typeAttributes';
 import User from '../models/User';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 const EXTERNAL_SELLER_EMAIL = process.env.EXTERNAL_SELLER_EMAIL || 'external@balkanestateai.com';
 

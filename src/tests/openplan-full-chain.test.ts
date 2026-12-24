@@ -14,7 +14,7 @@ import { stripAttributesForType, attributeEntries, statsForType } from '@/shared
 import { transformBackendProperty } from '@/src/features/properties/domain/propertyFromRecord';
 import { transformToBackendProperty } from '@/src/features/properties/domain/propertyToRecord';
 import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/controllers/propertyController';
-import { normalizeTypeAttributes } from '@/backend/src/config/typeAttributes';
+import { normalizeTypeAttributes } from '@/backend/src/shared/listing/typeAttributes';
 import { sanitizeProperty } from '@/backend/src/utils/responseSanitizer';
 import type { Property } from '@/src/shared/types/models';
 

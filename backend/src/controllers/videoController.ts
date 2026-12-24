@@ -2,8 +2,8 @@ import { Request, Response } from 'express';
 import Property from '../models/Property';
 import User, { IUser } from '../models/User';
 import { generatePropertyVideo, VideoGenerationOptions } from '../services/videoGenerationService';
-import { videoLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { videoLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 
 const VIDEO_FORMATS = ['vertical', 'horizontal', 'square'] as const;
 const VIDEO_QUALITIES = ['standard', 'mobile'] as const;

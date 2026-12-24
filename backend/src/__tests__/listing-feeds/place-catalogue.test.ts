@@ -2,7 +2,7 @@ process.env.SKIP_TEST_DB = 'true';
 
 import {
   findCataloguePlaceInText, lookupCataloguePlace, nearestCataloguePlace, textMentionsPlace,
-} from '../../services/listingAttributes/placeCatalog';
+} from '../../shared/places/placeCatalog';
 import { cleanListingAddress, resolveLocation } from '../../services/listingAttributes/resolveLocation';
 
 /**

@@ -1,6 +1,6 @@
 import ArchivedListing, { ArchiveDeletedByKind } from '../models/ArchivedListing';
 import type { IProperty } from '../models/Property';
-import { propertyLogger } from '../utils/logger';
+import { propertyLogger } from '../infrastructure/logging/logger';
 
 /**
  * Keeps a copy of every removed listing so admins can see what happened to

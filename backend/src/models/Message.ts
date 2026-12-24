@@ -1,6 +1,6 @@
 import mongoose, { Document, Schema } from 'mongoose';
 import { sanitizeMessage } from '../utils/messageFilter';
-import { dbLogger } from '../utils/logger';
+import { dbLogger } from '../infrastructure/logging/logger';
 
 export interface IMessage extends Document {
   conversationId: mongoose.Types.ObjectId;

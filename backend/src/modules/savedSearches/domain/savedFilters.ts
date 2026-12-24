@@ -5,7 +5,7 @@
  * before it (no version) were stored as sent; reading them goes through the
  * same checks, so nothing in the database has to be rewritten.
  */
-import { PROPERTY_TYPES } from '../../../config/propertyTypes';
+import { PROPERTY_TYPES } from '../../../shared/listing/propertyTypes';
 import { decodeEntities } from './decodeEntities';
 
 export const CRITERIA_VERSION = 2;

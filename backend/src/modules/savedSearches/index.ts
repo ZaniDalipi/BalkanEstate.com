@@ -4,3 +4,4 @@ export { readNewSavedSearch, MAX_NAME } from './domain/newSavedSearch';
 export { publicSavedSearch } from './domain/publicSavedSearch';
 export { hasSeen, seenWith } from './domain/seenListings';
 export { getSavedSearchCounts, getSavedSearchListings } from './presentation/resultsController';
+export { type SavedFilters } from './domain/savedFilters';

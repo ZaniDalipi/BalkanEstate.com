@@ -13,10 +13,10 @@ import DevelopmentFloor, { IDevelopmentFloor } from '../../models/DevelopmentFlo
 import DevelopmentUnit, { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import DevelopmentEntrance from '../../models/DevelopmentEntrance';
 import { IDevelopment } from '../../models/Development';
-import { encodeId } from '../../utils/idObfuscation';
-import { escapeRegex } from '../../utils/escapeRegex';
-import { createLogger } from '../../utils/logger';
-import { withOptionalTransaction } from '../../utils/withOptionalTransaction';
+import { encodeId } from '../../shared/utils/idObfuscation';
+import { escapeRegex } from '../../shared/utils/escapeRegex';
+import { createLogger } from '../../infrastructure/logging/logger';
+import { withOptionalTransaction } from '../../infrastructure/database/withOptionalTransaction';
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../mediaService';
 import {
   FLOOR_KINDS,

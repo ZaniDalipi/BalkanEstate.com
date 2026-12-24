@@ -13,8 +13,8 @@ dotenv.config({ path: '.env.development' });
 dotenv.config();
 
 import mongoose from 'mongoose';
-import connectDB from '../src/config/database';
-import { initializeDatabase } from '../src/utils/initDatabase';
+import connectDB from '../src/infrastructure/database/database';
+import { initializeDatabase } from '../src/app/bootstrap/initDatabase';
 import { processNewListingAlerts, processPriceDropAlerts } from '../src/jobs/propertyAlertsJob';
 import { recordPriceChange } from '../src/services/priceHistoryService';
 import SavedSearch from '../src/models/SavedSearch';
@@ -22,7 +22,7 @@ import Favorite from '../src/models/Favorite';
 import Property from '../src/models/Property';
 import PriceHistory from '../src/models/PriceHistory';
 import PropertyAlert from '../src/models/PropertyAlert';
-import { scriptLogger } from '../src/utils/logger';
+import { scriptLogger } from '../src/infrastructure/logging/logger';
 
 async function testPropertyAlerts() {
   const log = scriptLogger.child('TestAlerts');

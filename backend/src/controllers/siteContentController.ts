@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import SiteContent from '../models/SiteContent';
 import { deleteImage } from '../services/mediaService';
-import { getParam, getObjectIdParam } from '../utils/validateParams';
+import { getParam, getObjectIdParam } from '../shared/utils/validateParams';
 import { toYouTubeEmbedUrl, validateYouTubeLink } from '../utils/videoLinks';
 
 // Get all content for a section (public)

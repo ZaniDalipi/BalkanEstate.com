@@ -12,7 +12,7 @@ import axios from 'axios';
 import CityPriceQuarter from '../models/CityPriceQuarter';
 import CityMarketSnapshot from '../models/CityMarketSnapshot';
 import CityMarketData from '../models/CityMarketData';
-import { isValidPlaceName } from '../utils/validateParams';
+import { isValidPlaceName } from '../shared/utils/validateParams';
 import {
   QuarterSample,
   isQuarterComplete,

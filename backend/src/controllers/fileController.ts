@@ -7,7 +7,7 @@ import {
   isFileOwner,
 } from '../services/storageAccessPolicy';
 import { deleteImage } from '../services/mediaService';
-import { mediaLogger } from '../utils/logger';
+import { mediaLogger } from '../infrastructure/logging/logger';
 
 // Matches valid storage key: alphanumeric, hyphens, underscores, slashes, dots
 const PUBLIC_ID_PATTERN = /^[a-zA-Z0-9_\-/.]+$/;

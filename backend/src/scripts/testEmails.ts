@@ -10,7 +10,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('TestEmails');
 

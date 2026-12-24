@@ -1,9 +1,9 @@
 /** The only reader of listings and transactions for valuation evidence. */
 
 import Property from '../../../models/Property';
-import { escapeRegex } from '../../../utils/escapeRegex';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import type { EvidenceRecord } from '../domain/evidence';
-import { citySpellings, countrySpellings, type CountryCode } from '../domain/places';
+import { citySpellings, countrySpellings, type CountryCode } from '../../../shared/places/places';
 import MarketTransaction from './models/MarketTransaction';
 import { listingToEvidence, transactionToEvidence, type ListingDoc, type TransactionDoc } from './evidenceMapping';
 

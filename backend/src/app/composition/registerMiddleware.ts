@@ -3,7 +3,7 @@ import cookieParser from 'cookie-parser';
 import express, { type Application } from 'express';
 import morgan from 'morgan';
 import { setupSwagger } from '../../config/swagger';
-import { setupSentry } from '../../lib/sentry';
+import { setupSentry } from '../../infrastructure/monitoring/sentry';
 import { apiCache } from '../../middleware/cache';
 import { csrfCookie, csrfValidation } from '../../middleware/csrf';
 import { encryptResponse } from '../../middleware/encryptResponse';

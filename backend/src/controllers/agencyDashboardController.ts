@@ -7,8 +7,8 @@ import Inquiry from '../models/Inquiry';
 import Notification from '../models/Notification';
 import { createNotificationWithPush } from '../services/engagementService';
 import PromotionCoupon from '../models/PromotionCoupon';
-import { getObjectIdParam } from '../utils/validateParams';
-import { agencyLogger } from '../utils/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { agencyLogger } from '../infrastructure/logging/logger';
 import { archiveDeletedListings } from '../services/listingArchiveService';
 
 /**

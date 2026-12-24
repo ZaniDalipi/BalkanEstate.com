@@ -1,7 +1,7 @@
 import { startTrialManagementJob } from '../../jobs/trialManagementJob';
 import { startCityMarketDataUpdateJob } from '../../jobs/updateCityMarketData';
 import { cleanupAllExpiredTokens } from '../../services/refreshTokenService';
-import { serverLogger } from '../../utils/logger';
+import { serverLogger } from '../../infrastructure/logging/logger';
 import { startMonthlyResetWorker } from '../../workers/monthlyResetWorker';
 import { startPromotionRefreshWorker } from '../../workers/promotionRefreshWorker';
 import { scheduleReconciliation } from '../../workers/reconciliationWorker';

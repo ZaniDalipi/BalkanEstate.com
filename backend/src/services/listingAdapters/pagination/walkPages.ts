@@ -1,5 +1,5 @@
 import { pageUrlFor, pageUrlPatterns, type PageUrlPattern } from './pageUrlGuesses';
-import { throwIfCancelled } from '../../jobCancellation';
+import { throwIfCancelled } from '../../../infrastructure/jobs/jobCancellation';
 
 export interface LoadedPage<T> {
   items: T[];

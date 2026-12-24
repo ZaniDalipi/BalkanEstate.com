@@ -1,7 +1,7 @@
 import Property from '../models/Property';
 import { getAdapter } from './listingAdapters';
 import { knownListingIds } from './knownListingIds';
-import { throwIfCancelled } from './jobCancellation';
+import { throwIfCancelled } from '../infrastructure/jobs/jobCancellation';
 import type { IListingSource } from '../models/ListingSource';
 import type { FetchOptions, PageCache, RawListing } from './listingAdapters/types';
 import { extractMappedFields, parsePriceAmount } from './listingNormalizerService';

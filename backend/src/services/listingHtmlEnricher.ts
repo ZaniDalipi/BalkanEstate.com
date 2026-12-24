@@ -13,10 +13,10 @@
  * data extracted from the index card is treated as preferred.
  */
 import * as cheerio from 'cheerio';
-import { CITY_SLUG_MAP, COUNTRY_SLUG_MAP } from './locationLookup';
+import { CITY_SLUG_MAP, COUNTRY_SLUG_MAP } from '../shared/places/locationLookup';
 import { applyLabelValue } from './listingAttributes/applyAttribute';
 import { listingJsonLdNodes } from './listingAttributes/jsonLdNodes';
-import { acceptLocationGuesses, countryFromPageSignals } from './listingAttributes/location';
+import { acceptLocationGuesses, countryFromPageSignals } from '../shared/places/location';
 import { extractLabelledPairs, placeBesideMarkerIcon } from './listingAttributes/htmlPatterns';
 import { extractMapCoordinates } from './listingAttributes/mapCoordinates';
 import { photosOnPage } from './listingAttributes/pagePhotos';

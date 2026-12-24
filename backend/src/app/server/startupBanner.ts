@@ -1,4 +1,4 @@
-import { serverLogger } from '../../utils/logger';
+import { serverLogger } from '../../infrastructure/logging/logger';
 
 /** What the logs show once the port is open. */
 export const logStartupBanner = (port: string | number): void => {

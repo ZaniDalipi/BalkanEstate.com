@@ -9,7 +9,7 @@
  *   PLAYWRIGHT_BROWSERS_PATH  — optional override (defaults to /opt/pw-browsers)
  *   PLAYWRIGHT_CHROMIUM_PATH  — explicit binary path override
  */
-import { cronLogger } from '../../utils/logger';
+import { cronLogger } from '../../infrastructure/logging/logger';
 
 const log = cronLogger;
 

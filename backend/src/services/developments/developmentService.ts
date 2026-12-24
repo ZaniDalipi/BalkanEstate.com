@@ -6,9 +6,9 @@ import DevelopmentUnit from '../../models/DevelopmentUnit';
 import DevelopmentMembership from '../../models/DevelopmentMembership';
 import { IUser } from '../../models/User';
 import Agency from '../../models/Agency';
-import { resolveId } from '../../utils/idObfuscation';
+import { resolveId } from '../../shared/utils/idObfuscation';
 import { slugify } from '../media/mediaNaming';
-import { createLogger } from '../../utils/logger';
+import { createLogger } from '../../infrastructure/logging/logger';
 import {
   DEVELOPMENT_CATEGORIES,
   DEVELOPMENT_CONSTRUCTION_STATUSES,

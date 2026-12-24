@@ -1,11 +1,11 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { escapeRegex } from '../utils/escapeRegex';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 import { dedupeCities } from '../utils/cityDedupe';
 import CityMarketData, { ICityMarketData } from '../models/CityMarketData';
 import Property from '../models/Property';
 import { FlattenMaps } from 'mongoose';
-import { apiLogger } from '../utils/logger';
-import { withTextModel } from './geminiModels';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { withTextModel } from '../infrastructure/ai/geminiModels';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
 import { citedSourceUrl } from '../config/officialPriceSources';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';

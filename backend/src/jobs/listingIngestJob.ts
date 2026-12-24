@@ -1,5 +1,5 @@
 import { runAllEnabledSources, replayDeferredListings } from '../services/listingIngestService';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 /**
  * Cron entry point for the universal listings ingestion pipeline.

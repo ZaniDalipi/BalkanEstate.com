@@ -12,7 +12,7 @@ import mongoose from 'mongoose';
 import Development, { IDevelopment, IDevelopmentPhoto } from '../../models/Development';
 import { DEVELOPMENT_GALLERY_MAX } from '../../config/developments';
 import { deleteImage, isMediaStorageConfigured, uploadImage } from '../mediaService';
-import { createLogger } from '../../utils/logger';
+import { createLogger } from '../../infrastructure/logging/logger';
 import { recordDevelopmentAudit } from './developmentAudit';
 import { ValidationError } from './developmentService';
 import { NotFoundError } from './developmentListingService';

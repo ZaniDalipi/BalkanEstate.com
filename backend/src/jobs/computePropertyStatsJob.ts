@@ -1,7 +1,7 @@
 import cron, { ScheduledTask } from 'node-cron';
 import Property from '../models/Property';
 import PropertyStats from '../models/PropertyStats';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 
 /**
  * Pre-compute Property Statistics Job

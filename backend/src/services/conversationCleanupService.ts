@@ -1,7 +1,7 @@
 import Conversation from '../models/Conversation';
 import Message from '../models/Message';
 import { deleteImage } from './mediaService';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 /**
  * Delete expired conversations (older than 30 days from last message)

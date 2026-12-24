@@ -7,7 +7,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import mongoose from 'mongoose';
 import { AppError } from '../../../shared/http/coded';
 import { methodologyFor } from '../domain/methodology';
-import { resolveCity } from '../domain/places';
+import { resolveCity } from '../../../shared/places/places';
 import { maxRadius, scaledRings } from '../domain/searchRings';
 import { parseValuationRequest } from '../domain/valuationInput';
 import { runValuation, type ValuationOutcome } from '../domain/valuationEngine';

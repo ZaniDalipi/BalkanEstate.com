@@ -1,5 +1,5 @@
 import type * as cheerio from 'cheerio';
-import { fixSwappedCoordinates } from './location';
+import { fixSwappedCoordinates } from '../../shared/places/location';
 
 /**
  * A listing's map position, read from wherever the page keeps it. Most

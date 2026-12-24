@@ -20,8 +20,8 @@ import {
   updatePropertyPromotion,
   calculateNextRefreshDate,
 } from '../../services/promotion/promotionService';
-import { promotionLogger } from '../../utils/logger';
-import { resolveId } from '../../utils/idObfuscation';
+import { promotionLogger } from '../../infrastructure/logging/logger';
+import { resolveId } from '../../shared/utils/idObfuscation';
 
 /**
  * @desc    Purchase/Create a property promotion (direct, for agency allocations)

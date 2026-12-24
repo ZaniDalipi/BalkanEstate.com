@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
 import Property from '../models/Property';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 import { createAddressFormatter } from '../services/placeAddress';
 
 const log = scriptLogger.child('MigratePropertyAddresses');

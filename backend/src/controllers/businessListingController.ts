@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
-import { escapeRegex } from '../utils/escapeRegex';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 import { businessCounts, businessText } from '../modules/directory';
-import { pagingOf } from '../utils/paging';
+import { pagingOf } from '../shared/utils/paging';
 import BusinessListing, { BUSINESS_CATEGORIES, LISTING_TYPES } from '../models/BusinessListing';
 import { IUser } from '../models/User';
 import { uploadImage, deleteImage } from '../services/mediaService';
-import { getParam, getObjectIdParam } from '../utils/validateParams';
-import { encodeId, resolveId } from '../utils/idObfuscation';
+import { getParam, getObjectIdParam } from '../shared/utils/validateParams';
+import { encodeId, resolveId } from '../shared/utils/idObfuscation';
 import { customCategoryFilter, getBusinessCategorySummary } from '../services/businessCategories/businessCategories';
 
 /** Transform lean document: map _id → obfuscated id, strip internals */

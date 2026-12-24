@@ -1,8 +1,8 @@
 import express, { Request, Response } from 'express';
 import Product from '../models/Product';
 import { protect, restrictTo } from '../middleware/auth';
-import { apiLogger } from '../utils/logger';
-import { resolveId } from '../utils/idObfuscation';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { resolveId } from '../shared/utils/idObfuscation';
 import { clearResidenceTermsCache } from '../services/developments/billing/residenceTerms';
 
 const router = express.Router();

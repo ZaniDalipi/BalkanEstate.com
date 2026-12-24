@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { isPropertyType } from '../config/propertyTypes';
+import { isPropertyType } from '../shared/listing/propertyTypes';
 
 /**
  * Field-level helpers for the imported-listing review queue: which fields a

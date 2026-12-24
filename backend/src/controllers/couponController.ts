@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import PromotionCoupon from '../models/PromotionCoupon';
 import User, { IUser } from '../models/User';
-import { apiLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 
 /**
  * @desc    Create a new promotion coupon (Admin only)

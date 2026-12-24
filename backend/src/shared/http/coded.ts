@@ -11,7 +11,7 @@
  */
 
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
-import { apiLogger } from '../../utils/logger';
+import { apiLogger } from '../../infrastructure/logging/logger';
 
 export class AppError extends Error {
   constructor(public readonly statusCode: number, public readonly code: string, message: string, public readonly field?: string) {

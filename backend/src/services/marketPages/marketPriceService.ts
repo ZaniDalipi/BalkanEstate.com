@@ -5,10 +5,10 @@
  * not move minute to minute.
  */
 import Property from '../../models/Property';
-import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../config/typeAttributes';
-import { resolveTotalArea } from '../../config/propertyArea';
-import { createPromiseCache } from '../../utils/promiseCache';
-import { MARKET_COUNTRIES, countrySpellings } from './marketPlaces';
+import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../shared/listing/typeAttributes';
+import { resolveTotalArea } from '../../shared/listing/propertyArea';
+import { createPromiseCache } from '../../shared/utils/promiseCache';
+import { MARKET_COUNTRIES, countrySpellings } from '../../shared/places/marketPlaces';
 import { dealFilter } from './marketPageService';
 import { buildPriceTable, type PriceRow, type PriceTable } from './marketPriceTable';
 

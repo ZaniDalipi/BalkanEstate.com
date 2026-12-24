@@ -27,8 +27,8 @@ import Development from '../models/Development';
 import DevelopmentBuilding from '../models/DevelopmentBuilding';
 import DevelopmentUnit from '../models/DevelopmentUnit';
 import DevelopmentScene from '../models/DevelopmentScene';
-import { scriptLogger as log } from '../utils/logger';
-import { resolveScriptMongoUri, redactMongoUri } from '../utils/scriptMongoUri';
+import { scriptLogger as log } from '../infrastructure/logging/logger';
+import { resolveScriptMongoUri, redactMongoUri } from './support/scriptMongoUri';
 
 dotenv.config();
 

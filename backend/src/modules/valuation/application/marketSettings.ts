@@ -3,7 +3,7 @@
 import { createHash } from 'crypto';
 import { DEFAULT_ENGINE_CONFIG, withOverrides, type EngineConfig } from '../domain/config';
 import { resolveMarketFlags, type MarketFlags } from '../domain/featureFlags';
-import type { CountryCode } from '../domain/places';
+import type { CountryCode } from '../../../shared/places/places';
 import ValuationMarketConfig, { type IValuationMarketConfig } from '../infrastructure/models/ValuationMarketConfig';
 
 export interface MarketSettings {

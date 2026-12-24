@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { dbLogger } from '../utils/logger';
+import { dbLogger } from '../infrastructure/logging/logger';
 
 export interface IConversation extends Document {
   propertyId?: mongoose.Types.ObjectId; // Optional — null for direct agent conversations

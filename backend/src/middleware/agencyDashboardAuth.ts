@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import Agency, { IAgency } from '../models/Agency';
 import { IUser } from '../models/User';
-import { getObjectIdParam } from '../utils/validateParams';
-import { agencyLogger } from '../utils/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
+import { agencyLogger } from '../infrastructure/logging/logger';
 
 // Extend Express Request to include agency
 declare global {

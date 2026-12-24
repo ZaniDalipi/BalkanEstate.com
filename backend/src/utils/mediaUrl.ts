@@ -2,7 +2,7 @@
  * Helpers for our own photo URLs on the server (R2 media CDN).
  */
 
-import { parseMediaUrl, parseR2PhotoUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../config/mediaVariants';
+import { parseMediaUrl, parseR2PhotoUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../shared/media/mediaVariants';
 
 /**
  * The master (`{photoKey}/original.jpg`) of one of our R2 photos, given any of

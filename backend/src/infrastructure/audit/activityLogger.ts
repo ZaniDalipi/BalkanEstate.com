@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import ActivityLog, { ActivityCategory, ActivitySeverity } from '../models/ActivityLog';
+import ActivityLog, { ActivityCategory, ActivitySeverity } from './ActivityLog';
 
 /**
  * Activity Logger Service

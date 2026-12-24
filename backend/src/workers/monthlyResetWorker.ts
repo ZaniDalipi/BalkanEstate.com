@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import User from '../models/User';
-import { logger } from '../utils/logger';
+import { logger } from '../infrastructure/logging/logger';
 
 /**
  * Monthly Reset Worker

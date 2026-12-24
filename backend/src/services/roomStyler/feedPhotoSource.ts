@@ -1,7 +1,7 @@
 import Property from '../../models/Property';
 import Development from '../../models/Development';
 import ImportedListingDraft from '../../models/ImportedListingDraft';
-import { isValidObjectId } from '../../utils/validateParams';
+import { isValidObjectId } from '../../shared/utils/validateParams';
 import { fetchExternalImage, ImageProxyError } from '../imageProxy/imageProxyService';
 
 /**

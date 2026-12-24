@@ -3,8 +3,8 @@ import dotenv from 'dotenv';
 import path from 'path';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
-import connectDB from '../config/database';
-import { initializeDatabase } from '../utils/initDatabase';
+import connectDB from '../infrastructure/database/database';
+import { initializeDatabase } from '../app/bootstrap/initDatabase';
 import User from '../models/User';
 
 const envFile =

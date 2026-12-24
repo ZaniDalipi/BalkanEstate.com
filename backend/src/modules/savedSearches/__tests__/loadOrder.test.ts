@@ -12,7 +12,7 @@ describe('loading the search modules', () => {
   it('has no way back from the listings to the saved searches', () => {
     jest.isolateModules(() => {
       const loaded = jest.fn(() => ({}));
-      jest.doMock('../index', loaded);
+      jest.doMock('..', loaded);
       require('../../properties');
       expect(loaded).not.toHaveBeenCalled();
     });

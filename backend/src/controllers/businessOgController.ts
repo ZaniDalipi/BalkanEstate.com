@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { BusinessNotFoundError, businessShareImage } from '../services/businessShare/businessShareImage';
 
 /** Ids, encoded ids and SEO slugs — nothing that could be a path trick. */

@@ -6,7 +6,7 @@
  *
  * Pure functions over plain rows; the database read is in marketPriceService.
  */
-import { MARKET_COUNTRIES, countryByStoredName, groupCities, type MarketDeal } from './marketPlaces';
+import { MARKET_COUNTRIES, countryByStoredName, groupCities, type MarketDeal } from '../../shared/places/marketPlaces';
 import { buildMarketStats, type MarketStatsRow } from './marketStats';
 
 /** Listings a median needs before the table shows it. Fewer, and one odd listing moves it. */

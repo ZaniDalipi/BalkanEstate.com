@@ -4,8 +4,8 @@
  * alternates (the pages are translated, so each language URL is its own page).
  */
 import { SUPPORTED_LANG_CODES } from '../../config/ogConstants';
-import { xmlEscape } from '../../utils/xml';
-import { marketPagePath, type MarketDeal } from './marketPlaces';
+import { xmlEscape } from '../../shared/utils/xml';
+import { marketPagePath, type MarketDeal } from '../../shared/places/marketPlaces';
 import { isIndexable } from './marketStats';
 
 /** hreflang value of a URL language: "me" is the site's prefix for Montenegrin, the valid tag is sr-ME. */

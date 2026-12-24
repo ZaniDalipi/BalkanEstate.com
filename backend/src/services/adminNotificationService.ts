@@ -2,7 +2,7 @@ import User from '../models/User';
 import SystemSettings from '../models/SystemSettings';
 import emailService, { sendEmail } from './emailService';
 import { createNotificationWithPush } from './engagementService';
-import { adminLogger } from '../utils/logger';
+import { adminLogger } from '../infrastructure/logging/logger';
 import {
   AdminAlertEvent,
   AlertRecipientSource,

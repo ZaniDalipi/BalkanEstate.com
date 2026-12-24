@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
-import { escapeRegex } from '../utils/escapeRegex';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 import { agencyText, ranksAgencies, searchAgencies } from '../modules/directory';
 import Agency from '../models/Agency';
 import User, { IUser } from '../models/User';
@@ -10,14 +10,14 @@ import Subscription from '../models/Subscription';
 import Product from '../models/Product';
 import { geocodeAgency } from '../services/geocodingService';
 import { uploadImage, deleteImage, deleteAgencyMedia, isMediaStorageConfigured, mediaStorageNotConfiguredMessage } from '../services/mediaService';
-import { generateSecureAgentId } from '../utils/secureRandom';
-import { getParam, getObjectIdParam, isValidObjectId } from '../utils/validateParams';
+import { generateSecureAgentId } from '../shared/utils/secureRandom';
+import { getParam, getObjectIdParam, isValidObjectId } from '../shared/utils/validateParams';
 
 import PromotionCoupon from '../models/PromotionCoupon';
 import { ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { revokeAgencyCouponSubscription, generateProSubscriptionCoupons } from '../services/subscriptionPaymentService';
-import { getSocketInstance } from '../utils/socketInstance';
-import { agencyLogger } from '../utils/logger';
+import { getSocketInstance } from '../infrastructure/realtime/socketInstance';
+import { agencyLogger } from '../infrastructure/logging/logger';
 import { createNotificationWithPush } from '../services/engagementService';
 import { syncAgentAttributesToAgency, recalculateAgencyAttributes } from '../services/agencyAttributeSyncService';
 import { calcAgencyScoreBreakdown } from '../utils/scoringUtils';
@@ -964,7 +964,7 @@ export const updateAgency = async (
 
     // Handle invitation code regeneration
     if (req.body.generateInvitationCode) {
-      const { generateSecureRandomString } = await import('../utils/secureRandom');
+      const { generateSecureRandomString } = await import('../shared/utils/secureRandom');
       const randomCode = generateSecureRandomString(6);
       const nameCode = agency.name.replace(/[^a-zA-Z0-9]/g, '').substring(0, 6).toUpperCase();
       agency.invitationCode = `AGY-${nameCode}-${randomCode}`;

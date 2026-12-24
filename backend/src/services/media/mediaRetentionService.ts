@@ -1,6 +1,6 @@
 import Property from '../../models/Property';
 import ArchivedListing from '../../models/ArchivedListing';
-import { mediaLogger } from '../../utils/logger';
+import { mediaLogger } from '../../infrastructure/logging/logger';
 import { deleteImages } from '../mediaService';
 import { deleteWhere } from './r2MediaStore';
 import { readMediaRetentionPolicy, retentionCutoff, type MediaRetentionPolicy } from './mediaRetentionPolicy';

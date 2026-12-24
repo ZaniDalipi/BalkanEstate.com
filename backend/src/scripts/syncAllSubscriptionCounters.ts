@@ -14,7 +14,7 @@ import path from 'path';
 import User from '../models/User';
 import Property from '../models/Property';
 import Product from '../models/Product';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SyncSubCounters');
 

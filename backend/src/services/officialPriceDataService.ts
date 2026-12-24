@@ -1,6 +1,6 @@
 import { OFFICIAL_PRICE_SOURCES, citedSourceUrl } from '../config/officialPriceSources';
 import axios from 'axios';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 export interface OfficialPriceData {
   city: string;

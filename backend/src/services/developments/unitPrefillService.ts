@@ -8,7 +8,7 @@ import mongoose from 'mongoose';
 import Property, { IProperty } from '../../models/Property';
 import { IUser } from '../../models/User';
 import { UNIT_ORIENTATIONS, UNIT_VIEWS, type UnitFeature } from '../../config/developments';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeId } from '../../shared/utils/idObfuscation';
 import { toObjectId } from './developmentRefs';
 import { AuthorizationError, NotFoundError, callerControlsListing } from './developmentListingService';
 import { ValidationError } from './developmentService';

@@ -5,7 +5,7 @@
  */
 import type { IDevelopment } from '../../models/Development';
 import { deleteImage, isMediaStorageConfigured, uploadImage } from '../mediaService';
-import { createLogger } from '../../utils/logger';
+import { createLogger } from '../../infrastructure/logging/logger';
 import { ValidationError } from './developmentService';
 
 const log = createLogger('BuilderMedia');

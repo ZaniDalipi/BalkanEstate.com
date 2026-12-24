@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import { BALKAN_LOCALITIES } from '@/src/shared/geo/localities';
-import catalogue from '../../backend/src/data/placeCatalog.json';
+import catalogue from '../../backend/src/shared/places/placeCatalog.json';
 
 describe("the backend's copy of the place catalogue", () => {
   it('matches the cities the listing form offers', () => {

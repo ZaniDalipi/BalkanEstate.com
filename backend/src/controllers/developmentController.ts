@@ -7,8 +7,8 @@ import DevelopmentBuilding from '../models/DevelopmentBuilding';
 import DevelopmentEntrance from '../models/DevelopmentEntrance';
 import DevelopmentFloor from '../models/DevelopmentFloor';
 import DevelopmentAuditLog from '../models/DevelopmentAuditLog';
-import { createLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { createLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 import {
   uploadImage,
   deleteImage,

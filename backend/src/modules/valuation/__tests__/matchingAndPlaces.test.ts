@@ -1,7 +1,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import { recommendAgents, type AgentCandidate } from '../domain/agentMatching';
-import { resolveCity, resolveCountryCode } from '../domain/places';
+import { resolveCity, resolveCountryCode } from '../../../shared/places/places';
 import { computeMetrics, dedupeByProperty, leakFreeEvidence, timeSplit, breakdown } from '../domain/backtest';
 
 const agent = (over: Partial<AgentCandidate>): AgentCandidate => ({

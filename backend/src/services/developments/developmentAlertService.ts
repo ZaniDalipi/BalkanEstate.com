@@ -2,8 +2,8 @@ import DevelopmentFollow, { type IFollowFilters } from '../../models/Development
 import { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import Property from '../../models/Property';
 import { createNotificationWithPush } from '../engagementService';
-import { createLogger } from '../../utils/logger';
-import { encodeId } from '../../utils/idObfuscation';
+import { createLogger } from '../../infrastructure/logging/logger';
+import { encodeId } from '../../shared/utils/idObfuscation';
 
 const log = createLogger('DevelopmentAlertService');
 

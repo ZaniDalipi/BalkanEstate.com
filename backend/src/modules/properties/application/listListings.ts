@@ -1,6 +1,6 @@
-import { pagingOf } from '../../../utils/paging';
+import { pagingOf } from '../../../shared/utils/paging';
 import { getHighlightingStats, sortPropertiesWithHighlighting } from '../../../utils/highlightingUtils';
-import { propertyLogger } from '../../../utils/logger';
+import { propertyLogger } from '../../../infrastructure/logging/logger';
 import { chosenStatuses, searchSort } from '../domain/searchConditions';
 import { countAll, countListings, findListings } from '../infrastructure/listingRepository';
 import { toListingCards } from './listingCards';

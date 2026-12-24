@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import User, { IUser } from '../models/User';
-import { activityLogger } from './activityLogger';
+import { activityLogger } from '../infrastructure/audit/activityLogger';
 import { notifyAdmins } from './adminNotificationService';
 import {
   RoleChangeDecision,

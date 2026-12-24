@@ -10,7 +10,7 @@
 
 import Property, { IProperty } from '../models/Property';
 import SavedSearch from '../models/SavedSearch';
-import { cronLogger } from '../utils/logger';
+import { cronLogger } from '../infrastructure/logging/logger';
 import { hasSeen, matchesFor } from '../modules/savedSearches';
 import Favorite from '../models/Favorite';
 import PropertyAlert from '../models/PropertyAlert';

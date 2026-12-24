@@ -4,7 +4,7 @@
  */
 
 import CityMarketData from '../models/CityMarketData';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { duplicateIdsToRemove } from '../utils/cityDedupe';
 
 export async function removeDuplicateCities(): Promise<number> {

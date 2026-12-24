@@ -7,7 +7,7 @@
 import mongoose from 'mongoose';
 import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
 import User from '../../models/User';
-import { encodeId } from '../../utils/idObfuscation';
+import { encodeId } from '../../shared/utils/idObfuscation';
 import { ValidationError } from './developmentService';
 
 export interface AuditEntryJSON {

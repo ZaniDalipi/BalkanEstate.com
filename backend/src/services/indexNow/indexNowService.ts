@@ -5,8 +5,8 @@
  */
 import Property from '../../models/Property';
 import { INDEXNOW_ENDPOINT, INDEXNOW_KEY, isIndexNowEnabled } from '../../config/indexNow';
-import { encodeId, resolveId } from '../../utils/idObfuscation';
-import { createLogger } from '../../utils/logger';
+import { encodeId, resolveId } from '../../shared/utils/idObfuscation';
+import { createLogger } from '../../infrastructure/logging/logger';
 import { createIndexNowQueue, type IndexNowQueue } from './indexNowQueue';
 import { listingUrls, urlsForChangedListing } from './indexNowUrls';
 

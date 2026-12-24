@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import PromotionPlan from '../models/PromotionPlan';
-import { promotionLogger } from '../utils/logger';
+import { promotionLogger } from '../infrastructure/logging/logger';
 import { invalidateCache } from '../middleware/cache';
-import { getObjectIdParam } from '../utils/validateParams';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 
 // Get all promotion plans (public)
 // Filters out expired special offers and plans outside their availability window

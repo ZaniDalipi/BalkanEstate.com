@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
+import { encodeRefsOnJSON } from '../shared/utils/encodeRefsOnJSON';
 // Type-only: erased at runtime, so no load cycle with the services.
 import type { NearbyPlace, PaymentPlan, ResidenceMilestone, ResidenceSpec } from '../services/developments/residenceProfile';
 import {

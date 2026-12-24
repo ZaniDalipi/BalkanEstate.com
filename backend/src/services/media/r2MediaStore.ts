@@ -6,10 +6,10 @@ import {
 } from '@aws-sdk/client-s3';
 import { getSignedUrl as presign } from '@aws-sdk/s3-request-presigner';
 import mongoose from 'mongoose';
-import { getR2Client, getR2Config } from '../../config/r2';
-import { mediaFileUrl, withSizeCap, MEDIA_MASTER_FILE, CITY_CONVENTION_FOLDER } from '../../config/mediaVariants';
+import { getR2Client, getR2Config } from '../../infrastructure/storage/r2';
+import { mediaFileUrl, withSizeCap, MEDIA_MASTER_FILE, CITY_CONVENTION_FOLDER } from '../../shared/media/mediaVariants';
 import MediaAsset, { IMediaAsset, MediaAssetKind } from '../../models/MediaAsset';
-import { mediaLogger } from '../../utils/logger';
+import { mediaLogger } from '../../infrastructure/logging/logger';
 import { buildMaster, generatePhotoFiles, MasterOptions } from './imageVariants';
 import {
   MediaKeyContext,

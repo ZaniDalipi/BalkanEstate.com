@@ -1,6 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { isPropertyImageTag, PROPERTY_IMAGE_TAGS } from '../../config/propertyImageTags';
+import { isPropertyImageTag, PROPERTY_IMAGE_TAGS } from '../../shared/listing/propertyImageTags';
 
 describe('isPropertyImageTag', () => {
   it('accepts every known photo tag', () => {

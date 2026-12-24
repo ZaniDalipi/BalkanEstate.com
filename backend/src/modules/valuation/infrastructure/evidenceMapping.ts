@@ -15,7 +15,7 @@
  */
 
 import type { AreaBasis, EvidenceRecord, Known } from '../domain/evidence';
-import { cityKey, type CountryCode } from '../domain/places';
+import { cityKey, type CountryCode } from '../../../shared/places/places';
 
 export interface ListingDoc {
   _id: { toString(): string };

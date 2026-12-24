@@ -5,8 +5,8 @@ import Agency from '../../models/Agency';
 import DevelopmentUnit, { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
 import { IUser } from '../../models/User';
-import { createLogger } from '../../utils/logger';
-import { withOptionalTransaction } from '../../utils/withOptionalTransaction';
+import { createLogger } from '../../infrastructure/logging/logger';
+import { withOptionalTransaction } from '../../infrastructure/database/withOptionalTransaction';
 import { recomputeDevelopmentStats, ValidationError } from './developmentService';
 
 const log = createLogger('DevelopmentListingService');

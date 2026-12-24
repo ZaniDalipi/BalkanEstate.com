@@ -4,7 +4,7 @@ import { recommendForValuation } from '../application/agentMatchingService';
 import { trendForValuation } from '../application/marketTrendService';
 import { createSellerRequest } from '../application/sellerRequestService';
 import { marketSettings } from '../application/marketSettings';
-import { resolveCountryCode, COUNTRY_CODES } from '../domain/places';
+import { resolveCountryCode, COUNTRY_CODES } from '../../../shared/places/places';
 import { CONSENT_VERSION } from '../domain/consent';
 import { currentUser, param, requester } from './requestContext';
 

@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import User from '../models/User';
-import { generateSecureMeasurementId } from '../utils/secureRandom';
-import { apiLogger } from '../utils/logger';
-import { getParam } from '../utils/validateParams';
+import { generateSecureMeasurementId } from '../shared/utils/secureRandom';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { getParam } from '../shared/utils/validateParams';
 
 interface MeasurementPoint {
   lat: number;

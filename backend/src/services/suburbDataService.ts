@@ -1,6 +1,6 @@
 import SuburbData, { ISuburbData, ISuburbEntry, ISuburbStats, NeighbourhoodSource } from '../models/SuburbData';
 import { SUBURB_CENTERS, CITY_COUNTRY_MAP } from '../data/suburbCenters';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
 import { getCityGeoData } from './geoDataService';
 import { neighbourhoodsFromFeatures } from './neighbourhoods/neighbourhoodList';

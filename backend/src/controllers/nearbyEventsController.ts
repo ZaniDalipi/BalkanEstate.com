@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { parseNearbyQuery } from '../services/listingEvents/nearbyEventRules';
 import { findNearbyEvents } from '../services/listingEvents/nearbyEvents';
 import { sanitizeProperty } from '../utils/responseSanitizer';
-import { propertyLogger } from '../utils/logger';
+import { propertyLogger } from '../infrastructure/logging/logger';
 
 /**
  * @desc    Homes with an open house or auction coming up near the visitor

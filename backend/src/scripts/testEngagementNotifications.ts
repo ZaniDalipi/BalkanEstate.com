@@ -20,7 +20,7 @@ dotenv.config();
 import Property from '../models/Property';
 import Notification from '../models/Notification';
 import { checkViewMilestone } from '../services/engagementService';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('TestEngagement');
 

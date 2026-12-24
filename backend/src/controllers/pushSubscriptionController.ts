@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { IUser } from '../models/User';
 import pushService from '../services/pushNotificationService';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 // Maximum push subscriptions per user (prevents device-spam abuse)
 const MAX_SUBSCRIPTIONS_PER_USER = 5;

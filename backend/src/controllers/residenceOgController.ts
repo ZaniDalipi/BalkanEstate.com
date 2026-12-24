@@ -21,7 +21,7 @@ import {
 } from '../services/developments/share/residenceShareImage';
 import { shareLang } from '../services/developments/share/shareCardText';
 import { clip, escapeXml as escapeHtml } from '../services/developments/share/shareCardLayout';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const apiBase = () => (process.env.BACKEND_URL || 'https://api.balkanestateai.com').replace(/\/+$/, '');

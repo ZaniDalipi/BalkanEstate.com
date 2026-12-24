@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import crypto from 'crypto';
 import User from '../models/User';
-import { scriptLogger } from '../utils/logger';
+import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SetAdminRole');
 

@@ -33,7 +33,7 @@ import '../config/loadEnv';
 import mongoose from 'mongoose';
 import axios from 'axios';
 import sharp from 'sharp';
-import { isR2Enabled } from '../config/r2';
+import { isR2Enabled } from '../infrastructure/storage/r2';
 import VillaDestination from '../models/VillaDestination';
 import { storeImage } from '../services/media/r2MediaStore';
 import { deleteImage } from '../services/mediaService';

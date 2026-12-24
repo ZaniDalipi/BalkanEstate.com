@@ -2,8 +2,8 @@ import { Request, Response } from 'express';
 import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
 import Agency from '../models/Agency';
 import PromotionCoupon from '../models/PromotionCoupon';
-import { agencyLogger } from '../utils/logger';
-import { getObjectIdParam } from '../utils/validateParams';
+import { agencyLogger } from '../infrastructure/logging/logger';
+import { getObjectIdParam } from '../shared/utils/validateParams';
 import {
   FEATURED_INTERVALS,
   computePeriodEnd,

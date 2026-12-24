@@ -5,7 +5,7 @@
  * published residence that accepts inquiries.
  */
 import mongoose from 'mongoose';
-import { createLogger } from '../../utils/logger';
+import { createLogger } from '../../infrastructure/logging/logger';
 import { ValidationError } from './developmentService';
 import { loadPublishedDevelopment } from './developmentPublicService';
 import { InquiriesDisabledError, deliverDevelopmentInquiry, validateUnitInquiry } from './unitInquiryService';

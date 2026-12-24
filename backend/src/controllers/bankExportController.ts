@@ -5,7 +5,7 @@ import {
   getExportByBatchId,
 } from '../services/bankExportService';
 import { SubscriptionStore } from '../models/Subscription';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 
 /**
  * @desc    Create a new bank export

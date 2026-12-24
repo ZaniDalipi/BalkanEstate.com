@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { apiLogger } from '../utils/logger';
-import { parseMarketParams } from '../services/marketPages/marketPlaces';
+import { apiLogger } from '../infrastructure/logging/logger';
+import { parseMarketParams } from '../shared/places/marketPlaces';
 import { getMarketHub, getMarketPage } from '../services/marketPages/marketPageService';
 import { getPriceTable } from '../services/marketPages/marketPriceService';
 import { priceTableCsv } from '../services/marketPages/marketPriceTable';

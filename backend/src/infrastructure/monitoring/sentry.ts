@@ -5,7 +5,7 @@
 
 import * as Sentry from '@sentry/node';
 import { Application, Request, Response, NextFunction } from 'express';
-import { serverLogger } from '../utils/logger';
+import { serverLogger } from '../logging/logger';
 
 // Environment detection
 const isProduction = process.env.NODE_ENV === 'production';

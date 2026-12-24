@@ -13,8 +13,8 @@
  */
 
 import crypto from 'crypto';
-import { paymentLogger } from '../utils/logger';
-import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
+import { paymentLogger } from '../infrastructure/logging/logger';
+import { buildFrontendRedirectUrl } from '../shared/utils/redirectValidation';
 
 // PaySera API endpoints
 const PAYSERA_API_URL = process.env.NODE_ENV === 'production'

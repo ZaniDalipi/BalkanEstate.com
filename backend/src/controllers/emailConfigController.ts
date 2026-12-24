@@ -2,10 +2,10 @@ import { Request, Response } from 'express';
 import EmailConfig, { IEmailConfig } from '../models/EmailConfig';
 import { seedEmailConfigs, defaultEmailConfigs } from '../seeds/emailConfigSeed';
 import emailService from '../services/emailService';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../infrastructure/logging/logger';
 import { replaceVariables, renderEmailWithSiteSettings } from '../utils/emailTemplateRenderer';
-import { getParam } from '../utils/validateParams';
-import { escapeRegex } from '../utils/escapeRegex';
+import { getParam } from '../shared/utils/validateParams';
+import { escapeRegex } from '../shared/utils/escapeRegex';
 
 // Get all email configurations
 export const getAllEmailConfigs = async (req: Request, res: Response): Promise<void> => {
