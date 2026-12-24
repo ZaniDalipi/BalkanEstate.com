@@ -127,6 +127,16 @@ The code before Phase 4 is `22ebc0b`.
 | Security, separate | `42583d9`, `4d774ee` | S2, S15, S16; S1 |
 | Fix | `bb9f29c` | caption font path in local development, broken by the split |
 
+### Before pushing: merge the remote branch
+`origin/refactor/modular-architecture` got 5 commits while Phase 4 was running (up to `e3484d17`: AI moved to
+Claude, conversation list out of `AppContext`). A trial merge conflicts in the AI code only, and in the checker:
+- content: `infrastructure/ai/geminiModels.ts`, `middleware/security.ts`, `modules/ai/presentation/{aiController,neighborhoodInsightsController}.ts`,
+  `modules/valuation/application/propertyValuationService.ts`, `scripts/check-boundaries.mjs`, two AI tests
+- edited there, split here: `services/geminiService.ts` (→ `modules/ai/infrastructure/gemini/`), `services/cityMarketDataService.ts` (→ `modules/market/`)
+- renamed on both sides: `services/aiSearchQuery.ts` (`domain/aiSearchQuery.ts` here, `domain/searchQuery.ts` there)
+
+Their logic must win for AI, this branch's structure for where it lives. Run the full validation again afterwards.
+
 ### Module ledger
 Counts are lines of `backend-exceptions.json`. "Others' models": the module reads another module's collection.
 "Models in controllers": a controller queries by itself. No module is fully clean yet; `geo`, `users` and
