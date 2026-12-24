@@ -25,7 +25,7 @@
       WebKit underneath) pays far more for `backdrop-filter` than Blink does,
       so src/index.css trims blur radii and drops the blurs that are invisible
       anyway behind an `html.is-webkit` guard. Setting the class here rather
-      than waiting for src/utils/perfMode.ts means the first paint is already
+      than waiting for src/shared/utils/perfMode.ts means the first paint is already
       the cheap one — no flash of the expensive style. perfMode re-applies it
       on boot, so the two stay in step.
     -->

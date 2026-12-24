@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useTabletTilt } from './useTabletTilt';
 import { TabletCard } from './TabletCard';
-import '../../../../../../components/ui/container-scroll/tabletScroll.css';
+import './tabletScroll.css';
 
 /** True where the browser can tie an animation to scrolling (Chrome, Safari 26+). */
 export const supportsScrollTimeline = (): boolean =>

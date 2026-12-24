@@ -2,7 +2,7 @@
  * Shared luxury-villa marker design tokens and SVG builders.
  *
  * Both map engines render the same villa marker language:
- *  - Leaflet: src/components/map/MapPropertyMarker.tsx
+ *  - Leaflet: src/features/map/presentation/components/markers/MapPropertyMarker.tsx
  *  - Google:  src/features/map/hooks/useGoogleMap.ts
  *
  * Keeping the palette and the pin geometry here (instead of duplicated in each

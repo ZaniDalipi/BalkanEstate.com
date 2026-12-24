@@ -419,7 +419,7 @@ After adding translations, test by switching languages in the app to ensure all 
 
 - **i18n Config:** `src/i18n/index.ts`
 - **Translation Files:** `src/i18n/locales/{lang}/*.json`
-- **Language Routing:** `src/utils/languageRouting.ts`
+- **Language Routing:** `src/shared/utils/languageRouting.ts`
 
 ---
 

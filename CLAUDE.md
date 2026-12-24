@@ -75,7 +75,9 @@ src/features/<f>/
   dialogs), `src/shared/` (UI in `components/`, `icons/`, `types/`, `utils/`, `property/`, `geo/`, `map/`),
   `src/infrastructure/` (`api/` http client, `media/` image URLs, `ai/`, `geo/`, `realtime/`, `storage/`).
   The old root folders (`components/`, `context/`, `services/`, `utils/`, `config/`, `constants*`,
-  `types.ts`) were removed in Phase 3; the lint and boundary checks reject imports of them.
+  `types.ts`) were removed in Phase 3, and so were the unlayered `src/components`, `src/hooks`,
+  `src/context`, `src/utils` and `src/lib`; the lint and boundary checks reject imports of them,
+  and `check:boundaries` reports any file put back in them.
 
 ### Backend modules (Phase 4)
 Everything is in `backend/src/modules/<m>/` (24 modules). How-to: `docs/architecture/BACKEND_MODULE_GUIDE.md`;

@@ -18,7 +18,7 @@
  * genuinely missing. Convert that case into a real 404. A clean 404 makes the
  * module load fail as a network error rather than an unparseable HTML body, so
  * Vite's preload-error handling and the app's stale-chunk recovery
- * (src/utils/chunkRecovery.ts) can reload the page to a fresh bundle instead of
+ * (src/app/router/chunkRecovery.ts) can reload the page to a fresh bundle instead of
  * leaving the user on a broken screen.
  *
  * NOTE: public/_headers rules do NOT apply to responses that pass through a

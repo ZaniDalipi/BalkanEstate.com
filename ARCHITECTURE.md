@@ -34,14 +34,14 @@ src/features/
 ├── calculators/          # Mortgage & affordability
 └── ...
 
-src/components/property/  # Shared property UI (used by multiple features)
-├── PropertyGallery.tsx   # Image carousel + video + street view
-├── PropertyInfo.tsx      # Stats grid + description + amenities
+src/features/property-details/presentation/components/listing/  # The listing's parts
+├── PropertyGallery.tsx   # Image carousel + video + street view   (exported for the seller's
+├── PropertyInfo.tsx      # Stats grid + description + amenities    and the import's previews)
 ├── PropertyContact.tsx   # Seller sidebar (desktop) + contact actions
 ├── PropertyPhotos.tsx    # Thumbnail strip
-├── PhotoSpotMarker.tsx   # Camera + view cone drawn on a floor plan
 ├── PropertyMapLink.tsx
 └── NeighborhoodInsights.tsx
+src/shared/components/property/PhotoSpotMarker.tsx  # Camera + view cone drawn on a floor plan
 ```
 
 ### Code Organisation: Small Files, One Job Each
@@ -629,7 +629,7 @@ listInView ──────────┤  (src/features/search/presentation/
                            │                        haversineDistanceKm from @/shared/geo)
                            │     ranked tier → urgent → nearest            kind: 'promoted'
                            └── no promotion qualifies → nearest town's listings   kind: 'nearest'
-Page → OutOfAreaBanner (src/components/search, role="status") above the list
+Page → OutOfAreaBanner (search's components/results, role="status") above the list
 ```
 
 - **Say it, then offer something.** A view with no listings used to fall back to
@@ -929,7 +929,7 @@ Buyer:  PropertyGallery mini-plan ⇄ FloorPlanViewerModal
 - **Markers** — buyers see Zillow's green squares, with the photo on screen as a
   red square plus a yellow view cone (`PhotoSpotSquare`); the seller's editor
   uses numbered cameras with an aim handle (`PhotoSpotMarker`). Both live in
-  `src/components/property/PhotoSpotMarker.tsx`.
+  `src/shared/components/property/PhotoSpotMarker.tsx`.
 - **Sync** — the viewer opens on the photo showing in the gallery (Photos tab)
   or on the plan (Floor Plan tab, from the details section). The stage floor
   follows the photo on screen; tapping a square jumps to its photo; the plan
@@ -1312,7 +1312,7 @@ compares the home with what the homes around it ask, sold for and let for.
 
 ```
 Search (buy · rentals · luxury villas)
-  └── ListingStatusToggle  src/components/shared/   filters.saleStatus: available | closed | all
+  └── ListingStatusToggle  src/shared/components/ui/ filters.saleStatus: available | closed | all
         ├── filterProperties (src/shared/property/propertyUtils.ts)   available = on the market · closed = sold or let
         └── GET /api/properties?saleStatus=…            asked for by area, like every other filter
 Map pins
@@ -2009,7 +2009,7 @@ Height is handled separately:
 
 - **`landscape:` variant** (`src/index.css`) = `(orientation: landscape) and
   (max-height: 500px)`. Its JS twin is `SHORT_LANDSCAPE_QUERY` /
-  `useShortLandscape()` in `src/hooks/useMediaQuery.ts` — keep them in step.
+  `useShortLandscape()` in `src/shared/hooks/useMediaQuery.ts` — keep them in step.
   Use `landscape:` to tighten padding, headline sizes and control heights; never
   to swap layouts.
 - **Fluid root size** (`--fluid-root` in `src/index.css`, composed with the

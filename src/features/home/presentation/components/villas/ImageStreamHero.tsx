@@ -500,7 +500,7 @@ export function ImageStreamHero({
       `@media(prefers-reduced-motion:reduce){.${card}{animation-play-state:paused!important}}` +
       // The corridor is 14 continuously 3D-transformed cards, run at all
       // times it's on screen — the heaviest sustained GPU load on the home
-      // page. `html.save-power` (src/utils/perfMode.ts) marks touch/phone
+      // page. `html.save-power` (src/shared/utils/perfMode.ts) marks touch/phone
       // devices, where that cost shows up as device heat and battery drain;
       // freeze the same way reduced-motion does rather than unmount the
       // corridor, so the layout and the interactive tap targets stay intact.

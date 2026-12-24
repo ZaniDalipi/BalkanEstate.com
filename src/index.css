@@ -51,7 +51,7 @@
   /* Required by shadcn-style components that use `border-border`. */
   --color-border: rgba(0, 0, 0, 0.1);
   --color-ring: rgba(0, 122, 255, 0.5);
-  /* shadcn card + chart tokens (used by src/components/ui/team-lanyard-rail).
+  /* shadcn card + chart tokens (used by src/features/business-directory/presentation/components/lanyard/team-lanyard-rail).
      Charts 1–5 are the lanyard ribbon / badge band colours. */
   --color-card: #ffffff;
   --color-card-foreground: #1A202C;
@@ -1261,7 +1261,7 @@ html[data-zoom] {
 
 /* Custom Media Query Variants for landscape modes */
 /* `landscape:` = a phone turned sideways (wide but ~400px tall). The JS twin is
-   SHORT_LANDSCAPE_QUERY in src/hooks/useMediaQuery.ts — keep them in step. */
+   SHORT_LANDSCAPE_QUERY in src/shared/hooks/useMediaQuery.ts — keep them in step. */
 @custom-variant landscape (@media (orientation: landscape) and (max-height: 500px) and (min-width: 568px));
 @custom-variant tablet-landscape (@media (orientation: landscape) and (min-width: 768px) and (max-width: 1024px));
 
@@ -1788,7 +1788,7 @@ html[data-zoom] {
    WebKit compositing budget
    ---------------------------------------------------------------------------
    `html.is-webkit` is set before first paint by the inline script in
-   index.html and re-applied by src/utils/perfMode.ts. It covers Safari on
+   index.html and re-applied by src/shared/utils/perfMode.ts. It covers Safari on
    macOS and iOS, plus every other iOS browser — they all run WebKit.
 
    Why this section exists: the app leans hard on `backdrop-filter`. Blink
@@ -2006,7 +2006,7 @@ html.is-webkit .business-card.liquid-surface {
 
 /* ============================================================================
    Performance / Power Governor
-   Classes on <html> are toggled by src/utils/perfMode.ts:
+   Classes on <html> are toggled by src/shared/utils/perfMode.ts:
      .app-hidden   – app is backgrounded → pause ALL animation (GPU goes idle)
      .reduce-motion – OS "reduce motion" → disable every decorative loop
      .save-power   – phone/tablet/low-end → disable the heavy *decorative*
@@ -3145,7 +3145,7 @@ html {
 .select-chevron:disabled { cursor: not-allowed; opacity: 0.6; }
 
 
-/* Typewriter cursor (src/components/ui/typewriter.tsx). Hard on/off with
+/* Typewriter cursor (src/features/home/presentation/components/effects/typewriter.tsx). Hard on/off with
    `visibility`, never an opacity fade: a fade composites the cursor on its own
    layer and Safari re-rasterises the heading around it at a new sub-pixel
    offset, so the text above and below visibly wobbles on every blink. */
