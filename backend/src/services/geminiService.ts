@@ -4,6 +4,8 @@ import fs from 'fs';
 import path from 'path';
 import { apiLogger } from '../utils/logger';
 import { isModelGone, withTextModel } from './geminiModels';
+import { generateCloudflareRestyle, usesCloudflareImages } from './roomStyler/cloudflareImages';
+import { RestyleError, RESTYLE_UNAVAILABLE_MESSAGES, type RestyleFailureReason } from './roomStyler/restyleError';
 import { AI_SEARCH_QUERY_SCHEMA, AI_SEARCH_RULES, sanitizeAiSearchQuery } from './aiSearchQuery';
 
 // Target long-edge (px) for the high-quality downloadable restyle image.
@@ -28,6 +30,8 @@ const getAI = (): GoogleGenAI => {
   }
   return ai;
 };
+
+export { RestyleError };
 
 // ============================================================================
 // Types
@@ -275,24 +279,6 @@ export const addDisclaimerCaption = async (buffer: Buffer): Promise<Buffer> => {
 };
 
 /**
- * Why a restyle failed, so the controller can answer with the right status:
- * `no_image` — the model answered but gave no picture (the photo didn't suit the
- * style, or a safety block); `unavailable` — no image model could be reached.
- */
-export type RestyleFailureReason = 'quota' | 'auth' | 'model_gone' | 'overloaded';
-
-export class RestyleError extends Error {
-  constructor(
-    public readonly kind: 'no_image' | 'unavailable',
-    message: string,
-    public readonly reason?: RestyleFailureReason
-  ) {
-    super(message);
-    this.name = 'RestyleError';
-  }
-}
-
-/**
  * Image models to try, in order. Google retires image models on short notice;
  * when one is gone (404 / "not found" / "not supported") the next is tried, so a
  * retirement doesn't take the room styler down. GEMINI_IMAGE_MODEL puts a model
@@ -311,13 +297,6 @@ const errorText = (e: any): string =>
 const isAspectRatioRejected = (e: any): boolean => {
   const text = errorText(e);
   return text.includes('aspect') || text.includes('imageconfig') || text.includes('image_config');
-};
-
-const RESTYLE_UNAVAILABLE_MESSAGES: Record<RestyleFailureReason, string> = {
-  quota: 'The AI image quota is used up (the Gemini API key has no image-generation quota or billing left). Please try again later.',
-  auth: 'The AI image service refused our API key. Please try again later.',
-  model_gone: 'The AI image model is no longer available. Please try again later.',
-  overloaded: 'The AI image service is busy right now. Please try again in a minute.',
 };
 
 /** Sort a Gemini error into a reason we can show; undefined when it's none of them. */
@@ -369,9 +348,43 @@ const generateRestyleImage = async (
   throw lastError;
 };
 
+/** One restyled picture from Gemini, or a RestyleError saying why there is none. */
+const generateGeminiRestyle = async (
+  prompt: string,
+  imageBase64: string,
+  mimeType: string,
+  aspectRatio: string | undefined,
+  isExterior: boolean
+): Promise<Buffer> => {
+  const result = await generateRestyleImage(prompt, imageBase64, mimeType, aspectRatio);
+
+  const candidate = result.candidates?.[0];
+  const parts = candidate?.content?.parts ?? [];
+  const imagePart = parts.find((p: any) => p.inlineData?.data);
+
+  if (!imagePart?.inlineData?.data) {
+    // No image returned — a safety block, or a text-only answer (often when the
+    // photo doesn't fit the task, e.g. "empty the room" on a building exterior).
+    const textPart = parts.find((p: any) => typeof p.text === 'string')?.text;
+    apiLogger.warn(
+      `Room restyle returned no image. finishReason=${candidate?.finishReason ?? '(none)'} ` +
+      `blockReason=${(result as any).promptFeedback?.blockReason ?? '(none)'} text=${textPart || '(none)'}`
+    );
+    throw new RestyleError(
+      'no_image',
+      isExterior
+        ? 'The AI could not restyle this photo. Please try a different photo or style.'
+        : 'The AI could not restyle this photo. If it shows a building from outside, switch to the Exterior tab, or try a different photo.'
+    );
+  }
+
+  return Buffer.from(imagePart.inlineData.data, 'base64');
+};
+
 /**
  * Restyle (or empty) a room photo in a chosen interior design style.
- * Uses Gemini's image model ("Nano Banana") to re-render the SAME space while
+ * Uses Gemini's image model ("Nano Banana"), or Cloudflare's when
+ * ROOM_STYLER_PROVIDER says so, to re-render the SAME space while
  * preserving the architecture, camera angle and proportions. A disclaimer caption
  * is baked onto the result. Returns the generated image as base64 + its mime type.
  */
@@ -462,29 +475,9 @@ Output only the edited photograph.`;
     apiLogger.warn(`Could not read source image dimensions, letting the model pick the aspect ratio: ${e instanceof Error ? e.message : String(e)}`);
   }
 
-  const result = await generateRestyleImage(prompt, imageBase64, mimeType || 'image/jpeg', aspectRatio);
-
-  const candidate = result.candidates?.[0];
-  const parts = candidate?.content?.parts ?? [];
-  const imagePart = parts.find((p: any) => p.inlineData?.data);
-
-  if (!imagePart?.inlineData?.data) {
-    // No image returned — a safety block, or a text-only answer (often when the
-    // photo doesn't fit the task, e.g. "empty the room" on a building exterior).
-    const textPart = parts.find((p: any) => typeof p.text === 'string')?.text;
-    apiLogger.warn(
-      `Room restyle returned no image. finishReason=${candidate?.finishReason ?? '(none)'} ` +
-      `blockReason=${(result as any).promptFeedback?.blockReason ?? '(none)'} text=${textPart || '(none)'}`
-    );
-    throw new RestyleError(
-      'no_image',
-      isExterior || styleId.startsWith('ext-')
-        ? 'The AI could not restyle this photo. Please try a different photo or style.'
-        : 'The AI could not restyle this photo. If it shows a building from outside, switch to the Exterior tab, or try a different photo.'
-    );
-  }
-
-  const rawBuffer = Buffer.from(imagePart.inlineData.data, 'base64');
+  const rawBuffer = usesCloudflareImages()
+    ? await generateCloudflareRestyle({ photo: Buffer.from(imageBase64, 'base64'), styleId, styleLabel, stylePrompt, category })
+    : await generateGeminiRestyle(prompt, imageBase64, mimeType || 'image/jpeg', aspectRatio, isExterior || styleId.startsWith('ext-'));
 
   // Upscale to a high-quality version for download. The generative model outputs
   // ~1024px on the long edge; enlarge with a high-quality kernel + gentle sharpen

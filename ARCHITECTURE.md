@@ -1668,6 +1668,10 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 
 - **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
   feature answers 503; the others keep working.
+- **Room styler provider:** Gemini by default. `ROOM_STYLER_PROVIDER=cloudflare` switches it to FLUX.2 klein on Cloudflare
+  Workers AI (`services/roomStyler/cloudflareImages.ts`), which has a free daily allowance but only sees the photo below
+  512x512. It needs `CLOUDFLARE_AI_TOKEN` (permission "Workers AI") and `CLOUDFLARE_ACCOUNT_ID` (or `R2_ACCOUNT_ID`).
+  Compare providers on photos from disk with `npm run try:room-styler -- <style> <photo>` in `backend/`.
 - **Model:** `claude-haiku-5-5`, chosen for cost. `CLAUDE_TEXT_MODEL` picks another one without a deploy.
 - **Monthly budget:** `CLAUDE_MONTHLY_BUDGET_USD` (default 10, `0` switches Claude off) caps what the whole site
   spends on Claude per calendar month (UTC). Each call's cost is added to the `ClaudeSpend` collection; once the
