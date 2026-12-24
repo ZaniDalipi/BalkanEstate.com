@@ -10,7 +10,7 @@ vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: null, isAuthenticated: false }, dispatch: h.dispatch }),
 }));
 vi.mock('@/src/features/notifications', () => ({ NotificationCenter: () => null }));
-vi.mock('@/components/shared/DefaultAvatar', () => ({ default: () => <div data-testid="drawn-avatar" /> }));
+vi.mock('@/src/shared/components/avatar/DefaultAvatar', () => ({ default: () => <div data-testid="drawn-avatar" /> }));
 
 const agent = { id: 'a1', userId: 'u1', name: 'Ana Hoxha', agencyName: 'Tirana Homes', city: 'Tirana', country: 'Albania', avatarUrl: 'https://x/a.jpg' } as Agent;
 const stats = { rating: 4.8, reviews: 3, totalSales: 12, yearsExperience: 5 } as Parameters<typeof AgentProfileHeader>[0]['stats'];

@@ -13,7 +13,7 @@ import {
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useUserManager } from '../hooks/useUserManager';
 import UserManagerDetail from './UserManagerDetail';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { ClaimSuperAdminCard } from './roles/ClaimSuperAdminCard';
 
 const UserManager: React.FC = () => {

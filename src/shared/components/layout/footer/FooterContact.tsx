@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PhoneIcon, EnvelopeIcon, WhatsappIcon } from '../../../constants';
+import { PhoneIcon, EnvelopeIcon, WhatsappIcon } from '../../../../../constants';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import FooterHeading from './FooterHeading';
 

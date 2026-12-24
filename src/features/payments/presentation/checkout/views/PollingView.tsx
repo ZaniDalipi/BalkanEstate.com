@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { PaymentWindowModel } from '../hooks/usePaymentWindow';
 

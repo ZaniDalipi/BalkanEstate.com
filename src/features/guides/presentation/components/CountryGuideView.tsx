@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '@/src/components/seo';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { AdSlot } from '@/src/features/promo';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';

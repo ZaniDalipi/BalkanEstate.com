@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/liquid-glass-button';
+import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import { checkRange, parseWholeNumber } from '../../../domain/quickFilters/quickFilterSummary';
 
 interface PriceQuickPanelProps {

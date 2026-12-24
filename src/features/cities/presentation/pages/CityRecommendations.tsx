@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import type { CityMarketData } from '@/src/shared/types';
 import { useAppContext } from '@/context/AppContext';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import ExploreCitiesHeroBanner from '../components/explore/ExploreCitiesHeroBanner';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

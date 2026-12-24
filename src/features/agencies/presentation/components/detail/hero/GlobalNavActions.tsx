@@ -1,7 +1,7 @@
 import React from 'react';
 import { User } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { NotificationCenter } from '@/src/features/notifications';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';

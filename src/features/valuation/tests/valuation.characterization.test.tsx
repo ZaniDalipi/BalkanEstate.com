@@ -17,7 +17,7 @@ const app = vi.hoisted(() => ({ isAuthenticated: false }));
 vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { isAuthenticated: app.isAuthenticated }, dispatch: vi.fn() }),
 }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@/services/osmService', () => ({
   searchLocation: vi.fn(async () => [{
     place_id: 1, lat: '41.3275', lon: '19.8187', display_name: 'Rruga Myslym Shyri, Tirana, 1001, Albania',

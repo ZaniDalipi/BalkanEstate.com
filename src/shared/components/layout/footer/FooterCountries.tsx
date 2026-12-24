@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { GlobeAltIcon } from '../../../constants';
+import { GlobeAltIcon } from '../../../../../constants';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import { COUNTRY_GUIDES } from '@/src/features/guides';

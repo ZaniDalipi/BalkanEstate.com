@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   addAgencyAchievement, deleteAgencyAchievement, getAgencyAchievements, updateAgencyAchievement,
 } from '@/src/features/achievements';
-import type { Achievement } from '@/components/shared/AchievementsSection';
+import type { Achievement } from '@/src/features/achievements';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { agencyKeys } from '../../../data/agencyKeys';
 import type { AgencyDetail } from '../../../domain/agencyTypes';

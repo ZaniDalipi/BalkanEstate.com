@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/liquid-glass-button';
+import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import ListingStatusToggle from '@/src/components/shared/ListingStatusToggle';
 import type { Filters } from '@/types';
 import type { RentalFilterFields } from '../../hooks/useRentalFilterFields';

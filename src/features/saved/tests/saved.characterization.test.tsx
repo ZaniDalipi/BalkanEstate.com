@@ -29,7 +29,7 @@ vi.mock('@/src/features/auth', async (importOriginal) => ({
 vi.mock('@/src/infrastructure/realtime/socketService', () => ({
   socketService: new Proxy({}, { get: () => vi.fn(() => () => undefined) }),
 }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@/src/features/agencies', async (orig) => ({ ...(await orig<object>()), FeaturedAgencies: () => null }));
 
 const backendHome = (id: string, title: string, city: string) => ({

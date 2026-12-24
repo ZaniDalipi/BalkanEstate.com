@@ -36,7 +36,7 @@ vi.mock('../presentation/components/AdminHeader', () => ({
 vi.mock('../presentation/components/AdminSidebar', () => ({
   default: (props: Record<string, unknown>) => { h.sidebar.props = props; return null; },
 }));
-vi.mock('@/components/shared/UserAvatar', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/avatar/UserAvatar', () => ({ default: () => null }));
 
 import AdminLayout from '../presentation/components/AdminLayout';
 import AnalyticsDashboard from '../presentation/components/AnalyticsDashboard';

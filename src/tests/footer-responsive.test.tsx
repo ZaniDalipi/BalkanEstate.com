@@ -1,9 +1,9 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 
-vi.mock('@/components/shared/FooterCityscape', () => ({ default: () => <div data-testid="cityscape" /> }));
+vi.mock('@/src/shared/components/layout/FooterCityscape', () => ({ default: () => <div data-testid="cityscape" /> }));
 
 /** Every responsive class on the element and its descendants. */
 const responsiveClasses = (root: Element) =>

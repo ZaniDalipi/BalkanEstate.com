@@ -1,7 +1,7 @@
 /** The My Listings dialogs: the open one comes from `useMyListingsDialogs`. */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import { PromotionModal } from '@/src/features/promotions';
 import { VideoGenerator } from '@/src/features/videos';
 import type { MyListingsDialog } from '../../hooks/myListings/useMyListingsDialogs';

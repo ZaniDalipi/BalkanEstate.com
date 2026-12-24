@@ -7,7 +7,7 @@ import {
     UserCircleIcon,
     MapPinIcon,
     ChartBarIcon,
-} from '../../../constants';
+} from '../../../../../constants';
 import { paths } from '@/src/app/router/paths';
 import type { AppView } from '@/types';
 

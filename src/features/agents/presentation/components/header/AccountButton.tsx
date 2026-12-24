@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { User } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 
 /** "My account" with the user's avatar, or "Log in / Register" for a visitor. */
 const AccountButton: React.FC<{ onClick: () => void }> = ({ onClick }) => {

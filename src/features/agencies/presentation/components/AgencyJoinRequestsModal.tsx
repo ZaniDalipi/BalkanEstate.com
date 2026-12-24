@@ -5,7 +5,7 @@ import { useAgencyJoinRequests } from '../hooks/useAgencyJoinRequests';
 import { filterJoinRequests, pendingCount as countPending, type JoinRequestFilter } from '../../domain/joinRequest';
 import { formatPrice } from '@/utils/currency';
 import { useNotification } from '@/src/shared/hooks/useNotification';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 interface AgencyJoinRequestsModalProps {
   isOpen: boolean;

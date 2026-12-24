@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { inputBaseClasses } from './listingFormStyles';
-import { Button } from '@/components/ui/liquid-glass-button';
+import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 
 
 /** Inline red message shown underneath an invalid field. */

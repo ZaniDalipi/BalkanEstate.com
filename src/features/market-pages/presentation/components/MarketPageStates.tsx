@@ -1,7 +1,7 @@
 import React from 'react';
 import { SkeletonCard } from '@/src/components/ui/Animations';
 import { SEO } from '@/src/components/seo';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths } from '@/src/app/router/paths';
 import type { MarketCountryRef, MarketDeal } from '../../domain/marketTypes';

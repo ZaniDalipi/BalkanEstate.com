@@ -14,7 +14,7 @@ import type { Property } from '@/types';
 vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: null }, dispatch: vi.fn() }),
 }));
-vi.mock('@/components/shared/UserAvatar', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/avatar/UserAvatar', () => ({ default: () => null }));
 
 type Call = { url: string; init?: RequestInit };
 let calls: Call[] = [];

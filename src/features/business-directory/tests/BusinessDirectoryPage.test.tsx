@@ -14,7 +14,7 @@ const dispatch = vi.fn();
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: null }, dispatch }) }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => null }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('../presentation/components/BusinessCard', () => ({ default: ({ listing }: { listing: { name: string } }) => <p>{listing.name}</p> }));
 vi.mock('../presentation/components/BusinessDirectoryMap', () => ({ default: () => <p>the map</p> }));
 vi.mock('../presentation/components/FeaturedProfessionalsRail', () => ({ default: () => null }));

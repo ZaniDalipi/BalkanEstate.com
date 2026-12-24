@@ -57,11 +57,11 @@ vi.mock('@/src/features/search/domain/panelHandoff', () => ({
 }));
 vi.mock('@/src/shared/hooks/useDeferredMount', () => ({ useDeferredMount: () => true }));
 vi.mock('@/src/shared/hooks/useSettledHidden', () => ({ useSettledHidden: () => false }));
-vi.mock('@/components/shared/Modal', () => ({
+vi.mock('@/src/shared/components/classic/Modal', () => ({
   default: ({ isOpen, title, onClose, children }: { isOpen: boolean; title: string; onClose: () => void; children: React.ReactNode }) =>
     isOpen ? <div role="dialog" aria-label={title}>{children}<button onClick={onClose}>close-dialog</button></div> : null,
 }));
-vi.mock('@/components/shared/Toast', () => ({
+vi.mock('@/src/shared/components/classic/Toast', () => ({
   default: ({ show, message, onClose }: { show: boolean; message: string; onClose: () => void }) =>
     show ? <div role="status">{message}<button onClick={onClose}>close-toast</button></div> : null,
 }));
@@ -71,7 +71,7 @@ vi.mock('@/src/components/seo', () => ({
   ),
 }));
 vi.mock('react-helmet-async', () => ({ Helmet: ({ children }: { children: React.ReactNode }) => <div data-testid="helmet">{children}</div> }));
-vi.mock('@/components/shared/DefaultAvatar', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/avatar/DefaultAvatar', () => ({ default: () => null }));
 vi.mock('@/src/components/ui/LiquidGlassSwitch', () => ({
   LiquidGlassSwitch: ({ options, value, onChange }: { options: Array<{ value: string; label: string }>; value: string; onChange: (v: string) => void }) => (
     <div>{options.map(o => <button key={o.value} aria-pressed={o.value === value} onClick={() => onChange(o.value)}>{o.label}</button>)}</div>

@@ -2,10 +2,10 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { addAgentReview } from '@/src/features/agents';
-import { StarIcon, EnvelopeIcon } from '../../constants';
+import { StarIcon, EnvelopeIcon } from '../../../../../../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { Property } from '../../types';
-import { formatPrice } from '../../utils/currency';
+import { Property } from '../../../../../../../types';
+import { formatPrice } from '../../../../../../../utils/currency';
 
 interface AgentReviewFormProps {
   agentId: string;

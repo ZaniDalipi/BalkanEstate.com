@@ -36,7 +36,7 @@ vi.mock('@/src/features/search', () => ({
   findPlace: (...args: unknown[]) => findPlace(...args),
   openUnfilteredSearch: (...args: unknown[]) => openUnfilteredSearch(...args),
 }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/components/seo', () => ({
   SEO: (props: { title: string; noindex?: boolean }) => (
     <meta data-testid="seo" data-title={props.title} data-noindex={String(!!props.noindex)} />

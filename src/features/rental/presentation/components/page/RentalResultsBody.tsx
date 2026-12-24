@@ -5,7 +5,7 @@ import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/featur
 import { interleaveInFeedAds } from '@/src/features/promo';
 import { LIST_PAGE_SIZE as ITEMS_PER_PAGE } from '@/src/features/search';
 import { MoreMatchesNote } from '@/src/features/search/search.page';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { SoftIcon } from '@/src/shared/illustrations';
 import AnimatedRentalCard from './AnimatedRentalCard';
 import type { RentalSearchState } from './rentalPageTypes';

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { SEO } from '@/src/components/seo';
 import FinancingCalculator from '../components/FinancingCalculator';
 import CountrySelect from '../components/CountrySelect';

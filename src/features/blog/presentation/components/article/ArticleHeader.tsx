@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { SoftIcon } from '@/src/shared/illustrations';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { countryFlag, type ArticleDetail } from '../../../domain/article';
 import { articleDateLabel, articleTimeLabel, updatedDateLabel } from '../../../domain/articleDates';
 import { categoryStyle } from '../categoryStyles';

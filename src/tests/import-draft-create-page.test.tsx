@@ -15,7 +15,7 @@ vi.mock('react-i18next', () => ({
 vi.mock('@/services/geminiService', () => ({ generateDescriptionFromImages: vi.fn(), calculatePropertyDistances: vi.fn() }));
 vi.mock('browser-image-compression', () => ({ default: vi.fn() }));
 vi.mock('@/src/features/seller/presentation/components/MapLocationPicker', () => ({ default: () => <div data-testid="map" /> }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@sentry/react', () => {
     const passthrough = ({ children }: { children?: React.ReactNode }) => children;
     return {

@@ -81,7 +81,7 @@ vi.mock('../features/pricing/presentation/hooks/usePricingPage', () => ({
     }),
 }));
 
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@/src/features/payments/PaymentWindow.lazy', () => ({ default: () => null }));
 
 import PricingPage from '../features/pricing/presentation/pages/PricingPage';

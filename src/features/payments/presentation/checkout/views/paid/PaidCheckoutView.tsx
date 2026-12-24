@@ -1,5 +1,5 @@
 import React from 'react';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import type { PaymentWindowModel } from '../../hooks/usePaymentWindow';
 import CheckoutErrorView from './CheckoutErrorView';
 import CheckoutSuccessView from './CheckoutSuccessView';

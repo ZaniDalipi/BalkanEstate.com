@@ -2,8 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import type { Agent } from '@/types';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
-import StarRating from '@/components/shared/StarRating';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
+import StarRating from '@/src/shared/components/ui/StarRating';
 
 /** One saved agent: photo, name, agency, rating, experience and specialities. */
 const SavedAgentCard: React.FC<{ agent: Agent; onOpen: (agent: Agent) => void }> = ({ agent, onOpen }) => {

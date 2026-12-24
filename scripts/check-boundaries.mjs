@@ -137,7 +137,7 @@ const MODULES = [
   frontendFeature('guides', ['components/shared/Footer']),
   frontendFeature('legal', ['components/shared/Footer']),
   frontendFeature('hints'),
-  frontendFeature('achievements'),
+  frontendFeature('achievements', ['constants']),
   frontendFeature('auctions'),
   frontendFeature('open-houses', ['config/mediaConfig']),
   frontendFeature('listing-events', ['types', 'utils/currency', 'config/mediaConfig']),

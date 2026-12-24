@@ -82,7 +82,7 @@ const resolves = ({ namespace, key, plural }: Call): boolean => {
 };
 
 describe('no screen can show a raw translation key', () => {
-  const files = [...sourceFiles('src'), ...sourceFiles('components')];
+  const files = sourceFiles('src');
 
   it('finds source to check', () => {
     expect(files.length).toBeGreaterThan(100);

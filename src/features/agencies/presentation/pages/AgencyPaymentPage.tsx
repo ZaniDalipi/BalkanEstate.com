@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useAppContext } from '@/context/AppContext';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { canSkipAgencyPayment, discountedPrice, type PendingAgencyData } from '../../domain/agencyCheckout';

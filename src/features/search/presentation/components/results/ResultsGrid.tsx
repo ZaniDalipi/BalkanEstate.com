@@ -2,7 +2,7 @@ import React from 'react';
 import type { Property } from '@/types';
 import { HighlightedPropertiesSection, PropertyCardSkeleton } from '@/src/features/property-details';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { interleaveInFeedAds } from '@/src/features/promo';
 import type { OutOfAreaKind } from '../../../domain/outOfArea';
 import { ITEMS_PER_PAGE } from '../../hooks/property-list/usePagedResults';

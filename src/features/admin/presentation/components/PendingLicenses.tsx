@@ -6,7 +6,7 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { getPendingLicenses, approveLicense, rejectLicense, PendingLicenseAgent } from '../../data/licenseAdminApi';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 
 const PendingLicenses: React.FC = () => {

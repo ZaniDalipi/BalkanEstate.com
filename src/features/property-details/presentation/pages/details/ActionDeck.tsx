@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { UserIcon } from '@/constants';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import type { User } from '@/src/shared/types';
 

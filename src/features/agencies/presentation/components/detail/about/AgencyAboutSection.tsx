@@ -1,5 +1,5 @@
 import React from 'react';
-import AchievementsSection, { type Achievement } from '@/components/shared/AchievementsSection';
+import { AchievementsSection, type Achievement } from '@/src/features/achievements';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { AgencyDetail } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';

@@ -1,7 +1,7 @@
 /** Marking a rental as let, optionally until a date (today or later). */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import { CANCEL_BUTTON } from './ConfirmListingDialog';
 
 interface Props {

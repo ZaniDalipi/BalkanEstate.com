@@ -9,7 +9,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { User, UserEditForm } from '../hooks/useUserManager';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { approveLicense, rejectLicense } from '../../data/licenseAdminApi';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { RoleSelect } from './roles/RoleSelect';
 import SubscriptionPanel from './user-detail/SubscriptionPanel';
 import SubscriptionEditPanel from './user-detail/SubscriptionEditPanel';

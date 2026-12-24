@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { generateAvatarOptionsFromSeed as generateInBrowser } from '@/components/shared/DefaultAvatar';
+import { generateAvatarOptionsFromSeed as generateInBrowser } from '@/src/shared/components/avatar/DefaultAvatar';
 import {
     generateAvatarOptionsFromSeed as generateOnServer,
     defaultAvatarOptionsForUser,

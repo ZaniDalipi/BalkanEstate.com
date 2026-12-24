@@ -28,7 +28,7 @@ vi.mock('@/context/AppContext', () => ({
   }),
 }));
 vi.mock('@/src/app/router/navigation', () => ({ navigate: (...args: unknown[]) => h.navigate(...args), goBack: vi.fn() }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@/src/features/developments', () => ({ ResidencePricingSection: () => <div data-testid="residence-pricing" /> }));
 vi.mock('@/src/features/payments/PaymentWindow.lazy', () => ({
   default: (props: Record<string, unknown>) => {

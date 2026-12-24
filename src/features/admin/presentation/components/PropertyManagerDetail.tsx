@@ -5,7 +5,7 @@ import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { type Property, type PropertyEditForm, getAllPropertyImages } from '../hooks/usePropertyManager';
 import AdminPropertyLocationEditor from './AdminPropertyLocationEditor';
 import { resolveConstruction } from '@/shared/property/construction';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 interface PropertyViewModalProps {
   property: Property;

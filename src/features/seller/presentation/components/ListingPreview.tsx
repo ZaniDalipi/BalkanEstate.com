@@ -12,7 +12,7 @@ import { ImageViewerModal } from '@/src/features/property-details';
 import { FloorPlanViewerModal } from '@/src/features/property-details';
 import { getFloorPlans } from '@/shared/utils/floorplans';
 import ListingSubmitOverlay from './ListingSubmitOverlay';
-import { Button } from '@/components/ui/liquid-glass-button';
+import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import { buildGalleryImages } from '@/src/shared/property/galleryImages';
 import { SoftIcon } from '@/src/shared/illustrations';
 

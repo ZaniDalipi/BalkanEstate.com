@@ -11,7 +11,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import BuyingGuidesPage from '@/src/features/guides/BuyingGuidesPage.page';
 import { COUNTRY_GUIDES } from '@/src/features/guides';
 
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 
 const textOf = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim();
 const renderAt = (path: string) => render(

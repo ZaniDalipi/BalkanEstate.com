@@ -16,7 +16,7 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ImageStreamHero } from '@/components/ui/image-stream-hero';
+import { ImageStreamHero } from '@/src/features/home/presentation/components/villas/ImageStreamHero';
 
 const images = Array.from({ length: 12 }, (_, i) => ({
     src: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"/>`,

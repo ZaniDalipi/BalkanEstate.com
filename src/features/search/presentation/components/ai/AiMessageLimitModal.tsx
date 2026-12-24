@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import { useAppContext } from '@/context/AppContext';
 import { UserRole } from '@/types';
 import { navigate } from '@/src/app/router/navigation';

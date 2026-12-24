@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { User } from '@/types';
 import { AdjustmentsHorizontalIcon, Bars3Icon } from '@/constants';
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 

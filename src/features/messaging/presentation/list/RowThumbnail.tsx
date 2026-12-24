@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { ConversationParticipant, Property } from '@/src/shared/types';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { unreadBadge } from '../../domain/participants';
 

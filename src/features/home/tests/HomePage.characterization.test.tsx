@@ -44,7 +44,7 @@ vi.mock('@/src/features/cities/data/cityApi', () => ({ getFeaturedCities: vi.fn(
 vi.mock('@/src/app/router/navigation', () => ({ navigate: h.navigate, localizePath: (p: string) => p }));
 vi.mock('@/shared/utils/pwa', () => ({ shouldOpenInNewTab: () => false }));
 vi.mock('@/utils/slug', () => ({ generatePropertySlug: (p: { id: string }) => p.id }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => <footer data-testid="footer" /> }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer data-testid="footer" /> }));
 vi.mock('@/src/features/promo', () => ({
   AdSlot: () => <div data-testid="ad-slot" />,
   SideRailAds: ({ children }: { children: React.ReactNode }) => <>{children}</>,

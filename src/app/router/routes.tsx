@@ -56,7 +56,7 @@ const AgencyDashboardPage = lazy(() => import('@/src/features/agency-dashboard/A
 const ResetPasswordPage = lazyWithRetry(() => import('@/src/features/auth/ResetPasswordPage.page'));
 const VerifyEmailPage = lazyWithRetry(() => import('@/src/features/auth/VerifyEmailPage.page'));
 const AnalyticsPage = lazy(() => import('@/src/features/analytics/AnalyticsPage.page'));
-const HowItWorksPage = lazy(() => import('@/components/shared/HowItWorksPage'));
+const HowItWorksPage = lazy(() => import('@/src/features/how-it-works/HowItWorksPage.page'));
 const ValuationPage = lazy(() => import('@/src/features/valuation/ValuationPage.page'));
 const MortgageCalculatorPage = lazy(() => import('@/src/features/financing/HomeFinancingPage.page'));
 const PricingPage = lazy(() => import('@/src/features/pricing/PricingPage.page'));

@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageStreamHero } from '@/components/ui/image-stream-hero';
+import { ImageStreamHero } from '@/src/features/home/presentation/components/villas/ImageStreamHero';
 import { useIsMobile } from '@/src/hooks/useIsMobile';
 import { buildVillaDestinationPath, type VillaDestination } from '../../domain/villaDestinations';
 import { useDestinationImages } from '../hooks/useDestinationImages';

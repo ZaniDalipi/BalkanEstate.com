@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '@/src/components/seo';
 import { paths } from '@/src/app/router/paths';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { AdSlot } from '@/src/features/promo';
 import { COUNTRY_GUIDES, GUIDES_LAST_UPDATED } from '../../data/countryGuides';
 import { guidesIndexJsonLd } from '../../domain/guideSchema';

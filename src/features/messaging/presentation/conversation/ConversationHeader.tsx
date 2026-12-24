@@ -4,7 +4,7 @@ import type { Conversation, Property } from '@/src/shared/types';
 import { formatPrice } from '@/utils/currency';
 import { ChevronLeftIcon, TrashIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 interface ConversationHeaderProps {
   conversation: Conversation;

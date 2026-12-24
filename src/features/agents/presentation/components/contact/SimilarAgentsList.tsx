@@ -2,8 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Agent } from '@/types';
 import { ChevronRightIcon } from '@/constants';
-import StarRating from '@/components/shared/StarRating';
-import UserAvatar from '@/components/shared/UserAvatar';
+import StarRating from '@/src/shared/components/ui/StarRating';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface Props {

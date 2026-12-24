@@ -3,7 +3,7 @@ import { MoreMatchesNote } from '@/src/features/search/search.page';
 import { useTranslation } from 'react-i18next';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 import { PropertyCardSkeleton } from '@/src/features/property-details';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { SoftIcon } from '@/src/shared/illustrations';
 import LuxuryHero from './LuxuryHero';
 import TrustStrip from './TrustStrip';

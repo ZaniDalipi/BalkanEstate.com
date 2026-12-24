@@ -4,8 +4,8 @@ import {
     XMarkIcon,
     PlusIcon,
 } from '@/constants';
-import AchievementsSection from '@/components/shared/AchievementsSection';
-import { Achievement } from '@/components/shared/AchievementsSection';
+import { AchievementsSection } from '@/src/features/achievements';
+import type { Achievement } from '@/src/features/achievements';
 import { CredentialsSection } from '@/src/features/credentials';
 import { Credential } from '@/src/features/credentials';
 import { EditFormData } from '../../domain/agentProfile';

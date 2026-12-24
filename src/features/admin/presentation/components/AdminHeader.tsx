@@ -10,7 +10,7 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { useAppContext } from '@/context/AppContext';
 
 interface AdminHeaderProps {

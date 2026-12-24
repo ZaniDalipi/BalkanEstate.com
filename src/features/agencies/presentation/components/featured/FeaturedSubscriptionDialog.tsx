@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import { usePublicProducts } from '@/src/shared/query/hooks/useProducts';
 import { createFeaturedSubscription } from '../../../data/agencyApi';
 import { validateCouponForPrice } from '../../../data/couponApi';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import type { ChatPerson } from '../../domain/participants';
 
 /** Three bouncing dots beside the seller's face (the face is the seller's, as before). */

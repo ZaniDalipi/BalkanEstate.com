@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Agent, Property } from '@/types';
-import AchievementsSection, { type Achievement } from '@/components/shared/AchievementsSection';
+import { AchievementsSection, type Achievement } from '@/src/features/achievements';
 import type { Credential } from '@/src/features/credentials';
 import type { AgentStats, MarketInsights } from '../../../../domain/agentProfile';
 import AboutSection from './AboutSection';

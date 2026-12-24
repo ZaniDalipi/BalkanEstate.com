@@ -7,7 +7,7 @@ import ListingFinancing from '../presentation/components/ListingFinancing';
 import HomeFinancingPage from '../presentation/pages/HomeFinancingPage';
 
 vi.mock('@/src/components/marketing', () => ({ trackEvent: vi.fn() }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
 
 const listing = { id: 'p1', price: 132000, currency: 'EUR', country: 'Greece' };

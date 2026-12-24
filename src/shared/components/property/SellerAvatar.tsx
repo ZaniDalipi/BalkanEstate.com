@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Seller } from '@/types';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 interface SellerAvatarProps {
   seller?: Partial<Seller> | null;

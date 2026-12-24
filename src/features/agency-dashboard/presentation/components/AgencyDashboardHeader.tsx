@@ -5,7 +5,7 @@ import {
   ArrowLeftIcon,
 } from '@/constants';
 import { useAppContext } from '@/context/AppContext';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import type { OverviewData } from '../../domain/dashboardTypes';
 import { SoftIcon } from '@/src/shared/illustrations';
 

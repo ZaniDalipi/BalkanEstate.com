@@ -47,22 +47,22 @@ import './src/i18n';
 import { initSecurity } from './src/utils/security';
 initSecurity();
 
-import type { GameReward } from './components/shared/DiscountGameModal';
+import type { GameReward } from './src/app/components/DiscountGameModal';
 
 // Core layout components (lazy loaded - can render after initial paint)
-const Sidebar = lazyWithRetry(() => import('./components/shared/Sidebar'));
-const Header = lazyWithRetry(() => import('./components/shared/Header'));
+const Sidebar = lazyWithRetry(() => import('./src/app/layout/Sidebar'));
+const Header = lazyWithRetry(() => import('./src/app/layout/Header'));
 
 // App-wide components that are not pages. Pages are declared in the route
 // table (src/app/router/routes.tsx).
 const AuthPage = lazyWithRetry(() => import('./src/features/auth/AuthModal.lazy'));
 const EmailVerificationRequired = lazyWithRetry(() => import('./src/features/auth/EmailVerificationRequired.lazy'));
-const AlertDialog = lazy(() => import('./components/shared/AlertDialog'));
+const AlertDialog = lazy(() => import('./src/shared/components/classic/AlertDialog'));
 const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/SessionExpiredModal.lazy'));
 const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/SubscriptionExpiryModals.lazy'));
 const EnterpriseCreationForm = lazy(() => import('./src/features/seller/EnterpriseCreationForm.lazy'));
-const ListingLimitWarningModal = lazy(() => import('./components/shared/ListingLimitWarningModal'));
-const DiscountGameModal = lazy(() => import('./components/shared/DiscountGameModal'));
+const ListingLimitWarningModal = lazy(() => import('./src/app/components/ListingLimitWarningModal'));
+const DiscountGameModal = lazy(() => import('./src/app/components/DiscountGameModal'));
 const StickyAdBanner = lazy(() => import('./src/features/promo/StickyBar.lazy'));
 const HintsHost = lazy(() => import('./src/features/hints/HintsHost.lazy').then(m => ({ default: m.HintsHost })));
 const EventsAnnouncementDialog = lazy(() => import('./src/features/listing-events/EventsAnnouncementDialog.lazy'));
@@ -79,7 +79,7 @@ const PushNotificationPrompt = lazy(() => import('./src/features/notifications/P
 const SplashScreen = lazy(() => import('./src/components/ui/SplashScreen'));
 
 // Global liquid glass SVG filter (needed for glass buttons & controls)
-import { LiquidGlassFilter } from './components/ui/liquid-glass-button';
+import { LiquidGlassFilter } from './src/shared/components/ui/liquid-glass-button';
 import { LogoLoader } from './src/shared/components/ui/LogoLoader';
 import { RouteLoader } from './src/shared/components/ui/RouteLoader';
 

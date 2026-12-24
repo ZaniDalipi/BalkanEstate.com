@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Agent } from '@/types';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 /** The agent's photo with the verified badge; the drawn avatar when there is no photo or it fails to load. */

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Agent, Property } from '@/types';
-import AgentReviewForm from '@/components/shared/AgentReviewForm';
+import AgentReviewForm from '@/src/features/agents/presentation/components/tabs/reviews/AgentReviewForm';
 import ReviewsSummary from './ReviewsSummary';
 import ReviewCard from './ReviewCard';
 

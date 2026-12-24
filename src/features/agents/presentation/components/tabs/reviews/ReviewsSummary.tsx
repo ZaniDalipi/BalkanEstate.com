@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import StarRating from '@/components/shared/StarRating';
+import StarRating from '@/src/shared/components/ui/StarRating';
 
 interface Props {
   rating?: number;

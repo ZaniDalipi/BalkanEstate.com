@@ -23,7 +23,7 @@ vi.mock('@/src/components/search/OutOfAreaBanner', () => ({
   ),
 }));
 vi.mock('@/src/features/listing-events', () => ({ EventFilterChips: () => null }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => null, interleaveInFeedAds: (cards: React.ReactNode[]) => cards }));
 vi.mock('@/src/features/search/presentation/components/universal/UniversalSearchBox', () => ({
   default: (p: { value: string; onValueChange: (v: string) => void; onSubmit: () => void }) => (

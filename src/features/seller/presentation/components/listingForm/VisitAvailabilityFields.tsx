@@ -2,7 +2,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { Button } from '@/components/ui/liquid-glass-button';
+import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import { ClockTimeInput } from '@/src/shared/components/forms/ClockTimeInput';
 import { fieldAnchorId } from '../../../domain/listingValidation';
 import { LISTING_NS, type ListingFormState } from './listingFormState';

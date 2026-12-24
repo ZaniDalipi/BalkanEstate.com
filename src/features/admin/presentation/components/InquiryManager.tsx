@@ -8,7 +8,7 @@ import {
 import { SoftIcon } from '@/src/shared/illustrations';
 import { useInquiryManager } from '../hooks/useInquiryManager';
 import InquiryManagerDetail from './InquiryManagerDetail';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 const InquiryManager: React.FC = () => {
   const {

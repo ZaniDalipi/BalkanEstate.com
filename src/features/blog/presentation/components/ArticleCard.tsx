@@ -4,7 +4,7 @@ import { articleDateLabel } from '../../domain/articleDates';
 import { categoryStyle } from './categoryStyles';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { cn } from '@/lib/utils';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 interface ArticleCardProps {

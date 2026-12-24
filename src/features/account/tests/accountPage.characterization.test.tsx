@@ -57,8 +57,8 @@ vi.mock('@/src/infrastructure/api/payloadEncryption', async (orig) => ({
   generateResponseKey: async () => null,
 }));
 vi.mock('@/src/components/seo', async (orig) => ({ ...(await orig<object>()), SEO: () => null }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
-vi.mock('@/components/shared/DefaultAvatar', () => ({ default: () => <span>default-avatar</span> }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/avatar/DefaultAvatar', () => ({ default: () => <span>default-avatar</span> }));
 
 // Stand-ins for the other features' tabs and sections.
 vi.mock('@/src/features/seller/MyListings.lazy', () => ({ default: () => <p>tab:listings</p> }));

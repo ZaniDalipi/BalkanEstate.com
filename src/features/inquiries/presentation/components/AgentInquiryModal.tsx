@@ -4,7 +4,7 @@ import DraftRestoredNotice from '@/src/shared/components/ui/DraftRestoredNotice'
 import FormLeaveGuard from '@/src/shared/components/forms/FormLeaveGuard';
 import { XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { AGENT_MESSAGE_MAX, inquiryAgentId, inquiryBody, type AgentInquiryType } from '../../domain/inquiry';
 import { sendAgentInquiry } from '../../data/inquiryApi';
 import { useInquiryForm } from '../hooks/useInquiryForm';

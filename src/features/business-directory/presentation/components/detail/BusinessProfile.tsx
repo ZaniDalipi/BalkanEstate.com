@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from 'framer-motion';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { API_URL } from '@/src/infrastructure/api/config';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { SEO } from '@/src/components/seo';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 import { useNow } from '../../hooks/useNow';

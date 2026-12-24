@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { CheckCircleIcon, XCircleIcon } from '../../constants';
+import { CheckCircleIcon, XCircleIcon } from '../../../../constants';
 
 interface ToastProps {
   show: boolean;

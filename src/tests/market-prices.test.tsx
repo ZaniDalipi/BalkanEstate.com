@@ -19,7 +19,7 @@ vi.mock('@/src/features/market-pages/presentation/hooks/useMarketText', () => ({
   useMarketText: () => ({ t: marketTranslator('en'), lang: 'en' }),
 }));
 vi.mock('@/src/components/seo', () => ({ SEO: (props: Record<string, unknown>) => { seo(props); return null; } }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 
 import PriceTablePage from '@/src/features/market-pages/presentation/pages/PriceTablePage';
 

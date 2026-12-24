@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Modal from './Modal';
+import Modal from '../../shared/components/classic/Modal';
 import { useGameRewardStatus, type GameRewardCode } from '@/src/features/seller';
 
 // Game controller icon for play

@@ -42,11 +42,11 @@ vi.mock('@/context/AppContext', () => ({
 
 vi.mock('@/services/osmService', () => ({ searchLocation: vi.fn().mockResolvedValue([]) }));
 vi.mock('@/src/utils/languageRouting', () => ({ navigateWithLanguage: vi.fn() }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
 vi.mock('react-helmet-async', () => ({ Helmet: () => null }));
 vi.mock('@/src/features/cities/presentation/components/explore/ExploreCitiesHeroBanner', () => ({ default: () => <div data-testid="hero" /> }));
-vi.mock('@/components/shared/Decorative3D', () => ({
+vi.mock('@/src/shared/components/decorative/Decorative3D', () => ({
   FloatingSphere: () => null,
   Decorative3DStyles: () => null,
   RandomCityBubbles: () => null,

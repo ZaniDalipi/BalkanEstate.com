@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SEO, FAQSchema, realEstateFAQs } from '@/src/components/seo';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { AppLink } from '@/src/app/router/AppLink';
 import { paths, withQuery } from '@/src/app/router/paths';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';

@@ -1,5 +1,5 @@
 import React from 'react';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import DraftRestoredNotice from '@/src/shared/components/ui/DraftRestoredNotice';

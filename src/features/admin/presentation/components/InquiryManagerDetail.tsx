@@ -8,7 +8,7 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Inquiry } from '../hooks/useInquiryManager';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 interface InquiryDetailProps {
   inquiry: Inquiry;

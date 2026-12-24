@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import GeminiDescriptionGenerator from '../components/GeminiDescriptionGenerator';
 import type { ImportDraftToPublish, Property } from '@/types';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { useImportDraftPrefill } from '@/src/features/listing-sources';
 
 interface CreateListingPageProps {

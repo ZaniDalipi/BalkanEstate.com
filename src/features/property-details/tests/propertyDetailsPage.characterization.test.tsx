@@ -75,8 +75,8 @@ vi.mock('@/src/features/promotions', () => ({ PromotionModal: () => <div data-te
 vi.mock('@/src/features/listing-events', () => ({ ListingEventBanner: () => null }));
 vi.mock('@/src/features/developments', () => ({ ListingResidenceBadge: () => null }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => <div data-testid="ad" /> }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
-vi.mock('@/components/shared/DefaultAvatar', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/avatar/DefaultAvatar', () => ({ default: () => null }));
 vi.mock('@/shared/components/property/SellerAvatar', () => ({ default: () => null }));
 vi.mock('../presentation/components/ImageViewerModal', () => ({ default: () => <div data-testid="photo-viewer" /> }));
 vi.mock('../presentation/components/FloorPlanViewerModal', () => ({ default: () => null }));

@@ -10,7 +10,7 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, renderHook, waitFor } from '@testing-library/react';
-import { ImageStreamHero } from '@/components/ui/image-stream-hero';
+import { ImageStreamHero } from '@/src/features/home/presentation/components/villas/ImageStreamHero';
 import { useDestinationImages } from '../presentation/hooks/useDestinationImages';
 import type { VillaDestination } from '../domain/villaDestinations';
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import { isFreeCheckout } from '../../../../domain/checkout';
 import CardsIllustration from './CardsIllustration';
 import FreeActivationSection from './FreeActivationSection';

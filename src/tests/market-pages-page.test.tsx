@@ -28,7 +28,7 @@ vi.mock('@/src/components/seo', () => ({
 vi.mock('@/src/app/router/routeElements', () => ({
   Redirect: ({ to }: { to: string }) => <p data-testid="redirect">{to}</p>,
 }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => <footer /> }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => <footer /> }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => null }));
 vi.mock('@/src/features/property-details/presentation/components/PropertyCard', () => ({
   default: ({ property }: { property: { title: string } }) => <article>{property.title}</article>,

@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { AdjustmentsHorizontalIcon, Bars3Icon } from '@/constants';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { UniversalSearchBox } from '@/src/features/search';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronRightIcon } from '@/constants';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { RankBadge } from '../../../../domain/agencyStats';
 import type { AgencyMember } from '../../../../domain/agencyTypes';

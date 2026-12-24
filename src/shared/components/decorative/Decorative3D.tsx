@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { getCityImageUrl, getCityFallbackGradient } from '@/config/mediaConfig';
-import { decorativeMotionEnabled } from '../../src/utils/perfMode';
+import { decorativeMotionEnabled } from '../../../utils/perfMode';
 
 // Types for random bubble positioning
 interface BubblePosition {

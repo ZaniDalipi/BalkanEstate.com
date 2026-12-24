@@ -19,7 +19,7 @@ vi.mock('@/src/app/router/navigation', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/src/app/router/navigation')>()),
   navigate: nav.navigate,
 }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 
 const textOf = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim();
 const renderPage = (Page: React.ComponentType) => render(

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import type { Achievement } from '@/components/shared/AchievementsSection';
+import type { Achievement } from '@/src/features/achievements';
 import { addUserAchievement, deleteUserAchievement, getUserAchievements, updateUserAchievement } from '@/src/features/achievements';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { agentKeys } from '../../../data/agentKeys';

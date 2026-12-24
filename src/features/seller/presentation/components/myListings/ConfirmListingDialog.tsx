@@ -1,6 +1,6 @@
 /** A yes/no question about one listing (mark sold, available, move, delete). */
 import React from 'react';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 
 interface Props {
     isOpen: boolean;

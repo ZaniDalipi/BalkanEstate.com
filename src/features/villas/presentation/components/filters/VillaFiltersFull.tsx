@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Filters } from '@/types';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
-import { Button } from '@/components/ui/liquid-glass-button';
+import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import { BATH_STEPS, BED_STEPS } from '../../../domain/villaFilterOptions';
 import type { VillaFilterControls } from '../../hooks/filters/useVillaFilterControls';
 import ViewTypeChips from './ViewTypeChips';

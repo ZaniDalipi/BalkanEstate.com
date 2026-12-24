@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import type { ArticleListItem } from '@/src/features/blog';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { ARTICLE_CATEGORY_COLORS, COUNTRY_FLAGS } from './newsStyles';

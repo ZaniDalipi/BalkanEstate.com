@@ -8,7 +8,7 @@ import { useSavedHomes } from '@/src/features/saved';
 import { PropertyGallery, PropertyMapLink } from '@/src/components/property';
 import { ScheduleViewingModal } from '@/src/features/rental';
 import { AdSlot } from '@/src/features/promo';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { generatePropertySlug } from '@/utils/slug';
 import PropertySectionNav from '../components/PropertySectionNav';
 import { useLiveProperty } from './details/useLiveProperty';

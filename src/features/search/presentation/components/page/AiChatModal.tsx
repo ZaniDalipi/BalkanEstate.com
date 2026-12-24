@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AiSearchQuery, ChatMessage, Property } from '@/types';
-import Modal from '@/components/shared/Modal';
+import Modal from '@/src/shared/components/classic/Modal';
 import AiSearch from '../ai/AiSearch';
 
 /** The assistant in a dialog, opened from outside the search column. */

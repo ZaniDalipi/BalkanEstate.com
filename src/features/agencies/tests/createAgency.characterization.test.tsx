@@ -15,7 +15,7 @@ vi.mock('@/context/AppContext', () => ({
   useAppContext: () => ({ state: { currentUser: h.user, isAuthenticated: !!h.user, pendingAgencyData: null }, dispatch: h.dispatch }),
 }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate, goBack: vi.fn() }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 
 const AGENT: TestUser = {
   id: 'u1', role: 'agent', email: 'agent@example.com', phone: '+355691234567',

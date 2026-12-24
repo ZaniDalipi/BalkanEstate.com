@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Message } from '@/src/shared/types';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 import type { ChatPerson } from '../../domain/participants';
 import MessageImage from './MessageImage';
 

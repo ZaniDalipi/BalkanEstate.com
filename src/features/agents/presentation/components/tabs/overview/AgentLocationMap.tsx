@@ -4,7 +4,7 @@ import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Agent } from '@/types';
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 import { EnvelopeIcon, PhoneIcon } from '@/constants';
 import MapInvalidator from '../MapInvalidator';
 import { colouredPin, GOOGLE_TILES } from '../mapMarkers';

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import {
@@ -182,11 +182,6 @@ const getTypeBadgeColors = (type: Achievement['type']) => {
   }
 };
 
-const formatDate = (date: Date | string) => {
-  const d = typeof date === 'string' ? new Date(date) : date;
-  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'long' });
-};
-
 const isExpired = (expiryDate?: Date | string) => {
   if (!expiryDate) return false;
   const expiry = typeof expiryDate === 'string' ? new Date(expiryDate) : expiryDate;
@@ -199,7 +194,7 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   onAdd,
   onEdit,
   onDelete,
-  entityType,
+  entityType: _entityType,
   className = ''
 }) => {
   const { t } = useTranslation(['common', 'agents', 'agencies']);
@@ -209,7 +204,6 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState<{ type: Achievement['type']; title: string; description: string; dateReceived: string; expiryDate: string; issuingOrganization: string; documentUrl: string }>({
     type: 'award',
     title: '',
@@ -308,7 +302,8 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
     setDeletingId(id);
     try {
       await onDelete(id);
-    } catch (error) {
+    } catch {
+      // The delete failed: the item stays in the list, as before.
     } finally {
       setDeletingId(null);
     }

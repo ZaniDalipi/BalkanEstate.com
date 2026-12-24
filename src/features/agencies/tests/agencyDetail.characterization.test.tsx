@@ -32,7 +32,7 @@ vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({
 vi.mock('@/src/shared/hooks/useNotification', () => ({
   useNotification: () => ({ success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() }),
 }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('react-leaflet', () => ({
   MapContainer: () => null, TileLayer: () => null, Marker: () => null, Popup: () => null, useMap: () => ({}),
 }));

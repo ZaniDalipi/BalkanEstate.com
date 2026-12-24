@@ -1,17 +1,17 @@
 import React, { useCallback, memo, lazy, Suspense, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bars3Icon } from '../../constants';
+import { Bars3Icon } from '../../../constants';
 import { NavPicture } from '@/src/shared/illustrations';
-import { UserRole } from '../../types';
-import { useAppContext } from '../../context/AppContext';
-import UserAvatar from './UserAvatar';
+import { UserRole } from '../../../types';
+import { useAppContext } from '../../../context/AppContext';
+import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useShortLandscape } from '@/src/hooks/useMediaQuery';
 import { useHideOnScroll } from '@/src/shared/hooks/useHideOnScroll';
 
 // Lazy load NotificationCenter - only needed for authenticated users
-const NotificationCenter = lazy(() => import('../../src/features/notifications/NotificationCenter.lazy'));
+const NotificationCenter = lazy(() => import('../../features/notifications/NotificationCenter.lazy'));
 
 interface HeaderProps {
     onToggleSidebar: () => void;

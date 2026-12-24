@@ -2,8 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Testimonial } from '@/types';
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import StarRating from '@/components/shared/StarRating';
-import DefaultAvatar from '@/components/shared/DefaultAvatar';
+import StarRating from '@/src/shared/components/ui/StarRating';
+import DefaultAvatar from '@/src/shared/components/avatar/DefaultAvatar';
 
 /** One review: who wrote it, when, the stars and the words. */
 const ReviewCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }) => {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '../../context/AppContext';
-import { AppView, UserRole } from '../../types';
+import { useAppContext } from '../../../context/AppContext';
+import { AppView, UserRole } from '../../../types';
 import type { NavigationDirection } from '@/app/navigation/navHistory';
 import { navigate } from '@/src/app/router/navigation';
 import { useRouteView } from '@/src/app/router/useRouteView';
@@ -12,10 +12,10 @@ import {
   isNavigationNeeded,
   resolveRoute,
 } from '@/app/navigation/sidebarNavigation';
-import { createLogger } from '../../src/infrastructure/monitoring/logger';
-import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '../../constants';
-import LanguageSwitcher from '../../src/components/LanguageSwitcher';
-import UserAvatar from './UserAvatar';
+import { createLogger } from '../../infrastructure/monitoring/logger';
+import { LogoIcon, UsersIcon, XMarkIcon, ChevronDownIcon, ChevronUpIcon } from '../../../constants';
+import LanguageSwitcher from '../../components/LanguageSwitcher';
+import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { useHintsStore } from '@/src/features/hints';
 import { SoftIcon, NavPicture, type NavPictureName } from '@/src/shared/illustrations';
 

@@ -13,7 +13,7 @@ vi.mock('react-i18next', async (original) => ({
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: null }, dispatch: vi.fn() }) }));
 vi.mock('@/src/features/promo', () => ({ AdSlot: () => null }));
 vi.mock('@/src/components/seo', () => ({ SEO: () => null }));
-vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
+vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 vi.mock('../presentation/components/AgentCard', () => ({ default: ({ agent }: { agent: { name: string } }) => <p>{agent.name}</p> }));
 vi.mock('../presentation/components/AgentScoringPanel', () => ({ default: () => null }));
 vi.mock('../presentation/pages/AgentProfilePage', () => ({ default: ({ agent }: { agent: { name: string } }) => <h1>Profile of {agent.name}</h1> }));

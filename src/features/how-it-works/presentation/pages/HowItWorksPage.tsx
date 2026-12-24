@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { navigate } from '../../src/app/router/navigation';
-import { paths } from '../../src/app/router/paths';
-import { HOW_IT_WORKS_TABS } from '../../src/shared/constants/app.constants';
-import { HowItWorksTab } from '../../types';
-import Footer from './Footer';
-import { API_URL } from '../../src/infrastructure/api/config';
-import { useHowItWorksPrices } from '../../src/shared/query/hooks';
-import { SoftIcon, type SoftIconName } from '../../src/shared/illustrations';
-import { PromotionWeeklyPrice } from '../../src/features/pricing';
+import { navigate } from '../../../../app/router/navigation';
+import { paths } from '../../../../app/router/paths';
+import { HOW_IT_WORKS_TABS } from '../../../../shared/constants/app.constants';
+import { HowItWorksTab } from '../../../../../types';
+import Footer from '../../../../shared/components/layout/Footer';
+import { API_URL } from '../../../../infrastructure/api/config';
+import { useHowItWorksPrices } from '../../../../shared/query/hooks';
+import { SoftIcon, type SoftIconName } from '../../../../shared/illustrations';
+import { PromotionWeeklyPrice } from '../../../pricing';
 
 // Helper function to replace placeholders in feature strings with actual product values
 const replacePlaceholdersInFeature = (feature: any, product: any): string => {

@@ -7,7 +7,7 @@ import {
 } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { useAdminStats, usePendingLicenseAgents } from '../hooks/useAdminStats';
-import UserAvatar from '@/components/shared/UserAvatar';
+import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
 
 const AnalyticsDashboard: React.FC = () => {
   const { t } = useTranslation(['admin']);

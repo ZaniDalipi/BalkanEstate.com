@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useState, useCallback, lazy, Suspense } from 'react';
-import type { AlertType, AlertAction } from '../components/shared/AlertDialog';
+import type { AlertType, AlertAction } from '../src/shared/components/classic/AlertDialog';
 
 // Lazy load AlertDialog to reduce initial bundle
-const AlertDialog = lazy(() => import('../components/shared/AlertDialog'));
+const AlertDialog = lazy(() => import('../src/shared/components/classic/AlertDialog'));
 
 interface AlertConfig {
   type: AlertType;

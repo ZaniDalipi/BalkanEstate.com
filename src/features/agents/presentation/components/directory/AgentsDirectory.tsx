@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import AgentsHeroBanner from '@/components/shared/AgentsHeroBanner';
-import Footer from '@/components/shared/Footer';
+import AgentsHeroBanner from '@/src/features/agents/presentation/components/directory/AgentsHeroBanner';
+import Footer from '@/src/shared/components/layout/Footer';
 import { AdSlot } from '@/src/features/promo';
 import { SEO } from '@/src/components/seo';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';

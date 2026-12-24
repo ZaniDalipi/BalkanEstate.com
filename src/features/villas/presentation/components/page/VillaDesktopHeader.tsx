@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import CollapsibleFilterPanel from '@/src/shared/components/CollapsibleFilterPanel';
-import { Button } from '@/components/ui/liquid-glass-button';
+import { Button } from '@/src/shared/components/ui/liquid-glass-button';
 import { NavPicture } from '@/src/shared/illustrations';
 import VillaFilters from '../VillaFilters';
 import VillaLocationBar from '../VillaLocationBar';

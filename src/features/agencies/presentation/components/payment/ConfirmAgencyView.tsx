@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Footer from '@/components/shared/Footer';
+import Footer from '@/src/shared/components/layout/Footer';
 import { ArrowLeftIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { PendingAgencyData } from '../../../domain/agencyCheckout';
