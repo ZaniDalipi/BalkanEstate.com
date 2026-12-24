@@ -12,6 +12,7 @@ import { navigate } from '@/src/app/router/navigation';
 // Aliased: this file's own `paths` are the strokes drawn on the image.
 import { paths as appPaths } from '@/src/app/router/paths';
 import { saveImage } from '@/src/shared/utils/pwa';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type Point = { x: number; y: number };
 type Path = { points: Point[]; color: string; lineWidth: number };
@@ -28,7 +29,7 @@ interface ImageEditorModalProps {
  */
 export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, property, onClose }) => {
   const { t } = useTranslation(['modals']);
-  const { dispatch, state } = useAppContext();
+  const { state } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(new Image());
@@ -251,28 +252,22 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
           setShowSuccessDialog(true);
         } catch (error) {
           // Error removed
-          dispatch({
-            type: 'SHOW_ALERT',
-            payload: {
+          dialogActions.showAlert({
               type: 'error',
               title: t('common:error'),
               message: t('imageEditor.failedToSend'),
-            },
-          });
+            });
         } finally {
           setIsSending(false);
         }
       }, 'image/png');
     } catch (error) {
       // Error removed
-      dispatch({
-        type: 'SHOW_ALERT',
-        payload: {
+      dialogActions.showAlert({
           type: 'error',
           title: t('common:error'),
           message: t('imageEditor.failedToSend'),
-        },
-      });
+        });
       setIsSending(false);
     }
   };

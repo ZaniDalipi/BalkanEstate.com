@@ -1,31 +1,27 @@
 import React, { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { PhoneIcon } from '@/src/shared/icons';
 import { HERO_IMAGES } from '@/src/infrastructure/media/mediaConfig';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { sendAgentRequest } from '../../../data/agentApi';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 const EMPTY = { email: '', phone: '', location: '', propertyDescription: '' };
 
 /** "Let an agent contact you": sends a request to the team. */
 const AgentContactForm: React.FC = () => {
   const { t } = useTranslation(['agents', 'common']);
-  const { dispatch } = useAppContext();
   const [contactForm, setContactForm] = useState(EMPTY);
   const request = useMutation({
     mutationFn: (body: typeof EMPTY) => sendAgentRequest(body),
     onSuccess: () => setContactForm(EMPTY),
     onError: () =>
-      dispatch({
-        type: 'SHOW_ALERT',
-        payload: {
+      dialogActions.showAlert({
           type: 'error',
           title: t('common:error', 'Error'),
           message: t('common:errors.genericError', 'An error occurred. Please try again later.'),
-        },
-      }),
+        }),
   });
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();

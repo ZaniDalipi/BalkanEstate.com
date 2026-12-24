@@ -6,6 +6,7 @@ import { paths } from '@/src/app/router/paths';
 import { createAgency, uploadAgencyLogo } from '../../../data/agencyApi';
 import { dialogAnswersForCreate, type DialogFormData } from '../../../domain/agencyDialogForm';
 import { errorText } from '../../httpError';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type AgencyAnswers = ReturnType<typeof dialogAnswersForCreate>;
 
@@ -32,7 +33,7 @@ export const useDialogCreate = (
   onAgencyCreated: (agencyId: string) => void,
 ) => {
   const { t } = useTranslation(['agents', 'common']);
-  const { dispatch, checkAuthStatus } = useAppContext();
+  const { checkAuthStatus } = useAppContext();
   const [isCreating, setIsCreating] = useState(false);
   const [globalError, setGlobalError] = useState('');
   const [showPaymentWindow, setShowPaymentWindow] = useState(false);
@@ -52,12 +53,12 @@ export const useDialogCreate = (
       }
       // The creator gets dashboard access right away.
       await checkAuthStatus();
-      dispatch({ type: 'SHOW_ALERT', payload: {
+      dialogActions.showAlert({
         type: 'success',
         title: t('agents:agencyCreation.alerts.createdTitle', 'Agency Created!'),
         message: t('agents:agencyCreation.alerts.createdMessage', { name: answers.name, defaultValue: outcome.createdDefault }),
-      } });
-      if (outcome.clearPending) dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: null });
+      });
+      if (outcome.clearPending) dialogActions.setPendingAgencyData(null);
       onClose();
       const slug = result.agency?.slug;
       navigate(slug ? paths.agency(slug) : paths.agencyDashboard());
@@ -82,7 +83,7 @@ export const useDialogCreate = (
     }
     // No Enterprise: the answers wait for the payment.
     setPendingAgencyData(answers);
-    dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: answers });
+    dialogActions.setPendingAgencyData(answers);
     setShowPaymentWindow(true);
   };
 

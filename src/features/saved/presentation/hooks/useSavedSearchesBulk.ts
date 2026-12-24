@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SavedSearch } from '@/src/shared/types';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { deleteAllSavedSearches, updateSavedSearchAlerts } from '../../data/savedApi';
 import { useSavedSearchesCache } from './useSavedSearches';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * The page-wide actions on saved searches: e-mail alerts on/off for all of
@@ -15,7 +15,6 @@ import { useSavedSearchesCache } from './useSavedSearches';
  */
 export function useSavedSearchesBulk(savedSearches: SavedSearch[], isPro: boolean) {
   const { t } = useTranslation(['saved']);
-  const { dispatch } = useAppContext();
   const cache = useSavedSearchesCache();
   const { confirm } = useConfirmation();
   const { success, error: showError } = useNotification();
@@ -73,14 +72,11 @@ export function useSavedSearchesBulk(savedSearches: SavedSearch[], isPro: boolea
       await deleteAllSavedSearches();
       cache.clear();
     } catch {
-      dispatch({
-        type: 'SHOW_ALERT',
-        payload: {
+      dialogActions.showAlert({
           type: 'error',
           title: t('common:error', 'Error'),
           message: t('saved:searches.clearFailed', 'Failed to clear saved searches'),
-        },
-      });
+        });
     } finally {
       setIsClearing(false);
     }

@@ -1,13 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** "Are you an agent?" at the foot of the directory. */
 const AgentsCta: React.FC = () => {
   const { t } = useTranslation('agents');
-  const { dispatch } = useAppContext();
 
   return (
     <div
@@ -32,7 +31,7 @@ const AgentsCta: React.FC = () => {
         <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
           <button
             onClick={() => {
-              dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+              dialogActions.openAuth('login');
             }}
             className="px-6 sm:px-8 py-3 sm:py-3.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all text-sm sm:text-base shadow-lg hover:shadow-md "
           >

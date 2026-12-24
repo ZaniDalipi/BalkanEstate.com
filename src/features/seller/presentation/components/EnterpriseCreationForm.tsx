@@ -1,10 +1,10 @@
 import React from 'react';
 import { AgencyCreationModal } from '@/src/features/agencies';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 
 import { useTranslation } from 'react-i18next';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 interface EnterpriseCreationFormProps {
   isOpen: boolean;
   onClose: () => void;
@@ -12,18 +12,14 @@ interface EnterpriseCreationFormProps {
 
 const EnterpriseCreationForm: React.FC<EnterpriseCreationFormProps> = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
-  const { dispatch } = useAppContext();
 
   const handleAgencyCreated = () => {
     onClose();
-    dispatch({
-      type: 'SHOW_ALERT',
-      payload: {
+    dialogActions.showAlert({
         type: 'success',
         title: 'Congratulations!',
         message: t('seller:ui.enterpriseCreationForm.yourAgencyHasBeenCreated', 'Your agency has been created successfully. You now have a dedicated agency page.'),
-      },
-    });
+      });
     navigate(paths.agencies());
   };
 

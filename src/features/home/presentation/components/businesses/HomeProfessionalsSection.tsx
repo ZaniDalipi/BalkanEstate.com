@@ -5,6 +5,7 @@ import { paths } from '@/src/app/router/paths';
 import { useBusinessListings } from '@/src/features/business-directory';
 import { FeaturedProfessionalsRail } from '@/src/features/business-directory';
 import { MAX_LANYARDS } from '@/src/features/business-directory';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Featured professionals on the home page, right after the business
@@ -13,16 +14,16 @@ import { MAX_LANYARDS } from '@/src/features/business-directory';
  * offers the way into the directory).
  */
 const HomeProfessionalsSection: React.FC = () => {
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const { listings, isLoading, error } = useBusinessListings({ listingType: 'individual', limit: MAX_LANYARDS });
 
   const listYourself = useCallback(() => {
     if (!state.currentUser) {
-      dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+      dialogActions.openAuth('login');
       return;
     }
     navigate(paths.businessListingNew('individual'));
-  }, [state.currentUser, dispatch]);
+  }, [state.currentUser]);
 
   if (isLoading) return <div className="mx-auto mb-12 h-[26rem] max-w-6xl animate-pulse rounded-2xl bg-slate-100 px-4" aria-busy="true" />;
   if (error || listings.length === 0) return null;

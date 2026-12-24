@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { conversationActions, conversationsNow, createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Send the annotated photo to the listing's conversation: find it (or start one),
@@ -15,14 +15,13 @@ export function useSendToChat(
   onClose: () => void,
 ) {
   const { t } = useTranslation(['property']);
-  const { dispatch } = useAppContext();
   const [isSending, setIsSending] = useState(false);
 
   const send = useCallback(async () => {
     if (!propertyId || isSending) return;
     const off = buildAnnotatedCanvas();
     if (!off) return;
-    const showError = () => dispatch({ type: 'SHOW_ALERT', payload: { type: 'error', title: t('property:imageViewer.annotate.sendError', 'Error'), message: t('property:imageViewer.annotate.sendFailed', 'Failed to send annotated image.') } });
+    const showError = () => dialogActions.showAlert({ type: 'error', title: t('property:imageViewer.annotate.sendError', 'Error'), message: t('property:imageViewer.annotate.sendFailed', 'Failed to send annotated image.') });
     setIsSending(true);
     try {
       off.toBlob(async (blob) => {
@@ -51,7 +50,7 @@ export function useSendToChat(
       showError();
       setIsSending(false);
     }
-  }, [propertyId, isSending, buildAnnotatedCanvas, dispatch, onClose, t]);
+  }, [propertyId, isSending, buildAnnotatedCanvas, onClose, t]);
 
   return { isSending, send };
 }

@@ -3,6 +3,10 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import React from 'react';
 import DrawLoginGate from './DrawLoginGate';
 import { useDrawLoginGate } from './useDrawLoginGate';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { dialogsDirect, recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 vi.mock('react-i18next', () => ({
   // Read when src/i18n loads (reached through a feature's public index).
@@ -49,7 +53,7 @@ describe('Draw login gate', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Log In' }));
     expect(app.dispatch).toHaveBeenCalledWith({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
 
-    app.state.isAuthModalOpen = true;
+    act(() => dialogsDirect.openAuth());
     rerender(<Harness isAuthenticated={false} onDrawStart={onDrawStart} />);
     act(() => {
       rerender(<Harness isAuthenticated onDrawStart={onDrawStart} />);
@@ -83,14 +87,19 @@ describe('Draw login gate', () => {
     const { rerender } = render(<Harness isAuthenticated={false} onDrawStart={onDrawStart} />);
     fireEvent.click(screen.getByRole('button', { name: 'Draw' }));
     fireEvent.click(screen.getByRole('button', { name: 'Log In' }));
-    app.state.isAuthModalOpen = true;
+    act(() => dialogsDirect.openAuth());
     rerender(<Harness isAuthenticated={false} onDrawStart={onDrawStart} />);
     vi.useFakeTimers();
-    app.state.isAuthModalOpen = false;
+    act(() => dialogsDirect.closeAuth());
     rerender(<Harness isAuthenticated={false} onDrawStart={onDrawStart} />);
     vi.advanceTimersByTime(60_000);
     rerender(<Harness isAuthenticated onDrawStart={onDrawStart} />);
     vi.useRealTimers();
     expect(onDrawStart).not.toHaveBeenCalled();
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(app.dispatch);
 });

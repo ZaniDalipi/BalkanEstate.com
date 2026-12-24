@@ -14,6 +14,10 @@ import type { Agent } from '@/src/shared/types/models';
 import { useAgentProfile } from '@/src/features/agents/presentation/hooks/useAgentProfile';
 
 import { conversationsNow } from '@/src/features/messaging';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 type TestUser = { id: string; role: string };
 const h = vi.hoisted(() => ({
@@ -141,4 +145,9 @@ describe('agent profile: contact', () => {
     await act(() => result.current.handleSaveAgent());
     expect(h.dispatch).toHaveBeenCalledWith({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

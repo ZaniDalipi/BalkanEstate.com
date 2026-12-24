@@ -766,33 +766,12 @@ export interface AppState {
     user: any;
     onboardingComplete: boolean;
     isAuthenticating: boolean;
-    isPricingModalOpen: boolean;
-    isFirstLoginOffer: boolean;
-    isAgencyCreationMode: boolean; // Flag to indicate agency creation flow (only show Enterprise plan)
-    isSubscriptionModalOpen: boolean;
-    subscriptionEmail: string | null; // Email entered in subscription form
-    isAuthModalOpen: boolean;
-    authModalView: AuthModalView;
     isAuthenticated: boolean;
     isLoadingUserData: boolean;
     currentUser: User | null;
-    pendingProperty: Property | null;
-    pendingSubscription: PendingSubscription | null;
-    pendingAgencyData: any | null; // Agency form data to be created after payment
-    activeDiscount: { proYearly: number; proMonthly: number; enterprise: number; code?: string; validUntil?: string; } | null;
-    isListingLimitWarningOpen: boolean;
-    isDiscountGameOpen: boolean;
-    isEnterpriseModalOpen: boolean;
     allMunicipalities: Record<string, MunicipalityData[]>;
     pendingRedirect: AppView | null; // View to redirect to after auth
     pendingEmailVerification: string | null; // Email requiring verification after signup
-    // Alert dialog state
-    alertDialog: {
-        isOpen: boolean;
-        type: 'error' | 'warning' | 'success' | 'info';
-        title: string;
-        message: string;
-    } | null;
     // Session expired modal
     isSessionExpiredModalOpen: boolean;
 }
@@ -805,25 +784,12 @@ export type AppAction =
     | { type: 'AUTH_CHECK_START' }
     | { type: 'AUTH_CHECK_COMPLETE', payload: { isAuthenticated: boolean, user: User | null } }
     | { type: 'COMPLETE_ONBOARDING' }
-    | { type: 'TOGGLE_PRICING_MODAL', payload: { isOpen: boolean, isOffer?: boolean, isAgencyMode?: boolean } }
-    | { type: 'TOGGLE_SUBSCRIPTION_MODAL', payload: { isOpen: boolean, email?: string } }
-    | { type: 'TOGGLE_ENTERPRISE_MODAL', payload: boolean }
-    | { type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: boolean, view?: AuthModalView } }
-    | { type: 'SET_AUTH_MODAL_VIEW', payload: AuthModalView }
     | { type: 'USER_DATA_LOADING' }
     | { type: 'USER_DATA_SUCCESS' }
     | { type: 'SET_AUTH_STATE', payload: { isAuthenticated: boolean, user: User | null } }
     | { type: 'UPDATE_USER', payload: Partial<User> }
-    | { type: 'SET_PENDING_PROPERTY', payload: Property | null }
-    | { type: 'SET_PENDING_SUBSCRIPTION', payload: PendingSubscription | null }
-    | { type: 'SET_PENDING_AGENCY_DATA', payload: any | null }
-    | { type: 'SET_ACTIVE_DISCOUNT', payload: { proYearly: number; proMonthly: number; enterprise: number; code?: string; validUntil?: string; } | null }
-    | { type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: boolean }
-    | { type: 'TOGGLE_DISCOUNT_GAME', payload: boolean }
     | { type: 'SET_PENDING_REDIRECT', payload: AppView | null }
     | { type: 'SET_PENDING_EMAIL_VERIFICATION', payload: string | null }
-    | { type: 'SHOW_ALERT', payload: { type: 'error' | 'warning' | 'success' | 'info'; title: string; message: string } }
-    | { type: 'HIDE_ALERT' }
     | { type: 'SET_CURRENT_USER', payload: User }
     | { type: 'SESSION_EXPIRED' }
     | { type: 'HIDE_SESSION_EXPIRED_MODAL' };

@@ -13,6 +13,7 @@ import AnnotationToolbar from './image-viewer/AnnotationToolbar';
 import ViewerStage from './image-viewer/ViewerStage';
 
 import { canReimaginePhoto, type PhotoOwner } from '@/src/features/room-styler';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 const RoomStylerModal = lazy(() => import('../../../room-styler/RoomStylerModal.lazy'));
 
@@ -32,7 +33,7 @@ interface ImageViewerModalProps {
 
 /** The full-screen photo viewer: zoom and pan, drawing on a photo, and the AI Room Styler. */
 const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex, onClose, propertyId, photoOwner, onIndexChange }) => {
-    const { state, dispatch } = useAppContext();
+    const { state } = useAppContext();
     const [showStyler, setShowStyler] = useState(false);
     const imageElRef = useRef<HTMLImageElement | null>(null);
     const imageAreaRef = useRef<HTMLDivElement>(null);
@@ -62,11 +63,11 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
 
     const openStyler = useCallback(() => {
         if (!state.isAuthenticated) {
-            dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+            dialogActions.openAuth('login');
             return;
         }
         setShowStyler(true);
-    }, [state.isAuthenticated, dispatch]);
+    }, [state.isAuthenticated]);
 
     // Zoom and drawing are per photo.
     useEffect(() => { resetView(); }, [currentIndex, images, resetView]);

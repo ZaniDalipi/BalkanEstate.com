@@ -1,3 +1,4 @@
+import { dialogsNow } from '../../store/dialogsStore';
 import { Dispatch, useCallback, useEffect, useMemo } from 'react';
 import type { AppAction, AppState, User } from '../../../shared/types/models';
 import {
@@ -96,12 +97,12 @@ export const useSessionActions = (state: AppState, dispatch: Dispatch<AppAction>
       const redirectTo = state.pendingRedirect;
       dispatch({ type: 'SET_PENDING_REDIRECT', payload: null });
       navigate(pathForView(redirectTo) ?? paths.search());
-    } else if (state.pendingSubscription) {
+    } else if (dialogsNow().pendingSubscription) {
       setTimeout(() => navigate(paths.pricing()), 500);
     } else {
       returnAfterSignIn(); // back to the page the sign-in window was opened over
     }
-  }, [dispatch, state.pendingRedirect, state.pendingSubscription]);
+  }, [dispatch, state.pendingRedirect]);
 
   const login = useCallback(async (emailOrPhone: string, pass: string) => {
     const user = await apiLogin(emailOrPhone, pass);

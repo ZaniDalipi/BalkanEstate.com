@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { forgetIntent, forgetReturnPath, rememberIntent, rememberReturnPath, takeIntent } from '@/src/shared/auth/authReturn';
+import { dialogActions, useDialogs } from '@/src/app/store/dialogsStore';
 
 /**
  * "Sign in to follow" without losing the residence: opens the sign-in window
@@ -17,7 +17,6 @@ interface FollowStatus {
 }
 
 export function useFollowAfterSignIn(slug: string, { isAuthed, isKnown, following }: FollowStatus, follow: () => void) {
-  const { state, dispatch } = useAppContext();
   const followRef = useRef(follow);
   followRef.current = follow;
 
@@ -27,7 +26,7 @@ export function useFollowAfterSignIn(slug: string, { isAuthed, isKnown, followin
     if (takeIntent('follow-residence', slug) && !following) followRef.current();
   }, [isAuthed, isKnown, following, slug]);
 
-  const modalOpen = state.isAuthModalOpen;
+  const modalOpen = useDialogs((d) => d.isAuthModalOpen);
   const wasOpen = useRef(modalOpen);
   useEffect(() => {
     if (wasOpen.current && !modalOpen && !isAuthed) {
@@ -40,6 +39,6 @@ export function useFollowAfterSignIn(slug: string, { isAuthed, isKnown, followin
   return () => {
     rememberReturnPath();
     rememberIntent({ kind: 'follow-residence', key: slug });
-    dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+    dialogActions.openAuth('login');
   };
 }

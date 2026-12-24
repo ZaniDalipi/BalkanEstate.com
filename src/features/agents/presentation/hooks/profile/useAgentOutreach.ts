@@ -8,6 +8,7 @@ import {
   agentSellerId, appraisalMessage, consultationMessage, EMPTY_APPRAISAL, EMPTY_CONSULTATION,
   type AppraisalFormData, type ConsultationFormData,
 } from '../../../domain/agentProfile';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Reaching the agent: a conversation, an appraisal or consultation request
@@ -15,7 +16,7 @@ import {
  * inquiry. Each needs an account, except the report; each ends in the inbox.
  */
 export function useAgentOutreach(agent: Agent) {
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const [showAppraisalModal, setShowAppraisalModal] = useState(false);
   const [showConsultationModal, setShowConsultationModal] = useState(false);
   const [showMarketReportModal, setShowMarketReportModal] = useState(false);
@@ -25,7 +26,7 @@ export function useAgentOutreach(agent: Agent) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const signedIn = () => {
-    if (!state.isAuthenticated) dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+    if (!state.isAuthenticated) dialogActions.openAuth();
     return state.isAuthenticated;
   };
 

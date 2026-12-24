@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import type { Property } from '@/src/shared/types';
 import type { SearchPageState } from '@/src/shared/types/app.types';
 import { isPropertyTypeFilter } from '@/src/shared/types/property.types';
@@ -9,12 +8,12 @@ import { paths } from '@/src/app/router/paths';
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { openSearch, updateSearchPageState } from '@/src/features/search';
 import type { ExplorerNavigateOptions } from '@/src/features/balkan-explorer';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type Focus = { lat: number; lng: number; zoom?: number } | null;
 
 /** Where the home page's searches, tiles and cards send the visitor. */
 export function useHomeNavigation(searchText: () => string) {
-  const { dispatch } = useAppContext();
 
   const setSearchView = useCallback((payload: Partial<SearchPageState>) => updateSearchPageState(payload), []);
 
@@ -71,8 +70,8 @@ export function useHomeNavigation(searchText: () => string) {
   }, []);
 
   const openSignup = useCallback(() => {
-    dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'signup' } });
-  }, [dispatch]);
+    dialogActions.openAuth('signup');
+  }, []);
 
   return {
     onSearch, onExplorerNavigate, onNavigate, onPropertyClick,

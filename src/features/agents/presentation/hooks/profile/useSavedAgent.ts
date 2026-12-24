@@ -5,11 +5,12 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { checkSavedAgent, toggleSavedAgent } from '../../../data/agentApi';
 import { agentKeys } from '../../../data/agentKeys';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** Whether the user saved this agent, and saving or unsaving it (shown at once, undone if it fails). */
 export function useSavedAgent(agentId: string) {
   const { t } = useTranslation(['agents']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const { success, error: showError } = useNotification();
   const check = useQuery({
     queryKey: agentKeys.saved(agentId),
@@ -24,7 +25,7 @@ export function useSavedAgent(agentId: string) {
 
   const handleSaveAgent = async () => {
     if (!state.isAuthenticated) {
-      dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+      dialogActions.openAuth();
       return;
     }
     const previous = savedAgent;

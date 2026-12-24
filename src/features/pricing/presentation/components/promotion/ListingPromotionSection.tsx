@@ -11,7 +11,6 @@ import type { PricingT } from '../shared/pricingT';
 
 interface ListingPromotionSectionProps {
   t: PricingT;
-  dispatch: React.ComponentProps<typeof ListingPickerPanel>['dispatch'];
   isAuthenticated: boolean;
   selectedPromoTier: PromoTier | null;
   setSelectedPromoTier: (tier: PromoTier | null) => void;
@@ -47,7 +46,6 @@ const ListingPromotionSection: React.FC<ListingPromotionSectionProps> = (p) => {
           title={t('pricing:listing.selectToPromoteWith', 'Select a listing to promote with {{tier}}', { tier: tierLabel(selectedPromoTier) })}
           onClose={() => { p.setSelectedPromoTier(null); p.setSelectedListing(null); }}
           closeButton={{ className: 'text-gray-500 hover:text-gray-700', glyph: '✕' }}
-          dispatch={p.dispatch}
           isAuthenticated={p.isAuthenticated}
           loadingListings={p.loadingListings}
           userListings={p.userListings}

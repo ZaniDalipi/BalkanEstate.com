@@ -18,6 +18,10 @@ import MessageInput from '@/src/features/messaging/presentation/compose/MessageI
 // the tests set and read the store, and spy on its actions, instead of state and dispatch.
 import { conversationActions, resetConversations } from '@/src/features/messaging';
 import { listingActions, resetLoadedListings } from '@/src/features/properties';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 type Handler<T> = (data: T) => void;
 const h = vi.hoisted(() => ({
@@ -379,4 +383,9 @@ describe('message box', () => {
     render(<MessageInput onSendMessage={vi.fn(async () => undefined)} disabled />);
     expect((screen.getByRole('textbox') as HTMLTextAreaElement).disabled).toBe(true);
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

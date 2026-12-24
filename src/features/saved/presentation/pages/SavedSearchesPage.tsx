@@ -15,11 +15,12 @@ import { useSavedSearchesBulk } from '../hooks/useSavedSearchesBulk';
 import SavedSearchAccordion from '../components/SavedSearchAccordion';
 import GlassPanel from '../components/searches/GlassPanel';
 import NoSavedSearches from '../components/searches/NoSavedSearches';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** /saved-searches: the saved searches with sorting, alerts for all, and delete all. */
 const SavedSearchesPage: React.FC = () => {
   const { t } = useTranslation(['saved']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const { isAuthenticated, currentUser } = state;
   const savedSearches = useSavedSearches();
   const addSavedSearch = useAddSavedSearch();
@@ -42,7 +43,7 @@ const SavedSearchesPage: React.FC = () => {
       return (
         <GlassPanel title={t('loginRequired.title')} text={t('loginRequired.description')}>
           <button
-            onClick={() => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } })}
+            onClick={() => dialogActions.openAuth()}
             className="mt-6 px-6 py-3 bg-primary text-white font-medium rounded-xl shadow-md hover:bg-primary-dark transition-colors"
           >
             {t('loginRequired.button')}

@@ -29,6 +29,7 @@ import { useOpenSidebar } from './layoutContext';
 import { readLastPage } from './lastPage';
 import { RememberLastPage } from './RememberLastPage';
 import { signedInLandingPage } from '@/src/shared/auth/authReturn';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 const PropertyDetailsPage = lazyWithRetry(routeImporters.propertyDetails);
 const AgencyDetailPage = lazyWithRetry(routeImporters.agencyDetail);
@@ -275,11 +276,10 @@ export const SignedOutRoute: React.FC<{ children: React.ReactNode }> = ({ childr
 
 /** `/login`, `/register` — the auth modal over the search page. */
 export const AuthModalRoute: React.FC<{ view: 'login' | 'signup' }> = ({ view }) => {
-  const { dispatch } = useAppContext();
   const onToggleSidebar = useOpenSidebar();
   useEffect(() => {
-    dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view } });
-  }, [dispatch, view]);
+    dialogActions.openAuth(view);
+  }, [view]);
   return (
     <QueryErrorBoundary>
       <SearchPage onToggleSidebar={onToggleSidebar} />

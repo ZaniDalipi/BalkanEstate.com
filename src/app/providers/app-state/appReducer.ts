@@ -1,10 +1,9 @@
 import type { AppAction, AppState } from '../../../shared/types/models';
 import type { SliceReducer } from './sliceReducer';
 import { sessionReducer } from './sessionReducer';
-import { dialogsReducer } from './dialogsReducer';
 
 const SLICES: readonly SliceReducer[] = [
-  sessionReducer, dialogsReducer,
+  sessionReducer,
 ];
 
 /** The app-wide reducer: the first part that owns the action decides; unknown actions change nothing. */

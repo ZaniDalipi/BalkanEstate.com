@@ -27,6 +27,7 @@ import { usePromotionPayment } from './listingForm/usePromotionPayment';
 import { useListingStepEffects } from './listingForm/useListingStepEffects';
 import { useLimitNoticeAfterPricing } from './listingForm/useLimitNoticeAfterPricing';
 import { useListingFieldHandlers } from './listingForm/useListingFieldHandlers';
+import { dialogActions, useDialogs } from '@/src/app/store/dialogsStore';
 
 /**
  * Values to start a *new* listing from, instead of an empty form — e.g. a
@@ -54,8 +55,10 @@ export const useListingForm = (
     initialListingType: 'sale' | 'rent' = 'sale',
 ) => {
     const { t } = useTranslation(['newListing', 'seller', 'common', 'validation']);
-    const { state, dispatch, updateUser, createListing, updateListing } = useAppContext();
-    const { currentUser, isPricingModalOpen, pendingProperty, isAuthenticating, isLoadingUserData } = state;
+    const { state, updateUser, createListing, updateListing } = useAppContext();
+    const { currentUser, isAuthenticating, isLoadingUserData } = state;
+    const isPricingModalOpen = useDialogs((d) => d.isPricingModalOpen);
+    const pendingProperty = useDialogs((d) => d.pendingProperty);
     const alerts = useAlert();
     const { showError, showWarning } = alerts;
 
@@ -96,7 +99,7 @@ export const useListingForm = (
     }, [setFieldErrors]);
 
     const scheduleDashboardRedirect = useListingStepEffects(step, prefill?.redirectTo);
-    const clearPending = useCallback(() => dispatch({ type: 'SET_PENDING_PROPERTY', payload: null }), [dispatch]);
+    const clearPending = useCallback(() => dialogActions.setPendingProperty(null), []);
     useLimitNoticeAfterPricing({ isPricingModalOpen, pendingProperty, currentUser, clearPending, showError, t });
 
     const seed = propertyToEdit ?? prefill?.property ?? null;
@@ -154,7 +157,7 @@ export const useListingForm = (
     };
 
     const submit = useListingSubmit({
-        alerts, dispatch, t, listingData, selectedRole, setFieldErrors, setPendingPropertyData, focusFirstError,
+        alerts, t, listingData, selectedRole, setFieldErrors, setPendingPropertyData, focusFirstError,
         currentUser, propertyToEdit, images, floorplans, defaultFloorLabel: plans.defaultLabel,
         selectedCountry, selectedCity, openHouseDrafts, auctionForm, setAuctionError, wantToPromote,
         runValidation: validation.runValidation, setStep, onSaved: scheduleDashboardRedirect,
@@ -164,7 +167,7 @@ export const useListingForm = (
             scheduleDashboardRedirect();
         },
         updateListing,
-        openAuth: () => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'signup' } }),
+        openAuth: () => dialogActions.openAuth('signup'),
     });
 
     const promotion = usePromotionPayment({

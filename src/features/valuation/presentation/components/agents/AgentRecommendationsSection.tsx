@@ -10,12 +10,13 @@ import { GLASS_BUTTON, GLASS_CARD, PRIMARY_BUTTON, SHIMMER } from '../styles';
 import { AgentCard } from './AgentCard';
 import { ConsultationDialog } from './ConsultationDialog';
 import { SentConfirmation } from './SentConfirmation';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 interface Props { valuation: ValuationV2; consentVersion: string }
 
 export const AgentRecommendationsSection: React.FC<Props> = ({ valuation: v, consentVersion }) => {
   const { t, i18n } = useTranslation('valuation');
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const signedIn = !!state?.isAuthenticated;
   const track = useValuationAnalytics();
   const recs = useAgentRecommendations(v.id, i18n.language, true);
@@ -34,7 +35,7 @@ export const AgentRecommendationsSection: React.FC<Props> = ({ valuation: v, con
   const chosen = agents.filter((a) => selected.includes(a.agentId));
 
   const startConsultation = () => {
-    if (!signedIn) { dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } }); return; }
+    if (!signedIn) { dialogActions.openAuth('login'); return; }
     track('consultation_started', { countryCode: v.countryCode });
     setOpen(true);
   };

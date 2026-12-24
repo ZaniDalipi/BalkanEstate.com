@@ -20,6 +20,7 @@ import { useHintsStore } from '@/src/features/hints';
 import { updateSearchPageState } from '@/src/features/search';
 import { unreadTotal, useConversations } from '@/src/features/messaging';
 import { SoftIcon, NavPicture, type NavPictureName } from '@/src/shared/illustrations';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 const navLogger = createLogger('SidebarNav');
 
@@ -148,7 +149,7 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     const { t } = useTranslation(['nav', 'common', 'auth']);
     const openHints = useHintsStore((s) => s.openPanel);
-    const { state, dispatch, logout } = useAppContext();
+    const { state, logout } = useAppContext();
     const { isAuthenticated, currentUser } = state;
     const conversations = useConversations();
     const { view: activeView, detail } = useRouteView();
@@ -169,7 +170,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         options?: { direction?: NavigationDirection },
     ) => {
         if (AUTH_REQUIRED_VIEWS.has(view) && !isAuthenticated) {
-            dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+            dialogActions.openAuth();
             onClose();
             return;
         }
@@ -210,13 +211,13 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         navigate(route.path, { direction });
 
         onClose();
-    }, [activeView, detail, dispatch, isAuthenticated, onClose]);
+    }, [activeView, detail, isAuthenticated, onClose]);
 
     const handleNavClick = useCallback((view: AppView) => navigateTo(view), [navigateTo]);
 
     const handleNewListingClick = useCallback(() => {
         if (!isAuthenticated) {
-            dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'signup' } });
+            dialogActions.openAuth('signup');
             onClose();
             return;
         }
@@ -224,7 +225,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         // composer already uses everywhere else: it rises over the page that
         // opened it rather than replacing it sideways.
         navigateTo('create-listing', { direction: 'forward' });
-    }, [dispatch, isAuthenticated, navigateTo, onClose]);
+    }, [isAuthenticated, navigateTo, onClose]);
 
     const handleSubscriptionClick = useCallback(() => navigateTo('pricing'), [navigateTo]);
 
@@ -464,7 +465,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                         </div>
                     ) : (
                          <button
-                            onClick={() => { dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } }); onClose(); }}
+                            onClick={() => { dialogActions.openAuth('login'); onClose(); }}
                             className="flex items-center gap-2.5 px-3 py-3 landscape:py-1.5 rounded-lg font-semibold transition-colors w-full text-left min-h-[44px] landscape:min-h-[36px] text-neutral-700 hover:bg-neutral-100 md:justify-center group-hover:md:justify-start"
                             aria-label={t('nav:loginOrRegister', 'Login or register an account')}
                          >

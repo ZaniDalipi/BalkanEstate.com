@@ -5,6 +5,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { changePassword, setPasswordForSocialUser } from '@/src/features/auth';
 import { newPasswordProblem } from '../../domain/passwordRules';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** How long the success message shows before a password change signs the user out. */
 const SIGN_OUT_AFTER_MS = 2000;
@@ -47,7 +48,7 @@ export function usePasswordForm() {
       setCurrent(''); setNext(''); setRepeat('');
       signOutTimer.current = setTimeout(() => {
         dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
-        dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'login' });
+        dialogActions.setAuthView('login');
         navigate(paths.search());
       }, SIGN_OUT_AFTER_MS);
     } catch (err) {

@@ -4,6 +4,7 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import { agencyCheckout, agencyPrice, offerCheckout, promotionCheckout, promotionPrice } from '../../domain/promotionPricing';
 import { offerFromSearch } from '../../domain/pricingFormat';
 import type { AgencyDuration, PromoDuration, PromoTier, PromotionPlan, SelectedPlan, UserListing } from '../../domain/pricingTypes';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 interface PromotionPlans {
   listingPromotionPlans: PromotionPlan[];
@@ -17,7 +18,7 @@ interface PromotionPlans {
  */
 export function usePromotionChoices(plans: PromotionPlans, openCheckout: (plan: SelectedPlan) => void) {
   const { t } = useTranslation(['pricing', 'common']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const [selectedPromoTier, setSelectedPromoTier] = useState<PromoTier | null>(null);
   const [selectedListing, setSelectedListing] = useState<UserListing | null>(null);
   const [selectedDuration, setSelectedDuration] = useState<PromoDuration>(30);
@@ -26,7 +27,7 @@ export function usePromotionChoices(plans: PromotionPlans, openCheckout: (plan: 
   // A special offer can be picked from a link (e.g. the home page's offers).
   const [selectedOfferId, setSelectedOfferId] = useState<string | null>(() => offerFromSearch(window.location.search));
 
-  const askToSignIn = () => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+  const askToSignIn = () => dialogActions.openAuth('login');
 
   const handlePromoteListing = (tier: PromoTier) => {
     if (!state.isAuthenticated) return askToSignIn();
@@ -54,14 +55,11 @@ export function usePromotionChoices(plans: PromotionPlans, openCheckout: (plan: 
     if (!state.isAuthenticated) return askToSignIn();
     // An agency is needed to feature it.
     if (!state.currentUser?.agencyId) {
-      dispatch({
-        type: 'SHOW_ALERT',
-        payload: {
+      dialogActions.showAlert({
           type: 'warning',
           title: t('pricing:agency.needAgency', "Don't have an agency yet?"),
           message: t('pricing:agency.needAgencyDescription', 'Subscribe to our Enterprise plan to create your agency and unlock these features.'),
-        },
-      });
+        });
       return;
     }
     openCheckout(agencyCheckout(plans.agencyFeaturePlans, tier, selectedAgencyDuration));

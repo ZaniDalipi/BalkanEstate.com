@@ -11,6 +11,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { AgencyCreationModal } from '@/src/features/agencies';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const h = vi.hoisted(() => ({
   user: null as null | Record<string, unknown>,
@@ -110,4 +114,9 @@ describe('agency creation dialog', () => {
     });
     expect(sent.some(r => r.method === 'POST' && r.path === '/agencies')).toBe(false);
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

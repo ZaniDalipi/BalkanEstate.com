@@ -11,6 +11,7 @@ import { createSanitizedMarkup } from '../../shared/utils/sanitize';
 import { validateCoordinates } from '../../shared/utils/validation';
 import { apiRequest } from '../../infrastructure/api';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 // Map language codes to full language names for AI prompt
 const LANGUAGE_NAMES: Record<string, string> = {
@@ -61,7 +62,7 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
   country,
 }) => {
   const { t } = useTranslation(['property']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const [insights, setInsights] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -75,7 +76,7 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
   const fetchInsights = async () => {
     // Check authentication
     if (!state.isAuthenticated || !state.currentUser) {
-      dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+      dialogActions.openAuth();
       return;
     }
 

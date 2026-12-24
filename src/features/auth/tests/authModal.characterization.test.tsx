@@ -37,6 +37,10 @@ vi.mock('@/src/infrastructure/api/payloadEncryption', () => ({
 }));
 
 import AuthModal from '../presentation/components/AuthModal';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { dialogsDirect, recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 let providers: unknown;
 let providersFail: boolean;
@@ -45,6 +49,7 @@ const json = (body: unknown, status = 200) =>
 
 const renderModal = (view = 'login', path = '/') => {
   h.ctx.state = { isAuthModalOpen: true, authModalView: view };
+  dialogsDirect.openAuth(view as never);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><AuthModal /></MemoryRouter></QueryClientProvider>);
 };
@@ -108,6 +113,8 @@ describe('AuthModal: sign in (characterization)', () => {
     renderModal();
     fireEvent.click(screen.getByRole('button', { name: 'auth:signup.title' }));
     expect(h.ctx.dispatch).toHaveBeenCalledWith({ type: 'SET_AUTH_MODAL_VIEW', payload: 'signup' });
+    // The window now really switches to sign-up; go back to sign-in for its reset link.
+    act(() => dialogsDirect.setAuthView('login'));
     fireEvent.click(screen.getByText('auth:login.forgotPassword'));
     expect(h.ctx.dispatch).toHaveBeenCalledWith({ type: 'SET_AUTH_MODAL_VIEW', payload: 'forgotPassword' });
   });
@@ -222,4 +229,9 @@ describe('AuthModal: closing (characterization)', () => {
     expect(h.ctx.dispatch).not.toHaveBeenCalledWith({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: false } });
     expect(screen.getByText('confirmation.unsavedChanges.title')).toBeInTheDocument();
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.ctx.dispatch);
 });

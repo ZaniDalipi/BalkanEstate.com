@@ -4,10 +4,9 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import { appReducer, initialState } from '@/src/app/providers/AppContext';
-import type { AppState, Property, User } from '@/src/shared/types/models';
+import type { AppState, User } from '@/src/shared/types/models';
 
 const user = { id: 'u1', name: 'Ana', email: 'ana@example.com' } as unknown as User;
-const prop = (id: string, over: Partial<Property> = {}) => ({ id, sellerId: 's1', status: 'active', ...over }) as unknown as Property;
 const base = (over: Partial<AppState> = {}): AppState => ({ ...initialState, ...over });
 
 describe('appReducer: session (characterization)', () => {
@@ -56,48 +55,8 @@ describe('appReducer: session (characterization)', () => {
   });
 });
 
-describe('appReducer: dialogs (characterization)', () => {
-  it('opens the sign-in window on a view, keeping the view when closed', () => {
-    const s1 = appReducer(base(), { type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'signup' } });
-    expect(s1).toMatchObject({ isAuthModalOpen: true, authModalView: 'signup' });
-    const s2 = appReducer(s1, { type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: false } });
-    expect(s2).toMatchObject({ isAuthModalOpen: false, authModalView: 'signup' });
-    expect(appReducer(s2, { type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } }).authModalView).toBe('login');
-    expect(appReducer(s2, { type: 'SET_AUTH_MODAL_VIEW', payload: 'forgotPassword' }).authModalView).toBe('forgotPassword');
-  });
-
-  it('toggles the pricing and subscription windows', () => {
-    const s1 = appReducer(base(), { type: 'TOGGLE_PRICING_MODAL', payload: { isOpen: true, isOffer: true, isAgencyMode: true } });
-    expect(s1).toMatchObject({ isPricingModalOpen: true, isFirstLoginOffer: true, isAgencyCreationMode: true });
-    const s2 = appReducer(s1, { type: 'TOGGLE_PRICING_MODAL', payload: { isOpen: false } });
-    expect(s2).toMatchObject({ isPricingModalOpen: false, isFirstLoginOffer: true, isAgencyCreationMode: false });
-    const s3 = appReducer(base({ subscriptionEmail: 'old@x' }), { type: 'TOGGLE_SUBSCRIPTION_MODAL', payload: { isOpen: true } });
-    expect(s3).toMatchObject({ isSubscriptionModalOpen: true, subscriptionEmail: 'old@x' });
-    expect(appReducer(s3, { type: 'TOGGLE_SUBSCRIPTION_MODAL', payload: { isOpen: true, email: 'n@x' } }).subscriptionEmail).toBe('n@x');
-  });
-
-  it('toggles the other app-wide windows', () => {
-    expect(appReducer(base(), { type: 'TOGGLE_ENTERPRISE_MODAL', payload: true }).isEnterpriseModalOpen).toBe(true);
-    expect(appReducer(base(), { type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: true }).isListingLimitWarningOpen).toBe(true);
-    expect(appReducer(base(), { type: 'TOGGLE_DISCOUNT_GAME', payload: true }).isDiscountGameOpen).toBe(true);
-    const discount = { proYearly: 10, proMonthly: 5, enterprise: 0 };
-    expect(appReducer(base(), { type: 'SET_ACTIVE_DISCOUNT', payload: discount }).activeDiscount).toBe(discount);
-  });
-
-  it('shows and hides the alert', () => {
-    const s1 = appReducer(base(), { type: 'SHOW_ALERT', payload: { type: 'error', title: 'T', message: 'M' } });
-    expect(s1.alertDialog).toEqual({ isOpen: true, type: 'error', title: 'T', message: 'M' });
-    expect(appReducer(s1, { type: 'HIDE_ALERT' }).alertDialog).toBeNull();
-  });
-
-  it('keeps the pending listing, subscription and agency data', () => {
-    const p = prop('p1');
-    expect(appReducer(base(), { type: 'SET_PENDING_PROPERTY', payload: p }).pendingProperty).toBe(p);
-    const sub = { planName: 'Pro' } as unknown as AppState['pendingSubscription'];
-    expect(appReducer(base(), { type: 'SET_PENDING_SUBSCRIPTION', payload: sub }).pendingSubscription).toBe(sub);
-    expect(appReducer(base(), { type: 'SET_PENDING_AGENCY_DATA', payload: { name: 'A' } }).pendingAgencyData).toEqual({ name: 'A' });
-  });
-});
+// The app-wide windows moved out of the app state into src/app/store/dialogsStore;
+// the assertions are in src/app/store/tests/dialogsStore.test.ts.
 
 // The loaded listings moved out of the app state into the properties feature;
 // the assertions are in src/features/properties/tests/loadedListingsStore.test.ts.
@@ -119,8 +78,7 @@ describe('appReducer: the rest (characterization)', () => {
 
   it('starts from the documented defaults', () => {
     expect(initialState).toMatchObject({
-      user: null, onboardingComplete: true, isAuthModalOpen: false, authModalView: 'login',
-      alertDialog: null, isSessionExpiredModalOpen: false,
+      user: null, onboardingComplete: true, isSessionExpiredModalOpen: false,
     });
   });
 });

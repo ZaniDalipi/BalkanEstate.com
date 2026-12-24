@@ -44,7 +44,6 @@ const PricingTabContent: React.FC<{ p: PricingPageState }> = ({ p }) => {
       {activeTab === 'listing' && (
         <ListingPromotionSection
           t={t}
-          dispatch={p.dispatch}
           isAuthenticated={p.state.isAuthenticated}
           selectedPromoTier={p.selectedPromoTier}
           setSelectedPromoTier={p.setSelectedPromoTier}
@@ -82,7 +81,6 @@ const PricingTabContent: React.FC<{ p: PricingPageState }> = ({ p }) => {
 
       {p.specialOffers.length > 0 && activeTab === 'listing' && (
         <SpecialOffersSection
-          dispatch={p.dispatch}
           isAuthenticated={p.state.isAuthenticated}
           specialOffers={p.specialOffers}
           selectedOfferId={p.selectedOfferId}

@@ -19,6 +19,10 @@ vi.mock('@/src/app/router/navigation', () => ({ navigate: nav.navigate, localize
 vi.mock('@/src/features/map', () => ({ rememberOpenedProperty: nav.remember }));
 
 import HighlightedPropertyCard from '../presentation/components/HighlightedPropertyCard';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const home = (extra: Partial<Property> = {}): Property => ({
   id: 'p1', sellerId: 's1', status: 'active', listingType: 'sale', title: 'Sea flat', price: 120_000,
@@ -142,4 +146,9 @@ describe('actions', () => {
     expect(showToast).toHaveBeenCalledWith('property:ui.highlightedPropertyCard.failedToSavePropertyPlease', 'error');
     expect(nav.navigate).not.toHaveBeenCalled();
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(app.dispatch);
 });

@@ -21,6 +21,10 @@ import { paths } from '@/src/app/router/paths';
 import { trackEvent } from '@/src/components/marketing/Analytics';
 import PaymentSuccess from '@/src/features/payments/PaymentSuccess.page';
 import PaymentCancel from '@/src/features/payments/PaymentCancel.page';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { dialogsDirect, recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const h = vi.hoisted(() => ({
   signedIn: true,
@@ -175,6 +179,7 @@ describe('PaymentSuccess', () => {
 
   it('creates the pending agency after an Enterprise payment', async () => {
     h.pendingAgencyData = { name: 'Drita Homes', city: 'Tirana' };
+    dialogsDirect.setPendingAgencyData(h.pendingAgencyData);
     replies['GET /payments/verify-session/sess_4'] = {
       status: 200, body: { success: true, paymentStatus: 'paid', subscription: { plan: 'Enterprise Yearly', expiresAt: '', status: 'active' } },
     };
@@ -211,6 +216,7 @@ describe('PaymentSuccess', () => {
 
   it('warns that the agency setup is pending when creating it fails', async () => {
     h.pendingAgencyData = { name: 'Drita Homes' };
+    dialogsDirect.setPendingAgencyData(h.pendingAgencyData);
     replies['GET /payments/verify-session/sess_5'] = {
       status: 200, body: { success: true, paymentStatus: 'paid', subscription: { plan: 'Agency Pro', expiresAt: '', status: 'active' } },
     };
@@ -230,6 +236,7 @@ describe('PaymentSuccess', () => {
 
   it('does not create an agency for other plans', async () => {
     h.pendingAgencyData = { name: 'Drita Homes' };
+    dialogsDirect.setPendingAgencyData(h.pendingAgencyData);
     replies['GET /payments/verify-session/sess_6'] = {
       status: 200, body: { success: true, paymentStatus: 'paid', subscription: { plan: 'Seller Pro', expiresAt: '', status: 'active' } },
     };
@@ -260,4 +267,9 @@ describe('PaymentCancel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'cancel.contactSupport' }));
     expect(navigate).toHaveBeenLastCalledWith(paths.inbox());
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

@@ -10,7 +10,6 @@ import { offerPrice } from '../../../domain/promotionPricing';
 import type { PromoDuration, PromotionPlan, UserListing } from '../../../domain/pricingTypes';
 
 interface SpecialOffersSectionProps {
-  dispatch: React.ComponentProps<typeof ListingPickerPanel>['dispatch'];
   isAuthenticated: boolean;
   specialOffers: PromotionPlan[];
   selectedOfferId: string | null;
@@ -57,7 +56,6 @@ const SpecialOffersSection: React.FC<SpecialOffersSectionProps> = (p) => {
             title={t('pricing:specialOffers.selectListing', 'Select a listing to promote with {{name}}', { name: selectedOffer.name })}
             onClose={() => { p.setSelectedOfferId(null); p.setSelectedListing(null); }}
             closeButton={{ className: 'text-gray-500 hover:text-gray-700 text-xl leading-none', glyph: '×' }}
-            dispatch={p.dispatch}
             isAuthenticated={p.isAuthenticated}
             loadingListings={p.loadingListings}
             userListings={p.userListings}

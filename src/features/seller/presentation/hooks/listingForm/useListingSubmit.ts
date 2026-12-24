@@ -13,6 +13,7 @@ import { buildListingPayload } from '../../../domain/listingPayload';
 import { listingLimitReached } from '../../../domain/listingSubmitRules';
 import { listingDistances, uploadListingFloorplans, uploadListingPhotos } from '../../flows/listingMedia';
 import { showListingRefusal, type RefusalContext } from '../../flows/showListingRefusal';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type Notify = (title: string, message: string) => void;
 
@@ -131,8 +132,8 @@ export const useListingSubmit = <OpenHouse>(o: ListingSubmitOptions<OpenHouse>) 
             }
             // The allowance is checked here too, before the server says no.
             if (!propertyToEdit && listingLimitReached(currentUser, new Date())) {
-                o.dispatch({ type: 'SET_PENDING_PROPERTY', payload: property });
-                o.dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: true });
+                dialogActions.setPendingProperty(property);
+                dialogActions.setListingLimitWarning(true);
                 setIsSubmitting(false);
                 return;
             }

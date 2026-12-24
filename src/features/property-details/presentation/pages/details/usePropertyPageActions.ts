@@ -9,6 +9,7 @@ import { paths } from '@/src/app/router/paths';
 import { navigate, goBack } from '@/src/app/router/navigation';
 import { updateSearchPageState } from '@/src/features/search';
 import { conversationActions, openConversation } from '@/src/features/messaging';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** Wait for the scroll to the map before opening the 360° tour. */
 const TOUR_DELAY_MS = 500;
@@ -19,11 +20,11 @@ const scrollToMap = () =>
 /** What the page's buttons do: back, save, contact, the map, the 3D tour and the account. */
 export function usePropertyPageActions(property: Property) {
   const { t } = useTranslation('property');
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const toggleSavedHome = useToggleSavedHome();
   const { error } = useNotification();
   const [isCreatingConversation, setIsCreatingConversation] = useState(false);
-  const askToSignIn = useCallback(() => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } }), [dispatch]);
+  const askToSignIn = useCallback(() => dialogActions.openAuth(), []);
 
   // Step back through history when the app has an entry to step back to, so the visitor
   // returns wherever they came from; with nothing behind (a shared link), go to the list.
@@ -80,8 +81,8 @@ export function usePropertyPageActions(property: Property) {
 
   const openAccount = useCallback(() => {
     if (state.isAuthenticated) navigate(paths.account());
-    else dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
-  }, [state.isAuthenticated, dispatch]);
+    else dialogActions.openAuth('login');
+  }, [state.isAuthenticated]);
 
   return { back, toggleFavorite, contactSeller, isCreatingConversation, openMap, open3DTour, view3DMap: scrollToMap, openAccount };
 }

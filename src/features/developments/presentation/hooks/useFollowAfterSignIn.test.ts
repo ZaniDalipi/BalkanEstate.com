@@ -5,6 +5,10 @@ const ctx = vi.hoisted(() => ({ state: { isAuthModalOpen: false }, dispatch: vi.
 vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => ctx }));
 
 import { useFollowAfterSignIn } from './useFollowAfterSignIn';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { dialogsDirect, recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 // The test setup stubs sessionStorage with vi.fn()s; back it with a real map here.
 const store = new Map<string, string>();
@@ -51,12 +55,17 @@ describe('useFollowAfterSignIn', () => {
     const follow = vi.fn();
     const { result, rerender } = setup(follow, { isAuthed: false, isKnown: false, following: false });
     act(() => result.current());
-    ctx.state.isAuthModalOpen = true;
+    act(() => dialogsDirect.openAuth());
     rerender({ isAuthed: false, isKnown: false, following: false });
-    ctx.state.isAuthModalOpen = false;
+    act(() => dialogsDirect.closeAuth());
     rerender({ isAuthed: false, isKnown: false, following: false });
     rerender({ isAuthed: true, isKnown: true, following: false });
     expect(follow).not.toHaveBeenCalled();
     expect(store.has('be:authReturn')).toBe(false);
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(ctx.dispatch);
 });

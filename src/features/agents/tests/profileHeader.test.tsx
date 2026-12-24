@@ -1,9 +1,13 @@
 /** The profile header: agency agents get the agency bar and card; a photo that fails shows the drawn avatar; visitors are asked to sign in. */
 import React from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { Agent, Agency } from '@/src/shared/types/models';
 import AgentProfileHeader from '@/src/features/agents/presentation/components/AgentProfileHeader';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const h = vi.hoisted(() => ({ dispatch: vi.fn() }));
 vi.mock('@/src/app/providers/AppContext', () => ({
@@ -47,4 +51,9 @@ describe('agent profile header', () => {
     fireEvent.click(screen.getByRole('button', { name: 'nav:loginRegister' }));
     expect(h.dispatch).toHaveBeenCalledWith({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

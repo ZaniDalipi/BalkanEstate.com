@@ -98,6 +98,10 @@ vi.mock('../presentation/components/area-insights/TrafficCard', () => ({ default
 
 import { conversationsNow } from '@/src/features/messaging';
 import PropertyDetailsPage from '@/src/features/property-details/PropertyDetailsPage.page';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const DAY = 86_400_000;
 const home = (extra: Partial<Property> = {}): Property => ({
@@ -390,4 +394,9 @@ describe('live data', () => {
     act(() => h.realtime.options.onPropertyDeleted({ propertyId: 'p1' }));
     expect(h.nav.navigate).toHaveBeenCalledWith('/rentals', { direction: 'back', replace: true });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.app.dispatch);
 });

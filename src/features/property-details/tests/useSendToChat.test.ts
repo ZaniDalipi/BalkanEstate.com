@@ -27,6 +27,10 @@ import { useSendToChat } from '../presentation/components/image-viewer/useSendTo
 // The conversations moved from AppContext into the messaging store: set and read there.
 import { conversationActions, conversationsNow, resetConversations } from '@/src/features/messaging';
 import type { Conversation } from '@/src/shared/types';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const canvas = (blob: Blob | null = new Blob(['x'], { type: 'image/png' })) =>
   ({ toBlob: (cb: (b: Blob | null) => void) => cb(blob) }) as unknown as HTMLCanvasElement;
@@ -86,4 +90,9 @@ describe('useSendToChat', () => {
     expect(h.createConversation).not.toHaveBeenCalled();
     expect(h.uploadMessageImage).not.toHaveBeenCalled();
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

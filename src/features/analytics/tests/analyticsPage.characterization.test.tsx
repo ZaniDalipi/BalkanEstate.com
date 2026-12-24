@@ -13,6 +13,10 @@ import { API_URL } from '@/src/infrastructure/api/config';
 import { paths } from '@/src/app/router/paths';
 import AnalyticsPage from '@/src/features/analytics/AnalyticsPage.page';
 import { useTrackView } from '@/src/features/analytics';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const h = vi.hoisted(() => ({
   user: { id: 'u1', name: 'Ana', role: 'agent' } as Record<string, unknown> | null,
@@ -225,4 +229,9 @@ describe('useTrackView', () => {
     await new Promise(r => setTimeout(r, 20));
     expect(asked('POST', '/view-stats/track')).toBe(0);
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });
