@@ -92,15 +92,16 @@ describe('UserManagerDetail (characterization)', () => {
   });
 
   it('edit window: every field writes the form; cancel and save', () => {
-    const p = props({ isEditModalOpen: true });
+    const setEditForm = vi.fn();
+    const p = props({ isEditModalOpen: true, setEditForm });
     const { container } = render(<UserManagerDetail {...p} />);
     const fields = Array.from(container.querySelectorAll('form input, form select, form textarea')) as HTMLInputElement[];
     const writes = fields.map((el) => {
-      p.setEditForm.mockClear();
+      setEditForm.mockClear();
       if (el.type === 'checkbox') fireEvent.click(el);
       else if (el.tagName === 'SELECT') fireEvent.change(el, { target: { value: (el as unknown as HTMLSelectElement).options[0].value } });
       else fireEvent.change(el, { target: { value: 'x1' } });
-      return p.setEditForm.mock.calls[0]?.[0] ?? null;
+      return setEditForm.mock.calls[0]?.[0] ?? null;
     });
     expect(writes).toMatchSnapshot();
     fireEvent.click(screen.getByText('userDetail.cancel'));
