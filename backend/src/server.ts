@@ -35,7 +35,6 @@ import {
   generalRateLimiter,
   sensitiveRateLimiter,
   paymentRateLimiter,
-  aiRateLimiter,
   xssSanitizer,
   getSocketCorsConfig,
 } from './middleware/security';
@@ -393,8 +392,9 @@ app.use('/api/agents', agentRoutes);
 app.use('/api/agent-requests', agentRequestRoutes);
 app.use('/api/geocoding', geocodingRoutes);
 app.use('/api/pois', poiRoutes); // Places of interest for the search map
-app.use('/api/neighborhood-insights', aiRateLimiter, neighborhoodInsightsRoutes); // AI-powered - rate limited
-app.use('/api/ai', aiRateLimiter, aiRoutes); // AI-powered endpoints (description, distances, chat, search names)
+// AI-powered routers apply aiRateLimiter themselves, after auth, so it counts per user
+app.use('/api/neighborhood-insights', neighborhoodInsightsRoutes);
+app.use('/api/ai', aiRoutes); // AI-powered endpoints (description, distances, chat, search names)
 app.use('/api/sales-history', salesHistoryRoutes);
 app.use('/api/discount-codes', discountCodeRoutes);
 app.use('/api/game-rewards', gameRewardRoutes);
@@ -410,7 +410,7 @@ app.use('/api/notifications', notificationRoutes); // User notifications
 app.use('/api/valuations/v2', valuationV2Router);
 app.use('/api/seller-requests', sellerRequestRouter);
 app.use('/api/referrals', referralRouter);
-app.use('/api/valuations', aiRateLimiter, propertyValuationRoutes); // AI-powered - rate limited
+app.use('/api/valuations', propertyValuationRoutes); // AI-powered - rate limited in the router
 app.use('/api/inquiries', inquiryRoutes); // Buyer-to-agent inquiries (rate limited)
 app.use('/api/viewings', viewingRoutes); // Property viewing scheduling (rate limited)
 app.use('/api/open-houses', openHouseRoutes); // Optional open houses + RSVPs

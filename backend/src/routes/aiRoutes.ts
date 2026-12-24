@@ -1,7 +1,7 @@
 import express from 'express';
 import multer from 'multer';
 import { protect } from '../middleware/auth';
-import { roomStyleCooldownLimiter } from '../middleware/security';
+import { aiRateLimiter, roomStyleCooldownLimiter } from '../middleware/security';
 import { withUploadErrors } from '../middleware/uploadErrors';
 import { MAX_AI_ANALYSIS_IMAGES, MAX_AI_IMAGE_SIZE_BYTES } from '../config/uploadLimits';
 import {
@@ -19,8 +19,9 @@ const upload = multer({
   limits: { fileSize: MAX_AI_IMAGE_SIZE_BYTES },
 });
 
-// All AI routes require authentication
-router.use(protect);
+// All AI routes require authentication; the hourly limit counts per user, so it
+// has to come after protect
+router.use(protect, aiRateLimiter);
 
 // POST /api/ai/generate-description - Generate property description from images
 // The file cap must match what the listing form allows to upload; a lower cap
