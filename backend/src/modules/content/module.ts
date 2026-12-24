@@ -9,3 +9,8 @@ export {
 } from './presentation/siteContentController';
 export { default as siteContentRoutes } from './presentation/siteContentRoutes';
 export { default as testimonialRoutes } from './presentation/testimonialRoutes';
+export {
+  deleteTestimonialAdmin,
+  listTestimonialsAdmin,
+  updateTestimonialAdmin,
+} from './presentation/testimonialAdminController';

@@ -1,14 +1,16 @@
 import mongoose from 'mongoose';
-import Development from '../modules/residences/infrastructure/models/Development';
-import DevelopmentBuilding from '../modules/residences/infrastructure/models/DevelopmentBuilding';
-import DevelopmentEntrance from '../modules/residences/infrastructure/models/DevelopmentEntrance';
-import DevelopmentFloor from '../modules/residences/infrastructure/models/DevelopmentFloor';
-import DevelopmentUnit from '../modules/residences/infrastructure/models/DevelopmentUnit';
-import DevelopmentMembership from '../modules/residences/infrastructure/models/DevelopmentMembership';
-import DevelopmentClaim from '../modules/residences/infrastructure/models/DevelopmentClaim';
-import DevelopmentScene from '../modules/residences/infrastructure/models/DevelopmentScene';
-import DevelopmentAuditLog from '../modules/residences/infrastructure/models/DevelopmentAuditLog';
-import Property from '../modules/properties/infrastructure/models/Property';
+import {
+  Development,
+  DevelopmentBuilding,
+  DevelopmentEntrance,
+  DevelopmentFloor,
+  DevelopmentUnit,
+  DevelopmentMembership,
+  DevelopmentClaim,
+  DevelopmentScene,
+  DevelopmentAuditLog,
+} from '../modules/residences/models';
+import { Property } from '../modules/properties/models';
 import { logger } from '../infrastructure/logging/logger';
 
 /**

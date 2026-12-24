@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import User from '../modules/users/infrastructure/models/User';
+import { User } from '../modules/users/models';
 import { logger } from '../infrastructure/logging/logger';
 
 /**
