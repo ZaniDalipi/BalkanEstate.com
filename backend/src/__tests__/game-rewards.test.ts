@@ -8,7 +8,7 @@
  */
 
 import { Request, Response } from 'express';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import DiscountCode from '../models/DiscountCode';
 import {
   claimGameReward,
@@ -17,7 +17,7 @@ import {
   GAME_CODE_PLANS,
   discountForHits,
   MAX_GAME_DISCOUNT,
-} from '../controllers/gameRewardController';
+} from '../modules/gamification/presentation/gameRewardController';
 import listingLimitService from '../services/listingLimitService';
 import { createMockUser } from './setup';
 

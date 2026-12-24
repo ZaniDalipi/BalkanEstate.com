@@ -3,7 +3,7 @@
  * extra buildings while online payment is off). Logic in residenceCodeService.
  */
 import { Request, Response } from 'express';
-import type { IUser } from '../models/User';
+import type { IUser } from '../modules/users/models';
 import { createResidenceCodes, deleteResidenceCode, listResidenceCodes, updateResidenceCode } from '../services/developments/billing/residenceCodeService';
 import { sendServiceError } from './developmentController';
 

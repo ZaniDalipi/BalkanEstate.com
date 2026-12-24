@@ -5,7 +5,7 @@
 
 import { Request, Response } from 'express';
 import Property from '../../models/Property';
-import { IUser } from '../../models/User';
+import { IUser } from '../../modules/users/models';
 import {
   URGENT_MODIFIER,
   verifyPromotionOwnership,

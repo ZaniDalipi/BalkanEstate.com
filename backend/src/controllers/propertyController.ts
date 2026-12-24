@@ -10,18 +10,14 @@ import mongoose from 'mongoose';
 import { escapeRegex } from '../shared/utils/escapeRegex';
 import Property from '../models/Property';
 import type { PropertyImageTag } from '../shared/listing/propertyImageTags';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import SalesHistory from '../models/SalesHistory';
 import PriceHistory from '../models/PriceHistory';
-import { geocodeProperty } from '../services/geocodingService';
-import { incrementViewCount, updateSoldStats, incrementActiveListings } from '../utils/statsUpdater';
-import {
-  uploadPropertyImages,
-  deleteListingMedia,
-  organizeListingMedia,
-} from '../services/mediaService';
+import { geocodeProperty, getSeasonalAirQuality, AirQualityUnavailableError, getSurroundingsWithin, SurroundingsUnavailableError } from '../modules/geo';
+import { incrementViewCount, updateSoldStats, incrementActiveListings } from '../modules/users';
+import { uploadPropertyImages, deleteListingMedia, organizeListingMedia, isDraftListingKey } from '../modules/media';
 import { notifyListingPublished, notifyPriceChanged } from '../services/listingObservers';
 import { recordPriceChange } from '../services/priceHistoryService';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../config/subscriptionConstants';
@@ -36,7 +32,6 @@ import {
 } from '../sockets/propertySocket';
 import { propertyLogger } from '../infrastructure/logging/logger';
 import { invalidateCache } from '../middleware/cache';
-import { isDraftListingKey } from '../services/media/mediaKeys';
 import { mayView, type Viewer } from '../modules/properties';
 import { getObjectIdParam, getParam } from '../shared/utils/validateParams';
 import { renewListing, reassignListingRole, isListingRole, RENEW_COOLDOWN_HOURS } from '../services/listingQuickActionsService';
@@ -60,8 +55,6 @@ import {
   type AreaListing,
 } from '../services/areaPricesService';
 import { buildZoneDynamics } from '../services/zoneDynamicsService';
-import { getSeasonalAirQuality, AirQualityUnavailableError } from '../services/airQualityService';
-import { getSurroundingsWithin, SurroundingsUnavailableError } from '../services/surroundings/surroundingsService';
 import { hasUsableLocation } from '../shared/utils/coordinates';
 
 /**

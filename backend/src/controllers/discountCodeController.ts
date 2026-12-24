@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import DiscountCode from '../models/DiscountCode';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import { generateSecureRandomString } from '../shared/utils/secureRandom';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';

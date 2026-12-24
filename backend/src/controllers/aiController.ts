@@ -1,10 +1,9 @@
 import { Request, Response } from 'express';
 import sharp from 'sharp';
 import { apiLogger } from '../infrastructure/logging/logger';
-import { originalMediaUrl, originalR2PhotoUrl } from '../utils/mediaUrl';
-import { cloudinaryOriginalUrl } from '../services/media/cloudinaryMigration';
+import { originalMediaUrl, originalR2PhotoUrl, cloudinaryOriginalUrl } from '../modules/media';
 import * as geminiService from '../services/geminiService';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Product from '../models/Product';
 import {
   FREE_TIER_LIMITS,

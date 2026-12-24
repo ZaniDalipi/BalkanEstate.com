@@ -6,7 +6,7 @@ import DevelopmentBuilding, {
 import DevelopmentEntrance from '../../models/DevelopmentEntrance';
 import DevelopmentFloor, { IDevelopmentFloor } from '../../models/DevelopmentFloor';
 import DevelopmentUnit, { IDevelopmentUnit } from '../../models/DevelopmentUnit';
-import { slugify } from '../media/mediaNaming';
+import { slugify } from '../../modules/media';
 import { recomputeDevelopmentStats, ValidationError } from './developmentService';
 import { checkUnitStoreys } from './unitStoreys';
 import { assertBuildingCapacity } from './billing/residenceBillingService';

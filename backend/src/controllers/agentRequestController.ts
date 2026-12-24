@@ -3,7 +3,7 @@ import AgentRequest from '../models/AgentRequest';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import emailService from '../services/emailService';
-import { geocodeFreeformLocation, calculateDistanceKm } from '../services/geocodingService';
+import { geocodeFreeformLocation, calculateDistanceKm } from '../modules/geo';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getParam, getObjectIdParam } from '../shared/utils/validateParams';
 

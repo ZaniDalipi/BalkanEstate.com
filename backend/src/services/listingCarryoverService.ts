@@ -1,4 +1,4 @@
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import Product from '../models/Product';
 import { logger } from '../infrastructure/logging/logger';
 

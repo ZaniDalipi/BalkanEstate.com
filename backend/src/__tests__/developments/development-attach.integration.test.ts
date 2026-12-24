@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import Property from '../../models/Property';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
-import User from '../../models/User';
+import User from '../../modules/users/infrastructure/models/User';
 import { createDevelopment } from '../../services/developments/developmentService';
 import {
   createBuilding,

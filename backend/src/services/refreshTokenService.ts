@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import {
   generateAccessToken,
   generateRefreshToken,

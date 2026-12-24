@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import Property from '../models/Property';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Viewing from '../models/Viewing';
 import { sendViewingConfirmation, sendViewingNotification, sendViewingApproved, sendViewingRejected } from '../services/emailService';
 import { createNotificationWithPush } from '../services/engagementService';

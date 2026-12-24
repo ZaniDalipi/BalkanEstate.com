@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getUnitPrefill } from '../services/developments/unitPrefillService';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import Property from '../models/Property';
 import Agency from '../models/Agency';
 import DevelopmentUnit from '../models/DevelopmentUnit';

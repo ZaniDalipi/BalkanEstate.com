@@ -13,7 +13,7 @@ import {
   planGrid,
   tilesFor,
   validateGridQuery,
-} from '../services/terrain/elevationGridService';
+} from '../modules/geo/infrastructure/terrain/elevationGridService';
 import {
   TILE_SIZE,
   chooseTileZoom,
@@ -21,8 +21,8 @@ import {
   lngToPixelX,
   pixelMeters,
   tileUrl,
-} from '../services/terrain/terrainMath';
-import { TerrainUnavailableError, clearElevationTileCache } from '../services/terrain/terrainTileStore';
+} from '../modules/geo/infrastructure/terrain/terrainMath';
+import { TerrainUnavailableError, clearElevationTileCache } from '../modules/geo/infrastructure/terrain/terrainTileStore';
 
 /** Encode heights as a Terrarium PNG tile. */
 async function terrariumPng(height: (col: number, row: number) => number): Promise<Buffer> {

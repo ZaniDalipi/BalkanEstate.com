@@ -1,6 +1,6 @@
 import { cronLogger } from '../infrastructure/logging/logger';
 import Property from '../models/Property';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import { invalidateCache } from '../middleware/cache';
 
 /**

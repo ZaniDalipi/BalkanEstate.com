@@ -38,7 +38,7 @@ jest.mock('../models/ListingSource', () => ({
     updateOne: (...a: unknown[]) => mockSourceUpdateOne(...a),
   },
 }));
-jest.mock('../models/User', () => ({
+jest.mock('../modules/users/infrastructure/models/User', () => ({
   __esModule: true,
   default: {
     findById: () => ({ select: () => ({ lean: async () => ({ role: 'agent' }) }) }),
@@ -49,7 +49,7 @@ jest.mock('../services/listingLimitService', () => ({
   __esModule: true,
   default: { getMonthlyUsage: (...a: unknown[]) => mockGetMonthlyUsage(...a) },
 }));
-jest.mock('../services/geocodingService', () => ({ geocodeAddress: jest.fn(async () => null) }));
+jest.mock('../modules/geo/infrastructure/geocodingService', () => ({ geocodeAddress: jest.fn(async () => null) }));
 jest.mock('../sockets/propertySocket', () => ({
   emitPropertyCreated: jest.fn(),
   emitPropertyUpdated: jest.fn(),

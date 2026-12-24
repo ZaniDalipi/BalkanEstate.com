@@ -2,7 +2,7 @@
 
 import type { PipelineStage } from 'mongoose';
 import Agent from '../../../models/Agent';
-import User from '../../../models/User';
+import { User } from '../../users/models';
 import { pagingOf } from '../../../shared/utils/paging';
 import { placeSpellings } from '../../valuation';
 import { agentConditions, agentSort, searchedFields } from '../domain/agentConditions';

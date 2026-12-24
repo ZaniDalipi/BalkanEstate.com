@@ -1,7 +1,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import path from 'path';
-import { createAddressFormatter, foldPlaceName, loadCitySpellings } from '../services/placeAddress';
+import { createAddressFormatter, foldPlaceName, loadCitySpellings } from '../modules/geo/application/placeAddress';
 
 /**
  * The migration rewrites addresses that are already in the database, so the

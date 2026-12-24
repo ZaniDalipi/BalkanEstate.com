@@ -4,7 +4,7 @@
  */
 
 import SystemSettings from '../models/SystemSettings';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 
 const email = { sendEmail: jest.fn().mockResolvedValue(undefined), sendEmailDirect: jest.fn().mockResolvedValue(undefined), isConfigured: true };
 jest.mock('../services/emailService', () => ({

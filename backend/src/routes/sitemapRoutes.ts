@@ -1,7 +1,7 @@
 import express, { Request, Response } from 'express';
 import Property from '../models/Property';
 import Agency from '../models/Agency';
-import Article from '../models/Article';
+import { Article } from '../modules/content/models';
 import { encodeId } from '../shared/utils/idObfuscation';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { xmlEscape } from '../shared/utils/xml';

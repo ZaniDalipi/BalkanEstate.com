@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import request from 'supertest';
 import '../../../__tests__/setup';
 import Agent from '../../../models/Agent';
-import User from '../../../models/User';
+import User from '../../users/infrastructure/models/User';
 import agentRoutes from '../../../routes/agentRoutes';
 
 const app = express().use('/api/agents', agentRoutes);

@@ -1,4 +1,4 @@
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Agency from '../models/Agency';
 import Product, { IProduct } from '../models/Product';
 import Subscription from '../models/Subscription';

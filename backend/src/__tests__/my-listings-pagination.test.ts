@@ -6,7 +6,7 @@
 
 import mongoose from 'mongoose';
 import Property from '../models/Property';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import { getMyListings } from '../controllers/propertyController';
 
 const sellerId = new mongoose.Types.ObjectId();

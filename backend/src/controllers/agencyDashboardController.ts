@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import Agency, { IAgency } from '../models/Agency';
 import Property from '../models/Property';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import Inquiry from '../models/Inquiry';
 import Notification from '../models/Notification';
 import { createNotificationWithPush } from '../services/engagementService';

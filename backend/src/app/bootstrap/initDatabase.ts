@@ -7,7 +7,7 @@ import { ensurePropertySchemaSync } from './migratePropertySchema';
 import { dbLogger } from '../../infrastructure/logging/logger';
 
 // Import ALL models so syncIndexes can create any missing indexes
-import User from '../../models/User';
+import { User } from '../../modules/users/models';
 import Property from '../../models/Property';
 import Agency from '../../models/Agency';
 import Agent from '../../models/Agent';
@@ -33,7 +33,7 @@ import AgencyJoinRequest from '../../models/AgencyJoinRequest';
 import AgentRequest from '../../models/AgentRequest';
 import Inquiry from '../../models/Inquiry';
 import PropertyAlert from '../../models/PropertyAlert';
-import SiteContent from '../../models/SiteContent';
+import { SiteContent } from '../../modules/content/models';
 import PriceHistory from '../../models/PriceHistory';
 import PropertyValuation from '../../models/PropertyValuation';
 import ActivityLog from '../../infrastructure/audit/ActivityLog';

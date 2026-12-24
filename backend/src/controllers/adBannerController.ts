@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import AdBanner, { AD_PLACEMENTS, AD_PAGES, AdPage, AdPlacement } from '../models/AdBanner';
-import { IUser } from '../models/User';
-import { uploadImage, deleteImage } from '../services/mediaService';
+import { IUser } from '../modules/users/models';
+import { uploadImage, deleteImage } from '../modules/media';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { encodeId } from '../shared/utils/idObfuscation';
 

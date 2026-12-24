@@ -3,8 +3,8 @@ import request from 'supertest';
 import { normalizeBuilderText, phoneProblem } from '../../services/developments/builderProfile';
 import { addMember, buildApp, setupDevelopment } from './helpers/explorerHarness';
 
-jest.mock('../../services/mediaService', () => {
-  const actual = jest.requireActual('../../services/mediaService');
+jest.mock('../../modules/media/application/mediaService', () => {
+  const actual = jest.requireActual('../../modules/media/application/mediaService');
   return {
     ...actual,
     isMediaStorageConfigured: jest.fn(() => true),
@@ -16,7 +16,7 @@ jest.mock('../../services/mediaService', () => {
   };
 });
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const media = require('../../services/mediaService');
+const media = require('../../modules/media/application/mediaService');
 
 const app = buildApp();
 const DASH = '/api/dashboard/developments';

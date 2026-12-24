@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import Property from '../models/Property';
-import { syncUserStats, initializeUserStats } from '../utils/statsUpdater';
+import { syncUserStats, initializeUserStats } from '../modules/users';
 import { apiLogger } from '../infrastructure/logging/logger';
 
 // Get all agents with their statistics

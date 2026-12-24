@@ -23,10 +23,10 @@ import {
   newPhotoId,
   photoIdOf,
   legacyKey,
-} from '../services/media/mediaKeys';
-import { buildMaster, generatePhotoFiles } from '../services/media/imageVariants';
-import { cacheControlFor } from '../services/media/r2MediaStore';
-import { classifyReference } from '../services/media/cloudinaryMigration';
+} from '../modules/media/domain/mediaKeys';
+import { buildMaster, generatePhotoFiles } from '../modules/media/infrastructure/imageVariants';
+import { cacheControlFor } from '../modules/media/infrastructure/r2MediaStore';
+import { classifyReference } from '../modules/media/application/cloudinaryMigration';
 
 const USER = '64a1b2c3d4e5f6a7b8c9d0e1';
 const LISTING = '6650aa11bb22cc33dd44ee55';

@@ -51,7 +51,7 @@ jest.mock('../models/Subscription', () => ({
     )),
   },
 }));
-jest.mock('../models/User', () => ({
+jest.mock('../modules/users/infrastructure/models/User', () => ({
   __esModule: true,
   default: {
     findById: jest.fn(async (id: string) => users[id] ?? null),

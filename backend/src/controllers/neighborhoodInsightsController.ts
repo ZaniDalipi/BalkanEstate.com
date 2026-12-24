@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getNeighborhoodInsights as getNeighborhoodInsightsFromGemini } from '../services/geminiService';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Product from '../models/Product';
 import { apiLogger } from '../infrastructure/logging/logger';
 import {

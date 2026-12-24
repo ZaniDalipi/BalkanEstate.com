@@ -6,9 +6,9 @@ import ImportedListingDraft, {
 } from '../models/ImportedListingDraft';
 import ListingSource, { type IListingSource } from '../models/ListingSource';
 import Property, { type IProperty } from '../models/Property';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import listingLimitService from './listingLimitService';
-import { geocodeAddress } from './geocodingService';
+import { geocodeAddress } from '../modules/geo';
 import {
   BLOCKING_ISSUES,
   REVIEW_FIELDS,

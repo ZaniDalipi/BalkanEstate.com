@@ -7,7 +7,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 import { createMockUser } from '../setup';
-import '../../models/User';
+import '../../modules/users/infrastructure/models/User';
 import PropertyModel from '../../models/Property';
 import '../../models/OpenHouse';
 import '../../models/Favorite';

@@ -3,7 +3,7 @@
  * buildings (owner), and admin grants. Logic lives in the billing services.
  */
 import { Request, Response } from 'express';
-import type { IUser } from '../models/User';
+import type { IUser } from '../modules/users/models';
 import { billingSummary } from '../services/developments/billing/residenceBillingSummary';
 import { checkout, grant, listPrice } from '../services/developments/billing/residencePurchaseService';
 import {

@@ -9,7 +9,7 @@ import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { payseraService } from '../services/payseraService';
 import { processSubscriptionPayment } from '../services/subscriptionPaymentService';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Product from '../models/Product';
 import Subscription from '../models/Subscription';
 import DiscountCode from '../models/DiscountCode';

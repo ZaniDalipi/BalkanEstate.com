@@ -5,7 +5,7 @@
  */
 import { adminLogger } from '../../../infrastructure/logging/logger';
 
-const media = () => import('../../../services/mediaService');
+const media = () => import('../../media');
 
 export const mediaGateway = {
   /** Never throws (the media service swallows storage errors). */

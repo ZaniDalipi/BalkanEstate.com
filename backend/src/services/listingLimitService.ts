@@ -1,4 +1,4 @@
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Product from '../models/Product';
 import { logger } from '../infrastructure/logging/logger';
 

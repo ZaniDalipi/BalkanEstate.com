@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import connectDB from '../infrastructure/database/database';
 import { initializeDatabase } from '../app/bootstrap/initDatabase';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 
 const envFile =
   process.env.NODE_ENV === 'production'

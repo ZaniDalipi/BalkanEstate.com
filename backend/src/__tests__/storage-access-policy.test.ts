@@ -20,9 +20,9 @@ import request from 'supertest';
 import express, { Express } from 'express';
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
-import User from '../models/User';
-import FileRecord from '../models/FileRecord';
-import fileRoutes from '../routes/fileRoutes';
+import User from '../modules/users/infrastructure/models/User';
+import FileRecord from '../modules/media/infrastructure/models/FileRecord';
+import fileRoutes from '../modules/media/presentation/fileRoutes';
 import { createMockUser } from './setup';
 import {
   registerFileUpload,
@@ -32,7 +32,7 @@ import {
   removeFileRecord,
   removeAllUserFileRecords,
   batchGetSignedUrls,
-} from '../services/storageAccessPolicy';
+} from '../modules/media/application/storageAccessPolicy';
 
 // The users are created once in beforeAll and shared by every test.
 process.env.KEEP_TEST_DATA = 'true';

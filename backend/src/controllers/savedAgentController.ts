@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import SavedAgent from '../models/SavedAgent';
 import Agent from '../models/Agent';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { isValidObjectId } from '../shared/utils/validateParams';
 import { resolveId } from '../shared/utils/idObfuscation';

@@ -6,7 +6,7 @@
  */
 import mongoose from 'mongoose';
 import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import User from '../../models/User';
+import { User } from '../../modules/users/models';
 import { encodeId } from '../../shared/utils/idObfuscation';
 import { ValidationError } from './developmentService';
 

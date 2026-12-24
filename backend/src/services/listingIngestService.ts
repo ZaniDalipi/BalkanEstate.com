@@ -1,7 +1,7 @@
 import ListingSource, { type IListingSource } from '../models/ListingSource';
 import Property from '../models/Property';
 import DeferredListing from '../models/DeferredListing';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import listingLimitService from './listingLimitService';
 import { getAdapter } from './listingAdapters';
 import { normalize } from './listingNormalizerService';

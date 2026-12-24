@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt, { TokenExpiredError, JsonWebTokenError } from 'jsonwebtoken';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import { verifyFingerprint, generateFingerprint } from './tokenFingerprint';
 import { activityLogger } from '../infrastructure/audit/activityLogger';
 

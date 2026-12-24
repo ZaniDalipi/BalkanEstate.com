@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import Property from '../models/Property';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import { generatePropertyVideo, VideoGenerationOptions } from '../services/videoGenerationService';
 import { videoLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';

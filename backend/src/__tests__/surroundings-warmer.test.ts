@@ -7,14 +7,14 @@ process.env.SKIP_TEST_DB = 'true';
 
 // These tests cover the Overpass path: the vector tiles are made unreachable so
 // every lookup falls back to it.
-jest.mock('../services/surroundings/vectorTileClient', () => ({
-  ...jest.requireActual('../services/surroundings/vectorTileClient'),
+jest.mock('../modules/geo/application/surroundings/vectorTileClient', () => ({
+  ...jest.requireActual('../modules/geo/application/surroundings/vectorTileClient'),
   featuresAround: jest.fn().mockRejectedValue(new Error('tiles off in this test')),
 }));
 
 import axios, { type AxiosResponse } from 'axios';
-import { resetWarmer, warmDailyCap, warmQueueSize, warmSurroundings } from '../services/surroundings/surroundingsWarmer';
-import { clearSurroundingsCache } from '../services/surroundings/surroundingsService';
+import { resetWarmer, warmDailyCap, warmQueueSize, warmSurroundings } from '../modules/geo/application/surroundings/surroundingsWarmer';
+import { clearSurroundingsCache } from '../modules/geo/application/surroundings/surroundingsService';
 
 const settle = () => new Promise((r) => setTimeout(r, 20));
 

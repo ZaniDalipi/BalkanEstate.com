@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import mongoose from 'mongoose';
-import User, { IUser } from '../models/User';
+import User, { IUser } from '../modules/users/infrastructure/models/User';
 import Product from '../models/Product';
 import listingCarryoverService from '../services/listingCarryoverService';
 

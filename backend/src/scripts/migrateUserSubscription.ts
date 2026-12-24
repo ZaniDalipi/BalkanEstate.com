@@ -7,7 +7,7 @@
 
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Property from '../models/Property';
 import { scriptLogger } from '../infrastructure/logging/logger';
 

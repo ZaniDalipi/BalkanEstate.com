@@ -7,16 +7,16 @@
  * list behind the map is built from the same data.
  */
 
-import { overpassToPlaces } from '../services/neighbourhoods/overpassToPlaces';
-import { selectNeighbourhoodPlaces } from '../services/neighbourhoods/selectNeighbourhoodPlaces';
-import { buildNeighbourhoodShapes } from '../services/neighbourhoods/neighbourhoodShapes';
-import { buildBuiltUpMask } from '../services/neighbourhoods/builtUpMask';
-import { shapesToFeatures } from '../services/neighbourhoods/shapesToFeatures';
-import { neighbourhoodsFromFeatures, wikipediaUrl } from '../services/neighbourhoods/neighbourhoodList';
-import { areaContains } from '../services/neighbourhoods/planarGeometry';
-import { voronoiCells } from '../services/neighbourhoods/voronoiCells';
-import type { OverpassElement } from '../services/neighbourhoods/overpassToGeoJSON';
-import type { AreaGeometry, NeighbourhoodPlace, PolygonCoords } from '../services/neighbourhoods/types';
+import { overpassToPlaces } from '../modules/geo/domain/neighbourhoods/overpassToPlaces';
+import { selectNeighbourhoodPlaces } from '../modules/geo/domain/neighbourhoods/selectNeighbourhoodPlaces';
+import { buildNeighbourhoodShapes } from '../modules/geo/domain/neighbourhoods/neighbourhoodShapes';
+import { buildBuiltUpMask } from '../modules/geo/domain/neighbourhoods/builtUpMask';
+import { shapesToFeatures } from '../modules/geo/domain/neighbourhoods/shapesToFeatures';
+import { neighbourhoodsFromFeatures, wikipediaUrl } from '../modules/geo/domain/neighbourhoods/neighbourhoodList';
+import { areaContains } from '../modules/geo/domain/neighbourhoods/planarGeometry';
+import { voronoiCells } from '../modules/geo/domain/neighbourhoods/voronoiCells';
+import type { OverpassElement } from '../modules/geo/domain/neighbourhoods/overpassToGeoJSON';
+import type { AreaGeometry, NeighbourhoodPlace, PolygonCoords } from '../modules/geo/domain/neighbourhoods/types';
 
 const centre = { lat: 40.46, lng: 19.49 };
 

@@ -7,7 +7,7 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { createMockUser } from '../../../__tests__/setup';
-import User from '../../../models/User';
+import User from '../../users/infrastructure/models/User';
 import Agent from '../../../models/Agent';
 import Agency from '../../../models/Agency';
 import { valuationV2Router, sellerRequestRouter, referralRouter, valuationAdminRouter } from '..';

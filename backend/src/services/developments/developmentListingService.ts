@@ -4,7 +4,7 @@ import Property, { IProperty } from '../../models/Property';
 import Agency from '../../models/Agency';
 import DevelopmentUnit, { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import { IUser } from '../../models/User';
+import { IUser } from '../../modules/users/models';
 import { createLogger } from '../../infrastructure/logging/logger';
 import { withOptionalTransaction } from '../../infrastructure/database/withOptionalTransaction';
 import { recomputeDevelopmentStats, ValidationError } from './developmentService';

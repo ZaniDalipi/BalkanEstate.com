@@ -40,15 +40,15 @@ import fs from 'fs';
 import path from 'path';
 import mongoose from 'mongoose';
 import sharp from 'sharp';
-import MediaAsset from '../models/MediaAsset';
-import User from '../models/User';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
+import User from '../modules/users/infrastructure/models/User';
 import {
   uploadImage,
   uploadMedia,
   uploadPropertyImages,
   uploadFromUrl,
   type UploadType,
-} from '../services/mediaService';
+} from '../modules/media/application/mediaService';
 
 const USER = new mongoose.Types.ObjectId().toString();
 const LISTING = new mongoose.Types.ObjectId().toString();
@@ -144,7 +144,7 @@ describe('every upload goes to R2', () => {
     await User.collection.insertOne({ _id: new mongoose.Types.ObjectId(USER), name: 'Zani Dalipi' });
     const { default: Property } = await import('../models/Property');
     await Property.collection.insertOne({ _id: new mongoose.Types.ObjectId(LISTING), title: 'House in Split', propertyId: 'AB-123' });
-    const { clearMediaNameCache } = await import('../services/media/mediaNames');
+    const { clearMediaNameCache } = await import('../modules/media/application/mediaNames');
     clearMediaNameCache();
 
     const result = await uploadImage(await photo(), { userId: USER, propertyId: LISTING, type: 'property' });

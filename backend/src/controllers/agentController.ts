@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { escapeRegex } from '../shared/utils/escapeRegex';
 import { agentTotals, searchAgents } from '../modules/directory';
 import Agent from '../models/Agent';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import { calcAgentScoreBreakdown } from '../utils/scoringUtils';
 import Agency from '../models/Agency';
 import Conversation from '../models/Conversation';

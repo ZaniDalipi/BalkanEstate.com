@@ -1,18 +1,11 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
-import User from '../models/User';
+import { User, IUser, IEmailPreferences, DEFAULT_EMAIL_PREFERENCES, OPTIONAL_EMAIL_PREFERENCE_KEYS, OptionalEmailPreferenceKey } from '../modules/users/models';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 // generateToken moved to refreshTokenService - using generateTokenPair instead
-import {
-  IUser,
-  IEmailPreferences,
-  DEFAULT_EMAIL_PREFERENCES,
-  OPTIONAL_EMAIL_PREFERENCE_KEYS,
-  OptionalEmailPreferenceKey,
-} from '../models/User';
 import crypto from 'crypto';
-import { uploadImage, deleteImage, isMediaStorageConfigured } from '../services/mediaService';
+import { uploadImage, deleteImage, isMediaStorageConfigured } from '../modules/media';
 import { validatePassword, passwordContainsUserInfo } from '../utils/passwordValidator';
 import { sendVerificationEmail } from '../services/emailVerificationService';
 import { generateTokenPair } from '../services/refreshTokenService';
@@ -25,7 +18,7 @@ import { setRefreshTokenCookie, clearRefreshTokenCookie, getRefreshTokenFromRequ
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { buildFrontendRedirectUrl } from '../shared/utils/redirectValidation';
 import { validateLicenseNumber } from '../utils/licenseValidation';
-import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
+import { defaultAvatarOptionsForUser } from '../modules/users';
 
 /**
  * Build a sanitized user response object for public-facing auth endpoints (login/signup).
@@ -1846,7 +1839,7 @@ export const saveAvatarOptions = async (req: Request, res: Response): Promise<vo
     user.avatarUrl = undefined;
     if (user.avatarPublicId) {
       try {
-        const { deleteImage } = require('../services/mediaService');
+        const { deleteImage } = require('../modules/media');
         await deleteImage(user.avatarPublicId);
       } catch {
         // Non-blocking: continue even if storage deletion fails
@@ -2458,7 +2451,7 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
     // files must not outlive the account. Best-effort: a media failure is
     // logged and never blocks the deletion itself.
     try {
-      const { deleteUserPersonalMedia } = await import('../services/mediaService');
+      const { deleteUserPersonalMedia } = await import('../modules/media');
       await deleteUserPersonalMedia(userId);
     } catch (mediaError) {
       authLogger.error('⚠️ Failed to delete personal media for closed account:', mediaError);

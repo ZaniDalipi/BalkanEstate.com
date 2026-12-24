@@ -6,7 +6,7 @@
  */
 
 import mongoose from 'mongoose';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Product from '../models/Product';
 import Subscription from '../models/Subscription';
 

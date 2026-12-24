@@ -19,10 +19,10 @@ import DevelopmentUnit from '../../models/DevelopmentUnit';
 import DevelopmentEntrance from '../../models/DevelopmentEntrance';
 import Property from '../../models/Property';
 import Agency from '../../models/Agency';
-import type { IUser } from '../../models/User';
+import type { IUser } from '../../modules/users/models';
 import { encodeId } from '../../shared/utils/idObfuscation';
 import { createLogger } from '../../infrastructure/logging/logger';
-import { uploadImage, deleteImage, isMediaStorageConfigured } from '../mediaService';
+import { uploadImage, deleteImage, isMediaStorageConfigured } from '../../modules/media';
 import {
   SCENE_TARGET_TYPES,
   HOTSPOT_SHAPES,

@@ -6,7 +6,7 @@ jest.mock('../services/pushNotificationService', () => ({ sendPushToUser: jest.f
 
 import Property from '../models/Property';
 import SavedSearch from '../models/SavedSearch';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import { sendPropertyAlert } from '../services/emailService';
 import { processNewListingAlerts } from '../jobs/propertyAlertsJob';
 

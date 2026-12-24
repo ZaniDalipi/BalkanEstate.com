@@ -4,7 +4,7 @@
  * storage keeps no orphans.
  */
 import type { IDevelopment } from '../../models/Development';
-import { deleteImage, isMediaStorageConfigured, uploadImage } from '../mediaService';
+import { deleteImage, isMediaStorageConfigured, uploadImage } from '../../modules/media';
 import { createLogger } from '../../infrastructure/logging/logger';
 import { ValidationError } from './developmentService';
 

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import PromotionCoupon from '../models/PromotionCoupon';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 

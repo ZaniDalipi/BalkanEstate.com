@@ -23,7 +23,7 @@ import '../config/loadEnv';
 import path from 'path';
 import fs from 'fs';
 import mongoose from 'mongoose';
-import MediaAsset from '../models/MediaAsset';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
 import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE, CITY_CONVENTION_FOLDER } from '../shared/media/mediaVariants';
 import { CITIES, publicId as cityPublicId } from './seedCityImages';
 

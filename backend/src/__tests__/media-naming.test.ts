@@ -4,7 +4,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import { namedSegment, safeId, slugify } from '../services/media/mediaNaming';
+import { namedSegment, safeId, slugify } from '../modules/media/domain/mediaNaming';
 
 describe('slugify', () => {
   it('strips accents and punctuation', () => {

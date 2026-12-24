@@ -48,9 +48,9 @@ delete process.env.CLOUDINARY_API_SECRET;
 
 import mongoose from 'mongoose';
 import sharp from 'sharp';
-import MediaAsset from '../models/MediaAsset';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
 import Property from '../models/Property';
-import FileRecord from '../models/FileRecord';
+import FileRecord from '../modules/media/infrastructure/models/FileRecord';
 import { variantFilesFor } from '../shared/media/mediaVariants';
 
 /** A 1200px photo stores original + w160 w320 w640 w1280 + lqip. */
@@ -62,8 +62,8 @@ import {
   deleteImage,
   cleanupOrphanedTempImages,
   deleteUserPersonalMedia,
-} from '../services/mediaService';
-import { getSignedUrlIfAuthorized } from '../services/storageAccessPolicy';
+} from '../modules/media/application/mediaService';
+import { getSignedUrlIfAuthorized } from '../modules/media/application/storageAccessPolicy';
 
 const USER = new mongoose.Types.ObjectId().toString();
 const LISTING = new mongoose.Types.ObjectId().toString();

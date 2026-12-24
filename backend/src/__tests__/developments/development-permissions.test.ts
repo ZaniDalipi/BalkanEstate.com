@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import Development from '../../models/Development';
 import DevelopmentMembership from '../../models/DevelopmentMembership';
-import User from '../../models/User';
+import User from '../../modules/users/infrastructure/models/User';
 import { resolveDevelopmentRole } from '../../middleware/developmentAuth';
 import { createMockUser } from '../setup';
 

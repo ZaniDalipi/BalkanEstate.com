@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import SavedSearch from '../../../models/SavedSearch';
-import type { IUser } from '../../../models/User';
+import type { IUser } from '../../users/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { encodeId } from '../../../shared/utils/idObfuscation';
 import { pagingOf } from '../../../shared/utils/paging';

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getSuburbData, refreshSuburbData } from '../services/suburbDataService';
-import { getNeighbourhoodFacts } from '../services/neighbourhoodFactsService';
+import { getNeighbourhoodFacts } from '../modules/geo';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getParam } from '../shared/utils/validateParams';
 

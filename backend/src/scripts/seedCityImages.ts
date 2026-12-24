@@ -20,8 +20,8 @@ import sharp from 'sharp';
 import axios from 'axios';
 import { isR2Enabled } from '../infrastructure/storage/r2';
 import { CITY_CONVENTION_FOLDER } from '../shared/media/mediaVariants';
-import MediaAsset from '../models/MediaAsset';
-import { storeImage } from '../services/media/r2MediaStore';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
+import { storeImage } from '../modules/media/infrastructure/r2MediaStore';
 
 const BATCH_SIZE = 3;
 const BATCH_DELAY_MS = 2500;

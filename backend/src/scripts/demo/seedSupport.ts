@@ -4,7 +4,7 @@
  * published explorer views. Each seed keeps only its own data and geometry.
  */
 import mongoose from 'mongoose';
-import User, { type IUser } from '../../models/User';
+import User, { type IUser } from '../../modules/users/infrastructure/models/User';
 import Development from '../../models/Development';
 import DevelopmentBuilding from '../../models/DevelopmentBuilding';
 import DevelopmentEntrance from '../../models/DevelopmentEntrance';

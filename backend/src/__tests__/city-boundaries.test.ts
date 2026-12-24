@@ -7,7 +7,7 @@
  * place areas were considered, those cities fell back to drawn circles.
  */
 
-import { selectBoundarySet, GeoJSONFeatureCollection } from '../services/geoDataService';
+import { selectBoundarySet, GeoJSONFeatureCollection } from '../modules/geo/application/geoDataService';
 
 type Feature = GeoJSONFeatureCollection['features'][number];
 

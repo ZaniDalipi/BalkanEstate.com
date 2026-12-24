@@ -2,8 +2,7 @@ import SuburbData, { ISuburbData, ISuburbEntry, ISuburbStats, NeighbourhoodSourc
 import { SUBURB_CENTERS, CITY_COUNTRY_MAP } from '../data/suburbCenters';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
-import { getCityGeoData } from './geoDataService';
-import { neighbourhoodsFromFeatures } from './neighbourhoods/neighbourhoodList';
+import { getCityGeoData, neighbourhoodsFromFeatures } from '../modules/geo';
 import { citedSourceUrl } from '../config/officialPriceSources';
 
 /** Cache lifetime: 30 days — research data doesn't change often */

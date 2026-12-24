@@ -12,7 +12,7 @@ import mongoose from 'mongoose';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
 import Inquiry from '../../models/Inquiry';
 import Property from '../../models/Property';
-import User from '../../models/User';
+import { User } from '../../modules/users/models';
 import { createLogger } from '../../infrastructure/logging/logger';
 import { ValidationError } from './developmentService';
 import { NotFoundError } from './developmentListingService';

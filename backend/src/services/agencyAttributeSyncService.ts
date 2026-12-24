@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import Agency, { IAgency } from '../models/Agency';
 import Agent from '../models/Agent';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import { agencyLogger } from '../infrastructure/logging/logger';
 
 /**

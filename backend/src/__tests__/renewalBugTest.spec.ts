@@ -7,7 +7,7 @@
  * cumulative model, whose API was removed.)
  */
 
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Product from '../models/Product';
 import listingLimitService from '../services/listingLimitService';
 import { createMockUser } from './setup';

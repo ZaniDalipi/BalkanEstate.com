@@ -2,7 +2,7 @@ import connectDB from '../../infrastructure/database/database';
 import { runScoreBackfill } from '../../jobs/scoreBackfillJob';
 import { removeDuplicateCities } from '../../services/cityDuplicateCleanup';
 import { ensureAllFeaturedCitiesExist } from '../../services/cityMarketDataService';
-import { startAutoMediaMigration } from '../../services/media/autoMigration';
+import { startAutoMediaMigration } from '../../modules/media';
 import { initializeDatabase } from './initDatabase';
 import { serverLogger } from '../../infrastructure/logging/logger';
 

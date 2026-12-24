@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import engagementService from '../services/engagementService';
 import { NotificationType } from '../models/Notification';
 import { apiLogger } from '../infrastructure/logging/logger';

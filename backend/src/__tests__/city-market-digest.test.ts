@@ -12,7 +12,7 @@ import express from 'express';
 import CityMarketData from '../models/CityMarketData';
 import CityMarketSnapshot from '../models/CityMarketSnapshot';
 import CityMarketDigestRun from '../models/CityMarketDigestRun';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import emailService, { CityMarketDigestParams } from '../services/emailService';
 import {
   captureCityMarketSnapshots,

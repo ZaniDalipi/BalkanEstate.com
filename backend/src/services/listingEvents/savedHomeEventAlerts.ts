@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import Favorite from '../../models/Favorite';
 import Property from '../../models/Property';
-import User from '../../models/User';
+import { User } from '../../modules/users/models';
 import { createNotificationWithPush } from '../engagementService';
 import { apiLogger } from '../../infrastructure/logging/logger';
 import { formatOpenHouseWindow, formatInListingZone } from '../openHouse/openHouseTime';

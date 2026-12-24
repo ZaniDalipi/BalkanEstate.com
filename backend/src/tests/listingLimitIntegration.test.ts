@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import mongoose from 'mongoose';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Product from '../models/Product';
 import Property from '../models/Property';
 import listingLimitService from '../services/listingLimitService';

@@ -1,7 +1,7 @@
 import { isR2Enabled } from '../infrastructure/storage/r2';
-import MediaAsset from '../models/MediaAsset';
+import { MediaAsset } from '../modules/media/models';
 import { CITY_CONVENTION_FOLDER } from '../shared/media/mediaVariants';
-import { storedUrlFor } from './media/r2MediaStore';
+import { storedUrlFor } from '../modules/media';
 import CityMarketData from '../models/CityMarketData';
 import CityShowcase from '../models/CityShowcase';
 import { apiLogger } from '../infrastructure/logging/logger';

@@ -1,5 +1,5 @@
 import type { IListingSource } from '../../models/ListingSource';
-import User from '../../models/User';
+import User from '../../modules/users/infrastructure/models/User';
 import { fieldForFeedKey, fieldForLabel } from '../../services/listingAttributes/labelMap';
 import { fillFromRecordAttributes } from '../../services/listingAttributes/recordAttributes';
 import {

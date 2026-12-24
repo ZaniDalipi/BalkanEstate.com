@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import { apiLogger } from '../infrastructure/logging/logger';
 
 // Load allowed IPs from environment variable (comma-separated)

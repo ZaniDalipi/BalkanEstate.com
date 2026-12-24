@@ -27,7 +27,7 @@
  */
 
 import mongoose from 'mongoose';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import SavedSearch from '../models/SavedSearch';
 import CityMarketDigestRun, {
   CityMarketDigestAudience,

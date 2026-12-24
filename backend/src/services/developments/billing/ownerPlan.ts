@@ -4,7 +4,7 @@
  * existing subscription fields; billing never changes them.
  */
 import mongoose from 'mongoose';
-import User from '../../../models/User';
+import { User } from '../../../modules/users/models';
 import Development from '../../../models/Development';
 import { includedResidenceIds, includedResidencesFor } from './residencePlan';
 

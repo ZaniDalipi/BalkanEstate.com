@@ -4,10 +4,10 @@ import Development, { IDevelopment } from '../../models/Development';
 import DevelopmentBuilding from '../../models/DevelopmentBuilding';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
 import DevelopmentMembership from '../../models/DevelopmentMembership';
-import { IUser } from '../../models/User';
+import { IUser } from '../../modules/users/models';
 import Agency from '../../models/Agency';
 import { resolveId } from '../../shared/utils/idObfuscation';
-import { slugify } from '../media/mediaNaming';
+import { slugify } from '../../modules/media';
 import { createLogger } from '../../infrastructure/logging/logger';
 import {
   DEVELOPMENT_CATEGORIES,

@@ -4,7 +4,7 @@
  * warmer never throws and never holds up the save.
  */
 import type { Schema } from 'mongoose';
-import { warmSurroundings } from '../../services/surroundings/surroundingsWarmer';
+import { warmSurroundings } from '../../modules/geo';
 
 const locationChanged = new WeakSet<object>();
 

@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import Agent from '../models/Agent';
-import { uploadImage, deleteImages } from '../services/mediaService';
+import { uploadImage, deleteImages } from '../modules/media';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { validateLicenseNumber, getLicenseFormatHint, SUPPORTED_LICENSE_COUNTRIES } from '../utils/licenseValidation';
 

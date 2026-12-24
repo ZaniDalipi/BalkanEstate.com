@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
-import { deleteAgencyMedia, deleteListingMedia, deleteUserPersonalMedia } from '../services/mediaService';
-import User from '../models/User';
+import { deleteAgencyMedia, deleteListingMedia, deleteUserPersonalMedia } from '../modules/media';
+import { User } from '../modules/users/models';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import Property from '../models/Property';
 import DiscountCode from '../models/DiscountCode';
 import Inquiry from '../models/Inquiry';
-import { geocodeAddressWithRateLimit } from '../services/geocodingService';
+import { geocodeAddressWithRateLimit } from '../modules/geo';
 import { getWhitelistConfig } from '../middleware/adminAuth';
 import { adminLogger } from '../infrastructure/logging/logger';
 import { invalidateCache } from '../middleware/cache';
@@ -21,9 +21,8 @@ import {
   archiveThumbnailPublicId,
   type ArchiveActor,
 } from '../services/listingArchiveService';
-import type { IUser } from '../models/User';
-import { changeUserRole, claimFirstSuperAdmin, superAdminStatus } from '../services/userRoleService';
-import { decideAccountDeletion } from '../utils/roleChangePolicy';
+import type { IUser } from '../modules/users/models';
+import { changeUserRole, claimFirstSuperAdmin, superAdminStatus, decideAccountDeletion } from '../modules/users';
 
 /** The signed-in admin, as recorded on archived listings they remove. */
 const adminActor = (req: Request): ArchiveActor => {

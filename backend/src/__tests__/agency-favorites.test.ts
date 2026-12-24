@@ -10,7 +10,7 @@ import jwt from 'jsonwebtoken';
 import { createMockUser } from './setup';
 
 // Import models to register them with mongoose
-import '../models/User';
+import '../modules/users/infrastructure/models/User';
 import '../models/Agency';
 import '../models/AgencyFavorite';
 

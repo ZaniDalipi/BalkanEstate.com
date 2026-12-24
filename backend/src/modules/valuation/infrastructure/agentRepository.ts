@@ -8,7 +8,7 @@ import mongoose from 'mongoose';
 import Agent from '../../../models/Agent';
 import Inquiry from '../../../models/Inquiry';
 import Property from '../../../models/Property';
-import User from '../../../models/User';
+import { User } from '../../users/models';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import type { AgentCandidate } from '../domain/agentMatching';
 import { citySpellings, resolveCity, type CountryCode } from '../../../shared/places/places';

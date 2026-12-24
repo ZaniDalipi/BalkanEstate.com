@@ -19,7 +19,7 @@ import Notification from '../models/Notification';
 import SavedAgent from '../models/SavedAgent';
 import AgencyFavorite from '../models/AgencyFavorite';
 import Agent from '../models/Agent';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import { sendPropertyAlert, sendPriceDropAlert, sendSavedSearchPriceDropAlert, sendNewListingsDigest } from '../services/emailService';
 import { sendPushToUser } from '../services/pushNotificationService';
 

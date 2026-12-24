@@ -6,7 +6,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import axios, { type AxiosResponse } from 'axios';
-import { HEDGE_DELAY_MS, overpassUrls, queryOverpass, DEFAULT_OVERPASS_URLS } from '../services/surroundings/overpassClient';
+import { HEDGE_DELAY_MS, overpassUrls, queryOverpass, DEFAULT_OVERPASS_URLS } from '../modules/geo/application/surroundings/overpassClient';
 
 const URLS = ['https://a.example', 'https://b.example', 'https://c.example'];
 const ok = (elements: unknown[]) => ({ data: { elements } }) as AxiosResponse;

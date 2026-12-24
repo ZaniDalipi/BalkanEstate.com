@@ -2,7 +2,7 @@
  * News persistence (Mongoose) and the City Gallery read used for covers.
  * Queries are unchanged from the former routes and `services/newsService.ts`.
  */
-import News from '../../../models/News';
+import News from './models/News';
 import CityShowcase from '../../../models/CityShowcase';
 import type { Paging } from '../domain/articleRules';
 import type { NewsCriteria } from '../domain/newsRules';

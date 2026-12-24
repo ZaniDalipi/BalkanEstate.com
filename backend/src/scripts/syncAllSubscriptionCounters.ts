@@ -11,7 +11,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Property from '../models/Property';
 import Product from '../models/Product';
 import { scriptLogger } from '../infrastructure/logging/logger';

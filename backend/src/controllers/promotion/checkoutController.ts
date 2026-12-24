@@ -5,7 +5,7 @@
 
 import { Request, Response } from 'express';
 import Promotion from '../../models/Promotion';
-import User, { IUser } from '../../models/User';
+import { User, IUser } from '../../modules/users/models';
 import Agency from '../../models/Agency';
 import {
   URGENT_MODIFIER,

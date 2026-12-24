@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import Development from '../models/Development';
 import DevelopmentFollow, {
   type IFollowFilters,

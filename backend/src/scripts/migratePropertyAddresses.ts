@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import Property from '../models/Property';
 import { scriptLogger } from '../infrastructure/logging/logger';
-import { createAddressFormatter } from '../services/placeAddress';
+import { createAddressFormatter } from '../modules/geo/application/placeAddress';
 
 const log = scriptLogger.child('MigratePropertyAddresses');
 

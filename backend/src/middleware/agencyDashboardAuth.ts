@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import Agency, { IAgency } from '../models/Agency';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { agencyLogger } from '../infrastructure/logging/logger';
 

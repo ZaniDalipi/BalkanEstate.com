@@ -56,7 +56,7 @@ import emailService, { sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, 
 import { generateProSubscriptionCoupons } from '../services/subscriptionPaymentService';
 import PaymentRecord from '../models/PaymentRecord';
 import Product from '../models/Product';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Subscription from '../models/Subscription';
 import {
   getActivityLogs,
@@ -91,12 +91,7 @@ import {
   getAllBusinessListingsAdmin,
   adminDeleteBusinessListing,
 } from '../controllers/businessListingController';
-import {
-  getAllContent,
-  createContent,
-  updateContent,
-  deleteContent,
-} from '../controllers/siteContentController';
+import { getAllContent, createContent, updateContent, deleteContent, adminContentRouter } from '../modules/content/module';
 import {
   getAllAdBanners,
   createAdBanner,
@@ -136,7 +131,6 @@ import multer from 'multer';
 import { getArchivedListingsAdmin } from '../controllers/archivedListingController';
 import { getAdminAlertSettings, testAdminAlert, updateAdminAlertSettings } from '../controllers/adminAlertSettingsController';
 import { isAllowedPhotoUrl, allowedPhotoHostsHint } from '../config/imageHosts';
-import { adminContentRouter } from '../modules/content';
 import {
   addAgencyExtraAdmin,
   getAgencyAllowanceAdmin,
@@ -517,7 +511,7 @@ router.get('/email-templates/preview/:templateType', logAdminAction('PREVIEW_TEM
 router.post('/email-templates/preview/:templateType', logAdminAction('PREVIEW_TEMPLATE'), previewMinimalisticTemplate);
 
 // ===== Testimonial Admin Routes =====
-import Testimonial from '../models/Testimonial';
+import { Testimonial } from '../modules/content/models';
 
 // GET /api/admin/testimonials - List all testimonials (any status)
 router.get('/testimonials', logAdminAction('VIEW_TESTIMONIALS'), async (req: Request, res: Response): Promise<void> => {
@@ -779,7 +773,7 @@ router.post(
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
 
-      const { uploadMedia } = await import('../services/mediaService');
+      const { uploadMedia } = await import('../modules/media');
       // Portrait: the corridor card is 18:25 and a card fills a large part of
       // the frame as it exits, so a small upload would visibly soften there.
       //
@@ -984,7 +978,7 @@ router.post(
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
 
-      const { uploadMedia } = await import('../services/mediaService');
+      const { uploadMedia } = await import('../modules/media');
       // Portrait master: the gallery panel is a tall column — roughly 4:5 when
       // expanded on a desktop and far narrower when collapsed — and it is
       // always `object-cover`, so a landscape master would lose its sides. The
@@ -1074,7 +1068,7 @@ router.post(
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
 
-      const { uploadMedia } = await import('../services/mediaService');
+      const { uploadMedia } = await import('../modules/media');
       // Landscape master: these appear as a wide hero (1200x500) and as card
       // headers (800x400), always `object-cover`, so a portrait upload would
       // lose its top and bottom.

@@ -11,7 +11,7 @@
 
 import mongoose from 'mongoose';
 import Property from '../models/Property';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import SalesHistory from '../models/SalesHistory';
 import ArchivedListing from '../models/ArchivedListing';
 import { propertyLogger } from '../infrastructure/logging/logger';

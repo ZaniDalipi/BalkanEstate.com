@@ -1,4 +1,4 @@
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import { sendEmail } from './emailService';
 import { TRIAL_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { subscriptionLogger } from '../infrastructure/logging/logger';

@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import Property from '../models/Property';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('Cleanup10k');

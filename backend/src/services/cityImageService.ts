@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import CityMarketData from '../models/CityMarketData';
 import { apiLogger } from '../infrastructure/logging/logger';
-import { uploadMedia, deleteImage } from './mediaService';
+import { uploadMedia, deleteImage } from '../modules/media';
 
 const IMAGE_MAX_AGE_DAYS = 365; // Wikipedia photos rarely change; each refresh re-bills every derived size
 const MAX_IMAGE_WIDTH = 1200;

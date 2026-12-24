@@ -4,7 +4,7 @@
  * `src/features/search/domain/databaseSearch.ts`; the shared examples in
  * `savedSearchQueries.json` hold the two together.
  */
-import { foldPlaceName } from '../../../services/placeAddress';
+import { foldPlaceName } from '../../geo';
 import { countryNamedBy, COUNTRY_NAMES } from '../../properties';
 
 /** Words the search page ignores: every listing is a property in a place. */

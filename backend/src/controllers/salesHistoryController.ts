@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import SalesHistory from '../models/SalesHistory';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 

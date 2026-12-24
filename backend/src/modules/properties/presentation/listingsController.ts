@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { trackUserActivity } from '../../../services/userActivity';
+import { trackUserActivity } from '../../users';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
 import { listListings } from '../application/listListings';
 import { askedOf } from './listingQuery';

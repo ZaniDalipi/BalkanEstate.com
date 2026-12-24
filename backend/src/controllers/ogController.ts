@@ -16,7 +16,7 @@ import { Request, Response, NextFunction } from 'express';
 import { Types } from 'mongoose';
 import Property, { IProperty } from '../models/Property';
 import { isPublicListing, type ViewedListing } from '../modules/properties';
-import Article from '../models/Article';
+import { Article } from '../modules/content/models';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import { resolveOgImage, DEFAULT_OG_IMAGE, type OgImage } from '../utils/ogImage';

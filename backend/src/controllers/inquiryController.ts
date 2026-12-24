@@ -1,13 +1,12 @@
 import { Request, Response } from 'express';
 import { sendAgentInquiry, sendEmail } from '../services/emailService';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Agent from '../models/Agent';
 import Property from '../models/Property';
 import Inquiry from '../models/Inquiry';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { resolveId } from '../shared/utils/idObfuscation';
-import { uploadImage } from '../services/mediaService';
-import { originalMediaUrl } from '../utils/mediaUrl';
+import { uploadImage, originalMediaUrl } from '../modules/media';
 
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'contact@balkanestateai.com';
 /** Cloudinary delivery URL that forces a file download of the untouched original. */

@@ -3,13 +3,13 @@ import mongoose from 'mongoose';
 import { escapeRegex } from '../shared/utils/escapeRegex';
 import { agencyText, ranksAgencies, searchAgencies } from '../modules/directory';
 import Agency from '../models/Agency';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import Agent from '../models/Agent';
 import Property from '../models/Property';
 import Subscription from '../models/Subscription';
 import Product from '../models/Product';
-import { geocodeAgency } from '../services/geocodingService';
-import { uploadImage, deleteImage, deleteAgencyMedia, isMediaStorageConfigured, mediaStorageNotConfiguredMessage } from '../services/mediaService';
+import { geocodeAgency } from '../modules/geo';
+import { uploadImage, deleteImage, deleteAgencyMedia, isMediaStorageConfigured, mediaStorageNotConfiguredMessage } from '../modules/media';
 import { generateSecureAgentId } from '../shared/utils/secureRandom';
 import { getParam, getObjectIdParam, isValidObjectId } from '../shared/utils/validateParams';
 

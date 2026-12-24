@@ -47,7 +47,7 @@ process.env.R2_PUBLIC_URL = 'https://media.example.com';
 import express from 'express';
 import request from 'supertest';
 import sharp from 'sharp';
-import MediaAsset from '../models/MediaAsset';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
 
 const createTestApp = () => {
   const app = express();

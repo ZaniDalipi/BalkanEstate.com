@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { loadResidenceCardFacts, withCardFacts } from '../services/developments/residenceCardFacts';
 import mongoose from 'mongoose';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import Development from '../models/Development';
 import DevelopmentBuilding from '../models/DevelopmentBuilding';
 import DevelopmentEntrance from '../models/DevelopmentEntrance';
@@ -9,11 +9,7 @@ import DevelopmentFloor from '../models/DevelopmentFloor';
 import DevelopmentAuditLog from '../models/DevelopmentAuditLog';
 import { createLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';
-import {
-  uploadImage,
-  deleteImage,
-  isMediaStorageConfigured,
-} from '../services/mediaService';
+import { uploadImage, deleteImage, isMediaStorageConfigured } from '../modules/media';
 import {
   createDevelopment,
   listDevelopmentsForUser,

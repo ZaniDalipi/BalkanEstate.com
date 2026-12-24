@@ -3,7 +3,7 @@
  * pass grants and agencies' free residences. Logic lives in the services.
  */
 import { Request, Response } from 'express';
-import type { IUser } from '../models/User';
+import type { IUser } from '../modules/users/models';
 import Development from '../models/Development';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { addAgencyExtra, agencyAllowance } from '../services/developments/billing/agencyResidences';

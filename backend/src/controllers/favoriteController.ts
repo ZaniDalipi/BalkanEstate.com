@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import Favorite from '../models/Favorite';
 import Property from '../models/Property';
-import { IUser } from '../models/User';
-import { incrementSaveCount, decrementSaveCount } from '../utils/statsUpdater';
+import { IUser } from '../modules/users/models';
+import { incrementSaveCount, decrementSaveCount } from '../modules/users';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { sanitizeProperty } from '../utils/responseSanitizer';
 import { getObjectIdParam } from '../shared/utils/validateParams';

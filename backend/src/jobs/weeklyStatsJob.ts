@@ -5,7 +5,7 @@
  */
 
 import mongoose from 'mongoose';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Agency from '../models/Agency';
 import { cronLogger } from '../infrastructure/logging/logger';
 import Property from '../models/Property';

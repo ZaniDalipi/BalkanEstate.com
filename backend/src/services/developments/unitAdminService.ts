@@ -17,7 +17,7 @@ import { encodeId } from '../../shared/utils/idObfuscation';
 import { escapeRegex } from '../../shared/utils/escapeRegex';
 import { createLogger } from '../../infrastructure/logging/logger';
 import { withOptionalTransaction } from '../../infrastructure/database/withOptionalTransaction';
-import { uploadImage, deleteImage, isMediaStorageConfigured } from '../mediaService';
+import { uploadImage, deleteImage, isMediaStorageConfigured } from '../../modules/media';
 import {
   FLOOR_KINDS,
   PRICE_VISIBILITIES,

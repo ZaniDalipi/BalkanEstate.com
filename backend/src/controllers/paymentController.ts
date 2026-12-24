@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 // @ts-ignore - stripe types included in package
 import Stripe from 'stripe';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Product from '../models/Product';
 import Subscription from '../models/Subscription';
 import DiscountCode from '../models/DiscountCode';

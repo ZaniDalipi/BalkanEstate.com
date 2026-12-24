@@ -44,11 +44,11 @@ import mongoose from 'mongoose';
 import { createHash } from 'crypto';
 import { isR2Enabled, missingR2Vars } from '../infrastructure/storage/r2';
 import { CITIES, publicId as cityPublicId } from './seedCityImages';
-import MediaAsset from '../models/MediaAsset';
+import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
 // Imported for their collection names (classifyReference keys on model names).
 import '../models/Property';
 import '../models/ArchivedListing';
-import '../models/User';
+import '../modules/users/infrastructure/models/User';
 import '../models/Agent';
 import '../models/Agency';
 import '../models/BusinessListing';
@@ -59,24 +59,24 @@ import '../models/CityShowcase';
 import '../models/VillaDestination';
 import '../models/AdBanner';
 import '../models/SiteSettings';
-import '../models/News';
-import '../models/Article';
-import '../models/SiteContent';
+import '../modules/content/infrastructure/models/News';
+import '../modules/content/infrastructure/models/Article';
+import '../modules/content/infrastructure/models/SiteContent';
 import '../models/EmailConfig';
-import '../models/Testimonial';
-import '../models/FileRecord';
-import { storeImage, storedUrlFor } from '../services/media/r2MediaStore';
-import { resolveMediaNames } from '../services/media/mediaNames';
-import { downloadImage } from '../services/mediaService';
-import FileRecord from '../models/FileRecord';
-import { registerFileUpload } from '../services/storageAccessPolicy';
+import '../modules/content/infrastructure/models/Testimonial';
+import '../modules/media/infrastructure/models/FileRecord';
+import { storeImage, storedUrlFor } from '../modules/media/infrastructure/r2MediaStore';
+import { resolveMediaNames } from '../modules/media/application/mediaNames';
+import { downloadImage } from '../modules/media/application/mediaService';
+import FileRecord from '../modules/media/infrastructure/models/FileRecord';
+import { registerFileUpload } from '../modules/media/application/storageAccessPolicy';
 import {
   findCloudinaryUrls,
   classifyReference,
   planMigration,
   type CloudinaryRef,
   type MigrationTarget,
-} from '../services/media/cloudinaryMigration';
+} from '../modules/media/application/cloudinaryMigration';
 
 /** Collections never touched: the media index itself and high-volume logs. */
 const SKIP_COLLECTIONS = new Set(['mediaassets', 'mediamigrationstates', 'activitylogs', 'pageviews', 'analytics', 'sessions']);

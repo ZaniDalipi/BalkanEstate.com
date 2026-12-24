@@ -6,11 +6,11 @@
  */
 
 jest.mock('../infrastructure/storage/r2', () => ({ isR2Enabled: () => true }));
-jest.mock('../services/media/r2MediaStore', () => ({
+jest.mock('../modules/media/infrastructure/r2MediaStore', () => ({
   storedUrlFor: (key: string) => `https://media.example.com/${key}/original.jpg`,
 }));
 const mockFindOne = jest.fn();
-jest.mock('../models/MediaAsset', () => ({
+jest.mock('../modules/media/infrastructure/models/MediaAsset', () => ({
   __esModule: true,
   default: { findOne: (...args: unknown[]) => mockFindOne(...args) },
 }));

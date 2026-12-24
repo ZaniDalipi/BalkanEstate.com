@@ -35,8 +35,8 @@ import axios from 'axios';
 import sharp from 'sharp';
 import { isR2Enabled } from '../infrastructure/storage/r2';
 import VillaDestination from '../models/VillaDestination';
-import { storeImage } from '../services/media/r2MediaStore';
-import { deleteImage } from '../services/mediaService';
+import { storeImage } from '../modules/media/infrastructure/r2MediaStore';
+import { deleteImage } from '../modules/media/application/mediaService';
 
 /** Unsplash's demo tier allows 50 requests an hour; be a good citizen. */
 const REQUEST_DELAY_MS = 1200;

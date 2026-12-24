@@ -6,7 +6,7 @@
  */
 import mongoose from 'mongoose';
 import Property, { IProperty } from '../../models/Property';
-import { IUser } from '../../models/User';
+import { IUser } from '../../modules/users/models';
 import { UNIT_ORIENTATIONS, UNIT_VIEWS, type UnitFeature } from '../../config/developments';
 import { encodeId } from '../../shared/utils/idObfuscation';
 import { toObjectId } from './developmentRefs';

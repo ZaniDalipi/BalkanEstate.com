@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import Agent, { ICredential } from '../models/Agent';
-import { IUser } from '../models/User';
-import { uploadImage, deleteImages } from '../services/mediaService';
+import { IUser } from '../modules/users/models';
+import { uploadImage, deleteImages } from '../modules/media';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 

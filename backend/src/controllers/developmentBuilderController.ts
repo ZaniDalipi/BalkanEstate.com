@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import DevelopmentAuditLog from '../models/DevelopmentAuditLog';
 import { parseBuilderImageKind, removeBuilderImage, setBuilderImage } from '../services/developments/builderMedia';
 import { linkBuilderBusiness } from '../services/developments/builderBusiness';

@@ -5,8 +5,8 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import { isNonPublicAddress, resolvePublicUrl, SsrfError } from '../infrastructure/security/ssrfGuard';
-import { snapProxyWidth, validateProxyRequest } from '../services/imageProxy/imageProxyService';
-import { SizedLru } from '../services/imageProxy/imageProxyCache';
+import { snapProxyWidth, validateProxyRequest } from '../modules/media/infrastructure/imageProxyService';
+import { SizedLru } from '../modules/media/infrastructure/imageProxyCache';
 
 describe('validateProxyRequest', () => {
   it('accepts an https URL and snaps the width to a bucket', () => {

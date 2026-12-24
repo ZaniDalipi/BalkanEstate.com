@@ -12,12 +12,12 @@
  * - Sends price drop alerts for saved properties
  */
 
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import Property from '../models/Property';
 import SavedSearch from '../models/SavedSearch';
 import { sendPropertyAlert, sendPriceDropAlert } from './emailService';
 import { newestMatches } from '../modules/savedSearches';
-import { activityPatternOf, isHotHour } from './userActivity';
+import { activityPatternOf, isHotHour } from '../modules/users';
 import { emailLogger } from '../infrastructure/logging/logger';
 
 /**

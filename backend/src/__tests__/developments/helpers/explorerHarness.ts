@@ -7,7 +7,7 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
-import User from '../../../models/User';
+import User from '../../../modules/users/infrastructure/models/User';
 import Property from '../../../models/Property';
 import DevelopmentMembership from '../../../models/DevelopmentMembership';
 import { createDevelopment } from '../../../services/developments/developmentService';

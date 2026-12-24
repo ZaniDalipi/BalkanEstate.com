@@ -14,7 +14,7 @@ import { generateAvatarOptionsFromSeed as generateInBrowser } from '@/src/shared
 import {
     generateAvatarOptionsFromSeed as generateOnServer,
     defaultAvatarOptionsForUser,
-} from '../../backend/src/utils/defaultAvatar';
+} from '../../backend/src/modules/users/domain/defaultAvatar';
 
 // Real-shaped ObjectIds plus the edge cases: empty, one char, unicode.
 const SEEDS = [

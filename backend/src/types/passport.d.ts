@@ -1,4 +1,4 @@
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 
 declare global {
   namespace Express {

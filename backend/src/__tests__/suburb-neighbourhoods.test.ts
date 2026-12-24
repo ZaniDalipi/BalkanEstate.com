@@ -6,7 +6,7 @@
  * and the hand list is only a fallback when OSM has nothing.
  */
 
-jest.mock('../services/geoDataService', () => ({ getCityGeoData: jest.fn() }));
+jest.mock('../modules/geo/application/geoDataService', () => ({ getCityGeoData: jest.fn() }));
 jest.mock('../services/officialPriceDataService', () => ({
   fetchLiveCityPrice: jest.fn().mockResolvedValue(null),
   getOfficialSourceInfo: jest.fn().mockReturnValue({ name: 'INSTAT', url: 'https://www.instat.gov.al' }),
@@ -19,7 +19,7 @@ jest.mock('../models/SuburbData', () => ({
   },
 }));
 
-import { getCityGeoData } from '../services/geoDataService';
+import { getCityGeoData } from '../modules/geo/application/geoDataService';
 import { getSuburbData } from '../services/suburbDataService';
 
 const mockedGeo = getCityGeoData as jest.MockedFunction<typeof getCityGeoData>;

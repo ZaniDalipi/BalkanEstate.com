@@ -8,7 +8,7 @@
 import mongoose from 'mongoose';
 import Notification, { NotificationType, NotificationPriority, INotification } from '../models/Notification';
 import Property from '../models/Property';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import emailService from './emailService';
 import { sendPushToUser } from './pushNotificationService';
 import { getSocketInstance } from '../infrastructure/realtime/socketInstance';

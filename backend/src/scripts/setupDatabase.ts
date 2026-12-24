@@ -28,7 +28,7 @@ const envFile = env === 'development' ? '.env' : `.env.${env}`;
 dotenv.config({ path: path.resolve(__dirname, '../../', envFile) });
 
 // Import all models to ensure indexes are created
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Property from '../models/Property';
 import Agency from '../models/Agency';
 import Agent from '../models/Agent';

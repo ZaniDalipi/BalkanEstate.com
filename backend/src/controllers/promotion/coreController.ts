@@ -6,7 +6,7 @@
 import { Request, Response } from 'express';
 import { escapeRegex } from '../../shared/utils/escapeRegex';
 import Promotion from '../../models/Promotion';
-import User, { IUser } from '../../models/User';
+import { User, IUser } from '../../modules/users/models';
 import Agency from '../../models/Agency';
 import {
   PROMOTION_TIERS,

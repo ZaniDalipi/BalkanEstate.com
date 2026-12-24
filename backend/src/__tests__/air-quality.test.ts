@@ -15,7 +15,7 @@ import {
   hoursIn,
   seasonWindows,
   snapToGrid,
-} from '../services/airQualityService';
+} from '../modules/geo/application/airQualityService';
 
 const hourly = (aqi: number, pm25: number, hours = 2208) => ({
   data: {

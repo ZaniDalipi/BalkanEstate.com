@@ -6,7 +6,7 @@
 
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
-import User from '../../../models/User';
+import { User } from '../../users/models';
 import Agent from '../../../models/Agent';
 import { AppError } from '../../../shared/http/coded';
 import { decryptField, encryptField } from '../../../infrastructure/security/fieldEncryption';

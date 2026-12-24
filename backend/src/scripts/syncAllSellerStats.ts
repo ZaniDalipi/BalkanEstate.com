@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import { syncAllSellerStats } from '../utils/statsUpdater';
+import { syncAllSellerStats } from '../modules/users/application/statsUpdater';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('SyncSellerStats');

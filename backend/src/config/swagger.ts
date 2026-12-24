@@ -435,7 +435,7 @@ API requests are rate-limited to prevent abuse:
       },
     ],
   },
-  apis: ['./src/routes/*.ts', './src/controllers/*.ts'],
+  apis: ['./src/modules/*/presentation/**/*.ts', './src/routes/*.ts', './src/controllers/*.ts'],
 };
 
 // Generate Swagger specification

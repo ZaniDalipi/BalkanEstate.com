@@ -1,6 +1,6 @@
 import Conversation from '../models/Conversation';
 import Message from '../models/Message';
-import { deleteImage } from './mediaService';
+import { deleteImage } from '../modules/media';
 import { apiLogger } from '../infrastructure/logging/logger';
 
 /**

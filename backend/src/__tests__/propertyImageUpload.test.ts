@@ -2,7 +2,7 @@ import request from 'supertest';
 import express, { Express } from 'express';
 import sharp from 'sharp';
 import Property from '../models/Property';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import propertyRoutes from '../routes/propertyRoutes';
 import jwt from 'jsonwebtoken';
 import { createMockUser } from './setup';
@@ -11,8 +11,8 @@ import { createMockUser } from './setup';
 process.env.KEEP_TEST_DATA = 'true';
 
 // Photos go to R2: the real resizing and naming run, only the S3 client is replaced.
-jest.mock('../services/geocodingService', () => ({
-  ...jest.requireActual('../services/geocodingService'),
+jest.mock('../modules/geo/infrastructure/geocodingService', () => ({
+  ...jest.requireActual('../modules/geo/infrastructure/geocodingService'),
   geocodeAddress: jest.fn().mockResolvedValue(null),
   geocodeProperty: jest.fn().mockResolvedValue({ lat: 42.6629, lng: 21.1655 }),
 }));

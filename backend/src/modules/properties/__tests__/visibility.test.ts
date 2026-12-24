@@ -3,7 +3,7 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import Property from '../../../models/Property';
-import User from '../../../models/User';
+import User from '../../users/infrastructure/models/User';
 import propertyRoutes from '../../../routes/propertyRoutes';
 import { ogShareHandler } from '../../../controllers/ogController';
 import { createMockUser } from '../../../__tests__/setup';

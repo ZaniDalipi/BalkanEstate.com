@@ -9,7 +9,7 @@ import mongoose from 'mongoose';
 import Product from '../models/Product';
 import Promotion from '../models/Promotion';
 import Subscription from '../models/Subscription';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
 import { makeListing, makeUser, tokenFor } from './developments/helpers/explorerHarness';
 

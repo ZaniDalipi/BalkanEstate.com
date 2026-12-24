@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import OpenHouse, { IOpenHouse } from '../../models/OpenHouse';
 import Property from '../../models/Property';
-import User from '../../models/User';
+import { User } from '../../modules/users/models';
 import { createNotificationWithPush } from '../engagementService';
 import { apiLogger } from '../../infrastructure/logging/logger';
 import { refreshEventDates } from '../listingEvents/listingEventDates';

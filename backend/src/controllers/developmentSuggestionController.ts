@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { toPublicDevelopment } from '../services/developments/developmentPublicService';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import Development, { IDevelopment } from '../models/Development';
 import DevelopmentMembership from '../models/DevelopmentMembership';
 import DevelopmentClaim from '../models/DevelopmentClaim';

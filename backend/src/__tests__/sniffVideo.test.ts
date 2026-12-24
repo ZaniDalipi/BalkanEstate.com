@@ -1,4 +1,4 @@
-import { sniffVideo } from '../utils/sniffVideo';
+import { sniffVideo } from '../modules/media/domain/sniffVideo';
 
 const ftyp = (brand: string) => Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftyp' + brand, 'latin1')]);
 

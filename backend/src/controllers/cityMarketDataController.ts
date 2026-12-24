@@ -5,7 +5,7 @@ import { refreshAllCityImages } from '../services/cityImageService';
 import { fetchCityImages, getCityFallbackImageUrl } from '../services/wikiImageService';
 import { getCityPriceHistory } from '../services/cityHistoryService';
 import { getEconomicIndicators } from '../services/economicIndicatorsService';
-import { getCityGeoData } from '../services/geoDataService';
+import { getCityGeoData } from '../modules/geo';
 import { seedCityImages } from '../scripts/seedCityImages';
 import { triggerCityMarketDigest } from '../jobs/cityMarketDigestJob';
 import { previewCityMarketDigest } from '../services/cityMarketDigestService';

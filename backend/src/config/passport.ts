@@ -2,7 +2,7 @@ import passport from 'passport';
 import { Strategy as GoogleStrategy, Profile as GoogleProfile, VerifyCallback } from 'passport-google-oauth20';
 // @ts-ignore - passport-apple doesn't have TypeScript definitions
 import AppleStrategy from 'passport-apple';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import { sendWelcomeEmail } from '../services/emailVerificationService';
 import { notifyAdmins } from '../services/adminNotificationService';
 

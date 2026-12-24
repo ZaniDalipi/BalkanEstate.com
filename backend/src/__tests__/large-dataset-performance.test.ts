@@ -21,7 +21,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import Property from '../models/Property';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 
 // The shared setup empties the database after every test; this suite seeds once, so it brings its own.
 process.env.SKIP_TEST_DB = 'true';

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import { addResidencePhotos, removeResidencePhoto, reorderResidencePhotos } from '../services/developments/residenceGallery';
 import { sendServiceError } from './developmentController';
 

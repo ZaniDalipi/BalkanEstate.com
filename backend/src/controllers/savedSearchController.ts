@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import SavedSearch, { type ISavedSearch } from '../models/SavedSearch';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { MAX_NAME, publicSavedSearch, readNewSavedSearch, seenWith } from '../modules/savedSearches';

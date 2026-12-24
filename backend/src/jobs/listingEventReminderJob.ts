@@ -1,7 +1,7 @@
 import OpenHouse from '../models/OpenHouse';
 import Property from '../models/Property';
 import Favorite from '../models/Favorite';
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import { createNotificationWithPush } from '../services/engagementService';
 import { formatInListingZone, formatOpenHouseWindow } from '../services/openHouse/openHouseTime';
 import { sendAuctionReminderEmail, sendSavedHomeEventEmail } from '../services/listingEvents/listingEventEmails';

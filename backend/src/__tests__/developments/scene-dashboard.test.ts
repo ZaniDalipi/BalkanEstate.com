@@ -11,8 +11,8 @@ import request from 'supertest';
 
 const uploadImageMock = jest.fn();
 const deleteImageMock = jest.fn();
-jest.mock('../../services/mediaService', () => ({
-  ...jest.requireActual('../../services/mediaService'),
+jest.mock('../../modules/media/application/mediaService', () => ({
+  ...jest.requireActual('../../modules/media/application/mediaService'),
   uploadImage: (...args: unknown[]) => uploadImageMock(...args),
   deleteImage: (...args: unknown[]) => deleteImageMock(...args),
   isMediaStorageConfigured: () => true,
@@ -27,7 +27,7 @@ import DevelopmentScene from '../../models/DevelopmentScene';
 import DevelopmentMembership from '../../models/DevelopmentMembership';
 import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
 import Property from '../../models/Property';
-import User from '../../models/User';
+import User from '../../modules/users/infrastructure/models/User';
 import { encodeId } from '../../shared/utils/idObfuscation';
 import { generateAccessToken } from '../../utils/jwt';
 import { createMockUser } from '../setup';

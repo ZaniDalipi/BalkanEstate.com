@@ -12,7 +12,7 @@ jest.mock('../services/geminiService', () => ({
 }));
 
 // Mock the Mongoose models so no DB connection is required.
-jest.mock('../models/User', () => ({
+jest.mock('../modules/users/infrastructure/models/User', () => ({
   __esModule: true,
   default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
 }));
@@ -25,7 +25,7 @@ jest.mock('../models/Subscription', () => ({
 }));
 
 import * as geminiService from '../services/geminiService';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Product from '../models/Product';
 import { restyleRoom, getRoomStyleUsage } from '../controllers/aiController';
 

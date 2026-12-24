@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import AgencyJoinRequest from '../models/AgencyJoinRequest';
 import Agency from '../models/Agency';
-import User, { IUser } from '../models/User';
+import { User, IUser } from '../modules/users/models';
 import Agent from '../models/Agent';
 import { getSocketInstance } from '../infrastructure/realtime/socketInstance';
 import { agencyLogger } from '../infrastructure/logging/logger';

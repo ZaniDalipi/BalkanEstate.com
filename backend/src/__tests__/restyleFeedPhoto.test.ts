@@ -9,14 +9,14 @@ jest.mock('../services/geminiService', () => ({
   restyleRoomImage: jest.fn(),
   RestyleError: jest.requireActual('../services/geminiService').RestyleError,
 }));
-jest.mock('../models/User', () => ({
+jest.mock('../modules/users/infrastructure/models/User', () => ({
   __esModule: true,
   default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
 }));
 jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../models/Development', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../models/ImportedListingDraft', () => ({ __esModule: true, default: { exists: jest.fn() } }));
-jest.mock('../services/imageProxy/imageProxyService', () => ({
+jest.mock('../modules/media/infrastructure/imageProxyService', () => ({
   fetchExternalImage: jest.fn(),
   ImageProxyError: class ImageProxyError extends Error {
     constructor(public readonly status: number, message: string) { super(message); }
@@ -24,11 +24,11 @@ jest.mock('../services/imageProxy/imageProxyService', () => ({
 }));
 
 import * as geminiService from '../services/geminiService';
-import User from '../models/User';
+import User from '../modules/users/infrastructure/models/User';
 import Property from '../models/Property';
 import Development from '../models/Development';
 import ImportedListingDraft from '../models/ImportedListingDraft';
-import { fetchExternalImage } from '../services/imageProxy/imageProxyService';
+import { fetchExternalImage } from '../modules/media/infrastructure/imageProxyService';
 import { restyleRoom } from '../controllers/aiController';
 import { unwrapImageProxyUrl } from '../services/roomStyler/feedPhotoSource';
 

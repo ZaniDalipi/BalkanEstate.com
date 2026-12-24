@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import AgencyFavorite from '../models/AgencyFavorite';
 import Agency from '../models/Agency';
-import { IUser } from '../models/User';
+import { IUser } from '../modules/users/models';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { resolveId } from '../shared/utils/idObfuscation';

@@ -2,7 +2,7 @@ import Property from '../../models/Property';
 import Development from '../../models/Development';
 import ImportedListingDraft from '../../models/ImportedListingDraft';
 import { isValidObjectId } from '../../shared/utils/validateParams';
-import { fetchExternalImage, ImageProxyError } from '../imageProxy/imageProxyService';
+import { fetchExternalImage, ImageProxyError } from '../../modules/media';
 
 /**
  * Feed photos for the AI room styler.

@@ -1,4 +1,4 @@
-import User from '../models/User';
+import { User } from '../modules/users/models';
 import SystemSettings from '../models/SystemSettings';
 import emailService, { sendEmail } from './emailService';
 import { createNotificationWithPush } from './engagementService';
