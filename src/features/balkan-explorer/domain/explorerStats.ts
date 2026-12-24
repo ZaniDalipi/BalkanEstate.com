@@ -1,9 +1,10 @@
-import type { MarketHub, MarketCountrySummary } from '@/src/features/market-pages';
-import type { CityCount, CountryStats } from './explorerTypes';
+import type { CityCount, CountryStats, ExplorerHubInput } from './explorerTypes';
+
+type HubCities = ExplorerHubInput['countries'][number]['cities'];
 
 const MAX_CITIES = 5;
 
-const cityCounts = (...lists: MarketCountrySummary['cities'][]): CityCount[] => {
+const cityCounts = (...lists: HubCities[]): CityCount[] => {
   const merged = new Map<string, CityCount>();
   for (const list of lists) {
     for (const city of list) {
@@ -21,7 +22,7 @@ const cityCounts = (...lists: MarketCountrySummary['cities'][]): CityCount[] => 
  * ISO code. Totals are the overviews' own counts of live listings; nothing is
  * estimated. A country missing from an overview has no listings in it.
  */
-export function combineMarketHubs(sale: MarketHub, rent: MarketHub): Record<string, CountryStats> {
+export function combineMarketHubs(sale: ExplorerHubInput, rent: ExplorerHubInput): Record<string, CountryStats> {
   const saleBy = new Map(sale.countries.map((c) => [c.code, c]));
   const rentBy = new Map(rent.countries.map((c) => [c.code, c]));
   const out: Record<string, CountryStats> = {};

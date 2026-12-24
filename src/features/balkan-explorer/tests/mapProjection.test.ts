@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { BALKAN_COUNTRIES } from '@/src/shared/geo/countries';
-import { BALKAN_MAP_GEOMETRY as G } from '../../data/balkanMapGeometry.generated';
-import { countryGeometry, dotsFor } from '../../data/balkanMap';
+import { BALKAN_MAP_GEOMETRY as G } from '../data/balkanMapGeometry.generated';
+import { countryGeometry, dotsFor } from '../data/balkanMap';
 import {
   FULL_VIEW, MAP_HEIGHT, MAP_WIDTH, arcPath, boundsToRect, dotsPath, focusView, pointInView, projectLngLat, unprojectPoint,
-} from '../../domain/mapProjection';
+} from '../domain/mapProjection';
 
 describe('mapProjection', () => {
   it('matches the size the geometry was generated at', () => {

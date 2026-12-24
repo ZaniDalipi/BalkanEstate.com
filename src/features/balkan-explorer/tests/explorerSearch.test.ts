@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { EXPLORER_PROPERTY_TYPES, explorerSearchPath, isExplorerPropertyType } from '../../domain/explorerSearch';
-import type { ExplorerFilters } from '../../domain/explorerTypes';
+import { EXPLORER_PROPERTY_TYPES, isExplorerPropertyType } from '../domain/explorerSearch';
+import { explorerSearchPath } from '../presentation/explorerSearchPath';
+import type { ExplorerFilters } from '../domain/explorerTypes';
 import { isPropertyTypeFilter } from '@/src/shared/types/property.types';
 
 const base: ExplorerFilters = { deal: 'sale', countryKey: null, city: '', propertyType: 'any' };

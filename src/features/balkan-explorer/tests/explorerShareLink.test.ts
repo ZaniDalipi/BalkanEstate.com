@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countryFromSearch, countryShareUrl, searchWithCountry } from '../../domain/explorerShareLink';
+import { countryFromSearch, countryShareUrl, searchWithCountry } from '../domain/explorerShareLink';
 
 describe('explorerShareLink', () => {
   it('reads a covered country from the query', () => {

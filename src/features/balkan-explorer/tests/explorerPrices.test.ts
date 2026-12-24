@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PriceTable } from '@/src/features/market-pages';
-import { findCityPrice } from '../../domain/explorerPrices';
+import { findCityPrice } from '../domain/explorerPrices';
 
 const figures = (priceMedian: number | null, pricePerSqmMedian: number | null = null) => ({
   listingCount: 12, pricedCount: 10, priceMedian, pricePerSqmMedian, pricePerSqmCount: pricePerSqmMedian ? 8 : 0,

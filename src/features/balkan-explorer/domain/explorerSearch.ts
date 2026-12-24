@@ -1,23 +1,23 @@
-import { paths } from '@/src/app/router/paths';
 import type { ExplorerFilters, ExplorerPropertyType } from './explorerTypes';
 
 export const EXPLORER_PROPERTY_TYPES: readonly ExplorerPropertyType[] = ['any', 'apartment', 'house', 'villa', 'land', 'commercial'];
 
 /**
- * The results page for the explorer's controls, using the URL the search
- * pages already read: `/search` for sale, `/rentals` for rent, with
- * `country` (a `BALKAN_COUNTRIES` key), `city` and `propertyType`. Empty and
- * "any" values are left out, so the URL is exactly as long as the choice.
- * Because it is only a URL, a refresh, a bookmark or a shared link gives the
- * same search.
+ * The search the explorer's controls describe, in the terms the search pages
+ * already read: the sale (`/search`) or rent (`/rentals`) page, with `country`
+ * (a `BALKAN_COUNTRIES` key), `city` and `propertyType`. Empty and "any" values
+ * are left out, so the URL is exactly as long as the choice.
  */
-export function explorerSearchPath(filters: ExplorerFilters): string {
+export function explorerSearchQuery(filters: ExplorerFilters): {
+  page: 'search' | 'rentals';
+  query: { country?: string; city?: string; propertyType?: string };
+} {
   const query = {
     country: filters.countryKey ?? undefined,
     city: filters.countryKey && filters.city ? filters.city : undefined,
     propertyType: filters.propertyType === 'any' ? undefined : filters.propertyType,
   };
-  return filters.deal === 'rent' ? paths.rentals(query) : paths.search(query);
+  return { page: filters.deal === 'rent' ? 'rentals' : 'search', query };
 }
 
 /** Narrowing guard for a value arriving from a <select>. */

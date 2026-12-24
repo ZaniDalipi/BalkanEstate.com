@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MarketCountrySummary, MarketHub } from '@/src/features/market-pages';
-import { combineMarketHubs, formatCount } from '../../domain/explorerStats';
+import { combineMarketHubs, formatCount } from '../domain/explorerStats';
 
 const place = (slug: string, count: number) => ({ slug, name: slug[0].toUpperCase() + slug.slice(1), count, indexableCount: count, indexable: true });
 const country = (code: string, count: number, cities: ReturnType<typeof place>[] = []): MarketCountrySummary =>

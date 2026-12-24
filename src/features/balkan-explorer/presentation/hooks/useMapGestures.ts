@@ -73,6 +73,7 @@ export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCame
   }, []);
 
   useEffect(() => {
+    const gesture = session.current; // one object for the hook's life
     const el = frameRef.current;
     if (!el) return undefined;
     let pinch: Pinch | null = null;
@@ -126,7 +127,7 @@ export function useMapGestures(frameRef: RefObject<HTMLElement>, camera: MapCame
     el.addEventListener('touchcancel', onTouchEnd);
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => {
-      const timer = session.current.wheelTimer;
+      const timer = gesture.wheelTimer;
       if (timer) clearTimeout(timer);
       el.removeEventListener('touchstart', onTouchStart);
       el.removeEventListener('touchmove', onTouchMove);

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { EXPLORER_COUNTRIES, findExplorerCountry } from '../../domain/explorerCountries';
-import { explorerSearchPath } from '../../domain/explorerSearch';
+import { explorerSearchPath } from '../explorerSearchPath';
 import { FULL_VIEW, WIDE_ASPECT, WIDE_VIEW, boundsToRect, focusView } from '../../domain/mapProjection';
 import { useMediaQuery } from '@/src/hooks/useMediaQuery';
 import type { ExplorerFilters } from '../../domain/explorerTypes';

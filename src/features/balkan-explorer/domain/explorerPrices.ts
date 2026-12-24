@@ -1,6 +1,5 @@
-import type { PriceFigures, PriceTable } from '@/src/features/market-pages';
 import { normalizePlaceName } from '@/src/shared/geo';
-import type { ExplorerDeal } from './explorerTypes';
+import type { ExplorerDeal, ExplorerPriceFigures, ExplorerPriceInput } from './explorerTypes';
 
 export interface CityPrice {
   /** Median asking price (sale) or monthly rent (rent), in euros. */
@@ -11,7 +10,7 @@ export interface CityPrice {
   sample: number;
 }
 
-const toPrice = (f: PriceFigures): CityPrice | null =>
+const toPrice = (f: ExplorerPriceFigures): CityPrice | null =>
   f.priceMedian === null ? null : { median: f.priceMedian, perSqm: f.pricePerSqmMedian, sample: f.pricedCount };
 
 /**
@@ -19,7 +18,7 @@ const toPrice = (f: PriceFigures): CityPrice | null =>
  * no median for it (too few priced listings, or the city is not listed). The
  * city is matched by name, ignoring case and diacritics, within its country.
  */
-export function findCityPrice(table: PriceTable, countryCode: string, city: string, deal: ExplorerDeal): CityPrice | null {
+export function findCityPrice(table: ExplorerPriceInput, countryCode: string, city: string, deal: ExplorerDeal): CityPrice | null {
   const country = table.countries.find((c) => c.code === countryCode);
   const wanted = normalizePlaceName(city);
   const row = country?.cities.find((c) => normalizePlaceName(c.name) === wanted);

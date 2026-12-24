@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rovingIndex } from '../../domain/rovingIndex';
+import { rovingIndex } from '../domain/rovingIndex';
 
 describe('rovingIndex', () => {
   it('moves forward with Down and Right, wrapping at the end', () => {

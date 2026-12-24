@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MIN_VIEW_WIDTH, clampView, enclosingView, isZoomedIn, layerTransform, pictureIsStale, maxViewWidth, panView, screenToMap, zoomView } from '../../domain/mapCamera';
-import { FULL_VIEW, MAP_HEIGHT, MAP_WIDTH, WIDE_VIEW } from '../../domain/mapProjection';
+import { MIN_VIEW_WIDTH, clampView, enclosingView, isZoomedIn, layerTransform, pictureIsStale, maxViewWidth, panView, screenToMap, zoomView } from '../domain/mapCamera';
+import { FULL_VIEW, MAP_HEIGHT, MAP_WIDTH, WIDE_VIEW } from '../domain/mapProjection';
 
 const ratio = (v: { w: number; h: number }) => v.w / v.h;
 

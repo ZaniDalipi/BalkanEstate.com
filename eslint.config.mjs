@@ -15,6 +15,7 @@ export const MIGRATED = [
   'src/features/account',
   'src/features/achievements',
   'src/features/analytics',
+  'src/features/balkan-explorer',
   'src/features/admin',
   'src/features/agencies',
   'src/features/agency-dashboard',

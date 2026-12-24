@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cityNodes, featuredCities, northSouthLinks, catalogueNames } from '../../domain/explorerCities';
+import { cityNodes, featuredCities, northSouthLinks, catalogueNames } from '../domain/explorerCities';
 
 describe('explorer cities', () => {
   const counts = new Map([['skopje', 70], ['ohrid', 20]]);

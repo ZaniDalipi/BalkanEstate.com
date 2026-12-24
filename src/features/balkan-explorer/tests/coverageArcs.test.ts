@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_RESTING_LIGHTS, arcsWithLights, coverageArcs, isLitArc } from '../../domain/coverageArcs';
-import { COVERAGE_LINKS } from '../../domain/explorerCountries';
-import { countryGeometry } from '../../data/balkanMap';
-import type { Point } from '../../domain/mapProjection';
+import { MAX_RESTING_LIGHTS, arcsWithLights, coverageArcs, isLitArc } from '../domain/coverageArcs';
+import { COVERAGE_LINKS } from '../domain/explorerCountries';
+import { countryGeometry } from '../data/balkanMap';
+import type { Point } from '../domain/mapProjection';
 
 const anchors: Record<string, Point> = {};
 for (const code of new Set(COVERAGE_LINKS.flat())) { const g = countryGeometry(code); if (g) anchors[code] = g.anchor; }

@@ -56,3 +56,20 @@ export interface CountryGeometry {
   d: string;
   anchor: Point;
 }
+
+/** The parts of a market overview (sale or rent) the explorer reads; the market-pages hub fits it. */
+export interface ExplorerHubInput {
+  countries: { code: string; count: number; cities: { slug: string; name: string; count: number }[] }[];
+}
+
+/** One place and deal in the price table, as far as the explorer reads it. */
+export interface ExplorerPriceFigures {
+  priceMedian: number | null;
+  pricePerSqmMedian: number | null;
+  pricedCount: number;
+}
+
+/** The parts of the market price table the explorer reads; the market-pages table fits it. */
+export interface ExplorerPriceInput {
+  countries: { code: string; cities: { name: string; sale: ExplorerPriceFigures; rent: ExplorerPriceFigures }[] }[];
+}
