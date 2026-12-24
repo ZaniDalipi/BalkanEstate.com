@@ -1,5 +1,3 @@
-import { Type } from '@google/genai';
-
 /**
  * The AI property search: what the model may return as a search, the rules it
  * extracts by, and the check its reply passes before it reaches the client.
@@ -54,71 +52,73 @@ const MAX_ALTERNATIVES = 10;
 
 export type AiSearchQuery = Record<string, string | number | boolean | string[]>;
 
-const num = (description: string) => ({ type: Type.NUMBER, description });
-const int = (description: string) => ({ type: Type.INTEGER, description });
-const bool = (description: string) => ({ type: Type.BOOLEAN, description });
+const text = (description: string) => ({ type: 'string', description });
+const num = (description: string) => ({ type: 'number', description });
+const int = (description: string) => ({ type: 'integer', description });
+const bool = (description: string) => ({ type: 'boolean', description });
 const choice = (key: EnumKey, description: string) => ({
-  type: Type.STRING, nullable: true, enum: [...ENUMS[key]], description,
+  type: ENUMS[key].map((value) => `"${value}"`).join(' | '), description,
 });
 
-/** The `searchQuery` object of the chat response schema. */
-export const AI_SEARCH_QUERY_SCHEMA = {
-  type: Type.OBJECT,
-  nullable: true,
-  properties: {
-    location: { type: Type.STRING, description: 'City, town or area to search in.' },
-    country: { type: Type.STRING, description: 'Country name in English (Albania, Serbia, Croatia, ...).' },
-    listingType: choice('listingType', '"rent" only when the user wants to rent; "sale" when they want to buy.'),
-    minPrice: num('Lowest price in EUR.'),
-    maxPrice: num('Highest price in EUR.'),
-    beds: int('Fewest bedrooms. For an exact count, equal to maxBeds.'),
-    maxBeds: int('Most bedrooms. For an exact count ("2 bedrooms"), equal to beds.'),
-    baths: int('Bathrooms (at least).'),
-    livingRooms: int('Living rooms (at least).'),
-    kitchens: int('Kitchens (at least).'),
-    minSqft: num('Smallest area in m². For an exact size, equal to maxSqft.'),
-    maxSqft: num('Largest area in m². For an exact size, equal to minSqft.'),
-    minPricePerSqm: num('Lowest price per m² in EUR.'),
-    maxPricePerSqm: num('Highest price per m² in EUR.'),
-    propertyType: choice('propertyType', 'Only when the user names a type.'),
-    sellerType: choice('sellerType', 'Only when the user asks for an agent or a private owner.'),
-    minYearBuilt: int('Built in or after this year.'),
-    maxYearBuilt: int('Built in or before this year.'),
-    constructionStatus: choice('constructionStatus', '"under-construction" for off-plan / new build not finished; "ready" for move-in ready.'),
-    minParking: int('Parking spaces (at least).'),
-    minFloorNumber: int('Lowest floor (0 = ground). For an exact floor, equal to maxFloorNumber.'),
-    maxFloorNumber: int('Highest floor. For an exact floor, equal to minFloorNumber.'),
-    furnishing: choice('furnishing', 'Furnishing.'),
-    heatingType: choice('heatingType', 'Heating source.'),
-    condition: choice('condition', 'Condition of the property.'),
-    viewType: choice('viewType', 'View, when it is one of these.'),
-    orientation: choice('orientation', 'Direction the property faces.'),
-    energyRating: choice('energyRating', 'Energy rating.'),
-    hasBalcony: bool('Balcony.'),
-    hasTerrace: bool('Terrace or veranda.'),
-    hasBasement: bool('Basement or cellar.'),
-    hasGarden: bool('Garden or yard.'),
-    hasElevator: bool('Elevator.'),
-    hasSecurity: bool('Security / guarded building.'),
-    hasAirConditioning: bool('Air conditioning.'),
-    hasPool: bool('Swimming pool.'),
-    petsAllowed: bool('Pets allowed.'),
-    has360Tour: bool('Has a 360° virtual tour.'),
-    hasDiscount: bool('Price was reduced.'),
-    hasOpenHouse: bool('Has an upcoming open house (people can drop by without an appointment).'),
-    hasAuction: bool('Sold at an auction (bank, notary or auction house).'),
-    maxDaysListed: int('Listed within this many days.'),
-    maxDistanceToCenter: num('Max km to the city centre.'),
-    maxDistanceToSea: num('Max km to the sea / beach.'),
-    maxDistanceToSchool: num('Max km to a school.'),
-    maxDistanceToHospital: num('Max km to a hospital.'),
-    amenities: {
-      type: Type.ARRAY,
-      items: { type: Type.STRING },
-      description: 'Other things the listing must have that no field above covers. One entry per thing: the English term first, then the same thing in Albanian, Serbian/Croatian/Bosnian, Macedonian, Bulgarian, Greek and Romanian, all separated by "|" (e.g. "floor heating|underfloor heating|ngrohje në dysheme|podno grejanje|podno grijanje|подно греење|подово отопление|ενδοδαπέδια θέρμανση|încălzire în pardoseală").',
-    },
-  },
+/** Every field of `searchQuery`, as the assistant is told about it. */
+const FIELDS: Record<string, { type: string; description: string }> = {
+  location: text('City, town or area to search in.'),
+  country: text('Country name in English (Albania, Serbia, Croatia, ...).'),
+  listingType: choice('listingType', '"rent" only when the user wants to rent; "sale" when they want to buy.'),
+  minPrice: num('Lowest price in EUR.'),
+  maxPrice: num('Highest price in EUR.'),
+  beds: int('Fewest bedrooms. For an exact count, equal to maxBeds.'),
+  maxBeds: int('Most bedrooms. For an exact count ("2 bedrooms"), equal to beds.'),
+  baths: int('Bathrooms (at least).'),
+  livingRooms: int('Living rooms (at least).'),
+  kitchens: int('Kitchens (at least).'),
+  minSqft: num('Smallest area in m². For an exact size, equal to maxSqft.'),
+  maxSqft: num('Largest area in m². For an exact size, equal to minSqft.'),
+  minPricePerSqm: num('Lowest price per m² in EUR.'),
+  maxPricePerSqm: num('Highest price per m² in EUR.'),
+  propertyType: choice('propertyType', 'Only when the user names a type.'),
+  sellerType: choice('sellerType', 'Only when the user asks for an agent or a private owner.'),
+  minYearBuilt: int('Built in or after this year.'),
+  maxYearBuilt: int('Built in or before this year.'),
+  constructionStatus: choice('constructionStatus', '"under-construction" for off-plan / new build not finished; "ready" for move-in ready.'),
+  minParking: int('Parking spaces (at least).'),
+  minFloorNumber: int('Lowest floor (0 = ground). For an exact floor, equal to maxFloorNumber.'),
+  maxFloorNumber: int('Highest floor. For an exact floor, equal to minFloorNumber.'),
+  furnishing: choice('furnishing', 'Furnishing.'),
+  heatingType: choice('heatingType', 'Heating source.'),
+  condition: choice('condition', 'Condition of the property.'),
+  viewType: choice('viewType', 'View, when it is one of these.'),
+  orientation: choice('orientation', 'Direction the property faces.'),
+  energyRating: choice('energyRating', 'Energy rating.'),
+  hasBalcony: bool('Balcony.'),
+  hasTerrace: bool('Terrace or veranda.'),
+  hasBasement: bool('Basement or cellar.'),
+  hasGarden: bool('Garden or yard.'),
+  hasElevator: bool('Elevator.'),
+  hasSecurity: bool('Security / guarded building.'),
+  hasAirConditioning: bool('Air conditioning.'),
+  hasPool: bool('Swimming pool.'),
+  petsAllowed: bool('Pets allowed.'),
+  has360Tour: bool('Has a 360° virtual tour.'),
+  hasDiscount: bool('Price was reduced.'),
+  hasOpenHouse: bool('Has an upcoming open house (people can drop by without an appointment).'),
+  hasAuction: bool('Sold at an auction (bank, notary or auction house).'),
+  maxDaysListed: int('Listed within this many days.'),
+  maxDistanceToCenter: num('Max km to the city centre.'),
+  maxDistanceToSea: num('Max km to the sea / beach.'),
+  maxDistanceToSchool: num('Max km to a school.'),
+  maxDistanceToHospital: num('Max km to a hospital.'),
+  amenities: { type: 'array of strings', description: 'Other things the listing must have that no field above covers. One entry per thing: the English term first, then the same thing in Albanian, Serbian/Croatian/Bosnian, Macedonian, Bulgarian, Greek and Romanian, all separated by "|" (e.g. "floor heating|underfloor heating|ngrohje në dysheme|podno grejanje|podno grijanje|подно греење|подово отопление|ενδοδαπέδια θέρμανση|încălzire în pardoseală").' },
 };
+
+/**
+ * The fields as prompt text. They are not sent as a JSON schema: nearly all of
+ * them are optional, and there are more than the API accepts in one schema.
+ * `sanitizeAiSearchQuery` checks the reply instead.
+ */
+export const AI_SEARCH_FIELDS = Object.entries(FIELDS)
+  .map(([name, { type, description }]) => `        - ${name} (${type}): ${description}`)
+  .join('\n');
 
 /** The extraction rules, appended to the assistant's instructions. */
 export const AI_SEARCH_RULES = `

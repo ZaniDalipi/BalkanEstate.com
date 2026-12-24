@@ -39,7 +39,7 @@ Property search in the Balkans is split up: one portal per country, a different 
 ## ✨ Features
 
 ### For buyers and renters
-- **Natural-language search** powered by Google Gemini, plus classic filters that are saved between visits
+- **Natural-language search** powered by Claude, plus classic filters that are saved between visits
 - **Interactive maps** built on MapLibre and Leaflet, with clustering, heatmaps, saved map areas and cadastre overlays
 - **AI property valuation**: a free price estimate for any Balkan property
 - **Calculators** for mortgage payments, affordability and rental yield
@@ -81,7 +81,7 @@ Sellers and agencies go the other way: publish a listing, promote it, and follow
 
 ## 🛠️ Built with
 
-React · TypeScript · Tailwind CSS · Node.js · Express · MongoDB · Socket.io · Google Gemini · MapLibre & Leaflet · Cloudflare Pages & R2
+React · TypeScript · Tailwind CSS · Node.js · Express · MongoDB · Socket.io · Claude · Google Gemini · MapLibre & Leaflet · Cloudflare Pages & R2
 
 ---
 

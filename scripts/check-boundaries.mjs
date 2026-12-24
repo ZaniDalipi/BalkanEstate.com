@@ -155,6 +155,28 @@ const MODULES = [
     },
     legacyAllowed: {},
   },
+  {
+    name: 'backend module: ai',
+    root: 'backend/src/modules/ai',
+    publicEntry: p => p === 'index.ts',
+    layers: {
+      // Prompts and answer shapes; the two config files are pure lists.
+      domain: {
+        mayImport: ['domain'], packages: [],
+        external: ['backend/src/config/propertyImageTags', 'backend/src/config/propertyTypes'],
+      },
+      application: {
+        mayImport: ['domain', 'application', 'infrastructure'], packages: [],
+        external: ['backend/src/config/propertyTypes'],
+      },
+      infrastructure: {
+        mayImport: ['domain', 'infrastructure'], packages: ['@anthropic-ai/sdk', 'sharp'],
+        external: ['backend/src/utils/logger'],
+      },
+      __tests__: { mayImport: '*', packages: '*', external: '*' },
+    },
+    legacyAllowed: {},
+  },
 ];
 
 /** A frontend feature's public entries: its index.ts and lazy page/component entries. */
