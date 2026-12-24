@@ -25,7 +25,7 @@ vi.mock('../presentation/hooks/useSiteSettingsData', () => ({
   useUploadEmailLogo: () => ({ mutateAsync: h.uploadEmailLogo, isPending: false }),
 }));
 
-vi.mock('../presentation/components/settings/LogoUpload', () => ({
+vi.mock('../presentation/components/site-settings/LogoUpload', () => ({
   default: ({ currentUrl, onUpload, previewBg }: { currentUrl: string; onUpload: (f: File) => void; previewBg: string }) => (
     <div>
       <span data-testid={`logo-${previewBg}`}>{currentUrl}</span>

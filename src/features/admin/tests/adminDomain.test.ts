@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { messageOf } from '../domain/errorMessage';
 import { adminKeys } from '../data/adminKeys';
 import { parseCoordinate, parseZoom, emptyDraft, DEFAULT_ZOOM } from '../domain/villaDestinationDraft';
+import { fieldsOf, textOf, EMAIL_PREVIEW_DEFAULTS } from '../domain/siteSettingsFields';
 
 describe('messageOf', () => {
   it('reads the message of an Error or an error-shaped object', () => {
@@ -64,5 +65,21 @@ describe('villa destination draft', () => {
     expect(d.isActive).toBe(true);
     expect(d.zoom).toBe('12');
     expect(d.lat).toBe('');
+  });
+});
+
+describe('site settings fields', () => {
+  it('reads settings and groups by field name, empty when missing', () => {
+    expect(fieldsOf(null)).toEqual({});
+    expect(fieldsOf('x')).toEqual({});
+    expect(textOf({ companyName: 'Co' }, 'companyName')).toBe('Co');
+    expect(textOf({ socialLinks: {} }, 'facebook')).toBe('');
+    expect(textOf(undefined, 'facebook')).toBe('');
+  });
+
+  it('has a fallback for every brand colour in both themes', () => {
+    const keys = ['primary', 'primaryDark', 'accent', 'text', 'textMuted', 'background', 'backgroundAlt'];
+    expect(Object.keys(EMAIL_PREVIEW_DEFAULTS.light)).toEqual(keys);
+    expect(Object.keys(EMAIL_PREVIEW_DEFAULTS.dark)).toEqual(keys);
   });
 });
