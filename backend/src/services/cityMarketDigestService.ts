@@ -47,7 +47,8 @@ import emailService, {
   CityMarketDigestCity,
   CityMarketDigestSendOutcome,
 } from './emailService';
-import { getCityMarketDigestConfig, CITY_MARKET_DIGEST_EMAIL_TYPE } from '../config/cityMarketDigest';
+import { getCityMarketDigestConfig } from '../config/cityMarketDigest';
+import { CITY_MARKET_DIGEST_EMAIL_TYPE } from './emailTypes';
 import { cronLogger } from '../utils/logger';
 
 // =============================================================================

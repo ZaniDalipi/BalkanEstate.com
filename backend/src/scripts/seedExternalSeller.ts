@@ -4,6 +4,7 @@ import path from 'path';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import connectDB from '../config/database';
+import { initializeDatabase } from '../utils/initDatabase';
 import User from '../models/User';
 
 const envFile =
@@ -19,7 +20,7 @@ const EMAIL = process.env.EXTERNAL_SELLER_EMAIL || 'external@balkanestateai.com'
 const NAME = 'External Source';
 
 const main = async () => {
-  await connectDB();
+  await connectDB(initializeDatabase);
   let user = await User.findOne({ email: EMAIL });
   if (user) {
     console.log(`✅ External seller already exists (${EMAIL}, _id=${user._id})`);

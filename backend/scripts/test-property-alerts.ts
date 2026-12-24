@@ -14,7 +14,9 @@ dotenv.config();
 
 import mongoose from 'mongoose';
 import connectDB from '../src/config/database';
-import { processNewListingAlerts, processPriceDropAlerts, recordPriceChange } from '../src/jobs/propertyAlertsJob';
+import { initializeDatabase } from '../src/utils/initDatabase';
+import { processNewListingAlerts, processPriceDropAlerts } from '../src/jobs/propertyAlertsJob';
+import { recordPriceChange } from '../src/services/priceHistoryService';
 import SavedSearch from '../src/models/SavedSearch';
 import Favorite from '../src/models/Favorite';
 import Property from '../src/models/Property';
@@ -30,7 +32,7 @@ async function testPropertyAlerts() {
 
   try {
     // Connect to database
-    await connectDB();
+    await connectDB(initializeDatabase);
     log.info('✅ Connected to database\n');
 
     // Get some stats

@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { initializeDatabase } from '../utils/initDatabase';
 import { dbLogger } from '../utils/logger';
 import { encodeId } from '../utils/idObfuscation';
 
@@ -25,7 +24,11 @@ mongoose.set('toObject', {
   },
 });
 
-const connectDB = async (): Promise<void> => {
+/**
+ * Connects to MongoDB. `prepare` runs once connected (indexes, defaults and
+ * migrations: see utils/initDatabase); its failure is logged, never fatal.
+ */
+const connectDB = async (prepare?: () => Promise<void>): Promise<void> => {
   let mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/balkan-estate';
 
   // In development, fall back to in-memory MongoDB if local connection fails
@@ -59,7 +62,7 @@ const connectDB = async (): Promise<void> => {
   }
 
   try {
-    await initializeDatabase();
+    await prepare?.();
   } catch (initError) {
     dbLogger.warn('Database initialization skipped:', initError);
   }

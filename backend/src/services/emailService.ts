@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import { Resend } from 'resend';
 import User, { DEFAULT_EMAIL_PREFERENCES, IEmailPreferences } from '../models/User';
-import { CITY_MARKET_DIGEST_EMAIL_TYPE } from '../config/cityMarketDigest';
+import { CITY_MARKET_DIGEST_EMAIL_TYPE } from './emailTypes';
 import { getPromoTemplate, BRAND_COLORS } from '../templates/emailTemplates';
 import { emailLogger } from '../utils/logger';
 import { getActiveEmailConfig, renderEmailWithSiteSettings, buildCouponCodesHtml, getSiteSettingsForEmail } from '../utils/emailTemplateRenderer';

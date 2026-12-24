@@ -120,5 +120,3 @@ export function getCityMarketDigestConfig(): CityMarketDigestConfig {
 
 export const CITY_MARKET_DIGEST_DEFAULTS: Readonly<CityMarketDigestConfig> = Object.freeze({ ...DEFAULTS });
 
-/** Email-preference key and unsubscribe `type` for this digest. */
-export const CITY_MARKET_DIGEST_EMAIL_TYPE = 'cityMarketUpdates' as const;

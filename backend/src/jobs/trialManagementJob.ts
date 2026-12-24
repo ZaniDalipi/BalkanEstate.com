@@ -1,6 +1,5 @@
 import cron from 'node-cron';
 import { processTrialManagement } from '../services/trialManagementService';
-import { cleanupAllExpiredTokens } from '../services/refreshTokenService';
 import { cronLogger } from '../utils/logger';
 
 /**
@@ -17,7 +16,7 @@ import { cronLogger } from '../utils/logger';
  * Examples: Daily at 9AM, Every 6 hours, Daily at midnight
  */
 
-export const startTrialManagementJob = (): void => {
+export const startTrialManagementJob = (cleanupExpiredTokens: () => Promise<number>): void => {
   // Run daily at 9:00 AM UTC
   cron.schedule('0 9 * * *', async () => {
     cronLogger.info('[Cron Job] Starting trial management process...');
@@ -38,7 +37,7 @@ export const startTrialManagementJob = (): void => {
     cronLogger.info('[Cron Job] Cleaning up expired refresh tokens...');
 
     try {
-      const cleanedCount = await cleanupAllExpiredTokens();
+      const cleanedCount = await cleanupExpiredTokens();
       cronLogger.info(`[Cron Job] Cleaned up ${cleanedCount} expired refresh tokens`);
     } catch (error) {
       cronLogger.error('[Cron Job] Error cleaning up refresh tokens:', error);
@@ -47,17 +46,4 @@ export const startTrialManagementJob = (): void => {
 
   cronLogger.info('[Cron Job] Trial management job scheduled');
   cronLogger.info('[Cron Job] Token cleanup job scheduled');
-};
-
-// Export for manual execution (useful for testing)
-export const runTrialManagementManually = async (): Promise<void> => {
-  cronLogger.info('[Manual] Running trial management...');
-  const result = await processTrialManagement();
-  cronLogger.info(`[Manual] Result:`, result);
-};
-
-export const runTokenCleanupManually = async (): Promise<void> => {
-  cronLogger.info('[Manual] Running token cleanup...');
-  const cleanedCount = await cleanupAllExpiredTokens();
-  cronLogger.info(`[Manual] Cleaned up ${cleanedCount} tokens`);
 };

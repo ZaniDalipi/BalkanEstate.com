@@ -22,7 +22,8 @@ import {
   deleteListingMedia,
   organizeListingMedia,
 } from '../services/mediaService';
-import { recordPriceChange, processInstantAlertsForProperty, processInstantPriceDropForProperty } from '../jobs/propertyAlertsJob';
+import { notifyListingPublished, notifyPriceChanged } from '../services/listingObservers';
+import { recordPriceChange } from '../services/priceHistoryService';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../config/subscriptionConstants';
 import ArchivedListing from '../models/ArchivedListing';
 import { notifyAdmins } from '../services/adminNotificationService';
@@ -770,7 +771,7 @@ export const createProperty = async (
 
       // Trigger instant alerts for saved searches that match this property
       // Run asynchronously to not block the response
-      processInstantAlertsForProperty(String(property._id)).catch(err => {
+      notifyListingPublished(String(property._id)).catch(err => {
         propertyLogger.error('Error processing instant alerts:', err);
       });
     }
@@ -1039,7 +1040,7 @@ export const updateProperty = async (
 
       // Trigger instant price change alerts for Pro users (favorites + saved searches)
       if (property.price !== previousPrice) {
-        processInstantPriceDropForProperty(String(property._id), property.price, previousPrice).catch(err => {
+        notifyPriceChanged(String(property._id), property.price, previousPrice).catch(err => {
           propertyLogger.error('Error processing instant price change alerts:', err);
         });
       }
@@ -1049,7 +1050,7 @@ export const updateProperty = async (
     // This handles the case when a property is published from 'pending' or 'draft'
     if (previousStatus !== 'active' && property.status === 'active') {
       propertyLogger.info(`📢 Property ${property._id} status changed to active - triggering instant alerts`);
-      processInstantAlertsForProperty(String(property._id)).catch(err => {
+      notifyListingPublished(String(property._id)).catch(err => {
         propertyLogger.error('Error processing instant alerts:', err);
       });
     }

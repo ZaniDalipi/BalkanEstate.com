@@ -3,13 +3,14 @@ import { runScoreBackfill } from '../../jobs/scoreBackfillJob';
 import { removeDuplicateCities } from '../../services/cityDuplicateCleanup';
 import { ensureAllFeaturedCitiesExist } from '../../services/cityMarketDataService';
 import { startAutoMediaMigration } from '../../services/media/autoMigration';
+import { initializeDatabase } from '../../utils/initDatabase';
 import { serverLogger } from '../../utils/logger';
 
 const SCORE_BACKFILL_DELAY_MS = 5000;
 
 /** Connects to MongoDB, then runs the start-up data checks in the background. */
 export const connectDatabase = (): void => {
-  connectDB().then(() => {
+  connectDB(initializeDatabase).then(() => {
     // Seed any cities added to FEATURED_CITIES that aren't yet in the DB.
     // Safe to call every startup — skips cities that already exist.
     // Duplicates first (and the unique index that keeps them out), then seeding.
