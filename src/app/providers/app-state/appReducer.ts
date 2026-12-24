@@ -3,12 +3,11 @@ import type { SliceReducer } from './sliceReducer';
 import { sessionReducer } from './sessionReducer';
 import { dialogsReducer } from './dialogsReducer';
 import { listingsReducer } from './listingsReducer';
-import { comparisonReducer } from './comparisonReducer';
 import { conversationsReducer } from './conversationsReducer';
 import { searchPageReducer } from './searchPageReducer';
 
 const SLICES: readonly SliceReducer[] = [
-  sessionReducer, dialogsReducer, listingsReducer, comparisonReducer, conversationsReducer, searchPageReducer,
+  sessionReducer, dialogsReducer, listingsReducer, conversationsReducer, searchPageReducer,
 ];
 
 /** The app-wide reducer: the first part that owns the action decides; unknown actions change nothing. */

@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/src/app/providers/AppContext';
+import { useIsCompared } from '@/src/features/comparison';
 import { useIsSavedHome } from '@/src/features/saved';
 import { useCardActions } from './card/useCardActions';
 import PropertyCardBody from './card/PropertyCardBody';
@@ -21,14 +21,13 @@ interface PropertyCardProps {
 }
 
 /**
- * A listing card. This thin wrapper reads the app state and hands the memoised body only
+ * A listing card. This thin wrapper reads the saved and compared flags and hands the memoised body only
  * plain values and stable handlers, so toggling one card's favourite does not re-render
  * every card on the page.
  */
 const PropertyCard: React.FC<PropertyCardProps> = ({ property, showToast, showCompareButton, priority, wide }) => {
-  const { state } = useAppContext();
   const isFavorited = useIsSavedHome(property?.id);
-  const isInComparison = state.comparisonList.includes(property?.id || '');
+  const isInComparison = useIsCompared(property?.id);
   const actions = useCardActions(property, showToast);
 
   if (!property || !property.id || property.price === undefined) return <CardPlaceholder />;

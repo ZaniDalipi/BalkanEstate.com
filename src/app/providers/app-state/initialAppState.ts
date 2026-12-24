@@ -43,7 +43,6 @@ export const initialState: AppState = {
   isAuthenticated: false,
   isLoadingUserData: false,
   currentUser: null,
-  comparisonList: [],
   conversations: [],
   activeConversationId: null,
   pendingProperty: null,

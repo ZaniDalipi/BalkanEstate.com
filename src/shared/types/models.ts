@@ -779,7 +779,6 @@ export interface AppState {
     isAuthenticated: boolean;
     isLoadingUserData: boolean;
     currentUser: User | null;
-    comparisonList: string[]; // array of property IDs
     conversations: Conversation[];
     activeConversationId: string | null;
     pendingProperty: Property | null;
@@ -822,9 +821,6 @@ export type AppAction =
     | { type: 'PROPERTIES_ERROR', payload: string }
     | { type: 'USER_DATA_LOADING' }
     | { type: 'USER_DATA_SUCCESS', payload: { conversations: Conversation[] } }
-    | { type: 'ADD_TO_COMPARISON', payload: string }
-    | { type: 'REMOVE_FROM_COMPARISON', payload: string }
-    | { type: 'CLEAR_COMPARISON' }
     | { type: 'SET_AUTH_STATE', payload: { isAuthenticated: boolean, user: User | null } }
     | { type: 'ADD_PROPERTY', payload: Property }
     | { type: 'UPDATE_PROPERTY', payload: Property }

@@ -6,3 +6,5 @@
  */
 export { default as ComparisonBar } from './presentation/components/ComparisonBar';
 export { default as ComparisonModal } from './presentation/components/ComparisonModal';
+export { MAX_COMPARED, isComparisonFull } from './domain/comparedList';
+export { useComparedIds, useIsCompared, useCompareActions, compareActions, comparedIdsNow } from './presentation/hooks/useComparedHomes';

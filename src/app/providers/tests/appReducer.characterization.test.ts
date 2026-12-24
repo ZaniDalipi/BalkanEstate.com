@@ -130,16 +130,8 @@ describe('appReducer: listings (characterization)', () => {
   });
 });
 
-describe('appReducer: comparison (characterization)', () => {
-  it('adds up to five distinct listings, removes and clears', () => {
-    let s = base();
-    for (const id of ['a', 'b', 'a', 'c', 'd', 'e', 'f']) s = appReducer(s, { type: 'ADD_TO_COMPARISON', payload: id });
-    expect(s.comparisonList).toEqual(['a', 'b', 'c', 'd', 'e']);
-    s = appReducer(s, { type: 'REMOVE_FROM_COMPARISON', payload: 'b' });
-    expect(s.comparisonList).toEqual(['a', 'c', 'd', 'e']);
-    expect(appReducer(s, { type: 'CLEAR_COMPARISON' }).comparisonList).toEqual([]);
-  });
-});
+// The comparison list moved out of the app state into the comparison feature;
+// its assertions are in src/features/comparison/tests/comparedList.test.tsx.
 
 describe('appReducer: conversations (characterization)', () => {
   it('adds a conversation once, deletes it and clears the active one', () => {
@@ -201,7 +193,7 @@ describe('appReducer: search page and the rest (characterization)', () => {
   it('starts from the documented defaults', () => {
     expect(initialState).toMatchObject({
       user: null, onboardingComplete: true, isAuthModalOpen: false, authModalView: 'login', properties: [],
-      comparisonList: [], conversations: [], activeConversationId: null, alertDialog: null, isSessionExpiredModalOpen: false,
+      conversations: [], activeConversationId: null, alertDialog: null, isSessionExpiredModalOpen: false,
       searchPageState: { mapBoundsJSON: null, mobileView: 'map', searchMode: 'manual', isAiChatModalOpen: false, isFiltersOpen: false, focusMapOnProperty: null },
     });
   });

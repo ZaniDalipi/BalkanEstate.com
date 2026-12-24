@@ -7,11 +7,11 @@
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { Property } from '@/src/shared/types';
 
 const app = vi.hoisted(() => ({
-  state: { comparisonList: [] as string[], isAuthenticated: true, searchPageState: { filters: { query: '', country: 'any', beds: 2 } } },
+  state: { isAuthenticated: true, searchPageState: { filters: { query: '', country: 'any', beds: 2 } } },
   dispatch: vi.fn(),
   updateSearchPageState: vi.fn(),
 }));
@@ -30,6 +30,7 @@ vi.mock('@/src/features/map', () => ({ rememberOpenedProperty: nav.remember }));
 vi.mock('@/app/navigation/routePreload', () => ({ preloadRoute: vi.fn() }));
 
 import { PropertyCard } from '@/src/features/property-details';
+import { comparedIdsNow, compareActions as compare } from '@/src/features/comparison';
 
 const DAY = 86_400_000;
 const home = (extra: Partial<Property> = {}): Property => ({
@@ -42,10 +43,11 @@ const home = (extra: Partial<Property> = {}): Property => ({
 });
 
 beforeEach(() => {
-  app.state = { comparisonList: [], isAuthenticated: true, searchPageState: { filters: { query: '', country: 'any', beds: 2 } } };
+  app.state = { isAuthenticated: true, searchPageState: { filters: { query: '', country: 'any', beds: 2 } } };
   app.dispatch.mockReset();
   app.updateSearchPageState.mockReset();
   saved.isSaved = false;
+  compare.clear();
   saved.toggle.mockReset();
   nav.navigate.mockReset();
   nav.remember.mockReset();
@@ -164,22 +166,20 @@ describe('what the card does', () => {
     await vi.waitFor(() => expect(showToast).toHaveBeenCalledWith('property:ui.propertyCard.failedToSavePropertyPlease', 'error'));
   });
 
+  // The comparison list moved from the app state into the comparison feature's store:
+  // the same taps, read back from the store instead of the dispatched actions.
   it('adds to and removes from the comparison, up to 5 homes', () => {
     const showToast = vi.fn();
-    const { rerender } = render(<PropertyCard property={home()} showCompareButton showToast={showToast} />);
+    render(<PropertyCard property={home()} showCompareButton showToast={showToast} />);
     fireEvent.click(screen.getByRole('button', { name: 'property:actions.addToCompare' }));
-    expect(app.dispatch).toHaveBeenLastCalledWith({ type: 'ADD_TO_COMPARISON', payload: 'p1' });
+    expect(comparedIdsNow()).toEqual(['p1']);
 
-    app.state = { ...app.state, comparisonList: ['p1'] };
-    rerender(<PropertyCard property={home({ title: 'Sea flat ' })} showCompareButton showToast={showToast} />);
     fireEvent.click(screen.getByRole('button', { name: 'property:actions.removeFromCompare' }));
-    expect(app.dispatch).toHaveBeenLastCalledWith({ type: 'REMOVE_FROM_COMPARISON', payload: 'p1' });
+    expect(comparedIdsNow()).toEqual([]);
 
-    app.state = { ...app.state, comparisonList: ['a', 'b', 'c', 'd', 'e'] };
-    rerender(<PropertyCard property={home({ title: 'Sea flat  ' })} showCompareButton showToast={showToast} />);
-    app.dispatch.mockClear();
+    act(() => { for (const id of ['a', 'b', 'c', 'd', 'e']) compare.add(id); });
     fireEvent.click(screen.getByRole('button', { name: 'property:actions.addToCompare' }));
-    expect(app.dispatch).not.toHaveBeenCalled();
+    expect(comparedIdsNow()).toEqual(['a', 'b', 'c', 'd', 'e']);
     expect(showToast).toHaveBeenCalledWith('property:ui.propertyCard.youCanCompareAMaximum', 'error');
   });
 

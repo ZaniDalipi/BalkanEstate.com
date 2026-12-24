@@ -9,6 +9,7 @@ import { useProperty } from '@/src/features/properties';
 import { SocialShare } from '@/src/components/marketing/SocialShare';
 import { cn } from '@/src/lib/utils';
 import { OpenHouseSection } from '@/src/features/open-houses';
+import { comparedIdsNow, isComparisonFull, useCompareActions, useIsCompared } from '@/src/features/comparison';
 import { GLASS_BUTTON } from '../../story/glassButtons';
 
 const PropertyInquiryModal = lazy(() => import('@/src/features/inquiries/PropertyInquiryModal.lazy'));
@@ -36,7 +37,8 @@ export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursu
   };
 
   const saved = useIsSavedHome(property?.id);
-  const compared = state.comparisonList.includes(listingId);
+  const compared = useIsCompared(listingId);
+  const compare = useCompareActions();
   const requireAuth = () => {
     if (state.isAuthenticated) return true;
     dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
@@ -44,10 +46,10 @@ export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursu
   };
   const onSave = () => property && requireAuth() && void toggleSavedHome(property).catch(() => undefined);
   const onCompare = () => {
-    if (compared) dispatch({ type: 'REMOVE_FROM_COMPARISON', payload: listingId });
-    else if (state.comparisonList.length >= 5)
+    if (compared) compare.remove(listingId);
+    else if (isComparisonFull(comparedIdsNow()))
       dispatch({ type: 'SHOW_ALERT', payload: { type: 'warning', title: t('explorer.compareLimitTitle', 'Comparison limit'), message: t('explorer.compareLimit', 'You can compare up to 5 homes.') } });
-    else dispatch({ type: 'ADD_TO_COMPARISON', payload: listingId });
+    else compare.add(listingId);
   };
 
   return (

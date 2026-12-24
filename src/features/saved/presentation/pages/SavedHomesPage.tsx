@@ -4,7 +4,7 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import { useRealtimeProperties } from '@/src/features/properties';
 import type { Property } from '@/src/shared/types/models';
 import { HeartIcon } from '@/src/shared/icons';
-import { ComparisonBar, ComparisonModal } from '@/src/features/comparison';
+import { ComparisonBar, ComparisonModal, useComparedIds, useCompareActions } from '@/src/features/comparison';
 import Toast from '@/src/shared/components/classic/Toast';
 import { FeaturedAgencies } from '@/src/features/agencies';
 import Footer from '@/src/shared/components/layout/Footer';
@@ -25,7 +25,9 @@ type Tab = 'properties' | 'agents' | 'agencies';
 const SavedPropertiesPage: React.FC = () => {
   const { t } = useTranslation(['property', 'nav', 'agents']);
   const { state, dispatch } = useAppContext();
-  const { comparisonList, properties, isAuthenticated, isLoadingUserData } = state;
+  const { properties, isAuthenticated, isLoadingUserData } = state;
+  const comparisonList = useComparedIds();
+  const compare = useCompareActions();
   const savedHomes = useSavedHomes();
   const people = useSavedPeople(isAuthenticated);
   const [isComparisonModalOpen, setComparisonModalOpen] = useState(false);
@@ -42,7 +44,7 @@ const SavedPropertiesPage: React.FC = () => {
     [comparisonList, properties],
   );
   const exampleProperties = useMemo(() => properties.slice(0, 4), [properties]);
-  const removeFromComparison = (id: string) => dispatch({ type: 'REMOVE_FROM_COMPARISON', payload: id });
+  const removeFromComparison = compare.remove;
 
   const handleViewComparedProperty = (property: Property) => {
     setComparisonModalOpen(false);
@@ -107,7 +109,7 @@ const SavedPropertiesPage: React.FC = () => {
           properties={selectedForComparison}
           onCompareNow={() => setComparisonModalOpen(true)}
           onRemove={removeFromComparison}
-          onClear={() => dispatch({ type: 'CLEAR_COMPARISON' })}
+          onClear={compare.clear}
         />
       )}
 

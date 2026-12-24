@@ -20,6 +20,7 @@ import { formatCityPlace } from '@/shared/geo';
 import SellerAvatar from '@/shared/components/property/SellerAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { comparedIdsNow, isComparisonFull, useCompareActions, useIsCompared } from '@/src/features/comparison';
 
 interface PropertyContactProps {
   property: Property;
@@ -69,14 +70,15 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
     navigate(paths.agencyOf(agencyData), { state: { agency: agencyData } });
   }, [agencyData]);
 
-  const isInComparison = state.comparisonList.includes(property.id);
+  const isInComparison = useIsCompared(property.id);
+  const compare = useCompareActions();
   const currentUser = state.currentUser || state.user;
 
   const handleCompare = () => {
     if (isInComparison) {
-      dispatch({ type: 'REMOVE_FROM_COMPARISON', payload: property.id });
+      compare.remove(property.id);
     } else {
-      if (state.comparisonList.length >= 5) {
+      if (isComparisonFull(comparedIdsNow())) {
         dispatch({
           type: 'SHOW_ALERT',
           payload: {
@@ -87,7 +89,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
         });
         return;
       }
-      dispatch({ type: 'ADD_TO_COMPARISON', payload: property.id });
+      compare.add(property.id);
     }
   };
 
