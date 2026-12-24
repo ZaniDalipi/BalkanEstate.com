@@ -1,62 +1,9 @@
 import { useState, useEffect } from 'react';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getSiteContent, saveSiteContent, deleteSiteContent, setSiteContentActive } from '../../data/siteContentApi';
 import { validateYouTubeUrl } from '@/src/shared/utils/validation';
 import { messageOf } from '../../domain/errorMessage';
-
-export interface Step {
-  stepNumber: number;
-  title: string;
-  description: string;
-  icon?: string;
-  duration?: string;
-  tips?: string[];
-}
-
-export interface FAQ {
-  question: string;
-  answer: string;
-  order: number;
-}
-
-export interface SiteContent {
-  id: string;
-  key: string;
-  type: 'video' | 'image';
-  contentType: 'video' | 'guide' | 'faq' | 'feature';
-  url: string;
-  title: string;
-  description?: string;
-  section: string;
-  subsection?: string;
-  category?: string;
-  order: number;
-  isActive: boolean;
-  steps?: Step[];
-  faqs?: FAQ[];
-  features?: string[];
-  estimatedTime?: string;
-  difficulty?: 'easy' | 'medium' | 'advanced';
-  tags?: string[];
-  createdAt: string;
-}
-
-export interface HowItWorksFormData {
-  key: string;
-  type: 'video' | 'image';
-  contentType: 'video' | 'guide' | 'faq' | 'feature';
-  url: string;
-  title: string;
-  description: string;
-  subsection: string;
-  category: string;
-  order: number;
-  steps: Step[];
-  faqs: FAQ[];
-  features: string[];
-  estimatedTime: string;
-  difficulty: 'easy' | 'medium' | 'advanced';
-  tags: string[];
-}
+import type { Step, FAQ, SiteContent, HowItWorksFormData } from '../../domain/siteContent';
+export type { Step, FAQ, SiteContent, HowItWorksFormData } from '../../domain/siteContent';
 
 export const SUBSECTIONS = [
   { id: 'getting-started', label: 'Getting Started' },
@@ -173,9 +120,7 @@ export function useHowItWorksManager() {
 
   const fetchContent = async () => {
     try {
-      const data = await apiRequest<SiteContent[]>('/admin/site-content', {
-        requiresAuth: true,
-      });
+      const data = await getSiteContent();
       setContent(data.filter((item: SiteContent) => item.section === 'how-it-works'));
       setError(null);
     } catch (err) {
@@ -203,9 +148,6 @@ export function useHowItWorksManager() {
     }
 
     try {
-      const endpoint = editingItem
-        ? `/admin/site-content/${editingItem.id}`
-        : '/admin/site-content';
 
       // For guides, we don't need URL; set a placeholder
       // For videos, auto-convert YouTube URLs to embed format
@@ -217,11 +159,7 @@ export function useHowItWorksManager() {
           : convertToYouTubeEmbedUrl(formData.url),
       };
 
-      await apiRequest(endpoint, {
-        method: editingItem ? 'PATCH' : 'POST',
-        body: submitData,
-        requiresAuth: true,
-      });
+      await saveSiteContent(editingItem?.id, submitData);
 
       setShowModal(false);
       setEditingItem(null);
@@ -257,10 +195,7 @@ export function useHowItWorksManager() {
     if (!confirm('Are you sure you want to delete this content?')) return;
 
     try {
-      await apiRequest(`/admin/site-content/${id}`, {
-        method: 'DELETE',
-        requiresAuth: true,
-      });
+      await deleteSiteContent(id);
       fetchContent();
     } catch (err) {
       setError(messageOf(err));
@@ -269,11 +204,7 @@ export function useHowItWorksManager() {
 
   const handleToggleActive = async (item: SiteContent) => {
     try {
-      await apiRequest(`/admin/site-content/${item.id}`, {
-        method: 'PATCH',
-        body: { isActive: !item.isActive },
-        requiresAuth: true,
-      });
+      await setSiteContentActive(item.id, !item.isActive);
       fetchContent();
     } catch (err) {
       setError(messageOf(err));

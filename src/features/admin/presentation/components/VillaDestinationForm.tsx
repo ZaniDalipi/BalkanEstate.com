@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
-import { uploadRequest } from '@/src/infrastructure/api/httpClient';
+import { uploadVillaDestinationImage } from '../../data/villaDestinationAdminApi';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/config/seededCityImages';
 import { validateVillaDestination } from '@/src/shared/utils/validation';
@@ -170,10 +170,7 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
         try {
             const form = new FormData();
             form.append('image', file);
-            const data = await uploadRequest<{ url: string; publicId: string }>(
-                '/admin/villa-destinations/upload-image',
-                form,
-            );
+            const data = await uploadVillaDestinationImage(form);
             // Their own picture now, so any inherited credit goes with the
             // photo it belonged to.
             set({ imageUrl: data.url, imagePublicId: data.publicId, imageCredit: '', imageCreditUrl: '' });

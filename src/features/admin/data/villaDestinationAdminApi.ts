@@ -1,5 +1,5 @@
 /** Admin › Villa destinations (the home-page corridor). */
-import { apiRequest } from '@/src/infrastructure/api';
+import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
 
 export interface AdminVillaDestination {
   _id: string;
@@ -45,3 +45,7 @@ export const importDefaultVillaDestinations = async (): Promise<{
   imported: number;
   skipped: number;
 }> => apiRequest('/admin/villa-destinations/import-defaults', { method: 'POST', requiresAuth: true });
+
+/** Upload a destination photo; returns where it is stored. */
+export const uploadVillaDestinationImage = (form: FormData) =>
+  uploadRequest<{ url: string; publicId: string }>('/admin/villa-destinations/upload-image', form);

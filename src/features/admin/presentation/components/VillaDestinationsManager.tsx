@@ -1,11 +1,10 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { uploadRequest } from '@/src/infrastructure/api/httpClient';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { villaDestinationKeys } from '@/src/shared/query/queryKeys';
 import { validateVillaDestination } from '@/src/shared/utils/validation';
-import { getAdminVillaDestinations, createVillaDestination, updateVillaDestination, deleteVillaDestination, importDefaultVillaDestinations, type AdminVillaDestination } from '../../data/villaDestinationAdminApi';
+import { getAdminVillaDestinations, createVillaDestination, updateVillaDestination, deleteVillaDestination, importDefaultVillaDestinations, uploadVillaDestinationImage, type AdminVillaDestination } from '../../data/villaDestinationAdminApi';
 import VillaDestinationForm, { type DestinationDraft, emptyDraft } from './VillaDestinationForm';
 import { VILLA_DESTINATIONS } from '@/src/features/home';
 
@@ -217,10 +216,7 @@ const VillaDestinationsManager: React.FC = () => {
             // that fails, and waits for the CSRF cookie before posting. Doing
             // it by hand meant an admin whose token had aged out saw a plain
             // "Photo upload failed" and had to reload to recover.
-            const data = await uploadRequest<{ url: string; publicId: string }>(
-                '/admin/villa-destinations/upload-image',
-                form,
-            );
+            const data = await uploadVillaDestinationImage(form);
             await updateVillaDestination(row._id, { imageUrl: data.url, imagePublicId: data.publicId });
             // Paint the new photo before the refetch returns; the invalidate
             // right after replaces it with whatever the database stored.

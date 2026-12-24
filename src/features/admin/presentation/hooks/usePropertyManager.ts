@@ -1,79 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getAdminPropertyPage, updateAdminProperty, deleteAdminProperty } from '../../data/propertyAdminApi';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
-
-export interface PropertyImage {
-  url: string;
-  publicId?: string;
-  tag?: string;
-}
-
-export interface Property {
-  _id: string;
-  title: string;
-  price: number;
-  priceType: string;
-  status: 'active' | 'pending' | 'sold';
-  address: string;
-  city: string;
-  country: string;
-  propertyType: string;
-  lat?: number;
-  lng?: number;
-  beds?: number;
-  bedrooms?: number;
-  baths?: number;
-  bathrooms?: number;
-  sqft?: number;
-  area?: number;
-  livingRooms?: number;
-  yearBuilt?: number;
-  constructionStatus?: string;
-  expectedCompletionYear?: number | null;
-  parking?: number;
-  description?: string;
-  isPromoted?: boolean;
-  /** Set while promoted ("standard" when promoted from the admin table). */
-  promotionTier?: string;
-  views?: number;
-  imageUrl?: string;
-  images?: PropertyImage[];
-  sellerId: {
-    _id: string;
-    name: string;
-    email: string;
-    role: string;
-    avatarUrl?: string;
-    /** Their generated character, shown when there is no uploaded photo. */
-    avatarOptions?: string;
-    gender?: 'male' | 'female' | 'other';
-  };
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface PropertyEditForm {
-  title: string;
-  price: number;
-  status: 'active' | 'pending' | 'sold';
-  address: string;
-  city: string;
-  country: string;
-  beds: number;
-  baths: number;
-  livingRooms: number;
-  sqft: number;
-  yearBuilt: number;
-  parking: number;
-  propertyType: string;
-  description: string;
-  isPromoted: boolean;
-  /** Map pin — drives the listing page map and the search map. */
-  lat: number;
-  lng: number;
-}
+import type { Property, PropertyEditForm } from '../../domain/adminProperty';
+export type { PropertyImage, Property, PropertyEditForm } from '../../domain/adminProperty';
 
 // Helper function to get the best available image URL
 export const getPropertyImage = (property: Property): string | null => {
@@ -164,9 +95,7 @@ export function usePropertyManager() {
         ...(searchQuery && { search: searchQuery }),
       });
 
-      const data = await apiRequest<{ properties?: Property[]; pagination?: { totalPages?: number; totalItems?: number } }>(`/admin/properties?${params}`, {
-        requiresAuth: true,
-      });
+      const data = await getAdminPropertyPage(params);
       setProperties(data.properties || []);
       setTotalPages(data.pagination?.totalPages || 1);
       setTotalProperties(data.pagination?.totalItems || 0);
@@ -235,11 +164,7 @@ export function usePropertyManager() {
       const { price: _price, lat, lng, ...rest } = editForm;
       const updateData = hasValidPin ? { ...rest, lat, lng } : rest;
 
-      await apiRequest(`/admin/properties/${editingProperty._id}`, {
-        method: 'PATCH',
-        body: updateData,
-        requiresAuth: true,
-      });
+      await updateAdminProperty(editingProperty._id, updateData);
 
       // Update local state instead of refetching entire list
       setProperties(prev => prev.map(p =>
@@ -258,11 +183,7 @@ export function usePropertyManager() {
   const handleTogglePromoted = async (property: Property) => {
     const promoting = !property.isPromoted;
     try {
-      await apiRequest(`/admin/properties/${property._id}`, {
-        method: 'PATCH',
-        body: { isPromoted: promoting },
-        requiresAuth: true,
-      });
+      await updateAdminProperty(property._id, { isPromoted: promoting });
 
       const now = new Date();
       const promotionEndDate = promoting
@@ -299,10 +220,7 @@ export function usePropertyManager() {
     if (!confirmed) return;
 
     try {
-      await apiRequest(`/admin/properties/${propertyId}`, {
-        method: 'DELETE',
-        requiresAuth: true,
-      });
+      await deleteAdminProperty(propertyId);
 
       // Update local state instead of refetching entire list
       setProperties(prev => prev.filter(p => p._id !== propertyId));

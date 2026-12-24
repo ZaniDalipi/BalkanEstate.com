@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { apiRequest, uploadRequest } from '@/src/infrastructure/api';
+import { getAdBanners, uploadAdBannerImage, saveAdBanner, deleteAdBanner, setAdBannerActive } from '../../data/adBannerAdminApi';
 import type { AdBannerAdmin, AdPage, AdPlacement } from '@/src/features/promo';
 import { messageOf } from '../../domain/errorMessage';
 
@@ -90,9 +90,7 @@ export function useAdBannerManager() {
 
   const fetchBanners = async () => {
     try {
-      const data = await apiRequest<{ banners: AdBannerAdmin[] }>('/admin/promo-slots', {
-        requiresAuth: true,
-      });
+      const data = await getAdBanners<AdBannerAdmin>();
       setBanners(data.banners || []);
       setError(null);
     } catch (err) {
@@ -115,10 +113,7 @@ export function useAdBannerManager() {
     try {
       const fd = new FormData();
       fd.append('image', file);
-      const response = await uploadRequest<{ url: string; publicId: string }>(
-        '/admin/promo-slots/upload-image',
-        fd
-      );
+      const response = await uploadAdBannerImage(fd);
       setFormData((prev) => ({ ...prev, imageUrl: response.url, imagePublicId: response.publicId }));
     } catch (err) {
       setError(messageOf(err));
@@ -160,13 +155,7 @@ export function useAdBannerManager() {
         endDate: formData.endDate || undefined,
         order: formData.order,
       };
-
-      const endpoint = editingItem ? `/admin/promo-slots/${editingItem.id}` : '/admin/promo-slots';
-      await apiRequest(endpoint, {
-        method: editingItem ? 'PATCH' : 'POST',
-        body: payload,
-        requiresAuth: true,
-      });
+      await saveAdBanner(editingItem?.id, payload);
 
       setShowModal(false);
       setEditingItem(null);
@@ -182,7 +171,7 @@ export function useAdBannerManager() {
   const handleDelete = async (id: string) => {
     if (!confirm('Delete this ad banner? This cannot be undone.')) return;
     try {
-      await apiRequest(`/admin/promo-slots/${id}`, { method: 'DELETE', requiresAuth: true });
+      await deleteAdBanner(id);
       fetchBanners();
     } catch (err) {
       setError(messageOf(err));
@@ -191,11 +180,7 @@ export function useAdBannerManager() {
 
   const handleToggleActive = async (item: AdBannerAdmin) => {
     try {
-      await apiRequest(`/admin/promo-slots/${item.id}`, {
-        method: 'PATCH',
-        body: { isActive: !item.isActive },
-        requiresAuth: true,
-      });
+      await setAdBannerActive(item.id, !item.isActive);
       fetchBanners();
     } catch (err) {
       setError(messageOf(err));

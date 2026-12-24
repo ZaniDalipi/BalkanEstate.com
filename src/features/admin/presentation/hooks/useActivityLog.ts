@@ -1,64 +1,8 @@
 import { useState, useEffect } from 'react';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getActivityLog, getActivityDashboard, getActivityHeatmap, getRecentSubscriptions } from '../../data/activityLogApi';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
-
-export interface ActivityItem {
-  _id: string;
-  eventType: string;
-  category: string;
-  action: string;
-  label?: string;
-  value?: number;
-  pagePath?: string;
-  pageTitle?: string;
-  targetType?: string;
-  targetId?: string;
-  userId?: {
-    _id: string;
-    name: string;
-    email: string;
-    role: string;
-  };
-  deviceType?: string;
-  browser?: string;
-  country?: string;
-  ipAddress?: string;
-  timestamp: string;
-}
-
-export interface DashboardStats {
-  subscriptionClicks: { value: number; change: string };
-  subscriptionCompletions: { value: number; change: string };
-  conversionRate: { value: string; change: string };
-  pageViews: { value: number; change: string };
-  newUsers: { value: number; change: string };
-  newProperties: number;
-  newInquiries: number;
-}
-
-export interface HeatmapData {
-  pageViews: Array<{ path: string; views: number; uniqueVisitors: number }>;
-  buttonClicks: Array<{ button: string; page: string; clicks: number }>;
-  userFlows: Array<{ flow: string; count: number }>;
-  deviceBreakdown: Record<string, number>;
-  subscriptionFunnel: {
-    pricingPageViews: number;
-    subscribeButtonClicks: number;
-    modalOpened: number;
-    checkoutStarted: number;
-    completed: number;
-  };
-}
-
-export interface SubscriptionEvent {
-  _id: string;
-  eventType: string;
-  userId?: { name: string; email: string };
-  productId?: string;
-  amount?: number;
-  currency?: string;
-  eventDate: string;
-}
+import type { ActivityItem, DashboardStats, HeatmapData, SubscriptionEvent } from '../../domain/activityLog';
+export type { ActivityItem, DashboardStats, HeatmapData, SubscriptionEvent } from '../../domain/activityLog';
 
 export const filterOptions = [
   { value: 'all', label: 'All Activities' },
@@ -94,10 +38,7 @@ export function useActivityLog() {
   const fetchActivities = async () => {
     setIsLoading(true);
     try {
-      const data = await apiRequest<{ activities?: ActivityItem[]; pagination?: { totalPages?: number } }>(
-        `/analytics/activity-log?page=${currentPage}&category=${filter}&dateRange=${dateRange}`,
-        { requiresAuth: true }
-      );
+      const data = await getActivityLog(currentPage, filter, dateRange);
       setActivities(data.activities || []);
       setTotalPages(data.pagination?.totalPages || 1);
     } catch {
@@ -110,10 +51,7 @@ export function useActivityLog() {
   const fetchDashboardStats = async () => {
     setIsLoading(true);
     try {
-      const data = await apiRequest<{ summary?: DashboardStats }>(
-        `/analytics/dashboard?dateRange=${dateRange}`,
-        { requiresAuth: true }
-      );
+      const data = await getActivityDashboard(dateRange);
       setDashboardStats(data.summary || null);
     } catch {
       setDashboardStats(null);
@@ -125,10 +63,7 @@ export function useActivityLog() {
   const fetchHeatmapData = async () => {
     setIsLoading(true);
     try {
-      const data = await apiRequest<HeatmapData | null>(
-        `/analytics/heatmap?dateRange=${dateRange}`,
-        { requiresAuth: true }
-      );
+      const data = await getActivityHeatmap(dateRange);
       setHeatmapData(data || null);
     } catch {
       setHeatmapData(null);
@@ -139,10 +74,7 @@ export function useActivityLog() {
 
   const fetchRecentSubscriptions = async () => {
     try {
-      const data = await apiRequest<{ events?: SubscriptionEvent[] }>(
-        `/analytics/subscriptions/recent?limit=5`,
-        { requiresAuth: true }
-      );
+      const data = await getRecentSubscriptions();
       setRecentSubscriptions(data.events || []);
     } catch {
       setRecentSubscriptions([]);

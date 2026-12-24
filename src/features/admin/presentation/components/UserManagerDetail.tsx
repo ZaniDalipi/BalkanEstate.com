@@ -7,7 +7,7 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { User, UserEditForm } from '../hooks/useUserManager';
-import { apiRequest } from '@/src/infrastructure/api';
+import { manageUserSubscription } from '../../data/userAdminApi';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { approveLicense, rejectLicense } from '../../data/licenseAdminApi';
 import { useUpdateUserListingCounter, useUpdateUserListingLimit } from '../hooks/admin-data/useUserListingAdmin';
@@ -731,16 +731,12 @@ function SubscriptionEditPanel({ editingUser }: { editingUser: User }) {
     setSaving(true);
     setResult(null);
     try {
-      await apiRequest(`/admin/subscriptions/manage/${editingUser._id}`, {
-        method: 'PATCH',
-        body: {
-          isSubscribed: true,
-          subscriptionPlan: plan,
-          subscriptionStartedAt: startDate || new Date().toISOString(),
-          subscriptionExpiresAt: new Date(expiresDate + 'T23:59:59.999Z').toISOString(),
-          reason: 'Admin manual activation',
-        },
-        requiresAuth: true,
+      await manageUserSubscription(editingUser._id, {
+        isSubscribed: true,
+        subscriptionPlan: plan,
+        subscriptionStartedAt: startDate || new Date().toISOString(),
+        subscriptionExpiresAt: new Date(expiresDate + 'T23:59:59.999Z').toISOString(),
+        reason: 'Admin manual activation',
       });
       setIsSubscribed(true);
       setResult({ type: 'success', msg: 'Subscription activated successfully' });
@@ -755,13 +751,9 @@ function SubscriptionEditPanel({ editingUser }: { editingUser: User }) {
     setSaving(true);
     setResult(null);
     try {
-      await apiRequest(`/admin/subscriptions/manage/${editingUser._id}`, {
-        method: 'PATCH',
-        body: {
-          isSubscribed: false,
-          reason: 'Admin manual deactivation',
-        },
-        requiresAuth: true,
+      await manageUserSubscription(editingUser._id, {
+        isSubscribed: false,
+        reason: 'Admin manual deactivation',
       });
       setIsSubscribed(false);
       setResult({ type: 'success', msg: 'Subscription deactivated successfully' });
@@ -780,15 +772,11 @@ function SubscriptionEditPanel({ editingUser }: { editingUser: User }) {
     setSaving(true);
     setResult(null);
     try {
-      await apiRequest(`/admin/subscriptions/manage/${editingUser._id}`, {
-        method: 'PATCH',
-        body: {
-          ...(plan && { subscriptionPlan: plan }),
-          ...(startDate && { subscriptionStartedAt: startDate }),
-          subscriptionExpiresAt: new Date(expiresDate + 'T23:59:59.999Z').toISOString(),
-          reason: 'Admin date update',
-        },
-        requiresAuth: true,
+      await manageUserSubscription(editingUser._id, {
+        ...(plan && { subscriptionPlan: plan }),
+        ...(startDate && { subscriptionStartedAt: startDate }),
+        subscriptionExpiresAt: new Date(expiresDate + 'T23:59:59.999Z').toISOString(),
+        reason: 'Admin date update',
       });
       setResult({ type: 'success', msg: 'Subscription updated successfully' });
     } catch (e) {

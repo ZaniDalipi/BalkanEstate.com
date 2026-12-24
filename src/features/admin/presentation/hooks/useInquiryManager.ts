@@ -1,63 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getInquiryPage, getInquiryStats, updateInquiry, deleteInquiry, setInquiriesStatus } from '../../data/inquiryAdminApi';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
-
-export interface Inquiry {
-  _id: string;
-  type: 'property' | 'agent' | 'area_search';
-  status: 'new' | 'read' | 'replied' | 'archived';
-  buyerName: string;
-  buyerEmail: string;
-  buyerPhone?: string;
-  recipientId?: {
-    _id: string;
-    name: string;
-    email: string;
-    role: string;
-    avatarUrl?: string;
-    /** Their generated character, shown when there is no uploaded photo. */
-    avatarOptions?: string;
-    gender?: 'male' | 'female' | 'other';
-  };
-  recipientName: string;
-  recipientEmail: string;
-  propertyId?: {
-    _id: string;
-    title: string;
-    images?: string[];
-    price: number;
-    city: string;
-    country: string;
-  };
-  propertyTitle?: string;
-  message: string;
-  location?: string;
-  propertyType?: string;
-  budget?: number;
-  adminNotes?: string;
-  createdAt: string;
-  readAt?: string;
-  repliedAt?: string;
-}
-
-export interface InquiryStats {
-  overview: {
-    totalInquiries: number;
-    newInquiries: number;
-    todayInquiries: number;
-    weekInquiries: number;
-  };
-  byType: Record<string, number>;
-  byStatus: Record<string, number>;
-  topAgents: Array<{
-    _id: string;
-    count: number;
-    name: string;
-    email: string;
-    avatarUrl?: string;
-  }>;
-}
+import type { Inquiry, InquiryStats } from '../../domain/adminInquiry';
+export type { Inquiry, InquiryStats } from '../../domain/adminInquiry';
 
 export function useInquiryManager() {
   const { confirm } = useConfirmation();
@@ -97,9 +43,7 @@ export function useInquiryManager() {
         ...(searchQuery && { search: searchQuery }),
       });
 
-      const data = await apiRequest<{ inquiries?: Inquiry[]; pagination?: { totalPages?: number; totalItems?: number } }>(`/admin/inquiries?${params}`, {
-        requiresAuth: true,
-      });
+      const data = await getInquiryPage(params);
       setInquiries(data.inquiries || []);
       setTotalPages(data.pagination?.totalPages || 1);
       setTotalInquiries(data.pagination?.totalItems || 0);
@@ -112,9 +56,7 @@ export function useInquiryManager() {
 
   const fetchStats = async () => {
     try {
-      const data = await apiRequest<InquiryStats>(`/admin/inquiries/stats`, {
-        requiresAuth: true,
-      });
+      const data = await getInquiryStats();
       setStats(data);
     } catch {
       // Stats are optional
@@ -141,11 +83,7 @@ export function useInquiryManager() {
 
   const updateInquiryStatus = async (id: string, status: string) => {
     try {
-      await apiRequest(`/admin/inquiries/${id}`, {
-        method: 'PATCH',
-        body: { status },
-        requiresAuth: true,
-      });
+      await updateInquiry(id, { status });
 
       await fetchInquiries();
       await fetchStats();
@@ -161,11 +99,7 @@ export function useInquiryManager() {
     if (!selectedInquiry) return;
 
     try {
-      await apiRequest(`/admin/inquiries/${selectedInquiry._id}`, {
-        method: 'PATCH',
-        body: { adminNotes },
-        requiresAuth: true,
-      });
+      await updateInquiry(selectedInquiry._id, { adminNotes });
 
       await fetchInquiries();
       setSuccessMessage('Notes saved successfully');
@@ -187,10 +121,7 @@ export function useInquiryManager() {
     if (!confirmed) return;
 
     try {
-      await apiRequest(`/admin/inquiries/${id}`, {
-        method: 'DELETE',
-        requiresAuth: true,
-      });
+      await deleteInquiry(id);
 
       await fetchInquiries();
       await fetchStats();
@@ -207,11 +138,7 @@ export function useInquiryManager() {
     if (selectedIds.length === 0) return;
 
     try {
-      const data = await apiRequest<{ message: string }>(`/admin/inquiries/bulk-status`, {
-        method: 'PATCH',
-        body: { inquiryIds: selectedIds, status },
-        requiresAuth: true,
-      });
+      const data = await setInquiriesStatus(selectedIds, status);
 
       await fetchInquiries();
       await fetchStats();

@@ -22,3 +22,11 @@ export const deactivateAgencySubscription = async (
     requiresAuth: true,
   });
 };
+
+/** Override an agency's listing limit by hand. */
+export const setAgencyListingLimit = (agencyId: string, listingsLimit: number) =>
+  apiRequest<{ message?: string }>(`/admin/agencies/${agencyId}/listing-limit`, {
+    method: 'PATCH',
+    body: { listingsLimit, reason: 'Admin manual override' },
+    requiresAuth: true,
+  });

@@ -1,7 +1,7 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getAdminBusinessListings, deleteAdminBusinessListing } from '../../data/businessListingAdminApi';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { TrashIcon, MagnifyingGlassIcon, ChevronLeftIcon, ChevronRightIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -36,9 +36,7 @@ const BusinessListingManager: React.FC = () => {
         limit: '15',
         ...(search && { search }),
       });
-      const data = await apiRequest<{ listings?: AdminBusinessListing[]; total?: number; totalPages?: number }>(`/admin/business-listings?${params}`, {
-        requiresAuth: true,
-      });
+      const data = await getAdminBusinessListings<AdminBusinessListing>(params);
       setListings(data.listings || []);
       setTotal(data.total || 0);
       setTotalPages(data.totalPages || 1);
@@ -72,10 +70,7 @@ const BusinessListingManager: React.FC = () => {
     if (!confirmed) return;
 
     try {
-      await apiRequest(`/admin/business-listings/${listing._id || listing.id}`, {
-        method: 'DELETE',
-        requiresAuth: true,
-      });
+      await deleteAdminBusinessListing(listing._id || listing.id);
       setListings(prev => prev.filter(l => (l._id || l.id) !== (listing._id || listing.id)));
       setTotal(prev => prev - 1);
       setSuccessMessage(`"${listing.name}" deleted successfully`);

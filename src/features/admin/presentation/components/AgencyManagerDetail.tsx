@@ -5,7 +5,7 @@ import { XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { Agency } from '@/types';
 import { AgencyEditForm } from '../hooks/useAgencyManager';
-import { apiRequest } from '@/src/infrastructure/api';
+import { setAgencyListingLimit } from '../../data/agencySubscriptionAdminApi';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { AgencyAllowanceCard } from './residences/AgencyAllowanceCard';
 import { messageOf } from '../../domain/errorMessage';
@@ -654,11 +654,7 @@ function AgencyListingLimitOverride({ agency }: { agency: Agency }) {
     setErr('');
     setResult('');
     try {
-      const res = await apiRequest<{ message?: string }>(`/admin/agencies/${agency._id}/listing-limit`, {
-        method: 'PATCH',
-        body: { listingsLimit: val, reason: 'Admin manual override' },
-        requiresAuth: true,
-      });
+      const res = await setAgencyListingLimit(agency._id, val);
       setSaved(true);
       setResult(res.message || '');
       setTimeout(() => { setSaved(false); setResult(''); }, 4000);

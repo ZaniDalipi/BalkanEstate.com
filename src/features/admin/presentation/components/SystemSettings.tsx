@@ -1,53 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getSystemSettings, verifyPassword, saveSystemSettings, resetSystemSettings } from '../../data/systemSettingsApi';
 import { ArrowPathIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AdminAlertEmailsCard } from './settings/AdminAlertEmailsCard';
+import type { SystemSettingsData } from '../../domain/systemSettings';
 
 interface SettingsSection {
   id: string;
   title: string;
   description: string;
   icon: React.ReactNode;
-}
-
-interface SystemSettingsData {
-  // General
-  siteName: string;
-  siteDescription: string;
-  contactEmail: string;
-  supportEmail: string;
-  timezone: string;
-  dateFormat: string;
-  currency: string;
-  // Email
-  smtpHost: string;
-  smtpPort: string;
-  smtpSecure: boolean;
-  emailFromName: string;
-  emailFromAddress: string;
-  // Security
-  requireEmailVerification: boolean;
-  requireAgentVerification: boolean;
-  sessionTimeout: number;
-  maxLoginAttempts: number;
-  enableTwoFactor: boolean;
-  adminVPNRequired: boolean;
-  // Notifications
-  notifyNewUser: boolean;
-  notifyNewProperty: boolean;
-  notifyNewInquiry: boolean;
-  notifyAgentVerification: boolean;
-  dailyDigest: boolean;
-  weeklyReport: boolean;
-  // Pricing
-  defaultCurrency: string;
-  enableDiscounts: boolean;
-  enablePromotions: boolean;
-  maxDiscountPercent: number;
-  minListingPrice: number;
 }
 
 const DEFAULT_SETTINGS: SystemSettingsData = {
@@ -101,9 +65,7 @@ const SystemSettings: React.FC = () => {
   const fetchSettings = async () => {
     setIsLoading(true);
     try {
-      const data = await apiRequest<{ settings: SystemSettingsData }>('/admin/system-settings', {
-        requiresAuth: true,
-      });
+      const data = await getSystemSettings();
       if (data.settings) {
         setSettings((prev) => ({ ...prev, ...data.settings }));
       }
@@ -137,11 +99,7 @@ const SystemSettings: React.FC = () => {
 
     try {
       // Verify password with the server
-      await apiRequest('/auth/verify-password', {
-        method: 'POST',
-        body: { password },
-        requiresAuth: true,
-      });
+      await verifyPassword(password);
 
       setShowPasswordModal(false);
       setPassword('');
@@ -163,11 +121,7 @@ const SystemSettings: React.FC = () => {
     setSaveMessage(null);
 
     try {
-      await apiRequest('/admin/system-settings', {
-        method: 'PATCH',
-        body: settings,
-        requiresAuth: true,
-      });
+      await saveSystemSettings(settings);
       setSaveMessage({ type: 'success', text: t('admin:settings.savedSuccess') });
       setTimeout(() => setSaveMessage(null), 5000);
     } catch {
@@ -180,10 +134,7 @@ const SystemSettings: React.FC = () => {
 
   const executeReset = async () => {
     try {
-      const data = await apiRequest<{ settings: SystemSettingsData }>('/admin/system-settings/reset', {
-        method: 'POST',
-        requiresAuth: true,
-      });
+      const data = await resetSystemSettings();
       if (data.settings) {
         setSettings((prev) => ({ ...prev, ...data.settings }));
       }

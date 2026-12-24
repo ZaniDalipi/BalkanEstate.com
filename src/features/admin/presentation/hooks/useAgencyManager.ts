@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Agency } from '@/types';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getAdminAgencyPage, updateAdminAgency, deleteAdminAgency } from '../../data/agencyAdminApi';
 import { activateAgencySubscription, deactivateAgencySubscription } from '../../data/agencySubscriptionAdminApi';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 
@@ -108,9 +108,7 @@ export function useAgencyManager() {
         limit: '20',
       });
 
-      const data = await apiRequest<{ agencies?: Agency[]; pagination?: { totalPages?: number; totalItems?: number } }>(`/admin/agencies?${params}`, {
-        requiresAuth: true,
-      });
+      const data = await getAdminAgencyPage(params);
       setAgencies(data.agencies || []);
       setTotalPages(data.pagination?.totalPages || 1);
       setTotalAgencies(data.pagination?.totalItems || 0);
@@ -182,11 +180,7 @@ export function useAgencyManager() {
         certifications: editForm.certifications.filter(s => s),
       };
 
-      await apiRequest(`/admin/agencies/${editingAgency._id}`, {
-        method: 'PATCH',
-        body: sanitizedForm,
-        requiresAuth: true,
-      });
+      await updateAdminAgency(editingAgency._id, sanitizedForm);
 
       await fetchAgencies();
       setIsEditModalOpen(false);
@@ -210,10 +204,7 @@ export function useAgencyManager() {
     if (!confirmed) return;
 
     try {
-      await apiRequest(`/admin/agencies/${agencyId}`, {
-        method: 'DELETE',
-        requiresAuth: true,
-      });
+      await deleteAdminAgency(agencyId);
 
       await fetchAgencies();
       setSuccessMessage('Agency deleted successfully');

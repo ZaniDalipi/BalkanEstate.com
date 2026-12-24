@@ -6,48 +6,9 @@ import {
   XMarkIcon,
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { apiRequest } from '@/src/infrastructure/api';
+import { getAgentRequestPage, getAgentRequestStats, updateAgentRequest } from '../../data/agentRequestAdminApi';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
-
-interface AgentRequest {
-  _id: string;
-  email: string;
-  phone: string;
-  location: string;
-  propertyDescription: string;
-  status: 'pending' | 'assigned' | 'contacted' | 'completed' | 'cancelled';
-  outcome?: 'success' | 'no_response' | 'not_interested' | 'pending';
-  assignedAgents: Array<{
-    _id: string;
-    agentId: string;
-    userId?: {
-      name: string;
-      email: string;
-    };
-  }>;
-  contactedBy?: {
-    _id: string;
-    agentId: string;
-    userId?: {
-      name: string;
-    };
-  };
-  notes?: string;
-  emailsSent: number;
-  completedAt?: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface AgentRequestStats {
-  total: number;
-  byStatus: Record<string, number>;
-  byOutcome: Record<string, number>;
-  successRate: number;
-  avgEmailsSent: number | string;
-  totalEmailsSent: number;
-  topLocations: Array<{ _id: string; count: number }>;
-}
+import type { AgentRequest, AgentRequestStats } from '../../domain/agentRequest';
 
 const AgentRequestManager: React.FC = () => {
   const { t } = useTranslation(['admin']);
@@ -81,7 +42,7 @@ const AgentRequestManager: React.FC = () => {
         ...(filterStatus !== 'all' && { status: filterStatus }),
       });
 
-      const data = await apiRequest<{ agentRequests?: AgentRequest[]; pagination?: { pages?: number } }>(`/agent-requests?${params}`, { requiresAuth: true });
+      const data = await getAgentRequestPage(params);
       setRequests(data.agentRequests || []);
       setTotalPages(data.pagination?.pages || 1);
     } catch {
@@ -93,7 +54,7 @@ const AgentRequestManager: React.FC = () => {
 
   const fetchStats = async () => {
     try {
-      const data = await apiRequest<{ stats: AgentRequestStats | null }>('/agent-requests/stats', { requiresAuth: true });
+      const data = await getAgentRequestStats();
       setStats(data.stats);
     } catch {
       // Error removed
@@ -110,11 +71,7 @@ const AgentRequestManager: React.FC = () => {
 
   const updateRequest = async (requestId: string, updates: { status?: string; outcome?: string; notes?: string }) => {
     try {
-      await apiRequest(`/agent-requests/${requestId}/status`, {
-        method: 'PATCH',
-        body: updates,
-        requiresAuth: true,
-      });
+      await updateAgentRequest(requestId, updates);
 
       setSuccessMessage(t('notifications.updated'));
       setTimeout(() => setSuccessMessage(null), 3000);

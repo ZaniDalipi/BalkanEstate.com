@@ -99,3 +99,7 @@ export const setUserListingLimit = (
       requiresAuth: true,
     }
   );
+
+/** Turn a user's subscription on, off or change its plan and dates by hand. */
+export const manageUserSubscription = (userId: string, body: object) =>
+  apiRequest(`/admin/subscriptions/manage/${userId}`, { method: 'PATCH', body, requiresAuth: true });
