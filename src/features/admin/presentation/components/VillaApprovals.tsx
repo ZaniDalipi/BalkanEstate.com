@@ -3,12 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CheckCircleIcon, XCircleIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import {
-  getVillaApprovals,
-  approveVilla,
-  rejectVilla,
-  type VillaApprovalStatus,
-} from '../../data/adminApi';
+import { getVillaApprovals, approveVilla, rejectVilla, type VillaApprovalStatus } from '../../data/listingApprovalApi';
 import type { VillaRow } from '../../domain/villaApproval';
 
 const TABS: { id: VillaApprovalStatus; labelKey: string; fallback: string }[] = [

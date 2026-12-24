@@ -3,13 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { cityPhotoKeys, cityShowcaseKeys } from '@/src/shared/query/queryKeys';
 import { validateCityPhoto } from '@/src/shared/utils/validation';
-import {
-    getAdminCityPhotos,
-    setCityPhoto,
-    clearCityPhoto,
-    type AdminCityPhoto,
-    type ResolvedCityPhoto,
-} from '../../data/adminApi';
+import { getAdminCityPhotos, setCityPhoto, clearCityPhoto, type AdminCityPhoto, type ResolvedCityPhoto } from '../../data/cityPhotoAdminApi';
 
 /** What a save carries: the place, the picture and an optional credit line. */
 export interface CityPhotoSubmission {

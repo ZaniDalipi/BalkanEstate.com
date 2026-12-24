@@ -5,12 +5,7 @@ import {
   XCircleIcon,
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import {
-  getPendingLicenses,
-  approveLicense,
-  rejectLicense,
-  PendingLicenseAgent,
-} from '../../data/adminApi';
+import { getPendingLicenses, approveLicense, rejectLicense, PendingLicenseAgent } from '../../data/licenseAdminApi';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 

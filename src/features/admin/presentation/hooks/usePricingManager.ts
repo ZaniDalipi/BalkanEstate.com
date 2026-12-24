@@ -8,14 +8,9 @@
  */
 
 import { useState } from 'react';
-import {
-  useProducts,
-  useUpdateProduct,
-  useToggleProductStatus,
-  useToggleProductVisibility,
-  useRefreshAdminData,
-} from './useAdminData';
-import { Product } from '../../data/adminApi';
+import { useProducts, useUpdateProduct, useToggleProductStatus, useToggleProductVisibility } from './admin-data/useProductAdmin';
+import { useRefreshAdminData } from './admin-data/cacheInvalidation';
+import { Product } from '../../data/productAdminApi';
 
 export function usePricingManager() {
   // Reactive data - auto-updates like StateFlow.collectAsState()

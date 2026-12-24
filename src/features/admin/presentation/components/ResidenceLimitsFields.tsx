@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Product } from '../../data/adminApi';
+import type { Product } from '../../data/productAdminApi';
 
 interface ResidenceLimitsFieldsProps {
   product: Product;

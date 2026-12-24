@@ -5,14 +5,7 @@ import { uploadRequest } from '@/src/infrastructure/api/httpClient';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { villaDestinationKeys } from '@/src/shared/query/queryKeys';
 import { validateVillaDestination } from '@/src/shared/utils/validation';
-import {
-    getAdminVillaDestinations,
-    createVillaDestination,
-    updateVillaDestination,
-    deleteVillaDestination,
-    importDefaultVillaDestinations,
-    type AdminVillaDestination,
-} from '../../data/adminApi';
+import { getAdminVillaDestinations, createVillaDestination, updateVillaDestination, deleteVillaDestination, importDefaultVillaDestinations, type AdminVillaDestination } from '../../data/villaDestinationAdminApi';
 import VillaDestinationForm, { type DestinationDraft, emptyDraft } from './VillaDestinationForm';
 import { VILLA_DESTINATIONS } from '@/src/features/home';
 

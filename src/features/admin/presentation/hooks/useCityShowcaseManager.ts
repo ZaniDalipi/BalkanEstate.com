@@ -4,15 +4,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getCountryData } from '@/constants/countries';
 import { cityShowcaseKeys, cityDirectoryKeys } from '@/src/shared/query/queryKeys';
 import { validateCityShowcase } from '@/src/shared/utils/validation';
-import {
-    getAdminCityShowcase,
-    createCityShowcase,
-    updateCityShowcase,
-    deleteCityShowcase,
-    importCitiesIntoShowcase,
-    ensureCityInDirectory,
-    type AdminCityShowcase,
-} from '../../data/adminApi';
+import { getAdminCityShowcase, createCityShowcase, updateCityShowcase, deleteCityShowcase, importCitiesIntoShowcase, type AdminCityShowcase } from '../../data/cityShowcaseAdminApi';
+import { ensureCityInDirectory } from '../../data/cityDirectoryApi';
 import type { CityShowcaseDraft } from '../components/CityShowcaseForm';
 
 interface UseCityShowcaseManager {

@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheckIcon, XMarkIcon, PlusIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { Product } from '../../data/adminApi';
+import { Product } from '../../data/productAdminApi';
 import { ResidenceLimitsFields } from './ResidenceLimitsFields';
 import { availablePlaceholders, replacePlaceholders, hasPlaceholders } from '@/src/shared/utils/featurePlaceholders';
 

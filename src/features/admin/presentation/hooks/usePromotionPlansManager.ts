@@ -1,15 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  usePromotionPlans,
-  useCreatePromotionPlan,
-  useUpdatePromotionPlan,
-  useDeletePromotionPlan,
-  useTogglePromotionPlanStatus,
-  useSeedPromotionPlans,
-  useRefreshAdminData,
-} from './useAdminData';
-import { PromotionPlan } from '../../data/adminApi';
+import { usePromotionPlans, useCreatePromotionPlan, useUpdatePromotionPlan, useDeletePromotionPlan, useTogglePromotionPlanStatus, useSeedPromotionPlans } from './admin-data/usePromotionPlanAdmin';
+import { useRefreshAdminData } from './admin-data/cacheInvalidation';
+import { PromotionPlan } from '../../data/promotionPlanAdminApi';
 
 export const colorPresets = {
   purple: { gradientFrom: 'purple-50', gradientTo: 'purple-100/50', borderColor: 'purple-200', iconBgColor: 'purple-500', priceColor: 'purple-600' },

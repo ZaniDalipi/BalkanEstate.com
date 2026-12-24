@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { cityDirectoryKeys } from '@/src/shared/query/queryKeys';
-import { getCityDirectory, type CityDirectoryEntry } from '../../data/adminApi';
+import { getCityDirectory, type CityDirectoryEntry } from '../../data/cityDirectoryApi';
 
 /**
  * Every (city, country) pair already known to the app — from `CityMarketData`,

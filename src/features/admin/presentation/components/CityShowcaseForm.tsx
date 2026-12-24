@@ -5,7 +5,7 @@ import { XMarkIcon } from '@/constants';
 import { BALKAN_COUNTRIES } from '@/constants/countries';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { validateCityShowcase } from '@/src/shared/utils/validation';
-import type { CityDirectoryEntry } from '../../data/adminApi';
+import type { CityDirectoryEntry } from '../../data/cityDirectoryApi';
 import { buildCityPickerOptions } from '../../domain/cityShowcaseOptions';
 
 /**

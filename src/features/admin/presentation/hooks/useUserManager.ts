@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { useUsers, useUpdateUser, useDeleteUser } from './useAdminData';
+import { useUsers, useUpdateUser, useDeleteUser } from './admin-data/useUserAdmin';
 import type { User } from '../../domain/adminUser';
 export type { User } from '../../domain/adminUser';
 

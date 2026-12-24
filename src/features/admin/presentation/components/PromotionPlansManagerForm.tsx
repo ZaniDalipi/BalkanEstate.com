@@ -9,7 +9,7 @@ import {
   CheckIcon,
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { PromotionPlan } from '../../data/adminApi';
+import { PromotionPlan } from '../../data/promotionPlanAdminApi';
 
 // ============================================================================
 // PlanCard Component

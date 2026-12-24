@@ -1,13 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import {
-  useDiscountCodes,
-  useCreateFullDiscountCode,
-  useDeleteDiscountCode,
-  useDeactivateDiscountCode,
-  useMarkDiscountCodeSent,
-  useBulkGenerateDiscountCodes,
-} from './useAdminData';
+import { useDiscountCodes, useCreateFullDiscountCode, useDeleteDiscountCode, useDeactivateDiscountCode, useMarkDiscountCodeSent, useBulkGenerateDiscountCodes } from './admin-data/useDiscountCodeAdmin';
 import type { DiscountCode } from '../../domain/discountCode';
 export type { DiscountCode } from '../../domain/discountCode';
 
