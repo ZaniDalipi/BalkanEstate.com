@@ -21,12 +21,15 @@ import path from 'path';
 const SRC = path.resolve(__dirname, '..');
 
 /** Files whose emails are wrapped in the shared `ec-*` stylesheet. */
-const EC_STYLED_FILES = [
-  'modules/notifications/infrastructure/emailService.ts',
-  'modules/notifications/infrastructure/emailTemplateRenderer.ts',
-];
+const EMAILS = 'modules/notifications/infrastructure/email';
+const EC_STYLED_FILES = [EMAILS, 'modules/notifications/infrastructure/emailTemplateRenderer.ts'];
 
-const read = (relative: string) => fs.readFileSync(path.join(SRC, relative), 'utf8');
+/** The text of a file, or of every email in a folder. */
+const read = (relative: string): string => {
+  const full = path.join(SRC, relative);
+  if (!fs.statSync(full).isDirectory()) return fs.readFileSync(full, 'utf8');
+  return fs.readdirSync(full).sort().map(file => fs.readFileSync(path.join(full, file), 'utf8')).join('\n');
+};
 
 const ANCHOR = /<a\b[^>]*?>/gs;
 const WHITE_TEXT = /color\s*:\s*(#fff(fff)?\b|white\b)/i;
@@ -108,7 +111,7 @@ describe('Email CTA styling', () => {
   it('keeps neutral chips dark-on-light rather than forcing white text', () => {
     // The welcome email's quick links sit on a light grey (#f3f4f6) pill; they
     // must NOT be marked as CTAs or their text would go white on light grey.
-    const source = read('modules/notifications/infrastructure/emailService.ts');
+    const source = read(EMAILS);
     const chips = [...source.matchAll(ANCHOR)]
       .map(m => m[0])
       .filter(tag => /background:\s*#f3f4f6/.test(tag));
