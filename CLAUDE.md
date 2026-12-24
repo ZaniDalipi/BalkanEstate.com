@@ -66,8 +66,8 @@ backend/src/modules/<m>/
 - Backend controllers: `handle(fn, 'Failed to …')` + `AppError` from `backend/src/shared/http`.
 - Migrating a feature: write characterization/contract tests against the old code first and
   keep them passing; change a test only for an intended behaviour change, and say so.
-- 45 of 47 features are layered and registered (`MIGRATED` in `eslint.config.mjs`, `MODULES` in
-  `scripts/check-boundaries.mjs`); `balkan-explorer` and `how-it-works` still have the flat layout.
+- All 47 features are layered and registered (`MIGRATED` in `eslint.config.mjs`, `MODULES` in
+  `scripts/check-boundaries.mjs`).
   A new feature starts layered and is registered in both lists.
 - Code that is not a feature: `src/app/` (router, providers incl. `AppContext`, layout, app-wide
   dialogs), `src/shared/` (UI in `components/`, `icons/`, `types/`, `utils/`, `property/`, `geo/`, `map/`),

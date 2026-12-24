@@ -133,6 +133,7 @@ const MODULES = [
   frontendFeature('admin'),
   frontendFeature('home'),
   frontendFeature('balkan-explorer'),
+  frontendFeature('how-it-works'),
   {
     name: 'backend module: content',
     root: 'backend/src/modules/content',

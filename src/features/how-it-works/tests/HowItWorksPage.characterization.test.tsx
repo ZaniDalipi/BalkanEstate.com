@@ -8,6 +8,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import HowItWorksPage from '@/src/features/how-it-works/HowItWorksPage.page';
 
 const h = vi.hoisted(() => {
@@ -47,13 +48,16 @@ const VIDEOS = {
 };
 let requests: string[];
 
+// Harness: the videos are a query since the split, so the page renders inside a query client.
 const renderAt = (path: string) => render(
+  <QueryClientProvider client={new QueryClient()}>
   <MemoryRouter initialEntries={[path]}>
     <Routes>
       <Route path="/how-it-works" element={<HowItWorksPage />} />
       <Route path="/how-it-works/:tab" element={<HowItWorksPage />} />
     </Routes>
-  </MemoryRouter>,
+  </MemoryRouter>
+  </QueryClientProvider>,
 );
 
 beforeEach(() => {
