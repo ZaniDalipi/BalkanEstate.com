@@ -11,7 +11,7 @@ jest.mock('../services/geminiService', () => ({
 }));
 jest.mock('../models/User', () => ({
   __esModule: true,
-  default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
+  default: { findById: jest.fn(), updateOne: jest.fn(), findOneAndUpdate: jest.fn() },
 }));
 jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../models/Development', () => ({ __esModule: true, default: { exists: jest.fn() } }));
@@ -62,6 +62,7 @@ describe('restyleRoom with an external feed photo', () => {
     jest.clearAllMocks();
     process.env.GOOGLE_AI_API_KEY = 'test-key';
     (User as any).findById.mockResolvedValue(null);
+    (User as any).findOneAndUpdate.mockReturnValue({ select: () => ({ lean: async () => ({}) }) });
     mockGenerate.mockResolvedValue({ imageBase64: 'AAAA', mimeType: 'image/png' });
     mockFetch.mockResolvedValue(jpeg);
     mockExists.mockResolvedValue({ _id: PROPERTY_ID });
@@ -160,7 +161,7 @@ describe('restyleRoom with an external feed photo', () => {
     await restyleRoom(makeReq({ imageUrl: FEED_URL, style: 'scandinavian', propertyId: PROPERTY_ID }), res);
     expect(res.status).toHaveBeenCalledWith(502);
     expect(mockGenerate).not.toHaveBeenCalled();
-    expect((User as any).findByIdAndUpdate).not.toHaveBeenCalled();
+    expect((User as any).findOneAndUpdate).not.toHaveBeenCalled();
   });
 });
 

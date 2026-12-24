@@ -39,7 +39,7 @@ export const FREE_TIER_LIMITS: {
   SAVED_SEARCHES: 3,
   AI_MESSAGES: 3,
   AI_INSIGHTS: 3,
-  IMAGE_DESCRIPTIONS: 0,
+  IMAGE_DESCRIPTIONS: 90, // photos read by the AI listing creator per month: 3 listings with 30 photos
   ROOM_STYLES: 3,
   PROMOTION_COUPONS: 0,
   PREMIUM_COUPONS: 0,
@@ -168,6 +168,7 @@ export const PRO_BUYER_LIMITS = {
   SAVED_SEARCHES: -1, // unlimited
   AI_MESSAGES: -1, // unlimited
   AI_INSIGHTS: 50, // per month
+  IMAGE_DESCRIPTIONS: 50, // photos per month
   ROOM_STYLES: 30, // AI room restyles per month (image generation — capped for cost)
 };
 

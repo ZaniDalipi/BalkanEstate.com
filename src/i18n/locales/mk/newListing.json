@@ -266,6 +266,8 @@
   "errors": {
     "aiGenerationFailed": "Генерирањето со вештачка интелигенција не успеа",
     "aiTemporarilyUnavailable": "Вештачката интелигенција е привремено недостапна",
+    "aiLimitReached": "Достигнат е лимитот за AI",
+    "aiPhotosLeft": "Преостанати AI фотографии овој месец: {{remaining}} од {{limit}}.",
     "continueManualEntry": "Можете да продолжите со рачен внес наместо тоа.",
     "uploadFailed": "Прикачувањето не успеа",
     "uploadFailedMessage": "Неуспешно прикачување на слики: {{error}}. Ве молиме обидете се повторно.",

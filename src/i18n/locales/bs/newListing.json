@@ -266,6 +266,8 @@
   "errors": {
     "aiGenerationFailed": "AI Generisanje Nije Uspjelo",
     "aiTemporarilyUnavailable": "AI Privremeno Nedostupan",
+    "aiLimitReached": "AI Ograničenje Dostignuto",
+    "aiPhotosLeft": "Preostalo AI fotografija ovaj mjesec: {{remaining}} od {{limit}}.",
     "continueManualEntry": "Možete nastaviti sa ručnim unosom.",
     "uploadFailed": "Učitavanje Nije Uspjelo",
     "uploadFailedMessage": "Učitavanje slika nije uspjelo: {{error}}. Molimo pokušajte ponovo.",

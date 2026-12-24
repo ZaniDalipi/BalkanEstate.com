@@ -6,9 +6,12 @@ import { cloudinaryOriginalUrl } from '../services/media/cloudinaryMigration';
 import * as geminiService from '../services/geminiService';
 import {
   analyseListingPhotos,
-  ClaudeBudgetReachedError,
   estimateDistances,
+  isAnswerLanguage,
   isClaudeConfigured,
+  isCoordinates,
+  placeText,
+  sendClaudeError,
   type LocationContext,
 } from '../modules/ai';
 import User from '../models/User';
@@ -21,16 +24,10 @@ import {
 } from '../config/subscriptionConstants';
 import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
 import { getRoomStyle } from '../data/roomStyles';
+import { withMonthlyQuota } from '../utils/monthlyQuota';
+import { resolvePlanLimit } from '../utils/planLimits';
 import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
 import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedPhotoSource';
-
-function getNextMonthStart(): Date {
-  const d = new Date();
-  d.setMonth(d.getMonth() + 1);
-  d.setDate(1);
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
 
 /**
  * Check if the GOOGLE_AI_API_KEY is configured (AI search, search names and the
@@ -40,13 +37,14 @@ const isApiKeyConfigured = (): boolean => {
   return !!process.env.GOOGLE_AI_API_KEY;
 };
 
-/** 503 when this month's Claude budget is spent, otherwise 500 with `message`. */
-const sendClaudeError = (res: Response, error: unknown, message: string): void => {
-  if (error instanceof ClaudeBudgetReachedError) {
-    res.status(503).json({ code: 'AI_BUDGET_REACHED', message: 'AI service is temporarily unavailable. Please try again later.' });
-    return;
+/** What the seller typed as the location, sent as JSON next to the photos; null when it can't be read. */
+const readLocation = (raw: unknown): LocationContext | null => {
+  try {
+    const { country, city, address } = (typeof raw === 'string' ? JSON.parse(raw) : raw) ?? {};
+    return { country: placeText(country), city: placeText(city), address: placeText(address) };
+  } catch {
+    return null;
   }
-  res.status(500).json({ message });
 };
 
 /**
@@ -68,59 +66,15 @@ export const generateDescription = async (req: Request, res: Response): Promise<
       return;
     }
 
-    // Enforce imageDescriptionLimit per plan. The photos are counted only once the analysis succeeded.
-    let countPhotos = async (): Promise<void> => {};
-    const userId = (req.user as any)?._id;
-    if (userId) {
-      const user = await User.findById(userId);
-      if (user) {
-        // Reset monthly counter if needed
-        const now = new Date();
-        if (!user.imageDescriptionUsage) {
-          user.imageDescriptionUsage = { monthlyCount: 0, monthResetDate: getNextMonthStart() };
-        }
-        if (now >= user.imageDescriptionUsage.monthResetDate) {
-          user.imageDescriptionUsage.monthlyCount = 0;
-          user.imageDescriptionUsage.monthResetDate = getNextMonthStart();
-        }
-
-        // Get limit from product
-        const isSubscribed = user.isSubscribed && user.hasActiveSubscription();
-        if (isSubscribed && user.subscriptionPlan) {
-          const product = await Product.findOne({ productId: user.subscriptionPlan });
-          const rawLimit = product?.imageDescriptionLimit;
-          const limit = typeof rawLimit === 'number' ? rawLimit : undefined;
-
-          if (typeof limit === 'number' && limit !== -1) {
-            const wouldExceed = user.imageDescriptionUsage.monthlyCount + files.length > limit;
-            if (wouldExceed) {
-              const remaining = Math.max(0, limit - user.imageDescriptionUsage.monthlyCount);
-              res.status(429).json({
-                message: `Auto-label limit reached. You can label ${remaining} more image${remaining === 1 ? '' : 's'} this month (limit: ${limit}/month).`,
-                limit,
-                used: user.imageDescriptionUsage.monthlyCount,
-                remaining,
-                resetDate: user.imageDescriptionUsage.monthResetDate,
-              });
-              return;
-            }
-          }
-
-          if (typeof limit === 'number' && limit !== -1) {
-            const usage = user.imageDescriptionUsage;
-            countPhotos = async () => {
-              usage.monthlyCount += files.length;
-              await user.save();
-            };
-          }
-        }
-      }
-    }
-
     const { language, propertyType } = req.body;
 
     if (!language || !propertyType) {
       res.status(400).json({ message: 'language and propertyType are required fields.' });
+      return;
+    }
+
+    if (!isAnswerLanguage(language)) {
+      res.status(400).json({ message: 'This language is not supported.' });
       return;
     }
 
@@ -129,27 +83,42 @@ export const generateDescription = async (req: Request, res: Response): Promise<
       return;
     }
 
-    // Parse location if provided (sent as JSON string in form data)
-    let location: LocationContext | undefined;
-    if (req.body.location) {
-      try {
-        location = typeof req.body.location === 'string'
-          ? JSON.parse(req.body.location)
-          : req.body.location;
-      } catch (_e) {
-        res.status(400).json({ message: 'Invalid location JSON format.' });
-        return;
-      }
+    const location = req.body.location ? readLocation(req.body.location) : undefined;
+    if (location === null) {
+      res.status(400).json({ message: 'Invalid location JSON format.' });
+      return;
     }
 
+    const user = await User.findById((req.user as any)?._id);
+    if (!user) {
+      res.status(401).json({ message: 'User not found' });
+      return;
+    }
+
+    const account = String(user._id);
     const photos = files.map(f => f.buffer);
+    const limit = await resolvePlanLimit(user, 'IMAGE_DESCRIPTIONS');
 
     apiLogger.info(`Generating description from ${photos.length} images for ${propertyType} in ${language}`);
 
-    const result = await analyseListingPhotos({ photos, propertyType, language, location });
-    await countPhotos();
+    const analysis = await withMonthlyQuota(
+      { userId: account, field: 'imageDescriptionUsage', limit, amount: photos.length },
+      () => analyseListingPhotos({ account, photos, propertyType, language, location })
+    );
+    if (analysis.ok === false) {
+      const remaining = Math.max(0, limit - analysis.used);
+      res.status(429).json({
+        code: 'AI_PHOTO_LIMIT',
+        message: `AI photo limit reached. You can use ${remaining} more photo${remaining === 1 ? '' : 's'} this month (limit: ${limit}/month).`,
+        limit,
+        used: analysis.used,
+        remaining,
+        resetDate: analysis.resetDate,
+      });
+      return;
+    }
 
-    res.json(result);
+    res.json(analysis.value);
   } catch (error) {
     apiLogger.error('Error in generateDescription:', error instanceof Error ? error.message : String(error));
     sendClaudeError(res, error, 'Failed to generate property description. Please try again later.');
@@ -167,21 +136,24 @@ export const calculateDistances = async (req: Request, res: Response): Promise<v
       return;
     }
 
-    const { address, city, country, lat, lng } = req.body;
+    const { lat, lng } = req.body;
+    const address = placeText(req.body.address);
+    const city = placeText(req.body.city);
+    const country = placeText(req.body.country);
 
     if (!address || !city || !country || lat === undefined || lng === undefined) {
       res.status(400).json({ message: 'address, city, country, lat, and lng are all required fields.' });
       return;
     }
 
-    if (typeof lat !== 'number' || typeof lng !== 'number') {
-      res.status(400).json({ message: 'lat and lng must be numbers.' });
+    if (!isCoordinates(lat, lng)) {
+      res.status(400).json({ message: 'lat and lng must be valid coordinates.' });
       return;
     }
 
     apiLogger.info(`Calculating distances for ${address}, ${city}, ${country}`);
 
-    const result = await estimateDistances({ lat, lng, address, city, country });
+    const result = await estimateDistances({ lat, lng, address, city, country }, String((req.user as any)?._id));
 
     res.json(result);
   } catch (error) {
@@ -223,20 +195,11 @@ export const aiChat = async (req: Request, res: Response): Promise<void> => {
 
     // Enforce aiMessagesLimit per plan
     const userId = (req.user as any)?._id;
+    let messageLimit: number = FREE_TIER_LIMITS.AI_MESSAGES; // Default for free users
     if (userId) {
       const user = await User.findById(userId);
       if (user) {
-        const now = new Date();
-        if (!user.aiMessagesUsage) {
-          user.aiMessagesUsage = { monthlyCount: 0, monthResetDate: getNextMonthStart() };
-        }
-        if (now >= user.aiMessagesUsage.monthResetDate) {
-          user.aiMessagesUsage.monthlyCount = 0;
-          user.aiMessagesUsage.monthResetDate = getNextMonthStart();
-        }
-
         const isSubscribed = user.isSubscribed && user.hasActiveSubscription();
-        let messageLimit: number = FREE_TIER_LIMITS.AI_MESSAGES; // Default for free users
 
         if (isSubscribed && user.subscriptionPlan) {
           const product = await Product.findOne({ productId: user.subscriptionPlan });
@@ -259,30 +222,27 @@ export const aiChat = async (req: Request, res: Response): Promise<void> => {
             }
           }
         }
-
-        // Enforce limit (-1 = unlimited, skip check)
-        if (messageLimit !== -1) {
-          if (user.aiMessagesUsage.monthlyCount >= messageLimit) {
-            res.status(429).json({
-              message: `AI message limit reached. You have used all ${messageLimit} messages for this month.`,
-              limit: messageLimit,
-              used: user.aiMessagesUsage.monthlyCount,
-              remaining: 0,
-              resetDate: user.aiMessagesUsage.monthResetDate,
-            });
-            return;
-          }
-          user.aiMessagesUsage.monthlyCount += 1;
-          await user.save();
-        }
       }
     }
 
     apiLogger.info(`Processing AI chat with ${history.length} messages and ${properties.length} properties`);
 
-    const result = await geminiService.getAiChatResponse(history, properties);
+    const reply = await withMonthlyQuota(
+      { userId: String(userId), field: 'aiMessagesUsage', limit: messageLimit },
+      () => geminiService.getAiChatResponse(history, properties)
+    );
+    if (reply.ok === false) {
+      res.status(429).json({
+        message: `AI message limit reached. You have used all ${messageLimit} messages for this month.`,
+        limit: messageLimit,
+        used: reply.used,
+        remaining: 0,
+        resetDate: reply.resetDate,
+      });
+      return;
+    }
 
-    res.json(result);
+    res.json(reply.value);
   } catch (error) {
     apiLogger.error('Error in aiChat:', error instanceof Error ? error.message : String(error));
     res.status(500).json({ message: 'Failed to get AI chat response. Please try again later.' });
@@ -385,21 +345,24 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
     // doc, proSubscription, or the isSubscribed flag) — not just `isSubscribed`,
     // so paying/agency users are never wrongly capped at the free tier.
     let resolvedLimit: number = FREE_TIER_LIMITS.ROOM_STYLES;
+    const refuseAtLimit = (used: number, resetDate: Date): void => {
+      res.status(429).json({
+        message: `Room styler limit reached. You have used all ${resolvedLimit} restyles for this month.`,
+        limit: resolvedLimit,
+        used,
+        remaining: 0,
+        resetDate,
+      });
+    };
     if (userId) {
       const user = await User.findById(userId);
       if (user) {
         const stats = await getRoomStyleUsageStats(user);
         resolvedLimit = stats.limit;
 
-        // Enforce only when the plan is limited (-1 = unlimited).
+        // Refuse early, before fetching the photo; the use itself is taken below.
         if (stats.limit !== -1 && stats.remaining <= 0) {
-          res.status(429).json({
-            message: `Room styler limit reached. You have used all ${stats.limit} restyles for this month.`,
-            limit: stats.limit,
-            used: stats.used,
-            remaining: 0,
-            resetDate: stats.resetDate,
-          });
+          refuseAtLimit(stats.used, stats.resetDate);
           return;
         }
       }
@@ -442,24 +405,23 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
 
     apiLogger.info(`Restyling room image in "${styleDef.label}" style`);
 
-    const result = await geminiService.restyleRoomImage(
-      imageBase64,
-      sourceMime,
-      styleDef.id,
-      styleDef.label,
-      styleDef.prompt,
-      styleDef.category === 'exterior' ? 'exterior' : 'interior'
+    const restyled = await withMonthlyQuota(
+      { userId: String(userId), field: 'roomStyleUsage', limit: resolvedLimit },
+      () => geminiService.restyleRoomImage(
+        imageBase64,
+        sourceMime,
+        styleDef.id,
+        styleDef.label,
+        styleDef.prompt,
+        styleDef.category === 'exterior' ? 'exterior' : 'interior'
+      )
     );
-
-    // Count usage only on a successful generation, and only for limited plans.
-    // Atomic $inc avoids a read-modify-write race between concurrent requests.
-    if (userId && resolvedLimit !== -1) {
-      await User.findByIdAndUpdate(userId, {
-        $inc: { 'roomStyleUsage.monthlyCount': 1 },
-      });
+    if (restyled.ok === false) {
+      refuseAtLimit(restyled.used, restyled.resetDate);
+      return;
     }
 
-    const imageDataUrl = `data:${result.mimeType};base64,${result.imageBase64}`;
+    const imageDataUrl = `data:${restyled.value.mimeType};base64,${restyled.value.imageBase64}`;
     res.json({ imageDataUrl, style: styleDef.id });
   } catch (error) {
     if (error instanceof geminiService.RestyleError) {

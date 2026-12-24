@@ -266,6 +266,8 @@
   "errors": {
     "aiGenerationFailed": "Gjenerimi i AI Dështoi",
     "aiTemporarilyUnavailable": "AI Përkohësisht e Padisponueshme",
+    "aiLimitReached": "Kufiri i AI u Arrit",
+    "aiPhotosLeft": "Foto të mbetura për AI këtë muaj: {{remaining}} nga {{limit}}.",
     "continueManualEntry": "Mund të vazhdoni me futjen manuale.",
     "uploadFailed": "Ngarkimi Dështoi",
     "uploadFailedMessage": "Dështoi ngarkimi i imazheve: {{error}}. Ju lutem provoni përsëri.",

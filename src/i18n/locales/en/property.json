@@ -466,6 +466,7 @@
     "generateInsights": "Generate Insights",
     "loginAndGenerate": "Login & Generate Insights",
     "usageInfo": "Usage: {{used}}/{{limit}} insights used this month",
+    "limitReached": "You have reached your AI limit. Please try again later.",
     "remainingInfo": "{{remaining}} of {{limit}} insights remaining this month",
     "unlimitedInsights": "Unlimited insights available with your plan",
     "upgradePrompt": "Upgrade to premium for more insights!",

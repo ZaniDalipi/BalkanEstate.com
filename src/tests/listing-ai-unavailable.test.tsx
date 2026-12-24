@@ -41,8 +41,8 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
 );
 
-const generateAndFail = async (statusCode: number) => {
-    vi.mocked(generateDescriptionFromImages).mockRejectedValue(Object.assign(new Error('Server text'), { statusCode }));
+const generateAndFail = async (statusCode: number, details = {}) => {
+    vi.mocked(generateDescriptionFromImages).mockRejectedValue(Object.assign(new Error('Server text'), { statusCode, details }));
     const { result } = renderHook(() => useListingForm(null, null), { wrapper });
     await waitFor(() => expect(result.current.restoredDraft).toBeNull());
     act(() => result.current.setImages([{ file: new File(['x'], 'a.jpg', { type: 'image/jpeg' }), previewUrl: 'blob:a' }]));
@@ -61,8 +61,18 @@ describe('AI listing creator failures', () => {
         expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiTemporarilyUnavailable', 'newListing:errors.continueManualEntry');
     });
 
-    it('still gives the reason for other failures, such as a used-up plan limit', async () => {
+    it('says how many AI photos are left when the monthly limit is reached', async () => {
+        await generateAndFail(429, { limit: 90, remaining: 4 });
+        expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiLimitReached', 'newListing:errors.aiPhotosLeft newListing:errors.continueManualEntry');
+    });
+
+    it('gives no number when the 429 has none', async () => {
         await generateAndFail(429);
+        expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiLimitReached', 'newListing:errors.continueManualEntry');
+    });
+
+    it('still gives the reason for other failures', async () => {
+        await generateAndFail(500);
         expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiGenerationFailed', 'Server text. newListing:errors.continueManualEntry');
     });
 });

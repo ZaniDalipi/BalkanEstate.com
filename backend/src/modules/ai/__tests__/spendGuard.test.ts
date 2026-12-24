@@ -1,5 +1,5 @@
-import ClaudeSpend from '../../../models/ClaudeSpend';
-import { callCostUsd, ClaudeBudgetReachedError, DEFAULT_MONTHLY_BUDGET_USD, monthlyBudgetUsd, spendMonth } from '../domain/spend';
+import ClaudeSpend, { WHOLE_SITE } from '../../../models/ClaudeSpend';
+import { callCostUsd, ClaudeAccountLimitError, ClaudeBudgetReachedError, DEFAULT_MONTHLY_BUDGET_USD, monthlyBudgetUsd, spendMonth } from '../domain/spend';
 import { assertWithinBudget, recordSpend } from '../infrastructure/spendGuard';
 
 describe('Claude prices', () => {
@@ -30,23 +30,28 @@ describe('the monthly spend', () => {
   afterAll(() => { delete process.env.CLAUDE_MONTHLY_BUDGET_USD; });
 
   it('lets calls through until the budget is spent, then stops them', async () => {
-    await expect(assertWithinBudget()).resolves.toBeUndefined();
-    await recordSpend(call);
-    await expect(assertWithinBudget()).resolves.toBeUndefined();
+    await recordSpend({ ...call, account: 'a' });
+    await expect(assertWithinBudget('new')).resolves.toBeUndefined();
 
     // At the same moment: none may be lost from the count.
-    await Promise.all([recordSpend(call), recordSpend(call), recordSpend(call)]);
-    expect(await ClaudeSpend.findOne().lean()).toMatchObject({ month: spendMonth(new Date()), costUsd: 1, calls: 4 });
-    await expect(assertWithinBudget()).rejects.toThrow(ClaudeBudgetReachedError);
+    await Promise.all(['b', 'c', 'd'].map((account) => recordSpend({ ...call, account })));
+    expect(await ClaudeSpend.findOne({ account: WHOLE_SITE }).lean()).toMatchObject({ month: spendMonth(new Date()), costUsd: 1, calls: 4 });
+    await expect(assertWithinBudget('new')).rejects.toThrow(ClaudeBudgetReachedError);
+  });
+
+  it('stops one account at a tenth of the budget and leaves the others alone', async () => {
+    await recordSpend({ ...call, account: 'greedy' });
+    await expect(assertWithinBudget('greedy')).rejects.toThrow(ClaudeAccountLimitError);
+    await expect(assertWithinBudget('other')).resolves.toBeUndefined();
   });
 
   it('starts again in a new month', async () => {
-    await ClaudeSpend.create({ month: '2020-01', costUsd: 500, calls: 1 });
-    await expect(assertWithinBudget()).resolves.toBeUndefined();
+    await ClaudeSpend.create(['a', WHOLE_SITE].map((account) => ({ month: '2020-01', account, costUsd: 500, calls: 1 })));
+    await expect(assertWithinBudget('a')).resolves.toBeUndefined();
   });
 
   it('allows nothing with a budget of 0', async () => {
     process.env.CLAUDE_MONTHLY_BUDGET_USD = '0';
-    await expect(assertWithinBudget()).rejects.toThrow(ClaudeBudgetReachedError);
+    await expect(assertWithinBudget('a')).rejects.toThrow(ClaudeBudgetReachedError);
   });
 });

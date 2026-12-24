@@ -28,16 +28,18 @@ const getClient = (): Anthropic => {
 export interface ClaudeRequest {
   /** Short name for the logs, e.g. "listing analysis". */
   feature: string;
+  /** The user the request is made for; their spend is counted. */
+  account: string;
   content: string | Anthropic.ContentBlockParam[];
 }
 
 const ask = async (
-  { feature, content }: ClaudeRequest,
+  { feature, account, content }: ClaudeRequest,
   format?: Anthropic.JSONOutputFormat,
 ): Promise<string> => {
   const claude = getClient();
   const model = claudeModel();
-  await assertWithinBudget();
+  await assertWithinBudget(account);
   const response = await claude.messages.create({
     model,
     max_tokens: MAX_TOKENS,
@@ -47,7 +49,7 @@ const ask = async (
 
   // Before the stop reason is looked at: an unusable answer is billed as well.
   const { input_tokens, output_tokens } = response.usage;
-  await recordSpend({ feature, model, inputTokens: input_tokens, outputTokens: output_tokens });
+  await recordSpend({ feature, account, model, inputTokens: input_tokens, outputTokens: output_tokens });
 
   // A refusal or a cut-off answer is a normal HTTP 200, so the stop reason decides.
   if (response.stop_reason !== 'end_turn') {

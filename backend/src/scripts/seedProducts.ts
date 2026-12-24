@@ -53,7 +53,7 @@ export const PRODUCTS = [
     savedSearchesLimit: 3,
     aiMessagesLimit: 3,
     aiInsightsLimit: 3,
-    imageDescriptionLimit: 0, // No auto image descriptions for free
+    imageDescriptionLimit: 90, // photos per month: 3 listings with 30 photos
   },
 
   // ============================================================================

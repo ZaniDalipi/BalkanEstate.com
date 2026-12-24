@@ -1673,6 +1673,13 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
   spends on Claude per calendar month (UTC). Each call's cost is added to the `ClaudeSpend` collection; once the
   budget is spent the endpoints answer 503 `AI_BUDGET_REACHED` and sellers fill the form in by hand. When
   `CLAUDE_TEXT_MODEL` names a new model, add its price in `domain/spend.ts`; an unlisted one is counted at a high price.
+- **One account's share:** no account, whatever its plan, may spend more than a tenth of that budget (429 `AI_ACCOUNT_LIMIT`).
+- **Limits per plan** (`subscriptionConstants.ts`, or the product in the admin panel): a free account has 3 insights,
+  90 listing photos, 3 chat messages and 3 room styles a month. `withMonthlyQuota` (`utils/monthlyQuota.ts`) takes the
+  use in one database step *before* the AI call and gives it back if the call fails, so requests sent at the same
+  moment can't pass the limit. Never check a counter first and raise it later. `aiRateLimiter` (60 an hour) runs
+  after auth, so it counts per account.
+- **Input:** text from the browser goes into prompts only through `placeText` and `isAnswerLanguage` (`domain/requestText.ts`).
 - **Cost:** each call logs its tokens, its price and the month's total. Photos are shrunk to 1024px before they
   are sent, because a photo is billed by its pixels.
 

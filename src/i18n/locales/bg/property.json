@@ -436,6 +436,7 @@
     "generateInsights": "Генерирай анализи",
     "loginAndGenerate": "Влезте и генерирайте анализи",
     "usageInfo": "Използване: {{used}}/{{limit}} анализа използвани този месец",
+    "limitReached": "Достигнахте своя лимит за AI. Моля, опитайте отново по-късно.",
     "remainingInfo": "{{remaining}} от {{limit}} анализа оставащи този месец",
     "unlimitedInsights": "Неограничени анализи налични с вашия план",
     "upgradePrompt": "Преминете към premium за повече анализи!",

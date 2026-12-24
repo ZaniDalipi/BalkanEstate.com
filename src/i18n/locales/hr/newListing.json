@@ -360,6 +360,8 @@
     "generic": "Došlo je do greške. Molimo pokušajte ponovno.",
     "aiGenerationFailed": "AI Generiranje Nije Uspjelo",
     "aiTemporarilyUnavailable": "AI Privremeno Nedostupan",
+    "aiLimitReached": "AI Ograničenje Dosegnuto",
+    "aiPhotosLeft": "Preostalo AI fotografija ovaj mjesec: {{remaining}} od {{limit}}.",
     "continueManualEntry": "Možete nastaviti s ručnim unosom.",
     "uploadFailedMessage": "Učitavanje slika nije uspjelo: {{error}}. Molimo pokušajte ponovno.",
     "imageProcessingFailed": "Obrada Slika Nije Uspjela",

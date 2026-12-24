@@ -14,7 +14,7 @@ jest.mock('../services/geminiService', () => ({
 // Mock the Mongoose models so no DB connection is required.
 jest.mock('../models/User', () => ({
   __esModule: true,
-  default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
+  default: { findById: jest.fn(), updateOne: jest.fn(), findOneAndUpdate: jest.fn() },
 }));
 // An unrecognised photo is checked against the listings' photos; none match here.
 jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn().mockResolvedValue(null) } }));
@@ -45,7 +45,9 @@ const makeReq = (body: any, user?: any): Request =>
 describe('restyleRoom controller', () => {
   const mockGenerate = geminiService.restyleRoomImage as jest.Mock;
   const mockFindById = (User as any).findById as jest.Mock;
-  const mockFindByIdAndUpdate = (User as any).findByIdAndUpdate as jest.Mock;
+  const mockUpdateOne = (User as any).updateOne as jest.Mock;
+  const mockTake = (User as any).findOneAndUpdate as jest.Mock;
+  const giveBack = [expect.anything(), { $inc: { 'roomStyleUsage.monthlyCount': -1 } }];
   const mockProductFindOne = (Product as any).findOne as jest.Mock;
 
   // A real (tiny) JPEG — the controller decodes and resizes the source.
@@ -65,7 +67,8 @@ describe('restyleRoom controller', () => {
     mockGenerate.mockResolvedValue({ imageBase64: 'AAAA', mimeType: 'image/png' });
     // Product lookups return a chainable .lean() by default (no override).
     mockProductFindOne.mockReturnValue({ lean: async () => null });
-    mockFindByIdAndUpdate.mockResolvedValue({});
+    mockUpdateOne.mockResolvedValue({});
+    mockTake.mockReturnValue({ select: () => ({ lean: async () => ({ roomStyleUsage: { monthlyCount: 1, monthResetDate: FUTURE } }) }) });
   });
 
   it('accepts a listing photo still kept on Cloudinary, fetching its untransformed original', async () => {
@@ -173,7 +176,7 @@ describe('restyleRoom controller', () => {
     expect(res.status).not.toHaveBeenCalledWith(429);
     expect(mockGenerate).toHaveBeenCalledTimes(1);
     // Unlimited plan → usage counter is NOT incremented.
-    expect(mockFindByIdAndUpdate).not.toHaveBeenCalled();
+    expect(mockTake).not.toHaveBeenCalled();
   });
 
   it('accepts an exterior style (ext-modern) and generates', async () => {
@@ -213,21 +216,24 @@ describe('restyleRoom controller', () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ style: 'scandinavian', imageDataUrl: 'data:image/png;base64,AAAA' })
     );
-    // Atomic increment on success.
-    expect(mockFindByIdAndUpdate).toHaveBeenCalledTimes(1);
-    expect(mockFindByIdAndUpdate).toHaveBeenCalledWith(
-      'u3',
-      { $inc: { 'roomStyleUsage.monthlyCount': 1 } }
+    // Checked and counted in one step, before the image is made.
+    expect(mockTake).toHaveBeenCalledTimes(1);
+    expect(mockTake).toHaveBeenCalledWith(
+      { _id: 'u3', 'roomStyleUsage.monthlyCount': { $lte: 2 } },
+      { $inc: { 'roomStyleUsage.monthlyCount': 1 } },
+      { new: true }
     );
+    expect(mockTake.mock.invocationCallOrder[0]).toBeLessThan(mockGenerate.mock.invocationCallOrder[0]);
+    expect(mockUpdateOne).not.toHaveBeenCalledWith(...giveBack);
   });
-  it('returns 422 with the reason, and counts nothing, when the AI gives back no image', async () => {
+  it('returns 422 with the reason, and gives the use back, when the AI gives back no image', async () => {
     mockFindById.mockResolvedValue(null);
     mockGenerate.mockRejectedValue(new geminiService.RestyleError('no_image', 'switch to the Exterior tab'));
     const res = makeRes();
     await restyleRoom(makeReq({ imageUrl: PHOTO_URL, style: 'no-furniture' }), res);
     expect(res.status).toHaveBeenCalledWith(422);
     expect(res.json).toHaveBeenCalledWith({ message: 'switch to the Exterior tab' });
-    expect(mockFindByIdAndUpdate).not.toHaveBeenCalled();
+    expect(mockUpdateOne).toHaveBeenCalledWith(...giveBack);
   });
 
   it('returns 503 when no image model can be reached', async () => {

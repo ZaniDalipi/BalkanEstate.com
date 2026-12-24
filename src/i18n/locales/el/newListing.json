@@ -359,6 +359,8 @@
     "generic": "Παρουσιάστηκε σφάλμα. Παρακαλώ δοκιμάστε ξανά.",
     "aiGenerationFailed": "Η Δημιουργία AI Απέτυχε",
     "aiTemporarilyUnavailable": "Το AI Είναι Προσωρινά Μη Διαθέσιμο",
+    "aiLimitReached": "Συμπληρώθηκε το Όριο AI",
+    "aiPhotosLeft": "Φωτογραφίες AI που απομένουν αυτόν τον μήνα: {{remaining}} από {{limit}}.",
     "continueManualEntry": "Μπορείτε να συνεχίσετε με χειροκίνητη εισαγωγή.",
     "uploadFailed": "Η Μεταφόρτωση Απέτυχε",
     "uploadFailedMessage": "Η μεταφόρτωση εικόνων απέτυχε: {{error}}. Παρακαλώ δοκιμάστε ξανά.",

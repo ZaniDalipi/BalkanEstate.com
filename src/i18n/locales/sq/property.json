@@ -436,6 +436,7 @@
     "generateInsights": "Gjenero Analiza",
     "loginAndGenerate": "Hyni dhe Gjenero Analiza",
     "usageInfo": "Përdorimi: {{used}}/{{limit}} analiza të përdorura këtë muaj",
+    "limitReached": "Keni arritur kufirin tuaj të AI. Ju lutemi provoni më vonë.",
     "remainingInfo": "{{remaining}} nga {{limit}} analiza të mbetura këtë muaj",
     "unlimitedInsights": "Analiza pa limit me planin tuaj",
     "upgradePrompt": "Kaloni në premium për më shumë analiza!",

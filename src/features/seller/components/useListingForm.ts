@@ -1027,8 +1027,14 @@ export const useListingForm = (
         } catch (e) {
             setIsGenerating(false);
             // 503: the AI service is off, or its monthly budget is spent.
-            const isUnavailable = (e as { statusCode?: number } | null)?.statusCode === 503;
-            if (e instanceof Error && !isUnavailable) {
+            const { statusCode, details } = (e ?? {}) as { statusCode?: number; details?: { limit?: number; remaining?: number } };
+            if (statusCode === 429) {
+                // Too many requests, or this month's AI photos are used up; only the latter says how many are left.
+                const photosLeft = typeof details?.limit === 'number'
+                    ? `${t('newListing:errors.aiPhotosLeft', { remaining: details.remaining ?? 0, limit: details.limit, defaultValue: 'AI photos left this month: {{remaining}} of {{limit}}.' })} `
+                    : '';
+                showWarning(t('newListing:errors.aiLimitReached', 'AI Limit Reached'), `${photosLeft}${t('newListing:errors.continueManualEntry')}`);
+            } else if (e instanceof Error && statusCode !== 503) {
                 showWarning(t('newListing:errors.aiGenerationFailed'), `${e.message}. ${t('newListing:errors.continueManualEntry')}`);
             } else {
                 showWarning(t('newListing:errors.aiTemporarilyUnavailable'), t('newListing:errors.continueManualEntry'));

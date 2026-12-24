@@ -36,6 +36,15 @@ export const monthlyBudgetUsd = (value: string | undefined): number => {
   return Number.isFinite(budget) && budget >= 0 ? budget : DEFAULT_MONTHLY_BUDGET_USD;
 };
 
+/**
+ * The most one account may spend of the site's budget, whatever its plan, so
+ * nobody can use it all up and leave the others without AI. At the default
+ * budget this is a dollar: about 500 listings filled in from photos.
+ */
+const ACCOUNT_SHARE = 0.1;
+
+export const accountLimitUsd = (budgetUsd: number): number => budgetUsd * ACCOUNT_SHARE;
+
 /** Spend is counted per calendar month in UTC, like Anthropic's own spend limits. */
 export const spendMonth = (now: Date): string => now.toISOString().slice(0, 7);
 
@@ -43,5 +52,12 @@ export class ClaudeBudgetReachedError extends Error {
   constructor(spentUsd: number, budgetUsd: number) {
     super(`Claude budget reached: $${spentUsd.toFixed(2)} of $${budgetUsd.toFixed(2)} spent this month`);
     this.name = 'ClaudeBudgetReachedError';
+  }
+}
+
+export class ClaudeAccountLimitError extends Error {
+  constructor(account: string, spentUsd: number) {
+    super(`Claude limit of account ${account} reached: $${spentUsd.toFixed(2)} spent this month`);
+    this.name = 'ClaudeAccountLimitError';
   }
 }

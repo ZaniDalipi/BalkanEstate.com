@@ -1,8 +1,16 @@
 import { Request, Response } from 'express';
-import { ClaudeBudgetReachedError, isClaudeConfigured, writeNeighbourhoodInsights } from '../modules/ai';
-import User from '../models/User';
+import {
+  isAnswerLanguage,
+  isClaudeConfigured,
+  isCoordinates,
+  placeText,
+  sendClaudeError,
+  writeNeighbourhoodInsights,
+} from '../modules/ai';
+import User, { type IUser } from '../models/User';
 import Product from '../models/Product';
 import { apiLogger } from '../utils/logger';
+import { readQuota, withMonthlyQuota } from '../utils/monthlyQuota';
 import {
   FREE_TIER_LIMITS,
   PRO_TIER_LIMITS,
@@ -13,13 +21,43 @@ import {
 // Usage limits
 const FREE_USER_MONTHLY_LIMIT = FREE_TIER_LIMITS.AI_INSIGHTS; // Free users get 3 insights per month
 
+/** The reports per month of the user's plan (-1 = unlimited). */
+const insightsLimitFor = async (user: IUser, isSubscribed: boolean): Promise<number> => {
+  let monthlyLimit = FREE_USER_MONTHLY_LIMIT;
+  if (isSubscribed && user.subscriptionPlan) {
+    const product = await Product.findOne({ productId: user.subscriptionPlan });
+    const limit = product?.aiInsightsLimit ?? undefined;
+    if (limit === -1) {
+      monthlyLimit = -1; // unlimited
+    } else if (typeof limit === 'number' && limit > 0) {
+      monthlyLimit = limit;
+    } else {
+      // Product doesn't have aiInsightsLimit set - use plan-based defaults
+      const plan = user.subscriptionPlan.toLowerCase();
+      if (plan.includes('enterprise') || plan.includes('agency')) {
+        monthlyLimit = ENTERPRISE_TIER_LIMITS.AI_INSIGHTS;
+      } else if (plan.includes('buyer')) {
+        monthlyLimit = PRO_BUYER_LIMITS.AI_INSIGHTS;
+      } else if (plan.includes('yearly')) {
+        monthlyLimit = PRO_TIER_LIMITS.YEARLY.AI_INSIGHTS;
+      } else if (plan.includes('monthly')) {
+        monthlyLimit = PRO_TIER_LIMITS.MONTHLY.AI_INSIGHTS;
+      }
+    }
+  }
+  return monthlyLimit;
+};
+
 /**
  * Get neighborhood insights for a property location
  * Requires authentication and enforces usage limits
  */
 export const getNeighborhoodInsights = async (req: Request, res: Response) => {
   try {
-    const { lat, lng, address, city, country, language } = req.body;
+    const { lat, lng, language } = req.body;
+    const address = placeText(req.body.address);
+    const city = placeText(req.body.city);
+    const country = placeText(req.body.country);
 
     // Check if AI service is available
     if (!isClaudeConfigured()) {
@@ -37,6 +75,11 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
 
     // Default to English if no language specified
     const responseLanguage = language || 'English';
+    if (!isAnswerLanguage(responseLanguage)) {
+      return res.status(400).json({
+        message: 'This language is not supported',
+      });
+    }
 
     // Validate coordinates
     if (typeof lat !== 'number' || typeof lng !== 'number') {
@@ -45,7 +88,7 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
       });
     }
 
-    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    if (!isCoordinates(lat, lng)) {
       return res.status(400).json({
         message: 'Invalid coordinates',
       });
@@ -67,89 +110,38 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
       });
     }
 
-    // Initialize neighborhoodInsights if it doesn't exist
-    if (!user.neighborhoodInsights) {
-      user.neighborhoodInsights = {
-        monthlyCount: 0,
-        monthResetDate: getNextMonthStart(),
-      };
-    }
-
-    // Check if we need to reset the monthly counter
-    const now = new Date();
-    if (now >= user.neighborhoodInsights.monthResetDate) {
-      user.neighborhoodInsights.monthlyCount = 0;
-      user.neighborhoodInsights.monthResetDate = getNextMonthStart();
-    }
-
     // Determine usage limit based on subscription plan from DB
-    const isSubscribed = user.isSubscribed && user.hasActiveSubscription();
-    let monthlyLimit = FREE_USER_MONTHLY_LIMIT;
-    if (isSubscribed && user.subscriptionPlan) {
-      const product = await Product.findOne({ productId: user.subscriptionPlan });
-      const limit = product?.aiInsightsLimit ?? undefined;
-      if (limit === -1) {
-        monthlyLimit = -1; // unlimited
-      } else if (typeof limit === 'number' && limit > 0) {
-        monthlyLimit = limit;
-      } else {
-        // Product doesn't have aiInsightsLimit set - use plan-based defaults
-        const plan = user.subscriptionPlan.toLowerCase();
-        if (plan.includes('enterprise') || plan.includes('agency')) {
-          monthlyLimit = ENTERPRISE_TIER_LIMITS.AI_INSIGHTS;
-        } else if (plan.includes('buyer')) {
-          monthlyLimit = PRO_BUYER_LIMITS.AI_INSIGHTS;
-        } else if (plan.includes('yearly')) {
-          monthlyLimit = PRO_TIER_LIMITS.YEARLY.AI_INSIGHTS;
-        } else if (plan.includes('monthly')) {
-          monthlyLimit = PRO_TIER_LIMITS.MONTHLY.AI_INSIGHTS;
-        }
-      }
-    }
+    const isSubscribed = !!user.isSubscribed && user.hasActiveSubscription();
+    const monthlyLimit = await insightsLimitFor(user, isSubscribed);
 
-    // Check if user has exceeded their monthly limit (-1 = unlimited, skip check)
-    if (monthlyLimit !== -1 && user.neighborhoodInsights.monthlyCount >= monthlyLimit) {
-      return res.status(429).json({
-        message: `You have reached your monthly limit of ${monthlyLimit} neighborhood insights. ${isSubscribed ? 'Your limit will reset next month.' : 'Upgrade to a premium plan for more insights.'}`,
-        limit: monthlyLimit,
-        used: user.neighborhoodInsights.monthlyCount,
-        resetDate: user.neighborhoodInsights.monthResetDate,
-        isSubscribed,
-      });
-    }
-
-    // Get insights from Claude
     try {
-      const insights = await writeNeighbourhoodInsights(
-        { lat, lng, address: String(address), city: String(city), country: String(country) },
-        responseLanguage
+      const report = await withMonthlyQuota(
+        { userId: String(user._id), field: 'neighborhoodInsights', limit: monthlyLimit },
+        () => writeNeighbourhoodInsights({ lat, lng, address, city, country }, responseLanguage, String(user._id))
       );
 
-      // Increment usage counter
-      user.neighborhoodInsights.monthlyCount += 1;
-      user.neighborhoodInsights.lastUsed = now;
-      await user.save();
+      if (report.ok === false) {
+        return res.status(429).json({
+          message: `You have reached your monthly limit of ${monthlyLimit} neighborhood insights. ${isSubscribed ? 'Your limit will reset next month.' : 'Upgrade to a premium plan for more insights.'}`,
+          limit: monthlyLimit,
+          used: report.used,
+          resetDate: report.resetDate,
+          isSubscribed,
+        });
+      }
 
       return res.status(200).json({
-        insights,
+        insights: report.value,
         usage: {
-          used: user.neighborhoodInsights.monthlyCount,
+          used: report.used,
           limit: monthlyLimit,
-          resetDate: user.neighborhoodInsights.monthResetDate,
-          remaining: monthlyLimit === -1 ? -1 : monthlyLimit - user.neighborhoodInsights.monthlyCount,
+          resetDate: report.resetDate,
+          remaining: monthlyLimit === -1 ? -1 : monthlyLimit - report.used,
         },
       });
     } catch (error) {
       apiLogger.error('Error getting neighborhood insights:', error);
-      if (error instanceof ClaudeBudgetReachedError) {
-        return res.status(503).json({
-          code: 'AI_BUDGET_REACHED',
-          message: 'AI service is temporarily unavailable. Please try again later.',
-        });
-      }
-      return res.status(500).json({
-        message: 'Failed to generate neighborhood insights. Please try again later.',
-      });
+      return sendClaudeError(res, error, 'Failed to generate neighborhood insights. Please try again later.');
     }
   } catch (error) {
     apiLogger.error('Error in getNeighborhoodInsights controller:', error);
@@ -180,52 +172,15 @@ export const getUsageStats = async (req: Request, res: Response) => {
       });
     }
 
-    // Initialize if doesn't exist
-    if (!user.neighborhoodInsights) {
-      user.neighborhoodInsights = {
-        monthlyCount: 0,
-        monthResetDate: getNextMonthStart(),
-      };
-      await user.save();
-    }
-
-    // Check if we need to reset
-    const now = new Date();
-    if (now >= user.neighborhoodInsights.monthResetDate) {
-      user.neighborhoodInsights.monthlyCount = 0;
-      user.neighborhoodInsights.monthResetDate = getNextMonthStart();
-      await user.save();
-    }
-
-    const isSubscribed = user.isSubscribed && user.hasActiveSubscription();
-    let monthlyLimit = FREE_USER_MONTHLY_LIMIT;
-    if (isSubscribed && user.subscriptionPlan) {
-      const product = await Product.findOne({ productId: user.subscriptionPlan });
-      const limit = product?.aiInsightsLimit ?? undefined;
-      if (limit === -1) {
-        monthlyLimit = -1; // unlimited
-      } else if (typeof limit === 'number' && limit > 0) {
-        monthlyLimit = limit;
-      } else {
-        // Product doesn't have aiInsightsLimit set - use plan-based defaults
-        const plan = user.subscriptionPlan.toLowerCase();
-        if (plan.includes('enterprise') || plan.includes('agency')) {
-          monthlyLimit = ENTERPRISE_TIER_LIMITS.AI_INSIGHTS;
-        } else if (plan.includes('buyer')) {
-          monthlyLimit = PRO_BUYER_LIMITS.AI_INSIGHTS;
-        } else if (plan.includes('yearly')) {
-          monthlyLimit = PRO_TIER_LIMITS.YEARLY.AI_INSIGHTS;
-        } else if (plan.includes('monthly')) {
-          monthlyLimit = PRO_TIER_LIMITS.MONTHLY.AI_INSIGHTS;
-        }
-      }
-    }
+    const { used, resetDate } = readQuota(user, 'neighborhoodInsights');
+    const isSubscribed = !!user.isSubscribed && user.hasActiveSubscription();
+    const monthlyLimit = await insightsLimitFor(user, isSubscribed);
 
     return res.status(200).json({
-      used: user.neighborhoodInsights.monthlyCount,
+      used,
       limit: monthlyLimit,
-      resetDate: user.neighborhoodInsights.monthResetDate,
-      remaining: monthlyLimit === -1 ? -1 : monthlyLimit - user.neighborhoodInsights.monthlyCount,
+      resetDate,
+      remaining: monthlyLimit === -1 ? -1 : Math.max(0, monthlyLimit - used),
       isSubscribed,
     });
   } catch (error) {
@@ -235,14 +190,3 @@ export const getUsageStats = async (req: Request, res: Response) => {
     });
   }
 };
-
-/**
- * Helper function to get the start of next month
- */
-function getNextMonthStart(): Date {
-  const nextMonth = new Date();
-  nextMonth.setMonth(nextMonth.getMonth() + 1);
-  nextMonth.setDate(1);
-  nextMonth.setHours(0, 0, 0, 0);
-  return nextMonth;
-}
