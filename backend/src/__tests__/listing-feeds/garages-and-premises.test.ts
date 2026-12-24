@@ -1,5 +1,5 @@
 import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
-import Property from '../../models/Property';
+import Property from '../../modules/properties/infrastructure/models/Property';
 import User from '../../modules/users/infrastructure/models/User';
 import { typeSafeUpdate } from '../../shared/listing/typeAttributes';
 import { nonResidentialTypeIn } from '../../modules/property-feeds/domain/attributes/nonResidentialType';

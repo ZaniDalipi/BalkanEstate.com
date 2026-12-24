@@ -1,5 +1,4 @@
-import { countryNameOf } from '../../properties';
-import { FEATURE_FLAGS } from '../../../services/featureMatch';
+import { countryNameOf, FEATURE_FLAGS } from '../../properties';
 import type { SavedArea } from './savedArea';
 import type { SavedFilters } from './savedFilters';
 import { restOfWeek, weekend } from './openHouseDays';

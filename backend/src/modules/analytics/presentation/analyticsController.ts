@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import Analytics, { AnalyticsEventType, AnalyticsCategory } from '../infrastructure/models/Analytics';
-import SubscriptionEvent from '../../../models/SubscriptionEvent';
+import { SubscriptionEvent } from '../../billing/models';
 import { User } from '../../users/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { Inquiry } from '../../messaging/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 

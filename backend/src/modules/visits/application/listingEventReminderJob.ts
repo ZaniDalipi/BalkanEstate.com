@@ -1,5 +1,5 @@
 import OpenHouse from '../infrastructure/models/OpenHouse';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { Favorite } from '../../saved-items/models';
 import { User } from '../../users/models';
 import { createNotificationWithPush } from '../../notifications';

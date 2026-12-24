@@ -4,16 +4,10 @@ import { apiLogger } from '../../../infrastructure/logging/logger';
 import { originalMediaUrl, originalR2PhotoUrl, cloudinaryOriginalUrl } from '../../media';
 import * as geminiService from '../infrastructure/geminiService';
 import { User } from '../../users/models';
-import Product from '../../../models/Product';
-import {
-  FREE_TIER_LIMITS,
-  PRO_TIER_LIMITS,
-  ENTERPRISE_TIER_LIMITS,
-  PRO_BUYER_LIMITS,
-} from '../../../config/subscriptionConstants';
+import { Product } from '../../billing/models';
+import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, PRO_BUYER_LIMITS, getRoomStyleUsageStats } from '../../billing';
 import { isPropertyType, PROPERTY_TYPES_LABEL } from '../../../shared/listing/propertyTypes';
 import { getRoomStyle } from '../domain/roomStyles';
-import { getRoomStyleUsageStats } from '../../../utils/roomStyleLimits';
 import { fetchFeedPhoto, photoOwnerFromBody } from '../application/feedPhotoSource';
 
 function getNextMonthStart(): Date {

@@ -4,18 +4,18 @@
  */
 
 import mongoose from 'mongoose';
-import ArchivedListing from '../models/ArchivedListing';
-import type { IProperty } from '../models/Property';
+import ArchivedListing from '../modules/properties/infrastructure/models/ArchivedListing';
+import type { IProperty } from '../modules/properties/infrastructure/models/Property';
 import {
   archiveDeletedListings,
   archiveThumbnailPublicId,
   buildDeletedArchiveRecord,
-} from '../services/listingArchiveService';
+} from '../modules/properties/application/listingArchiveService';
 import {
   buildArchiveFilter,
   listArchivedListings,
   parseArchiveListQuery,
-} from '../services/archivedListingQuery';
+} from '../modules/properties/application/archivedListingQuery';
 
 const property = (overrides: Partial<Record<string, unknown>> = {}): IProperty =>
   ({

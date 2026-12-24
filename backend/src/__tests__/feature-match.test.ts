@@ -12,7 +12,7 @@ import {
   foldedPattern,
   parseFeature,
   parseFeatureMatchRequest,
-} from '../services/featureMatch';
+} from '../modules/properties/domain/featureMatch';
 
 const finds = (term: string, text: string) => new RegExp(foldedPattern(term), 'i').test(text);
 

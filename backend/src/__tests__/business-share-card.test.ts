@@ -15,7 +15,7 @@ import {
   wrapTwoLines,
 } from '../modules/business-directory/domain/businessShareLayout';
 import { cardFacts, cropCover, frost } from '../modules/business-directory/application/businessShareImage';
-import { textWidth } from '../services/developments/share/shareCardLayout';
+import { textWidth } from '../modules/residences/application/share/shareCardLayout';
 
 const base = { name: 'Regina Group Construction', category: 'Construction', place: 'Vlore, Albania' };
 

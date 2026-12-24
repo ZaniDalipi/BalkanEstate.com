@@ -6,7 +6,7 @@
 import request from 'supertest';
 import express from 'express';
 import adminRoutes from '../../routes/adminRoutes';
-import DiscountCode from '../../models/DiscountCode';
+import DiscountCode from '../../modules/billing/infrastructure/models/DiscountCode';
 import { buildApp, setupDevelopment, makeUser, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();

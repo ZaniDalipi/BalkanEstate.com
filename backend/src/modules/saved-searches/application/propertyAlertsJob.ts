@@ -8,14 +8,13 @@
  * NOTE: Alerts are only sent to users with active subscriptions (buyer or pro tier)
  */
 
-import Property, { IProperty } from '../../../models/Property';
+import { Property, IProperty, PriceHistory } from '../../properties/models';
 import SavedSearch from '../infrastructure/models/SavedSearch';
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import { hasSeen } from '../domain/seenListings';
 import { matchesFor } from './matchSavedSearch';
 import { Favorite, SavedAgent, AgencyFavorite } from '../../saved-items/models';
 import PropertyAlert from '../infrastructure/models/PropertyAlert';
-import PriceHistory from '../../../models/PriceHistory';
 import { Notification } from '../../notifications/models';
 import { Agent } from '../../agencies/models';
 import { User } from '../../users/models';

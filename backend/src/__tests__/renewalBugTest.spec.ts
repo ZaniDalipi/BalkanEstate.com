@@ -8,8 +8,8 @@
  */
 
 import User from '../modules/users/infrastructure/models/User';
-import Product from '../models/Product';
-import listingLimitService from '../services/listingLimitService';
+import Product from '../modules/billing/infrastructure/models/Product';
+import listingLimitService from '../modules/billing/application/listingLimitService';
 import { createMockUser } from './setup';
 
 const ALLOWANCE = 30;

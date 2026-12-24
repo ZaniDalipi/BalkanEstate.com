@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import OpenHouse from '../infrastructure/models/OpenHouse';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { pickNextEvent } from '../domain/pickNextEvent';
 
 /**

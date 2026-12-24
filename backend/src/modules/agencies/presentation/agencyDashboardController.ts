@@ -1,15 +1,15 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import Agency, { IAgency } from '../infrastructure/models/Agency';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { User, IUser } from '../../users/models';
 import { Inquiry } from '../../messaging/models';
 import { Notification } from '../../notifications/models';
 import { createNotificationWithPush } from '../../notifications';
-import PromotionCoupon from '../../../models/PromotionCoupon';
+import { PromotionCoupon } from '../../billing/models';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
-import { archiveDeletedListings } from '../../../services/listingArchiveService';
+import { archiveDeletedListings } from '../../properties';
 
 /**
  * Parse pagination query params with defaults and clamping.

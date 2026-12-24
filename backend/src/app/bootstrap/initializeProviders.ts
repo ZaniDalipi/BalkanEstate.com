@@ -1,5 +1,4 @@
-import { initializeAppStoreService } from '../../services/appStoreService';
-import { initializeGooglePlayService } from '../../services/googlePlayService';
+import { initializeAppStoreService, initializeGooglePlayService } from '../../modules/billing/module';
 import { initializePushService } from '../../modules/notifications';
 import { serverLogger } from '../../infrastructure/logging/logger';
 

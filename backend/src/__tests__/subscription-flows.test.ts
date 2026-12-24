@@ -7,8 +7,8 @@
 
 import mongoose from 'mongoose';
 import User from '../modules/users/infrastructure/models/User';
-import Product from '../models/Product';
-import Subscription from '../models/Subscription';
+import Product from '../modules/billing/infrastructure/models/Product';
+import Subscription from '../modules/billing/infrastructure/models/Subscription';
 
 // ============================================================
 // SUBSCRIPTION TIER TESTS

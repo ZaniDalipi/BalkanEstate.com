@@ -13,7 +13,7 @@
  */
 
 import { User } from '../../users/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import SavedSearch from '../infrastructure/models/SavedSearch';
 import { sendPropertyAlert, sendPriceDropAlert } from '../../notifications';
 import { newestMatches } from './matchSavedSearch';

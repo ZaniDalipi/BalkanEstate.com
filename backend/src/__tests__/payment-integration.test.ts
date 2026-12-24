@@ -8,7 +8,7 @@
 import request from 'supertest';
 import { createApp } from '../app/composition/createApp';
 import User from '../modules/users/infrastructure/models/User';
-import Product from '../models/Product';
+import Product from '../modules/billing/infrastructure/models/Product';
 import {
   TEST_USERS,
   TEST_PRODUCTS,

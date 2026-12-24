@@ -1,4 +1,4 @@
-import { normalizeAmenities, normalizeContact, normalizeYearBuilt, timelineFor, MAX_AMENITIES } from '../../services/developments/developmentService';
+import { normalizeAmenities, normalizeContact, normalizeYearBuilt, timelineFor, MAX_AMENITIES } from '../../modules/residences/application/developmentService';
 
 describe('development details validation', () => {
   it('trims, drops blanks and de-duplicates amenities case-insensitively', () => {

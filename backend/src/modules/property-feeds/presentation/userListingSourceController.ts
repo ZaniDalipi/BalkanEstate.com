@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { Types } from 'mongoose';
 import ListingSource from '../infrastructure/models/ListingSource';
 import ListingSourceTermsAcceptance from '../infrastructure/models/ListingSourceTermsAcceptance';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { runSource } from '../application/listingIngestService';
 import { deleteDraftsForSources } from '../application/importReviewService';
 import { getPreviewSession, deletePreviewSession } from '../application/listingPreviewService';

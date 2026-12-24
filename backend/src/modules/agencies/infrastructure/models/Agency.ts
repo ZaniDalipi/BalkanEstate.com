@@ -778,7 +778,7 @@ AgencySchema.pre('save', function markSubscriptionChange(next) {
 });
 AgencySchema.post('save', function recomputeResidences(doc) {
   if (!doc.$locals?.subscriptionChanged) return;
-  import('../../../../services/developments/billing/residenceBillingService')
+  import('../../../residences')
     .then(({ recomputeAgencyResidences }) => recomputeAgencyResidences(String(doc._id)))
     .catch(() => undefined); // best effort; the daily job corrects any miss
 });

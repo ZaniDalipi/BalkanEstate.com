@@ -1,8 +1,8 @@
 /** A unit's 360° tour: its own link, or its linked listing's; shown to buyers and counted per building. */
 import request from 'supertest';
-import { createUnit } from '../../services/developments/developmentInventoryService';
-import { effectiveTour, tourUrlProblem } from '../../services/developments/unitTour';
-import { toListingSummary } from '../../services/developments/developmentSceneService';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { effectiveTour, tourUrlProblem } from '../../modules/residences/domain/unitTour';
+import { toListingSummary } from '../../modules/residences/application/developmentSceneService';
 import { buildApp, linkListing, makeListing, setupDevelopment } from './helpers/explorerHarness';
 
 const app = buildApp();

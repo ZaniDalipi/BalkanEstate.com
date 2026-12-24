@@ -5,7 +5,7 @@
  * name, trade and place beside it. Pure layout: returns SVG strings; the
  * renderer (businessShareImage) adds the portrait photo.
  */
-import { escapeXml, textWidth } from '../../../services/developments/share/shareCardLayout';
+import { escapeXml, textWidth } from '../../residences';
 import { CARD_H, CARD_W, fitWidth } from './businessShareLayout';
 
 const FONT = 'DejaVu Sans, Arial, Helvetica, sans-serif';

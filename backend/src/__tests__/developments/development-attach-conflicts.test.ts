@@ -8,7 +8,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import { detectAttachmentConflicts } from '../../services/developments/developmentListingService';
+import { detectAttachmentConflicts } from '../../modules/residences/application/developmentListingService';
 
 const DEV = 'dev000000000000000000001';
 const OTHER_DEV = 'dev000000000000000000002';

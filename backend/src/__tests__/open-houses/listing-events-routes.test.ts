@@ -8,7 +8,7 @@ import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 import { createMockUser } from '../setup';
 import '../../modules/users/infrastructure/models/User';
-import PropertyModel from '../../models/Property';
+import PropertyModel from '../../modules/properties/infrastructure/models/Property';
 import '../../modules/visits/infrastructure/models/OpenHouse';
 import '../../modules/saved-items/infrastructure/models/Favorite';
 import '../../modules/notifications/infrastructure/models/Notification';
@@ -26,7 +26,7 @@ jest.mock('../../modules/notifications/application/pushNotificationService', () 
 const app = (() => {
   const a = express();
   a.use(express.json());
-  a.use('/api/properties', require('../../routes/propertyRoutes').default);
+  a.use('/api/properties', require('../../modules/properties/presentation/propertyRoutes').default);
   a.use('/api/open-houses', require('../../modules/visits/presentation/openHouseRoutes').default);
   return a;
 })();

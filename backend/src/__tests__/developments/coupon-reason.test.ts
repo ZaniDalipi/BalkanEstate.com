@@ -1,4 +1,4 @@
-import { couponReason } from '../../services/developments/billing/couponReason';
+import { couponReason } from '../../modules/residences/domain/billing/couponReason';
 
 describe('couponReason', () => {
   it('maps every refusal of DiscountCode.isValid to a key', () => {

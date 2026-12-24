@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
-import DiscountCode from '../../../models/DiscountCode';
+import { DiscountCode } from '../../billing/models';
 import { User, IUser } from '../../users/models';
 import { generateSecureRandomString } from '../../../shared/utils/secureRandom';
 import { apiLogger } from '../../../infrastructure/logging/logger';
-import listingLimitService from '../../../services/listingLimitService';
+import { listingLimitService } from '../../billing';
 
 /**
  * Listing-limit discount game ("Whack-an-Icon") rewards.

@@ -18,7 +18,7 @@
 
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import Agent from '../modules/agencies/infrastructure/models/Agent';
 import Agency from '../modules/agencies/infrastructure/models/Agency';
 import User from '../modules/users/infrastructure/models/User';
@@ -829,8 +829,8 @@ describe('Large Dataset Performance Tests', () => {
   describe('Pre-computed stats performance', () => {
     it('should compute and store property stats under 5000ms', async () => {
       if (skipIfNotSeeded()) return;
-      const { computePropertyStats } = require('../jobs/computePropertyStatsJob');
-      const PropertyStats = require('../models/PropertyStats').default;
+      const { computePropertyStats } = require('../modules/properties/application/computePropertyStatsJob');
+      const PropertyStats = require('../modules/properties/infrastructure/models/PropertyStats').default;
 
       const { ms } = await measureMs('Compute stats', () => computePropertyStats());
       console.log(`  Full stats computation: ${ms}ms`);
@@ -848,7 +848,7 @@ describe('Large Dataset Performance Tests', () => {
 
     it('should read pre-computed stats under 10ms', async () => {
       if (skipIfNotSeeded()) return;
-      const PropertyStats = require('../models/PropertyStats').default;
+      const PropertyStats = require('../modules/properties/infrastructure/models/PropertyStats').default;
 
       const { ms, result } = await measureMs('Read cached stats', () =>
         PropertyStats.findOne({ key: 'global' }).lean()
@@ -861,7 +861,7 @@ describe('Large Dataset Performance Tests', () => {
 
     it('should be much faster than live aggregation', async () => {
       if (skipIfNotSeeded()) return;
-      const PropertyStats = require('../models/PropertyStats').default;
+      const PropertyStats = require('../modules/properties/infrastructure/models/PropertyStats').default;
 
       // Live aggregation
       const liveResult = await measureMs('Live aggregation', async () => {
@@ -1061,7 +1061,7 @@ describe('Large Dataset Performance Tests', () => {
 
     it('should compute stats on 100k dataset under 10000ms', async () => {
       if (skipIfNotSeeded()) return;
-      const { computePropertyStats } = require('../jobs/computePropertyStatsJob');
+      const { computePropertyStats } = require('../modules/properties/application/computePropertyStatsJob');
 
       const { ms } = await measureMs('Stats computation 100k', () => computePropertyStats());
       console.log(`  Stats computation (100k): ${ms}ms`);

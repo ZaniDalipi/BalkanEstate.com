@@ -8,8 +8,8 @@ import {
   placeLabels,
   projectRegion,
   type CardRegion,
-} from '../../services/developments/share/shareCardLayout';
-import { SHARE_CARD_WORDS, fill, formatEuro, shareLang } from '../../services/developments/share/shareCardText';
+} from '../../modules/residences/application/share/shareCardLayout';
+import { SHARE_CARD_WORDS, fill, formatEuro, shareLang } from '../../modules/residences/application/share/shareCardText';
 
 const words = SHARE_CARD_WORDS.en;
 const tower: CardRegion = { shape: 'rect', points: [[0.4, 0.1], [0.6, 0.9]], label: 'Tower', available: 3, units: 10 };

@@ -1,14 +1,9 @@
 import { Request, Response } from 'express';
 import { getNeighborhoodInsights as getNeighborhoodInsightsFromGemini } from '../infrastructure/geminiService';
 import { User } from '../../users/models';
-import Product from '../../../models/Product';
+import { Product } from '../../billing/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
-import {
-  FREE_TIER_LIMITS,
-  PRO_TIER_LIMITS,
-  ENTERPRISE_TIER_LIMITS,
-  PRO_BUYER_LIMITS,
-} from '../../../config/subscriptionConstants';
+import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, PRO_BUYER_LIMITS } from '../../billing';
 
 /**
  * Check if the GOOGLE_AI_API_KEY is configured

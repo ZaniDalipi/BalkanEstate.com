@@ -22,9 +22,9 @@ import {
 import { validateTypeAttributes, MAX_ATTRIBUTE_AREA } from '@/shared/utils/validation';
 import { transformBackendProperty } from '@/src/features/properties/domain/propertyFromRecord';
 import { transformToBackendProperty } from '@/src/features/properties/domain/propertyToRecord';
-import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/controllers/propertyController';
+import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/modules/properties/presentation/propertyController';
 import { normalizeTypeAttributes } from '@/backend/src/shared/listing/typeAttributes';
-import { sanitizeProperty } from '@/backend/src/utils/responseSanitizer';
+import { sanitizeProperty } from '@/backend/src/modules/properties/domain/responseSanitizer';
 import type { Property } from '@/src/shared/types/models';
 
 const commonFields = {

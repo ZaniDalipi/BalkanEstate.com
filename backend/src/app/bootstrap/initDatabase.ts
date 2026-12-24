@@ -8,25 +8,16 @@ import { dbLogger } from '../../infrastructure/logging/logger';
 
 // Import ALL models so syncIndexes can create any missing indexes
 import { User } from '../../modules/users/models';
-import Property from '../../models/Property';
+import { Property, SalesHistory, PriceHistory } from '../../modules/properties/models';
 import { Agency, Agent, AgencyJoinRequest, AgentRequest } from '../../modules/agencies/models';
-import Subscription from '../../models/Subscription';
-import Product from '../../models/Product';
+import { Subscription, Product, PromotionCoupon, DiscountCode, PaymentRecord, SubscriptionEvent, BankExport, AgencyFeaturedSubscription } from '../../modules/billing/models';
 import { Message, Conversation, Inquiry } from '../../modules/messaging/models';
 import { Favorite, SavedAgent } from '../../modules/saved-items/models';
 import { SavedSearch, PropertyAlert } from '../../modules/saved-searches/models';
 import { PageView, Analytics } from '../../modules/analytics/models';
 import { Promotion, PromotionPlan } from '../../modules/promotions/models';
-import PromotionCoupon from '../../models/PromotionCoupon';
-import DiscountCode from '../../models/DiscountCode';
-import PaymentRecord from '../../models/PaymentRecord';
-import SalesHistory from '../../models/SalesHistory';
-import SubscriptionEvent from '../../models/SubscriptionEvent';
-import BankExport from '../../models/BankExport';
-import AgencyFeaturedSubscription from '../../models/AgencyFeaturedSubscription';
 import { SiteContent } from '../../modules/content/models';
-import PriceHistory from '../../models/PriceHistory';
-import PropertyValuation from '../../models/PropertyValuation';
+import { PropertyValuation } from '../../modules/valuation/models';
 import ActivityLog from '../../infrastructure/audit/ActivityLog';
 
 const allModels = [
@@ -187,7 +178,7 @@ export const initializeDatabase = async (): Promise<void> => {
 
     // Residence numbers on products (included buildings, agency residences per year).
     try {
-      const { migrateResidenceProducts } = await import('../../services/developments/billing/residenceProductMigration');
+      const { migrateResidenceProducts } = await import('../../modules/residences/module');
       const updated = await migrateResidenceProducts();
       if (updated) dbLogger.info(`🏢 Residence numbers added to ${updated} product(s)`);
     } catch (error) {
@@ -197,7 +188,7 @@ export const initializeDatabase = async (): Promise<void> => {
     // Residence Pass: residences published before billing existed start their
     // free trial now, instead of dropping out of public pages on deploy.
     try {
-      const { backfillPublishedResidences } = await import('../../services/developments/billing/residenceBillingJob');
+      const { backfillPublishedResidences } = await import('../../modules/residences/module');
       const started = await backfillPublishedResidences();
       if (started) dbLogger.info(`🏢 Started the free trial for ${started} already-published residence(s)`);
     } catch (error) {

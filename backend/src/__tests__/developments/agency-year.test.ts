@@ -1,5 +1,5 @@
 /** Agency subscription years and coverage (pure). */
-import { agencyCoverageEnd, agencySubscribed, agencyYearStart } from '../../services/developments/billing/agencyYear';
+import { agencyCoverageEnd, agencySubscribed, agencyYearStart } from '../../modules/residences/domain/billing/agencyYear';
 
 const DAY = 86_400_000;
 const d = (iso: string) => new Date(`${iso}T00:00:00Z`);

@@ -142,7 +142,7 @@ describe('every upload goes to R2', () => {
 
   it('names folders after the user and listing', async () => {
     await User.collection.insertOne({ _id: new mongoose.Types.ObjectId(USER), name: 'Zani Dalipi' });
-    const { default: Property } = await import('../models/Property');
+    const { default: Property } = await import('../modules/properties/infrastructure/models/Property');
     await Property.collection.insertOne({ _id: new mongoose.Types.ObjectId(LISTING), title: 'House in Split', propertyId: 'AB-123' });
     const { clearMediaNameCache } = await import('../modules/media/application/mediaNames');
     clearMediaNameCache();

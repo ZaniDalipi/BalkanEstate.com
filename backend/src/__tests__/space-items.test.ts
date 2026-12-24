@@ -5,7 +5,7 @@
  */
 
 import mongoose from 'mongoose';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import {
   MAX_SPACE_NAME_LENGTH,
   parseSpaceItems,

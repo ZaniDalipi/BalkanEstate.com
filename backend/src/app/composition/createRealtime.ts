@@ -2,7 +2,7 @@ import type { Server as HttpServer } from 'http';
 import { Server } from 'socket.io';
 import { getSocketCorsConfig } from '../../middleware/security';
 import { setupChatSocket } from '../../modules/messaging/module';
-import { setupPropertySocket } from '../../sockets/propertySocket';
+import { setupPropertySocket } from '../../modules/properties/module';
 import { setSocketInstance } from '../../infrastructure/realtime/socketInstance';
 
 /** The one Socket.IO server: chat and live listing updates. */

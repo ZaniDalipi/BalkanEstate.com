@@ -7,7 +7,7 @@
 
 import request from 'supertest';
 import { createApp } from '../app/composition/createApp';
-import Product from '../models/Product';
+import Product from '../modules/billing/infrastructure/models/Product';
 import { csrfHeaders, getAuthToken } from './setup';
 
 // Products and the user are seeded once and only read afterwards.

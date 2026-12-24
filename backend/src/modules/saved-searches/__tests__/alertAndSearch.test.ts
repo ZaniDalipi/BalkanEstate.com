@@ -13,7 +13,7 @@ jest.mock('../../../middleware/auth', () => {
 
 // Sets the ids clients see.
 import '../../../infrastructure/database/database';
-import Property from '../../../models/Property';
+import Property from '../../properties/infrastructure/models/Property';
 import SavedSearch from '../infrastructure/models/SavedSearch';
 import { xssSanitizer } from '../../../middleware/security';
 import savedSearchRoutes from '../presentation/savedSearchRoutes';

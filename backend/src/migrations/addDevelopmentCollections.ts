@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
-import Development from '../models/Development';
-import DevelopmentBuilding from '../models/DevelopmentBuilding';
-import DevelopmentEntrance from '../models/DevelopmentEntrance';
-import DevelopmentFloor from '../models/DevelopmentFloor';
-import DevelopmentUnit from '../models/DevelopmentUnit';
-import DevelopmentMembership from '../models/DevelopmentMembership';
-import DevelopmentClaim from '../models/DevelopmentClaim';
-import DevelopmentScene from '../models/DevelopmentScene';
-import DevelopmentAuditLog from '../models/DevelopmentAuditLog';
-import Property from '../models/Property';
+import Development from '../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentEntrance from '../modules/residences/infrastructure/models/DevelopmentEntrance';
+import DevelopmentFloor from '../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentMembership from '../modules/residences/infrastructure/models/DevelopmentMembership';
+import DevelopmentClaim from '../modules/residences/infrastructure/models/DevelopmentClaim';
+import DevelopmentScene from '../modules/residences/infrastructure/models/DevelopmentScene';
+import DevelopmentAuditLog from '../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { logger } from '../infrastructure/logging/logger';
 
 /**

@@ -2,9 +2,9 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
-import Property from '../../../models/Property';
+import Property from '../infrastructure/models/Property';
 import User from '../../users/infrastructure/models/User';
-import propertyRoutes from '../../../routes/propertyRoutes';
+import propertyRoutes from '../presentation/propertyRoutes';
 import { ogShareHandler } from '../../seo/presentation/ogController';
 import { createMockUser } from '../../../__tests__/setup';
 

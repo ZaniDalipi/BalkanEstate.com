@@ -1,7 +1,7 @@
 /** Residence numbers come from the admin-editable products, with config fallbacks. */
-import Product from '../../models/Product';
-import { clearResidenceTermsCache, monthsFromDays, residenceTerms } from '../../services/developments/billing/residenceTerms';
-import { migrateResidenceProducts } from '../../services/developments/billing/residenceProductMigration';
+import Product from '../../modules/billing/infrastructure/models/Product';
+import { clearResidenceTermsCache, monthsFromDays, residenceTerms } from '../../modules/residences/application/billing/residenceTerms';
+import { migrateResidenceProducts } from '../../modules/residences/application/billing/residenceProductMigration';
 
 const product = (productId: string, extra: Record<string, unknown>) =>
   Product.create({ productId, name: productId, price: 1, currency: 'EUR', type: 'non_consumable', ...extra });

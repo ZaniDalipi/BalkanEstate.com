@@ -5,7 +5,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import {
   PRICE_TABLE_CSV_HEADER,
   PRICE_TABLE_MIN_SAMPLE,

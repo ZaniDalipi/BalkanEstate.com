@@ -17,12 +17,12 @@
  */
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import Development from '../models/Development';
-import DevelopmentBuilding from '../models/DevelopmentBuilding';
-import DevelopmentFloor from '../models/DevelopmentFloor';
-import DevelopmentUnit from '../models/DevelopmentUnit';
-import DevelopmentMembership from '../models/DevelopmentMembership';
-import Property from '../models/Property';
+import Development from '../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentFloor from '../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentMembership from '../modules/residences/infrastructure/models/DevelopmentMembership';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { encodeId } from '../shared/utils/idObfuscation';
 import { scriptLogger as log } from '../infrastructure/logging/logger';
 import { resolveScriptMongoUri, redactMongoUri } from './support/scriptMongoUri';
@@ -49,7 +49,7 @@ import {
   parkingBay,
 } from './demo/plazaGeometry';
 import { podiumUnits, towerUnits, type PlazaUnitSpec } from './demo/plazaUnits';
-import { grant as grantResidence } from '../services/developments/billing/residencePurchaseService';
+import { grant as grantResidence } from '../modules/residences/application/billing/residencePurchaseService';
 
 dotenv.config();
 

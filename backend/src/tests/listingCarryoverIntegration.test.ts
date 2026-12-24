@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import mongoose from 'mongoose';
 import User, { IUser } from '../modules/users/infrastructure/models/User';
-import Product from '../models/Product';
-import listingCarryoverService from '../services/listingCarryoverService';
+import Product from '../modules/billing/infrastructure/models/Product';
+import listingCarryoverService from '../modules/billing/application/listingCarryoverService';
 
 /**
  * Integration Tests for Listing Carryover & Annual Cap System

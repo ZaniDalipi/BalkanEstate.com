@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 jest.mock('../modules/notifications/infrastructure/emailService');
 jest.mock('../modules/notifications/application/pushNotificationService', () => ({ sendPushToUser: jest.fn().mockResolvedValue(undefined) }));
 
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import SavedSearch from '../modules/saved-searches/infrastructure/models/SavedSearch';
 import User from '../modules/users/infrastructure/models/User';
 import { sendPropertyAlert } from '../modules/notifications/infrastructure/emailService';

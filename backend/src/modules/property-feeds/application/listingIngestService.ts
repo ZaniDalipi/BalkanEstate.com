@@ -1,16 +1,12 @@
 import ListingSource, { type IListingSource } from '../infrastructure/models/ListingSource';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import DeferredListing from '../infrastructure/models/DeferredListing';
 import { User } from '../../users/models';
-import listingLimitService from '../../../services/listingLimitService';
+import { listingLimitService } from '../../billing';
 import { getAdapter } from '../infrastructure/adapters';
 import { normalize } from './listingNormalizerService';
 import { countPending, queueForReview } from './importReviewService';
-import {
-  emitPropertyCreated,
-  emitPropertyUpdated,
-  emitListingIngestProgress,
-} from '../../../sockets/propertySocket';
+import { emitPropertyCreated, emitPropertyUpdated, emitListingIngestProgress } from '../../properties';
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import type { RawListing } from '../infrastructure/adapters/types';
 import { isJobCancelled, throwIfCancelled } from '../../../infrastructure/jobs/jobCancellation';

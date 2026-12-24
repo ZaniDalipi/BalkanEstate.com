@@ -1,5 +1,5 @@
-import Property from '../../../models/Property';
-import Development from '../../../models/Development';
+import { Property } from '../../properties/models';
+import { Development } from '../../residences/models';
 import { ImportedListingDraft } from '../../property-feeds/models';
 import { isValidObjectId } from '../../../shared/utils/validateParams';
 import { fetchExternalImage, ImageProxyError } from '../../media';

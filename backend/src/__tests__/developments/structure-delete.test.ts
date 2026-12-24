@@ -4,12 +4,12 @@
  * remaining pictures, authorization and tenant scoping.
  */
 import request from 'supertest';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
-import DevelopmentFloor from '../../models/DevelopmentFloor';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentScene from '../../models/DevelopmentScene';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import Property from '../../models/Property';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentFloor from '../../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import Property from '../../modules/properties/infrastructure/models/Property';
 import { buildApp, setupDevelopment, addMember, makeListing, linkListing, encodeId } from './helpers/explorerHarness';
 
 const app = buildApp();

@@ -16,11 +16,11 @@ import mongoose from 'mongoose';
 import connectDB from '../src/infrastructure/database/database';
 import { initializeDatabase } from '../src/app/bootstrap/initDatabase';
 import { processNewListingAlerts, processPriceDropAlerts } from '../src/modules/saved-searches/application/propertyAlertsJob';
-import { recordPriceChange } from '../src/services/priceHistoryService';
+import { recordPriceChange } from '../src/modules/properties/application/priceHistoryService';
 import SavedSearch from '../src/modules/saved-searches/infrastructure/models/SavedSearch';
 import Favorite from '../src/modules/saved-items/infrastructure/models/Favorite';
-import Property from '../src/models/Property';
-import PriceHistory from '../src/models/PriceHistory';
+import Property from '../src/modules/properties/infrastructure/models/Property';
+import PriceHistory from '../src/modules/properties/infrastructure/models/PriceHistory';
 import PropertyAlert from '../src/modules/saved-searches/infrastructure/models/PropertyAlert';
 import { scriptLogger } from '../src/infrastructure/logging/logger';
 

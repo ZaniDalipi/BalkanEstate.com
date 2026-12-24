@@ -6,7 +6,7 @@
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals';
 import mongoose from 'mongoose';
 import User from '../modules/users/infrastructure/models/User';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
 let mongoServer: MongoMemoryServer;

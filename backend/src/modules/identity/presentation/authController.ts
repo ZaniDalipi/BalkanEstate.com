@@ -14,7 +14,7 @@ import { notifyAdmins } from '../../notifications';
 import { authLogger } from '../../../infrastructure/logging/logger';
 import { generateSecureAgentId } from '../../../shared/utils/secureRandom';
 import { setRefreshTokenCookie, clearRefreshTokenCookie, getRefreshTokenFromRequest } from './cookieUtils';
-import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../../../config/subscriptionConstants';
+import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../../billing';
 import { buildFrontendRedirectUrl } from '../../../shared/utils/redirectValidation';
 import { validateLicenseNumber } from '../../agencies';
 import { defaultAvatarOptionsForUser } from '../../users';
@@ -639,7 +639,7 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
                           memberAgency.featuredSubscription?.expiresAt ||
                           new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
-        const Product = (await import('../../../models/Product')).default;
+        const Product = (await import('../../billing/models')).Product;
 
         if (isAgencyOwner) {
           // Agency owner gets enterprise tier
@@ -699,7 +699,7 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
 
       // **AUTO-CREATE SUBSCRIPTION DOCUMENT**: Ensure agency members have a Subscription document
       // This is needed because getCurrentSubscription checks the Subscription collection first
-      const Subscription = (await import('../../../models/Subscription')).default;
+      const Subscription = (await import('../../billing/models')).Subscription;
 
       try {
         const existingAgentSubscription = await Subscription.findOne({ userId: user._id });
@@ -794,9 +794,9 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     }
 
     // **AUTO-MIGRATION & SYNC**: Initialize or sync subscription object
-    const Property = (await import('../../../models/Property')).default;
-    const Subscription = (await import('../../../models/Subscription')).default;
-    const Product = (await import('../../../models/Product')).default;
+    const Property = (await import('../../properties/models')).Property;
+    const Subscription = (await import('../../billing/models')).Subscription;
+    const Product = (await import('../../billing/models')).Product;
 
     // Check if user has an active Pro subscription (legacy or new system)
     let tier: 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer' = 'free';
@@ -2408,9 +2408,9 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
 
     // Clean up related data
     const { revokeAllRefreshTokens } = await import('../application/refreshTokenService');
-    const Property = (await import('../../../models/Property')).default;
-    const Subscription = (await import('../../../models/Subscription')).default;
-    const PromotionCoupon = (await import('../../../models/PromotionCoupon')).default;
+    const Property = (await import('../../properties/models')).Property;
+    const Subscription = (await import('../../billing/models')).Subscription;
+    const PromotionCoupon = (await import('../../billing/models')).PromotionCoupon;
 
     // Revoke all refresh tokens
     await revokeAllRefreshTokens(userId);

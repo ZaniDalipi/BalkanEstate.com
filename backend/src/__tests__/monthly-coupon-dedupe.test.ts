@@ -10,7 +10,7 @@ process.env.SKIP_TEST_DB = 'true';
 const claims = new Set<string>();
 const findOneAndUpdateMock = jest.fn();
 
-jest.mock('../models/MonthlyCouponDelivery', () => ({
+jest.mock('../modules/billing/infrastructure/models/MonthlyCouponDelivery', () => ({
   __esModule: true,
   default: {
     create: jest.fn(async ({ period, kind, key }: { period: string; kind: string; key: string }) => {
@@ -32,7 +32,7 @@ const users: Record<string, { _id: string; email: string; name: string; agencyId
   pro: { _id: 'pro', email: 'pro@user.test', name: 'Pro' },
 };
 
-jest.mock('../models/Product', () => ({
+jest.mock('../modules/billing/infrastructure/models/Product', () => ({
   __esModule: true,
   default: {
     findOne: jest.fn(({ productId }: { productId: string }) => lean({
@@ -40,7 +40,7 @@ jest.mock('../models/Product', () => ({
     })),
   },
 }));
-jest.mock('../models/Subscription', () => ({
+jest.mock('../modules/billing/infrastructure/models/Subscription', () => ({
   __esModule: true,
   default: {
     find: jest.fn(({ productId }: { productId: { $in: string[] } }) => lean(
@@ -63,14 +63,14 @@ jest.mock('../modules/agencies/infrastructure/models/Agency', () => ({
   __esModule: true,
   default: { findById: jest.fn(async () => agencyDoc) },
 }));
-jest.mock('../services/subscriptionPaymentService', () => ({
+jest.mock('../modules/billing/application/subscriptionPaymentService', () => ({
   generateProSubscriptionCoupons: jest.fn(async () => []),
 }));
 jest.mock('../modules/notifications/infrastructure/emailService', () => ({
   sendMonthlyCouponEmail: jest.fn(async () => undefined),
 }));
 
-import { processMonthlyCouponRefresh, couponPeriod } from '../services/monthlyCouponService';
+import { processMonthlyCouponRefresh, couponPeriod } from '../modules/billing/application/monthlyCouponService';
 import { sendMonthlyCouponEmail } from '../modules/notifications/infrastructure/emailService';
 
 const sendMock = sendMonthlyCouponEmail as jest.Mock;

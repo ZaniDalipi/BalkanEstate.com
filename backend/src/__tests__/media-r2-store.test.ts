@@ -49,7 +49,7 @@ delete process.env.CLOUDINARY_API_SECRET;
 import mongoose from 'mongoose';
 import sharp from 'sharp';
 import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import FileRecord from '../modules/media/infrastructure/models/FileRecord';
 import { variantFilesFor } from '../shared/media/mediaVariants';
 

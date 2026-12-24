@@ -489,7 +489,7 @@ export const deleteAgencyMedia = async (agencyId: string): Promise<void> => {
 /** Of `candidates`, the publicIds no Property references any more. */
 const unreferencedByListings = async (candidates: string[]): Promise<{ orphans: string[]; inUse: string[] }> => {
   // Lazy import keeps this service free of a model dependency at load time.
-  const { default: Property } = await import('../../../models/Property');
+  const { Property } = await import('../../properties/models');
   const inUse = new Set<string>();
   for (let i = 0; i < candidates.length; i += 100) {
     const batch = candidates.slice(i, i + 100);

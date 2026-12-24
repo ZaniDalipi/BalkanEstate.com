@@ -4,8 +4,8 @@ import type { AddressInfo } from 'net';
 import express from 'express';
 import request from 'supertest';
 import sharp from 'sharp';
-import Development from '../../models/Development';
-import DevelopmentScene from '../../models/DevelopmentScene';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
 import { setupDevelopment } from './helpers/explorerHarness';
 
 const app = express();

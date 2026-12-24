@@ -9,7 +9,7 @@
 
 import { Request, Response } from 'express';
 import User from '../modules/users/infrastructure/models/User';
-import DiscountCode from '../models/DiscountCode';
+import DiscountCode from '../modules/billing/infrastructure/models/DiscountCode';
 import {
   claimGameReward,
   getGameRewardStatus,
@@ -18,7 +18,7 @@ import {
   discountForHits,
   MAX_GAME_DISCOUNT,
 } from '../modules/gamification/presentation/gameRewardController';
-import listingLimitService from '../services/listingLimitService';
+import listingLimitService from '../modules/billing/application/listingLimitService';
 import { createMockUser } from './setup';
 
 const makeRes = () => {

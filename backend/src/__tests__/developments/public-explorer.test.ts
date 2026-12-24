@@ -5,12 +5,12 @@
  * cross-tenant listing detach.
  */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentFollow from '../../models/DevelopmentFollow';
-import DevelopmentScene from '../../models/DevelopmentScene';
-import Property from '../../models/Property';
-import { createUnit } from '../../services/developments/developmentInventoryService';
-import { attachListingToUnit } from '../../services/developments/developmentListingService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentFollow from '../../modules/residences/infrastructure/models/DevelopmentFollow';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import Property from '../../modules/properties/infrastructure/models/Property';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { attachListingToUnit } from '../../modules/residences/application/developmentListingService';
 import {
   buildApp,
   setupDevelopment,

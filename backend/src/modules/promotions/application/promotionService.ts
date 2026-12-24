@@ -4,9 +4,9 @@
  */
 
 import Promotion, { IPromotion } from '../infrastructure/models/Promotion';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { Agency } from '../../agencies/models';
-import PromotionCoupon from '../../../models/PromotionCoupon';
+import { PromotionCoupon } from '../../billing/models';
 import {
   PROMOTION_TIERS,
   PROMOTION_PRICING,

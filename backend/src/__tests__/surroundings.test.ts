@@ -13,8 +13,8 @@ jest.mock('../modules/geo/application/surroundings/vectorTileClient', () => ({
 
 import axios, { type AxiosResponse } from 'axios';
 import mongoose from 'mongoose';
-import Property from '../models/Property';
-import { getPropertySurroundings } from '../controllers/propertyController';
+import Property from '../modules/properties/infrastructure/models/Property';
+import { getPropertySurroundings } from '../modules/properties/presentation/propertyController';
 import { kindOf, polylineDistance, toSources, type NoiseSource } from '../modules/geo/application/surroundings/osmSources';
 import { addLevels, bandFor, estimateNoise, estimateTraffic, levelAt } from '../modules/geo/application/surroundings/noiseModel';
 import { buildOverpassQuery, clearSurroundingsCache, getSurroundings, getSurroundingsWithin } from '../modules/geo/application/surroundings/surroundingsService';

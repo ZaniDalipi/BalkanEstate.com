@@ -8,7 +8,7 @@
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
 import { Agency, Agent } from '../../agencies/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { AppError } from '../../../shared/http/coded';
 import { decryptField } from '../../../infrastructure/security/fieldEncryption';
 import { parseDecimalToMinor, percentToBasisPoints } from '../domain/money';

@@ -2,8 +2,8 @@ import express from 'express';
 import request from 'supertest';
 import mongoose from 'mongoose';
 import Agency from '../modules/agencies/infrastructure/models/Agency';
-import Property from '../models/Property';
-import propertyRoutes from '../routes/propertyRoutes';
+import Property from '../modules/properties/infrastructure/models/Property';
+import propertyRoutes from '../modules/properties/presentation/propertyRoutes';
 import { searchConditions } from '../modules/properties';
 import { encodeId } from '../shared/utils/idObfuscation';
 

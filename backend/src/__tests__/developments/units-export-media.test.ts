@@ -4,11 +4,11 @@
  * alerts from the general unit edit / bulk paths.
  */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import DevelopmentFollow from '../../models/DevelopmentFollow';
-import { createUnit } from '../../services/developments/developmentInventoryService';
-import { csvCell } from '../../services/developments/unitAdminService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import DevelopmentFollow from '../../modules/residences/infrastructure/models/DevelopmentFollow';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { csvCell } from '../../modules/residences/application/unitAdminService';
 import { buildApp, setupDevelopment, makeListing, linkListing, makeUser } from './helpers/explorerHarness';
 
 jest.mock('../../modules/media/application/mediaService', () => {

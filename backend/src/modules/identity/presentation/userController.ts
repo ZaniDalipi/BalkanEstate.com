@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { User, IUser } from '../../users/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { syncUserStats, initializeUserStats } from '../../users';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 

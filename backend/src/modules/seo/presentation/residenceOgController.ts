@@ -13,14 +13,7 @@
  */
 import { Request, Response } from 'express';
 import { BOT_UA_PATTERNS, OG_BASE_URL, OG_CACHE_MAX_AGE_SECONDS } from '../../../config/ogConstants';
-import { NotFoundError } from '../../../services/developments/developmentListingService';
-import {
-  residenceShareFacts,
-  residenceShareImage,
-  shareSummary,
-} from '../../../services/developments/share/residenceShareImage';
-import { shareLang } from '../../../services/developments/share/shareCardText';
-import { clip, escapeXml as escapeHtml } from '../../../services/developments/share/shareCardLayout';
+import { NotFoundError, residenceShareFacts, residenceShareImage, shareSummary, shareLang, clip, escapeXml as escapeHtml } from '../../residences';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,119}$/;

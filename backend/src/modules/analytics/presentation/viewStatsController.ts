@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import crypto from 'crypto';
 import PageView, { EntityType } from '../infrastructure/models/PageView';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { Agent, Agency } from '../../agencies/models';
 import { IUser } from '../../users/models';
 import { incrementViewCount } from '../../users';

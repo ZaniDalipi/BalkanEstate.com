@@ -5,9 +5,9 @@
 
 import { Request, Response } from 'express';
 import Promotion from '../../infrastructure/models/Promotion';
-import Property from '../../../../models/Property';
+import { Property } from '../../../properties/models';
 import { IUser } from '../../../users/models';
-import PromotionCoupon from '../../../../models/PromotionCoupon';
+import { PromotionCoupon } from '../../../billing/models';
 import {
   getPromotionPrice,
   isValidDuration,

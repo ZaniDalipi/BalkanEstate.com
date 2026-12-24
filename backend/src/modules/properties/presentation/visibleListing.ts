@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import Property from '../../../models/Property';
+import Property from '../infrastructure/models/Property';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { mayView, VISIBILITY_FIELDS, type Viewer } from '../domain/visibility';
 

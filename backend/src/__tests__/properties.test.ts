@@ -16,7 +16,7 @@ const createTestApp = () => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const authRoutes = require('../modules/identity/presentation/authRoutes').default;
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const propertyRoutes = require('../routes/propertyRoutes').default;
+  const propertyRoutes = require('../modules/properties/presentation/propertyRoutes').default;
 
   app.use('/api/auth', authRoutes);
   app.use('/api/properties', propertyRoutes);

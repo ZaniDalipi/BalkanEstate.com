@@ -1,4 +1,4 @@
-import Property from '../../models/Property';
+import Property from '../../modules/properties/infrastructure/models/Property';
 
 /** Only the time fields matter here; other required fields are left out on purpose. */
 const errorsFor = (fields: Record<string, unknown>) => {

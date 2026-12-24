@@ -10,7 +10,7 @@
  * Pure: returns the SVG layers and where the glass panel and logo go; the
  * renderer (businessShareImage) blurs the photo under the panel with sharp.
  */
-import { CARD_H, CARD_W, clip, escapeXml, textWidth } from '../../../services/developments/share/shareCardLayout';
+import { CARD_H, CARD_W, clip, escapeXml, textWidth } from '../../residences';
 
 export { CARD_H, CARD_W };
 

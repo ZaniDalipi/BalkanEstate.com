@@ -6,7 +6,7 @@
  * Pure functions over plain rows, so they are unit-tested without a database.
  * Prices are asking prices from live listings, and the page says so.
  */
-import { basisFor, median, normalizePrice, roundMoney } from '../../../services/areaPricesService';
+import { basisFor, median, normalizePrice, roundMoney } from '../../properties';
 import type { MarketDeal } from '../../../shared/places/marketPlaces';
 
 /**

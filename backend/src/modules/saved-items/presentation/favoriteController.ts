@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
 import Favorite from '../infrastructure/models/Favorite';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { IUser } from '../../users/models';
 import { incrementSaveCount, decrementSaveCount } from '../../users';
 import { apiLogger } from '../../../infrastructure/logging/logger';
-import { sanitizeProperty } from '../../../utils/responseSanitizer';
+import { sanitizeProperty } from '../../properties';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 

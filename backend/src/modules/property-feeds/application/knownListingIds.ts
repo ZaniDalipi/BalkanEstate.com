@@ -1,4 +1,4 @@
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import ImportedListingDraft from '../infrastructure/models/ImportedListingDraft';
 import type { IListingSource } from '../infrastructure/models/ListingSource';
 import { previouslyFetched } from '../infrastructure/feedResume/fetchedListings';

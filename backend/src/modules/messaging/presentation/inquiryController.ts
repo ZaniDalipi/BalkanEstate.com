@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { sendAgentInquiry, sendEmail } from '../../notifications';
 import { User } from '../../users/models';
 import { Agent } from '../../agencies/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import Inquiry from '../infrastructure/models/Inquiry';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { resolveId } from '../../../shared/utils/idObfuscation';

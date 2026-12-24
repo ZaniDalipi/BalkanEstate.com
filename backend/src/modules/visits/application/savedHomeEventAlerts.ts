@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { Favorite } from '../../saved-items/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { User } from '../../users/models';
 import { createNotificationWithPush } from '../../notifications';
 import { apiLogger } from '../../../infrastructure/logging/logger';

@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import SiteContent from '../infrastructure/models/SiteContent';
 import { deleteImage } from '../../media';
 import { getParam, getObjectIdParam } from '../../../shared/utils/validateParams';
-import { toYouTubeEmbedUrl, validateYouTubeLink } from '../../../utils/videoLinks';
+import { toYouTubeEmbedUrl, validateYouTubeLink } from '../../properties';
 
 // Get all content for a section (public)
 export const getContentBySection = async (req: Request, res: Response) => {

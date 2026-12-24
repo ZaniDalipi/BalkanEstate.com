@@ -2,7 +2,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { dedupeCities } from '../domain/cityDedupe';
 import CityMarketData, { ICityMarketData } from '../infrastructure/models/CityMarketData';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { withTextModel } from '../../../infrastructure/ai/geminiModels';

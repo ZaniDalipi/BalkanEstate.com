@@ -5,8 +5,8 @@
  */
 import request from 'supertest';
 import Inquiry from '../../modules/messaging/infrastructure/models/Inquiry';
-import Development from '../../models/Development';
-import { createUnit } from '../../services/developments/developmentInventoryService';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
 import { buildApp, setupDevelopment, makeListing, linkListing, encodeId } from './helpers/explorerHarness';
 
 jest.mock('../../modules/notifications/infrastructure/emailService', () => ({

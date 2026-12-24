@@ -53,7 +53,7 @@ export const resolveMediaNames = async (ctx: MediaKeyContext): Promise<MediaKeyC
 
   if (ctx.propertyId && (!out.propertyTitle || !out.propertyRef)) {
     const property = await lookup('listing', ctx.propertyId, async (id) => {
-      const { default: Property } = await import('../../../models/Property');
+      const { Property } = await import('../../properties/models');
       return Property.findById(id).select('title propertyId').lean();
     });
     out.propertyTitle = out.propertyTitle ?? str(property?.title);

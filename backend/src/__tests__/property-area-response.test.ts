@@ -11,7 +11,7 @@ process.env.SKIP_TEST_DB = 'true';
  * the stale figure, whichever context asked for it.
  */
 
-import { sanitizeProperty } from '../utils/responseSanitizer';
+import { sanitizeProperty } from '../modules/properties/domain/responseSanitizer';
 
 /** The Resen villa: a 1500 m² plot, a 500 m² house, and a stale stored total. */
 const villa = {

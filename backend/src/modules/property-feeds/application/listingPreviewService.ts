@@ -1,4 +1,4 @@
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { getAdapter } from '../infrastructure/adapters';
 import { knownListingIds } from './knownListingIds';
 import { throwIfCancelled } from '../../../infrastructure/jobs/jobCancellation';

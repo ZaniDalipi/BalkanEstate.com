@@ -1,5 +1,5 @@
 import User from '../infrastructure/models/User';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { Conversation } from '../../messaging/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 

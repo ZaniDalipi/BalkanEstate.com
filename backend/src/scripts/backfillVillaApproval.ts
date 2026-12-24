@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('BackfillVillaApproval');

@@ -9,7 +9,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import '../modules/agencies/infrastructure/models/Agency';
 import OpenHouse from '../modules/visits/infrastructure/models/OpenHouse';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import User from '../modules/users/infrastructure/models/User';
 import { listListings, mapClusters } from '../modules/properties';
 

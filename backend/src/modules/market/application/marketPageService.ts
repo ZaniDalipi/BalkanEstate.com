@@ -7,16 +7,10 @@
  * Function serves to crawlers, so both always show the same listings and
  * figures.
  */
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../../shared/listing/typeAttributes';
 import { resolveTotalArea } from '../../../shared/listing/propertyArea';
-import { sanitizeProperty } from '../../../utils/responseSanitizer';
-import { INDEXABLE_LISTING_EXPR, INDEXABLE_LISTING_FILTER } from '../../../utils/indexableListing';
-import {
-  PROPERTY_LIST_PROJECTION,
-  PROPERTY_LIST_SELLER_FIELDS,
-  attachAgencyLogos,
-} from '../../../services/propertyListing/propertyListQuery';
+import { sanitizeProperty, INDEXABLE_LISTING_EXPR, INDEXABLE_LISTING_FILTER, PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS, attachAgencyLogos } from '../../properties';
 import {
   MARKET_COUNTRIES,
   countryBySlug,

@@ -6,7 +6,7 @@
  */
 
 import mongoose from 'mongoose';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { matchesAmong } from '../modules/saved-searches';
 
 const base = (over: Record<string, unknown> = {}) => ({

@@ -6,20 +6,20 @@
 import express from 'express';
 import request from 'supertest';
 import mongoose from 'mongoose';
-import Product from '../models/Product';
+import Product from '../modules/billing/infrastructure/models/Product';
 import Promotion from '../modules/promotions/infrastructure/models/Promotion';
-import Subscription from '../models/Subscription';
+import Subscription from '../modules/billing/infrastructure/models/Subscription';
 import User from '../modules/users/infrastructure/models/User';
-import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
+import AgencyFeaturedSubscription from '../modules/billing/infrastructure/models/AgencyFeaturedSubscription';
 import { makeListing, makeUser, tokenFor } from './developments/helpers/explorerHarness';
 
 const app = express();
 app.use(express.json());
 /* eslint-disable @typescript-eslint/no-var-requires */
-app.use('/api/payments', require('../routes/paymentRoutes').default);
-app.use('/api/subscriptions', require('../routes/subscriptionRoutes').default);
+app.use('/api/payments', require('../modules/billing/presentation/paymentRoutes').default);
+app.use('/api/subscriptions', require('../modules/billing/presentation/subscriptionRoutes').default);
 app.use('/api/promotions', require('../modules/promotions/presentation/promotionRoutes').default);
-app.use('/api', require('../routes/agencyFeaturedSubscriptionRoutes').default);
+app.use('/api', require('../modules/billing/presentation/agencyFeaturedSubscriptionRoutes').default);
 /* eslint-enable @typescript-eslint/no-var-requires */
 
 const auth = (token: string) => ({ Authorization: `Bearer ${token}` });

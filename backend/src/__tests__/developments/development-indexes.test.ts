@@ -7,10 +7,10 @@
  * every index for real and prove the soft-delete-aware uniqueness rules hold.
  */
 import mongoose from 'mongoose';
-import Development from '../../models/Development';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentScene from '../../models/DevelopmentScene';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
 
 const oid = () => new mongoose.Types.ObjectId();
 

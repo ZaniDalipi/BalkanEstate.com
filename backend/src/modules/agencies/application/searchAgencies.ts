@@ -6,7 +6,7 @@
 
 import type { FilterQuery, Types } from 'mongoose';
 import Agency, { type IAgency } from '../infrastructure/models/Agency';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { placeSpellings } from '../../valuation';
 import { compareAgencies, isAgencySort, type AgencyRow } from '../domain/agencyOrder';
 import { textPattern } from '../../../shared/utils/textPattern';

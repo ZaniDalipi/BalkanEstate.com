@@ -5,12 +5,12 @@
  */
 import request from 'supertest';
 import mongoose from 'mongoose';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import DevelopmentFloor from '../../models/DevelopmentFloor';
-import Development from '../../models/Development';
-import Property from '../../models/Property';
-import { createUnit } from '../../services/developments/developmentInventoryService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import DevelopmentFloor from '../../modules/residences/infrastructure/models/DevelopmentFloor';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import Property from '../../modules/properties/infrastructure/models/Property';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
 import { buildApp, setupDevelopment, addMember, makeListing, linkListing, encodeId } from './helpers/explorerHarness';
 
 const app = buildApp();

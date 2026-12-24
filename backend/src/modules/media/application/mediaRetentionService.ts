@@ -1,5 +1,4 @@
-import Property from '../../../models/Property';
-import ArchivedListing from '../../../models/ArchivedListing';
+import { Property, ArchivedListing } from '../../properties/models';
 import { mediaLogger } from '../../../infrastructure/logging/logger';
 import { deleteImages } from './mediaService';
 import { deleteWhere } from '../infrastructure/r2MediaStore';

@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import request from 'supertest';
 import '../../../__tests__/setup';
 import Agency from '../infrastructure/models/Agency';
-import Property from '../../../models/Property';
+import Property from '../../properties/infrastructure/models/Property';
 import agencyRoutes from '../presentation/agencyRoutes';
 
 const app = express().use('/api/agencies', agencyRoutes);

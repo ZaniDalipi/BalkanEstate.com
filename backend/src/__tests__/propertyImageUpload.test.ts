@@ -1,9 +1,9 @@
 import request from 'supertest';
 import express, { Express } from 'express';
 import sharp from 'sharp';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import User from '../modules/users/infrastructure/models/User';
-import propertyRoutes from '../routes/propertyRoutes';
+import propertyRoutes from '../modules/properties/presentation/propertyRoutes';
 import jwt from 'jsonwebtoken';
 import { createMockUser } from './setup';
 

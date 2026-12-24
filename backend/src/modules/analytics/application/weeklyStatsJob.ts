@@ -8,7 +8,7 @@ import mongoose from 'mongoose';
 import { User } from '../../users/models';
 import { Agency } from '../../agencies/models';
 import { cronLogger } from '../../../infrastructure/logging/logger';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import PageView from '../infrastructure/models/PageView';
 import { Conversation } from '../../messaging/models';
 import { emailService, WeeklyStatsData, AgencyWeeklyStatsData } from '../../notifications';

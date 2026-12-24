@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import User from '../modules/users/infrastructure/models/User';
 import Agency from '../modules/agencies/infrastructure/models/Agency';
-import Product from '../models/Product';
+import Product from '../modules/billing/infrastructure/models/Product';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('MigrateSubscriptions');

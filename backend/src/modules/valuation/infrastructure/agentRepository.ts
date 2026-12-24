@@ -7,7 +7,7 @@
 import mongoose from 'mongoose';
 import { Agent } from '../../agencies/models';
 import { Inquiry } from '../../messaging/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { User } from '../../users/models';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import type { AgentCandidate } from '../domain/agentMatching';

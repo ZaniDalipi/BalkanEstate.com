@@ -1,10 +1,10 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import Property from '../models/Property';
-import { SUBSCRIPTION_STORES } from '../models/Subscription';
-import Subscription from '../models/Subscription';
+import Property from '../modules/properties/infrastructure/models/Property';
+import { SUBSCRIPTION_STORES } from '../modules/billing/infrastructure/models/Subscription';
+import Subscription from '../modules/billing/infrastructure/models/Subscription';
 import { TYPE_ATTRIBUTES, attributesForType, normalizeTypeAttributes, MAX_ATTRIBUTE_AREA } from '../shared/listing/typeAttributes';
-import { ALLOWED_PROPERTY_FIELDS, ALLOWED_UPDATE_FIELDS } from '../controllers/propertyController';
+import { ALLOWED_PROPERTY_FIELDS, ALLOWED_UPDATE_FIELDS } from '../modules/properties/presentation/propertyController';
 
 /**
  * A listing carries only the attributes its type has — the client strips the

@@ -6,13 +6,12 @@ import { User, IUser } from '../../users/models';
 import { calcAgentScoreBreakdown } from '../domain/scoringUtils';
 import Agency from '../infrastructure/models/Agency';
 import { Conversation } from '../../messaging/models';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { CityMarketData } from '../../market/models';
 import { getSocketInstance } from '../../../infrastructure/realtime/socketInstance';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getParam, getObjectIdParam, isValidObjectId } from '../../../shared/utils/validateParams';
-import { revokeAgencyCouponSubscription } from '../../../services/subscriptionPaymentService';
-import { FREE_TIER_LIMITS } from '../../../config/subscriptionConstants';
+import { revokeAgencyCouponSubscription, FREE_TIER_LIMITS } from '../../billing';
 import { recalculateAgencyAttributes } from '../application/agencyAttributeSyncService';
 
 
@@ -755,7 +754,7 @@ export const getTopAgents = async (req: Request, res: Response): Promise<void> =
       .limit(limitNum)
       .lean();
 
-    const Property = (await import('../../../models/Property')).default;
+    const Property = (await import('../../properties/models')).Property;
     const userIds = agents
       .map((a: any) => a.userId?._id)
       .filter(Boolean);

@@ -6,7 +6,7 @@
  * Run: npm test -- --testPathPattern=payment-services
  */
 
-import { paymentProviderFactory, COUNTRY_PROVIDER_MAP } from '../services/paymentProviderFactory';
+import { paymentProviderFactory, COUNTRY_PROVIDER_MAP } from '../modules/billing/infrastructure/paymentProviderFactory';
 
 // ============================================================
 // PAYMENT PROVIDER FACTORY TESTS

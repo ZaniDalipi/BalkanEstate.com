@@ -1,6 +1,6 @@
 /** The only reader of listings and transactions for valuation evidence. */
 
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import type { EvidenceRecord } from '../domain/evidence';
 import { citySpellings, countrySpellings, type CountryCode } from '../../../shared/places/places';

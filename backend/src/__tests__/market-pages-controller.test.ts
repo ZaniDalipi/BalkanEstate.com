@@ -8,7 +8,7 @@
  */
 process.env.SKIP_TEST_DB = 'true';
 
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { getMarketHubController, getMarketPageController } from '../modules/market/presentation/marketPageController';
 import { MIN_INDEXABLE_LISTINGS } from '../modules/market/domain/marketStats';
 

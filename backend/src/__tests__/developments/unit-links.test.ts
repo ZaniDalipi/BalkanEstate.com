@@ -4,10 +4,10 @@
  * public explorer sees in both directions.
  */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import { createUnit } from '../../services/developments/developmentInventoryService';
-import { setResidenceStatus } from '../../services/developments/billing/residenceBillingService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { setResidenceStatus } from '../../modules/residences/application/billing/residenceBillingService';
 import { buildApp, setupDevelopment } from './helpers/explorerHarness';
 
 const app = buildApp();

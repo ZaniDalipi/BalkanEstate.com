@@ -1,7 +1,7 @@
 /** Storeys: a home's own storeys (a two-storey villa) are saved on the unit, 1 to 10, checked on create and update. */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import { checkUnitStoreys, isUnitStoreys } from '../../services/developments/unitStoreys';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import { checkUnitStoreys, isUnitStoreys } from '../../modules/residences/application/unitStoreys';
 import { buildApp, setupDevelopment } from './helpers/explorerHarness';
 
 const app = buildApp();

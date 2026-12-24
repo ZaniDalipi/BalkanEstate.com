@@ -14,6 +14,7 @@ describe('loading the search modules', () => {
       const loaded = jest.fn(() => ({}));
       jest.doMock('../module', loaded);
       require('../../properties');
+      require('../../properties/module');
       expect(loaded).not.toHaveBeenCalled();
     });
   });

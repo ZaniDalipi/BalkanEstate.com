@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import ListingSource from '../infrastructure/models/ListingSource';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { runSource } from '../application/listingIngestService';
 import { previewSource, getPreviewSession, deletePreviewSession } from '../application/listingPreviewService';
 import type { RawListing } from '../infrastructure/adapters/types';

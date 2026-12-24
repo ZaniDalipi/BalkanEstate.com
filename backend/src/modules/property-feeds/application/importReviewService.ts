@@ -5,9 +5,9 @@ import ImportedListingDraft, {
   type ImportedListingDraftStatus,
 } from '../infrastructure/models/ImportedListingDraft';
 import ListingSource, { type IListingSource } from '../infrastructure/models/ListingSource';
-import Property, { type IProperty } from '../../../models/Property';
+import { Property, type IProperty } from '../../properties/models';
 import { User } from '../../users/models';
-import listingLimitService from '../../../services/listingLimitService';
+import { listingLimitService } from '../../billing';
 import { geocodeAddress } from '../../geo';
 import {
   BLOCKING_ISSUES,
@@ -17,7 +17,7 @@ import {
   hashReviewFields,
   sanitizeDraftPatch,
 } from '../domain/importReviewFields';
-import { emitPropertyCreated, emitPropertyUpdated } from '../../../sockets/propertySocket';
+import { emitPropertyCreated, emitPropertyUpdated } from '../../properties';
 import { invalidateCache } from '../../../middleware/cache';
 import { encodeId } from '../../../shared/utils/idObfuscation';
 import { cronLogger } from '../../../infrastructure/logging/logger';

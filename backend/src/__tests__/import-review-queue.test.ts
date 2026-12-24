@@ -13,7 +13,7 @@ const mockSourceFindOne = jest.fn();
 const mockSourceUpdateOne = jest.fn();
 const mockGetMonthlyUsage = jest.fn();
 
-jest.mock('../models/Property', () => ({
+jest.mock('../modules/properties/infrastructure/models/Property', () => ({
   __esModule: true,
   default: {
     findOne: (...a: unknown[]) => mockPropertyFindOne(...a),
@@ -45,12 +45,12 @@ jest.mock('../modules/users/infrastructure/models/User', () => ({
     updateOne: jest.fn(async () => ({})),
   },
 }));
-jest.mock('../services/listingLimitService', () => ({
+jest.mock('../modules/billing/application/listingLimitService', () => ({
   __esModule: true,
   default: { getMonthlyUsage: (...a: unknown[]) => mockGetMonthlyUsage(...a) },
 }));
 jest.mock('../modules/geo/infrastructure/geocodingService', () => ({ geocodeAddress: jest.fn(async () => null) }));
-jest.mock('../sockets/propertySocket', () => ({
+jest.mock('../modules/properties/infrastructure/propertySocket', () => ({
   emitPropertyCreated: jest.fn(),
   emitPropertyUpdated: jest.fn(),
 }));

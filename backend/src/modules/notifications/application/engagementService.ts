@@ -7,7 +7,7 @@
 
 import mongoose from 'mongoose';
 import Notification, { NotificationType, NotificationPriority, INotification } from '../infrastructure/models/Notification';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { User } from '../../users/models';
 import emailService from '../infrastructure/emailService';
 import { sendPushToUser } from './pushNotificationService';

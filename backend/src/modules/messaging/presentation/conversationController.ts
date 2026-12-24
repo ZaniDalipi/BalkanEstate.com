@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import Conversation from '../infrastructure/models/Conversation';
 import Message from '../infrastructure/models/Message';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { Agent } from '../../agencies/models';
 import { User, IUser } from '../../users/models';
 import { SECURITY_WARNING } from '../domain/messageFilter';
@@ -11,7 +11,7 @@ import { sendNewMessageNotification, createNotificationWithPush } from '../../no
 import { getSocketInstance } from '../../../infrastructure/realtime/socketInstance';
 import { incrementInquiryCount } from '../../users';
 import { apiLogger } from '../../../infrastructure/logging/logger';
-import { sanitizeConversation } from '../../../utils/responseSanitizer';
+import { sanitizeConversation } from '../../properties';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { resolveId, encodeId } from '../../../shared/utils/idObfuscation';
 

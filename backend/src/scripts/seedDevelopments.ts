@@ -15,18 +15,18 @@
  */
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import Development from '../models/Development';
-import DevelopmentBuilding from '../models/DevelopmentBuilding';
-import DevelopmentFloor from '../models/DevelopmentFloor';
-import DevelopmentUnit from '../models/DevelopmentUnit';
-import DevelopmentMembership from '../models/DevelopmentMembership';
-import DevelopmentScene from '../models/DevelopmentScene';
-import Property from '../models/Property';
+import Development from '../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentFloor from '../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentMembership from '../modules/residences/infrastructure/models/DevelopmentMembership';
+import DevelopmentScene from '../modules/residences/infrastructure/models/DevelopmentScene';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { encodeId } from '../shared/utils/idObfuscation';
 import { scriptLogger as log } from '../infrastructure/logging/logger';
 import { resolveScriptMongoUri, redactMongoUri } from './support/scriptMongoUri';
 import { removeDemoDevelopment, resolveSeedOwner, round2 } from './demo/seedSupport';
-import { grant as grantResidence } from '../services/developments/billing/residencePurchaseService';
+import { grant as grantResidence } from '../modules/residences/application/billing/residencePurchaseService';
 
 dotenv.config();
 

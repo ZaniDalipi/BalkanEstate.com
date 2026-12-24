@@ -1,7 +1,7 @@
-import { attachAgencyLogos } from '../../../services/propertyListing/propertyListQuery';
+import { attachAgencyLogos } from './propertyListQuery';
 import { nextOpenHouseByProperty } from '../../visits';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { sanitizeProperty } from '../../../utils/responseSanitizer';
+import { sanitizeProperty } from '../domain/responseSanitizer';
 
 /**
  * Lean listings as the public cards show them: agency logo and next open

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { User } from '../../users/models';
 import Viewing from '../infrastructure/models/Viewing';
 import { sendViewingConfirmation, sendViewingNotification, sendViewingApproved, sendViewingRejected, createNotificationWithPush } from '../../notifications';

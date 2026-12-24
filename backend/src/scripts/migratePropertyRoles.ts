@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import User from '../modules/users/infrastructure/models/User';
 import dotenv from 'dotenv';
 import { scriptLogger } from '../infrastructure/logging/logger';

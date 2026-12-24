@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import mongoose from 'mongoose';
 import User from '../modules/users/infrastructure/models/User';
-import Product from '../models/Product';
-import Property from '../models/Property';
-import listingLimitService from '../services/listingLimitService';
+import Product from '../modules/billing/infrastructure/models/Product';
+import Property from '../modules/properties/infrastructure/models/Property';
+import listingLimitService from '../modules/billing/application/listingLimitService';
 
 /**
  * Integration Tests: Simplified Listing Limit System

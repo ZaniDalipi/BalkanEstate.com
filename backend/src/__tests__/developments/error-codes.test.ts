@@ -4,9 +4,9 @@
  * translated, next to the right field. The English message is for logs only.
  */
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import { createUnit } from '../../services/developments/developmentInventoryService';
-import { MAX_IMPORT_ROWS } from '../../services/developments/unitImportService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import { createUnit } from '../../modules/residences/application/developmentInventoryService';
+import { MAX_IMPORT_ROWS } from '../../modules/residences/application/unitImportService';
 import { addMember, buildApp, makeUser, setupDevelopment, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();

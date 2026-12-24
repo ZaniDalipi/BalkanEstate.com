@@ -46,8 +46,8 @@ import { isR2Enabled, missingR2Vars } from '../infrastructure/storage/r2';
 import { CITIES, publicId as cityPublicId } from './seedCityImages';
 import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
 // Imported for their collection names (classifyReference keys on model names).
-import '../models/Property';
-import '../models/ArchivedListing';
+import '../modules/properties/infrastructure/models/Property';
+import '../modules/properties/infrastructure/models/ArchivedListing';
 import '../modules/users/infrastructure/models/User';
 import '../modules/agencies/infrastructure/models/Agent';
 import '../modules/agencies/infrastructure/models/Agency';

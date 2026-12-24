@@ -7,17 +7,17 @@ process.env.SKIP_TEST_DB = 'true';
 import fs from 'fs';
 import path from 'path';
 import { EventEmitter } from 'events';
-import { INDEXNOW_KEY, isIndexNowEnabled } from '../config/indexNow';
-import { listingUrls, marketUrlsFor, urlsForChangedListing } from '../services/indexNow/indexNowUrls';
-import { createIndexNowQueue } from '../services/indexNow/indexNowQueue';
-import { indexNowPayload, submitToIndexNow } from '../services/indexNow/indexNowService';
+import { INDEXNOW_KEY, isIndexNowEnabled } from '../modules/properties/domain/indexNow';
+import { listingUrls, marketUrlsFor, urlsForChangedListing } from '../modules/properties/infrastructure/indexNowUrls';
+import { createIndexNowQueue } from '../modules/properties/infrastructure/indexNowQueue';
+import { indexNowPayload, submitToIndexNow } from '../modules/properties/infrastructure/indexNowService';
 
 const notifyListingChanged = jest.fn();
-jest.mock('../services/indexNow/indexNowService', () => {
-  const actual = jest.requireActual('../services/indexNow/indexNowService');
+jest.mock('../modules/properties/infrastructure/indexNowService', () => {
+  const actual = jest.requireActual('../modules/properties/infrastructure/indexNowService');
   return { ...actual, notifyListingChanged: (...args: unknown[]) => notifyListingChanged(...args) };
 });
-import { indexNowOnSuccess, listingIdFromBody } from '../middleware/indexNowOnSuccess';
+import { indexNowOnSuccess, listingIdFromBody } from '../modules/properties/presentation/indexNowOnSuccess';
 
 const SITE = 'https://balkanestateai.com';
 

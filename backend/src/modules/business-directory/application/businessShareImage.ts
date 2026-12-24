@@ -9,7 +9,7 @@ import crypto from 'crypto';
 import sharp from 'sharp';
 import BusinessListing from '../infrastructure/models/BusinessListing';
 import { encodeId, resolveId } from '../../../shared/utils/idObfuscation';
-import { loadPhoto } from '../../../services/developments/share/residenceShareImage';
+import { loadPhoto } from '../../residences';
 import { CARD_H, CARD_W, buildBusinessCard, categoryText, type Box } from '../domain/businessShareLayout';
 import { renderIndividualCard } from './individualShareImage';
 

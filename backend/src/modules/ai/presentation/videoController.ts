@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { User, IUser } from '../../users/models';
 import { generatePropertyVideo, VideoGenerationOptions } from '../infrastructure/videoGenerationService';
 import { videoLogger } from '../../../infrastructure/logging/logger';

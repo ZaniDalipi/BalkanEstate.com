@@ -4,8 +4,8 @@
  */
 import request from 'supertest';
 import Inquiry from '../../modules/messaging/infrastructure/models/Inquiry';
-import Development from '../../models/Development';
-import { normalizeBedrooms, residenceInquirySubject } from '../../services/developments/residenceInquiryService';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import { normalizeBedrooms, residenceInquirySubject } from '../../modules/residences/application/residenceInquiryService';
 import { buildApp, setupDevelopment } from './helpers/explorerHarness';
 
 jest.mock('../../modules/notifications/infrastructure/emailService', () => ({

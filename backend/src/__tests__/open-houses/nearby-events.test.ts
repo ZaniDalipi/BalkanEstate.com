@@ -11,8 +11,8 @@ import '../../modules/users/infrastructure/models/User';
 import '../../modules/visits/infrastructure/models/OpenHouse';
 import '../../modules/saved-items/infrastructure/models/Favorite';
 import '../../modules/notifications/infrastructure/models/Notification';
-import { nearestWithin, parseNearbyQuery } from '../../services/listingEvents/nearbyEventRules';
-import { distanceMeters } from '../../services/areaPricesService';
+import { nearestWithin, parseNearbyQuery } from '../../modules/properties/domain/nearbyEventRules';
+import { distanceMeters } from '../../modules/properties/domain/areaPricesService';
 
 jest.mock('../../modules/visits/application/openHouseEmails', () => {
   const actual = jest.requireActual('../../modules/visits/application/openHouseEmails');
@@ -27,7 +27,7 @@ jest.mock('../../modules/notifications/application/pushNotificationService', () 
 const app = (() => {
   const a = express();
   a.use(express.json());
-  a.use('/api/properties', require('../../routes/propertyRoutes').default);
+  a.use('/api/properties', require('../../modules/properties/presentation/propertyRoutes').default);
   a.use('/api/open-houses', require('../../modules/visits/presentation/openHouseRoutes').default);
   return a;
 })();

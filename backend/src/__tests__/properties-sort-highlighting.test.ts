@@ -6,9 +6,9 @@
 
 import request from 'supertest';
 import express, { Express } from 'express';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import User from '../modules/users/infrastructure/models/User';
-import propertyRoutes from '../routes/propertyRoutes';
+import propertyRoutes from '../modules/properties/presentation/propertyRoutes';
 import { createMockUser } from './setup';
 
 const DAY = 24 * 60 * 60 * 1000;

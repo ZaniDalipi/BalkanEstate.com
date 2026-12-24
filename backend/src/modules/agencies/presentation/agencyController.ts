@@ -5,17 +5,14 @@ import { agencyText, ranksAgencies, searchAgencies } from '../application/search
 import Agency from '../infrastructure/models/Agency';
 import { User, IUser } from '../../users/models';
 import Agent from '../infrastructure/models/Agent';
-import Property from '../../../models/Property';
-import Subscription from '../../../models/Subscription';
-import Product from '../../../models/Product';
+import { Property } from '../../properties/models';
+import { Subscription, Product, PromotionCoupon } from '../../billing/models';
 import { geocodeAgency } from '../../geo';
 import { uploadImage, deleteImage, deleteAgencyMedia, isMediaStorageConfigured, mediaStorageNotConfiguredMessage } from '../../media';
 import { generateSecureAgentId } from '../../../shared/utils/secureRandom';
 import { getParam, getObjectIdParam, isValidObjectId } from '../../../shared/utils/validateParams';
 
-import PromotionCoupon from '../../../models/PromotionCoupon';
-import { ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../../../config/subscriptionConstants';
-import { revokeAgencyCouponSubscription, generateProSubscriptionCoupons } from '../../../services/subscriptionPaymentService';
+import { ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS, revokeAgencyCouponSubscription, generateProSubscriptionCoupons } from '../../billing';
 import { getSocketInstance } from '../../../infrastructure/realtime/socketInstance';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { createNotificationWithPush } from '../../notifications';
@@ -249,7 +246,7 @@ export const createAgency = async (
     let trialSubscription = null;
 
     try {
-      const { startAutoFreeTrial } = await import('../../../utils/featuredSubscriptionUtils');
+      const { startAutoFreeTrial } = await import('../../billing');
       const trialResult = await startAutoFreeTrial(
         String(agency._id),
         String(user._id)
@@ -507,7 +504,7 @@ export const getAgencies = async (
     const agencies = ranked ? found.sort((a, b) => (place.get(String(a._id)) ?? 0) - (place.get(String(b._id)) ?? 0)) : found;
 
     // Import Property model at the top if not already imported
-    const Property = (await import('../../../models/Property')).default;
+    const Property = (await import('../../properties/models')).Property;
 
     // Calculate totalProperties for ALL agencies in a single aggregation query
     const allAgentIds = agencies.flatMap((agency: any) =>
@@ -1279,7 +1276,7 @@ export const getFeaturedAgencies = async (
       .lean();
 
     // Import Property model dynamically to avoid circular dependencies
-    const Property = (await import('../../../models/Property')).default;
+    const Property = (await import('../../properties/models')).Property;
 
     // Calculate totalProperties for each agency
     const agenciesWithCounts = await Promise.all(
@@ -3101,7 +3098,7 @@ export const sendPromotionCouponsEmailEndpoint = async (
     const promotionCoupons = agency.promotionCoupons || { monthly: 0, available: 0, used: 0 };
 
     // Fetch active coupon codes for this user to include in the email
-    const PromotionCoupon = (await import('../../../models/PromotionCoupon')).default;
+    const PromotionCoupon = (await import('../../billing/models')).PromotionCoupon;
     const activeCoupons = await PromotionCoupon.find({
       generatedForUserId: currentUser._id,
       status: 'active',
@@ -3158,8 +3155,8 @@ export const deleteAgency = async (req: Request, res: Response): Promise<void> =
       return;
     }
 
-    const Subscription = (await import('../../../models/Subscription')).default;
-    const Product = (await import('../../../models/Product')).default;
+    const Subscription = (await import('../../billing/models')).Subscription;
+    const Product = (await import('../../billing/models')).Product;
 
     // Find the agency subscription to get the expiration date
     const agencySubscription = await Subscription.findOne({
@@ -3548,7 +3545,7 @@ export const getTopAgencies = async (req: Request, res: Response): Promise<void>
       .limit(limitNum)
       .lean();
 
-    const Property = (await import('../../../models/Property')).default;
+    const Property = (await import('../../properties/models')).Property;
 
     // Include owner + all agents as seller IDs (mirrors agency detail logic)
     const allSellerIds = agencies.flatMap((agency: any) => {

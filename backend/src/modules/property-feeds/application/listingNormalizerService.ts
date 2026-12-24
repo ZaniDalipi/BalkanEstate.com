@@ -1,7 +1,7 @@
 import { JSONPath } from 'jsonpath-plus';
 import { Types } from 'mongoose';
 import type { IListingSource } from '../infrastructure/models/ListingSource';
-import type { IProperty, IPropertyImage } from '../../../models/Property';
+import type { IProperty, IPropertyImage } from '../../properties/models';
 import type { RawListing } from '../infrastructure/adapters';
 import { geocodeAddressWithRateLimit, geocodeFreeformWithRateLimit } from '../../geo';
 import { geocodeListing } from '../domain/attributes/geocodeListing';

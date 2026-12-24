@@ -1,4 +1,4 @@
-import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../../../services/featureMatch';
+import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../domain/featureMatch';
 import { parseEventSearch, propertyIdsWithOpenHouseBetween } from '../../visits';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { resolveId } from '../../../shared/utils/idObfuscation';

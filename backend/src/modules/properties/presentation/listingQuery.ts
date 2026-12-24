@@ -1,6 +1,6 @@
 import type { Request } from 'express';
 import { matchedData, query } from 'express-validator';
-import { FEATURE_FLAGS } from '../../../services/featureMatch';
+import { FEATURE_FLAGS } from '../domain/featureMatch';
 import { numberWithin, oneOf, text, texts } from '../domain/queryValues';
 
 type Clean = (raw: unknown) => string | string[] | undefined;

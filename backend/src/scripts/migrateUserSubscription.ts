@@ -8,7 +8,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import User from '../modules/users/infrastructure/models/User';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('MigrateUserSub');

@@ -23,10 +23,10 @@
  */
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import Development from '../models/Development';
-import DevelopmentBuilding from '../models/DevelopmentBuilding';
-import DevelopmentUnit from '../models/DevelopmentUnit';
-import DevelopmentScene from '../models/DevelopmentScene';
+import Development from '../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentUnit from '../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentScene from '../modules/residences/infrastructure/models/DevelopmentScene';
 import { scriptLogger as log } from '../infrastructure/logging/logger';
 import { resolveScriptMongoUri, redactMongoUri } from './support/scriptMongoUri';
 

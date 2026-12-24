@@ -4,7 +4,7 @@
  */
 
 import Promotion from '../infrastructure/models/Promotion';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { cronLogger } from '../../../infrastructure/logging/logger';
 
 /**

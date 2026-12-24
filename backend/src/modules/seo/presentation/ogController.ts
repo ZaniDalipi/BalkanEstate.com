@@ -14,7 +14,7 @@
 
 import { Request, Response, NextFunction } from 'express';
 import { Types } from 'mongoose';
-import Property, { IProperty } from '../../../models/Property';
+import { Property, IProperty } from '../../properties/models';
 import { isPublicListing, type ViewedListing } from '../../properties';
 import { Article } from '../../content/models';
 import { Agent, Agency } from '../../agencies/models';

@@ -1,27 +1,22 @@
 import * as cron from 'node-cron';
 import mongoose from 'mongoose';
 import { cronLogger } from '../../infrastructure/logging/logger';
-import AgencyFeaturedSubscription from '../../models/AgencyFeaturedSubscription';
+import { AgencyFeaturedSubscription, Subscription, PromotionCoupon, SubscriptionEvent } from '../../modules/billing/models';
 import { Agency } from '../../modules/agencies/models';
 import { User } from '../../modules/users/models';
-import Subscription from '../../models/Subscription';
-import PromotionCoupon from '../../models/PromotionCoupon';
-import SubscriptionEvent from '../../models/SubscriptionEvent';
 import { emailService } from '../../modules/notifications';
-import { updateExpiredSubscriptions } from '../../services/subscriptionPaymentService';
+import { updateExpiredSubscriptions, processMonthlyCouponRefresh } from '../../modules/billing/module';
 import { runWeeklyStatsJobs } from '../../modules/analytics/module';
 import { processNewListingAlerts, processPriceDropAlerts, sendHotHourRecommendations } from '../../modules/saved-searches/module';
 import { cleanupOldPatterns } from '../../modules/users/module';
-import { processMonthlyCouponRefresh } from '../../services/monthlyCouponService';
 import { fetchAndStoreNews, cleanupOldNews } from '../../modules/content/module';
 import { cleanupOrphanedTempImages, runMediaRetention } from '../../modules/media';
-import { startPropertyStatsJob, stopPropertyStatsJob } from '../../jobs/computePropertyStatsJob';
-import { processExpiredRentals } from '../../jobs/rentalExpiryJob';
+import { startPropertyStatsJob, stopPropertyStatsJob, processExpiredRentals } from '../../modules/properties/module';
 import { processOpenHouseReminders, processListingEventReminders, refreshPassedEventDates } from '../../modules/visits/module';
 import { processListingIngest, processDeferredListingReplay } from '../../modules/property-feeds/module';
 import { runScoreFullRefresh } from '../../modules/agencies/module';
 import { runMonthlyCityMarketDigest } from '../../modules/market/module';
-import { runResidenceBillingJob } from '../../services/developments/billing/residenceBillingJob';
+import { runResidenceBillingJob } from '../../modules/residences/module';
 
 // Helper to check if MongoDB is connected before running a job
 const isMongoConnected = (): boolean => {

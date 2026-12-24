@@ -4,7 +4,7 @@
  * kept for an hour: the figures are medians of thousands of listings and do
  * not move minute to minute.
  */
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../../shared/listing/typeAttributes';
 import { resolveTotalArea } from '../../../shared/listing/propertyArea';
 import { createPromiseCache } from '../../../shared/utils/promiseCache';

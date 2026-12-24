@@ -1,6 +1,6 @@
 /** The builder shown on the residence page: validated on the server, images uploaded, public without storage keys. */
 import request from 'supertest';
-import { normalizeBuilderText, phoneProblem } from '../../services/developments/builderProfile';
+import { normalizeBuilderText, phoneProblem } from '../../modules/residences/application/builderProfile';
 import { addMember, buildApp, setupDevelopment } from './helpers/explorerHarness';
 
 jest.mock('../../modules/media/application/mediaService', () => {

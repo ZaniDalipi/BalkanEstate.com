@@ -1,6 +1,6 @@
 import request from 'supertest';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import { listingToUnitFields } from '../../services/developments/unitPrefillService';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import { listingToUnitFields } from '../../modules/residences/application/unitPrefillService';
 import { buildApp, setupDevelopment, makeListing, makeUser, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();

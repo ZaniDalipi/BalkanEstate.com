@@ -3,7 +3,7 @@
  * "property for sale / for rent in …" landing pages, read from real listings.
  */
 import mongoose from 'mongoose';
-import Property from '../models/Property';
+import Property from '../modules/properties/infrastructure/models/Property';
 // Registers "User": the page service populates the seller without importing the model itself.
 import '../modules/users/infrastructure/models/User';
 import { getMarketHubController, getMarketPageController } from '../modules/market/presentation/marketPageController';

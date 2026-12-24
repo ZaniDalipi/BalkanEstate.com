@@ -39,54 +39,18 @@ import {
   approveVilla,
   rejectVilla,
 } from '../controllers/adminController';
-import {
-  getAllDiscountCodes,
-  createDiscountCode,
-  generateDiscountCodes,
-  deactivateDiscountCode,
-  markDiscountCodeSent,
-  deleteDiscountCode,
-} from '../controllers/discountCodeController';
-import {
-  sendTestMonthlyCouponEmail,
-  sendTestAgencyCouponEmail,
-  runMonthlyCouponRefreshManually,
-} from '../jobs/monthlyCouponJob';
+import { getAllDiscountCodes, createDiscountCode, generateDiscountCodes, deactivateDiscountCode, markDiscountCodeSent, deleteDiscountCode, getAllSubscriptions, getSubscriptionById, getAllPayments, getPaymentById, getPaymentStats, activateUserSubscription, cancelSubscription, deactivateUserSubscription, adjustListingLimit, adjustAgencyListingLimit, activateAgencySubscription, deactivateAgencySubscription, getAgencySubscriptionHistory, manageUserSubscription, getCarryoverStats, triggerSubscriptionRenewal, updateCarryoverFields, getProductConfig, getAllProducts, updateUserListingCounter } from '../modules/billing/module';
+import { sendTestMonthlyCouponEmail, sendTestAgencyCouponEmail, runMonthlyCouponRefreshManually, generateProSubscriptionCoupons } from '../modules/billing';
 import { emailService, sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionInvoice } from '../modules/notifications';
-import { generateProSubscriptionCoupons } from '../services/subscriptionPaymentService';
-import PaymentRecord from '../models/PaymentRecord';
-import Product from '../models/Product';
+import { PaymentRecord, Product, Subscription } from '../modules/billing/models';
 import { User } from '../modules/users/models';
-import Subscription from '../models/Subscription';
 import {
   getActivityLogs,
   getDailySummary,
   getUserActivityLogs,
 } from '../controllers/activityLogController';
 import { triggerDailyReportManually } from '../jobs/dailyActivityReportJob';
-import { createResidenceCodesAdmin, deleteResidenceCodeAdmin, listResidenceCodesAdmin, updateResidenceCodeAdmin } from '../controllers/adminResidenceCodeController';
-import {
-  getAllSubscriptions,
-  getSubscriptionById,
-  getAllPayments,
-  getPaymentById,
-  getPaymentStats,
-  activateUserSubscription,
-  cancelSubscription,
-  deactivateUserSubscription,
-  adjustListingLimit,
-  adjustAgencyListingLimit,
-  activateAgencySubscription,
-  deactivateAgencySubscription,
-  getAgencySubscriptionHistory,
-  manageUserSubscription,
-  getCarryoverStats,
-  triggerSubscriptionRenewal,
-  updateCarryoverFields,
-  getProductConfig,
-  getAllProducts,
-  updateUserListingCounter,
-} from '../controllers/adminSubscriptionController';
+import { createResidenceCodesAdmin, deleteResidenceCodeAdmin, listResidenceCodesAdmin, updateResidenceCodeAdmin, addAgencyExtraAdmin, getAgencyAllowanceAdmin, grantResidenceAdmin, listResidencesAdmin, setBuildingLimitAdmin } from '../modules/residences/module';
 import { getAllBusinessListingsAdmin, adminDeleteBusinessListing } from '../modules/business-directory/module';
 import { getAllContent, createContent, updateContent, deleteContent, adminContentRouter } from '../modules/content/module';
 import { getAllAdBanners, createAdBanner, updateAdBanner, deleteAdBanner, uploadAdBannerImage } from '../modules/promotions/module';
@@ -104,16 +68,9 @@ import {
   resetSystemSettings,
 } from '../controllers/systemSettingsController';
 import multer from 'multer';
-import { getArchivedListingsAdmin } from '../controllers/archivedListingController';
+import { getArchivedListingsAdmin } from '../modules/properties/module';
 import { getAdminAlertSettings, testAdminAlert, updateAdminAlertSettings } from '../controllers/adminAlertSettingsController';
 import { isAllowedPhotoUrl, allowedPhotoHostsHint } from '../config/imageHosts';
-import {
-  addAgencyExtraAdmin,
-  getAgencyAllowanceAdmin,
-  grantResidenceAdmin,
-  listResidencesAdmin,
-  setBuildingLimitAdmin,
-} from '../controllers/adminResidenceController';
 
 const router = express.Router();
 

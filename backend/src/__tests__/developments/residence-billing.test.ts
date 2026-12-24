@@ -6,12 +6,12 @@
  */
 import request from 'supertest';
 import mongoose from 'mongoose';
-import Development from '../../models/Development';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
-import DiscountCode from '../../models/DiscountCode';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DiscountCode from '../../modules/billing/infrastructure/models/DiscountCode';
 import Notification from '../../modules/notifications/infrastructure/models/Notification';
-import { RESIDENCE_PRODUCTS } from '../../config/residenceBilling';
-import { runResidenceBillingJob } from '../../services/developments/billing/residenceBillingJob';
+import { RESIDENCE_PRODUCTS } from '../../modules/residences/domain/residenceBilling';
+import { runResidenceBillingJob } from '../../modules/residences/application/billing/residenceBillingJob';
 import { buildApp, setupDevelopment, addMember, makeUser, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();

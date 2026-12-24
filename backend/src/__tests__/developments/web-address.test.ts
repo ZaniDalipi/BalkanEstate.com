@@ -1,8 +1,8 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { withHttps } from '../../services/developments/webAddress';
-import { normalizeBuilderText } from '../../services/developments/builderProfile';
-import { normalizeWebsite } from '../../services/developments/developmentService';
+import { withHttps } from '../../modules/residences/domain/webAddress';
+import { normalizeBuilderText } from '../../modules/residences/application/builderProfile';
+import { normalizeWebsite } from '../../modules/residences/application/developmentService';
 
 describe('web addresses typed without https://', () => {
   it('adds https:// only when there is no scheme', () => {

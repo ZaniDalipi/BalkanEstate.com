@@ -18,15 +18,15 @@ jest.mock('../../modules/media/application/mediaService', () => ({
   isMediaStorageConfigured: () => true,
 }));
 
-import developmentDashboardRoutes from '../../routes/developmentDashboardRoutes';
-import Development from '../../models/Development';
-import DevelopmentBuilding from '../../models/DevelopmentBuilding';
-import DevelopmentFloor from '../../models/DevelopmentFloor';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import DevelopmentScene from '../../models/DevelopmentScene';
-import DevelopmentMembership from '../../models/DevelopmentMembership';
-import DevelopmentAuditLog from '../../models/DevelopmentAuditLog';
-import Property from '../../models/Property';
+import developmentDashboardRoutes from '../../modules/residences/presentation/developmentDashboardRoutes';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentFloor from '../../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import DevelopmentMembership from '../../modules/residences/infrastructure/models/DevelopmentMembership';
+import DevelopmentAuditLog from '../../modules/residences/infrastructure/models/DevelopmentAuditLog';
+import Property from '../../modules/properties/infrastructure/models/Property';
 import User from '../../modules/users/infrastructure/models/User';
 import { encodeId } from '../../shared/utils/idObfuscation';
 import { generateAccessToken } from '../../modules/identity/infrastructure/jwt';

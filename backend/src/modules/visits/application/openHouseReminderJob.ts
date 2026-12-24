@@ -1,5 +1,5 @@
 import OpenHouse from '../infrastructure/models/OpenHouse';
-import Property from '../../../models/Property';
+import { Property } from '../../properties/models';
 import { createNotificationWithPush } from '../../notifications';
 import { dueReminder } from '../domain/openHouseRules';
 import { formatOpenHouseWindow } from '../domain/openHouseTime';

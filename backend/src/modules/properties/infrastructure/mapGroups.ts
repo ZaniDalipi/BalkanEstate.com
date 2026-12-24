@@ -1,5 +1,5 @@
 import type { Types } from 'mongoose';
-import Property from '../../../models/Property';
+import Property from './models/Property';
 import type { Grid, MapGroup } from '../domain/mapGrid';
 import { COLLATION } from './listingRepository';
 

@@ -17,16 +17,16 @@ jest.mock('../modules/users/infrastructure/models/User', () => ({
   default: { findById: jest.fn(), findByIdAndUpdate: jest.fn() },
 }));
 // An unrecognised photo is checked against the listings' photos; none match here.
-jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn().mockResolvedValue(null) } }));
-jest.mock('../models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
-jest.mock('../models/Subscription', () => ({
+jest.mock('../modules/properties/infrastructure/models/Property', () => ({ __esModule: true, default: { exists: jest.fn().mockResolvedValue(null) } }));
+jest.mock('../modules/billing/infrastructure/models/Product', () => ({ __esModule: true, default: { findOne: jest.fn() } }));
+jest.mock('../modules/billing/infrastructure/models/Subscription', () => ({
   __esModule: true,
   default: { findOne: jest.fn(() => ({ sort: () => ({ lean: () => Promise.resolve(null) }) })) },
 }));
 
 import * as geminiService from '../modules/ai/infrastructure/geminiService';
 import User from '../modules/users/infrastructure/models/User';
-import Product from '../models/Product';
+import Product from '../modules/billing/infrastructure/models/Product';
 import { restyleRoom, getRoomStyleUsage } from '../modules/ai/presentation/aiController';
 
 const PHOTO_URL = 'https://media.example.com/users/u_1/listings/flat_2/photos/p1/original.jpg';

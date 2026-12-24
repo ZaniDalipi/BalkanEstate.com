@@ -4,14 +4,14 @@
  */
 import request from 'supertest';
 import mongoose from 'mongoose';
-import Development from '../../models/Development';
-import DevelopmentUnit from '../../models/DevelopmentUnit';
-import { createDevelopment, recomputeDevelopmentStats } from '../../services/developments/developmentService';
-import { unitMatchesFilters } from '../../services/developments/developmentAlertService';
-import { csvCell } from '../../services/developments/unitAdminService';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
+import { createDevelopment, recomputeDevelopmentStats } from '../../modules/residences/application/developmentService';
+import { unitMatchesFilters } from '../../modules/residences/application/developmentAlertService';
+import { csvCell } from '../../modules/residences/application/unitAdminService';
 import { replaceVariables } from '../../modules/notifications/infrastructure/emailTemplateRenderer';
-import { MAX_POINTS_PER_SCENE } from '../../config/developments';
-import { validateHotspots } from '../../services/developments/developmentSceneService';
+import { MAX_POINTS_PER_SCENE } from '../../modules/residences/domain/developments';
+import { validateHotspots } from '../../modules/residences/application/developmentSceneService';
 import { buildApp, setupDevelopment, addMember, makeUser, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();
