@@ -32,6 +32,11 @@ describe('Reimagine button', () => {
     expect(screen.getByRole('button', { name: 'Reimagine this room' })).toBeTruthy();
   });
 
+  it('has an icon, the only thing phones show of it (the label is hidden there)', () => {
+    show('https://media.test/users/zani_1/listings/flat_2/photos/0mv42zfqkbe42b477/original.jpg');
+    expect(screen.getByRole('button', { name: 'Reimagine this room' }).querySelector('img')).not.toBeNull();
+  });
+
   it('shows for a photo on an R2 public bucket address (r2.dev)', () => {
     show('https://pub-85ad6e6f9bd346a89e1a2f78704b85b0.r2.dev/users/69a95232/listings/6acbc388/photos/0mv42zfqkbe42b477/original.jpg');
     expect(screen.getByRole('button', { name: 'Reimagine this room' })).toBeTruthy();
