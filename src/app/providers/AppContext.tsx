@@ -1,10 +1,9 @@
 import React, { createContext, useReducer, useContext, Dispatch, useMemo } from 'react';
-import type { User, Property, Conversation, AppState, AppAction, Filters, Message } from '../../shared/types/models';
+import type { User, Property, AppState, AppAction, Filters } from '../../shared/types/models';
 import { appReducer } from './app-state/appReducer';
 import { initialState } from './app-state/initialAppState';
 import { useSessionActions, type SignupOptions } from './app-state/useSessionActions';
 import { useListingActions } from './app-state/useListingActions';
-import { useConversationActions, type ConversationTarget } from './app-state/useConversationActions';
 import { useAppRealtime } from './app-state/useAppRealtime';
 
 export { appReducer, initialState };
@@ -22,9 +21,6 @@ interface AppContextType {
   loginWithSocial: (provider: 'google' | 'apple') => void;
   handleOAuthCallback: (token: string, refreshToken?: string) => void;
   fetchProperties: (filters?: Filters) => Promise<void>;
-  createConversation: (propertyIdOrOptions: ConversationTarget) => Promise<Conversation>;
-  deleteConversation: (conversationId: string) => Promise<void>;
-  sendMessage: (conversationId: string, message: Message) => Promise<void>;
   createListing: (property: Property) => Promise<Property>;
   updateListing: (property: Property) => Promise<Property>;
   updateUser: (userData: Partial<User>) => Promise<User>;
@@ -40,13 +36,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [state, dispatch] = useReducer(appReducer, initialState);
   const session = useSessionActions(state, dispatch);
   const listings = useListingActions(state.currentUser, dispatch);
-  const conversations = useConversationActions(dispatch);
   useAppRealtime(state, dispatch);
 
   // Each group of actions is memoized, so the value changes only with the state.
   const value = useMemo<AppContextType>(
-    () => ({ state, dispatch, ...session, ...listings, ...conversations }),
-    [state, session, listings, conversations],
+    () => ({ state, dispatch, ...session, ...listings }),
+    [state, session, listings],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

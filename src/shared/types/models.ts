@@ -779,8 +779,6 @@ export interface AppState {
     isAuthenticated: boolean;
     isLoadingUserData: boolean;
     currentUser: User | null;
-    conversations: Conversation[];
-    activeConversationId: string | null;
     pendingProperty: Property | null;
     pendingSubscription: PendingSubscription | null;
     pendingAgencyData: any | null; // Agency form data to be created after payment
@@ -819,7 +817,7 @@ export type AppAction =
     | { type: 'PROPERTIES_SUCCESS', payload: Property[] }
     | { type: 'PROPERTIES_ERROR', payload: string }
     | { type: 'USER_DATA_LOADING' }
-    | { type: 'USER_DATA_SUCCESS', payload: { conversations: Conversation[] } }
+    | { type: 'USER_DATA_SUCCESS' }
     | { type: 'SET_AUTH_STATE', payload: { isAuthenticated: boolean, user: User | null } }
     | { type: 'ADD_PROPERTY', payload: Property }
     | { type: 'UPDATE_PROPERTY', payload: Property }
@@ -829,13 +827,6 @@ export type AppAction =
     | { type: 'MARK_PROPERTY_AVAILABLE', payload: string }
     | { type: 'DELETE_PROPERTY', payload: string }
     | { type: 'UPDATE_USER', payload: Partial<User> }
-    | { type: 'CREATE_CONVERSATION', payload: Conversation }
-    | { type: 'DELETE_CONVERSATION', payload: string }
-    | { type: 'SET_ACTIVE_CONVERSATION', payload: string | null }
-    | { type: 'ADD_MESSAGE', payload: { conversationId: string, message: Message } }
-    | { type: 'CREATE_OR_ADD_MESSAGE', payload: { propertyId: string, message: Message } }
-    | { type: 'MARK_CONVERSATION_AS_READ', payload: string }
-    | { type: 'INCREMENT_CONVERSATION_UNREAD', payload: { conversationId: string; forUserId: string } }
     | { type: 'SET_PENDING_PROPERTY', payload: Property | null }
     | { type: 'SET_PENDING_SUBSCRIPTION', payload: PendingSubscription | null }
     | { type: 'SET_PENDING_AGENCY_DATA', payload: any | null }

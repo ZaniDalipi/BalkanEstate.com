@@ -15,6 +15,7 @@ import { socketService } from '../../../infrastructure/realtime/socketService';
 import { notificationService } from '../../../features/notifications';
 import { tokenService, hasLikelyValidSession } from '../../../infrastructure/api/tokenService';
 import { seedSavedLists, clearSavedLists } from '../../../features/saved';
+import { conversationActions } from '../../../features/messaging';
 import { queryClient } from '../../config/queryClient';
 import { navigate } from '../../router/navigation';
 import { paths, pathForView } from '../../router/paths';
@@ -41,11 +42,19 @@ const startSession = (userId: string, opts: { token?: string | null; notify?: bo
 
 /** Sign-in, sign-up, sign-out, password reset, social sign-in and profile saves. */
 export const useSessionActions = (state: AppState, dispatch: Dispatch<AppAction>) => {
-  // The saved homes and searches come with the user's data and live in the
-  // query cache (the saved feature); conversations stay in the app state.
+  // The user's data lives in its features: the saved homes and searches in the
+  // query cache (saved), the conversations in the messaging store.
   const applyUserData = useCallback((userData: UserData) => {
     seedSavedLists(queryClient, userData);
-    dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: userData.conversations } });
+    conversationActions.setAll(userData.conversations);
+    dispatch({ type: 'USER_DATA_SUCCESS' });
+  }, [dispatch]);
+
+  /** A new or failed session: no saved lists and no conversations. */
+  const applyNoUserData = useCallback(() => {
+    clearSavedLists(queryClient);
+    conversationActions.clear();
+    dispatch({ type: 'USER_DATA_SUCCESS' });
   }, [dispatch]);
 
   // Signed out (sign-out, session expiry, a failed social sign-in): forget them.
@@ -107,16 +116,16 @@ export const useSessionActions = (state: AppState, dispatch: Dispatch<AppAction>
     const user = await apiSignup(email, pass, options);
     sessionStorage.setItem(JUST_AUTHED, 'true');
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
-    clearSavedLists(queryClient);
-    dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: [] } });
+    applyNoUserData();
     continueAfterAuth(user);
     return user;
-  }, [dispatch, continueAfterAuth]);
+  }, [dispatch, applyNoUserData, continueAfterAuth]);
 
   const signOut = useCallback(async (request: () => Promise<unknown>) => {
     await request();
     socketService.disconnect();
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
+    conversationActions.clear();
   }, [dispatch]);
   const logout = useCallback(() => signOut(apiLogout), [signOut]);
   const logoutAllDevices = useCallback(() => signOut(apiLogoutAllDevices), [signOut]);
@@ -156,10 +165,9 @@ export const useSessionActions = (state: AppState, dispatch: Dispatch<AppAction>
       tokenService.clearTokens();
       dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
       dispatch({ type: 'AUTH_CHECK_COMPLETE', payload: { isAuthenticated: false, user: null } });
-      clearSavedLists(queryClient);
-      dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: [] } });
+      applyNoUserData();
     }
-  }, [dispatch, applyUserData]);
+  }, [dispatch, applyUserData, applyNoUserData]);
 
   const updateUser = useCallback(async (userData: Partial<User>) => {
     const updatedUser = await apiUpdateUser(userData);

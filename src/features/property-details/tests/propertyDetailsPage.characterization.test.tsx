@@ -30,6 +30,9 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock('@/src/app/providers/AppContext', () => ({ useAppContext: () => h.app }));
+// The conversations moved from AppContext into the messaging feature: its
+// openConversation is mocked here with the same stub, and the inbox request is read from its store.
+vi.mock('@/src/features/messaging', async (orig) => ({ ...(await orig<object>()), openConversation: (id: string) => (h.app.createConversation as unknown as (id: string) => Promise<{ id: string }>)(id) }));
 vi.mock('@/src/features/saved', () => ({ useSavedHomes: () => h.saved.list, useToggleSavedHome: () => h.saved.toggle }));
 vi.mock('@/src/features/properties', () => ({
   useProperty: () => ({ property: h.fresh.value }),
@@ -88,6 +91,7 @@ vi.mock('../presentation/components/area-insights/ZoneDynamicsCard', () => ({ de
 vi.mock('../presentation/components/area-insights/NoiseCard', () => ({ default: () => null }));
 vi.mock('../presentation/components/area-insights/TrafficCard', () => ({ default: () => null }));
 
+import { conversationsNow } from '@/src/features/messaging';
 import PropertyDetailsPage from '@/src/features/property-details/PropertyDetailsPage.page';
 
 const DAY = 86_400_000;
@@ -325,7 +329,7 @@ describe('page actions', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'contact-seller' })[0]);
     await waitFor(() => expect(h.nav.navigate).toHaveBeenCalledWith('/inbox'));
     expect(h.app.createConversation).toHaveBeenCalledWith('p1');
-    expect(h.app.dispatch).toHaveBeenCalledWith({ type: 'SET_ACTIVE_CONVERSATION', payload: 'c1' });
+    expect(conversationsNow().activeConversationId).toBe('c1');
   });
 
   it('tells the visitor when the conversation cannot be started', async () => {

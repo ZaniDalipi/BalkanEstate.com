@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Conversation } from '@/src/shared/types';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { conversationActions } from '../state/conversationsStore';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { markConversationRead } from '../../data/conversationApi';
 import { isBuyerIn, rowStatus } from '../../domain/participants';
@@ -18,7 +19,7 @@ interface ConversationListItemProps {
 /** One row: listing or person, place, time, last message with a read receipt, unread badge. */
 const ConversationListItem: React.FC<ConversationListItemProps> = ({ conversation, isSelected, onSelect }) => {
   const { t } = useTranslation(['messages']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const property = conversation.property || state.properties.find((p) => p.id === conversation.propertyId);
   const currentUserId = state.currentUser?.id;
   const status = rowStatus(conversation, currentUserId);
@@ -32,7 +33,7 @@ const ConversationListItem: React.FC<ConversationListItemProps> = ({ conversatio
   const handleClick = () => {
     onSelect();
     if (hasUnread) {
-      dispatch({ type: 'MARK_CONVERSATION_AS_READ', payload: conversation.id });
+      conversationActions.markRead(conversation.id, currentUserId);
       markConversationRead(conversation.id).catch(() => undefined);
     }
   };

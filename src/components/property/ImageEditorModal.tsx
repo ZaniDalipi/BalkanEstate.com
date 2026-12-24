@@ -5,7 +5,7 @@ import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../shared/types/models';
 import { useAppContext } from '../../app/providers/AppContext';
-import { createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
+import { conversationActions, conversationsNow, createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
 import { ArrowUturnLeftIcon, XMarkIcon, ArrowDownTrayIcon } from '../../shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
@@ -230,13 +230,13 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
         }
 
         try {
-          let conversationId = state.conversations.find(c => c.property.id === property.id)?.id;
+          let conversationId = conversationsNow().conversations.find(c => c.property?.id === property.id)?.id;
 
           if (!conversationId) {
             const newConv = await createConversation(property.id);
             conversationId = newConv.id;
             // Add the new conversation to global state so it's available in inbox
-            dispatch({ type: 'CREATE_CONVERSATION', payload: newConv });
+            conversationActions.add(newConv);
           }
 
           const file = new File([blob], 'annotated-image.png', { type: 'image/png' });
@@ -279,7 +279,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
 
   const handleGoToChat = () => {
     if (sentConversationId) {
-      dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: sentConversationId });
+      conversationActions.setActive(sentConversationId);
       navigate(appPaths.inbox());
     }
     onClose();

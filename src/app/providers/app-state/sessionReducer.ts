@@ -13,14 +13,14 @@ export const sessionReducer: SliceReducer = (state, action) => {
     case 'COMPLETE_ONBOARDING':
       return { ...state, onboardingComplete: true };
     case 'SET_AUTH_STATE':
-      if (!action.payload.isAuthenticated) { // signing out: the conversations go too
-        return { ...state, isAuthenticated: false, currentUser: null, conversations: [] };
+      if (!action.payload.isAuthenticated) { // signing out (the messaging feature drops the conversations)
+        return { ...state, isAuthenticated: false, currentUser: null };
       }
       return { ...state, isAuthenticated: true, currentUser: action.payload.user, onboardingComplete: true, isLoadingUserData: true };
     case 'USER_DATA_LOADING':
       return { ...state, isLoadingUserData: true };
     case 'USER_DATA_SUCCESS':
-      return { ...state, ...action.payload, isLoadingUserData: false };
+      return { ...state, isLoadingUserData: false };
     case 'UPDATE_USER':
       return { ...state, currentUser: state.currentUser ? { ...state.currentUser, ...action.payload } : null };
     case 'SET_CURRENT_USER':

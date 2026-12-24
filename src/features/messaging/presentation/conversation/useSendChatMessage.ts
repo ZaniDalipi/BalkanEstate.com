@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Message } from '@/src/shared/types';
-import { useAppContext } from '@/src/app/providers/AppContext';
+import { conversationActions } from '../state/conversationsStore';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { sendChatMessage, uploadChatImage } from '../../data/conversationApi';
 
@@ -15,7 +15,6 @@ const ALERT_MS = 5000;
  */
 export function useSendChatMessage(conversationId: string, setMessages: Dispatch<SetStateAction<Message[]>>) {
   const { t } = useTranslation(['messages']);
-  const { dispatch } = useAppContext();
   const { error } = useNotification();
   const [showSecurityAlert, setShowSecurityAlert] = useState(false);
   const alertTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -34,7 +33,7 @@ export function useSendChatMessage(conversationId: string, setMessages: Dispatch
     try {
       const result = await sendChatMessage(conversationId, { text: text || '', imageUrl });
       setMessages((prev) => (prev.some((m) => m.id === result.message.id) ? prev : [...prev, result.message]));
-      dispatch({ type: 'ADD_MESSAGE', payload: { conversationId, message: result.message } });
+      conversationActions.addMessage(conversationId, result.message);
       if (result.securityWarnings && result.securityWarnings.length > 0) {
         setShowSecurityAlert(true);
         if (alertTimer.current) clearTimeout(alertTimer.current);

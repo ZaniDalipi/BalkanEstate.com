@@ -2,6 +2,7 @@ import React, { useState, useCallback, useRef, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useConversations } from '@/src/features/messaging';
 import { useSavedHomes, useSavedSearches } from '@/src/features/saved';
 import { SEO } from '@/src/components/seo';
 import Footer from '@/src/shared/components/layout/Footer';
@@ -47,7 +48,8 @@ const HomePage: React.FC<HomePageProps> = () => {
   }, []);
 
   const { isAuthenticated, currentUser } = state;
-  const unreadMessages = state.conversations.reduce(
+  const conversations = useConversations();
+  const unreadMessages = conversations.reduce(
     (acc, c) => acc + (c.buyerUnreadCount || 0) + (c.sellerUnreadCount || 0),
     0,
   );

@@ -8,6 +8,7 @@ import { buildMapFocusTarget, resolveMapDestination } from '@/shared/map/mapDest
 import { paths } from '@/src/app/router/paths';
 import { navigate, goBack } from '@/src/app/router/navigation';
 import { updateSearchPageState } from '@/src/features/search';
+import { conversationActions, openConversation } from '@/src/features/messaging';
 
 /** Wait for the scroll to the map before opening the 360° tour. */
 const TOUR_DELAY_MS = 500;
@@ -18,7 +19,7 @@ const scrollToMap = () =>
 /** What the page's buttons do: back, save, contact, the map, the 3D tour and the account. */
 export function usePropertyPageActions(property: Property) {
   const { t } = useTranslation('property');
-  const { state, dispatch, createConversation } = useAppContext();
+  const { state, dispatch } = useAppContext();
   const toggleSavedHome = useToggleSavedHome();
   const { error } = useNotification();
   const [isCreatingConversation, setIsCreatingConversation] = useState(false);
@@ -49,8 +50,8 @@ export function usePropertyPageActions(property: Property) {
     }
     setIsCreatingConversation(true);
     try {
-      const conversation = await createConversation(property.id);
-      dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: conversation.id });
+      const conversation = await openConversation(property.id);
+      conversationActions.setActive(conversation.id);
       navigate(paths.inbox());
     } catch {
       await error(t('property:errors.errorTitle', 'Error'), t('property:errors.conversationFailed', 'Failed to start conversation. Please try again.'));

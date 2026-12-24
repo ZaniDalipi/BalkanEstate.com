@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useActiveConversationId, useConversations } from '../state/conversationsStore';
 import { SEO } from '@/src/components/seo';
 import { inboxState } from '../../domain/inboxLayout';
 import ConversationList from '../list/ConversationList';
@@ -12,7 +13,9 @@ import { useInboxSelection } from '../inbox/useInboxSelection';
 const InboxPage: React.FC = () => {
   const { t } = useTranslation(['messages']);
   const { state, dispatch } = useAppContext();
-  const { conversations, properties, isAuthenticated, activeConversationId, isLoadingProperties } = state;
+  const { properties, isAuthenticated, isLoadingProperties } = state;
+  const conversations = useConversations();
+  const activeConversationId = useActiveConversationId();
   const { isPhone, selectedId, setSelectedId, selected } = useInboxSelection();
 
   switch (inboxState(isAuthenticated, conversations.length, activeConversationId)) {

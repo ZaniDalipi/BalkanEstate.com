@@ -4,13 +4,10 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import { appReducer, initialState } from '@/src/app/providers/AppContext';
-import type { AppState, Conversation, Message, Property, User } from '@/src/shared/types/models';
+import type { AppState, Property, User } from '@/src/shared/types/models';
 
 const user = { id: 'u1', name: 'Ana', email: 'ana@example.com' } as unknown as User;
 const prop = (id: string, over: Partial<Property> = {}) => ({ id, sellerId: 's1', status: 'active', ...over }) as unknown as Property;
-const msg = (id: string) => ({ id, text: 'hi', senderId: 'u2' }) as unknown as Message;
-const conv = (id: string, over: Partial<Conversation> = {}) =>
-  ({ id, propertyId: 'p1', buyerId: 'u1', sellerId: 's1', participants: ['u1', 's1'], messages: [], buyerUnreadCount: 2, sellerUnreadCount: 3, ...over }) as unknown as Conversation;
 const base = (over: Partial<AppState> = {}): AppState => ({ ...initialState, ...over });
 
 describe('appReducer: session (characterization)', () => {
@@ -23,19 +20,20 @@ describe('appReducer: session (characterization)', () => {
     expect(s3).toMatchObject({ isAuthenticating: false, isAuthenticated: false, currentUser: null });
   });
 
-  it('signs in (loading user data) and signs out (dropping conversations)', () => {
+  // The conversations moved to the messaging feature: signing out drops them there
+  // (asserted in the auth characterization test), not in this reducer.
+  it('signs in (loading user data) and signs out', () => {
     const s1 = appReducer(base({ onboardingComplete: false }), { type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
     expect(s1).toMatchObject({ isAuthenticated: true, currentUser: user, onboardingComplete: true, isLoadingUserData: true });
-    const s2 = appReducer({ ...s1, conversations: [conv('c1')] }, { type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
-    expect(s2).toMatchObject({ isAuthenticated: false, currentUser: null, conversations: [] });
+    const s2 = appReducer(s1, { type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
+    expect(s2).toMatchObject({ isAuthenticated: false, currentUser: null });
   });
 
   it('loads the user data', () => {
     const s1 = appReducer(base(), { type: 'USER_DATA_LOADING' });
     expect(s1.isLoadingUserData).toBe(true);
-    const s2 = appReducer(s1, { type: 'USER_DATA_SUCCESS', payload: { conversations: [conv('c1')] } });
+    const s2 = appReducer(s1, { type: 'USER_DATA_SUCCESS' });
     expect(s2.isLoadingUserData).toBe(false);
-    expect(s2.conversations.map((c) => c.id)).toEqual(['c1']);
   });
 
   it('merges user updates only when signed in', () => {
@@ -133,51 +131,9 @@ describe('appReducer: listings (characterization)', () => {
 // The comparison list moved out of the app state into the comparison feature;
 // its assertions are in src/features/comparison/tests/comparedList.test.tsx.
 
-describe('appReducer: conversations (characterization)', () => {
-  it('adds a conversation once, deletes it and clears the active one', () => {
-    const s1 = appReducer(base({ conversations: [conv('c1')] }), { type: 'CREATE_CONVERSATION', payload: conv('c2') });
-    expect(s1.conversations.map((c) => c.id)).toEqual(['c2', 'c1']);
-    expect(appReducer(s1, { type: 'CREATE_CONVERSATION', payload: conv('c1') })).toBe(s1);
-    const s2 = appReducer({ ...s1, activeConversationId: 'c2' }, { type: 'DELETE_CONVERSATION', payload: 'c2' });
-    expect(s2).toMatchObject({ activeConversationId: null });
-    expect(s2.conversations.map((c) => c.id)).toEqual(['c1']);
-    const s3 = appReducer({ ...s1, activeConversationId: 'c1' }, { type: 'DELETE_CONVERSATION', payload: 'c2' });
-    expect(s3.activeConversationId).toBe('c1');
-    expect(appReducer(base(), { type: 'SET_ACTIVE_CONVERSATION', payload: 'c9' }).activeConversationId).toBe('c9');
-  });
-
-  it('adds a message once', () => {
-    const s1 = appReducer(base({ conversations: [conv('c1')] }), { type: 'ADD_MESSAGE', payload: { conversationId: 'c1', message: msg('m1') } });
-    const s2 = appReducer(s1, { type: 'ADD_MESSAGE', payload: { conversationId: 'c1', message: msg('m1') } });
-    expect(s2.conversations[0].messages.map((m) => m.id)).toEqual(['m1']);
-  });
-
-  it('adds a message about a listing to its conversation or starts one', () => {
-    vi.spyOn(Date, 'now').mockReturnValue(99);
-    const s1 = appReducer(base({ conversations: [conv('c1')] }), { type: 'CREATE_OR_ADD_MESSAGE', payload: { propertyId: 'p1', message: msg('m1') } });
-    expect(s1.conversations[0].messages.map((m) => m.id)).toEqual(['m1']);
-    const none = base();
-    expect(appReducer(none, { type: 'CREATE_OR_ADD_MESSAGE', payload: { propertyId: 'p2', message: msg('m1') } })).toBe(none);
-    const s2 = appReducer(base({ currentUser: user, properties: [prop('p2')] }), { type: 'CREATE_OR_ADD_MESSAGE', payload: { propertyId: 'p2', message: msg('m1') } });
-    expect(s2.conversations[0]).toMatchObject({ id: 'conv-99', propertyId: 'p2', buyerId: 'u1', sellerId: 's1', participants: ['u1', 's1'], createdAt: 99, isRead: false, buyerUnreadCount: 0, sellerUnreadCount: 1 });
-    vi.restoreAllMocks();
-  });
-
-  it('marks a conversation read for the buyer or the seller', () => {
-    const c = conv('c1', { messages: [{ ...msg('m1'), isRead: false }] as Message[] });
-    const asBuyer = appReducer(base({ currentUser: user, conversations: [c] }), { type: 'MARK_CONVERSATION_AS_READ', payload: 'c1' });
-    expect(asBuyer.conversations[0]).toMatchObject({ buyerUnreadCount: 0, sellerUnreadCount: 3, messages: [{ isRead: true }] });
-    const seller = { ...user, id: 's1' } as User;
-    const asSeller = appReducer(base({ currentUser: seller, conversations: [c] }), { type: 'MARK_CONVERSATION_AS_READ', payload: 'c1' });
-    expect(asSeller.conversations[0]).toMatchObject({ buyerUnreadCount: 2, sellerUnreadCount: 0 });
-  });
-
-  it('counts an unread message for the right side', () => {
-    const s = base({ conversations: [conv('c1')] });
-    expect(appReducer(s, { type: 'INCREMENT_CONVERSATION_UNREAD', payload: { conversationId: 'c1', forUserId: 'u1' } }).conversations[0]).toMatchObject({ buyerUnreadCount: 3, sellerUnreadCount: 3 });
-    expect(appReducer(s, { type: 'INCREMENT_CONVERSATION_UNREAD', payload: { conversationId: 'c1', forUserId: 's1' } }).conversations[0]).toMatchObject({ buyerUnreadCount: 2, sellerUnreadCount: 4 });
-  });
-});
+// The conversations moved out of the app state into the messaging feature; the
+// assertions are in src/features/messaging/tests/conversationsStore.test.ts.
+// CREATE_OR_ADD_MESSAGE had no dispatcher anywhere and was removed with its test.
 
 // The search page's view state moved into the search feature; its assertions
 // are in src/features/search/tests/searchPageStore.test.ts.
@@ -190,7 +146,7 @@ describe('appReducer: the rest (characterization)', () => {
   it('starts from the documented defaults', () => {
     expect(initialState).toMatchObject({
       user: null, onboardingComplete: true, isAuthModalOpen: false, authModalView: 'login', properties: [],
-      conversations: [], activeConversationId: null, alertDialog: null, isSessionExpiredModalOpen: false,
+      alertDialog: null, isSessionExpiredModalOpen: false,
     });
   });
 });

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { conversationActions, useActiveConversationId, useConversations } from '../state/conversationsStore';
 import { shouldAutoSelect } from '../../domain/inboxLayout';
 import { usePhoneWidth } from './usePhoneWidth';
 
@@ -12,8 +13,10 @@ const HANDOFF_CLEAR_MS = 100;
  * when the inbox is empty.
  */
 export function useInboxSelection() {
-  const { state, dispatch, fetchProperties } = useAppContext();
-  const { conversations, properties, isAuthenticated, activeConversationId, isLoadingProperties } = state;
+  const { state, fetchProperties } = useAppContext();
+  const { properties, isAuthenticated, isLoadingProperties } = state;
+  const conversations = useConversations();
+  const activeConversationId = useActiveConversationId();
   const isPhone = usePhoneWidth();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -26,9 +29,9 @@ export function useInboxSelection() {
   useEffect(() => {
     if (!activeConversationId || !conversations.some((c) => c.id === activeConversationId)) return;
     setSelectedId(activeConversationId);
-    const timer = setTimeout(() => dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: null }), HANDOFF_CLEAR_MS);
+    const timer = setTimeout(() => conversationActions.setActive(null), HANDOFF_CLEAR_MS);
     return () => clearTimeout(timer);
-  }, [activeConversationId, conversations, dispatch]);
+  }, [activeConversationId, conversations]);
 
   useEffect(() => {
     if (shouldAutoSelect(isPhone, selectedId, conversations.length, activeConversationId)) {

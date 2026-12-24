@@ -18,6 +18,7 @@ import LanguageSwitcher from '../../components/LanguageSwitcher';
 import UserAvatar from '../../shared/components/avatar/UserAvatar';
 import { useHintsStore } from '@/src/features/hints';
 import { updateSearchPageState } from '@/src/features/search';
+import { unreadTotal, useConversations } from '@/src/features/messaging';
 import { SoftIcon, NavPicture, type NavPictureName } from '@/src/shared/illustrations';
 
 const navLogger = createLogger('SidebarNav');
@@ -148,15 +149,12 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     const { t } = useTranslation(['nav', 'common', 'auth']);
     const openHints = useHintsStore((s) => s.openPanel);
     const { state, dispatch, logout } = useAppContext();
-    const { isAuthenticated, currentUser, conversations } = state;
+    const { isAuthenticated, currentUser } = state;
+    const conversations = useConversations();
     const { view: activeView, detail } = useRouteView();
 
     // Calculate total unread messages using the per-conversation unread count fields
-    const totalUnreadCount = conversations.reduce((total, conversation) => {
-        const isBuyer = String(conversation.buyerId) === String(currentUser?.id);
-        const unread = isBuyer ? (conversation.buyerUnreadCount || 0) : (conversation.sellerUnreadCount || 0);
-        return total + unread;
-    }, 0);
+    const totalUnreadCount = unreadTotal(conversations, currentUser?.id);
 
     /**
      * Navigate to a sidebar destination.

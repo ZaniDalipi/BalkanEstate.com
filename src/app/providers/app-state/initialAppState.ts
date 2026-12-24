@@ -31,8 +31,6 @@ export const initialState: AppState = {
   isAuthenticated: false,
   isLoadingUserData: false,
   currentUser: null,
-  conversations: [],
-  activeConversationId: null,
   pendingProperty: null,
   pendingSubscription: null,
   pendingAgencyData: null,
