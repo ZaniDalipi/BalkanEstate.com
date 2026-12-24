@@ -66,9 +66,9 @@
   },
   "aiInsights": {
     "title": "Inteligjencë e Tregut e Fuqizuar nga AI",
-    "description": "Të dhënat tona të tregut janë fuqizuar nga Gemini AI dhe përditësohen dy herë në muaj (1 dhe 15). Ne analizojmë trendet në kohë reale të tregut, çmimet e pasurive, treguesit e kërkesës dhe njohuritë lokale në {{count}} qytete kryesore në Ballkan.",
+    "description": "Të dhënat tona të tregut janë fuqizuar nga Claude AI dhe përditësohen dy herë në muaj (1 dhe 15). Ne analizojmë trendet në kohë reale të tregut, çmimet e pasurive, treguesit e kërkesës dhe njohuritë lokale në {{count}} qytete kryesore në Ballkan.",
     "lastUpdated": "Përditësuar së fundmi: {{date}}",
-    "dataSource": "Burimi i të dhënave: Gemini AI + Bazat e të Dhënave Lokale të Pasurive"
+    "dataSource": "Burimi i të dhënave: Claude AI + Bazat e të Dhënave Lokale të Pasurive"
   },
   "loading": {
     "title": "Po ngarkohen Qytetet...",

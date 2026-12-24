@@ -6,7 +6,7 @@ export interface ICityMarketData extends Document {
   countryCode: string;
 
   // Market metrics
-  avgPricePerSqm: number; // Average price per square meter in EUR (from Gemini market data)
+  avgPricePerSqm: number; // Average price per square meter in EUR (official or research price)
   listingAvgPricePerSqm?: number; // Average price per square meter from active platform listings
   medianPrice: number; // Median property price in EUR
   priceGrowthYoY: number; // Year over year growth percentage
@@ -29,7 +29,7 @@ export interface ICityMarketData extends Document {
 
   // Data freshness
   lastUpdated: Date;
-  dataSource: 'gemini' | 'manual' | 'calculated';
+  dataSource: 'claude' | 'gemini' | 'manual' | 'calculated';
 
   // Official data source attribution
   officialSourceName?: string;
@@ -134,8 +134,8 @@ const CityMarketDataSchema = new Schema<ICityMarketData>({
   },
   dataSource: {
     type: String,
-    enum: ['gemini', 'manual', 'calculated'],
-    default: 'gemini',
+    enum: ['claude', 'gemini', 'manual', 'calculated'], // 'gemini': rows from before Claude
+    default: 'claude',
   },
   officialSourceName: { type: String },
   officialSourceUrl: { type: String },

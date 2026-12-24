@@ -2,8 +2,6 @@
 // local stand-in for the Claude API. No real API call is made, no database needed.
 process.env.SKIP_TEST_DB = 'true';
 
-import http from 'http';
-import type { AddressInfo } from 'net';
 import type { Request, Response } from 'express';
 import sharp from 'sharp';
 
@@ -13,33 +11,7 @@ jest.mock('../../../models/Product', () => ({ __esModule: true, default: { findO
 import User from '../../../models/User';
 import { calculateDistances, generateDescription } from '../../../controllers/aiController';
 import { getNeighborhoodInsights } from '../../../controllers/neighborhoodInsightsController';
-
-/** The parts of a sent request these tests look at. */
-interface Sent {
-  model: string;
-  output_config: { effort: string; format?: { type: string; schema: { required: string[]; additionalProperties: boolean } } };
-  messages: { content: string | { type: string; text?: string; source?: { media_type: string; data: string } }[] }[];
-}
-
-let sent: Sent[] = [];
-let answer: { content: unknown[]; stop_reason: string };
-const say = (text: string, stop_reason = 'end_turn') => {
-  // A thinking block comes first, as it does when the model thinks.
-  answer = { content: [{ type: 'thinking', thinking: '', signature: 's' }, { type: 'text', text, citations: null }], stop_reason };
-};
-
-const server = http.createServer((req, res) => {
-  let body = '';
-  req.on('data', (chunk) => { body += chunk; });
-  req.on('end', () => {
-    sent.push(JSON.parse(body));
-    res.setHeader('content-type', 'application/json');
-    res.end(JSON.stringify({
-      id: 'msg_1', type: 'message', role: 'assistant', model: sent[sent.length - 1].model, stop_sequence: null,
-      usage: { input_tokens: 10, output_tokens: 5 }, ...answer,
-    }));
-  });
-});
+import { say, sent, useFakeClaude, type Sent } from './fakeClaude';
 
 const run = async (handler: (req: Request, res: Response) => unknown, req: object) => {
   const res = { status: jest.fn().mockReturnThis(), json: jest.fn().mockReturnThis() };
@@ -56,16 +28,7 @@ const ANALYSIS = {
   amenities: [], key_features: [], materials: [], image_tags: [{ index: 0, tag: 'kitchen' }], property_type: 'apartment',
 };
 
-beforeAll(async () => {
-  await new Promise<void>((resolve) => { server.listen(0, '127.0.0.1', resolve); });
-  process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-});
-afterAll(() => new Promise((resolve) => { server.close(resolve); }));
-beforeEach(() => {
-  sent = [];
-  process.env.ANTHROPIC_API_KEY = 'test-key';
-  delete process.env.CLAUDE_TEXT_MODEL;
-});
+useFakeClaude();
 
 describe('AI listing creator', () => {
   const describeListing = (buffers: Buffer[]) => run(generateDescription, {

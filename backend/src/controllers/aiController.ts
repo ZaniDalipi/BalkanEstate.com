@@ -4,7 +4,15 @@ import { apiLogger } from '../utils/logger';
 import { originalMediaUrl, originalR2PhotoUrl } from '../utils/mediaUrl';
 import { cloudinaryOriginalUrl } from '../services/media/cloudinaryMigration';
 import * as geminiService from '../services/geminiService';
-import { analyseListingPhotos, estimateDistances, isClaudeConfigured, type LocationContext } from '../modules/ai';
+import {
+  analyseListingPhotos,
+  estimateDistances,
+  isClaudeConfigured,
+  nameArea,
+  nameSearch,
+  replyToSearchChat,
+  type LocationContext,
+} from '../modules/ai';
 import User from '../models/User';
 import Product from '../models/Product';
 import {
@@ -27,8 +35,8 @@ function getNextMonthStart(): Date {
 }
 
 /**
- * Check if the GOOGLE_AI_API_KEY is configured (AI search, search names and the
- * room styler; the listing endpoints run on Claude, see modules/ai)
+ * Check if the GOOGLE_AI_API_KEY is configured (the room styler; every text
+ * feature runs on Claude, see modules/ai)
  */
 const isApiKeyConfigured = (): boolean => {
   return !!process.env.GOOGLE_AI_API_KEY;
@@ -177,8 +185,8 @@ export const calculateDistances = async (req: Request, res: Response): Promise<v
  */
 export const aiChat = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!isApiKeyConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. GOOGLE_AI_API_KEY is not configured.' });
+    if (!isClaudeConfigured()) {
+      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
       return;
     }
 
@@ -261,7 +269,7 @@ export const aiChat = async (req: Request, res: Response): Promise<void> => {
 
     apiLogger.info(`Processing AI chat with ${history.length} messages and ${properties.length} properties`);
 
-    const result = await geminiService.getAiChatResponse(history, properties);
+    const result = await replyToSearchChat(history, properties);
 
     res.json(result);
   } catch (error) {
@@ -492,8 +500,8 @@ export const getRoomStyleUsage = async (req: Request, res: Response): Promise<vo
  */
 export const generateSearchName = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!isApiKeyConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. GOOGLE_AI_API_KEY is not configured.' });
+    if (!isClaudeConfigured()) {
+      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
       return;
     }
 
@@ -507,14 +515,14 @@ export const generateSearchName = async (req: Request, res: Response): Promise<v
     // If lat/lng provided (from generateSearchNameFromCoords fallback), generate location-based name
     if (typeof lat === 'number' && typeof lng === 'number') {
       apiLogger.info(`Generating search name from coordinates: ${lat}, ${lng}`);
-      const name = await geminiService.generateSearchNameFromCoords(lat, lng);
+      const name = await nameArea(lat, lng);
       res.json({ name });
       return;
     }
 
     apiLogger.info('Generating search name from filters');
 
-    const name = await geminiService.generateSearchName(filters);
+    const name = await nameSearch(filters);
 
     res.json({ name });
   } catch (error) {

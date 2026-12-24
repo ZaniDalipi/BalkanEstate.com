@@ -28,22 +28,28 @@ const getClient = (): Anthropic => {
 export interface ClaudeRequest {
   /** Short name for the logs, e.g. "listing analysis". */
   feature: string;
+  /** Long instructions that are the same on every call: cached, so a repeat within minutes costs a tenth. */
+  instructions?: string;
   content: string | Anthropic.ContentBlockParam[];
 }
 
 const ask = async (
-  { feature, content }: ClaudeRequest,
+  { feature, instructions, content }: ClaudeRequest,
   format?: Anthropic.JSONOutputFormat,
 ): Promise<string> => {
   const response = await getClient().messages.create({
     model: claudeModel(),
     max_tokens: MAX_TOKENS,
     output_config: { effort: 'low', ...(format && { format }) },
+    ...(instructions && { system: [{ type: 'text' as const, text: instructions, cache_control: { type: 'ephemeral' as const } }] }),
     messages: [{ role: 'user', content }],
   });
 
-  const { input_tokens, output_tokens } = response.usage;
-  apiLogger.info(`Claude ${feature}: ${response.model}, ${input_tokens} tokens in, ${output_tokens} out`);
+  const { input_tokens, output_tokens, cache_read_input_tokens, cache_creation_input_tokens } = response.usage;
+  apiLogger.info(
+    `Claude ${feature}: ${response.model}, ${input_tokens} tokens in, ${output_tokens} out, ` +
+    `cache ${cache_read_input_tokens ?? 0} read, ${cache_creation_input_tokens ?? 0} written`,
+  );
 
   // A refusal or a cut-off answer is a normal HTTP 200, so the stop reason decides.
   if (response.stop_reason !== 'end_turn') {

@@ -66,9 +66,9 @@
   },
   "aiInsights": {
     "title": "AI Tržišna Inteligencija",
-    "description": "Naši tržišni podaci pogonjeni su Gemini AI i ažuriraju se dva puta mjesečno (1. i 15.). Analiziramo trendove tržišta u stvarnom vremenu, cijene nekretnina, pokazatelje potražnje i lokalne uvide u {{count}} velikih gradova na Balkanu.",
+    "description": "Naši tržišni podaci pogonjeni su Claude AI i ažuriraju se dva puta mjesečno (1. i 15.). Analiziramo trendove tržišta u stvarnom vremenu, cijene nekretnina, pokazatelje potražnje i lokalne uvide u {{count}} velikih gradova na Balkanu.",
     "lastUpdated": "Posljednje ažuriranje: {{date}}",
-    "dataSource": "Izvor podataka: Gemini AI + Lokalne Baze Nekretnina"
+    "dataSource": "Izvor podataka: Claude AI + Lokalne Baze Nekretnina"
   },
   "loading": {
     "title": "Učitavanje Gradova...",

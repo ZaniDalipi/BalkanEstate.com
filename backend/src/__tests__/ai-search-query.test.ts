@@ -6,7 +6,7 @@
 
 process.env.SKIP_TEST_DB = 'true';
 
-import { sanitizeAiSearchQuery } from '../services/aiSearchQuery';
+import { sanitizeAiSearchQuery } from '../modules/ai/domain/searchQuery';
 
 describe('sanitizeAiSearchQuery', () => {
   it('keeps every criterion of a detailed request', () => {
