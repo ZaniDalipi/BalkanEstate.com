@@ -112,7 +112,7 @@ non-draft linked listings:
 - rented → rented
 
 Draft listings are ignored. The rule lives in
-`backend/src/services/developments/unitAvailability.ts`. The explorer, the public
+`backend/src/modules/residences/domain/unitAvailability.ts`. The explorer, the public
 API, the dashboard and the CSV export all use it.
 
 **Geometry.** Polygon validation is implemented twice, once on each side, and both
@@ -120,7 +120,7 @@ copies are tested against the same fixture
 (`src/shared/geo/__fixtures__/polygon-cases.json`):
 
 - client: `utils/polygonGeometry.ts`
-- server: `services/developments/hotspotGeometry.ts`
+- server: `modules/residences/domain/hotspotGeometry.ts`
 
 The server **rejects** invalid shapes and never clamps them. It rejects:
 
@@ -133,7 +133,7 @@ The server **rejects** invalid shapes and never clamps them. It rejects:
 - zero-area shapes
 
 **Backend layers.** Controllers are thin; logic lives in
-`services/developments/`:
+`modules/residences/`:
 
 | Service | Responsibility |
 | --- | --- |
@@ -392,7 +392,7 @@ floors are created; existing units are updated with only the columns the file
 has (or left alone, if you untick it). Same permissions as manual edits; at most
 2,000 rows per import; recorded in Activity. Our own **Export CSV** imports back
 unchanged. Code: `utils/csvImport/` (reading and mapping),
-`services/developments/unitImportService.ts` (`POST …/units/import`).
+`modules/residences/application/unitImportService.ts` (`POST …/units/import`).
 
 **Add floors and units quickly:** Inventory → *Add buildings, floors and units*.
 The level starts at the next free one for the building and moves on after each
@@ -416,7 +416,7 @@ units, prices, explorer, listings and structure.
 
 ## 6. Storage configuration
 
-Images go through `backend/src/services/mediaService.ts` to Cloudflare R2. Set
+Images go through `backend/src/modules/media/application/mediaService.ts` to Cloudflare R2. Set
 these variables:
 
 - `R2_ACCOUNT_ID`
@@ -576,7 +576,7 @@ before this change, from `developmentSlug`/`unitId`/`developmentId`.
 
 **How it is built**
 
-- **Rules:** `services/developments/billing/residencePlan.ts`, as pure
+- **Rules:** `modules/residences/domain/billing/residencePlan.ts`, as pure
   functions. They cover state (`none | trial | active | included | agency | expired`),
   visibility, the publish/trial decision, pass stacking, the building limit,
   prices and reminders.
@@ -639,7 +639,7 @@ details. An apartment lists the ones it **comes with** in
 `DevelopmentUnit.linkedUnitIds`; the other direction ("sold with Apt A12") is
 derived.
 
-- **Rules** (`services/developments/unitLinks.ts`): only parking and storage
+- **Rules** (`modules/residences/application/unitLinks.ts`): only parking and storage
   units can be added; same residence; not itself; at most 10; a parking spot
   can't come with anything; a spot comes with one unit at most. The last rule
   is also a unique index (`linked_unit_once`), so two editors saving at once
@@ -725,7 +725,7 @@ the Zillow sheet:
 
 - **Own tour:** the unit editor has a *360° virtual tour* link (Matterport, Kuula,
   Z360, …). Only plain http(s) links are accepted, on both sides
-  (`isUsableTourUrl` / `services/developments/unitTour.tourUrlProblem`):
+  (`isUsableTourUrl` / `modules/residences/domain/unitTour.tourUrlProblem`):
   no `javascript:`/`data:`, no user name or password, at most 2000 characters.
   A refusal shows under the field (`URL_INVALID`).
 - **From the listing:** a unit without its own tour shows the tour of its public
@@ -752,7 +752,7 @@ The company building the residence, shown to buyers as a professional profile.
   (`components/dashboard/builder/`). Owners and editors can change it; viewers
   see it read-only.
 - **Fields** (`Development.builder`), checked the same way on both sides
-  (`validation/builderValidation.ts` ⇄ `services/developments/builderProfile.ts`):
+  (`validation/builderValidation.ts` ⇄ `modules/residences/application/builderProfile.ts`):
 
   | Field | Rule |
   |-------|------|
@@ -822,7 +822,7 @@ unique per entrance, so "A1" can exist behind both Entrance 1 and Entrance 2.
   | `PATCH …/units/:unitId { entranceId }` | Assigns the unit to an entrance; `null` takes it out | `ENTRANCE_NOT_IN_BUILDING` |
 
   Validation is the same on both sides
-  (`validation/entranceValidation.ts` ⇄ `services/developments/entranceRules.ts`).
+  (`validation/entranceValidation.ts` ⇄ `modules/residences/application/entranceRules.ts`).
   Each refusal is shown next to its field (`role="alert"`).
 - **Dashboard:** the Inventory tab has a **Buildings & entrances** section with
   one card per building:
@@ -1009,7 +1009,7 @@ Four optional fields on `Development`, edited in the dashboard's **Project info*
 (`components/dashboard/profile/`) and shown as chapters of the public page
 (`components/public/story/profile/`).
 
-| Field | Shape | Rules (server: `services/developments/residenceProfile.ts`) |
+| Field | Shape | Rules (server: `modules/residences/application/residenceProfile.ts`) |
 |-------|-------|------|
 | `specifications` | `[{ category, text }]` | category from `SPEC_CATEGORIES`; text 1–200 chars; ≤ 30 |
 | `milestones` | `[{ title, date, done, note?, photoUrl? }]` | `date` sent as `YYYY-MM`, stored as the 1st of the month (UTC), sorted; title ≤ 80, note ≤ 300; `photoUrl` must be one of the residence's own photos; ≤ 20 |
@@ -1245,7 +1245,7 @@ added it.
   JPEG). It is the residence's main published explorer view (else its cover)
   with every building outlined and labelled with its availability, plus the
   name, place, "N of M homes available" and the starting price. The layout is
-  pure (`services/developments/share/shareCardLayout.ts`), the wording is in
+  pure (`modules/residences/application/share/shareCardLayout.ts`), the wording is in
   all 10 languages (`shareCardText.ts`), and the photo comes through the image
   proxy (SSRF-guarded). It is cached in memory and refreshed at least hourly.
 - Link previews: on Cloudflare Pages, `functions/[lang]/developments/[slug].ts`

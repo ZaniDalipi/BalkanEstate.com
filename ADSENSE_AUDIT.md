@@ -92,7 +92,7 @@ development, `X-Frame-Options`/security headers, chunk-load recovery middleware 
 | Unknown URLs render a `noindex` 404 page instead of redirecting home. | `src/app/router/routes.tsx` |
 | `noindex`: filtered search/rental/villa URLs, imported listings, off-market listings, city dashboards with < 3 listings, load-error states, agent/agency profiles with no bio and no listings (server-rendered). | search pages, `PropertyDetailsPage.tsx`, `CityDashboard.tsx`, `routeElements.tsx`, `_og-utils.ts` |
 | Montenegrin hreflang / `<html lang>` = `sr-ME` (URLs stay `/me/…`). | `page-shell.mjs`, `SEO.tsx`, `src/i18n/index.ts`, `AiSearch.tsx` |
-| Backend skips listing view counting for server-render fetches (`x-be-prerender`). | `backend/src/controllers/propertyController.ts` |
+| Backend skips listing view counting for server-render fetches (`x-be-prerender`). | `backend/src/modules/properties/presentation/propertyReadController.ts` |
 
 ### Content, trust and ads
 

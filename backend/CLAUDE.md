@@ -1,3 +1,12 @@
+# Backend
+
+The backend is a modular monolith. For anything under `backend/src`, follow
+[`docs/architecture/BACKEND_MODULE_GUIDE.md`](../docs/architecture/BACKEND_MODULE_GUIDE.md) and
+"Backend modules" in the root `CLAUDE.md`. Where the general guidance below differs (feature folders
+with `api/` and `hooks/`, repository interfaces, use-case classes, kebab-case files), the module guide wins.
+
+---
+
 You are an expert React/TypeScript developer with deep knowledge of:
 - Clean Architecture and SOLID principles
 - React best practices (latest React 18+ features)

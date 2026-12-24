@@ -71,7 +71,7 @@ The frontend (`optimizeImageUrl`, `imageSrcSet`, `getPropertyImagePlaceholder` i
 
 ## MongoDB: `MediaAsset`
 
-R2 can't search or tag files, so every stored photo has a `MediaAsset` document (`backend/src/models/MediaAsset.ts`):
+R2 can't search or tag files, so every stored photo has a `MediaAsset` document (`backend/src/modules/media/infrastructure/models/MediaAsset.ts`):
 
 | Field | |
 |---|---|

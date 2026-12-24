@@ -3,7 +3,7 @@ import { cronLogger } from '../../../infrastructure/logging/logger';
 
 /**
  * Cron entry point for the universal listings ingestion pipeline.
- * Wired in `backend/src/cron/index.ts`.
+ * Wired in `feedJobs.ts`.
  */
 export const processListingIngest = async (): Promise<void> => {
   try {
@@ -28,7 +28,7 @@ export const processListingIngest = async (): Promise<void> => {
 /**
  * Replay listings that were deferred because the owning user reached their
  * monthly listing limit. Runs at month rollover (and hourly for safety on
- * the 1st) — see `backend/src/cron/index.ts`.
+ * the 1st) — see `feedJobs.ts`.
  */
 export const processDeferredListingReplay = async (): Promise<void> => {
   try {

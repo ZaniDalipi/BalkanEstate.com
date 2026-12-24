@@ -7,10 +7,10 @@
 | Phase | Name | Status | Started | Completed | Notes |
 |---|---|---|---|---|---|---|
 | 1 | Repository audit & architecture plan | Done | 2026-12-01 | 2026-12-01 | Docs commit `1aac624` (pushed to `refactor/modular-architecture`) |
-| 1.5 | Security hotfix batch *(proposed, outside the six phases)* | Proposed | — | — | Needs separate approval ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
+| 1.5 | Security hotfix batch *(proposed, outside the six phases)* | **Partly applied**: S1, S2 | — | — | S1 and S2 fixed in Phase 4 as commits of their own (`4d774ee`, `42583d9`). S3–S5 still need approval ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
 | 3 | Frontend modularization | **Done except one item** (B1–B9; open: the session/listing state still in `AppContext`) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Pushed to `refactor/modular-architecture` up to B8h; later commits local |
-| 4 | Backend modularization | Pending | — | — | |
+| 4 | Backend modularization | **Structure done, layers partial** | 2026-12-24 | — | All code is in 24 modules with enforced boundaries; 495 old imports still break a layer or ownership rule. [Phase 4](#phase-4--current-state-resume-here), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md). Local commits only |
 | 5 | Shared contracts & monorepo | Pending | — | — | |
 | 6 | Final validation & cleanup | Pending | — | — | |
 
@@ -60,7 +60,7 @@
 |---|---|---|---|
 | D1 | Pilot = Blog & News (`backend/src/modules/content`, `src/features/blog`) | **Applied** (Phase 2 authorised by the user) | 2026-12-02 |
 | D2 | Older `docs/architecture/*` get a superseded banner; deletion in Phase 6 | Applied (banner only); deletion awaiting approval | 2026-12-01 |
-| D3 | Security findings S1–S5 handled as a separate hotfix batch before Phase 2 | **Awaiting approval** | 2026-12-01 |
+| D3 | Security findings S1–S5 handled as a separate hotfix batch before Phase 2 | S1 and S2 applied 2026-12-24 under the Phase 4 brief (critical fixes as isolated commits); S3–S5 **awaiting approval** | 2026-12-01 |
 | D4 | No monorepo now; `contracts/` folder in Phase 5 | **Awaiting approval** | 2026-12-01 |
 | D5 | Keep express-validator (no zod); no new runtime dependencies | Applied in the pilot: no new dependencies; validation as pure domain functions (express-validator chains would have changed 400 responses) | 2026-12-02 |
 | D6 | Boundary checks by a repo script first; ESLint decision in Phase 3 | Applied: `scripts/check-boundaries.mjs`; ESLint added, scoped to migrated code ([ADR-0004](decisions/ADR-0004-eslint-scoped.md)) | 2026-12-02 |
@@ -109,7 +109,98 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 | P3-B8b-1 Payments (+ checkout window), Tier B | 4 | `41b6e9f94`, `e47a7a274` (tests), `5bf2ec00e`, (docs) | ~2,700 (old: 1,612 + 563 + 383 + 430 dead config) | type-check 0; lint clean; boundaries OK (35 layered modules); vitest 598 files / 4,740 tests, 0 failing; build OK (entry +71 B, up-front +246 B vs B8a; 285 prerendered, 152 sitemap URLs; no payments code in the eager chunks); 59-route smoke 0 errors | `PaymentWindow` moved in and split (largest file 124 lines); return pages split; dead payment API and `config/paymentConfig.ts` deleted |
 | P3-B8b-2 Subscription (+ `SubscriptionManagement`, upgrade cards, expiry dialogs), Tier B | 3 | `d4c7e05e2` (tests), (refactor), (docs) | ~3,100 (old: 2,302 + 400 upgrade cards + 430 expiry) | type-check 0; lint clean; boundaries OK (36 layered modules); vitest 601 files / 4,811 tests, 0 failing; build OK (entry 216,849 B, −329 B; up-front 1,849,704 B, −347 B vs B8b-1; 285 prerendered, 152 sitemap URLs); 59-route smoke 0 errors | `SubscriptionManagement` 2,302 → 77 plus hooks, views and domain; the subscription tab is a lazy chunk |
 
-## Phase 3 — current state (resume here)
+## Phase 4 — current state (resume here)
+
+**Done (2026-12-24).** Commits `2dcbaef`…`bb9f29c` and the docs commit on `refactor/modular-architecture`, local only.
+The code before Phase 4 is `22ebc0b`.
+
+| Batch | Commits | What |
+|---|---|---|
+| Baseline | `2dcbaef` | 8 suites that CI ignored test today's behaviour again |
+| Composition root | `6a4d3e5`, `eb5b21d`, `63820e9` | `server.ts` → `app/`; graceful shutdown; contract snapshots; import cycles cut; 5 dead files removed |
+| Shared and infrastructure | `638d14f` | `shared/`, `infrastructure/` |
+| Modules | `37b0908`, `135acfa`, `f5bb235`, `95eccae`, `1ef6e8c` | every controller, service, route, model, job and worker into 24 modules |
+| Splits | `5571855`, `fac80e4`, `12d1777`, `e6a01d1` | 8 largest controllers, inline route handlers, emails, large services |
+| Enforcement | `c5abaff` | boundary check with a shrinking exception list, ESLint |
+| Tests | `4916cec` | access control, ownership, agency isolation, sessions, payments, chat |
+| Entitlements | `a377b73` | plan rules out of `createProperty` into billing |
+| Security, separate | `42583d9`, `4d774ee` | S2, S15, S16; S1 |
+| Fix | `bb9f29c` | caption font path in local development, broken by the split |
+
+### Module ledger
+Counts are lines of `backend-exceptions.json`. "Others' models": the module reads another module's collection.
+"Models in controllers": a controller queries by itself. No module is fully clean yet; `geo`, `users` and
+`business-directory` are closest, `billing`, `agencies` and `residences` furthest.
+
+| Module | State | Others' models | Models in controllers | Other |
+|---|---|---|---|---|
+| administration | Moved, layers partial | 20 | 0 | 0 |
+| agencies | Moved, layers partial | 44 | 33 | 0 |
+| ai | Moved, layers partial | 9 | 0 | 1 |
+| analytics | Moved, layers partial | 21 | 6 | 0 |
+| billing | Moved, layers partial | 36 | 51 | 0 |
+| business-directory | Moved, layers partial | 1 | 1 | 2 |
+| content | Moved, layers partial | 1 | 3 | 0 |
+| gamification | Moved, layers partial | 4 | 0 | 0 |
+| geo | Moved, layers partial | 1 | 0 | 0 |
+| identity | Moved, layers partial | 24 | 0 | 1 |
+| market | Moved, layers partial | 8 | 6 | 1 |
+| media | Moved, layers partial | 7 | 0 | 0 |
+| messaging | Moved, layers partial | 6 | 4 | 0 |
+| notifications | Moved, layers partial | 6 | 2 | 0 |
+| promotions | Moved, layers partial | 19 | 6 | 0 |
+| properties | Moved, layers partial | 16 | 14 | 0 |
+| property-feeds | Moved, layers partial | 10 | 3 | 0 |
+| residences | Moved, layers partial | 43 | 18 | 0 |
+| saved-items | Moved, layers partial | 8 | 3 | 0 |
+| saved-searches | Moved, layers partial | 12 | 2 | 3 |
+| seo | Moved, layers partial | 6 | 0 | 0 |
+| users | Moved, layers partial | 3 | 0 | 0 |
+| valuation | Moved, layers partial | 14 | 0 | 0 |
+| visits | Moved, layers partial | 12 | 1 | 0 |
+
+### Numbers
+| | Before | After |
+|---|---|---|
+| Source files / lines (tests excluded) | 774 / 148,407 | 1,023 / 147,193 |
+| Files over 600 lines | 42 | 18 |
+| Files over 1,500 lines | 8 | 1 (`emailConfigSeed.ts`, data) |
+| Cycles between modules, or files of a module | several | 0, checked |
+| Failing backend suites | 10 | 0 |
+| Endpoints, models, cron schedules, Swagger paths | 835 / 88 / 30 / 23 | the same |
+
+### Validation (2026-12-24)
+| Check | Result |
+|---|---|
+| Backend `tsc`, backend build, `npm run lint`, `check:boundaries`, frontend type-check | clean |
+| Backend jest | 237/237 suites, 2407/2407 tests, 0 failing (before: 212/222 suites, 2,245/2,333 tests); plus `large-dataset-performance` 48/48 |
+| Frontend vitest | 697 files / 5,614 tests pass, 1 skipped: as before |
+| Frontend build | 285 prerendered pages, 152 sitemap URLs: as before |
+| Same database, old build against new: 574 GET requests (287 paths, as visitor and as admin) | no status differs; 548 bodies identical, 26 differ only in fields that also differ between two runs of the old build (dates, counters) |
+| Built server: start, SIGTERM | up in 1.7 s (old 1.7 s); exits 0 in 42 ms (old: killed) |
+| E2E, Chromium and mobile, 282 tests | 185 pass, 69 skipped, 6 did not run (they follow a failed one), 22 fail. 21 are the known failures after B8; the 22nd (`residence-explorer:232`, owner test that was skipped before) also fails on the old backend. The phone-sheet test is flaky on both |
+| `docker compose config` (local file) | valid. Images **not built**: no Docker daemon here. `docker-compose.prod.yml` needs `.env.production` |
+
+Response time, 3,000 listings, one client, median of 50 (old → new ms): listing page 11.8 → 10.2, city and price filter
+10.7 → 9.4, text search 22.6 → 17.8, sitemap 34.3 → 32.5. Within noise: no slower, no claim of faster.
+
+**Not verified:** real payment providers, Google and Apple sign-in, R2, push and email delivery, Gemini, video
+rendering, Redis-backed rate limits, a production-size database.
+
+### Remaining debt, in the order to do it
+1. Decide on the open security findings ([AUTHORIZATION_ARCHITECTURE.md](AUTHORIZATION_ARCHITECTURE.md#security-findings)):
+   P1 and S4 first, they lose paid orders.
+2. Controllers that query models (153): `billing` 51, `agencies` 33, `residences` 18. Tests on the old code first.
+3. `User` read directly in 143 places: give `users` a few functions (`findUserById`, plan and role reads), then replace by module.
+4. Files over 600 lines that mix concerns: `videoGenerationService`, `officialPriceDataService`, `conversationController`,
+   `developmentController`, `emailConfigController`, `userListingSourceController`, `cityMarketDigestService`,
+   `agencyJoinRequestController`, `agencyReadController`. The others are data tables or schemas.
+5. Jobs run in the web process without a lock: one instance only. Several skip no run when the database is down.
+6. With your approval, delete `backend/src/tests/` (never ran) and `listingCarryoverService.ts` (only used there).
+
+Phase 5 has not been started.
+
+## Phase 3 — current state
 
 **AppContext split, step 2 — search page view state (2026-12-24).** Local commit, not pushed. `searchPageState` moved into the `search` feature (zustand store + `domain/searchPageDefaults`; `updateSearchPageState` is now a plain function from the search index). 12 writers repointed; `AppContext` no longer offers it. Test edits as listed in the commit (moved/mocked, same assertions). Validation: type-check, `eslint src`, boundaries clean; vitest 698 files / 5,615 tests (1 skipped), 0 failing; build OK (285 prerendered, 152 sitemap URLs; entry 219,209 B (−360 B), up-front 1,692,705 B (−360 B)); 59/59 smoke routes. No E2E run. Left in the app state: conversations, listings, the session and the dialogs.
 
