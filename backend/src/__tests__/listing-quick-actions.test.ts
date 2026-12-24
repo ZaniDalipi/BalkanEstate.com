@@ -8,7 +8,8 @@
 import mongoose from 'mongoose';
 import Property from '../modules/properties/infrastructure/models/Property';
 import User from '../modules/users/infrastructure/models/User';
-import { renewProperty, reassignPropertyRole, markAsSold, markAsRented } from '../modules/properties/presentation/propertyController';
+import { renewProperty, markAsSold, markAsRented } from '../modules/properties/presentation/propertyStatusController';
+import { reassignPropertyRole } from '../modules/properties/presentation/updatePropertyController';
 
 const sellerId = new mongoose.Types.ObjectId();
 const strangerId = new mongoose.Types.ObjectId();

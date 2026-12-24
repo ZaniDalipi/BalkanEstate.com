@@ -1,34 +1,20 @@
 import express from 'express';
+import { deleteAccount } from './accountDeletionController';
+import { getMe } from './currentUserController';
+import { verifyEmail, resendVerificationEmail, changeEmail } from './emailAddressController';
+import { getEmailPreferences, updateEmailPreferences, unsubscribeFromEmails } from './emailPreferencesController';
+import { login, oauthCallback } from './loginController';
+import { requestPasswordReset, resetPassword, verifyPassword, changePassword, setPassword } from './passwordController';
+import { updateProfile, setPublicKey, uploadAvatar, saveAvatarOptions } from './profileController';
+import { switchRole, setActiveRole, addRole } from './roleController';
 import {
-  signup,
-  login,
-  getMe,
-  updateProfile,
-  setPublicKey,
-  oauthCallback,
-  switchRole,
-  requestPasswordReset,
-  resetPassword,
-  uploadAvatar,
-  saveAvatarOptions,
   refreshToken,
-  verifyEmail,
-  resendVerificationEmail,
   enhancedLogout,
   logoutAllDevices,
   getActiveSessions,
   getLoginHistory,
-  verifyPassword,
-  changePassword,
-  setPassword,
-  deleteAccount,
-  setActiveRole,
-  addRole,
-  getEmailPreferences,
-  updateEmailPreferences,
-  unsubscribeFromEmails,
-  changeEmail,
-} from './authController';
+} from './sessionController';
+import { signup } from './signupController';
 import { getUserStats, getAllAgents, syncStats, syncAllSubscriptionCounters } from './userController';
 import { protect } from '../../../middleware/auth';
 import passport, { oauthStrategies } from '../infrastructure/passport';

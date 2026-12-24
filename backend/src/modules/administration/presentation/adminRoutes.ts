@@ -6,39 +6,38 @@ import { invalidateCache } from '../../../middleware/cache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { adminLogger } from '../../../infrastructure/logging/logger';
+import { getAllAgenciesAdmin, getAgencyDetailAdmin, updateAgency, deleteAgency } from './adminAgencyController';
 import {
-  getAdminStats,
-  getAllUsers,
-  updateUserAdmin,
-  updateUserRoleAdmin,
-  getSuperAdminStatus,
-  claimSuperAdmin,
-  deleteUser,
-  getAllAgenciesAdmin,
-  getAgencyDetailAdmin,
-  updateAgency,
-  deleteAgency,
-  getAllPropertiesAdmin,
-  updateProperty,
-  deleteProperty,
-  getSystemConfig,
-  fixPropertyCoordinates,
-  fixSinglePropertyCoordinates,
-  getPropertiesMissingCoords,
   getAllInquiries,
   getInquiryById,
   updateInquiry,
   deleteInquiry,
   bulkUpdateInquiryStatus,
   getInquiryStats,
-  syncPropertySchema,
-  getPendingLicenses,
-  approveLicense,
-  rejectLicense,
+} from './adminInquiryController';
+import { getPendingLicenses, approveLicense, rejectLicense } from './adminLicenseController';
+import {
+  getAllPropertiesAdmin,
+  updateProperty,
+  deleteProperty,
   getVillaApprovals,
   approveVilla,
   rejectVilla,
-} from './adminController';
+} from './adminPropertyController';
+import {
+  fixPropertyCoordinates,
+  fixSinglePropertyCoordinates,
+  getPropertiesMissingCoords,
+} from './adminPropertyCoordinatesController';
+import { getAdminStats, getSystemConfig, syncPropertySchema } from './adminStatsController';
+import {
+  getAllUsers,
+  updateUserAdmin,
+  updateUserRoleAdmin,
+  getSuperAdminStatus,
+  claimSuperAdmin,
+  deleteUser,
+} from './adminUserController';
 import { getAllDiscountCodes, createDiscountCode, generateDiscountCodes, deactivateDiscountCode, markDiscountCodeSent, deleteDiscountCode, getAllSubscriptions, getSubscriptionById, getAllPayments, getPaymentById, getPaymentStats, activateUserSubscription, cancelSubscription, deactivateUserSubscription, adjustListingLimit, adjustAgencyListingLimit, activateAgencySubscription, deactivateAgencySubscription, getAgencySubscriptionHistory, manageUserSubscription, getCarryoverStats, triggerSubscriptionRenewal, updateCarryoverFields, getProductConfig, getAllProducts, updateUserListingCounter } from '../../billing/module';
 import { sendTestMonthlyCouponEmail, sendTestAgencyCouponEmail, runMonthlyCouponRefreshManually, generateProSubscriptionCoupons } from '../../billing';
 import { emailService, sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionInvoice } from '../../notifications';

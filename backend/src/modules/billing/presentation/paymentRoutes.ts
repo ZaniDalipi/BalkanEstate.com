@@ -1,15 +1,12 @@
 import express from 'express';
+import { createUnifiedPayment, getCustomerPortal } from './checkoutController';
 import {
-  createUnifiedPayment,
-  getPaymentProviders,
-  getSupportedCountries,
   getSubscriptionStatus,
   cancelSubscription,
   applyFreeSubscription,
   reactivateSubscription,
-  getCustomerPortal,
-  getAvailablePaymentMethods,
-} from './paymentController';
+} from './mySubscriptionController';
+import { getPaymentProviders, getSupportedCountries, getAvailablePaymentMethods } from './paymentMethodsController';
 import { handlePayseraWebhook, verifyPayseraPayment } from './payseraWebhookController';
 import { protect } from '../../../middleware/auth';
 import { decryptPayload } from '../../../middleware/decryptPayload';

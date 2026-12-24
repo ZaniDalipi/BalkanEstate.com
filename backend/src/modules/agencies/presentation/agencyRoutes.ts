@@ -1,31 +1,27 @@
 import express from 'express';
 import multer from 'multer';
 import {
-  createAgency,
-  getAgencies,
-  getAgency,
-  updateAgency,
-  addAgentToAgency,
-  removeAgentFromAgency,
-  getFeaturedAgencies,
-  uploadAgencyLogo,
-  uploadAgencyCover,
   joinAgencyByInvitationCode,
   verifyInvitationCode,
   findAgencyByInvitationCode,
+} from './agencyInvitationController';
+import { migrateAgentSubscriptions, recomputeAgencyScores } from './agencyMaintenanceController';
+import {
+  addAgentToAgency,
+  removeAgentFromAgency,
   addAgencyAdmin,
   removeAgencyAdmin,
   leaveAgency,
-  generateAgentCoupons,
-  redeemAgentCoupon,
+} from './agencyMemberController';
+import {
   getAgencyCoupons,
   usePromotionCoupon,
-  getAgencyAgents,
-  migrateAgentSubscriptions,
   sendPromotionCouponsEmailEndpoint,
-  getTopAgencies,
-  recomputeAgencyScores,
-} from './agencyController';
+} from './agencyPromotionCouponController';
+import { getAgencies, getAgency, getFeaturedAgencies, getAgencyAgents, getTopAgencies } from './agencyReadController';
+import { updateAgency, uploadAgencyLogo, uploadAgencyCover } from './agencyUpdateController';
+import { generateAgentCoupons, redeemAgentCoupon } from './agentCouponController';
+import { createAgency } from './createAgencyController';
 import { protect, optionalAuth } from '../../../middleware/auth';
 
 const router = express.Router();

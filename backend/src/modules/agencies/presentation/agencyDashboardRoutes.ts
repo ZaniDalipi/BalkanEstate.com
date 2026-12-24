@@ -1,21 +1,12 @@
 import express from 'express';
 import { protect } from '../../../middleware/auth';
 import { agencyDashboardAuth } from './agencyDashboardAuth';
-import {
-  getOverview,
-  getAgents,
-  getAgentPerformance,
-  getProperties,
-  bulkPropertyAction,
-  getInquiries,
-  assignInquiry,
-  getAnalytics,
-  exportAnalytics,
-  getFinancial,
-  getTeamFeed,
-  getTeamNotes,
-  createTeamNote,
-} from './agencyDashboardController';
+import { getAgents, getAgentPerformance } from './dashboardAgentsController';
+import { getAnalytics, exportAnalytics } from './dashboardAnalyticsController';
+import { getInquiries, assignInquiry } from './dashboardInquiriesController';
+import { getOverview, getFinancial } from './dashboardOverviewController';
+import { getProperties, bulkPropertyAction } from './dashboardPropertiesController';
+import { getTeamFeed, getTeamNotes, createTeamNote } from './dashboardTeamController';
 
 const router = express.Router();
 

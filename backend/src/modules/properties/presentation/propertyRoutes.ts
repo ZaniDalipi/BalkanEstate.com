@@ -1,23 +1,17 @@
 import express from 'express';
+import { createProperty } from './createPropertyController';
+import { deleteProperty } from './deletePropertyController';
+import { uploadImages } from './propertyImageController';
 import {
-  getProperty,
-  createProperty,
-  updateProperty,
-  deleteProperty,
-  getMyListings,
-  uploadImages,
-  markAsSold,
-  markAsRented,
-  markAsAvailable,
-  reassignPropertyRole,
-  renewProperty,
-  addRentalHistoryEntry,
-  deleteRentalHistoryEntry,
   getPropertyPriceHistory,
   getAreaPrices,
   getPropertyAirQuality,
   getPropertySurroundings,
-} from './propertyController';
+} from './propertyInsightController';
+import { getProperty, getMyListings } from './propertyReadController';
+import { markAsSold, markAsRented, markAsAvailable, renewProperty } from './propertyStatusController';
+import { addRentalHistoryEntry, deleteRentalHistoryEntry } from './rentalHistoryController';
+import { updateProperty, reassignPropertyRole } from './updatePropertyController';
 import { optionalAuth, protect } from '../../../middleware/auth';
 import { getMapClusters } from './mapClustersController';
 import { getProperties } from './listingsController';

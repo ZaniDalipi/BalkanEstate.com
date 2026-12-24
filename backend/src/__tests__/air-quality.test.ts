@@ -7,7 +7,7 @@ process.env.SKIP_TEST_DB = 'true';
 import axios, { AxiosError, type AxiosResponse } from 'axios';
 import mongoose from 'mongoose';
 import Property from '../modules/properties/infrastructure/models/Property';
-import { getPropertyAirQuality } from '../modules/properties/presentation/propertyController';
+import { getPropertyAirQuality } from '../modules/properties/presentation/propertyInsightController';
 import {
   clearAirQualityCache,
   coveredMean,

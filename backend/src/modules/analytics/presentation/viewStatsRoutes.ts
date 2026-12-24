@@ -1,15 +1,9 @@
 import express from 'express';
-import {
-  trackView,
-  updateViewDuration,
-  getEntityStats,
-  getMyPropertiesStats,
-  getMyAgentStats,
-  getMyAgencyStats,
-  getComparisonStats,
-  generateReport,
-  getDashboardOverview,
-} from './viewStatsController';
+import { getEntityStats, getComparisonStats } from './entityStatsController';
+import { getMyPropertiesStats, getMyAgentStats, getMyAgencyStats } from './myStatsController';
+import { getDashboardOverview } from './statsDashboardController';
+import { generateReport } from './statsReportController';
+import { trackView, updateViewDuration } from './trackViewController';
 import { protect, optionalAuth } from '../../../middleware/auth';
 
 const router = express.Router();
