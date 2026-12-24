@@ -1,5 +1,5 @@
 import { User, IUser } from '../modules/users/models';
-import { sendEmail } from './emailService';
+import { sendEmail } from '../modules/notifications';
 import { TRIAL_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { subscriptionLogger } from '../infrastructure/logging/logger';
 

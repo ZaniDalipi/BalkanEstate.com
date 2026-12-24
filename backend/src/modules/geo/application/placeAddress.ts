@@ -18,7 +18,7 @@ import path from 'path';
 
 const SPELLINGS_PATH = path.resolve(
   __dirname,
-  '../../../src/shared/geo/placeSpellings.json'
+  '../../../../../src/shared/geo/placeSpellings.json'
 );
 
 /**

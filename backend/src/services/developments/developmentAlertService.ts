@@ -1,7 +1,7 @@
 import DevelopmentFollow, { type IFollowFilters } from '../../models/DevelopmentFollow';
 import { IDevelopmentUnit } from '../../models/DevelopmentUnit';
 import Property from '../../models/Property';
-import { createNotificationWithPush } from '../engagementService';
+import { createNotificationWithPush } from '../../modules/notifications';
 import { createLogger } from '../../infrastructure/logging/logger';
 import { encodeId } from '../../shared/utils/idObfuscation';
 

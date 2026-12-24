@@ -1,6 +1,5 @@
 import { buildFeatureMatchClauses, parseFeatureMatchRequest } from '../../../services/featureMatch';
-import { parseEventSearch } from '../../../services/listingEvents/eventSearchFilters';
-import { propertyIdsWithOpenHouseBetween } from '../../../services/openHouse/openHouseService';
+import { parseEventSearch, propertyIdsWithOpenHouseBetween } from '../../visits';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 import { chosenStatuses, PUBLIC_STATUSES, searchConditions } from '../domain/searchConditions';

@@ -2,7 +2,7 @@
  * Pure rules for "an open house or auction near you": where the visitor is
  * (untrusted query input) and which listings count as near and soon.
  */
-import type { RuleResult } from '../openHouse/openHouseRules';
+import type { RuleResult } from '../../modules/visits';
 
 /** How far from the visitor a home may be to be suggested. */
 export const NEARBY_DEFAULT_RADIUS_KM = 40;

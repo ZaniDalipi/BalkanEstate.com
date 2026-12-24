@@ -6,7 +6,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import { extractYouTubeId, toYouTubeEmbedUrl, validateYouTubeLink } from '../utils/videoLinks';
-import { validateVideoRequest } from '../controllers/videoController';
+import { validateVideoRequest } from '../modules/ai/presentation/videoController';
 
 describe('YouTube links', () => {
   it.each([

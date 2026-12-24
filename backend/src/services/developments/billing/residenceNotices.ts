@@ -5,8 +5,7 @@
  */
 import Development from '../../../models/Development';
 import { User } from '../../../modules/users/models';
-import emailService from '../../emailService';
-import { createNotificationWithPush } from '../../engagementService';
+import { emailService, createNotificationWithPush } from '../../../modules/notifications';
 import { encodeId } from '../../../shared/utils/idObfuscation';
 
 export type ResidenceNoticeKey = 'day10' | 'day14' | 'expired' | 'agencyGrace' | 'agencyOffline';

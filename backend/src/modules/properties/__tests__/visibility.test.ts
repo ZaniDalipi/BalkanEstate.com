@@ -5,7 +5,7 @@ import request from 'supertest';
 import Property from '../../../models/Property';
 import User from '../../users/infrastructure/models/User';
 import propertyRoutes from '../../../routes/propertyRoutes';
-import { ogShareHandler } from '../../../controllers/ogController';
+import { ogShareHandler } from '../../seo/presentation/ogController';
 import { createMockUser } from '../../../__tests__/setup';
 
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'a-secret-only-for-this-test-0123456789';

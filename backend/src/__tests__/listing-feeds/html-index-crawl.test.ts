@@ -1,6 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 
-import { crawlIndexPages } from '../../services/listingAdapters/htmlScrape/crawlIndexPages';
+import { crawlIndexPages } from '../../modules/property-feeds/infrastructure/adapters/htmlScrape/crawlIndexPages';
 
 const BASE = 'https://agency.example/nekretnine';
 const PER_PAGE = 24;

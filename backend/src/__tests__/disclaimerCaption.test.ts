@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
-import { addDisclaimerCaption, resolveDisclaimerFontPath } from '../services/geminiService';
+import { addDisclaimerCaption, resolveDisclaimerFontPath } from '../modules/ai/infrastructure/geminiService';
 
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 

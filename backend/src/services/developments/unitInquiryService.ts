@@ -10,7 +10,7 @@
  */
 import mongoose from 'mongoose';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
-import Inquiry from '../../models/Inquiry';
+import { Inquiry } from '../../modules/messaging/models';
 import Property from '../../models/Property';
 import { User } from '../../modules/users/models';
 import { createLogger } from '../../infrastructure/logging/logger';
@@ -111,7 +111,7 @@ export const deliverDevelopmentInquiry = async (args: {
 
   if (owner?.email) {
     // Lazy import keeps the heavy email module off this module's load path.
-    void import('../emailService')
+    void import('../../modules/notifications')
       .then(({ sendAgentInquiry }) =>
         sendAgentInquiry({
           agentEmail: owner.email,

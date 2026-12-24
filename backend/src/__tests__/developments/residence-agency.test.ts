@@ -8,7 +8,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import Agency from '../../models/Agency';
 import Development from '../../models/Development';
-import Notification from '../../models/Notification';
+import Notification from '../../modules/notifications/infrastructure/models/Notification';
 import ResidencePurchase from '../../models/ResidencePurchase';
 import { addAgencyExtra } from '../../services/developments/billing/agencyResidences';
 import { recomputeAgencyResidences, recomputeBilling } from '../../services/developments/billing/residenceBillingService';

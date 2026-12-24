@@ -1,6 +1,6 @@
 import User from '../infrastructure/models/User';
 import Property from '../../../models/Property';
-import Conversation from '../../../models/Conversation';
+import { Conversation } from '../../messaging/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 
 /**

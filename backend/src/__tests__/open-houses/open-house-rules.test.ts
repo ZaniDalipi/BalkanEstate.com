@@ -5,8 +5,8 @@ import {
   dueReminder,
   parseOpenHouseDraft,
   rsvpBlock,
-} from '../../services/openHouse/openHouseRules';
-import { formatOpenHouseWindow, listingTimeZone } from '../../services/openHouse/openHouseTime';
+} from '../../modules/visits/domain/openHouseRules';
+import { formatOpenHouseWindow, listingTimeZone } from '../../modules/visits/domain/openHouseTime';
 
 const now = new Date('2026-11-15T10:00:00Z');
 const at = (iso: string) => new Date(iso);

@@ -9,7 +9,7 @@ import mongoose from 'mongoose';
 import Development from '../../models/Development';
 import DevelopmentBuilding from '../../models/DevelopmentBuilding';
 import DiscountCode from '../../models/DiscountCode';
-import Notification from '../../models/Notification';
+import Notification from '../../modules/notifications/infrastructure/models/Notification';
 import { RESIDENCE_PRODUCTS } from '../../config/residenceBilling';
 import { runResidenceBillingJob } from '../../services/developments/billing/residenceBillingJob';
 import { buildApp, setupDevelopment, addMember, makeUser, tokenFor } from './helpers/explorerHarness';

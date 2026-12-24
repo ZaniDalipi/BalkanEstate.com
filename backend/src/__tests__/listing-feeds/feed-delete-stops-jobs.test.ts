@@ -6,15 +6,15 @@
 
 import { Types } from 'mongoose';
 import type { Request, Response } from 'express';
-import ListingSource from '../../models/ListingSource';
-import FeedPageCache from '../../models/FeedPageCache';
-import { remove } from '../../controllers/userListingSourceController';
-import { getPreviewJob, isPreviewRunning, startPreviewJob, previewWithCheckpoint } from '../../services/listingPreviewJobs';
+import ListingSource from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import FeedPageCache from '../../modules/property-feeds/infrastructure/models/FeedPageCache';
+import { remove } from '../../modules/property-feeds/presentation/userListingSourceController';
+import { getPreviewJob, isPreviewRunning, startPreviewJob, previewWithCheckpoint } from '../../modules/property-feeds/application/listingPreviewJobs';
 import { createJobStore } from '../../infrastructure/jobs/backgroundJobs';
-import { walkPages } from '../../services/listingAdapters/pagination/walkPages';
+import { walkPages } from '../../modules/property-feeds/infrastructure/adapters/pagination/walkPages';
 import { isJobCancelled, JOB_CANCELLED_CODE } from '../../infrastructure/jobs/jobCancellation';
-import * as previewService from '../../services/listingPreviewService';
-import type { PreviewResult } from '../../services/listingPreviewService';
+import * as previewService from '../../modules/property-feeds/application/listingPreviewService';
+import type { PreviewResult } from '../../modules/property-feeds/application/listingPreviewService';
 
 const call = async (handler: (req: Request, res: Response) => Promise<void>, req: unknown) => {
   const out: { status: number; body?: unknown } = { status: 200 };

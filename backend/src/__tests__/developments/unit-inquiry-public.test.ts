@@ -4,16 +4,16 @@
  * request because the inquiry is already persisted.
  */
 import request from 'supertest';
-import Inquiry from '../../models/Inquiry';
+import Inquiry from '../../modules/messaging/infrastructure/models/Inquiry';
 import Development from '../../models/Development';
 import { createUnit } from '../../services/developments/developmentInventoryService';
 import { buildApp, setupDevelopment, makeListing, linkListing, encodeId } from './helpers/explorerHarness';
 
-jest.mock('../../services/emailService', () => ({
+jest.mock('../../modules/notifications/infrastructure/emailService', () => ({
   sendAgentInquiry: jest.fn(async () => undefined),
 }));
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const email = require('../../services/emailService');
+const email = require('../../modules/notifications/infrastructure/emailService');
 
 const app = buildApp();
 const PUB = '/api/developments';

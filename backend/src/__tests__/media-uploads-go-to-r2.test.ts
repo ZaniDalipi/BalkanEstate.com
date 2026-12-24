@@ -165,7 +165,7 @@ describe('no Cloudinary left in the code', () => {
     'backend/src/config/imageHosts.ts',
     'src/shared/utils/validation.ts',
     'backend/src/scripts/migrateCloudinaryToR2.ts',
-    'backend/src/services/media/cloudinaryMigration.ts',
+    'backend/src/modules/media/application/cloudinaryMigration.ts',
     'backend/src/scripts/checkMediaLinks.ts',
   ];
 

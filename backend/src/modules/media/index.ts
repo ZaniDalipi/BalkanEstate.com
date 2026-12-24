@@ -1,5 +1,4 @@
 /** media: what other modules may use. */
-export { startAutoMediaMigration } from './application/autoMigration';
 export { cloudinaryOriginalUrl } from './application/cloudinaryMigration';
 export { runMediaRetention } from './application/mediaRetentionService';
 export {

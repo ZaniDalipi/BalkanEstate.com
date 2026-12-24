@@ -5,7 +5,7 @@ import Agent from '../models/Agent';
 import Agency from '../models/Agency';
 import Property from '../models/Property';
 import DiscountCode from '../models/DiscountCode';
-import Inquiry from '../models/Inquiry';
+import { Inquiry } from '../modules/messaging/models';
 import { geocodeAddressWithRateLimit } from '../modules/geo';
 import { getWhitelistConfig } from '../middleware/adminAuth';
 import { adminLogger } from '../infrastructure/logging/logger';
@@ -14,7 +14,7 @@ import { emitPropertyUpdated } from '../sockets/propertySocket';
 import { migratePropertySchema } from '../app/bootstrap/migratePropertySchema';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { escapeRegex } from '../shared/utils/escapeRegex';
-import { sendLicenseRejectionEmail } from '../services/emailService';
+import { sendLicenseRejectionEmail } from '../modules/notifications';
 import {
   archiveDeletedListing,
   archiveDeletedListings,

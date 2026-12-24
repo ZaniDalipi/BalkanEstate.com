@@ -12,13 +12,13 @@ import { createMockUser } from './setup';
 // Import models to register them with mongoose
 import '../modules/users/infrastructure/models/User';
 import '../models/Agency';
-import '../models/AgencyFavorite';
+import '../modules/saved-items/infrastructure/models/AgencyFavorite';
 
 const createTestApp = () => {
   const app = express();
   app.use(express.json());
 
-  const agencyFavoriteRoutes = require('../routes/agencyFavoriteRoutes').default;
+  const agencyFavoriteRoutes = require('../modules/saved-items/presentation/agencyFavoriteRoutes').default;
   app.use('/api/agency-favorites', agencyFavoriteRoutes);
 
   return app;

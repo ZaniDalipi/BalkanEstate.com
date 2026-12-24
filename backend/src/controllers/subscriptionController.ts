@@ -940,7 +940,7 @@ export const requestMoreListings = async (req: Request, res: Response): Promise<
       return;
     }
 
-    const { sendListingRequestEmail } = await import('../services/emailService');
+    const { sendListingRequestEmail } = await import('../modules/notifications');
 
     // Get current product to show price per listing
     const product = user.subscriptionPlan ?

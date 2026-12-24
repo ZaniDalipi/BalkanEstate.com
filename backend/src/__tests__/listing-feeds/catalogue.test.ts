@@ -1,17 +1,17 @@
 process.env.SKIP_TEST_DB = 'true';
 
-jest.mock('../../services/listingAdapters/httpClient', () => ({ httpGet: jest.fn() }));
-jest.mock('../../services/listingAdapters/sitemap', () => ({ discoverSitemapUrls: jest.fn() }));
+jest.mock('../../modules/property-feeds/infrastructure/adapters/httpClient', () => ({ httpGet: jest.fn() }));
+jest.mock('../../modules/property-feeds/infrastructure/adapters/sitemap', () => ({ discoverSitemapUrls: jest.fn() }));
 
 import * as cheerio from 'cheerio';
-import { httpGet } from '../../services/listingAdapters/httpClient';
-import { discoverSitemapUrls } from '../../services/listingAdapters/sitemap';
-import { HtmlScrapeAdapter } from '../../services/listingAdapters/HtmlScrapeAdapter';
-import { planCatalogue } from '../../services/listingAdapters/htmlScrape/detectCatalogue';
+import { httpGet } from '../../modules/property-feeds/infrastructure/adapters/httpClient';
+import { discoverSitemapUrls } from '../../modules/property-feeds/infrastructure/adapters/sitemap';
+import { HtmlScrapeAdapter } from '../../modules/property-feeds/infrastructure/adapters/HtmlScrapeAdapter';
+import { planCatalogue } from '../../modules/property-feeds/infrastructure/adapters/htmlScrape/detectCatalogue';
 import {
   findIndexPageUrls, isBotChallengePage, looksLikeIndexPath, parseListingTotal,
-} from '../../services/listingAdapters/htmlScrape/indexPages';
-import type { IListingSource } from '../../models/ListingSource';
+} from '../../modules/property-feeds/infrastructure/adapters/htmlScrape/indexPages';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 const HOME = 'https://agency.example/en/';
 const homepage = `<nav>

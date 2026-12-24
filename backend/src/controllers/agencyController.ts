@@ -18,7 +18,7 @@ import { ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscription
 import { revokeAgencyCouponSubscription, generateProSubscriptionCoupons } from '../services/subscriptionPaymentService';
 import { getSocketInstance } from '../infrastructure/realtime/socketInstance';
 import { agencyLogger } from '../infrastructure/logging/logger';
-import { createNotificationWithPush } from '../services/engagementService';
+import { createNotificationWithPush } from '../modules/notifications';
 import { syncAgentAttributesToAgency, recalculateAgencyAttributes } from '../services/agencyAttributeSyncService';
 import { calcAgencyScoreBreakdown } from '../utils/scoringUtils';
 
@@ -324,7 +324,7 @@ export const createAgency = async (
 
         // Send emails with coupon codes and welcome message
         try {
-          const { sendAgentRegistrationCouponsEmail, sendEnterpriseWelcomeEmail } = await import('../services/emailService');
+          const { sendAgentRegistrationCouponsEmail, sendEnterpriseWelcomeEmail } = await import('../modules/notifications');
 
           // Use the already-fetched Enterprise product for coupon breakdown values
           const enterpriseProduct = agencyProduct;
@@ -1759,7 +1759,7 @@ export const joinAgencyByInvitationCode = async (
 
     // Send email notifications (non-blocking)
     try {
-      const { sendAgentJoinedAgencyEmail, sendAgencyNewMemberEmail } = await import('../services/emailService');
+      const { sendAgentJoinedAgencyEmail, sendAgencyNewMemberEmail } = await import('../modules/notifications');
       await sendAgentJoinedAgencyEmail({
         agentEmail: user.email,
         agentName: user.name || 'Agent',
@@ -2710,7 +2710,7 @@ export const redeemAgentCoupon = async (
 
     // Send email notifications (non-blocking)
     try {
-      const { sendAgentJoinedAgencyEmail, sendAgencyNewMemberEmail } = await import('../services/emailService');
+      const { sendAgentJoinedAgencyEmail, sendAgencyNewMemberEmail } = await import('../modules/notifications');
       await sendAgentJoinedAgencyEmail({
         agentEmail: user.email,
         agentName: user.name || 'Agent',
@@ -3112,7 +3112,7 @@ export const sendPromotionCouponsEmailEndpoint = async (
       code: c.code,
     }));
 
-    const { sendPromotionCouponsEmail } = await import('../services/emailService');
+    const { sendPromotionCouponsEmail } = await import('../modules/notifications');
     await sendPromotionCouponsEmail({
       email: user.email,
       ownerName: user.name || 'Agency Owner',

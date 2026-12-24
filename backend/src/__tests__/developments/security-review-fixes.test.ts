@@ -9,7 +9,7 @@ import DevelopmentUnit from '../../models/DevelopmentUnit';
 import { createDevelopment, recomputeDevelopmentStats } from '../../services/developments/developmentService';
 import { unitMatchesFilters } from '../../services/developments/developmentAlertService';
 import { csvCell } from '../../services/developments/unitAdminService';
-import { replaceVariables } from '../../utils/emailTemplateRenderer';
+import { replaceVariables } from '../../modules/notifications/infrastructure/emailTemplateRenderer';
 import { MAX_POINTS_PER_SCENE } from '../../config/developments';
 import { validateHotspots } from '../../services/developments/developmentSceneService';
 import { buildApp, setupDevelopment, addMember, makeUser, tokenFor } from './helpers/explorerHarness';

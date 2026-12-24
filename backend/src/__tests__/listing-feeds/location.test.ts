@@ -4,8 +4,8 @@ import {
   acceptLocationGuesses, canonicalCity, countryFromPageSignals, findPlaceInText,
   fixSwappedCoordinates, isPlausiblePlaceName,
 } from '../../shared/places/location';
-import { resolveLocation } from '../../services/listingAttributes/resolveLocation';
-import { geocodeListing, placeAtStartOfTitle } from '../../services/listingAttributes/geocodeListing';
+import { resolveLocation } from '../../modules/property-feeds/domain/attributes/resolveLocation';
+import { geocodeListing, placeAtStartOfTitle } from '../../modules/property-feeds/domain/attributes/geocodeListing';
 
 describe('place names', () => {
   it('matches a known city however it is spelled', () => {

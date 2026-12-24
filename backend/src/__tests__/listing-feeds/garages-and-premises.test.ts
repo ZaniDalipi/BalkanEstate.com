@@ -1,13 +1,13 @@
-import type { IListingSource } from '../../models/ListingSource';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 import Property from '../../models/Property';
 import User from '../../modules/users/infrastructure/models/User';
 import { typeSafeUpdate } from '../../shared/listing/typeAttributes';
-import { nonResidentialTypeIn } from '../../services/listingAttributes/nonResidentialType';
+import { nonResidentialTypeIn } from '../../modules/property-feeds/domain/attributes/nonResidentialType';
 import {
   normalize,
   propertyTypeFromText,
   resolvePropertyType,
-} from '../../services/listingNormalizerService';
+} from '../../modules/property-feeds/application/listingNormalizerService';
 
 /**
  * Garages and business premises used to be imported as 'other', which keeps

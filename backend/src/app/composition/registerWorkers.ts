@@ -1,5 +1,5 @@
 import { startTrialManagementJob } from '../../jobs/trialManagementJob';
-import { startCityMarketDataUpdateJob } from '../../jobs/updateCityMarketData';
+import { startCityMarketDataUpdateJob } from '../../modules/market/module';
 import { cleanupAllExpiredTokens } from '../../services/refreshTokenService';
 import { serverLogger } from '../../infrastructure/logging/logger';
 import { startMonthlyResetWorker } from '../../workers/monthlyResetWorker';

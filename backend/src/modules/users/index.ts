@@ -12,4 +12,4 @@ export {
 export { changeUserRole, claimFirstSuperAdmin, superAdminStatus } from './application/userRoleService';
 export { defaultAvatarOptionsForUser } from './domain/defaultAvatar';
 export { decideAccountDeletion } from './domain/roleChangePolicy';
-export { activityPatternOf, cleanupOldPatterns, isHotHour, trackUserActivity } from './domain/userActivity';
+export { activityPatternOf, isHotHour, trackUserActivity } from './domain/userActivity';

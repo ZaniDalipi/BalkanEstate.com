@@ -5,9 +5,9 @@ process.env.R2_PUBLIC_URL = 'https://media.example.com';
 import type { Request, Response } from 'express';
 import sharp from 'sharp';
 
-jest.mock('../services/geminiService', () => ({
+jest.mock('../modules/ai/infrastructure/geminiService', () => ({
   restyleRoomImage: jest.fn(),
-  RestyleError: jest.requireActual('../services/geminiService').RestyleError,
+  RestyleError: jest.requireActual('../modules/ai/infrastructure/geminiService').RestyleError,
 }));
 jest.mock('../modules/users/infrastructure/models/User', () => ({
   __esModule: true,
@@ -15,7 +15,7 @@ jest.mock('../modules/users/infrastructure/models/User', () => ({
 }));
 jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../models/Development', () => ({ __esModule: true, default: { exists: jest.fn() } }));
-jest.mock('../models/ImportedListingDraft', () => ({ __esModule: true, default: { exists: jest.fn() } }));
+jest.mock('../modules/property-feeds/infrastructure/models/ImportedListingDraft', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../modules/media/infrastructure/imageProxyService', () => ({
   fetchExternalImage: jest.fn(),
   ImageProxyError: class ImageProxyError extends Error {
@@ -23,14 +23,14 @@ jest.mock('../modules/media/infrastructure/imageProxyService', () => ({
   },
 }));
 
-import * as geminiService from '../services/geminiService';
+import * as geminiService from '../modules/ai/infrastructure/geminiService';
 import User from '../modules/users/infrastructure/models/User';
 import Property from '../models/Property';
 import Development from '../models/Development';
-import ImportedListingDraft from '../models/ImportedListingDraft';
+import ImportedListingDraft from '../modules/property-feeds/infrastructure/models/ImportedListingDraft';
 import { fetchExternalImage } from '../modules/media/infrastructure/imageProxyService';
-import { restyleRoom } from '../controllers/aiController';
-import { unwrapImageProxyUrl } from '../services/roomStyler/feedPhotoSource';
+import { restyleRoom } from '../modules/ai/presentation/aiController';
+import { unwrapImageProxyUrl } from '../modules/ai/application/feedPhotoSource';
 
 /**
  * Photos of imported feed listings stay on the source site. The room styler

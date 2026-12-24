@@ -15,13 +15,13 @@ dotenv.config();
 import mongoose from 'mongoose';
 import connectDB from '../src/infrastructure/database/database';
 import { initializeDatabase } from '../src/app/bootstrap/initDatabase';
-import { processNewListingAlerts, processPriceDropAlerts } from '../src/jobs/propertyAlertsJob';
+import { processNewListingAlerts, processPriceDropAlerts } from '../src/modules/saved-searches/application/propertyAlertsJob';
 import { recordPriceChange } from '../src/services/priceHistoryService';
-import SavedSearch from '../src/models/SavedSearch';
-import Favorite from '../src/models/Favorite';
+import SavedSearch from '../src/modules/saved-searches/infrastructure/models/SavedSearch';
+import Favorite from '../src/modules/saved-items/infrastructure/models/Favorite';
 import Property from '../src/models/Property';
 import PriceHistory from '../src/models/PriceHistory';
-import PropertyAlert from '../src/models/PropertyAlert';
+import PropertyAlert from '../src/modules/saved-searches/infrastructure/models/PropertyAlert';
 import { scriptLogger } from '../src/infrastructure/logging/logger';
 
 async function testPropertyAlerts() {

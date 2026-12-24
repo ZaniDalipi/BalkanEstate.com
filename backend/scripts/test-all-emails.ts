@@ -12,7 +12,7 @@ import dotenv from 'dotenv';
 dotenv.config({ path: '.env.development' });
 dotenv.config();
 
-import emailService from '../src/services/emailService';
+import emailService from '../src/modules/notifications/infrastructure/emailService';
 import { scriptLogger } from '../src/infrastructure/logging/logger';
 
 const testEmail = process.argv[2];

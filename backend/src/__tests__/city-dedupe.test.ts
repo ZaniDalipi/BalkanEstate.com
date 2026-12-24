@@ -6,7 +6,7 @@
  * next to the seeded "Vlore". These pin which record is kept.
  */
 
-import { cityKey, dedupeCities, duplicateIdsToRemove, preferCityRecord } from '../utils/cityDedupe';
+import { cityKey, dedupeCities, duplicateIdsToRemove, preferCityRecord } from '../modules/market/domain/cityDedupe';
 
 describe('cityKey', () => {
   it('ignores case, accents and extra spaces', () => {

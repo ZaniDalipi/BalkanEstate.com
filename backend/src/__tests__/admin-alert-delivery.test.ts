@@ -7,16 +7,16 @@ import SystemSettings from '../models/SystemSettings';
 import User from '../modules/users/infrastructure/models/User';
 
 const email = { sendEmail: jest.fn().mockResolvedValue(undefined), sendEmailDirect: jest.fn().mockResolvedValue(undefined), isConfigured: true };
-jest.mock('../services/emailService', () => ({
+jest.mock('../modules/notifications/infrastructure/emailService', () => ({
   __esModule: true,
   default: email,
   sendEmail: (...args: unknown[]) => email.sendEmail(...args),
 }));
 const push = jest.fn().mockResolvedValue({});
-jest.mock('../services/engagementService', () => ({ createNotificationWithPush: (...args: unknown[]) => push(...args) }));
+jest.mock('../modules/notifications/application/engagementService', () => ({ createNotificationWithPush: (...args: unknown[]) => push(...args) }));
 
 // eslint-disable-next-line import/first
-import { adminAlertSettings, notifyAdmins, sendTestAdminAlert } from '../services/adminNotificationService';
+import { adminAlertSettings, notifyAdmins, sendTestAdminAlert } from '../modules/notifications/application/adminNotificationService';
 
 const flush = () => new Promise((r) => setTimeout(r, 50));
 const newUser = { kind: 'user_registered' as const, userId: 'u', name: 'Ana', email: 'ana@x.com', role: 'buyer', provider: 'email' };

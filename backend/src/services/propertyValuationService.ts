@@ -8,7 +8,7 @@ import PropertyValuation, {
   IValuationBreakdown,
 } from '../models/PropertyValuation';
 import Property from '../models/Property';
-import CityMarketData from '../models/CityMarketData';
+import { CityMarketData } from '../modules/market/models';
 import mongoose from 'mongoose';
 
 let _ai: GoogleGenAI | null = null;

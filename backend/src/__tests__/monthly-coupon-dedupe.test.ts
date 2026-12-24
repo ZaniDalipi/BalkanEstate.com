@@ -66,12 +66,12 @@ jest.mock('../models/Agency', () => ({
 jest.mock('../services/subscriptionPaymentService', () => ({
   generateProSubscriptionCoupons: jest.fn(async () => []),
 }));
-jest.mock('../services/emailService', () => ({
+jest.mock('../modules/notifications/infrastructure/emailService', () => ({
   sendMonthlyCouponEmail: jest.fn(async () => undefined),
 }));
 
 import { processMonthlyCouponRefresh, couponPeriod } from '../services/monthlyCouponService';
-import { sendMonthlyCouponEmail } from '../services/emailService';
+import { sendMonthlyCouponEmail } from '../modules/notifications/infrastructure/emailService';
 
 const sendMock = sendMonthlyCouponEmail as jest.Mock;
 

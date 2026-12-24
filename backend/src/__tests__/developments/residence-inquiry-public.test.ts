@@ -3,16 +3,16 @@
  * from the contact section of its page. The email service is mocked.
  */
 import request from 'supertest';
-import Inquiry from '../../models/Inquiry';
+import Inquiry from '../../modules/messaging/infrastructure/models/Inquiry';
 import Development from '../../models/Development';
 import { normalizeBedrooms, residenceInquirySubject } from '../../services/developments/residenceInquiryService';
 import { buildApp, setupDevelopment } from './helpers/explorerHarness';
 
-jest.mock('../../services/emailService', () => ({
+jest.mock('../../modules/notifications/infrastructure/emailService', () => ({
   sendAgentInquiry: jest.fn(async () => undefined),
 }));
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const email = require('../../services/emailService');
+const email = require('../../modules/notifications/infrastructure/emailService');
 
 const app = buildApp();
 const url = (slug: string) => `/api/developments/${slug}/inquiries`;

@@ -4,9 +4,9 @@
  */
 
 import { Types } from 'mongoose';
-import ListingSource from '../../models/ListingSource';
-import { fetchedListingKeys, rememberFetched } from '../../services/feedResume/fetchedListings';
-import { knownListingIds } from '../../services/knownListingIds';
+import ListingSource from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import { fetchedListingKeys, rememberFetched } from '../../modules/property-feeds/infrastructure/feedResume/fetchedListings';
+import { knownListingIds } from '../../modules/property-feeds/application/knownListingIds';
 
 describe('fetchedListingKeys', () => {
   it('knows a listing by its id and its page', () => {

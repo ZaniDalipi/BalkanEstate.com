@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import SiteSettings from '../models/SiteSettings';
 import { apiLogger } from '../infrastructure/logging/logger';
-import { clearSiteSettingsCache } from '../utils/emailTemplateRenderer';
+import { clearSiteSettingsCache } from '../modules/notifications';
 import { uploadImage, deleteImage } from '../modules/media';
 
 // Get site settings (singleton)

@@ -1,5 +1,5 @@
 /** Residence notifications carry a link, so clicking one opens something useful. */
-import Notification from '../../models/Notification';
+import Notification from '../../modules/notifications/infrastructure/models/Notification';
 import Development from '../../models/Development';
 import DevelopmentFollow from '../../models/DevelopmentFollow';
 import { notifyFollowersUnitAvailable, unitActionUrl } from '../../services/developments/developmentAlertService';

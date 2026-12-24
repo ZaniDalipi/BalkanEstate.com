@@ -11,20 +11,20 @@ jest.mock('axios', () => {
   const get = jest.fn();
   return { __esModule: true, default: { get, isAxiosError: () => false }, get, isAxiosError: () => false };
 });
-jest.mock('../../services/listingAdapters/httpClient', () => ({ httpGet: jest.fn() }));
+jest.mock('../../modules/property-feeds/infrastructure/adapters/httpClient', () => ({ httpGet: jest.fn() }));
 
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import axios from 'axios';
-import { httpGet } from '../../services/listingAdapters/httpClient';
-import { detectFeedForUrl, detectFromJsonSample } from '../../services/listingDetectorService';
-import { getAdapter } from '../../services/listingAdapters';
+import { httpGet } from '../../modules/property-feeds/infrastructure/adapters/httpClient';
+import { detectFeedForUrl, detectFromJsonSample } from '../../modules/property-feeds/application/listingDetectorService';
+import { getAdapter } from '../../modules/property-feeds/infrastructure/adapters';
 import {
   collectImageUrls, explicitListingType, extractMappedFields, parsePriceAmount, resolvePropertyType,
-} from '../../services/listingNormalizerService';
-import { resolveLocation } from '../../services/listingAttributes/resolveLocation';
-import { feedCoverage } from '../../services/listingAttributes/feedCoverage';
-import type { IListingSource } from '../../models/ListingSource';
+} from '../../modules/property-feeds/application/listingNormalizerService';
+import { resolveLocation } from '../../modules/property-feeds/domain/attributes/resolveLocation';
+import { feedCoverage } from '../../modules/property-feeds/domain/attributes/feedCoverage';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 const TEMPLATES = join(__dirname, '../../../../src/features/listing-sources/presentation/feedTemplate');
 const jsonTemplate = readFileSync(join(TEMPLATES, 'listings-template.json'), 'utf8');

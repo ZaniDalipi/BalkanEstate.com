@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import AgentRequest from '../models/AgentRequest';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
-import emailService from '../services/emailService';
+import { emailService } from '../modules/notifications';
 import { geocodeFreeformLocation, calculateDistanceKm } from '../modules/geo';
 import { apiLogger } from '../infrastructure/logging/logger';
 import { getParam, getObjectIdParam } from '../shared/utils/validateParams';

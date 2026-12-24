@@ -34,7 +34,7 @@ import mongoose from 'mongoose';
 import axios from 'axios';
 import sharp from 'sharp';
 import { isR2Enabled } from '../infrastructure/storage/r2';
-import VillaDestination from '../models/VillaDestination';
+import VillaDestination from '../modules/market/infrastructure/models/VillaDestination';
 import { storeImage } from '../modules/media/infrastructure/r2MediaStore';
 import { deleteImage } from '../modules/media/application/mediaService';
 

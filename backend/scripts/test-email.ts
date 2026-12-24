@@ -6,7 +6,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-import { sendNewMessageNotification } from '../src/services/emailService';
+import { sendNewMessageNotification } from '../src/modules/notifications/infrastructure/emailService';
 import { scriptLogger } from '../src/infrastructure/logging/logger';
 
 const testEmail = process.argv[2];

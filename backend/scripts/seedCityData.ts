@@ -8,7 +8,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
-import { updateAllCityMarketData } from '../src/services/cityMarketDataService';
+import { updateAllCityMarketData } from '../src/modules/market/application/cityMarketDataService';
 import { scriptLogger } from '../src/infrastructure/logging/logger';
 
 // Load environment-specific config

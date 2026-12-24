@@ -6,9 +6,9 @@ import type { Request, Response } from 'express';
 import sharp from 'sharp';
 
 // Mock the Gemini service so no real API call is made.
-jest.mock('../services/geminiService', () => ({
+jest.mock('../modules/ai/infrastructure/geminiService', () => ({
   restyleRoomImage: jest.fn(),
-  RestyleError: jest.requireActual('../services/geminiService').RestyleError,
+  RestyleError: jest.requireActual('../modules/ai/infrastructure/geminiService').RestyleError,
 }));
 
 // Mock the Mongoose models so no DB connection is required.
@@ -24,10 +24,10 @@ jest.mock('../models/Subscription', () => ({
   default: { findOne: jest.fn(() => ({ sort: () => ({ lean: () => Promise.resolve(null) }) })) },
 }));
 
-import * as geminiService from '../services/geminiService';
+import * as geminiService from '../modules/ai/infrastructure/geminiService';
 import User from '../modules/users/infrastructure/models/User';
 import Product from '../models/Product';
-import { restyleRoom, getRoomStyleUsage } from '../controllers/aiController';
+import { restyleRoom, getRoomStyleUsage } from '../modules/ai/presentation/aiController';
 
 const PHOTO_URL = 'https://media.example.com/users/u_1/listings/flat_2/photos/p1/original.jpg';
 const FUTURE = new Date(Date.now() + 86_400_000);

@@ -4,7 +4,7 @@ import { Strategy as GoogleStrategy, Profile as GoogleProfile, VerifyCallback } 
 import AppleStrategy from 'passport-apple';
 import { User } from '../modules/users/models';
 import { sendWelcomeEmail } from '../services/emailVerificationService';
-import { notifyAdmins } from '../services/adminNotificationService';
+import { notifyAdmins } from '../modules/notifications';
 
 // Track which strategies are enabled
 export const oauthStrategies = {

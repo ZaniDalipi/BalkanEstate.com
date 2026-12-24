@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import User, { IUser } from '../infrastructure/models/User';
 import { activityLogger } from '../../../infrastructure/audit/activityLogger';
-import { notifyAdmins } from '../../../services/adminNotificationService';
+import { notifyAdmins } from '../../notifications';
 import {
   RoleChangeDecision,
   SuperAdminClaimDecision,

@@ -3,7 +3,7 @@ process.env.SKIP_TEST_DB = 'true';
 import {
   findCataloguePlaceInText, lookupCataloguePlace, nearestCataloguePlace, textMentionsPlace,
 } from '../../shared/places/placeCatalog';
-import { cleanListingAddress, resolveLocation } from '../../services/listingAttributes/resolveLocation';
+import { cleanListingAddress, resolveLocation } from '../../modules/property-feeds/domain/attributes/resolveLocation';
 
 /**
  * Imported listings must land on a city the app offers in its city picker,

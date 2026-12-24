@@ -1,4 +1,4 @@
-import { processInstantAlertsForProperty, processInstantPriceDropForProperty } from '../../jobs/propertyAlertsJob';
+import { processInstantAlertsForProperty, processInstantPriceDropForProperty } from '../../modules/saved-searches/module';
 import { setListingObservers } from '../../services/listingObservers';
 
 /** Connects modules that must not import each other. */

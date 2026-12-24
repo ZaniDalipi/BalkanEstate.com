@@ -1,6 +1,6 @@
 import { initializeAppStoreService } from '../../services/appStoreService';
 import { initializeGooglePlayService } from '../../services/googlePlayService';
-import { initializePushService } from '../../services/pushNotificationService';
+import { initializePushService } from '../../modules/notifications';
 import { serverLogger } from '../../infrastructure/logging/logger';
 
 /** Sets up the external providers that have credentials; the others stay off. */

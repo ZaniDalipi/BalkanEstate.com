@@ -1,9 +1,6 @@
 import crypto from 'crypto';
 import { User, IUser } from '../modules/users/models';
-import {
-  sendEmailVerification,
-  sendWelcomeEmail as sendWelcomeEmailService,
-} from './emailService';
+import { sendEmailVerification, sendWelcomeEmail as sendWelcomeEmailService } from '../modules/notifications';
 
 /**
  * Email Verification Service

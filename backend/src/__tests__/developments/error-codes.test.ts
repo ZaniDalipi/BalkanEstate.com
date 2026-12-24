@@ -20,6 +20,9 @@ const expectCode = (res: request.Response, status: number, code: string, details
 };
 
 describe('unit editor (PATCH unit)', () => {
+  // The unit-number rule is the collection's unique index: wait until it exists.
+  beforeAll(() => DevelopmentUnit.init());
+
   it('names the field and the problem for each kind of bad value', async () => {
     const t = await setupDevelopment();
     const patch = (body: Record<string, unknown>) =>

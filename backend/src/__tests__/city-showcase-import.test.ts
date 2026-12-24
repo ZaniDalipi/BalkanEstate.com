@@ -21,7 +21,7 @@ import {
   isUsablePhotoUrl,
   cityKey,
   type ImportableCity,
-} from '../services/cityShowcaseImportService';
+} from '../modules/market/application/cityShowcaseImportService';
 
 /** What MediaAsset.findOne(...).select(...).lean() resolves to. */
 const libraryHas = (asset: { key: string; bucket: string } | null) =>

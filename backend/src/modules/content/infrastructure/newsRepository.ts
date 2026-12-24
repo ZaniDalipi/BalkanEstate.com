@@ -3,7 +3,7 @@
  * Queries are unchanged from the former routes and `services/newsService.ts`.
  */
 import News from './models/News';
-import CityShowcase from '../../../models/CityShowcase';
+import { CityShowcase } from '../../market/models';
 import type { Paging } from '../domain/articleRules';
 import type { NewsCriteria } from '../domain/newsRules';
 import type { GalleryCity } from '../domain/newsCover';

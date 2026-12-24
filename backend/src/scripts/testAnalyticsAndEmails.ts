@@ -21,8 +21,8 @@ import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 import Agency from '../models/Agency';
-import PageView from '../models/PageView';
-import { sendAgencyWeeklyStats } from '../jobs/weeklyStatsJob';
+import PageView from '../modules/analytics/infrastructure/models/PageView';
+import { sendAgencyWeeklyStats } from '../modules/analytics/application/weeklyStatsJob';
 
 const TEST_EMAIL = process.env.TEST_EMAIL || null;
 const VIEWS_TO_SEED = 5;

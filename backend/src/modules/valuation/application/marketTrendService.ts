@@ -4,7 +4,7 @@
  * with fewer than four well-sampled quarters no chart is offered.
  */
 
-import CityPriceQuarter from '../../../models/CityPriceQuarter';
+import { CityPriceQuarter } from '../../market/models';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { citySpellings } from '../../../shared/places/places';
 import { loadOwned, type Requester } from './valuationService';

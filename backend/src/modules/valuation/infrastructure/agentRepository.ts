@@ -6,7 +6,7 @@
 
 import mongoose from 'mongoose';
 import Agent from '../../../models/Agent';
-import Inquiry from '../../../models/Inquiry';
+import { Inquiry } from '../../messaging/models';
 import Property from '../../../models/Property';
 import { User } from '../../users/models';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';

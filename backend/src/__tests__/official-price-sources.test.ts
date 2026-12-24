@@ -12,8 +12,8 @@ import {
   citedSourceUrl,
   fredSeriesUrl,
   getOfficialPriceSource,
-} from '../config/officialPriceSources';
-import { getOfficialSourceInfo } from '../services/officialPriceDataService';
+} from '../modules/market/domain/officialPriceSources';
+import { getOfficialSourceInfo } from '../modules/market/infrastructure/officialPriceDataService';
 
 const BIS_COUNTRIES = ['Bulgaria', 'Croatia', 'Greece', 'North Macedonia', 'Romania', 'Serbia'];
 const COUNTRIES = [...BIS_COUNTRIES, 'Albania', 'Bosnia and Herzegovina', 'Kosovo', 'Montenegro'];

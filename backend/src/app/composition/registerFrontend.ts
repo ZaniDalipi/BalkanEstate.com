@@ -1,12 +1,7 @@
 import { existsSync } from 'fs';
 import path from 'path';
 import express, { type Application, type NextFunction, type Request, type Response } from 'express';
-import {
-  agencyPageOgMiddleware,
-  agentPageOgMiddleware,
-  blogArticleOgMiddleware,
-  propertyPageOgMiddleware,
-} from '../../controllers/ogController';
+import { agencyPageOgMiddleware, agentPageOgMiddleware, blogArticleOgMiddleware, propertyPageOgMiddleware } from '../../modules/seo/module';
 
 /** The built frontend, with link previews for social crawlers, or a JSON 404 without a build. */
 export const registerFrontend = (app: Application): void => {

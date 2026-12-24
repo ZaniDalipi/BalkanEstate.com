@@ -11,7 +11,7 @@ import { sendVerificationEmail } from '../services/emailVerificationService';
 import { generateTokenPair } from '../services/refreshTokenService';
 import { loginRateLimiterAccount, resetLoginRateLimit } from '../middleware/rateLimiter';
 import { activityLogger } from '../infrastructure/audit/activityLogger';
-import { notifyAdmins } from '../services/adminNotificationService';
+import { notifyAdmins } from '../modules/notifications';
 import { authLogger } from '../infrastructure/logging/logger';
 import { generateSecureAgentId } from '../shared/utils/secureRandom';
 import { setRefreshTokenCookie, clearRefreshTokenCookie, getRefreshTokenFromRequest } from '../utils/cookieUtils';
@@ -1582,7 +1582,7 @@ export const requestPasswordReset = async (
     const resetUrl = `${frontendUrl}/reset-password?token=${resetToken}`;
 
     try {
-      const { sendPasswordResetEmail } = await import('../services/emailService');
+      const { sendPasswordResetEmail } = await import('../modules/notifications');
       await sendPasswordResetEmail({
         email: user.email,
         userName: user.name,
@@ -2246,7 +2246,7 @@ export const changePassword = async (req: Request, res: Response): Promise<void>
 
     // Send confirmation email
     try {
-      const emailService = await import('../services/emailService');
+      const emailService = await import('../modules/notifications');
       await emailService.sendEmail({
         to: user.email,
         subject: 'Password Changed Successfully - Balkan Estate',

@@ -28,14 +28,14 @@ jest.mock('../../modules/media/application/mediaService', () => {
   };
 });
 
-jest.mock('../../services/engagementService', () => ({
+jest.mock('../../modules/notifications/application/engagementService', () => ({
   createNotificationWithPush: jest.fn(async () => undefined),
 }));
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const media = require('../../modules/media/application/mediaService');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const engagement = require('../../services/engagementService');
+const engagement = require('../../modules/notifications/application/engagementService');
 
 const app = buildApp();
 const DASH = '/api/dashboard/developments';

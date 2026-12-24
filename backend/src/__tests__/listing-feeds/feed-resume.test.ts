@@ -4,15 +4,15 @@
  * listings stay queued until each one is imported.
  */
 
-import ListingSource from '../../models/ListingSource';
-import { cachedPage } from '../../services/listingAdapters/cachedPage';
-import { beginFetch } from '../../services/feedResume/fetchCheckpoint';
-import { pageCacheFor } from '../../services/feedResume/pageCache';
+import ListingSource from '../../modules/property-feeds/infrastructure/models/ListingSource';
+import { cachedPage } from '../../modules/property-feeds/infrastructure/adapters/cachedPage';
+import { beginFetch } from '../../modules/property-feeds/infrastructure/feedResume/fetchCheckpoint';
+import { pageCacheFor } from '../../modules/property-feeds/infrastructure/feedResume/pageCache';
 import {
   dequeueImport, enqueueImport, loadImportQueue, queuedImportCounts,
-} from '../../services/feedResume/importQueue';
-import { resumeStateOf } from '../../services/feedResume/resumeState';
-import type { PageCache } from '../../services/listingAdapters/types';
+} from '../../modules/property-feeds/infrastructure/feedResume/importQueue';
+import { resumeStateOf } from '../../modules/property-feeds/domain/resumeState';
+import type { PageCache } from '../../modules/property-feeds/infrastructure/adapters/types';
 
 const memoryCache = (): PageCache & { pages: Map<string, string> } => {
   const pages = new Map<string, string>();

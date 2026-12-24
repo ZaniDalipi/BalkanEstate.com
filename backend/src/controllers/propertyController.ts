@@ -1,11 +1,5 @@
 import { Request, Response } from 'express';
-import { parseAuctionField } from '../services/auction/auctionRules';
-import { refreshEventDates } from '../services/listingEvents/listingEventDates';
-import { alertSavers } from '../services/listingEvents/savedHomeEventAlerts';
-import {
-  insertDrafts,
-  validateDrafts,
-} from '../services/openHouse/openHouseService';
+import { parseAuctionField, refreshEventDates, alertSavers, insertDrafts, validateDrafts } from '../modules/visits';
 import mongoose from 'mongoose';
 import { escapeRegex } from '../shared/utils/escapeRegex';
 import Property from '../models/Property';
@@ -22,7 +16,7 @@ import { notifyListingPublished, notifyPriceChanged } from '../services/listingO
 import { recordPriceChange } from '../services/priceHistoryService';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../config/subscriptionConstants';
 import ArchivedListing from '../models/ArchivedListing';
-import { notifyAdmins } from '../services/adminNotificationService';
+import { notifyAdmins } from '../modules/notifications';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../services/listingArchiveService';
 import { sanitizeProperty } from '../utils/responseSanitizer';
 import {

@@ -8,12 +8,12 @@
 
 import request from 'supertest';
 import express from 'express';
-import CityMarketData from '../models/CityMarketData';
-import CityMarketSnapshot from '../models/CityMarketSnapshot';
-import CityMarketDigestRun from '../models/CityMarketDigestRun';
-import SavedCity from '../models/SavedCity';
+import CityMarketData from '../modules/market/infrastructure/models/CityMarketData';
+import CityMarketSnapshot from '../modules/market/infrastructure/models/CityMarketSnapshot';
+import CityMarketDigestRun from '../modules/market/infrastructure/models/CityMarketDigestRun';
+import SavedCity from '../modules/saved-items/infrastructure/models/SavedCity';
 import User from '../modules/users/infrastructure/models/User';
-import emailService, { CityMarketDigestParams } from '../services/emailService';
+import emailService, { CityMarketDigestParams } from '../modules/notifications/infrastructure/emailService';
 import {
   toggleSavedCity,
   listSavedCities,
@@ -23,18 +23,18 @@ import {
   loadSavedCityKeysForUsers,
   findUserIdsFollowingCities,
   MAX_SAVED_CITIES_PER_USER,
-} from '../services/savedCityService';
+} from '../modules/saved-items/application/savedCityService';
 import {
   runCityMarketDigest,
   changesForRecipient,
   rankChangesForFocus,
   emptyFocus,
-} from '../services/cityMarketDigestService';
+} from '../modules/market/application/cityMarketDigestService';
 import {
   fingerprintMetrics,
   toSnapshotInput,
   CityMarketChange,
-} from '../services/cityMarketChangeService';
+} from '../modules/market/application/cityMarketChangeService';
 import { createMockUser, getAuthToken } from './setup';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -245,7 +245,7 @@ describe('Saved cities API', () => {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const authRoutes = require('../routes/authRoutes').default;
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const savedCityRoutes = require('../routes/savedCityRoutes').default;
+    const savedCityRoutes = require('../modules/saved-items/presentation/savedCityRoutes').default;
     app.use('/api/auth', authRoutes);
     app.use('/api/saved-cities', savedCityRoutes);
     return app;

@@ -52,7 +52,7 @@ import {
   sendTestAgencyCouponEmail,
   runMonthlyCouponRefreshManually,
 } from '../jobs/monthlyCouponJob';
-import emailService, { sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionInvoice } from '../services/emailService';
+import { emailService, sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionInvoice } from '../modules/notifications';
 import { generateProSubscriptionCoupons } from '../services/subscriptionPaymentService';
 import PaymentRecord from '../models/PaymentRecord';
 import Product from '../models/Product';
@@ -106,22 +106,7 @@ import {
   uploadSiteLogo,
   uploadEmailLogo,
 } from '../controllers/siteSettingsController';
-import {
-  getAllEmailConfigs,
-  getEmailConfigByKey,
-  updateEmailConfig,
-  toggleEmailStatus,
-  resetEmailConfig,
-  resetAllEmailConfigs,
-  syncMissingEmailConfigs,
-  sendTestEmail,
-  previewEmail,
-  previewMinimalisticTemplate,
-  getEmailCategories,
-  createEmailConfig,
-  deleteEmailConfig,
-  duplicateEmailConfig,
-} from '../controllers/emailConfigController';
+import { getAllEmailConfigs, getEmailConfigByKey, updateEmailConfig, toggleEmailStatus, resetEmailConfig, resetAllEmailConfigs, syncMissingEmailConfigs, sendTestEmail, previewEmail, previewMinimalisticTemplate, getEmailCategories, createEmailConfig, deleteEmailConfig, duplicateEmailConfig } from '../modules/notifications/module';
 import {
   getSystemSettings,
   updateSystemSettings,
@@ -667,7 +652,7 @@ function parseDestinationBody(
 // GET /api/admin/villa-destinations — every destination, active or not
 router.get('/villa-destinations', logAdminAction('VIEW_VILLA_DESTINATIONS'), async (_req: Request, res: Response): Promise<void> => {
   try {
-    const VillaDestination = (await import('../models/VillaDestination')).default;
+    const VillaDestination = (await import('../modules/market/models')).VillaDestination;
     const destinations = await VillaDestination.find({}).sort({ displayOrder: 1, name: 1 }).lean();
     res.json({ destinations, count: destinations.length });
   } catch (err) {
@@ -682,7 +667,7 @@ router.post('/villa-destinations', logAdminAction('CREATE_VILLA_DESTINATION'), a
     const { error, value } = parseDestinationBody(req.body);
     if (error) { res.status(400).json({ message: error }); return; }
 
-    const VillaDestination = (await import('../models/VillaDestination')).default;
+    const VillaDestination = (await import('../modules/market/models')).VillaDestination;
     const destination = await VillaDestination.create(value!);
     void invalidateCache('/api/villa-destinations');
     res.status(201).json({ destination });
@@ -698,7 +683,7 @@ router.patch('/villa-destinations/:id', logAdminAction('UPDATE_VILLA_DESTINATION
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
 
-    const VillaDestination = (await import('../models/VillaDestination')).default;
+    const VillaDestination = (await import('../modules/market/models')).VillaDestination;
     const existing = await VillaDestination.findById(id).lean();
     if (!existing) { res.status(404).json({ message: 'Villa destination not found' }); return; }
 
@@ -722,7 +707,7 @@ router.delete('/villa-destinations/:id', logAdminAction('DELETE_VILLA_DESTINATIO
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
 
-    const VillaDestination = (await import('../models/VillaDestination')).default;
+    const VillaDestination = (await import('../modules/market/models')).VillaDestination;
     const destination = await VillaDestination.findByIdAndDelete(id);
     if (!destination) { res.status(404).json({ message: 'Villa destination not found' }); return; }
 
@@ -740,8 +725,8 @@ router.delete('/villa-destinations/:id', logAdminAction('DELETE_VILLA_DESTINATIO
 // re-running never duplicates a destination an admin has since renamed.
 router.post('/villa-destinations/import-defaults', logAdminAction('IMPORT_VILLA_DESTINATIONS'), async (_req: Request, res: Response): Promise<void> => {
   try {
-    const VillaDestination = (await import('../models/VillaDestination')).default;
-    const { DEFAULT_VILLA_DESTINATIONS } = await import('../data/defaultVillaDestinations');
+    const VillaDestination = (await import('../modules/market/models')).VillaDestination;
+    const { DEFAULT_VILLA_DESTINATIONS } = await import('../modules/market');
 
     const existing = await VillaDestination.find({}, 'query').lean();
     const taken = new Set(existing.map(d => String(d.query)));
@@ -879,7 +864,7 @@ function parseCityShowcaseBody(
 // GET /api/admin/city-showcase — every panel, active or not
 router.get('/city-showcase', logAdminAction('VIEW_CITY_SHOWCASE'), async (_req: Request, res: Response): Promise<void> => {
   try {
-    const CityShowcase = (await import('../models/CityShowcase')).default;
+    const CityShowcase = (await import('../modules/market/models')).CityShowcase;
     const cities = await CityShowcase.find({}).sort({ displayOrder: 1, city: 1 }).lean();
     res.json({ cities, count: cities.length });
   } catch (err) {
@@ -894,7 +879,7 @@ router.post('/city-showcase', logAdminAction('CREATE_CITY_SHOWCASE'), async (req
     const { error, value } = parseCityShowcaseBody(req.body);
     if (error) { res.status(400).json({ message: error }); return; }
 
-    const CityShowcase = (await import('../models/CityShowcase')).default;
+    const CityShowcase = (await import('../modules/market/models')).CityShowcase;
     const city = await CityShowcase.create(value!);
     void invalidateCache('/api/city-showcase');
     res.status(201).json({ city });
@@ -910,7 +895,7 @@ router.patch('/city-showcase/:id', logAdminAction('UPDATE_CITY_SHOWCASE'), async
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
 
-    const CityShowcase = (await import('../models/CityShowcase')).default;
+    const CityShowcase = (await import('../modules/market/models')).CityShowcase;
     const existing = await CityShowcase.findById(id).lean();
     if (!existing) { res.status(404).json({ message: 'City panel not found' }); return; }
 
@@ -934,7 +919,7 @@ router.delete('/city-showcase/:id', logAdminAction('DELETE_CITY_SHOWCASE'), asyn
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
 
-    const CityShowcase = (await import('../models/CityShowcase')).default;
+    const CityShowcase = (await import('../modules/market/models')).CityShowcase;
     const city = await CityShowcase.findByIdAndDelete(id);
     if (!city) { res.status(404).json({ message: 'City panel not found' }); return; }
 
@@ -954,7 +939,7 @@ router.delete('/city-showcase/:id', logAdminAction('DELETE_CITY_SHOWCASE'), asyn
 // back rather than imported — see the service for why.
 router.post('/city-showcase/import-cities', logAdminAction('IMPORT_CITY_SHOWCASE'), async (_req: Request, res: Response): Promise<void> => {
   try {
-    const { importCitiesFromMarketData } = await import('../services/cityShowcaseImportService');
+    const { importCitiesFromMarketData } = await import('../modules/market');
     const result = await importCitiesFromMarketData();
 
     void invalidateCache('/api/city-showcase');
@@ -1017,8 +1002,8 @@ router.post(
  */
 router.get('/city-photos', logAdminAction('VIEW_CITY_PHOTOS'), async (_req: Request, res: Response): Promise<void> => {
   try {
-    const CityMarketData = (await import('../models/CityMarketData')).default;
-    const { loadCityPhotoCandidates, pickCityPhoto, placeKey } = await import('../services/cityPhotoService');
+    const CityMarketData = (await import('../modules/market/models')).CityMarketData;
+    const { loadCityPhotoCandidates, pickCityPhoto, placeKey } = await import('../modules/market');
 
     const cities = await CityMarketData
       .find({}, 'city country countryCode featured imageUpdatedAt')
@@ -1118,7 +1103,7 @@ router.put('/city-photos', logAdminAction('SET_CITY_PHOTO'), async (req: Request
     }
     if (imageCredit.length > 200) { res.status(400).json({ message: 'Credit must be 200 characters or fewer' }); return; }
 
-    const CityMarketData = (await import('../models/CityMarketData')).default;
+    const CityMarketData = (await import('../modules/market/models')).CityMarketData;
     const updated = await CityMarketData.findOneAndUpdate(
       {
         city: new RegExp(`^${escapeRegex(city)}$`, 'i'),
@@ -1164,7 +1149,7 @@ router.delete('/city-photos', logAdminAction('CLEAR_CITY_PHOTO'), async (req: Re
     const country = String(req.query?.country ?? '').trim();
     if (!city || !country) { res.status(400).json({ message: 'City and country are required' }); return; }
 
-    const CityMarketData = (await import('../models/CityMarketData')).default;
+    const CityMarketData = (await import('../modules/market/models')).CityMarketData;
     const updated = await CityMarketData.findOneAndUpdate(
       {
         city: new RegExp(`^${escapeRegex(city)}$`, 'i'),
@@ -1176,7 +1161,7 @@ router.delete('/city-photos', logAdminAction('CLEAR_CITY_PHOTO'), async (req: Re
 
     if (!updated) { res.status(404).json({ message: `We don't track ${city}, ${country}` }); return; }
 
-    const { resolveCityPhoto } = await import('../services/cityPhotoService');
+    const { resolveCityPhoto } = await import('../modules/market');
     const active = await resolveCityPhoto(updated.city, updated.country);
 
     void invalidateCache('/api/cities');
@@ -1204,7 +1189,7 @@ router.delete('/city-photos', logAdminAction('CLEAR_CITY_PHOTO'), async (req: Re
  */
 router.get('/cities', logAdminAction('VIEW_CITY_DIRECTORY'), async (_req: Request, res: Response): Promise<void> => {
   try {
-    const CityMarketData = (await import('../models/CityMarketData')).default;
+    const CityMarketData = (await import('../modules/market/models')).CityMarketData;
     const cities = await CityMarketData.find({}, 'city country')
       .sort({ country: 1, city: 1 })
       .lean();
@@ -1242,10 +1227,10 @@ router.post('/cities', logAdminAction('ENSURE_CITY_DIRECTORY_ENTRY'), async (req
     if (country.length < 2 || country.length > 60) { res.status(400).json({ message: 'Country must be between 2 and 60 characters' }); return; }
     if (!/^[A-Z]{2}$/.test(countryCode)) { res.status(400).json({ message: 'Country code must be a 2-letter ISO code' }); return; }
 
-    const CityMarketData = (await import('../models/CityMarketData')).default;
+    const CityMarketData = (await import('../modules/market/models')).CityMarketData;
 
     // Same city whatever the case or accents: "Vlorë" is the seeded "Vlore".
-    const { cityKey } = await import('../utils/cityDedupe');
+    const { cityKey } = await import('../modules/market');
     const wanted = cityKey(city, country);
     const inCountry = await CityMarketData.find(
       { country: new RegExp(`^${escapeRegex(country)}$`, 'i') },

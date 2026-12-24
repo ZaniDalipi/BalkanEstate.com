@@ -5,19 +5,19 @@
 const exists = jest.fn();
 const updateOne = jest.fn();
 
-jest.mock('../models/CityMarketData', () => ({
+jest.mock('../modules/market/infrastructure/models/CityMarketData', () => ({
   __esModule: true,
   default: {
     exists: (...args: unknown[]) => exists(...args),
     updateOne: (...args: unknown[]) => updateOne(...args),
   },
 }));
-jest.mock('../services/officialPriceDataService', () => ({
+jest.mock('../modules/market/infrastructure/officialPriceDataService', () => ({
   fetchLiveCityPrice: jest.fn().mockResolvedValue(null),
   getOfficialSourceInfo: jest.fn().mockReturnValue({ name: 'Source', url: 'https://example.org' }),
 }));
 
-import { ensureAllFeaturedCitiesExist } from '../services/cityMarketDataService';
+import { ensureAllFeaturedCitiesExist } from '../modules/market/application/cityMarketDataService';
 
 describe('ensureAllFeaturedCitiesExist', () => {
   beforeEach(() => {

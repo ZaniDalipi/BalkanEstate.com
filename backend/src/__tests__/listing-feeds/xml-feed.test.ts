@@ -1,12 +1,12 @@
 process.env.SKIP_TEST_DB = 'true';
 
-jest.mock('../../services/listingAdapters/httpClient', () => ({ httpGet: jest.fn() }));
+jest.mock('../../modules/property-feeds/infrastructure/adapters/httpClient', () => ({ httpGet: jest.fn() }));
 
-import { httpGet } from '../../services/listingAdapters/httpClient';
-import { XmlFeedAdapter } from '../../services/listingAdapters/XmlFeedAdapter';
-import { detectXmlFeed, looksLikeXml } from '../../services/listingAdapters/xmlFeed/detectXmlFeed';
-import { extractMappedFields } from '../../services/listingNormalizerService';
-import type { IListingSource } from '../../models/ListingSource';
+import { httpGet } from '../../modules/property-feeds/infrastructure/adapters/httpClient';
+import { XmlFeedAdapter } from '../../modules/property-feeds/infrastructure/adapters/XmlFeedAdapter';
+import { detectXmlFeed, looksLikeXml } from '../../modules/property-feeds/infrastructure/adapters/xmlFeed/detectXmlFeed';
+import { extractMappedFields } from '../../modules/property-feeds/application/listingNormalizerService';
+import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 /** An agency export in the widespread Kyero-style layout. */
 const KYERO = `<?xml version="1.0" encoding="UTF-8"?>

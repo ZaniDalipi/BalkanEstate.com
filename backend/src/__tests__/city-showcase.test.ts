@@ -5,12 +5,12 @@
 
 import request from 'supertest';
 import express from 'express';
-import CityShowcase from '../models/CityShowcase';
+import CityShowcase from '../modules/market/infrastructure/models/CityShowcase';
 
 const createTestApp = () => {
   const app = express();
   app.use(express.json());
-  const cityShowcaseRoutes = require('../routes/cityShowcaseRoutes').default;
+  const cityShowcaseRoutes = require('../modules/market/presentation/cityShowcaseRoutes').default;
   app.use('/api/city-showcase', cityShowcaseRoutes);
   return app;
 };

@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { activityLogger } from '../infrastructure/audit/activityLogger';
-import emailService from '../services/emailService';
+import { emailService } from '../modules/notifications';
 
 /**
  * Daily Activity Report Job

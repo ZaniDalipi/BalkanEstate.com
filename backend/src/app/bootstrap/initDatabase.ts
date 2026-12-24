@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
-import CityMarketData from '../../models/CityMarketData';
-import EmailConfig from '../../models/EmailConfig';
-import { updateAllCityMarketData, ensureAllFeaturedCitiesExist } from '../../services/cityMarketDataService';
-import { seedEmailConfigs } from '../../seeds/emailConfigSeed';
+import { CityMarketData } from '../../modules/market/models';
+import { EmailConfig, Notification } from '../../modules/notifications/models';
+import { updateAllCityMarketData, ensureAllFeaturedCitiesExist } from '../../modules/market/module';
+import { seedEmailConfigs } from '../../modules/notifications';
 import { ensurePropertySchemaSync } from './migratePropertySchema';
 import { dbLogger } from '../../infrastructure/logging/logger';
 
@@ -13,13 +13,10 @@ import Agency from '../../models/Agency';
 import Agent from '../../models/Agent';
 import Subscription from '../../models/Subscription';
 import Product from '../../models/Product';
-import Message from '../../models/Message';
-import Conversation from '../../models/Conversation';
-import Favorite from '../../models/Favorite';
-import SavedSearch from '../../models/SavedSearch';
-import SavedAgent from '../../models/SavedAgent';
-import Notification from '../../models/Notification';
-import PageView from '../../models/PageView';
+import { Message, Conversation, Inquiry } from '../../modules/messaging/models';
+import { Favorite, SavedAgent } from '../../modules/saved-items/models';
+import { SavedSearch, PropertyAlert } from '../../modules/saved-searches/models';
+import { PageView, Analytics } from '../../modules/analytics/models';
 import Promotion from '../../models/Promotion';
 import PromotionCoupon from '../../models/PromotionCoupon';
 import PromotionPlan from '../../models/PromotionPlan';
@@ -31,13 +28,10 @@ import BankExport from '../../models/BankExport';
 import AgencyFeaturedSubscription from '../../models/AgencyFeaturedSubscription';
 import AgencyJoinRequest from '../../models/AgencyJoinRequest';
 import AgentRequest from '../../models/AgentRequest';
-import Inquiry from '../../models/Inquiry';
-import PropertyAlert from '../../models/PropertyAlert';
 import { SiteContent } from '../../modules/content/models';
 import PriceHistory from '../../models/PriceHistory';
 import PropertyValuation from '../../models/PropertyValuation';
 import ActivityLog from '../../infrastructure/audit/ActivityLog';
-import Analytics from '../../models/Analytics';
 
 const allModels = [
   { name: 'User', model: User },
@@ -216,7 +210,7 @@ export const initializeDatabase = async (): Promise<void> => {
 
     // Initialize email configurations - seed missing configs on every startup
     try {
-      const { defaultEmailConfigs } = await import('../../seeds/emailConfigSeed');
+      const { defaultEmailConfigs } = await import('../../modules/notifications');
       const emailConfigCount = await EmailConfig.countDocuments();
       const expectedCount = defaultEmailConfigs.length;
 

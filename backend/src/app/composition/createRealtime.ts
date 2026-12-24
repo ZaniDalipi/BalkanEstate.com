@@ -1,7 +1,7 @@
 import type { Server as HttpServer } from 'http';
 import { Server } from 'socket.io';
 import { getSocketCorsConfig } from '../../middleware/security';
-import { setupChatSocket } from '../../sockets/chatSocket';
+import { setupChatSocket } from '../../modules/messaging/module';
 import { setupPropertySocket } from '../../sockets/propertySocket';
 import { setSocketInstance } from '../../infrastructure/realtime/socketInstance';
 

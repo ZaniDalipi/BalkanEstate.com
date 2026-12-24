@@ -3,7 +3,7 @@ import Agency from '../models/Agency';
 import Product, { IProduct } from '../models/Product';
 import Subscription from '../models/Subscription';
 import MonthlyCouponDelivery, { MonthlyCouponDeliveryKind } from '../models/MonthlyCouponDelivery';
-import { sendMonthlyCouponEmail } from './emailService';
+import { sendMonthlyCouponEmail } from '../modules/notifications';
 import { generateProSubscriptionCoupons } from './subscriptionPaymentService';
 import { promotionLogger } from '../infrastructure/logging/logger';
 

@@ -22,7 +22,7 @@ jest.mock('../models/Property', () => ({
     exists: (...a: unknown[]) => mockPropertyExists(...a),
   },
 }));
-jest.mock('../models/ImportedListingDraft', () => ({
+jest.mock('../modules/property-feeds/infrastructure/models/ImportedListingDraft', () => ({
   __esModule: true,
   default: {
     findOne: (...a: unknown[]) => mockDraftFindOne(...a),
@@ -30,7 +30,7 @@ jest.mock('../models/ImportedListingDraft', () => ({
     create: (...a: unknown[]) => mockDraftCreate(...a),
   },
 }));
-jest.mock('../models/ListingSource', () => ({
+jest.mock('../modules/property-feeds/infrastructure/models/ListingSource', () => ({
   __esModule: true,
   default: {
     findOne: (...a: unknown[]) => ({ select: () => mockSourceFindOne(...a) }),
@@ -56,8 +56,8 @@ jest.mock('../sockets/propertySocket', () => ({
 }));
 jest.mock('../middleware/cache', () => ({ invalidateCache: jest.fn(async () => undefined) }));
 
-import { acceptDraft, getDraft, linkPublishedDraft, queueForReview } from '../services/importReviewService';
-import { hashReviewFields } from '../services/importReviewFields';
+import { acceptDraft, getDraft, linkPublishedDraft, queueForReview } from '../modules/property-feeds/application/importReviewService';
+import { hashReviewFields } from '../modules/property-feeds/domain/importReviewFields';
 
 const userId = new Types.ObjectId();
 const source = { _id: new Types.ObjectId(), slug: 'user-feed', userId } as never;

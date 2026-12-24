@@ -9,7 +9,7 @@ import PaymentRecord from '../models/PaymentRecord';
 import SubscriptionEvent from '../models/SubscriptionEvent';
 import { processSubscriptionPayment } from '../services/subscriptionPaymentService';
 import { paymentProviderFactory } from '../services/paymentProviderFactory';
-import emailService from '../services/emailService';
+import { emailService } from '../modules/notifications';
 import { paymentLogger } from '../infrastructure/logging/logger';
 
 // Stripe is not used - Paddle and PaySera are the active payment providers

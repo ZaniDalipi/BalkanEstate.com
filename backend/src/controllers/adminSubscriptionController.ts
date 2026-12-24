@@ -18,7 +18,7 @@ import { invalidateCache } from '../middleware/cache';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { escapeRegex } from '../shared/utils/escapeRegex';
 import { PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
-import { createNotificationWithPush } from '../services/engagementService';
+import { createNotificationWithPush } from '../modules/notifications';
 
 /**
  * @desc    Get all subscriptions with pagination and filters

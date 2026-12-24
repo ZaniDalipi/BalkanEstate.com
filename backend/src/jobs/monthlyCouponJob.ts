@@ -1,5 +1,5 @@
 import { processMonthlyCouponRefresh } from '../services/monthlyCouponService';
-import { sendMonthlyCouponEmail } from '../services/emailService';
+import { sendMonthlyCouponEmail } from '../modules/notifications';
 import { cronLogger } from '../infrastructure/logging/logger';
 
 /**

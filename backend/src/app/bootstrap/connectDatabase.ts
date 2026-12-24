@@ -1,8 +1,7 @@
 import connectDB from '../../infrastructure/database/database';
 import { runScoreBackfill } from '../../jobs/scoreBackfillJob';
-import { removeDuplicateCities } from '../../services/cityDuplicateCleanup';
-import { ensureAllFeaturedCitiesExist } from '../../services/cityMarketDataService';
-import { startAutoMediaMigration } from '../../modules/media';
+import { removeDuplicateCities, ensureAllFeaturedCitiesExist } from '../../modules/market/module';
+import { startAutoMediaMigration } from '../../modules/media/module';
 import { initializeDatabase } from './initDatabase';
 import { serverLogger } from '../../infrastructure/logging/logger';
 

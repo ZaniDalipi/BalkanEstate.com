@@ -8,8 +8,7 @@ import { getSocketInstance } from '../infrastructure/realtime/socketInstance';
 import { agencyLogger } from '../infrastructure/logging/logger';
 import { getObjectIdParam } from '../shared/utils/validateParams';
 import { syncAgentAttributesToAgency } from '../services/agencyAttributeSyncService';
-import { createNotificationWithPush } from '../services/engagementService';
-import { sendAgentJoinedAgencyEmail, sendAgencyNewMemberEmail } from '../services/emailService';
+import { createNotificationWithPush, sendAgentJoinedAgencyEmail, sendAgencyNewMemberEmail } from '../modules/notifications';
 
 // Create a join request
 export const createJoinRequest = async (req: Request, res: Response): Promise<void> => {

@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import {
   cleanupExpiredConversations,
   getExpirationStats,
-} from '../services/conversationCleanupService';
+} from '../modules/messaging/application/conversationCleanupService';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('CleanupConversations');

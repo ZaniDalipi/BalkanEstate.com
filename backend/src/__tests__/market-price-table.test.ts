@@ -13,9 +13,9 @@ import {
   priceFigures,
   priceTableCsv,
   type PriceRow,
-} from '../services/marketPages/marketPriceTable';
-import { clearPriceTableCache } from '../services/marketPages/marketPriceService';
-import { getPriceTableController, getPriceTableCsvController } from '../controllers/marketPageController';
+} from '../modules/market/domain/marketPriceTable';
+import { clearPriceTableCache } from '../modules/market/application/marketPriceService';
+import { getPriceTableController, getPriceTableCsvController } from '../modules/market/presentation/marketPageController';
 
 const row = (overrides: Partial<PriceRow> = {}): PriceRow => ({
   deal: 'sale',

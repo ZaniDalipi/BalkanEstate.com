@@ -18,8 +18,8 @@ dotenv.config();
 
 // Import after dotenv
 import Property from '../models/Property';
-import Notification from '../models/Notification';
-import { checkViewMilestone } from '../services/engagementService';
+import Notification from '../modules/notifications/infrastructure/models/Notification';
+import { checkViewMilestone } from '../modules/notifications/application/engagementService';
 import { scriptLogger } from '../infrastructure/logging/logger';
 
 const log = scriptLogger.child('TestEngagement');

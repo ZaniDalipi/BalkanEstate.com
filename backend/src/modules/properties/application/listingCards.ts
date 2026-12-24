@@ -1,5 +1,5 @@
 import { attachAgencyLogos } from '../../../services/propertyListing/propertyListQuery';
-import { nextOpenHouseByProperty } from '../../../services/openHouse/openHouseService';
+import { nextOpenHouseByProperty } from '../../visits';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
 import { sanitizeProperty } from '../../../utils/responseSanitizer';
 

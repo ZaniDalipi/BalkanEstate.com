@@ -1,4 +1,4 @@
-import { pagesToRead } from '../../services/listingAdapters/pagesToRead';
+import { pagesToRead } from '../../modules/property-feeds/infrastructure/adapters/pagesToRead';
 
 describe('pagesToRead', () => {
   it('counts every candidate page when there is no limit', () => {
