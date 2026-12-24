@@ -71,6 +71,26 @@ export const mongoSanitization = (req: Request, _res: Response, next: NextFuncti
   next();
 };
 
+/** Renames every `$…` key at any depth; values, `$` signs included, stay as they are. */
+const renameOperatorKeys = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(renameOperatorKeys);
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, item]) => [key.startsWith('$') ? `_${key.slice(1)}` : key, renameOperatorKeys(item)]),
+  );
+};
+
+/**
+ * Keeps MongoDB operators out of a request body: `{ "email": { "$gt": "" } }`
+ * must not reach a query. Runs after the body parsers, because before them
+ * there is no body yet (`mongoSanitization` runs that early and so only ever
+ * sees the query). Only keys are changed: a password may well contain `$a`.
+ */
+export const bodyOperatorSanitizer = (req: Request, _res: Response, next: NextFunction): void => {
+  if (req.body && typeof req.body === 'object') req.body = renameOperatorKeys(req.body);
+  next();
+};
+
 /**
  * XSS Sanitization middleware
  * Sanitizes user input to prevent XSS attacks

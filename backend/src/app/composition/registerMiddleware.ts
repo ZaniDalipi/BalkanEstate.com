@@ -7,7 +7,7 @@ import { setupSentry } from '../../infrastructure/monitoring/sentry';
 import { apiCache } from '../../middleware/cache';
 import { csrfCookie, csrfValidation } from '../../middleware/csrf';
 import { encryptResponse } from '../../middleware/encryptResponse';
-import { applySecurityMiddleware, generalRateLimiter, getCorsConfig, xssSanitizer } from '../../middleware/security';
+import { applySecurityMiddleware, bodyOperatorSanitizer, generalRateLimiter, getCorsConfig, xssSanitizer } from '../../middleware/security';
 import { healthHandler } from './health';
 
 /** Middleware every request passes through, whatever its path. */
@@ -27,6 +27,7 @@ export const registerGlobalMiddleware = (app: Application): void => {
   // Body parser & cookie parser
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+  app.use(bodyOperatorSanitizer);
   app.use(cookieParser());
 
   if (process.env.NODE_ENV === 'development') {

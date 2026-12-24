@@ -13,6 +13,6 @@ export {
   uploadRateLimiter,
   roomStyleCooldownLimiter,
 } from './security/rateLimiters';
-export { hppProtection, mongoSanitization, xssSanitizer } from './security/requestSanitizers';
+export { bodyOperatorSanitizer, hppProtection, mongoSanitization, xssSanitizer } from './security/requestSanitizers';
 export { cspNonceMiddleware, helmetConfig, enforceHttps } from './security/securityHeaders';
 export { validateEnvironment } from './security/validateEnvironment';

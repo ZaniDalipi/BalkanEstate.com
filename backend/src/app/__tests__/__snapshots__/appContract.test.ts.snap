@@ -43,6 +43,7 @@ exports[`application contract keeps every endpoint, its middleware and their ord
   "USE /: securityLogger",
   "USE /: jsonParser",
   "USE /: urlencodedParser",
+  "USE /: bodyOperatorSanitizer",
   "USE /: cookieParser",
   "USE /: compression",
   "USE /: encryptResponse",
