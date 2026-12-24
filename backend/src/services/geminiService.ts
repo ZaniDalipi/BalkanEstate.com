@@ -321,14 +321,18 @@ const generateRestyleImage = async (
 ) => {
   let lastError: unknown;
   for (const model of RESTYLE_IMAGE_MODELS) {
-    const call = (ratio: string | undefined) =>
-      retryWithBackoff(() =>
+    const call = async (ratio: string | undefined) => {
+      const answer = await retryWithBackoff(() =>
         getAI().models.generateContent({
           model,
           contents: { parts: [{ text: prompt }, { inlineData: { data: imageBase64, mimeType } }] },
           ...(ratio ? { config: { imageConfig: { aspectRatio: ratio } } } : {}),
         })
       );
+      // Debug lines are printed in development only.
+      apiLogger.debug(`🎨 Reimagine: used GEMINI (${model})`);
+      return answer;
+    };
     try {
       try {
         return await call(aspectRatio);

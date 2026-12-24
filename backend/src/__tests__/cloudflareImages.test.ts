@@ -3,7 +3,7 @@ process.env.SKIP_TEST_DB = 'true';
 
 import sharp from 'sharp';
 import { getRoomStyle, ROOM_STYLES, EXTERIOR_STYLES } from '../data/roomStyles';
-import { cloudflareOutputSize, cloudflarePrompt, isCloudflareImagesConfigured } from '../services/roomStyler/cloudflareImages';
+import { cloudflareOutputSize, cloudflarePrompt, isCloudflareImagesConfigured, roomStylerProvider } from '../services/roomStyler/cloudflareImages';
 import { restyleRoomImage, RestyleError } from '../services/geminiService';
 
 const picture = (width: number, height: number) =>
@@ -30,6 +30,7 @@ const restyle = async () => {
 };
 
 it('sends the photo below 512px and returns the picture in the proportions of the photo', async () => {
+  const debug = jest.spyOn(console, 'debug').mockImplementation();
   mockFetch.mockResolvedValue(answer(200, { result: { image: (await picture(1248, 832)).toString('base64') } }));
   const result = await restyle();
 
@@ -39,6 +40,9 @@ it('sends the photo below 512px and returns the picture in the proportions of th
   const sent = await sharp(Buffer.from(await (body.get('input_image_0') as Blob).arrayBuffer())).metadata();
   expect([sent.width, sent.height]).toEqual([511, 340]);
   expect(body.get('prompt')).toContain('Scandinavian');
+
+  expect(debug).toHaveBeenCalledWith(expect.stringContaining('used CLOUDFLARE (@cf/black-forest-labs/flux-2-klein-4b)'));
+  debug.mockRestore();
 
   const made = await sharp(Buffer.from(result.imageBase64, 'base64')).metadata();
   expect(made.width! / made.height!).toBeCloseTo(1600 / 1067, 2);
@@ -75,6 +79,14 @@ it('has a short prompt for every style', () => {
     expect(text.split(' ').length).toBeLessThan(200);
   }
 });
+
+it.each([['cloudflare', 'cloudflare'], [' Cloudflare ', 'cloudflare'], ['cloudfare', 'gemini'], ['', 'gemini']])(
+  'ROOM_STYLER_PROVIDER=%p means %s',
+  (value, provider) => {
+    process.env.ROOM_STYLER_PROVIDER = value;
+    expect(roomStylerProvider()).toBe(provider);
+  },
+);
 
 it('needs a token', () => {
   expect(isCloudflareImagesConfigured()).toBe(true);

@@ -32,6 +32,9 @@ const accountId = (): string | undefined =>
 export const usesCloudflareImages = (): boolean =>
   process.env.ROOM_STYLER_PROVIDER?.trim().toLowerCase() === 'cloudflare';
 
+/** Who makes the pictures. */
+export const roomStylerProvider = (): 'cloudflare' | 'gemini' => (usesCloudflareImages() ? 'cloudflare' : 'gemini');
+
 export const isCloudflareImagesConfigured = (): boolean => !!accountId() && !!process.env.CLOUDFLARE_AI_TOKEN;
 
 /** About a megapixel in the photo's own proportions, in steps the model can draw. */
@@ -110,5 +113,7 @@ export const generateCloudflareRestyle = async ({ photo, ...style }: CloudflareR
     throw unavailable(reasonFor(response.status));
   }
   if (!body?.result?.image) throw new RestyleError('no_image', NO_IMAGE_MESSAGE);
+  // Debug lines are printed in development only.
+  apiLogger.debug(`🎨 Reimagine: used CLOUDFLARE (${model})`);
   return Buffer.from(body.result.image, 'base64');
 };

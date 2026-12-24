@@ -11,6 +11,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import sharp from 'sharp';
 import { restyleRoomImage } from '../services/geminiService';
+import { roomStylerProvider } from '../services/roomStyler/cloudflareImages';
 import { getRoomStyle, ROOM_STYLES, EXTERIOR_STYLES } from '../data/roomStyles';
 
 const main = async (): Promise<void> => {
@@ -21,7 +22,7 @@ const main = async (): Promise<void> => {
     process.exitCode = 1;
     return;
   }
-  const provider = process.env.ROOM_STYLER_PROVIDER || 'gemini';
+  const provider = roomStylerProvider();
 
   for (const photo of photos) {
     // The same size the site sends.
