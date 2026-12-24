@@ -28,7 +28,7 @@ import {
   type DevelopmentRole,
   type UnitAvailability,
 } from '../domain/developments';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { AuthorizationError } from './developmentListingService';
 import { recordDevelopmentAudit } from './developmentAudit';
 import { applyAvailabilityTransition, createBuilding, sanitizeFeatures } from './developmentInventoryService';

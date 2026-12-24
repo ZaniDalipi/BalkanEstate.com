@@ -8,7 +8,7 @@
  */
 import crypto from 'crypto';
 import { RESIDENCE_PRODUCTS } from '../../domain/residenceBilling';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 
 export const RESIDENCE_CODE_KINDS = ['pass', 'extra_building'] as const;
 export type ResidenceCodeKind = (typeof RESIDENCE_CODE_KINDS)[number];

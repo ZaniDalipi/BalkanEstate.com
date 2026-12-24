@@ -230,7 +230,7 @@ villa destination (`VillaDestination`, the villas corridor). Each had its own
 upload, so the same photo of Tirana was being sourced and stored three times,
 and none of them was what Explore Cities actually drew.
 
-`backend/src/services/cityPhotoService.ts` resolves them in one documented
+`backend/src/modules/market/application/cityPhotoService.ts` resolves them in one documented
 order, keyed on a normalised (city, country) pair — `placeKey` is NFD,
 accent-stripped, lowercased and punctuation-collapsed, so "Prishtinë",
 "PRISHTINA " and "prishtina" are one place:
@@ -382,7 +382,7 @@ Key decisions:
 ### Official price sources
 
 Every "Source" link next to a city or country price comes from one registry,
-`backend/src/config/officialPriceSources.ts` (`citedSourceUrl(country)`): the
+`backend/src/modules/market/domain/officialPriceSources.ts` (`citedSourceUrl(country)`): the
 FRED copy of the BIS series where the BIS publishes one, otherwise the
 statistics office's own property/dwelling price page. The valuation page's
 list (`src/features/valuation/data/officialMarketData.ts`) uses the same pages.
@@ -916,7 +916,7 @@ Buyer:  PropertyGallery mini-plan ⇄ FloorPlanViewerModal
 ```
 
 - **Storage** — the spot lives on the image itself (`images[].floorplanSpot`,
-  a validated sub-schema in `backend/src/models/Property.ts`), so it travels
+  a validated sub-schema in `backend/src/modules/properties/infrastructure/models/Property.ts`), so it travels
   with the photo through reorder, delete and edit round-trips. On create,
   `organizeListingMedia` returns images 1:1 in order, and spots are carried
   across by index.
@@ -987,7 +987,7 @@ src/shared/property/construction.ts          ← read side (pure, no imports)
         ├── ListingFormHelpers.validateListing   ← form-submit boundary
         ├── apiService / propertyApi transformers ← API ingestion boundary
         ├── PropertyCard badge · PropertyInfo details row
-        └── backend/src/utils/constructionStatus.ts (mirror) → Property pre('validate')
+        └── backend/src/modules/properties/domain/constructionStatus.ts (mirror) → Property pre('validate')
 ```
 
 Key decisions:
@@ -1023,7 +1023,7 @@ Key decisions:
   or unusable. Falling back to 'ready' there would quietly republish an
   unfinished building as a finished one — the opposite of what the flag is
   for.
-- **The server is the last word.** `backend/src/utils/constructionStatus.ts` is
+- **The server is the last word.** `backend/src/modules/properties/domain/constructionStatus.ts` is
   a deliberate mirror rather than a shared import (the backend compiles from
   its own `rootDir`, and the importer and other API clients never run the
   client's copy). `Property.pre('validate')` applies it on every write path —
@@ -1059,7 +1059,7 @@ src/shared/property/area.ts                  ← the rule (pure)
         ├── apiService / propertyApi transformers ← API ingestion boundary
         ├── PropertyInfo · PropertyCard · HighlightedPropertyCard · glass-cards
         ├── map popups · MapPropertyMarker     (raw rows: cannot trust `sqft`)
-        ├── backend/src/config/propertyArea.ts (mirror) → Property pre('validate')
+        ├── backend/src/shared/listing/propertyArea.ts (mirror) → Property pre('validate')
         └── scripts/backfillPropertyAreas.ts   one-off, to make the stored field agree
 ```
 
@@ -1393,7 +1393,7 @@ Area prices section → ZoneDynamicsCard (shares useAreaPrices — no extra requ
 Shared pieces: `InsightCard` (frame, icon, title, ⓘ), `InsightStatus` (no data
 / failure with `role="alert"` and *Try again*), `InfoPopover` (the ⓘ: Esc via
 `useEscapeLayer`, click outside, slides back on screen), `BandBadge`;
-`backend/src/utils/promiseCache.ts` (TTL cache that shares in-flight calls and
+`backend/src/shared/utils/promiseCache.ts` (TTL cache that shares in-flight calls and
 never caches a failure) and `utils/coordinates.ts` (`hasUsableLocation`).
 
 | Answer | Card shows |
@@ -2063,7 +2063,7 @@ behaves exactly as before (no empty boxes, no badges, nothing extra sent).
 | What | Time windows anyone may drop by; visitors RSVP | Information only — date, online or in person, place or link, starting price, deposit note. Bidding happens elsewhere (bank, notary, auction house) |
 | Stored in | `OpenHouse` collection (with `rsvps[]`) | `Property.auction` subdocument |
 | Set by the owner | Listing form (new listings; a live edited listing gets the live manager) and My Listings → "Open house" | Listing form "Selling at auction" (new and edited listings) and My Listings → "Auction" (`PUT /properties/:id` with only `{ auction }`); `null` removes it |
-| Rules | `backend/src/services/openHouse/openHouseRules.ts` | `backend/src/services/auction/auctionRules.ts` |
+| Rules | `backend/src/modules/visits/domain/openHouseRules.ts` | `backend/src/modules/visits/domain/auctionRules.ts` |
 | Client mirror | `features/open-houses/utils/openHouseDraft.ts` | `features/auctions/utils/auctionDraft.ts` |
 
 ```
@@ -2126,7 +2126,7 @@ GET /api/properties
   `ClockTimeField` in feature forms and `ClockTimeInput` where a form has its
   own styling (listing form: check-in/out, viewing hours). Counts and prices are
   digits only (`digitsOnly`). The drafts and the server still check everything.
-- **Listing clock times on the server.** `backend/src/utils/clockTime.ts`:
+- **Listing clock times on the server.** `backend/src/shared/utils/clockTime.ts`:
   `checkInTime`, `checkOutTime` and `visitAvailability.startTime/endTime` must be
   real times (end after start), `slotDurationMinutes` 10–240 and `days` 0–6
   (Mongoose validators → 400 with the field). `viewingSlots()` returns no slots
@@ -2140,7 +2140,7 @@ GET /api/properties
 - **Privacy.** Visitors never see who else is coming; a guest cancels only their
   own sign-up (by its id); only http(s) auction links are rendered.
 - **Auction links** get `https://` filled in when typed without it (`withHttps`,
-  client and `backend/src/utils/withHttps.ts`); the home page's auction row shows
+  client and `backend/src/shared/utils/withHttps.ts`); the home page's auction row shows
   each card's link under it.
 - **Telling sellers.** `listing-events/announcement/EventsAnnouncementDialog`
   (mounted once in `App.tsx`) opens when a signed-in user with listings

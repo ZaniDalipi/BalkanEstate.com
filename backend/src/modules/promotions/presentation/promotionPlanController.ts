@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import PromotionPlan from '../infrastructure/models/PromotionPlan';
 import { promotionLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 
 // Get all promotion plans (public)

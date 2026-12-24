@@ -15,7 +15,7 @@ import { cleanAddressString } from '../domain/feedFields/address';
 import { amenityNames, categorizeAmenities } from '../domain/feedFields/amenities';
 import { mapCondition, mapEnergyRating, mapFurnishing, mapHeatingType, mapOrientation, mapViewType } from '../domain/feedFields/homeDetails';
 import { mapListingType, resolvePropertyType } from '../domain/feedFields/listingKind';
-import { collectImageUrls, extractMappedFields } from '../domain/feedFields/mapFields';
+import { collectImageUrls, extractMappedFields } from './mapFields';
 import { extractBathsFromText, extractBedsFromText, extractSqftFromText, parseFloatLoose, parseInt0 } from '../domain/feedFields/numbersFromText';
 import { extractPriceFromText, parsePrice } from '../domain/feedFields/price';
 import { EXTERNAL_SELLER_EMAIL, getExternalSellerId } from './externalSeller';

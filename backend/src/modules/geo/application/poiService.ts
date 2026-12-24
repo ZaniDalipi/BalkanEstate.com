@@ -6,7 +6,7 @@
  */
 
 import { createPromiseCache } from '../../../shared/utils/promiseCache';
-import type { TileId } from './surroundings/tileMath';
+import type { TileId } from '../domain/tileMath';
 import { featuresInTile, TilesUnavailableError } from './surroundings/vectorTileClient';
 import { tileFeaturesToPois, type Poi } from '../domain/poiTile';
 

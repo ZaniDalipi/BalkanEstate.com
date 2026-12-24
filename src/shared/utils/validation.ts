@@ -1146,7 +1146,7 @@ export function digitsOnly(value: string, maxDigits: number): string {
  * A typed web address with its scheme filled in: "bank.com/a" →
  * "https://bank.com/a". http(s) is kept; another scheme ("javascript:") is
  * returned as it is so an http(s) check refuses it. Mirrors
- * backend/src/utils/withHttps.ts.
+ * backend/src/shared/utils/withHttps.ts.
  */
 export function withHttps(raw: string): string {
   const v = (raw ?? '').trim();

@@ -21,10 +21,10 @@ import { detectFromJsonSample } from '../../modules/property-feeds/application/d
 import { detectFeedForUrl } from '../../modules/property-feeds/application/listingDetectorService';
 import { getAdapter } from '../../modules/property-feeds/infrastructure/adapters';
 import { explicitListingType, resolvePropertyType } from '../../modules/property-feeds/domain/feedFields/listingKind';
-import { collectImageUrls, extractMappedFields } from '../../modules/property-feeds/domain/feedFields/mapFields';
+import { collectImageUrls, extractMappedFields } from '../../modules/property-feeds/application/mapFields';
 import { parsePriceAmount } from '../../modules/property-feeds/domain/feedFields/price';
 import { resolveLocation } from '../../modules/property-feeds/domain/attributes/resolveLocation';
-import { feedCoverage } from '../../modules/property-feeds/domain/attributes/feedCoverage';
+import { feedCoverage } from '../../modules/property-feeds/application/feedCoverage';
 import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 const TEMPLATES = join(__dirname, '../../../../src/features/listing-sources/presentation/feedTemplate');

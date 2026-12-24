@@ -4,7 +4,7 @@ export type PoiCategory =
   | 'transport' | 'education' | 'health' | 'shopping' | 'park'
   | 'dining' | 'culture' | 'worship' | 'sport' | 'services';
 
-/** A place of interest as the backend returns it (see backend/src/services/pois/poiTile.ts). */
+/** A place of interest as the backend returns it (see backend/src/modules/geo/domain/poiTile.ts). */
 export interface Poi {
   id: string;
   name: string;

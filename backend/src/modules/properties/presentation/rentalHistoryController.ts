@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import Property from '../infrastructure/models/Property';
 import { IUser } from '../../users/models';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 
 // @desc    Add a rental history entry manually

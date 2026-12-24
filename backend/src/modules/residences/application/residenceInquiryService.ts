@@ -6,7 +6,7 @@
  */
 import mongoose from 'mongoose';
 import { createLogger } from '../../../infrastructure/logging/logger';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { loadPublishedDevelopment } from './developmentPublicService';
 import { InquiriesDisabledError, deliverDevelopmentInquiry, validateUnitInquiry } from './unitInquiryService';
 

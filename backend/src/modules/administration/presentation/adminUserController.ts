@@ -4,7 +4,7 @@ import { User } from '../../users/models';
 import { Agent } from '../../agencies/models';
 import { Property } from '../../properties/models';
 import { adminLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { archiveDeletedListings, archiveThumbnailPublicId } from '../../properties';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';

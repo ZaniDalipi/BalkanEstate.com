@@ -11,7 +11,7 @@ export {
   PROPERTY_LIST_PROJECTION,
   PROPERTY_LIST_SELLER_FIELDS,
   attachAgencyLogos,
-} from './application/propertyListQuery';
+} from './infrastructure/propertyListQuery';
 export { buildSearchFilter } from './application/searchFilter';
 export { basisFor, median, normalizePrice, roundMoney } from './domain/areaPricesService';
 export { COUNTRY_NAMES, countryNameOf, countryNamedBy } from './domain/countryMatch';

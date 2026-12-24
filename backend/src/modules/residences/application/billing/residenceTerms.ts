@@ -2,7 +2,7 @@
  * The Residence Pass numbers admins can change in the pricing screen:
  * buildings included per residence and the pass length (Residence Pass
  * product), and free residences per subscription year (agency plan). Falls
- * back to config/residenceBilling.ts when a product or field is missing.
+ * back to modules/residences/domain/residenceBilling.ts when a product or field is missing.
  * Cached briefly; a product update clears the cache.
  */
 import { Product } from '../../../billing/models';

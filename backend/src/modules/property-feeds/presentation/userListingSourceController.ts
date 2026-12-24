@@ -14,7 +14,7 @@ import { resumeStateOf } from '../domain/resumeState';
 import { type DetectResult } from '../application/detection/feedFetch';
 import { detectFromJsonSample } from '../application/detection/jsonDetection';
 import { detectFeedForUrl, detectFeedForUrlWithAuth } from '../application/listingDetectorService';
-import { feedCoverage } from '../domain/attributes/feedCoverage';
+import { feedCoverage } from '../application/feedCoverage';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 import { parseListingLimit } from '../domain/listingFetchLimit';
 import { feedConfigOrRespond } from './feedConfigValidation';

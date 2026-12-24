@@ -7,7 +7,8 @@ import DevelopmentAuditLog from '../infrastructure/models/DevelopmentAuditLog';
 import { IUser } from '../../users/models';
 import { createLogger } from '../../../infrastructure/logging/logger';
 import { withOptionalTransaction } from '../../../infrastructure/database/withOptionalTransaction';
-import { recomputeDevelopmentStats, ValidationError } from './developmentService';
+import { recomputeDevelopmentStats } from './developmentService';
+import { ValidationError } from '../domain/errors';
 
 const log = createLogger('DevelopmentListingService');
 

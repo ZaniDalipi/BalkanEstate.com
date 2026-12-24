@@ -15,15 +15,15 @@ import {
   type StoredImage,
 } from '../infrastructure/r2MediaStore';
 import { listingMediaFolder, isDraftListingKey, type MediaKeyContext } from '../domain/mediaKeys';
-import { resolveMediaNames } from './mediaNames';
+import { resolveMediaNames } from '../infrastructure/mediaNames';
 import { MAX_INPUT_PIXELS, type MasterOptions } from '../infrastructure/imageVariants';
 
 /**
  * Media service — every image upload and delete in the app goes through here.
  *
- * Photos live in Cloudflare R2 (config/r2.ts). Each one is stored once with
- * all its display sizes pre-generated (config/mediaVariants.ts) and indexed
- * in MongoDB (models/MediaAsset.ts), which is what deletes and cleanup query.
+ * Photos live in Cloudflare R2 (infrastructure/storage/r2.ts). Each one is stored once with
+ * all its display sizes pre-generated (shared/media/mediaVariants.ts) and indexed
+ * in MongoDB (modules/media/infrastructure/models/MediaAsset.ts), which is what deletes and cleanup query.
  * See docs/MEDIA_STORAGE.md for the layout.
  */
 

@@ -1,4 +1,4 @@
-import { attachAgencyLogos } from './propertyListQuery';
+import { attachAgencyLogos } from '../infrastructure/propertyListQuery';
 import { nextOpenHouseByProperty } from '../../visits';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
 import { sanitizeProperty } from '../domain/responseSanitizer';

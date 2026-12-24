@@ -6,7 +6,7 @@ import { uploadImage, deleteImage, isMediaStorageConfigured } from '../../../med
 import { SCENE_TARGET_TYPES, SCENE_VIEW_KEY_PATTERN, DEFAULT_SCENE_VIEW_KEY, roleHasPermission, type SceneTargetType } from '../../domain/developments';
 import { recordDevelopmentAudit } from '../developmentAudit';
 import { requireObjectId, requireRefInDevelopment } from '../developmentRefs';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { AuthorizationError, NotFoundError } from '../developmentListingService';
 import { type Id, type SceneActor, isBlank, isSceneTarget, log, parseSortOrder, parseViewDirection, parseViewName } from './sceneShared';
 

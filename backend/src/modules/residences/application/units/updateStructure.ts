@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import DevelopmentBuilding, { IDevelopmentBuilding } from '../../infrastructure/models/DevelopmentBuilding';
 import DevelopmentFloor, { IDevelopmentFloor } from '../../infrastructure/models/DevelopmentFloor';
 import { FLOOR_KINDS } from '../../domain/developments';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { NotFoundError } from '../developmentListingService';
 import { requireRefInDevelopment } from '../developmentRefs';
 import { recordDevelopmentAudit, diffFields } from '../developmentAudit';

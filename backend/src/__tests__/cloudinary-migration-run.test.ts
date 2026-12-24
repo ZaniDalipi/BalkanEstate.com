@@ -54,7 +54,9 @@ process.env.CLOUDINARY_API_SECRET = 's';
 
 import mongoose from 'mongoose';
 import MediaAsset from '../modules/media/infrastructure/models/MediaAsset';
-import { runMigration, cloudinaryApiDownloadUrl } from '../scripts/migrateCloudinaryToR2';
+import { runMigration, cloudinaryApiDownloadUrl } from '../modules/media/application/cloudinaryToR2';
+// Registers every model with image references, as the CLI does.
+import '../scripts/migrateCloudinaryToR2';
 import { migratedPhotoId } from '../modules/media/application/cloudinaryMigration';
 
 const CLD = 'https://res.cloudinary.com/demo/image/upload';

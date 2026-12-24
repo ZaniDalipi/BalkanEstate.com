@@ -1,6 +1,6 @@
 /**
  * Feed imports file listings under the cities of the app's catalogue, read
- * from a copy the backend keeps (backend/src/data/placeCatalog.json). If this
+ * from a copy the backend keeps (backend/src/shared/places/placeCatalog.json). If this
  * fails, the frontend lists changed: run `npm run sync:places`.
  */
 import { describe, it, expect } from 'vitest';

@@ -6,7 +6,7 @@ import SalesHistory from '../infrastructure/models/SalesHistory';
 import { updateSoldStats } from '../../users';
 import ArchivedListing from '../infrastructure/models/ArchivedListing';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { renewListing, RENEW_COOLDOWN_HOURS } from '../application/listingQuickActionsService';
 

@@ -40,7 +40,7 @@ import { createMockUser, getAuthToken } from './setup';
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date('2026-09-02T09:00:00.000Z');
 const daysAgo = (days: number) => new Date(NOW.getTime() - days * MS_PER_DAY);
-/** Older than the digest's default 45-day lookback (config/cityMarketDigest.ts). */
+/** Older than the digest's default 45-day lookback (modules/market/domain/cityMarketDigest.ts). */
 const BASELINE_DAYS_AGO = 60;
 
 const marketRow = (overrides: Record<string, unknown> = {}) =>

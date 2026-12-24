@@ -55,7 +55,7 @@ export function completeTime(value: string): string {
 
 /**
  * Viewing slots from `startTime` to `endTime`, `durationMinutes` apart.
- * Mirrors backend/src/utils/clockTime.ts: bad input gives no slots, never an
+ * Mirrors backend/src/shared/utils/clockTime.ts: bad input gives no slots, never an
  * endless loop (a 0-minute slot used to freeze the page).
  */
 export function viewingSlots(startTime: string, endTime: string, durationMinutes: number): string[] {

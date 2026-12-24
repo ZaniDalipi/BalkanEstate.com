@@ -16,18 +16,18 @@
  *
  * Add a module to MODULES when it gets its layers (Tier B, see
  * docs/architecture/FEATURE_MODULE_GUIDE.md); Tier A modules are found automatically.
+ * The backend has its own rules in scripts/boundaries/backend.mjs, with the exceptions
+ * that still exist in backend-exceptions.json (after fixing one, renew the list with
+ * --write-backend-exceptions; never to let a new one in).
  * Exit code 1 when any rule is broken.
  */
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+import { readdirSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { checkBackend } from './boundaries/backend.mjs';
+import { ROOT, cyclesOf, importsOf, isTestFile, packageName, rel, resolveFile, stripExt, walk } from './boundaries/files.mjs';
 
 /** Folders the whole repo scans for imports of a module. */
-const SCAN = ['src', 'components', 'context', 'hooks', 'services', 'utils', 'config', 'constants', 'constants.ts', 'types.ts', 'App.tsx', 'index.tsx', 'backend/src', 'functions', 'scripts'];
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'coverage']);
-const EXTS = ['.ts', '.tsx', '.js', '.mjs', '.jsx'];
+const SCAN = ['src', 'components', 'context', 'hooks', 'services', 'utils', 'config', 'constants', 'constants.ts', 'types.ts', 'App.tsx', 'index.tsx', 'functions', 'scripts'];
 
 const LEGACY_ROOTS = ['components', 'context', 'hooks', 'services', 'utils', 'config', 'constants', 'constants.ts', 'types.ts'];
 
@@ -132,29 +132,6 @@ const MODULES = [
   frontendFeature('auth'),
   frontendFeature('admin'),
   frontendFeature('home'),
-  {
-    name: 'backend module: content',
-    root: 'backend/src/modules/content',
-    publicEntry: p => p === 'index.ts',
-    layers: {
-      // Pure rules: no imports outside the domain, no packages.
-      domain: { mayImport: ['domain'], packages: [] },
-      application: {
-        mayImport: ['domain', 'application', 'infrastructure'], packages: [],
-        external: ['backend/src/shared', 'backend/src/utils/logger'],
-      },
-      infrastructure: {
-        mayImport: ['domain', 'infrastructure'], packages: ['axios'],
-        external: ['backend/src/models', 'backend/src/utils', 'backend/src/services/mediaService'],
-      },
-      presentation: {
-        mayImport: ['domain', 'application', 'presentation'], packages: ['express', 'multer'],
-        external: ['backend/src/shared', 'backend/src/middleware'],
-      },
-      __tests__: { mayImport: '*', packages: '*', external: '*' },
-    },
-    legacyAllowed: {},
-  },
 ];
 
 /** A frontend feature's public entries: its index.ts and lazy page/component entries. */
@@ -169,40 +146,9 @@ for (const f of readdirSync(join(ROOT, 'src/features'))) {
 for (const m of MODULES) if (!m.publicEntry) m.publicEntry = FEATURE_ENTRY;
 
 /** Importers exempt from the public-API rule (see the header). */
-const isTestFile = r => /\.(test|spec)\.[jt]sx?$/.test(r) || /(^|\/)(tests?|__tests__|e2e)\//.test(r) || r.startsWith('src/tests/');
 const exemptImporter = r => isTestFile(r) || r.startsWith('functions/') || r.startsWith('scripts/');
 
-// ── File walking and import parsing ──────────────────────────────────────────
-
-const walk = (p, out = []) => {
-  const abs = join(ROOT, p);
-  if (!existsSync(abs)) return out;
-  if (statSync(abs).isFile()) {
-    if (EXTS.some(e => abs.endsWith(e)) && !abs.endsWith('.d.ts')) out.push(abs);
-    return out;
-  }
-  for (const entry of readdirSync(abs)) {
-    if (SKIP_DIRS.has(entry)) continue;
-    walk(join(p, entry), out);
-  }
-  return out;
-};
-
-const IMPORT_RE = /(?:import|export)\s+(?:type\s+)?(?:[^'"`;]*?\s+from\s+)?['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)|require\(\s*['"]([^'"]+)['"]\s*\)/g;
-
-const importsOf = file => {
-  const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-  const specs = [];
-  for (const m of text.matchAll(IMPORT_RE)) specs.push(m[1] || m[2] || m[3]);
-  return specs;
-};
-
-const resolveFile = base => {
-  for (const candidate of [base, ...EXTS.map(e => base + e), ...EXTS.map(e => join(base, 'index' + e))]) {
-    if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
-  }
-  return base;
-};
+// ── Import resolution ────────────────────────────────────────────────────────
 
 /** Absolute path an import points to, or null for packages. */
 const resolveSpec = (spec, fromFile) => {
@@ -217,10 +163,6 @@ const resolveSpec = (spec, fromFile) => {
   }
   return null;
 };
-
-const rel = abs => relative(ROOT, abs).split(sep).join('/');
-const packageName = spec => (spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]);
-const stripExt = p => p.replace(/\.(tsx?|mjs|jsx?)$/, '').replace(/\/index$/, '');
 
 // ── Checks ───────────────────────────────────────────────────────────────────
 
@@ -285,25 +227,12 @@ for (const mod of MODULES) {
     }
   }
 
-  // 3. Cycles inside the module (DFS with colours)
-  const state = new Map();
-  const stack = [];
-  const visit = node => {
-    state.set(node, 'open');
-    stack.push(node);
-    for (const next of graph.get(node) || []) {
-      if (state.get(next) === 'open') {
-        const cycle = stack.slice(stack.indexOf(next)).concat(next).map(rel);
-        problems.push(`[cycle] ${mod.name}: ${cycle.join(' → ')}`);
-      } else if (!state.has(next)) {
-        visit(next);
-      }
-    }
-    stack.pop();
-    state.set(node, 'done');
-  };
-  for (const node of graph.keys()) if (!state.has(node)) visit(node);
+  // 3. Cycles inside the module
+  for (const cycle of cyclesOf(graph)) problems.push(`[cycle] ${mod.name}: ${cycle.map(rel).join(' → ')}`);
 }
+
+const backend = checkBackend({ write: process.argv.includes('--write-backend-exceptions') });
+problems.push(...backend.problems);
 
 if (problems.length > 0) {
   console.error(`✖ ${problems.length} boundary problem(s):`);
@@ -311,4 +240,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 const layered = MODULES.filter(m => Object.keys(m.layers).length > 0);
-console.log(`✔ Boundaries OK: public API of ${MODULES.length} modules; layers, legacy imports and cycles of ${layered.map(m => m.name).join(', ')} (${allFiles.length} files scanned)`);
+console.log(`✔ Boundaries OK: public API of ${MODULES.length} modules; layers, legacy imports and cycles of ${layered.map(m => m.name).join(', ')} (${allFiles.length} files scanned); ${backend.summary}`);

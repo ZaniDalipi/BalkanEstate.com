@@ -15,7 +15,7 @@ import { VectorTile } from '@mapbox/vector-tile';
 import { createPromiseCache } from '../../../../shared/utils/promiseCache';
 import { describeHttpError } from '../../../../infrastructure/http/describeHttpError';
 import { apiLogger } from '../../../../infrastructure/logging/logger';
-import { tilesCovering, type TileId } from './tileMath';
+import { tilesCovering, type TileId } from '../../domain/tileMath';
 import { TILE_RADII, type TileFeature } from './tileSources';
 
 const DEFAULT_TILEJSON = 'https://tiles.openfreemap.org/planet';

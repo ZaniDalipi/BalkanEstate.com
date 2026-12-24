@@ -13,7 +13,7 @@ import { describe, it, expect } from 'vitest';
 import { stripAttributesForType, attributeEntries, statsForType } from '@/shared/property/typeAttributes';
 import { transformBackendProperty } from '@/src/features/properties/domain/propertyFromRecord';
 import { transformToBackendProperty } from '@/src/features/properties/domain/propertyToRecord';
-import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/modules/properties/presentation/propertyController';
+import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/modules/properties/domain/listingFields';
 import { normalizeTypeAttributes } from '@/backend/src/shared/listing/typeAttributes';
 import { sanitizeProperty } from '@/backend/src/modules/properties/domain/responseSanitizer';
 import type { Property } from '@/src/shared/types/models';

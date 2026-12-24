@@ -44,7 +44,7 @@ export interface CountryMarketReference {
 /**
  * Every benchmark below is EUR/m², reference year 2025. Source links point at
  * each statistics office's property / dwelling price page and were checked on
- * 2026-12-10 — the same pages as backend/src/config/officialPriceSources.ts.
+ * 2026-12-10 — the same pages as backend/src/modules/market/domain/officialPriceSources.ts.
  */
 export const COUNTRY_MARKET_REFERENCES: Record<string, CountryMarketReference> = {
   MK: {

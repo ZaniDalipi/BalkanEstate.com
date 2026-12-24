@@ -4,7 +4,7 @@ import Subscription from '../infrastructure/models/Subscription';
 import SubscriptionEvent from '../infrastructure/models/SubscriptionEvent';
 import { User } from '../../users/models';
 import { adminLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../domain/subscriptionConstants';
 

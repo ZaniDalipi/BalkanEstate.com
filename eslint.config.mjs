@@ -121,11 +121,34 @@ const CROSS_FEATURE_POLICIES = [
   },
 ];
 
+/** Backend folders held to the lint rules (older code in the other layers is not yet). */
+const BACKEND_LINTED = [
+  'backend/src/{app,shared,infrastructure}/**/*.ts',
+  'backend/src/server.ts',
+  'backend/src/modules/*/domain/**/*.ts',
+  'backend/src/modules/*/{index,module,models}.ts',
+];
+
+/** Files among them that still use `any`. Do not add to this list. */
+const BACKEND_LOOSE_TYPES = [
+  'backend/src/app/bootstrap/initDatabase.ts',
+  'backend/src/app/composition/registerErrorHandlers.ts',
+  'backend/src/infrastructure/audit/{ActivityLog,activityLogger}.ts',
+  'backend/src/infrastructure/cache/responseCache.ts',
+  'backend/src/infrastructure/database/database.ts',
+  'backend/src/infrastructure/monitoring/sentry.ts',
+  'backend/src/infrastructure/security/{fieldEncryption,payloadEncryption}.ts',
+  'backend/src/modules/analytics/domain/viewInsights.ts',
+  'backend/src/modules/market/domain/{cityShowcaseInput,villaDestinationInput}.ts',
+  'backend/src/modules/properties/domain/{highlightingUtils,responseSanitizer}.ts',
+  'backend/src/modules/saved-searches/domain/savedArea.ts',
+];
+
 /** Tests may reach into the feature they test (and mock other features' internals). */
 const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}', '**/tests/**', '**/__tests__/**'];
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', 'dist/**', 'dist-*/**', 'backend/**', 'functions/**', 'public/**', 'playwright-report/**', 'test-results/**'] },
+  { ignores: ['**/node_modules/**', 'dist/**', 'dist-*/**', 'backend/*', '!backend/src', 'backend/src/**/__tests__/**', 'functions/**', 'public/**', 'playwright-report/**', 'test-results/**'] },
 
   // Tier A, every feature: other features only through their public entries.
   {
@@ -219,5 +242,34 @@ export default tseslint.config(
     files: ['src/infrastructure/api/**/*.ts'],
     ignores: ['src/infrastructure/api/**/*.test.ts'],
     rules: { 'no-restricted-syntax': 'off' },
+  },
+
+  // Backend: the composition root, what modules share and the pure rules are
+  // linted. Who may import whom is checked by scripts/boundaries/backend.mjs.
+  {
+    files: BACKEND_LINTED,
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    linterOptions: { reportUnusedDisableDirectives: 'off' },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-require-imports': 'off',
+      // Text cleaning matches control characters and odd spaces on purpose.
+      'no-control-regex': 'off',
+      'no-irregular-whitespace': 'off',
+      'no-useless-escape': 'off',
+    },
+  },
+  { files: BACKEND_LOOSE_TYPES, rules: { '@typescript-eslint/no-explicit-any': 'off' } },
+
+  // A module's index.ts lists its exports.
+  {
+    files: ['backend/src/modules/*/{index,module}.ts'],
+    extends: [tseslint.configs.base],
+    rules: {
+      'no-restricted-syntax': ['error',
+        { selector: 'ExportAllDeclaration', message: 'index.ts and module.ts list their exports (no export *)' },
+      ],
+    },
   },
 );

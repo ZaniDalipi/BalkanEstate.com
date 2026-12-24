@@ -6,7 +6,7 @@
 import mongoose from 'mongoose';
 import DevelopmentFloor from '../infrastructure/models/DevelopmentFloor';
 import { BUILDING_KINDS, isBuildingKind, type BuildingKind } from '../domain/developments';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 
 /** Pure rule: the kind to store, or a ValidationError explaining why not. */
 export const decideKindChange = (current: BuildingKind | undefined, next: unknown, floorCount: number): BuildingKind => {

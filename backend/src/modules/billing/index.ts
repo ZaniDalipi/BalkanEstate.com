@@ -15,3 +15,4 @@ export {
   PRO_BUYER_LIMITS,
   PRO_TIER_LIMITS,
 } from './domain/subscriptionConstants';
+export { PRODUCTS } from './domain/productCatalogue';

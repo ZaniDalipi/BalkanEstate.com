@@ -9,7 +9,7 @@ import { DiscountCode } from '../../../billing/models';
 import Development from '../../infrastructure/models/Development';
 import ResidencePurchase from '../../infrastructure/models/ResidencePurchase';
 import { NotFoundError } from '../developmentListingService';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { BillingError } from '../../domain/billing/billingErrors';
 import { codeStatus, kindOf, newResidenceCode, parseCreateCodes, RESIDENCE_CODE_PRODUCTS, RESIDENCE_PRODUCT_IDS, statusQuery } from './residenceCodes';
 

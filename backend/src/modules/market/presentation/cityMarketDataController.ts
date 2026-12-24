@@ -6,7 +6,7 @@ import { fetchCityImages, getCityFallbackImageUrl } from '../infrastructure/wiki
 import { getCityPriceHistory } from '../application/cityHistoryService';
 import { getEconomicIndicators } from '../infrastructure/economicIndicatorsService';
 import { getCityGeoData } from '../../geo';
-import { seedCityImages } from '../../../scripts/seedCityImages';
+import { seedCityImages } from '../application/seedCityImages';
 import { triggerCityMarketDigest } from '../application/cityMarketDigestJob';
 import { previewCityMarketDigest } from '../application/cityMarketDigestService';
 import { apiLogger } from '../../../infrastructure/logging/logger';

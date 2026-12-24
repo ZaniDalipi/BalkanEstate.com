@@ -6,7 +6,8 @@ import DevelopmentUnit, { IDevelopmentUnit } from '../../infrastructure/models/D
 import DevelopmentEntrance from '../../infrastructure/models/DevelopmentEntrance';
 import { withOptionalTransaction } from '../../../../infrastructure/database/withOptionalTransaction';
 import { PRICE_VISIBILITIES, UNIT_AVAILABILITY_STATES, UNIT_FEATURES, UNIT_VISIBILITIES, isPriceVisibility, isUnitAvailability, isUnitFeature, isUnitVisibility, roleHasPermission, type DevelopmentPermission, type DevelopmentRole, type UnitAvailability } from '../../domain/developments';
-import { recomputeDevelopmentStats, ValidationError } from '../developmentService';
+import { recomputeDevelopmentStats } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { checkUnitStoreys } from '../unitStoreys';
 import { AuthorizationError, NotFoundError } from '../developmentListingService';
 import { requireRefInDevelopment } from '../developmentRefs';
@@ -16,8 +17,8 @@ import { assertUnitValue } from '../unitRules';
 import { applyErrorMeta, type ErrorDetails } from '../../domain/errorMeta';
 import { assertTypeChangeKeepsLinks, resolveLinkedUnits, unlinkEverywhere, UnitLinkConflictError } from '../unitLinks';
 import { applyToLinkedUnits, parseAlsoLinked } from '../linkedAvailability';
-import { type Id, LIVE, toDashboardUnit } from './unitAdminShared';
-import { type DashboardUnitJSON } from './unitList';
+import { type Id, LIVE } from './unitAdminShared';
+import { type DashboardUnitJSON, toDashboardUnit } from './unitList';
 
 /** A 409 for a unit-number clash; the editor shows it next to the unit number. */
 class UnitConflictError extends Error {

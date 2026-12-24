@@ -4,7 +4,7 @@ import { formatNumber } from '../../../../domain/format';
 
 /**
  * English defaults for every audit action the backend records
- * (backend/src/models/DevelopmentAuditLog.ts → DevelopmentAuditAction).
+ * (backend/src/modules/residences/infrastructure/models/DevelopmentAuditLog.ts → DevelopmentAuditAction).
  * Keys live under `activity.actions.<action with "." → "_">`.
  */
 export const ACTION_LABELS: Record<string, string> = {

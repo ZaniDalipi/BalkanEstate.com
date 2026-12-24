@@ -68,7 +68,7 @@ export interface IProduct extends Document {
   agentCoupons?: number; // Number of agent coupons (5 for agency tier)
   teamMembersLimit?: number; // Number of team members allowed (for agency/enterprise plans)
 
-  // Residences (see config/residenceBilling.ts; these override its fallbacks)
+  // Residences (see modules/residences/domain/residenceBilling.ts; these override its fallbacks)
   includedBuildings?: number; // Residence Pass: buildings included per residence
   residencesPerYear?: number; // Agency plan: free residences per subscription year
 

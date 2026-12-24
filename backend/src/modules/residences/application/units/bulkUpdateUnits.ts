@@ -1,7 +1,8 @@
 import mongoose from 'mongoose';
 import DevelopmentUnit from '../../infrastructure/models/DevelopmentUnit';
 import { UNIT_AVAILABILITY_STATES, UNIT_VISIBILITIES, isUnitAvailability, isUnitVisibility, type DevelopmentRole } from '../../domain/developments';
-import { recomputeDevelopmentStats, ValidationError } from '../developmentService';
+import { recomputeDevelopmentStats } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { toObjectId } from '../developmentRefs';
 import { recordDevelopmentAudit } from '../developmentAudit';
 import { applyAvailabilityTransition } from '../developmentInventoryService';

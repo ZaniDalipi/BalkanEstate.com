@@ -1,6 +1,6 @@
 /**
  * The MongoDB connection a maintenance script should use: the same variable the
- * server reads (MONGODB_URI, see config/database.ts) so scripts and the running
+ * server reads (MONGODB_URI, see infrastructure/database/database.ts) so scripts and the running
  * app always see the same data; MONGO_URI is accepted as a legacy fallback.
  */
 export const DEFAULT_MONGO_URI = 'mongodb://localhost:27017/balkan-estate';

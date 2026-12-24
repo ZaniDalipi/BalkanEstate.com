@@ -8,7 +8,7 @@ import Development from '../../infrastructure/models/Development';
 import DevelopmentBuilding from '../../infrastructure/models/DevelopmentBuilding';
 import { MAX_BUILDING_LIMIT } from '../../domain/residenceBilling';
 import { escapeRegex } from '../../../../shared/utils/escapeRegex';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { billingFacts } from './residenceBillingService';
 import { residenceAccess } from '../../domain/billing/residencePlan';
 import { residenceTerms } from './residenceTerms';

@@ -28,7 +28,7 @@ const axiosInstance = axios.create({
 
 /**
  * Countries the BIS publishes a residential property price series for, from
- * the official source registry (config/officialPriceSources.ts).
+ * the official source registry (modules/market/domain/officialPriceSources.ts).
  */
 const BIS_COUNTRY_CONFIG: Record<string, { iso3: string; bisSeriesId: string | null }> = Object.fromEntries(
   Object.entries(OFFICIAL_PRICE_SOURCES).map(([country, source]) => [

@@ -10,7 +10,7 @@ import {
 
 /**
  * Turns an upload into the files stored for a photo (see
- * config/mediaVariants.ts). All of it runs here with sharp — R2 only stores.
+ * shared/media/mediaVariants.ts). All of it runs here with sharp — R2 only stores.
  *
  * Memory: sharp's operation cache is off (each upload is processed once, so
  * caching only holds RAM), and sizes are made one after another from the

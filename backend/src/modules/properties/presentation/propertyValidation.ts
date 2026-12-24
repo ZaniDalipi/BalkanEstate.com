@@ -55,7 +55,7 @@ export const validatePropertyId = [
     .trim()
     .notEmpty()
     .withMessage('Property ID is required')
-    // Property ids leave the API encoded (config/database.ts), so accept every
+    // Property ids leave the API encoded (infrastructure/database/database.ts), so accept every
     // form the controllers resolve: raw ObjectId, encoded id or slug + id.
     .custom((value: string) => {
       if (!resolveId(value)) {

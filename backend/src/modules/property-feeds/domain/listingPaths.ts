@@ -1,4 +1,9 @@
-import { LOCALE_SEGMENT_RE } from './feedFetch';
+/**
+ * Locale-prefix segments we strip before evaluating a path. These match the
+ * common 2-letter ISO codes plus 5-letter `xx-yy` variants used by Balkan
+ * portals (e.g. /sq-al/, /sr-rs/, /hr-hr/).
+ */
+export const LOCALE_SEGMENT_RE = /^([a-z]{2}|[a-z]{2}-[a-z]{2})$/i;
 
 /**
  * URL-path fragments commonly used for individual listing detail pages

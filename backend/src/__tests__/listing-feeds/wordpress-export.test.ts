@@ -2,7 +2,7 @@ process.env.SKIP_TEST_DB = 'true';
 
 import { detectXmlFeed } from '../../modules/property-feeds/infrastructure/adapters/xmlFeed/detectXmlFeed';
 import { buildJsonFieldMap } from '../../modules/property-feeds/domain/attributes/buildJsonFieldMap';
-import { feedCoverage } from '../../modules/property-feeds/domain/attributes/feedCoverage';
+import { feedCoverage } from '../../modules/property-feeds/application/feedCoverage';
 import { fieldForFeedKey } from '../../modules/property-feeds/domain/attributes/labelMap';
 import {
   coordinatePairOf,
@@ -10,7 +10,7 @@ import {
   taxonomyTerms,
 } from '../../modules/property-feeds/domain/attributes/joinedValues';
 import { explicitListingType, resolvePropertyType } from '../../modules/property-feeds/domain/feedFields/listingKind';
-import { collectImageUrls, extractMappedFields } from '../../modules/property-feeds/domain/feedFields/mapFields';
+import { collectImageUrls, extractMappedFields } from '../../modules/property-feeds/application/mapFields';
 import { parsePriceAmount } from '../../modules/property-feeds/domain/feedFields/price';
 import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 

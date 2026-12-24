@@ -4,7 +4,7 @@
  * place, so the paths can never disagree.
  */
 import { UNIT_CURRENCY, UNIT_ORIENTATIONS, UNIT_VIEWS } from '../domain/developments';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { tourUrlProblem } from '../domain/unitTour';
 
 const CHOICES = { orientation: UNIT_ORIENTATIONS, viewType: UNIT_VIEWS } as const;

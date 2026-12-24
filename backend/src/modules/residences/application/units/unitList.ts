@@ -6,7 +6,7 @@ import DevelopmentUnit, { IDevelopmentUnit } from '../../infrastructure/models/D
 import { encodeId } from '../../../../shared/utils/idObfuscation';
 import { escapeRegex } from '../../../../shared/utils/escapeRegex';
 import { UNIT_AVAILABILITY_STATES, UNIT_VISIBILITIES, isUnitAvailability, isUnitVisibility, type UnitAvailability } from '../../domain/developments';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { toObjectId } from '../developmentRefs';
 import { resolveEffectiveAvailability, type AvailabilitySource } from '../../domain/unitAvailability';
 import { tourUrlProblem } from '../../domain/unitTour';
@@ -91,6 +91,9 @@ export const toDashboardUnits = async (
     };
   });
 };
+
+export const toDashboardUnit = async (developmentId: Id, unit: IDevelopmentUnit): Promise<DashboardUnitJSON> =>
+  (await toDashboardUnits(developmentId, [unit]))[0];
 
 export const UNIT_SORTS = [
   'unitNumber',

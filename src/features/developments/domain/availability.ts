@@ -8,7 +8,7 @@
  *
  * The state a buyer sees is the server-computed EFFECTIVE availability (the
  * most restrictive of the unit's declaration and its linked listings — see
- * backend/src/services/developments/unitAvailability.ts). `not_released` is
+ * backend/src/modules/residences/domain/unitAvailability.ts). `not_released` is
  * presented to buyers as "Coming soon".
  */
 import type { UnitAvailability } from './types';

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { adminLogger } from '../../../infrastructure/logging/logger';
 import { parseCityShowcaseBody } from '../domain/cityShowcaseInput';

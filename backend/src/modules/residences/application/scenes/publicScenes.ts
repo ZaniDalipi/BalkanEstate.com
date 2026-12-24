@@ -7,7 +7,7 @@ import { Property } from '../../../properties/models';
 import { encodeId } from '../../../../shared/utils/idObfuscation';
 import { DEFAULT_SCENE_VIEW_KEY, type HotspotLinkType, type HotspotShape, type SceneTargetType, type SceneViewDirection } from '../../domain/developments';
 import { toObjectId, requireObjectId } from '../developmentRefs';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { NotFoundError } from '../developmentListingService';
 import { publicResidenceFilter } from '../../domain/billing/publicResidenceFilter';
 import { effectiveTour } from '../../domain/unitTour';

@@ -7,8 +7,8 @@
  */
 
 jest.mock('../modules/geo/application/geoDataService', () => ({ getCityGeoData: jest.fn() }));
-jest.mock('../modules/geo/domain/neighbourhoods/fetchCityOsm', () => ({ runOverpass: jest.fn() }));
-jest.mock('../modules/geo/domain/neighbourhoods/facts/wikiClient', () => ({
+jest.mock('../modules/geo/infrastructure/fetchCityOsm', () => ({ runOverpass: jest.fn() }));
+jest.mock('../modules/geo/infrastructure/wikiClient', () => ({
   fetchWikidata: jest.fn(),
   fetchSummary: jest.fn(),
 }));
@@ -21,8 +21,8 @@ jest.mock('../modules/geo/infrastructure/models/NeighbourhoodFacts', () => ({
 }));
 
 import { getCityGeoData } from '../modules/geo/application/geoDataService';
-import { runOverpass } from '../modules/geo/domain/neighbourhoods/fetchCityOsm';
-import { fetchSummary, fetchWikidata } from '../modules/geo/domain/neighbourhoods/facts/wikiClient';
+import { runOverpass } from '../modules/geo/infrastructure/fetchCityOsm';
+import { fetchSummary, fetchWikidata } from '../modules/geo/infrastructure/wikiClient';
 import { getNeighbourhoodFacts } from '../modules/geo/application/neighbourhoodFactsService';
 import { parsePopulation } from '../modules/geo/domain/neighbourhoods/overpassToPlaces';
 import { buildAmenityQuery, parseAmenityResponse } from '../modules/geo/domain/neighbourhoods/facts/amenityQuery';

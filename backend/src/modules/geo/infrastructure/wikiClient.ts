@@ -3,7 +3,7 @@
  */
 
 import axios from 'axios';
-import { parseSummary, parseWikidataEntity, type WikidataFacts, type WikiSummary } from './wikiParsing';
+import { parseSummary, parseWikidataEntity, type WikidataFacts, type WikiSummary } from '../domain/neighbourhoods/facts/wikiParsing';
 
 const HEADERS = { 'User-Agent': 'BalkanEstate Research Bot/1.0 (real estate)', Accept: 'application/json' };
 const TIMEOUT_MS = 8000;

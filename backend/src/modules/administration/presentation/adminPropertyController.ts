@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { Property } from '../../properties/models';
 import { adminLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { emitPropertyUpdated, archiveDeletedListing } from '../../properties';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';

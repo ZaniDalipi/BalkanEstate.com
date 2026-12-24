@@ -14,7 +14,7 @@ import { DEVELOPMENT_GALLERY_MAX } from '../domain/developments';
 import { deleteImage, isMediaStorageConfigured, uploadImage } from '../../media';
 import { createLogger } from '../../../infrastructure/logging/logger';
 import { recordDevelopmentAudit } from './developmentAudit';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { NotFoundError } from './developmentListingService';
 import { StorageUnavailableError } from './builderMedia';
 

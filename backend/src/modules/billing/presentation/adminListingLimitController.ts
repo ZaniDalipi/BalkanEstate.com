@@ -6,7 +6,7 @@ import { User } from '../../users/models';
 import { Agency } from '../../agencies/models';
 import Product from '../infrastructure/models/Product';
 import { adminLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { createNotificationWithPush } from '../../notifications';
 

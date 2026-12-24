@@ -1,7 +1,7 @@
 import os from 'os';
 import mongoose from 'mongoose';
 import { isR2Enabled, missingR2Vars } from '../../../infrastructure/storage/r2';
-import { runMigration, Stats } from '../../../scripts/migrateCloudinaryToR2';
+import { runMigration, Stats } from './cloudinaryToR2';
 import { mediaLogger } from '../../../infrastructure/logging/logger';
 
 /**

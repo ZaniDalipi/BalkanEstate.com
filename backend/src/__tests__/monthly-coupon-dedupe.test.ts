@@ -1,7 +1,7 @@
 /**
  * Monthly coupon refresh — one email per agency / Pro user per month.
  *
- * The refresh used to be scheduled twice (jobs/monthlyCouponJob.ts and
+ * The refresh used to be scheduled twice (modules/billing/application/monthlyCouponJob.ts and
  * cron/index.ts), so every recipient got the coupon email twice. These tests
  * run the refresh twice and check each recipient is emailed once.
  */

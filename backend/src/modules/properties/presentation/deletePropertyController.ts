@@ -7,7 +7,7 @@ import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../../billing';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../application/listingArchiveService';
 import { emitPropertyDeleted } from '../infrastructure/propertySocket';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 
 // @desc    Delete property

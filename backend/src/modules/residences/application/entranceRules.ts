@@ -4,7 +4,7 @@
  * client translates (`apiErrors.<CODE>`).
  */
 import { ENTRANCE_KINDS, type EntranceKind } from '../domain/developments';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 
 export const ENTRANCE_LIMITS = { name: 120, code: 50, note: 200 } as const;
 

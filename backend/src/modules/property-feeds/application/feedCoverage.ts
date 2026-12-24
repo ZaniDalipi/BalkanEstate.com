@@ -1,9 +1,9 @@
-import type { IListingSource } from '../../infrastructure/models/ListingSource';
-import type { RawListing } from '../../infrastructure/adapters/types';
-import { explicitListingType, resolvePropertyType } from '../feedFields/listingKind';
-import { collectImageUrls, extractMappedFields } from '../feedFields/mapFields';
-import { parsePriceAmount } from '../feedFields/price';
-import { resolveLocation } from './resolveLocation';
+import type { IListingSource } from '../infrastructure/models/ListingSource';
+import type { RawListing } from '../infrastructure/adapters/types';
+import { explicitListingType, resolvePropertyType } from '../domain/feedFields/listingKind';
+import { collectImageUrls, extractMappedFields } from './mapFields';
+import { parsePriceAmount } from '../domain/feedFields/price';
+import { resolveLocation } from '../domain/attributes/resolveLocation';
 
 /**
  * Which of the fields that make a good listing we can read from a feed's

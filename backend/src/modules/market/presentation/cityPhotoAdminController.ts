@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { adminLogger } from '../../../infrastructure/logging/logger';
 import { isAllowedPhotoUrl, allowedPhotoHostsHint } from '../../../config/imageHosts';

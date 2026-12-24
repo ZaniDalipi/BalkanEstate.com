@@ -14,7 +14,7 @@ import { Inquiry } from '../../messaging/models';
 import { Property } from '../../properties/models';
 import { User } from '../../users/models';
 import { createLogger } from '../../../infrastructure/logging/logger';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { NotFoundError } from './developmentListingService';
 import { toObjectId } from './developmentRefs';
 import { loadPublishedDevelopment, visibleUnitFilter } from './developmentPublicService';

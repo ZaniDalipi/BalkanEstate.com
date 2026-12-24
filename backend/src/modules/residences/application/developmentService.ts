@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { applyErrorMeta, type ErrorDetails, type ErrorMeta } from '../domain/errorMeta';
 import Development, { IDevelopment } from '../infrastructure/models/Development';
 import DevelopmentBuilding from '../infrastructure/models/DevelopmentBuilding';
 import DevelopmentUnit from '../infrastructure/models/DevelopmentUnit';
@@ -9,19 +8,14 @@ import { Agency } from '../../agencies/models';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 import { slugify } from '../../media';
 import { createLogger } from '../../../infrastructure/logging/logger';
-import {
-  DEVELOPMENT_CATEGORIES,
-  DEVELOPMENT_CONSTRUCTION_STATUSES,
-  type DevelopmentCategory,
-  type DevelopmentConstructionStatus,
-} from '../domain/developments';
+import { DEVELOPMENT_CATEGORIES, DEVELOPMENT_CONSTRUCTION_STATUSES, type DevelopmentCategory, type DevelopmentConstructionStatus } from '../domain/developments';
 import { normalizeBuilderText } from './builderProfile';
 import { withHttps } from '../domain/webAddress';
 import { normalizeMilestones, normalizeNearby, normalizePaymentPlan, normalizeSpecifications } from './residenceProfile';
+import { ForbiddenError, ValidationError } from '../domain/errors';
 
 /** A trimmed string, or '' for anything that isn't a string (so bad input is a 400, not a crash). */
 const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
-
 
 const log = createLogger('DevelopmentService');
 
@@ -405,7 +399,9 @@ export function timelineFor(
 }
 
 export const MAX_AMENITIES = 40;
+
 const AMENITY_MAX_LENGTH = 60;
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Trimmed, de-duplicated amenity labels (≤ 40, each ≤ 60 chars). */
@@ -459,28 +455,6 @@ export function normalizeWebsite(value: unknown): string | undefined {
   }
   if ((url.protocol !== 'https:' && url.protocol !== 'http:') || url.username || url.password || !url.hostname.includes('.') || /\s/.test(href)) throw invalid();
   return href;
-}
-
-export class ForbiddenError extends Error {
-  readonly statusCode = 403;
-  code?: string;
-  details?: ErrorDetails;
-  constructor(message: string, meta?: ErrorMeta) {
-    super(message);
-    this.name = 'ForbiddenError';
-    applyErrorMeta(this, meta);
-  }
-}
-
-export class ValidationError extends Error {
-  readonly statusCode = 400;
-  code?: string;
-  details?: ErrorDetails;
-  constructor(message: string, meta?: ErrorMeta) {
-    super(message);
-    this.name = 'ValidationError';
-    applyErrorMeta(this, meta);
-  }
 }
 
 /** The clean value for one residence-profile field (undefined clears it). */

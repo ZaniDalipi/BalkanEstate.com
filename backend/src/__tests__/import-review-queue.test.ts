@@ -54,7 +54,7 @@ jest.mock('../modules/properties/infrastructure/propertySocket', () => ({
   emitPropertyCreated: jest.fn(),
   emitPropertyUpdated: jest.fn(),
 }));
-jest.mock('../middleware/cache', () => ({ invalidateCache: jest.fn(async () => undefined) }));
+jest.mock('../infrastructure/cache/responseCache', () => ({ invalidateCache: jest.fn(async () => undefined) }));
 
 import { acceptDraft, getDraft, linkPublishedDraft, queueForReview } from '../modules/property-feeds/application/importReviewService';
 import { hashReviewFields } from '../modules/property-feeds/domain/importReviewFields';

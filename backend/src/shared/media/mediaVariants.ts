@@ -126,7 +126,7 @@ export const mediaFileUrl = (baseUrl: string, photoKey: string, file: string = M
  * Split a URL on our media origin into its photo key and file, or null when it
  * isn't one (another host, or a file name that isn't one of ours).
  */
-/** Top-level folders of the media bucket (see services/media/mediaKeys.ts). */
+/** Top-level folders of the media bucket (see modules/media/domain/mediaKeys.ts). */
 const MEDIA_ROOT_FOLDERS = new Set(['users', 'agencies', 'businesses', 'messages', 'cities', 'destinations', 'site', 'news', 'external', 'legacy']);
 
 /**

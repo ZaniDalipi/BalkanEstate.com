@@ -1,10 +1,10 @@
 import { JSONPath } from 'jsonpath-plus';
-import type { IListingSource } from '../../infrastructure/models/ListingSource';
-import type { RawListing } from '../../infrastructure/adapters';
-import { fillFromRecordAttributes } from '../attributes/recordAttributes';
-import { selectListingPhotos } from '../attributes/listingPhotos';
-import { splitJoinedUrls } from '../attributes/joinedValues';
-import { enrichFromDetailHtml } from '../../application/listingHtmlEnricher';
+import type { IListingSource } from '../infrastructure/models/ListingSource';
+import type { RawListing } from '../infrastructure/adapters/types';
+import { fillFromRecordAttributes } from '../domain/attributes/recordAttributes';
+import { selectListingPhotos } from '../domain/attributes/listingPhotos';
+import { splitJoinedUrls } from '../domain/attributes/joinedValues';
+import { enrichFromDetailHtml } from './listingHtmlEnricher';
 
 const queryPath = (data: unknown, path: string): unknown => {
   if (!path) return undefined;

@@ -2,7 +2,7 @@ import DevelopmentScene, { type IDevelopmentScene, type IHotspot } from '../../i
 import { deleteImage } from '../../../media';
 import { recordDevelopmentAudit, diffFields } from '../developmentAudit';
 import { toObjectId, requireObjectId } from '../developmentRefs';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { NotFoundError } from '../developmentListingService';
 import { validateHotspots } from './hotspotValidation';
 import { type Id, type SceneActor, isBlank, log, parseSortOrder, parseViewDirection, parseViewName } from './sceneShared';

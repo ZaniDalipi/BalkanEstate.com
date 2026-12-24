@@ -1,6 +1,6 @@
 import Property from '../infrastructure/models/Property';
 import { boundingBox, distanceMeters } from '../domain/areaPricesService';
-import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS, attachAgencyLogos } from './propertyListQuery';
+import { PROPERTY_LIST_PROJECTION, PROPERTY_LIST_SELLER_FIELDS, attachAgencyLogos } from '../infrastructure/propertyListQuery';
 import { NEARBY_WINDOW_DAYS, nearestWithin, type NearbyQuery } from '../domain/nearbyEventRules';
 
 /** Enough candidates from the box to fill a short list after the circle check. */

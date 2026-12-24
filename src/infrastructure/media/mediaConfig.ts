@@ -3,7 +3,7 @@
  *
  * Every photo uploaded through the app lives in one folder on the media CDN
  * with all its display sizes pre-generated at upload (see
- * backend/src/config/mediaVariants.ts, which this file shares with the
+ * backend/src/shared/media/mediaVariants.ts, which this file shares with the
  * backend so URLs and stored files can't drift):
  *
  *   {MEDIA_CDN_URL}/users/{name}_{id}/listings/{title}_{id}/photos/{photoId}/w640.webp

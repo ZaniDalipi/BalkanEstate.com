@@ -6,7 +6,7 @@ import DevelopmentEntrance from '../../infrastructure/models/DevelopmentEntrance
 import type { IUser } from '../../../users/models';
 import { createLogger } from '../../../../infrastructure/logging/logger';
 import { SCENE_TARGET_TYPES, HOTSPOT_LINK_TYPES, SCENE_VIEW_DIRECTIONS, isSceneViewDirection, type DevelopmentRole, type HotspotLinkType, type SceneTargetType, type SceneViewDirection } from '../../domain/developments';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 
 export const log = createLogger('DevelopmentSceneService');
 

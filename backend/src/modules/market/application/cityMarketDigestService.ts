@@ -14,7 +14,7 @@
  *                     cities. This is how a follower hears about *their* market
  *                     between monthly sends without the whole list getting mail.
  *
- * Cadence (configurable, see `config/cityMarketDigest.ts`) counts *delivered*
+ * Cadence (configurable, see `modules/market/domain/cityMarketDigest.ts`) counts *delivered*
  * runs only — a run that emailed nobody must not block the next one:
  *  - `monthly`       — needs `monthlyMinIntervalDays` since the last delivered
  *                      `all` run.

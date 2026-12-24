@@ -1,4 +1,4 @@
-import type { CoverageItem } from '../../domain/attributes/feedCoverage';
+import type { CoverageItem } from '../feedCoverage';
 
 export const TIMEOUT = 12_000;
 
@@ -13,13 +13,6 @@ export interface DetectResult {
   /** Which important fields the sample listing has (structured feeds only). */
   coverage?: CoverageItem[];
 }
-
-/**
- * Locale-prefix segments we strip before evaluating a path. These match the
- * common 2-letter ISO codes plus 5-letter `xx-yy` variants used by Balkan
- * portals (e.g. /sq-al/, /sr-rs/, /hr-hr/).
- */
-export const LOCALE_SEGMENT_RE = /^([a-z]{2}|[a-z]{2}-[a-z]{2})$/i;
 
 // Realistic browser UA — many Balkan portals block obvious bot UAs at the edge.
 export const BROWSER_UA =

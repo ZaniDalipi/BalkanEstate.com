@@ -69,7 +69,7 @@ export const uploadImages = async (
     }
 
     // Upload images using the centralized service (with watermarking)
-    // Folder layout: see services/media/mediaNaming.ts
+    // Folder layout: see modules/media/domain/mediaNaming.ts
     const uploadedImages = await uploadPropertyImages(files, userId, propertyId, watermarkOptions, propertyTitle);
 
     res.json({

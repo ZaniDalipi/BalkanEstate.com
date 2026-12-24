@@ -8,7 +8,7 @@
  *
  * Relative imports only: the Pages Function in /functions imports this file
  * and does not know the app's `@/` alias. Mirrors
- * backend/src/services/marketPages/marketPlaces.ts.
+ * backend/src/shared/places/marketPlaces.ts.
  */
 import type { MarketDeal } from './marketTypes';
 import { MARKET_COUNTRY_SLUGS, marketCountrySlug } from './marketCountries.js';

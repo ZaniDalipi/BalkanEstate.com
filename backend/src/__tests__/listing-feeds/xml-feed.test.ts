@@ -5,7 +5,7 @@ jest.mock('../../modules/property-feeds/infrastructure/adapters/httpClient', () 
 import { httpGet } from '../../modules/property-feeds/infrastructure/adapters/httpClient';
 import { XmlFeedAdapter } from '../../modules/property-feeds/infrastructure/adapters/XmlFeedAdapter';
 import { detectXmlFeed, looksLikeXml } from '../../modules/property-feeds/infrastructure/adapters/xmlFeed/detectXmlFeed';
-import { extractMappedFields } from '../../modules/property-feeds/domain/feedFields/mapFields';
+import { extractMappedFields } from '../../modules/property-feeds/application/mapFields';
 import type { IListingSource } from '../../modules/property-feeds/infrastructure/models/ListingSource';
 
 /** An agency export in the widespread Kyero-style layout. */

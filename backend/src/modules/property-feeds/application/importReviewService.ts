@@ -18,7 +18,7 @@ import {
   sanitizeDraftPatch,
 } from '../domain/importReviewFields';
 import { emitPropertyCreated, emitPropertyUpdated } from '../../properties';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { encodeId } from '../../../shared/utils/idObfuscation';
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import { typeSafeUpdate } from '../../../shared/listing/typeAttributes';

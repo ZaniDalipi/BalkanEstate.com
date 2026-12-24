@@ -1,6 +1,6 @@
 /**
  * Client checks for the residence profile editors — the same rules the server
- * applies (backend/src/services/developments/residenceProfile.ts), so most
+ * applies (backend/src/modules/residences/application/residenceProfile.ts), so most
  * mistakes are caught before a round trip. Each check returns errors keyed by
  * the same field path the server uses ("paymentPlan.steps.2.percent"), with
  * an i18n key under `developments` as the value. An empty object means valid.

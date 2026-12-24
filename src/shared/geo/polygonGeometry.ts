@@ -6,7 +6,7 @@
  * the rendered box) is what keeps a hotspot glued to the same window of the
  * facade at any screen size, zoom level or orientation.
  *
- * Mirrored on the server in backend/src/services/developments/hotspotGeometry.ts
+ * Mirrored on the server in backend/src/modules/residences/domain/hotspotGeometry.ts
  * — the backend compiles from its own rootDir and cannot import this file. Both
  * copies run the same cases from __fixtures__/polygon-cases.json, so they can
  * only drift by failing a test.

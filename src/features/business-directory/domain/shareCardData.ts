@@ -3,7 +3,7 @@ import type { BusinessListing } from '@/src/shared/types/businessListing.types';
 /**
  * The lanyard / band colours, mirroring --color-chart-1…5 in src/index.css
  * (canvas can't read CSS vars cheaply) and BADGE_TONES in
- * backend/src/services/businessShare/individualShareLayout.ts. Keep the three in step.
+ * backend/src/modules/business-directory/domain/individualShareLayout.ts. Keep the three in step.
  */
 export const CARD_TONES = ['#0252CD', '#10B981', '#F59E0B', '#8B5CF6', '#F43F5E'] as const;
 

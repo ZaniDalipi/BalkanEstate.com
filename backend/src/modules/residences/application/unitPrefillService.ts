@@ -11,7 +11,7 @@ import { UNIT_ORIENTATIONS, UNIT_VIEWS, type UnitFeature } from '../domain/devel
 import { encodeId } from '../../../shared/utils/idObfuscation';
 import { toObjectId } from './developmentRefs';
 import { AuthorizationError, NotFoundError, callerControlsListing } from './developmentListingService';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 
 export interface UnitPrefill {
   listing: { id: string; title: string; imageUrl?: string; listingType: 'sale' | 'rent' };

@@ -131,7 +131,7 @@ export interface CityMarketData {
   officialSourceUrl?: string;
   /**
    * Curated photo, resolved server-side across the three collections that can
-   * hold one for the same place (see `backend/src/services/cityPhotoService.ts`).
+   * hold one for the same place (see `backend/src/modules/market/application/cityPhotoService.ts`).
    */
   imageUrl?: string;
   /** Where `imageUrl` came from, for the admin screen and for debugging. */

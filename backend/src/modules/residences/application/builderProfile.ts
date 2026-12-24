@@ -5,7 +5,7 @@
  * client translates. The logo and banner are not set here (see builderMedia).
  */
 import { BUILDER_SOCIAL_NETWORKS, type BuilderSocialNetwork, type IDevelopmentBuilder } from '../infrastructure/models/Development';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { withHttps } from '../domain/webAddress';
 
 export const BUILDER_LIMITS = {

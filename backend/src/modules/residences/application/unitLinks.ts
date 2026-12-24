@@ -10,7 +10,7 @@
  */
 import mongoose from 'mongoose';
 import DevelopmentUnit from '../infrastructure/models/DevelopmentUnit';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { applyErrorMeta, type ErrorDetails, type ErrorParams } from '../domain/errorMeta';
 import { toObjectId } from './developmentRefs';
 

@@ -296,7 +296,7 @@ export const isUnitAvailability = (value: unknown): value is UnitAvailability =>
   typeof value === 'string' &&
   (UNIT_AVAILABILITY_STATES as readonly string[]).includes(value);
 
-/** Residence profile choices (services/developments/residenceProfile.ts holds the rules). */
+/** Residence profile choices (modules/residences/application/residenceProfile.ts holds the rules). */
 export const SPEC_CATEGORIES = [
   'structure', 'facade', 'windows', 'insulation', 'heating', 'cooling', 'ventilation', 'flooring',
   'kitchen', 'bathrooms', 'doors', 'lifts', 'seismic', 'energy', 'security', 'parking', 'other',

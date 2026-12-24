@@ -3,7 +3,7 @@
  * way the camera faced — the same "photo spots" sellers place on a listing's
  * plan. Pure parsing here; the update lives in unitAdminService.
  */
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 
 export interface UnitPhotoSpot {
   /** Percent of the plan's width, 0–100. */

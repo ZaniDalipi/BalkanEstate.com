@@ -15,11 +15,11 @@ import NeighbourhoodFacts from '../infrastructure/models/NeighbourhoodFacts';
 import { getCityGeoData } from './geoDataService';
 import type { GeoJSONFeature } from '../domain/neighbourhoods/overpassToGeoJSON';
 import type { AreaGeometry, Ring } from '../domain/neighbourhoods/types';
-import { runOverpass } from '../domain/neighbourhoods/fetchCityOsm';
+import { runOverpass } from '../infrastructure/fetchCityOsm';
 import { buildAmenityQuery, parseAmenityResponse, type Bbox } from '../domain/neighbourhoods/facts/amenityQuery';
 import { countAmenities } from '../domain/neighbourhoods/facts/countAmenities';
 import { assembleFacts, type WikiPieces } from '../domain/neighbourhoods/facts/assembleFacts';
-import { fetchSummary, fetchWikidata } from '../domain/neighbourhoods/facts/wikiClient';
+import { fetchSummary, fetchWikidata } from '../infrastructure/wikiClient';
 import { COUNTRY_WIKI_LANG, parseWikipediaTag, type WikiSummary } from '../domain/neighbourhoods/facts/wikiParsing';
 import type { NeighbourhoodFacts as Facts } from '../domain/neighbourhoods/facts/types';
 

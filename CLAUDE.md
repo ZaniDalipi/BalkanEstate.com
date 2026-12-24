@@ -169,10 +169,10 @@ Every new translation key must be added to all 10 locale files simultaneously.
 Images are stored in Cloudflare R2 — there is no Cloudinary. Always use `optimizeImageUrl(url, { width })`
 (add `height` for a box) and `imageSrcSet()` from `src/infrastructure/media/mediaConfig.ts` — never raw image URLs and never
 hand-built size file names. Each photo's sizes are made once at upload (`w160…w1920.webp`, `lqip.webp`,
-`original.jpg`, see `backend/src/config/mediaVariants.ts`); the helper picks one and never asks for a size the
+`original.jpg`, see `backend/src/shared/media/mediaVariants.ts`); the helper picks one and never asks for a size the
 photo doesn't have. External feed images go through the resizing `/api/image-proxy`. Placeholders:
 `{ width: 40, blur: 400 }`. Backend uploads go through `uploadImage`/`uploadMedia` in
-`backend/src/services/mediaService.ts` (indexed in the `MediaAsset` collection) — see docs/MEDIA_STORAGE.md.
+`backend/src/modules/media/application/mediaService.ts` (indexed in the `MediaAsset` collection) — see docs/MEDIA_STORAGE.md.
 
 
 # BalkanEstate — working rules

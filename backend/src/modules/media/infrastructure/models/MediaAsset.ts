@@ -12,7 +12,7 @@ import mongoose, { Document, Schema } from 'mongoose';
  *   - what came from Cloudinary:       { 'source.cloudinaryPublicId': { $exists: true } }
  *
  * `key` is the photo's folder in the bucket and is also what the rest of the
- * app stores as `publicId`. The folder layout (see services/media/mediaKeys.ts):
+ * app stores as `publicId`. The folder layout (see modules/media/domain/mediaKeys.ts):
  *
  *   users/{userId}/
  *   ├── avatar/{photoId}/
@@ -31,7 +31,7 @@ import mongoose, { Document, Schema } from 'mongoose';
  *   external/{source}/{listingId}/{photoId}/
  *   legacy/{cloudinary public id}/                   (migrated, owner unknown)
  *
- * and inside each photo folder the files listed in config/mediaVariants.ts.
+ * and inside each photo folder the files listed in shared/media/mediaVariants.ts.
  */
 
 export const MEDIA_ASSET_KINDS = [

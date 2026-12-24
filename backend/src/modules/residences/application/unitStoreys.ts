@@ -1,4 +1,4 @@
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 
 /** How many storeys one home may have: a flat is 1, a villa often 2 or 3. */
 export const UNIT_STOREYS_MIN = 1;

@@ -1,7 +1,7 @@
 /**
  * Developments feature — shared frontend types.
  *
- * These mirror the backend contract in `backend/src/config/developments.ts` and
+ * These mirror the backend contract in `backend/src/modules/residences/domain/developments.ts` and
  * the development_* models. Kept as plain, narrow types so components and hooks
  * stay decoupled from transport details.
  */
@@ -701,7 +701,7 @@ export interface ControllableListing {
 }
 
 // --- Interactive residence explorer: contracts ----------------------------
-// Mirrors backend/src/config/developments.ts and the explorer endpoints. Every
+// Mirrors backend/src/modules/residences/domain/developments.ts and the explorer endpoints. Every
 // id is the encoded (16-char) form; the API accepts encoded or raw ids.
 
 export type UnitVisibility = 'public' | 'hidden';

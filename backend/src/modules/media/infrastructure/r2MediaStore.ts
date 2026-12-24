@@ -19,7 +19,7 @@ import {
   photoKey,
   photoIdOf,
 } from '../domain/mediaKeys';
-import { resolveMediaNames } from '../application/mediaNames';
+import { resolveMediaNames } from './mediaNames';
 
 /**
  * R2 media store — puts photos in the bucket and keeps MediaAsset (MongoDB)

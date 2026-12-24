@@ -11,6 +11,7 @@ import { User } from '../../modules/users/models';
 import { Property, SalesHistory, PriceHistory } from '../../modules/properties/models';
 import { Agency, Agent, AgencyJoinRequest, AgentRequest } from '../../modules/agencies/models';
 import { Subscription, Product, PromotionCoupon, DiscountCode, PaymentRecord, SubscriptionEvent, BankExport, AgencyFeaturedSubscription } from '../../modules/billing/models';
+import { PRODUCTS } from '../../modules/billing';
 import { Message, Conversation, Inquiry } from '../../modules/messaging/models';
 import { Favorite, SavedAgent } from '../../modules/saved-items/models';
 import { SavedSearch, PropertyAlert } from '../../modules/saved-searches/models';
@@ -63,8 +64,6 @@ const allModels = [
  */
 const syncProductPricing = async (): Promise<void> => {
   try {
-    const { PRODUCTS } = await import('../../scripts/seedProducts');
-
     let insertedCount = 0;
     let skippedCount = 0;
     const errors: string[] = [];

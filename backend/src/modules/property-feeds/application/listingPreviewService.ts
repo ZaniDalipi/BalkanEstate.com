@@ -4,7 +4,7 @@ import { knownListingIds } from './knownListingIds';
 import { throwIfCancelled } from '../../../infrastructure/jobs/jobCancellation';
 import type { IListingSource } from '../infrastructure/models/ListingSource';
 import type { FetchOptions, PageCache, RawListing } from '../infrastructure/adapters/types';
-import { extractMappedFields } from '../domain/feedFields/mapFields';
+import { extractMappedFields } from './mapFields';
 import { parsePriceAmount } from '../domain/feedFields/price';
 import { resolveLocation } from '../domain/attributes/resolveLocation';
 

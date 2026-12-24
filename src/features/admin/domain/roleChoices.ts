@@ -1,6 +1,6 @@
 /**
  * Which roles the signed-in admin may pick for a user. Mirrors the server's
- * rules (backend/src/utils/roleChangePolicy.ts); the server still decides.
+ * rules (backend/src/modules/users/domain/roleChangePolicy.ts); the server still decides.
  */
 
 export const ROLE_ORDER = ['buyer', 'private_seller', 'agent', 'admin', 'super_admin'] as const;

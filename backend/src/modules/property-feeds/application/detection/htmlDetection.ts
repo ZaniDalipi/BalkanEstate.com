@@ -1,7 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { AnyNode } from 'domhandler';
-import { LOCALE_SEGMENT_RE } from './feedFetch';
-import { looksLikeListingPath } from './listingPaths';
+import { LOCALE_SEGMENT_RE, looksLikeListingPath } from '../../domain/listingPaths';
 
 /** Check if page has JSON-LD with real-estate types. */
 export const findJsonLdInHtml = (html: string): boolean => {

@@ -32,7 +32,7 @@ import {
   fetchBuiltUpElements,
   fetchCityLocation,
   fetchNeighbourhoodElements,
-} from '../domain/neighbourhoods/fetchCityOsm';
+} from '../infrastructure/fetchCityOsm';
 
 export type { GeoJSONFeatureCollection } from '../domain/neighbourhoods/overpassToGeoJSON';
 

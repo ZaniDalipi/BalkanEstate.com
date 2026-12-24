@@ -3,14 +3,14 @@ import DevelopmentUnit from '../../infrastructure/models/DevelopmentUnit';
 import { IDevelopment } from '../../infrastructure/models/Development';
 import { createLogger } from '../../../../infrastructure/logging/logger';
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../../../media';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { NotFoundError } from '../developmentListingService';
 import { requireRefInDevelopment } from '../developmentRefs';
 import { recordDevelopmentAudit } from '../developmentAudit';
 import { assertUnitPhotoSpots } from '../unitPhotoSpots';
 import { isGalleryPermutation } from '../residenceGallery';
-import { type Id, LIVE, toDashboardUnit } from './unitAdminShared';
-import { type DashboardUnitJSON } from './unitList';
+import { type Id, LIVE } from './unitAdminShared';
+import { type DashboardUnitJSON, toDashboardUnit } from './unitList';
 
 const log = createLogger('UnitAdminService');
 

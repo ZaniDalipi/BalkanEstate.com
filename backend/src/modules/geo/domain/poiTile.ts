@@ -3,7 +3,7 @@
  * tile's features become the short list the map shows. Pure.
  */
 
-import { tileFor, type TileId } from '../application/surroundings/tileMath';
+import { tileFor, type TileId } from './tileMath';
 import type { TileFeature } from '../application/surroundings/tileSources';
 import { poiCategoryOf, type PoiCategory } from './poiCategories';
 

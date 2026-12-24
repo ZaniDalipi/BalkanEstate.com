@@ -4,8 +4,8 @@
  */
 
 import axios from 'axios';
-import { NEIGHBOURHOOD_PLACE_KINDS } from './placeTiers';
-import type { OverpassElement } from './overpassToGeoJSON';
+import { NEIGHBOURHOOD_PLACE_KINDS } from '../domain/neighbourhoods/placeTiers';
+import type { OverpassElement } from '../domain/neighbourhoods/overpassToGeoJSON';
 
 const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org';

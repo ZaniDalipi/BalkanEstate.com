@@ -4,7 +4,7 @@ import { encodeId } from './idObfuscation';
 /**
  * Make a schema's JSON speak obfuscated ids for its references, not only `_id`.
  *
- * The global toJSON transform (config/database.ts) rewrites `_id` → `id` and
+ * The global toJSON transform (infrastructure/database/database.ts) rewrites `_id` → `id` and
  * nothing else, so a document's ObjectId references went out as raw hex while
  * the ids they point at went out encoded. The client then compared the two —
  * `floor.buildingId === building.id` — and never matched. Applying this to a

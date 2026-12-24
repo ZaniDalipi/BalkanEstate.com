@@ -144,7 +144,7 @@ describe('every upload goes to R2', () => {
     await User.collection.insertOne({ _id: new mongoose.Types.ObjectId(USER), name: 'Zani Dalipi' });
     const { default: Property } = await import('../modules/properties/infrastructure/models/Property');
     await Property.collection.insertOne({ _id: new mongoose.Types.ObjectId(LISTING), title: 'House in Split', propertyId: 'AB-123' });
-    const { clearMediaNameCache } = await import('../modules/media/application/mediaNames');
+    const { clearMediaNameCache } = await import('../modules/media/infrastructure/mediaNames');
     clearMediaNameCache();
 
     const result = await uploadImage(await photo(), { userId: USER, propertyId: LISTING, type: 'property' });
@@ -164,6 +164,7 @@ describe('no Cloudinary left in the code', () => {
     'src/infrastructure/media/legacyCloudinary.ts',
     'backend/src/config/imageHosts.ts',
     'src/shared/utils/validation.ts',
+    'backend/src/modules/media/application/cloudinaryToR2.ts',
     'backend/src/scripts/migrateCloudinaryToR2.ts',
     'backend/src/modules/media/application/cloudinaryMigration.ts',
     'backend/src/scripts/checkMediaLinks.ts',

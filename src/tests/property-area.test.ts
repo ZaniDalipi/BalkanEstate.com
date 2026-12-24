@@ -6,7 +6,7 @@
  * blank, used to have `sqft` stored as a literal 0 and printed everywhere as
  * "0 m²" next to numbers that said otherwise. `resolveDisplayArea` is the one
  * place that decides what to show instead, mirrored server-side by
- * `resolveTotalArea` in `backend/src/config/propertyArea.ts` — these tests
+ * `resolveTotalArea` in `backend/src/shared/listing/propertyArea.ts` — these tests
  * cover the client copy and assert the two agree.
  */
 

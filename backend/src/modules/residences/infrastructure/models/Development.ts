@@ -127,7 +127,7 @@ export interface IDevelopment extends Document {
   website?: string;
   contact?: IDevelopmentContact;
   builder?: IDevelopmentBuilder;
-  /** How it is built; see services/developments/residenceProfile.ts for the rules. */
+  /** How it is built; see modules/residences/application/residenceProfile.ts for the rules. */
   specifications?: ResidenceSpec[];
   /** Construction milestones, in date order. */
   milestones?: ResidenceMilestone[];

@@ -12,7 +12,7 @@
 import mongoose from 'mongoose';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 import { isValidObjectId } from '../../../shared/utils/validateParams';
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 import { NotFoundError } from './developmentListingService';
 
 /** A raw or encoded id as an ObjectId, or null when it is neither. */

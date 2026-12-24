@@ -5,7 +5,7 @@
 process.env.SKIP_TEST_DB = 'true';
 
 import axios, { type AxiosResponse } from 'axios';
-import { tileFor, tilesCovering } from '../modules/geo/application/surroundings/tileMath';
+import { tileFor, tilesCovering } from '../modules/geo/domain/tileMath';
 import { tileFeaturesToSources, tileKindOf, type TileFeature } from '../modules/geo/application/surroundings/tileSources';
 import { osmRoadLines, tileRoadLines } from '../modules/geo/application/surroundings/roadLines';
 import { clearTileCaches, featuresAround, isTrustedTemplate, TilesUnavailableError } from '../modules/geo/application/surroundings/vectorTileClient';

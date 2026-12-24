@@ -13,7 +13,7 @@ import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../../billing';
 import { notifyAdmins } from '../../notifications';
 import { emitPropertyCreated } from '../infrastructure/propertySocket';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { respondIfValidationError } from './propertyValidation';
 import { parseSpaceItems, spaceItemTotals } from '../../../shared/listing/spaceItems';
 import { fileDraftListingMedia } from '../application/draftListingMedia';

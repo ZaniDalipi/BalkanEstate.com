@@ -17,8 +17,8 @@ import {
   ConstructionStatus,
   normalizeConstructionFields,
 } from '../../domain/constructionStatus';
-import { registerListingDevelopmentCleanup } from '../../application/listingDevelopmentCleanup';
-import { registerSurroundingsWarmup } from '../../application/surroundingsWarmup';
+import { registerListingDevelopmentCleanup } from '../listingDevelopmentCleanup';
+import { registerSurroundingsWarmup } from '../surroundingsWarmup';
 
 /**
  * Where on the floor plan a photo was taken, and which way the camera faced.

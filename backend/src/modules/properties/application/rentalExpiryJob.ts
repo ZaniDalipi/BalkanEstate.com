@@ -1,7 +1,7 @@
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import Property from '../infrastructure/models/Property';
 import { User } from '../../users/models';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 
 /**
  * Rental Expiry Job

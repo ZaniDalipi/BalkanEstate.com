@@ -7,7 +7,7 @@ import { encodeId } from '../../../../shared/utils/idObfuscation';
 import { HOTSPOT_SHAPES, HOTSPOT_LINK_TYPES, MAX_HOTSPOTS_PER_SCENE, MAX_POINTS_PER_SCENE, type HotspotLinkType, type HotspotShape } from '../../domain/developments';
 import { validateHotspotGeometry, type HotspotGeometryError } from '../../domain/hotspotGeometry';
 import { toObjectId } from '../developmentRefs';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { ENTITY_MODELS, type Id, groupHexIds, isLinkType, toOids } from './sceneShared';
 
 export const MAX_HOTSPOT_ID_LENGTH = 64;

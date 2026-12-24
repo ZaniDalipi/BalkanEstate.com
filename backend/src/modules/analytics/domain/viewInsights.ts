@@ -1,4 +1,4 @@
-import { IUser } from '../../users/models';
+import type { IUser } from '../../users/models';
 
 /**
  * Check if user has premium analytics access

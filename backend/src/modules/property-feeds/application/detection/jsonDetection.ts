@@ -2,7 +2,7 @@ import axios from 'axios';
 import { isValidListingItem, isValidRssItem } from '../../domain/feedFields/validItem';
 import { buildJsonFieldMap } from '../../domain/attributes/buildJsonFieldMap';
 import { type DetectResult, TIMEOUT, buildBrowserHeaders } from './feedFetch';
-import { detectIdPath, detectUrlPath } from './listingPaths';
+import { detectIdPath, detectUrlPath } from '../../domain/listingPaths';
 
 const get = (url: string, responseType: 'text' | 'json' = 'text') =>
   axios.get(url, {

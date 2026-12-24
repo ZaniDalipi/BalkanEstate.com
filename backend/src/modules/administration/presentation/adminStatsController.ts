@@ -6,7 +6,7 @@ import { DiscountCode } from '../../billing/models';
 import { Inquiry } from '../../messaging/models';
 import { getWhitelistConfig } from '../../../middleware/adminAuth';
 import { adminLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { migratePropertySchema } from '../../properties/module';
 
 // @desc    Get admin dashboard statistics

@@ -7,7 +7,7 @@ import { recordPriceChange } from '../application/priceHistoryService';
 import { sanitizeProperty } from '../domain/responseSanitizer';
 import { emitPropertyUpdated } from '../infrastructure/propertySocket';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { invalidateCache } from '../../../middleware/cache';
+import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { reassignListingRole, isListingRole } from '../application/listingQuickActionsService';
 import { respondIfValidationError } from './propertyValidation';

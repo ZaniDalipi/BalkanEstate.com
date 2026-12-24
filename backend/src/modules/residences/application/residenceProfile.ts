@@ -10,7 +10,7 @@
  * to the right input. The client repeats these checks
  * (validation/residenceProfileValidation.ts) but the server is the authority.
  */
-import { ValidationError } from './developmentService';
+import { ValidationError } from '../domain/errors';
 
 import { NEARBY_KINDS, SPEC_CATEGORIES, TRAVEL_MODES, type NearbyKind, type SpecCategory, type TravelMode } from '../domain/developments';
 

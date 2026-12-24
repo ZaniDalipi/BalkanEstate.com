@@ -18,7 +18,7 @@ import {
   type ResidencePurchaseKind,
   type ResidencePurchaseProvider,
 } from '../../domain/residenceBilling';
-import { ValidationError } from '../developmentService';
+import { ValidationError } from '../../domain/errors';
 import { BillingError } from '../../domain/billing/billingErrors';
 import { couponReason } from '../../domain/billing/couponReason';
 import { ownerPlan } from './ownerPlan';
