@@ -1,4 +1,4 @@
-import Property from '../infrastructure/models/Property';
+import type { IProperty } from '../infrastructure/models/Property';
 import { organizeListingMedia, isDraftListingKey } from '../../media';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
 
@@ -13,7 +13,7 @@ const isUnfiledListingMedia = (publicId?: string): publicId is string =>
  * just like on create. Returns true when anything moved (caller saves).
  * Best-effort: a failure leaves the draft refs in place, never fails the request.
  */
-export const fileDraftListingMedia = async (property: InstanceType<typeof Property>): Promise<boolean> => {
+export const fileDraftListingMedia = async (property: IProperty): Promise<boolean> => {
   const refs = new Map<string, { url: string; publicId: string; tag: string }>();
   const add = (url: string | undefined, publicId: string | undefined, tag: string) => {
     if (isUnfiledListingMedia(publicId) && !refs.has(publicId)) refs.set(publicId, { url: url ?? '', publicId, tag });

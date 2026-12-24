@@ -28,7 +28,7 @@
     "sync:places": "node scripts/sync-place-catalog.mjs",
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "type-check": "tsc --noEmit -p tsconfig.json",
-    "lint": "eslint src"
+    "lint": "eslint src backend/src"
   },
   "dependencies": {
     "@dicebear/collection": "^9.4.0",
