@@ -6,15 +6,16 @@ import { NotificationCenter } from '@/src/features/notifications';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 const GLASS = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white/10 backdrop-blur-md text-white text-sm font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300';
 
 /** The site's own actions on the banner: plans, a new listing, notifications and the account. */
 const GlobalNavActions: React.FC = () => {
   const t = useAgencyT();
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const { currentUser, isAuthenticated } = state;
-  const openAuth = (view: 'login' | 'signup') => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view } });
+  const openAuth = (view: 'login' | 'signup') => dialogActions.openAuth(view);
   const onAccount = () => (isAuthenticated ? navigate(paths.account()) : openAuth('login'));
   const onNewListing = () => (isAuthenticated ? navigate(paths.createListing()) : openAuth('signup'));
 

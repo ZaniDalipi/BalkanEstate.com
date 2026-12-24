@@ -9,6 +9,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useShortLandscape } from '@/src/hooks/useMediaQuery';
 import { useHideOnScroll } from '@/src/shared/hooks/useHideOnScroll';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 // Lazy load NotificationCenter - only needed for authenticated users
 const NotificationCenter = lazy(() => import('../../features/notifications/NotificationCenter.lazy'));
@@ -20,7 +21,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isFloating }) => {
   const { t } = useTranslation(['nav']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const { isAuthenticated, currentUser } = state;
   // A phone turned sideways gets the desktop layout with ~400px of height:
   // the floating bar shrinks and slides away while the page scrolls down.
@@ -62,9 +63,9 @@ const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isFloating }) => {
         // Update URL with language prefix
         navigate(paths.account());
     } else {
-        dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+        dialogActions.openAuth('login');
     }
-  }, [isAuthenticated, dispatch]);
+  }, [isAuthenticated]);
 
   const handleNewListingClick = useCallback(() => {
     if (isAuthenticated) {
@@ -72,13 +73,13 @@ const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isFloating }) => {
         // Update URL with language prefix
         navigate(paths.createListing());
     } else {
-        dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'signup' } });
+        dialogActions.openAuth('signup');
     }
-  }, [isAuthenticated, dispatch]);
+  }, [isAuthenticated]);
 
   const handleSubscribeClick = useCallback(() => {
     navigate(paths.pricing());
-  }, [dispatch]);
+  }, []);
 
   const AuthButton: React.FC<{ floating?: boolean }> = ({ floating }) => {
     if (isAuthenticated && currentUser) {

@@ -21,6 +21,7 @@ import SellerAvatar from '@/shared/components/property/SellerAvatar';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { comparedIdsNow, isComparisonFull, useCompareActions, useIsCompared } from '@/src/features/comparison';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 interface PropertyContactProps {
   property: Property;
@@ -54,7 +55,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
   onContactSeller,
 }) => {
   const { t, i18n } = useTranslation(['property', 'rental', 'common']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [showInquiryModal, setShowInquiryModal] = useState(false);
   const [showViewingModal, setShowViewingModal] = useState(false);
@@ -72,21 +73,18 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
 
   const isInComparison = useIsCompared(property.id);
   const compare = useCompareActions();
-  const currentUser = state.currentUser || state.user;
+  const currentUser = state.currentUser;
 
   const handleCompare = () => {
     if (isInComparison) {
       compare.remove(property.id);
     } else {
       if (isComparisonFull(comparedIdsNow())) {
-        dispatch({
-          type: 'SHOW_ALERT',
-          payload: {
+        dialogActions.showAlert({
             type: 'warning',
             title: t('property:actions.compareLimitTitle', 'Comparison Limit'),
             message: t('property:actions.compareLimit'),
-          },
-        });
+          });
         return;
       }
       compare.add(property.id);

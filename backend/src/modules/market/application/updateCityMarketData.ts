@@ -9,7 +9,7 @@ import { cronLogger } from '../../../infrastructure/logging/logger';
  * Biweekly City Market Data Update Job
  *
  * Runs twice per month (1st and 15th at 3 AM) to fetch fresh market data
- * from Gemini API and update the database.
+ * from Claude and update the database.
  *
  * Schedule: '0 3 1,15 * *'
  * - 0 3: At 3:00 AM

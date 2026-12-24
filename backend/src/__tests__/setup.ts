@@ -63,6 +63,8 @@ afterAll(async () => {
 
 // Set environment variables for testing
 process.env.NODE_ENV = 'test';
+// A site built in ./dist would answer unknown URLs with its index.html instead of a 404.
+process.env.FRONTEND_DIST_PATH = '/no-built-site-in-tests';
 process.env.JWT_SECRET = 'test-jwt-secret';
 process.env.JWT_REFRESH_SECRET = 'test-jwt-refresh-secret';
 process.env.JWT_EXPIRES_IN = '1d';

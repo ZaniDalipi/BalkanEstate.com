@@ -1,5 +1,4 @@
-import { Dispatch, useCallback, useEffect, useMemo } from 'react';
-import type { AppAction, AppState, User } from '../../../shared/types/models';
+import type { User } from '../../../shared/types/models';
 import {
   checkAuth as apiCheckAuth,
   login as apiLogin,
@@ -10,11 +9,15 @@ import {
   resetPassword as apiResetPassword,
   loginWithSocial as apiLoginWithSocial,
   updateUser as apiUpdateUser,
+  dispatchSession as dispatch,
+  sessionNow,
 } from '../../../features/auth';
 import { socketService } from '../../../infrastructure/realtime/socketService';
 import { notificationService } from '../../../features/notifications';
 import { tokenService, hasLikelyValidSession } from '../../../infrastructure/api/tokenService';
 import { seedSavedLists, clearSavedLists } from '../../../features/saved';
+import { conversationActions } from '../../../features/messaging';
+import { dialogsNow } from '../../store/dialogsStore';
 import { queryClient } from '../../config/queryClient';
 import { navigate } from '../../router/navigation';
 import { paths, pathForView } from '../../router/paths';
@@ -39,26 +42,58 @@ const startSession = (userId: string, opts: { token?: string | null; notify?: bo
   tokenService.initializeProactiveRefresh();
 };
 
-/** Sign-in, sign-up, sign-out, password reset, social sign-in and profile saves. */
-export const useSessionActions = (state: AppState, dispatch: Dispatch<AppAction>) => {
-  // The saved homes and searches come with the user's data and live in the
-  // query cache (the saved feature); conversations stay in the app state.
-  const applyUserData = useCallback((userData: UserData) => {
-    seedSavedLists(queryClient, userData);
-    dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: userData.conversations } });
-  }, [dispatch]);
+// The user's data lives in its features: the saved homes and searches in the
+// query cache (saved), the conversations in the messaging store.
+const applyUserData = (userData: UserData) => {
+  seedSavedLists(queryClient, userData);
+  conversationActions.setAll(userData.conversations);
+  dispatch({ type: 'USER_DATA_SUCCESS' });
+};
 
-  // Signed out (sign-out, session expiry, a failed social sign-in): forget them.
-  useEffect(() => {
-    if (!state.isAuthenticated) clearSavedLists(queryClient);
-  }, [state.isAuthenticated]);
+/** A new or failed session: no saved lists and no conversations. */
+const applyNoUserData = () => {
+  clearSavedLists(queryClient);
+  conversationActions.clear();
+  dispatch({ type: 'USER_DATA_SUCCESS' });
+};
 
-  const loadData = useCallback(async () => {
-    dispatch({ type: 'USER_DATA_LOADING' });
-    applyUserData(await loadUserData());
-  }, [dispatch, applyUserData]);
+const loadData = async () => {
+  dispatch({ type: 'USER_DATA_LOADING' });
+  applyUserData(await loadUserData());
+};
 
-  const checkAuthStatus = useCallback(async () => {
+/** After sign-in or sign-up: verify the email, or go where the user was headed. */
+const continueAfterAuth = (user: User) => {
+  startSession(user.id, { notify: true });
+  if (!user.isEmailVerified) {
+    dispatch({ type: 'SET_PENDING_EMAIL_VERIFICATION', payload: user.email });
+    return;
+  }
+  const { pendingRedirect } = sessionNow();
+  if (pendingRedirect) {
+    dispatch({ type: 'SET_PENDING_REDIRECT', payload: null });
+    navigate(pathForView(pendingRedirect) ?? paths.search());
+  } else if (dialogsNow().pendingSubscription) {
+    setTimeout(() => navigate(paths.pricing()), 500);
+  } else {
+    returnAfterSignIn(); // back to the page the sign-in window was opened over
+  }
+};
+
+const signOut = async (request: () => Promise<unknown>) => {
+  await request();
+  socketService.disconnect();
+  dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
+  conversationActions.clear();
+};
+
+/**
+ * Sign-in, sign-up, sign-out, password reset, social sign-in and profile saves:
+ * plain functions over the auth feature's session store (same requests and
+ * session changes as the old AppContext actions).
+ */
+export const sessionFlows = {
+  async checkAuthStatus(): Promise<void> {
     const hasSession = hasLikelyValidSession();
     const hasToken = !!tokenService.getAccessToken();
     // Nothing to restore: no loading screen and no requests for visitors.
@@ -74,69 +109,45 @@ export const useSessionActions = (state: AppState, dispatch: Dispatch<AppAction>
       await loadData();
       startSession(user.id);
     }
-  }, [dispatch, loadData]);
+  },
 
-  /** After sign-in or sign-up: verify the email, or go where the user was headed. */
-  const continueAfterAuth = useCallback((user: User) => {
-    startSession(user.id, { notify: true });
-    if (!user.isEmailVerified) {
-      dispatch({ type: 'SET_PENDING_EMAIL_VERIFICATION', payload: user.email });
-      return;
-    }
-    if (state.pendingRedirect) {
-      const redirectTo = state.pendingRedirect;
-      dispatch({ type: 'SET_PENDING_REDIRECT', payload: null });
-      navigate(pathForView(redirectTo) ?? paths.search());
-    } else if (state.pendingSubscription) {
-      setTimeout(() => navigate(paths.pricing()), 500);
-    } else {
-      returnAfterSignIn(); // back to the page the sign-in window was opened over
-    }
-  }, [dispatch, state.pendingRedirect, state.pendingSubscription]);
-
-  const login = useCallback(async (emailOrPhone: string, pass: string) => {
+  async login(emailOrPhone: string, pass: string): Promise<User> {
     const user = await apiLogin(emailOrPhone, pass);
     sessionStorage.setItem(JUST_AUTHED, 'true');
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
     await loadData();
     continueAfterAuth(user);
     return user;
-  }, [dispatch, loadData, continueAfterAuth]);
+  },
 
-  const signup = useCallback(async (email: string, pass: string, options?: SignupOptions) => {
+  async signup(email: string, pass: string, options?: SignupOptions): Promise<User> {
     const user = await apiSignup(email, pass, options);
     sessionStorage.setItem(JUST_AUTHED, 'true');
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
-    clearSavedLists(queryClient);
-    dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: [] } });
+    applyNoUserData();
     continueAfterAuth(user);
     return user;
-  }, [dispatch, continueAfterAuth]);
+  },
 
-  const signOut = useCallback(async (request: () => Promise<unknown>) => {
-    await request();
-    socketService.disconnect();
-    dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
-  }, [dispatch]);
-  const logout = useCallback(() => signOut(apiLogout), [signOut]);
-  const logoutAllDevices = useCallback(() => signOut(apiLogoutAllDevices), [signOut]);
+  logout: (): Promise<void> => signOut(apiLogout),
+  logoutAllDevices: (): Promise<void> => signOut(apiLogoutAllDevices),
 
-  const requestPasswordReset = useCallback(async (email: string) => {
+  async requestPasswordReset(email: string): Promise<void> {
     await apiRequestPasswordReset(email);
-  }, []);
+  },
 
-  const resetPassword = useCallback(async (token: string, newPassword: string) => {
+  async resetPassword(token: string, newPassword: string): Promise<User> {
     const user = await apiResetPassword(token, newPassword);
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
     await loadData();
     return user;
-  }, [dispatch, loadData]);
+  },
 
-  const loginWithSocial = useCallback((provider: 'google' | 'apple') => {
+  loginWithSocial(provider: 'google' | 'apple'): void {
     apiLoginWithSocial(provider); // redirects to the OAuth endpoint
-  }, []);
+  },
 
-  const handleOAuthCallback = useCallback(async (token: string, refreshToken?: string) => {
+  async handleOAuthCallback(token: string, refreshToken?: string): Promise<void> {
     // SECURITY: tokens stay in memory; the user is read through the API, never from the URL.
     sessionStorage.setItem(JUST_AUTHED, 'true');
     tokenService.setAccessToken(token);
@@ -156,19 +167,13 @@ export const useSessionActions = (state: AppState, dispatch: Dispatch<AppAction>
       tokenService.clearTokens();
       dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });
       dispatch({ type: 'AUTH_CHECK_COMPLETE', payload: { isAuthenticated: false, user: null } });
-      clearSavedLists(queryClient);
-      dispatch({ type: 'USER_DATA_SUCCESS', payload: { conversations: [] } });
+      applyNoUserData();
     }
-  }, [dispatch, applyUserData]);
+  },
 
-  const updateUser = useCallback(async (userData: Partial<User>) => {
+  async updateUser(userData: Partial<User>): Promise<User> {
     const updatedUser = await apiUpdateUser(userData);
     dispatch({ type: 'UPDATE_USER', payload: updatedUser });
     return updatedUser;
-  }, [dispatch]);
-
-  return useMemo(() => ({
-    checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset,
-    resetPassword, loginWithSocial, handleOAuthCallback, updateUser,
-  }), [checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, updateUser]);
+  },
 };

@@ -5,6 +5,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { resetPassword } from '../../../data/authApi';
 import { checkPasswordRequirements, meetsAllRequirements } from '../../../domain/passwordRules';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 const tokenFromUrl = () => new URLSearchParams(window.location.search).get('token') || '';
 
@@ -57,7 +58,7 @@ export function useResetPassword() {
 
     const backToLogin = () => {
         navigate(paths.search());
-        dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'login' });
+        dialogActions.setAuthView('login');
         navigate(paths.home());
     };
 

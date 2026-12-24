@@ -10,7 +10,7 @@
 | 1.5 | Security hotfix batch *(proposed, outside the six phases)* | **Partly applied**: S1, S2 | — | — | S1 and S2 fixed in Phase 4 as commits of their own (`4d774ee`, `42583d9`). S3–S5 still need approval ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
 | 3 | Frontend modularization | **Done except one item** (B1–B9; open: the session/listing state still in `AppContext`) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Pushed to `refactor/modular-architecture` up to B8h; later commits local |
-| 4 | Backend modularization | **Structure done, layers partial** | 2026-12-24 | — | All code is in 24 modules with enforced boundaries; 495 old imports still break a layer or ownership rule. [Phase 4](#phase-4--current-state-resume-here), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md). Local commits only |
+| 4 | Backend modularization | **Structure done, layers partial** | 2026-12-24 | — | All code is in 24 modules with enforced boundaries; 494 old imports still break a layer or ownership rule. [Phase 4](#phase-4--current-state-resume-here), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md). |
 | 5 | Shared contracts & monorepo | Pending | — | — | |
 | 6 | Final validation & cleanup | Pending | — | — | |
 
@@ -111,7 +111,7 @@ The pilot updated every consumer directly, so no re-export shims were needed.
 
 ## Phase 4 — current state (resume here)
 
-**Done (2026-12-24).** Commits `2dcbaef`…`bb9f29c` and the docs commit on `refactor/modular-architecture`, local only.
+**Done (2026-12-24).** Commits `2dcbaef`…`d298285` on `refactor/modular-architecture`.
 The code before Phase 4 is `22ebc0b`.
 
 | Batch | Commits | What |
@@ -127,15 +127,19 @@ The code before Phase 4 is `22ebc0b`.
 | Security, separate | `42583d9`, `4d774ee` | S2, S15, S16; S1 |
 | Fix | `bb9f29c` | caption font path in local development, broken by the split |
 
-### Before pushing: merge the remote branch
-`origin/refactor/modular-architecture` got 5 commits while Phase 4 was running (up to `e3484d17`: AI moved to
-Claude, conversation list out of `AppContext`). A trial merge conflicts in the AI code only, and in the checker:
-- content: `infrastructure/ai/geminiModels.ts`, `middleware/security.ts`, `modules/ai/presentation/{aiController,neighborhoodInsightsController}.ts`,
-  `modules/valuation/application/propertyValuationService.ts`, `scripts/check-boundaries.mjs`, two AI tests
-- edited there, split here: `services/geminiService.ts` (→ `modules/ai/infrastructure/gemini/`), `services/cityMarketDataService.ts` (→ `modules/market/`)
-- renamed on both sides: `services/aiSearchQuery.ts` (`domain/aiSearchQuery.ts` here, `domain/searchQuery.ts` there)
-
-Their logic must win for AI, this branch's structure for where it lives. Run the full validation again afterwards.
+### Merge with the branch's other work (2026-12-24)
+Phase 4 was built beside 11 other commits on this branch (AI text features on Claude, `AppContext` split 3–5b) and merged
+with them. In the AI code their logic was kept and this structure decides where it lives:
+- `modules/ai` holds their Claude client, prompts and services; its `index.ts` offers only `askForJson` and `isClaudeConfigured`,
+  used by `valuation` and `market`. The Gemini text files are gone; `gemini/` is the room styler only.
+- The city refresh is in `modules/market/application/cityMarketRefresh.ts`; the environment check in `middleware/security/`.
+- Test edits: import paths of the three AI suites; the shared setup points `FRONTEND_DIST_PATH` away from a locally
+  built site, which answered unknown URLs with 200 and failed one payments test.
+- Validation of the merge: backend `tsc`, lint, boundaries and frontend type-check clean; jest 240 suites / 2,427 tests and
+  vitest 700 files / 5,617 tests, 0 failing (one jest test only failed with a built `dist/`, see above); the 574 GET requests
+  compared with the branch before the merge: no status differs, bodies differ only where two runs of the same build do.
+  E2E: 184 pass, 69 skipped, 6 did not run, 23 fail: the 22 known ones and the tablet pinch test
+  (`balkan-explorer.spec.ts:135`), which also fails on both sides of the merge when run alone.
 
 ### Module ledger
 Counts are lines of `backend-exceptions.json`. "Others' models": the module reads another module's collection.
@@ -146,7 +150,7 @@ Counts are lines of `backend-exceptions.json`. "Others' models": the module read
 |---|---|---|---|---|
 | administration | Moved, layers partial | 20 | 0 | 0 |
 | agencies | Moved, layers partial | 44 | 33 | 0 |
-| ai | Moved, layers partial | 9 | 0 | 1 |
+| ai | Moved, layers partial | 9 | 0 | 0 |
 | analytics | Moved, layers partial | 21 | 6 | 0 |
 | billing | Moved, layers partial | 36 | 51 | 0 |
 | business-directory | Moved, layers partial | 1 | 1 | 2 |
@@ -212,6 +216,14 @@ Phase 5 has not been started.
 
 ## Phase 3 — current state
 
+**AppContext split, step 5b — the session (2026-12-24). The split is complete.** Local commit `ca34e66f9`. The session (`currentUser`, auth check, user-data load, expiry, pending redirect / email verification) moved into the auth feature: `domain/sessionState.ts` (`sessionReducer`) + `presentation/session/sessionStore.ts` (`dispatchSession`, `useSession`, `useSessionValue`, `sessionNow`, `resetSession`). The app reducer and initial state are gone; the flows are plain functions in `src/app/providers/app-state/sessionFlows.ts` and `listingWrites.ts`; `AppProvider` keeps only side effects; `useAppContext` is a facade over the store so its 110 readers are unchanged. Removed the never-set `AppState.user` and unused `allMunicipalities`. Validation: type-check, `eslint src`, boundaries clean; vitest 701 files / 5,618 tests (1 skipped), 0 failing; build OK (285 prerendered, 152 sitemap URLs); entry 215,554 B (−1,943 B), up-front 1,694,489 B (−1,936 B); 59/59 smoke routes. No E2E run. Open items: readers can move from `useAppContext` to `useSession` gradually (then the facade goes); `aiSearch` "closed deck" test failed once under full-suite load and passes alone (like `MobileTopBarActions`).
+
+**AppContext split, step 5a — app-wide windows (2026-12-24).** Local commit `d2fcf96d2`, not pushed. The windows (sign-in, pricing, subscription, enterprise, listing limit, discount game, alert) and what they carry (pending listing, subscription, agency answers, game discount) moved to `src/app/store/dialogsStore` (zustand, `dialogActions` + `useDialogs`). 87 dispatch calls in 50 files converted; no intended behaviour change. 21 test files use the `recordDialogActions` harness so their assertions stay unchanged (listed in the commit). Validation: type-check, `eslint src`, boundaries clean; vitest 701 files / 5,618 tests (1 skipped), 0 failing; build OK (285 prerendered, 152 sitemap URLs); entry 217,497 B (−551 B), up-front 1,696,425 B (−558 B); 59/59 smoke routes. No E2E run. Left in the app state: the session only (step 5b). Open items: nothing opens the pricing/subscription windows; `uiStore` keeps unused window flags; the test harness maps the new actions to the old action shapes and can go once the tests assert the store directly.
+
+**AppContext split, step 4 — loaded listings (2026-12-24).** Local commit `de9454230`, not pushed. The app's loaded listings moved into `properties` (`domain/loadedListings` + a zustand store; `loadListings` replaces the context's `fetchProperties`, same request). `createListing`/`updateListing` stay on the context until the session slice, because they update the user's plan; they write to the store. No intended behaviour change; test edits are listed in the commit. Validation: type-check, `eslint src`, boundaries (49 modules) clean; vitest 700 files / 5,617 tests (1 skipped), 0 failing (one earlier full run had a timing failure in `MobileTopBarActions.test.tsx` that passed alone, with and without this change); build OK (285 prerendered, 152 sitemap URLs); entry 218,048 B (−421 B), up-front 1,696,983 B (−421 B); 59/59 smoke routes. No E2E run. Left in the app state: the session and the dialogs.
+
+**AppContext split, step 3 — conversations (2026-12-24).** Local commit `16a969882`, not pushed. The conversation list and the inbox request moved into `messaging` (`domain/conversationList` + a zustand store; flows `openConversation`, `removeConversation`, `postMessage` replace the context's `createConversation`/`deleteConversation`/`sendMessage`). The session loads and clears the list at the same moments as before. Intended changes and test edits are listed in the commit. Validation: type-check, `eslint src`, boundaries clean; vitest 699 files / 5,616 tests (1 skipped), 0 failing; build OK (285 prerendered, 152 sitemap URLs); entry 218,469 B (−740 B), up-front 1,697,404 B (+4,699 B: zustand, 5,439 B, now loads up front because the app provider reads the store; the dialogs and session slices will need it up front anyway); 59/59 smoke routes. No E2E run. Left in the app state: listings, the session and the dialogs.
+
 **AppContext split, step 2 — search page view state (2026-12-24).** Local commit, not pushed. `searchPageState` moved into the `search` feature (zustand store + `domain/searchPageDefaults`; `updateSearchPageState` is now a plain function from the search index). 12 writers repointed; `AppContext` no longer offers it. Test edits as listed in the commit (moved/mocked, same assertions). Validation: type-check, `eslint src`, boundaries clean; vitest 698 files / 5,615 tests (1 skipped), 0 failing; build OK (285 prerendered, 152 sitemap URLs; entry 219,209 B (−360 B), up-front 1,692,705 B (−360 B)); 59/59 smoke routes. No E2E run. Left in the app state: conversations, listings, the session and the dialogs.
 
 **AppContext split, step 1 (2026-12-24).** Local commits, not pushed: `d952a8dce` (reducer characterization, 23 tests), `28854f1cf` (split), `22ccba0de` (comparison out).
@@ -229,7 +241,7 @@ Phase 5 has not been started.
 - Test edits, path only: `i18n-keys` no longer scans the removed `components/` root; `imageStreamHeroOffscreen` reads the moved file; `villa-search-map`'s `typeof import(...)`.
 - Validation: type-check, lint (whole `src/`), boundaries clean (48 public APIs, 45 layered features); vitest 693 files / 5,583 tests (1 skipped), 0 failing; Cloudflare functions bundle (`wrangler pages functions build`); build OK (285 prerendered, 152 sitemap URLs; entry 220,036 B (+1,594 B: the country table left the icon chunk with its shim, `app-constants` −1,589 B), up-front 1,693,532 B (+14 B)); 59/59 smoke routes. The full E2E was run before B9 (below); B9 changes import paths only, apart from `osmService`.
 - **Open (not done in Phase 3):**
-  1. **`AppContext` state split** (step 1 done above: file split, comparison out). The app state still holds the session (`currentUser`, auth checks), the app-wide dialogs, the listing cache, conversations and the search-page state. Next slices, in order (search page done in step 2): conversations → `messaging`; listings → the properties query cache; session → `auth` `useSession`, dialogs → `uiStore`.
+  1. **`AppContext` state split** (steps 1–5b done above: everything moved out; AppContext is now a facade over the auth session store). Done; was: the session → `auth` `useSession`, and the dialogs → `uiStore`.
   2. `balkan-explorer` and `how-it-works` are still Tier A (flat layout; `HowItWorksPage` is 1,897 lines).
   3. `src/shared/property/propertyUtils` imports the `listing-events` feature (shared → feature); `src/shared/components/classic/` duplicates `ui/` dialogs with a different look; `Decorative3D` has no live importer (only a test mock).
   4. The admin files over ~300 lines (B8h-3 list), and the B8h open items.
@@ -300,7 +312,7 @@ Phase 5 has not been started.
 - home refactor:
   - `domain/`: `featuredPicks`, `leaderboard` (`podium`, `PODIUM_ORDER`), `popularCities` (seed cities, `pickDiverseCities`), `testimonials`, `news`, `shuffle`, `showcaseCity`, `specialOffers`, plus the moved `nameInitials`, `pickShowcaseCities`, `villaDestinations`. 16 new unit tests (`homeDomain.test.ts`).
   - `data/`: `testimonialsApi`, `newsCovers` (Wikipedia covers, same requests), `platformStatsApi`, `homeKeys` (same key shapes), plus the moved `cityShowcaseApi`, `villaDestinationApi`. `villaDestinationKeys`/`cityShowcaseKeys` stay in the shared `queryKeys` (admin uses them too).
-  - `presentation/`: `HomePage` (now 119 lines) = `useHomeNavigation`, `useHomePrefetch`, `HomeBelowFold`; the leaderboards (428/495 → 74/77) share `leaderboard/*` (podium layout, pillar, header, stat chip, medals, reveal-on-scroll, agent and agency cards); `HeroSection` (555 → 56) = `hero/*` (title, search box + `useHeroSearch`, suggestion list, actions, stats + `usePlatformStats`, animated number); `NewsSection` (374 → 80) = `news/*`; `AppShowcaseSection` (332 → 136) = `showcase/ShowcaseCmsContent` + content cards; `BalkanVillaDestinationsSection` (281 → 83) = `useVillaDestinations` + `villa-destinations/*`; `PopularCitiesSection` = `usePopularCities` + `popular-cities/PopularCityCard`; `CityShowcaseSection` (201 → 130) = `city-showcase/*`; `HomeSpecialOffersSection` (197 → 71) = `special-offers/SpecialOfferCard`. Queries in `queries/homeQueries.ts` (lazy, below the fold) and `queries/featuredPropertiesQuery.ts`.
+  - `presentation/`: `HomePage` (now 119 lines) = `useHomeNavigation`, `useHomePrefetch`, `HomeBelowFold`; the leaderboards (428/494 → 74/77) share `leaderboard/*` (podium layout, pillar, header, stat chip, medals, reveal-on-scroll, agent and agency cards); `HeroSection` (555 → 56) = `hero/*` (title, search box + `useHeroSearch`, suggestion list, actions, stats + `usePlatformStats`, animated number); `NewsSection` (374 → 80) = `news/*`; `AppShowcaseSection` (332 → 136) = `showcase/ShowcaseCmsContent` + content cards; `BalkanVillaDestinationsSection` (281 → 83) = `useVillaDestinations` + `villa-destinations/*`; `PopularCitiesSection` = `usePopularCities` + `popular-cities/PopularCityCard`; `CityShowcaseSection` (201 → 130) = `city-showcase/*`; `HomeSpecialOffersSection` (197 → 71) = `special-offers/SpecialOfferCard`. Queries in `queries/homeQueries.ts` (lazy, below the fold) and `queries/featuredPropertiesQuery.ts`.
   - cities: `cityKeys.featuredPool()` + `featuredCityPoolQuery` (`['featuredCities']`, `getFeaturedCities(50)`), exported with `findWikipediaCityImage`; the seller's market animation uses the same query.
   - Deleted: `FeaturedPropertiesSection` (no users). `src/tests/city-showcase.test.tsx` and `destinationCredits.test.tsx` moved into `home/tests/` (path only).
   - Lint fixes in moved code: `CategoriesSection` typed (no `any`), unused `onPropertyClick` not destructured in `RecentlyViewedSection`, `HomeResidencesSection.test` imports `Development` from the developments index.
@@ -659,7 +671,7 @@ Agencies files still over 150 lines, left for a later pass (each one job, no cle
 - Deviation from the plan: `src/components/property/*` stays where it is (shared UI of property-details, seller, developments and listing-sources).
 - **Correction:** ESLint only covers registered features, so the earlier "lint clean" checks on this folder linted nothing. Registering it found 9 errors, all fixed in `21335d210`: an `any` cast, a never-used prop, the `apiService` alias, and 6 tests in the wrong place.
 - Intended changes (each in its commit): no stray "0" in the page header; the "Link copied" timer is cleared on unmount; the price history view is memoised; a saved floor-plan label's room type must be a real room type (was `in` the config object, so "toString" passed); dead code removed (`getPropertyUrl`, unused card props, `handleImageSelect`, an unused import, an unused `imageRef`, unused config fields, the inner highlighted card's `showToast`, `PriceIntervalsSection`'s `currentPrice`).
-- Validation: type-check 0; `npm run lint` clean; boundaries OK; vitest 495 files (1 skipped) / 3,813 tests (1 skipped), 0 failing; build OK: entry 214,536 B, JS up front 1,825,644 B (both just below B6a), 285 prerendered, 152 sitemap URLs, the same 3 re-export warnings; smoke 59/59, 0 errors (text length differs from B6a only on home and `dashboard/developments`, which varies run to run).
+- Validation: type-check 0; `npm run lint` clean; boundaries OK; vitest 494 files (1 skipped) / 3,813 tests (1 skipped), 0 failing; build OK: entry 214,536 B, JS up front 1,825,644 B (both just below B6a), 285 prerendered, 152 sitemap URLs, the same 3 re-export warnings; smoke 59/59, 0 errors (text length differs from B6a only on home and `dashboard/developments`, which varies run to run).
 - Not done here: the signed-in manual pass (owner/visitor, mark rented/available, photo and floor-plan viewers, card favourite/compare); it is folded into the full E2E and manual pass after B6e.
 
 *B6c done (search):* tests `edacbd1b3` (page, state hook, results list, AI assistant), `e96f8519d` (universal search box); refactor `e0120f081` (layers), `4b6966d41` (`useSearchPage`), `b9e6a9f85` (`PropertyList`), `af5962138` (`AiSearch`), `bf47a8593` (`SearchPage`), `82bf8dd30` (universal search engine and box), `354b4c0bf` (registration).

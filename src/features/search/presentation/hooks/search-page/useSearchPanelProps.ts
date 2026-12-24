@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import type { useSearchPage } from '../useSearchPage';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type SearchPageState = ReturnType<typeof useSearchPage>;
 
@@ -13,11 +14,10 @@ export function useSearchPanelProps(s: SearchPageState, listMemory: {
   initialVisibleCount?: number;
   onVisibleCountChange: (count: number) => void;
 }) {
-  const { dispatch } = s;
-  // Avoids handing dispatch to PropertyList.
+  // A stable callback for PropertyList.
   const onOpenAuthModal = useCallback(() => {
-    dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
-  }, [dispatch]);
+    dialogActions.openAuth('login');
+  }, []);
 
   const mapProps = useMemo(() => ({
     properties: s.mapProperties,

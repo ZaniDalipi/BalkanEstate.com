@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useDialogs } from '@/src/app/store/dialogsStore';
 import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import {
-  EMPTY_AGENCY_FORM, formFromStored, toggleValue, withProfile, type AgencyFormData, type BusinessHours,
+  EMPTY_AGENCY_FORM, formFromStored, toggleValue, withProfile, type AgencyFormData, type BusinessHours, type StoredAgencyAnswers,
 } from '../../../domain/agencyCreateForm';
 
 /**
@@ -13,7 +14,7 @@ export const useAgencyFormFields = (restored: AgencyFormData | undefined) => {
   const { state } = useAppContext();
   const [formData, setFormData] = useState<AgencyFormData>(restored ?? EMPTY_AGENCY_FORM);
   const prefillUserRef = useRef(restored === undefined);
-  const pending = state.pendingAgencyData;
+  const pending = useDialogs((d) => d.pendingAgencyData) as StoredAgencyAnswers | null;
   const user = state.currentUser;
 
   // Fill the form from what is already known (props → state, as before the split).

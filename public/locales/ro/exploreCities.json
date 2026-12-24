@@ -64,9 +64,9 @@
   },
   "aiInsights": {
     "title": "Inteligență de piață generată de AI",
-    "description": "Datele noastre de piață sunt generate de Gemini AI și actualizate de două ori pe lună (1 și 15). Analizăm tendințele pieței în timp real, prețurile proprietăților, indicatorii cererii și informații locale în {count} orașe mari din Balcani.",
+    "description": "Datele noastre de piață sunt generate de Claude AI și actualizate de două ori pe lună (1 și 15). Analizăm tendințele pieței în timp real, prețurile proprietăților, indicatorii cererii și informații locale în {count} orașe mari din Balcani.",
     "lastUpdated": "Ultima actualizare: {date}",
-    "dataSource": "Sursa datelor: Gemini AI + Baze de date locale de proprietăți"
+    "dataSource": "Sursa datelor: Claude AI + Baze de date locale de proprietăți"
   },
   "dashboard": {
     "notFound": "Orașul nu a fost găsit",

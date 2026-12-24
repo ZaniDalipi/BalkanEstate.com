@@ -5,5 +5,7 @@
  * side-effect free, so unused re-exports stay out of importers' bundles).
  */
 export { deleteConversation, sendChatMessage, sendMessage, uploadChatImage } from './data/conversationApi';
-export { createConversation, getConversations } from './presentation/api/conversations';
+export { createConversation, getConversations, openConversation, removeConversation, postMessage } from './presentation/api/conversations';
+export { conversationActions, useConversations, useActiveConversationId, conversationsNow, resetConversations } from './presentation/state/conversationsStore';
+export { unreadTotal } from './domain/conversationList';
 export type { OutgoingMessage, SentMessage } from './data/conversationApi';

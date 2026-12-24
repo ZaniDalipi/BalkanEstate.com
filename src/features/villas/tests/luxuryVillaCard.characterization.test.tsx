@@ -42,6 +42,10 @@ const translate = (key: string, fallback?: unknown, opts?: Record<string, unknow
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: translate, i18n: { language: 'en' } }) }));
 
 import LuxuryVillaCard from '../presentation/components/LuxuryVillaCard';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const villa = (overrides: Partial<Property> = {}) => ({
   id: 'abc123456789', title: 'Sea Villa', city: 'Budva', country: 'Montenegro', price: 400,
@@ -151,4 +155,9 @@ describe('LuxuryVillaCard', () => {
     expect(screen.getByRole('dialog')).toBeTruthy();
     expect(h.navigate).not.toHaveBeenCalled();
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

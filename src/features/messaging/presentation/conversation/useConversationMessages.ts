@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import type { Conversation, Message, Property } from '@/src/shared/types';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { conversationActions } from '../state/conversationsStore';
 import { socketService } from '@/src/infrastructure/realtime/socketService';
 import { notificationService } from '@/src/features/notifications';
 import { getConversationMessages, getSecurityWarning } from '../../data/conversationApi';
@@ -25,15 +26,15 @@ export interface ConversationMessages {
  * echo of one's own is skipped), with the other side's typing signal.
  */
 export function useConversationMessages(conversation: Conversation, property: Property | undefined): ConversationMessages {
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const currentUserId = state.currentUser?.id;
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [securityWarning, setSecurityWarning] = useState<string | null>(null);
   const [isTyping, setIsTyping] = useState(false);
   // The latest values for the socket handlers, so the room is not rejoined when they change.
-  const latest = useRef({ conversation, property, dispatch });
-  latest.current = { conversation, property, dispatch };
+  const latest = useRef({ conversation, property });
+  latest.current = { conversation, property };
 
   useEffect(() => {
     const id = conversation.id;
@@ -50,7 +51,7 @@ export function useConversationMessages(conversation: Conversation, property: Pr
       if (isOwnMessage(message, currentUserId)) return;
       setMessages((prev) => {
         if (prev.some((m) => m.id === message.id)) return prev;
-        const { conversation: c, property: p, dispatch: send } = latest.current;
+        const { conversation: c, property: p } = latest.current;
         playNotificationChime();
         if (document.hidden && Notification.permission === 'granted') {
           notificationService.showNotification(`New message from ${notifierName(c, p, currentUserId)}`, {
@@ -59,7 +60,7 @@ export function useConversationMessages(conversation: Conversation, property: Pr
             requireInteraction: false,
           });
         }
-        send({ type: 'ADD_MESSAGE', payload: { conversationId: c.id, message } });
+        conversationActions.addMessage(c.id, message);
         return [...prev, message];
       });
     });

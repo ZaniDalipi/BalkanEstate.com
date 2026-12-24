@@ -1658,6 +1658,25 @@ per m² (`GET /api/market-prices`, `modules/market/domain/marketPriceTable.ts`).
 - Linked from the footer ("Property prices", "Property by country"), the
   crawler navigation, `llms.txt` and the sitemap.
 
+## AI providers — which feature runs on what
+
+| Feature | Provider | Code |
+|---|---|---|
+| Neighbourhood insights, AI listing creator (photos → form), listing distances | Claude | `backend/src/modules/ai/` |
+| AI search chat, saved-search names | Claude | `backend/src/modules/ai/` |
+| Property valuation, city market data | Claude | `modules/valuation/application/propertyValuationService.ts`, `modules/market/application/cityMarketRefresh.ts`, through `askForJson` |
+| Room styler (images; Claude makes none) | Gemini | `backend/src/modules/ai/infrastructure/gemini/` |
+
+- **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
+  feature answers 503; the others keep working. Two don't need it to answer: a valuation uses our own
+  calculation, and the city refresh keeps the market figures already stored.
+- **Model:** `claude-haiku-5-5`, chosen for cost. `CLAUDE_TEXT_MODEL` picks another one without a deploy.
+- **Cost:** each call logs its token counts (`Claude listing analysis: … tokens in, … out`). Photos are shrunk to
+  1024px before they are sent, because a photo is billed by its pixels.
+  The search chat's long instructions are cached, so only the conversation is paid for in full.
+- **Search chat JSON:** a search has more optional fields than a JSON schema may hold, so the chat asks for JSON in
+  its instructions and `sanitizeAiSearchQuery` checks the reply. Everything else uses a schema.
+
 ## Search engines and AI crawlers — what they read
 
 - **Rendered HTML for every crawler.** `CRAWLER_USER_AGENTS` (`functions/_og-utils.ts`)

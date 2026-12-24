@@ -20,13 +20,14 @@ export const validateEnvironment = (): void => {
     'PASSWORD_PEPPER',
     'FINGERPRINT_SECRET',
     'RESEND_API_KEY',
-    'GEMINI_API_KEY',
     'FRONTEND_URL',
     'BACKEND_URL',
   ];
 
   // Optional but recommended variables - warn if missing but don't throw
   const optionalButRecommended = [
+    'ANTHROPIC_API_KEY', // every AI text feature (modules/ai)
+    'GOOGLE_AI_API_KEY', // the room styler
     'SENTRY_DSN',
     'GOOGLE_CLIENT_ID',
     'GOOGLE_CLIENT_SECRET',
@@ -83,7 +84,7 @@ export const validateEnvironment = (): void => {
   if (missingOptional.length > 0) {
     apiLogger.warn(
       `[ENV WARNING] Optional but recommended environment variables are not set: ${missingOptional.join(', ')}. ` +
-      'Some features (payments, error tracking, OAuth) may not work correctly.'
+      'Some features (AI, payments, error tracking, OAuth) may not work correctly.'
     );
   }
 

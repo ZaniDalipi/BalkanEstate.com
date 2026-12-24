@@ -8,6 +8,7 @@ import { createAgency, getSignedInUser, startAgencyCheckout } from '../../../dat
 import { agencyCreatedMessage, agencyForCreate, type CheckoutPlan, type PendingAgencyData } from '../../../domain/agencyCheckout';
 import { clearAgencyDraft } from '../../drafts/agencyDraft';
 import { errorText } from '../../httpError';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Paying for the agency (to the payment provider, which creates it once paid),
@@ -61,7 +62,7 @@ export const useAgencyCheckout = (pending: PendingAgencyData | null, plan: Check
     setSuccessMessage('');
     try {
       const data = await createAgency(agencyForCreate(pending));
-      dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: null });
+      dialogActions.setPendingAgencyData(null);
       clearAgencyDraft(state.currentUser?.id);
       // The creator gets the dashboard right away.
       try {

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useDialogs } from '@/src/app/store/dialogsStore';
 import { BALKAN_LOCATIONS } from '@/src/shared/geo/balkanLocations';
 import {
-  dialogFormFromStored, dialogWithProfile, emptyDialogForm, type DialogFormData, type DialogTextField,
+  dialogFormFromStored, dialogWithProfile, emptyDialogForm, type DialogFormData, type DialogTextField, type StoredDialogAnswers,
 } from '../../../domain/agencyDialogForm';
 import { toggleValue } from '../../../domain/agencyCreateForm';
 
@@ -15,7 +16,7 @@ export const useDialogFields = (isOpen: boolean) => {
   const { state } = useAppContext();
   const [formData, setFormData] = useState<DialogFormData>(emptyDialogForm);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const pending = state.pendingAgencyData;
+  const pending = useDialogs((d) => d.pendingAgencyData) as StoredDialogAnswers | null;
   const user = state.currentUser;
 
   // Props → state when the dialog opens (as before the split).

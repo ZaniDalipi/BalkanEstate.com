@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAppContext } from '@/src/app/providers/AppContext';
 import { decideDrawStart, shouldResumeDraw } from '../../../domain/drawLoginGate';
+import { dialogActions, useDialogs } from '@/src/app/store/dialogsStore';
 
 interface DrawLoginGateInput {
   isDrawing: boolean;
@@ -16,8 +16,7 @@ interface DrawLoginGateInput {
  * Saving" draws now and isn't asked again while the map is open.
  */
 export function useDrawLoginGate({ isDrawing, isAuthenticated, onDrawStart }: DrawLoginGateInput) {
-  const { state, dispatch } = useAppContext();
-  const modalOpen = state.isAuthModalOpen;
+  const modalOpen = useDialogs((d) => d.isAuthModalOpen);
   const [isPromptOpen, setPromptOpen] = useState(false);
   const [skipLogin, setSkipLogin] = useState(false);
   const pending = useRef(false);
@@ -37,8 +36,8 @@ export function useDrawLoginGate({ isDrawing, isAuthenticated, onDrawStart }: Dr
     setPromptOpen(false);
     pending.current = true;
     closedAt.current = null;
-    dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
-  }, [dispatch]);
+    dialogActions.openAuth('login');
+  }, []);
 
   const drawWithoutSaving = useCallback(() => {
     setPromptOpen(false);

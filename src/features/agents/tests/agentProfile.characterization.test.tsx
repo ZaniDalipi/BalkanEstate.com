@@ -13,6 +13,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Agent } from '@/src/shared/types/models';
 import { useAgentProfile } from '@/src/features/agents/presentation/hooks/useAgentProfile';
 
+import { conversationsNow } from '@/src/features/messaging';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
+
 type TestUser = { id: string; role: string };
 const h = vi.hoisted(() => ({
   user: null as null | TestUser,
@@ -24,9 +30,11 @@ vi.mock('@/src/app/providers/AppContext', () => ({
   useAppContext: () => ({
     state: { currentUser: h.user, isAuthenticated: !!h.user, properties: [] },
     dispatch: h.dispatch,
-    createConversation: h.createConversation,
   }),
 }));
+// The conversations moved from AppContext into the messaging feature: its
+// openConversation is mocked here with the same stub, and the inbox request is read from its store.
+vi.mock('@/src/features/messaging', async (orig) => ({ ...(await orig<object>()), openConversation: h.createConversation }));
 vi.mock('@/src/app/router/navigation', async (orig) => ({ ...(await orig<object>()), navigate: h.navigate, goBack: vi.fn() }));
 vi.mock('@/src/features/analytics/presentation/hooks/useTrackView', () => ({ useTrackView: () => undefined }));
 vi.mock('@/src/features/properties', async (orig) => ({ ...(await orig<object>()), useRealtimeProperties: () => undefined }));
@@ -128,7 +136,7 @@ describe('agent profile: contact', () => {
     const { result } = renderHook(() => useAgentProfile({ agent: agencyAgent }));
     await act(() => result.current.handleContactAgent());
     expect(h.createConversation).toHaveBeenCalledWith({ sellerId: 'u1' });
-    expect(h.dispatch).toHaveBeenCalledWith({ type: 'SET_ACTIVE_CONVERSATION', payload: 'conv1' });
+    expect(conversationsNow().activeConversationId).toBe('conv1');
     expect(h.navigate).toHaveBeenCalledWith(expect.stringMatching(/\/inbox$/));
   });
 
@@ -137,4 +145,9 @@ describe('agent profile: contact', () => {
     await act(() => result.current.handleSaveAgent());
     expect(h.dispatch).toHaveBeenCalledWith({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

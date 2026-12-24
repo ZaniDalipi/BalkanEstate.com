@@ -37,6 +37,10 @@ import EmailVerificationBanner from '../presentation/components/EmailVerificatio
 import EmailVerificationRequired from '../presentation/components/EmailVerificationRequired';
 import SessionExpiredModal from '../presentation/components/SessionExpiredModal';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 type Call = { method: string; path: string; body?: unknown };
 let calls: Call[];
@@ -235,4 +239,9 @@ describe('SessionExpiredModal (characterization)', () => {
     fireEvent.click(screen.getByText('auth:sessionExpired.continueBrowsing'));
     expect(h.ctx.dispatch).toHaveBeenLastCalledWith({ type: 'HIDE_SESSION_EXPIRED_MODAL' });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.ctx.dispatch);
 });

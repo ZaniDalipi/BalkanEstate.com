@@ -43,14 +43,14 @@ Descriptions, chat, search by sentence, photo restyling, neighbourhood insights,
 
 | | |
 |---|---|
-| Size | 19 files, 3,981 lines; layers: domain, application, infrastructure, presentation |
-| Entries | `module.ts` |
+| Size | 28 files, 3,924 lines; layers: domain, application, infrastructure, presentation |
+| Entries | `index.ts`, `module.ts` |
 | Endpoints under | `/api/neighborhood-insights`, `/api/ai`, `/api/videos` |
 | Collections (models) | none |
 | Scheduled jobs | none |
 | Uses (functions) | billing, media |
 | Reads collections of | billing, properties, property-feeds, residences, users |
-| Tests in the module | 0 files (more in `backend/src/__tests__/`) |
+| Tests in the module | 3 files (more in `backend/src/__tests__/`) |
 
 ### analytics
 Activity tracking, view statistics, statistics emails.
@@ -155,12 +155,12 @@ City market data, prices, market pages, digest emails, city photos, villa destin
 
 | | |
 |---|---|
-| Size | 58 files, 9,265 lines; layers: domain, application, infrastructure, presentation |
+| Size | 58 files, 9,268 lines; layers: domain, application, infrastructure, presentation |
 | Entries | `index.ts`, `models.ts`, `module.ts` |
 | Endpoints under | `/api/villa-destinations`, `/api/city-showcase`, `/api/cities`, `/api/market-pages`, `/api/market-prices` |
 | Collections (models) | `CityMarketData`, `CityMarketDigestRun`, `CityMarketSnapshot`, `CityPriceQuarter`, `CityShowcase`, `SuburbData`, `VillaDestination` |
 | Scheduled jobs | city market digest (`0 9 2 * *`) |
-| Uses (functions) | geo, media, notifications, properties, saved-items |
+| Uses (functions) | ai, geo, media, notifications, properties, saved-items |
 | Reads collections of | media, properties, saved-searches, users |
 | Tests in the module | 0 files (more in `backend/src/__tests__/`) |
 
@@ -323,12 +323,12 @@ Property valuations, seller requests, referrals.
 
 | | |
 |---|---|
-| Size | 57 files, 5,459 lines; layers: domain, application, infrastructure, presentation |
+| Size | 57 files, 5,403 lines; layers: domain, application, infrastructure, presentation |
 | Entries | `index.ts`, `models.ts`, `module.ts` |
 | Endpoints under | `/api/valuations/v2`, `/api/seller-requests`, `/api/referrals`, `/api/valuations` |
 | Collections (models) | `AgentReferral`, `BacktestReport`, `MarketTransaction`, `PropertyValuation`, `ReferralAuditLog`, `ReferralParticipant`, `ReferralPricingRuleModel`, `SellerRequest`, `ValuationAlert`, `ValuationFeedback`, `ValuationMarketConfig`, `ValuationRunV2` |
 | Scheduled jobs | none |
-| Uses (functions) | nothing |
+| Uses (functions) | ai |
 | Reads collections of | agencies, market, messaging, properties, users |
 | Tests in the module | 5 files (more in `backend/src/__tests__/`) |
 

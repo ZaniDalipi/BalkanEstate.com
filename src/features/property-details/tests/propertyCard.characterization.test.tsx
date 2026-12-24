@@ -31,6 +31,10 @@ vi.mock('@/app/navigation/routePreload', () => ({ preloadRoute: vi.fn() }));
 
 import { PropertyCard } from '@/src/features/property-details';
 import { comparedIdsNow, compareActions as compare } from '@/src/features/comparison';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const DAY = 86_400_000;
 const home = (extra: Partial<Property> = {}): Property => ({
@@ -191,4 +195,9 @@ describe('what the card does', () => {
     expect(app.updateSearchPageState).not.toHaveBeenCalled();
     expect(nav.navigate).toHaveBeenCalledWith('/search?q=Durr%C3%ABs&country=albania', { direction: 'back' });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(app.dispatch);
 });

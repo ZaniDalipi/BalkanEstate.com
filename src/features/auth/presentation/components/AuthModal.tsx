@@ -21,6 +21,7 @@ import { useAuthActions } from '../hooks/useAuthActions';
 import { useSocialSignIn } from '../hooks/useSocialSignIn';
 import { useOAuthProviders } from '../hooks/useOAuthProviders';
 import type { Translate } from '../../domain/authValidation';
+import { dialogActions, useDialogs } from '@/src/app/store/dialogsStore';
 
 /**
  * The sign-in window: sign in, sign up, reset the password. It is an overlay,
@@ -30,27 +31,28 @@ import type { Translate } from '../../domain/authValidation';
 const AuthModal: React.FC = () => {
     const { t: rawT } = useTranslation(['auth', 'common', 'modals']);
     const t = rawT as unknown as Translate;
-    const { state, dispatch, login, signup, requestPasswordReset, loginWithSocial } = useAppContext();
-    const view = state.authModalView as AuthView;
-    const setView = (next: AuthView) => dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: next });
+    const { login, signup, requestPasswordReset, loginWithSocial } = useAppContext();
+    const view = useDialogs((d) => d.authModalView) as AuthView;
+    const isOpen = useDialogs((d) => d.isAuthModalOpen);
+    const setView = (next: AuthView) => dialogActions.setAuthView(next);
     useRememberSignInOrigin();
     const { pathname } = useLocation();
     const dialogRef = useRef<HTMLDivElement>(null);
     const [confirmingClose, setConfirmingClose] = useState(false);
 
     const actions = useAuthActions({
-        view, isOpen: state.isAuthModalOpen, t, login, signup, requestPasswordReset,
+        view, isOpen, t, login, signup, requestPasswordReset,
         onSignedIn: () => closeModal(),
         onResetSent: () => setView('forgotPasswordSuccess'),
     });
-    const fields = useAuthFields(view, state.isAuthModalOpen, t, () => actions.setError(null));
+    const fields = useAuthFields(view, isOpen, t, () => actions.setError(null));
     const social = useSocialSignIn(loginWithSocial, actions.setIsLoading);
     const providers = useOAuthProviders();
 
     // Closes the window and clears the form. Leaves the URL alone: after a
     // successful sign-in, the sign-in flow has already sent the user on.
     const closeModal = () => {
-        dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: false } });
+        dialogActions.closeAuth();
         fields.clear();
     };
 

@@ -38,6 +38,12 @@ import { AppProvider, useAppContext } from '@/src/app/providers/AppContext';
 import { queryClient } from '@/src/app/config/queryClient';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import type { User } from '@/src/shared/types/models';
+// The conversations moved from AppContext into the messaging feature (same requests).
+import { loadListings, loadedListingsNow, resetLoadedListings } from '@/src/features/properties';
+import { conversationActions, conversationsNow, openConversation, postMessage, removeConversation, resetConversations } from '@/src/features/messaging';
+// The session moved from AppContext's reducer into the auth feature's store: each test starts signed out,
+// as a fresh AppProvider used to.
+import { resetSession } from '@/src/features/auth';
 
 type Call = { method: string; path: string; body?: unknown };
 let calls: Call[];
@@ -70,7 +76,10 @@ beforeEach(() => {
   calls = [];
   routes = { ...myDataRoutes };
   queryClient.clear();
+  resetConversations();
+  resetLoadedListings();
   tokenService.clearTokens();
+  resetSession();
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input), 'http://localhost');
     const path = url.pathname.replace(/^\/api/, '') + url.search;
@@ -96,7 +105,7 @@ describe('AppProvider: sign-in (characterization)', () => {
     expect(paths()).toEqual(expect.arrayContaining(['GET /favorites', 'GET /saved-searches', 'GET /conversations']));
     expect(result.current.state.isAuthenticated).toBe(true);
     expect(result.current.state.currentUser).toMatchObject({ id: 'u1' });
-    expect(result.current.state.conversations.map((c) => c.id)).toEqual(['c1']);
+    expect(conversationsNow().conversations.map((c) => c.id)).toEqual(['c1']);
     expect(tokenService.getAccessToken()).toBe('at-1');
     expect(sessionStorage.setItem).toHaveBeenCalledWith('balkanestate_just_authed', 'true');
     expect(h.socket.connect).toHaveBeenCalledWith('at-1', 'u1');
@@ -155,7 +164,7 @@ describe('AppProvider: sign-up (characterization)', () => {
     // A new account has no data yet: nothing else is read.
     expect(paths()).toEqual(['POST /auth/signup']);
     expect(result.current.state.isAuthenticated).toBe(true);
-    expect(result.current.state.conversations).toEqual([]);
+    expect(conversationsNow().conversations).toEqual([]);
     expect(h.socket.connect).toHaveBeenCalledWith('at-2', 'u1');
     expect(h.returnAfterSignIn).toHaveBeenCalled();
   });
@@ -207,8 +216,10 @@ describe('AppProvider: session (characterization)', () => {
     routes['POST /auth/logout'] = () => json({});
     const { result } = renderApp();
     act(() => { result.current.dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user: user() } }); });
+    act(() => conversationActions.setAll([{ id: 'c1' } as never]));
     await act(async () => { await result.current.logout(); });
     expect(paths()).toEqual(['POST /auth/logout']);
+    expect(conversationsNow().conversations).toEqual([]);
     expect(h.socket.disconnect).toHaveBeenCalled();
     expect(result.current.state.isAuthenticated).toBe(false);
     expect(result.current.state.currentUser).toBeNull();
@@ -286,35 +297,35 @@ describe('AppProvider: profile and conversations (characterization)', () => {
 
   it('opens a conversation about a listing and adds it to the list', async () => {
     routes['POST /conversations'] = () => json({ conversation: { id: 'c9', propertyId: 'p9', buyerId: 'u1', sellerId: 's9', participants: ['u1', 's9'], createdAt: '2026-01-01T00:00:00Z' } });
-    const { result } = renderApp();
+    renderApp();
     let conversationId = '';
-    await act(async () => { conversationId = (await result.current.createConversation('p9')).id; });
+    await act(async () => { conversationId = (await openConversation('p9')).id; });
     expect(api()).toEqual([{ method: 'POST', path: '/conversations', body: { propertyId: 'p9' } }]);
     expect(conversationId).toBe('c9');
-    expect(result.current.state.conversations.map((c) => c.id)).toContain('c9');
+    expect(conversationsNow().conversations.map((c) => c.id)).toContain('c9');
   });
 
   it('opens a conversation with a seller directly', async () => {
     routes['POST /conversations'] = () => json({ conversation: { id: 'c8', buyerId: 'u1', sellerId: 's8', participants: ['u1', 's8'], createdAt: '2026-01-01T00:00:00Z' } });
-    const { result } = renderApp();
-    await act(async () => { await result.current.createConversation({ sellerId: 's8' }); });
+    renderApp();
+    await act(async () => { await openConversation({ sellerId: 's8' }); });
     expect(api()[0].body).toEqual({ sellerId: 's8' });
   });
 
   it('deletes a conversation and drops it from the list', async () => {
     routes['POST /conversations'] = () => json({ conversation: { id: 'c7', buyerId: 'u1', sellerId: 's7', participants: ['u1', 's7'], createdAt: '2026-01-01T00:00:00Z' } });
-    const { result } = renderApp();
-    await act(async () => { await result.current.createConversation({ sellerId: 's7' }); });
-    await act(async () => { await result.current.deleteConversation('c7'); });
+    renderApp();
+    await act(async () => { await openConversation({ sellerId: 's7' }); });
+    await act(async () => { await removeConversation('c7'); });
     expect(api()[1]).toMatchObject({ method: 'DELETE', path: '/conversations/c7' });
-    expect(result.current.state.conversations.map((c) => c.id)).not.toContain('c7');
+    expect(conversationsNow().conversations.map((c) => c.id)).not.toContain('c7');
   });
 
   it('sends a message\'s text and image only', async () => {
     routes['POST /conversations/c1/messages'] = () => json({ message: { id: 'm1', senderId: 'u1', text: 'Hi', createdAt: '2026-01-01T00:00:00Z' } });
-    const { result } = renderApp();
+    renderApp();
     await act(async () => {
-      await result.current.sendMessage('c1', { id: 'tmp', senderId: 'u1', text: 'Hi', imageUrl: 'https://x/y.jpg', timestamp: 1, isRead: false } as never);
+      await postMessage('c1', { id: 'tmp', senderId: 'u1', text: 'Hi', imageUrl: 'https://x/y.jpg', timestamp: 1, isRead: false } as never);
     });
     expect(api()).toEqual([{ method: 'POST', path: '/conversations/c1/messages', body: { text: 'Hi', imageUrl: 'https://x/y.jpg' } }]);
   });
@@ -334,6 +345,7 @@ describe('AppProvider: listings (characterization)', () => {
     expect(api()[0]).toMatchObject({ method: 'POST', path: '/properties' });
     expect(api()[0].body).toMatchObject({ title: 'Flat', price: 100000 });
     expect(created?.id).toBe('p1');
+    expect(loadedListingsNow().properties.map((p) => p.id)).toEqual(['p1']);
     expect(result.current.state.currentUser?.subscription).toMatchObject({ plan: 'pro', listingsUsed: 3 });
   });
 
@@ -348,11 +360,12 @@ describe('AppProvider: listings (characterization)', () => {
 
   it('loads up to 3000 listings for the given filters', async () => {
     routes['GET /properties'] = () => json({ properties: [record], pagination: {} });
-    const { result } = renderApp();
+    renderApp();
     await act(async () => {
-      await result.current.fetchProperties({ query: 'Tirana', minPrice: null, maxPrice: 200000, beds: null, baths: null, livingRooms: null, minSqft: null, maxSqft: null, sortBy: 'newest', sellerType: 'any', propertyType: 'apartment', listingType: 'any' } as never);
+      // Loading moved from AppContext into the properties feature (same request).
+      await loadListings({ query: 'Tirana', minPrice: null, maxPrice: 200000, beds: null, baths: null, livingRooms: null, minSqft: null, maxSqft: null, sortBy: 'newest', sellerType: 'any', propertyType: 'apartment', listingType: 'any' } as never);
     });
-    await waitFor(() => expect(result.current.state.properties.map((p) => p.id)).toEqual(['p1']));
+    await waitFor(() => expect(loadedListingsNow().properties.map((p) => p.id)).toEqual(['p1']));
     expect(paths()[0]).toBe('GET /properties?limit=3000&query=Tirana&maxPrice=200000&sortBy=newest&propertyType=apartment');
   });
 });

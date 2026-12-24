@@ -19,6 +19,10 @@ import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import MyAccountPage from '@/src/features/account/presentation/pages/MyAccountPage';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 type TestUser = {
   id: string; name: string; email: string; role: string; phone?: string; gender?: string;
@@ -628,4 +632,9 @@ describe('profile tab', () => {
       await waitFor(() => expect(navigate).toHaveBeenCalledWith('/agencies/drita-homes', expect.anything()));
     });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

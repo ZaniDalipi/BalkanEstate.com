@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/src/app/providers/AppContext';
+import { removeConversation } from '../api/conversations';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { shouldOpenInNewTab } from '@/src/shared/utils/pwa';
@@ -11,7 +11,6 @@ import { generatePropertySlug } from '@/src/shared/utils/slug';
 /** The header's actions: open the listing, and delete the conversation after a confirmation. */
 export function useConversationActions(conversationId: string, onBack?: () => void) {
   const { t } = useTranslation(['messages']);
-  const { deleteConversation } = useAppContext();
   const { confirm } = useConfirmation();
   const { error } = useNotification();
 
@@ -31,7 +30,7 @@ export function useConversationActions(conversationId: string, onBack?: () => vo
     });
     if (!confirmed) return;
     try {
-      await deleteConversation(conversationId);
+      await removeConversation(conversationId);
       onBack?.();
     } catch {
       await error(t('inbox.errorTitle', 'Error'), t('inbox.failedToDeleteConversation'));

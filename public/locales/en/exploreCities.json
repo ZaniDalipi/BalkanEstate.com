@@ -64,9 +64,9 @@
   },
   "aiInsights": {
     "title": "AI-Powered Market Intelligence",
-    "description": "Our market data is powered by Gemini AI and updated twice monthly (1st and 15th). We analyze real-time market trends, property prices, demand indicators, and local insights across {count} major cities in the Balkans.",
+    "description": "Our market data is powered by Claude AI and updated twice monthly (1st and 15th). We analyze real-time market trends, property prices, demand indicators, and local insights across {count} major cities in the Balkans.",
     "lastUpdated": "Last updated: {date}",
-    "dataSource": "Data source: Gemini AI + Local Property Databases"
+    "dataSource": "Data source: Claude AI + Local Property Databases"
   },
   "dashboard": {
     "notFound": "City not found",

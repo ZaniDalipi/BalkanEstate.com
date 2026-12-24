@@ -7,7 +7,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({
-  state: { conversations: [] as { id: string; property?: { id: string } }[], currentUser: { id: 'u1' } },
+  state: { currentUser: { id: 'u1' } },
   dispatch: vi.fn(),
   navigate: vi.fn(),
   createConversation: vi.fn(),
@@ -24,13 +24,20 @@ vi.mock('@/src/features/messaging', async (orig) => ({
 }));
 
 import { useSendToChat } from '../presentation/components/image-viewer/useSendToChat';
+// The conversations moved from AppContext into the messaging store: set and read there.
+import { conversationActions, conversationsNow, resetConversations } from '@/src/features/messaging';
+import type { Conversation } from '@/src/shared/types';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const canvas = (blob: Blob | null = new Blob(['x'], { type: 'image/png' })) =>
   ({ toBlob: (cb: (b: Blob | null) => void) => cb(blob) }) as unknown as HTMLCanvasElement;
 
 beforeEach(() => {
   vi.clearAllMocks();
-  h.state.conversations = [];
+  resetConversations();
   h.createConversation.mockResolvedValue({ id: 'c-new' });
   h.uploadMessageImage.mockResolvedValue('https://cdn/img.png');
   h.sendMessage.mockResolvedValue({ message: {} });
@@ -44,19 +51,19 @@ describe('useSendToChat', () => {
     await waitFor(() => expect(onClose).toHaveBeenCalled());
 
     expect(h.createConversation).toHaveBeenCalledWith('p1');
-    expect(h.dispatch).toHaveBeenCalledWith({ type: 'CREATE_CONVERSATION', payload: { id: 'c-new' } });
+    expect(conversationsNow().conversations.map((c) => c.id)).toEqual(['c-new']);
     const [convId, file] = h.uploadMessageImage.mock.calls[0];
     expect(convId).toBe('c-new');
     expect((file as File).name).toBe('annotated-property.png');
     expect((file as File).type).toBe('image/png');
     // Only the text and image are sent (the old client dropped the rest of the draft message).
     expect(h.sendMessage).toHaveBeenCalledWith('c-new', { text: '', imageUrl: 'https://cdn/img.png' });
-    expect(h.dispatch).toHaveBeenCalledWith({ type: 'SET_ACTIVE_CONVERSATION', payload: 'c-new' });
+    expect(conversationsNow().activeConversationId).toBe('c-new');
     expect(h.navigate).toHaveBeenCalledTimes(1);
   });
 
   it("reuses the listing's conversation", async () => {
-    h.state.conversations = [{ id: 'c-old', property: { id: 'p1' } }];
+    conversationActions.setAll([{ id: 'c-old', property: { id: 'p1' } } as unknown as Conversation]);
     const onClose = vi.fn();
     const { result } = renderHook(() => useSendToChat('p1', () => canvas(), onClose));
     await act(async () => { await result.current.send(); });
@@ -83,4 +90,9 @@ describe('useSendToChat', () => {
     expect(h.createConversation).not.toHaveBeenCalled();
     expect(h.uploadMessageImage).not.toHaveBeenCalled();
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

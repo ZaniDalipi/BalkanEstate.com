@@ -1,7 +1,6 @@
-import { GoogleGenAI } from '@google/genai';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { withTextModel } from '../../../infrastructure/ai/geminiModels';
+import { askForJson } from '../../ai';
 import PropertyValuation, {
   IPropertyValuation,
   IComparableProperty,
@@ -10,20 +9,6 @@ import PropertyValuation, {
 import { Property } from '../../properties/models';
 import { CityMarketData } from '../../market/models';
 import mongoose from 'mongoose';
-
-let _ai: GoogleGenAI | null = null;
-const getAI = () => {
-  if (!_ai) {
-    const apiKey = process.env.GOOGLE_AI_API_KEY;
-    if (!apiKey) throw new Error('GOOGLE_AI_API_KEY is not configured');
-    _ai = new GoogleGenAI({ apiKey });
-  }
-  return _ai;
-};
-
-// Retry configuration for handling transient errors
-const MAX_RETRIES = 5;
-const INITIAL_DELAY = 2000;
 
 interface ValuationInput {
   address: string;
@@ -61,36 +46,22 @@ interface AIValuationResponse {
   aiInsights: string;
 }
 
-/**
- * Retry wrapper for Gemini API calls with exponential backoff
- */
-async function retryWithBackoff<T>(
-  fn: () => Promise<T>,
-  retries = MAX_RETRIES,
-  delay = INITIAL_DELAY
-): Promise<T> {
-  try {
-    return await fn();
-  } catch (error: any) {
-    const isRetryable =
-      error?.status === 503 ||
-      error?.status === 429 ||
-      error?.code === 'ECONNRESET' ||
-      error?.code === 'ETIMEDOUT' ||
-      error?.message?.includes('503') ||
-      error?.message?.includes('Service Unavailable') ||
-      error?.message?.includes('timeout');
+/** What Claude is asked for; the breakdown is always our own calculation. */
+type ValuationAdvice = Omit<AIValuationResponse, 'breakdown'>;
 
-    if (!isRetryable || retries <= 0) {
-      throw error;
-    }
-
-    propertyLogger.warn(`Gemini API call failed, retrying in ${delay}ms... (${MAX_RETRIES - retries + 1}/${MAX_RETRIES})`);
-    await new Promise(resolve => setTimeout(resolve, delay));
-
-    return retryWithBackoff(fn, retries - 1, delay * 2);
-  }
-}
+const VALUATION_SCHEMA = {
+  type: 'object',
+  properties: {
+    estimatedValue: { type: 'number', description: 'Refined estimate in EUR, within 15% of our adjusted value.' },
+    valueLow: { type: 'number', description: 'Low end of the range in EUR.' },
+    valueHigh: { type: 'number', description: 'High end of the range in EUR.' },
+    confidenceScore: { type: 'number', description: '0-100, from the quality of the data.' },
+    marketTrend: { type: 'string', enum: ['rising', 'stable', 'declining'] },
+    aiInsights: { type: 'string', description: '2-3 sentences explaining the valuation.' },
+  },
+  required: ['estimatedValue', 'valueLow', 'valueHigh', 'confidenceScore', 'marketTrend', 'aiInsights'],
+  additionalProperties: false,
+};
 
 /**
  * Get comparable properties from the database
@@ -329,37 +300,10 @@ Based on this analysis, respond with a JSON object containing:
 3. Confidence score (0-100) based on data quality
 4. Market trend assessment
 5. A brief insight paragraph (2-3 sentences) explaining the valuation in ${language}
-
-Respond ONLY with valid JSON in this exact format:
-{
-  "estimatedValue": <number>,
-  "valueLow": <number>,
-  "valueHigh": <number>,
-  "confidenceScore": <number>,
-  "marketTrend": "rising" | "stable" | "declining",
-  "aiInsights": "<string with insights in ${language}>"
-}
 `;
 
   try {
-    const result = await withTextModel((model) => retryWithBackoff(() =>
-      getAI().models.generateContent({
-        model,
-        contents: prompt,
-      })
-    ));
-
-    if (!result.text) {
-      throw new Error('No response from AI');
-    }
-
-    // Parse the JSON response
-    const jsonMatch = result.text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      throw new Error('Could not parse AI response');
-    }
-
-    const aiResponse = JSON.parse(jsonMatch[0]) as AIValuationResponse;
+    const aiResponse = await askForJson<ValuationAdvice>({ feature: 'valuation', content: prompt }, VALUATION_SCHEMA);
 
     // Validate and bound the AI's adjustments
     const maxAdjustment = totalValue * 0.15;

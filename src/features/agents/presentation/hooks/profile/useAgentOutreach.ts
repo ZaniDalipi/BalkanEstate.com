@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { sendMessage } from '@/src/features/messaging';
+import { conversationActions, openConversation as startConversation, sendMessage } from '@/src/features/messaging';
 import type { Agent } from '@/src/shared/types/models';
 import {
   agentSellerId, appraisalMessage, consultationMessage, EMPTY_APPRAISAL, EMPTY_CONSULTATION,
   type AppraisalFormData, type ConsultationFormData,
 } from '../../../domain/agentProfile';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Reaching the agent: a conversation, an appraisal or consultation request
@@ -15,7 +16,7 @@ import {
  * inquiry. Each needs an account, except the report; each ends in the inbox.
  */
 export function useAgentOutreach(agent: Agent) {
-  const { state, dispatch, createConversation } = useAppContext();
+  const { state } = useAppContext();
   const [showAppraisalModal, setShowAppraisalModal] = useState(false);
   const [showConsultationModal, setShowConsultationModal] = useState(false);
   const [showMarketReportModal, setShowMarketReportModal] = useState(false);
@@ -25,7 +26,7 @@ export function useAgentOutreach(agent: Agent) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const signedIn = () => {
-    if (!state.isAuthenticated) dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+    if (!state.isAuthenticated) dialogActions.openAuth();
     return state.isAuthenticated;
   };
 
@@ -33,9 +34,9 @@ export function useAgentOutreach(agent: Agent) {
   const openConversation = async (message?: string) => {
     const sellerId = agentSellerId(agent);
     if (!sellerId) throw new Error('Unable to identify agent');
-    const conversation = await createConversation({ sellerId });
+    const conversation = await startConversation({ sellerId });
     if (message) await sendMessage(conversation.id, { text: message });
-    dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: conversation.id });
+    conversationActions.setActive(conversation.id);
     navigate(paths.inbox());
   };
 

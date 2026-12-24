@@ -11,6 +11,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import PricingPage from '@/src/features/pricing/PricingPage.page';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { dialogsDirect, recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const h = vi.hoisted(() => ({
   user: null as null | Record<string, unknown>,
@@ -109,6 +113,7 @@ describe('PricingPage', () => {
   it('shows a won game code and hands it to the checkout for the plans it covers', async () => {
     h.user = { id: 'u1', role: 'private_seller' };
     h.discount = { code: 'WIN20', proYearly: 20 };
+    dialogsDirect.setActiveDiscount(h.discount as never);
     show();
     await waitFor(() => expect(getStarted()).toHaveLength(2));
     expect(screen.getByText('pricing:gameDiscount.title')).toBeInTheDocument();
@@ -146,4 +151,9 @@ describe('PricingPage', () => {
     fireEvent.click(screen.getByText('common:back').closest('button')!);
     expect(h.navigate).toHaveBeenLastCalledWith(expect.any(String), { direction: 'back' });
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

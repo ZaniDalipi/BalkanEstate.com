@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Conversation } from '@/src/shared/types';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useLoadedListings } from '@/src/features/properties';
 import { socketService } from '@/src/infrastructure/realtime/socketService';
 import MessageInput from '../compose/MessageInput';
 import ConversationHeader from './ConversationHeader';
@@ -19,8 +20,9 @@ interface ConversationViewProps {
 /** One conversation: header, safety notices, the thread, quick replies and the message box. */
 const ConversationView: React.FC<ConversationViewProps> = ({ conversation, onBack }) => {
   const { state } = useAppContext();
+  const listings = useLoadedListings();
   const currentUserId = state.currentUser?.id;
-  const property = conversation.property || state.properties.find((p) => p.id === conversation.propertyId);
+  const property = conversation.property || listings.find((p) => p.id === conversation.propertyId);
   const thread = useConversationMessages(conversation, property);
   const { send, showSecurityAlert } = useSendChatMessage(conversation.id, thread.setMessages);
   const { openProperty, remove } = useConversationActions(conversation.id, onBack);

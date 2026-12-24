@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppContext } from '@/src/app/providers/AppContext';
-import { createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
+import { conversationActions, conversationsNow, createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Send the annotated photo to the listing's conversation: find it (or start one),
@@ -15,29 +15,28 @@ export function useSendToChat(
   onClose: () => void,
 ) {
   const { t } = useTranslation(['property']);
-  const { state, dispatch } = useAppContext();
   const [isSending, setIsSending] = useState(false);
 
   const send = useCallback(async () => {
     if (!propertyId || isSending) return;
     const off = buildAnnotatedCanvas();
     if (!off) return;
-    const showError = () => dispatch({ type: 'SHOW_ALERT', payload: { type: 'error', title: t('property:imageViewer.annotate.sendError', 'Error'), message: t('property:imageViewer.annotate.sendFailed', 'Failed to send annotated image.') } });
+    const showError = () => dialogActions.showAlert({ type: 'error', title: t('property:imageViewer.annotate.sendError', 'Error'), message: t('property:imageViewer.annotate.sendFailed', 'Failed to send annotated image.') });
     setIsSending(true);
     try {
       off.toBlob(async (blob) => {
         if (!blob) { setIsSending(false); return; }
         try {
-          let convId = state.conversations?.find((c: { property?: { id: string }; id: string }) => c.property?.id === propertyId)?.id;
+          let convId = conversationsNow().conversations.find((c) => c.property?.id === propertyId)?.id;
           if (!convId) {
             const newConv = await createConversation(propertyId);
             convId = newConv.id;
-            dispatch({ type: 'CREATE_CONVERSATION', payload: newConv });
+            conversationActions.add(newConv);
           }
           const file = new File([blob], 'annotated-property.png', { type: 'image/png' });
           const imageUrl = await uploadMessageImage(convId, file);
           await sendMessage(convId, { text: '', imageUrl });
-          dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: convId });
+          conversationActions.setActive(convId);
           navigate(paths.inbox());
           onClose();
         } catch (err) {
@@ -51,7 +50,7 @@ export function useSendToChat(
       showError();
       setIsSending(false);
     }
-  }, [propertyId, isSending, buildAnnotatedCanvas, state, dispatch, onClose, t]);
+  }, [propertyId, isSending, buildAnnotatedCanvas, onClose, t]);
 
   return { isSending, send };
 }

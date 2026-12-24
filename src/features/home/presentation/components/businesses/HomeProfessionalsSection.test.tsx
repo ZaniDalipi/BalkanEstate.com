@@ -2,6 +2,10 @@ import React from 'react';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import HomeProfessionalsSection from './HomeProfessionalsSection';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 const h = vi.hoisted(() => ({
   state: { listings: [] as unknown[], isLoading: false, error: null as unknown },
@@ -61,4 +65,9 @@ describe('HomeProfessionalsSection', () => {
     fireEvent.click(screen.getByRole('button', { name: /Offer your services/ }));
     expect(h.navigate).toHaveBeenCalledWith('/business-directory/new?type=individual');
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

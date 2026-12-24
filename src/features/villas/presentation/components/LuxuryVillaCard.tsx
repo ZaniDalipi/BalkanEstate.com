@@ -20,6 +20,7 @@ import CardGalleryControls from './card/CardGalleryControls';
 import CardAmenityChips from './card/CardAmenityChips';
 import CardDetails from './card/CardDetails';
 import CardBookingCta from './card/CardBookingCta';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 interface LuxuryVillaCardProps {
     property: Property;
@@ -34,7 +35,7 @@ const stopKeys = (e: React.KeyboardEvent) => {
 
 const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priority }) => {
     const { t } = useTranslation(['villas', 'property', 'rental', 'common']);
-    const { state, dispatch } = useAppContext();
+    const { state } = useAppContext();
     const toggleSavedHome = useToggleSavedHome();
     const isFavorited = useIsSavedHome(property.id);
     const [bookingOpen, setBookingOpen] = useState(false);
@@ -67,11 +68,11 @@ const LuxuryVillaCard: React.FC<LuxuryVillaCardProps> = memo(({ property, priori
     const handleFav = useCallback(async (e: React.MouseEvent) => {
         e.stopPropagation();
         if (!state.isAuthenticated) {
-            dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+            dialogActions.openAuth();
         } else {
             await toggleSavedHome(property);
         }
-    }, [state.isAuthenticated, dispatch, toggleSavedHome, property]);
+    }, [state.isAuthenticated, toggleSavedHome, property]);
 
     const isSold    = property.status === 'sold';
     const isRented  = property.status === 'rented';

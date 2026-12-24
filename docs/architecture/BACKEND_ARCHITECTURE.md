@@ -67,6 +67,6 @@ flowchart LR
 
 ## Where it is not finished
 The modules own their files, routes, jobs and models, but the inside of many is still the old code in
-a new place. 495 imports break a rule and are listed in `scripts/boundaries/backend-exceptions.json`:
+a new place. 494 imports break a rule and are listed in `scripts/boundaries/backend-exceptions.json`:
 331 read another module's collection directly and 153 are controllers that query models themselves.
 The list can only shrink. See [MIGRATION_PROGRESS.md](MIGRATION_PROGRESS.md) → Phase 4 → Remaining debt.

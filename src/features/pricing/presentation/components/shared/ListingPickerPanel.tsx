@@ -4,6 +4,7 @@ import { paths } from '@/src/app/router/paths';
 import ListingChoiceGrid from './ListingChoiceGrid';
 import type { UserListing } from '../../../domain/pricingTypes';
 import type { PricingT } from './pricingT';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 interface Props {
   t: PricingT;
@@ -11,7 +12,6 @@ interface Props {
   onClose: () => void;
   /** The close button's look (the two sections differ). */
   closeButton: { className: string; glyph: string };
-  dispatch: (action: { type: 'TOGGLE_AUTH_MODAL'; payload: { isOpen: boolean; view: 'login' } }) => void;
   isAuthenticated: boolean;
   loadingListings: boolean;
   userListings: UserListing[];
@@ -27,7 +27,7 @@ interface Props {
  * link to create one), then the price and the purchase button.
  */
 const ListingPickerPanel: React.FC<Props> = ({
-  t, title, onClose, closeButton, dispatch, isAuthenticated, loadingListings, userListings,
+  t, title, onClose, closeButton, isAuthenticated, loadingListings, userListings,
   selectedListing, onSelectListing, beforeListings, purchase,
 }) => (
   <div className="mb-8 bg-white rounded-2xl border border-gray-200 p-6 shadow-lg">
@@ -42,7 +42,7 @@ const ListingPickerPanel: React.FC<Props> = ({
       <div className="text-center py-8">
         <p className="text-gray-600 mb-4">{t('pricing:listing.loginRequired', 'Please log in to see your listings')}</p>
         <button
-          onClick={() => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } })}
+          onClick={() => dialogActions.openAuth('login')}
           className="px-6 py-2.5 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition-colors"
         >
           {t('common:login', 'Log In')}

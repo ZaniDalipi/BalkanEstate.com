@@ -11,6 +11,10 @@ import React from 'react';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Property } from '@/src/shared/types/models';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 // Stable like the real `t`: the form re-checks flagged fields whenever `t` changes.
 const translation = { t: (key: string) => key, i18n: { language: 'en' } };
@@ -510,4 +514,9 @@ describe('location handlers', () => {
         act(() => result.current.handlePriceChange({ target: { value: '€ 125.000' } } as React.ChangeEvent<HTMLInputElement>));
         expect(result.current.listingData.price).toBe(125000);
     });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(dispatch);
 });

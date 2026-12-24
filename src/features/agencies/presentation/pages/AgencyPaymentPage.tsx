@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useDialogs } from '@/src/app/store/dialogsStore';
 import Footer from '@/src/shared/components/layout/Footer';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
@@ -20,7 +21,7 @@ import { useCheckoutPlan } from '../hooks/payment/useCheckoutPlan';
  */
 const AgencyPaymentPage: React.FC = () => {
   const { state } = useAppContext();
-  const pending: PendingAgencyData | null = state.pendingAgencyData;
+  const pending = useDialogs((d) => d.pendingAgencyData) as PendingAgencyData | null;
   const plan = useCheckoutPlan();
   const checkout = useAgencyCheckout(pending, plan);
   const coupon = useCheckoutCoupon(plan.productId, checkout.setError);

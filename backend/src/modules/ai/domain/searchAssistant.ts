@@ -1,41 +1,18 @@
-import { Type } from '@google/genai';
-import { withTextModel } from '../../../../infrastructure/ai/geminiModels';
-import { AI_SEARCH_QUERY_SCHEMA, AI_SEARCH_RULES, sanitizeAiSearchQuery } from '../../domain/aiSearchQuery';
-import { getAI, retryWithBackoff } from './geminiClient';
+import { AI_SEARCH_FIELDS, AI_SEARCH_RULES, sanitizeAiSearchQuery, type AiSearchQuery } from './searchQuery';
+
+export interface ChatMessage {
+  sender: string;
+  text: string;
+}
 
 export interface AiChatResponse {
   responseMessage: string;
-  searchQuery: Record<string, any> | null;
+  searchQuery: AiSearchQuery | null;
   isFinalQuery: boolean;
 }
 
-/**
- * Get AI chat response for the real estate assistant
- * Processes conversation history and available properties to provide helpful responses
- */
-export const getAiChatResponse = async (
-  history: Array<{ sender: string; text: string }>,
-  properties: Array<any>
-): Promise<AiChatResponse> => {
-  const simplifiedProperties = properties.map((p: any) => ({
-    id: p.id,
-    price: p.price,
-    city: p.city,
-    country: p.country,
-    beds: p.beds,
-    baths: p.baths,
-    livingRooms: p.livingRooms,
-    sqft: p.sqft,
-    propertyType: p.propertyType,
-    floorNumber: p.floorNumber,
-    amenities: p.amenities,
-    specialFeatures: p.specialFeatures,
-  }));
-
-  const chatHistoryString = history.map((msg: { sender: string; text: string }) => `${msg.sender}: ${msg.text}`).join('\n');
-
-  const systemPrompt = `
-        You are a professional, friendly, and helpful real-estate assistant for the "Balkan Estate" agency. Your job is to help buyers find properties in the Balkans by chatting naturally. Be concise and helpful. Never be salesy.
+/** The same for every chat, so it can be cached; whatever changes goes into `chatPrompt`. */
+export const CHAT_INSTRUCTIONS = `        You are a professional, friendly, and helpful real-estate assistant for the "Balkan Estate" agency. Your job is to help buyers find properties in the Balkans by chatting naturally. Be concise and helpful. Never be salesy.
 
         **IMPORTANT - Balkan Countries:** Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania, Serbia. Extract country to the "country" field when mentioned.
 
@@ -58,7 +35,7 @@ export const getAiChatResponse = async (
         5.  **CRITICAL - Extract ONLY what user mentions:**
             - Do NOT include sellerType unless user explicitly says "private seller", "from owner", "bez agencije", "agent", etc.
             - Do NOT include propertyType unless user explicitly mentions a type.
-            - If not mentioned, set these to null. Never assume defaults.
+            - If not mentioned, leave these out. Never assume defaults.
         6.  **CRITICAL - isFinalQuery Rules:**
             - Set \`isFinalQuery: false\` when you are ASKING a question AND the user has not given enough info yet (e.g., only said "hi").
             - Set \`isFinalQuery: true\` when you have AT LEAST a location OR a country. You do NOT need all filters — a location alone is enough to search.
@@ -69,13 +46,16 @@ export const getAiChatResponse = async (
             - When isFinalQuery is true, summarize what you found and INVITE THE USER TO CONTINUE. For example: "Here are some options! Want me to adjust the price range or look in another area?"
             - After showing results, the user may say "show me cheaper ones", "what about 2 bedrooms?", "try Belgrade instead" — handle these as refinements by updating searchQuery and setting isFinalQuery: true again.
             - ALWAYS keep the conversation going. Never end with a dead-end response.
-        8.  **Respond in JSON.**
+        8.  **Respond in JSON.** Your whole reply is one JSON object with the three keys below: no text before or after it, no markdown.
         ${AI_SEARCH_RULES}
 
         **JSON Output:**
         - \`responseMessage\`: Your friendly message in the user's language. Always end with an invitation to continue.
-        - \`searchQuery\`: Object with every criterion the user gave (see the schema: location, country, listingType, price and area ranges, rooms, kitchens, propertyType, sellerType, year built, constructionStatus, parking, floor range, furnishing, heatingType, condition, viewType, energyRating, yes/no features, distances, amenities). Set to null if no useful info yet.
+        - \`searchQuery\`: Object with every criterion the user gave (see the fields below: location, country, listingType, price and area ranges, rooms, kitchens, propertyType, sellerType, year built, constructionStatus, parking, floor range, furnishing, heatingType, condition, viewType, energyRating, yes/no features, distances, amenities). Leave out every field the user did not ask for. Set to null if no useful info yet.
         - \`isFinalQuery\`: true = search ready (have at least location or country), false = still need basic info.
+
+        **Fields of \`searchQuery\`** (all optional):
+${AI_SEARCH_FIELDS}
 
         **Example Interactions:**
 
@@ -147,55 +127,45 @@ export const getAiChatResponse = async (
           "responseMessage": "Ja pronat e disponueshme në Durrës! A dëshironi të filtroj sipas çmimit, numrit të dhomave, apo diçka tjetër?",
           "searchQuery": { "location": "Durrës", "country": "Albania" },
           "isFinalQuery": true
-        }
-        ---
-        **Available Properties Context (sample of ${simplifiedProperties.length}):**
-        ${JSON.stringify(simplifiedProperties.slice(0, 15), null, 2)}
-        ---
-        **Conversation History:**
-        ${chatHistoryString}
-    `;
+        }`;
 
-  const responseSchema = {
-    type: Type.OBJECT,
-    properties: {
-      responseMessage: { type: Type.STRING, description: 'Your friendly, natural language message to the user.' },
-      searchQuery: AI_SEARCH_QUERY_SCHEMA,
-      isFinalQuery: { type: Type.BOOLEAN, description: 'True if the searchQuery is ready to be executed.' },
-    },
-    required: ['responseMessage', 'searchQuery', 'isFinalQuery'],
-  };
+const CONTEXT_FIELDS = [
+  'id', 'price', 'city', 'country', 'beds', 'baths', 'livingRooms', 'sqft', 'propertyType', 'floorNumber',
+  'amenities', 'specialFeatures',
+] as const;
+const MAX_CONTEXT_PROPERTIES = 15;
 
-  const result = await withTextModel((model) => retryWithBackoff(() =>
-    getAI().models.generateContent({
-      model,
-      contents: systemPrompt,
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: responseSchema,
-      },
-    })
-  ));
+/** The part that is new each time: some listings for context, and the conversation so far. */
+export const chatPrompt = (history: ChatMessage[], properties: Record<string, unknown>[]): string => {
+  const sample = properties
+    .slice(0, MAX_CONTEXT_PROPERTIES)
+    .map((property) => Object.fromEntries(CONTEXT_FIELDS.map((field) => [field, property[field]])));
 
-  if (!result.text) {
-    throw new Error("No text returned from Gemini API");
-  }
+  return `**Available Properties Context (sample of ${properties.length}):**
+${JSON.stringify(sample)}
+---
+**Conversation History:**
+${history.map(({ sender, text }) => `${sender}: ${text}`).join('\n')}`;
+};
 
+const NOT_UNDERSTOOD: AiChatResponse = {
+  responseMessage: "I'm having a little trouble understanding. Could you please rephrase your request, or try using the manual filters?",
+  searchQuery: null,
+  isFinalQuery: false,
+};
+
+/** The assistant's reply, or a request to rephrase when it isn't the JSON it was asked for. */
+export const readChatReply = (reply: string): AiChatResponse => {
   try {
-    const jsonText = result.text.trim();
-    const parsedResult = JSON.parse(jsonText);
+    // Tolerates a code fence or a stray sentence around the object.
+    const raw: unknown = JSON.parse(reply.slice(reply.indexOf('{'), reply.lastIndexOf('}') + 1));
+    const { responseMessage, searchQuery, isFinalQuery } = raw as Record<string, unknown>;
+    if (typeof responseMessage !== 'string' || !responseMessage) return NOT_UNDERSTOOD;
 
-    // Keep only well-formed, known criteria: nulls and malformed values would
-    // otherwise reach the client as filters the user never asked for.
-    parsedResult.searchQuery = sanitizeAiSearchQuery(parsedResult.searchQuery);
-    if (parsedResult.isFinalQuery && !parsedResult.searchQuery) parsedResult.searchQuery = {};
-
-    return parsedResult as AiChatResponse;
-  } catch (_e) {
-    return {
-      responseMessage: "I'm having a little trouble understanding. Could you please rephrase your request, or try using the manual filters?",
-      searchQuery: null,
-      isFinalQuery: false,
-    };
+    const final = isFinalQuery === true;
+    // Only well-formed, known criteria reach the client as filters.
+    return { responseMessage, searchQuery: sanitizeAiSearchQuery(searchQuery) ?? (final ? {} : null), isFinalQuery: final };
+  } catch {
+    return NOT_UNDERSTOOD;
   }
 };

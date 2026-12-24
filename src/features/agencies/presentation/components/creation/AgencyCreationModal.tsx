@@ -2,6 +2,7 @@ import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import PaymentWindow from '@/src/features/payments/PaymentWindow.lazy';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useDialogs } from '@/src/app/store/dialogsStore';
 import { useEscapeLayer } from '@/src/shared/hooks/useEscapeLayer';
 import ConfirmationModal from '@/src/shared/components/ui/ConfirmationModal';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -30,6 +31,7 @@ const STEP_BODIES: Record<number, React.FC<{ dialog: AgencyCreationDialog }>> = 
 const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({ isOpen, onClose, onAgencyCreated }) => {
   const { t } = useTranslation(['agents', 'common']);
   const { state } = useAppContext();
+  const hasPending = useDialogs((d) => d.pendingAgencyData !== null);
   const dialog = useAgencyCreationDialog(isOpen, onClose, onAgencyCreated);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -67,7 +69,7 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({ isOpen, onClo
           onClick={e => e.stopPropagation()}
         >
           <DialogHeader
-            editing={!!state.pendingAgencyData}
+            editing={hasPending}
             step={dialog.step}
             isCreating={dialog.isCreating}
             titleId={titleId}

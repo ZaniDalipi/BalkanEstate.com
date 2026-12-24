@@ -14,6 +14,14 @@ import ConversationListItem from '@/src/features/messaging/presentation/list/Con
 import InboxPage from '@/src/features/messaging/presentation/pages/InboxPage';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import MessageInput from '@/src/features/messaging/presentation/compose/MessageInput';
+// The conversations moved from AppContext into the messaging store (after B8c):
+// the tests set and read the store, and spy on its actions, instead of state and dispatch.
+import { conversationActions, resetConversations } from '@/src/features/messaging';
+import { listingActions, resetLoadedListings } from '@/src/features/properties';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 type Handler<T> = (data: T) => void;
 const h = vi.hoisted(() => ({
@@ -32,8 +40,12 @@ const h = vi.hoisted(() => ({
     unsubscribed: 0,
   },
 }));
+// The loaded listings moved from AppContext into the properties feature (after B8):
+// loadListings is mocked with the same stub, and the
+// loaded homes are set in its store.
+vi.mock('@/src/features/properties', async (orig) => ({ ...(await orig<object>()), loadListings: () => h.fetchProperties() }));
 vi.mock('@/src/app/providers/AppContext', () => ({
-  useAppContext: () => ({ state: h.state, dispatch: h.dispatch, deleteConversation: h.deleteConversation, fetchProperties: h.fetchProperties }),
+  useAppContext: () => ({ state: h.state, dispatch: h.dispatch, deleteConversation: h.deleteConversation }),
 }));
 vi.mock('@/src/infrastructure/realtime/socketService', () => ({
   socketService: {
@@ -73,7 +85,11 @@ beforeEach(() => {
   calls = [];
   // Signed in: the photo upload goes through the HTTP client, which needs a token (harness, after the split).
   tokenService.setAccessToken('test-token');
-  h.state = { currentUser: { id: 'u1' }, properties: [], conversations: [], isAuthenticated: true, activeConversationId: null, isLoadingProperties: false };
+  h.state = { currentUser: { id: 'u1' }, isAuthenticated: true };
+  resetLoadedListings();
+  resetConversations();
+  vi.restoreAllMocks();
+  for (const name of ['addMessage', 'markRead', 'setActive'] as const) vi.spyOn(conversationActions, name);
   [h.dispatch, h.deleteConversation, h.fetchProperties, h.navigate, h.socket.join, h.socket.leave, h.socket.typing].forEach((f) => f.mockClear());
   h.confirm.mockReset().mockResolvedValue(true);
   h.error.mockClear();
@@ -154,7 +170,7 @@ describe('conversation view', () => {
     act(() => { h.socket.onMessage!({ id: 'm4', senderId: { _id: 'u1' }, text: 'Own echo', timestamp: 2, isRead: false }); });
     expect(screen.getAllByText('Can I visit?')).toHaveLength(1);
     expect(screen.queryByText('Own echo')).toBeNull();
-    expect(h.dispatch).toHaveBeenCalledWith({ type: 'ADD_MESSAGE', payload: { conversationId: 'c1', message: incoming } });
+    expect(conversationActions.addMessage).toHaveBeenCalledWith('c1', incoming);
   });
 
   it('shows the other person typing', async () => {
@@ -174,7 +190,7 @@ describe('conversation view', () => {
     typeAndSend('  Hello there  ');
     await screen.findByText('Hello there');
     expect(sent('POST', '/conversations/c1/messages')[0].body).toEqual({ text: 'Hello there' });
-    expect(h.dispatch).toHaveBeenCalledWith({ type: 'ADD_MESSAGE', payload: { conversationId: 'c1', message: expect.objectContaining({ id: 'm9', senderId: 'u1', text: 'Hello there' }) } });
+    expect(conversationActions.addMessage).toHaveBeenCalledWith('c1', expect.objectContaining({ id: 'm9', senderId: 'u1', text: 'Hello there' }));
     expect(h.socket.typing).toHaveBeenLastCalledWith('c1', false);
   });
 
@@ -222,10 +238,10 @@ describe('conversation view', () => {
     h.confirm.mockResolvedValueOnce(false);
     fireEvent.click(screen.getByTitle('inbox.deleteConversation'));
     await waitFor(() => expect(h.confirm).toHaveBeenCalledTimes(1));
-    expect(h.deleteConversation).not.toHaveBeenCalled();
+    expect(sent('DELETE', '/conversations/c1')).toHaveLength(0);
     fireEvent.click(screen.getByTitle('inbox.deleteConversation'));
     await waitFor(() => expect(onBack).toHaveBeenCalledTimes(1));
-    expect(h.deleteConversation).toHaveBeenCalledWith('c1');
+    expect(sent('DELETE', '/conversations/c1')).toHaveLength(1);
   });
 });
 
@@ -248,14 +264,14 @@ describe('conversation row', () => {
     const onSelect = row(conv({ buyerUnreadCount: 2 }));
     fireEvent.click(screen.getByRole('button'));
     expect(onSelect).toHaveBeenCalledTimes(1);
-    expect(h.dispatch).toHaveBeenCalledWith({ type: 'MARK_CONVERSATION_AS_READ', payload: 'c1' });
+    expect(conversationActions.markRead).toHaveBeenCalledWith('c1', 'u1');
     await waitFor(() => expect(sent('PATCH', '/conversations/c1/read')).toHaveLength(1));
   });
 
   it('sends nothing when there is nothing unread', () => {
     row(conv());
     fireEvent.click(screen.getByRole('button'));
-    expect(h.dispatch).not.toHaveBeenCalled();
+    expect(conversationActions.markRead).not.toHaveBeenCalled();
     expect(calls).toEqual([]);
   });
 
@@ -290,22 +306,24 @@ describe('inbox page', () => {
   });
 
   it('with no conversations loads homes and features three', () => {
-    render(<InboxPage />);
+    const first = render(<InboxPage />);
     expect(h.fetchProperties).toHaveBeenCalledTimes(1);
     expect(screen.getByText('messages:inbox.emptyInbox')).toBeTruthy();
-    h.state = { ...h.state, properties: ['a', 'b', 'c', 'd'].map((id) => ({ ...property, id })) };
+    // The store updates every reader, so the first render goes before the second.
+    first.unmount();
+    ['d', 'c', 'b', 'a'].forEach((id) => listingActions.add({ ...property, id }));
     render(<InboxPage />);
     expect(screen.getAllByTestId('card').map((c) => c.textContent)).toEqual(['a', 'b', 'c']);
   });
 
   it('waits while a new conversation is created', () => {
-    h.state = { ...h.state, activeConversationId: 'c9' };
+    conversationActions.setActive('c9');
     render(<InboxPage />);
     expect(screen.getByText('messages:inbox.creatingConversation')).toBeTruthy();
   });
 
   it('opens the first conversation on a desktop, privately', async () => {
-    h.state = { ...h.state, conversations: [conv(), direct] };
+    conversationActions.setAll([conv(), direct]);
     render(<InboxPage />);
     await screen.findByText('Is it free?');
     expect(screen.getByTestId('seo').getAttribute('data-noindex')).toBe('true');
@@ -313,17 +331,18 @@ describe('inbox page', () => {
 
   it('opens the conversation the app asks for, then clears the request', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    h.state = { ...h.state, conversations: [conv(), direct], activeConversationId: 'c2' };
+    conversationActions.setAll([conv(), direct]);
+    conversationActions.setActive('c2');
     render(<InboxPage />);
     await waitFor(() => expect(sent('GET', '/conversations/c2')).toHaveLength(1));
     expect(sent('GET', '/conversations/c1')).toHaveLength(0);
     act(() => { vi.advanceTimersByTime(150); });
-    expect(h.dispatch).toHaveBeenCalledWith({ type: 'SET_ACTIVE_CONVERSATION', payload: null });
+    expect(conversationActions.setActive).toHaveBeenLastCalledWith(null);
   });
 
   it('on a phone shows the list first, then the conversation with a way back', async () => {
     setWidth(500);
-    h.state = { ...h.state, conversations: [conv()] };
+    conversationActions.setAll([conv()]);
     const { container } = render(<InboxPage />);
     expect(calls).toEqual([]);
     fireEvent.click(screen.getByText('Sea flat'));
@@ -364,4 +383,9 @@ describe('message box', () => {
     render(<MessageInput onSendMessage={vi.fn(async () => undefined)} disabled />);
     expect((screen.getByRole('textbox') as HTMLTextAreaElement).disabled).toBe(true);
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

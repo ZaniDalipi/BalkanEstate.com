@@ -18,6 +18,7 @@ import { useAgencyRealtime } from './useAgencyRealtime';
 import { useImageReposition } from './useImageReposition';
 import { useJoinByCode } from './useJoinByCode';
 import { useJoinRequestsBadge } from './useJoinRequestsBadge';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Everything the agency page shows and does, from the agency it was opened
@@ -74,7 +75,7 @@ export const useAgencyDetailPage = (initial: AgencyDetail) => {
   });
 
   const toggleFavourite = () => {
-    if (!isAuthenticated) dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+    if (!isAuthenticated) dialogActions.openAuth();
     else void favourite.toggle();
   };
 

@@ -338,7 +338,6 @@
   "foreign-models: modules/visits/presentation/viewingController → modules/users/models",
   "layer: modules/identity/infrastructure/passport → modules/identity/application/emailVerificationService",
   "layer: shared/http/coded → infrastructure/logging/logger",
-  "package: modules/ai/domain/aiSearchQuery → @google/genai",
   "presentation-models: modules/agencies/presentation/agencyDashboardAuth → modules/agencies/infrastructure/models/Agency",
   "presentation-models: modules/agencies/presentation/agencyInvitationController → modules/agencies/infrastructure/models/Agency",
   "presentation-models: modules/agencies/presentation/agencyJoinRequestController → modules/agencies/infrastructure/models/Agency",

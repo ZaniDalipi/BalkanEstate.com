@@ -5,6 +5,7 @@ import { useMyListings } from '@/src/features/properties';
 import type { Period } from '../../domain/viewStats';
 import { dashboardCharts, loadErrorKey, maxPeriodViews } from '../../domain/dashboardView';
 import { useDashboardOverview, useDownloadReport, useMyPropertiesViewStats } from './useViewStats';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Everything the analytics page shows: the overview, the listing stats for the
@@ -13,7 +14,7 @@ import { useDashboardOverview, useDownloadReport, useMyPropertiesViewStats } fro
  * is a user (as before the split).
  */
 export function useAnalyticsDashboard() {
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const { currentUser } = state;
   const [period, setPeriod] = useState<Period>('30d');
 
@@ -35,7 +36,7 @@ export function useAnalyticsDashboard() {
 
   return {
     currentUser,
-    openAuthModal: () => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } }),
+    openAuthModal: () => dialogActions.openAuth(),
     period,
     setPeriod,
     dashboard,

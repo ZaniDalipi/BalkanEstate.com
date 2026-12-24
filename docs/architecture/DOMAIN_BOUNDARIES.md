@@ -49,6 +49,7 @@ flowchart LR
   identity --> media
   identity --> notifications
   identity --> users
+  market --> ai
   market --> geo
   market --> media
   market --> notifications
@@ -82,6 +83,7 @@ flowchart LR
   seo --> properties
   seo --> residences
   users --> notifications
+  valuation --> ai
   visits --> notifications
 ```
 

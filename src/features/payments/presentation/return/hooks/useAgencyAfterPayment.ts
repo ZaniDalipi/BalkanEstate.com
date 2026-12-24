@@ -4,6 +4,7 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import { clearAgencyDraft, createAgency } from '@/src/features/agencies';
 import { fetchCurrentUser } from '@/src/features/auth';
 import { availableTeamCoupons, type TeamCoupon } from '../../../domain/paymentReturn';
+import { dialogActions, useDialogs } from '@/src/app/store/dialogsStore';
 
 export interface CreatedAgency {
   id?: string;
@@ -20,6 +21,7 @@ export interface CreatedAgency {
 export function useAgencyAfterPayment() {
   const { t } = useTranslation(['payment']);
   const { state, dispatch } = useAppContext();
+  const pendingAgencyData = useDialogs((d) => d.pendingAgencyData);
   const [creatingAgency, setCreatingAgency] = useState(false);
   const [agencyCreated, setAgencyCreated] = useState(false);
   const [agency, setAgency] = useState<CreatedAgency | null>(null);
@@ -35,7 +37,7 @@ export function useAgencyAfterPayment() {
   };
 
   const createPendingAgency = async () => {
-    const agencyData = state.pendingAgencyData;
+    const agencyData = pendingAgencyData;
     if (!agencyData || creatingAgency || agencyCreated) return;
     setCreatingAgency(true);
     try {
@@ -44,33 +46,27 @@ export function useAgencyAfterPayment() {
         setAgencyCreated(true);
         setAgency(result.agency ?? null);
         setAgentCoupons(availableTeamCoupons((result.agency as { agentCoupons?: unknown } | undefined)?.agentCoupons));
-        dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: null });
+        dialogActions.setPendingAgencyData(null);
         clearAgencyDraft(state.currentUser?.id);
         await refreshUser();
-        dispatch({
-          type: 'SHOW_ALERT',
-          payload: {
+        dialogActions.showAlert({
             type: 'success',
             title: t('payment:ui.paymentSuccess.agencyCreated', 'Agency Created!'),
             message: `Your agency "${agencyData.name}" has been created successfully.`,
-          },
-        });
+          });
       }
     } catch {
-      dispatch({
-        type: 'SHOW_ALERT',
-        payload: {
+      dialogActions.showAlert({
           type: 'warning',
           title: t('payment:ui.paymentSuccess.agencySetupPending', 'Agency Setup Pending'),
           message: t('payment:ui.paymentSuccess.paymentSuccessfulPleaseCompleteYour', 'Payment successful! Please complete your agency setup from your account page.'),
-        },
-      });
+        });
     } finally {
       setCreatingAgency(false);
     }
   };
 
-  return { hasPendingAgency: Boolean(state.pendingAgencyData), creatingAgency, agencyCreated, agency, agentCoupons, createPendingAgency, refreshUser };
+  return { hasPendingAgency: Boolean(pendingAgencyData), creatingAgency, agencyCreated, agency, agentCoupons, createPendingAgency, refreshUser };
 }
 
 export type AgencyAfterPayment = ReturnType<typeof useAgencyAfterPayment>;

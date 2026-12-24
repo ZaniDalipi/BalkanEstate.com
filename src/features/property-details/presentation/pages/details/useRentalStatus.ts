@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Property } from '@/src/shared/types';
-import { useAppContext } from '@/src/app/providers/AppContext';
-import { markPropertyAsAvailable, markPropertyAsRented } from '@/src/features/properties';
+import { listingActions, loadListings, markPropertyAsAvailable, markPropertyAsRented } from '@/src/features/properties';
 import { isBeforeToday, isRentalExpired } from '../../../domain/rentalStatus';
 
 const announce = (name: string, detail?: unknown) => window.dispatchEvent(new CustomEvent(name, detail === undefined ? undefined : { detail }));
@@ -12,7 +11,6 @@ const announce = (name: string, detail?: unknown) => window.dispatchEvent(new Cu
  * other lists), then is sent; a failed request puts the status back.
  */
 export function useRentalStatus(property: Property) {
-  const { dispatch, fetchProperties } = useAppContext();
   const [showRentedModal, setShowRentedModal] = useState(false);
   const [showAvailableConfirm, setShowAvailableConfirm] = useState(false);
   const [rentedUntilDate, setRentedUntilDate] = useState('');
@@ -49,35 +47,35 @@ export function useRentalStatus(property: Property) {
     setLocalStatus('rented');
     const rentedAt = Date.now();
     const until = rentedUntilDate ? new Date(rentedUntilDate).getTime() : undefined;
-    dispatch({ type: 'MARK_PROPERTY_RENTED', payload: { id: property.id, rentedAt, rentedUntil: until } });
+    listingActions.markRented(property.id, rentedAt, until);
     announce('property-status-update', { id: property.id, status: 'rented', rentedAt, rentedUntil: until });
     const tenant = tenantName.trim();
     const notes = rentalNotes.trim();
     resetForm();
     try {
       await markPropertyAsRented(property.id, rentedUntilDate || undefined, tenant || undefined, notes || undefined);
-      fetchProperties?.();
+      void loadListings();
       announce('property-status-changed');
     } catch {
       setLocalStatus('active');
-      dispatch({ type: 'MARK_PROPERTY_AVAILABLE', payload: property.id });
+      listingActions.markAvailable(property.id);
     }
-  }, [property.id, rentedUntilDate, tenantName, rentalNotes, fetchProperties, dispatch, resetForm]);
+  }, [property.id, rentedUntilDate, tenantName, rentalNotes, resetForm]);
 
   const markAsAvailable = useCallback(async () => {
     setShowAvailableConfirm(false);
     setLocalStatus('active');
-    dispatch({ type: 'MARK_PROPERTY_AVAILABLE', payload: property.id });
+    listingActions.markAvailable(property.id);
     announce('property-status-update', { id: property.id, status: 'active', rentedAt: undefined, rentedUntil: undefined });
     try {
       await markPropertyAsAvailable(property.id);
-      fetchProperties?.();
+      void loadListings();
       announce('property-status-changed');
     } catch {
       setLocalStatus('rented');
-      dispatch({ type: 'MARK_PROPERTY_RENTED', payload: { id: property.id } });
+      listingActions.markRented(property.id);
     }
-  }, [property.id, fetchProperties, dispatch]);
+  }, [property.id]);
 
   return {
     localStatus,

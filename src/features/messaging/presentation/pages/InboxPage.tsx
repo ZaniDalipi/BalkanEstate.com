@@ -1,23 +1,30 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { useLoadedListings, useLoadingListings } from '@/src/features/properties';
+import { useActiveConversationId, useConversations } from '../state/conversationsStore';
 import { SEO } from '@/src/components/seo';
 import { inboxState } from '../../domain/inboxLayout';
 import ConversationList from '../list/ConversationList';
 import ConversationView from '../conversation/ConversationView';
 import { EmptyInbox, InboxWaiting, SignedOutInbox } from '../inbox/InboxNotices';
 import { useInboxSelection } from '../inbox/useInboxSelection';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** The inbox: the conversation list beside the open conversation (one at a time on a phone). */
 const InboxPage: React.FC = () => {
   const { t } = useTranslation(['messages']);
-  const { state, dispatch } = useAppContext();
-  const { conversations, properties, isAuthenticated, activeConversationId, isLoadingProperties } = state;
+  const { state } = useAppContext();
+  const { isAuthenticated } = state;
+  const properties = useLoadedListings();
+  const isLoadingProperties = useLoadingListings();
+  const conversations = useConversations();
+  const activeConversationId = useActiveConversationId();
   const { isPhone, selectedId, setSelectedId, selected } = useInboxSelection();
 
   switch (inboxState(isAuthenticated, conversations.length, activeConversationId)) {
     case 'signed-out':
-      return <SignedOutInbox onSignIn={() => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } })} />;
+      return <SignedOutInbox onSignIn={() => dialogActions.openAuth()} />;
     case 'empty':
       return <EmptyInbox featured={properties.slice(0, 3)} isLoading={isLoadingProperties} />;
     case 'creating':

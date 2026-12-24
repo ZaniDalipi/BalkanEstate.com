@@ -24,6 +24,7 @@ import DirectoryTabs, { type DirectoryTab } from './directory/DirectoryTabs';
 import { fadeUpVariants } from './directory/fadeUp';
 import FeaturedProfessionalsRail from './FeaturedProfessionalsRail';
 import ListBusinessFab from './ListBusinessFab';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** The featured professionals rail's own query: independent of the tab and filters below it. */
 const PROFESSIONALS_FILTER = { listingType: 'individual' as const, limit: MAX_LANYARDS };
@@ -33,7 +34,7 @@ const openListing = (listing: BusinessListing) => navigate(paths.businessListing
 /** The directory's list: the tab is the link's path, the rest of the search its query. */
 const BusinessDirectory: React.FC<{ tab: DirectoryTab }> = ({ tab }) => {
   const { t } = useTranslation('businessDirectory');
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const signedIn = Boolean(state.currentUser);
   const { search, update } = useBusinessSearch();
   const goToPage = useCallback((page: number) => update({ page }, 'replace'), [update]);
@@ -48,7 +49,7 @@ const BusinessDirectory: React.FC<{ tab: DirectoryTab }> = ({ tab }) => {
   /** Runs `action` for a signed-in visitor; asks anyone else to sign in. */
   const signedInOnly = (action: () => void): boolean => {
     if (signedIn) action();
-    else dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+    else dialogActions.openAuth('login');
     return signedIn;
   };
   const openTab = (next: DirectoryTab) => {

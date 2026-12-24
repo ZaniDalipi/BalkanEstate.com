@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { useAppContext } from '@/src/app/providers/AppContext';
-import { propertyKeys } from '@/src/features/properties';
+import { loadListings, propertyKeys } from '@/src/features/properties';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { trackEcommerce, trackEvent } from '@/src/components/marketing/Analytics';
 import { isAgencyPlan, paymentDetailsFrom, readPaymentReturn, type PaymentDetails, type VerifyPaymentResponse } from '../../../domain/paymentReturn';
@@ -29,7 +28,6 @@ const trackPurchase = (result: VerifyPaymentResponse) => {
 /** The page the provider returns to: verifies the payment and then refreshes what it changed. */
 export function usePaymentReturn() {
   const { t } = useTranslation(['payment']);
-  const { fetchProperties } = useAppContext();
   const queryClient = useQueryClient();
   const agency = useAgencyAfterPayment();
   const [params] = useState(() => readPaymentReturn(new URLSearchParams(window.location.search)));
@@ -40,17 +38,17 @@ export function usePaymentReturn() {
   /** Listings and promotions change when the webhook lands: refresh them twice. */
   const scheduleDataRefresh = useCallback(() => {
     setTimeout(() => {
-      fetchProperties?.();
+      void loadListings();
       queryClient.invalidateQueries({ queryKey: propertyKeys.all });
       queryClient.invalidateQueries({ queryKey: ['promotions'] });
     }, FIRST_REFRESH_MS);
     setTimeout(() => {
-      fetchProperties?.();
+      void loadListings();
       queryClient.invalidateQueries({ queryKey: propertyKeys.all, refetchType: 'active' });
       queryClient.invalidateQueries({ queryKey: ['promotions'], refetchType: 'active' });
       queryClient.invalidateQueries({ queryKey: propertyKeys.myListings(), refetchType: 'active' });
     }, SECOND_REFRESH_MS);
-  }, [fetchProperties, queryClient]);
+  }, [queryClient]);
 
   const verify = async (search: URLSearchParams) => {
     try {

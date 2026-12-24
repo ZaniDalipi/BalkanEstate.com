@@ -15,6 +15,10 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { usePricingPage, formatLimit, GAME_DISCOUNT_PLANS } from '@/src/features/pricing/presentation/hooks/usePricingPage';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { dialogsDirect, recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 type TestUser = Record<string, unknown> & { id: string; role?: string };
 
@@ -284,6 +288,7 @@ describe('usePricingPage: payment results', () => {
   it('on success closes the window, spends a game code, refreshes the user and confirms', async () => {
     h.user = { id: 'u1', role: 'private_seller' };
     h.discount = { code: 'WIN20', proYearly: 20 };
+    dialogsDirect.setActiveDiscount(h.discount as never);
     const { result } = await setup();
     expect(result.current.gameDiscount).toEqual({ code: 'WIN20', percent: 20, validUntil: undefined });
     act(() => result.current.handlePlanSelection(result.current.proYearlyProduct!));
@@ -298,6 +303,7 @@ describe('usePricingPage: payment results', () => {
   it('keeps a game code when the plan bought is not one it applies to', async () => {
     h.user = { id: 'u1', role: 'buyer' };
     h.discount = { code: 'WIN20', proYearly: 20 };
+    dialogsDirect.setActiveDiscount(h.discount as never);
     const { result } = await setup();
     act(() => result.current.setActiveTab('buyer'));
     act(() => result.current.handlePlanSelection(result.current.buyerProduct!));
@@ -315,6 +321,7 @@ describe('usePricingPage: payment results', () => {
 
   it('ignores an expired game code', async () => {
     h.discount = { code: 'OLD', proYearly: 10, validUntil: '2000-01-01T00:00:00Z' };
+    dialogsDirect.setActiveDiscount(h.discount as never);
     const { result } = await setup();
     expect(result.current.gameDiscount).toBeNull();
   });
@@ -482,4 +489,9 @@ describe('usePricingPage: plan state and small helpers', () => {
     act(() => result.current.handleLegalNavigation('refund'));
     expect(h.navigate).toHaveBeenLastCalledWith(expect.stringMatching(/refund/));
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

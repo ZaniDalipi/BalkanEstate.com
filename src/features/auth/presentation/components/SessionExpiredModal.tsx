@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /**
  * Modal displayed when the user's session has expired.
@@ -16,7 +17,7 @@ const SessionExpiredModal: React.FC = () => {
 
   const handleLogin = () => {
     dispatch({ type: 'HIDE_SESSION_EXPIRED_MODAL' });
-    dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
+    dialogActions.openAuth('login');
   };
 
   const handleClose = () => {

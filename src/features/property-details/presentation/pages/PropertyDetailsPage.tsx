@@ -54,7 +54,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
     scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [property.id]);
 
-  const currentUser = state.currentUser || state.user;
+  const currentUser = state.currentUser;
   // The owner is the seller, a private seller or an agent alike.
   const isOwner = useMemo(() => {
     if (!currentUser) return false;

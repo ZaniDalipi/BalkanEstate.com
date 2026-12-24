@@ -82,6 +82,7 @@ const SplashScreen = lazy(() => import('./src/components/ui/SplashScreen'));
 import { LiquidGlassFilter } from './src/shared/components/ui/liquid-glass-button';
 import { LogoLoader } from './src/shared/components/ui/LogoLoader';
 import { RouteLoader } from './src/shared/components/ui/RouteLoader';
+import { dialogActions, useDialogs } from '@/src/app/store/dialogsStore';
 
 // PWA Install Prompt (lazy loaded)
 const PWAInstallPrompt = lazy(() => import('./src/shared/components/PWAInstallPrompt'));
@@ -212,7 +213,8 @@ const GlobalHead: React.FC = () => {
 };
 
 const MainLayout: React.FC = () => {
-  const { state, dispatch, checkAuthStatus } = useAppContext();
+  const { state, checkAuthStatus } = useAppContext();
+  const dialogs = useDialogs((d) => d);
   const { t } = useTranslation(['nav', 'common']);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const openSidebar = useCallback(() => setIsSidebarOpen(true), []);
@@ -374,7 +376,7 @@ const MainLayout: React.FC = () => {
     goBack(parent);
   }, [isAgencyDetail, isAgentDetail, isBusinessDetail]);
 
-  const anyNonAuthModalOpen = state.isListingLimitWarningOpen || state.isDiscountGameOpen;
+  const anyNonAuthModalOpen = dialogs.isListingLimitWarningOpen || dialogs.isDiscountGameOpen;
 
   /*
    * Two different things used to be one flag.
@@ -391,7 +393,7 @@ const MainLayout: React.FC = () => {
    * costs half as much, and the half that is gone is the half on the layer the
    * new page renders into.
    */
-  const isBlurredBehindModal = state.isAuthModalOpen || anyNonAuthModalOpen;
+  const isBlurredBehindModal = dialogs.isAuthModalOpen || anyNonAuthModalOpen;
 
   const isOverlayVisible =
     isBlurredBehindModal ||
@@ -401,8 +403,8 @@ const MainLayout: React.FC = () => {
   const navigateToPricing = () => navigate(paths.pricing());
   
   const handleWarningConfirm = () => {
-    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
-    dispatch({ type: 'TOGGLE_DISCOUNT_GAME', payload: true });
+    dialogActions.setListingLimitWarning(false);
+    dialogActions.setDiscountGame(true);
   };
 
   // Users already paying for listings win bonus listings; everyone else wins a discount code.
@@ -418,14 +420,11 @@ const MainLayout: React.FC = () => {
     : 'Free';
   const listingTierLimit = isListingSubscriber ? (listingSubscription?.listingsLimit || 20) : 3;
 
-  const closeDiscountGame = () => dispatch({ type: 'TOGGLE_DISCOUNT_GAME', payload: false });
+  const closeDiscountGame = () => dialogActions.setDiscountGame(false);
 
   const handleGameViewPlans = (reward: Extract<GameReward, { type: 'discount' }>) => {
     const percent = reward.discountPercent;
-    dispatch({
-      type: 'SET_ACTIVE_DISCOUNT',
-      payload: { proYearly: percent, proMonthly: percent, enterprise: percent, code: reward.code, validUntil: reward.validUntil },
-    });
+    dialogActions.setActiveDiscount({ proYearly: percent, proMonthly: percent, enterprise: percent, code: reward.code, validUntil: reward.validUntil });
     closeDiscountGame();
     navigateToPricing();
   };
@@ -571,53 +570,53 @@ const MainLayout: React.FC = () => {
 
         {/* Lazy loaded modals - only render when open */}
         <Suspense fallback={null}>
-          {state.isListingLimitWarningOpen && (
+          {dialogs.isListingLimitWarningOpen && (
             <ListingLimitWarningModal
-                isOpen={state.isListingLimitWarningOpen}
+                isOpen={dialogs.isListingLimitWarningOpen}
                 onClose={() => {
-                    dispatch({ type: 'SET_PENDING_PROPERTY', payload: null });
-                    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
+                    dialogActions.setPendingProperty(null);
+                    dialogActions.setListingLimitWarning(false);
                 }}
                 onConfirm={handleWarningConfirm}
                 tierName={listingTierName}
                 listingLimit={listingTierLimit}
                 isSubscriber={isListingSubscriber}
                 onUseCode={(code) => {
-                    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
+                    dialogActions.setListingLimitWarning(false);
                     handleGameViewPlans(code);
                 }}
                 onViewPlans={() => {
-                    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
+                    dialogActions.setListingLimitWarning(false);
                     navigateToPricing();
                 }}
             />
           )}
-          {state.isDiscountGameOpen && (
+          {dialogs.isDiscountGameOpen && (
             <DiscountGameModal
-                isOpen={state.isDiscountGameOpen}
+                isOpen={dialogs.isDiscountGameOpen}
                 isSubscriber={isListingSubscriber}
                 onClose={closeDiscountGame}
                 onViewPlans={handleGameViewPlans}
                 onListingsAdded={handleGameListingsAdded}
             />
           )}
-          {state.isEnterpriseModalOpen && (
+          {dialogs.isEnterpriseModalOpen && (
             <EnterpriseCreationForm
-                isOpen={state.isEnterpriseModalOpen}
-                onClose={() => dispatch({ type: 'TOGGLE_ENTERPRISE_MODAL', payload: false })}
+                isOpen={dialogs.isEnterpriseModalOpen}
+                onClose={() => dialogActions.setEnterprise(false)}
             />
           )}
         </Suspense>
 
         {/* Global Alert Dialog */}
         <Suspense fallback={null}>
-          {state.alertDialog && (
+          {dialogs.alertDialog && (
             <AlertDialog
-              isOpen={state.alertDialog.isOpen}
-              type={state.alertDialog.type}
-              title={state.alertDialog.title}
-              message={state.alertDialog.message}
-              onClose={() => dispatch({ type: 'HIDE_ALERT' })}
+              isOpen={dialogs.alertDialog.isOpen}
+              type={dialogs.alertDialog.type}
+              title={dialogs.alertDialog.title}
+              message={dialogs.alertDialog.message}
+              onClose={() => dialogActions.hideAlert()}
             />
           )}
         </Suspense>
@@ -661,6 +660,7 @@ const FullScreenLoader: React.FC = () => {
  */
 const AppShell: React.FC = () => {
     const { state, dispatch, checkAuthStatus, handleOAuthCallback } = useAppContext();
+    const isAuthModalOpen = useDialogs((d) => d.isAuthModalOpen);
     const { t } = useTranslation('common');
     const { view } = useRouteView();
 
@@ -732,14 +732,11 @@ const AppShell: React.FC = () => {
             }
 
             if (error) {
-                dispatch({
-                    type: 'SHOW_ALERT',
-                    payload: {
+                dialogActions.showAlert({
                         type: 'error',
                         title: t('common:errors.authFailed'),
                         message: t('common:errors.authFailedMessage'),
-                    },
-                });
+                    });
                 return;
             }
 
@@ -789,7 +786,7 @@ const AppShell: React.FC = () => {
             <>
                 <MainLayout />
                 <Suspense fallback={null}>
-                    {state.isAuthModalOpen && <AuthPage />}
+                    {isAuthModalOpen && <AuthPage />}
                     <ConsentBanner />
                     <PWAInstallPrompt />
                     <PushNotificationPrompt />

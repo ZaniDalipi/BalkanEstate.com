@@ -8,6 +8,7 @@ import { initialFilters, type Filters, type SavedSearch } from '@/src/shared/typ
 import { searchedText } from '../../domain/databaseSearch';
 import { changedFilters } from '../../domain/searchHistory';
 import { serializeBounds } from '../mapBounds';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 interface Options {
     /** The search in the URL. Text only shown in the box is not part of it. */
@@ -29,7 +30,7 @@ const nameArea = (bounds: L.LatLngBounds) => {
 /** Saves the search on the page: its filters with the drawn area, or the map view when neither is set. */
 export function useSaveSearch({ criteria, mapBounds, drawnBounds, defaults = initialFilters, showToast }: Options) {
     const { t } = useTranslation(['search']);
-    const { state: { isAuthenticated }, dispatch } = useAppContext();
+    const { state: { isAuthenticated } } = useAppContext();
     const addSavedSearch = useAddSavedSearch();
     const [isSaving, setIsSaving] = useState(false);
 
@@ -45,7 +46,7 @@ export function useSaveSearch({ criteria, mapBounds, drawnBounds, defaults = ini
 
     const handleSaveSearch = useCallback(async () => {
         if (!isAuthenticated) {
-            dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'signup' } });
+            dialogActions.openAuth('signup');
             return;
         }
         setIsSaving(true);
@@ -63,7 +64,7 @@ export function useSaveSearch({ criteria, mapBounds, drawnBounds, defaults = ini
         } finally {
             setIsSaving(false);
         }
-    }, [isAuthenticated, dispatch, addSavedSearch, describe, showToast, t]);
+    }, [isAuthenticated, addSavedSearch, describe, showToast, t]);
 
     return { isSaving, handleSaveSearch };
 }

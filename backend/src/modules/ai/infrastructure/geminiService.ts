@@ -1,15 +1,4 @@
-/** Everything the product asks of Gemini. */
-export {
-  type ImageTag,
-  type PropertyAnalysisResult,
-  type LocationContext,
-  generateDescriptionFromImages,
-} from './gemini/listingFromPhotos';
-export {
-  type DistanceCalculationResult,
-  getNeighborhoodInsights,
-  calculatePropertyDistances,
-} from './gemini/neighborhood';
+/** What still runs on Gemini: the room styler. The text features run on Claude (claudeClient). */
 export {
   nearestSupportedAspectRatio,
   restyleOutputSize,
@@ -23,5 +12,3 @@ export {
   restyleFailureReason,
   restyleRoomImage,
 } from './gemini/roomRestyle';
-export { type AiChatResponse, getAiChatResponse } from './gemini/searchChat';
-export { generateSearchName, generateSearchNameFromCoords } from './gemini/searchNames';

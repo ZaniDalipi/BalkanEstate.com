@@ -5,13 +5,14 @@ import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../shared/types/models';
 import { useAppContext } from '../../app/providers/AppContext';
-import { createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
+import { conversationActions, conversationsNow, createConversation, sendChatMessage as sendMessage, uploadChatImage as uploadMessageImage } from '@/src/features/messaging';
 import { ArrowUturnLeftIcon, XMarkIcon, ArrowDownTrayIcon } from '../../shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
 // Aliased: this file's own `paths` are the strokes drawn on the image.
 import { paths as appPaths } from '@/src/app/router/paths';
 import { saveImage } from '@/src/shared/utils/pwa';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type Point = { x: number; y: number };
 type Path = { points: Point[]; color: string; lineWidth: number };
@@ -28,7 +29,7 @@ interface ImageEditorModalProps {
  */
 export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, property, onClose }) => {
   const { t } = useTranslation(['modals']);
-  const { dispatch, state } = useAppContext();
+  const { state } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(new Image());
@@ -230,13 +231,13 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
         }
 
         try {
-          let conversationId = state.conversations.find(c => c.property.id === property.id)?.id;
+          let conversationId = conversationsNow().conversations.find(c => c.property?.id === property.id)?.id;
 
           if (!conversationId) {
             const newConv = await createConversation(property.id);
             conversationId = newConv.id;
             // Add the new conversation to global state so it's available in inbox
-            dispatch({ type: 'CREATE_CONVERSATION', payload: newConv });
+            conversationActions.add(newConv);
           }
 
           const file = new File([blob], 'annotated-image.png', { type: 'image/png' });
@@ -251,35 +252,29 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
           setShowSuccessDialog(true);
         } catch (error) {
           // Error removed
-          dispatch({
-            type: 'SHOW_ALERT',
-            payload: {
+          dialogActions.showAlert({
               type: 'error',
               title: t('common:error'),
               message: t('imageEditor.failedToSend'),
-            },
-          });
+            });
         } finally {
           setIsSending(false);
         }
       }, 'image/png');
     } catch (error) {
       // Error removed
-      dispatch({
-        type: 'SHOW_ALERT',
-        payload: {
+      dialogActions.showAlert({
           type: 'error',
           title: t('common:error'),
           message: t('imageEditor.failedToSend'),
-        },
-      });
+        });
       setIsSending(false);
     }
   };
 
   const handleGoToChat = () => {
     if (sentConversationId) {
-      dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: sentConversationId });
+      conversationActions.setActive(sentConversationId);
       navigate(appPaths.inbox());
     }
     onClose();

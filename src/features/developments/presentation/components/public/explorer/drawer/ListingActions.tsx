@@ -11,6 +11,7 @@ import { cn } from '@/src/lib/utils';
 import { OpenHouseSection } from '@/src/features/open-houses';
 import { comparedIdsNow, isComparisonFull, useCompareActions, useIsCompared } from '@/src/features/comparison';
 import { GLASS_BUTTON } from '../../story/glassButtons';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 const PropertyInquiryModal = lazy(() => import('@/src/features/inquiries/PropertyInquiryModal.lazy'));
 const ScheduleViewingModal = lazy(() => import('@/src/features/rental/ScheduleViewingModal.lazy'));
@@ -27,7 +28,7 @@ const secondary = GLASS_BUTTON.secondary;
 /** Platform actions for a unit's primary listing (inquiry, viewing, save, compare, share, open). */
 export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursuable, onModalChange }) => {
   const { t } = useTranslation('developments');
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const toggleSavedHome = useToggleSavedHome();
   const { property } = useProperty(listingId, { enabled: !!listingId, enablePolling: false });
   const [modal, setModal] = useState<'inquiry' | 'viewing' | null>(null);
@@ -41,14 +42,14 @@ export const ListingActions: React.FC<ListingActionsProps> = ({ listingId, pursu
   const compare = useCompareActions();
   const requireAuth = () => {
     if (state.isAuthenticated) return true;
-    dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } });
+    dialogActions.openAuth();
     return false;
   };
   const onSave = () => property && requireAuth() && void toggleSavedHome(property).catch(() => undefined);
   const onCompare = () => {
     if (compared) compare.remove(listingId);
     else if (isComparisonFull(comparedIdsNow()))
-      dispatch({ type: 'SHOW_ALERT', payload: { type: 'warning', title: t('explorer.compareLimitTitle', 'Comparison limit'), message: t('explorer.compareLimit', 'You can compare up to 5 homes.') } });
+      dialogActions.showAlert({ type: 'warning', title: t('explorer.compareLimitTitle', 'Comparison limit'), message: t('explorer.compareLimit', 'You can compare up to 5 homes.') });
     else compare.add(listingId);
   };
 

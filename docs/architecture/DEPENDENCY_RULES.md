@@ -102,7 +102,7 @@ Web packages are `express`, `multer`, `express-validator` and `express-rate-limi
 B1, B2 (the `handle` part) and B8–B10 are for reviewers; the script checks the others.
 
 ### Known exceptions
-`scripts/boundaries/backend-exceptions.json` lists the 495 imports that broke a rule when the check was introduced.
+`scripts/boundaries/backend-exceptions.json` lists the 494 imports that broke a rule when the check was introduced.
 The check fails on a new one **and** on one that is fixed but still listed, so the list only shrinks. After fixing some:
 
 ```bash
@@ -116,7 +116,7 @@ Review the diff: it may only remove lines, or move one with the code it belongs 
 | `foreign-models` | 331 | reads another module's collection; 143 of them `User`, 76 `properties`, 55 `agencies` |
 | `presentation-models` | 153 | a controller queries models itself |
 | `domain-uses-module` | 6 | a pure rule imports another module's pure rule |
-| `layer`, `shared-uses-module`, `package` | 2, 2, 1 | single cases |
+| `layer`, `shared-uses-module` | 2, 2 | single cases |
 
 ## 3. Cross-boundary contracts
 - **API contract.** For the paths a module serves, its URL, method, status codes and JSON shape are frozen during Phases 2–4. Consumers: the SPA, `functions/*.ts` and `scripts/prerender.mjs`. A contract test per migrated endpoint group is required (see the pilot).

@@ -11,13 +11,13 @@ import type { FieldErrors } from '../../domain/listingValidation';
 import {
     fieldFailuresOf, monthlyLimitCounts, refusalMessage, type ListingRefusal,
 } from '../../domain/listingSubmitRules';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type AlertAction = { label: string; onClick: () => void; variant: 'primary' | 'secondary' };
 type Alert = (title: string, message: string, actions?: AlertAction[]) => void;
 
 export interface RefusalContext {
     alerts: { showError: Alert; showWarning: Alert; showInfo: Alert; closeAlert: () => void };
-    dispatch: (action: { type: 'SET_PENDING_PROPERTY'; payload: Property | null } | { type: 'TOGGLE_LISTING_LIMIT_WARNING'; payload: boolean }) => void;
     t: TFunction;
     listingData: ListingData;
     selectedRole: string;
@@ -38,7 +38,7 @@ const nothing = () => {};
 
 export const showListingRefusal = (error: unknown, c: RefusalContext) => {
     const err = (error ?? {}) as ListingRefusal;
-    const { alerts, dispatch, t } = c;
+    const { alerts, t } = c;
     const failures = fieldFailuresOf(err);
     // A rejected auction or open house date: say so next to its section too.
     if (failures.some(f => f.field === 'auction')) {
@@ -82,13 +82,13 @@ export const showListingRefusal = (error: unknown, c: RefusalContext) => {
                 propertyType: c.listingData.propertyType,
                 createdAsRole: c.selectedRole,
             } as unknown as Property;
-            dispatch({ type: 'SET_PENDING_PROPERTY', payload: kept });
+            dialogActions.setPendingProperty(kept);
             c.setPendingPropertyData(kept);
             alerts.showWarning(
                 t('seller:errors.freeListingLimitReached', 'Free Listing Limit Reached'),
                 t('seller:errors.freeListingLimitMessage', 'You have reached your free tier limit. Play a game to win a discount on Pro subscription, or save your listing as a draft!'),
                 [
-                    { label: t('seller:actions.playForDiscount', 'Play for Discount'), onClick: () => dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: true }), variant: 'primary' },
+                    { label: t('seller:actions.playForDiscount', 'Play for Discount'), onClick: () => dialogActions.setListingLimitWarning(true), variant: 'primary' },
                     {
                         label: t('seller:actions.saveDraft', 'Save as Draft'),
                         onClick: () => alerts.showInfo(
@@ -110,7 +110,7 @@ export const showListingRefusal = (error: unknown, c: RefusalContext) => {
             return;
         case 'AGENT_PRO_REQUIRED':
             alerts.showWarning(t('seller:errors.proSubscriptionRequired'), t('seller:errors.agentProRequiredMessage'), [
-                { label: t('seller:actions.subscribeToPro'), onClick: () => dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: true }), variant: 'primary' },
+                { label: t('seller:actions.subscribeToPro'), onClick: () => dialogActions.setListingLimitWarning(true), variant: 'primary' },
                 { label: t('common:actions.cancel'), onClick: nothing, variant: 'secondary' },
             ]);
             return;

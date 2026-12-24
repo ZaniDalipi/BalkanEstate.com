@@ -8,6 +8,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import CreateAgencyPage from '@/src/features/agencies/CreateAgencyPage.page';
+// The app-wide windows moved from AppContext into src/app/store/dialogsStore (AppContext
+// split, step 5): their changes are recorded into the dispatch mock as the old actions.
+import { resetDialogs } from '@/src/app/store/dialogsStore';
+import { recordDialogActions } from '@/src/app/store/tests/recordDialogActions';
 
 type TestUser = Record<string, unknown>;
 const h = vi.hoisted(() => ({ user: null as null | Record<string, unknown>, dispatch: vi.fn(), navigate: vi.fn() }));
@@ -99,4 +103,9 @@ describe('create agency page', () => {
     fireEvent.click(screen.getByText('create.becomeAgent'));
     expect(h.navigate).toHaveBeenCalledWith(expect.stringMatching(/\/account\/profile$/));
   });
+});
+
+beforeEach(() => {
+  resetDialogs();
+  recordDialogActions(h.dispatch);
 });

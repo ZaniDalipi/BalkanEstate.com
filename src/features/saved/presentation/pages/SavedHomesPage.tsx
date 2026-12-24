@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
-import { useRealtimeProperties } from '@/src/features/properties';
+import { useLoadedListings, useRealtimeProperties } from '@/src/features/properties';
 import type { Property } from '@/src/shared/types/models';
 import { HeartIcon } from '@/src/shared/icons';
 import { ComparisonBar, ComparisonModal, useComparedIds, useCompareActions } from '@/src/features/comparison';
@@ -18,14 +18,16 @@ import { useSavedPeople } from '../hooks/useSavedPeople';
 import SavedPropertiesTab from '../components/homes/SavedPropertiesTab';
 import SavedAgentsTab from '../components/homes/SavedAgentsTab';
 import SavedAgenciesTab from '../components/homes/SavedAgenciesTab';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 type Tab = 'properties' | 'agents' | 'agencies';
 
 /** /saved-homes: the saved homes, agents and agencies, with the comparison bar. */
 const SavedPropertiesPage: React.FC = () => {
   const { t } = useTranslation(['property', 'nav', 'agents']);
-  const { state, dispatch } = useAppContext();
-  const { properties, isAuthenticated, isLoadingUserData } = state;
+  const { state } = useAppContext();
+  const { isAuthenticated, isLoadingUserData } = state;
+  const properties = useLoadedListings();
   const comparisonList = useComparedIds();
   const compare = useCompareActions();
   const savedHomes = useSavedHomes();
@@ -59,7 +61,7 @@ const SavedPropertiesPage: React.FC = () => {
           <h3 className="text-xl font-semibold text-neutral-800">{t('property:saved.loginToView')}</h3>
           <p className="text-neutral-500 mt-2">{t('property:saved.saveDescription')}</p>
           <button
-            onClick={() => dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true } })}
+            onClick={() => dialogActions.openAuth()}
             className="mt-6 px-6 py-3 bg-primary text-white font-bold rounded-lg shadow-md hover:bg-primary-dark transition-colors"
           >
             {t('nav:loginRegister')}

@@ -14,6 +14,7 @@ import { isAgentUser } from '../../../domain/agencyManagement';
 import { agencyDraftKey } from '../../drafts/agencyDraft';
 import { useAgencyFormFields } from './useAgencyFormFields';
 import { useLogoFile } from './useLogoFile';
+import { dialogActions } from '@/src/app/store/dialogsStore';
 
 /** What the form keeps on this device until the agency is created (not the logo file). */
 interface AgencyDraft {
@@ -34,7 +35,7 @@ const STEP_ERRORS = {
  */
 export const useCreateAgencyForm = () => {
   const { t } = useTranslation(['agencies', 'common', 'modals']);
-  const { state, dispatch } = useAppContext();
+  const { state } = useAppContext();
   const user = state.currentUser;
   const [error, setError] = useState('');
   const draft = useFormDraft<AgencyDraft>(user?.id ? agencyDraftKey(user.id) : null);
@@ -77,7 +78,7 @@ export const useCreateAgencyForm = () => {
     e.preventDefault();
     if (!validateStep(currentStep)) return;
     // The logo file cannot go into the session: the confirmation or the dialog asks for it.
-    dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: answersForPayment(formData, !!logo.logoFile) });
+    dialogActions.setPendingAgencyData(answersForPayment(formData, !!logo.logoFile));
     continuingRef.current = true;
     navigate(canSkipPayment ? paths.createAgencyConfirm() : paths.createAgencyPayment());
   };
@@ -102,7 +103,7 @@ export const useCreateAgencyForm = () => {
   };
   const discardOnLeave = () => {
     draft.finish();
-    dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: null });
+    dialogActions.setPendingAgencyData(null);
   };
 
   return {
