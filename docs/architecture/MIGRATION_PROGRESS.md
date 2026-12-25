@@ -7,7 +7,7 @@
 | Phase | Name | Status | Started | Completed | Notes |
 |---|---|---|---|---|---|---|
 | 1 | Repository audit & architecture plan | Done | 2026-12-01 | 2026-12-01 | Docs commit `1aac624` (pushed to `refactor/modular-architecture`) |
-| 1.5 | Security hotfix batch *(proposed, outside the six phases)* | **Partly applied**: S1, S2 | — | — | S1 and S2 fixed in Phase 4 as commits of their own (`4d774ee`, `42583d9`). S3–S5 still need approval ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
+| 1.5 | Security hotfix batch *(proposed, outside the six phases)* | **Partly applied**: S1, S2, S5 | — | — | S1 and S2 fixed in Phase 4 as commits of their own (`4d774ee`, `42583d9`), S5 after it (`99c92e02d`). S3 and S4 still need approval; P1 and S4 wait until payments are switched on ([plan](MIGRATION_PLAN.md#phase-15--security-hotfix-batch-proposed)) |
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
 | 3 | Frontend modularization | **Done except one item** (B1–B9; open: the session/listing state still in `AppContext`) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Pushed to `refactor/modular-architecture` up to `82e255981` (2026-12-25); later commits local |
 | 4 | Backend modularization | **Structure done, layers partial** | 2026-12-24 | — | All code is in 24 modules with enforced boundaries; 494 old imports still break a layer or ownership rule. [Phase 4](#phase-4--current-state-resume-here), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md). |
@@ -201,9 +201,26 @@ Response time, 3,000 listings, one client, median of 50 (old → new ms): listin
 **Not verified:** real payment providers, Google and Apple sign-in, R2, push and email delivery, Gemini, video
 rendering, Redis-backed rate limits, a production-size database.
 
+### Security fix S5 (2026-12-25)
+Local commits, not pushed: `53d662fd3` (8 characterization tests on the old code, green), `99c92e02d` (the fix, with 5
+new tests that failed on the old code), `84cc747a1` (test helper).
+- The area inquiry and the agent request (both public POSTs) and the pro-buyer recommendations (the last search's
+  city and country) put request text into a `$regex`. Each now goes through `escapeRegex`; a place is still found by
+  any part of its name, in any case. Intended changes: pattern characters match only themselves, and both routes
+  answer 400 (their existing "required" message) when the place is not text. Every other `$regex` and `new RegExp`
+  in `backend/src` was checked: escaped, or built from validated or server-side values.
+- `getAuthToken` now takes `express.Application` (what `createApp` returns): `payments.test.ts` and identity's
+  `sessions.test.ts` did not compile, on the pushed branch too, and now pass (28/28). No assertion changed.
+- Validation: backend `tsc` clean; eslint on the three modules clean; `check:boundaries` OK. Backend jest (2 workers):
+  241/244 suites, 2,412/2,460 tests; the failures were the two suites above (fixed by the helper) and
+  `large-dataset-performance`, whose 100k-listing seed ran past its 600 s hook limit (CI leaves it out; not re-run).
+  The 13 tests of the three suites pass. No frontend change, no E2E run.
+- Found on the way, not fixed: S20 (the agent-request email puts the visitor's text into HTML unescaped).
+
 ### Remaining debt, in the order to do it
-1. Decide on the open security findings ([AUTHORIZATION_ARCHITECTURE.md](AUTHORIZATION_ARCHITECTURE.md#security-findings)):
-   P1 and S4 first, they lose paid orders.
+1. The open security findings ([AUTHORIZATION_ARCHITECTURE.md](AUTHORIZATION_ARCHITECTURE.md#security-findings)).
+   P1 and S4 lose paid orders: fix them before payments are switched on (there are none yet, the user's call,
+   2026-12-25). S5 is fixed (below). Next: S3, S20, S17, S18.
 2. Controllers that query models (153): `billing` 51, `agencies` 33, `residences` 18. Tests on the old code first.
 3. `User` read directly in 143 places: give `users` a few functions (`findUserById`, plan and role reads), then replace by module.
 4. Files over 600 lines that mix concerns: `videoGenerationService`, `officialPriceDataService`, `conversationController`,

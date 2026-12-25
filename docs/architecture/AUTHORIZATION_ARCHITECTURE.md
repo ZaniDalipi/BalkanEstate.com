@@ -39,7 +39,7 @@
 `src/__tests__/developments/`.
 
 ## Security findings
-Fixed in Phase 4, each in its own commit:
+Fixed, each in its own commit (S1, S2, S15 and S16 in Phase 4):
 
 | Finding | Severity | Commit |
 |---|---|---|
@@ -47,6 +47,7 @@ Fixed in Phase 4, each in its own commit:
 | **S2** Visitors' agent requests could be read and changed by any signed-in user | Critical | `42583d9` |
 | **S15** (new) `POST /api/auth/sync-all-subscriptions` gave any signed-in user every account's email | Critical | `42583d9` |
 | **S16** (new) `POST /api/agencies/migrate-agent-subscriptions` let any signed-in user rewrite agents' plans | High | `42583d9` |
+| **S5** A visitor's place was used as a database pattern: `.*` reached agents anywhere (area inquiry, agent request) and recommended every listing (pro-buyer emails); an unclosed `(` gave a 500. Now escaped, and a place that is not text gets a 400 | High | `99c92e02d` |
 
 Open (details of S3–S14 in [ARCHITECTURE_AUDIT.md](ARCHITECTURE_AUDIT.md) §B1):
 
@@ -55,10 +56,10 @@ Open (details of S3–S14 in [ARCHITECTURE_AUDIT.md](ARCHITECTURE_AUDIT.md) §B1
 | **P1** (new) A second payment for a plan that is still active is lost: the payment record reuses the first order's id, the unique index refuses it, the transaction rolls back and Paysera still gets `OK`. The buyer pays and nothing is recorded or extended. Reproduced in a test database; same code before Phase 4 | High |
 | **S4** Paysera's callback is refused by the CSRF check, so confirmations sent to the server never arrive. Whether payments are confirmed another way needs a sandbox check | High |
 | **S3** `activate-test-pro` works wherever `NODE_ENV` is not `production` | High |
-| **S5** Unescaped `$regex` from public input | High |
 | **S17** (new) `optionalAuth` accepts refresh tokens and skips the fingerprint check; the chat socket accepts them too | Medium |
 | **S18** (new) Admin logo, destination and showcase uploads accept SVG; banner uploads refuse it | Medium |
 | **S19** (new) A listing that fails to save gives back its place, but not the month's count | Low |
+| **S20** (new) The email `POST /api/agent-requests` sends to agents puts the visitor's email, phone, place and description into its HTML unescaped (`generateAgentNotificationEmail`); the form is public | Medium |
 | **S6–S14** | see the audit |
 | Payment rate limiter allows 0 requests outside `production` and `development` (429 on staging) | Medium |
 | `GET /api/admin/subscriptions/products` is never reached: `/subscriptions/:id` comes first | Low |
