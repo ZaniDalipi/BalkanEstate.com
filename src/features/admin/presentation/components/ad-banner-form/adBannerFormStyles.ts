@@ -1,4 +1,4 @@
-import type { AdBannerFormData } from '../../hooks/useAdBannerManager';
+import type { AdBannerFormData } from '../../../domain/adBannerForm';
 
 /** Writes one field of the ad-banner form. */
 export type SetAdField = <K extends keyof AdBannerFormData>(key: K, value: AdBannerFormData[K]) => void;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AdBannerFormData } from '../../hooks/useAdBannerManager';
+import type { AdBannerFormData } from '../../../domain/adBannerForm';
 import { hintCls, inputCls, labelCls, type SetAdField } from './adBannerFormStyles';
 
 /** When and in what order the banner shows, and whether it is active and sticky. */

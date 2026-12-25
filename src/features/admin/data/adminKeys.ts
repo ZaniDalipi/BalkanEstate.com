@@ -77,6 +77,8 @@ export const adminKeys = {
   villaApprovals: (status?: string) => [...adminKeys.all, 'villaApprovals', ...(status ? [status] : [])] as const,
   /** The licence verification queue (`/admin/pending-licenses`). */
   licenseQueue: () => [...adminKeys.all, 'licenseQueue'] as const,
+  /** The promo slots (ad banners) the admin manages. */
+  adBanners: () => [...adminKeys.all, 'adBanners'] as const,
   /** The business directory table: every page, and one page for a search. */
   businessListings: () => [...adminKeys.all, 'businessListings'] as const,
   businessListingPage: (page: number, search: string) => [...adminKeys.businessListings(), page, search] as const,

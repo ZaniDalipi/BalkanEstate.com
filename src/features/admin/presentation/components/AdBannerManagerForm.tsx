@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/src/shared/icons';
 import type { AdBannerAdmin } from '@/src/features/promo';
-import { AdBannerFormData } from '../hooks/useAdBannerManager';
+import type { AdBannerFormData } from '../../domain/adBannerForm';
 import type { SetAdField } from './ad-banner-form/adBannerFormStyles';
 import AdBannerImageField from './ad-banner-form/AdBannerImageField';
 import AdBannerDetailsFields from './ad-banner-form/AdBannerDetailsFields';

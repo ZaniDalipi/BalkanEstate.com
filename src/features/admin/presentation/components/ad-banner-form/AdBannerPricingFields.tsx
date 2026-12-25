@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AdBannerFormData } from '../../hooks/useAdBannerManager';
+import type { AdBannerFormData } from '../../../domain/adBannerForm';
 import { hintCls, inputCls, labelCls, type SetAdField } from './adBannerFormStyles';
 
 /** The banner's tier, monthly price and currency (records only). */

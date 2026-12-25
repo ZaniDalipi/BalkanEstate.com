@@ -1,227 +1,109 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getAdBanners, uploadAdBannerImage, saveAdBanner, deleteAdBanner, setAdBannerActive } from '../../data/adBannerAdminApi';
-import type { AdBannerAdmin, AdPage, AdPlacement } from '@/src/features/promo';
+import { adminKeys } from '../../data/adminKeys';
+import type { AdBannerAdmin } from '@/src/features/promo';
 import { messageOf } from '../../domain/errorMessage';
+import {
+  adBannerFormFrom, adBannerFormProblem, adBannerPayload, emptyAdBannerForm, type AdBannerFormData,
+} from '../../domain/adBannerForm';
+export { PLACEMENT_OPTIONS, PAGE_OPTIONS, normalizeUrl, type AdBannerFormData } from '../../domain/adBannerForm';
 
-/** Placement options with human labels for the admin form. */
-export const PLACEMENT_OPTIONS: { id: AdPlacement; label: string }[] = [
-  { id: 'sticky-bottom', label: 'Sticky Bottom Bar' },
-  { id: 'sticky-top', label: 'Sticky Top Bar' },
-  { id: 'header', label: 'Header' },
-  { id: 'in-content', label: 'In Content' },
-  { id: 'sidebar', label: 'Sidebar' },
-  { id: 'footer', label: 'Footer' },
-];
+const NO_BANNERS: AdBannerAdmin[] = [];
 
-/** Page (targeting) options with human labels. */
-export const PAGE_OPTIONS: { id: AdPage; label: string }[] = [
-  { id: 'all', label: 'All Pages' },
-  { id: 'home', label: 'Home' },
-  { id: 'search', label: 'Search Results' },
-  { id: 'rentals', label: 'Rentals' },
-  { id: 'villas', label: 'Luxury Villas' },
-  { id: 'property-details', label: 'Property Details' },
-  { id: 'agents', label: 'Agents' },
-  { id: 'agencies', label: 'Agencies' },
-  { id: 'business-directory', label: 'Business Directory' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'guides', label: 'Guides' },
-];
-
-export interface AdBannerFormData {
-  title: string;
-  advertiserName: string;
-  advertiserContact: string;
-  imageUrl: string;
-  imagePublicId: string;
-  linkUrl: string;
-  placement: AdPlacement;
-  page: AdPage;
-  category: string;
-  price: string;
-  currency: string;
-  isActive: boolean;
-  isSticky: boolean;
-  startDate: string;
-  endDate: string;
-  order: number;
-}
-
-const emptyForm = (order = 0): AdBannerFormData => ({
-  title: '',
-  advertiserName: '',
-  advertiserContact: '',
-  imageUrl: '',
-  imagePublicId: '',
-  linkUrl: '',
-  placement: 'sticky-bottom',
-  page: 'all',
-  category: '',
-  price: '',
-  currency: 'EUR',
-  isActive: true,
-  isSticky: true,
-  startDate: '',
-  endDate: '',
-  order,
-});
-
-const toDateInput = (iso?: string): string => (iso ? iso.slice(0, 10) : '');
-
-/** Prepend https:// when the admin typed a bare domain (e.g. "example.com"). */
-export const normalizeUrl = (raw: string): string => {
-  const value = (raw || '').trim();
-  if (!value) return value;
-  if (/^https?:\/\//i.test(value)) return value;
-  // Strip an accidental leading "//" then add the scheme.
-  return `https://${value.replace(/^\/+/, '')}`;
-};
-
+/**
+ * The ad banner screen: the banners (a query), the add/edit form with its
+ * image upload, save, delete and on/off (each reloads the banners), and
+ * the error line.
+ */
 export function useAdBannerManager() {
-  const [banners, setBanners] = useState<AdBannerAdmin[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const list = useQuery({ queryKey: adminKeys.adBanners(), queryFn: () => getAdBanners<AdBannerAdmin>() });
+  const banners = list.data?.banners || NO_BANNERS;
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [clearedLoadError, setClearedLoadError] = useState<unknown>(null);
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState<AdBannerAdmin | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [formData, setFormData] = useState<AdBannerFormData>(emptyForm());
+  const [formData, setFormData] = useState<AdBannerFormData>(emptyAdBannerForm());
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const fetchBanners = async () => {
+  // A failed load shows its message until something clears the line.
+  const loadError = list.error && list.error !== clearedLoadError ? messageOf(list.error) || null : null;
+  const clearError = () => { setActionError(null); setClearedLoadError(list.error); };
+  const reload = () => { void queryClient.invalidateQueries({ queryKey: adminKeys.adBanners() }); };
+  /** Runs an action; a failure puts its message on the error line. */
+  const attempt = async (action: () => Promise<void>) => {
     try {
-      const data = await getAdBanners<AdBannerAdmin>();
-      setBanners(data.banners || []);
-      setError(null);
+      await action();
     } catch (err) {
-      setError(messageOf(err));
-    } finally {
-      setIsLoading(false);
+      setActionError(messageOf(err));
     }
   };
-
-  useEffect(() => {
-    fetchBanners();
-  }, []);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setIsUploading(true);
-    setError(null);
-    try {
+    clearError();
+    await attempt(async () => {
       const fd = new FormData();
       fd.append('image', file);
       const response = await uploadAdBannerImage(fd);
       setFormData((prev) => ({ ...prev, imageUrl: response.url, imagePublicId: response.publicId }));
-    } catch (err) {
-      setError(messageOf(err));
-    } finally {
-      setIsUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-    }
+    });
+    setIsUploading(false);
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
+    clearError();
 
-    if (!formData.title || !formData.advertiserName || !formData.imageUrl || !formData.linkUrl) {
-      setError('Title, advertiser, image and link are required');
+    const problem = adBannerFormProblem(formData);
+    if (problem) {
+      setActionError(problem);
       return;
     }
 
-    // Add https:// automatically if the admin didn't type a scheme.
-    const linkUrl = normalizeUrl(formData.linkUrl);
-
     setIsSaving(true);
-    try {
-      const payload = {
-        title: formData.title,
-        advertiserName: formData.advertiserName,
-        advertiserContact: formData.advertiserContact || undefined,
-        imageUrl: formData.imageUrl,
-        imagePublicId: formData.imagePublicId || undefined,
-        linkUrl,
-        placement: formData.placement,
-        page: formData.page,
-        category: formData.category || undefined,
-        price: formData.price !== '' ? Number(formData.price) : undefined,
-        currency: formData.currency || 'EUR',
-        isActive: formData.isActive,
-        isSticky: formData.isSticky,
-        startDate: formData.startDate || undefined,
-        endDate: formData.endDate || undefined,
-        order: formData.order,
-      };
-      await saveAdBanner(editingItem?.id, payload);
-
+    await attempt(async () => {
+      await saveAdBanner(editingItem?.id, adBannerPayload(formData));
       setShowModal(false);
       setEditingItem(null);
-      setFormData(emptyForm(banners.length));
-      fetchBanners();
-    } catch (err) {
-      setError(messageOf(err));
-    } finally {
-      setIsSaving(false);
-    }
+      setFormData(emptyAdBannerForm(banners.length));
+      reload();
+    });
+    setIsSaving(false);
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm('Delete this ad banner? This cannot be undone.')) return;
-    try {
+    await attempt(async () => {
       await deleteAdBanner(id);
-      fetchBanners();
-    } catch (err) {
-      setError(messageOf(err));
-    }
-  };
-
-  const handleToggleActive = async (item: AdBannerAdmin) => {
-    try {
-      await setAdBannerActive(item.id, !item.isActive);
-      fetchBanners();
-    } catch (err) {
-      setError(messageOf(err));
-    }
-  };
-
-  const openAddModal = () => {
-    setEditingItem(null);
-    setFormData(emptyForm(banners.length));
-    setError(null);
-    setShowModal(true);
-  };
-
-  const openEditModal = (item: AdBannerAdmin) => {
-    setEditingItem(item);
-    setFormData({
-      title: item.title,
-      advertiserName: item.advertiserName,
-      advertiserContact: item.advertiserContact || '',
-      imageUrl: item.imageUrl,
-      imagePublicId: item.imagePublicId || '',
-      linkUrl: item.linkUrl,
-      placement: item.placement,
-      page: item.page,
-      category: item.category || '',
-      price: item.price != null ? String(item.price) : '',
-      currency: item.currency || 'EUR',
-      isActive: item.isActive,
-      isSticky: item.isSticky,
-      startDate: toDateInput(item.startDate),
-      endDate: toDateInput(item.endDate),
-      order: item.order,
+      reload();
     });
-    setError(null);
+  };
+
+  const handleToggleActive = (item: AdBannerAdmin) =>
+    attempt(async () => {
+      await setAdBannerActive(item.id, !item.isActive);
+      reload();
+    });
+
+  const openForm = (item: AdBannerAdmin | null) => {
+    setEditingItem(item);
+    setFormData(item ? adBannerFormFrom(item) : emptyAdBannerForm(banners.length));
+    clearError();
     setShowModal(true);
   };
 
   return {
     banners,
-    isLoading,
-    error,
+    isLoading: list.isLoading,
+    error: actionError ?? loadError,
     showModal,
     setShowModal,
     editingItem,
@@ -234,7 +116,7 @@ export function useAdBannerManager() {
     handleSubmit,
     handleDelete,
     handleToggleActive,
-    openAddModal,
-    openEditModal,
+    openAddModal: () => openForm(null),
+    openEditModal: (item: AdBannerAdmin) => openForm(item),
   };
 }

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
 import { PhotoIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import type { AdBannerFormData } from '../../hooks/useAdBannerManager';
+import type { AdBannerFormData } from '../../../domain/adBannerForm';
 import { RECOMMENDED_DIMS, hintCls, labelCls } from './adBannerFormStyles';
 
 /** The banner image: a preview at the slot's proportions, the upload button and a size note once it loads. */
