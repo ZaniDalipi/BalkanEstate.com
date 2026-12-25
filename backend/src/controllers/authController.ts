@@ -17,7 +17,7 @@ import { checkSignIn, confirmPassword, deviceOf, endAllSessions, signedInUser, s
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
 import { agencyPlanRuns } from '../modules/billing';
 import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
-import { answerAppError } from '../shared/http';
+import { AppError, answerAppError } from '../shared/http';
 import { email as emailField } from '../shared/validation';
 import { activityLogger } from '../services/activityLogger';
 import { notifyAdmins } from '../services/adminNotificationService';
@@ -28,6 +28,8 @@ import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../co
 import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
 import { validateLicenseNumber } from '../utils/licenseValidation';
 import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
+
+const emailTaken = (): AppError => new AppError(409, 'EMAIL_TAKEN', 'An account with this email already exists', 'email');
 
 // @desc    Register new user
 // @route   POST /api/auth/signup
@@ -96,17 +98,8 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // Check if user already exists (case-insensitive)
-    // Return a generic message to prevent email enumeration attacks.
-    // An attacker should not be able to discover which emails are registered.
-    const userExists = await User.findOne({ email: email.toLowerCase() });
-    if (userExists) {
-      res.status(400).json({
-        message: 'Unable to create account. Please check your information and try again.',
-        code: 'SIGNUP_FAILED'
-      });
-      return;
-    }
+    // Said plainly, so people know to sign in instead. The signup limit keeps this from being used to test lists of addresses.
+    if (await User.exists({ email: email.toLowerCase() })) throw emailTaken();
 
     // ============================================
     // STEP 2: Validate agent-specific fields BEFORE creating user
@@ -301,8 +294,13 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
     if (answerAppError(error, res)) return;
     authLogger.error('Signup error:', error);
 
-    // Handle MongoDB duplicate key errors with generic messages
-    // to prevent enumeration of existing emails/licenses
+    // Two sign-ups with one address at the same moment: the database lets only the first through
+    if (error.code === 11000 && error.keyPattern?.email) {
+      answerAppError(emailTaken(), res);
+      return;
+    }
+
+    // Any other duplicate (a licence number) stays unnamed
     if (error.code === 11000) {
       res.status(400).json({
         message: 'Unable to create account. Please check your information and try again.',

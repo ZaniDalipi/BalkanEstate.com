@@ -1,4 +1,5 @@
 import { bad, email, good, list, oneOf, optional, readFields, text, type Reader } from '../../../shared/validation';
+import { isTooLongForCountry } from './phoneLengths';
 
 /** The roles somebody can take by themselves. Admin roles are only given by an admin. */
 export const SELF_SERVICE_ROLES = ['buyer', 'private_seller', 'agent'] as const;
@@ -8,7 +9,8 @@ const cleanPhone = (raw: string): string => raw.replace(/[\s\-().]/g, '');
 /** With country code, as registration has always asked for. */
 const internationalPhone: Reader<string> = (raw) => {
   const value = typeof raw === 'string' ? cleanPhone(raw) : '';
-  return /^\+\d{7,16}$/.test(value) ? good(value) : bad('must include a country code, for example +383 44 123 456');
+  if (!/^\+\d{7,16}$/.test(value)) return bad('must include a country code, for example +383 44 123 456');
+  return isTooLongForCountry(value) ? bad('has more digits than numbers of this country') : good(value);
 };
 
 const optionalPhone: Reader<string | undefined> = (raw) => {

@@ -8,6 +8,14 @@ Only the fields of `domain/accountFields.ts` are read. Role, verification, subsc
 ownership cannot be set by the person; sending them changes nothing. Roles somebody can take themselves: `buyer`,
 `private_seller`, `agent`.
 
+An email address that already has an account is answered with 409 `EMAIL_TAKEN`, so the form can offer to sign in or to
+reset the password. This does tell whether an address is registered. That is a choice for the people who forgot their
+account; the `signup` limit per visitor keeps it from being used on long lists. Signing in, resets and verification mails still do
+not tell. A licence number that is taken is refused without saying so.
+
+A phone number may not have more digits than numbers of its country (`domain/phoneLengths.ts`, and the same list in
+`constants/phoneLengths.ts` for the form).
+
 ## Passwords
 
 Stored with bcrypt after adding `PASSWORD_PEPPER`. **Changing the pepper locks everybody with a password out**: they

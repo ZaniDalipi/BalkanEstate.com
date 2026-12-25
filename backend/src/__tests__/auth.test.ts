@@ -101,11 +101,30 @@ describe('Auth API', () => {
         .send(userData)
         .expect('Content-Type', /json/);
 
-      expect(response.status).toBe(400);
-      // The answer must not reveal that the email is registered (enumeration):
-      // it is the same generic refusal any failed signup gets.
-      expect(response.body.message).toMatch(/unable to create account/i);
-      expect(response.body.message).not.toMatch(/already exists|registered|in use|taken/i);
+      // Said plainly, so the form can offer to sign in instead.
+      expect(response.status).toBe(409);
+      expect(response.body).toMatchObject({ code: 'EMAIL_TAKEN', field: 'email' });
+      expect(response.body.message).toMatch(/already exists/i);
+    });
+
+    it('recognises the email whatever its capitals', async () => {
+      const app = createTestApp();
+      await request(app).post('/api/auth/signup').send(createSignupPayload({ email: 'capitals@example.com', name: 'John Doe' })).expect(201);
+
+      const response = await request(app).post('/api/auth/signup').send(createSignupPayload({ email: 'Capitals@Example.com', name: 'John Doe' }));
+
+      expect(response.status).toBe(409);
+      expect(response.body.code).toBe('EMAIL_TAKEN');
+    });
+
+    it('answers the same when two sign-ups with one email arrive together', async () => {
+      const app = createTestApp();
+      const payload = createSignupPayload({ email: 'together@example.com', name: 'John Doe' });
+
+      const answers = await Promise.all([1, 2].map(() => request(app).post('/api/auth/signup').send(payload)));
+
+      expect(answers.map((answer) => answer.status).sort()).toEqual([201, 409]);
+      expect(answers.find((answer) => answer.status === 409)?.body.code).toBe('EMAIL_TAKEN');
     });
   });
 
