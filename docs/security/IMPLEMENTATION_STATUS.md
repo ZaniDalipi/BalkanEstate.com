@@ -170,6 +170,12 @@ To know:
 | `renewalBugTest` → `monthly-listing-allowance` | Tested a function that no longer exists (30 more listings per month of the plan) | Tests today's rule: a monthly allowance that starts again each month |
 | `admin-content-image-uploads`, `market-pages-api`, `media-uploads-go-to-r2`, `pricing-empty-state` | Incomplete stand-ins, a missing model, a test file counted as code | Completed |
 
+### Found while checking a fresh copy
+
+`backend/.gitignore` had the rule `uploads/`, which also matched the new code in `backend/src/modules/uploads`. It worked on
+the machine where it was written, but the code was missing in Git, so a fresh copy of phases 4 to 6 did not build. The rule
+now means only the folder at the top, and the module is in Git from phase 4 on.
+
 ### Results of the last run
 
 | Check | Result |
@@ -181,6 +187,7 @@ To know:
 | Website build and `build:check` | Passed, 837 files |
 | `secrets:scan` | No credentials |
 | Lint | The project has no lint script |
+| Fresh clone of the branch | `npm ci` and both builds pass |
 | Browser tests (`e2e`, desktop Chrome, local servers, made-up data) | The branch and `main` fail the same 14 tests; in those looked at, a dialog covers the button the test wants, or a public list carries raw ids (below). One test failed once on the branch and passed when repeated twice; two failed on `main` only. Not run: the phone project, and a comparison of the "does not scroll sideways" checks |
 | By hand in a browser, same setup | All 26 admin tabs, account, inbox, pricing: no refused or failed request. Signing out removes the personal traces |
 
