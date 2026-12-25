@@ -1,3 +1,4 @@
+import { hasPermission } from '../shared/authorization';
 import { Request, Response } from 'express';
 import { getSuburbData, refreshSuburbData } from '../services/suburbDataService';
 import { getNeighbourhoodFacts } from '../services/neighbourhoodFactsService';
@@ -41,7 +42,7 @@ export const getSuburbDataController = async (req: Request, res: Response): Prom
  */
 export const refreshSuburbDataController = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!req.user || (req.user as { role?: string }).role !== 'admin') {
+    if (!hasPermission(req.user?.role, 'market.manage')) {
       res.status(403).json({ success: false, message: 'Admin access required' });
       return;
     }

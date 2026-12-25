@@ -1,5 +1,6 @@
 import { io, Socket } from 'socket.io-client';
 import { Message } from '../types';
+import { tokenService } from '../src/shared/api/tokenService';
 
 // Property event types for real-time updates
 export interface PropertyEvent {
@@ -63,9 +64,8 @@ class SocketService {
     // Connecting to WebSocket server
 
     this.socket = io(serverUrl, {
-      auth: {
-        token,
-      },
+      // Asked again on every (re)connect: the token changes every few minutes.
+      auth: (send) => send({ token: tokenService.getAccessToken() ?? token }),
       transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionDelay: 1000,
@@ -183,13 +183,6 @@ class SocketService {
   leaveConversation(conversationId: string) {
     if (this.socket?.connected) {
       this.socket.emit('leave-conversation', conversationId);
-    }
-  }
-
-  // Send a new message event
-  sendMessage(conversationId: string, message: Message) {
-    if (this.socket?.connected) {
-      this.socket.emit('new-message', { conversationId, message });
     }
   }
 

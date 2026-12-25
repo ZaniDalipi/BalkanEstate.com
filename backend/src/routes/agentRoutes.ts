@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   getAgents,
   getAgentTotals,
@@ -30,6 +31,6 @@ router.put('/profile', protect, decryptPayload, updateAgentProfile);
 router.post('/:id/reviews', protect, addReview);
 router.post('/:id/testimonials', protect, addTestimonial); // Deprecated - use /reviews instead
 router.post('/leave-agency', protect, leaveAgency);
-router.post('/admin/recompute-scores', protect, recomputeAgentScores);
+router.post('/admin/recompute-scores', protect, requirePermission('agencies.manage'), recomputeAgentScores);
 
 export default router;

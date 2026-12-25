@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   createCoupon,
   validateCoupon,
@@ -20,10 +21,10 @@ router.get('/public', getPublicCoupons); // Get public coupons
 router.post('/validate', couponValidationRateLimiterIP, protect, validateCoupon); // Validate a coupon code
 
 // Admin routes
-router.post('/', protect, createCoupon); // Create coupon (admin)
-router.get('/', protect, getAllCoupons); // Get all coupons (admin)
-router.get('/:id', protect, getCouponDetails); // Get coupon details (admin)
-router.put('/:id', protect, updateCoupon); // Update coupon (admin)
-router.delete('/:id', protect, deleteCoupon); // Disable coupon (admin)
+router.post('/', protect, requirePermission('promotions.manage'), createCoupon); // Create coupon (admin)
+router.get('/', protect, requirePermission('promotions.read'), getAllCoupons); // Get all coupons (admin)
+router.get('/:id', protect, requirePermission('promotions.read'), getCouponDetails); // Get coupon details (admin)
+router.put('/:id', protect, requirePermission('promotions.manage'), updateCoupon); // Update coupon (admin)
+router.delete('/:id', protect, requirePermission('promotions.manage'), deleteCoupon); // Disable coupon (admin)
 
 export default router;

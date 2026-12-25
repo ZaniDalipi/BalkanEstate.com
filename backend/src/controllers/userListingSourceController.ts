@@ -1,3 +1,4 @@
+import { pickFields } from '../shared/validation';
 import { clientIpOf } from '../infrastructure/security/clientIp';
 import { Request, Response } from 'express';
 import { Types } from 'mongoose';
@@ -137,7 +138,7 @@ export const create = async (req: Request, res: Response): Promise<void> => {
 
   try {
     const source = await ListingSource.create({
-      ...req.body,
+      ...pickFields(req.body, ['name', 'baseUrl', 'enabled', 'adapterType', 'fieldMap', 'schedule', 'rateLimitRpm']),
       adapterConfig,
       slug: safeSlug,
       userId,

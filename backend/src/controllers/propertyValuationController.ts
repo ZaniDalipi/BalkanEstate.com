@@ -1,3 +1,5 @@
+import { sameId } from '../shared/authorization';
+import { isAdminRole } from '../utils/roleChangePolicy';
 import { Request, Response } from 'express';
 import {
   createPropertyValuation,
@@ -122,7 +124,9 @@ export const getValuationController = async (req: Request, res: Response): Promi
 
     const valuation = await getValuationById(id);
 
-    if (!valuation) {
+    // A visitor's valuation is found by its link; one made while signed in belongs to that account.
+    const isPrivate = !!valuation?.userId && !sameId(valuation.userId, req.user?._id) && !isAdminRole(req.user?.role);
+    if (!valuation || isPrivate) {
       res.status(404).json({
         success: false,
         message: 'Valuation not found',

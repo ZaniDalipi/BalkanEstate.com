@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import { API_URL } from '../api/config';
+import { tokenService } from '../api/tokenService';
 
 let globalSocket: Socket | null = null;
 let socketClients = 0;
@@ -14,7 +15,8 @@ const getSocket = (): Socket => {
       reconnectionDelayMax: 5000,
       reconnectionAttempts: 5,
       transports: ['websocket', 'polling'],
-      credentials: 'include',
+      // Asked again on every (re)connect: the token changes every few minutes.
+      auth: (send) => send({ token: tokenService.getAccessToken() }),
     });
   }
   return globalSocket;

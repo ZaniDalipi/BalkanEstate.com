@@ -36,7 +36,8 @@ const AgencyDashboardLayout: React.FC<AgencyDashboardLayoutProps> = ({
     queryKey: ['agencyJoinRequests', agencyId],
     queryFn: () => getAgencyJoinRequests(agencyId),
     staleTime: 60_000,
-    enabled: !!agencyId,
+    // Only the people who run the agency may read who wants to join.
+    enabled: !!agencyId && !!overview?.canManage,
   });
 
   const pendingJoinRequestCount = (joinRequestsData?.joinRequests || [])

@@ -8,7 +8,7 @@ import Agency from '../models/Agency';
 import Conversation from '../models/Conversation';
 import Property from '../models/Property';
 import CityMarketData from '../models/CityMarketData';
-import { getSocketInstance } from '../utils/socketInstance';
+import { tellAccount, tellAgencyVisitors } from '../infrastructure/realtime/rooms';
 import { apiLogger } from '../utils/logger';
 import { getParam, getObjectIdParam, isValidObjectId } from '../utils/validateParams';
 import { revokeAgencyCouponSubscription } from '../services/subscriptionPaymentService';
@@ -551,44 +551,40 @@ export const leaveAgency = async (req: Request, res: Response): Promise<void> =>
       await recalculateAgencyAttributes(agency._id);
 
       // Emit socket event to notify agency members
-      const io = getSocketInstance();
-      if (io) {
-        // Notify the agent who left (include subscription downgrade for real-time UI update)
-        io.emit(`user-update-${String(currentUser._id)}`, {
-          type: 'agency-left',
-          message: `You have left ${agencyName}`,
-          user: {
-            id: String(user._id),
-            agencyId: null,
-            agencyName: 'Independent Agent',
-          },
-          subscriptionRevoked,
-          ...(subscriptionRevoked ? {
-            subscription: {
-              tier: 'free',
-              status: 'expired',
-              listingsLimit: FREE_TIER_LIMITS.LISTINGS,
-              savedSearchesLimit: FREE_TIER_LIMITS.SAVED_SEARCHES,
-              promotionCoupons: {
-                monthly: FREE_TIER_LIMITS.PROMOTION_COUPONS,
-                available: FREE_TIER_LIMITS.PROMOTION_COUPONS,
-                used: 0,
-                rollover: 0,
-              },
+      // Notify the agent who left (include subscription downgrade for real-time UI update)
+      tellAccount(currentUser._id, {
+        type: 'agency-left',
+        message: `You have left ${agencyName}`,
+        user: {
+          id: String(user._id),
+          agencyId: null,
+          agencyName: 'Independent Agent',
+        },
+        subscriptionRevoked,
+        ...(subscriptionRevoked ? {
+          subscription: {
+            tier: 'free',
+            status: 'expired',
+            listingsLimit: FREE_TIER_LIMITS.LISTINGS,
+            savedSearchesLimit: FREE_TIER_LIMITS.SAVED_SEARCHES,
+            promotionCoupons: {
+              monthly: FREE_TIER_LIMITS.PROMOTION_COUPONS,
+              available: FREE_TIER_LIMITS.PROMOTION_COUPONS,
+              used: 0,
+              rollover: 0,
             },
-          } : {}),
-        });
-        apiLogger.info(`✅ Socket event emitted to agent ${currentUser._id} for leaving agency`);
+          },
+        } : {}),
+      });
+      apiLogger.info(`✅ Socket event emitted to agent ${currentUser._id} for leaving agency`);
 
-        // Notify all viewers of the agency page that a member has left
-        io.emit(`agency-update-${String(agencyId)}`, {
-          type: 'member-removed',
-          agencyId: String(agencyId),
-          agentId: String(currentUser._id),
-          agentName: user.name,
-        });
-        apiLogger.info(`✅ Socket event emitted to agency ${agencyId} for member removal`);
-      }
+      // Notify all viewers of the agency page that a member has left
+      tellAgencyVisitors(agencyId, {
+        type: 'member-removed',
+        agentId: String(currentUser._id),
+        agentName: user.name,
+      });
+      apiLogger.info(`✅ Socket event emitted to agency ${agencyId} for member removal`);
     }
 
     res.json({

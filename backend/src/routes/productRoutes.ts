@@ -1,9 +1,22 @@
 import express, { Request, Response } from 'express';
 import Product from '../models/Product';
-import { protect, restrictTo } from '../middleware/auth';
+import { protect } from '../middleware/auth';
+import { requirePermission } from '../shared/authorization';
+import { pickFields } from '../shared/validation';
 import { apiLogger } from '../utils/logger';
 import { resolveId } from '../utils/idObfuscation';
 import { clearResidenceTermsCache } from '../services/developments/billing/residenceTerms';
+
+/** The fields staff may set on a product; everything else in a request is ignored. */
+const PRODUCT_FIELDS = [
+  'productId', 'name', 'description', 'type', 'tier', 'price', 'currency', 'billingPeriod', 'durationDays',
+  'googlePlayProductId', 'appStoreProductId', 'externalProductId', 'externalPriceId', 'trialPeriodDays', 'hasFreeTrial',
+  'gracePeriodDays', 'features', 'targetRole', 'displayOrder', 'badge', 'badgeColor', 'highlighted', 'cardStyle',
+  'isActive', 'isVisible', 'maxActiveSubscriptions', 'listingsLimit', 'promotionCoupons', 'premiumCoupons',
+  'highlightedCoupons', 'featuredCoupons', 'agentCoupons', 'teamMembersLimit', 'includedBuildings', 'residencesPerYear',
+  'aiMessagesLimit', 'aiInsightsLimit', 'imageDescriptionLimit', 'roomStyleLimit', 'savedSearchesLimit',
+  'earlyAccessListings', 'advancedMarketInsights',
+] as const;
 
 const router = express.Router();
 
@@ -102,7 +115,7 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
  * @route   GET /api/products/admin/all
  * @access  Private/Admin
  */
-router.get('/admin/all', protect, restrictTo('admin', 'super_admin'), async (_req: Request, res: Response): Promise<void> => {
+router.get('/admin/all', protect, requirePermission('billing.manage'), async (_req: Request, res: Response): Promise<void> => {
   try {
     const products = await Product.find().sort({ displayOrder: 1, createdAt: -1 });
 
@@ -126,9 +139,9 @@ router.get('/admin/all', protect, restrictTo('admin', 'super_admin'), async (_re
  * @route   POST /api/products/admin
  * @access  Private/Admin
  */
-router.post('/admin', protect, restrictTo('admin', 'super_admin'), async (req: Request, res: Response): Promise<void> => {
+router.post('/admin', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
   try {
-    const product = await Product.create(req.body);
+    const product = await Product.create(pickFields(req.body, PRODUCT_FIELDS));
 
     res.status(201).json({
       success: true,
@@ -159,21 +172,18 @@ router.post('/admin', protect, restrictTo('admin', 'super_admin'), async (req: R
  * @route   PUT /api/products/admin/:id
  * @access  Private/Admin
  */
-router.put('/admin/:id', protect, restrictTo('admin', 'super_admin'), async (req: Request, res: Response): Promise<void> => {
+router.put('/admin/:id', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {
       res.status(400).json({ success: false, message: 'Invalid product ID' });
       return;
     }
-    const updateData = req.body;
+    const updateData = pickFields(req.body, PRODUCT_FIELDS);
 
     // Log the update attempt for debugging
     apiLogger.info(`📝 Product update request - ID: ${id}`);
     apiLogger.info('📝 Update data:', JSON.stringify(updateData, null, 2));
-
-    // Remove _id from update data if present (immutable field)
-    delete updateData._id;
 
     const product = await Product.findByIdAndUpdate(
       id,
@@ -218,7 +228,7 @@ router.put('/admin/:id', protect, restrictTo('admin', 'super_admin'), async (req
  * @route   DELETE /api/products/admin/:id
  * @access  Private/Admin
  */
-router.delete('/admin/:id', protect, restrictTo('admin', 'super_admin'), async (req: Request, res: Response): Promise<void> => {
+router.delete('/admin/:id', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {
@@ -255,7 +265,7 @@ router.delete('/admin/:id', protect, restrictTo('admin', 'super_admin'), async (
  * @route   PATCH /api/products/admin/:id/visibility
  * @access  Private/Admin
  */
-router.patch('/admin/:id/visibility', protect, restrictTo('admin', 'super_admin'), async (req: Request, res: Response): Promise<void> => {
+router.patch('/admin/:id/visibility', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {
@@ -296,7 +306,7 @@ router.patch('/admin/:id/visibility', protect, restrictTo('admin', 'super_admin'
  * @route   PATCH /api/products/admin/:id/status
  * @access  Private/Admin
  */
-router.patch('/admin/:id/status', protect, restrictTo('admin', 'super_admin'), async (req: Request, res: Response): Promise<void> => {
+router.patch('/admin/:id/status', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {

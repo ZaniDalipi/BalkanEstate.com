@@ -1,4 +1,4 @@
-import jwt from 'jsonwebtoken';
+import jwt, { JsonWebTokenError, type JwtPayload, type SignOptions } from 'jsonwebtoken';
 import crypto from 'crypto';
 import { REFRESH_TOKEN_EXPIRES_IN } from '../config/authConstants';
 
@@ -20,15 +20,28 @@ const getJwtRefreshSecret = (): string => {
   return secret;
 };
 
+/** The only algorithm we sign with, and so the only one we accept. */
+export const JWT_ALGORITHMS: jwt.Algorithm[] = ['HS256'];
+
+export interface TokenClaims extends JwtPayload { id: string; type?: string; sv?: number; family?: string; fingerprint?: string }
+
+const verify = (token: string, secret: string): TokenClaims => {
+  const decoded = jwt.verify(token, secret, { algorithms: JWT_ALGORITHMS });
+  if (typeof decoded !== 'object' || typeof decoded.id !== 'string') throw new JsonWebTokenError('Invalid token');
+  return decoded as TokenClaims;
+};
+
 // Access token: Medium-lived (1 hour) - extended for better UX while maintaining security
-export const generateAccessToken = (userId: string): string => {
+// `sessionVersion` ties it to the account's current sessions: see endAllSessions.
+export const generateAccessToken = (userId: string, sessionVersion = 0): string => {
   const secret: string = getJwtSecret();
   const expiresIn = process.env.ACCESS_TOKEN_EXPIRES_IN || '1h';
-  return jwt.sign({ id: userId, type: 'access' }, secret, { expiresIn } as any);
+  return jwt.sign({ id: userId, type: 'access', sv: sessionVersion }, secret, { expiresIn } as SignOptions);
 };
 
 // Refresh token: Long-lived (7 days)
-export const generateRefreshToken = (userId: string): string => {
+// `family` is the sign-in it descends from through rotation.
+export const generateRefreshToken = (userId: string, family?: string): string => {
   const secret: string = getJwtRefreshSecret();
   const expiresIn = REFRESH_TOKEN_EXPIRES_IN;
 
@@ -36,18 +49,17 @@ export const generateRefreshToken = (userId: string): string => {
   const tokenId = crypto.randomBytes(32).toString('hex');
 
   return jwt.sign(
-    { id: userId, type: 'refresh', tokenId },
+    { id: userId, type: 'refresh', tokenId, ...(family ? { family } : {}) },
     secret,
-    { expiresIn } as any
+    { expiresIn } as SignOptions
   );
 };
 
 // Verify access token
-export const verifyAccessToken = (token: string): any => {
-  const secret: string = getJwtSecret();
-  const decoded = jwt.verify(token, secret);
+export const verifyAccessToken = (token: string): TokenClaims => {
+  const decoded = verify(token, getJwtSecret());
 
-  if (typeof decoded === 'object' && decoded.type !== 'access') {
+  if (decoded.type !== 'access') {
     throw new Error('Invalid token type');
   }
 
@@ -55,11 +67,10 @@ export const verifyAccessToken = (token: string): any => {
 };
 
 // Verify refresh token
-export const verifyRefreshToken = (token: string): any => {
-  const secret: string = getJwtRefreshSecret();
-  const decoded = jwt.verify(token, secret);
+export const verifyRefreshToken = (token: string): TokenClaims => {
+  const decoded = verify(token, getJwtRefreshSecret());
 
-  if (typeof decoded === 'object' && decoded.type !== 'refresh') {
+  if (decoded.type !== 'refresh') {
     throw new Error('Invalid token type');
   }
 
@@ -71,20 +82,14 @@ export const generateToken = (userId: string): string => {
   return generateAccessToken(userId);
 };
 
-// Legacy function for backward compatibility
-// Accepts tokens without a type field (old tokens) but rejects refresh tokens
-export const verifyToken = (token: string): any => {
-  try {
-    return verifyAccessToken(token);
-  } catch {
-    // Fallback for old tokens without type field - but reject refresh tokens
-    const secret: string = getJwtSecret();
-    const decoded = jwt.verify(token, secret);
-    if (typeof decoded === 'object' && decoded.type === 'refresh') {
-      throw new Error('Refresh tokens cannot be used as access tokens');
-    }
-    return decoded;
-  }
+export const REFRESH_TOKEN_REFUSED = 'Refresh tokens cannot be used as access tokens';
+
+/** An access token. Older ones carry no type and still count; a refresh token never does. */
+export const verifyToken = (token: string): TokenClaims => {
+  const decoded = verify(token, getJwtSecret());
+  if (decoded.type === 'refresh') throw new JsonWebTokenError(REFRESH_TOKEN_REFUSED);
+  if (decoded.type !== undefined && decoded.type !== 'access') throw new JsonWebTokenError('Invalid token type');
+  return decoded;
 };
 
 // Decode token without verification (useful for expired token checks)

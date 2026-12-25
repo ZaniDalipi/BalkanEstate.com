@@ -295,7 +295,12 @@ export const getAgentPublicCredentials = async (req: Request, res: Response): Pr
 
     res.json({
       success: true,
-      credentials: publicCredentials,
+      // The scanned document stays with the agent; visitors see what it says.
+      credentials: publicCredentials.map((credential) => {
+        const { documentUrl: _url, documentPublicId: _key, ...shown } =
+          'toObject' in credential ? (credential as ICredential & { toObject(): ICredential }).toObject() : credential;
+        return shown;
+      }),
     });
   } catch (error: any) {
     apiLogger.error('Get agent public credentials error:', error);

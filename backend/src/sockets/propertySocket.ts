@@ -2,6 +2,8 @@ import { Server } from 'socket.io';
 import mongoose from 'mongoose';
 import { socketLogger } from '../utils/logger';
 import { encodeId } from '../utils/idObfuscation';
+import { ADMIN_ROOM, userRoom } from '../infrastructure/realtime/rooms';
+import { isOnlyCounting, isPublicListing, ownerOf, publicListing, type ListingRecord } from './propertyEvents';
 
 // Store the io instance for emitting from controllers
 let ioInstance: Server | null = null;
@@ -98,7 +100,7 @@ const initializeChangeStream = async () => {
     socketLogger.info('✅ Property MongoDB Change Stream active');
 
     // Handle changes using event emitter pattern
-    changeStream.on('change', (change: any) => {
+    changeStream.on('change', (change: PropertyChange) => {
       handlePropertyChange(change);
     });
 
@@ -140,81 +142,44 @@ const initializeChangeStream = async () => {
   }
 };
 
-/**
- * Handle property change events from MongoDB Change Stream
- */
-const handlePropertyChange = (change: any) => {
+/** Tells everybody what the public site shows anyway; about a hidden listing only its owner hears details. */
+const announce = (event: 'property:created' | 'property:updated', propertyId: string, listing: ListingRecord): void => {
   if (!ioInstance) return;
-
-  const { operationType, fullDocument, documentKey } = change;
-  const propertyId = documentKey?._id?.toString();
-
-  switch (operationType) {
-    case 'insert':
-      if (fullDocument) {
-        const property = transformProperty(fullDocument);
-        ioInstance.emit('property:created', {
-          property,
-          timestamp: new Date().toISOString(),
-        });
-        socketLogger.info(`📤 [ChangeStream] property:created for ${propertyId}`);
-      }
-      break;
-
-    case 'update':
-    case 'replace':
-      if (fullDocument) {
-        const property = transformProperty(fullDocument);
-        ioInstance.emit('property:updated', {
-          propertyId,
-          property,
-          timestamp: new Date().toISOString(),
-        });
-        socketLogger.info(`📤 [ChangeStream] property:updated for ${propertyId}`);
-      }
-      break;
-
-    case 'delete':
-      ioInstance.emit('property:deleted', {
-        propertyId,
-        timestamp: new Date().toISOString(),
-      });
-      socketLogger.info(`📤 [ChangeStream] property:deleted for ${propertyId}`);
-      break;
+  const timestamp = new Date().toISOString();
+  const details = { propertyId, property: publicListing(listing), timestamp };
+  if (isPublicListing(listing)) {
+    ioInstance.emit(event, details);
+    return;
+  }
+  const owner = ownerOf(listing);
+  if (owner) ioInstance.to(userRoom(owner)).emit(event, details);
+  // A listing taken offline has to leave other people's lists too; they learn only its id.
+  if (event === 'property:updated') {
+    const others = owner ? ioInstance.except(userRoom(owner)) : ioInstance;
+    others.emit(event, { propertyId, timestamp });
   }
 };
 
-/**
- * Transform MongoDB document to frontend-compatible format.
- * SECURITY: Only include public property fields — never spread the full document
- * to avoid leaking seller PII, internal metadata, or populated user objects.
- */
-const transformProperty = (doc: any) => {
-  if (!doc) return null;
+interface PropertyChange {
+  operationType: string;
+  fullDocument?: ListingRecord;
+  documentKey?: { _id?: unknown };
+  updateDescription?: { updatedFields?: Record<string, unknown> };
+}
 
-  return {
-    id: doc._id?.toString(),
-    title: doc.title,
-    price: doc.price,
-    currency: doc.currency,
-    listingType: doc.listingType,
-    status: doc.status,
-    propertyType: doc.propertyType,
-    address: doc.address,
-    city: doc.city,
-    country: doc.country,
-    description: doc.description,
-    bedrooms: doc.bedrooms,
-    bathrooms: doc.bathrooms,
-    area: doc.area,
-    imageUrl: doc.imageUrl,
-    images: doc.images,
-    location: doc.location,
-    features: doc.features,
-    sellerId: typeof doc.sellerId === 'object' ? doc.sellerId?._id?.toString() : doc.sellerId?.toString(),
-    createdAt: doc.createdAt,
-    updatedAt: doc.updatedAt,
-  };
+/** Handle property change events from the MongoDB Change Stream */
+const handlePropertyChange = (change: PropertyChange) => {
+  if (!ioInstance) return;
+  const propertyId = String(change.documentKey?._id ?? '');
+  const { operationType, fullDocument } = change;
+
+  if (operationType === 'delete') {
+    emitPropertyDeleted(propertyId);
+  } else if (fullDocument && operationType === 'insert') {
+    announce('property:created', propertyId, fullDocument);
+  } else if (fullDocument && !isOnlyCounting(change.updateDescription?.updatedFields)) {
+    announce('property:updated', propertyId, fullDocument);
+  }
 };
 
 // ============================================================================
@@ -226,31 +191,16 @@ const transformProperty = (doc: any) => {
  * Emit property created event
  * Call this from propertyController after successful creation
  */
-export const emitPropertyCreated = (property: any) => {
-  if (!ioInstance) return;
-
-  const transformed = transformProperty(property);
-  ioInstance.emit('property:created', {
-    property: transformed,
-    propertyId: transformed?.id,
-    timestamp: new Date().toISOString(),
-  });
-  socketLogger.info(`📤 [Controller] property:created for ${transformed?.id}`);
+export const emitPropertyCreated = (property: ListingRecord) => {
+  announce('property:created', String(property._id), property);
 };
 
 /**
  * Emit property updated event
  * Call this from propertyController after successful update
  */
-export const emitPropertyUpdated = (propertyId: string, property: any) => {
-  if (!ioInstance) return;
-
-  ioInstance.emit('property:updated', {
-    propertyId,
-    property: transformProperty(property),
-    timestamp: new Date().toISOString(),
-  });
-  socketLogger.info(`📤 [Controller] property:updated for ${propertyId}`);
+export const emitPropertyUpdated = (propertyId: string, property: ListingRecord) => {
+  announce('property:updated', propertyId, property);
 };
 
 /**
@@ -268,39 +218,10 @@ export const emitPropertyDeleted = (propertyId: string) => {
 };
 
 /**
- * Emit property status changed event (sold, available, pending, etc.)
- */
-export const emitPropertyStatusChanged = (propertyId: string, status: string, property?: any) => {
-  if (!ioInstance) return;
-
-  ioInstance.emit('property:statusChanged', {
-    propertyId,
-    status,
-    property: property ? transformProperty(property) : undefined,
-    timestamp: new Date().toISOString(),
-  });
-  socketLogger.info(`📤 [Controller] property:statusChanged for ${propertyId} -> ${status}`);
-};
-
-/**
- * Emit bulk property update (for batch operations)
- */
-export const emitPropertiesBulkUpdate = (action: 'created' | 'updated' | 'deleted', count: number) => {
-  if (!ioInstance) return;
-
-  ioInstance.emit('property:bulkUpdate', {
-    action,
-    count,
-    timestamp: new Date().toISOString(),
-  });
-  socketLogger.info(`📤 [Controller] property:bulkUpdate - ${action} ${count} properties`);
-};
-
-/**
  * Emit listing ingest progress event
  * Call this during listing source sync to show real-time progress
  */
-export const emitListingIngestProgress = (sourceId: string, progress: {
+export interface ListingIngestProgress {
   fetched: number;
   processed: number;
   imported: number;
@@ -313,7 +234,10 @@ export const emitListingIngestProgress = (sourceId: string, progress: {
   pendingReview?: number;
   currentItem?: { id: string; title?: string; url?: string };
   monthlyUsage?: { monthlyAllowance: number; remaining: number };
-}) => {
+}
+
+/** Only the feed's owner (or the staff, for a site feed) follows its import. */
+export const emitListingIngestProgress = (sourceId: string, progress: ListingIngestProgress, ownerUserId?: unknown) => {
   if (!ioInstance) return;
 
   // The frontend stores sessions under the obfuscated (encoded) ID, which is
@@ -321,7 +245,7 @@ export const emitListingIngestProgress = (sourceId: string, progress: {
   // socket event's sourceId matches what the client registered.
   const encodedSourceId = encodeId(sourceId);
 
-  ioInstance.emit('listing:ingestProgress', {
+  ioInstance.to(ownerUserId ? userRoom(ownerUserId) : ADMIN_ROOM).emit('listing:ingestProgress', {
     sourceId: encodedSourceId,
     ...progress,
     timestamp: new Date().toISOString(),

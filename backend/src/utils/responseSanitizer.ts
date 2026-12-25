@@ -94,16 +94,25 @@ const sanitizeSeller = (seller: any, context: 'list' | 'detail'): any => {
   return stripInternalFields(cleaned);
 };
 
+/** Who rents the home, and the owner's notes about them, are between the two of them. */
+const withoutTenants = (property: any): any => {
+  const { currentTenantName: _tenant, currentRentalNotes: _notes, ...cleaned } = property;
+  if (Array.isArray(cleaned.rentalHistory)) {
+    cleaned.rentalHistory = cleaned.rentalHistory.map(({ tenantName: _name, notes: _entryNotes, ...entry }: any) => entry);
+  }
+  return cleaned;
+};
+
 /**
  * Sanitize a property object for API response.
  *
  * @param property - Raw property object (from .toObject() or .lean())
  * @param context - 'list' for bulk responses, 'detail' for single property views
  */
-export const sanitizeProperty = (property: any, context: 'list' | 'detail' = 'list'): any => {
+export const sanitizeProperty = (property: any, context: 'list' | 'detail' = 'list', { forOwner = false } = {}): any => {
   if (!property || typeof property !== 'object') return property;
 
-  const cleaned = { ...property };
+  const cleaned = forOwner ? { ...property } : withoutTenants(property);
 
   // Obfuscate property ID
   obfuscateId(cleaned);

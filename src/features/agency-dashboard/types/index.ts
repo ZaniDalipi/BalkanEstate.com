@@ -16,6 +16,8 @@ export interface TimeSeriesPoint {
 // --- Overview ---
 
 export interface OverviewData {
+  /** Owner and agency admins: money, exports and handing out leads. */
+  canManage: boolean;
   activeListings: number;
   totalAgents: number;
   inquiriesThisMonth: number;

@@ -135,12 +135,23 @@ const getSubscriptionInfo = (user: IUser) => {
   };
 };
 
+const MAX_VIEW_SECONDS = 24 * 60 * 60;
+
+/** Anybody may report a view, so what they report is bounded before it is stored. */
+const secondsOnPage = (value: unknown): number =>
+  typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.min(value, MAX_VIEW_SECONDS) : 0;
+
+const shortText = (value: unknown, max: number): string | undefined =>
+  typeof value === 'string' && value ? value.slice(0, max) : undefined;
+
 // @desc    Record a page view
 // @route   POST /api/view-stats/track
 // @access  Public
 export const trackView = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { entityType, entityId, sessionId, referrer, duration } = req.body;
+    const { entityType, entityId } = req.body ?? {};
+    const sessionId = shortText(req.body?.sessionId, 100);
+    const referrer = shortText(req.body?.referrer, 1_000);
 
     if (!entityType || !entityId) {
       res.status(400).json({ message: 'entityType and entityId are required' });
@@ -163,7 +174,7 @@ export const trackView = async (req: Request, res: Response): Promise<void> => {
     const ipHash = hashIP(ip);
     const userAgent = req.headers['user-agent'] || '';
     const deviceType = detectDeviceType(userAgent);
-    const referrerType = detectReferrerType(referrer);
+    const referrerType = detectReferrerType(referrer ?? '');
 
     const isUnique = await isUniqueView(entityType, resolvedEntityId, viewerId, ipHash, sessionId);
 
@@ -173,11 +184,11 @@ export const trackView = async (req: Request, res: Response): Promise<void> => {
       viewerId,
       sessionId,
       ipHash,
-      userAgent,
+      userAgent: userAgent.slice(0, 300),
       deviceType,
       referrer,
       referrerType,
-      duration: duration || 0,
+      duration: secondsOnPage(req.body?.duration),
       isUnique,
     });
 
@@ -245,9 +256,9 @@ export const updateViewDuration = async (req: Request, res: Response): Promise<v
   try {
     const viewId = getObjectIdParam(req, res, 'viewId');
     if (!viewId) return;
-    const { duration } = req.body;
+    const duration = secondsOnPage(req.body?.duration);
 
-    if (!duration || typeof duration !== 'number') {
+    if (duration === 0) {
       res.status(400).json({ message: 'Valid duration is required' });
       return;
     }

@@ -3,6 +3,7 @@ import Agency, { IAgency } from '../models/Agency';
 import { IUser } from '../models/User';
 import { getObjectIdParam } from '../utils/validateParams';
 import { agencyLogger } from '../utils/logger';
+import { agencyRoleOf } from '../modules/agencyAccess';
 
 // Extend Express Request to include agency
 declare global {
@@ -49,15 +50,8 @@ export const agencyDashboardAuth = async (
     // 3. Check user is owner, admin, or member agent
     const currentUser = req.user as IUser;
     const userId = String(currentUser._id);
-    const isOwner = String(agency.ownerId) === userId;
-    const isAdmin = agency.admins?.some(
-      (adminId) => String(adminId) === userId
-    );
-    const isAgent = agency.agents?.some(
-      (agentId) => String(agentId) === userId
-    );
 
-    if (!isOwner && !isAdmin && !isAgent) {
+    if (!agencyRoleOf(agency, userId)) {
       agencyLogger.warn(
         `Unauthorized dashboard access attempt by user ${userId} for agency ${agencyId}`
       );

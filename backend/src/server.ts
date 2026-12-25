@@ -18,7 +18,7 @@ import {
   agentPageOgMiddleware,
   agencyPageOgMiddleware,
 } from './controllers/ogController';
-import { setupChatSocket } from './sockets/chatSocket';
+import { MAX_SOCKET_MESSAGE_BYTES, setupRealtime } from './modules/realtime';
 import { setupPropertySocket } from './sockets/propertySocket';
 import { setSocketInstance } from './utils/socketInstance';
 import { serverLogger } from './utils/logger';
@@ -179,13 +179,14 @@ const httpServer = createServer(app);
 // Initialize Socket.io with secure CORS configuration
 const io = new Server(httpServer, {
   cors: getSocketCorsConfig(),
+  maxHttpBufferSize: MAX_SOCKET_MESSAGE_BYTES,
 });
 
 // Store Socket.IO instance for use in controllers
 setSocketInstance(io);
 
-// Setup chat socket handlers
-setupChatSocket(io);
+// Sign-in, private rooms and limits for every connection
+setupRealtime(io);
 
 // Setup property socket for real-time listing updates
 setupPropertySocket(io);

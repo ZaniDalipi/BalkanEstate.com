@@ -206,7 +206,8 @@ export const createFeaturedSubscription = async (
 };
 
 export const getFeaturedSubscription = async (agencyId: string): Promise<any> => {
-  return apiRequest(`/agencies/${agencyId}/featured-subscription`, { requiresAuth: false });
+  // Public, but the people who run the agency also see how it was paid.
+  return apiRequest(`/agencies/${agencyId}/featured-subscription`, { requiresAuth: true });
 };
 
 export const cancelFeaturedSubscription = async (

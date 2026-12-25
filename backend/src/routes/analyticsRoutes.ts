@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   trackEvent,
   getActivityLog,
@@ -6,7 +7,7 @@ import {
   getNavigationHeatmap,
   getRecentSubscriptions,
 } from '../controllers/analyticsController';
-import { protect, restrictTo, optionalAuth } from '../middleware/auth';
+import { protect, optionalAuth } from '../middleware/auth';
 
 const router = express.Router();
 
@@ -15,9 +16,9 @@ const router = express.Router();
 router.post('/track', optionalAuth, trackEvent);
 
 // Admin-only routes
-router.get('/activity-log', protect, restrictTo('admin', 'super_admin'), getActivityLog);
-router.get('/dashboard', protect, restrictTo('admin', 'super_admin'), getDashboardAnalytics);
-router.get('/heatmap', protect, restrictTo('admin', 'super_admin'), getNavigationHeatmap);
-router.get('/subscriptions/recent', protect, restrictTo('admin', 'super_admin'), getRecentSubscriptions);
+router.get('/activity-log', protect, requirePermission('audit.read'), getActivityLog);
+router.get('/dashboard', protect, requirePermission('audit.read'), getDashboardAnalytics);
+router.get('/heatmap', protect, requirePermission('audit.read'), getNavigationHeatmap);
+router.get('/subscriptions/recent', protect, requirePermission('audit.read'), getRecentSubscriptions);
 
 export default router;

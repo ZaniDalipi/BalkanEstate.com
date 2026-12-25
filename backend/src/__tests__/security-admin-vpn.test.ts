@@ -130,7 +130,7 @@ describe('Admin VPN Check Hardening', () => {
       }
     });
 
-    it('should allow a whitelisted domain', () => {
+    it('does not take the Host header as proof, even for a listed domain', () => {
       process.env.ADMIN_ALLOWED_DOMAINS = 'admin.balkanestateai.com';
       delete process.env.DISABLE_ADMIN_VPN_CHECK;
 
@@ -141,7 +141,7 @@ describe('Admin VPN Check Hardening', () => {
 
       checkVPNAccess(req, res, next);
 
-      expect(wasNextCalled()).toBe(true);
+      expect(wasNextCalled()).toBe(false);
     });
 
     it('should reject a non-whitelisted domain', () => {

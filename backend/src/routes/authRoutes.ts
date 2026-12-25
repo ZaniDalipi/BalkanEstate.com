@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   signup,
   login,
@@ -7,28 +8,30 @@ import {
   setPublicKey,
   oauthCallback,
   switchRole,
-  requestPasswordReset,
-  resetPassword,
   uploadAvatar,
   saveAvatarOptions,
-  refreshToken,
-  verifyEmail,
-  resendVerificationEmail,
-  enhancedLogout,
-  logoutAllDevices,
-  getActiveSessions,
-  getLoginHistory,
-  verifyPassword,
-  changePassword,
-  setPassword,
   deleteAccount,
   setActiveRole,
   addRole,
   getEmailPreferences,
   updateEmailPreferences,
   unsubscribeFromEmails,
-  changeEmail,
 } from '../controllers/authController';
+import {
+  forgotPasswordHandler,
+  resetPasswordHandler,
+  refreshHandler,
+  verifyEmailHandler,
+  resendVerificationHandler,
+  logoutHandler,
+  logoutAllHandler,
+  sessionsHandler,
+  loginHistoryHandler,
+  verifyPasswordHandler,
+  changePasswordHandler,
+  setPasswordHandler,
+  changeEmailHandler,
+} from '../modules/identity';
 import { getUserStats, getAllAgents, syncStats, syncAllSubscriptionCounters } from '../controllers/userController';
 import { protect } from '../middleware/auth';
 import passport, { oauthStrategies } from '../config/passport';
@@ -156,7 +159,7 @@ router.post('/login', loginRateLimiterIP, decryptPayload, login);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.post('/logout', protect, enhancedLogout);
+router.post('/logout', protect, logoutHandler);
 
 /**
  * @swagger
@@ -172,7 +175,7 @@ router.post('/logout', protect, enhancedLogout);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.post('/logout-all', protect, logoutAllDevices);
+router.post('/logout-all', protect, logoutAllHandler);
 
 /**
  * @swagger
@@ -198,27 +201,27 @@ router.post('/set-public-key', protect, setPublicKey);
 router.post('/switch-role', protect, switchRole);
 router.get('/my-stats', protect, getUserStats);
 router.post('/sync-stats', protect, syncStats);
-router.post('/sync-all-subscriptions', protect, syncAllSubscriptionCounters);
+router.post('/sync-all-subscriptions', protect, requirePermission('billing.manage'), syncAllSubscriptionCounters);
 router.get('/agents', getAllAgents);
 router.post('/upload-avatar', protect, upload.single('avatar'), uploadAvatar);
 router.post('/save-avatar-options', protect, saveAvatarOptions);
 
 // Token management
-router.post('/refresh-token', refreshTokenRateLimiterIP, refreshToken);
-router.get('/sessions', protect, getActiveSessions);
-router.get('/login-history', protect, getLoginHistory);
+router.post('/refresh-token', refreshTokenRateLimiterIP, refreshHandler);
+router.get('/sessions', protect, sessionsHandler);
+router.get('/login-history', protect, loginHistoryHandler);
 
 // Email verification routes (rate limited to prevent brute-force and email flooding)
-router.post('/verify-email', passwordResetRateLimiterIP, verifyEmail);
-router.post('/resend-verification', passwordResetRateLimiterIP, resendVerificationEmail);
+router.post('/verify-email', passwordResetRateLimiterIP, verifyEmailHandler);
+router.post('/resend-verification', passwordResetRateLimiterIP, resendVerificationHandler);
 
 // Password reset routes with rate limiting
-router.post('/forgot-password', passwordResetRateLimiterIP, decryptPayload, requestPasswordReset);
-router.post('/reset-password', passwordResetRateLimiterIP, decryptPayload, resetPassword);
-router.post('/verify-password', protect, decryptPayload, verifyPassword);
-router.post('/change-password', protect, decryptPayload, changePassword);
-router.post('/change-email', protect, decryptPayload, changeEmail);
-router.post('/set-password', protect, decryptPayload, setPassword);
+router.post('/forgot-password', passwordResetRateLimiterIP, decryptPayload, forgotPasswordHandler);
+router.post('/reset-password', passwordResetRateLimiterIP, decryptPayload, resetPasswordHandler);
+router.post('/verify-password', protect, decryptPayload, verifyPasswordHandler);
+router.post('/change-password', protect, decryptPayload, changePasswordHandler);
+router.post('/change-email', protect, decryptPayload, changeEmailHandler);
+router.post('/set-password', protect, decryptPayload, setPasswordHandler);
 router.post('/delete-account', protect, decryptPayload, deleteAccount);
 
 // Role management routes

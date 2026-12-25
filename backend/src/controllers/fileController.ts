@@ -7,6 +7,7 @@ import {
   isFileOwner,
 } from '../services/storageAccessPolicy';
 import { deleteImage } from '../services/mediaService';
+import { isAdminRole } from '../utils/roleChangePolicy';
 import { mediaLogger } from '../utils/logger';
 
 // Matches valid storage key: alphanumeric, hyphens, underscores, slashes, dots
@@ -250,7 +251,7 @@ export const deleteFile = async (
     const user = req.user as IUser;
 
     // Check ownership (admins can also delete)
-    const ownerOrAdmin = await isFileOwner(String(user._id), publicId) || user.role === 'admin';
+    const ownerOrAdmin = await isFileOwner(String(user._id), publicId) || isAdminRole(user.role);
     if (!ownerOrAdmin) {
       res.status(403).json({ message: 'You do not have permission to delete this file' });
       return;
