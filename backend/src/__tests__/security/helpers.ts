@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import '../../models/Agency';
 import '../../models/User';
 import { generateAccessToken } from '../../utils/jwt';
+import { isAdminRole } from '../../utils/roleChangePolicy';
 import { createTestUserInDb } from '../setup';
 
 /** Synthetic people and organisations for the security suites. Nothing here is real data. */
@@ -15,10 +16,11 @@ export const PASSWORD = 'S3cur€Pass!x9Kw';
 
 export interface Person { id: string; email: string; auth: { Authorization: string } }
 
+/** Signed in the way their role asks for: an admin has passed the second step. */
 export const signInAs = async (overrides: Record<string, unknown> = {}): Promise<Person> => {
   const user = await createTestUserInDb({ email: `person-${Date.now()}-${next()}@example.com`, ...overrides });
   const id = String(user._id);
-  return { id, email: user.email, auth: { Authorization: `Bearer ${generateAccessToken(id)}` } };
+  return { id, email: user.email, auth: { Authorization: `Bearer ${generateAccessToken(id, 0, isAdminRole(user.role))}` } };
 };
 
 export const appWith = (path: string, router: Router): express.Express => {

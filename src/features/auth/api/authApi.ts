@@ -5,6 +5,7 @@ import { apiRequest } from '@/src/shared/api';
 import { tokenService } from '@/src/shared/api/tokenService';
 import { API_URL } from '@/src/shared/api/config';
 import { encryptSensitiveFields } from '@/src/shared/api/payloadEncryption';
+import { stopForSecondStep } from '../two-step/pendingSecondStep';
 import type { User, UserRole, LoginHistoryEntry } from '@/src/shared/types';
 
 // --- Authentication API ---
@@ -36,11 +37,13 @@ export const login = async (emailOrPhone: string, password: string): Promise<Use
     accessToken?: string;
     refreshToken?: string;
     token?: string;
+    secondStep?: unknown;
   }>('/auth/login', {
     method: 'POST',
     body,
     encryptResponse: true,
   });
+  stopForSecondStep(response);
 
   const accessToken = response.accessToken || response.token;
   const refreshToken = response.refreshToken;
@@ -154,11 +157,13 @@ export const resetPassword = async (token: string, newPassword: string): Promise
     accessToken?: string;
     refreshToken?: string;
     token?: string;
+    secondStep?: unknown;
   }>('/auth/reset-password', {
     method: 'POST',
     body,
     encryptResponse: true,
   });
+  stopForSecondStep(response);
 
   const accessToken = response.accessToken || response.token;
 

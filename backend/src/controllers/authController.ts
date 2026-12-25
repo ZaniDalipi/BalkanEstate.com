@@ -13,7 +13,7 @@ import {
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../services/mediaService';
 import { validatePassword, passwordContainsUserInfo } from '../utils/passwordValidator';
 import { sendVerificationEmail } from '../services/emailVerificationService';
-import { checkSignIn, confirmPassword, deviceOf, endAllSessions, signedInUser, startSession } from '../modules/identity';
+import { addToSignInHistory, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
 import { agencyPlanRuns } from '../modules/billing';
 import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
@@ -342,40 +342,24 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       : null;
 
     // Unknown account, wrong password and an account without a password look the same
-    const isMatch = await checkSignIn(user, identifier || String(email ?? '').slice(0, 254), password, req);
+    const check = await checkSignIn(user, identifier || String(email ?? '').slice(0, 254), password, req);
 
-    // Get client info for logging
-    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-    const userAgent = req.headers['user-agent'] || 'unknown';
-
-    if (!user || !isMatch) {
+    if (!user || check.ok === false) {
+      const waitSeconds = check.ok === false ? check.waitSeconds : 0;
       if (!user) {
         activityLogger.logLoginFailed(identifier, 'Unknown account', req);
+        if (waitSeconds > 0) throw tooManyAttempts(waitSeconds);
         res.status(401).json({ message: 'Invalid credentials' });
         return;
       }
 
-      // Log failed login attempt
-      if (!user.loginHistory) user.loginHistory = [];
-      user.loginHistory.push({
-        timestamp: new Date(),
-        success: false,
-        ipAddress: clientIp,
-        userAgent: userAgent,
-        deviceInfo: userAgent,
-        failureReason: 'Invalid password',
-      });
-
-      // Keep only last 100 login history entries to prevent unbounded growth
-      if (user.loginHistory.length > 100) {
-        user.loginHistory = user.loginHistory.slice(-100);
-      }
-
+      addToSignInHistory(user, req, 'Invalid password');
       await user.save();
 
       // Log failed login attempt
       activityLogger.logLoginFailed(user.email, 'Invalid password', req);
 
+      if (waitSeconds > 0) throw tooManyAttempts(waitSeconds);
       res.status(401).json({ message: 'Invalid credentials' });
       return;
     }
@@ -398,34 +382,18 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       user.subscription.monthResetDate = new Date();
     }
 
-    // Log successful login
-    activityLogger.logLogin(String(user._id), user.email, req);
-
-    // Log successful login
-    if (!user.loginHistory) user.loginHistory = [];
-    user.loginHistory.push({
-      timestamp: new Date(),
-      success: true,
-      ipAddress: clientIp,
-      userAgent: userAgent,
-      deviceInfo: userAgent,
-    });
-
-    // Keep only last 100 login history entries
-    if (user.loginHistory.length > 100) {
-      user.loginHistory = user.loginHistory.slice(-100);
+    // An admin is not signed in yet: the second step follows, and is written down when it is done
+    const session = await openSession(user, req, res);
+    if (session.ok === false) {
+      res.json({ secondStep: session.secondStep });
+      return;
     }
-
+    activityLogger.logLogin(String(user._id), user.email, req);
+    addToSignInHistory(user, req);
     await user.save();
 
-    // Generate token pair (access + refresh)
-    const tokens = await startSession(user, deviceOf(req));
-
-    // Set refresh token as httpOnly cookie (not accessible to JS)
-    setRefreshTokenCookie(res, tokens.refreshToken);
-
     res.json({
-      accessToken: tokens.accessToken,
+      accessToken: session.accessToken,
       // refreshToken is set as httpOnly cookie only - never exposed in response body
       user: signedInUser(user),
     });
@@ -1050,19 +1018,16 @@ export const oauthCallback = async (req: Request, res: Response): Promise<void> 
       return;
     }
 
-    // Generate tokens using the refresh token service (same as normal login)
-    const tokens = await startSession(user, deviceOf(req));
-
-    const token = tokens.accessToken;
-
-    // Set refresh token as httpOnly cookie (same as login/signup)
-    setRefreshTokenCookie(res, tokens.refreshToken);
+    // Sets the refresh token as an httpOnly cookie, or answers a ticket for the second step
+    const session = await openSession(user, req, res);
 
     // SECURITY: Only pass access token, NOT refresh token or user data, and pass it
     // behind the '#', which stays in the browser (no server log, no Referer).
     // The refresh token is in the httpOnly cookie (not visible to JS or URL logs).
     // User data will be fetched securely via /api/auth/me endpoint.
-    const redirectUrl = buildFrontendRedirectUrl('/auth/callback', undefined, { token });
+    const redirectUrl = buildFrontendRedirectUrl('/auth/callback', undefined, session.ok === false
+      ? { secondStep: session.secondStep.ticket, mode: session.secondStep.mode }
+      : { token: session.accessToken });
     res.redirect(redirectUrl);
   } catch (error: any) {
     const redirectUrl = buildFrontendRedirectUrl('/auth/callback', { error: 'server_error' });
@@ -1639,6 +1604,7 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
 
     // Delete the user
     await User.findByIdAndDelete(userId);
+    await forgetSecondFactor(String(userId));
 
     authLogger.info(`🗑️ Account deleted: ${userId}`);
 

@@ -818,7 +818,14 @@
     "rejectLicense": "Refuzo licencën",
     "emailReadOnly": "Email-in mund ta ndryshojë vetëm vetë përdoruesi.",
     "subscriptionManagedNote": "Detajet e abonimit menaxhohen nga Menaxhimi i abonimeve.",
-    "monthlyListingCounter": "Numëruesi mujor i shpalljeve"
+    "monthlyListingCounter": "Numëruesi mujor i shpalljeve",
+    "twoStep": {
+      "title": "Hyrja me dy hapa",
+      "on": "E vendosur",
+      "off": "Ende e pavendosur; do të kërkohet në hyrjen tjetër",
+      "reset": "Rivendos hyrjen me dy hapa",
+      "resetHint": "Për një administrator që ka humbur telefonin dhe kodet e rikuperimit. Sigurohuni që është vërtet ai person, pastaj shkruani kodin nga aplikacioni juaj. Do të dalë nga llogaria dhe do të lidhë një telefon të ri në hyrjen tjetër."
+    }
   },
   "agentRequests": {
     "title": "Kërkesat e Agjentëve",

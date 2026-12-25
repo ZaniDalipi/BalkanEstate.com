@@ -30,7 +30,7 @@ address that is not listed is refused, and a test compares the table with the re
 |---|---|---|---|
 | Dashboard | `admin.dashboard` | `admin.dashboard`, `settings.manage` for `config` | `stats`, `config` |
 | Accounts | `users.read` | `users.manage` | `users`, `pending-licenses`, `approve-license`, `reject-license` |
-| Roles | `admin.dashboard` | `users.assignRole` | `super-admin`, `users/:id/role` |
+| Roles | `admin.dashboard` | `users.assignRole` | `super-admin`, `users/:id/role`, `users/:id/two-step` (resetting it: super admins only, with a code of their own app) |
 | Agencies | `agencies.read` | `agencies.manage` | `agencies` |
 | Listings | `listings.read` | `listings.moderate` | `properties`, `properties-missing-coords`, `fix-coordinates`, `sync-property-schema`, `archived-listings`, `business-listings`, `villa-approvals`, `residences` |
 | Inquiries | `inquiries.read` | `inquiries.manage` | `inquiries` |
@@ -52,7 +52,7 @@ Also for the admin area:
   with Google or Apple has no password to ask for.
 - `ADMIN_IP_CHECK=true` lets only `ADMIN_ALLOWED_IPS` in. It is off by default. Fill the list first.
 - Every change is written to the activity log.
-- There is no second factor (TOTP). That needs a decision about enrolment and recovery.
+- Admins sign in in two steps: [AUTHENTICATION_SECURITY.md](AUTHENTICATION_SECURITY.md#two-step-sign-in-for-admins).
 
 ## Agencies
 

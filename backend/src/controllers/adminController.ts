@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { forgetSecondFactor } from '../modules/identity';
 import { deleteAgencyMedia, deleteListingMedia, deleteUserPersonalMedia } from '../services/mediaService';
 import User from '../models/User';
 import Agent from '../models/Agent';
@@ -337,6 +338,7 @@ export const deleteUser = async (req: Request, res: Response): Promise<void> => 
     await archiveDeletedListings(listings, adminActor(req));
     await Property.deleteMany({ sellerId: id });
     await user.deleteOne();
+    await forgetSecondFactor(id);
     disconnectUser(id);
 
     // The user and their listings are gone: remove the listings' media and the

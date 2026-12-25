@@ -32,6 +32,12 @@ import {
   changePasswordHandler,
   setPasswordHandler,
   changeEmailHandler,
+  confirmSecondStepHandler,
+  renewRecoveryCodesHandler,
+  replaceSecondStepHandler,
+  secondStepStatusHandler,
+  setupSecondStepHandler,
+  verifySecondStepHandler,
 } from '../modules/identity';
 import { getUserStats, getAllAgents, syncStats, syncAllSubscriptionCounters } from '../controllers/userController';
 import { protect } from '../middleware/auth';
@@ -192,6 +198,14 @@ router.post('/logout-all', protect, logoutAllHandler);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
+/** Two-step sign-in of admin accounts. The first three go with the ticket of the first step. */
+router.post('/two-step/setup', limiterFor('login'), setupSecondStepHandler);
+router.post('/two-step/confirm', limiterFor('login'), confirmSecondStepHandler);
+router.post('/two-step/verify', limiterFor('login'), verifySecondStepHandler);
+router.get('/two-step', protect, secondStepStatusHandler);
+router.post('/two-step/recovery-codes', protect, renewRecoveryCodesHandler);
+router.post('/two-step/replace', protect, replaceSecondStepHandler);
+
 router.get('/me', protect, getMe);
 router.put('/profile', protect, decryptPayload, updateProfile);
 router.post('/set-public-key', protect, setPublicKey);

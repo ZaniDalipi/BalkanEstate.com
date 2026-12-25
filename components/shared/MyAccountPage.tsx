@@ -21,6 +21,7 @@ import DefaultAvatar from './DefaultAvatar';
 import AvatarCustomizer, { type AvatarOptions, parseAvatarOptions, getDefaultAvatarOptions } from './AvatarCustomizer';
 import AgentLicenseModal from './AgentLicenseModal';
 import AgencyManagementSection from './AgencyManagementSection';
+import TwoStepSection from '@/src/features/auth/two-step/TwoStepSection';
 import { ConfirmPasswordField } from '../../src/components/ConfirmPasswordField';
 import { switchRole, joinAgencyByInvitationCode, getAgencies, updateAgentProfile, changeEmail, getLoginHistory, changePassword, setPasswordForSocialUser } from '../../services/apiService';
 import { submitLicense, getLicenseFormatHint } from '../../src/features/credentials/api/licenseApi';
@@ -867,7 +868,8 @@ const DeleteAccountSection: React.FC = () => {
 
 const SecuritySettings: React.FC<{ logoutAllDevices: () => Promise<void> }> = ({ logoutAllDevices }) => {
     const { t } = useTranslation(['account']);
-    const { dispatch } = useAppContext();
+    const { state } = useAppContext();
+    const needsSecondStep = state.currentUser?.role === UserRole.ADMIN || state.currentUser?.role === UserRole.SUPER_ADMIN;
     const { confirm } = useConfirmation();
 
     const handleLogoutAllDevices = async () => {
@@ -897,6 +899,8 @@ const SecuritySettings: React.FC<{ logoutAllDevices: () => Promise<void> }> = ({
 
             {/* Change Password */}
             <ChangePasswordSection />
+
+            {needsSecondStep && <TwoStepSection />}
 
             {/* Logout from All Devices */}
             <div className="bg-yellow-50/60 backdrop-blur-sm border border-yellow-200/50 rounded-2xl p-4">

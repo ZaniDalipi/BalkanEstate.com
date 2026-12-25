@@ -58,7 +58,9 @@ Tests: `modules/{identity,adminAccess,agencyAccess,messaging,realtime}/__tests__
 Changed on purpose: the "whitelisted domain" case in `security-admin-vpn.test.ts` (it expected the `Host` header to
 open the admin area).
 
-Not included: a second factor (TOTP) for admins. It needs a product decision on enrolment and recovery.
+Added later: two-step sign-in for admins (`modules/identity/__tests__/{secondStep,secondStepRules}`,
+`src/features/auth/two-step`), and waits of 1, 5, 10, 15, 30 and 45 minutes with a countdown from the sixth wrong
+password on (`accountSecurity`, `AuthModal.login.test.tsx`). Tests that expected the old waits were changed on purpose.
 
 ## Phase 3 — financial integrity
 

@@ -818,7 +818,14 @@
     "free": "Free",
     "yes": "Yes",
     "no": "No",
-    "monthlyListingCounter": "Monthly Listing Counter"
+    "monthlyListingCounter": "Monthly Listing Counter",
+    "twoStep": {
+      "title": "Two-step sign-in",
+      "on": "Set up",
+      "off": "Not set up yet; asked for at the next sign-in",
+      "reset": "Reset two-step sign-in",
+      "resetHint": "For an admin who lost both phone and recovery codes. Make sure it is really them, then type the code from your own app. They are signed out and connect a new phone at the next sign-in."
+    }
   },
   "agentRequests": {
     "title": "Agent Requests",

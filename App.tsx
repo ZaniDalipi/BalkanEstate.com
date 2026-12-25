@@ -25,6 +25,7 @@ import { preloadRouteWhenIdle } from './src/app/navigation/routePreload';
 import { createAppRouter } from './src/app/router/routes';
 import { navigate, goBack } from './src/app/router/navigation';
 import { paths } from './src/app/router/paths';
+import { readSecondStep, useSecondStepStore } from './src/features/auth/two-step/pendingSecondStep';
 import { useRouteView } from './src/app/router/useRouteView';
 import { OpenSidebarContext } from './src/app/router/layoutContext';
 import { lazyWithRetry } from './src/app/router/lazyWithRetry';
@@ -58,6 +59,7 @@ const Header = lazyWithRetry(() => import('./components/shared/Header'));
 const AuthPage = lazyWithRetry(() => import('./src/features/auth/components/AuthModal'));
 const EmailVerificationRequired = lazyWithRetry(() => import('./src/features/auth/components/EmailVerificationRequired'));
 const AlertDialog = lazy(() => import('./components/shared/AlertDialog'));
+const SecondStep = lazyWithRetry(() => import('./src/features/auth/two-step/SecondStepDialog'));
 const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/components/SessionExpiredModal'));
 const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/components/SubscriptionExpiryModals'));
 const EnterpriseCreationForm = lazy(() => import('./src/features/seller/components/EnterpriseCreationForm'));
@@ -663,6 +665,7 @@ const AppShell: React.FC = () => {
     const { state, dispatch, checkAuthStatus, handleOAuthCallback } = useAppContext();
     const { t } = useTranslation('common');
     const { view } = useRouteView();
+    const isSecondStepPending = useSecondStepStore((store) => store.pending !== null);
 
     // Listen for session expiration events from httpClient
     useEffect(() => {
@@ -711,7 +714,10 @@ const AppShell: React.FC = () => {
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
         // The server hands the token over behind the '#', which never leaves the browser.
-        const token = new URLSearchParams(window.location.hash.slice(1)).get('token') ?? urlParams.get('token');
+        const handedOver = new URLSearchParams(window.location.hash.slice(1));
+        const token = handedOver.get('token') ?? urlParams.get('token');
+        // An admin gets a ticket for the second step instead of a token.
+        const secondStep = readSecondStep({ ticket: handedOver.get('secondStep'), mode: handedOver.get('mode') });
         const refreshToken = urlParams.get('refresh');
         const error = urlParams.get('error');
         const pathname = window.location.pathname;
@@ -728,7 +734,7 @@ const AppShell: React.FC = () => {
         if (isOAuthCallback && !isTokenUsedPage) {
             // SECURITY: Strip OAuth params from URL immediately so they don't appear
             // in browser history, server logs, or leak via the Referer header.
-            if (token || refreshToken || error) {
+            if (token || refreshToken || error || secondStep) {
                 window.history.replaceState({}, document.title, pathname);
             }
 
@@ -743,6 +749,9 @@ const AppShell: React.FC = () => {
                 });
                 return;
             }
+
+            // The dialog finishes the sign-in; the normal check below still ends the loading screen.
+            if (secondStep) useSecondStepStore.getState().open(secondStep);
 
             if (token) {
                 handleOAuthCallback(token, refreshToken || undefined);
@@ -805,6 +814,12 @@ const AppShell: React.FC = () => {
         <>
             <GlobalHead />
             {appBody}
+            {/* An admin's second step, after any way of signing in */}
+            {isSecondStepPending && (
+                <Suspense fallback={null}>
+                    <SecondStep />
+                </Suspense>
+            )}
             {shouldShowSplash && !state.pendingEmailVerification && (
                 <Suspense fallback={<FullScreenLoader />}>
                     <SplashScreen

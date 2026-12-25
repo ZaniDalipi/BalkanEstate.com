@@ -27,6 +27,7 @@ import {
   invalidatePublicKey,
   type ResponseKeyInfo,
 } from '@/src/shared/api/payloadEncryption';
+import { stopForSecondStep } from '@/src/features/auth/two-step/pendingSecondStep';
 import { tokenService } from '@/src/shared/api/tokenService';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
@@ -315,11 +316,12 @@ export const login = async (emailOrPhone: string, password: string): Promise<Use
     ? { email: emailOrPhone, password }
     : { phone: emailOrPhone, password };
 
-  const response = await secureAuthRequest<{ user: User; accessToken?: string; refreshToken?: string; token?: string }>('/auth/login', {
+  const response = await secureAuthRequest<{ user: User; accessToken?: string; refreshToken?: string; token?: string; secondStep?: unknown }>('/auth/login', {
     method: 'POST',
     body,
     sensitiveFields: ['email', 'phone', 'password'],
   });
+  stopForSecondStep(response);
 
   // Handle both new (accessToken/refreshToken) and old (token) formats
   const accessToken = response.accessToken || response.token;
@@ -431,11 +433,12 @@ export const requestPasswordReset = async (email: string): Promise<{ message: st
 };
 
 export const resetPassword = async (token: string, newPassword: string): Promise<User> => {
-  const response = await secureAuthRequest<{ user: User; accessToken?: string; refreshToken?: string; token?: string }>('/auth/reset-password', {
+  const response = await secureAuthRequest<{ user: User; accessToken?: string; refreshToken?: string; token?: string; secondStep?: unknown }>('/auth/reset-password', {
     method: 'POST',
     body: { token, newPassword },
     sensitiveFields: ['newPassword'],
   });
+  stopForSecondStep(response);
 
   // Handle both new (accessToken/refreshToken) and old (token) formats
   const accessToken = response.accessToken || response.token;
@@ -572,11 +575,12 @@ export const loginWithSocial = (provider: 'google' | 'apple'): void => {
 
 // Email Verification Functions
 export const verifyEmail = async (token: string): Promise<{ success: boolean; message: string; user?: User; accessToken?: string }> => {
-  const response = await apiRequest<{ success: boolean; message: string; user?: User; accessToken?: string; refreshToken?: string }>('/auth/verify-email', {
+  const response = await apiRequest<{ success: boolean; message: string; user?: User; accessToken?: string; refreshToken?: string; secondStep?: unknown }>('/auth/verify-email', {
     method: 'POST',
     body: { token },
     encryptResponse: true,
   });
+  stopForSecondStep(response);
 
   // If verification returns tokens, set them
   if (response.accessToken) {

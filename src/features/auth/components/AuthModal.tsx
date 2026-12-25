@@ -13,6 +13,9 @@ import { useRememberSignInOrigin } from '../hooks/useRememberSignInOrigin';
 import EmailTakenNotice from './EmailTakenNotice';
 import { isEmailTakenError, sameEmail } from '../utils/emailTaken';
 import { fullPhoneNumber, validatePhone } from '../utils/signupPhone';
+import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
+import { useWait } from '../waiting/useWait';
+import WaitNotice from '../waiting/WaitNotice';
 import { exceededPhoneLimit } from '@/constants/phoneLengths';
 
 type SocialProvider = 'google' | 'apple';
@@ -232,6 +235,11 @@ const AuthPage: React.FC = () => {
     const [takenEmail, setTakenEmail] = useState<string | null>(null);
     const emailTaken = state.authModalView === 'signup' && takenEmail !== null && sameEmail(email, takenEmail);
 
+    // Too many wrong passwords for one address; another one can still be tried
+    const wait = useWait();
+    const [waitingEmail, setWaitingEmail] = useState('');
+    const isWaiting = state.authModalView === 'login' && wait.left > 0 && sameEmail(email, waitingEmail);
+
     // Password requirements state for real-time feedback
     const [passwordRequirements, setPasswordRequirements] = useState<PasswordRequirements>({
         minLength: false,
@@ -444,6 +452,7 @@ const AuthPage: React.FC = () => {
         });
 
         // If any errors, don't proceed
+        if (isWaiting) return;
         if (emailError || passwordError || confirmError || phoneError) {
             return;
         }
@@ -460,6 +469,14 @@ const AuthPage: React.FC = () => {
             }
             closeModal();
         } catch (err) {
+            if (isSecondStepNeeded(err)) {
+                closeModal();
+                return;
+            }
+            if (state.authModalView === 'login' && wait.startFrom(err)) {
+                setWaitingEmail(email);
+                return;
+            }
             if (isEmailTakenError(err)) {
                 setTakenEmail(email);
                 return;
@@ -542,6 +559,8 @@ const AuthPage: React.FC = () => {
                                 <span className="text-sm text-red-600 font-medium">{error}</span>
                             </div>
                         )}
+
+                        {isWaiting && <WaitNotice wait={wait} className="mb-4" />}
 
                         {/* Phone held sideways: fields pair up two across (email | password;
                             signing up, email and phone get a row each, then password | confirm)
@@ -738,7 +757,7 @@ const AuthPage: React.FC = () => {
                             {/* Submit button with gradient */}
                             <button
                                 type="submit"
-                                disabled={isLoading}
+                                disabled={isLoading || isWaiting}
                                 className="w-full mt-4 py-4 px-6 landscape:col-span-2 landscape:mt-1 landscape:py-2.5 rounded-2xl text-base landscape:text-sm font-bold text-white
                                            bg-primary hover:bg-primary-dark
                                            shadow-lg   hover:shadow-md  

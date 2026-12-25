@@ -24,6 +24,7 @@ export class AppError extends Error {
 /** For older controllers with their own try/catch: answers a refusal and says whether it did. */
 export const answerAppError = (error: unknown, res: Response): boolean => {
   if (!(error instanceof AppError)) return false;
+  if (typeof error.extra?.retryAfter === 'number') res.set('Retry-After', String(error.extra.retryAfter));
   res.status(error.statusCode).json({ success: false, code: error.code, message: error.message, field: error.field, ...error.extra });
   return true;
 };

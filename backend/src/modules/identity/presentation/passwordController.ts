@@ -2,11 +2,11 @@ import type { Request, Response } from 'express';
 import User from '../../../models/User';
 import { AppError, handle } from '../../../shared/http';
 import { email, readFields } from '../../../shared/validation';
-import { clearRefreshTokenCookie, setRefreshTokenCookie } from '../../../utils/cookieUtils';
+import { clearRefreshTokenCookie } from '../../../utils/cookieUtils';
 import { accountOf, confirmPassword } from '../application/credentials';
 import { changePassword, requestPasswordReset, resetPassword, setFirstPassword } from '../application/passwords';
-import { deviceOf, startSession } from '../application/sessions';
 import { accountSummary } from './accountSummary';
+import { openSession } from './openSession';
 
 export const forgotPasswordHandler = handle(async (req: Request, res: Response) => {
   const { email: address } = readFields(req.body, { email: email() });
@@ -18,9 +18,9 @@ export const resetPasswordHandler = handle(async (req: Request, res: Response) =
   const { token, newPassword } = req.body ?? {};
   if (!token || !newPassword) throw AppError.badRequest('MISSING_FIELDS', 'Token and new password are required');
   const user = await resetPassword(token, newPassword, req);
-  const tokens = await startSession(user, deviceOf(req));
-  setRefreshTokenCookie(res, tokens.refreshToken);
-  res.json({ message: 'Password reset successful', accessToken: tokens.accessToken, user: accountSummary(user) });
+  const session = await openSession(user, req, res);
+  const message = 'Password reset successful';
+  res.json(session.ok === false ? { message, secondStep: session.secondStep } : { message, accessToken: session.accessToken, user: accountSummary(user) });
 }, 'Error resetting password');
 
 export const verifyPasswordHandler = handle(async (req: Request, res: Response) => {

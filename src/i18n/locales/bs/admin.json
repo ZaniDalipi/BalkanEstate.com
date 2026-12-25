@@ -819,7 +819,14 @@
     "rejectLicense": "Odbij licencu",
     "emailReadOnly": "E-mail može promijeniti samo sam korisnik.",
     "subscriptionManagedNote": "Detaljima pretplate upravlja se u odjeljku Upravljanje pretplatama.",
-    "monthlyListingCounter": "Mjesečni brojač oglasa"
+    "monthlyListingCounter": "Mjesečni brojač oglasa",
+    "twoStep": {
+      "title": "Prijava u dva koraka",
+      "on": "Postavljeno",
+      "off": "Još nije postavljeno; traži se pri sljedećoj prijavi",
+      "reset": "Resetuj prijavu u dva koraka",
+      "resetHint": "Za administratora koji je izgubio i telefon i kodove za oporavak. Uvjerite se da je to zaista ta osoba, zatim unesite kod iz svoje aplikacije. Ta osoba se odjavljuje i povezuje novi telefon pri sljedećoj prijavi."
+    }
   },
   "agentRequests": {
     "title": "Zahtjevi agenata",

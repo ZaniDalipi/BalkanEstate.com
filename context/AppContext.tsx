@@ -53,7 +53,7 @@ const initialSearchPageState: SearchPageState = {
 const isOAuthCallbackInProgress =
   typeof window !== 'undefined' &&
   window.location.pathname.includes('auth/callback') &&
-  !!new URLSearchParams(window.location.search).get('token');
+  !!(new URLSearchParams(window.location.hash.slice(1)).get('token') ?? new URLSearchParams(window.location.search).get('token'));
 
 const initialState: AppState = {
   user: null,
@@ -371,6 +371,7 @@ interface AppContextType {
     dispatch: Dispatch<AppAction>;
     checkAuthStatus: () => Promise<void>;
     login: (emailOrPhone: string, pass: string) => Promise<User>;
+    completeSignIn: (user: User) => Promise<User>;
     signup: (email: string, pass: string, options?: { name?: string; phone?: string; role?: 'buyer' | 'private_seller' | 'agent'; licenseNumber?: string; agencyInvitationCode?: string; }) => Promise<User>;
     logout: () => Promise<void>;
     logoutAllDevices: () => Promise<void>;
@@ -437,8 +438,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
-  const login = useCallback(async (emailOrPhone: string, pass: string) => {
-    const user = await apiLogin(emailOrPhone, pass);
+  /** Everything after the server opened the session: the person's data, chat, notifications, and back to where they were. */
+  const completeSignIn = useCallback(async (user: User) => {
     sessionStorage.setItem('balkanestate_just_authed', 'true');
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: true, user } });
     dispatch({ type: 'USER_DATA_LOADING' });
@@ -478,6 +479,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     return user;
   }, [state.pendingSubscription, state.isFirstLoginOffer, state.pendingRedirect]);
+
+  const login = useCallback(async (emailOrPhone: string, pass: string) =>
+    completeSignIn(await apiLogin(emailOrPhone, pass)), [completeSignIn]);
 
   const signup = useCallback(async (
     email: string,
@@ -813,8 +817,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Memoize context value to prevent unnecessary re-renders.
   // All callbacks are already useCallback-stable, so the value only changes when state changes.
   const value = useMemo(() => ({
-    state, dispatch, checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, toggleSavedHome, addSavedSearch, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState, updateSavedSearchAccessTime
-  }), [state, dispatch, checkAuthStatus, login, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, toggleSavedHome, addSavedSearch, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState, updateSavedSearchAccessTime]);
+    state, dispatch, checkAuthStatus, login, completeSignIn, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, toggleSavedHome, addSavedSearch, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState, updateSavedSearchAccessTime
+  }), [state, dispatch, checkAuthStatus, login, completeSignIn, signup, logout, logoutAllDevices, requestPasswordReset, resetPassword, loginWithSocial, handleOAuthCallback, fetchProperties, toggleSavedHome, addSavedSearch, createConversation, deleteConversation, sendMessage, createListing, updateListing, updateUser, updateSearchPageState, updateSavedSearchAccessTime]);
 
   return (
     <AppContext.Provider value={value}>

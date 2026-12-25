@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import { resetPassword as resetPasswordApi } from '@/services/apiService';
@@ -171,6 +172,8 @@ const ResetPasswordPage: React.FC = () => {
                 navigate(paths.home());
             }, 2000);
         } catch (err) {
+            // The password is changed; the dialog for the second step finishes the sign-in
+            if (isSecondStepNeeded(err)) { navigate(paths.search()); return; }
             setError(err instanceof Error ? err.message : t('resetPassword.errors.failedToReset'));
         } finally {
             setIsLoading(false);

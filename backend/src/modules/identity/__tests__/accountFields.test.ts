@@ -47,6 +47,6 @@ describe('what an account may say about itself', () => {
 describe('waiting times', () => {
   it('grow with every further failure and then stay', () => {
     const policy = ATTEMPT_POLICIES['login.source'];
-    expect([1, 4, 5, 6, 7, 8, 50].map((count) => waitAfter(policy, count) / 60_000)).toEqual([0, 0, 1, 5, 15, 30, 30]);
+    expect([1, 5, 6, 7, 8, 9, 10, 11, 50].map((count) => waitAfter(policy, count) / 60_000)).toEqual([0, 0, 1, 5, 10, 15, 30, 45, 45]);
   });
 });

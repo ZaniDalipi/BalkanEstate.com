@@ -48,16 +48,45 @@ Two layers. The limits per visitor are in [RATE_LIMITING.md](RATE_LIMITING.md). 
 
 | What | Free tries | Then waits of | Forgotten after |
 |---|---|---|---|
-| Sign-in, one account from one address | 5 | 1, 5, 15, 30 minutes | 1 hour |
+| Sign-in, one account from one address | 5 | 1, 5, 10, 15, 30, 45 minutes | 2 hours |
+| Second step of an admin | 5 | 1, 5, 10, 15, 30, 45 minutes | 2 hours |
 | Sign-in, one account from everywhere | 50 | 5, 15, 30 minutes | 1 hour |
-| Confirming one's own password | 10 | 1, 5, 15, 30 minutes | 1 hour |
+| Confirming one's own password | 11 | 1, 5, 10, 15, 30, 45 minutes | 2 hours |
 | Reset mail | 1 | 1, 5, 15, 60 minutes | 2 hours |
 | Verification mail | 1 | 2, 5, 15, 60 minutes | 2 hours |
 | Changing the email address | 5 | 15, 60 minutes | 1 day |
 | Agency invitation code | 10 | 1, 5, 15, 60 minutes | 2 hours |
 | Discount and promotion codes | 30 | 1, 5, 15 minutes | 1 hour |
 
+The failure that is one too many (the sixth wrong password) is answered with the wait at once: 429 `RATE_LIMITED` with
+`retryAfter` in seconds, also as a `Retry-After` header. The sign-in window and the second step count it down
+(`src/features/auth/waiting`). The website repeats a signed-in request once after a 401, which is why confirming a
+password has twice as many tries.
+
 An account locked by somebody else's guesses opens by itself when the wait is over.
+
+## Two-step sign-in for admins
+
+Every account with the role `admin` or `super_admin` needs it; there is no switch to turn it off. Code:
+`domain/{totp,recoveryCodes,secondStepPolicy}.ts`, `application/{secondFactor,secondStepTicket}.ts`; website:
+`src/features/auth/two-step`.
+
+- **The first step** (password, Google, Apple, a reset or verification link) gives an admin no session but a ticket: a
+  token for ten minutes that opens nothing except the second step.
+- **The second step** is a six-digit code of an authenticator app (RFC 6238, 30 seconds, one step early or late), or one
+  of ten recovery codes. A code counts once. Wrong ones start the waits above.
+- **The first time** the ticket connects the app: a QR code, a first code, then the recovery codes, shown once.
+- **A session that had it** says `mfa: true` in both tokens. Requests, renewals and open connections of an admin account
+  without it are refused (`401 SECOND_STEP_REQUIRED`). Somebody who becomes an admin has to sign in again.
+- **Stored** in the collection `SecondFactor`: the app's secret encrypted with `FIELD_ENCRYPTION_KEY`, recovery codes as
+  hashes. The person gets a mail when it is set up, removed, or a recovery code is used.
+- **A new phone**: Account → Security → *Move to a new phone*, with a code of the old one. Signs out everywhere.
+- **Phone and codes lost**: another super admin resets it in the user's details, with a code of their own app. The last
+  super admin: `RESET_ADMIN_EMAIL=… npm run admin:reset-two-step` in `backend` (production also needs
+  `CONFIRM_PRODUCTION=yes`). Keep at least two super admins.
+
+Until an admin has connected an app, whoever knows the password can connect theirs. So admins set it up right after the
+release.
 
 ## Google and Apple
 
@@ -78,5 +107,5 @@ session ends, or when another person signs in.
 
 ## Not there
 
-A second factor for admins; a rule that some actions need a verified email address (`requireVerifiedEmail` exists and is
-not used). Both are product decisions.
+A second step for people who are not admins; a rule that some actions need a verified email address
+(`requireVerifiedEmail` exists and is not used). Both are product decisions.

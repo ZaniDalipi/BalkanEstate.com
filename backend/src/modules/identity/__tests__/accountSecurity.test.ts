@@ -13,6 +13,7 @@ jest.mock('../../../services/emailVerificationService', () => ({
 
 import authRoutes from '../../../routes/authRoutes';
 import User from '../../../models/User';
+import AuthAttempt from '../infrastructure/models/AuthAttempt';
 import { createSignupPayload } from '../../../__tests__/setup';
 import { appWith, PASSWORD, signInAs } from '../../../__tests__/security/helpers';
 
@@ -70,12 +71,28 @@ describe('sign-in', () => {
     expect(unknown.body).toEqual(wrong.body);
   });
 
-  it('waits after five failures, for unknown accounts too, and the right password does not help', async () => {
+  it('waits from the sixth failure on, for unknown accounts too, and the right password does not help', async () => {
     const person = await signInAs();
     for (const email of [person.email, 'ghost@example.com']) {
       for (let i = 0; i < 5; i += 1) expect((await login(email, 'Wr0ng!Password#1')).status).toBe(401);
-      expect((await login(email, PASSWORD)).status).toBe(429);
+      const sixth = await login(email, 'Wr0ng!Password#1');
+      expect([sixth.status, sixth.body.code, sixth.body.retryAfter]).toEqual([429, 'RATE_LIMITED', 60]);
+      const right = await login(email, PASSWORD);
+      expect(right.status).toBe(429);
+      expect(right.body.retryAfter).toBeGreaterThan(50);
     }
+  });
+
+  it('waits longer each time somebody goes on after a wait', async () => {
+    const person = await signInAs();
+    const waits: number[] = [];
+    for (let i = 0; i < 12; i += 1) {
+      const res = await login(person.email, 'Wr0ng!Password#1');
+      if (res.status === 429) waits.push(res.body.retryAfter / 60);
+      await AuthAttempt.updateMany({}, { $set: { waitUntil: new Date(0) } });
+    }
+    expect(waits).toEqual([1, 5, 10, 15, 30, 45, 45]);
+    expect((await login(person.email, PASSWORD)).status).toBe(200);
   });
 
   it('does not accept a query in place of an address', async () => {
@@ -161,7 +178,7 @@ describe('changing how one signs in', () => {
 
   it('limits how often the password can be tried while signed in', async () => {
     const person = await signInAs();
-    for (let i = 0; i < 10; i += 1) await post('/verify-password', { password: 'Wr0ng!Password#1' }, person.auth);
+    for (let i = 0; i < 12; i += 1) await post('/verify-password', { password: 'Wr0ng!Password#1' }, person.auth);
     expect((await post('/verify-password', { password: PASSWORD }, person.auth)).status).toBe(429);
   });
 });

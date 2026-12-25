@@ -15,7 +15,7 @@ app.get('/api/og/property/:slug', ogShareHandler);
 
 const person = (role: string, n: number) =>
   User.create(createMockUser({ email: `v${n}@test.local`, phone: `+3834411133${n}`, role }));
-const signedIn = (user: { _id: unknown }) => `Bearer ${jwt.sign({ id: String(user._id) }, process.env.JWT_SECRET!)}`;
+const signedIn = (user: { _id: unknown }) => `Bearer ${jwt.sign({ id: String(user._id), mfa: true }, process.env.JWT_SECRET!)}`;
 
 const setUp = async (over: Record<string, unknown>) => {
   const [seller, other, admin] = await Promise.all([person('private_seller', 1), person('buyer', 2), person('admin', 3)]);

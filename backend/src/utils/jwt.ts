@@ -23,7 +23,7 @@ const getJwtRefreshSecret = (): string => {
 /** The only algorithm we sign with, and so the only one we accept. */
 export const JWT_ALGORITHMS: jwt.Algorithm[] = ['HS256'];
 
-export interface TokenClaims extends JwtPayload { id: string; type?: string; sv?: number; family?: string; fingerprint?: string }
+export interface TokenClaims extends JwtPayload { id: string; type?: string; sv?: number; mfa?: boolean; family?: string; fingerprint?: string }
 
 const verify = (token: string, secret: string): TokenClaims => {
   const decoded = jwt.verify(token, secret, { algorithms: JWT_ALGORITHMS });
@@ -33,15 +33,16 @@ const verify = (token: string, secret: string): TokenClaims => {
 
 // Access token: Medium-lived (1 hour) - extended for better UX while maintaining security
 // `sessionVersion` ties it to the account's current sessions: see endAllSessions.
-export const generateAccessToken = (userId: string, sessionVersion = 0): string => {
+// `secondStep` says that the sign-in had one; admin accounts are refused without it.
+export const generateAccessToken = (userId: string, sessionVersion = 0, secondStep = false): string => {
   const secret: string = getJwtSecret();
   const expiresIn = process.env.ACCESS_TOKEN_EXPIRES_IN || '1h';
-  return jwt.sign({ id: userId, type: 'access', sv: sessionVersion }, secret, { expiresIn } as SignOptions);
+  return jwt.sign({ id: userId, type: 'access', sv: sessionVersion, ...(secondStep ? { mfa: true } : {}) }, secret, { expiresIn } as SignOptions);
 };
 
 // Refresh token: Long-lived (7 days)
 // `family` is the sign-in it descends from through rotation.
-export const generateRefreshToken = (userId: string, family?: string): string => {
+export const generateRefreshToken = (userId: string, family?: string, secondStep = false): string => {
   const secret: string = getJwtRefreshSecret();
   const expiresIn = REFRESH_TOKEN_EXPIRES_IN;
 
@@ -49,10 +50,20 @@ export const generateRefreshToken = (userId: string, family?: string): string =>
   const tokenId = crypto.randomBytes(32).toString('hex');
 
   return jwt.sign(
-    { id: userId, type: 'refresh', tokenId, ...(family ? { family } : {}) },
+    { id: userId, type: 'refresh', tokenId, ...(family ? { family } : {}), ...(secondStep ? { mfa: true } : {}) },
     secret,
     { expiresIn } as SignOptions
   );
+};
+
+/** What an admin holds between the first and the second step of signing in. No other place accepts its type. */
+export const generateSecondStepTicket = (userId: string, sessionVersion = 0): string =>
+  jwt.sign({ id: userId, type: 'second_step', sv: sessionVersion }, getJwtSecret(), { expiresIn: '10m' });
+
+export const verifySecondStepTicket = (token: string): TokenClaims => {
+  const decoded = verify(token, getJwtSecret());
+  if (decoded.type !== 'second_step') throw new JsonWebTokenError('Invalid token type');
+  return decoded;
 };
 
 // Verify access token

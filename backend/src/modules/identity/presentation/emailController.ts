@@ -2,20 +2,20 @@ import type { Request, Response } from 'express';
 import { sendWelcomeEmail } from '../../../services/emailVerificationService';
 import { AppError, handle } from '../../../shared/http';
 import { email, readFields } from '../../../shared/validation';
-import { clearRefreshTokenCookie, setRefreshTokenCookie } from '../../../utils/cookieUtils';
+import { clearRefreshTokenCookie } from '../../../utils/cookieUtils';
 import { authLogger } from '../../../utils/logger';
 import { accountOf } from '../application/credentials';
 import { changeEmailAddress, requestVerificationMail, verifyEmailAddress } from '../application/emailAddress';
-import { deviceOf, startSession } from '../application/sessions';
+import { openSession } from './openSession';
 import { signedInUser } from './signedInUser';
 
 export const verifyEmailHandler = handle(async (req: Request, res: Response) => {
   if (!req.body?.token) throw AppError.badRequest('MISSING_FIELDS', 'Verification token is required', 'token');
   const user = await verifyEmailAddress(req.body.token);
   sendWelcomeEmail(user).catch((error: unknown) => authLogger.error('Sending a welcome mail failed:', error));
-  const tokens = await startSession(user, deviceOf(req));
-  setRefreshTokenCookie(res, tokens.refreshToken);
-  res.json({ success: true, message: 'Email verified successfully', accessToken: tokens.accessToken, user: signedInUser(user) });
+  const session = await openSession(user, req, res);
+  const answer = { success: true, message: 'Email verified successfully' };
+  res.json(session.ok === false ? { ...answer, secondStep: session.secondStep } : { ...answer, accessToken: session.accessToken, user: signedInUser(user) });
 }, 'Error verifying email');
 
 export const resendVerificationHandler = handle(async (req: Request, res: Response) => {

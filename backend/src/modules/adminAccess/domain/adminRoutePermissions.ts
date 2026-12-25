@@ -66,7 +66,7 @@ const RULES: Readonly<Record<string, Rule>> = {
 /** `path` is the part behind `/api/admin`. Null means: nobody. */
 export const permissionForAdminPath = (method: string, path: string): Permission | null => {
   const parts = path.split('?')[0].split('/').filter(Boolean);
-  if (parts[0] === 'users' && parts[2] === 'role') return 'users.assignRole';
+  if (parts[0] === 'users' && (parts[2] === 'role' || parts[2] === 'two-step')) return 'users.assignRole';
   const found = Object.prototype.hasOwnProperty.call(RULES, parts[0] ?? '') ? RULES[parts[0]] : undefined;
   if (!found) return null;
   return method === 'GET' || method === 'HEAD' ? found.read : found.write;

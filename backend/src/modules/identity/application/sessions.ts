@@ -5,6 +5,7 @@ import { recordSecurityEvent } from '../../../infrastructure/audit/securityEvent
 import { clientIpOf } from '../../../infrastructure/security/clientIp';
 import { disconnectUser } from '../../../infrastructure/realtime/rooms';
 import User, { type IUser } from '../../../models/User';
+import { ROLES_WITH_SECOND_STEP } from '../domain/secondStepPolicy';
 import { generateAccessToken, generateRefreshToken, getTokenExpirationDate, verifyRefreshToken } from '../../../utils/jwt';
 
 /**
@@ -28,10 +29,11 @@ export const deviceOf = (req: Request): DeviceInfo => ({
   ipAddress: clientIpOf(req),
 });
 
-const issue = async (userId: string, device: DeviceInfo | undefined, family: string): Promise<TokenPair> => {
-  const refreshToken = generateRefreshToken(userId, family);
+/** Null when the account is gone, or needs a second step that this sign-in did not have. */
+const issue = async (userId: string, device: DeviceInfo | undefined, family: string, secondStep: boolean): Promise<TokenPair | null> => {
+  const refreshToken = generateRefreshToken(userId, family, secondStep);
   const user = await User.findOneAndUpdate(
-    { _id: userId },
+    { _id: userId, ...(secondStep ? {} : { role: { $nin: ROLES_WITH_SECOND_STEP } }) },
     {
       $push: {
         refreshTokens: {
@@ -49,14 +51,15 @@ const issue = async (userId: string, device: DeviceInfo | undefined, family: str
     },
     { new: true, projection: { sessionVersion: 1 } },
   );
-  if (!user) throw new Error('Account not found');
-  return { accessToken: generateAccessToken(userId, user.sessionVersion), refreshToken };
+  return user && { accessToken: generateAccessToken(userId, user.sessionVersion, secondStep), refreshToken };
 };
 
-/** A new sign-in. */
-export const startSession = async (user: IUser, device?: DeviceInfo): Promise<TokenPair> => {
+/** A new sign-in. Use `openSession` after a first step: it knows who needs a second one. */
+export const startSession = async (user: IUser, device?: DeviceInfo, { secondStep = false } = {}): Promise<TokenPair> => {
   if (user.isModified()) await user.save();
-  return issue(String(user._id), device, crypto.randomUUID());
+  const tokens = await issue(String(user._id), device, crypto.randomUUID(), secondStep);
+  if (!tokens) throw new Error('No session: the account is gone or needs a second step');
+  return tokens;
 };
 
 /**
@@ -73,6 +76,7 @@ export const continueSession = async (refreshToken: string, device?: DeviceInfo)
   }
   const token = hashOf(refreshToken);
   const family = claims.family ?? token;
+  const secondStep = claims.mfa === true;
   const now = new Date();
 
   const exchanged = await User.updateOne(
@@ -82,12 +86,12 @@ export const continueSession = async (refreshToken: string, device?: DeviceInfo)
       $push: { usedRefreshTokens: { $each: [{ token, family, usedAt: now }], $slice: -MAX_REMEMBERED_USED_TOKENS } },
     },
   );
-  if (exchanged.modifiedCount === 1) return issue(claims.id, device, family);
+  if (exchanged.modifiedCount === 1) return issue(claims.id, device, family, secondStep);
 
   const seen = await User.findOne({ _id: claims.id, 'usedRefreshTokens.token': token }).select('usedRefreshTokens').lean();
   const used = seen?.usedRefreshTokens?.find((entry) => entry.token === token);
   if (!used) return null;
-  if (now.getTime() - used.usedAt.getTime() <= REPEAT_GRACE_MS) return issue(claims.id, device, family);
+  if (now.getTime() - used.usedAt.getTime() <= REPEAT_GRACE_MS) return issue(claims.id, device, family, secondStep);
 
   const ended = await User.updateOne(
     { _id: claims.id, 'refreshTokens.family': family },

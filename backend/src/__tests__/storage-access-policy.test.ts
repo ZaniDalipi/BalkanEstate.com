@@ -62,7 +62,7 @@ describe('Storage Access Policy', () => {
 
     const sign = (user: any) =>
       jwt.sign(
-        { id: user._id, type: 'access' },
+        { id: user._id, type: 'access', mfa: user.role === 'admin' },
         process.env.JWT_SECRET || 'test-secret',
         { expiresIn: '1h' }
       );

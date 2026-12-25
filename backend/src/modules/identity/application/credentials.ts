@@ -11,8 +11,14 @@ import { countAttempt, forgetAttempts, secondsToWait } from '../infrastructure/a
 /** bcrypt reads 72 bytes; far longer input only costs time. */
 export const MAX_PASSWORD_LENGTH = 128;
 
-const tooMany = (seconds: number): AppError =>
-  AppError.tooMany(`Too many attempts. Please try again in ${Math.max(1, Math.ceil(seconds / 60))} minutes.`);
+/** `retryAfter` (seconds) lets the page show a countdown. */
+export const tooManyAttempts = (seconds: number): AppError => {
+  const minutes = Math.max(1, Math.ceil(seconds / 60));
+  return new AppError(429, 'RATE_LIMITED', `Too many attempts. Please try again in ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`, undefined, { retryAfter: seconds });
+};
+
+/** `waitSeconds` above 0: this failure was one too many, and a wait starts now. */
+export type SignInCheck = { ok: true } | { ok: false; waitSeconds: number };
 
 /** A password hash nobody knows the password of, made once with the real cost. */
 let decoy: Promise<string> | undefined;
@@ -26,24 +32,24 @@ const compareWithDecoy = async (password: string): Promise<false> => {
  * Checks a sign-in. Wrong password, unknown account and an account without a
  * password all take as long, count the same and answer the same.
  */
-export const checkSignIn = async (user: IUser | null, identifier: string, password: unknown, req: Request): Promise<boolean> => {
+export const checkSignIn = async (user: IUser | null, identifier: string, password: unknown, req: Request): Promise<SignInCheck> => {
   const counters: [AttemptKind, string][] = [
     ['login.source', `${identifier}|${clientIpOf(req)}`],
     ['login.account', identifier],
   ];
   const waits = await Promise.all(counters.map(([kind, subject]) => secondsToWait(kind, subject)));
-  if (Math.max(...waits) > 0) throw tooMany(Math.max(...waits));
+  if (Math.max(...waits) > 0) throw tooManyAttempts(Math.max(...waits));
 
   const given = typeof password === 'string' ? password.slice(0, MAX_PASSWORD_LENGTH) : '';
   const matches = user?.password ? await user.comparePassword(given) : await compareWithDecoy(given);
   if (matches) {
     await forgetAttempts(...counters[0]);
-    return true;
+    return { ok: true };
   }
   const started = await Promise.all(counters.map(([kind, subject]) => countAttempt(kind, subject)));
-  const userId = user ? String(user._id) : undefined;
-  if (Math.max(...started) > 0) recordSecurityEvent({ type: 'auth.account_locked', userId, req, details: { waitSeconds: Math.max(...started) } });
-  return false;
+  const waitSeconds = Math.max(...started);
+  if (waitSeconds > 0) recordSecurityEvent({ type: 'auth.account_locked', userId: user ? String(user._id) : undefined, req, details: { waitSeconds } });
+  return { ok: false, waitSeconds };
 };
 
 /** Asks a signed-in user for their password again. An account without one (Google, Apple) has nothing to ask. */
@@ -51,13 +57,14 @@ export const confirmPassword = async (user: IUser, password: unknown, req: Reque
   if (!user.password) return;
   const userId = String(user._id);
   const wait = await secondsToWait('password.confirm', userId);
-  if (wait > 0) throw tooMany(wait);
+  if (wait > 0) throw tooManyAttempts(wait);
   if (typeof password === 'string' && password.length <= MAX_PASSWORD_LENGTH && await user.comparePassword(password)) {
     await forgetAttempts('password.confirm', userId);
     return;
   }
-  await countAttempt('password.confirm', userId);
+  const started = await countAttempt('password.confirm', userId);
   recordSecurityEvent({ type: 'auth.login_failed', userId, req, details: { step: 'password.confirm' } });
+  if (started > 0) throw tooManyAttempts(started);
   throw new AppError(401, 'INCORRECT_PASSWORD', message);
 };
 

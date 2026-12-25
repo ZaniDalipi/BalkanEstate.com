@@ -30,8 +30,9 @@ export const buildApp = (): express.Express => {
 let seq = 0;
 const uniq = () => `${Date.now()}-${++seq}-${Math.random().toString(36).slice(2, 8)}`;
 
+/** Good for admins too: the token says that the second step of signing in was passed. */
 export const tokenFor = (userId: unknown): string =>
-  jwt.sign({ id: String(userId), type: 'access' }, process.env.JWT_SECRET || 'test-jwt-secret', { expiresIn: '1h' });
+  jwt.sign({ id: String(userId), type: 'access', mfa: true }, process.env.JWT_SECRET || 'test-jwt-secret', { expiresIn: '1h' });
 
 export const makeUser = async (overrides: Record<string, unknown> = {}) =>
   User.create(createMockUser({ email: `u-${uniq()}@example.com`, ...overrides }));
