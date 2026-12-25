@@ -1,33 +1,17 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
-// Business categories relevant to the real estate sector
-export const BUSINESS_CATEGORIES = [
-  'construction',
-  'renovation',
-  'cleaning',
-  'moving',
-  'interior_design',
-  'architecture',
-  'plumbing',
-  'electrical',
-  'landscaping',
-  'security',
-  'real_estate_law',
-  'insurance',
-  'home_inspection',
-  'pest_control',
-  'painting',
-  'roofing',
-  'hvac',
-  'furniture',
-  'appliances',
-  'other',
-] as const;
+import {
+  BUSINESS_CATEGORIES,
+  BUSINESS_LISTING_TYPES as LISTING_TYPES,
+  BUSINESS_PAYMENT_METHODS,
+  BUSINESS_PRICE_RANGES,
+  type BusinessCategory,
+  type BusinessListingType as ListingType,
+} from '../../../../contracts/business';
 
-export type BusinessCategory = typeof BUSINESS_CATEGORIES[number];
-
-export const LISTING_TYPES = ['business', 'individual'] as const;
-export type ListingType = typeof LISTING_TYPES[number];
+// The lists are the API contract's, shared with the web app.
+export { BUSINESS_CATEGORIES, LISTING_TYPES };
+export type { BusinessCategory, ListingType };
 
 export interface IBusinessListing extends Document {
   owner: mongoose.Types.ObjectId;
@@ -214,14 +198,14 @@ const BusinessListingSchema: Schema = new Schema(
     priceRange: {
       type: String,
       enum: {
-        values: ['$', '$$', '$$$'],
+        values: [...BUSINESS_PRICE_RANGES],
         message: 'Invalid price range: {VALUE}',
       },
     },
     paymentMethods: [{
       type: String,
       enum: {
-        values: ['cash', 'credit_card', 'debit_card', 'bank_transfer', 'paypal', 'crypto', 'invoice'],
+        values: [...BUSINESS_PAYMENT_METHODS],
         message: 'Invalid payment method: {VALUE}',
       },
     }],

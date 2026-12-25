@@ -1,18 +1,14 @@
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
+import type { BusinessCategorySummaryDTO } from '../../../contracts/business';
 import BusinessListing, { BUSINESS_CATEGORIES } from '../infrastructure/models/BusinessListing';
 
 export const MAX_CUSTOM_CATEGORY_LENGTH = 100;
 /** How many owner-named categories the directory offers as choices. */
 export const MAX_CUSTOM_CHOICES = 30;
 
-export interface CategoryCount { key: string; count: number }
-export interface CustomCategoryCount { name: string; count: number }
-export interface BusinessCategorySummary {
-  /** Built-in categories with active listings ("other" counts only those without a name of their own). */
-  categories: CategoryCount[];
-  /** The names owners typed for "other", merged regardless of case and spacing, busiest first. */
-  custom: CustomCategoryCount[];
-}
+export type BusinessCategorySummary = BusinessCategorySummaryDTO;
+export type CategoryCount = BusinessCategorySummaryDTO['categories'][number];
+export type CustomCategoryCount = BusinessCategorySummaryDTO['custom'][number];
 
 /** One spelling per name: trimmed, inner spaces collapsed, compared without case. */
 export const normalizeCustomCategory = (name: string): string => name.trim().replace(/\s+/g, ' ');

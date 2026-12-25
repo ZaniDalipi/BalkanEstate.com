@@ -24,23 +24,15 @@ import {
   type RenderedPage,
 } from './_og-utils';
 import { ROBOTS_INDEX, buildHead, pageUrl, plainText, renderPage, truncate } from '../scripts/lib/page-shell.mjs';
+import type { DevelopmentBuildingDTO, DevelopmentDTO, UnitsSummaryDTO } from '../backend/src/contracts/residence';
 
+/** What the page reads from `GET /developments/:slug`; any field may be missing. */
 export interface ResidenceData {
-  development?: {
-    name?: string;
-    slug?: string;
-    city?: string;
-    country?: string;
-    address?: string;
-    description?: string;
-    lat?: number;
-    lng?: number;
-    coverImage?: string;
-    amenities?: string[];
-  };
-  buildings?: Array<{ name?: string; stats?: { units?: number; available?: number } }>;
+  development?: Partial<Pick<DevelopmentDTO,
+    'name' | 'slug' | 'city' | 'country' | 'address' | 'description' | 'lat' | 'lng' | 'coverImage' | 'amenities'>>;
+  buildings?: Array<Partial<Pick<DevelopmentBuildingDTO, 'name'>> & { stats?: Partial<NonNullable<DevelopmentBuildingDTO['stats']>> }>;
   /** From GET /developments/:slug/units, when that call succeeded. */
-  summary?: { total?: number; available?: number; priceMin?: number | null; priceMax?: number | null; currency?: string };
+  summary?: Partial<UnitsSummaryDTO>;
 }
 
 /**

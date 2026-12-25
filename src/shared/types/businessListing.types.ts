@@ -1,39 +1,29 @@
-export const BUSINESS_CATEGORIES = [
-  'construction',
-  'renovation',
-  'cleaning',
-  'moving',
-  'interior_design',
-  'architecture',
-  'plumbing',
-  'electrical',
-  'landscaping',
-  'security',
-  'real_estate_law',
-  'insurance',
-  'home_inspection',
-  'pest_control',
-  'painting',
-  'roofing',
-  'hvac',
-  'furniture',
-  'appliances',
-  'other',
-] as const;
+import {
+  BUSINESS_CATEGORIES,
+  BUSINESS_LISTING_TYPES,
+  BUSINESS_PAYMENT_METHODS,
+  BUSINESS_PRICE_RANGES,
+} from '@/backend/src/contracts/business';
+import type {
+  BusinessCategory,
+  BusinessCategorySummaryDTO,
+  BusinessListingDTO,
+  BusinessListingsPageDTO,
+  BusinessListingType,
+  BusinessPaymentMethod,
+  BusinessPriceRange,
+  CreateBusinessListingDTO,
+} from '@/backend/src/contracts/business';
 
-export type BusinessCategory = typeof BUSINESS_CATEGORIES[number];
-
-export const LISTING_TYPES = ['business', 'individual'] as const;
-export type ListingType = typeof LISTING_TYPES[number];
-
-export const PRICE_RANGES = ['$', '$$', '$$$'] as const;
-export type PriceRange = typeof PRICE_RANGES[number];
-
-export const PAYMENT_METHODS = [
-  'cash', 'credit_card', 'debit_card', 'bank_transfer',
-  'paypal', 'crypto', 'invoice',
-] as const;
-export type PaymentMethod = typeof PAYMENT_METHODS[number];
+/** The value lists and shapes are the API contract's (`backend/src/contracts/business.ts`). */
+export { BUSINESS_CATEGORIES };
+export const LISTING_TYPES = BUSINESS_LISTING_TYPES;
+export const PRICE_RANGES = BUSINESS_PRICE_RANGES;
+export const PAYMENT_METHODS = BUSINESS_PAYMENT_METHODS;
+export type { BusinessCategory };
+export type ListingType = BusinessListingType;
+export type PriceRange = BusinessPriceRange;
+export type PaymentMethod = BusinessPaymentMethod;
 
 export const BALKAN_LANGUAGES = [
   'Albanian', 'Bosnian', 'Bulgarian', 'Croatian', 'English',
@@ -42,60 +32,7 @@ export const BALKAN_LANGUAGES = [
   'French', 'Russian', 'Arabic',
 ] as const;
 
-export interface BusinessListing {
-  id: string;
-  owner: {
-    id?: string;
-    name?: string;
-    avatarUrl?: string;
-  };
-  listingType: ListingType;
-  name: string;
-  slug: string;
-  description?: string;
-  category: BusinessCategory;
-  customCategory?: string;
-  services: string[];
-  contactPhone: string;
-  contactEmail?: string;
-  website?: string;
-  address?: string;
-  city: string;
-  country: string;
-  latitude?: number;
-  longitude?: number;
-  logoUrl?: string;
-  bannerUrl?: string;
-  bannerPosition?: number;
-  whatsapp?: string;
-  viber?: string;
-  languages?: string[];
-  yearEstablished?: number;
-  licenseNumber?: string;
-  serviceAreas?: string[];
-  priceRange?: PriceRange;
-  paymentMethods?: PaymentMethod[];
-  socialMedia?: {
-    facebook?: string;
-    instagram?: string;
-    linkedin?: string;
-    tiktok?: string;
-  };
-  businessHours?: {
-    monday?: string;
-    tuesday?: string;
-    wednesday?: string;
-    thursday?: string;
-    friday?: string;
-    saturday?: string;
-    sunday?: string;
-  };
-  isActive: boolean;
-  isVerified: boolean;
-  views: number;
-  createdAt: string;
-  updatedAt: string;
-}
+export type BusinessListing = BusinessListingDTO;
 
 export interface BusinessListingFilters {
   category?: BusinessCategory;
@@ -109,49 +46,9 @@ export interface BusinessListingFilters {
   limit?: number;
 }
 
-export interface BusinessListingsResponse {
-  listings: BusinessListing[];
-  total: number;
-  /** Among everything that matches, not only this page. */
-  counts?: { businesses: number; individuals: number; categories: number };
-  page: number;
-  totalPages: number;
-}
+export type BusinessListingsResponse = BusinessListingsPageDTO;
 
-export interface CreateBusinessListingData {
-  listingType?: ListingType;
-  name: string;
-  description?: string;
-  category: BusinessCategory;
-  customCategory?: string;
-  services?: string[];
-  contactPhone: string;
-  contactEmail?: string;
-  website?: string;
-  address?: string;
-  city: string;
-  country: string;
-  latitude?: number;
-  longitude?: number;
-  whatsapp?: string;
-  viber?: string;
-  languages?: string[];
-  yearEstablished?: number;
-  licenseNumber?: string;
-  serviceAreas?: string[];
-  priceRange?: PriceRange;
-  paymentMethods?: PaymentMethod[];
-  socialMedia?: {
-    facebook?: string;
-    instagram?: string;
-    linkedin?: string;
-    tiktok?: string;
-  };
-  businessHours?: Record<string, string>;
-}
+export type CreateBusinessListingData = CreateBusinessListingDTO;
 
 /** Categories in use: built-in counts, and the names owners gave "other" (merged spellings). */
-export interface BusinessCategorySummary {
-  categories: { key: string; count: number }[];
-  custom: { name: string; count: number }[];
-}
+export type BusinessCategorySummary = BusinessCategorySummaryDTO;

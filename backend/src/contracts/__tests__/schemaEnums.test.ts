@@ -8,6 +8,15 @@ import Article from '../../modules/content/infrastructure/models/Article';
 import Agent from '../../modules/agencies/infrastructure/models/Agent';
 import User from '../../modules/users/infrastructure/models/User';
 import Property from '../../modules/properties/infrastructure/models/Property';
+import BusinessListing from '../../modules/business-directory/infrastructure/models/BusinessListing';
+import Development from '../../modules/residences/infrastructure/models/Development';
+import DevelopmentBuilding from '../../modules/residences/infrastructure/models/DevelopmentBuilding';
+import DevelopmentClaim from '../../modules/residences/infrastructure/models/DevelopmentClaim';
+import DevelopmentEntrance from '../../modules/residences/infrastructure/models/DevelopmentEntrance';
+import DevelopmentFloor from '../../modules/residences/infrastructure/models/DevelopmentFloor';
+import DevelopmentMembership from '../../modules/residences/infrastructure/models/DevelopmentMembership';
+import DevelopmentScene from '../../modules/residences/infrastructure/models/DevelopmentScene';
+import DevelopmentUnit from '../../modules/residences/infrastructure/models/DevelopmentUnit';
 import { ARTICLE_CATEGORIES, ARTICLE_STATUSES, COVER_FITS } from '../content';
 import { LICENSE_STATUSES } from '../agent';
 import { GENDERS } from '../common';
@@ -16,20 +25,43 @@ import {
   LISTING_TYPES, ORIENTATIONS, PARKING_TYPES, PROMOTION_TIERS, PROPERTY_CONDITIONS, PROPERTY_IMAGE_TAGS,
   PROPERTY_STATUSES, PROPERTY_TYPES, RENT_PERIODS, SPACE_ITEM_KINDS, VIEW_TYPES,
 } from '../property';
+import {
+  BUILDING_KINDS, CLAIM_STATUSES, DEVELOPMENT_CATEGORIES, DEVELOPMENT_CONSTRUCTION_STATUSES, DEVELOPMENT_ROLES,
+  DEVELOPMENT_STATUSES, ENTRANCE_KINDS, FLOOR_KINDS, HOTSPOT_LINK_TYPES, HOTSPOT_SHAPES, MEMBERSHIP_STATUSES,
+  NEARBY_KINDS, PRICE_VISIBILITIES, SCENE_TARGET_TYPES, SCENE_VIEW_DIRECTIONS, SPEC_CATEGORIES, TRAVEL_MODES,
+  UNIT_AVAILABILITY_STATES, UNIT_VISIBILITIES,
+} from '../residence';
+import { BUSINESS_CATEGORIES, BUSINESS_LISTING_TYPES, BUSINESS_PAYMENT_METHODS, BUSINESS_PRICE_RANGES } from '../business';
 
-type EnumPath = mongoose.SchemaType & { enumValues?: string[]; schema?: mongoose.Schema };
-
-/** The enum of a String path; `images.tag` reads `tag` inside the `images` sub-documents. */
-const enumOf = (model: mongoose.Model<never>, path: string): string[] => {
-  const [outer, inner] = path.split('.');
-  const outerType = model.schema.path(outer) as EnumPath | undefined;
-  // A String path with `enum` keeps its values in `enumValues` (not in Mongoose's types).
-  const type = inner ? (outerType?.schema?.path(inner) as EnumPath | undefined) : outerType;
-  if (!type?.enumValues?.length) throw new Error(`${model.modelName}.${path} has no enum`);
-  return type.enumValues;
+type EnumPath = mongoose.SchemaType & {
+  enumValues?: string[];
+  schema?: mongoose.Schema;
+  /** An array of strings keeps the item's type here. */
+  caster?: { enumValues?: string[] };
 };
 
-const asModel = (model: unknown) => model as mongoose.Model<never>;
+/** The two things of a model the test reads (any model fits, whatever its document type). */
+type ModelSchema = { modelName: string; schema: mongoose.Schema };
+
+/**
+ * The enum of a String path, or of an array of strings. A dotted path walks
+ * into sub-documents: `images.tag` reads `tag` inside the `images` array,
+ * `draft.hotspots.shape` goes two levels down.
+ */
+const enumOf = (model: ModelSchema, path: string): string[] => {
+  let schema: mongoose.Schema | undefined = model.schema;
+  let type: EnumPath | undefined;
+  for (const part of path.split('.')) {
+    // A String path with `enum` keeps its values in `enumValues` (not in Mongoose's types).
+    type = schema?.path(part) as EnumPath | undefined;
+    schema = type?.schema;
+  }
+  const values = type?.enumValues?.length ? type.enumValues : type?.caster?.enumValues;
+  if (!values?.length) throw new Error(`${model.modelName}.${path} has no enum`);
+  return values;
+};
+
+const asModel = (model: unknown) => model as ModelSchema;
 
 describe('contract value lists match the schema enums', () => {
   it.each([
@@ -55,6 +87,30 @@ describe('contract value lists match the schema enums', () => {
     ['Property.energyRating', asModel(Property), 'energyRating', ENERGY_RATINGS],
     ['Property.orientation', asModel(Property), 'orientation', ORIENTATIONS],
     ['Property.generatedVideoFormat', asModel(Property), 'generatedVideoFormat', GENERATED_VIDEO_FORMATS],
+    ['Development.category', asModel(Development), 'category', DEVELOPMENT_CATEGORIES],
+    ['Development.constructionStatus', asModel(Development), 'constructionStatus', DEVELOPMENT_CONSTRUCTION_STATUSES],
+    ['Development.status', asModel(Development), 'status', DEVELOPMENT_STATUSES],
+    ['Development.specifications.category', asModel(Development), 'specifications.category', SPEC_CATEGORIES],
+    ['Development.nearby.kind', asModel(Development), 'nearby.kind', NEARBY_KINDS],
+    ['Development.nearby.mode', asModel(Development), 'nearby.mode', TRAVEL_MODES],
+    ['DevelopmentBuilding.kind', asModel(DevelopmentBuilding), 'kind', BUILDING_KINDS],
+    ['DevelopmentBuilding.phase', asModel(DevelopmentBuilding), 'phase', DEVELOPMENT_CONSTRUCTION_STATUSES],
+    ['DevelopmentClaim.status', asModel(DevelopmentClaim), 'status', CLAIM_STATUSES],
+    ['DevelopmentEntrance.kind', asModel(DevelopmentEntrance), 'kind', ENTRANCE_KINDS],
+    ['DevelopmentFloor.kind', asModel(DevelopmentFloor), 'kind', FLOOR_KINDS],
+    ['DevelopmentMembership.role', asModel(DevelopmentMembership), 'role', DEVELOPMENT_ROLES],
+    ['DevelopmentMembership.status', asModel(DevelopmentMembership), 'status', MEMBERSHIP_STATUSES],
+    ['DevelopmentScene.targetType', asModel(DevelopmentScene), 'targetType', SCENE_TARGET_TYPES],
+    ['DevelopmentScene.viewDirection', asModel(DevelopmentScene), 'viewDirection', SCENE_VIEW_DIRECTIONS],
+    ['DevelopmentScene.draft.hotspots.shape', asModel(DevelopmentScene), 'draft.hotspots.shape', HOTSPOT_SHAPES],
+    ['DevelopmentScene.draft.hotspots.linkType', asModel(DevelopmentScene), 'draft.hotspots.linkType', HOTSPOT_LINK_TYPES],
+    ['DevelopmentUnit.availability', asModel(DevelopmentUnit), 'availability', UNIT_AVAILABILITY_STATES],
+    ['DevelopmentUnit.visibility', asModel(DevelopmentUnit), 'visibility', UNIT_VISIBILITIES],
+    ['DevelopmentUnit.priceVisibility', asModel(DevelopmentUnit), 'priceVisibility', PRICE_VISIBILITIES],
+    ['BusinessListing.listingType', asModel(BusinessListing), 'listingType', BUSINESS_LISTING_TYPES],
+    ['BusinessListing.category', asModel(BusinessListing), 'category', BUSINESS_CATEGORIES],
+    ['BusinessListing.priceRange', asModel(BusinessListing), 'priceRange', BUSINESS_PRICE_RANGES],
+    ['BusinessListing.paymentMethods', asModel(BusinessListing), 'paymentMethods', BUSINESS_PAYMENT_METHODS],
   ] as const)('%s', (_name, model, path, list) => {
     expect(enumOf(model, path)).toEqual([...list]);
   });

@@ -1,183 +1,51 @@
 /**
  * Developments feature — shared frontend types.
  *
- * These mirror the backend contract in `backend/src/modules/residences/domain/developments.ts` and
- * the development_* models. Kept as plain, narrow types so components and hooks
- * stay decoupled from transport details.
+ * The value lists and the residence, building and units-summary shapes are the
+ * API contract's (`backend/src/contracts/residence.ts`), re-exported here under
+ * their usual names; the rest are the web app's own views of the API.
  */
+import {
+  DEVELOPMENT_CATEGORIES, DEVELOPMENT_CONSTRUCTION_STATUSES, UNIT_AVAILABILITY_STATES, SPEC_CATEGORIES,
+  NEARBY_KINDS, TRAVEL_MODES, BUILDING_KINDS, ENTRANCE_KINDS, UNIT_FEATURES, UNIT_ORIENTATIONS, UNIT_VIEWS,
+  UNIT_TYPES, BUILDER_SOCIAL_NETWORKS, SCENE_VIEW_DIRECTIONS, UNIT_CURRENCY,
+} from '@/backend/src/contracts/residence';
+import type {
+  DevelopmentCategory, DevelopmentConstructionStatus, UnitAvailability, SpecCategory, NearbyKind, TravelMode,
+  BuildingKind, EntranceKind, UnitFeature, BuilderSocialNetwork, SceneViewDirection, DevelopmentStatus,
+  DevelopmentRole, DevelopmentBuilderDTO, DevelopmentBuildingDTO, DevelopmentContactDTO, DevelopmentDTO,
+  DevelopmentPhotoDTO, DevelopmentStatsDTO, NearbyPlaceDTO, PaymentPlanDTO, ResidenceMilestoneDTO,
+  ResidenceSpecDTO, UnitsSummaryDTO,
+} from '@/backend/src/contracts/residence';
 
-export const DEVELOPMENT_CATEGORIES = [
-  'apartment_building',
-  'residential_towers',
-  'resort',
-  'villa_complex',
-  'gated_community',
-  'mixed_use',
-  'apartment_hotel',
-] as const;
-export type DevelopmentCategory = (typeof DEVELOPMENT_CATEGORIES)[number];
+export {
+  DEVELOPMENT_CATEGORIES, DEVELOPMENT_CONSTRUCTION_STATUSES, UNIT_AVAILABILITY_STATES, SPEC_CATEGORIES,
+  NEARBY_KINDS, TRAVEL_MODES, BUILDING_KINDS, ENTRANCE_KINDS, UNIT_FEATURES, UNIT_ORIENTATIONS, UNIT_VIEWS,
+  UNIT_TYPES, BUILDER_SOCIAL_NETWORKS, SCENE_VIEW_DIRECTIONS, UNIT_CURRENCY,
+};
+export type {
+  DevelopmentCategory, DevelopmentConstructionStatus, UnitAvailability, SpecCategory, NearbyKind, TravelMode,
+  BuildingKind, EntranceKind, UnitFeature, BuilderSocialNetwork, SceneViewDirection, DevelopmentStatus,
+  DevelopmentRole,
+};
 
-export const DEVELOPMENT_CONSTRUCTION_STATUSES = [
-  'planned',
-  'under_construction',
-  'nearing_completion',
-  'completed',
-] as const;
-export type DevelopmentConstructionStatus =
-  (typeof DEVELOPMENT_CONSTRUCTION_STATUSES)[number];
+export type DevelopmentContact = DevelopmentContactDTO;
 
-export type DevelopmentStatus = 'draft' | 'published' | 'archived';
+export type DevelopmentStats = DevelopmentStatsDTO;
 
-export const UNIT_AVAILABILITY_STATES = [
-  'available',
-  'reserved',
-  'sold',
-  'rented',
-  'not_released',
-  'unavailable',
-] as const;
-export type UnitAvailability = (typeof UNIT_AVAILABILITY_STATES)[number];
+export type Development = DevelopmentDTO;
 
-export type DevelopmentRole =
-  | 'owner'
-  | 'manager'
-  | 'sales_manager'
-  | 'sales_agent'
-  | 'editor'
-  | 'viewer';
+export type ResidenceSpec = ResidenceSpecDTO;
 
-export interface DevelopmentContact {
-  name?: string;
-  email?: string;
-  phone?: string;
-}
+export type ResidenceMilestone = ResidenceMilestoneDTO;
 
-export interface DevelopmentStats {
-  buildings: number;
-  units: number;
-  available: number;
-}
+export type PaymentPlan = PaymentPlanDTO;
 
-export interface Development {
-  id: string;
-  ownerId: string;
-  ownerType: 'user' | 'agency';
-  agencyId?: string;
-  name: string;
-  slug: string;
-  description?: string;
-  country: string;
-  city: string;
-  municipality?: string;
-  address?: string;
-  lat?: number;
-  lng?: number;
-  category: DevelopmentCategory;
-  constructionStatus: DevelopmentConstructionStatus;
-  expectedCompletionDate?: string;
-  /** Year a completed residence was built (only set while `completed`). */
-  yearBuilt?: number;
-  amenities: string[];
-  website?: string;
-  contact?: DevelopmentContact;
-  /** Present once the owner has named the builder. */
-  builder?: DevelopmentBuilder;
-  coverImage?: string;
-  /** Lists only: the cover, else the first gallery photo, else the first published explorer picture. */
-  previewImage?: string;
-  /** Lists only: the lowest price a buyer sees on its homes (a linked sale listing's price included), when any is shown. */
-  priceFrom?: number;
-  /** More photos of the residence, in the owner's order (at most 15). */
-  gallery?: DevelopmentPhoto[];
-  /** Whether buyers may send an inquiry about a unit that has no linked listing. */
-  allowUnitInquiries?: boolean;
-  specifications?: ResidenceSpec[];
-  milestones?: ResidenceMilestone[];
-  paymentPlan?: PaymentPlan;
-  nearby?: NearbyPlace[];
-  status: DevelopmentStatus;
-  publishedAt?: string;
-  stats: DevelopmentStats;
-  createdAt: string;
-  updatedAt: string;
-}
+export type NearbyPlace = NearbyPlaceDTO;
 
-/** Residence profile choices — mirror backend config/developments.ts. */
-export const SPEC_CATEGORIES = [
-  'structure', 'facade', 'windows', 'insulation', 'heating', 'cooling', 'ventilation', 'flooring',
-  'kitchen', 'bathrooms', 'doors', 'lifts', 'seismic', 'energy', 'security', 'parking', 'other',
-] as const;
-export type SpecCategory = (typeof SPEC_CATEGORIES)[number];
+export type DevelopmentPhoto = DevelopmentPhotoDTO;
 
-export const NEARBY_KINDS = [
-  'centre', 'school', 'kindergarten', 'university', 'supermarket', 'shopping', 'pharmacy', 'hospital',
-  'park', 'gym', 'restaurant', 'transit', 'beach', 'airport', 'other',
-] as const;
-export type NearbyKind = (typeof NEARBY_KINDS)[number];
-
-export const TRAVEL_MODES = ['walk', 'drive', 'transit'] as const;
-export type TravelMode = (typeof TRAVEL_MODES)[number];
-
-/** One line of the building specification ("Windows: triple-glazed PVC"). */
-export interface ResidenceSpec {
-  category: SpecCategory;
-  text: string;
-}
-
-/** A construction milestone; `date` is an ISO date on the first of its month. */
-export interface ResidenceMilestone {
-  title: string;
-  date: string;
-  done: boolean;
-  note?: string;
-  /** One of the residence's own photos. */
-  photoUrl?: string;
-}
-
-/** Instalments that add up to 100%. */
-export interface PaymentPlan {
-  steps: { label: string; percent: number }[];
-  note?: string;
-}
-
-/** A place nearby and how long it takes to get there. */
-export interface NearbyPlace {
-  kind: NearbyKind;
-  name?: string;
-  minutes: number;
-  mode: TravelMode;
-}
-
-/** A residence gallery photo (public: no storage key). */
-export interface DevelopmentPhoto {
-  url: string;
-  width?: number;
-  height?: number;
-}
-
-/** 'building' has floors; 'zone' (villas of a resort) keeps its homes on one level. Mirrors backend BUILDING_KINDS. */
-export const BUILDING_KINDS = ['building', 'zone'] as const;
-export type BuildingKind = (typeof BUILDING_KINDS)[number];
-
-export interface DevelopmentBuilding {
-  id: string;
-  developmentId: string;
-  name: string;
-  code?: string;
-  slug: string;
-  /** Missing on records saved before zones existed: a building. */
-  kind?: BuildingKind;
-  description?: string;
-  totalFloors?: number;
-  basementLevels?: number;
-  order: number;
-  /** Public availability summary (visible units only); `withTour` counts units with a 360° tour. */
-  stats?: { units: number; available: number; withTour?: number };
-}
-
-/** What kind of door an entrance is (same list as the server). */
-export const ENTRANCE_KINDS = ['main', 'side', 'garage', 'service'] as const;
-export type EntranceKind = (typeof ENTRANCE_KINDS)[number];
+export type DevelopmentBuilding = DevelopmentBuildingDTO;
 
 /** A building's entrance: on the dashboard and, with `stats`, for buyers. */
 export interface DevelopmentEntrance {
@@ -264,30 +132,6 @@ export interface DevelopmentUnit {
   updatedAt?: string;
 }
 
-/** Apartment feature flags buyers filter on — mirrors backend UNIT_FEATURES. */
-export const UNIT_FEATURES = [
-  'big_terrace',
-  'duplex',
-  'penthouse',
-  'studio',
-  'garden',
-  'corner',
-  'furnished',
-  'parking',
-  'storage',
-  'sea_view',
-  'two_sided',
-  'smart_home',
-] as const;
-export type UnitFeature = (typeof UNIT_FEATURES)[number];
-
-/** Fixed unit choices — mirror backend config/developments.ts (shared with listings). */
-export const UNIT_ORIENTATIONS = ['north', 'northEast', 'east', 'southEast', 'south', 'southWest', 'west', 'northWest'] as const;
-export const UNIT_VIEWS = ['sea', 'mountain', 'city', 'park', 'garden', 'street', 'courtyard', 'panoramic', 'lake', 'river'] as const;
-export const UNIT_TYPES = ['apartment', 'studio', 'duplex', 'penthouse', 'townhouse', 'villa', 'office', 'retail', 'commercial', 'parking', 'storage'] as const;
-/** Every residence price is in euros. */
-export const UNIT_CURRENCY = 'EUR';
-
 /** Unit fields read from one of the owner's listings ("Fill from a listing"). */
 export interface UnitPrefill {
   listing: { id: string; title: string; imageUrl?: string; listingType: 'sale' | 'rent' };
@@ -332,38 +176,10 @@ export interface CreateDevelopmentPayload {
   agencyId?: string;
 }
 
-export const BUILDER_SOCIAL_NETWORKS = ['facebook', 'instagram', 'linkedin', 'youtube'] as const;
-export type BuilderSocialNetwork = (typeof BUILDER_SOCIAL_NETWORKS)[number];
 /** Each network's brand name, the same in every language. */
 export const BUILDER_SOCIAL_LABELS: Record<BuilderSocialNetwork, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube' };
 
-/** The company building the residence, shown to buyers on the residence page. */
-export interface DevelopmentBuilder {
-  name: string;
-  tagline?: string;
-  about?: string;
-  foundedYear?: number;
-  completedProjects?: number;
-  licenseNumber?: string;
-  website?: string;
-  email?: string;
-  phone?: string;
-  address?: string;
-  socials?: Partial<Record<BuilderSocialNetwork, string>>;
-  logo?: { url: string };
-  banner?: { url: string };
-  /**
-   * Public only: 'business' when the builder is linked to its Business Directory company (its details shown),
-   * 'agency' when no builder was named and the publishing agency stands in (from its agency page).
-   */
-  source?: 'agency' | 'business';
-  /** With `source: 'agency'`: the agency's own page. */
-  agencySlug?: string;
-  /** With `source: 'business'`: the company's Business Directory page. */
-  businessSlug?: string;
-  /** Dashboard only: the linked Business Directory listing (encoded id). */
-  businessListingId?: string;
-}
+export type DevelopmentBuilder = DevelopmentBuilderDTO;
 
 /** The company behind a residence, on its own page: its profile and its other residences on the platform. */
 export interface PublicDeveloper {
@@ -506,13 +322,7 @@ export interface UnitCompanion {
   unit: PublicUnit;
 }
 
-export interface UnitsSummary {
-  total: number;
-  available: number;
-  priceMin: number | null;
-  priceMax: number | null;
-  currency: string;
-}
+export type UnitsSummary = UnitsSummaryDTO;
 
 /** A marketing listing attached to a unit, as shown on the unit detail page. */
 export interface LinkedListing {
@@ -709,16 +519,6 @@ export type PriceVisibility = 'public' | 'on_request';
 /** Which input decided a unit's effective availability. */
 export type AvailabilitySource = 'unit' | 'listing';
 
-export const SCENE_VIEW_DIRECTIONS = [
-  'front',
-  'back',
-  'left',
-  'right',
-  'aerial',
-  'courtyard',
-  'custom',
-] as const;
-export type SceneViewDirection = (typeof SCENE_VIEW_DIRECTIONS)[number];
 /** Matches backend SCENE_VIEW_KEY_PATTERN. */
 export const SCENE_VIEW_KEY_PATTERN = /^[a-z0-9][a-z0-9-]{0,39}$/;
 export const MAX_HOTSPOTS_PER_SCENE = 2000;

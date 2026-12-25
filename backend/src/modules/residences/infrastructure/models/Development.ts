@@ -14,6 +14,7 @@ import {
   SPEC_CATEGORIES,
   TRAVEL_MODES,
 } from '../../domain/developments';
+import { BUILDER_SOCIAL_NETWORKS, type BuilderSocialNetwork } from '../../../../contracts/residence';
 
 /**
  * A development / residence: the root of the
@@ -44,8 +45,8 @@ export interface IDevelopmentImage {
   publicId?: string;
 }
 
-export const BUILDER_SOCIAL_NETWORKS = ['facebook', 'instagram', 'linkedin', 'youtube'] as const;
-export type BuilderSocialNetwork = (typeof BUILDER_SOCIAL_NETWORKS)[number];
+export { BUILDER_SOCIAL_NETWORKS };
+export type { BuilderSocialNetwork };
 
 /**
  * The company building the residence, shown to buyers on the residence page.

@@ -27,24 +27,12 @@ import {
 } from './_og-utils';
 import { ROBOTS_INDEX, ROBOTS_NOINDEX, buildHead, pageUrl, plainText, renderPage, truncate } from '../scripts/lib/page-shell.mjs';
 import { businessIdFromSlug } from '../src/shared/utils/slug';
+import type { BusinessListingDTO } from '../backend/src/contracts/business';
 
-export interface BusinessData {
-  id?: string;
-  name?: string;
-  listingType?: string;
-  category?: string;
-  customCategory?: string;
-  description?: string;
-  services?: string[];
-  address?: string;
-  city?: string;
-  country?: string;
-  contactPhone?: string;
-  website?: string;
-  logoUrl?: string;
-  bannerUrl?: string;
-  updatedAt?: string;
-}
+/** What the page reads from `GET /api/business-listings/:id`; any field may be missing. */
+export type BusinessData = Partial<Pick<BusinessListingDTO,
+  | 'id' | 'name' | 'listingType' | 'category' | 'customCategory' | 'description' | 'services' | 'address'
+  | 'city' | 'country' | 'contactPhone' | 'website' | 'logoUrl' | 'bannerUrl' | 'updatedAt'>>;
 
 /** Bump when the card's look changes, so feeds that cache by URL fetch the new one. */
 export const CARD_DESIGN = 'g3';
