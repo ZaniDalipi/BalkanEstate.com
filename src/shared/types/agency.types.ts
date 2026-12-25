@@ -22,6 +22,15 @@ export interface Agency extends AgencyProfileDTO {
   ownerId?: string | { _id: string; name: string; email: string; role?: string };
   admins?: string[];
   invitationCode?: string;
+  subscription?: {
+    status: 'active' | 'trial' | 'expired' | 'canceled';
+    startDate?: string;
+    expiresAt?: string;
+    amount?: number;
+    currency?: string;
+    autoRenew?: boolean;
+    listingsLimit?: number;
+  };
   agentCoupons?: {
     coupons: Array<{
       code: string;

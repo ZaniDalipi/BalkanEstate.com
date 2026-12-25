@@ -71,6 +71,7 @@ export interface FloorplanLevel {
 export type PropertyImage = PropertyImageDTO;
 
 export interface Seller {
+  id?: string;
   type: 'agent' | 'private';
   name: string;
   avatarUrl?: string;

@@ -8,6 +8,7 @@ import { MunicipalityData } from './location.types';
 import { Agency } from './agency.types';
 
 export type AppView =
+  | 'home'
   | 'search'
   | 'explore-cities'
   | 'city-dashboard'
@@ -16,6 +17,9 @@ export type AppView =
   | 'inbox'
   | 'account'
   | 'create-listing'
+  | 'create-rental'
+  | 'rentals'
+  | 'villas'
   | 'my-listings'
   | 'agents'
   | 'agencies'
@@ -40,7 +44,10 @@ export type AppView =
   | 'createAgencyConfirm'
   | 'guides'
   | 'about'
+  | 'business-directory'
   | 'blog'
+  | 'developments'
+  | 'development-dashboard'
   | 'market'
   | 'not-found';
 
@@ -77,7 +84,8 @@ export interface PendingSubscription {
   planPrice: number;
   planInterval: 'month' | 'year';
   discountPercent?: number;
-  modalType: 'buyer' | 'seller';
+  /** Which tab of the plans window to open. */
+  modalType: 'buyer' | 'seller' | 'listing' | 'agency';
 }
 
 export interface ActiveDiscount {

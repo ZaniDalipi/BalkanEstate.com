@@ -21,19 +21,22 @@ export interface PromotionCoupons {
   monthly: number;           // Monthly allocation (0, 3, 5)
   available: number;         // Currently available total
   used: number;              // Used this month
-  featured: number;          // Featured coupons available
-  highlighted: number;       // Highlighted coupons available
-  premium: number;           // Premium placement coupons available
-  featuredDuration: number;  // Days per featured coupon (7 or 14)
-  highlightedDuration: number; // Days per highlighted coupon (7 or 14)
-  premiumDuration: number;   // Days per premium coupon (7 or 14)
+  featured?: number;          // Featured coupons available
+  highlighted?: number;       // Highlighted coupons available
+  premium?: number;           // Premium placement coupons available
+  featuredDuration?: number;  // Days per featured coupon (7 or 14)
+  highlightedDuration?: number; // Days per highlighted coupon (7 or 14)
+  premiumDuration?: number;   // Days per premium coupon (7 or 14)
+  /** Coupons carried over from last month. */
+  rollover?: number;
   lastRefresh?: Date | string;
 }
 
 export interface UserSubscription {
   tier: SubscriptionTier;
   status: SubscriptionStatus;
-  plan?: SubscriptionPlan;
+  /** A SubscriptionPlan, or an older plan name the API may still send. */
+  plan?: string;
   productId?: string;
 
   // Listing management
@@ -114,7 +117,8 @@ export interface User {
   lng?: number;
   agencyName?: string;
   agentId?: string;
-  agencyId?: string;
+  /** null right after leaving an agency. */
+  agencyId?: string | null;
   licenseNumber?: string;
   licenseVerified?: boolean;
   /** ISO date, as the API sends it. */
@@ -136,6 +140,12 @@ export interface User {
   subscriptionAutoRenewing?: boolean;
   subscriptionCurrency?: string;
   marketStats?: MarketStats;
+  // Agent-related fields (populated when user is an agent)
+  languages?: string[];
+  specializations?: string[];
+  serviceAreas?: string[];
+  yearsOfExperience?: number;
+  isEnterpriseTier?: boolean;
   // Dual-Role System fields
   availableRoles?: UserRole[];
   activeRole?: UserRole;
