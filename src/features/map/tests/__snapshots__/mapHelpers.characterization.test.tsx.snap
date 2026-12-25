@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MapEvents (characterization) > the first bounds once sized, the resize checks, the events and cleanup 1`] = `
+[
+  "invalidate@50",
+  "invalidate@100",
+  "invalidate@400",
+  "move BOUNDS CENTER 12@400",
+  "invalidate@1000",
+  "invalidate@1000",
+  "invalidate@1050",
+  "move BOUNDS CENTER 12@1050",
+  "invalidate@1200",
+  "move BOUNDS CENTER 12@1200",
+]
+`;
