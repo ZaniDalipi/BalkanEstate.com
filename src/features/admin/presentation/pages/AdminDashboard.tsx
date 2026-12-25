@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/src/app/providers/AppContext';
 import { useParams } from 'react-router-dom';
@@ -6,6 +6,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import AdminLayout from '../components/AdminLayout';
 import type { AdminView } from '../../domain/adminView';
+import { adminAccess } from '../../domain/adminAccess';
 import DiscountCodeManager from '../components/DiscountCodeManager';
 import PromotionCouponManager from '../components/PromotionCouponManager';
 import PromotionPlansManager from '../components/PromotionPlansManager';
@@ -101,8 +102,6 @@ const adminViewToUrl: Record<AdminView, string> = {
 const AdminDashboard: React.FC = () => {
   const { t } = useTranslation(['admin']);
   const { state } = useAppContext();
-  const [isAuthorized, setIsAuthorized] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   // The section is the URL's: /admin/:section
   const { section: urlSection } = useParams();
@@ -112,32 +111,12 @@ const AdminDashboard: React.FC = () => {
     navigate(paths.admin(adminViewToUrl[section] as AdminSection));
   }, []);
 
-  // Check if user has admin access
-  useEffect(() => {
-    const checkAdminAccess = async () => {
-      const token = tokenService.getAccessToken();
-      if (!token) {
-        setError(t('admin:errors.notAuthenticated', 'Not authenticated'));
-        return;
-      }
-
-      // Wait for user data to load before checking role
-      if (!state.currentUser) {
-        return; // Will re-run when currentUser is loaded
-      }
-
-      // Check if user has admin role
-      if (state.currentUser.role !== 'admin' && state.currentUser.role !== 'super_admin') {
-        setError(t('admin:errors.adminAccessRequired', 'Admin access required'));
-        return;
-      }
-
-      // User is admin, authorize without extra API call
-      setIsAuthorized(true);
-    };
-
-    checkAdminAccess();
-  }, [state.currentUser, t]);
+  // Who may open the panel follows the session: the token, then the loaded user's role.
+  const access = adminAccess(Boolean(tokenService.getAccessToken()), state.currentUser);
+  const isAuthorized = access === 'authorized';
+  const error = access === 'notAuthenticated'
+    ? t('admin:errors.notAuthenticated', 'Not authenticated')
+    : access === 'adminAccessRequired' ? t('admin:errors.adminAccessRequired', 'Admin access required') : null;
 
   // Redirect to home if not authenticated
   if (!state.isAuthenticated) {
