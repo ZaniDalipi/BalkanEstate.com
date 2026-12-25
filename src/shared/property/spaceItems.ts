@@ -8,8 +8,11 @@
  * "Terrace 2", … in the reader's own language.
  */
 
-export const SPACE_ITEM_KINDS = ['balcony', 'terrace', 'basement', 'parking'] as const;
-export type SpaceItemKind = (typeof SPACE_ITEM_KINDS)[number];
+import { SPACE_ITEM_KINDS, type SpaceItemKind } from '@/backend/src/contracts/property';
+
+// The kinds are the API contract's list.
+export { SPACE_ITEM_KINDS };
+export type { SpaceItemKind };
 
 export interface SpaceItem {
   kind: SpaceItemKind;

@@ -36,6 +36,7 @@ import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../backend/src/s
 import type { ArticleAuthorDTO, ArticleDetailDTO } from '../backend/src/contracts/content';
 import type { AgentAgencyDTO, AgentDTO, AgentUserDTO } from '../backend/src/contracts/agent';
 import type { AgencyProfileDTO } from '../backend/src/contracts/agency';
+import type { PropertyCoreDTO, PropertyImageDTO, PropertySellerDTO } from '../backend/src/contracts/property';
 import {
   SITE_URL,
   SITE_NAME,
@@ -398,41 +399,20 @@ export function contentImage(url: string | undefined, width = 800): string | nul
 
 // ─── Property listing ─────────────────────────────────────────────────────────
 
-export interface PropertyData {
-  _id?: string;
-  id?: string;
-  title?: string;
-  address?: string;
-  city?: string;
-  country?: string;
-  price?: number;
-  beds?: number;
-  baths?: number;
-  sqft?: number;
-  livingRooms?: number;
-  yearBuilt?: number;
-  floorNumber?: number;
-  totalFloors?: number;
-  parking?: number;
-  propertyType?: string;
-  description?: string;
-  imageUrl?: string;
-  images?: Array<{ url: string; tag?: string }>;
-  listingType?: string;
-  rentPeriod?: string;
-  isNegotiable?: boolean;
-  status?: string;
-  source?: string;
-  sourceUrl?: string;
-  createdAt?: string;
-  updatedAt?: string;
-  lastRenewed?: string;
+/** The parts of the API's listing (its contract) the page uses; any may be missing. */
+export type PropertyData = Pick<PropertyCoreDTO,
+  | '_id' | 'id' | 'title' | 'address' | 'city' | 'country' | 'price' | 'beds' | 'baths' | 'sqft'
+  | 'livingRooms' | 'yearBuilt' | 'floorNumber' | 'totalFloors' | 'parking' | 'propertyType' | 'description'
+  | 'imageUrl' | 'listingType' | 'rentPeriod' | 'isNegotiable' | 'status' | 'source' | 'sourceUrl'
+  | 'createdAt' | 'updatedAt' | 'lastRenewed' | 'specialFeatures' | 'hasVirtualTour360' | 'floorPlanUrl'
+> & {
+  /** Only the photo's address is needed; its tag is read only when present. */
+  images?: Array<Pick<PropertyImageDTO, 'url'> & Partial<Pick<PropertyImageDTO, 'tag'>>>;
+  /** Read defensively: whatever the stored listing holds. */
   amenities?: unknown;
-  specialFeatures?: string[];
-  hasVirtualTour360?: boolean;
-  floorPlanUrl?: string;
-  sellerId?: { name?: string; agencyName?: string; role?: string } | string;
-}
+  /** Populated as an object; only an id when it was not. */
+  sellerId?: Pick<PropertySellerDTO, 'name' | 'agencyName' | 'role'> | string;
+};
 
 /**
  * Get the best available property image.

@@ -13,10 +13,11 @@
  * bounds are stated once.
  */
 
-/** Whether the building exists today, or is still going up. */
-export type ConstructionStatus = 'ready' | 'under-construction';
+import { CONSTRUCTION_STATUSES, type ConstructionStatus } from '@/backend/src/contracts/property';
 
-export const CONSTRUCTION_STATUSES = ['ready', 'under-construction'] as const;
+/** Whether the building exists today, or is still going up (the API contract's list). */
+export { CONSTRUCTION_STATUSES };
+export type { ConstructionStatus };
 
 /**
  * The window a completion year may fall in.

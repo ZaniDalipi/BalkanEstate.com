@@ -1,3 +1,4 @@
+import { PARKING_TYPES, type ParkingType } from '../../contracts/property';
 import { PROPERTY_TYPES, type PropertyType } from './propertyTypes';
 
 /**
@@ -46,8 +47,9 @@ export const TYPE_ATTRIBUTES = [
 
 export type TypeAttribute = (typeof TYPE_ATTRIBUTES)[number];
 
-export const PARKING_TYPES = ['garage', 'underground', 'covered', 'outdoor'] as const;
-export type ParkingType = (typeof PARKING_TYPES)[number];
+// The parking kinds are the API contract's, shared with the web app.
+export { PARKING_TYPES };
+export type { ParkingType };
 
 export const isParkingType = (value: unknown): value is ParkingType =>
   typeof value === 'string' && (PARKING_TYPES as readonly string[]).includes(value);

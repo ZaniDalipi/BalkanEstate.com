@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { buildOgHtml, buildPropertyPage, isCrawler } from '@/functions/_og-utils';
+import { buildOgHtml, buildPropertyPage, isCrawler, type PropertyData } from '@/functions/_og-utils';
 import { renderPage, buildHead, pageUrl } from '@/scripts/lib/page-shell.mjs';
 import { canonicalFor, stripLanguage } from '@/src/shared/components/seo/SEO';
 
@@ -28,7 +28,7 @@ const listing = {
   status: 'active',
   description: 'Bright two-bedroom flat.\n\nFive minutes from the beach.',
   images: [{ url: 'https://res.cloudinary.com/dh8tbq8wy/image/upload/v1/p/1.jpg' }],
-};
+} satisfies PropertyData;
 
 describe('server-rendered listing page', () => {
   const html = buildOgHtml(listing, listing.id, 'en');

@@ -1,22 +1,11 @@
-import type { ListingType, Property, Seller } from '@/src/shared/types';
+import type { ListingType, Property } from '@/src/shared/types';
+import type { PropertySellerDTO } from '@/backend/src/contracts/property';
 
 /** A date as the API sends it: an ISO string (or, from older code paths, epoch ms). */
 export type DateLike = string | number | Date;
 
-/** The seller as the API populates it on a listing (`sellerId` is the populated user). */
-export interface PropertySellerRecord {
-  id?: string;
-  _id?: string;
-  name?: string;
-  phone?: string;
-  avatarUrl?: string;
-  avatarOptions?: Seller['avatarOptions'];
-  gender?: Seller['gender'];
-  agencyName?: string;
-  agencyLogo?: string;
-  agencyId?: string;
-  agentId?: string;
-}
+/** The seller as the API populates it on a listing (`sellerId` is the populated user): the API contract's. */
+export type PropertySellerRecord = PropertySellerDTO;
 
 type RecordDates = 'soldAt' | 'rentedAt' | 'rentedUntil' | 'createdAt' | 'lastRenewed' | 'availableFrom'
   | 'promotionStartDate' | 'promotionEndDate' | 'sourceFetchedAt' | 'priceReducedAt';

@@ -1,24 +1,14 @@
 /**
  * The property types a listing may be filed under.
  *
- * This is the backend's single source of truth: the Mongoose enum on
- * `Property.propertyType`, and every controller that validates a client-supplied
- * type, read from here. It mirrors `PROPERTY_TYPES` in
- * `src/shared/types/property.types.ts` on the frontend — the two lists are the
- * same contract seen from either side of the API.
+ * The list is the API contract's (`contracts/property.ts`), shared with the web
+ * app. The Mongoose enum on `Property.propertyType`, and every controller that
+ * validates a client-supplied type, read it from here.
  */
-export const PROPERTY_TYPES = [
-  'house',
-  'apartment',
-  'villa',
-  'luxury-villa',
-  'commercial',
-  'parking',
-  'land',
-  'other',
-] as const;
+import { PROPERTY_TYPES, type PropertyType } from '../../contracts/property';
 
-export type PropertyType = (typeof PROPERTY_TYPES)[number];
+export { PROPERTY_TYPES };
+export type { PropertyType };
 
 export const isPropertyType = (value: unknown): value is PropertyType =>
   typeof value === 'string' && (PROPERTY_TYPES as readonly string[]).includes(value);

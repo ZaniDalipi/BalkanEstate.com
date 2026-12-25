@@ -1,37 +1,14 @@
 /**
  * The room/area tags a listing photo may carry.
  *
- * This is the backend's single source of truth: the Mongoose enum on
- * `Property.images[].tag` and the AI image-tagging schema (modules/ai) read from here.
- * It mirrors `PROPERTY_IMAGE_TAGS` in `src/shared/types/property.types.ts` on
- * the frontend — the two lists are the same contract seen from either side of
- * the API.
+ * The list is the API contract's (`contracts/property.ts`), shared with the web
+ * app. The Mongoose enum on `Property.images[].tag` and the AI image-tagging
+ * schema (modules/ai) read it from here.
  */
-export const PROPERTY_IMAGE_TAGS = [
-  'exterior',
-  'living_room',
-  'kitchen',
-  'dining_room',
-  'bedroom',
-  'kids_room',
-  'bathroom',
-  'wc',
-  'hallway',
-  'office',
-  'laundry',
-  'storage',
-  'balcony',
-  'terrace',
-  'garden',
-  'pool',
-  'garage',
-  'basement',
-  'attic',
-  'view',
-  'other',
-] as const;
+import { PROPERTY_IMAGE_TAGS, type PropertyImageTag } from '../../contracts/property';
 
-export type PropertyImageTag = (typeof PROPERTY_IMAGE_TAGS)[number];
+export { PROPERTY_IMAGE_TAGS };
+export type { PropertyImageTag };
 
 /** True for one of the known photo tags (anything else from the database is not passed on to visitors). */
 export const isPropertyImageTag = (value: unknown): value is PropertyImageTag =>

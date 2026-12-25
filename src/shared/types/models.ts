@@ -1,6 +1,10 @@
 import type { SpaceItem } from '../property/spaceItems';
 import type { TestimonialDTO } from '@/backend/src/contracts/agent';
 import type { AgencyProfileDTO } from '@/backend/src/contracts/agency';
+import type {
+  Condition, Energy, Facing, FloorplanSpotDTO, Furnishing, Heating, ListingType, PropertyImageDTO,
+  PropertyStatus, RentPeriod, View,
+} from '@/backend/src/contracts/property';
 import type { ParkingType } from '../property/typeAttributes';
 /**
  * @deprecated Import from '@/src/shared/types' instead for better code organization.
@@ -30,9 +34,8 @@ export enum UserRole {
     SUPER_ADMIN = 'super_admin',
 }
 
-export type PropertyStatus = 'active' | 'pending' | 'sold' | 'rented' | 'draft';
-export type ListingType = 'sale' | 'rent';
-export type RentPeriod = 'monthly' | 'weekly' | 'daily';
+// The listing's stored values are the API contract's.
+export type { PropertyStatus, ListingType, RentPeriod };
 
 export type { PropertyImageTag } from './property.types';
 export { initialFilters } from './property.types';
@@ -249,13 +252,7 @@ export interface Agency extends AgencyProfileDTO {
  * faced. x/y are percentages of the floor plan image (0–100, origin top-left);
  * angle is degrees clockwise from "up" on the plan (0–359).
  */
-export interface FloorplanSpot {
-    x: number;
-    y: number;
-    angle: number;
-    /** Index into the listing's floor plans (0 = first floor plan). */
-    floor?: number;
-}
+export type FloorplanSpot = FloorplanSpotDTO;
 
 /** One floor's plan (Floor 1, Floor 2, Attic…). */
 export interface FloorplanLevel {
@@ -263,19 +260,15 @@ export interface FloorplanLevel {
     label?: string;
 }
 
-export interface PropertyImage {
-    url: string;
-    tag: PropertyImageTag;
-    /** Camera position on the floor plan, when the seller marked it. */
-    floorplanSpot?: FloorplanSpot;
-}
+export type PropertyImage = PropertyImageDTO;
 
-export type FurnishingStatus = 'any' | 'furnished' | 'semi-furnished' | 'unfurnished';
-export type HeatingType = 'any' | 'central' | 'electric' | 'gas' | 'oil' | 'heat-pump' | 'solar' | 'wood' | 'none';
-export type PropertyCondition = 'any' | 'new' | 'excellent' | 'good' | 'fair' | 'needs-renovation';
-export type ViewType = 'any' | 'sea' | 'mountain' | 'city' | 'park' | 'garden' | 'street';
-export type EnergyRating = 'any' | 'A+' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
-export type Orientation = 'any' | 'north' | 'south' | 'east' | 'west' | 'northEast' | 'northWest' | 'southEast' | 'southWest';
+// The stored values (the API contract's) plus 'any' for "no preference".
+export type FurnishingStatus = 'any' | Furnishing;
+export type HeatingType = 'any' | Heating;
+export type PropertyCondition = 'any' | Condition;
+export type ViewType = 'any' | View;
+export type EnergyRating = 'any' | Energy;
+export type Orientation = 'any' | Facing;
 
 export interface VisitAvailability {
     enabled: boolean;

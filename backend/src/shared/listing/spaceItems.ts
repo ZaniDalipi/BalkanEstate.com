@@ -7,11 +7,12 @@
  * derived from them here so the two can never disagree.
  *
  * Mirrors `src/shared/property/spaceItems.ts` and the client's
- * `validateSpaceItem`; the backend compiles from its own rootDir.
+ * `validateSpaceItem`. The kinds are the API contract's, shared with the web app.
  */
+import { SPACE_ITEM_KINDS, type SpaceItemKind } from '../../contracts/property';
 
-export const SPACE_ITEM_KINDS = ['balcony', 'terrace', 'basement', 'parking'] as const;
-export type SpaceItemKind = (typeof SPACE_ITEM_KINDS)[number];
+export { SPACE_ITEM_KINDS };
+export type { SpaceItemKind };
 
 export interface SpaceItem {
   kind: SpaceItemKind;

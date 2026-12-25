@@ -10,37 +10,29 @@ import { UserRole } from './user.types';
 export type { ConstructionStatus } from '@/shared/property/construction';
 import type { ConstructionStatus } from '@/shared/property/construction';
 
-export type PropertyStatus = 'active' | 'pending' | 'sold' | 'rented' | 'draft';
-export type ListingType = 'sale' | 'rent';
-export type RentPeriod = 'monthly' | 'weekly' | 'daily';
+import {
+  PROPERTY_IMAGE_TAGS, PROPERTY_TYPES,
+  type Condition, type Energy, type Facing, type Furnishing, type Heating, type View,
+  type FloorplanSpotDTO, type PropertyImageDTO, type PropertyImageTag, type PropertyType, type PromotionTier,
+  type PropertyStatus, type ListingType, type RentPeriod,
+} from '@/backend/src/contracts/property';
+
+// The listing's stored values are the API contract's (shared with the API and the functions).
+export type { PropertyStatus, ListingType, RentPeriod };
 /**
  * The room/area tags a listing photo may carry, in the order the tag picker
  * shows them. Mirrors `PROPERTY_IMAGE_TAGS` in
  * `backend/src/shared/listing/propertyImageTags.ts` (the Mongoose enum).
  */
-export const PROPERTY_IMAGE_TAGS = [
-  'exterior', 'living_room', 'kitchen', 'dining_room', 'bedroom', 'kids_room',
-  'bathroom', 'wc', 'hallway', 'office', 'laundry', 'storage', 'balcony',
-  'terrace', 'garden', 'pool', 'garage', 'basement', 'attic', 'view', 'other',
-] as const;
-export type PropertyImageTag = (typeof PROPERTY_IMAGE_TAGS)[number];
+export { PROPERTY_IMAGE_TAGS };
+export type { PropertyImageTag };
 /**
  * Every property type a listing may be filed under, in the order pickers show
  * them. Declared as a tuple so the union below can never drift from the list
  * the UI, the filters and the backend enum are built from.
  */
-export const PROPERTY_TYPES = [
-  'house',
-  'apartment',
-  'villa',
-  'luxury-villa',
-  'commercial',
-  'parking',
-  'land',
-  'other',
-] as const;
-
-export type PropertyType = (typeof PROPERTY_TYPES)[number];
+export { PROPERTY_TYPES };
+export type { PropertyType };
 
 /** The same list plus the wildcard search filters use for "no preference". */
 export const PROPERTY_TYPE_FILTERS = ['any', ...PROPERTY_TYPES] as const;
@@ -53,26 +45,21 @@ export const isPropertyType = (value: unknown): value is PropertyType =>
 
 export const isPropertyTypeFilter = (value: unknown): value is PropertyTypeFilter =>
   typeof value === 'string' && (PROPERTY_TYPE_FILTERS as readonly string[]).includes(value);
-export type FurnishingStatus = 'any' | 'furnished' | 'semi-furnished' | 'unfurnished';
-export type HeatingType = 'any' | 'central' | 'electric' | 'gas' | 'oil' | 'heat-pump' | 'solar' | 'wood' | 'none';
-export type PropertyCondition = 'any' | 'new' | 'excellent' | 'good' | 'fair' | 'needs-renovation';
-export type ViewType = 'any' | 'sea' | 'mountain' | 'city' | 'park' | 'garden' | 'street';
-export type EnergyRating = 'any' | 'A+' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
-export type Orientation = 'any' | 'north' | 'south' | 'east' | 'west' | 'northEast' | 'northWest' | 'southEast' | 'southWest';
-export type PropertyPromotionTier = 'standard' | 'featured' | 'highlight' | 'premium';
+// The stored values (the API contract's) plus 'any', which the filters use for "no preference".
+export type FurnishingStatus = 'any' | Furnishing;
+export type HeatingType = 'any' | Heating;
+export type PropertyCondition = 'any' | Condition;
+export type ViewType = 'any' | View;
+export type EnergyRating = 'any' | Energy;
+export type Orientation = 'any' | Facing;
+export type PropertyPromotionTier = PromotionTier;
 
 /**
  * Where on the floor plan a photo was taken from, and which way the camera
  * faced. x/y are percentages of the floor plan image (0–100, origin top-left);
  * angle is degrees clockwise from "up" on the plan (0–359).
  */
-export interface FloorplanSpot {
-  x: number;
-  y: number;
-  angle: number;
-  /** Index into the listing's floor plans (0 = first floor plan). */
-  floor?: number;
-}
+export type FloorplanSpot = FloorplanSpotDTO;
 
 /** One floor's plan (Floor 1, Floor 2, Attic…). */
 export interface FloorplanLevel {
@@ -80,12 +67,8 @@ export interface FloorplanLevel {
   label?: string;
 }
 
-export interface PropertyImage {
-  url: string;
-  tag: PropertyImageTag;
-  /** Camera position on the floor plan, when the seller marked it. */
-  floorplanSpot?: FloorplanSpot;
-}
+/** A listing photo: its room tag and, when the seller marked it, where it was taken on the plan. */
+export type PropertyImage = PropertyImageDTO;
 
 export interface Seller {
   type: 'agent' | 'private';

@@ -19,6 +19,10 @@ import {
 } from '../../domain/constructionStatus';
 import { registerListingDevelopmentCleanup } from '../listingDevelopmentCleanup';
 import { registerSurroundingsWarmup } from '../surroundingsWarmup';
+import {
+  ENERGY_RATINGS, FURNISHINGS, GENERATED_VIDEO_FORMATS, HEATING_TYPES, LISTING_ROLES, LISTING_TYPES, ORIENTATIONS,
+  PROMOTION_TIERS, PROPERTY_CONDITIONS, PROPERTY_STATUSES, RENT_PERIODS, VIEW_TYPES,
+} from '../../../../contracts/property';
 
 /**
  * Where on the floor plan a photo was taken, and which way the camera faced.
@@ -324,7 +328,7 @@ const PropertySchema: Schema = new Schema(
     },
     createdAsRole: {
       type: String,
-      enum: ['private_seller', 'agent', 'external'],
+      enum: [...LISTING_ROLES],
       required: true,
       default: 'private_seller',
       index: true, // Index for filtering by role
@@ -353,7 +357,7 @@ const PropertySchema: Schema = new Schema(
     },
     listingType: {
       type: String,
-      enum: ['sale', 'rent'],
+      enum: [...LISTING_TYPES],
       default: 'sale',
       required: true,
       index: true,
@@ -366,7 +370,7 @@ const PropertySchema: Schema = new Schema(
     },
     status: {
       type: String,
-      enum: ['active', 'pending', 'sold', 'rented', 'draft'],
+      enum: [...PROPERTY_STATUSES],
       default: 'active',
       index: true,
     },
@@ -547,7 +551,7 @@ const PropertySchema: Schema = new Schema(
     // can be wrong.
     constructionStatus: {
       type: String,
-      enum: CONSTRUCTION_STATUSES,
+      enum: [...CONSTRUCTION_STATUSES],
       default: 'ready',
       index: true,
     },
@@ -593,7 +597,7 @@ const PropertySchema: Schema = new Schema(
     },
     generatedVideoFormat: {
       type: String,
-      enum: ['vertical', 'horizontal', 'square'],
+      enum: [...GENERATED_VIDEO_FORMATS],
     },
     generatedVideoDuration: {
       type: Number,
@@ -681,7 +685,7 @@ const PropertySchema: Schema = new Schema(
     },
     promotionTier: {
       type: String,
-      enum: ['standard', 'featured', 'highlight', 'premium'],
+      enum: [...PROMOTION_TIERS],
       index: true,
     },
     promotionStartDate: {
@@ -742,38 +746,38 @@ const PropertySchema: Schema = new Schema(
     // Advanced property features
     furnishing: {
       type: String,
-      enum: ['furnished', 'semi-furnished', 'unfurnished'],
+      enum: [...FURNISHINGS],
       index: true,
     },
     heatingType: {
       type: String,
-      enum: ['central', 'electric', 'gas', 'oil', 'heat-pump', 'solar', 'wood', 'none'],
+      enum: [...HEATING_TYPES],
       index: true,
     },
     condition: {
       type: String,
-      enum: ['new', 'excellent', 'good', 'fair', 'needs-renovation'],
+      enum: [...PROPERTY_CONDITIONS],
       index: true,
     },
     viewType: {
       type: String,
-      enum: ['sea', 'mountain', 'city', 'park', 'garden', 'street'],
+      enum: [...VIEW_TYPES],
       index: true,
     },
     energyRating: {
       type: String,
-      enum: ['A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G'],
+      enum: [...ENERGY_RATINGS],
       index: true,
     },
     // Building orientation (compass direction the property faces)
     orientation: {
       type: String,
-      enum: ['north', 'south', 'east', 'west', 'northEast', 'northWest', 'southEast', 'southWest'],
+      enum: [...ORIENTATIONS],
     },
     // Rental-specific fields
     rentPeriod: {
       type: String,
-      enum: ['monthly', 'weekly', 'daily'],
+      enum: [...RENT_PERIODS],
       default: 'monthly',
     },
     securityDeposit: {

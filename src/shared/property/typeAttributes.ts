@@ -1,4 +1,5 @@
 import { PROPERTY_TYPES, type PropertyType } from '@/shared/types/property.types';
+import { PARKING_TYPES, type ParkingType } from '@/backend/src/contracts/property';
 
 /**
  * What each kind of listing is actually described by.
@@ -101,9 +102,9 @@ export const SPACE_AREA_ATTRIBUTES: ReadonlySet<TypeAttribute> = new Set([
 export const isAreaAttribute = (attribute: TypeAttribute): boolean =>
   MEASURED_ATTRIBUTES.has(attribute) || SPACE_AREA_ATTRIBUTES.has(attribute);
 
-/** How a parking space is arranged. */
-export const PARKING_TYPES = ['garage', 'underground', 'covered', 'outdoor'] as const;
-export type ParkingType = (typeof PARKING_TYPES)[number];
+/** How a parking space is arranged (the API contract's list). */
+export { PARKING_TYPES };
+export type { ParkingType };
 
 export const isParkingType = (value: unknown): value is ParkingType =>
   typeof value === 'string' && (PARKING_TYPES as readonly string[]).includes(value);

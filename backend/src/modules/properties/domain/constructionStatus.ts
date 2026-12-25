@@ -1,20 +1,21 @@
 /**
  * Construction status — server-side rules.
  *
- * Deliberately a mirror of `src/shared/property/construction.ts` rather than a
- * shared import: the backend compiles from its own rootDir, and the two sides
- * guard different things. The client's copy decides what a *form* may submit;
- * this one is the last word on what may be *stored*, and has to hold for the
- * importer and any other API client too.
+ * The rules mirror `src/shared/property/construction.ts` rather than sharing
+ * it, because the two sides guard different things: the client's copy decides
+ * what a *form* may submit; this one is the last word on what may be *stored*,
+ * and has to hold for the importer and any other API client too. The status
+ * list itself is the API contract's, shared with the web app.
  *
  * The one rule both copies state: an under-construction listing carries its
  * expected completion year, that year is between this year and
  * `COMPLETION_YEAR_HORIZON` years out, and `yearBuilt` mirrors it.
  */
 
-export type ConstructionStatus = 'ready' | 'under-construction';
+import { CONSTRUCTION_STATUSES, type ConstructionStatus } from '../../../contracts/property';
 
-export const CONSTRUCTION_STATUSES: ConstructionStatus[] = ['ready', 'under-construction'];
+export { CONSTRUCTION_STATUSES };
+export type { ConstructionStatus };
 
 /**
  * The window a completion year may fall in — the same bounds the client's copy
