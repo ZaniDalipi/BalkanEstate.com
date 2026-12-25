@@ -7,6 +7,7 @@
 import React from 'react';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Property } from '@/src/shared/types/models';
 
 const h = vi.hoisted(() => ({ apiRequest: vi.fn() }));
@@ -53,7 +54,9 @@ afterEach(() => vi.unstubAllGlobals());
 
 const open = (p: Property = property) => {
   const onClose = vi.fn();
-  render(<ScheduleViewingModal property={p} isOpen onClose={onClose} />);
+  // The availability is a query: each modal gets its own cache, without retries.
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(<QueryClientProvider client={client}><ScheduleViewingModal property={p} isOpen onClose={onClose} /></QueryClientProvider>);
   return { onClose };
 };
 
