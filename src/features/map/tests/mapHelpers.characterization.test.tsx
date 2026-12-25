@@ -12,7 +12,9 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render } from '@testing-library/react';
 import L from 'leaflet';
-import { FlyToController, MapEvents, MapDrawEvents } from '@/src/features/map/presentation/components/markers/MapHelpers';
+import { FlyToController } from '@/src/features/map/presentation/components/map-behaviour/FlyToController';
+import { MapEvents } from '@/src/features/map/presentation/components/map-behaviour/MapEvents';
+import { MapDrawEvents } from '@/src/features/map/presentation/components/map-behaviour/MapDrawEvents';
 
 const h = vi.hoisted(() => ({
   log: [] as string[],

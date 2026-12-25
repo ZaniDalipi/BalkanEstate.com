@@ -10,12 +10,9 @@ import { preloadGoogleMaps } from './GoogleMapsPreloader';
 // Preload Google Maps API when map module is loaded (deferred from app startup)
 preloadGoogleMaps();
 
-import {
-  FlyToController,
-  MapEvents,
-  ZoomBasedTileSwitch,
-  MapDrawEvents,
-} from '@/src/features/map/presentation/components/markers/MapHelpers';
+import { FlyToController } from './map-behaviour/FlyToController';
+import { MapEvents } from './map-behaviour/MapEvents';
+import { MapDrawEvents } from './map-behaviour/MapDrawEvents';
 import { HighlightedPropertiesProvider } from '@/src/features/map/presentation/context/HighlightedPropertiesContext';
 import { useMapComponent, USE_GOOGLE_MAPS, TILE_LAYERS, type MapComponentProps } from './useMapComponent';
 import MapPropertyMarkers from './MapPropertyMarkers';
@@ -192,7 +189,7 @@ const FitBoundsHandler: React.FC<{ drawnBounds: L.LatLngBounds | null }> = ({ dr
  * - Legend display
  *
  * Decomposed from 705 lines to ~150 lines by extracting:
- * - MapHelpers: FlyToController, MapEvents, ZoomBasedTileSwitch, MapDrawEvents
+ * - map-behaviour/: FlyToController, MapEvents, MapDrawEvents
  * - MapPropertyMarker: Markers, PropertyPopup, Legend, marker icons
  */
 const MapComponent: React.FC<MapComponentProps> = (props) => {
@@ -315,7 +312,6 @@ const MapComponent: React.FC<MapComponentProps> = (props) => {
           <ZoomSnapAdjuster currentZoom={hook.currentZoom} />
           <FitBoundsHandler drawnBounds={drawnBounds} />
           <MapDrawEvents isDrawing={isDrawing} onDrawComplete={onDrawComplete} />
-          <ZoomBasedTileSwitch mapType={hook.mapType} setMapType={hook.setMapType} />
           {/* ZoomBased3DBuildings removed - user has manual control via toggle button */}
           {drawnBounds && !isDrawing && (
             <Rectangle
