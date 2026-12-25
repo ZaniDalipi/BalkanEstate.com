@@ -10,6 +10,7 @@ import {
   attributesForType,
   normalizeTypeAttributes,
 } from '../shared/listing/typeAttributes';
+import { PARKING_TYPES as CONTRACT_PARKING_TYPES } from '../contracts/property';
 
 describe('what may be stored for each type', () => {
   it('stores no bedrooms on a parking space — not a zero, no field at all', () => {
@@ -68,7 +69,8 @@ describe('what may be stored for each type', () => {
  * works while they agree, so this reads the client's table and holds this one
  * to it. A type added on one side and not the other fails here rather than in
  * production, where it would mean a form asking for a field the server throws
- * away.
+ * away. The parking types are no longer copied: since Phase 5 both sides take
+ * them from the API contract (`contracts/property.ts`), and that is checked here.
  */
 describe('the client and server copies agree', () => {
   const clientSource = fs.readFileSync(
@@ -87,8 +89,10 @@ describe('the client and server copies agree', () => {
     expect([...TYPE_ATTRIBUTES]).toEqual(clientList('TYPE_ATTRIBUTES'));
   });
 
-  it('lists the same parking types', () => {
-    expect([...PARKING_TYPES]).toEqual(clientList('PARKING_TYPES'));
+  it('takes the parking types from the one contract list on both sides', () => {
+    expect(PARKING_TYPES).toBe(CONTRACT_PARKING_TYPES);
+    expect(clientSource).toMatch(/import \{[^}]*\bPARKING_TYPES\b[^}]*\} from '@\/backend\/src\/contracts\/property'/);
+    expect(clientSource).not.toMatch(/export const PARKING_TYPES\b/);
   });
 
   it('gives every type the same attributes', () => {
