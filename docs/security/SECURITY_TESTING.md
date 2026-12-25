@@ -34,7 +34,7 @@ advisories. The website's code has 72 known type errors that are older than this
 | 6 Payments | `modules/billing/__tests__/{checkout,appleJws,storePurchases}`, `payments`, `payment-integration` |
 | 7 Codes | `modules/promotions/__tests__`, `modules/agencyAccess/__tests__/agencyCodes` |
 | 8 Registration | `modules/identity/__tests__/accountFields` |
-| 9 Sign-in and codes | `modules/identity/__tests__/{accountSecurity,sessions,secondStep,secondStepRules}`, `security-cookie-flow`, `src/features/auth/{two-step,waiting}`, `src/…/AuthModal.login.test.tsx` |
+| 9 Sign-in and codes | `modules/identity/__tests__/{accountSecurity,sessions,secondStep,secondStepRules,externalSignIn}`, `security-cookie-flow`, `src/features/auth/{two-step,waiting}`, `src/…/AuthModal.login.test.tsx` |
 | 10 AI | `modules/ai/__tests__`, `ai-rate-limit` |
 | 11 Rendering | `security/safe-content`, `src/tests/security/safeContent` |
 | 12 Files | `modules/uploads/__tests__`, `propertyImageUpload`, `media-uploads-go-to-r2` |
@@ -52,6 +52,7 @@ fails without the repair. Do not weaken a test to make it pass.
 ## By hand, on staging
 
 - [ ] Register, confirm the email, sign in, sign out, sign in as somebody else: nothing of the first person is left.
+- [ ] Sign in with a real Google account: a new one, and one whose address already has a confirmed account here.
 - [ ] Six wrong passwords: a countdown of one minute, longer each time somebody goes on.
 - [ ] Sign in as an admin: connect an app, save the recovery codes, sign out, sign in with a code and with a recovery code.
 - [ ] Reset a password; the old session ends.

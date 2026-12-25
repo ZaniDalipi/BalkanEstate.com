@@ -747,7 +747,6 @@ const AppShell: React.FC = () => {
                         message: t('common:errors.authFailedMessage'),
                     },
                 });
-                return;
             }
 
             // The dialog finishes the sign-in; the normal check below still ends the loading screen.

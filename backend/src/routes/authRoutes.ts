@@ -38,6 +38,8 @@ import {
   secondStepStatusHandler,
   setupSecondStepHandler,
   verifySecondStepHandler,
+  rememberOAuthState,
+  requireOAuthState,
 } from '../modules/identity';
 import { getUserStats, getAllAgents, syncStats, syncAllSubscriptionCounters } from '../controllers/userController';
 import { protect } from '../middleware/auth';
@@ -258,10 +260,11 @@ router.get('/oauth/providers', (req, res) => {
 if (oauthStrategies.google) {
   router.get(
     '/google',
-    passport.authenticate('google', { session: false, scope: ['profile', 'email'] })
+    (req, res, next) => passport.authenticate('google', { session: false, scope: ['profile', 'email'], state: rememberOAuthState(res) })(req, res, next)
   );
   router.get(
     '/google/callback',
+    requireOAuthState('google_auth_failed'),
     passport.authenticate('google', { session: false, failureRedirect: buildFrontendRedirectUrl('/auth/callback', { error: 'google_auth_failed' }) }),
     oauthCallback
   );
@@ -271,10 +274,11 @@ if (oauthStrategies.google) {
 if (oauthStrategies.apple) {
   router.get(
     '/apple',
-    passport.authenticate('apple', { session: false })
+    (req, res, next) => passport.authenticate('apple', { session: false, state: rememberOAuthState(res) })(req, res, next)
   );
   router.get(
     '/apple/callback',
+    requireOAuthState('apple_auth_failed'),
     passport.authenticate('apple', { session: false, failureRedirect: buildFrontendRedirectUrl('/auth/callback', { error: 'apple_auth_failed' }) }),
     oauthCallback
   );

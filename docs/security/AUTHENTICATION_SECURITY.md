@@ -90,6 +90,19 @@ release.
 
 ## Google and Apple
 
+One rule for both (`application/externalSignIn.ts`):
+
+- The provider must say that the address is verified; otherwise the sign-in is refused.
+- **Confirmed account with the same address**: joined, the password stays.
+- **Account that was never confirmed**: somebody else may have made it with this address and be waiting for its owner. It
+  goes to the person who just proved the address; its password, open links, sessions, other provider link and push
+  devices are removed (`auth.unconfirmed_account_claimed`). A reset link sent to the address does the same.
+- **The answer belongs to the browser that asked**: a random `state` in an `httpOnly` cookie for ten minutes
+  (`presentation/oauthState.ts`). The cookie is set by the host the website calls, so `BACKEND_URL` must be that same host.
+
+Sign in with Apple cannot work as it is: Apple answers with a POST when it is asked for a name or an address, only GET
+is registered, and its identity token is not read. It appears only when the Apple settings are filled in: leave them empty.
+
 Set the exact return addresses at the provider and nothing wider: `<BACKEND_URL>/api/auth/google/callback` and the Apple
 equivalent. See [OAUTH_SETUP.md](../setup/backend/OAUTH_SETUP.md).
 

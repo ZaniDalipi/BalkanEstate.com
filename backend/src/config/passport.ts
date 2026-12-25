@@ -3,8 +3,7 @@ import { Strategy as GoogleStrategy, Profile as GoogleProfile, VerifyCallback } 
 // @ts-ignore - passport-apple doesn't have TypeScript definitions
 import AppleStrategy from 'passport-apple';
 import User from '../models/User';
-import { sendWelcomeEmail } from '../services/emailVerificationService';
-import { notifyAdmins } from '../services/adminNotificationService';
+import { signInWithProvider, type ExternalProfile } from '../modules/identity';
 
 // Track which strategies are enabled
 export const oauthStrategies = {
@@ -20,6 +19,14 @@ const getGoogleAvatarUrl = (photoUrl: string | undefined): string | undefined =>
   return photoUrl.replace(/=s\d+-c$/, '=s400-c');
 };
 
+/** The account for this profile, or `false`: the sign-in failed and the website says so. */
+const finish = (profile: ExternalProfile, done: (error: Error | null, user?: Express.User | false) => void): void => {
+  signInWithProvider(profile).then(
+    (result) => done(null, result.ok === false ? false : result.user),
+    (error: Error) => done(error),
+  );
+};
+
 // Google OAuth Strategy
 if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
   oauthStrategies.google = true;
@@ -31,79 +38,16 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
         callbackURL: `${process.env.BACKEND_URL || 'http://localhost:5001'}/api/auth/google/callback`,
         scope: ['profile', 'email'],
       },
-      async (accessToken: string, refreshToken: string, profile: GoogleProfile, done: VerifyCallback) => {
-        try {
-          // Check if user already exists
-          let user = await User.findOne({
-            provider: 'google',
-            providerId: profile.id
-          });
-
-          // Get high-resolution avatar URL
-          const avatarUrl = getGoogleAvatarUrl(profile.photos?.[0]?.value);
-
-          if (user) {
-            // Update avatar if user doesn't have one or if it's a Google URL (refresh it)
-            if (avatarUrl && (!user.avatarUrl || user.avatarUrl.includes('googleusercontent.com'))) {
-              user.avatarUrl = avatarUrl;
-              await user.save();
-            }
-            return done(null, user);
-          }
-
-          // Check if user exists with same email but different provider
-          const existingUser = await User.findOne({ email: profile.emails?.[0]?.value });
-          if (existingUser) {
-            // Link the Google account to existing user
-            existingUser.provider = 'google';
-            existingUser.providerId = profile.id;
-            existingUser.isEmailVerified = true;
-            if (avatarUrl && !existingUser.avatarUrl) {
-              existingUser.avatarUrl = avatarUrl;
-            }
-            await existingUser.save();
-            return done(null, existingUser);
-          }
-
-          // Create new user with initialized stats
-          user = await User.create({
-            email: profile.emails?.[0]?.value,
-            name: profile.displayName || profile.name?.givenName || 'User',
-            provider: 'google',
-            providerId: profile.id,
-            isEmailVerified: true,
-            avatarUrl: avatarUrl,
-            role: 'buyer',
-            stats: {
-              totalViews: 0,
-              totalSaves: 0,
-              totalInquiries: 0,
-              propertiesSold: 0,
-              totalSalesValue: 0,
-              lastUpdated: new Date()
-            }
-          });
-
-          notifyAdmins({
-            kind: 'user_registered',
-            userId: String(user._id),
-            name: user.name,
-            email: user.email,
-            role: user.role,
-            provider: 'google',
-          });
-
-          // Send welcome email to new Google OAuth users (non-blocking)
-          try {
-            await sendWelcomeEmail(user);
-          } catch (emailError) {
-            // Don't block OAuth login if email fails
-          }
-
-          done(null, user);
-        } catch (error) {
-          done(error as Error, undefined);
-        }
+      (_accessToken: string, _refreshToken: string, profile: GoogleProfile, done: VerifyCallback) => {
+        const email = profile.emails?.[0];
+        finish({
+          provider: 'google',
+          id: profile.id,
+          email: email?.value,
+          isEmailVerified: email?.verified === true,
+          name: profile.displayName || profile.name?.givenName,
+          avatarUrl: getGoogleAvatarUrl(profile.photos?.[0]?.value),
+        }, done);
       }
     )
   );
@@ -127,67 +71,14 @@ if (
         callbackURL: `${process.env.BACKEND_URL || 'http://localhost:5001'}/api/auth/apple/callback`,
         scope: ['name', 'email'],
       },
-      async (accessToken: any, refreshToken: any, idToken: any, profile: any, done: any) => {
-        try {
-          // Check if user already exists
-          let user = await User.findOne({
-            provider: 'apple',
-            providerId: profile.id
-          });
-
-          if (user) {
-            return done(null, user);
-          }
-
-          // Check if user exists with same email but different provider
-          const existingUser = await User.findOne({ email: profile.email });
-          if (existingUser) {
-            // Link the Apple account to existing user
-            existingUser.provider = 'apple';
-            existingUser.providerId = profile.id;
-            existingUser.isEmailVerified = true;
-            await existingUser.save();
-            return done(null, existingUser);
-          }
-
-          // Create new user with initialized stats
-          user = await User.create({
-            email: profile.email,
-            name: `${profile.name?.firstName || ''} ${profile.name?.lastName || ''}`.trim() || 'User',
-            provider: 'apple',
-            providerId: profile.id,
-            isEmailVerified: true,
-            role: 'buyer',
-            stats: {
-              totalViews: 0,
-              totalSaves: 0,
-              totalInquiries: 0,
-              propertiesSold: 0,
-              totalSalesValue: 0,
-              lastUpdated: new Date()
-            }
-          });
-
-          notifyAdmins({
-            kind: 'user_registered',
-            userId: String(user._id),
-            name: user.name,
-            email: user.email,
-            role: user.role,
-            provider: 'apple',
-          });
-
-          // Send welcome email to new Apple OAuth users (non-blocking)
-          try {
-            await sendWelcomeEmail(user);
-          } catch (emailError) {
-            // Don't block OAuth login if email fails
-          }
-
-          done(null, user);
-        } catch (error) {
-          done(error as Error, undefined);
-        }
+      (_accessToken: unknown, _refreshToken: unknown, _idToken: unknown, profile: any, done: any) => {
+        finish({
+          provider: 'apple',
+          id: profile.id,
+          email: profile.email,
+          isEmailVerified: profile.emailVerified === true,
+          name: `${profile.name?.firstName || ''} ${profile.name?.lastName || ''}`.trim(),
+        }, done);
       }
     )
   );
