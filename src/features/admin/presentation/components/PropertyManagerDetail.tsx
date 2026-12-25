@@ -1,11 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/src/shared/icons';
-import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { type Property, type PropertyEditForm, getAllPropertyImages } from '../hooks/usePropertyManager';
 import AdminPropertyLocationEditor from './AdminPropertyLocationEditor';
-import { resolveConstruction } from '@/shared/property/construction';
-import UserAvatar from '@/src/shared/components/avatar/UserAvatar';
+import PropertySpecGrid from './property-detail/PropertySpecGrid';
+import PropertyOwnerCard from './property-detail/PropertyOwnerCard';
+import PropertyEditBasicFields from './property-detail/PropertyEditBasicFields';
+import PropertyEditDetailFields from './property-detail/PropertyEditDetailFields';
 
 interface PropertyViewModalProps {
   property: Property;
@@ -16,6 +17,7 @@ interface PropertyViewModalProps {
   getPropertyTypeLabel: (type: string) => string;
 }
 
+/** The admin's read-only window for one listing. */
 export const PropertyViewModal: React.FC<PropertyViewModalProps> = ({
   property,
   onClose,
@@ -25,7 +27,6 @@ export const PropertyViewModal: React.FC<PropertyViewModalProps> = ({
   getPropertyTypeLabel,
 }) => {
   const { t } = useTranslation(['admin', 'common', 'property']);
-  const construction = resolveConstruction(property);
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
@@ -77,67 +78,7 @@ export const PropertyViewModal: React.FC<PropertyViewModalProps> = ({
           </div>
 
           {/* Specifications */}
-          <div>
-            <h5 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wider">{t('admin:propertyManager.specifications')}</h5>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-gray-50 rounded-lg p-3">
-                <div className="text-gray-500 text-xs">{t('admin:propertyManager.type')}</div>
-                <div className="font-medium text-gray-900">{getPropertyTypeLabel(property.propertyType)}</div>
-              </div>
-              {property.bedrooms && (
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <div className="text-gray-500 text-xs">{t('admin:propertyManager.bedrooms')}</div>
-                  <div className="font-medium text-gray-900">{property.bedrooms}</div>
-                </div>
-              )}
-              {property.bathrooms && (
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <div className="text-gray-500 text-xs">{t('admin:properties.bathrooms')}</div>
-                  <div className="font-medium text-gray-900">{property.bathrooms}</div>
-                </div>
-              )}
-              {property.area && (
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <div className="text-gray-500 text-xs">{t('admin:properties.area')}</div>
-                  <div className="font-medium text-gray-900">{property.area} m²</div>
-                </div>
-              )}
-              {property.yearBuilt && (
-                <div className="bg-gray-50 rounded-lg p-3">
-                  {/* Same rule as the public detail page: an unfinished building
-                      has a handover year, not a year built. */}
-                  <div className="text-gray-500 text-xs">
-                    {construction.status === 'under-construction'
-                      ? t('property:features.expectedCompletion', 'Expected completion')
-                      : t('admin:properties.yearBuilt')}
-                  </div>
-                  <div className="font-medium text-gray-900">
-                    {construction.status === 'under-construction'
-                      ? (construction.expectedYear ?? t('property:features.underConstruction', 'Under construction'))
-                      : property.yearBuilt}
-                  </div>
-                </div>
-              )}
-              {property.parking !== undefined && (
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <div className="text-gray-500 text-xs">{t('admin:properties.parking')}</div>
-                  <div className="font-medium text-gray-900">{t('admin:properties.parkingSpots', { count: property.parking })}</div>
-                </div>
-              )}
-              <div className="bg-gray-50 rounded-lg p-3">
-                <div className="text-gray-500 text-xs">{t('admin:properties.promoted')}</div>
-                <div className={`font-medium ${property.isPromoted ? 'text-purple-600' : 'text-gray-900'}`}>
-                  {property.isPromoted ? t('admin:userDetail.yes') : t('admin:userDetail.no')}
-                </div>
-              </div>
-              {property.views !== undefined && (
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <div className="text-gray-500 text-xs">{t('admin:properties.views')}</div>
-                  <div className="font-medium text-gray-900">{property.views}</div>
-                </div>
-              )}
-            </div>
-          </div>
+          <PropertySpecGrid property={property} getPropertyTypeLabel={getPropertyTypeLabel} />
 
           {/* Description */}
           {property.description && (
@@ -148,31 +89,7 @@ export const PropertyViewModal: React.FC<PropertyViewModalProps> = ({
           )}
 
           {/* Owner Info */}
-          <div>
-            <h5 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wider">{t('admin:properties.owner')}</h5>
-            <div className="bg-gray-50 rounded-xl p-4">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-blue-50">
-                  <UserAvatar
-                    src={property.sellerId?.avatarUrl}
-                    alt={property.sellerId?.name || ''}
-                    gender={property.sellerId?.gender}
-                    seed={property.sellerId?._id || property.sellerId?.name}
-                    avatarOptions={property.sellerId?.avatarOptions}
-                    width={96}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div>
-                  <div className="font-medium text-gray-900">{property.sellerId?.name || t('admin:properties.unknown')}</div>
-                  <div className="text-sm text-gray-500">{property.sellerId?.email || ''}</div>
-                  <div className="text-xs text-gray-400 capitalize mt-0.5">
-                    {property.sellerId?.role || 'N/A'}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <PropertyOwnerCard property={property} />
 
           {/* Timestamps */}
           <div className="grid grid-cols-2 gap-4 text-sm border-t border-gray-200 pt-4">
@@ -199,6 +116,7 @@ interface PropertyEditModalProps {
   onSubmit: (e: React.FormEvent) => void;
 }
 
+/** The admin's edit window for one listing. */
 export const PropertyEditModal: React.FC<PropertyEditModalProps> = ({
   property,
   editForm,
@@ -225,89 +143,7 @@ export const PropertyEditModal: React.FC<PropertyEditModalProps> = ({
 
         <form onSubmit={onSubmit} className="flex flex-col flex-1 overflow-hidden">
           <div className="p-6 space-y-4 overflow-y-auto flex-1">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:table.title')}</label>
-              <input
-                type="text"
-                value={editForm.title}
-                onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                required
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.priceEUR')}</label>
-                <input
-                  type="number"
-                  value={editForm.price}
-                  disabled
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-gray-100 text-gray-500 cursor-not-allowed"
-                />
-                <p className="text-xs text-gray-400 mt-1">{t('admin:properties.priceReadOnly')}</p>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:table.status')}</label>
-                <select
-                  value={editForm.status}
-                  onChange={(e) => setEditForm({ ...editForm, status: e.target.value as typeof editForm.status })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  <option value="active">{t('admin:properties.status.active')}</option>
-                  <option value="pending">{t('admin:properties.status.pending')}</option>
-                  <option value="sold">{t('admin:properties.status.sold')}</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.address')}</label>
-              <input
-                type="text"
-                value={editForm.address}
-                onChange={(e) => setEditForm({ ...editForm, address: e.target.value })}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                required
-              />
-            </div>
-
-            <div className="grid grid-cols-3 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:userDetail.city')}</label>
-                <input
-                  type="text"
-                  value={editForm.city}
-                  onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:userDetail.country')}</label>
-                <input
-                  type="text"
-                  value={editForm.country}
-                  onChange={(e) => setEditForm({ ...editForm, country: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.propertyType')}</label>
-                <select
-                  value={editForm.propertyType}
-                  onChange={(e) => setEditForm({ ...editForm, propertyType: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  {PROPERTY_TYPE_OPTIONS.map(option => (
-                    <option key={option.value} value={option.value}>
-                      {t(`admin:properties.types.${option.value}`, option.fallback)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
+            <PropertyEditBasicFields editForm={editForm} setEditForm={setEditForm} />
 
             <AdminPropertyLocationEditor
               country={editForm.country}
@@ -319,76 +155,7 @@ export const PropertyEditModal: React.FC<PropertyEditModalProps> = ({
               onChange={(patch) => setEditForm((prev) => ({ ...prev, ...patch }))}
             />
 
-            <div className="grid grid-cols-4 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.bedrooms')}</label>
-                <input
-                  type="number"
-                  min="0"
-                  value={editForm.beds}
-                  onChange={(e) => setEditForm({ ...editForm, beds: Number(e.target.value) })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.bathrooms')}</label>
-                <input
-                  type="number"
-                  min="0"
-                  value={editForm.baths}
-                  onChange={(e) => setEditForm({ ...editForm, baths: Number(e.target.value) })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.areaM2')}</label>
-                <input
-                  type="number"
-                  min="0"
-                  value={editForm.sqft}
-                  onChange={(e) => setEditForm({ ...editForm, sqft: Number(e.target.value) })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.yearBuilt')}</label>
-                <input
-                  type="number"
-                  min="1800"
-                  max={new Date().getFullYear() + 5}
-                  value={editForm.yearBuilt}
-                  onChange={(e) => setEditForm({ ...editForm, yearBuilt: Number(e.target.value) })}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:properties.description')}</label>
-              <textarea
-                value={editForm.description}
-                onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                rows={3}
-                placeholder={t('admin:ui.propertyManagerDetail.propertyDescription', 'Property description...')}
-              />
-            </div>
-
-            <div className="flex items-center gap-3 p-4 bg-purple-50 rounded-xl">
-              <input
-                type="checkbox"
-                id="isPromoted"
-                checked={editForm.isPromoted}
-                onChange={(e) => setEditForm({ ...editForm, isPromoted: e.target.checked })}
-                className="w-5 h-5 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
-              />
-              <div>
-                <label htmlFor="isPromoted" className="text-sm font-medium text-gray-900">
-                  {t('admin:properties.promoteProperty')}
-                </label>
-                <p className="text-xs text-gray-500">{t('admin:properties.promotePropertyDesc')}</p>
-              </div>
-            </div>
+            <PropertyEditDetailFields editForm={editForm} setEditForm={setEditForm} />
           </div>
 
           <div className="p-6 border-t border-gray-200 flex gap-3 flex-shrink-0 bg-gray-50">
