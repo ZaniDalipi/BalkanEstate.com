@@ -6,6 +6,7 @@
 import * as Sentry from '@sentry/node';
 import { Application, Request, Response, NextFunction } from 'express';
 import { serverLogger } from '../utils/logger';
+import { scrubErrorReport } from '../infrastructure/security/scrubErrorReport';
 
 // Environment detection
 const isProduction = process.env.NODE_ENV === 'production';
@@ -50,14 +51,7 @@ export const initSentry = (): void => {
         return null;
       }
 
-      // Scrub sensitive headers
-      if (event.request?.headers) {
-        delete event.request.headers['authorization'];
-        delete event.request.headers['cookie'];
-        delete event.request.headers['x-api-key'];
-      }
-
-      return event;
+      return scrubErrorReport(event);
     },
   });
 
@@ -76,8 +70,8 @@ export const setupSentry = (app: Application): void => {
   app.use((req: Request, _res: Response, next: NextFunction) => {
     Sentry.setContext('request', {
       method: req.method,
-      url: req.url,
-      query: req.query,
+      url: req.path,
+      requestId: req.headers['x-request-id'],
     });
     next();
   });
@@ -99,8 +93,8 @@ export const attachSentryErrorHandler = (app: Application): void => {
     Sentry.captureException(err, {
       extra: {
         method: req.method,
-        url: req.url,
-        query: req.query,
+        url: req.path,
+        requestId: req.headers['x-request-id'],
         params: req.params,
       },
     });
@@ -143,10 +137,7 @@ export const setUser = (user: {
   role?: string;
 } | null): void => {
   if (user) {
-    Sentry.setUser({
-      id: user.id,
-      email: user.email,
-    });
+    Sentry.setUser({ id: user.id });
   } else {
     Sentry.setUser(null);
   }

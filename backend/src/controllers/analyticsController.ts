@@ -1,3 +1,4 @@
+import { clientIpOf } from '../infrastructure/security/clientIp';
 import { Request, Response } from 'express';
 import Analytics, { AnalyticsEventType, AnalyticsCategory } from '../models/Analytics';
 import SubscriptionEvent from '../models/SubscriptionEvent';
@@ -53,7 +54,7 @@ export const trackEvent = async (req: Request, res: Response) => {
     const { deviceType, browser, os } = parseUserAgent(userAgent);
 
     // Get IP and geo info (in production, use a geo-IP service)
-    const ipAddress = req.ip || req.headers['x-forwarded-for']?.toString().split(',')[0] || '';
+    const ipAddress = clientIpOf(req);
 
     const event = new Analytics({
       eventType,

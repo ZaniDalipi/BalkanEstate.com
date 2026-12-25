@@ -12,6 +12,8 @@
  * - Includes timestamps and colors
  */
 
+import { redact, redactText } from '../infrastructure/security/redaction';
+
 type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 interface LoggerConfig {
@@ -19,7 +21,6 @@ interface LoggerConfig {
   minLevel: LogLevel;
   includeTimestamp: boolean;
   colorize: boolean;
-  redactPatterns: RegExp[];
 }
 
 const LOG_LEVELS: Record<LogLevel, number> = {
@@ -49,58 +50,9 @@ const defaultConfig: LoggerConfig = {
   minLevel: isDebugEnabled ? 'debug' : 'info',
   includeTimestamp: true,
   colorize: isDevelopment && process.stdout.isTTY,
-  redactPatterns: [
-    /password["\s:=]+["']?[^"'\s,}]+/gi,
-    /token["\s:=]+["']?[^"'\s,}]+/gi,
-    /secret["\s:=]+["']?[^"'\s,}]+/gi,
-    /api[_-]?key["\s:=]+["']?[^"'\s,}]+/gi,
-    /authorization["\s:=]+["']?[^"'\s,}]+/gi,
-    /bearer\s+[a-zA-Z0-9._-]+/gi,
-    /mongodb(\+srv)?:\/\/[^@]+@/gi, // MongoDB connection strings
-  ],
 };
 
 let config = { ...defaultConfig };
-
-/**
- * Redact sensitive information from log data
- */
-const redactSensitive = (data: unknown): unknown => {
-  if (typeof data === 'string') {
-    let result = data;
-    for (const pattern of config.redactPatterns) {
-      result = result.replace(pattern, '[REDACTED]');
-    }
-    return result;
-  }
-
-  if (Array.isArray(data)) {
-    return data.map(redactSensitive);
-  }
-
-  if (data !== null && typeof data === 'object') {
-    const redacted: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(data as Record<string, unknown>)) {
-      const lowerKey = key.toLowerCase();
-      if (
-        lowerKey.includes('password') ||
-        lowerKey.includes('token') ||
-        lowerKey.includes('secret') ||
-        lowerKey.includes('apikey') ||
-        lowerKey.includes('authorization') ||
-        lowerKey.includes('cookie') ||
-        lowerKey.includes('privatekey')
-      ) {
-        redacted[key] = '[REDACTED]';
-      } else {
-        redacted[key] = redactSensitive(value);
-      }
-    }
-    return redacted;
-  }
-
-  return data;
-};
 
 /**
  * Format timestamp
@@ -140,19 +92,17 @@ const formatMessage = (
   // Process arguments
   const processedArgs = args.map((arg) => {
     if (arg instanceof Error) {
-      return isDevelopment
-        ? `${arg.message}\n${arg.stack}`
-        : arg.message;
+      return redactText(isDevelopment ? `${arg.message}\n${arg.stack}` : arg.message);
     }
     if (typeof arg === 'object') {
-      const redacted = redactSensitive(arg);
+      const redacted = redact(arg);
       try {
         return JSON.stringify(redacted, null, isDevelopment ? 2 : 0);
       } catch {
         return String(arg);
       }
     }
-    return String(redactSensitive(arg));
+    return redactText(String(arg));
   });
 
   parts.push(...processedArgs);

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { IUser } from '../models/User';
 import { apiLogger } from '../utils/logger';
+import { recordSecurityEvent } from '../infrastructure/audit/securityEvents';
 
 // Load allowed IPs from environment variable (comma-separated)
 // Example: ADMIN_ALLOWED_IPS=1.2.3.4,5.6.7.8
@@ -133,27 +134,22 @@ export const checkAdminRole = (req: Request, res: Response, next: NextFunction):
 export const requireAdminAccess = [checkVPNAccess, checkAdminRole];
 
 /**
- * Middleware to log admin actions for audit trail
+ * Writes an admin action to the audit trail once it is answered: who, what, on
+ * which record and with which result. Only the names of the changed fields are
+ * kept, never their values.
  */
-export const logAdminAction = (_action: string) => {
-  return (_req: Request, _res: Response, next: NextFunction) => {
-    // Admin action logged: ${_action}
-    // apiLogger.info(`   Body: ${JSON.stringify(req.body).substring(0, 200)}`);
-
-    // TODO: Store in database for audit trail
-    // await AdminAuditLog.create({
-    //   action,
-    //   userId: user._id,
-    //   userEmail: user.email,
-    //   ip,
-    //   timestamp,
-    //   method: req.method,
-    //   path: req.path,
-    //   body: req.body,
-    // });
-
-    next();
-  };
+export const logAdminAction = (action: string) => (req: Request, res: Response, next: NextFunction): void => {
+  const fields = req.body && typeof req.body === 'object' ? Object.keys(req.body).slice(0, 40) : [];
+  const targets = Object.fromEntries(Object.entries(req.params ?? {}).map(([name, value]) => [`target_${name}`, String(value)]));
+  res.once('finish', () => {
+    recordSecurityEvent({
+      type: 'admin.action',
+      req,
+      userId: req.user ? String((req.user as IUser)._id) : undefined,
+      details: { action, status: res.statusCode, ...targets, ...(fields.length > 0 ? { fields } : {}) },
+    });
+  });
+  next();
 };
 
 /**
