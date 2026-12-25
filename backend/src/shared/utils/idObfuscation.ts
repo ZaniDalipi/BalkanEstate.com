@@ -9,7 +9,9 @@
  * Every endpoint must still verify that the requesting user has access.
  *
  * Encoding: hex → bytes → XOR with fixed key → base64url (16 chars)
+ * The two id formats are the API contract's (`contracts/ids.ts`).
  */
+import { OBJECT_ID_PATTERN, PUBLIC_ID_PATTERN } from '../../contracts/ids';
 
 // 12-byte XOR key — same length as a MongoDB ObjectId's binary representation.
 // Changing this key will invalidate all previously-issued encoded IDs,
@@ -25,7 +27,7 @@ export const encodeId = (hexId: string): string => {
   if (!hexId || typeof hexId !== 'string') return hexId;
 
   // Only encode valid 24-char hex strings (MongoDB ObjectIds)
-  if (!/^[a-fA-F0-9]{24}$/.test(hexId)) return hexId;
+  if (!OBJECT_ID_PATTERN.test(hexId)) return hexId;
 
   const bytes = Buffer.from(hexId, 'hex'); // 12 bytes
   const xored = Buffer.alloc(12);
@@ -43,7 +45,7 @@ export const decodeId = (encoded: string): string | null => {
   if (!encoded || typeof encoded !== 'string') return null;
 
   // Encoded IDs are always exactly 16 base64url characters
-  if (!/^[A-Za-z0-9_-]{16}$/.test(encoded)) return null;
+  if (!PUBLIC_ID_PATTERN.test(encoded)) return null;
 
   try {
     const xored = Buffer.from(encoded, 'base64url');
@@ -75,7 +77,7 @@ export const resolveId = (param: string): string | null => {
   if (!param) return null;
 
   // 1. Raw MongoDB ObjectId (24-char hex)
-  if (/^[a-fA-F0-9]{24}$/.test(param)) return param;
+  if (OBJECT_ID_PATTERN.test(param)) return param;
 
   // 2. Encoded ID (16-char base64url)
   const decoded = decodeId(param);

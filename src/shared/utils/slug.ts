@@ -1,3 +1,6 @@
+// Relative, not '@/': the Cloudflare functions bundle this file too.
+import { PUBLIC_ID_PATTERN } from '../../../backend/src/contracts/ids';
+
 /**
  * Convert a string to a URL-friendly slug
  * @param text - The text to slugify
@@ -76,7 +79,7 @@ export function generateBusinessSlug(listing: {
 }
 
 /** Encoded ids are always 16 base64url characters — and base64url includes "_" and "-". */
-const ENCODED_ID = /^[A-Za-z0-9_-]{16}$/;
+const ENCODED_ID = PUBLIC_ID_PATTERN;
 
 /**
  * The listing id inside a business URL segment — the inverse of

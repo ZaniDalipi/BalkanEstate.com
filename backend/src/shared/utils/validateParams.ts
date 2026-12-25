@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { resolveId } from './idObfuscation';
+import { OBJECT_ID_PATTERN } from '../../contracts/ids';
 
 /**
  * Extract a route param as a string.
@@ -14,7 +15,7 @@ export const getParam = (req: Request, name: string): string => {
  * Validate that a string is a valid MongoDB ObjectId.
  */
 export const isValidObjectId = (id: string): boolean => {
-  return mongoose.Types.ObjectId.isValid(id) && /^[a-fA-F0-9]{24}$/.test(id);
+  return mongoose.Types.ObjectId.isValid(id) && OBJECT_ID_PATTERN.test(id);
 };
 
 /**

@@ -16,6 +16,7 @@ import {
   isParkingType,
 } from '@/shared/property/typeAttributes';
 import { MAX_SPACE_ITEM_AREA, MAX_SPACE_NAME_LENGTH } from '@/shared/property/spaceItems';
+import { OBJECT_ID_PATTERN, PUBLIC_ID_PATTERN } from '@/backend/src/contracts/ids';
 
 /**
  * Input Validation Utilities
@@ -617,9 +618,9 @@ export function validateSellerDisplayName(name: unknown): ValidationResult {
   // place. The second shape is only rejected when it also carries an
   // identifier's tell — a digit, an underscore/hyphen, or an interior capital —
   // so a genuinely long single-word surname still renders.
-  const looksLikeObjectId = /^[a-f0-9]{24}$/i.test(trimmed);
+  const looksLikeObjectId = OBJECT_ID_PATTERN.test(trimmed);
   const looksLikeEncodedId =
-    /^[A-Za-z0-9_-]{16}$/.test(trimmed) &&
+    PUBLIC_ID_PATTERN.test(trimmed) &&
     (/[\d_-]/.test(trimmed) || /[A-Z]/.test(trimmed.slice(1)));
   if (looksLikeObjectId || looksLikeEncodedId) {
     return { isValid: false, error: 'Seller name looks like an identifier' };

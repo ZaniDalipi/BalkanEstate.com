@@ -14,8 +14,8 @@ builds (context `backend/`) see nothing outside it. See
 
 Rules (checked by `npm run check:boundaries`):
 
-- types and `as const` value lists only: no logic beyond a list, no Node, Mongoose,
-  Express, React or DOM;
+- types, `as const` value lists and format patterns (`ids.ts`) only: no logic beyond
+  a list or a pattern, no Node, Mongoose, Express, React or DOM;
 - a contract file imports only other contract files;
 - the web app and the functions reach into `backend/src` only here (and
   `shared/media/mediaVariants.ts`, shared before the contracts existed).
