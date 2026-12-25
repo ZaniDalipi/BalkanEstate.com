@@ -22,7 +22,7 @@ const SESSION_HINT_KEY = 'balkan_estate_has_session';
 const REFRESH_BUFFER_MS = 5 * 60 * 1000; // Refresh 5 minutes before expiry
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
-let isRefreshing = false;
+let refreshUnderWay: Promise<boolean> | null = null;
 let onSessionExpired: (() => void) | null = null;
 // Tracks whether the user ever had a valid access token in this page session.
 // Used to suppress the "Session Expired" modal on first visit when no
@@ -130,12 +130,13 @@ const getTimeUntilExpiry = (token: string): number => {
   return Math.max(0, expiresAt - Date.now());
 };
 
-// Proactive token refresh
-const refreshTokenProactively = async (): Promise<boolean> => {
-  if (isRefreshing) return false;
+// Proactive token refresh. Whoever asks while one is under way waits for the same answer.
+const refreshTokenProactively = (): Promise<boolean> => {
+  refreshUnderWay ??= renewAccessToken().finally(() => { refreshUnderWay = null; });
+  return refreshUnderWay;
+};
 
-  isRefreshing = true;
-
+const renewAccessToken = async (): Promise<boolean> => {
   const abortController = new AbortController();
   const timeoutId = setTimeout(() => abortController.abort(), 8000);
 
@@ -174,7 +175,6 @@ const refreshTokenProactively = async (): Promise<boolean> => {
     return false;
   } finally {
     clearTimeout(timeoutId);
-    isRefreshing = false;
   }
 };
 

@@ -31,6 +31,8 @@ Activity log in the admin panel, or the log lines of `SecurityEvent`. They hold 
 |---|---|---|
 | `auth.token_reuse` | A sign-in was copied and has been ended | Always |
 | `auth.account_locked`, `auth.login_failed` | Wrong passwords | Many accounts from one address, or one admin account |
+| `auth.second_step_failed` | Wrong codes after a right password | Always: somebody may know an admin's password |
+| `auth.second_step_enabled`, `auth.second_step_removed`, `auth.recovery_code_used` | An admin connected an app, removed it, or signed in without the phone | The person says it was not them |
 | `auth.email_changed`, `auth.password_reset_completed` | Account changes | The person says it was not them |
 | `admin.role_changed`, `admin.action` | What admins did | At odd hours, or by an unknown address |
 | `access.denied` | Somebody tried what they may not | Many different things from one account |

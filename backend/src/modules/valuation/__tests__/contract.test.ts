@@ -28,7 +28,7 @@ app.use('/api/referrals', referralRouter);
 app.use('/api/admin', protect, checkAdminRole, valuationAdminRouter);
 
 const FLAGS = { VALUATION_V2_ENABLED: 'true', AGENT_MATCHING_ENABLED: 'true', SELLER_REFERRALS_ENABLED: 'true' };
-const token = (id: unknown) => `Bearer ${jwt.sign({ id: String(id) }, process.env.JWT_SECRET || 'test-jwt-secret', { expiresIn: '1h' })}`;
+const token = (id: unknown) => `Bearer ${jwt.sign({ id: String(id), mfa: true }, process.env.JWT_SECRET || 'test-jwt-secret', { expiresIn: '1h' })}`;
 let seq = 0;
 const makeUser = (over: Record<string, unknown> = {}) => User.create(createMockUser({ email: `u${(seq += 1)}-${Date.now()}@example.com`, ...over }));
 

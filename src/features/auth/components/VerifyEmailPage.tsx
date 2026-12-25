@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { verifyEmail as verifyEmailApi, resendVerificationEmail } from '@/services/apiService';
 import { LogoIcon } from '@/constants';
+import { navigate } from '@/src/app/router/navigation';
+import { paths } from '@/src/app/router/paths';
+import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 
 interface VerifyEmailPageProps {
   onVerificationComplete?: () => void;
@@ -58,6 +61,8 @@ const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onVerificationComplet
         setError(result.message || t('auth:verifyEmail.failed', 'Email verification failed. Please try again.'));
       }
     } catch (err) {
+      // Verified; the dialog for the second step finishes the sign-in
+      if (isSecondStepNeeded(err)) { navigate(paths.search(), { replace: true }); return; }
       setError(err instanceof Error ? err.message : t('auth:verifyEmail.failed', 'Email verification failed. Please try again.'));
     } finally {
       setIsLoading(false);

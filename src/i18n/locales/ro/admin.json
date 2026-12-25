@@ -819,7 +819,14 @@
     "rejectLicense": "Respinge licența",
     "emailReadOnly": "Emailul poate fi schimbat doar de utilizator.",
     "subscriptionManagedNote": "Detaliile abonamentului sunt gestionate din Gestionarea abonamentelor.",
-    "monthlyListingCounter": "Contor lunar de anunțuri"
+    "monthlyListingCounter": "Contor lunar de anunțuri",
+    "twoStep": {
+      "title": "Conectare în doi pași",
+      "on": "Configurată",
+      "off": "Încă neconfigurată; va fi cerută la următoarea conectare",
+      "reset": "Resetează conectarea în doi pași",
+      "resetHint": "Pentru un administrator care a pierdut atât telefonul, cât și codurile de recuperare. Asigură-te că este într-adevăr acea persoană, apoi introdu codul din aplicația ta. Va fi deconectat și va conecta un telefon nou la următoarea autentificare."
+    }
   },
   "agentRequests": {
     "title": "Cereri agenți",

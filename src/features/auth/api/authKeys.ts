@@ -12,5 +12,9 @@
 export const authKeys = {
   all: ['auth'] as const,
   currentUser: () => [...authKeys.all, 'current-user'] as const,
+  secondStep: () => [...authKeys.all, 'second-step'] as const,
+  secondStepStatus: () => [...authKeys.secondStep(), 'status'] as const,
+  secondStepSetup: (ticket: string) => [...authKeys.secondStep(), 'setup', ticket] as const,
+  secondStepOf: (userId: string) => [...authKeys.secondStep(), 'user', userId] as const,
   user: (id: string) => [...authKeys.all, 'user', id] as const,
 } as const;

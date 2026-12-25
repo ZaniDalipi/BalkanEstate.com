@@ -21,9 +21,9 @@ server from the same push. So everything under *Before* comes before the merge.
 ## Database
 
 **No data has to be rewritten.** New fields are optional, new collections and their indexes are made at startup:
-`PaymentOrder`, `AuthAttempt`, `AiDailyUse`. Signed-in people stay signed in.
+`PaymentOrder`, `AuthAttempt`, `AiDailyUse`, `SecondFactor`. Signed-in people stay signed in, except admins.
 
-Worth a look afterwards, reading only: that these three collections have their unique indexes, and
+Worth a look afterwards, reading only: that these four collections have their unique indexes, and
 `GET /api/admin/payments/orders` for payments that were under way during the release (they wait in `review`).
 
 ## The order
@@ -33,7 +33,9 @@ Worth a look afterwards, reading only: that these three collections have their u
    and agency screens need the new one (saving system settings asks for a password the old page does not offer). Check
    `/health` for the commit, and the log for `[ENV WARNING]`.
 3. **Website.** Merging publishes it. To keep the order, turn off Railway's automatic deploy or deploy the server from the branch first.
-4. **Try** signing in, search, a listing, a message, a photo, the admin panel.
+4. **Every admin signs in at once** and connects an authenticator app; before that, a password alone could connect one.
+   Have two super admins, so that one can help the other.
+5. **Try** signing in, search, a listing, a message, a photo, the admin panel.
 
 ## The first day
 

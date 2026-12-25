@@ -13,6 +13,7 @@ import { approveLicense, rejectLicense } from '../api/adminApi';
 import { useUpdateUserListingCounter, useUpdateUserListingLimit } from '../hooks/useAdminData';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { RoleSelect } from './roles/RoleSelect';
+import { UserTwoStep } from './roles/UserTwoStep';
 
 interface UserManagerDetailProps {
   // Detail modal
@@ -204,6 +205,8 @@ const UserManagerDetail: React.FC<UserManagerDetailProps> = ({
                   <p className="font-medium">{viewingUser.agencyName}</p>
                 </div>
               )}
+
+              {['admin', 'super_admin'].includes(viewingUser.role) && <UserTwoStep key={viewingUser._id} userId={viewingUser._id} />}
 
               {/* Dates */}
               <div className="grid grid-cols-2 gap-4 text-sm">

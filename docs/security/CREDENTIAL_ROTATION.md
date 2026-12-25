@@ -62,7 +62,9 @@ When a key is being misused right now, revoke first and accept the outage.
 - **`PASSWORD_PEPPER`**: every password becomes wrong. Only after a leak of the database together with the pepper, and
   with a reset mail to everybody prepared.
 - **`ENCRYPTION_KEY`, `FIELD_ENCRYPTION_KEY`**: what was encrypted with the old key can no longer be read. There is no
-  tool that encrypts again; one has to be written and tried on a copy first.
+  tool that encrypts again; one has to be written and tried on a copy first. A new `FIELD_ENCRYPTION_KEY` also makes the
+  authenticator apps of all admins useless: they get in with a recovery code, or after
+  `npm run admin:reset-two-step`.
 
 ## Regularly
 

@@ -6,9 +6,11 @@
  */
 
 const MINUTE = 60_000;
+/** For passwords and codes a person types: a slip costs a minute, going on costs more each time. */
+const GROWING_WAITS = [MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE, 30 * MINUTE, 45 * MINUTE];
 
 export interface AttemptPolicy {
-  /** Tries before the first wait. */
+  /** The first wait starts with this many failures. */
   free: number;
   /** Waits after that, one per further try; the last one repeats. */
   waitsMs: readonly number[];
@@ -18,14 +20,16 @@ export interface AttemptPolicy {
 
 export const ATTEMPT_POLICIES = {
   /** One account from one address: somebody who forgot their password, or a guesser. */
-  'login.source': { free: 5, waitsMs: [MINUTE, 5 * MINUTE, 15 * MINUTE, 30 * MINUTE], forgetAfterMs: 60 * MINUTE },
+  'login.source': { free: 6, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
   /** One account from everywhere: a spread-out guesser. High, so a stranger cannot lock somebody out easily. */
   'login.account': { free: 50, waitsMs: [5 * MINUTE, 15 * MINUTE, 30 * MINUTE], forgetAfterMs: 60 * MINUTE },
   /**
    * The signed-in user's own password, asked again before something sensitive.
-   * The website repeats a request once after a 401, so 10 here are 5 for a person.
+   * The website repeats a request once after a 401, so 12 here are 6 for a person.
    */
-  'password.confirm': { free: 10, waitsMs: [MINUTE, 5 * MINUTE, 15 * MINUTE, 30 * MINUTE], forgetAfterMs: 60 * MINUTE },
+  'password.confirm': { free: 12, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
+  /** Codes of an authenticator app and recovery codes, for one admin account. */
+  'second_step.code': { free: 6, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
   /** Mails to one address. */
   'mail.password_reset': { free: 1, waitsMs: [MINUTE, 5 * MINUTE, 15 * MINUTE, 60 * MINUTE], forgetAfterMs: 120 * MINUTE },
   'mail.verification': { free: 1, waitsMs: [2 * MINUTE, 5 * MINUTE, 15 * MINUTE, 60 * MINUTE], forgetAfterMs: 120 * MINUTE },
