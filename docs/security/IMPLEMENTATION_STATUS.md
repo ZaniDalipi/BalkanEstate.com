@@ -148,6 +148,10 @@ To know:
   `web-push` and `rss-parser` from the website, `express-mongo-sanitize` from the server. Updated `vite`, `maplibre-gl`,
   `react-router`, `dompurify`, `sharp`, `mongoose` and the database driver. Advisories of critical or high severity in
   what is shipped went to 0 for the website; the server still has some that need a new major version.
+- **Node 22** (added later) in both images, `docker-compose` and the workflows; Node 20 gets no more security updates.
+  With it `nodemailer` 10 and the updates `npm audit` offers without a new major version. Both images were built and the
+  combined one started (without its two font packages, whose server was out of reach). The combined image could not be
+  built before: `--omit=optional` left out the program its bundler needs.
 
 Tests: `security/{transport,environment}`, `general-rate-limit`, `redis-rate-limit-store`, `ai-rate-limit`,
 `api-cache-isolation`, `useAccountBoundary.test.tsx`, `src/tests/security/secretScan.test.ts`.
