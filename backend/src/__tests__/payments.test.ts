@@ -6,32 +6,16 @@
  */
 
 import request from 'supertest';
-import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import app from '../server';
-import User from '../models/User';
+import express from 'express';
+import authRoutes from '../routes/authRoutes';
+import paymentRoutes from '../routes/paymentRoutes';
 import Product from '../models/Product';
+import { getAuthToken } from './setup';
 
 // Test configuration
-let mongoServer: MongoMemoryServer;
 let authToken: string;
-let testUser: any;
 
 // Test data
-const TEST_USER = {
-  email: 'test@balkanestateai.com',
-  password: 'TestPassword123!',
-  name: 'Test User',
-  country: 'RS', // Serbia
-};
-
-const TEST_USER_EU = {
-  email: 'testeu@balkanestateai.com',
-  password: 'TestPassword123!',
-  name: 'Test EU User',
-  country: 'GR', // Greece
-};
-
 const TEST_PRODUCTS = [
   {
     productId: 'pro_monthly',
@@ -57,29 +41,16 @@ const TEST_PRODUCTS = [
 // TEST SETUP
 // ============================================================
 
-beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create();
-  const mongoUri = mongoServer.getUri();
+// The routes alone: importing the server would start it, with its own database connection.
+const app = express();
+app.use(express.json());
+app.use('/api/auth', authRoutes);
+app.use('/api/payments', paymentRoutes);
 
-  await mongoose.connect(mongoUri);
-
-  // Create test products
+// setup.ts connects the database and empties it after every test.
+beforeEach(async () => {
   await Product.insertMany(TEST_PRODUCTS);
-
-  // Create test user and get auth token
-  const registerRes = await request(app)
-    .post('/api/auth/register')
-    .send(TEST_USER);
-
-  if (registerRes.status === 201) {
-    authToken = registerRes.body.token;
-    testUser = registerRes.body.user;
-  }
-});
-
-afterAll(async () => {
-  await mongoose.disconnect();
-  await mongoServer.stop();
+  ({ accessToken: authToken } = await getAuthToken(app));
 });
 
 // ============================================================
@@ -98,35 +69,35 @@ describe('Payment Provider Routing', () => {
     expect(res.body.countries.length).toBeGreaterThan(0);
   });
 
-  test('GET /api/payments/providers/RS - Serbia routes to web', async () => {
+  test('GET /api/payments/providers/RS - Serbia routes to paysera', async () => {
     const res = await request(app)
       .get('/api/payments/providers/RS')
       .expect(200);
 
     expect(res.body.success).toBe(true);
-    expect(res.body.provider).toBe('web');
+    expect(res.body.provider).toBe('paysera');
     expect(res.body.countryCode).toBe('RS');
     expect(res.body.countryName).toBe('Serbia');
   });
 
-  test('GET /api/payments/providers/GR - Greece routes to web', async () => {
+  test('GET /api/payments/providers/GR - Greece routes to paysera', async () => {
     const res = await request(app)
       .get('/api/payments/providers/GR')
       .expect(200);
 
     expect(res.body.success).toBe(true);
-    expect(res.body.provider).toBe('web');
+    expect(res.body.provider).toBe('paysera');
     expect(res.body.countryCode).toBe('GR');
   });
 
   const allCountries = ['GR', 'HR', 'BG', 'RO', 'SI', 'RS', 'AL', 'BA', 'MK', 'ME', 'XK'];
 
-  test.each(allCountries)('GET /api/payments/providers/%s routes to web', async (country) => {
+  test.each(allCountries)('GET /api/payments/providers/%s routes to paysera', async (country) => {
     const res = await request(app)
       .get(`/api/payments/providers/${country}`)
       .expect(200);
 
-    expect(res.body.provider).toBe('web');
+    expect(res.body.provider).toBe('paysera');
   });
 
   test('Country codes are case-insensitive', async () => {
@@ -156,8 +127,6 @@ describe('Payment Creation', () => {
   });
 
   test('POST /api/payments/create-payment - validates required fields', async () => {
-    if (!authToken) return;
-
     const res = await request(app)
       .post('/api/payments/create-payment')
       .set('Authorization', `Bearer ${authToken}`)
@@ -181,8 +150,6 @@ describe('Subscription Management', () => {
   });
 
   test('GET /api/payments/subscription-status - returns status for authenticated user', async () => {
-    if (!authToken) return;
-
     const res = await request(app)
       .get('/api/payments/subscription-status')
       .set('Authorization', `Bearer ${authToken}`)
@@ -204,12 +171,12 @@ describe('Subscription Management', () => {
 
 describe('Error Handling', () => {
 
-  test('Invalid country code returns default provider', async () => {
+  test('Unknown country returns the default provider', async () => {
     const res = await request(app)
-      .get('/api/payments/providers/INVALID')
+      .get('/api/payments/providers/XX')
       .expect(200);
 
-    expect(res.body.provider).toBe('web');
+    expect(res.body.provider).toBe('paysera');
   });
 
   test('Empty country code handled gracefully', async () => {
@@ -218,11 +185,10 @@ describe('Error Handling', () => {
       .expect(404); // Route not matched
   });
 
-  test('Special characters in country code handled', async () => {
-    const res = await request(app)
-      .get('/api/payments/providers/<script>')
-      .expect(200);
-
-    expect(res.body.provider).toBe('web');
+  test('What is not a country code is refused', async () => {
+    for (const code of ['INVALID', '<script>']) {
+      const res = await request(app).get(`/api/payments/providers/${encodeURIComponent(code)}`).expect(400);
+      expect(res.text).not.toContain('<script>');
+    }
   });
 });

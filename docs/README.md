@@ -11,6 +11,7 @@ docs/
 │   └── backend/           # Backend setup guides
 ├── architecture/          # Architecture & Design
 ├── guides/               # Feature & Integration Guides
+├── security/             # Security: rules, settings, going live, incidents
 └── api/                  # API Documentation
 ```
 
@@ -50,6 +51,13 @@ docs/
 - [Folder Structure](./architecture/FOLDER_STRUCTURE.md) - Project organization
 - [Search and Filtering Audit](./architecture/search/PHASE_0_AUDIT.md) - Findings, decisions and plan (awaiting approval)
 - [Refactoring Plan](./architecture/REFACTORING_PLAN.md) - Component decomposition strategy
+
+### 🔐 Security
+
+- [Security architecture](./security/SECURITY_ARCHITECTURE.md) - Start here
+- [Implementation status](./security/IMPLEMENTATION_STATUS.md)
+- Rules: [who may do what](./security/AUTHORIZATION_POLICIES.md), [whose is it](./security/RESOURCE_OWNERSHIP.md), [accounts](./security/AUTHENTICATION_SECURITY.md), [payments](./security/PAYMENT_SECURITY.md), [AI](./security/AI_SECURITY.md), [files](./security/FILE_UPLOAD_SECURITY.md), [database](./security/DATABASE_QUERY_SAFETY.md), [limits](./security/RATE_LIMITING.md)
+- Running it: [settings and providers](./security/ENVIRONMENT_CONFIGURATION.md), [going live](./security/DEPLOYMENT_CHECKLIST.md), [replacing credentials](./security/CREDENTIAL_ROTATION.md), [incidents](./security/INCIDENT_RESPONSE.md), [tests](./security/SECURITY_TESTING.md)
 
 ### 📘 Guides
 

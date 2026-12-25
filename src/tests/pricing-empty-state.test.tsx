@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 
 const hookState = {
@@ -78,9 +79,18 @@ vi.mock('../features/pricing/components/usePricingPage', () => ({
 vi.mock('@/components/shared/Footer', () => ({ default: () => null }));
 vi.mock('@/components/shared/PaymentWindow', () => ({ default: () => null }));
 
+// The residence prices further down the page have their own query and their own tests.
+vi.mock('../features/developments/api/residenceBillingApi', async (original) => ({
+    ...(await original<object>()),
+    getResidencePricing: () => new Promise(() => {}),
+}));
+
 import PricingPage from '../features/pricing/components/PricingPage';
 
 const NO_PLANS = 'No pricing plans available at the moment.';
+
+const renderPage = () =>
+    render(<QueryClientProvider client={new QueryClient()}><PricingPage /></QueryClientProvider>);
 
 describe('PricingPage — "no plans" notice', () => {
     beforeEach(() => {
@@ -89,28 +99,28 @@ describe('PricingPage — "no plans" notice', () => {
 
     it('stays hidden on the agency tab, which renders promotion plans rather than products', () => {
         hookState.activeTab = 'agency';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.queryByText(NO_PLANS)).not.toBeInTheDocument();
     });
 
     it('stays hidden on the listing tab for the same reason', () => {
         hookState.activeTab = 'listing';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.queryByText(NO_PLANS)).not.toBeInTheDocument();
     });
 
     it('still shows on the seller tab when there are genuinely no products', () => {
         hookState.activeTab = 'seller';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.getByText(NO_PLANS)).toBeInTheDocument();
     });
 
     it('still shows on the buyer tab when there are genuinely no products', () => {
         hookState.activeTab = 'buyer';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.getByText(NO_PLANS)).toBeInTheDocument();
     });

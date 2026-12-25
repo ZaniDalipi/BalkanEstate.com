@@ -4,6 +4,7 @@
  */
 import mongoose from 'mongoose';
 import Property from '../models/Property';
+import '../models/User'; // the pages read the sellers too
 import { getMarketHubController, getMarketPageController } from '../controllers/marketPageController';
 import { MIN_INDEXABLE_LISTINGS } from '../services/marketPages/marketStats';
 import { MARKET_LISTING_LIMIT } from '../services/marketPages/marketPageService';

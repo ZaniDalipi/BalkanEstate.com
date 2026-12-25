@@ -546,7 +546,7 @@ Key decisions:
   that exit, with no code change.
   Attribution travels with the resolved layer, so a substituted basemap is
   never credited to CARTO. Every tile host must also be in the backend CSP
-  (`imgSrc` in `middleware/security.ts`) — a missing host fails as blank tiles.
+  (`imgSrc` in `middleware/security/securityHeaders.ts`) — a missing host fails as blank tiles.
 - **Estimated prices are stacked, not justified.** In a ~140px tile a
   right-aligned price collided with the wrapped label ("1-Bedroom€174,000").
   The tiles now read label → price → size, with `tabular-nums` so the four
@@ -2212,11 +2212,13 @@ in MongoDB (`MediaAsset`). Nothing is resized on request. Full description —
 layout, every upload case, setup, migration from Cloudinary and the
 `media:check` script — in [docs/MEDIA_STORAGE.md](docs/MEDIA_STORAGE.md).
 
-## Security Notes
-- All API mutations use CSRF cookie (`credentials: 'include'`)
-- JWT stored in httpOnly cookies (not localStorage)
-- Input sanitisation on the Express layer
-- Image uploads validated by Cloudinary (type + size limits on the backend)
+## Security
+
+The rules, who is responsible for what and how to go live are in
+[docs/security](docs/security/SECURITY_ARCHITECTURE.md). In short: the server decides and the website only helps; new code
+takes its input through `shared/validation`, its rule from the module that owns the thing, its limit from
+`infrastructure/rateLimiting/rules.ts`, files through `modules/uploads` and AI through `modules/ai`. The access token is
+kept in memory, the refresh token in an httpOnly cookie, and changes carry a CSRF token.
 
 ---
 
