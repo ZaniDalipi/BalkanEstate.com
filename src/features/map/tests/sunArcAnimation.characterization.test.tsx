@@ -29,7 +29,7 @@ describe('SunArcAnimation (characterization)', () => {
   it.each([
     ['midday summer', 12, 'summer' as Season, 42],
     ['morning spring', 7.5, 'spring' as Season, 42],
-    ['golden hour winter', 16.3, 'winter' as Season, 45],
+    ['golden hour winter', 16, 'winter' as Season, 45],
     ['night autumn', 22, 'autumn' as Season, 40],
     ['before dawn summer', 3, 'summer' as Season, 41],
   ])('%s: position and markup', (_name, hour, season, lat) => {
