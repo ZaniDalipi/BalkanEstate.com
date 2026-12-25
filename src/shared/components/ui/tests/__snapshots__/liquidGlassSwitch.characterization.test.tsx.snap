@@ -1,0 +1,138 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LiquidGlassSwitch (characterization) > falls back to the first option for an unknown value 1`] = `
+"<div class="relative inline-flex items-center touch-manipulation select-none [-webkit-tap-highlight-color:transparent] " style="width: 326px; height: 48px;"><div class="absolute left-0 right-0 flex items-center rounded-full bg-gradient-to-b from-neutral-100/98 to-neutral-200/95 backdrop-blur-xl border border-white/40" style="height: 48px; top: 50%; transform: translateY(-50%); box-shadow: 0 2px 12px rgba(0,0,0,0.08),
+            0 4px 20px rgba(0,0,0,0.04),
+            inset 0 2px 6px rgba(0,0,0,0.06),
+            inset 0 -2px 4px rgba(255,255,255,0.9);"><div class="absolute left-0 rounded-full bg-white shadow-md transition-[transform,width] duration-300 ease-out motion-reduce:transition-none" style="height: 32px; width: 94px; transform: translate3d(8px, 0, 0); top: 8px; will-change: transform;"></div><div class="flex items-center w-full relative z-10" style="padding: 0px 8px;"><button type="button" role="tab" aria-selected="false" aria-label="List" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  text-neutral-500 hover:text-neutral-700
+                " style="width: 94px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="flex-shrink-0 w-4 h-4" style="color: inherit;"><svg data-icon="list"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">List</span></button><button type="button" role="tab" aria-selected="false" aria-label="Map view" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  text-neutral-500 hover:text-neutral-700
+                " style="width: 126px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="flex-shrink-0 w-4 h-4" style="color: inherit;"><svg data-icon="map"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">Map view</span></button><button type="button" role="tab" aria-selected="false" aria-label="Split" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  text-neutral-500 hover:text-neutral-700
+                " style="width: 90px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="whitespace-nowrap overflow-hidden text-ellipsis">Split</span></button></div><div class="absolute inset-x-3 top-[1px] h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none rounded-full"></div></div></div>"
+`;
+
+exports[`LiquidGlassSwitch (characterization) > orb md markup 1`] = `
+"<div class="relative inline-flex items-center touch-manipulation select-none [-webkit-tap-highlight-color:transparent] " style="width: 326px; height: 56px;"><div class="absolute left-0 right-0 flex items-center rounded-full bg-gradient-to-b from-neutral-100/98 to-neutral-200/95 backdrop-blur-xl border border-white/40" style="height: 48px; top: 50%; transform: translateY(-50%); box-shadow: 0 2px 12px rgba(0,0,0,0.08),
+            0 4px 20px rgba(0,0,0,0.04),
+            inset 0 2px 6px rgba(0,0,0,0.06),
+            inset 0 -2px 4px rgba(255,255,255,0.9);"><div class="flex items-center w-full relative z-10" style="padding: 0px 8px;"><button type="button" role="tab" aria-selected="false" aria-label="List" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  text-neutral-500 hover:text-neutral-600
+                " style="width: 94px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="flex-shrink-0 w-4 h-4" style="color: inherit;"><svg data-icon="list"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">List</span></button><button type="button" role="tab" aria-selected="true" aria-label="Map view" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  opacity-0
+                " style="width: 126px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="flex-shrink-0 w-4 h-4" style="color: inherit;"><svg data-icon="map"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">Map view</span></button><button type="button" role="tab" aria-selected="false" aria-label="Split" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  text-neutral-500 hover:text-neutral-600
+                " style="width: 90px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="whitespace-nowrap overflow-hidden text-ellipsis">Split</span></button></div><div class="absolute inset-x-3 top-[1px] h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none rounded-full"></div></div><div class="absolute left-0 top-0 pointer-events-none transition-transform duration-[450ms] ease-[cubic-bezier(0.32,1.25,0.5,1)] motion-reduce:transition-none" style="width: 56px; height: 56px; transform: translate3d(137px, 0, 0); will-change: transform; backface-visibility: hidden; z-index: 10;"><div class="absolute inset-0 rounded-full overflow-hidden" style="background: linear-gradient(145deg, rgba(99, 130, 255, 0.95) 0%, rgba(59, 130, 246, 0.98) 50%, rgb(37, 99, 235) 100%); box-shadow: 0 6px 24px rgba(59,130,246,0.55),
+                0 12px 40px rgba(59,130,246,0.35),
+                0 2px 8px rgba(0,0,0,0.2),
+                inset 0 2px 4px rgba(255,255,255,0.25),
+                inset 0 -3px 6px rgba(0,0,0,0.15);"><div class="absolute" style="top: 6%; left: 12%; width: 76%; height: 45%; background: radial-gradient(100% 100% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 40%, transparent 70%); border-radius: 50% 50% 40% 40%;"></div><div class="absolute" style="bottom: 8%; left: 20%; width: 60%; height: 20%; background: linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%); border-radius: 40% 40% 50% 50%;"></div></div><div class="absolute inset-0 rounded-full pointer-events-none" style="border: 1.5px solid rgba(255, 255, 255, 0.25); background: transparent;"></div><div class="absolute inset-0 z-10"><span class="absolute inset-0 m-auto w-5 h-5 text-white [&amp;>svg]:w-full [&amp;>svg]:h-full transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none" style="opacity: 0; transform: scale(0.6); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><svg data-icon="list"></svg></span><span class="absolute inset-0 m-auto w-5 h-5 text-white [&amp;>svg]:w-full [&amp;>svg]:h-full transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none" style="opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><svg data-icon="map"></svg></span></div></div></div>"
+`;
+
+exports[`LiquidGlassSwitch (characterization) > orb sm markup 1`] = `
+"<div class="relative inline-flex items-center touch-manipulation select-none [-webkit-tap-highlight-color:transparent] mx-2" style="width: 271px; height: 48px;"><div class="absolute left-0 right-0 flex items-center rounded-full bg-gradient-to-b from-neutral-100/98 to-neutral-200/95 backdrop-blur-xl border border-white/40" style="height: 40px; top: 50%; transform: translateY(-50%); box-shadow: 0 2px 12px rgba(0,0,0,0.08),
+            0 4px 20px rgba(0,0,0,0.04),
+            inset 0 2px 6px rgba(0,0,0,0.06),
+            inset 0 -2px 4px rgba(255,255,255,0.9);"><div class="flex items-center w-full relative z-10" style="padding: 0px 6px;"><button type="button" role="tab" aria-selected="false" aria-label="List" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-xs
+                  text-neutral-500 hover:text-neutral-600
+                " style="width: 78px; gap: 6px; padding-left: 8px; padding-right: 8px;"><span class="flex-shrink-0 w-3.5 h-3.5" style="color: inherit;"><svg data-icon="list"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">List</span></button><button type="button" role="tab" aria-selected="true" aria-label="Map view" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-xs
+                  opacity-0
+                " style="width: 106px; gap: 6px; padding-left: 8px; padding-right: 8px;"><span class="flex-shrink-0 w-3.5 h-3.5" style="color: inherit;"><svg data-icon="map"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">Map view</span></button><button type="button" role="tab" aria-selected="false" aria-label="Split" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-xs
+                  text-neutral-500 hover:text-neutral-600
+                " style="width: 75px; gap: 6px; padding-left: 8px; padding-right: 8px;"><span class="whitespace-nowrap overflow-hidden text-ellipsis">Split</span></button></div><div class="absolute inset-x-3 top-[1px] h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none rounded-full"></div></div><div class="absolute left-0 top-0 pointer-events-none transition-transform duration-[450ms] ease-[cubic-bezier(0.32,1.25,0.5,1)] motion-reduce:transition-none" style="width: 48px; height: 48px; transform: translate3d(113px, 0, 0); will-change: transform; backface-visibility: hidden; z-index: 10;"><div class="absolute inset-0 rounded-full overflow-hidden" style="background: linear-gradient(145deg, rgba(99, 130, 255, 0.95) 0%, rgba(59, 130, 246, 0.98) 50%, rgb(37, 99, 235) 100%); box-shadow: 0 6px 24px rgba(59,130,246,0.55),
+                0 12px 40px rgba(59,130,246,0.35),
+                0 2px 8px rgba(0,0,0,0.2),
+                inset 0 2px 4px rgba(255,255,255,0.25),
+                inset 0 -3px 6px rgba(0,0,0,0.15);"><div class="absolute" style="top: 6%; left: 12%; width: 76%; height: 45%; background: radial-gradient(100% 100% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 40%, transparent 70%); border-radius: 50% 50% 40% 40%;"></div><div class="absolute" style="bottom: 8%; left: 20%; width: 60%; height: 20%; background: linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%); border-radius: 40% 40% 50% 50%;"></div></div><div class="absolute inset-0 rounded-full pointer-events-none" style="border: 1.5px solid rgba(255, 255, 255, 0.25); background: transparent;"></div><div class="absolute inset-0 z-10"><span class="absolute inset-0 m-auto w-4 h-4 text-white [&amp;>svg]:w-full [&amp;>svg]:h-full transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none" style="opacity: 0; transform: scale(0.6); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><svg data-icon="list"></svg></span><span class="absolute inset-0 m-auto w-4 h-4 text-white [&amp;>svg]:w-full [&amp;>svg]:h-full transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none" style="opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><svg data-icon="map"></svg></span></div></div></div>"
+`;
+
+exports[`LiquidGlassSwitch (characterization) > pill lg markup 1`] = `
+"<div class="relative inline-flex items-center touch-manipulation select-none [-webkit-tap-highlight-color:transparent] " style="width: 386px; height: 56px;"><div class="absolute left-0 right-0 flex items-center rounded-full bg-gradient-to-b from-neutral-100/98 to-neutral-200/95 backdrop-blur-xl border border-white/40" style="height: 56px; top: 50%; transform: translateY(-50%); box-shadow: 0 2px 12px rgba(0,0,0,0.08),
+            0 4px 20px rgba(0,0,0,0.04),
+            inset 0 2px 6px rgba(0,0,0,0.06),
+            inset 0 -2px 4px rgba(255,255,255,0.9);"><div class="absolute left-0 rounded-full bg-white shadow-md transition-[transform,width] duration-300 ease-out motion-reduce:transition-none" style="height: 36px; width: 146px; transform: translate3d(120px, 0, 0); top: 10px; will-change: transform;"></div><div class="flex items-center w-full relative z-10" style="padding: 0px 10px;"><button type="button" role="tab" aria-selected="false" aria-label="List" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-base
+                  text-neutral-500 hover:text-neutral-700
+                " style="width: 110px; gap: 10px; padding-left: 12px; padding-right: 12px;"><span class="flex-shrink-0 w-5 h-5" style="color: inherit;"><svg data-icon="list"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">List</span></button><button type="button" role="tab" aria-selected="true" aria-label="Map view" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-base
+                  text-gray-900
+                " style="width: 146px; gap: 10px; padding-left: 12px; padding-right: 12px;"><span class="flex-shrink-0 w-5 h-5" style="color: inherit;"><svg data-icon="map"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">Map view</span></button><button type="button" role="tab" aria-selected="false" aria-label="Split" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-base
+                  text-neutral-500 hover:text-neutral-700
+                " style="width: 110px; gap: 10px; padding-left: 12px; padding-right: 12px;"><span class="whitespace-nowrap overflow-hidden text-ellipsis">Split</span></button></div><div class="absolute inset-x-3 top-[1px] h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none rounded-full"></div></div></div>"
+`;
+
+exports[`LiquidGlassSwitch (characterization) > shows the tapped option at once and tells the parent two frames later 1`] = `
+"<div class="relative inline-flex items-center touch-manipulation select-none [-webkit-tap-highlight-color:transparent] " style="width: 326px; height: 56px;"><div class="absolute left-0 right-0 flex items-center rounded-full bg-gradient-to-b from-neutral-100/98 to-neutral-200/95 backdrop-blur-xl border border-white/40" style="height: 48px; top: 50%; transform: translateY(-50%); box-shadow: 0 2px 12px rgba(0,0,0,0.08),
+            0 4px 20px rgba(0,0,0,0.04),
+            inset 0 2px 6px rgba(0,0,0,0.06),
+            inset 0 -2px 4px rgba(255,255,255,0.9);"><div class="flex items-center w-full relative z-10" style="padding: 0px 8px;"><button type="button" role="tab" aria-selected="false" aria-label="List" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  text-neutral-500 hover:text-neutral-600
+                " style="width: 94px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="flex-shrink-0 w-4 h-4" style="color: inherit;"><svg data-icon="list"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">List</span></button><button type="button" role="tab" aria-selected="false" aria-label="Map view" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  text-neutral-500 hover:text-neutral-600
+                " style="width: 126px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="flex-shrink-0 w-4 h-4" style="color: inherit;"><svg data-icon="map"></svg></span><span class="whitespace-nowrap overflow-hidden text-ellipsis">Map view</span></button><button type="button" role="tab" aria-selected="true" aria-label="Split" class="
+                  relative z-20 flex items-center justify-center font-semibold
+                  touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-full
+                  transition-[opacity,color] duration-300 ease-out motion-reduce:transition-none
+                  text-sm
+                  opacity-0
+                " style="width: 90px; gap: 8px; padding-left: 10px; padding-right: 10px;"><span class="whitespace-nowrap overflow-hidden text-ellipsis">Split</span></button></div><div class="absolute inset-x-3 top-[1px] h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none rounded-full"></div></div><div class="absolute left-0 top-0 pointer-events-none transition-transform duration-[450ms] ease-[cubic-bezier(0.32,1.25,0.5,1)] motion-reduce:transition-none" style="width: 56px; height: 56px; transform: translate3d(245px, 0, 0); will-change: transform; backface-visibility: hidden; z-index: 10;"><div class="absolute inset-0 rounded-full overflow-hidden" style="background: linear-gradient(145deg, rgba(99, 130, 255, 0.95) 0%, rgba(59, 130, 246, 0.98) 50%, rgb(37, 99, 235) 100%); box-shadow: 0 6px 24px rgba(59,130,246,0.55),
+                0 12px 40px rgba(59,130,246,0.35),
+                0 2px 8px rgba(0,0,0,0.2),
+                inset 0 2px 4px rgba(255,255,255,0.25),
+                inset 0 -3px 6px rgba(0,0,0,0.15);"><div class="absolute" style="top: 6%; left: 12%; width: 76%; height: 45%; background: radial-gradient(100% 100% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 40%, transparent 70%); border-radius: 50% 50% 40% 40%;"></div><div class="absolute" style="bottom: 8%; left: 20%; width: 60%; height: 20%; background: linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%); border-radius: 40% 40% 50% 50%;"></div></div><div class="absolute inset-0 rounded-full pointer-events-none" style="border: 1.5px solid rgba(255, 255, 255, 0.25); background: transparent;"></div><div class="absolute inset-0 z-10"><span class="absolute inset-0 m-auto w-5 h-5 text-white [&amp;>svg]:w-full [&amp;>svg]:h-full transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none" style="opacity: 0; transform: scale(0.6); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><svg data-icon="list"></svg></span><span class="absolute inset-0 m-auto w-5 h-5 text-white [&amp;>svg]:w-full [&amp;>svg]:h-full transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none" style="opacity: 0; transform: scale(0.6); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><svg data-icon="map"></svg></span></div></div></div>"
+`;
