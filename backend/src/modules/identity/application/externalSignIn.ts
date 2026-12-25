@@ -4,6 +4,7 @@ import User, { type IUser } from '../../../models/User';
 import { notifyAdmins } from '../../../services/adminNotificationService';
 import { sendWelcomeEmail } from '../../../services/emailVerificationService';
 import { authLogger } from '../../../utils/logger';
+import { cleanName } from '../domain/accountFields';
 import { endAllSessions } from './sessions';
 
 /** What Google or Apple says about the person who signed in there. */
@@ -41,7 +42,7 @@ const register = async (address: string, profile: ExternalProfile, link: Link): 
   const user = await User.create({
     ...link,
     email: address,
-    name: profile.name || 'User',
+    name: cleanName(profile.name ?? '').trim() || 'User',
     isEmailVerified: true,
     role: 'buyer',
     stats: { totalViews: 0, totalSaves: 0, totalInquiries: 0, propertiesSold: 0, totalSalesValue: 0, lastUpdated: new Date() },

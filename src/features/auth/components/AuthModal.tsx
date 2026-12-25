@@ -15,6 +15,7 @@ import { isEmailTakenError, sameEmail } from '../utils/emailTaken';
 import { fullPhoneNumber, validatePhone } from '../utils/signupPhone';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useWait } from '../waiting/useWait';
+import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import WaitNotice from '../waiting/WaitNotice';
 import { exceededPhoneLimit } from '@/constants/phoneLengths';
 
@@ -106,6 +107,9 @@ const validatePassword = (password: string, t?: (key: string, defaultValue?: str
 
     if (!requirements.minLength) {
         return tr('auth:validation.password.minLength', 'Password must be at least 8 characters long.');
+    }
+    if (isPasswordTooLong(password)) {
+        return tr('auth:validation.password.tooLong', 'Password is too long. Use at most 72 Latin letters, digits and signs, or about 36 Greek or Cyrillic letters.');
     }
     if (!requirements.hasUppercase) {
         return tr('auth:validation.password.hasUppercase', 'Password must contain at least one uppercase letter.');
@@ -429,7 +433,7 @@ const AuthPage: React.FC = () => {
         let phoneError: string | null = null;
 
         if (state.authModalView === 'signup') {
-            passwordError = validatePassword(password);
+            passwordError = validatePassword(password, t as any);
             if (password !== confirmPassword) {
                 confirmError = t('auth:validation.passwordsDoNotMatch', 'Passwords do not match');
             }

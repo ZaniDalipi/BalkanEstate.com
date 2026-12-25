@@ -24,6 +24,14 @@ const webAddress: Reader<string> = (raw) => {
   return value.ok && /^(?:https?:\/\/|\/(?!\/))[^\s"'<>]+$/i.test(value.value) ? value : bad('must be a web address');
 };
 
+/** Characters nobody sees: joiners, soft hyphens, text direction marks and letters drawn as nothing. */
+const INVISIBLE = /[\p{Cf}\u115F\u1160\u2800\u3164\uFFA0]/gu;
+
+/** So that nobody can look exactly like somebody else, or turn the text around their name. */
+export const cleanName = (raw: string): string => raw.normalize('NFC').replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, ' ').replace(INVISIBLE, '');
+
+const personName: Reader<string> = (raw) => text({ max: 120 })(typeof raw === 'string' ? cleanName(raw) : raw);
+
 const licence = text({ min: 5, max: 30, pattern: /^[A-Z0-9-]+$/i });
 const inviteCode = text({ max: 60 });
 const languages = list(text({ max: 40 }), { max: 20 });
@@ -35,7 +43,7 @@ const languages = list(text({ max: 40 }), { max: 20 });
  */
 export const readSignup = (body: unknown) => readFields(body, {
   email: email(),
-  name: text({ max: 120 }),
+  name: personName,
   phone: internationalPhone,
   licenseNumber: optional(licence),
   agencyInvitationCode: optional(inviteCode),
@@ -44,7 +52,7 @@ export const readSignup = (body: unknown) => readFields(body, {
 
 /** What an account may change in its own profile. */
 export const readProfile = (body: unknown) => readFields(body, {
-  name: optional(text({ max: 120 })),
+  name: optional(personName),
   phone: optionalPhone,
   city: optional(text({ max: 120 })),
   country: optional(text({ max: 120 })),

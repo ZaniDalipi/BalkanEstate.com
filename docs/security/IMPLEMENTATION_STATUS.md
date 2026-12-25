@@ -61,6 +61,9 @@ open the admin area).
 Added later: signing in with Google no longer opens an account that somebody else prepared with the same address, and
 needs a verified address and a matching `state` (`externalSignIn.test.ts`, with Google played by the test).
 
+Added later: small repairs (`security/typed-text.test.ts`): new passwords of more than 72 bytes are refused, text of a
+person in a mail is never taken for a placeholder, names lose invisible characters, import previews have random ids.
+
 Added later: two-step sign-in for admins (`modules/identity/__tests__/{secondStep,secondStepRules}`,
 `src/features/auth/two-step`), and waits of 1, 5, 10, 15, 30 and 45 minutes with a countdown from the sixth wrong
 password on (`accountSecurity`, `AuthModal.login.test.tsx`). Tests that expected the old waits were changed on purpose.

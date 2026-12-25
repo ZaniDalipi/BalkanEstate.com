@@ -1,5 +1,6 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useAppContext } from '../../context/AppContext';
@@ -542,6 +543,7 @@ const ChangePasswordSection: React.FC = () => {
 
     const validatePasswordStrength = (pw: string): string | null => {
         if (pw.length < 8) return t('security.passwordMinLength', 'Password must be at least 8 characters');
+        if (isPasswordTooLong(pw)) return t('auth:validation.password.tooLong', 'Password is too long. Use at most 72 Latin letters, digits and signs, or about 36 Greek or Cyrillic letters.');
         if (!/[A-Z]/.test(pw)) return t('security.passwordNeedsUppercase', 'Password must contain an uppercase letter');
         if (!/[a-z]/.test(pw)) return t('security.passwordNeedsLowercase', 'Password must contain a lowercase letter');
         if (!/\d/.test(pw)) return t('security.passwordNeedsNumber', 'Password must contain a number');

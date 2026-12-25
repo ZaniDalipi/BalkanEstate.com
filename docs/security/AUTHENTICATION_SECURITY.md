@@ -13,6 +13,8 @@ reset the password. This does tell whether an address is registered. That is a c
 account; the `signup` limit per visitor keeps it from being used on long lists. Signing in, resets and verification mails still do
 not tell. A licence number that is taken is refused without saying so.
 
+Names lose invisible characters and text direction marks (`cleanName`), so nobody can look exactly like somebody else.
+
 A phone number may not have more digits than numbers of its country (`domain/phoneLengths.ts`, and the same list in
 `constants/phoneLengths.ts` for the form).
 
@@ -20,6 +22,9 @@ A phone number may not have more digits than numbers of its country (`domain/pho
 
 Stored with bcrypt after adding `PASSWORD_PEPPER`. **Changing the pepper locks everybody with a password out**: they
 would all need a reset. A new password ends every session of the account.
+
+bcrypt reads 72 bytes and ignores the rest, so a new password may have at most 72 (a Greek or Cyrillic letter takes two).
+Older, longer ones go on working.
 
 ## Tokens
 
