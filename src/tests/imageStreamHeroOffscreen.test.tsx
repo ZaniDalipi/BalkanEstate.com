@@ -49,7 +49,7 @@ describe('ImageStreamHero off-screen pause', () => {
   });
 
   it('makes the reduced-motion and save-power pauses beat the inline animation shorthand', () => {
-    const src = readFileSync(resolve(__dirname, '../features/home/presentation/components/villas/ImageStreamHero.tsx'), 'utf8');
+    const src = readFileSync(resolve(__dirname, '../features/home/presentation/components/villas/image-stream/corridorCss.ts'), 'utf8');
     expect(src).toContain('@media(prefers-reduced-motion:reduce){.${card}{animation-play-state:paused!important}}');
     expect(src).toContain('html.save-power .${card}{animation-play-state:paused!important}');
   });
