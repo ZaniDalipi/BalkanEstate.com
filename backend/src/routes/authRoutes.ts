@@ -43,7 +43,7 @@ import {
 } from '../middleware/rateLimiter';
 import { decryptPayload } from '../middleware/decryptPayload';
 import { getPublicKeyBase64 } from '../utils/payloadEncryption';
-import { upload } from '../utils/upload';
+import { acceptFile } from '../modules/uploads';
 import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
 
 
@@ -203,7 +203,7 @@ router.get('/my-stats', protect, getUserStats);
 router.post('/sync-stats', protect, syncStats);
 router.post('/sync-all-subscriptions', protect, requirePermission('billing.manage'), syncAllSubscriptionCounters);
 router.get('/agents', getAllAgents);
-router.post('/upload-avatar', protect, upload.single('avatar'), uploadAvatar);
+router.post('/upload-avatar', protect, acceptFile('photo', 'avatar'), uploadAvatar);
 router.post('/save-avatar-options', protect, saveAvatarOptions);
 
 // Token management

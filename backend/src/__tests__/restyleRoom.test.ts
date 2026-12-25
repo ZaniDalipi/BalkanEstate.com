@@ -6,6 +6,7 @@ import type { Request, Response } from 'express';
 import sharp from 'sharp';
 
 // Mock the Gemini service so no real API call is made.
+jest.mock('../modules/ai/infrastructure/geminiGuard', () => ({ takeGeminiCall: jest.fn(), recordTokens: jest.fn() }));
 jest.mock('../services/geminiService', () => ({
   restyleRoomImage: jest.fn(),
   RestyleError: jest.requireActual('../services/geminiService').RestyleError,

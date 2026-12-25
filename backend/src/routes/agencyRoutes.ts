@@ -1,6 +1,6 @@
 import express from 'express';
 import { requirePermission } from '../shared/authorization';
-import multer from 'multer';
+import { acceptFile } from '../modules/uploads';
 import {
   createAgency,
   getAgencies,
@@ -31,21 +31,6 @@ import { protect, optionalAuth } from '../middleware/auth';
 
 const router = express.Router();
 
-// Configure multer for memory storage
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: {
-    fileSize: 5 * 1024 * 1024, // 5MB limit
-  },
-  fileFilter: (req, file, cb) => {
-    // Accept images only
-    if (!file.mimetype.startsWith('image/')) {
-      cb(new Error('Only image files are allowed'));
-      return;
-    }
-    cb(null, true);
-  },
-});
 
 // Public routes
 router.get('/', getAgencies);
@@ -66,8 +51,8 @@ router.post('/:id/admins', protect, addAgencyAdmin);
 router.delete('/:id/admins/:userId', protect, removeAgencyAdmin);
 
 // Image upload routes
-router.post('/:id/upload-logo', protect, upload.single('logo'), uploadAgencyLogo);
-router.post('/:id/upload-cover', protect, upload.single('cover'), uploadAgencyCover);
+router.post('/:id/upload-logo', protect, acceptFile('photo', 'logo'), uploadAgencyLogo);
+router.post('/:id/upload-cover', protect, acceptFile('photo', 'cover'), uploadAgencyCover);
 
 // Coupon management routes (new monetization system)
 router.post('/:id/coupons/generate', protect, generateAgentCoupons); // Generate agent coupons (owner only)

@@ -64,6 +64,7 @@ import { paths, withQuery } from '@/src/app/router/paths';
 import { AppLink } from '@/src/app/router/AppLink';
 import { navigate, goBack } from '@/src/app/router/navigation';
 import { ListingResidenceBadge } from '@/src/features/developments/components/public/listing/ListingResidenceBadge';
+import { openExternal } from '@/src/shared/utils/externalUrl';
 
 /**
  * PropertyDetailsPage Component
@@ -447,7 +448,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
     // Open 360 tour in new tab after a short delay
     if (property.virtualTour360Url) {
       setTimeout(() => {
-        window.open(property.virtualTour360Url, '_blank', 'noopener,noreferrer');
+        openExternal(property.virtualTour360Url);
       }, 500);
     }
   };

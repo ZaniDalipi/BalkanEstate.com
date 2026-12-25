@@ -1,3 +1,4 @@
+import { parcelPopup } from '@/src/features/map/utils/parcelPopup';
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
@@ -178,7 +179,7 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
       bounds: (layer as any).getBounds(),
     });
 
-    const popupContent = createParcelPopup(feature);
+    const popupContent = parcelPopup(feature.properties ?? {});
     layer.bindPopup(popupContent).openPopup();
   };
 
@@ -196,27 +197,6 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
         });
       }
     }
-  };
-
-  const createParcelPopup = (feature: any) => {
-    const props = feature.properties;
-    return `
-      <div class="p-2 min-w-[200px]">
-        <h3 class="font-bold text-lg mb-2">Cadastre Parcel</h3>
-        <div class="space-y-1 text-sm">
-          ${props.id ? `<div><strong>ID:</strong> ${props.id}</div>` : ''}
-          ${props.area ? `<div><strong>Area:</strong> ${props.area} m²</div>` : ''}
-          ${props.cadastre_number ? `<div><strong>Cadastre No:</strong> ${props.cadastre_number}</div>` : ''}
-          ${props.municipality ? `<div><strong>Municipality:</strong> ${props.municipality}</div>` : ''}
-        </div>
-        <button 
-          onclick="event.stopPropagation(); window.dispatchEvent(new CustomEvent('parcel-details', { detail: ${JSON.stringify(feature)} }))"
-          class="mt-2 w-full bg-blue-600 text-white py-1 px-3 rounded hover:bg-blue-700 text-sm"
-        >
-          View Details
-        </button>
-      </div>
-    `;
   };
 
   // Initialize

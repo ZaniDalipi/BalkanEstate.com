@@ -305,7 +305,7 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
     }));
 
   const MAX_LOGO_SIZE = 5 * 1024 * 1024; // 5MB
-  const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
+  const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
   const handleLogoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
@@ -315,7 +315,7 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
     const file = await convertToUploadableImage(selected);
 
     if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
-      setFieldErrors(prev => ({ ...prev, logo: t('agents:agencyCreation.validation.logoInvalidType', 'Please upload a JPEG, PNG, WebP, or SVG image') }));
+      setFieldErrors(prev => ({ ...prev, logo: t('agents:agencyCreation.validation.logoInvalidType', 'Please upload a JPEG, PNG or WebP image') }));
       return;
     }
     if (file.size > MAX_LOGO_SIZE) {
@@ -594,13 +594,13 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
                     {logoFile ? t('agents:agencyCreation.buttons.changeLogo', 'Change Logo') : t('agents:agencyCreation.buttons.uploadLogo', 'Upload Logo')}
                     <input
                       type="file"
-                      accept="image/jpeg,image/png,image/webp,image/svg+xml"
+                      accept="image/jpeg,image/png,image/webp"
                       onChange={handleLogoChange}
                       className="hidden"
                       disabled={isCreating}
                     />
                   </label>
-                  <p className="text-xs text-gray-400 mt-1">{t('agents:agencyCreation.hints.logo', 'JPEG, PNG, WebP or SVG. Max 5MB.')}</p>
+                  <p className="text-xs text-gray-400 mt-1">{t('agents:agencyCreation.hints.logo', 'JPEG, PNG or WebP. Max 5MB.')}</p>
                 </div>
               </div>
               <FieldError field="logo" fieldErrors={fieldErrors} />

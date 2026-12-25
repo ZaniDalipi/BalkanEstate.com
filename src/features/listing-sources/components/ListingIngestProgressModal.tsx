@@ -8,6 +8,7 @@ import { useOpenImportReview } from '../hooks/useOpenImportReview';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -221,7 +222,7 @@ const FeedItem: React.FC<{ item: ProcessedItem; isFirst: boolean }> = memo(({ it
       <div className="min-w-0 flex-1">
         <p className="text-sm text-gray-800 font-medium truncate leading-tight">{item.title || item.id}</p>
         {item.url && (
-          <a href={item.url} target="_blank" rel="noopener noreferrer nofollow"
+          <a href={externalHref(item.url)} target="_blank" rel="noopener noreferrer nofollow"
              className="text-[11px] text-gray-400 hover:text-blue-500 truncate block transition-colors"
              onClick={e => e.stopPropagation()}>
             {item.url}

@@ -8,7 +8,7 @@ import Development from '../../models/Development';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
 import { createDevelopment, recomputeDevelopmentStats } from '../../services/developments/developmentService';
 import { unitMatchesFilters } from '../../services/developments/developmentAlertService';
-import { csvCell } from '../../services/developments/unitAdminService';
+import { csvCell } from '../../shared/csv';
 import { replaceVariables } from '../../utils/emailTemplateRenderer';
 import { MAX_POINTS_PER_SCENE } from '../../config/developments';
 import { validateHotspots } from '../../services/developments/developmentSceneService';

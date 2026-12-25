@@ -11,7 +11,7 @@ import {
   getConversationPublicKeys,
 } from '../controllers/conversationController';
 import { protect } from '../middleware/auth';
-import { upload } from '../utils/upload';
+import { acceptFile } from '../modules/uploads';
 import { decryptPayload } from '../middleware/decryptPayload';
 import { messagingRateLimiter, uploadRateLimiter } from '../middleware/security';
 
@@ -28,7 +28,7 @@ router.get('/:id', getConversation);
 router.delete('/:id', deleteConversation);
 router.get('/:id/public-keys', getConversationPublicKeys);
 router.post('/:id/messages', messagingRateLimiter, decryptPayload, sendMessage);
-router.post('/:id/upload-image', uploadRateLimiter, upload.single('image'), uploadMessageImage);
+router.post('/:id/upload-image', uploadRateLimiter, acceptFile('photo', 'image'), uploadMessageImage);
 router.patch('/:id/read', markAsRead);
 
 export default router;

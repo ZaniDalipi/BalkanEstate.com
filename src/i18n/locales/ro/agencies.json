@@ -228,7 +228,7 @@
       "agencyName": "Alege un nume profesionist care îți reprezintă brandul",
       "description": "O descriere convingătoare îi ajută pe clienți să-ți înțeleagă valoarea",
       "address": "Opțional: adresa completă a biroului",
-      "logo": "JPEG, PNG, WebP sau SVG. Max. 5MB.",
+      "logo": "JPEG, PNG sau WebP. Max. 5MB.",
       "registrationNumber": "Numărul oficial de înregistrare sau de identificare fiscală",
       "specializations": "Selectează toate domeniile în care este specializată agenția",
       "serviceAreas": "Enumeră orașele sau regiunile în care activează agenția",
@@ -260,7 +260,7 @@
       "nameRequired": "Numele agenției este obligatoriu",
       "locationRequired": "Orașul și țara sunt obligatorii",
       "emailRequired": "Emailul este obligatoriu",
-      "logoInvalidType": "Te rugăm să încarci o imagine JPEG, PNG, WebP sau SVG",
+      "logoInvalidType": "Te rugăm să încarci o imagine JPEG, PNG sau WebP",
       "logoTooLarge": "Logoul trebuie să aibă sub 5MB"
     },
     "becomeAgent": "Devino mai întâi agent",

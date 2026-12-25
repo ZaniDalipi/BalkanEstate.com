@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { MAX_INPUT_PIXELS } from '../media/imageVariants';
 import { apiLogger } from '../../utils/logger';
 import { RestyleError, RESTYLE_UNAVAILABLE_MESSAGES, type RestyleFailureReason } from './restyleError';
 
@@ -78,7 +79,7 @@ const unavailable = (reason: RestyleFailureReason) =>
 
 /** One restyled picture, or a RestyleError saying why there is none. */
 export const generateCloudflareRestyle = async ({ photo, ...style }: CloudflareRestyle): Promise<Buffer> => {
-  const input = await sharp(photo)
+  const input = await sharp(photo, { limitInputPixels: MAX_INPUT_PIXELS })
     .resize(MAX_INPUT_EDGE, MAX_INPUT_EDGE, { fit: 'inside', withoutEnlargement: true })
     .jpeg({ quality: 95 })
     .toBuffer({ resolveWithObject: true });

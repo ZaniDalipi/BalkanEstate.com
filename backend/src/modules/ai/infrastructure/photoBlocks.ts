@@ -1,5 +1,6 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import sharp from 'sharp';
+import { MAX_INPUT_PIXELS } from '../../../services/media/imageVariants';
 import { apiLogger } from '../../../utils/logger';
 
 /**
@@ -11,7 +12,7 @@ import { apiLogger } from '../../../utils/logger';
 const MAX_EDGE = 1024;
 
 const toBlock = async (photo: Buffer): Promise<Anthropic.ImageBlockParam> => {
-  const jpeg = await sharp(photo)
+  const jpeg = await sharp(photo, { limitInputPixels: MAX_INPUT_PIXELS })
     .rotate() // phones store the orientation in EXIF, which the resize would drop
     .resize(MAX_EDGE, MAX_EDGE, { fit: 'inside', withoutEnlargement: true })
     .flatten({ background: '#ffffff' })

@@ -7,6 +7,7 @@ import PropertyCard from '@/features/property-details/components/PropertyCard';
 import { BuildingOfficeIcon, PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '../constants';
 import UserAvatar from './shared/UserAvatar';
 import { useTrackView } from '../src/features/view-stats/hooks';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface AgencyPageProps {
   agencyId: string;
@@ -106,7 +107,7 @@ const AgencyPage: React.FC<AgencyPageProps> = ({ agencyId }) => {
                   </a>
                 )}
                 {agency.website && (
-                  <a href={agency.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-neutral-700 hover:text-primary">
+                  <a href={externalHref(agency.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-neutral-700 hover:text-primary">
                     <GlobeAltIcon className="w-5 h-5" />
                     <span>{t('page.visitWebsite', 'Visit Website')}</span>
                   </a>

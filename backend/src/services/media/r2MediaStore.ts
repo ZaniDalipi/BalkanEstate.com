@@ -40,6 +40,8 @@ export const cacheControlFor = (key: string, bucket: 'public' | 'private'): stri
   if (bucket === 'private') return PRIVATE_CACHE;
   return key.startsWith(`${CITY_CONVENTION_FOLDER}/`) ? REPLACEABLE_CACHE : IMMUTABLE_CACHE;
 };
+/** A licence or certificate sent as a PDF; private bucket only (documentUpload.ts). */
+export const PDF_FILE = 'document.pdf';
 const UPLOAD_CONCURRENCY = 6;
 const PRESIGN_SECONDS = 3600;
 
@@ -325,13 +327,13 @@ export const moveAsset = async (asset: IMediaAsset, newFolder: string, updates: 
   return toStored(asset);
 };
 
-/** A short-lived link to a photo's master (private documents, or any key). */
+/** A short-lived link to a photo's master or a stored PDF (private documents, or any key). */
 export const presignedMasterUrl = async (
-  asset: Pick<IMediaAsset, 'key' | 'bucket'>,
+  asset: Pick<IMediaAsset, 'key' | 'bucket'> & { files?: string[] },
   expiresIn: number = PRESIGN_SECONDS
 ): Promise<string> =>
   presign(
     getR2Client(),
-    new GetObjectCommand({ Bucket: bucketName(asset.bucket), Key: `${asset.key}/${MEDIA_MASTER_FILE}` }),
+    new GetObjectCommand({ Bucket: bucketName(asset.bucket), Key: `${asset.key}/${asset.files?.includes(PDF_FILE) ? PDF_FILE : MEDIA_MASTER_FILE}` }),
     { expiresIn }
   );

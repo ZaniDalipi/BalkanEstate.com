@@ -8,6 +8,7 @@ import { AgencyEditForm } from './useAgencyManager';
 import { apiRequest } from '@/src/shared/api';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { AgencyAllowanceCard } from './residences/AgencyAllowanceCard';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
 
@@ -105,7 +106,7 @@ const AgencyManagerDetail: React.FC<AgencyManagerDetailProps> = ({
                     <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:agencyManager.website')}</label>
                     <div className="text-gray-900">
                       {viewingAgency.website ? (
-                        <a href={viewingAgency.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                        <a href={externalHref(viewingAgency.website)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                           {viewingAgency.website}
                         </a>
                       ) : '-'}

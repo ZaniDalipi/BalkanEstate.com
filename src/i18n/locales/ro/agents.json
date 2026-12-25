@@ -1036,7 +1036,7 @@
       "licenseNumber": "Licența ta imobiliară oficială",
       "yearsInBusiness": "De cât timp activezi în imobiliare",
       "languages": "Selectează toate limbile în care poate comunica echipa ta",
-      "logo": "JPEG, PNG, WebP sau SVG. Max. 5MB.",
+      "logo": "JPEG, PNG sau WebP. Max. 5MB.",
       "registrationNumber": "Numărul oficial de înregistrare sau de identificare fiscală"
     },
     "validation": {
@@ -1048,7 +1048,7 @@
       "phoneRequired": "Numărul de telefon este obligatoriu",
       "phoneInvalid": "Te rugăm să introduci un număr de telefon valid (ex. +40 21 123 4567)",
       "websiteInvalid": "Site-ul trebuie să înceapă cu http:// sau https://",
-      "logoInvalidType": "Te rugăm să încarci o imagine JPEG, PNG, WebP sau SVG",
+      "logoInvalidType": "Te rugăm să încarci o imagine JPEG, PNG sau WebP",
       "logoTooLarge": "Logoul trebuie să aibă sub 5MB"
     },
     "alerts": {

@@ -1,3 +1,4 @@
+import { respondIfValidationError } from '../middleware/propertyValidation';
 import { Request, Response } from 'express';
 import AdBanner, { AD_PLACEMENTS, AD_PAGES, AdPage, AdPlacement } from '../models/AdBanner';
 import { IUser } from '../models/User';
@@ -143,6 +144,7 @@ export const createAdBanner = async (req: Request, res: Response): Promise<void>
     const banner = await AdBanner.create(payload);
     res.status(201).json({ banner: transformLean(banner.toObject()) });
   } catch (err) {
+    if (respondIfValidationError(res, err)) return;
     res.status(500).json({ message: 'Failed to create ad banner' });
   }
 };
@@ -178,6 +180,7 @@ export const updateAdBanner = async (req: Request, res: Response): Promise<void>
     }
     res.json({ banner: transformLean(banner) });
   } catch (err) {
+    if (respondIfValidationError(res, err)) return;
     res.status(500).json({ message: 'Failed to update ad banner' });
   }
 };

@@ -1,9 +1,8 @@
 import express from 'express';
-import multer from 'multer';
 import { protect } from '../middleware/auth';
 import { checkAdminRole } from '../middleware/adminAuth';
 import { mutationRateLimiter, uploadRateLimiter } from '../middleware/security';
-import { withUploadErrors } from '../middleware/uploadErrors';
+import { acceptFile, acceptFiles } from '../modules/uploads';
 import {
   developmentAuth,
   requireDevelopmentPermission,
@@ -66,41 +65,9 @@ import { deleteGalleryPhoto, reorderGalleryPhotos, uploadGalleryPhotos } from '.
 
 const router = express.Router();
 
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-/** A single-image upload whose errors become clear 4xx responses (withUploadErrors). */
 const MAX_GALLERY_FILES = 10;
-const galleryImages = (field: string) =>
-  withUploadErrors(uploadMany.array(field, MAX_GALLERY_FILES), {
-    field,
-    maxFiles: MAX_GALLERY_FILES,
-    maxFileSizeBytes: MAX_IMAGE_BYTES,
-  });
-
-const singleImage = (field: string) =>
-  withUploadErrors(upload.single(field), { field, maxFiles: 1, maxFileSizeBytes: MAX_IMAGE_BYTES });
-
-// In-memory upload for cover, scene and floorplan images (handed to the media
-// service as a buffer). Raster formats only: SVG is refused because an uploaded
-// SVG can carry script. The media service still decodes every file, so a
-// mislabelled non-image fails there too.
-const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_IMAGE_BYTES, files: 1 }, // 10 MB, one file
-  fileFilter: (_req, file, cb) => {
-    if (ACCEPTED_IMAGE_TYPES.has(file.mimetype)) cb(null, true);
-    else cb(Object.assign(new Error('Only JPG, PNG, WebP or AVIF images are accepted'), { code: 'IMAGE_TYPE' }));
-  },
-});
-// Same rules, several files at once (unit gallery).
-const uploadMany = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_IMAGE_BYTES, files: 10 },
-  fileFilter: (_req, file, cb) => {
-    if (ACCEPTED_IMAGE_TYPES.has(file.mimetype)) cb(null, true);
-    else cb(Object.assign(new Error('Only JPG, PNG, WebP or AVIF images are accepted'), { code: 'IMAGE_TYPE' }));
-  },
-});
+const galleryImages = (field: string) => acceptFiles('residence', field, MAX_GALLERY_FILES);
+const singleImage = (field: string) => acceptFile('residence', field);
 
 /**
  * Authored (dashboard) development routes.

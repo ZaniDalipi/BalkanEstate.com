@@ -22,11 +22,10 @@ import { optionalAuth, protect } from '../middleware/auth';
 import { visibleListing } from '../modules/properties';
 import { getMapClusters, getProperties, listingQuery } from '../modules/properties';
 import { getFeatureMatches } from '../controllers/featureMatchController';
-import { upload } from '../utils/upload';
+import { acceptFiles } from '../modules/uploads';
 import { mutationRateLimiter } from '../middleware/security';
 import { validatePropertyId } from '../middleware/propertyValidation';
-import { withUploadErrors } from '../middleware/uploadErrors';
-import { MAX_PROPERTY_IMAGES, MAX_PROPERTY_IMAGE_SIZE_BYTES } from '../config/uploadLimits';
+import { MAX_PROPERTY_IMAGES } from '../config/uploadLimits';
 import { indexNowOnSuccess } from '../middleware/indexNowOnSuccess';
 import { getNearbyListingEvents } from '../controllers/nearbyEventsController';
 
@@ -210,11 +209,7 @@ router.put('/:id', protect, mutationRateLimiter, indexNowOnSuccess(), updateProp
 router.delete('/:id', protect, mutationRateLimiter, indexNowOnSuccess({ deleted: true }), deleteProperty);
 router.get('/my/listings', protect, getMyListings);
 // Upload images - can be used with or without propertyId
-const propertyImagesUpload = withUploadErrors(upload.array('images', MAX_PROPERTY_IMAGES), {
-  field: 'images',
-  maxFiles: MAX_PROPERTY_IMAGES,
-  maxFileSizeBytes: MAX_PROPERTY_IMAGE_SIZE_BYTES,
-});
+const propertyImagesUpload = acceptFiles('photo', 'images', MAX_PROPERTY_IMAGES);
 router.post('/upload-images', protect, mutationRateLimiter, propertyImagesUpload, uploadImages);
 router.post('/:propertyId/upload-images', protect, mutationRateLimiter, propertyImagesUpload, uploadImages);
 router.patch('/:id/mark-sold', protect, mutationRateLimiter, indexNowOnSuccess(), markAsSold);

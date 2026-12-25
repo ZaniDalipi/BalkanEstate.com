@@ -17,6 +17,7 @@ export interface EnvVariable {
 }
 
 const group = (name: string, variables: Array<Omit<EnvVariable, 'group'>>): EnvVariable[] => variables.map((v) => ({ ...v, group: name }));
+const GEMINI_MODEL = /^gemini-[\w.-]{1,60}$/;
 const HTTP_URL = /^https?:\/\/\S+$/;
 const WHOLE = /^\d+$/;
 const DURATION = /^\d+[smhd]$/;
@@ -44,6 +45,7 @@ export const ENV_VARIABLES: readonly EnvVariable[] = [
   ]),
   ...group('Database and cache', [
     { name: 'MONGODB_URI', purpose: 'MongoDB connection.', secret: true, required: 'always', format: /^mongodb(\+srv)?:\/\// },
+    { name: 'MONGODB_QUERY_TIMEOUT_MS', purpose: 'Longest time one database query may run; 30000 when missing, 0 for no limit.', format: /^\d+$/ },
     { name: 'MONGO_URI', purpose: 'Older name of MONGODB_URI, read by a few scripts.', secret: true },
     { name: 'REDIS_URL', purpose: 'Shared counters and cache. Needed as soon as more than one instance runs.', secret: true, required: 'advised', format: /^rediss?:\/\// },
   ]),
@@ -101,10 +103,12 @@ export const ENV_VARIABLES: readonly EnvVariable[] = [
     { name: 'ANTHROPIC_BASE_URL', purpose: 'Other address for the Anthropic API.' },
     { name: 'CLAUDE_TEXT_MODEL', purpose: 'Text model.' },
     { name: 'CLAUDE_MONTHLY_BUDGET_USD', purpose: 'Monthly ceiling for text AI, in US dollars.', format: /^\d+(\.\d+)?$/ },
-    { name: 'GEMINI_API_KEY', purpose: 'Google AI, server side only.', secret: true, required: 'production' },
-    { name: 'GOOGLE_AI_API_KEY', purpose: 'Google AI for the room styler, server side only.', secret: true },
-    { name: 'GEMINI_TEXT_MODEL', purpose: 'Text model.' },
-    { name: 'GEMINI_IMAGE_MODEL', purpose: 'Image model.' },
+    { name: 'GOOGLE_AI_API_KEY', purpose: 'Google AI: search assistant, search names, valuations, room styler. Server side only.', secret: true, required: 'advised' },
+    { name: 'GEMINI_API_KEY', purpose: 'Older name of GOOGLE_AI_API_KEY; read when that one is missing.', secret: true },
+    { name: 'GEMINI_TEXT_MODEL', purpose: 'Text model asked first.', format: GEMINI_MODEL },
+    { name: 'GEMINI_IMAGE_MODEL', purpose: 'Image model asked first.', format: GEMINI_MODEL },
+    { name: 'GEMINI_DAILY_TEXT_CALLS', purpose: 'Most Google text calls a day; an account gets a tenth. 0 switches them off.', format: /^\d+$/ },
+    { name: 'GEMINI_DAILY_IMAGE_CALLS', purpose: 'Most room restyles a day; an account gets a tenth. 0 switches them off.', format: /^\d+$/ },
     { name: 'CLOUDFLARE_ACCOUNT_ID', purpose: 'Workers AI for the room styler.' },
     { name: 'CLOUDFLARE_AI_TOKEN', purpose: 'Workers AI for the room styler.', secret: true },
     { name: 'CLOUDFLARE_IMAGE_MODEL', purpose: 'Image model.' },

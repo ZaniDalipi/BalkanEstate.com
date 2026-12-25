@@ -8,7 +8,10 @@ import {
   getValuationById,
   getCityValuationStats,
 } from '../services/propertyValuationService';
-import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
+import { clientIpOf } from '../infrastructure/security/clientIp';
+import { ESTIMATE_FIELDS } from '../modules/valuation';
+import { answerAppError } from '../shared/http';
+import { readFields } from '../shared/validation';
 import { apiLogger } from '../utils/logger';
 import { getObjectIdParam, getParam } from '../utils/validateParams';
 
@@ -19,85 +22,11 @@ import { getObjectIdParam, getParam } from '../utils/validateParams';
  */
 export const createValuationController = async (req: Request, res: Response): Promise<void> => {
   try {
-    const {
-      address,
-      city,
-      country,
-      lat,
-      lng,
-      propertyType,
-      sqft,
-      beds,
-      baths,
-      yearBuilt,
-      condition,
-      hasBalcony,
-      hasGarden,
-      hasElevator,
-      hasParking,
-      hasPool,
-      floorNumber,
-      totalFloors,
-      viewType,
-      energyRating,
-      furnishing,
-      language,
-    } = req.body;
-
-    // Validate required fields
-    if (!address || !city || !country || !propertyType || !sqft || beds === undefined || baths === undefined) {
-      res.status(400).json({
-        success: false,
-        message: 'Missing required fields: address, city, country, propertyType, sqft, beds, baths',
-      });
-      return;
-    }
-
-    // Validate property type
-    if (!isPropertyType(propertyType)) {
-      res.status(400).json({
-        success: false,
-        message: `Invalid property type. Must be one of: ${PROPERTY_TYPES_LABEL}`,
-      });
-      return;
-    }
-
-    // Validate numeric fields
-    if (sqft <= 0 || beds < 0 || baths < 0) {
-      res.status(400).json({
-        success: false,
-        message: 'sqft must be positive, beds and baths must be non-negative',
-      });
-      return;
-    }
-
-    // Get user ID if authenticated
-    const userId = req.user ? (req.user as any)._id?.toString() : undefined;
-
+    const input = readFields(req.body, ESTIMATE_FIELDS);
     const valuation = await createPropertyValuation({
-      address,
-      city,
-      country,
-      lat,
-      lng,
-      propertyType,
-      sqft,
-      beds,
-      baths,
-      yearBuilt,
-      condition,
-      hasBalcony,
-      hasGarden,
-      hasElevator,
-      hasParking,
-      hasPool,
-      floorNumber,
-      totalFloors,
-      viewType,
-      energyRating,
-      furnishing,
-      userId,
-      language,
+      ...input,
+      userId: req.user?._id ? String(req.user._id) : undefined,
+      visitor: clientIpOf(req),
     });
 
     res.status(201).json({
@@ -105,6 +34,7 @@ export const createValuationController = async (req: Request, res: Response): Pr
       data: valuation,
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Error creating property valuation:', error);
     res.status(500).json({
       success: false,

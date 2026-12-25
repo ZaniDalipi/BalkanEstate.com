@@ -5,6 +5,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../../types';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import { openExternal } from '@/src/shared/utils/externalUrl';
 
 interface PropertyGuideProps {
   property: Property;
@@ -75,7 +76,7 @@ export const PropertyGuide: React.FC<PropertyGuideProps> = ({ property, onDismis
         icon: 'video',
         action: {
           label: t('guide.actions.takeTour'),
-          onClick: () => window.open(property.tourUrl, '_blank')
+          onClick: () => openExternal(property.tourUrl)
         }
       });
     }

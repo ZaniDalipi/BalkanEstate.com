@@ -48,6 +48,8 @@ export const getCadastreFeatureInfo = async (req: Request, res: Response): Promi
     }
 
     const response = await fetch(url, {
+      // A redirect could lead off the list of allowed servers.
+      redirect: 'error',
       headers: {
         'User-Agent': 'BalkanEstate/1.0',
         'Accept': 'application/json, application/geo+json, application/vnd.ogc.gml, text/xml, */*',
@@ -61,7 +63,9 @@ export const getCadastreFeatureInfo = async (req: Request, res: Response): Promi
       return;
     }
 
-    const contentType = response.headers.get('content-type') || 'application/json';
+    // Another server's page must never run as one of ours: only data keeps its type.
+    const upstreamType = response.headers.get('content-type') || 'application/json';
+    const contentType = /^(application\/(geo\+)?json|application\/vnd\.ogc|text\/xml|application\/xml|text\/plain)/i.test(upstreamType) ? upstreamType : 'text/plain; charset=utf-8';
     const body = await response.text();
 
     res.setHeader('Content-Type', contentType);

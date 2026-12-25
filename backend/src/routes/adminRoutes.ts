@@ -134,7 +134,7 @@ import {
   updateSystemSettings,
   resetSystemSettings,
 } from '../controllers/systemSettingsController';
-import multer from 'multer';
+import { acceptFile } from '../modules/uploads';
 import { getArchivedListingsAdmin } from '../controllers/archivedListingController';
 import { getAdminAlertSettings, testAdminAlert, updateAdminAlertSettings } from '../controllers/adminAlertSettingsController';
 import { isAllowedPhotoUrl, allowedPhotoHostsHint } from '../config/imageHosts';
@@ -457,37 +457,10 @@ router.patch('/site-settings', logAdminAction('UPDATE_SITE_SETTINGS'), updateSit
 router.post('/site-settings/reset', logAdminAction('RESET_SITE_SETTINGS'), resetSiteSettings);
 
 // Site Settings Logo Uploads
-const logoUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
-  fileFilter: (_req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) {
-      cb(null, true);
-    } else {
-      cb(new Error('Only image files are allowed'));
-    }
-  },
-});
-router.post('/site-settings/upload-logo', logAdminAction('UPLOAD_SITE_LOGO'), logoUpload.single('logo'), uploadSiteLogo);
-router.post('/site-settings/upload-email-logo', logAdminAction('UPLOAD_EMAIL_LOGO'), logoUpload.single('logo'), uploadEmailLogo);
+router.post('/site-settings/upload-logo', logAdminAction('UPLOAD_SITE_LOGO'), acceptFile('photo', 'logo'), uploadSiteLogo);
+router.post('/site-settings/upload-email-logo', logAdminAction('UPLOAD_EMAIL_LOGO'), acceptFile('photo', 'logo'), uploadEmailLogo);
 
 // ===== Ad Banner Management (advertising placements) =====
-const adBannerUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
-  fileFilter: (_req, file, cb) => {
-    if (!file.mimetype.startsWith('image/')) {
-      cb(new Error('Only image files are allowed'));
-      return;
-    }
-    // Block SVG to prevent stored XSS
-    if (file.mimetype === 'image/svg+xml') {
-      cb(new Error('SVG files are not allowed'));
-      return;
-    }
-    cb(null, true);
-  },
-});
 // Banner management, under a neutral path so an ad blocker cannot break the
 // admin screens. The old /ad-banners paths stay mounted for compatibility.
 for (const base of ['/promo-slots', '/ad-banners']) {
@@ -495,7 +468,7 @@ for (const base of ['/promo-slots', '/ad-banners']) {
   router.post(base, logAdminAction('CREATE_AD_BANNER'), createAdBanner);
   router.patch(`${base}/:id`, logAdminAction('UPDATE_AD_BANNER'), updateAdBanner);
   router.delete(`${base}/:id`, logAdminAction('DELETE_AD_BANNER'), deleteAdBanner);
-  router.post(`${base}/upload-image`, logAdminAction('UPLOAD_AD_BANNER_IMAGE'), adBannerUpload.single('image'), uploadAdBannerImage);
+  router.post(`${base}/upload-image`, logAdminAction('UPLOAD_AD_BANNER_IMAGE'), acceptFile('photo', 'image'), uploadAdBannerImage);
 }
 
 // ===== System Settings Management =====
@@ -847,21 +820,9 @@ router.get('/articles/:id', logAdminAction('VIEW_ARTICLE'), async (req: Request,
   }
 });
 
-// Article image upload multer config
-const articleImageUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
-  fileFilter: (_req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) {
-      cb(null, true);
-    } else {
-      cb(new Error('Only image files are allowed'));
-    }
-  },
-});
 
 // POST /api/admin/articles/upload-image - Upload image for article content or cover
-router.post('/articles/upload-image', logAdminAction('UPLOAD_ARTICLE_IMAGE'), articleImageUpload.single('image'), async (req: Request, res: Response): Promise<void> => {
+router.post('/articles/upload-image', logAdminAction('UPLOAD_ARTICLE_IMAGE'), acceptFile('content', 'image'), async (req: Request, res: Response): Promise<void> => {
   try {
     if (!req.file) {
       res.status(400).json({ message: 'No image file provided' });
@@ -885,14 +846,6 @@ router.post('/articles/upload-image', logAdminAction('UPLOAD_ARTICLE_IMAGE'), ar
 // Villa destinations — the places showcased in the home-page corridor
 // ============================================================================
 
-const destinationImageUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
-  fileFilter: (_req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) cb(null, true);
-    else cb(new Error('Only image files are allowed'));
-  },
-});
 
 /**
  * Validates and normalises a destination payload.
@@ -1071,7 +1024,7 @@ router.post('/villa-destinations/import-defaults', logAdminAction('IMPORT_VILLA_
 router.post(
   '/villa-destinations/upload-image',
   logAdminAction('UPLOAD_VILLA_DESTINATION_IMAGE'),
-  destinationImageUpload.single('image'),
+  acceptFile('content', 'image'),
   async (req: Request, res: Response): Promise<void> => {
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
@@ -1112,14 +1065,6 @@ router.post(
 // destinations.
 // ============================================================================
 
-const cityShowcaseImageUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
-  fileFilter: (_req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) cb(null, true);
-    else cb(new Error('Only image files are allowed'));
-  },
-});
 
 /**
  * Validates and normalises a city-showcase payload.
@@ -1276,7 +1221,7 @@ router.post('/city-showcase/import-cities', logAdminAction('IMPORT_CITY_SHOWCASE
 router.post(
   '/city-showcase/upload-image',
   logAdminAction('UPLOAD_CITY_SHOWCASE_IMAGE'),
-  cityShowcaseImageUpload.single('image'),
+  acceptFile('content', 'image'),
   async (req: Request, res: Response): Promise<void> => {
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }
@@ -1366,7 +1311,7 @@ router.get('/city-photos', logAdminAction('VIEW_CITY_PHOTOS'), async (_req: Requ
 router.post(
   '/city-photos/upload',
   logAdminAction('UPLOAD_CITY_PHOTO'),
-  cityShowcaseImageUpload.single('image'),
+  acceptFile('content', 'image'),
   async (req: Request, res: Response): Promise<void> => {
     try {
       if (!req.file) { res.status(400).json({ message: 'No image file provided' }); return; }

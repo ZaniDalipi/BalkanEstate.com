@@ -118,6 +118,8 @@ const ProductSchema: Schema = new Schema(
     price: {
       type: Number,
       required: true,
+      min: 0,
+      max: 100_000,
     },
     currency: {
       type: String,
@@ -131,6 +133,8 @@ const ProductSchema: Schema = new Schema(
     durationDays: {
       type: Number,
       default: 30, // Default to 30 days (monthly)
+      min: 1,
+      max: 3_660,
     },
 
     // Store IDs

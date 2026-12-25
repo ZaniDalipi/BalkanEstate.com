@@ -1035,7 +1035,7 @@
       "licenseNumber": "Вашата официјална лиценца за недвижности",
       "yearsInBusiness": "Колку долго работите во недвижности",
       "languages": "Изберете ги сите јазици на кои може да комуницира тимот",
-      "logo": "JPEG, PNG, WebP или SVG. Макс. 5MB.",
+      "logo": "JPEG, PNG или WebP. Макс. 5MB.",
       "registrationNumber": "Вашиот официјален регистарски или даночен број"
     },
     "validation": {
@@ -1047,7 +1047,7 @@
       "phoneRequired": "Телефонскиот број е задолжителен",
       "phoneInvalid": "Внесете валиден телефонски број (пр. +389 2 123 4567)",
       "websiteInvalid": "Веб-страницата мора да почнува со http:// или https://",
-      "logoInvalidType": "Прикачете слика во формат JPEG, PNG, WebP или SVG",
+      "logoInvalidType": "Прикачете слика во формат JPEG, PNG или WebP",
       "logoTooLarge": "Логото мора да биде помало од 5MB"
     },
     "alerts": {

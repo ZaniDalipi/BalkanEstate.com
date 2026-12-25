@@ -122,7 +122,7 @@ export const generateSignedUrl = async (
   fallbackUrl = '',
 ): Promise<string> => {
   if (getR2Config()) {
-    const asset = await MediaAsset.findOne({ key: publicId }).select('key bucket').lean();
+    const asset = await MediaAsset.findOne({ key: publicId }).select('key bucket files').lean();
     if (asset) {
       return asset.bucket === 'private'
         ? presignedMasterUrl(asset, SIGNED_URL_EXPIRY_SECONDS)

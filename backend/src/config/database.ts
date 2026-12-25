@@ -3,8 +3,10 @@ import { initializeDatabase } from '../utils/initDatabase';
 import { dbLogger } from '../utils/logger';
 import { encodeId } from '../utils/idObfuscation';
 import { refuseEndlessNumbers } from '../infrastructure/database/finiteNumbers';
+import { limitQueryTime } from '../infrastructure/database/queryTimeout';
 
 refuseEndlessNumbers();
+limitQueryTime();
 
 // Global Mongoose toJSON transform:
 // 1. Strips internal __v field

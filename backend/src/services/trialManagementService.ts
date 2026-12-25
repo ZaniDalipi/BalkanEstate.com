@@ -2,6 +2,7 @@ import User, { IUser } from '../models/User';
 import { sendEmail } from './emailService';
 import { TRIAL_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { subscriptionLogger } from '../utils/logger';
+import { escapeHtml } from '../utils/escapeHtml';
 
 /**
  * Trial Management Service
@@ -139,7 +140,7 @@ const sendTrialStartEmail = async (user: IUser): Promise<void> => {
         <h1>🎉 Your 7-Day Agent Trial Starts Now!</h1>
       </div>
       <div class="content">
-        <h2>Welcome, Agent ${user.name}!</h2>
+        <h2>Welcome, Agent ${escapeHtml(user.name)}!</h2>
         <p>Congratulations! Your 7-day free trial as an agent on Balkan Estate has begun. Experience all the powerful features designed for professional real estate agents.</p>
 
         <h3>What's Included in Your Trial:</h3>
@@ -279,7 +280,7 @@ export const sendTrialExpirationReminder = async (user: IUser): Promise<void> =>
         <h1>⏰ Your Trial is Ending Soon</h1>
       </div>
       <div class="content">
-        <h2>Hi ${user.name},</h2>
+        <h2>Hi ${escapeHtml(user.name)},</h2>
         <p>Your 7-day agent trial is ending in <strong>3 days</strong> on ${trialEndDate}.</p>
 
         <div class="warning-box">
@@ -394,7 +395,7 @@ const sendTrialExpiredEmail = async (user: IUser): Promise<void> => {
         <h1>Your Trial Has Ended</h1>
       </div>
       <div class="content">
-        <h2>Hi ${user.name},</h2>
+        <h2>Hi ${escapeHtml(user.name)},</h2>
         <p>Your 7-day agent trial has expired. Your account has been automatically converted to a <strong>Private Seller</strong> account.</p>
 
         <div class="info-box">

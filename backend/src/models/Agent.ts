@@ -1,5 +1,6 @@
 import mongoose, { Document, Schema } from 'mongoose';
 import { calcAgentScoreBreakdown } from '../utils/scoringUtils';
+import { webAddressRule } from '../shared/validation';
 
 export interface ICredential {
   type: 'license' | 'certification' | 'award' | 'membership';
@@ -108,6 +109,7 @@ const CredentialSchema: Schema = new Schema(
     },
     documentUrl: {
       type: String,
+      validate: webAddressRule,
     },
     documentPublicId: {
       type: String,
@@ -237,15 +239,19 @@ const AgentSchema: Schema = new Schema(
     },
     websiteUrl: {
       type: String,
+      validate: webAddressRule,
     },
     facebookUrl: {
       type: String,
+      validate: webAddressRule,
     },
     instagramUrl: {
       type: String,
+      validate: webAddressRule,
     },
     linkedinUrl: {
       type: String,
+      validate: webAddressRule,
     },
     officeAddress: {
       type: String,

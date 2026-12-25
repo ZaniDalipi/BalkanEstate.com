@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import DOMPurify from 'dompurify';
+import { sanitizeArticleHtml } from '@/src/shared/utils/sanitize';
 import { useArticle } from '../hooks/useArticle';
 import { useArticles } from '../hooks/useArticles';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
@@ -227,19 +227,7 @@ const ArticlePage: React.FC<ArticlePageProps> = ({ slug, onTagClick }) => {
   // Sanitise article HTML once — prevents XSS while preserving safe formatting
   const sanitisedContent = useMemo(() => {
     if (!article?.content || isHtmlPage) return '';
-    return DOMPurify.sanitize(article.content, {
-      ALLOWED_TAGS: [
-        'p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-        'strong', 'em', 'u', 's', 'blockquote', 'code', 'pre',
-        'ul', 'ol', 'li', 'a', 'img', 'hr', 'table', 'thead',
-        'tbody', 'tr', 'th', 'td', 'figure', 'figcaption', 'span', 'div',
-        'section', 'article', 'aside', 'header', 'footer', 'main', 'nav',
-        'mark', 'small', 'sub', 'sup', 'del', 'ins',
-      ],
-      ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'target', 'rel', 'class', 'width', 'height', 'style'],
-      ALLOW_DATA_ATTR: false,
-      FORCE_BODY: true,
-    });
+    return sanitizeArticleHtml(article.content);
   }, [article?.content, isHtmlPage]);
 
   const goBack = useCallback(() => {

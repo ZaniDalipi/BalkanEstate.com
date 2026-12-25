@@ -13,6 +13,7 @@ import emailService from './emailService';
 import { sendPushToUser } from './pushNotificationService';
 import { getSocketInstance } from '../utils/socketInstance';
 import { apiLogger } from '../utils/logger';
+import { escapeHtml } from '../utils/escapeHtml';
 
 // ============================================================================
 // Configuration & Thresholds
@@ -300,13 +301,13 @@ async function sendMilestoneEmail(
         </div>
 
         <div style="background: #ffffff; padding: 32px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 16px 16px;">
-          <p style="font-size: 18px; margin-bottom: 8px;">Hey ${userName}! 👋</p>
+          <p style="font-size: 18px; margin-bottom: 8px;">Hey ${escapeHtml(userName)}! 👋</p>
 
           <p style="font-size: 16px; color: #4b5563;">${template.message}</p>
 
           <div style="background: #f3f4f6; padding: 20px; border-radius: 12px; margin: 24px 0; text-align: center;">
             <p style="margin: 0; color: #6b7280; font-size: 14px;">Your listing</p>
-            <p style="margin: 8px 0; font-size: 18px; font-weight: bold; color: #1f2937;">"${propertyTitle}"</p>
+            <p style="margin: 8px 0; font-size: 18px; font-weight: bold; color: #1f2937;">"${escapeHtml(propertyTitle)}"</p>
             <p style="margin: 0; font-size: 32px; font-weight: bold; color: ${isPromoted ? '#8B5CF6' : '#F59E0B'};">${viewCount.toLocaleString()} views</p>
           </div>
 

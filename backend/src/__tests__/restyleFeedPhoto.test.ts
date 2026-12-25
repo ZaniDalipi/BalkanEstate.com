@@ -5,6 +5,7 @@ process.env.R2_PUBLIC_URL = 'https://media.example.com';
 import type { Request, Response } from 'express';
 import sharp from 'sharp';
 
+jest.mock('../modules/ai/infrastructure/geminiGuard', () => ({ takeGeminiCall: jest.fn(), recordTokens: jest.fn() }));
 jest.mock('../services/geminiService', () => ({
   restyleRoomImage: jest.fn(),
   RestyleError: jest.requireActual('../services/geminiService').RestyleError,

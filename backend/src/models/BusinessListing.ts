@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { webAddressRule } from '../shared/validation';
 
 // Business categories relevant to the real estate sector
 export const BUSINESS_CATEGORIES = [
@@ -150,6 +151,7 @@ const BusinessListingSchema: Schema = new Schema(
     },
     website: {
       type: String,
+      validate: webAddressRule,
       trim: true,
       maxlength: [200, 'Website URL cannot exceed 200 characters'],
     },
@@ -230,10 +232,10 @@ const BusinessListingSchema: Schema = new Schema(
       },
     }],
     socialMedia: {
-      facebook: { type: String, trim: true },
-      instagram: { type: String, trim: true },
-      linkedin: { type: String, trim: true },
-      tiktok: { type: String, trim: true },
+      facebook: { type: String, validate: webAddressRule, trim: true },
+      instagram: { type: String, validate: webAddressRule, trim: true },
+      linkedin: { type: String, validate: webAddressRule, trim: true },
+      tiktok: { type: String, validate: webAddressRule, trim: true },
     },
     businessHours: {
       monday: { type: String, trim: true },

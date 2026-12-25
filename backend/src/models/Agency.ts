@@ -2,6 +2,7 @@ import mongoose, { Document, Schema } from 'mongoose';
 import { calcAgencyScoreBreakdown } from '../utils/scoringUtils';
 import { generateSecureRandomString, generateSecureAgencyCouponCode } from '../utils/secureRandom';
 import { encryptionPlugin } from '../utils/fieldEncryption';
+import { webAddressRule } from '../shared/validation';
 
 export interface IAgencyCoupon {
   code: string;
@@ -284,6 +285,7 @@ const AgencySchema: Schema = new Schema(
     },
     website: {
       type: String,
+      validate: webAddressRule,
       trim: true,
     },
     registrationNumber: {
@@ -346,6 +348,7 @@ const AgencySchema: Schema = new Schema(
       },
       documentUrl: {
         type: String,
+        validate: webAddressRule,
       },
       documentPublicId: {
         type: String,
@@ -372,18 +375,22 @@ const AgencySchema: Schema = new Schema(
 
     facebookUrl: {
       type: String,
+      validate: webAddressRule,
       trim: true,
     },
     instagramUrl: {
       type: String,
+      validate: webAddressRule,
       trim: true,
     },
     linkedinUrl: {
       type: String,
+      validate: webAddressRule,
       trim: true,
     },
     twitterUrl: {
       type: String,
+      validate: webAddressRule,
       trim: true,
     },
     totalProperties: {

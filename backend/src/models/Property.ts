@@ -19,6 +19,7 @@ import {
 } from '../utils/constructionStatus';
 import { registerListingDevelopmentCleanup } from './hooks/listingDevelopmentCleanup';
 import { registerSurroundingsWarmup } from './hooks/surroundingsWarmup';
+import { webAddressRule } from '../shared/validation';
 
 /**
  * Where on the floor plan a photo was taken, and which way the camera faced.
@@ -572,9 +573,11 @@ const PropertySchema: Schema = new Schema(
     },
     tourUrl: {
       type: String,
+      validate: webAddressRule,
     },
     virtualTour360Url: {
       type: String,
+      validate: webAddressRule,
     },
     hasVirtualTour360: {
       type: Boolean,
@@ -583,6 +586,7 @@ const PropertySchema: Schema = new Schema(
     },
     videoUrl: {
       type: String,
+      validate: webAddressRule,
     },
     // Generated video fields
     generatedVideoUrl: {

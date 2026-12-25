@@ -9,6 +9,7 @@ import {
   CheckCircleIcon
 } from '@/constants';
 import { autoFormatDate } from '@/src/shared/utils/dmyDate';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 // Achievement type matching backend schema
 export interface Achievement {
@@ -473,7 +474,7 @@ const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                     )}
                     {achievement.documentUrl && (
                       <a
-                        href={achievement.documentUrl}
+                        href={externalHref(achievement.documentUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:underline"

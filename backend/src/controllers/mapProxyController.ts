@@ -14,6 +14,12 @@ const FIRMS_MAP_KEY = process.env.FIRMS_MAP_KEY || '';
 /** Allowed OWM tile layers to prevent the proxy from being used for arbitrary OWM endpoints */
 const ALLOWED_OWM_LAYERS = new Set(['wind_new', 'temp_new']);
 
+/** A tile is a picture; whatever else the other server claims to send never runs as one of our pages. */
+const imageTypeOf = (response: { headers: { get(name: string): string | null } }): string => {
+  const type = response.headers.get('content-type') ?? '';
+  return /^image\/(png|jpeg|webp|gif)\b/i.test(type) ? type : 'image/png';
+};
+
 /**
  * @desc    Proxy OpenWeatherMap tile requests
  * @route   GET /api/map/weather-tile/:layer/:z/:x/:y
@@ -59,7 +65,7 @@ export const proxyWeatherTile = async (req: Request, res: Response): Promise<voi
 
     const buffer = Buffer.from(await response.arrayBuffer());
 
-    res.setHeader('Content-Type', response.headers.get('content-type') || 'image/png');
+    res.setHeader('Content-Type', imageTypeOf(response));
     res.setHeader('Cache-Control', 'public, max-age=600'); // 10 min cache
     res.send(buffer);
   } catch (error: any) {
@@ -128,7 +134,7 @@ export const proxyFirmsWms = async (req: Request, res: Response): Promise<void> 
 
     const buffer = Buffer.from(await response.arrayBuffer());
 
-    res.setHeader('Content-Type', response.headers.get('content-type') || 'image/png');
+    res.setHeader('Content-Type', imageTypeOf(response));
     res.setHeader('Cache-Control', 'public, max-age=300'); // 5 min cache
     res.send(buffer);
   } catch (error: any) {
