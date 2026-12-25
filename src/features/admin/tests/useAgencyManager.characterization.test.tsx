@@ -6,6 +6,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Agency } from '@/src/shared/types/models';
 
 const m = vi.hoisted(() => ({
@@ -33,7 +34,10 @@ const bare = { _id: 'a2', name: 'Bare' } as unknown as Agency;
 const submit = { preventDefault: vi.fn() } as unknown as React.FormEvent;
 
 const setup = async () => {
-  const r = renderHook(() => useAgencyManager());
+  // The list is a query: each test gets its own cache, without retries.
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  const r = renderHook(() => useAgencyManager(), { wrapper });
   await waitFor(() => expect(r.result.current.isLoading).toBe(false));
   return r;
 };

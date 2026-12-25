@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Agency } from '@/src/shared/types/models';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { getAdminAgencyPage, updateAdminAgency, deleteAdminAgency } from '../../data/agencyAdminApi';
-import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
+import { adminKeys } from '../../data/adminKeys';
 import {
   type AgencyEditForm, EMPTY_AGENCY_EDIT_FORM, agencyEditFormFrom, formatAdminDate, sanitizedAgencyForm,
 } from '../../domain/agencyAdminForm';
@@ -11,17 +12,19 @@ import { useFlashMessages } from './useFlashMessages';
 import { useAgencySubscriptionActions } from './useAgencySubscriptionActions';
 export type { AgencyEditForm } from '../../domain/agencyAdminForm';
 
+const NO_AGENCIES: Agency[] = [];
+const PAGE_SIZE = 20;
+
 /**
- * The admin agency list: pages of 20 (loaded in an effect), the view and
- * edit windows, save and delete (each reloads the page), and the
- * subscription switches.
+ * The admin agency list: pages of 20 (a query; the last page stays shown
+ * while the next loads), the view and edit windows, save and delete (each
+ * reloads the list), and the subscription switches.
  */
 export function useAgencyManager() {
   const { t } = useTranslation(['admin']);
   const { confirm } = useConfirmation();
-  const [agencies, setAgencies] = useState<Agency[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const { error, setError, successMessage, flashError, flashSuccess } = useFlashMessages();
+  const queryClient = useQueryClient();
+  const { error: flashMessage, successMessage, flashError, flashSuccess } = useFlashMessages();
 
   // View modal
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
@@ -34,35 +37,20 @@ export function useAgencyManager() {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalAgencies, setTotalAgencies] = useState(0);
-
-  const fetchAgencies = async () => {
-    try {
-      setIsLoading(true);
-
-      const params = new URLSearchParams({
-        page: currentPage.toString(),
-        limit: '20',
-      });
-
-      const data = await getAdminAgencyPage(params);
-      setAgencies(data.agencies || []);
-      setTotalPages(data.pagination?.totalPages || 1);
-      setTotalAgencies(data.pagination?.totalItems || 0);
-    } catch {
-      setError('Failed to load agencies');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const load = useLatestRef(() => {
-    fetchAgencies();
+  const list = useQuery({
+    queryKey: adminKeys.agenciesList({ page: currentPage, limit: PAGE_SIZE }),
+    queryFn: () => getAdminAgencyPage(new URLSearchParams({ page: currentPage.toString(), limit: String(PAGE_SIZE) })),
+    placeholderData: keepPreviousData,
   });
-  useEffect(() => {
-    load.current();
-  }, [currentPage, load]);
+  const agencies = list.data?.agencies || NO_AGENCIES;
+  const totalPages = list.data?.pagination?.totalPages || 1;
+  const totalAgencies = list.data?.pagination?.totalItems || 0;
+  // As before: loading while any load of the list runs, and a failed load says so.
+  const isLoading = list.isFetching;
+  const error = flashMessage ?? (list.isError ? 'Failed to load agencies' : null);
+
+  /** Reloads the agency list (resolves once the shown page is fresh). */
+  const fetchAgencies = () => queryClient.invalidateQueries({ queryKey: adminKeys.agencies() });
 
   const subscriptions = useAgencySubscriptionActions({ reload: fetchAgencies, flashSuccess, flashError });
 
