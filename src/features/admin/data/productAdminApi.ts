@@ -1,54 +1,8 @@
 /** Admin › Pricing: the products on sale. */
 import { apiRequest } from '@/src/infrastructure/api';
 
-export interface Product {
-  id: string;
-  productId: string;
-  name: string;
-  description?: string;
-  type: string;
-  tier: string;
-  price: number;
-  currency: string;
-  billingPeriod: string;
-  durationDays: number;
-  features: string[];
-  targetRole: string;
-  displayOrder: number;
-  badge?: string;
-  badgeColor?: string;
-  highlighted: boolean;
-  isActive: boolean;
-  isVisible: boolean;
-  hasFreeTrial: boolean;
-  trialPeriodDays?: number;
-  gracePeriodDays: number;
-  listingsLimit: number;
-  promotionCoupons: number;
-  premiumCoupons: number;
-  highlightedCoupons: number;
-  featuredCoupons: number;
-  agentCoupons: number;
-  aiMessagesLimit: number;
-  aiInsightsLimit: number;
-  imageDescriptionLimit: number;
-  savedSearchesLimit: number;
-  /** Residence Pass: buildings included per residence. */
-  includedBuildings?: number;
-  /** Agency plan: free residences per subscription year. */
-  residencesPerYear?: number;
-  earlyAccessListings?: boolean;
-  advancedMarketInsights?: boolean;
-  externalProductId?: string;
-  externalPriceId?: string;
-  // Agency/Enterprise features
-  maxActiveSubscriptions?: number;
-  cardStyle?: {
-    backgroundColor?: string;
-    borderColor?: string;
-    textColor?: string;
-  };
-}
+import type { Product } from '../domain/pricingProduct';
+export type { Product } from '../domain/pricingProduct';
 
 export const getProducts = async (): Promise<{ products: Product[] }> => {
   return apiRequest('/products/admin/all', {
