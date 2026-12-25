@@ -6,44 +6,31 @@
  */
 
 import request from 'supertest';
-import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import app from '../server';
+import express from 'express';
+import authRoutes from '../routes/authRoutes';
+import paymentRoutes from '../routes/paymentRoutes';
 import User from '../models/User';
 import Product from '../models/Product';
-import Subscription from '../models/Subscription';
 import {
   TEST_USERS,
   TEST_PRODUCTS,
   TEST_PAYMENT_REQUESTS,
-  createMockUser,
 } from './fixtures/payment-fixtures';
 
-let mongoServer: MongoMemoryServer;
-let authToken: string;
-let testUserId: string;
 
 // ============================================================
 // SETUP & TEARDOWN
 // ============================================================
 
-beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create();
-  await mongoose.connect(mongoServer.getUri());
+// The routes alone: importing the server would start it, with its own database connection.
+const app = express();
+app.use(express.json());
+app.use('/api/auth', authRoutes);
+app.use('/api/payments', paymentRoutes);
 
-  // Seed products
-  await Product.insertMany(Object.values(TEST_PRODUCTS));
-});
-
-afterAll(async () => {
-  await mongoose.disconnect();
-  await mongoServer.stop();
-});
-
+// setup.ts connects the database and empties it after every test.
 beforeEach(async () => {
-  // Clear users and subscriptions before each test
-  await User.deleteMany({});
-  await Subscription.deleteMany({});
+  await Product.insertMany(Object.values(TEST_PRODUCTS));
 });
 
 // Helper to create and authenticate a user
@@ -61,7 +48,7 @@ async function createAuthenticatedUser(userData: any) {
 
   return {
     user,
-    token: loginRes.body.token,
+    token: loginRes.body.accessToken,
   };
 }
 
@@ -96,24 +83,24 @@ describe('Public Payment Endpoints', () => {
 
   describe('GET /api/payments/providers/:countryCode', () => {
 
-    it('returns web for Greece (EU)', async () => {
+    it('returns paysera for Greece (EU)', async () => {
       const res = await request(app)
         .get('/api/payments/providers/GR')
         .expect(200);
 
       expect(res.body.success).toBe(true);
-      expect(res.body.provider).toBe('web');
+      expect(res.body.provider).toBe('paysera');
       expect(res.body.countryName).toBe('Greece');
       expect(res.body.isEU).toBe(true);
     });
 
-    it('returns web for Serbia (non-EU)', async () => {
+    it('returns paysera for Serbia (non-EU)', async () => {
       const res = await request(app)
         .get('/api/payments/providers/RS')
         .expect(200);
 
       expect(res.body.success).toBe(true);
-      expect(res.body.provider).toBe('web');
+      expect(res.body.provider).toBe('paysera');
       expect(res.body.countryName).toBe('Serbia');
       expect(res.body.isEU).toBe(false);
     });
@@ -123,7 +110,7 @@ describe('Public Payment Endpoints', () => {
         .get('/api/payments/providers/rs')
         .expect(200);
 
-      expect(res.body.provider).toBe('web');
+      expect(res.body.provider).toBe('paysera');
     });
   });
 });

@@ -1,31 +1,35 @@
+/** Photos for a listing, sent through the real routes into an in-memory bucket. */
+jest.mock('@aws-sdk/client-s3', () => {
+  class Command { constructor(public input: unknown) {} }
+  return {
+    S3Client: class { async send() { return {}; } },
+    PutObjectCommand: Command, DeleteObjectsCommand: Command, CopyObjectCommand: Command, GetObjectCommand: Command,
+  };
+});
+Object.assign(process.env, {
+  R2_ACCOUNT_ID: 'acct', R2_ACCESS_KEY_ID: 'key', R2_SECRET_ACCESS_KEY: 'fixture',
+  R2_BUCKET: 'media', R2_PRIVATE_BUCKET: 'media-private', R2_PUBLIC_URL: 'https://media.example.com',
+});
+
 import request from 'supertest';
-import mongoose from 'mongoose';
 import express, { Express } from 'express';
-import path from 'path';
-import fs from 'fs';
 import Property from '../models/Property';
 import User from '../models/User';
 import propertyRoutes from '../routes/propertyRoutes';
-import { protect } from '../middleware/auth';
 import jwt from 'jsonwebtoken';
 import { createMockUser } from './setup';
+import sharp from 'sharp';
 
-// Mock Sharp for image processing
-jest.mock('sharp', () => {
-  return jest.fn(() => ({
-    metadata: jest.fn().mockResolvedValue({ width: 1920, height: 1080, format: 'jpeg' }),
-    resize: jest.fn().mockReturnThis(),
-    jpeg: jest.fn().mockReturnThis(),
-    toBuffer: jest.fn().mockResolvedValue(Buffer.from('mock-image-data')),
-  }));
-});
+/** Two different pictures: the same one twice is stored once. */
+const photo = (background: string) => sharp({ create: { width: 1200, height: 800, channels: 3, background } }).jpeg().toBuffer();
 
 describe('Property Image Upload', () => {
   let app: Express;
   let testUser: any;
   let authToken: string;
 
-  beforeAll(async () => {
+  // setup.ts empties the database after every test, users included.
+  beforeEach(async () => {
     // Setup Express app (MongoDB connection is handled by global setup.ts)
     app = express();
     app.use(express.json());
@@ -56,12 +60,12 @@ describe('Property Image Upload', () => {
   });
 
   describe('POST /api/properties/upload-images', () => {
-    it('should upload images to Cloudinary successfully', async () => {
+    it('should store images in R2 successfully', async () => {
       const response = await request(app)
         .post('/api/properties/upload-images')
         .set('Authorization', `Bearer ${authToken}`)
-        .attach('images', Buffer.from('fake-image-data'), 'test-image1.jpg')
-        .attach('images', Buffer.from('fake-image-data'), 'test-image2.jpg');
+        .attach('images', await photo('#3a7'), 'test-image1.jpg')
+        .attach('images', await photo('#a33'), 'test-image2.jpg');
 
       expect(response.status).toBe(200);
       expect(response.body).toHaveProperty('images');
@@ -73,15 +77,15 @@ describe('Property Image Upload', () => {
         expect(img).toHaveProperty('url');
         expect(img).toHaveProperty('publicId');
         expect(img).toHaveProperty('tag');
-        expect(img.url).toContain('cloudinary.com');
-        expect(img.publicId).toContain('balkan-estate/properties');
+        expect(img.url).toContain('https://media.example.com/');
+        expect(img.publicId).toMatch(new RegExp(`^users/[a-z-]*_?${testUser._id}/`));
       });
     });
 
     it('should fail without authentication', async () => {
       const response = await request(app)
         .post('/api/properties/upload-images')
-        .attach('images', Buffer.from('fake-image-data'), 'test-image.jpg');
+        .attach('images', await photo('#3a7'), 'test-image.jpg');
 
       expect(response.status).toBe(401);
     });
@@ -125,10 +129,10 @@ describe('Property Image Upload', () => {
       const response = await request(app)
         .post(`/api/properties/${property._id}/upload-images`)
         .set('Authorization', `Bearer ${authToken}`)
-        .attach('images', Buffer.from('fake-image-data'), 'test-image.jpg');
+        .attach('images', await photo('#3a7'), 'test-image.jpg');
 
       expect(response.status).toBe(200);
-      expect(response.body.images[0].publicId).toContain(`listing-${property._id}`);
+      expect(response.body.images[0].publicId).toContain(`listings/${property._id}/`);
     });
   });
 
@@ -146,10 +150,10 @@ describe('Property Image Upload', () => {
         yearBuilt: 2021,
         parking: 2,
         description: 'Beautiful property with great views',
-        imageUrl: 'https://res.cloudinary.com/test/image/test.jpg',
+        imageUrl: 'https://media.example.com/test/test.jpg',
         images: [
           {
-            url: 'https://res.cloudinary.com/test/image/test1.jpg',
+            url: 'https://media.example.com/test/test1.jpg',
             publicId: 'balkan-estate/properties/user-123/listing-456/img1',
             tag: 'exterior',
           },
@@ -168,7 +172,7 @@ describe('Property Image Upload', () => {
 
       expect(response.status).toBe(201);
       expect(response.body.property).toHaveProperty('_id');
-      expect(response.body.property.sellerId).toBe(String(testUser._id));
+      expect(response.body.property.sellerId._id).toBe(String(testUser._id));
 
       // Check user identification fields
       expect(response.body.property.createdByName).toBe(testUser.name);
@@ -180,7 +184,7 @@ describe('Property Image Upload', () => {
       expect(savedProperty!.createdByName).toBe(testUser.name);
       expect(savedProperty!.createdByEmail).toBe(testUser.email);
       expect(savedProperty!.images.length).toBe(1);
-      expect(savedProperty!.images[0].url).toContain('cloudinary.com');
+      expect(savedProperty!.images[0].url).toContain('https://media.example.com/');
       expect(savedProperty!.images[0].publicId).toBeTruthy();
     });
 
@@ -212,8 +216,7 @@ describe('Property Image Upload', () => {
           materials: [],
         });
 
-        testUser.listingsCount += 1;
-        await testUser.save();
+        await User.updateOne({ _id: testUser._id }, { $inc: { 'subscription.activeListingsCount': 1 } });
       }
 
       // Try to create a 4th property
@@ -230,7 +233,7 @@ describe('Property Image Upload', () => {
         parking: 1,
         description: 'Should fail due to limit',
         imageUrl: 'https://example.com/image.jpg',
-        images: [],
+        images: [{ url: 'https://media.example.com/test/one.jpg', publicId: 'test/one', tag: 'exterior' }],
         lat: 42.6629,
         lng: 21.1655,
         propertyType: 'house',
@@ -244,7 +247,7 @@ describe('Property Image Upload', () => {
         .send(propertyData);
 
       expect(response.status).toBe(403);
-      expect(response.body.code).toBe('LISTING_LIMIT_REACHED');
+      expect(response.body.code).toBe('FREE_LISTING_LIMIT_REACHED');
     });
   });
 
@@ -254,8 +257,8 @@ describe('Property Image Upload', () => {
       const uploadResponse = await request(app)
         .post('/api/properties/upload-images')
         .set('Authorization', `Bearer ${authToken}`)
-        .attach('images', Buffer.from('fake-image-data'), 'exterior.jpg')
-        .attach('images', Buffer.from('fake-image-data'), 'living-room.jpg');
+        .attach('images', await photo('#3a7'), 'exterior.jpg')
+        .attach('images', await photo('#a33'), 'living-room.jpg');
 
       expect(uploadResponse.status).toBe(200);
       const uploadedImages = uploadResponse.body.images;
@@ -294,10 +297,10 @@ describe('Property Image Upload', () => {
       expect(createResponse.status).toBe(201);
       expect(createResponse.body.property.images.length).toBe(2);
 
-      // Verify all images have Cloudinary URLs and public IDs
+      // Verify all images have R2 URLs and keys
       createResponse.body.property.images.forEach((img: any) => {
-        expect(img.url).toContain('cloudinary.com');
-        expect(img.publicId).toContain('balkan-estate/properties');
+        expect(img.url).toContain('https://media.example.com/');
+        expect(img.publicId).toMatch(new RegExp(`^users/[a-z-]*_?${testUser._id}/`));
       });
 
       // Verify user identification

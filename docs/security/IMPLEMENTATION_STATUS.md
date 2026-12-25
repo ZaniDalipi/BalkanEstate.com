@@ -152,3 +152,40 @@ To know:
   that change. Article and user HTML is cleaned instead.
 - There is no page made to be embedded on other websites. If one is made, give that address its own `frame-ancestors`.
 - Unfinished listings stay on the device after signing out; they are stored per account and expire after three days.
+
+## Phase 6 — verification and documentation
+
+- The 14 other pages of this folder. `security/docs-in-step.test.ts` fails when a setting, a limit, a kind of upload, a
+  permission of a residence or an event that needs a look is missing in them.
+- Ten server suites and one website suite had failed since before this work (88 and 2 tests). They described an older
+  product or did not start at all. They were corrected; nothing in the product was changed for them.
+
+| Suite | What was wrong | Now |
+|---|---|---|
+| `storage-access-policy` | Its accounts were wiped after the first test; it expected Cloudinary addresses | Accounts per test; public photos keep their own address; the path trick is sent so that it reaches the server |
+| `propertyImageUpload` | A half-made stand-in for `sharp`, Cloudinary addresses | Real pictures into a pretend R2 |
+| `payment-integration`, `payments` | A second database connection, a registration address that never existed, tests that skipped themselves | The shared database, a real sign-in, every test runs. Something that is not a country code is a 400 |
+| `payment-services` | Expected the provider "web" | Expects Paysera |
+| `security-cookie-flow` | Expected the refresh token in the answer's body | Expects that it is **not** there |
+| `renewalBugTest` → `monthly-listing-allowance` | Tested a function that no longer exists (30 more listings per month of the plan) | Tests today's rule: a monthly allowance that starts again each month |
+| `admin-content-image-uploads`, `market-pages-api`, `media-uploads-go-to-r2`, `pricing-empty-state` | Incomplete stand-ins, a missing model, a test file counted as code | Completed |
+
+### Results of the last run
+
+| Check | Result |
+|---|---|
+| Server tests | 260 suites, 2,777 tests, all passed |
+| Website tests | 545 files, 3,925 tests passed, 1 skipped (as before) |
+| Server types and build | No errors |
+| Website types | 72 known errors, as before this work, none new |
+| Website build and `build:check` | Passed, 837 files |
+| `secrets:scan` | No credentials |
+| Lint | The project has no lint script |
+| Browser tests (`e2e`, desktop Chrome, local servers, made-up data) | The branch and `main` fail the same 14 tests; in those looked at, a dialog covers the button the test wants, or a public list carries raw ids (below). One test failed once on the branch and passed when repeated twice; two failed on `main` only. Not run: the phone project, and a comparison of the "does not scroll sideways" checks |
+| By hand in a browser, same setup | All 26 admin tabs, account, inbox, pricing: no refused or failed request. Signing out removes the personal traces |
+
+Not tested: real providers (Paysera, Apple, Google Play, Gemini, Claude, R2, Resend), a hosted staging, and load.
+
+To know, found on the way and not changed: a unit's listing carries the ids of its residence, building, floor and unit
+unmasked in the public list (`main` does the same; `e2e/id-obfuscation` reports it). Ids are no protection here: every
+route checks the owner.

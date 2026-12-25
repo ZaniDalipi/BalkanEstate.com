@@ -183,7 +183,7 @@ describe('no Cloudinary left in the code', () => {
       if (entry.isDirectory()) {
         return ['node_modules', '__tests__', 'tests', 'dist', '.git'].includes(entry.name) ? [] : sourceFiles(full);
       }
-      return /\.(ts|tsx|js|html)$/.test(entry.name) ? [full] : [];
+      return /\.(ts|tsx|js|html)$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name) ? [full] : [];
     });
 
   it('has no Cloudinary SDK dependency', () => {

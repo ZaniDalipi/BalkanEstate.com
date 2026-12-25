@@ -26,12 +26,14 @@ jest.mock('@aws-sdk/client-s3', () => {
 });
 
 jest.mock('../middleware/auth', () => ({
+  ...jest.requireActual('../middleware/auth'),
   protect: (req: any, _res: any, next: any) => {
     req.user = { _id: 'aaaaaaaaaaaaaaaaaaaaaaaa', role: 'admin' };
     next();
   },
 }));
 jest.mock('../middleware/adminAuth', () => ({
+  ...jest.requireActual('../middleware/adminAuth'),
   checkAdminRole: (_req: any, _res: any, next: any) => next(),
   logAdminAction: () => (_req: any, _res: any, next: any) => next(),
 }));

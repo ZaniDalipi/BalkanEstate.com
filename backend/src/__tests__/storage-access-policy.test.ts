@@ -34,9 +34,6 @@ import {
   batchGetSignedUrls,
 } from '../services/storageAccessPolicy';
 
-// Mock Cloudinary to avoid real API calls
-
-
 describe('Storage Access Policy', () => {
   let app: Express;
   let userA: any;
@@ -46,7 +43,8 @@ describe('Storage Access Policy', () => {
   let tokenB: string;
   let tokenAdmin: string;
 
-  beforeAll(async () => {
+  // setup.ts empties the database after every test, users included.
+  beforeEach(async () => {
     app = express();
     app.use(express.json());
     app.use('/api/files', fileRoutes);
@@ -358,7 +356,7 @@ describe('Storage Access Policy', () => {
 
       expect(res.status).toBe(200);
       expect(res.body).toHaveProperty('url');
-      expect(res.body.url).toContain('upload'); // avatar is a public asset
+      expect(res.body.url).toBe('https://example.com/img1'); // a public photo keeps its own address
       expect(res.body.fileType).toBe('avatar');
       expect(res.body.expiresIn).toBe(3600);
     });
@@ -536,7 +534,7 @@ describe('Storage Access Policy', () => {
   describe('Security: publicId validation', () => {
     it('should reject publicId with path traversal (..)', async () => {
       const res = await request(app)
-        .get('/api/files/signed-url/balkan-estate/../../../etc/passwd')
+        .get('/api/files/signed-url/balkan-estate/..%2F..%2F..%2Fetc%2Fpasswd')
         .set('Authorization', `Bearer ${tokenA}`);
 
       expect(res.status).toBe(400);
@@ -623,10 +621,10 @@ describe('Storage Access Policy', () => {
         .set('Authorization', `Bearer ${tokenA}`);
 
       expect(res.status).toBe(200);
-      expect(res.body.url).toContain('video');
+      expect(res.body.url).toBe('https://example.com/rt');
     });
 
-    it('should default to "image" for invalid resourceType', async () => {
+    it('should not let an unknown resourceType change the address', async () => {
       const res = await request(app)
         .get(
           '/api/files/signed-url/rt-test/file1?resourceType=MALICIOUS_VALUE'
@@ -634,7 +632,7 @@ describe('Storage Access Policy', () => {
         .set('Authorization', `Bearer ${tokenA}`);
 
       expect(res.status).toBe(200);
-      expect(res.body.url).toContain('image');
+      expect(res.body.url).toBe('https://example.com/rt');
     });
   });
 });
