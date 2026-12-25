@@ -1,17 +1,25 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { getInquiryPage, getInquiryStats, updateInquiry, deleteInquiry, setInquiriesStatus } from '../../data/inquiryAdminApi';
-import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
-import type { Inquiry, InquiryStats } from '../../domain/adminInquiry';
+import { adminKeys } from '../../data/adminKeys';
+import type { Inquiry } from '../../domain/adminInquiry';
+import { inquiryPageParams, inquiryStatusBadge, inquiryTypeBadge } from '../../domain/inquiryLabels';
+import { formatAdminDateTime } from '../../domain/adminPropertyList';
+import { useFlashMessages } from './useFlashMessages';
 export type { Inquiry, InquiryStats } from '../../domain/adminInquiry';
 
+const NO_INQUIRIES: Inquiry[] = [];
+
+/**
+ * The admin inquiry inbox: a page of inquiries for the filters and the
+ * inbox counts (queries), the detail window with notes, status changes,
+ * delete and bulk status, each reloading what it changed.
+ */
 export function useInquiryManager() {
   const { confirm } = useConfirmation();
-  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
-  const [stats, setStats] = useState<InquiryStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const { error: flashMessage, successMessage, flashError, flashSuccess } = useFlashMessages();
 
   // Filter states
   const [searchQuery, setSearchQuery] = useState('');
@@ -28,48 +36,33 @@ export function useInquiryManager() {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalInquiries, setTotalInquiries] = useState(0);
-
-  const fetchInquiries = async () => {
-    try {
-      setIsLoading(true);
-
-      const params = new URLSearchParams({
-        page: currentPage.toString(),
-        limit: '20',
-        ...(filterType !== 'all' && { type: filterType }),
-        ...(filterStatus !== 'all' && { status: filterStatus }),
-        ...(searchQuery && { search: searchQuery }),
-      });
-
-      const data = await getInquiryPage(params);
-      setInquiries(data.inquiries || []);
-      setTotalPages(data.pagination?.totalPages || 1);
-      setTotalInquiries(data.pagination?.totalItems || 0);
-    } catch {
-      setError('Failed to load inquiries');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const fetchStats = async () => {
-    try {
-      const data = await getInquiryStats();
-      setStats(data);
-    } catch {
-      // Stats are optional
-    }
-  };
-
-  const load = useLatestRef(() => {
-    fetchInquiries();
-    fetchStats();
+  const filters = { type: filterType, status: filterStatus, search: searchQuery };
+  const list = useQuery({
+    queryKey: adminKeys.inquiriesList({ page: currentPage, limit: 20, ...filters }),
+    queryFn: () => getInquiryPage(inquiryPageParams(currentPage, filters)),
+    placeholderData: keepPreviousData,
   });
-  useEffect(() => {
-    load.current();
-  }, [currentPage, filterType, filterStatus, searchQuery, load]);
+  // The counts are optional: a failed load leaves the last ones shown.
+  const statsQuery = useQuery({ queryKey: adminKeys.inquiryStats(), queryFn: getInquiryStats });
+
+  const inquiries = list.data?.inquiries || NO_INQUIRIES;
+  // As before: loading while any load of the page runs, and a failed load says so.
+  const isLoading = list.isFetching;
+  const error = flashMessage ?? (list.isError ? 'Failed to load inquiries' : null);
+
+  /** Reloads the page, and the counts too unless only the page changed. */
+  const reload = (withStats = true) =>
+    queryClient.invalidateQueries({ queryKey: withStats ? adminKeys.inquiries() : adminKeys.inquiryLists() });
+
+  const updateInquiryStatus = async (id: string, status: string) => {
+    try {
+      await updateInquiry(id, { status });
+      await reload();
+      flashSuccess(`Inquiry marked as ${status}`);
+    } catch {
+      flashError('Failed to update inquiry');
+    }
+  };
 
   const handleViewInquiry = (inquiry: Inquiry) => {
     setSelectedInquiry(inquiry);
@@ -81,32 +74,15 @@ export function useInquiryManager() {
     }
   };
 
-  const updateInquiryStatus = async (id: string, status: string) => {
-    try {
-      await updateInquiry(id, { status });
-
-      await fetchInquiries();
-      await fetchStats();
-      setSuccessMessage(`Inquiry marked as ${status}`);
-      setTimeout(() => setSuccessMessage(null), 3000);
-    } catch {
-      setError('Failed to update inquiry');
-      setTimeout(() => setError(null), 5000);
-    }
-  };
-
   const saveAdminNotes = async () => {
     if (!selectedInquiry) return;
 
     try {
       await updateInquiry(selectedInquiry._id, { adminNotes });
-
-      await fetchInquiries();
-      setSuccessMessage('Notes saved successfully');
-      setTimeout(() => setSuccessMessage(null), 3000);
+      await reload(false);
+      flashSuccess('Notes saved successfully');
     } catch {
-      setError('Failed to save notes');
-      setTimeout(() => setError(null), 5000);
+      flashError('Failed to save notes');
     }
   };
 
@@ -122,15 +98,11 @@ export function useInquiryManager() {
 
     try {
       await deleteInquiry(id);
-
-      await fetchInquiries();
-      await fetchStats();
+      await reload();
       setIsDetailModalOpen(false);
-      setSuccessMessage('Inquiry deleted successfully');
-      setTimeout(() => setSuccessMessage(null), 3000);
+      flashSuccess('Inquiry deleted successfully');
     } catch {
-      setError('Failed to delete inquiry');
-      setTimeout(() => setError(null), 5000);
+      flashError('Failed to delete inquiry');
     }
   };
 
@@ -139,44 +111,11 @@ export function useInquiryManager() {
 
     try {
       const data = await setInquiriesStatus(selectedIds, status);
-
-      await fetchInquiries();
-      await fetchStats();
+      await reload();
       setSelectedIds([]);
-      setSuccessMessage(data.message);
-      setTimeout(() => setSuccessMessage(null), 3000);
+      flashSuccess(data.message);
     } catch {
-      setError('Failed to update inquiries');
-      setTimeout(() => setError(null), 5000);
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
-
-  const getStatusBadgeColor = (status: string) => {
-    switch (status) {
-      case 'new': return 'bg-blue-100 text-blue-800';
-      case 'read': return 'bg-yellow-100 text-yellow-800';
-      case 'replied': return 'bg-green-100 text-green-800';
-      case 'archived': return 'bg-gray-100 text-gray-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const getTypeBadgeColor = (type: string) => {
-    switch (type) {
-      case 'property': return 'bg-purple-100 text-purple-800';
-      case 'agent': return 'bg-indigo-100 text-indigo-800';
-      case 'area_search': return 'bg-teal-100 text-teal-800';
-      default: return 'bg-gray-100 text-gray-800';
+      flashError('Failed to update inquiries');
     }
   };
 
@@ -190,7 +129,7 @@ export function useInquiryManager() {
 
   return {
     inquiries,
-    stats,
+    stats: statsQuery.data ?? null,
     isLoading,
     error,
     successMessage,
@@ -209,16 +148,16 @@ export function useInquiryManager() {
     setSelectedIds,
     currentPage,
     setCurrentPage,
-    totalPages,
-    totalInquiries,
+    totalPages: list.data?.pagination?.totalPages || 1,
+    totalInquiries: list.data?.pagination?.totalItems || 0,
     handleViewInquiry,
     updateInquiryStatus,
     saveAdminNotes,
     handleDeleteInquiry,
     handleBulkStatusUpdate,
-    formatDate,
-    getStatusBadgeColor,
-    getTypeBadgeColor,
+    formatDate: formatAdminDateTime,
+    getStatusBadgeColor: inquiryStatusBadge,
+    getTypeBadgeColor: inquiryTypeBadge,
     toggleSelectAll,
   };
 }

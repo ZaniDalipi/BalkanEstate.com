@@ -42,8 +42,11 @@ export const adminKeys = {
 
   // Inquiries
   inquiries: () => [...adminKeys.all, 'inquiries'] as const,
-  inquiriesList: (filters?: { page?: number; limit?: number; status?: string }) =>
-    [...adminKeys.inquiries(), 'list', { filters }] as const,
+  /** Every inquiry page, whatever its filters. */
+  inquiryLists: () => [...adminKeys.inquiries(), 'list'] as const,
+  inquiriesList: (filters?: { page?: number; limit?: number; status?: string; type?: string; search?: string }) =>
+    [...adminKeys.inquiryLists(), { filters }] as const,
+  inquiryStats: () => [...adminKeys.inquiries(), 'stats'] as const,
 
   // Agent Requests
   agentRequests: () => [...adminKeys.all, 'agentRequests'] as const,
