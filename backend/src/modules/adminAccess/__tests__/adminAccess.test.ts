@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import request from 'supertest';
 import type { Router } from 'express';
 import adminRoutes from '../../../routes/adminRoutes';
@@ -6,6 +8,7 @@ import User from '../../../models/User';
 import { changeUserRole } from '../../../services/userRoleService';
 import { appWith, signInAs } from '../../../__tests__/security/helpers';
 import { isAllowedAddress, parseAddressList } from '../domain/adminNetwork';
+import { needsConfirmation } from '../domain/changesNeedingConfirmation';
 import { permissionForAdminPath } from '../domain/adminRoutePermissions';
 
 interface Layer { route?: { path: string; methods: Record<string, boolean> }; handle?: { stack?: Layer[] } }
@@ -64,10 +67,29 @@ describe('the admin area', () => {
     expect((await request(sources).post('/api/admin/listing-sources').send({})).status).toBe(401);
   });
 
-  it('asks for the password again before system settings change', async () => {
-    const admin = await signInAs({ role: 'super_admin' });
-    const res = await request(app).patch('/api/admin/system-settings').set(admin.auth).send({});
-    expect([res.status, res.body.code]).toEqual([403, 'PASSWORD_CONFIRMATION_REQUIRED']);
+  it('asks who it is before every change, and never before reading', async () => {
+    const boss = await signInAs({ role: 'super_admin' });
+    const changes = addresses.filter(([method]) => method !== 'GET');
+    const answers = await Promise.all(changes.map(async ([method, path]) => {
+      const res = await request(app)[method.toLowerCase() as 'post'](sample(path)).set({ Authorization: boss.auth.Authorization });
+      return { address: `${method} ${path}`, asks: res.status === 403 && res.body.code === 'CONFIRMATION_REQUIRED' };
+    }));
+    expect(answers.filter(({ asks }) => !asks).map(({ address }) => address)).toEqual([
+      'POST /users/:id/two-step/reset', // asks for a code of the admin's own app itself
+      'POST /email-configs/:key/preview',
+      'POST /email-templates/preview/:templateType',
+    ]);
+    expect(changes.length).toBeGreaterThan(70);
+    for (const method of ['GET', 'HEAD']) expect(needsConfirmation(method, '/users')).toBe(false);
+    for (const path of ['/new-thing', '/users/preview', '/email-configs/a/b/preview', '/']) expect(needsConfirmation('POST', path)).toBe(true);
+  }, 60_000);
+
+  it('asks the same outside /api/admin', () => {
+    const folder = path.join(__dirname, '../../../routes');
+    const lines = fs.readdirSync(folder).filter((name) => name !== 'adminRoutes.ts').flatMap((name) => fs.readFileSync(path.join(folder, name), 'utf8').split('\n').map((line) => ({ name, line })));
+    const adminChanges = lines.filter(({ line }) => /router\.(post|put|patch|delete)\(/.test(line) && /requirePermission\(|checkAdminRole/.test(line));
+    expect(adminChanges.length).toBeGreaterThan(30);
+    expect(adminChanges.filter(({ line }) => !line.includes('requireConfirmedChange') && !line.includes('/preview')).map(({ name, line }) => `${name}: ${line}`)).toEqual([]);
   });
 
   it('signs an admin out everywhere when the role is taken away', async () => {

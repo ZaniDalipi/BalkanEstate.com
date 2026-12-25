@@ -1,5 +1,6 @@
 import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
+import { requireConfirmedChange } from '../modules/identity';
 import { requirePermission } from '../shared/authorization';
 import {
   createAgentRequest,
@@ -21,6 +22,6 @@ router.get('/agent/:agentId', protect, getAgentRequests);
 // Admin routes
 router.get('/stats', protect, requirePermission('inquiries.read'), getAgentRequestStats);
 router.get('/', protect, requirePermission('inquiries.read'), getAllAgentRequests);
-router.patch('/:id/status', protect, requirePermission('inquiries.manage'), updateAgentRequestStatus);
+router.patch('/:id/status', protect, requirePermission('inquiries.manage'), requireConfirmedChange, updateAgentRequestStatus);
 
 export default router;

@@ -17,4 +17,4 @@ export {
   confirmSecondStepHandler, renewRecoveryCodesHandler, replaceSecondStepHandler, resetUserSecondStepHandler,
   secondStepStatusHandler, setupSecondStepHandler, userSecondStepHandler, verifySecondStepHandler,
 } from './presentation/secondStepController';
-export { requireRecentPassword } from './presentation/requireRecentPassword';
+export { confirmChangeHandler, requireConfirmedChange } from './presentation/confirmedChange';

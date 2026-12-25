@@ -1,4 +1,5 @@
 import express from 'express';
+import { requireConfirmedChange } from '../modules/identity';
 import { requirePermission } from '../shared/authorization';
 import {
   createExport,
@@ -14,7 +15,7 @@ const router = express.Router();
 router.use(protect);
 router.use(requirePermission('data.export'));
 
-router.post('/', createExport);
+router.post('/', requireConfirmedChange, createExport);
 router.get('/', getExports);
 router.get('/:batchId', getExport);
 router.get('/:batchId/download', downloadExport);

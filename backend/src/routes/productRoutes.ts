@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import Product from '../models/Product';
 import { protect } from '../middleware/auth';
+import { requireConfirmedChange } from '../modules/identity';
 import { requirePermission } from '../shared/authorization';
 import { pickFields } from '../shared/validation';
 import { apiLogger } from '../utils/logger';
@@ -139,7 +140,7 @@ router.get('/admin/all', protect, requirePermission('billing.manage'), async (_r
  * @route   POST /api/products/admin
  * @access  Private/Admin
  */
-router.post('/admin', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
+router.post('/admin', protect, requirePermission('billing.manage'), requireConfirmedChange, async (req: Request, res: Response): Promise<void> => {
   try {
     const product = await Product.create(pickFields(req.body, PRODUCT_FIELDS));
 
@@ -172,7 +173,7 @@ router.post('/admin', protect, requirePermission('billing.manage'), async (req: 
  * @route   PUT /api/products/admin/:id
  * @access  Private/Admin
  */
-router.put('/admin/:id', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
+router.put('/admin/:id', protect, requirePermission('billing.manage'), requireConfirmedChange, async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {
@@ -228,7 +229,7 @@ router.put('/admin/:id', protect, requirePermission('billing.manage'), async (re
  * @route   DELETE /api/products/admin/:id
  * @access  Private/Admin
  */
-router.delete('/admin/:id', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
+router.delete('/admin/:id', protect, requirePermission('billing.manage'), requireConfirmedChange, async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {
@@ -265,7 +266,7 @@ router.delete('/admin/:id', protect, requirePermission('billing.manage'), async 
  * @route   PATCH /api/products/admin/:id/visibility
  * @access  Private/Admin
  */
-router.patch('/admin/:id/visibility', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
+router.patch('/admin/:id/visibility', protect, requirePermission('billing.manage'), requireConfirmedChange, async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {
@@ -306,7 +307,7 @@ router.patch('/admin/:id/visibility', protect, requirePermission('billing.manage
  * @route   PATCH /api/products/admin/:id/status
  * @access  Private/Admin
  */
-router.patch('/admin/:id/status', protect, requirePermission('billing.manage'), async (req: Request, res: Response): Promise<void> => {
+router.patch('/admin/:id/status', protect, requirePermission('billing.manage'), requireConfirmedChange, async (req: Request, res: Response): Promise<void> => {
   try {
     const id = resolveId(req.params.id as string);
     if (!id) {

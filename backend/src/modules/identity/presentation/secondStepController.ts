@@ -5,12 +5,12 @@ import { enforce } from '../../../shared/authorization';
 import { AppError, handle } from '../../../shared/http';
 import { objectId, readFields } from '../../../shared/validation';
 import { clearRefreshTokenCookie, setRefreshTokenCookie } from '../../../utils/cookieUtils';
-import { accountOf } from '../application/credentials';
 import { finishEnrolment, passSecondStep, removeSecondFactor, renewRecoveryCodes, secondFactorStatus, startEnrolment } from '../application/secondFactor';
 import { accountOfTicket } from '../application/secondStepTicket';
 import { deviceOf, startSession } from '../application/sessions';
 import { addToSignInHistory } from '../application/signInHistory';
-import { mayResetSecondStep, needsSecondStep } from '../domain/secondStepPolicy';
+import { mayResetSecondStep } from '../domain/secondStepPolicy';
+import { adminAccountOf } from './adminAccount';
 import { signedInUser } from './signedInUser';
 
 const signIn = async (user: IUser, req: Request, res: Response) => {
@@ -40,12 +40,6 @@ export const verifySecondStepHandler = handle(async (req: Request, res: Response
   await passSecondStep(user, req.body?.code, req);
   res.json(await signIn(user, req, res));
 }, 'Error checking the code');
-
-const adminAccountOf = async (req: Request): Promise<IUser> => {
-  const user = await accountOf(req);
-  if (!needsSecondStep(user)) throw AppError.forbidden('NOT_AN_ADMIN', 'Two-step sign-in is for admin accounts');
-  return user;
-};
 
 /** GET /auth/two-step */
 export const secondStepStatusHandler = handle(async (req: Request, res: Response) => {

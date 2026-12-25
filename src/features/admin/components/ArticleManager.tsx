@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import ArticleManagerForm from './ArticleManagerForm';
-import { tokenService } from '@/src/shared/api/tokenService';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
+import { apiRequest } from '@/src/shared/api';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 import { useTranslation } from 'react-i18next';
@@ -35,15 +34,10 @@ const ArticleManager: React.FC = () => {
     try {
       setLoading(true);
       setError(null);
-      const token = tokenService.getAccessToken();
       const qs = new URLSearchParams({ page: String(page), limit: '20' });
       if (statusFilter !== 'all') qs.set('status', statusFilter);
 
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles?${qs}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(`Server returned ${res.status}`);
-      const data = await res.json();
+      const data = await apiRequest<{ articles?: Article[]; pagination?: { total?: number } }>(`/admin/articles?${qs}`, { requiresAuth: true });
       setArticles(data.articles ?? []);
       setTotal(data.pagination?.total ?? 0);
     } catch (err) {
@@ -60,12 +54,7 @@ const ArticleManager: React.FC = () => {
     if (!window.confirm(`Delete "${title}"? This cannot be undone.`)) return;
     setDeletingId(id);
     try {
-      const token = tokenService.getAccessToken();
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/${id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(`Delete failed (${res.status})`);
+      await apiRequest(`/admin/articles/${id}`, { method: 'DELETE', requiresAuth: true });
       fetchArticles();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Delete failed');
@@ -77,12 +66,7 @@ const ArticleManager: React.FC = () => {
   const handleTogglePublish = async (article: Article) => {
     setTogglingId(article._id);
     try {
-      const token = tokenService.getAccessToken();
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/${article._id}/publish`, {
-        method: 'PATCH',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(`Toggle failed (${res.status})`);
+      await apiRequest(`/admin/articles/${article._id}/publish`, { method: 'PATCH', requiresAuth: true });
       fetchArticles();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Toggle failed');

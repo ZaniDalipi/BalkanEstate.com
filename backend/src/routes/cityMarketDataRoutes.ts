@@ -1,4 +1,5 @@
 import express from 'express';
+import { requireConfirmedChange } from '../modules/identity';
 import { requirePermission } from '../shared/authorization';
 import {
   getFeaturedCitiesController,
@@ -36,10 +37,10 @@ router.get('/geodata/:city/:country', getCityGeoDataController);
 
 // Admin routes
 router.get('/market-digest/preview', protect, requirePermission('market.read'), previewCityMarketDigestController);
-router.post('/market-digest/run', protect, requirePermission('market.manage'), runCityMarketDigestController);
-router.post('/update-market-data', protect, requirePermission('market.manage'), triggerMarketDataUpdateController);
-router.post('/refresh-images', protect, requirePermission('market.manage'), refreshCityImagesController);
-router.post('/seed-images', protect, requirePermission('market.manage'), seedCityImagesController);
-router.post('/suburbs/:city/:country/refresh', protect, requirePermission('market.manage'), refreshSuburbDataController);
+router.post('/market-digest/run', protect, requirePermission('market.manage'), requireConfirmedChange, runCityMarketDigestController);
+router.post('/update-market-data', protect, requirePermission('market.manage'), requireConfirmedChange, triggerMarketDataUpdateController);
+router.post('/refresh-images', protect, requirePermission('market.manage'), requireConfirmedChange, refreshCityImagesController);
+router.post('/seed-images', protect, requirePermission('market.manage'), requireConfirmedChange, seedCityImagesController);
+router.post('/suburbs/:city/:country/refresh', protect, requirePermission('market.manage'), requireConfirmedChange, refreshSuburbDataController);
 
 export default router;

@@ -1,3 +1,4 @@
+import { requireConfirmedChange } from '../modules/identity';
 import express from 'express';
 import {
   createFeaturedSubscription,
@@ -19,11 +20,11 @@ router.get('/agencies/:agencyId/featured-subscription', optionalAuth, getFeature
 router.delete('/agencies/:agencyId/featured-subscription', protect, cancelFeaturedSubscription);
 // No payment provider confirms this yet, so only an admin may mark it paid
 // (otherwise any signed-in user could feature any agency for free).
-router.post('/agencies/:agencyId/featured-subscription/confirm-payment', protect, checkAdminRole, confirmPayment);
+router.post('/agencies/:agencyId/featured-subscription/confirm-payment', protect, checkAdminRole, requireConfirmedChange, confirmPayment);
 router.post('/agencies/:agencyId/featured-subscription/apply-coupon', protect, applyCoupon);
 
 // Admin routes
 router.get('/admin/featured-subscriptions', protect, checkAdminRole, getAllFeaturedSubscriptions);
-router.post('/admin/featured-subscriptions/check-expired', protect, checkAdminRole, checkExpiredSubscriptions);
+router.post('/admin/featured-subscriptions/check-expired', protect, checkAdminRole, requireConfirmedChange, checkExpiredSubscriptions);
 
 export default router;

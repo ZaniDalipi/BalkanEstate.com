@@ -1,3 +1,4 @@
+import { requireConfirmedChange } from '../modules/identity';
 import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import { protect } from '../middleware/auth';
@@ -142,7 +143,7 @@ router.post(
   requireDevelopmentPermission('ownership.transfer'),
   checkoutBilling
 );
-router.post('/:developmentId/billing/grant', protect, checkAdminRole, developmentAuth, grantBilling);
+router.post('/:developmentId/billing/grant', protect, checkAdminRole, requireConfirmedChange, developmentAuth, grantBilling);
 // Deletion is owner-only; only `owner` holds `ownership.transfer`.
 router.delete(
   '/:developmentId',

@@ -2,6 +2,7 @@
 // Core HTTP client used by all feature API modules
 
 import { API_URL } from './config';
+import { askForConfirmation, confirmationHeader, isConfirmationRequired } from './changeConfirmation';
 import { tokenService, hasLikelyValidSession } from './tokenService';
 import {
   generateResponseKey,
@@ -112,6 +113,8 @@ export const apiRequest = async <T>(
     await ensureCsrfToken();
   }
 
+  const confirmation = confirmationHeader();
+
   // Include CSRF token on mutation requests (double-submit cookie pattern)
   const csrfHeaders: Record<string, string> = {};
   if (MUTATION_METHODS.has(method)) {
@@ -119,6 +122,7 @@ export const apiRequest = async <T>(
     if (csrfToken) {
       csrfHeaders['X-CSRF-Token'] = csrfToken;
     }
+    Object.assign(csrfHeaders, confirmation);
   }
 
   const config: RequestInit = {
@@ -180,6 +184,10 @@ export const apiRequest = async <T>(
       if (keyInfo && rawError?.__encrypted) {
         try { error = await decryptResponse(rawError, keyInfo.rawKey); } catch { /* use raw */ }
       }
+      if (isConfirmationRequired(response.status, error)) {
+        await askForConfirmation(confirmation);
+        return apiRequest<T>(endpoint, options, retryCount);
+      }
       const err: any = new Error(error.message || 'An error occurred');
       err.code = error.code || null;
       err.statusCode = response.status;
@@ -234,6 +242,7 @@ export const uploadRequest = async <T>(
 
   // Include CSRF token for upload mutations (double-submit cookie pattern)
   const csrfToken = getCsrfToken();
+  const confirmation = confirmationHeader();
 
   const response = await fetch(`${API_URL}${endpoint}`, {
     method,
@@ -241,6 +250,7 @@ export const uploadRequest = async <T>(
     headers: {
       Authorization: `Bearer ${token}`,
       ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
+      ...confirmation,
     },
     body: formData,
   });
@@ -264,6 +274,10 @@ export const uploadRequest = async <T>(
     // A proxy may answer a too-large upload with HTML, so a body that isn't JSON is fine.
     const isJson = response.headers.get('content-type')?.includes('application/json');
     const errorData: { message?: string; code?: string } = isJson ? await response.json().catch(() => ({})) : {};
+    if (isConfirmationRequired(response.status, errorData)) {
+      await askForConfirmation(confirmation);
+      return uploadRequest<T>(endpoint, formData, retryCount, method);
+    }
     throw Object.assign(new Error(errorData.message || response.statusText || 'Upload failed'), {
       code: errorData.code || null,
       statusCode: response.status,
@@ -294,6 +308,7 @@ export const blobRequest = async (
 
   if (MUTATION_METHODS.has(method)) await ensureCsrfToken();
   const token = tokenService.getAccessToken();
+  const confirmation = confirmationHeader();
 
   const response = await fetch(`${API_URL}${endpoint}`, {
     method,
@@ -301,7 +316,7 @@ export const blobRequest = async (
     signal,
     headers: {
       'Content-Type': 'application/json',
-      ...(MUTATION_METHODS.has(method) ? csrfHeaders() : {}),
+      ...(MUTATION_METHODS.has(method) ? { ...csrfHeaders(), ...confirmation } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
@@ -318,6 +333,10 @@ export const blobRequest = async (
   if (!response.ok) {
     const isJson = response.headers.get('content-type')?.includes('application/json');
     const data = isJson ? await response.json().catch(() => ({})) : {};
+    if (isConfirmationRequired(response.status, data)) {
+      await askForConfirmation(confirmation);
+      return blobRequest(endpoint, options, retryCount);
+    }
     const err: any = new Error(data.message || response.statusText || 'Request failed');
     err.statusCode = response.status;
     throw err;

@@ -513,13 +513,7 @@
     "savedError": "Salvarea setărilor a eșuat. Încearcă din nou.",
     "resetSuccess": "Setările au fost resetate la valorile implicite.",
     "resetError": "Resetarea setărilor a eșuat.",
-    "confirmPassword": "Confirmă parola",
-    "confirmPasswordDesc": "Introdu parola pentru a aplica modificările.",
-    "password": "Parolă",
-    "enterPassword": "Introdu parola...",
-    "passwordRequired": "Parola este obligatorie.",
-    "incorrectPassword": "Parolă incorectă. Încearcă din nou.",
-    "confirm": "Confirmă"
+    "resetSure": "Readuceți toate setările la valorile inițiale?"
   },
   "reports": {
     "title": "Rapoarte",

@@ -32,7 +32,9 @@ import {
   changePasswordHandler,
   setPasswordHandler,
   changeEmailHandler,
+  confirmChangeHandler,
   confirmSecondStepHandler,
+  requireConfirmedChange,
   renewRecoveryCodesHandler,
   replaceSecondStepHandler,
   secondStepStatusHandler,
@@ -214,7 +216,7 @@ router.post('/set-public-key', protect, setPublicKey);
 router.post('/switch-role', protect, switchRole);
 router.get('/my-stats', protect, getUserStats);
 router.post('/sync-stats', protect, syncStats);
-router.post('/sync-all-subscriptions', protect, requirePermission('billing.manage'), syncAllSubscriptionCounters);
+router.post('/sync-all-subscriptions', protect, requirePermission('billing.manage'), requireConfirmedChange, syncAllSubscriptionCounters);
 router.get('/agents', getAllAgents);
 router.post('/upload-avatar', protect, acceptFile('photo', 'avatar'), uploadAvatar);
 router.post('/save-avatar-options', protect, saveAvatarOptions);
@@ -231,6 +233,7 @@ router.post('/resend-verification', limiterFor('recovery'), resendVerificationHa
 // Password reset routes with rate limiting
 router.post('/forgot-password', limiterFor('recovery'), decryptPayload, forgotPasswordHandler);
 router.post('/reset-password', limiterFor('recovery'), decryptPayload, resetPasswordHandler);
+router.post('/confirm-change', protect, confirmChangeHandler);
 router.post('/verify-password', protect, decryptPayload, verifyPasswordHandler);
 router.post('/change-password', protect, decryptPayload, changePasswordHandler);
 router.post('/change-email', protect, decryptPayload, changeEmailHandler);

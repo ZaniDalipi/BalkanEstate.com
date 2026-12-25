@@ -35,8 +35,8 @@
 ## Phase 2 — identity and access
 
 - **Admin area.** One table (`modules/adminAccess/domain/adminRoutePermissions.ts`) names the permission of every
-  address; an address without a rule is refused. A `Host` header no longer grants access. Settings changes ask for the
-  password again. Taking an admin role away signs the person out everywhere.
+  address; an address without a rule is refused. A `Host` header no longer grants access. Every change asks
+  the admin to confirm who they are (added later; before, only settings did). Taking an admin role away signs the person out everywhere.
 - **Sessions.** Refresh tokens are stored as hashes, rotate on every use, and a stolen (reused) one ends that sign-in.
   A new password, a new email address or "sign out everywhere" ends access tokens at once.
 - **Codes.** Reset and verification links are 256-bit, stored as hashes, single use, short-lived; mails and guesses are

@@ -513,13 +513,7 @@
     "savedError": "Ruajtja e cilësimeve dështoi. Provoni përsëri.",
     "resetSuccess": "Cilësimet u rikthyen në vlerat fillestare.",
     "resetError": "Rikthimi i cilësimeve dështoi.",
-    "confirmPassword": "Konfirmoni fjalëkalimin",
-    "confirmPasswordDesc": "Futni fjalëkalimin për të aplikuar ndryshimet.",
-    "password": "Fjalëkalimi",
-    "enterPassword": "Futni fjalëkalimin...",
-    "passwordRequired": "Fjalëkalimi është i detyrueshëm.",
-    "incorrectPassword": "Fjalëkalim i pasaktë. Provoni përsëri.",
-    "confirm": "Konfirmo"
+    "resetSure": "Të kthehen të gjitha cilësimet në vlerat fillestare?"
   },
   "reports": {
     "title": "Raportet",

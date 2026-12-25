@@ -25,6 +25,7 @@ import { preloadRouteWhenIdle } from './src/app/navigation/routePreload';
 import { createAppRouter } from './src/app/router/routes';
 import { navigate, goBack } from './src/app/router/navigation';
 import { paths } from './src/app/router/paths';
+import { useConfirmationStore } from './src/shared/api/changeConfirmation';
 import { readSecondStep, useSecondStepStore } from './src/features/auth/two-step/pendingSecondStep';
 import { useRouteView } from './src/app/router/useRouteView';
 import { OpenSidebarContext } from './src/app/router/layoutContext';
@@ -60,6 +61,7 @@ const AuthPage = lazyWithRetry(() => import('./src/features/auth/components/Auth
 const EmailVerificationRequired = lazyWithRetry(() => import('./src/features/auth/components/EmailVerificationRequired'));
 const AlertDialog = lazy(() => import('./components/shared/AlertDialog'));
 const SecondStep = lazyWithRetry(() => import('./src/features/auth/two-step/SecondStepDialog'));
+const ConfirmChangeDialog = lazyWithRetry(() => import('./src/features/auth/confirm-change/ConfirmChangeDialog'));
 const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/components/SessionExpiredModal'));
 const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/components/SubscriptionExpiryModals'));
 const EnterpriseCreationForm = lazy(() => import('./src/features/seller/components/EnterpriseCreationForm'));
@@ -666,6 +668,7 @@ const AppShell: React.FC = () => {
     const { t } = useTranslation('common');
     const { view } = useRouteView();
     const isSecondStepPending = useSecondStepStore((store) => store.pending !== null);
+    const isConfirmingChange = useConfirmationStore((store) => store.isAsking);
 
     // Listen for session expiration events from httpClient
     useEffect(() => {
@@ -817,6 +820,12 @@ const AppShell: React.FC = () => {
             {isSecondStepPending && (
                 <Suspense fallback={null}>
                     <SecondStep />
+                </Suspense>
+            )}
+            {/* Before any change an admin makes */}
+            {isConfirmingChange && (
+                <Suspense fallback={null}>
+                    <ConfirmChangeDialog />
                 </Suspense>
             )}
             {shouldShowSplash && !state.pendingEmailVerification && (

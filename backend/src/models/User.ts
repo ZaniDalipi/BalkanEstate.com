@@ -134,8 +134,6 @@ export interface IUser extends Document {
   passwordChangedAt?: Date;
   /** Raised to end every session at once: tokens carry the value they were made with. */
   sessionVersion?: number;
-  /** When the password was last asked again and confirmed; see requireRecentPassword. */
-  passwordConfirmedAt?: Date;
   usedRefreshTokens?: Array<{ token: string; family: string; usedAt: Date }>;
 
   // Refresh Token Management
@@ -610,9 +608,6 @@ const UserSchema: Schema = new Schema(
     passwordChangedAt: {
       type: Date,
     },
-    passwordConfirmedAt: {
-      type: Date,
-    },
     sessionVersion: {
       type: Number,
       default: 0,
@@ -1053,7 +1048,6 @@ const UserSchema: Schema = new Schema(
         delete ret.refreshTokens;
         delete ret.usedRefreshTokens;
         delete ret.sessionVersion;
-        delete ret.passwordConfirmedAt;
         delete ret.unsubscribeToken;
         delete ret.resetPasswordToken;
         delete ret.resetPasswordExpires;

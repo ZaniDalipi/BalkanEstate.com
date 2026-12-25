@@ -48,8 +48,12 @@ address that is not listed is refused, and a test compares the table with the re
 
 Also for the admin area:
 
-- Saving or resetting system settings asks for the password again (valid for ten minutes). An account that signs in
-  with Google or Apple has no password to ask for.
+- **Every change asks the admin to confirm that it is them**, with the password or a code of their app
+  ([how](AUTHENTICATION_SECURITY.md#confirming-a-change)). Everything under `/api/admin` that is not a GET asks by
+  itself (`requireConfirmedAdminChange`), so a new address cannot forget it. Exceptions are in one list,
+  `modules/adminAccess/domain/changesNeedingConfirmation.ts`: previews, and resetting an admin's two-step sign-in,
+  which asks for a code itself. An admin change outside `/api/admin` takes `requireConfirmedChange` after its
+  permission; a test compares the route files.
 - `ADMIN_IP_CHECK=true` lets only `ADMIN_ALLOWED_IPS` in. It is off by default. Fill the list first.
 - Every change is written to the activity log.
 - Admins sign in in two steps: [AUTHENTICATION_SECURITY.md](AUTHENTICATION_SECURITY.md#two-step-sign-in-for-admins).
