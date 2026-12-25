@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SplashScreen (characterization) > hello, then the brand, then done once the minimum time has passed > brand 1`] = `
+"<div class="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden bg-white" data-initial="{&quot;opacity&quot;:1}" data-animate="null" data-exit="{&quot;opacity&quot;:0}" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:[0.25,0.1,0.25,1]}"><div class="absolute inset-0 overflow-hidden pointer-events-none"><div class="[--white-gradient:repeating-linear-gradient(100deg,var(--white)_0%,var(--white)_7%,var(--transparent)_10%,var(--transparent)_12%,var(--white)_16%)]
+        [--aurora:repeating-linear-gradient(100deg,var(--blue-500)_10%,var(--indigo-300)_15%,var(--blue-300)_20%,var(--violet-200)_25%,var(--blue-400)_30%)]
+        [background-image:var(--white-gradient),var(--aurora)]
+        [background-size:300%,_200%]
+        [background-position:50%_50%,50%_50%]
+        filter blur-[10px]
+        after:content-[&quot;&quot;] after:absolute after:inset-0
+        after:[background-image:var(--white-gradient),var(--aurora)]
+        after:[background-size:200%,_100%]
+        after:animate-aurora after:[background-attachment:fixed]
+        pointer-events-none
+        absolute -inset-[10px] opacity-50 will-change-transform [mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,var(--transparent)_70%)]"></div></div><div class="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 w-full"><div class="flex flex-col items-center" data-initial="{&quot;opacity&quot;:0}" data-animate="{&quot;opacity&quot;:1}" data-exit="{&quot;opacity&quot;:0}" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:&quot;easeOut&quot;}"><div class="flex flex-col items-center"><div class="flex items-center gap-3 sm:gap-4 md:gap-5"><div data-initial="{&quot;opacity&quot;:0,&quot;scale&quot;:0.5}" data-animate="{&quot;opacity&quot;:1,&quot;scale&quot;:1}" data-exit="null" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:[0.16,1,0.3,1]}"><img src="/icons/logo-3d-256.webp" alt="BalkanEstate" class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" draggable="false"></div><div class="flex items-baseline"><span class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-neutral-900" style="font-family: &quot;SF Pro Display&quot;, system-ui, -apple-system, sans-serif;" data-initial="{&quot;clipPath&quot;:&quot;inset(0 100% 0 0)&quot;}" data-animate="{&quot;clipPath&quot;:&quot;inset(0 0% 0 0)&quot;}" data-exit="null" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:[0.22,1,0.36,1],&quot;delay&quot;:0.1}">Balkan</span><span class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight" style="font-family: &quot;SF Pro Display&quot;, system-ui, -apple-system, sans-serif; color: rgb(2, 82, 205);" data-initial="{&quot;clipPath&quot;:&quot;inset(0 100% 0 0)&quot;}" data-animate="{&quot;clipPath&quot;:&quot;inset(0 0% 0 0)&quot;}" data-exit="null" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:[0.22,1,0.36,1],&quot;delay&quot;:0.3}">Estate</span><sup class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold ml-1" style="font-family: &quot;SF Pro Display&quot;, system-ui, -apple-system, sans-serif; color: rgb(2, 82, 205);" data-initial="{&quot;opacity&quot;:0,&quot;scale&quot;:0.6,&quot;x&quot;:-4}" data-animate="{&quot;opacity&quot;:1,&quot;scale&quot;:1,&quot;x&quot;:0}" data-exit="null" data-transition="{&quot;duration&quot;:0.3,&quot;ease&quot;:[0.16,1,0.3,1]}">common:ui.splashScreen.ai|.AI</sup></div></div><p class="mt-4 sm:mt-5 md:mt-6 text-xs sm:text-sm md:text-base text-neutral-400 font-light tracking-wide" data-initial="{&quot;opacity&quot;:0,&quot;y&quot;:6}" data-animate="{&quot;opacity&quot;:1,&quot;y&quot;:0}" data-exit="null" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:&quot;easeOut&quot;}">common:splash.tagline</p></div></div></div></div>"
+`;
+
+exports[`SplashScreen (characterization) > hello, then the brand, then done once the minimum time has passed > hello 1`] = `
+"<div class="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden bg-white" data-initial="{&quot;opacity&quot;:1}" data-animate="null" data-exit="{&quot;opacity&quot;:0}" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:[0.25,0.1,0.25,1]}"><div class="absolute inset-0 overflow-hidden pointer-events-none"><div class="[--white-gradient:repeating-linear-gradient(100deg,var(--white)_0%,var(--white)_7%,var(--transparent)_10%,var(--transparent)_12%,var(--white)_16%)]
+        [--aurora:repeating-linear-gradient(100deg,var(--blue-500)_10%,var(--indigo-300)_15%,var(--blue-300)_20%,var(--violet-200)_25%,var(--blue-400)_30%)]
+        [background-image:var(--white-gradient),var(--aurora)]
+        [background-size:300%,_200%]
+        [background-position:50%_50%,50%_50%]
+        filter blur-[10px]
+        after:content-[&quot;&quot;] after:absolute after:inset-0
+        after:[background-image:var(--white-gradient),var(--aurora)]
+        after:[background-size:200%,_100%]
+        after:animate-aurora after:[background-attachment:fixed]
+        pointer-events-none
+        absolute -inset-[10px] opacity-50 will-change-transform [mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,var(--transparent)_70%)]"></div></div><div class="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 w-full"><div class="flex items-center justify-center" data-initial="{&quot;opacity&quot;:0}" data-animate="{&quot;opacity&quot;:1}" data-exit="{&quot;opacity&quot;:0,&quot;y&quot;:-16}" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:&quot;easeOut&quot;}"><div class="flex flex-col items-center justify-center"><button type="button" data-hello="h-24 sm:h-32 md:h-40 lg:h-48 text-neutral-800">hello</button></div></div></div></div>"
+`;
+
+exports[`SplashScreen (characterization) > writes the name after hello, then moves to the brand 150 ms later > name 1`] = `
+"<div class="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden bg-white" data-initial="{&quot;opacity&quot;:1}" data-animate="null" data-exit="{&quot;opacity&quot;:0}" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:[0.25,0.1,0.25,1]}"><div class="absolute inset-0 overflow-hidden pointer-events-none"><div class="[--white-gradient:repeating-linear-gradient(100deg,var(--white)_0%,var(--white)_7%,var(--transparent)_10%,var(--transparent)_12%,var(--white)_16%)]
+        [--aurora:repeating-linear-gradient(100deg,var(--blue-500)_10%,var(--indigo-300)_15%,var(--blue-300)_20%,var(--violet-200)_25%,var(--blue-400)_30%)]
+        [background-image:var(--white-gradient),var(--aurora)]
+        [background-size:300%,_200%]
+        [background-position:50%_50%,50%_50%]
+        filter blur-[10px]
+        after:content-[&quot;&quot;] after:absolute after:inset-0
+        after:[background-image:var(--white-gradient),var(--aurora)]
+        after:[background-size:200%,_100%]
+        after:animate-aurora after:[background-attachment:fixed]
+        pointer-events-none
+        absolute -inset-[10px] opacity-50 will-change-transform [mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,var(--transparent)_70%)]"></div></div><div class="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 w-full"><div class="flex items-center justify-center" data-initial="{&quot;opacity&quot;:0}" data-animate="{&quot;opacity&quot;:1}" data-exit="{&quot;opacity&quot;:0,&quot;y&quot;:-16}" data-transition="{&quot;duration&quot;:0.4,&quot;ease&quot;:&quot;easeOut&quot;}"><div class="flex flex-col items-center justify-center"><button type="button" data-hello="h-24 sm:h-32 md:h-40 lg:h-48 text-neutral-800">hello</button><p class="mt-3 px-6 py-2 leading-[1.6] text-4xl sm:text-5xl md:text-6xl" style="font-family: &quot;Pacifico&quot;, &quot;Snell Roundhand&quot;, &quot;Brush Script MT&quot;, cursive; color: rgb(2, 82, 205);" data-initial="{&quot;clipPath&quot;:&quot;inset(-30% 100% -30% -10%)&quot;,&quot;opacity&quot;:0}" data-animate="{&quot;clipPath&quot;:&quot;inset(-30% -10% -30% -10%)&quot;,&quot;opacity&quot;:1}" data-exit="null" data-transition="{&quot;clipPath&quot;:{&quot;duration&quot;:0.9,&quot;ease&quot;:&quot;easeInOut&quot;},&quot;opacity&quot;:{&quot;duration&quot;:0.25}}">Ana</p></div></div></div></div>"
+`;
