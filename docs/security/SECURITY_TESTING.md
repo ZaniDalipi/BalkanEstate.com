@@ -14,11 +14,12 @@ real provider, sends an email or uses real data. **Never point a test at product
 | Website, all | root | `npx vitest run` |
 | Website, build | root | `npm run build && npm run build:check` |
 | Credentials in the code | root | `npm run secrets:scan` |
+| Nothing left out of Git | root | `git status --ignored --short` must list no source code |
 
 There is no lint script in this project. The first server test downloads a MongoDB program once. `npm test` in `backend`
 checks types while testing and needs far more memory; `test:ci` leaves that to `tsc`.
 
-CI does the same for every push: credentials, types, build, server tests in four parts, website tests, and a report of
+CI does the same for every pull request and every push to `main` or `develop`: credentials, types, build, server tests in four parts, website tests, and a report of
 advisories. The website's code has 72 known type errors that are older than this work; CI fails when there are more.
 
 ## What proves what
