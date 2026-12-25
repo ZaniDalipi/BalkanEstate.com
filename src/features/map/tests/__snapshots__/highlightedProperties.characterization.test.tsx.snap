@@ -1,0 +1,219 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HighlightedPropertiesProvider > checks the hour every minute and re-orders when it changes; refresh reads the clock > hour 10 1`] = `
+[
+  [
+    "prem-urgent",
+    105,
+    425,
+    true,
+    "This premium property is our top pick for you!",
+  ],
+  [
+    "prem-a",
+    100,
+    863,
+    true,
+    "Our most recommended property in this area.",
+  ],
+  [
+    "high-b",
+    70,
+    987,
+    true,
+    "Popular choice! This property is getting lots of attention.",
+  ],
+  [
+    "high-a",
+    70,
+    988,
+    true,
+    "Seller motivated - highlighted for visibility!",
+  ],
+  [
+    "feat-b",
+    40,
+    597,
+    true,
+    "This property stands out in the neighborhood.",
+  ],
+  [
+    "feat-a",
+    40,
+    598,
+    true,
+    "Worth considering - featured by the owner.",
+  ],
+  [
+    "std-new",
+    10,
+    934,
+    false,
+    null,
+  ],
+  [
+    "expired",
+    10,
+    439,
+    false,
+    null,
+  ],
+  [
+    "std-old",
+    10,
+    775,
+    false,
+    null,
+  ],
+  [
+    "no-end",
+    10,
+    709,
+    false,
+    null,
+  ],
+  [
+    "no-tier",
+    10,
+    234,
+    false,
+    null,
+  ],
+  [
+    "std-none",
+    10,
+    262,
+    false,
+    null,
+  ],
+]
+`;
+
+exports[`HighlightedPropertiesProvider > exports the tier scores, colours, urgent bonus and recommendations 1`] = `
+{
+  "AGENT_RECOMMENDATIONS": {
+    "featured": [
+      "Featured listing with special amenities.",
+      "This property stands out in the neighborhood.",
+      "Worth considering - featured by the owner.",
+      "Take a closer look at this featured home!",
+    ],
+    "highlight": [
+      "Highlighted for quick sale - worth a look!",
+      "Popular choice! This property is getting lots of attention.",
+      "Seller motivated - highlighted for visibility!",
+      "Great opportunity - check this highlighted listing!",
+    ],
+    "premium": [
+      "This premium property is our top pick for you!",
+      "Exclusive listing! Don't miss this premium opportunity.",
+      "Our most recommended property in this area.",
+      "Premium choice with exceptional value!",
+    ],
+  },
+  "PROMOTION_TIER_COLORS": {
+    "featured": "#7C3AED",
+    "highlight": "#0EA5E9",
+    "premium": "#FFB800",
+    "standard": "#6B7280",
+  },
+  "PROMOTION_TIER_SCORES": {
+    "featured": 40,
+    "highlight": 70,
+    "premium": 100,
+    "standard": 10,
+  },
+  "URGENT_BONUS": 5,
+}
+`;
+
+exports[`HighlightedPropertiesProvider > lists the highlighted listings, each tier, and the recommendations > high-a recommendation 1`] = `"Seller motivated - highlighted for visibility!"`;
+
+exports[`HighlightedPropertiesProvider > orders by tier and urgency, rotates within a tier, and keeps the rest newest first > hour 9 1`] = `
+[
+  [
+    "prem-urgent",
+    105,
+    424,
+    true,
+    "This premium property is our top pick for you!",
+  ],
+  [
+    "prem-a",
+    100,
+    862,
+    true,
+    "Our most recommended property in this area.",
+  ],
+  [
+    "high-b",
+    70,
+    986,
+    true,
+    "Popular choice! This property is getting lots of attention.",
+  ],
+  [
+    "high-a",
+    70,
+    987,
+    true,
+    "Seller motivated - highlighted for visibility!",
+  ],
+  [
+    "feat-b",
+    40,
+    595,
+    true,
+    "This property stands out in the neighborhood.",
+  ],
+  [
+    "feat-a",
+    40,
+    596,
+    true,
+    "Worth considering - featured by the owner.",
+  ],
+  [
+    "std-new",
+    10,
+    932,
+    false,
+    null,
+  ],
+  [
+    "expired",
+    10,
+    437,
+    false,
+    null,
+  ],
+  [
+    "std-old",
+    10,
+    773,
+    false,
+    null,
+  ],
+  [
+    "no-end",
+    10,
+    707,
+    false,
+    null,
+  ],
+  [
+    "no-tier",
+    10,
+    232,
+    false,
+    null,
+  ],
+  [
+    "std-none",
+    10,
+    260,
+    false,
+    null,
+  ],
+]
+`;
