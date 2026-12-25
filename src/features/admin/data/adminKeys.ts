@@ -70,6 +70,8 @@ export const adminKeys = {
     ['admin', 'archived-listings', params ?? {}] as const,
   /** The newest agents whose licence is not verified yet. */
   pendingLicenses: () => [...adminKeys.all, 'pendingLicenses'] as const,
+  /** The licence verification queue (`/admin/pending-licenses`). */
+  licenseQueue: () => [...adminKeys.all, 'licenseQueue'] as const,
   /** The interaction heatmap per date range. */
   heatmap: (dateRange: string) => [...adminKeys.all, 'heatmap', dateRange] as const,
 };
