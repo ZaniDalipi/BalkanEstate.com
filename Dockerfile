@@ -11,13 +11,14 @@
 # =============================================================================
 
 # ── Stage 1: Build frontend ──────────────────────────────────────────────────
-FROM node:20-alpine AS frontend-builder
+FROM node:22-alpine AS frontend-builder
 
 WORKDIR /app
 
-# Install frontend dependencies
+# Install frontend dependencies, the optional ones too: the bundler (rollup) gets
+# its Alpine program as one of them and does not start without it.
 COPY package*.json ./
-RUN npm ci --omit=optional
+RUN npm ci
 
 # Copy frontend source
 COPY . .
@@ -26,7 +27,7 @@ COPY . .
 RUN npm run build
 
 # ── Stage 2: Build backend ───────────────────────────────────────────────────
-FROM node:20-alpine AS backend-builder
+FROM node:22-alpine AS backend-builder
 
 WORKDIR /app/backend
 
@@ -41,7 +42,7 @@ COPY backend/ .
 RUN npm run build
 
 # ── Stage 3: Production image ─────────────────────────────────────────────────
-FROM node:20-alpine AS production
+FROM node:22-alpine AS production
 
 WORKDIR /app
 

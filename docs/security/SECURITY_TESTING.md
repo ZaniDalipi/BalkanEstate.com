@@ -72,6 +72,11 @@ fails without the repair. Do not weaken a test to make it pass.
 - `npm ci` everywhere, never `npm install` in CI. A changed lock file belongs into the same commit as its reason.
 - Before adding a package: is it needed, maintained, and small?
 
-Open today, because each needs a new major version: `mongoose` 9 (advisories in the driver's address lookup),
-`nodemailer` 11, and the HTML readers behind `cheerio`,
-used for feeds. Plan them as separate changes.
+Open today:
+
+- `mongoose` 9: advisories in the driver's address lookup and in a sign-in method we do not use. It touches every query,
+  so it is a change of its own.
+- The HTML readers behind `cheerio`, used for feeds: the newest `cheerio` (1.2.0) still uses the old ones.
+- `@sentry/node` 11, `i18next` 26 and `i18next-http-backend` 4: new major versions, advisories of moderate or low severity.
+
+`nodemailer` stays on 10 for now: 11 appeared on 22 December 2026 and refuses addresses that 10 still repairs.
