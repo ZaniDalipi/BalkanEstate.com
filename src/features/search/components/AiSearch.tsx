@@ -925,6 +925,7 @@ const AiSearch: React.FC<AiSearchProps> = ({ properties, onApplyFilters, isMobil
                         type="text"
                         value={isListening ? interimTranscript : input}
                         onChange={(e) => setInput(e.target.value)}
+                        maxLength={1000}
                         placeholder={isListening ? t('ai.listening', 'Listening...') : t('ai.placeholder')}
                         className="flex-grow px-4 py-3 text-[13px] text-neutral-800 bg-neutral-50/80 border border-neutral-200/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40 focus:bg-white disabled:opacity-50 transition-all placeholder:text-neutral-400"
                         disabled={isSearching || isListening}

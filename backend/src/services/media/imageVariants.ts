@@ -21,6 +21,11 @@ sharp.cache(false);
 /** Limits every decode: rejects decompression bombs before sharp allocates. */
 export const MAX_INPUT_PIXELS = 50_000_000; // ~50 MP, larger than any phone camera
 
+/** Pictures made of pixels. An SVG is a document that can carry script and is never stored, wherever it came from. */
+const PICTURE_FORMATS = new Set(['jpeg', 'jpg', 'png', 'webp', 'gif', 'tiff', 'heif', 'avif', 'raw', 'ppm']);
+/** A picture that takes longer than this to read was made to keep the server busy. */
+const DECODE_SECONDS = 30;
+
 const WEBP_QUALITY = 78;
 
 export interface GeneratedFile {
@@ -68,8 +73,10 @@ export const buildMaster = async (
 
   const meta = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS }).metadata();
   if (!meta.width || !meta.height) throw new Error('File is not a readable image');
+  if (!PICTURE_FORMATS.has(meta.format ?? '')) throw new Error('This kind of picture cannot be stored');
 
   const { data, info } = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS })
+    .timeout({ seconds: DECODE_SECONDS })
     .rotate()
     .resize(maxWidth, maxHeight, { fit: 'inside', withoutEnlargement: true })
     .flatten({ background: '#ffffff' }) // transparent logos would turn black in JPEG

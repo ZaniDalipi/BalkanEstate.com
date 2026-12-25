@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import Product from '../models/Product';
 import { apiLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
+import { pickFields } from '../shared/validation';
 import { getObjectIdParam, getParam } from '../utils/validateParams';
 
 // ============================================================================
@@ -104,13 +105,23 @@ export const getAllProductsAdmin = async (_req: Request, res: Response): Promise
   }
 };
 
+/** The fields of a plan that staff set; ids and dates belong to the database. */
+const PRODUCT_FIELDS = [
+  'productId', 'name', 'description', 'type', 'tier', 'price', 'currency', 'billingPeriod', 'durationDays',
+  'googlePlayProductId', 'appStoreProductId', 'externalProductId', 'externalPriceId', 'trialPeriodDays', 'hasFreeTrial',
+  'gracePeriodDays', 'features', 'targetRole', 'displayOrder', 'badge', 'badgeColor', 'highlighted', 'cardStyle', 'isActive',
+  'isVisible', 'maxActiveSubscriptions', 'listingsLimit', 'promotionCoupons', 'premiumCoupons', 'highlightedCoupons',
+  'featuredCoupons', 'agentCoupons', 'teamMembersLimit', 'includedBuildings', 'residencesPerYear', 'aiMessagesLimit',
+  'aiInsightsLimit', 'imageDescriptionLimit', 'roomStyleLimit', 'savedSearchesLimit', 'earlyAccessListings', 'advancedMarketInsights',
+] as const;
+
 /**
  * Create a new product - Admin only
  * POST /api/admin/products
  */
 export const createProduct = async (req: Request, res: Response): Promise<void> => {
   try {
-    const product = await Product.create(req.body);
+    const product = await Product.create(pickFields(req.body, PRODUCT_FIELDS));
 
     // Invalidate products cache so changes appear immediately
     invalidateCache('/api/products');
@@ -149,7 +160,7 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
 
     const product = await Product.findByIdAndUpdate(
       id,
-      req.body,
+      { $set: pickFields(req.body, PRODUCT_FIELDS) },
       { new: true, runValidators: true }
     );
 

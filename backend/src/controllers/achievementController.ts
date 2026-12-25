@@ -6,6 +6,7 @@ import crypto from 'crypto';
 import { apiLogger } from '../utils/logger';
 import { getParam, getObjectIdParam } from '../utils/validateParams';
 import { resolveId } from '../utils/idObfuscation';
+import { respondIfValidationError } from '../middleware/propertyValidation';
 
 // Generate unique ID for achievements
 const generateAchievementId = () => {
@@ -100,6 +101,7 @@ export const addUserAchievement = async (req: Request, res: Response): Promise<v
       achievements: updatedUser.achievements,
     });
   } catch (error: any) {
+    if (respondIfValidationError(res, error)) return;
     apiLogger.error('Error adding user achievement:', error);
     res.status(500).json({ message: 'Error adding achievement' });
   }
@@ -162,6 +164,7 @@ export const updateUserAchievement = async (req: Request, res: Response): Promis
       achievements: user.achievements,
     });
   } catch (error: any) {
+    if (respondIfValidationError(res, error)) return;
     apiLogger.error('Error updating user achievement:', error);
     res.status(500).json({ message: 'Error updating achievement' });
   }
@@ -298,6 +301,7 @@ export const addAgencyAchievement = async (req: Request, res: Response): Promise
       achievements: agency.achievements,
     });
   } catch (error: any) {
+    if (respondIfValidationError(res, error)) return;
     apiLogger.error('Error adding agency achievement:', error);
     res.status(500).json({ message: 'Error adding achievement' });
   }
@@ -371,6 +375,7 @@ export const updateAgencyAchievement = async (req: Request, res: Response): Prom
       achievements: agency.achievements,
     });
   } catch (error: any) {
+    if (respondIfValidationError(res, error)) return;
     apiLogger.error('Error updating agency achievement:', error);
     res.status(500).json({ message: 'Error updating achievement' });
   }

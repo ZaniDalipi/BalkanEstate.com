@@ -28,6 +28,9 @@ jest.mock('@aws-sdk/client-s3', () => {
   return { S3Client, PutObjectCommand, DeleteObjectsCommand, CopyObjectCommand, GetObjectCommand };
 });
 
+const mockFeedPhoto = jest.fn();
+jest.mock('../services/imageProxy/imageProxyService', () => ({ fetchExternalImage: (url: string) => mockFeedPhoto(url) }));
+
 process.env.R2_ACCOUNT_ID = 'acct';
 process.env.R2_ACCESS_KEY_ID = 'key';
 process.env.R2_SECRET_ACCESS_KEY = 'secret';
@@ -123,11 +126,17 @@ describe('every upload goes to R2', () => {
     await expectInR2(result);
   });
 
+  it('a licence sent as a PDF is kept privately, as a download', async () => {
+    const { uploadDocument } = await import('../services/media/documentUpload');
+    const stored = await uploadDocument(Buffer.from('%PDF-1.4 a licence'), { userId: USER, type: 'license' });
+    expect(bucket.get(`media-private/${stored.publicId}/document.pdf`)).toBe('application/pdf');
+    expect([...bucket.keys()].some((k) => k.startsWith(`media/${stored.publicId}`))).toBe(false);
+    expect(await MediaAsset.findOne({ key: stored.publicId }).lean()).toMatchObject({ bucket: 'private', kind: 'license', files: ['document.pdf'] });
+  });
+
   it('external feed images are re-hosted into R2 in production', async () => {
-    const realFetch = global.fetch;
     const previousEnv = process.env.NODE_ENV;
-    const body = await photo();
-    global.fetch = jest.fn(async () => new Response(body, { status: 200, headers: { 'content-length': String(body.length) } })) as any;
+    mockFeedPhoto.mockResolvedValue(await photo());
     process.env.NODE_ENV = 'production';
     try {
       const result = await uploadFromUrl('https://feeds.example.com/listing/1.jpg', { sourceSlug: 'feed', listingId: 'L1' });
@@ -136,7 +145,6 @@ describe('every upload goes to R2', () => {
       expect(result.publicId.startsWith('external/feed/L1/')).toBe(true);
     } finally {
       process.env.NODE_ENV = previousEnv;
-      global.fetch = realFetch;
     }
   });
 

@@ -1,23 +1,17 @@
 import express from 'express';
-import multer from 'multer';
+import { acceptFiles } from '../modules/uploads';
 import { protect } from '../middleware/auth';
 import { aiRateLimiter, roomStyleCooldownLimiter } from '../middleware/security';
-import { withUploadErrors } from '../middleware/uploadErrors';
-import { MAX_AI_ANALYSIS_IMAGES, MAX_AI_IMAGE_SIZE_BYTES } from '../config/uploadLimits';
+import { MAX_AI_ANALYSIS_IMAGES } from '../config/uploadLimits';
 import {
   generateDescription,
   calculateDistances,
-  aiChat,
-  generateSearchName,
   restyleRoom,
   getRoomStyleUsage,
 } from '../controllers/aiController';
+import { aiChat, generateSearchName } from '../modules/ai/presentation/searchController';
 
 const router = express.Router();
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_AI_IMAGE_SIZE_BYTES },
-});
 
 // All AI routes require authentication; the hourly limit counts per user, so it
 // has to come after protect
@@ -28,11 +22,7 @@ router.use(protect, aiRateLimiter);
 // here makes multer reject the extra files with "Unexpected field".
 router.post(
   '/generate-description',
-  withUploadErrors(upload.array('images', MAX_AI_ANALYSIS_IMAGES), {
-    field: 'images',
-    maxFiles: MAX_AI_ANALYSIS_IMAGES,
-    maxFileSizeBytes: MAX_AI_IMAGE_SIZE_BYTES,
-  }),
+  acceptFiles('aiPhoto', 'images', MAX_AI_ANALYSIS_IMAGES),
   generateDescription
 );
 

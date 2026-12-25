@@ -11,6 +11,7 @@ import { checkViewMilestone } from '../services/engagementService';
 import { apiLogger } from '../utils/logger';
 import { isValidObjectId, getParam, getObjectIdParam } from '../utils/validateParams';
 import { resolveId } from '../utils/idObfuscation';
+import { csvCell } from '../shared/csv';
 
 /**
  * Helper function to hash IP address for privacy
@@ -1122,9 +1123,9 @@ export const generateReport = async (req: Request, res: Response): Promise<void>
         const trafficTotal = p.trafficSources.direct + p.trafficSources.search + p.trafficSources.social || 1;
 
         const row = [
-          `"${p.title.replace(/"/g, '""')}"`, // Escape quotes in title
-          `"${(p.address || '').replace(/"/g, '""')}"`,
-          `"${(p.city || '').replace(/"/g, '""')}"`,
+          csvCell(p.title),
+          csvCell(p.address || ''),
+          csvCell(p.city || ''),
           formatPrice(p.price),
           p.status === 'active' ? 'Active' : p.status === 'sold' ? 'Sold' : p.status,
           p.isPromoted ? 'Yes' : 'No',

@@ -60,6 +60,26 @@ export function sanitizeHtml(html: string): string {
   );
 }
 
+/** What an article written in the admin area may use: more layout than `sanitizeHtml`, still no script, form or frame. */
+const ARTICLE_CONFIG = {
+  ALLOWED_TAGS: [
+    'p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'strong', 'b', 'em', 'i', 'u', 's', 'blockquote', 'code', 'pre',
+    'ul', 'ol', 'li', 'a', 'img', 'hr', 'table', 'thead',
+    'tbody', 'tr', 'th', 'td', 'figure', 'figcaption', 'span', 'div',
+    'section', 'article', 'aside', 'header', 'footer', 'main', 'nav',
+    'mark', 'small', 'sub', 'sup', 'del', 'ins',
+  ],
+  ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'target', 'rel', 'class', 'width', 'height', 'style'],
+  ALLOW_DATA_ATTR: false,
+  FORCE_BODY: true,
+};
+
+/** An article's HTML, safe to show to a reader and to the person editing it. */
+export function sanitizeArticleHtml(html: string): string {
+  return html ? DOMPurify.sanitize(html, ARTICLE_CONFIG) : '';
+}
+
 /**
  * Sanitize and render HTML safely
  * Returns props object for dangerouslySetInnerHTML with sanitized content

@@ -15,6 +15,7 @@ import { Credential, addCredential, updateCredential, deleteCredential, isPrivat
 import { convertToUploadableImage } from '@/shared/utils/imageConversion';
 import { submitLicense, getLicenseFormatHint } from '../api/licenseApi';
 import { autoFormatDate, fromISODate, toISODate } from '@/src/shared/utils/dmyDate';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface CredentialsSectionProps {
   credentials: Credential[];
@@ -800,7 +801,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                 <div className="flex items-center justify-between px-5 py-2.5 bg-gray-50/80 border-t border-gray-100">
                   {cred.documentUrl ? (
                     <a
-                      href={cred.documentUrl}
+                      href={externalHref(cred.documentUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => {

@@ -6,6 +6,7 @@ import { rangeOf } from '../../../utils/residenceStory';
 import { residenceTimeline } from '../../../utils/timeline';
 import { formatArea, formatNumber, formatPrice } from '../../../utils/format';
 import { safeWebHref, siteLabel } from '../../../utils/builderLinks';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 export interface DetailRow {
   key: string;
@@ -47,7 +48,7 @@ export function useProjectDetailRows(development: Development, figures: Residenc
       key: 'website',
       label: t('wizard.website', 'Website'),
       value: (
-        <a href={website} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
+        <a href={externalHref(website)} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
           {siteLabel(development.website)}
         </a>
       ),

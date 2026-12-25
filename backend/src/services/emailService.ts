@@ -1855,8 +1855,8 @@ class EmailService {
       : `Save €${priceDiff.toLocaleString()}`;
     const subHeadlineColor = isIncrease ? '#fde68a' : '#fecaca';
     const introText = isIncrease
-      ? `Heads up, <strong>${params.recipientName}</strong>! A property you saved just went up in price:`
-      : `Great news, <strong>${params.recipientName}</strong>! A property you saved just became more affordable:`;
+      ? `Heads up, <strong>${escapeHtml(params.recipientName)}</strong>! A property you saved just went up in price:`
+      : `Great news, <strong>${escapeHtml(params.recipientName)}</strong>! A property you saved just became more affordable:`;
     const priceBoxBg = isIncrease
       ? 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)'
       : 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)';
@@ -2013,7 +2013,7 @@ class EmailService {
 <body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; -webkit-font-smoothing: antialiased;" class="ec-body">
   <!-- Preview text -->
   <div style="display: none; max-height: 0; overflow: hidden;">
-    ${isIncrease ? `Price up ${params.property.percentageDrop}%!` : `Save €${priceDiff.toLocaleString()}!`} ${params.property.title} - now €${params.property.newPrice.toLocaleString()}
+    ${isIncrease ? `Price up ${params.property.percentageDrop}%!` : `Save €${priceDiff.toLocaleString()}!`} ${escapeHtml(params.property.title)} - now €${params.property.newPrice.toLocaleString()}
   </div>
 
   <div style="max-width: 500px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
@@ -2033,10 +2033,10 @@ class EmailService {
 
       <!-- Property Card -->
       <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);">
-        ${params.property.imageUrl ? `<img src="${params.property.imageUrl}" alt="${params.property.title}" style="width: 100%; height: 180px; object-fit: cover;">` : '<div style="width: 100%; height: 120px; background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%); display: flex; align-items: center; justify-content: center;"><span style="font-size: 48px;">🏠</span></div>'}
+        ${params.property.imageUrl ? `<img src="${sanitizeUrlForHtml(params.property.imageUrl)}" alt="${escapeHtml(params.property.title)}" style="width: 100%; height: 180px; object-fit: cover;">` : '<div style="width: 100%; height: 120px; background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%); display: flex; align-items: center; justify-content: center;"><span style="font-size: 48px;">🏠</span></div>'}
         <div style="padding: 16px;">
-          <div style="font-weight: 700; color: #1f2937; font-size: 17px; margin-bottom: 6px;">${params.property.title}</div>
-          <div style="font-size: 13px; color: #6b7280; margin-bottom: 16px;" class="ec-text-muted">📍 ${params.property.address}, ${params.property.city}</div>
+          <div style="font-weight: 700; color: #1f2937; font-size: 17px; margin-bottom: 6px;">${escapeHtml(params.property.title)}</div>
+          <div style="font-size: 13px; color: #6b7280; margin-bottom: 16px;" class="ec-text-muted">📍 ${escapeHtml(params.property.address)}, ${escapeHtml(params.property.city)}</div>
 
           <!-- Price comparison -->
           <div style="background: ${priceBoxBg}; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
@@ -2083,7 +2083,7 @@ class EmailService {
       </div>
 
       <!-- CTA -->
-      <a href="${frontendUrl}/property/${params.property.id}"
+      <a href="${frontendUrl}/property/${escapeHtml(params.property.id)}"
          style="display: block; background: ${ctaGradient}; color: #ffffff; text-decoration: none; padding: 16px; border-radius: 10px; font-weight: 600; font-size: 16px; text-align: center; box-shadow: ${ctaShadow};" class="ec-cta">
         ${ctaText}
       </a>
@@ -2725,8 +2725,8 @@ class EmailService {
     const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #2563eb;" class="ec-text">Subscription Expiring Soon</h1>
-          <p class="ec-text">Hi ${userName},</p>
-          <p class="ec-text">Your <strong>${planName}</strong> subscription will expire on <strong>${expiryDate.toLocaleDateString()}</strong>.</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
+          <p class="ec-text">Your <strong>${escapeHtml(planName)}</strong> subscription will expire on <strong>${expiryDate.toLocaleDateString()}</strong>.</p>
           <p class="ec-text">Don't lose access to your premium features! Renew your subscription to continue enjoying:</p>
           <ul class="ec-text">
             <li>Unlimited saved searches</li>
@@ -2784,9 +2784,9 @@ class EmailService {
             </div>
 
             <!-- Main Content -->
-            <p style="color: #374151;" class="ec-text">Hi ${userName},</p>
+            <p style="color: #374151;" class="ec-text">Hi ${escapeHtml(userName)},</p>
             <p style="color: #374151;" class="ec-text">
-              This is a friendly reminder that your <strong>${planName}</strong> subscription will automatically renew on <strong>${formattedDate}</strong>.
+              This is a friendly reminder that your <strong>${escapeHtml(planName)}</strong> subscription will automatically renew on <strong>${formattedDate}</strong>.
             </p>
 
             <!-- Info Box -->
@@ -2862,14 +2862,14 @@ class EmailService {
     const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #16a34a;" class="ec-text">Payment Confirmed!</h1>
-          <p class="ec-text">Hi ${userName},</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
           <p class="ec-text">Thank you for your payment. Your subscription is now active.</p>
           <div style="background-color: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;" class="ec-highlight">
             <h3 style="margin-top: 0;" class="ec-text">Payment Details</h3>
-            <p class="ec-text"><strong>Plan:</strong> ${details.planName}</p>
-            <p class="ec-text"><strong>Amount:</strong> ${details.currency}${details.amount.toFixed(2)}</p>
+            <p class="ec-text"><strong>Plan:</strong> ${escapeHtml(details.planName)}</p>
+            <p class="ec-text"><strong>Amount:</strong> ${escapeHtml(details.currency)}${details.amount.toFixed(2)}</p>
             <p class="ec-text"><strong>Valid Until:</strong> ${details.expiresAt.toLocaleDateString()}</p>
-            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${details.transactionId}</p>` : ''}
+            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${escapeHtml(details.transactionId)}</p>` : ''}
           </div>
           <p class="ec-text">You now have access to all premium features. Enjoy!</p>
           <p style="margin-top: 20px;">
@@ -2913,8 +2913,8 @@ class EmailService {
     const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #dc2626;" class="ec-text">Subscription Cancelled</h1>
-          <p class="ec-text">Hi ${userName},</p>
-          <p class="ec-text">We're sorry to see you go. Your <strong>${details.planName}</strong> subscription has been cancelled.</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
+          <p class="ec-text">We're sorry to see you go. Your <strong>${escapeHtml(details.planName)}</strong> subscription has been cancelled.</p>
           <p class="ec-text">You'll continue to have access to premium features until <strong>${details.expiresAt.toLocaleDateString()}</strong>.</p>
           <p class="ec-text">Changed your mind? You can resubscribe anytime to regain access to:</p>
           <ul class="ec-text">
@@ -3174,11 +3174,11 @@ class EmailService {
               <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td style="padding: 8px 0; color: #6b7280;" class="ec-text-muted">Invoice Number:</td>
-                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">#${details.orderId}</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">#${escapeHtml(details.orderId)}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; color: #6b7280;" class="ec-text-muted">Plan:</td>
-                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">${details.planName}</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">${escapeHtml(details.planName)}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; color: #6b7280;" class="ec-text-muted">Billing Period:</td>
@@ -3289,13 +3289,13 @@ class EmailService {
     const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #2563eb;" class="ec-text">Refund Processed</h1>
-          <p class="ec-text">Hi ${userName},</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
           <p class="ec-text">Your refund has been processed.</p>
           <div style="background-color: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;" class="ec-highlight">
             <h3 style="margin-top: 0;" class="ec-text">Refund Details</h3>
-            <p class="ec-text"><strong>Amount:</strong> ${details.currency}${details.amount.toFixed(2)}</p>
-            ${details.reason ? `<p class="ec-text"><strong>Reason:</strong> ${details.reason}</p>` : ''}
-            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${details.transactionId}</p>` : ''}
+            <p class="ec-text"><strong>Amount:</strong> ${escapeHtml(details.currency)}${details.amount.toFixed(2)}</p>
+            ${details.reason ? `<p class="ec-text"><strong>Reason:</strong> ${escapeHtml(details.reason)}</p>` : ''}
+            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${escapeHtml(details.transactionId)}</p>` : ''}
           </div>
           <p class="ec-text">The refund should appear in your account within 5-10 business days, depending on your payment method.</p>
           <p class="ec-text-muted">If you have any questions, please contact our support team.</p>
@@ -3768,7 +3768,7 @@ class EmailService {
         Button not working? Copy and paste this link:
       </p>
       <div style="word-break: break-all; color: #0252CD; font-size: 12px; background: #f3f4f6; padding: 12px; border-radius: 8px; border: 1px dashed #d1d5db;">
-        ${params.verificationUrl}
+        ${safeVerificationUrl}
       </div>
 
       <!-- Expiry notice -->
@@ -3860,7 +3860,7 @@ class EmailService {
           <span style="color: #ffffff; font-size: 24px; font-weight: 700; vertical-align: middle; margin-left: 8px;" class="ec-text">BalkanEstate<span style="font-size:0.7em;vertical-align:super;line-height:0;">AI</span></span>
         </div>
       </div>
-      <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">Welcome, ${params.userName}!</h1>
+      <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">Welcome, ${escapeHtml(params.userName)}!</h1>
       <p style="color: #bfdbfe; margin: 12px 0 0 0; font-size: 16px;">Your account is verified and ready to explore</p>
     </div>
 
@@ -5077,7 +5077,7 @@ Questions? Contact us at support@balkanestateai.com
 
       <!-- CTA Button -->
       <div style="text-align: center; margin: 28px 0;">
-        <a href="${frontendUrl}/agencies/${params.agencyId}"
+        <a href="${frontendUrl}/agencies/${escapeHtml(params.agencyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 16px 32px; border-radius: 10px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);" class="ec-cta">
           View Your Agency →
         </a>
@@ -5285,14 +5285,14 @@ Questions? Contact us at support@balkanestateai.com
 
       <!-- CTA Button -->
       <div style="text-align: center; margin: 28px 0;">
-        <a href="${frontendUrl}/agencies/${params.agencyId}"
+        <a href="${frontendUrl}/agencies/${escapeHtml(params.agencyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);" class="ec-cta">
           View Agency Dashboard →
         </a>
       </div>
 
       <p style="text-align: center; margin: 0;">
-        <a href="${frontendUrl}/agencies/${params.agencyId}/team" style="color: #94a3b8; font-size: 13px; text-decoration: none;">Manage your team →</a>
+        <a href="${frontendUrl}/agencies/${escapeHtml(params.agencyId)}/team" style="color: #94a3b8; font-size: 13px; text-decoration: none;">Manage your team →</a>
       </p>
     </div>
 
@@ -5454,7 +5454,7 @@ Questions? Contact us at support@balkanestateai.com
         </table>
       </div>
       <div style="text-align: center; margin: 24px 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #0252CD 0%, #0369a1 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(2, 82, 205, 0.3);" class="ec-cta">
           View Property
         </a>
@@ -5662,7 +5662,7 @@ Questions? Contact us at support@balkanestateai.com
         </a>
       </div>
       <div style="text-align: center; margin: 12px 0 0 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);" class="ec-cta">
           View Property Listing
         </a>
@@ -5833,7 +5833,7 @@ Questions? Contact us at support@balkanestateai.com
         </table>
       </div>
       <div style="text-align: center; margin: 24px 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);" class="ec-cta">
           View Property Details
         </a>
@@ -6005,7 +6005,7 @@ Questions? Contact us at support@balkanestateai.com
         </p>
       </div>
       <div style="text-align: center; margin: 24px 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #0252CD 0%, #0369a1 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(2, 82, 205, 0.3);" class="ec-cta">
           Try Another Time
         </a>
@@ -6766,14 +6766,14 @@ Questions? Contact us at support@balkanestateai.com
 
       <p>During the grace period your subscription remains fully active. Complete your renewal before it ends to avoid any interruption to your service.</p>
 
-      <a href="${params.renewalUrl}" class="cta-button">Renew My Subscription</a>
+      <a href="${sanitizeUrlForHtml(params.renewalUrl)}" class="cta-button">Renew My Subscription</a>
 
       <p style="color: #6b7280; font-size: 14px; text-align: center;">
         If you no longer wish to continue, you can turn off auto-renewal in your account settings.
       </p>
     </div>
     <div class="footer">
-      <p>© ${currentYear} BalkanEstateAI · <a href="${params.renewalUrl}" style="color: #9ca3af;">Manage Subscription</a></p>
+      <p>© ${currentYear} BalkanEstateAI · <a href="${sanitizeUrlForHtml(params.renewalUrl)}" style="color: #9ca3af;">Manage Subscription</a></p>
     </div>
   </div>
 </body>

@@ -6,18 +6,18 @@
 |---|---|---|---|
 | 1 | Admin route protection | Verified | 1, 2 |
 | 2 | Object-level authorization | Verified | 1, 2 |
-| 3 | API keys and secrets | In progress | 1, 4 |
+| 3 | API keys and secrets | Verified | 1, 4 |
 | 4 | Server-authoritative pricing | Verified | 3 |
 | 5 | Numeric validation | Verified | 1, 3 |
 | 6 | Payment verification | Requires external configuration | 3 |
 | 7 | Coupon redemption | Verified | 3 |
 | 8 | Registration and privileges | Verified | 2 |
 | 9 | Authentication and codes | Verified | 2 |
-| 10 | AI security | Pending | 4 |
-| 11 | Safe rendering (XSS) | Pending | 4 |
-| 12 | File uploads | Pending | 4 |
+| 10 | AI security | Verified | 4 |
+| 11 | Safe rendering (XSS) | Verified | 4 |
+| 12 | File uploads | Verified | 4 |
 | 13 | Git secrets and deployment settings | Pending | 5 |
-| 14 | MongoDB query safety | In progress | 1, 4 |
+| 14 | MongoDB query safety | Verified | 1, 4 |
 
 ## Phase 1 — foundations
 
@@ -88,3 +88,32 @@ To know:
 - Payments started before this version is deployed and finished after it land in `review`.
 - The web payment window is switched off in the frontend (`PAYMENTS_COMING_SOON`).
 - Joining an agency with a code still replaces the person's own plan, as before.
+
+## Phase 4 — data and content
+
+- **AI.** Every call goes through `modules/ai` (`askGemini`): signed-in accounts only, our instructions apart from what
+  people or listings say, a fixed answer shape that is checked field by field, 45 seconds at most, and the approved
+  Gemini models only. An answer fills in a search or a text; it never decides who may do what. Besides the quotas of
+  the plans there is a daily ceiling for the whole site and a tenth of it per account
+  (`GEMINI_DAILY_TEXT_CALLS`, `GEMINI_DAILY_IMAGE_CALLS`). The key stays on the server.
+- **Database.** Requests become plain values or are refused before they reach a query; inquiries, plans and site content
+  take named fields only; queries and aggregations stop after `MONGODB_QUERY_TIMEOUT_MS`. Public agency, business and
+  promotion pages no longer carry the owner's private email and phone, nor what a promotion cost.
+- **Rendering.** One place each for links to other sites (`externalUrl.ts`), for article HTML (`sanitize.ts`) and for
+  the bubble over a parcel. The models refuse `javascript:` and the like in every field shown as a link. What people
+  typed is shown as text in emails. Exported cells cannot become formulas.
+- **Files.** `modules/uploads` is the only way in: a list of kinds with sizes and counts, the content checked by its
+  first bytes, never SVG or HTML. Photos are drawn anew, which drops their metadata. Licences and certificates may be
+  PDFs, which are private and only downloaded. Pictures from other sites are fetched behind the guard that keeps
+  private networks out of reach. The map and cadastre proxies hand out pictures and data only.
+
+Tests: `modules/{ai,uploads,valuation}/__tests__`, `security/{safe-content,database-queries}`,
+`media-uploads-go-to-r2`, `src/tests/security`.
+
+To know:
+- No virus scanner is connected. `setUploadScanner` is the place for one; once connected, a file it cannot check is refused.
+- The PDF check reads the plain parts of a file, not its compressed ones; that is why PDFs are never shown on our pages.
+- Logos can no longer be SVG. PDFs of licences were offered before but always failed; now they work.
+- Older documents keep a bad link until it is changed; the pages do not turn it into a link.
+- `xssSanitizer` still escapes quotes in some typed fields before they are stored ("O'Brien"), as before.
+- Refusals of a file are answered in English, with a `code`.

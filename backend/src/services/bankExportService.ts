@@ -2,6 +2,7 @@ import BankExport from '../models/BankExport';
 import PaymentRecord from '../models/PaymentRecord';
 import { SubscriptionStore } from '../models/Subscription';
 import { generateSecureRandomString } from '../utils/secureRandom';
+import { csvRow } from '../shared/csv';
 import { apiLogger } from '../utils/logger';
 
 /**
@@ -179,7 +180,7 @@ function generateCSV(bankExport: any): string {
 
   const csv = [
     headers.join(','),
-    ...rows.map((row: any[]) => row.join(',')),
+    ...rows.map(csvRow),
     '',
     `Total Records,${bankExport.recordCount}`,
     `Total Amount,${bankExport.totalAmount.toFixed(2)}`,
@@ -304,7 +305,7 @@ function generateXero(bankExport: any): string {
     'Tax Exempt',
   ]);
 
-  const csv = [headers.join(','), ...rows.map((row: any[]) => row.join(','))].join('\n');
+  const csv = [headers.join(','), ...rows.map(csvRow)].join('\n');
 
   return csv;
 }

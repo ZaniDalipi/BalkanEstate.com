@@ -87,12 +87,4 @@ export function directionsUrl(place: DirectionsPlace): string | null {
 }
 
 /** Only http(s) links are ever rendered as a link (the server checks too). */
-export function safeHttpUrl(raw: string | undefined): string | null {
-  if (!raw) return null;
-  try {
-    const u = new URL(raw);
-    return u.protocol === 'https:' || u.protocol === 'http:' ? u.toString() : null;
-  } catch {
-    return null;
-  }
-}
+export { safeHttpUrl } from '@/src/shared/utils/externalUrl';

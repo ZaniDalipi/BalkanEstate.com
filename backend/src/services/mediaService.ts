@@ -16,6 +16,7 @@ import {
 } from './media/r2MediaStore';
 import { listingMediaFolder, isDraftListingKey, type MediaKeyContext } from './media/mediaKeys';
 import { resolveMediaNames } from './media/mediaNames';
+import { fetchExternalImage } from './imageProxy/imageProxyService';
 import { MAX_INPUT_PIXELS, type MasterOptions } from './media/imageVariants';
 
 /**
@@ -263,7 +264,7 @@ export interface ExternalImageContext {
 
 const MAX_REMOTE_IMAGE_BYTES = 25 * 1024 * 1024;
 
-/** Fetch a remote image with a timeout and a size cap. */
+/** Fetch a remote image with a timeout and a size cap (scripts only: it has no guard against private addresses). */
 export const downloadImage = async (url: string, timeoutMs = 20_000): Promise<Buffer> => {
   const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), redirect: 'follow' });
   if (!res.ok) throw new Error(`Image download failed: HTTP ${res.status}`);
@@ -302,7 +303,8 @@ export const uploadFromUrl = async (
     };
   }
 
-  const buffer = await downloadImage(remoteUrl);
+  // The address comes from a feed, so it is fetched behind the guard that keeps private networks out of reach.
+  const buffer = await fetchExternalImage(remoteUrl);
   const stored = await storeImage(buffer, {
     kind: 'external',
     context: { sourceSlug: context.sourceSlug, sourceListingId: context.listingId },

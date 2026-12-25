@@ -17,9 +17,9 @@ jest.mock('../models/User', () => ({
   default: { findById: (id: string) => ({ select: async () => ({ id, _id: id }) }) },
 }));
 jest.mock('../controllers/aiController', () => ({
-  generateDescription: ok, calculateDistances: ok, aiChat: ok,
-  generateSearchName: ok, restyleRoom: ok, getRoomStyleUsage: ok,
+  generateDescription: ok, calculateDistances: ok, restyleRoom: ok, getRoomStyleUsage: ok,
 }));
+jest.mock('../modules/ai/presentation/searchController', () => ({ aiChat: ok, generateSearchName: ok }));
 jest.mock('../controllers/neighborhoodInsightsController', () => ({
   getNeighborhoodInsights: ok, getUsageStats: ok,
 }));

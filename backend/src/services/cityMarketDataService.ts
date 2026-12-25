@@ -1,11 +1,10 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
 import { escapeRegex } from '../utils/escapeRegex';
 import { dedupeCities } from '../utils/cityDedupe';
 import CityMarketData, { ICityMarketData } from '../models/CityMarketData';
 import Property from '../models/Property';
 import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../utils/logger';
-import { withTextModel } from './geminiModels';
+import { askGemini, isGeminiConfigured, readCityFigures, type CityFigures } from '../modules/ai';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
 import { citedSourceUrl } from '../config/officialPriceSources';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';
@@ -23,24 +22,6 @@ export type CityMarketDataResponse = Omit<CityMarketDataLean, 'imageSource'> & {
   imageSource?: CityPhotoSource;
   imageCredit?: string;
 };
-
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY || '');
-
-interface CityDataFromGemini {
-  city: string;
-  country: string;
-  countryCode: string;
-  avgPricePerSqm: number;
-  medianPrice: number;
-  priceGrowthYoY: number;
-  averageDaysOnMarket: number;
-  demandScore: number;
-  rentalYield: number;
-  investmentScore: number;
-  topNeighborhoods: string[];
-  marketTrend: 'rising' | 'stable' | 'declining';
-  highlights: string[];
-}
 
 /**
  * Selected cities to feature across all Balkan countries
@@ -355,7 +336,7 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
 /**
  * Generate realistic fallback data when Gemini API is unavailable
  */
-function generateFallbackCityData(cityInfo: { city: string; country: string; countryCode: string }): CityDataFromGemini {
+function generateFallbackCityData(cityInfo: { city: string; country: string; countryCode: string }): CityFigures {
   const metadata = CITY_METADATA[cityInfo.city] || { type: 'regional', tier: 3, neighborhoods: ['Center', 'Downtown', 'Suburb'] };
 
   // Use research-based price as the primary source
@@ -442,8 +423,8 @@ function generateFallbackCityData(cityInfo: { city: string; country: string; cou
 async function fetchCityDataFromGemini(
   cities: Array<{ city: string; country: string; countryCode: string }>,
   officialData?: Record<string, { avgPricePerSqm: number; source: string }>,
-): Promise<CityDataFromGemini[]> {
-  if (!process.env.GEMINI_API_KEY && !process.env.GOOGLE_AI_API_KEY) {
+): Promise<CityFigures[]> {
+  if (!isGeminiConfigured()) {
     apiLogger.warn('⚠️ Gemini API key not configured. Using fallback data generation.');
     return cities.map(generateFallbackCityData);
   }
@@ -502,19 +483,11 @@ Guidelines for avgPricePerSqm (for-sale prices only, NOT rental) — verified 20
 Return only the JSON array, no other text.`;
 
   try {
-    const result = await withTextModel((model) =>
-      genAI.getGenerativeModel({ model }).generateContent(prompt)
-    );
-    const response = await result.response;
-    const responseText = response.text();
+    const answer = await askGemini({ account: 'site', instructions: prompt, input: citiesList, maxOutputTokens: 32_768 });
+    const list = answer.match(/\[[\s\S]*\]/)?.[0];
+    if (!list) throw new Error('No list found in the answer');
 
-    // Extract JSON from response (remove markdown code blocks if present)
-    const jsonMatch = responseText.match(/\[[\s\S]*\]/);
-    if (!jsonMatch) {
-      throw new Error('No JSON array found in Gemini response');
-    }
-
-    const data: CityDataFromGemini[] = JSON.parse(jsonMatch[0]);
+    const data = readCityFigures(list, cities);
     apiLogger.info(`✅ Fetched market data for ${data.length} cities from Gemini`);
 
     return data;

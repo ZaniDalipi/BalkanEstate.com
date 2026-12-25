@@ -3,4 +3,5 @@
 export { valuationV2Router, sellerRequestRouter, referralRouter, valuationAdminRouter } from './presentation/routes';
 export { runValuation } from './domain/valuationEngine';
 export { runBacktest } from './application/backtestService';
+export { ESTIMATE_FIELDS, type EstimateInput } from './domain/estimateInput';
 export { placeSpellings } from './domain/places';

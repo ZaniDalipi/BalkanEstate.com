@@ -17,6 +17,9 @@ import {
   clearPropertyPromotion,
 } from '../../services/promotion/promotionService';
 import { promotionLogger } from '../../utils/logger';
+import { encodeId } from '../../utils/idObfuscation';
+import { pagingOf } from '../../utils/paging';
+import { sanitizeProperty } from '../../utils/responseSanitizer';
 import { getObjectIdParam } from '../../utils/validateParams';
 
 /**
@@ -186,7 +189,8 @@ export const getFeaturedProperties = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { city, tier, limit = 20 } = req.query;
+    const { city, tier } = req.query;
+    const { limit } = pagingOf(req.query, 20, 50);
 
     const filter: any = {
       isActive: true,
@@ -194,7 +198,7 @@ export const getFeaturedProperties = async (
       paymentStatus: 'paid',
     };
 
-    if (tier) {
+    if (typeof tier === 'string' && tier in PROMOTION_TIERS) {
       filter.promotionTier = tier;
     }
 
@@ -206,10 +210,10 @@ export const getFeaturedProperties = async (
           : { status: 'active' },
         populate: {
           path: 'sellerId',
-          select: 'name email phone avatarUrl avatarOptions gender role agencyName',
+          select: 'name avatarUrl avatarOptions gender role agencyName',
         },
       })
-      .limit(Number(limit))
+      .limit(limit)
       .sort({ createdAt: -1 });
 
     const validPromotions = promotions.filter(p => p.propertyId !== null);
@@ -220,7 +224,11 @@ export const getFeaturedProperties = async (
       return scoreB - scoreA;
     });
 
-    const enrichedPromotions = validPromotions.map(enrichPromotion);
+    // Visitors see the listing and its tier, not what was paid or with which code.
+    const enrichedPromotions = validPromotions.map((promotion) => {
+      const { propertyId, promotionTier, hasUrgentBadge, startDate, endDate, tierInfo } = enrichPromotion(promotion);
+      return { id: encodeId(String(promotion._id)), propertyId: sanitizeProperty(typeof propertyId?.toObject === 'function' ? propertyId.toObject() : propertyId, 'list'), promotionTier, hasUrgentBadge, startDate, endDate, tierInfo };
+    });
 
     res.json({
       promotions: enrichedPromotions,

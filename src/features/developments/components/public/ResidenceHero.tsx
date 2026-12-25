@@ -8,6 +8,7 @@ import type { Development } from '../../types';
 import { residencePhotos } from '../../utils/residencePhotos';
 import { ResidencePhotosButton } from './gallery/ResidencePhotosButton';
 import { GLASS_BUTTON } from './story/glassButtons';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface ResidenceHeroProps {
   development: Development;
@@ -98,7 +99,7 @@ export const ResidenceHero: React.FC<ResidenceHeroProps> = ({ development, onVie
           </button>
           {website && (
             <a
-              href={website}
+              href={externalHref(website)}
               target="_blank"
               rel="noopener noreferrer"
               className={`${GLASS_BUTTON.onPhoto} min-h-[48px]`}

@@ -1,3 +1,4 @@
+import { escapeRegex } from '../utils/escapeRegex';
 /**
  * Pro Buyer Email Service
  *
@@ -41,8 +42,8 @@ export const findMatchingProperties = async (
     const criteria = pattern.lastSearchCriteria;
     const query: any = { status: 'active' };
 
-    if (criteria.city) query.city = { $regex: criteria.city, $options: 'i' };
-    if (criteria.country) query.country = { $regex: criteria.country, $options: 'i' };
+    if (criteria.city) query.city = { $regex: escapeRegex(criteria.city), $options: 'i' };
+    if (criteria.country) query.country = { $regex: escapeRegex(criteria.country), $options: 'i' };
     if (criteria.propertyType) query.propertyType = criteria.propertyType;
     if (criteria.minPrice || criteria.maxPrice) {
       query.price = {};

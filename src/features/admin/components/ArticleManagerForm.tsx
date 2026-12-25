@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { sanitizeArticleHtml } from '@/src/shared/utils/sanitize';
 import { tokenService } from '@/src/shared/api/tokenService';
 import { csrfHeaders } from '@/src/shared/api/httpClient';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
@@ -80,7 +81,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
   // Once fetchingArticle resolves and the editor mounts, inject any pending content
   useEffect(() => {
     if (!fetchingArticle && pendingContentRef.current !== null && editorRef.current) {
-      editorRef.current.innerHTML = pendingContentRef.current;
+      editorRef.current.innerHTML = sanitizeArticleHtml(pendingContentRef.current);
       setPreviewContent(pendingContentRef.current);
       pendingContentRef.current = null;
     }
@@ -170,7 +171,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
     } else {
       setHtmlMode(false);
       if (editorRef.current) {
-        editorRef.current.innerHTML = htmlSource;
+        editorRef.current.innerHTML = sanitizeArticleHtml(htmlSource);
         setPreviewContent(htmlSource);
       } else {
         pendingContentRef.current = htmlSource;
@@ -708,7 +709,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
               ) : (
                 <div
                   className="prose prose-slate max-w-none [&_h1]:text-3xl [&_h2]:text-2xl [&_h3]:text-xl [&_blockquote]:border-l-4 [&_blockquote]:border-blue-400 [&_blockquote]:pl-4 [&_blockquote]:italic [&_img]:rounded-xl"
-                  dangerouslySetInnerHTML={{ __html: previewContent || '<p class="text-neutral-300">Start writing to see the preview…</p>' }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(previewContent) || '<p class="text-neutral-300">Start writing to see the preview…</p>' }}
                 />
               )}
             </div>

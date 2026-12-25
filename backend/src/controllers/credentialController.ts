@@ -1,7 +1,8 @@
 import { Request, Response } from 'express';
 import Agent, { ICredential } from '../models/Agent';
 import { IUser } from '../models/User';
-import { uploadImage, deleteImages } from '../services/mediaService';
+import { deleteImages } from '../services/mediaService';
+import { uploadDocument } from '../services/media/documentUpload';
 import { apiLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
 
@@ -85,12 +86,7 @@ export const addCredential = async (req: Request, res: Response): Promise<void> 
     let documentPublicId: string | undefined;
 
     if (req.file) {
-      const uploadResult = await uploadImage(req.file.buffer, {
-        userId: String(currentUser._id),
-        type: 'credential',
-        maxWidth: 2000,
-        maxHeight: 2000,
-      });
+      const uploadResult = await uploadDocument(req.file.buffer, { userId: String(currentUser._id), type: 'credential' });
       documentUrl = uploadResult.url;
       documentPublicId = uploadResult.publicId;
     }
@@ -188,12 +184,7 @@ export const updateCredential = async (req: Request, res: Response): Promise<voi
         await deleteImages([agent.credentials[credentialIndex].documentPublicId!]);
       }
 
-      const uploadResult = await uploadImage(req.file.buffer, {
-        userId: String(currentUser._id),
-        type: 'credential',
-        maxWidth: 2000,
-        maxHeight: 2000,
-      });
+      const uploadResult = await uploadDocument(req.file.buffer, { userId: String(currentUser._id), type: 'credential' });
       agent.credentials[credentialIndex].documentUrl = uploadResult.url;
       agent.credentials[credentialIndex].documentPublicId = uploadResult.publicId;
     }

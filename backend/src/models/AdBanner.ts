@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { webAddressRule } from '../shared/validation';
 
 /**
  * Placement — where on the page the banner is rendered.
@@ -65,7 +66,7 @@ const AdBannerSchema = new Schema<IAdBanner>(
     advertiserContact: { type: String, trim: true, maxlength: 200 },
     imageUrl: { type: String, required: true, trim: true },
     imagePublicId: { type: String, trim: true },
-    linkUrl: { type: String, required: true, trim: true, maxlength: 2000 },
+    linkUrl: { type: String, validate: webAddressRule, required: true, trim: true, maxlength: 2000 },
     placement: {
       type: String,
       enum: AD_PLACEMENTS,

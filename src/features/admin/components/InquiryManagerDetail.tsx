@@ -9,6 +9,7 @@ import {
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { Inquiry } from './useInquiryManager';
 import UserAvatar from '@/components/shared/UserAvatar';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface InquiryDetailProps {
   inquiry: Inquiry;
@@ -189,7 +190,7 @@ const InquiryManagerDetail: React.FC<InquiryDetailProps> = ({
                 {adInq.attachmentUrl && (
                   <div>
                     <label className="text-xs text-gray-500 block mb-1">{t('admin:inquiries.creative', 'Attached creative')}</label>
-                    <a href={adInq.attachmentUrl} target="_blank" rel="noopener noreferrer">
+                    <a href={externalHref(adInq.attachmentUrl)} target="_blank" rel="noopener noreferrer">
                       <img
                         src={adInq.attachmentUrl}
                         alt={t('admin:ui.inquiryManagerDetail.advertiserCreative', 'Advertiser creative')}

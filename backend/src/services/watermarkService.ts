@@ -1,7 +1,9 @@
 import sharp from 'sharp';
+import { MAX_INPUT_PIXELS } from './media/imageVariants';
 import path from 'path';
 import fs from 'fs';
 import { mediaLogger } from '../utils/logger';
+import { fetchExternalImage } from './imageProxy/imageProxyService';
 
 /**
  * Watermark Service - Applies agency logo + BalkanEstate branding to property photos
@@ -45,14 +47,8 @@ const getBalkanEstateLogo = async (): Promise<Buffer> => {
  */
 const fetchAgencyLogo = async (logoUrl: string): Promise<Buffer | null> => {
   try {
-    const response = await fetch(logoUrl);
-    if (!response.ok) {
-      mediaLogger.warn(`⚠️  Failed to fetch agency logo: HTTP ${response.status}`);
-      return null;
-    }
-
-    const arrayBuffer = await response.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
+    // The address was typed by the agency, so it is fetched behind the guard that keeps private networks out of reach.
+    const buffer = await fetchExternalImage(logoUrl);
 
     // Resize to a max of 120x120, preserving aspect ratio
     return await sharp(buffer)
@@ -69,7 +65,7 @@ const fetchAgencyLogo = async (logoUrl: string): Promise<Buffer | null> => {
  * Create a semi-transparent version of a logo buffer.
  */
 const makeTranslucent = async (logoBuffer: Buffer, opacity: number): Promise<Buffer> => {
-  const metadata = await sharp(logoBuffer).metadata();
+  const metadata = await sharp(logoBuffer, { limitInputPixels: MAX_INPUT_PIXELS }).metadata();
   const width = metadata.width || 120;
   const height = metadata.height || 120;
 
@@ -86,7 +82,7 @@ const makeTranslucent = async (logoBuffer: Buffer, opacity: number): Promise<Buf
     .toBuffer();
 
   // Composite the logo with the alpha layer using dest-in to apply transparency
-  return await sharp(logoBuffer)
+  return await sharp(logoBuffer, { limitInputPixels: MAX_INPUT_PIXELS })
     .composite([{ input: alphaLayer, blend: 'dest-in' }])
     .png()
     .toBuffer();
@@ -110,7 +106,7 @@ export const applyWatermark = async (
   options: WatermarkOptions = {}
 ): Promise<Buffer> => {
   try {
-    const imageMetadata = await sharp(imageBuffer).metadata();
+    const imageMetadata = await sharp(imageBuffer, { limitInputPixels: MAX_INPUT_PIXELS }).metadata();
     const imgWidth = imageMetadata.width || 1920;
     const imgHeight = imageMetadata.height || 1080;
 
@@ -169,7 +165,7 @@ export const applyWatermark = async (
     }
 
     // Apply all watermarks in a single composite call
-    const watermarked = await sharp(imageBuffer)
+    const watermarked = await sharp(imageBuffer, { limitInputPixels: MAX_INPUT_PIXELS })
       .composite(compositeInputs)
       .jpeg({ quality: 92, progressive: true })
       .toBuffer();

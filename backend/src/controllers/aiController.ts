@@ -10,18 +10,15 @@ import {
   isAnswerLanguage,
   isClaudeConfigured,
   isCoordinates,
+  isGeminiConfigured,
   placeText,
   sendClaudeError,
+  takeGeminiCall,
+  AiDailyLimitError,
   type LocationContext,
 } from '../modules/ai';
 import User from '../models/User';
-import Product from '../models/Product';
-import {
-  FREE_TIER_LIMITS,
-  PRO_TIER_LIMITS,
-  ENTERPRISE_TIER_LIMITS,
-  PRO_BUYER_LIMITS,
-} from '../config/subscriptionConstants';
+import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
 import { getRoomStyle } from '../data/roomStyles';
 import { withMonthlyQuota } from '../utils/monthlyQuota';
@@ -30,17 +27,9 @@ import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
 import { isCloudflareImagesConfigured, usesCloudflareImages } from '../services/roomStyler/cloudflareImages';
 import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedPhotoSource';
 
-/**
- * Check if the GOOGLE_AI_API_KEY is configured (AI search, search names and the
- * room styler; the listing endpoints run on Claude, see modules/ai)
- */
-const isApiKeyConfigured = (): boolean => {
-  return !!process.env.GOOGLE_AI_API_KEY;
-};
-
 /** The room styler runs on Gemini, or on Cloudflare when ROOM_STYLER_PROVIDER says so. */
 const isRoomStylerConfigured = (): boolean =>
-  usesCloudflareImages() ? isCloudflareImagesConfigured() : isApiKeyConfigured();
+  usesCloudflareImages() ? isCloudflareImagesConfigured() : isGeminiConfigured();
 
 /** What the seller typed as the location, sent as JSON next to the photos; null when it can't be read. */
 const readLocation = (raw: unknown): LocationContext | null => {
@@ -60,7 +49,7 @@ const readLocation = (raw: unknown): LocationContext | null => {
 export const generateDescription = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isClaudeConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
+      res.status(503).json({ message: 'AI service is not available.' });
       return;
     }
 
@@ -137,7 +126,7 @@ export const generateDescription = async (req: Request, res: Response): Promise<
 export const calculateDistances = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isClaudeConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
+      res.status(503).json({ message: 'AI service is not available.' });
       return;
     }
 
@@ -164,93 +153,6 @@ export const calculateDistances = async (req: Request, res: Response): Promise<v
   } catch (error) {
     apiLogger.error('Error in calculateDistances:', error instanceof Error ? error.message : String(error));
     sendClaudeError(res, error, 'Failed to calculate distances. Please try again later.');
-  }
-};
-
-/**
- * POST /api/ai/chat
- * Get AI chat response for the real estate assistant
- */
-export const aiChat = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!isApiKeyConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. GOOGLE_AI_API_KEY is not configured.' });
-      return;
-    }
-
-    const { history, properties } = req.body;
-
-    if (!history || !Array.isArray(history)) {
-      res.status(400).json({ message: 'history is required and must be an array.' });
-      return;
-    }
-
-    // Validate history entries have sender and text
-    for (const msg of history) {
-      if (!msg.sender || !msg.text) {
-        res.status(400).json({ message: 'Each history entry must have sender and text fields.' });
-        return;
-      }
-    }
-
-    if (!properties || !Array.isArray(properties)) {
-      res.status(400).json({ message: 'properties is required and must be an array.' });
-      return;
-    }
-
-    // Enforce aiMessagesLimit per plan
-    const userId = (req.user as any)?._id;
-    let messageLimit: number = FREE_TIER_LIMITS.AI_MESSAGES; // Default for free users
-    if (userId) {
-      const user = await User.findById(userId);
-      if (user) {
-        const isSubscribed = user.isSubscribed && user.hasActiveSubscription();
-
-        if (isSubscribed && user.subscriptionPlan) {
-          const product = await Product.findOne({ productId: user.subscriptionPlan });
-          const rawLimit = product?.aiMessagesLimit;
-          const limit = typeof rawLimit === 'number' ? rawLimit : undefined;
-
-          if (typeof limit === 'number') {
-            messageLimit = limit;
-          } else {
-            // Product doesn't have aiMessagesLimit set - use plan-based defaults
-            const plan = user.subscriptionPlan.toLowerCase();
-            if (plan.includes('enterprise') || plan.includes('agency')) {
-              messageLimit = ENTERPRISE_TIER_LIMITS.AI_MESSAGES;
-            } else if (plan.includes('buyer')) {
-              messageLimit = PRO_BUYER_LIMITS.AI_MESSAGES;
-            } else if (plan.includes('yearly')) {
-              messageLimit = PRO_TIER_LIMITS.YEARLY.AI_MESSAGES;
-            } else if (plan.includes('monthly')) {
-              messageLimit = PRO_TIER_LIMITS.MONTHLY.AI_MESSAGES;
-            }
-          }
-        }
-      }
-    }
-
-    apiLogger.info(`Processing AI chat with ${history.length} messages and ${properties.length} properties`);
-
-    const reply = await withMonthlyQuota(
-      { userId: String(userId), field: 'aiMessagesUsage', limit: messageLimit },
-      () => geminiService.getAiChatResponse(history, properties)
-    );
-    if (reply.ok === false) {
-      res.status(429).json({
-        message: `AI message limit reached. You have used all ${messageLimit} messages for this month.`,
-        limit: messageLimit,
-        used: reply.used,
-        remaining: 0,
-        resetDate: reply.resetDate,
-      });
-      return;
-    }
-
-    res.json(reply.value);
-  } catch (error) {
-    apiLogger.error('Error in aiChat:', error instanceof Error ? error.message : String(error));
-    res.status(500).json({ message: 'Failed to get AI chat response. Please try again later.' });
   }
 };
 
@@ -412,14 +314,17 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
 
     const restyled = await withMonthlyQuota(
       { userId: String(userId), field: 'roomStyleUsage', limit: resolvedLimit },
-      () => geminiService.restyleRoomImage(
-        imageBase64,
-        sourceMime,
-        styleDef.id,
-        styleDef.label,
-        styleDef.prompt,
-        styleDef.category === 'exterior' ? 'exterior' : 'interior'
-      )
+      async () => {
+        await takeGeminiCall('image', String(userId));
+        return geminiService.restyleRoomImage(
+          imageBase64,
+          sourceMime,
+          styleDef.id,
+          styleDef.label,
+          styleDef.prompt,
+          styleDef.category === 'exterior' ? 'exterior' : 'interior'
+        );
+      }
     );
     if (restyled.ok === false) {
       refuseAtLimit(restyled.used, restyled.resetDate);
@@ -431,6 +336,10 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
   } catch (error) {
     if (error instanceof geminiService.RestyleError) {
       res.status(error.kind === 'no_image' ? 422 : 503).json({ message: error.message, reason: error.reason });
+      return;
+    }
+    if (error instanceof AiDailyLimitError) {
+      res.status(error.scope === 'account' ? 429 : 503).json({ code: 'AI_DAILY_LIMIT', message: 'The room styler has reached its limit for today. Please try again tomorrow.' });
       return;
     }
     apiLogger.error('Error in restyleRoom:', error instanceof Error ? error.message : String(error));
@@ -469,42 +378,5 @@ export const getRoomStyleUsage = async (req: Request, res: Response): Promise<vo
   } catch (error) {
     apiLogger.error('Error in getRoomStyleUsage:', error instanceof Error ? error.message : String(error));
     res.status(500).json({ message: 'Failed to load room styler usage.' });
-  }
-};
-
-/**
- * POST /api/ai/generate-search-name
- * Generate a human-readable name for a saved search based on filters
- */
-export const generateSearchName = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!isApiKeyConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. GOOGLE_AI_API_KEY is not configured.' });
-      return;
-    }
-
-    const { filters, lat, lng } = req.body;
-
-    if (!filters || typeof filters !== 'object') {
-      res.status(400).json({ message: 'filters is required and must be an object.' });
-      return;
-    }
-
-    // If lat/lng provided (from generateSearchNameFromCoords fallback), generate location-based name
-    if (typeof lat === 'number' && typeof lng === 'number') {
-      apiLogger.info(`Generating search name from coordinates: ${lat}, ${lng}`);
-      const name = await geminiService.generateSearchNameFromCoords(lat, lng);
-      res.json({ name });
-      return;
-    }
-
-    apiLogger.info('Generating search name from filters');
-
-    const name = await geminiService.generateSearchName(filters);
-
-    res.json({ name });
-  } catch (error) {
-    apiLogger.error('Error in generateSearchName:', error instanceof Error ? error.message : String(error));
-    res.status(500).json({ message: 'Failed to generate search name. Please try again later.' });
   }
 };

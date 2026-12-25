@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { encryptionPlugin } from '../utils/fieldEncryption';
 import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
+import { webAddressRule } from '../shared/validation';
 
 /**
  * Per-category email opt-ins.
@@ -1016,6 +1017,7 @@ const UserSchema: Schema = new Schema(
       },
       documentUrl: {
         type: String,
+        validate: webAddressRule,
       },
       documentPublicId: {
         type: String,

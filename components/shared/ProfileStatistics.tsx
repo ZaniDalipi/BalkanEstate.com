@@ -7,6 +7,7 @@ import { formatPrice } from '../../utils/currency';
 import { API_URL } from '../../src/shared/api/config';
 import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
 import { tokenService } from '../../src/shared/api/tokenService';
+import { csvCell } from '@/src/shared/utils/csv';
 
 interface ProfileStatisticsProps {
   user: User & { subscriptionPlan?: string };
@@ -507,7 +508,7 @@ const ProfileStatistics: React.FC<ProfileStatisticsProps> = ({ user }) => {
 
     const csvContent = [
       headers.join(','),
-      ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+      ...rows.map(row => row.map(csvCell).join(','))
     ].join('\n');
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });

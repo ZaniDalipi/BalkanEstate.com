@@ -193,7 +193,7 @@
       "agencyName": "Choose a professional name that represents your brand",
       "description": "A compelling description helps clients understand your value",
       "address": "Optional: Full street address for office location",
-      "logo": "JPEG, PNG, WebP or SVG. Max 5MB.",
+      "logo": "JPEG, PNG or WebP. Max 5MB.",
       "registrationNumber": "Your official business registration or tax identification number",
       "specializations": "Select all areas your agency specializes in",
       "serviceAreas": "List the cities or regions where your agency operates",
@@ -230,7 +230,7 @@
       "nameRequired": "Agency name is required",
       "locationRequired": "City and country are required",
       "emailRequired": "Email is required",
-      "logoInvalidType": "Please upload a JPEG, PNG, WebP, or SVG image",
+      "logoInvalidType": "Please upload a JPEG, PNG or WebP image",
       "logoTooLarge": "Logo must be under 5MB"
     },
     "becomeAgent": "Become an Agent First",

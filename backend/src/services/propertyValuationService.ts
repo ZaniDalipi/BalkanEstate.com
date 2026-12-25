@@ -1,7 +1,7 @@
-import { GoogleGenAI } from '@google/genai';
 import { escapeRegex } from '../utils/escapeRegex';
 import { propertyLogger } from '../utils/logger';
-import { withTextModel } from './geminiModels';
+import { isAnswerLanguage, valuationOpinion } from '../modules/ai';
+import type { EstimateInput } from '../modules/valuation';
 import PropertyValuation, {
   IPropertyValuation,
   IComparableProperty,
@@ -11,44 +11,10 @@ import Property from '../models/Property';
 import CityMarketData from '../models/CityMarketData';
 import mongoose from 'mongoose';
 
-let _ai: GoogleGenAI | null = null;
-const getAI = () => {
-  if (!_ai) {
-    const apiKey = process.env.GOOGLE_AI_API_KEY;
-    if (!apiKey) throw new Error('GOOGLE_AI_API_KEY is not configured');
-    _ai = new GoogleGenAI({ apiKey });
-  }
-  return _ai;
-};
-
-// Retry configuration for handling transient errors
-const MAX_RETRIES = 5;
-const INITIAL_DELAY = 2000;
-
-interface ValuationInput {
-  address: string;
-  city: string;
-  country: string;
-  lat?: number;
-  lng?: number;
-  propertyType: 'house' | 'apartment' | 'villa' | 'luxury-villa' | 'commercial' | 'parking' | 'land' | 'other';
-  sqft: number;
-  beds: number;
-  baths: number;
-  yearBuilt?: number;
-  condition?: 'new' | 'excellent' | 'good' | 'fair' | 'needs-renovation';
-  hasBalcony?: boolean;
-  hasGarden?: boolean;
-  hasElevator?: boolean;
-  hasParking?: boolean;
-  hasPool?: boolean;
-  floorNumber?: number;
-  totalFloors?: number;
-  viewType?: 'sea' | 'mountain' | 'city' | 'park' | 'garden' | 'street';
-  energyRating?: 'A+' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
-  furnishing?: 'furnished' | 'semi-furnished' | 'unfurnished';
+interface ValuationInput extends EstimateInput {
   userId?: string;
-  language?: string;
+  /** The address of a visitor without an account; their AI calls are counted by it. */
+  visitor?: string;
 }
 
 interface AIValuationResponse {
@@ -59,37 +25,6 @@ interface AIValuationResponse {
   breakdown: IValuationBreakdown;
   marketTrend: 'rising' | 'stable' | 'declining';
   aiInsights: string;
-}
-
-/**
- * Retry wrapper for Gemini API calls with exponential backoff
- */
-async function retryWithBackoff<T>(
-  fn: () => Promise<T>,
-  retries = MAX_RETRIES,
-  delay = INITIAL_DELAY
-): Promise<T> {
-  try {
-    return await fn();
-  } catch (error: any) {
-    const isRetryable =
-      error?.status === 503 ||
-      error?.status === 429 ||
-      error?.code === 'ECONNRESET' ||
-      error?.code === 'ETIMEDOUT' ||
-      error?.message?.includes('503') ||
-      error?.message?.includes('Service Unavailable') ||
-      error?.message?.includes('timeout');
-
-    if (!isRetryable || retries <= 0) {
-      throw error;
-    }
-
-    propertyLogger.warn(`Gemini API call failed, retrying in ${delay}ms... (${MAX_RETRIES - retries + 1}/${MAX_RETRIES})`);
-    await new Promise(resolve => setTimeout(resolve, delay));
-
-    return retryWithBackoff(fn, retries - 1, delay * 2);
-  }
 }
 
 /**
@@ -287,93 +222,26 @@ async function generateAIValuationInsights(
     adjustments.sizeAdjustment +
     adjustments.ageAdjustment;
 
-  const language = input.language || 'English';
+  const language = isAnswerLanguage(input.language) ? input.language : 'English';
 
-  const prompt = `
-You are a professional real estate valuation expert for the Balkan region (Balkans).
-Analyze this property and provide valuation insights.
-
-**Property Details:**
-- Location: ${input.address}, ${input.city}, ${input.country}
-- Type: ${input.propertyType}
-- Size: ${input.sqft} m²
-- Bedrooms: ${input.beds}, Bathrooms: ${input.baths}
-- Year Built: ${input.yearBuilt || 'Unknown'}
-- Condition: ${input.condition || 'Not specified'}
-- View: ${input.viewType || 'Not specified'}
-- Features: ${[
-    input.hasBalcony && 'Balcony',
-    input.hasGarden && 'Garden',
-    input.hasElevator && 'Elevator',
-    input.hasParking && 'Parking',
-    input.hasPool && 'Pool',
-    input.furnishing && input.furnishing,
-  ].filter(Boolean).join(', ') || 'None specified'}
-- Energy Rating: ${input.energyRating || 'Not specified'}
-
-**Market Context:**
-- Average price/m² in ${input.city}: €${marketData?.avgPricePerSqm || 'N/A'}
-- Market trend: ${marketData?.marketTrend || 'stable'}
-- Demand score: ${marketData?.demandScore || 'N/A'}/100
-- Average days on market: ${marketData?.averageDaysOnMarket || 'N/A'}
-
-**Comparable Properties Found:** ${comparables.length}
-${comparables.map(c => `- ${c.address}: €${c.price.toLocaleString()} (${c.sqft}m², €${c.pricePerSqm}/m²)`).join('\n')}
-
-**Our Calculated Base Value:** €${baseValue.toLocaleString()}
-**With Adjustments:** €${totalValue.toLocaleString()}
-
-Based on this analysis, respond with a JSON object containing:
-1. Your refined estimated value (can adjust our calculation up to ±15%)
-2. A value range (low and high)
-3. Confidence score (0-100) based on data quality
-4. Market trend assessment
-5. A brief insight paragraph (2-3 sentences) explaining the valuation in ${language}
-
-Respond ONLY with valid JSON in this exact format:
-{
-  "estimatedValue": <number>,
-  "valueLow": <number>,
-  "valueHigh": <number>,
-  "confidenceScore": <number>,
-  "marketTrend": "rising" | "stable" | "declining",
-  "aiInsights": "<string with insights in ${language}>"
-}
-`;
+  const { userId, visitor, language: _language, ...property } = input;
+  const facts = {
+    property,
+    market: {
+      avgPricePerSqm: marketData?.avgPricePerSqm,
+      trend: marketData?.marketTrend,
+      demandScore: marketData?.demandScore,
+      averageDaysOnMarket: marketData?.averageDaysOnMarket,
+    },
+    comparables: comparables.map(({ price, sqft, pricePerSqm, beds, baths }) => ({ price, sqft, pricePerSqm, beds, baths })),
+    baseValue,
+  };
 
   try {
-    const result = await withTextModel((model) => retryWithBackoff(() =>
-      getAI().models.generateContent({
-        model,
-        contents: prompt,
-      })
-    ));
-
-    if (!result.text) {
-      throw new Error('No response from AI');
-    }
-
-    // Parse the JSON response
-    const jsonMatch = result.text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      throw new Error('Could not parse AI response');
-    }
-
-    const aiResponse = JSON.parse(jsonMatch[0]) as AIValuationResponse;
-
-    // Validate and bound the AI's adjustments
-    const maxAdjustment = totalValue * 0.15;
-    aiResponse.estimatedValue = Math.max(
-      totalValue - maxAdjustment,
-      Math.min(totalValue + maxAdjustment, aiResponse.estimatedValue)
-    );
-
-    return {
-      ...aiResponse,
-      breakdown: adjustments,
-    };
+    const opinion = await valuationOpinion(userId ?? `ip:${visitor ?? 'unknown'}`, language, totalValue, facts);
+    return { ...opinion, breakdown: adjustments };
   } catch (error) {
-    propertyLogger.error('AI valuation error, using calculated values:', error);
+    propertyLogger.warn(`AI valuation not available, using calculated values: ${error instanceof Error ? error.message : String(error)}`);
 
     // Fallback to calculated values
     const variance = totalValue * 0.1;

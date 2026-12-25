@@ -1035,7 +1035,7 @@
       "licenseNumber": "Η επίσημη άδεια μεσίτη σας",
       "yearsInBusiness": "Πόσο καιρό δραστηριοποιείστε στα ακίνητα",
       "languages": "Επιλέξτε όλες τις γλώσσες στις οποίες επικοινωνεί η ομάδα σας",
-      "logo": "JPEG, PNG, WebP ή SVG. Μέγ. 5MB.",
+      "logo": "JPEG, PNG ή WebP. Μέγ. 5MB.",
       "registrationNumber": "Ο επίσημος αριθμός μητρώου ή φορολογικός αριθμός σας"
     },
     "validation": {
@@ -1047,7 +1047,7 @@
       "phoneRequired": "Ο αριθμός τηλεφώνου είναι υποχρεωτικός",
       "phoneInvalid": "Εισαγάγετε έγκυρο αριθμό τηλεφώνου (π.χ. +30 21 1234 5678)",
       "websiteInvalid": "Ο ιστότοπος πρέπει να αρχίζει με http:// ή https://",
-      "logoInvalidType": "Ανεβάστε εικόνα JPEG, PNG, WebP ή SVG",
+      "logoInvalidType": "Ανεβάστε εικόνα JPEG, PNG ή WebP",
       "logoTooLarge": "Το λογότυπο πρέπει να είναι κάτω από 5MB"
     },
     "alerts": {

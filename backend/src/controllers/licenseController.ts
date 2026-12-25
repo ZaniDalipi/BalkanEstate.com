@@ -1,7 +1,8 @@
 import { Request, Response } from 'express';
 import User, { IUser } from '../models/User';
 import Agent from '../models/Agent';
-import { uploadImage, deleteImages } from '../services/mediaService';
+import { deleteImages } from '../services/mediaService';
+import { uploadDocument } from '../services/media/documentUpload';
 import { apiLogger } from '../utils/logger';
 import { validateLicenseNumber, getLicenseFormatHint, SUPPORTED_LICENSE_COUNTRIES } from '../utils/licenseValidation';
 
@@ -32,12 +33,7 @@ export const uploadLicense = async (
 
     // Upload license document to R2
     // Path: balkan-estate/users/{userId}/documents/license/
-    const uploadResult = await uploadImage(req.file.buffer, {
-      userId: String(currentUser._id),
-      type: 'license',
-      maxWidth: 2000,
-      maxHeight: 2000,
-    });
+    const uploadResult = await uploadDocument(req.file.buffer, { userId: String(currentUser._id), type: 'license' });
 
     const user = await User.findById(currentUser._id);
     if (!user) {

@@ -9,6 +9,7 @@ import { reverseGeocode } from '@/services/osmService';
 import { findCityCentre, formatDistanceKm } from '@/shared/geo';
 import { MIN_QUERY_LENGTH, useLocationSearch, type LocationSuggestion } from '../hooks/useLocationSearch';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { sanitizeAttribute } from '@/src/shared/utils/sanitize';
 
 // Fix for default markers in Leaflet with Vite/webpack bundlers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -137,7 +138,7 @@ const MapLocationPicker: React.FC<MapLocationPickerProps> = ({ lat, lng, address
       autoPan: true,
     }).addTo(map);
 
-    marker.bindPopup(`<b>${t('search:map.dragToAdjust')}</b><br>${address.length > 60 ? address.slice(0, 60) + '…' : address}`, { maxWidth: 220 }).openPopup();
+    marker.bindPopup(`<b>${t('search:map.dragToAdjust')}</b><br>${sanitizeAttribute(address.length > 60 ? `${address.slice(0, 60)}…` : address)}`, { maxWidth: 220 }).openPopup();
 
     // Counts pin moves so a reverse geocode that resolves late can tell whether
     // it is still describing where the pin is.
@@ -350,7 +351,7 @@ const MapLocationPicker: React.FC<MapLocationPickerProps> = ({ lat, lng, address
         mapRef.current.setView(newLatLng, mapRef.current.getZoom(), { animate: false });
       }
 
-      markerRef.current.setPopupContent(`<b>${t('search:map.dragToAdjust')}</b><br>${address.length > 60 ? address.slice(0, 60) + '…' : address}`);
+      markerRef.current.setPopupContent(`<b>${t('search:map.dragToAdjust')}</b><br>${sanitizeAttribute(address.length > 60 ? `${address.slice(0, 60)}…` : address)}`);
 
       // Open popup after animation (no resize needed)
       const popupDelay = distance > 500 ? 900 : (distance > 100 ? 550 : 0);

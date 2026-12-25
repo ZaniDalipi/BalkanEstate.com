@@ -14,6 +14,7 @@ import { getParam, getObjectIdParam, isValidObjectId } from '../utils/validatePa
 import { revokeAgencyCouponSubscription } from '../services/subscriptionPaymentService';
 import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { recalculateAgencyAttributes } from '../services/agencyAttributeSyncService';
+import { isWebAddress } from '../shared/validation';
 
 
 
@@ -169,13 +170,9 @@ export const updateAgentProfile = async (req: Request, res: Response): Promise<v
     // Validate URL fields
     const urlFields: Record<string, string | undefined> = { websiteUrl, facebookUrl, instagramUrl, linkedinUrl };
     for (const [fieldName, value] of Object.entries(urlFields)) {
-      if (value && typeof value === 'string' && value.trim()) {
-        try {
-          new URL(value);
-        } catch {
-          res.status(400).json({ message: `Invalid URL for ${fieldName}` });
-          return;
-        }
+      if (!isWebAddress(value)) {
+        res.status(400).json({ message: `Invalid URL for ${fieldName}` });
+        return;
       }
     }
 

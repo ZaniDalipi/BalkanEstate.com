@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import CityMarketData from '../models/CityMarketData';
 import { apiLogger } from '../utils/logger';
 import { uploadMedia, deleteImage } from './mediaService';
+import { fetchExternalImage } from './imageProxy/imageProxyService';
 
 const IMAGE_MAX_AGE_DAYS = 365; // Wikipedia photos rarely change; each refresh re-bills every derived size
 const MAX_IMAGE_WIDTH = 1200;
@@ -37,10 +38,7 @@ async function fetchWikipediaImageUrl(cityName: string): Promise<string | null> 
  */
 async function downloadAndResizeImage(imageUrl: string): Promise<Buffer | null> {
   try {
-    const res = await fetch(imageUrl);
-    if (!res.ok) return null;
-    const arrayBuffer = await res.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
+    const buffer = await fetchExternalImage(imageUrl);
 
     // `withoutEnlargement` is the point: a source smaller than the 1200x800
     // frame is left at its own size (still cropped to the frame's aspect

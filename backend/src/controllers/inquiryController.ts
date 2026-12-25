@@ -5,9 +5,13 @@ import Agent from '../models/Agent';
 import Property from '../models/Property';
 import Inquiry from '../models/Inquiry';
 import { apiLogger } from '../utils/logger';
-import { resolveId } from '../utils/idObfuscation';
+import { AGENT_INQUIRY_FIELDS, AREA_INQUIRY_FIELDS, PROPERTY_INQUIRY_FIELDS } from '../modules/messaging';
+import { answerAppError } from '../shared/http';
+import { readFields } from '../shared/validation';
+import { escapeRegex } from '../utils/escapeRegex';
 import { uploadImage } from '../services/mediaService';
 import { originalMediaUrl } from '../utils/mediaUrl';
+import { escapeHtml } from '../utils/escapeHtml';
 
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'contact@balkanestateai.com';
 /** Cloudinary delivery URL that forces a file download of the untouched original. */
@@ -54,25 +58,7 @@ export const sendPropertyInquiry = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { propertyId: rawPropertyId, message, buyerName, buyerEmail, buyerPhone } = req.body;
-
-    // Validate required fields
-    if (!rawPropertyId || !message || !buyerName || !buyerEmail) {
-      res.status(400).json({
-        message: 'Property ID, message, name, and email are required',
-      });
-      return;
-    }
-
-    // Resolve obfuscated or raw ID
-    const propertyId = resolveId(rawPropertyId) || rawPropertyId;
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(buyerEmail)) {
-      res.status(400).json({ message: 'Invalid email format' });
-      return;
-    }
+    const { propertyId, message, buyerName, buyerEmail, buyerPhone } = readFields(req.body, PROPERTY_INQUIRY_FIELDS);
 
     // Find the property
     const property = await Property.findById(propertyId);
@@ -143,6 +129,7 @@ export const sendPropertyInquiry = async (
       inquiryId: inquiry._id,
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Send property inquiry error:', error);
     res.status(500).json({
       message: 'Error sending inquiry',
@@ -160,25 +147,7 @@ export const sendAgentGeneralInquiry = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { agentId: rawAgentId, message, buyerName, buyerEmail, buyerPhone } = req.body;
-
-    // Validate required fields
-    if (!rawAgentId || !message || !buyerName || !buyerEmail) {
-      res.status(400).json({
-        message: 'Agent ID, message, name, and email are required',
-      });
-      return;
-    }
-
-    // Resolve obfuscated or raw ID
-    const agentId = resolveId(rawAgentId) || rawAgentId;
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(buyerEmail)) {
-      res.status(400).json({ message: 'Invalid email format' });
-      return;
-    }
+    const { agentId, message, buyerName, buyerEmail, buyerPhone } = readFields(req.body, AGENT_INQUIRY_FIELDS);
 
     // Find the agent user
     const agent = await User.findById(agentId);
@@ -224,6 +193,7 @@ export const sendAgentGeneralInquiry = async (
       inquiryId: inquiry._id,
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Send agent inquiry error:', error);
     res.status(500).json({
       message: 'Error sending inquiry',
@@ -241,29 +211,15 @@ export const sendAreaSearchInquiry = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { location, message, buyerName, buyerEmail, buyerPhone, propertyType, budget } = req.body;
-
-    // Validate required fields
-    if (!location || !message || !buyerName || !buyerEmail) {
-      res.status(400).json({
-        message: 'Location, message, name, and email are required',
-      });
-      return;
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(buyerEmail)) {
-      res.status(400).json({ message: 'Invalid email format' });
-      return;
-    }
+    const { location, message, buyerName, buyerEmail, buyerPhone, propertyType, budget } = readFields(req.body, AREA_INQUIRY_FIELDS);
+    const place = escapeRegex(location);
 
     // Find agents that have properties in the specified location
     // This is a simple implementation - you might want to add more sophisticated matching
     const properties = await Property.find({
       $or: [
-        { city: { $regex: location, $options: 'i' } },
-        { country: { $regex: location, $options: 'i' } },
+        { city: { $regex: place, $options: 'i' } },
+        { country: { $regex: place, $options: 'i' } },
       ],
       status: 'active',
     })
@@ -343,6 +299,7 @@ export const sendAreaSearchInquiry = async (
       inquiryIds,
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Send area search inquiry error:', error);
     res.status(500).json({
       message: 'Error sending inquiry',
@@ -399,7 +356,7 @@ export const sendContactInquiry = async (
     }
 
     // Sanitize phone if provided
-    const trimmedPhone = phone ? String(phone).trim() : undefined;
+    const trimmedPhone = phone ? String(phone).trim().slice(0, 40) : undefined;
 
     // Advertising requests are treated as high-priority leads.
     const isAdvertising = subject === 'advertising';
@@ -447,10 +404,10 @@ export const sendContactInquiry = async (
              <p style="margin:0 0 6px;"><strong>Requested placement:</strong> ${cleanAdPlacement || 'Not specified'}</p>
              ${cleanAttachment
                ? `<p style="margin:8px 0 6px;"><strong>Creative they attached:</strong></p>
-                  <a href="${cleanAttachment}"><img src="${cleanAttachment}" alt="Advertiser creative" style="max-width:100%;max-height:320px;border-radius:8px;border:1px solid #ddd;" /></a>
+                  <a href="${escapeHtml(cleanAttachment)}"><img src="${escapeHtml(cleanAttachment)}" alt="Advertiser creative" style="max-width:100%;max-height:320px;border-radius:8px;border:1px solid #ddd;" /></a>
                   <p style="margin:10px 0 0;">
-                    <a href="${cloudinaryDownloadUrl(cleanAttachment)}" style="display:inline-block;background:#4338ca;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:600;">Download full size</a>
-                    &nbsp;<a href="${cleanAttachment}" style="color:#4338ca;">Open original</a>
+                    <a href="${escapeHtml(cloudinaryDownloadUrl(cleanAttachment))}" style="display:inline-block;background:#4338ca;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:600;">Download full size</a>
+                    &nbsp;<a href="${escapeHtml(cleanAttachment)}" style="color:#4338ca;">Open original</a>
                   </p>`
                : '<p style="margin:0;"><em>No creative attached.</em></p>'}
            </div>`
@@ -461,13 +418,13 @@ export const sendContactInquiry = async (
         html: `
           ${leadBanner}
           <h2>${isAdvertising ? 'New Advertising Request' : 'New Contact Form Submission'}</h2>
-          <p><strong>From:</strong> ${trimmedName} (${trimmedEmail})</p>
-          ${trimmedPhone ? `<p><strong>Phone:</strong> ${trimmedPhone}</p>` : ''}
+          <p><strong>From:</strong> ${escapeHtml(trimmedName)} (${escapeHtml(trimmedEmail)})</p>
+          ${trimmedPhone ? `<p><strong>Phone:</strong> ${escapeHtml(trimmedPhone)}</p>` : ''}
           <p><strong>Subject:</strong> ${subject}</p>
           ${adDetails}
           <hr />
           <p><strong>Message:</strong></p>
-          <p>${trimmedMessage.replace(/\n/g, '<br>')}</p>
+          <p>${escapeHtml(trimmedMessage).replace(/\n/g, '<br>')}</p>
           <hr />
           <p><em>Inquiry ID: ${inquiry._id}</em></p>
         `,

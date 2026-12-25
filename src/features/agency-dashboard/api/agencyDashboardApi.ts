@@ -20,6 +20,7 @@ import type {
   AgentComparison,
   TimeSeriesPoint,
 } from '../types';
+import { csvCell } from '@/src/shared/utils/csv';
 
 const BASE = '/agency-dashboard';
 
@@ -266,12 +267,12 @@ export const exportAnalyticsCsv = async (agencyId: string, range: string): Promi
   let csv = 'Type,Title/Name,Status,Price,Views,Inquiries,Date\n';
 
   for (const p of properties) {
-    csv += `Property,"${String(p.title ?? '').replace(/"/g, '""')}",${p.status},${p.price},${p.views ?? 0},${p.inquiries ?? 0},${p.createdAt}\n`;
+    csv += `${['Property', p.title, p.status, p.price, p.views ?? 0, p.inquiries ?? 0, p.createdAt].map(csvCell).join(',')}\n`;
   }
 
   csv += '\nAgent Summary\nName,Email,Total Properties,Active Listings,Total Views,Total Inquiries\n';
   for (const a of agentSummary) {
-    csv += `"${String(a.name ?? '').replace(/"/g, '""')}",${a.email},${a.totalProperties},${a.activeListings},${a.totalViews},${a.totalInquiries}\n`;
+    csv += `${[a.name, a.email, a.totalProperties, a.activeListings, a.totalViews, a.totalInquiries].map(csvCell).join(',')}\n`;
   }
 
   return new Blob([csv], { type: 'text/csv' });

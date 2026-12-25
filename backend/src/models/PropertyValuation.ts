@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { PROPERTY_TYPES } from '../config/propertyTypes';
 
 export interface IComparableProperty {
   address: string;
@@ -138,7 +139,7 @@ const PropertyValuationSchema = new Schema<IPropertyValuation>({
   // Property characteristics
   propertyType: {
     type: String,
-    enum: ['house', 'apartment', 'villa', 'land', 'other'],
+    enum: PROPERTY_TYPES,
     required: true,
     index: true,
   },

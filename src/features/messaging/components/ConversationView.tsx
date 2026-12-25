@@ -18,6 +18,7 @@ import { shouldOpenInNewTab } from '@/shared/utils/pwa';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { navigate, localizePath } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { openExternal } from '@/src/shared/utils/externalUrl';
 
 interface ConversationViewProps {
     conversation: Conversation;
@@ -40,7 +41,7 @@ const MessageImage: React.FC<{imageUrl: string; t: TFunction}> = ({imageUrl, t})
             decoding="async"
             className="max-w-full max-h-48 sm:max-h-64 h-auto rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
             onError={() => setError(true)}
-            onClick={() => window.open(imageUrl, '_blank')}
+            onClick={() => openExternal(imageUrl)}
         />
     );
 }

@@ -119,10 +119,14 @@ export const calculatePropertyDistances = async (
     });
 };
 
+/** The facts the assistant talks about; the server ignores everything else (and keeps the same limits). */
+const listingBrief = ({ id, city, country, propertyType, price, beds, baths, livingRooms, sqft, floorNumber, amenities, specialFeatures }: Property) =>
+    ({ id, city, country, propertyType, price, beds, baths, livingRooms, sqft, floorNumber, amenities, specialFeatures });
+
 export const getAiChatResponse = async (history: ChatMessage[], properties: Property[]): Promise<AiChatResponse> => {
     return apiRequest<AiChatResponse>('/ai/chat', {
         method: 'POST',
-        body: { history, properties },
+        body: { history: history.slice(-20), properties: properties.slice(0, 15).map(listingBrief) },
         requiresAuth: true,
     });
 };

@@ -80,6 +80,11 @@ function formatPrice(price: number, isNegotiable = false): string {
   return `€${price.toLocaleString('en-US')}`;
 }
 
+/** A text inside a <script>: no "<" can close the tag early. */
+function scriptString(text: string): string {
+  return JSON.stringify(text).replace(/</g, '\\u003c');
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -169,7 +174,7 @@ function buildOgHtml(
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 </head>
 <body>
-  <script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+  <script>window.location.replace(${scriptString(canonicalUrl)});</script>
   <noscript>
     <p>Redirecting to <a href="${escapeHtml(canonicalUrl)}">${escapeHtml(title)}</a></p>
   </noscript>
@@ -322,7 +327,7 @@ function buildArticleOgHtml(
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 </head>
 <body>
-  <script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+  <script>window.location.replace(${scriptString(canonicalUrl)});</script>
   <noscript>
     <p>Redirecting to <a href="${escapeHtml(canonicalUrl)}">${escapeHtml(title)}</a></p>
   </noscript>
@@ -433,7 +438,7 @@ function buildProfileOgHtml(
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 </head>
 <body>
-  <script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+  <script>window.location.replace(${scriptString(canonicalUrl)});</script>
   <noscript>
     <p>Redirecting to <a href="${escapeHtml(canonicalUrl)}">${escapeHtml(title)}</a></p>
   </noscript>

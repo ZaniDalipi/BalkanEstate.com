@@ -6,6 +6,7 @@ import { PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import MagneticTiltCard from './MagneticTiltCard';
 import { categoryGradient, categoryLabel } from '../utils/categoryStyle';
+import { openExternal } from '@/src/shared/utils/externalUrl';
 
 interface BusinessCardProps {
   listing: BusinessListing;
@@ -29,7 +30,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ listing, onClick, onQuoteRe
   };
   const handleQuickWebsite = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (listing.website) window.open(listing.website, '_blank', 'noopener,noreferrer');
+    openExternal(listing.website);
   };
   const handleQuickWhatsApp = (e: React.MouseEvent) => {
     e.stopPropagation();
