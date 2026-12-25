@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { getActivityLog, getActivityDashboard, getActivityHeatmap, getRecentSubscriptions } from '../../data/activityLogApi';
-import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
-import type { ActivityItem, DashboardStats, HeatmapData, SubscriptionEvent } from '../../domain/activityLog';
+import { adminKeys } from '../../data/adminKeys';
+import type { ActivityItem, SubscriptionEvent } from '../../domain/activityLog';
 export type { ActivityItem, DashboardStats, HeatmapData, SubscriptionEvent } from '../../domain/activityLog';
 
 export const filterOptions = [
@@ -23,77 +24,52 @@ export const dateRangeOptions = [
   { value: 'all', label: 'All Time' },
 ];
 
+const NO_ACTIVITIES: ActivityItem[] = [];
+const NO_EVENTS: SubscriptionEvent[] = [];
+
+/**
+ * The activity screen: each tab's data is a query that runs while that tab
+ * is open (the activity page per category and range; the summary and the
+ * five newest subscriptions; the heatmap per range). A failed load shows
+ * nothing, as before.
+ */
 export function useActivityLog() {
   const [activeTab, setActiveTab] = useState<'activity' | 'analytics' | 'heatmap'>('analytics');
-  const [activities, setActivities] = useState<ActivityItem[]>([]);
-  const [dashboardStats, setDashboardStats] = useState<DashboardStats | null>(null);
-  const [heatmapData, setHeatmapData] = useState<HeatmapData | null>(null);
-  const [recentSubscriptions, setRecentSubscriptions] = useState<SubscriptionEvent[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
   const [filter, setFilter] = useState<string>('all');
   const [dateRange, setDateRange] = useState<string>('week');
 
-  const fetchActivities = async () => {
-    setIsLoading(true);
-    try {
-      const data = await getActivityLog(currentPage, filter, dateRange);
-      setActivities(data.activities || []);
-      setTotalPages(data.pagination?.totalPages || 1);
-    } catch {
-      setActivities([]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const fetchDashboardStats = async () => {
-    setIsLoading(true);
-    try {
-      const data = await getActivityDashboard(dateRange);
-      setDashboardStats(data.summary || null);
-    } catch {
-      setDashboardStats(null);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const fetchHeatmapData = async () => {
-    setIsLoading(true);
-    try {
-      const data = await getActivityHeatmap(dateRange);
-      setHeatmapData(data || null);
-    } catch {
-      setHeatmapData(null);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const fetchRecentSubscriptions = async () => {
-    try {
-      const data = await getRecentSubscriptions();
-      setRecentSubscriptions(data.events || []);
-    } catch {
-      setRecentSubscriptions([]);
-    }
-  };
-
-  const load = useLatestRef(() => {
-    if (activeTab === 'activity') {
-      fetchActivities();
-    } else if (activeTab === 'analytics') {
-      fetchDashboardStats();
-      fetchRecentSubscriptions();
-    } else if (activeTab === 'heatmap') {
-      fetchHeatmapData();
-    }
+  const log = useQuery({
+    queryKey: adminKeys.activityLog({ page: currentPage, category: filter, dateRange }),
+    queryFn: () => getActivityLog(currentPage, filter, dateRange),
+    enabled: activeTab === 'activity',
+    placeholderData: keepPreviousData,
   });
-  useEffect(() => {
-    load.current();
-  }, [activeTab, currentPage, filter, dateRange, load]);
+  const summary = useQuery({
+    queryKey: adminKeys.activitySummary(dateRange),
+    queryFn: () => getActivityDashboard(dateRange),
+    enabled: activeTab === 'analytics',
+    placeholderData: keepPreviousData,
+  });
+  const subscriptions = useQuery({
+    queryKey: adminKeys.recentSubscriptions(5),
+    queryFn: getRecentSubscriptions,
+    enabled: activeTab === 'analytics',
+  });
+  const heatmap = useQuery({
+    queryKey: adminKeys.activityHeatmap(dateRange),
+    queryFn: () => getActivityHeatmap(dateRange),
+    enabled: activeTab === 'heatmap',
+    placeholderData: keepPreviousData,
+  });
+
+  const activities = (!log.isError && log.data?.activities) || NO_ACTIVITIES;
+  const totalPages = (!log.isError && log.data?.pagination?.totalPages) || 1;
+  const dashboardStats = (!summary.isError && summary.data?.summary) || null;
+  const recentSubscriptions = (!subscriptions.isError && subscriptions.data?.events) || NO_EVENTS;
+  const heatmapData = (!heatmap.isError && heatmap.data) || null;
+  // As before: loading while the open tab's main load runs.
+  const isLoading = { activity: log, analytics: summary, heatmap }[activeTab].isFetching;
 
   const formatTimestamp = (timestamp: string) => {
     const date = new Date(timestamp);

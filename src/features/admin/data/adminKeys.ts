@@ -24,8 +24,11 @@ export const adminKeys = {
 
   // Analytics & Activity
   analytics: () => [...adminKeys.all, 'analytics'] as const,
-  activityLog: (filters?: { limit?: number; offset?: number }) =>
+  activityLog: (filters?: { limit?: number; offset?: number; page?: number; category?: string; dateRange?: string }) =>
     [...adminKeys.all, 'activityLog', { filters }] as const,
+  /** The activity screen's summary and heatmap per date range. */
+  activitySummary: (dateRange: string) => [...adminKeys.analytics(), 'summary', dateRange] as const,
+  activityHeatmap: (dateRange: string) => [...adminKeys.analytics(), 'heatmap', dateRange] as const,
   /** The header and dashboard figures (`/admin/stats`). */
   dashboardStats: () => [...adminKeys.all, 'dashboardStats'] as const,
   heatmapData: (days?: number) => [...adminKeys.all, 'heatmap', { days }] as const,
