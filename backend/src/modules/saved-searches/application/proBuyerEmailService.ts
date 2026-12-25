@@ -19,6 +19,7 @@ import { sendPropertyAlert, sendPriceDropAlert } from '../../notifications';
 import { newestMatches } from './matchSavedSearch';
 import { activityPatternOf, isHotHour } from '../../users';
 import { emailLogger } from '../../../infrastructure/logging/logger';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 
 /**
  * Find matching properties for a user based on their search patterns
@@ -41,8 +42,9 @@ export const findMatchingProperties = async (
     const criteria = pattern.lastSearchCriteria;
     const query: any = { status: 'active' };
 
-    if (criteria.city) query.city = { $regex: criteria.city, $options: 'i' };
-    if (criteria.country) query.country = { $regex: criteria.country, $options: 'i' };
+    // The searched place as written (it comes from the query string), never as a pattern
+    if (criteria.city) query.city = { $regex: escapeRegex(criteria.city), $options: 'i' };
+    if (criteria.country) query.country = { $regex: escapeRegex(criteria.country), $options: 'i' };
     if (criteria.propertyType) query.propertyType = criteria.propertyType;
     if (criteria.minPrice || criteria.maxPrice) {
       query.price = {};

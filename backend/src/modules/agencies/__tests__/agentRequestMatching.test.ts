@@ -67,6 +67,27 @@ describe('POST /api/agent-requests', () => {
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
+  it('reads the place as plain text: pattern characters match only themselves', async () => {
+    await agent('Serves Igalo', { serviceAreas: ['Herceg Novi (Igalo)'] });
+    // Once a pattern, ".*" reached every active agent and an unclosed "(" failed the request after saving it.
+    for (const location of ['.*', 'Tirana|Split', 'Durrës (']) {
+      const res = await ask(location);
+      expect(res.status).toBe(201);
+      expect(res.body.agentRequest.matchedAgentsCount).toBe(0);
+    }
+    expect(sendEmail).not.toHaveBeenCalled();
+    expect((await ask('novi (igalo)')).body.agentRequest.matchedAgentsCount).toBe(1);
+    const igalo = await User.collection.findOne({ name: 'Serves Igalo' });
+    expect(told()).toEqual([igalo?.email]);
+  });
+
+  it('turns away a place that is not text, before saving anything', async () => {
+    const res = await ask(['Tirana']);
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBe('All fields are required');
+    expect(await AgentRequest.countDocuments()).toBe(0);
+  });
+
   it('requires every field', async () => {
     const res = await request(app).post('/api/agent-requests').send({ email: 'ana@example.com', location: 'Tirana' });
     expect(res.status).toBe(400);

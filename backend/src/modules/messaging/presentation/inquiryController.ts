@@ -6,6 +6,7 @@ import { Property } from '../../properties/models';
 import Inquiry from '../infrastructure/models/Inquiry';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { resolveId } from '../../../shared/utils/idObfuscation';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { uploadImage, originalMediaUrl } from '../../media';
 
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'contact@balkanestateai.com';
@@ -242,8 +243,8 @@ export const sendAreaSearchInquiry = async (
   try {
     const { location, message, buyerName, buyerEmail, buyerPhone, propertyType, budget } = req.body;
 
-    // Validate required fields
-    if (!location || !message || !buyerName || !buyerEmail) {
+    // Validate required fields (the place is matched as text, so it must be text)
+    if (!location || typeof location !== 'string' || !message || !buyerName || !buyerEmail) {
       res.status(400).json({
         message: 'Location, message, name, and email are required',
       });
@@ -257,12 +258,13 @@ export const sendAreaSearchInquiry = async (
       return;
     }
 
-    // Find agents that have properties in the specified location
-    // This is a simple implementation - you might want to add more sophisticated matching
+    // Find agents that have properties in the specified location: the visitor's
+    // text, escaped, so it matches as written and never as a pattern
+    const place = escapeRegex(location);
     const properties = await Property.find({
       $or: [
-        { city: { $regex: location, $options: 'i' } },
-        { country: { $regex: location, $options: 'i' } },
+        { city: { $regex: place, $options: 'i' } },
+        { country: { $regex: place, $options: 'i' } },
       ],
       status: 'active',
     })

@@ -36,6 +36,14 @@ describe('findMatchingProperties', () => {
     expect(await citiesFor({ city: 'Split', country: 'Croatia' })).toEqual(['Split']);
   });
 
+  it('reads the searched place as plain text: pattern characters match only themselves', async () => {
+    await listing('Herceg Novi (Igalo)', 'Montenegro');
+    // Once a pattern, ".*" recommended every listing.
+    expect(await citiesFor({ city: '.*' })).toEqual([]);
+    expect(await citiesFor({ city: 'Tirana|Split' })).toEqual([]);
+    expect(await citiesFor({ city: 'novi (igalo)' })).toEqual(['Herceg Novi (Igalo)']);
+  });
+
   it('finds nothing for a buyer who has not searched', async () => {
     expect(await findMatchingProperties(new mongoose.Types.ObjectId().toString())).toEqual([]);
   });

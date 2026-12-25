@@ -63,6 +63,25 @@ describe('POST /api/inquiries/area-search', () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
+  it('reads the place as plain text: pattern characters match only themselves', async () => {
+    await seller('Agent Igalo', 'Herceg Novi (Igalo)', 'Montenegro');
+    // Once a pattern, ".*" reached every agent and an unclosed "(" failed the request.
+    for (const location of ['.*', 'Tirana|Split', 'Durrës (']) {
+      expect((await ask(location)).status).toBe(404);
+    }
+    expect(sent).not.toHaveBeenCalled();
+    const res = await ask('novi (igalo)');
+    expect(res.status).toBe(200);
+    expect(recipients()).toEqual(['Agent Igalo']);
+  });
+
+  it('turns away a place that is not text', async () => {
+    const res = await ask({ city: 'Tirana' });
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBe('Location, message, name, and email are required');
+    expect(sent).not.toHaveBeenCalled();
+  });
+
   it('requires the place, the message, a name and an email', async () => {
     const res = await request(app).post('/api/inquiries/area-search').send({ location: 'Tirana', message: 'Hi' });
     expect(res.status).toBe(400);

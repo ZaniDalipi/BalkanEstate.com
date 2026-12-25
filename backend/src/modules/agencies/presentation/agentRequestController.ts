@@ -7,6 +7,7 @@ import { emailService } from '../../notifications';
 import { geocodeFreeformLocation, calculateDistanceKm } from '../../geo';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getParam, getObjectIdParam } from '../../../shared/utils/validateParams';
+import { escapeRegex } from '../../../shared/utils/escapeRegex';
 
 const SEARCH_RADIUS_KM = 25; // 20-25 km radius for finding nearby agents
 
@@ -15,8 +16,8 @@ export const createAgentRequest = async (req: Request, res: Response): Promise<v
   try {
     const { email, phone, location, propertyDescription } = req.body;
 
-    // Validate required fields
-    if (!email || !phone || !location || !propertyDescription) {
+    // Validate required fields (the place is matched as text, so it must be text)
+    if (!email || !phone || !location || typeof location !== 'string' || !propertyDescription) {
        res.status(400).json({ message: 'All fields are required' });
        return
     }
@@ -46,7 +47,8 @@ export const createAgentRequest = async (req: Request, res: Response): Promise<v
     // Find nearby agents within SEARCH_RADIUS_KM
     let matchedAgents: any[] = [];
     let matchedAgencies: any[] = [];
-    const locationLower = location.toLowerCase();
+    // The visitor's text, escaped, so it matches as written and never as a pattern
+    const locationPattern = escapeRegex(location.toLowerCase());
 
     if (userLat !== null && userLng !== null) {
       // === GEO-BASED SEARCH ===
@@ -106,8 +108,8 @@ export const createAgentRequest = async (req: Request, res: Response): Promise<v
       apiLogger.info('📝 Using text-based fallback search for agents...');
       const textMatchedAgents = await Agent.find({
         $or: [
-          { serviceAreas: { $elemMatch: { $regex: locationLower, $options: 'i' } } },
-          { officeAddress: { $regex: locationLower, $options: 'i' } },
+          { serviceAreas: { $elemMatch: { $regex: locationPattern, $options: 'i' } } },
+          { officeAddress: { $regex: locationPattern, $options: 'i' } },
         ],
         isActive: true,
       })
