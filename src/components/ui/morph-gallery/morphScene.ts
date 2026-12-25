@@ -5,10 +5,16 @@
  */
 
 import { driftDirection, easeInOutQuint, textureWindow, wrapIndex } from './morphMath';
-import { fitCanvas, loadTextureImage, uploadTexture, type MorphProgram } from './morphGl';
+import { fitCanvas, type MorphProgram } from './morphGl';
+import { createTextureStore, type PhotoTexture } from './morphTextures';
+
+/** Texture key of the half-finished frame a dissolve was interrupted at. */
+const FROZEN_FRAME = 'frozen-frame';
 
 export interface MorphTuning {
   duration: number;
+  /** Pace of the dissolve. Default: quintic in-out. */
+  easing?: (t: number) => number;
   noiseScale: number;
   edge: number;
   drift: number;
@@ -24,11 +30,6 @@ export interface MorphSceneInput {
   tuning: MorphTuning;
   /** Per photo: fill the frame (true) or show it whole (false). Default: fill. */
   shouldCover?: (imgAspect: number, frameAspect: number) => boolean;
-}
-
-interface Texture {
-  tex: WebGLTexture;
-  aspect: number;
 }
 
 export interface MorphSceneCallbacks {
@@ -51,8 +52,6 @@ export const createMorphScene = (
   read: () => MorphSceneInput,
   cb: MorphSceneCallbacks,
 ): MorphScene => {
-  const textures = new Map<string, Texture>();
-  const loading = new Set<string>();
   let dead = false;
   let raf = 0;
   let shown = false;
@@ -60,9 +59,13 @@ export const createMorphScene = (
   let from = '';
   let to = '';
   let progress = 1;
-  let startedAt = 0;
+  /** Null until the dissolve's first frame, so a slow start never skips its beginning. */
+  let startedAt: number | null = null;
   let direction: 1 | -1 = 1;
 
+  // A photo we cannot texture would leave a hole in the gallery, and showing a
+  // neighbour in its place shows the wrong room. Hand the whole gallery back to
+  // the caller's non-WebGL version instead.
   const fail = () => {
     if (dead) return;
     dead = true;
@@ -70,93 +73,69 @@ export const createMorphScene = (
     cb.onUnavailable();
   };
 
-  /** Srcs that should hold a texture: the window round the active photo, plus what is on screen. */
+  const store = createTextureStore(gl, {
+    onDownloaded: () => {
+      if (dead) return;
+      advance();
+      evict();
+      schedule();
+    },
+    onFailed: fail,
+  });
+
+  /** Srcs that should hold a texture: the window round the active photo. */
   const wanted = (): string[] => {
     const { sources, active, loop, keepRadius } = read();
     return textureWindow(active, sources.length, loop, keepRadius).map((i) => sources[i]);
   };
 
-  const evict = () => {
-    const keep = new Set([...wanted(), from, to]);
-    for (const [src, t] of textures) {
-      if (keep.has(src)) continue;
-      gl.deleteTexture(t.tex);
-      textures.delete(src);
-    }
-  };
+  const evict = () => store.keepOnly([...wanted(), from, to]);
 
-  /** Starts (or queues, until its texture lands) the dissolve to `target`. */
-  const advance = () => {
-    if (!textures.has(target)) return;
+  /** Starts (or queues, until its photo has downloaded) the dissolve to `target`. */
+  function advance() {
+    // Already there or on its way. Downloads of neighbours land mid-dissolve
+    // and call this too; they must not disturb it.
+    if (shown && target === to) return;
+    if (!store.upload(target)) return;
     if (!shown) {
       shown = true;
       from = to = target;
-      progress = 1;
       cb.onReady();
       return;
     }
-    if (target === to && progress >= 1) return;
-    // Interrupted mid-dissolve: carry on from whichever photo dominates now.
-    const visible = progress < 0.5 ? from : to;
-    if (visible === target) {
-      from = to = target;
-      progress = 1;
-      return;
-    }
     const { sources, loop } = read();
-    const a = sources.indexOf(visible);
+    const a = sources.indexOf(to);
     const b = sources.indexOf(target);
+    // Interrupted mid-dissolve: carry on from exactly what is on screen.
+    if (progress < 1 && draw()) {
+      store.snapshot(FROZEN_FRAME, canvas);
+      from = FROZEN_FRAME;
+    } else {
+      from = to;
+    }
     direction = a < 0 || b < 0 ? 1 : driftDirection(a, b, sources.length, loop);
-    from = visible;
     to = target;
     progress = 0;
-    startedAt = performance.now();
-  };
+    startedAt = null;
+  }
 
-  const ensure = () => {
-    for (const src of wanted()) {
-      if (!src || textures.has(src) || loading.has(src)) continue;
-      loading.add(src);
-      loadTextureImage(src).then(
-        (img) => {
-          loading.delete(src);
-          if (dead) return;
-          try {
-            textures.set(src, { tex: uploadTexture(gl, img), aspect: img.naturalWidth / Math.max(img.naturalHeight, 1) });
-          } catch {
-            fail();
-            return;
-          }
-          advance();
-          evict();
-          schedule();
-        },
-        () => {
-          loading.delete(src);
-          // A photo we cannot texture would leave a hole in the gallery, and
-          // showing a neighbour in its place shows the wrong room. Hand the
-          // whole gallery back to the caller's non-WebGL version instead.
-          fail();
-        },
-      );
-    }
-  };
-
-  const draw = (): boolean => {
+  /** Draws one frame. True while a dissolve is still running. */
+  function draw(): boolean {
     const { tuning, shouldCover } = read();
     if (progress < 1) {
       const span = tuning.reduced ? 0 : Math.max(tuning.duration, 1);
+      startedAt ??= performance.now();
       const raw = span === 0 ? 1 : (performance.now() - startedAt) / span;
-      progress = raw >= 1 ? 1 : easeInOutQuint(raw);
+      progress = raw >= 1 ? 1 : (tuning.easing ?? easeInOutQuint)(raw);
       if (progress >= 1) from = to;
     }
-    const a = textures.get(from);
-    const b = textures.get(to);
+    const a = store.get(from);
+    const b = store.get(to);
     if (!a || !b) return false;
 
     const u = prog.uniforms;
     const frameAspect = canvas.width / Math.max(canvas.height, 1);
-    const contain = (t: Texture) => (shouldCover && !shouldCover(t.aspect, frameAspect) ? 1 : 0);
+    const contain = (t: PhotoTexture) => (shouldCover && !shouldCover(t.aspect, frameAspect) ? 1 : 0);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, a.tex);
     gl.uniform1i(u.from, 0);
@@ -175,7 +154,7 @@ export const createMorphScene = (
     gl.uniform1f(u.drift, tuning.drift);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     return progress < 1;
-  };
+  }
 
   // Draws on demand, never on an idle loop: the fbm pass is the heaviest thing
   // on the page, and a still photo needs no frames at all.
@@ -185,7 +164,14 @@ export const createMorphScene = (
       raf = 0;
       if (dead) return;
       fitCanvas(gl, canvas);
-      if (draw()) schedule();
+      if (draw()) {
+        schedule();
+        return;
+      }
+      // At rest: free what the dissolve needed, then upload what came in
+      // meanwhile, one photo per frame.
+      evict();
+      if (store.uploadNext()) schedule();
     });
   }
 
@@ -195,7 +181,7 @@ export const createMorphScene = (
       const { sources, active, loop } = read();
       if (sources.length === 0) return;
       target = sources[wrapIndex(active, sources.length, loop)];
-      ensure();
+      store.request(wanted());
       advance();
       evict();
       schedule();
@@ -204,8 +190,7 @@ export const createMorphScene = (
     dispose: () => {
       dead = true;
       cancelAnimationFrame(raf);
-      for (const t of textures.values()) gl.deleteTexture(t.tex);
-      textures.clear();
+      store.dispose();
       if (prog.buffer) gl.deleteBuffer(prog.buffer);
       gl.deleteProgram(prog.program);
     },
