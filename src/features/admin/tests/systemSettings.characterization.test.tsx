@@ -5,7 +5,8 @@
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render as rtlRender, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const api = vi.hoisted(() => ({
   getSystemSettings: vi.fn(),
@@ -19,6 +20,12 @@ vi.mock('@/src/features/admin/presentation/components/settings/AdminAlertEmailsC
 }));
 
 import SystemSettings from '@/src/features/admin/presentation/components/SystemSettings';
+
+// The settings load is a query: each render gets its own cache, without retries.
+const render = (ui: React.ReactElement) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return rtlRender(ui, { wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider> });
+};
 
 const flush = () => act(async () => { await Promise.resolve(); await Promise.resolve(); });
 
