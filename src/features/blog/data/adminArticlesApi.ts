@@ -3,44 +3,19 @@
  * shared `httpClient`: bearer token, refresh on 401, CSRF header on writes.
  */
 import { apiRequest, uploadRequest } from '@/src/infrastructure/api/httpClient';
-import type { ArticleCategory, ArticleDetail, ArticleStatus } from '../domain/article';
+import type { ArticleDetail, ArticleStatus } from '../domain/article';
+import type { AdminArticleRowDTO, AdminArticlesPageDTO, ArticlePayloadDTO } from '@/backend/src/contracts/content';
 
 export const ADMIN_PAGE_SIZE = 20;
 
 export type AdminStatusFilter = 'all' | ArticleStatus;
 
+// The admin API's shapes, from the API contract.
 /** A row of the admin article list. */
-export interface AdminArticleRow {
-  _id: string;
-  title: string;
-  category: string;
-  country?: string;
-  status: ArticleStatus;
-  publishedAt?: string;
-  viewCount: number;
-  createdAt?: string;
-}
-
-export interface AdminArticlesPage {
-  articles: AdminArticleRow[];
-  pagination?: { page: number; limit: number; total: number; totalPages: number };
-}
-
+export type AdminArticleRow = AdminArticleRowDTO;
+export type AdminArticlesPage = AdminArticlesPageDTO;
 /** What the article form sends. */
-export interface ArticlePayload {
-  title: string;
-  excerpt: string;
-  content: string;
-  category: ArticleCategory;
-  tags: string[];
-  country?: string;
-  countryCode?: string;
-  coverImageUrl?: string;
-  coverImagePublicId?: string;
-  coverImageFit: 'cover' | 'contain' | 'fill';
-  status: ArticleStatus;
-  isFeatured: boolean;
-}
+export type ArticlePayload = ArticlePayloadDTO;
 
 const auth = { requiresAuth: true } as const;
 

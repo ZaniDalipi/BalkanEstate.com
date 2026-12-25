@@ -33,6 +33,7 @@ import { countryLabel, typeLabel } from '../src/features/market-pages/domain/mar
 import { marketTranslator } from './_market-i18n';
 import { isCloudinaryPhotoUrl } from '../src/infrastructure/media/legacyCloudinary';
 import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../backend/src/shared/media/mediaVariants';
+import type { ArticleAuthorDTO, ArticleDetailDTO } from '../backend/src/contracts/content';
 import {
   SITE_URL,
   SITE_NAME,
@@ -630,19 +631,13 @@ export async function handlePropertyOgRequest(context: PagesContext, slug: strin
 
 // ─── Blog article ─────────────────────────────────────────────────────────────
 
-export interface ArticleData {
-  title?: string;
-  excerpt?: string;
-  content?: string;
-  coverImageUrl?: string;
-  slug?: string;
-  publishedAt?: string;
-  updatedAt?: string;
-  tags?: string[];
-  category?: string;
-  country?: string;
-  author?: { name?: string } | string;
-}
+/** The parts of the API's article (its contract) the page uses; any may be missing. */
+export type ArticleData = Partial<Pick<ArticleDetailDTO,
+  'title' | 'excerpt' | 'content' | 'coverImageUrl' | 'slug' | 'publishedAt' | 'updatedAt' | 'tags' | 'category' | 'country'
+>> & {
+  /** Populated as an object; only an id when it was not. */
+  author?: Partial<Pick<ArticleAuthorDTO, 'name'>> | string;
+};
 
 /**
  * Get the best available article image.

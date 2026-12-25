@@ -57,6 +57,8 @@ const PURE_SHARED = [
   'src/shared/utils/featurePlaceholders',
   // The bedroom and feature-match filter rules (from the root utils/ in B9): pure, type imports only.
   'src/shared/property/bedroomFilter', 'src/shared/property/featureMatchRequest',
+  // The API's shapes, shared with the backend and the functions (Phase 5): types and value lists only.
+  'backend/src/contracts/',
 ];
 
 /** The layers of a migrated frontend feature (the blog's layout). */
@@ -242,6 +244,20 @@ for (const mod of MODULES) {
 
   // 3. Cycles inside the module
   for (const cycle of cyclesOf(graph)) problems.push(`[cycle] ${mod.name}: ${cycle.map(rel).join(' → ')}`);
+}
+
+// 5. Across the stacks: the web app, the functions and the scripts reach into backend/src only
+//    for the API contracts (and the media sizes, shared before the contracts existed).
+const BACKEND_SHARED = ['backend/src/contracts/', 'backend/src/shared/media/mediaVariants.ts'];
+for (const file of allFiles) {
+  if (isTestFile(rel(file))) continue;
+  for (const spec of importsOf(file)) {
+    const target = resolveSpec(spec, file);
+    const targetRel = target && rel(target);
+    if (targetRel?.startsWith('backend/') && !BACKEND_SHARED.some(prefix => targetRel.startsWith(prefix))) {
+      problems.push(`[cross-stack] ${rel(file)} → '${spec}' (outside backend/, import only backend/src/contracts)`);
+    }
+  }
 }
 
 const backend = checkBackend({ write: process.argv.includes('--write-backend-exceptions') });

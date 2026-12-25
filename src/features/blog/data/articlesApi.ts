@@ -5,21 +5,10 @@
 import { apiRequest } from '@/src/infrastructure/api/httpClient';
 import type { ArticleDetail, ArticleFacet, ArticleFilters, ArticlesResponse } from '../domain/article';
 import { articleQueryString } from '../domain/articleQuery';
+import type { NewsItemDTO } from '@/backend/src/contracts/content';
 
-/** A news item as `/news` returns it. */
-export interface NewsApiItem {
-  id?: string;
-  _id?: string;
-  title: string;
-  excerpt: string;
-  country: string;
-  countryCode: string;
-  source: string;
-  sourceUrl: string;
-  coverImageUrl?: string;
-  category: string;
-  publishedAt: string;
-}
+/** A news item as `/news` returns it (the API contract's). */
+export type NewsApiItem = NewsItemDTO;
 
 export const articlesApi = {
   list: (filters: ArticleFilters, signal?: AbortSignal) =>

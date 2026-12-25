@@ -7,15 +7,13 @@
  * `../__tests__/content.contract.test.ts` pin the resulting API behaviour.
  */
 
-export const ARTICLE_CATEGORIES = [
-  'market', 'investment', 'regulation', 'development', 'tourism', 'guide', 'lifestyle',
-] as const;
-export const ARTICLE_STATUSES = ['draft', 'published'] as const;
-export const COVER_FITS = ['cover', 'contain', 'fill'] as const;
+import {
+  ARTICLE_CATEGORIES, ARTICLE_STATUSES, COVER_FITS, type ArticleCategory, type ArticleStatus, type CoverFit,
+} from '../../../contracts/content';
 
-export type ArticleCategory = typeof ARTICLE_CATEGORIES[number];
-export type ArticleStatus = typeof ARTICLE_STATUSES[number];
-export type CoverFit = typeof COVER_FITS[number];
+// The value lists are the API contract's, shared with the web app and the functions.
+export { ARTICLE_CATEGORIES, ARTICLE_STATUSES, COVER_FITS };
+export type { ArticleCategory, ArticleStatus, CoverFit };
 
 const CATEGORY_SET: ReadonlySet<unknown> = new Set(ARTICLE_CATEGORIES);
 const STATUS_SET: ReadonlySet<unknown> = new Set(ARTICLE_STATUSES);

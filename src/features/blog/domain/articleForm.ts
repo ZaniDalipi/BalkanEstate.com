@@ -29,7 +29,9 @@ export const ARTICLE_COUNTRIES = [
   { name: 'Slovenia', code: 'SI', flag: '🇸🇮' },
 ];
 
-export type CoverFit = 'cover' | 'contain' | 'fill';
+import type { CoverFit } from '@/backend/src/contracts/content';
+
+export type { CoverFit };
 export const MAX_TAGS = 20;
 
 /** Everything the form edits apart from the body. */

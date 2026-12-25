@@ -9,6 +9,8 @@
  *  3. Cycles   — none between modules (through index.ts), none between a module's files.
  *  4. Existing exceptions are listed in backend-exceptions.json. The list may only
  *     shrink: a new one fails, and so does an entry that is no longer needed.
+ *  5. contracts/ (the API's shapes, shared with the web app and the functions) imports
+ *     only itself and no package; every other folder may import it.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -27,16 +29,17 @@ const OWN = {
 };
 /** Which folders outside the modules a layer (or a top folder) may import. */
 const OUTSIDE = {
-  domain: ['shared', 'config'],
-  infrastructure: ['shared', 'config', 'infrastructure'],
-  application: ['shared', 'config', 'infrastructure'],
-  presentation: ['shared', 'config', 'infrastructure', 'middleware'],
+  domain: ['contracts', 'shared', 'config'],
+  infrastructure: ['contracts', 'shared', 'config', 'infrastructure'],
+  application: ['contracts', 'shared', 'config', 'infrastructure'],
+  presentation: ['contracts', 'shared', 'config', 'infrastructure', 'middleware'],
 };
 const TOP = {
-  shared: ['shared'],
-  config: ['config', 'shared'],
-  infrastructure: ['infrastructure', 'shared', 'config'],
-  middleware: ['middleware', 'infrastructure', 'shared', 'config'],
+  contracts: ['contracts'],
+  shared: ['contracts', 'shared'],
+  config: ['contracts', 'config', 'shared'],
+  infrastructure: ['contracts', 'infrastructure', 'shared', 'config'],
+  middleware: ['contracts', 'middleware', 'infrastructure', 'shared', 'config'],
 };
 /** Packages a layer may use. Not listed = any but the web ones. */
 const DOMAIN_PACKAGES = ['crypto', 'cheerio', 'domhandler', 'polygon-clipping'];
@@ -91,6 +94,7 @@ const problemOf = (from, to, typeOnly) => {
 };
 
 const packageProblem = (from, name) => {
+  if (from.top === 'contracts') return 'package';
   if (from.top !== 'modules') return null;
   if (from.layer === 'domain') return DOMAIN_PACKAGES.includes(name) ? null : 'package';
   return ['application', 'infrastructure'].includes(from.layer) && WEB_PACKAGES.includes(name) ? 'package' : null;

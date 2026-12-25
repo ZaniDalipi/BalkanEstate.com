@@ -127,7 +127,7 @@ const CROSS_FEATURE_POLICIES = [
 
 /** Backend folders held to the lint rules (older code in the other layers is not yet). */
 const BACKEND_LINTED = [
-  'backend/src/{app,shared,infrastructure}/**/*.ts',
+  'backend/src/{app,contracts,shared,infrastructure}/**/*.ts',
   'backend/src/server.ts',
   'backend/src/modules/*/domain/**/*.ts',
   'backend/src/modules/*/{index,module,models}.ts',

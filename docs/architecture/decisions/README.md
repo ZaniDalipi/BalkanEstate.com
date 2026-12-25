@@ -15,3 +15,4 @@ supersedes the old one, not by editing it.
 | [0008](ADR-0008-boundary-ratchet.md) | Known boundary exceptions are listed and may only shrink | Accepted |
 | [0009](ADR-0009-composition-root-without-framework.md) | A plain composition root; no DI container or event bus | Accepted |
 | [0010](ADR-0010-behaviour-preserving-moves.md) | Move first, prove it is the same, then improve | Accepted |
+| [0011](ADR-0011-contracts-in-backend-no-workspaces.md) | The API contracts live in `backend/src/contracts/`; no workspaces yet | Accepted |
