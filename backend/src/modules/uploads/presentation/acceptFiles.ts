@@ -1,6 +1,7 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import multer from 'multer';
 import { recordSecurityEvent } from '../../../infrastructure/audit/securityEvents';
+import { limiterFor } from '../../../infrastructure/rateLimiting';
 import { withUploadErrors } from '../../../middleware/uploadErrors';
 import { answerAppError } from '../../../shared/http';
 import { checkUpload, UploadRefusal } from '../application/checkUpload';
@@ -36,14 +37,14 @@ const checkContents = (kind: UploadKind) => async (req: Request, res: Response, 
   next();
 };
 
-const readThenCheck = (read: RequestHandler, kind: UploadKind): RequestHandler => (req, res, next) => {
-  read(req, res, (error?: unknown) => (error ? next(error) : void checkContents(kind)(req, res, next)));
-};
+/** How many files, then the file itself, then what is in it. */
+const readThenCheck = (read: RequestHandler, kind: UploadKind): RequestHandler[] =>
+  [limiterFor('upload'), limiterFor('uploadDay'), read, checkContents(kind) as RequestHandler];
 
 /** One file of the given kind, in the form field `field`, as `req.file`. */
-export const acceptFile = (kind: UploadKind, field: string): RequestHandler =>
+export const acceptFile = (kind: UploadKind, field: string): RequestHandler[] =>
   readThenCheck(withUploadErrors(readerFor(kind, 1).single(field), { field, maxFiles: 1, maxFileSizeBytes: UPLOAD_POLICIES[kind].maxBytes }), kind);
 
 /** Up to `max` files of the given kind, as `req.files`. */
-export const acceptFiles = (kind: UploadKind, field: string, max: number): RequestHandler =>
+export const acceptFiles = (kind: UploadKind, field: string, max: number): RequestHandler[] =>
   readThenCheck(withUploadErrors(readerFor(kind, max).array(field, max), { field, maxFiles: max, maxFileSizeBytes: UPLOAD_POLICIES[kind].maxBytes }), kind);
