@@ -28,6 +28,8 @@ export const ATTEMPT_POLICIES = {
    * The website repeats a request once after a 401, so 12 here are 6 for a person.
    */
   'password.confirm': { free: 12, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
+  /** The password of an admin right before a change. Its refusal is no 401, so nothing is repeated. */
+  'change.confirm': { free: 6, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
   /** Codes of an authenticator app and recovery codes, for one admin account. */
   'second_step.code': { free: 6, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
   /** Mails to one address. */

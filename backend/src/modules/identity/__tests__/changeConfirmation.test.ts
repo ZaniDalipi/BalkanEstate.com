@@ -54,9 +54,10 @@ describe('a change by an admin', () => {
     const wrong = await confirm(admin, { password: 'Wr0ng!Password#1' });
     expect([wrong.status, wrong.body.code, wrong.body.field]).toEqual([400, 'INCORRECT_PASSWORD', 'password']);
     expect((await confirm(admin, {})).body.code).toBe('MISSING_FIELDS');
-    for (let i = 0; i < 11; i += 1) await confirm(admin, { password: 'Wr0ng!Password#1' });
-    const locked = await confirm(admin, { password: PASSWORD });
-    expect([locked.status, locked.body.retryAfter > 0]).toEqual([429, true]);
+    for (let i = 0; i < 4; i += 1) await confirm(admin, { password: 'Wr0ng!Password#1' });
+    const sixth = await confirm(admin, { password: 'Wr0ng!Password#1' });
+    expect([sixth.status, sixth.body.retryAfter]).toEqual([429, 60]);
+    expect((await confirm(admin, { password: PASSWORD })).status).toBe(429);
   });
 
   it('sends an admin without a password to the app', async () => {

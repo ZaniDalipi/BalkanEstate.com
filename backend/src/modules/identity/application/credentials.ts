@@ -53,17 +53,20 @@ export const checkSignIn = async (user: IUser | null, identifier: string, passwo
 };
 
 /** Asks a signed-in user for their password again. An account without one (Google, Apple) has nothing to ask. */
-export const confirmPassword = async (user: IUser, password: unknown, req: Request, message = 'Incorrect password'): Promise<void> => {
+export const confirmPassword = async (
+  user: IUser, password: unknown, req: Request,
+  { message = 'Incorrect password', kind = 'password.confirm' }: { message?: string; kind?: 'password.confirm' | 'change.confirm' } = {},
+): Promise<void> => {
   if (!user.password) return;
   const userId = String(user._id);
-  const wait = await secondsToWait('password.confirm', userId);
+  const wait = await secondsToWait(kind, userId);
   if (wait > 0) throw tooManyAttempts(wait);
   if (typeof password === 'string' && password.length <= MAX_PASSWORD_LENGTH && await user.comparePassword(password)) {
-    await forgetAttempts('password.confirm', userId);
+    await forgetAttempts(kind, userId);
     return;
   }
-  const started = await countAttempt('password.confirm', userId);
-  recordSecurityEvent({ type: 'auth.login_failed', userId, req, details: { step: 'password.confirm' } });
+  const started = await countAttempt(kind, userId);
+  recordSecurityEvent({ type: 'auth.login_failed', userId, req, details: { step: kind } });
   if (started > 0) throw tooManyAttempts(started);
   throw new AppError(401, 'INCORRECT_PASSWORD', message);
 };
