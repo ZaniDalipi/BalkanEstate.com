@@ -64,7 +64,8 @@ describe('MyMeasurements (characterization)', () => {
     const r = await loaded();
     expect(r.container.innerHTML).toMatchSnapshot();
     expect(m.center.at(-1)).toEqual([(41 + 41.002 + 41.002 + 42 + 42.01) / 5, (19 + 19 + 19.003 + 20 + 20) / 5]);
-    expect(m.fitBounds).toHaveBeenLastCalledWith(expect.anything(), { padding: [30, 30], maxZoom: 14 });
+    // The framing runs in an effect after the list is drawn: wait for it.
+    await waitFor(() => expect(m.fitBounds).toHaveBeenLastCalledWith(expect.anything(), { padding: [30, 30], maxZoom: 14 }));
     expect(m.fitBounds.mock.calls.at(-1)![0].getSouthWest()).toMatchObject({ lat: 41, lng: 19 });
     expect(screen.getAllByText('2.50 ha')).toHaveLength(2);
     expect(screen.getAllByText('1.53 km')).toHaveLength(2);
