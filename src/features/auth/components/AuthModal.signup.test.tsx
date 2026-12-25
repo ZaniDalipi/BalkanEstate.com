@@ -1,0 +1,97 @@
+import React from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import AuthModal from './AuthModal';
+
+vi.mock('react-i18next', async (original) => ({
+  ...(await original<typeof import('react-i18next')>()),
+  useTranslation: () => ({
+    t: (key: string, fallback?: string, values: Record<string, string> = {}) =>
+      (typeof fallback === 'string' ? fallback : key).replace(/{{(\w+)}}/g, (_, name: string) => values[name]),
+  }),
+}));
+vi.mock('@/services/apiService', () => ({ getAvailableOAuthProviders: async () => ({ google: false, apple: false }) }));
+vi.mock('@/constants/phoneCountryCodes', async (original) => ({
+  ...(await original<typeof import('@/constants/phoneCountryCodes')>()),
+  getDefaultPhoneCountryCode: async () => '+383',
+}));
+
+const app = { state: { isAuthModalOpen: true, authModalView: 'signup' }, dispatch: vi.fn(), signup: vi.fn(), login: vi.fn(), requestPasswordReset: vi.fn(), loginWithSocial: vi.fn() };
+vi.mock('@/context/AppContext', () => ({ useAppContext: () => app }));
+
+const MESSAGE = 'An account with this email already exists';
+const field = (id: string): HTMLInputElement => document.getElementById(id) as HTMLInputElement;
+const countrySelect = (): HTMLSelectElement => document.querySelector('select') as HTMLSelectElement;
+const type = (id: string, value: string): void => { fireEvent.change(field(id), { target: { value } }); };
+
+const register = (email: string): void => {
+  type('email', email);
+  type('phone', '44123456');
+  type('password', 'Vrt-Kuca-7!Zid');
+  type('confirmPassword', 'Vrt-Kuca-7!Zid');
+  fireEvent.submit(field('email').form as HTMLFormElement);
+};
+
+describe('Registering', () => {
+  beforeEach(async () => {
+    app.dispatch.mockReset();
+    app.signup.mockReset().mockRejectedValue(Object.assign(new Error('raw server text'), { code: 'EMAIL_TAKEN', statusCode: 409 }));
+    render(<MemoryRouter><AuthModal /></MemoryRouter>);
+    // The country is found out after opening
+    await waitFor(() => expect(countrySelect().value).toBe('+383'));
+  });
+
+  it('with an email in use says so at the field and offers the ways in', async () => {
+    register('ana@example.com');
+    expect((await screen.findByRole('alert')).textContent).toBe(MESSAGE);
+    expect(screen.queryByText('raw server text')).toBeNull();
+    expect(field('email').getAttribute('aria-invalid')).toBe('true');
+
+    const notice = screen.getByRole('alert').parentElement as HTMLElement;
+    const [signIn, forgot] = Array.from(notice.querySelectorAll('button'));
+    fireEvent.click(signIn);
+    expect(app.dispatch).toHaveBeenCalledWith({ type: 'SET_AUTH_MODAL_VIEW', payload: 'login' });
+    fireEvent.click(forgot);
+    expect(app.dispatch).toHaveBeenCalledWith({ type: 'SET_AUTH_MODAL_VIEW', payload: 'forgotPassword' });
+  });
+
+  it('keeps that note when the field is left, and drops it when another address is typed', async () => {
+    register('ana@example.com');
+    await screen.findByRole('alert');
+    fireEvent.blur(field('email'));
+    expect(screen.getByText(MESSAGE)).toBeTruthy();
+    type('email', 'ana.new@example.com');
+    expect(screen.queryByText(MESSAGE)).toBeNull();
+  });
+
+  it('shows other refusals as before', async () => {
+    app.signup.mockRejectedValue(Object.assign(new Error('Phone number is required'), { code: 'PHONE_REQUIRED' }));
+    register('ana@example.com');
+    await waitFor(() => expect(screen.getByText('Phone number is required')).toBeTruthy());
+    expect(screen.queryByText(MESSAGE)).toBeNull();
+  });
+
+  it('refuses a phone number with more digits than the country has, until one is taken away or the country changes', async () => {
+    const tooLong = 'This number has too many digits. Numbers with +383 have at most 8.';
+    type('email', 'ana@example.com');
+    type('phone', '441234567');
+    expect(screen.getByText(tooLong)).toBeTruthy();
+    type('password', 'Vrt-Kuca-7!Zid');
+    type('confirmPassword', 'Vrt-Kuca-7!Zid');
+    fireEvent.submit(field('email').form as HTMLFormElement);
+    expect(app.signup).not.toHaveBeenCalled();
+
+    fireEvent.change(countrySelect(), { target: { value: '+355' } });
+    expect(screen.queryByText(tooLong)).toBeNull();
+    fireEvent.submit(field('email').form as HTMLFormElement);
+    await waitFor(() => expect(app.signup).toHaveBeenCalledWith('ana@example.com', 'Vrt-Kuca-7!Zid', { role: 'buyer', phone: '+355441234567' }));
+  });
+
+  it('sends a number typed with the leading 0 without it', async () => {
+    register('ana@example.com');
+    type('phone', '044123456');
+    fireEvent.submit(field('email').form as HTMLFormElement);
+    await waitFor(() => expect(app.signup).toHaveBeenLastCalledWith('ana@example.com', 'Vrt-Kuca-7!Zid', { role: 'buyer', phone: '+38344123456' }));
+  });
+});

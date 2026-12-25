@@ -92,7 +92,9 @@ router.get('/encryption-key', (_req, res) => {
  *                 token:
  *                   type: string
  *       400:
- *         description: Invalid input or email already exists
+ *         description: Invalid input
+ *       409:
+ *         description: An account with this email already exists (code EMAIL_TAKEN)
  *       429:
  *         $ref: '#/components/responses/RateLimited'
  */

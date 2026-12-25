@@ -10,6 +10,10 @@ import { getAvailableOAuthProviders } from '@/services/apiService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useRememberSignInOrigin } from '../hooks/useRememberSignInOrigin';
+import EmailTakenNotice from './EmailTakenNotice';
+import { isEmailTakenError, sameEmail } from '../utils/emailTaken';
+import { fullPhoneNumber, validatePhone } from '../utils/signupPhone';
+import { exceededPhoneLimit } from '@/constants/phoneLengths';
 
 type SocialProvider = 'google' | 'apple';
 
@@ -43,28 +47,6 @@ interface FieldErrors {
     phone?: string;
 }
 
-
-const validatePhone = (countryCode: string, phoneNumber: string, t?: (key: string, defaultValue?: string) => string): string | null => {
-    const tr = t || ((key: string, defaultValue?: string) => defaultValue || key);
-    // Phone is required
-    if (!phoneNumber.trim()) {
-        return tr('auth:validation.phone.required', 'Phone number is required');
-    }
-    if (!countryCode) {
-        return tr('auth:validation.phone.selectCountryCode', 'Please select a country code');
-    }
-    // Remove any spaces or dashes from the number
-    const cleanNumber = phoneNumber.replace(/[\s\-()]/g, '');
-    // Must be digits only
-    if (!/^\d+$/.test(cleanNumber)) {
-        return tr('auth:validation.phone.digitsOnly', 'Phone number must contain only digits');
-    }
-    // Must be between 6 and 12 digits
-    if (cleanNumber.length < 6 || cleanNumber.length > 12) {
-        return tr('auth:validation.phone.invalidLength', 'Phone number must be between 6 and 12 digits');
-    }
-    return null;
-};
 
 // Common weak passwords to reject (matching backend)
 const COMMON_PASSWORDS = [
@@ -183,7 +165,7 @@ const SocialButton: React.FC<{ icon: React.ReactNode; label: string, onClick: ()
 
 // Custom validation error message component with animation
 const ValidationError: React.FC<{ message?: string; show: boolean }> = ({ message, show }) => (
-    <div className={`overflow-hidden transition-all duration-300 ease-out ${show && message ? 'max-h-20 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
+    <div className={`overflow-hidden transition-all duration-300 ease-out ${show && message ? 'max-h-32 opacity-100 mt-2' : 'max-h-0 opacity-0'}`} role={show && message ? 'alert' : undefined}>
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-red-50/80 backdrop-blur-sm border border-red-200/50">
             <AlertIcon className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5 " />
             <span className="text-sm text-red-600 font-medium">{message}</span>
@@ -245,6 +227,10 @@ const AuthPage: React.FC = () => {
     // Field-level errors for custom validation
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
     const [touched, setTouched] = useState<{ email?: boolean; password?: boolean; confirmPassword?: boolean; phone?: boolean }>({});
+
+    // The address the server said already has an account; the notice goes once another one is typed
+    const [takenEmail, setTakenEmail] = useState<string | null>(null);
+    const emailTaken = state.authModalView === 'signup' && takenEmail !== null && sameEmail(email, takenEmail);
 
     // Password requirements state for real-time feedback
     const [passwordRequirements, setPasswordRequirements] = useState<PasswordRequirements>({
@@ -367,6 +353,13 @@ const AuthPage: React.FC = () => {
         }
     };
 
+    // While typing: a digit too many is said at once, the rest only after the field was left
+    const recheckPhone = (countryCode: string, number: string) => {
+        if (!touched.phone && exceededPhoneLimit(countryCode, number) === null) return;
+        setTouched(prev => ({ ...prev, phone: true }));
+        setFieldErrors(prev => ({ ...prev, phone: validatePhone(countryCode, number, t) || undefined }));
+    };
+
     const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newPassword = e.target.value;
         setPassword(newPassword);
@@ -462,14 +455,15 @@ const AuthPage: React.FC = () => {
             if (state.authModalView === 'login') {
                 await login(email, password);
             } else {
-                // Build full phone number with country code (only if provided)
-                const cleanNumber = phoneNumber.replace(/[\s\-()]/g, '');
-                const fullPhone = cleanNumber ? `${phoneCountryCode}${cleanNumber}` : '';
                 // All users register as buyers - they can upgrade to agent from profile settings
-                await signup(email, password, { role: 'buyer', phone: fullPhone });
+                await signup(email, password, { role: 'buyer', phone: fullPhoneNumber(phoneCountryCode, phoneNumber) });
             }
             closeModal();
         } catch (err) {
+            if (isEmailTakenError(err)) {
+                setTakenEmail(email);
+                return;
+            }
             setError(err instanceof Error ? err.message : t('auth:validation.genericError', 'An error occurred. Please try again.'));
         } finally {
             setIsLoading(false);
@@ -567,14 +561,23 @@ const AuthPage: React.FC = () => {
                                         }
                                     }}
                                     onBlur={() => handleBlur('email')}
-                                    className={glassInputClasses(!!fieldErrors.email && touched.email)}
+                                    className={glassInputClasses(emailTaken || (!!fieldErrors.email && !!touched.email))}
                                     placeholder={t('auth:login.email')}
                                     autoComplete="email"
+                                    aria-invalid={emailTaken || undefined}
+                                    aria-describedby={emailTaken ? 'email-taken' : undefined}
                                 />
                                 <ValidationError
                                     message={fieldErrors.email}
                                     show={!!touched.email && !!fieldErrors.email}
                                 />
+                                {emailTaken && (
+                                    <EmailTakenNotice
+                                        id="email-taken"
+                                        onSignIn={() => dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'login' })}
+                                        onForgotPassword={() => dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'forgotPassword' })}
+                                    />
+                                )}
                             </div>
 
                             {/* Phone number field (signup only, required) */}
@@ -595,10 +598,7 @@ const AuthPage: React.FC = () => {
                                                     const digits = phoneNumber.replace(/\D/g, '');
                                                     setPhoneNumber(formatPhoneNumber(newCode, digits));
                                                 }
-                                                if (touched.phone) {
-                                                    const err = validatePhone(newCode, phoneNumber, t);
-                                                    setFieldErrors(prev => ({ ...prev, phone: err || undefined }));
-                                                }
+                                                recheckPhone(newCode, phoneNumber);
                                             }}
                                             className="bg-transparent text-sm text-neutral-700 font-medium pl-4 pr-1 py-4 landscape:py-2.5 border-none focus:outline-none focus:ring-0 cursor-pointer max-w-[140px] flex-shrink-0"
                                         >
@@ -623,10 +623,7 @@ const AuthPage: React.FC = () => {
                                                 const digits = e.target.value.replace(/\D/g, '');
                                                 const formatted = formatPhoneNumber(phoneCountryCode, digits);
                                                 setPhoneNumber(formatted);
-                                                if (touched.phone) {
-                                                    const err = validatePhone(phoneCountryCode, formatted, t);
-                                                    setFieldErrors(prev => ({ ...prev, phone: err || undefined }));
-                                                }
+                                                recheckPhone(phoneCountryCode, formatted);
                                             }}
                                             onBlur={() => handleBlur('phone')}
                                             className="flex-1 min-w-0 bg-transparent text-base landscape:text-sm text-neutral-900 px-3 py-4 landscape:py-2.5 border-none focus:outline-none focus:ring-0 placeholder:text-neutral-400"

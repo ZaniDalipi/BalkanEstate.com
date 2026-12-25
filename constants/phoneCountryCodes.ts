@@ -253,14 +253,14 @@ export const getCachedDefaultPhoneCode = (): Promise<string> => {
 // Phone number format patterns per country code (digit groupings)
 export const PHONE_FORMAT_PATTERNS: Record<string, number[]> = {
     // Balkan countries
-    '+383': [2, 3, 4],    // Kosovo: 44 123 4567
+    '+383': [2, 3, 3],    // Kosovo: 44 123 456
     '+355': [2, 3, 4],    // Albania: 69 123 4567
     '+381': [2, 3, 4],    // Serbia: 63 123 4567
     '+389': [2, 3, 3],    // N. Macedonia: 70 123 456
     '+387': [2, 3, 3],    // Bosnia: 61 123 456
     '+382': [2, 3, 3],    // Montenegro: 67 123 456
     '+385': [2, 3, 4],    // Croatia: 91 123 4567
-    '+386': [2, 3, 2, 2], // Slovenia: 31 123 45 67
+    '+386': [2, 3, 3],    // Slovenia: 31 123 456
     '+359': [2, 3, 4],    // Bulgaria: 88 123 4567
     '+40':  [3, 3, 3],    // Romania: 721 123 456
     '+30':  [3, 3, 4],    // Greece: 694 123 4567

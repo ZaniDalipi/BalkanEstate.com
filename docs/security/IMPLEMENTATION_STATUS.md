@@ -40,7 +40,8 @@
 - **Sessions.** Refresh tokens are stored as hashes, rotate on every use, and a stolen (reused) one ends that sign-in.
   A new password, a new email address or "sign out everywhere" ends access tokens at once.
 - **Codes.** Reset and verification links are 256-bit, stored as hashes, single use, short-lived; mails and guesses are
-  counted in the database with growing waits, for unknown accounts too. Answers do not tell whether an account exists.
+  counted in the database with growing waits, for unknown accounts too. Their answers do not tell whether an account exists
+  (registration does, on purpose: `EMAIL_TAKEN`).
 - **Registration and profile.** Only the fields of `modules/identity/domain/accountFields.ts` are read.
 - **Agencies.** Owner, admin and member are told apart. An owner can no longer remove (and so downgrade) somebody who
   is not a member, or add somebody who did not ask to join. Members see only their own listings and leads; money,

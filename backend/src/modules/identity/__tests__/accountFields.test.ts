@@ -15,7 +15,7 @@ describe('what an account may say about itself', () => {
     expect(read).toMatchObject({ email: 'new.person@example.com', name: 'Ana Šarić', phone: '+38344123456' });
   });
 
-  it.each([{ email: { $ne: null } }, { name: ['x'] }, { phone: '044 123 456' }])('refuses %j', (wrong) => {
+  it.each([{ email: { $ne: null } }, { name: ['x'] }, { phone: '044 123 456' }, { phone: '+383 44 123 4567' }])('refuses %j', (wrong) => {
     expect(() => readSignup({ ...signup, ...wrong })).toThrow();
   });
 
