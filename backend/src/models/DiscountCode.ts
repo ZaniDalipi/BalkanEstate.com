@@ -1,4 +1,6 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { fromMinor, toMinor } from '../modules/billing/domain/money';
+import { discountMinor } from '../modules/billing/domain/quote';
 
 export interface IDiscountCode extends Document {
   code: string;
@@ -24,7 +26,6 @@ export interface IDiscountCode extends Document {
   // Methods
   isValid(userId?: string, planId?: string, purchaseAmount?: number): { valid: boolean; reason?: string };
   calculateDiscount(originalPrice: number): number;
-  markAsUsed(userId: string): Promise<void>;
 }
 
 const discountCodeSchema = new Schema<IDiscountCode>(
@@ -47,6 +48,10 @@ const discountCodeSchema = new Schema<IDiscountCode>(
       type: Number,
       required: true,
       min: 0,
+      validate: {
+        validator(this: IDiscountCode, value: number) { return Number.isFinite(value) && (this.discountType !== 'percentage' || value <= 100); },
+        message: 'A percentage discount cannot be more than 100',
+      },
     },
     minPurchaseAmount: {
       type: Number,
@@ -180,32 +185,7 @@ discountCodeSchema.methods.isValid = function(userId?: string, planId?: string, 
 
 // Method to calculate discount amount
 discountCodeSchema.methods.calculateDiscount = function(originalPrice: number): number {
-  let discount = 0;
-
-  if (this.discountType === 'percentage') {
-    discount = originalPrice * (this.discountValue / 100);
-    // Apply max discount cap if set
-    if (this.maxDiscountAmount && discount > this.maxDiscountAmount) {
-      discount = this.maxDiscountAmount;
-    }
-  } else if (this.discountType === 'fixed') {
-    discount = this.discountValue;
-    // Discount cannot exceed original price
-    if (discount > originalPrice) {
-      discount = originalPrice;
-    }
-  }
-
-  return Math.round(discount * 100) / 100; // Round to 2 decimal places
-};
-
-// Method to mark code as used
-discountCodeSchema.methods.markAsUsed = async function(userId: string): Promise<void> {
-  this.usedCount += 1;
-  if (userId) {
-    this.usedBy.push(new mongoose.Types.ObjectId(userId));
-  }
-  await this.save();
+  return fromMinor(discountMinor(toMinor(originalPrice), this as IDiscountCode));
 };
 
 export default mongoose.model<IDiscountCode>('DiscountCode', discountCodeSchema);

@@ -9,4 +9,5 @@ export { listingQuery } from './presentation/listingQuery';
 export { getProperties } from './presentation/listingsController';
 export { getMapClusters } from './presentation/mapClustersController';
 export { COUNTRY_NAMES, countryNamedBy, countryNameOf } from './domain/countryMatch';
+export { PRICE, listingNumberProblems } from './domain/listingNumbers';
 export { countListings, findListings, idsAmong } from './infrastructure/listingRepository';

@@ -6,7 +6,6 @@
 import Promotion, { IPromotion } from '../../models/Promotion';
 import Property from '../../models/Property';
 import Agency from '../../models/Agency';
-import PromotionCoupon from '../../models/PromotionCoupon';
 import {
   PROMOTION_TIERS,
   PROMOTION_PRICING,
@@ -100,61 +99,6 @@ export const verifyPromotionOwnership = async (
  */
 export const isPromotionActive = (promotion: IPromotion): boolean => {
   return promotion.isActive && promotion.endDate > new Date();
-};
-
-/**
- * Apply coupon and calculate final price
- */
-export const applyCoupon = async (
-  couponCode: string,
-  basePrice: number,
-  userId: string,
-  promotionTier: PromotionTierType
-): Promise<{
-  finalPrice: number;
-  couponDiscount: number;
-  coupon: any | null;
-  error?: string;
-}> => {
-  if (!couponCode || basePrice <= 0) {
-    return { finalPrice: basePrice, couponDiscount: 0, coupon: null };
-  }
-
-  const coupon = await (PromotionCoupon as any).findValidCoupon(couponCode);
-
-  if (!coupon) {
-    return { finalPrice: basePrice, couponDiscount: 0, coupon: null, error: 'Invalid or expired coupon code' };
-  }
-
-  const canUse = await coupon.canBeUsedBy(userId);
-  if (!canUse) {
-    return { finalPrice: basePrice, couponDiscount: 0, coupon: null, error: 'You have reached the usage limit for this coupon' };
-  }
-
-  // Check tier applicability
-  if (coupon.applicableTiers?.length > 0 && !coupon.applicableTiers.includes(promotionTier)) {
-    return {
-      finalPrice: basePrice,
-      couponDiscount: 0,
-      coupon: null,
-      error: `This coupon is only valid for: ${coupon.applicableTiers.join(', ')}`
-    };
-  }
-
-  // Check minimum purchase
-  if (coupon.minimumPurchaseAmount && basePrice < coupon.minimumPurchaseAmount) {
-    return {
-      finalPrice: basePrice,
-      couponDiscount: 0,
-      coupon: null,
-      error: `Minimum purchase amount of €${coupon.minimumPurchaseAmount} required`
-    };
-  }
-
-  const couponDiscount = coupon.calculateDiscount(basePrice);
-  const finalPrice = Math.max(0, basePrice - couponDiscount);
-
-  return { finalPrice, couponDiscount, coupon };
 };
 
 /**

@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { pagingOf } from '../utils/paging';
 import mongoose from 'mongoose';
 import { escapeRegex } from '../utils/escapeRegex';
 import { agencyText, ranksAgencies, searchAgencies } from '../modules/directory';
@@ -18,8 +19,13 @@ import { ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscription
 import { revokeAgencyCouponSubscription, generateProSubscriptionCoupons } from '../services/subscriptionPaymentService';
 import { tellAccount, tellAgencyVisitors } from '../infrastructure/realtime/rooms';
 import { agencyLogger } from '../utils/logger';
-import { answerAppError } from '../shared/http';
-import { agencyByInvitationCode, agencyRoleOf, canRemoveMember, isManager, readInvitationCode, withoutMemberFields } from '../modules/agencyAccess';
+import { AppError, answerAppError } from '../shared/http';
+import {
+  agencyByInvitationCode, agencyRoleOf, canRemoveMember, claimAgentCoupon, isManager, leaveOtherAgencies, readInvitationCode, releaseAgentCoupon,
+  requireJoinable, usePoolCoupon, withoutMemberFields,
+} from '../modules/agencyAccess';
+import { agencyYearFor } from '../modules/billing';
+import { countUnknownCode, refuseGuessers, startFeatured } from '../modules/promotions';
 import AgencyJoinRequest from '../models/AgencyJoinRequest';
 import { createNotificationWithPush } from '../services/engagementService';
 import { syncAgentAttributesToAgency, recalculateAgencyAttributes } from '../services/agencyAttributeSyncService';
@@ -57,6 +63,9 @@ export const createAgency = async (
       res.status(400).json({ message: 'Agency profile already exists for this user' });
       return;
     }
+
+    // Until when the agency runs: a paid plan, or the free first year, which starts once per account
+    const { expiresAt: subscriptionExpiresAt, source: yearSource } = await agencyYearFor(String(user._id));
 
     // Geocode the agency address automatically
     // Only geocode if we have at least city and country (for precision)
@@ -120,8 +129,6 @@ export const createAgency = async (
     user.subscriptionPlan = 'agency_yearly';
     user.subscriptionStatus = 'active';
 
-    // Set subscription expiry to 1 year from now
-    const subscriptionExpiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
     user.subscriptionExpiresAt = subscriptionExpiresAt;
 
     // Get enterprise product limits from DB (configurable in admin)
@@ -170,7 +177,9 @@ export const createAgency = async (
     // Create Subscription document for the owner (source of truth for frontend)
     try {
       const existingSubscription = await Subscription.findOne({ userId: user._id });
-      if (existingSubscription) {
+      if (yearSource === 'paid') {
+        agencyLogger.info(`Agency owner ${user._id} keeps the plan they pay for`);
+      } else if (existingSubscription) {
         existingSubscription.productId = 'agency_yearly';
         existingSubscription.store = 'agency_creation';
         existingSubscription.purchaseToken = `agency_owner_${user._id}`;
@@ -252,21 +261,15 @@ export const createAgency = async (
     let trialSubscription = null;
 
     try {
-      const { startAutoFreeTrial } = await import('../utils/featuredSubscriptionUtils');
-      const trialResult = await startAutoFreeTrial(
-        String(agency._id),
-        String(user._id)
-      );
-
-      if (trialResult.success) {
-        trialStarted = true;
-        trialSubscription = trialResult.subscription;
-        agencyLogger.info(`🎁 Automatically started 7-day free featured trial for agency ${agency.name}`);
-      } else {
-        agencyLogger.info(`⚠️ Could not start free trial: ${trialResult.error}`);
-      }
+      trialSubscription = await startFeatured({
+        agencyId: String(agency._id), userId: String(user._id), interval: '7days', startTrial: true,
+      });
+      trialStarted = true;
+      const { isFeatured, featuredStartDate, featuredEndDate } = (await Agency.findById(agency._id).lean()) ?? agency;
+      agency.set({ isFeatured, featuredStartDate, featuredEndDate });
+      agencyLogger.info(`🎁 Automatically started 7-day free featured trial for agency ${agency.name}`);
     } catch (trialError) {
-      agencyLogger.error('Error starting auto free trial:', trialError);
+      agencyLogger.warn('Free featured trial not started:', trialError instanceof Error ? trialError.message : trialError);
       // Don't fail agency creation if trial fails
     }
 
@@ -283,8 +286,7 @@ export const createAgency = async (
     if (isEnterprise) {
       try {
         // Generate agent coupons directly
-        const couponExpiresAt = new Date();
-        couponExpiresAt.setFullYear(couponExpiresAt.getFullYear() + 1); // Valid for 1 year
+        const couponExpiresAt = subscriptionExpiresAt; // What a coupon gives ends with the agency's own year
 
         for (let i = 0; i < 5; i++) {
           const code = agency.generateCouponCode();
@@ -298,7 +300,6 @@ export const createAgency = async (
         }
 
         // Update agency subscription status
-        const subscriptionExpiresAt = user.subscriptionExpiresAt || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
         agency.subscription = {
           status: 'active' as const,
           startDate: new Date(),
@@ -393,6 +394,7 @@ export const createAgency = async (
         : undefined,
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Create agency error:', error);
 
     // Handle MongoDB duplicate key errors with specific messages
@@ -1282,7 +1284,6 @@ export const getFeaturedAgencies = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { limit = 5 } = req.query;
 
     // Get current month to determine rotation
     const currentDate = new Date();
@@ -1320,7 +1321,7 @@ export const getFeaturedAgencies = async (
 
     if (totalAgencies > 0) {
       const startIndex = currentMonth % totalAgencies;
-      const limitNum = Number(limit);
+      const { limit: limitNum } = pagingOf(req.query, 5, 50);
 
       for (let i = 0; i < Math.min(limitNum, totalAgencies); i++) {
         const index = (startIndex + i) % totalAgencies;
@@ -1554,39 +1555,16 @@ export const joinAgencyByInvitationCode = async (
       return;
     }
 
-    // Check if agent is already in the agency
-    if (agency.agents.some(id => id.toString() === String(user._id))) {
-      res.status(400).json({ message: 'You are already a member of this agency' });
-      return;
-    }
+    await requireJoinable(agency, String(user._id));
 
-    // If agent is already in another agency, remove them from the old one first
-    if (user.agencyId && String(user.agencyId) !== String(agency._id)) {
-      try {
-        const oldAgency = await Agency.findById(user.agencyId);
-        if (oldAgency) {
-          // Remove agent from old agency's agents array
-          oldAgency.agents = oldAgency.agents.filter(
-            agentId => agentId.toString() !== String(user._id)
-          );
-          oldAgency.admins = oldAgency.admins?.filter((adminId) => String(adminId) !== String(user._id));
-          oldAgency.totalAgents = oldAgency.agents.length;
-          await oldAgency.save();
-          agencyLogger.info(`✅ Removed agent from old agency: ${oldAgency.name}`);
-        }
-      } catch (error) {
-        agencyLogger.error('Error removing agent from old agency:', error);
-        // Continue anyway - we still want to add them to the new agency
-      }
-    }
+    await leaveOtherAgencies(String(user._id), agency._id);
 
     // Get agent product limits from DB, fallback to defaults
     const agentProduct = await Product.findOne({ productId: 'agency_agent_yearly' }).lean();
     const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
 
     // Determine subscription expiration from the agency's subscription
-    const agencyExpiresAt = agency.subscription?.expiresAt ||
-      new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    const agencyExpiresAt = agency.subscription.expiresAt;
 
     // Add agent to new agency
     const userObjectId = user._id as unknown as mongoose.Types.ObjectId;
@@ -2350,6 +2328,7 @@ export const redeemAgentCoupon = async (
   req: Request,
   res: Response
 ): Promise<void> => {
+  let claimed: { agencyId: unknown; code: string; userId: string } | null = null;
   try {
     if (!req.user) {
       res.status(401).json({ message: 'Not authorized' });
@@ -2387,11 +2366,13 @@ export const redeemAgentCoupon = async (
     }
 
     // Find agency with this coupon code
-    const agency = await Agency.findOne({
+    await refuseGuessers(String(currentUser._id));
+    const found = await Agency.findOne({
       'agentCoupons.code': couponCode,
     });
 
-    if (!agency) {
+    if (!found) {
+      await countUnknownCode(String(currentUser._id));
       res.status(404).json({
         message: 'Invalid coupon code',
         code: 'INVALID_COUPON',
@@ -2400,7 +2381,7 @@ export const redeemAgentCoupon = async (
     }
 
     // Find the specific coupon (null-safe array access)
-    const coupon = agency.agentCoupons?.find(c => c.code === couponCode);
+    const coupon = found.agentCoupons?.find(c => c.code === couponCode);
     if (!coupon) {
       res.status(404).json({
         message: 'Coupon not found',
@@ -2431,7 +2412,7 @@ export const redeemAgentCoupon = async (
     }
     if (coupon.status === 'expired' || expiryDate < new Date()) {
       coupon.status = 'expired';
-      await agency.save();
+      await found.save();
       res.status(400).json({
         message: 'This coupon has expired',
         code: 'COUPON_EXPIRED',
@@ -2440,14 +2421,7 @@ export const redeemAgentCoupon = async (
       return;
     }
 
-    // Check if agency subscription is still active
-    if (!agency.isSubscriptionActive()) {
-      res.status(403).json({
-        message: 'Agency subscription is no longer active. Coupons cannot be redeemed.',
-        code: 'AGENCY_SUBSCRIPTION_INACTIVE'
-      });
-      return;
-    }
+    await requireJoinable(found, String(currentUser._id));
 
     const [user, agentProduct] = await Promise.all([
       User.findById(currentUser._id),
@@ -2457,6 +2431,16 @@ export const redeemAgentCoupon = async (
       res.status(404).json({ message: 'User not found', code: 'USER_NOT_FOUND' });
       return;
     }
+
+    // Taken first, in one step: two people with the same code cannot both get in
+    if (!(await claimAgentCoupon(found._id, couponCode, String(user._id)))) {
+      res.status(400).json({ message: 'This coupon has already been used', code: 'COUPON_ALREADY_USED' });
+      return;
+    }
+    claimed = { agencyId: found._id, code: couponCode, userId: String(user._id) };
+    await leaveOtherAgencies(String(user._id), found._id);
+    const agency = await Agency.findById(found._id);
+    if (!agency) throw AppError.notFound('Agency not found');
 
     // Dynamic limits from DB product, fallback to constants
     const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
@@ -2484,7 +2468,8 @@ export const redeemAgentCoupon = async (
 
     // Create or update Subscription document FIRST — if this fails (e.g. duplicate
     // key) we haven't mutated user/agency yet, so state stays consistent.
-    const subscriptionExpiresAt = new Date(coupon.expiresAt);
+    // The plan ends with the agency's own, never later
+    const subscriptionExpiresAt = new Date(Math.min(expiryDate.getTime(), new Date(agency.subscription.expiresAt).getTime()));
     const uniqueToken = `${couponCode}_${user._id}`;
 
     try {
@@ -2571,7 +2556,7 @@ export const redeemAgentCoupon = async (
     if (user.subscription.promotionCoupons) {
       user.subscription.promotionCoupons.monthly = 0; // Agency agents share the agency pool
     }
-    user.subscription.expiresAt = expiryDate; // already validated above
+    user.subscription.expiresAt = subscriptionExpiresAt;
 
     // Associate user with agency
     if (!user.agency) {
@@ -2591,11 +2576,6 @@ export const redeemAgentCoupon = async (
     user.subscriptionPlan = 'agency_agent_yearly';
 
     await user.save();
-
-    // Mark coupon as used
-    coupon.status = 'used';
-    coupon.usedBy = user._id as any;
-    coupon.usedAt = new Date();
 
     // Add user to agency's agents array if not already there
     if (!agency.agents.some(id => String(id) === String(user._id))) {
@@ -2627,6 +2607,7 @@ export const redeemAgentCoupon = async (
     agency.totalAgents = agency.agents.length;
 
     await agency.save();
+    claimed = null;
 
     // Also update the Agent record if it exists
     const Agent = (await import('../models/Agent')).default;
@@ -2744,6 +2725,8 @@ export const redeemAgentCoupon = async (
       },
     });
   } catch (error: any) {
+    if (claimed) await releaseAgentCoupon(claimed.agencyId, claimed.code, claimed.userId).catch(() => undefined);
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Redeem agent coupon error:', error);
 
     if (error.code === 11000) {
@@ -2979,7 +2962,7 @@ export const usePromotionCoupon = async (
     if (!id) return;
     const { propertyId } = req.body;
 
-    if (!propertyId) {
+    if (!propertyId || typeof propertyId !== 'string' || !mongoose.isValidObjectId(propertyId)) {
       res.status(400).json({
         message: 'Property ID is required',
         code: 'MISSING_PROPERTY_ID'
@@ -3014,38 +2997,16 @@ export const usePromotionCoupon = async (
       return;
     }
 
-    // Refresh promotion coupons if needed
-    agency.refreshPromotionCoupons();
-
-    // Check if coupons are available
-    if (agency.promotionCoupons.available <= 0) {
-      res.status(400).json({
-        message: 'No promotion coupons available. Pool refreshes monthly.',
-        code: 'NO_COUPONS_AVAILABLE',
-        available: agency.promotionCoupons.available,
-        monthly: agency.promotionCoupons.monthly,
-        lastRefresh: agency.promotionCoupons.lastRefresh,
-      });
-      return;
-    }
-
-    // Decrement available coupons
-    agency.promotionCoupons.available -= 1;
-    agency.promotionCoupons.used += 1;
-    await agency.save();
-
-    agencyLogger.info(`✅ Agency ${agency.name} used promotion coupon for property ${propertyId} (${agency.promotionCoupons.available}/${agency.promotionCoupons.monthly} remaining)`);
+    const pool = await usePoolCoupon(agency, propertyId);
+    agencyLogger.info(`✅ Agency ${agency.name} used promotion coupon for property ${propertyId} (${pool.available}/${pool.monthly} remaining)`);
 
     res.status(200).json({
       message: 'Promotion coupon applied successfully',
       propertyId,
-      promotionCoupons: {
-        available: agency.promotionCoupons.available,
-        used: agency.promotionCoupons.used,
-        monthly: agency.promotionCoupons.monthly,
-      },
+      promotionCoupons: { available: pool.available, used: pool.used, monthly: pool.monthly },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Use promotion coupon error:', error);
     res.status(500).json({
       message: 'Error using promotion coupon',
@@ -3221,7 +3182,7 @@ export const deleteAgency = async (req: Request, res: Response): Promise<void> =
 
     // Cancel the agency subscription
     if (agencySubscription) {
-      agencySubscription.status = 'cancelled' as any;
+      agencySubscription.status = 'canceled';
       agencySubscription.canceledAt = new Date();
       await agencySubscription.save();
     }

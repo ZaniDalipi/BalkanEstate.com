@@ -10,6 +10,8 @@ import { sendAgentRegistrationCouponsEmail, sendEnterpriseWelcomeEmail, sendSubs
 import { createNotificationWithPush } from './engagementService';
 import { generateSecureRandomString } from '../utils/secureRandom';
 import { paymentLogger } from '../utils/logger';
+import { clearUserPlan } from '../modules/billing/infrastructure/userPlan';
+import { periodEnd, renewalStart } from '../modules/billing/domain/plan';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../config/subscriptionConstants';
 
 const isProduction = process.env.NODE_ENV === 'production';
@@ -23,7 +25,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 interface ProcessPaymentParams {
   userId: mongoose.Types.ObjectId | string;
   productId: string;
-  store: 'google' | 'apple' | 'web' | 'stripe' | 'paddle';
+  store: 'google' | 'apple' | 'web';
   amount: number;
   currency: string;
   purchaseToken?: string;
@@ -31,6 +33,11 @@ interface ProcessPaymentParams {
   startDate?: Date;
   discountCode?: string;
   originalAmount?: number;
+  /** The person ordered and paid this themselves: it always counts, also after a cancellation. */
+  paidByUser?: boolean;
+  /** For purchases in a mobile app: what stays the same for all renewals, and the end the store gives. */
+  storeKey?: string;
+  periodEndsAt?: Date;
 }
 
 interface ProcessPaymentResult {
@@ -78,14 +85,14 @@ export async function processSubscriptionPayment(
       throw new Error(`User not found: ${userId}`);
     }
 
-    // 3. Calculate expiration date
-    const expirationDate = new Date(startDate);
-    if (product.billingPeriod === 'monthly') {
-      expirationDate.setMonth(expirationDate.getMonth() + 1);
-    } else if (product.billingPeriod === 'yearly') {
-      expirationDate.setFullYear(expirationDate.getFullYear() + 1);
-    } else {
-      expirationDate.setMonth(expirationDate.getMonth() + 1); // Default to monthly
+    // The same payment again (a repeated message): nothing more is given for it.
+    if (transactionId) {
+      const known = await PaymentRecord.findOne({ store, storeTransactionId: transactionId }).session(session);
+      if (known) {
+        const paidFor = await Subscription.findById(known.subscriptionId).session(session);
+        await session.abortTransaction();
+        return { success: true, skipped: true, subscription: paidFor, paymentRecord: known, message: 'Payment was already processed' };
+      }
     }
 
     // 4. Create or update subscription
@@ -93,8 +100,16 @@ export async function processSubscriptionPayment(
     const existingSubscription = await Subscription.findOne({
       userId,
       productId,
-      status: { $in: ['active', 'grace'] }, // Don't renew pending_cancellation subscriptions
-    }).session(session);
+      // An automatic renewal doesn't revive a cancelled plan; a person who pays again continues it.
+      ...(params.paidByUser
+        ? { $or: [{ status: { $in: ['active', 'grace'] } }, { status: { $in: ['pending_cancellation', 'canceled'] }, expirationDate: { $gt: new Date() } }] }
+        : { status: { $in: ['active', 'grace'] } }),
+    }).sort({ expirationDate: -1 }).session(session);
+
+    // 3. The paid period starts when the time already paid for ends
+    const expirationDate = params.periodEndsAt
+      ? new Date(Math.max(params.periodEndsAt.getTime(), existingSubscription?.expirationDate.getTime() ?? 0))
+      : periodEnd(renewalStart(startDate, existingSubscription?.expirationDate), product.billingPeriod);
     // eslint-disable-next-line prefer-const
     let subscription!: NonNullable<typeof existingSubscription>;
 
@@ -138,7 +153,7 @@ export async function processSubscriptionPayment(
     if (existingSubscription) {
       // CRITICAL: Respect admin actions - only renew if autoRenewing is true
       // If admin has disabled auto-renewal, this payment should not renew the subscription
-      if (!existingSubscription.autoRenewing) {
+      if (!existingSubscription.autoRenewing && !params.paidByUser) {
         paymentLogger.warn('⚠️ Auto-renewal disabled for subscription:', {
           subscriptionId: existingSubscription._id,
           userId,
@@ -154,9 +169,11 @@ export async function processSubscriptionPayment(
             amount,
             currency,
             productId,
-            status: 'success',
-            transactionId,
-            purchaseToken,
+            subscriptionId: existingSubscription._id,
+            status: 'completed',
+            storeTransactionId: transactionId || purchaseToken || `web_payment_${userId}_${Date.now()}_${generateSecureRandomString(8).toLowerCase()}`,
+            transactionType: 'charge',
+            transactionDate: new Date(),
             metadata: {
               autoRenewalDisabled: true,
               subscriptionId: existingSubscription._id,
@@ -182,7 +199,19 @@ export async function processSubscriptionPayment(
       existingSubscription.renewalDate = expirationDate;
       existingSubscription.status = 'active';
       existingSubscription.autoRenewing = true; // Maintain auto-renewal for next cycle
+      existingSubscription.price = amount;
+      existingSubscription.canceledAt = undefined;
+      existingSubscription.cancellationReason = undefined;
+      existingSubscription.willCancelAt = undefined;
+      existingSubscription.gracePeriodEndDate = undefined;
       existingSubscription.lastUpdated = new Date();
+      if (params.storeKey) {
+        existingSubscription.store = store;
+        existingSubscription.googlePlayProductId = product.googlePlayProductId;
+        existingSubscription.appStoreProductId = product.appStoreProductId;
+        existingSubscription.purchaseToken = store === 'google' ? params.storeKey : undefined;
+        existingSubscription.transactionId = store === 'apple' ? params.storeKey : undefined;
+      }
       await existingSubscription.save({ session });
       subscription = existingSubscription;
       if (!isProduction) paymentLogger.info('✅ Subscription renewed successfully');
@@ -222,7 +251,7 @@ export async function processSubscriptionPayment(
         subscriptionData.purchaseToken = webPurchaseToken;
       }
       if (webTransactionId) {
-        subscriptionData.transactionId = webTransactionId;
+        subscriptionData.transactionId = store === 'apple' && params.storeKey ? params.storeKey : webTransactionId;
       }
 
       const [newSubscription] = await Subscription.create(
@@ -236,9 +265,10 @@ export async function processSubscriptionPayment(
     // 5. Create payment record
     if (!isProduction) paymentLogger.info('💳 Creating payment record...');
 
-    // Use the subscription's tokens or generate a unique transaction ID (secure random)
-    const paymentTransactionId = subscription.transactionId
-      || subscription.purchaseToken
+    // This payment's own id: a renewal is a payment of its own
+    const paymentTransactionId = transactionId
+      || (existingSubscription ? undefined : subscription.transactionId)
+      || (existingSubscription ? undefined : subscription.purchaseToken)
       || `web_payment_${userId}_${Date.now()}_${generateSecureRandomString(8).toLowerCase()}`;
 
     const [paymentRecord] = await PaymentRecord.create(
@@ -346,7 +376,7 @@ export async function processSubscriptionPayment(
         {
           subscriptionId: subscription._id,
           userId,
-          eventType: subscription.isNew ? 'subscription_purchased' : 'subscription_renewed',
+          eventType: !existingSubscription ? 'subscription_purchased' : 'subscription_renewed',
           store,
           hasFinancialImpact: true,
           amount,
@@ -792,21 +822,7 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
               planName: subscription.productId || 'subscription',
             });
 
-            user.isSubscribed = false;
-            user.subscriptionStatus = 'expired';
-            user.subscriptionPlan = undefined;
-            user.subscriptionProductName = undefined;
-            user.subscriptionSource = undefined;
-            user.activeSubscriptionId = undefined;
-
-            if (user.subscription) {
-              user.subscription.tier = 'free';
-              user.subscription.status = 'expired';
-              user.subscription.listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-              user.subscription.expiresAt = undefined;
-              user.markModified('subscription');
-            }
-            user.activeListingsLimit = FREE_TIER_LIMITS.LISTINGS;
+            clearUserPlan(user);
             await user.save({ session });
           }
 
@@ -841,21 +857,7 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
             planName: user.subscriptionProductName || subscription.productId || 'subscription',
           });
 
-          user.isSubscribed = false;
-          user.subscriptionStatus = 'expired';
-          user.subscriptionPlan = undefined;
-          user.subscriptionProductName = undefined;
-          user.subscriptionSource = undefined;
-          user.activeSubscriptionId = undefined;
-
-          if (user.subscription) {
-            user.subscription.tier = 'free';
-            user.subscription.status = 'expired';
-            user.subscription.listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-            user.subscription.expiresAt = undefined;
-            user.markModified('subscription');
-          }
-          user.activeListingsLimit = FREE_TIER_LIMITS.LISTINGS;
+          clearUserPlan(user);
           await user.save({ session });
         }
 

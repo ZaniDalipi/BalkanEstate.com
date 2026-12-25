@@ -1,6 +1,6 @@
 import express from 'express';
+import { createSubscription, verifySubscription } from '../modules/billing/presentation/storeController';
 import {
-  createSubscription,
   getUserSubscriptions,
   getCurrentSubscription,
   getSubscriptionById,
@@ -8,7 +8,6 @@ import {
   restoreSubscription,
   getSubscriptionEvents,
   getSubscriptionPayments,
-  verifySubscription,
   activateTestProSubscription,
   syncProSubscription,
   getExpiryCheck,

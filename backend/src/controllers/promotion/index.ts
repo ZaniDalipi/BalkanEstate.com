@@ -12,18 +12,14 @@ export {
   getFeaturedProperties,
 } from './coreController';
 
-// Checkout and payment
+// Checkout, extension and payment
 export {
   purchasePromotion,
   createPromotionCheckout,
   confirmPromotionPayment,
-} from './checkoutController';
-
-// Extension
-export {
   extendPromotion,
   confirmExtensionPayment,
-} from './extensionController';
+} from '../../modules/promotions/presentation/promotionController';
 
 // Urgent badge
 export {

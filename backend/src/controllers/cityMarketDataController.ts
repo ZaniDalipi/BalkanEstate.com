@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { pagingOf } from '../utils/paging';
 import { getFeaturedCities, getCitiesByCountry, getCityMarketData } from '../services/cityMarketDataService';
 import { triggerMarketDataUpdate } from '../jobs/updateCityMarketData';
 import { refreshAllCityImages } from '../services/cityImageService';
@@ -24,7 +25,7 @@ const isAdmin = (req: Request): boolean =>
  */
 export const getFeaturedCitiesController = async (req: Request, res: Response): Promise<void> => {
   try {
-    const limit = parseInt(req.query.limit as string) || 12;
+    const { limit } = pagingOf(req.query, 12);
     const cities = await getFeaturedCities(limit);
 
     res.json({

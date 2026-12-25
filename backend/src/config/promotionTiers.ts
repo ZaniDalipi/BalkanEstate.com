@@ -307,7 +307,9 @@ export const getPromotionPrice = (
   addUrgent: boolean = false
 ): number => {
   const pricing = PROMOTION_PRICING.find(p => p.tierId === tierId && p.duration === duration);
-  const basePrice = pricing?.price || 0;
+  // A combination without a price is not on sale; it must never come out as free.
+  if (!pricing) throw new Error(`No price for ${tierId} for ${duration} days`);
+  const basePrice = pricing.price;
   const urgentPrice = addUrgent ? URGENT_MODIFIER.price : 0;
   return basePrice + urgentPrice;
 };

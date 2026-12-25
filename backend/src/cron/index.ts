@@ -2,6 +2,9 @@ import * as cron from 'node-cron';
 import mongoose from 'mongoose';
 import { cronLogger } from '../utils/logger';
 import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
+import { expireUnpaidOrders } from '../modules/billing';
+import { endFeaturedPeriods } from '../modules/promotions';
+import { generateSecureRandomString } from '../utils/secureRandom';
 import Agency from '../models/Agency';
 import User from '../models/User';
 import Subscription from '../models/Subscription';
@@ -101,7 +104,7 @@ export const startCronJobs = () => {
           const user = await User.findById(sub.userId);
           if (!agency || !user?.email) continue;
 
-          const couponCode = 'RENEW20-' + agency.slug.toUpperCase().substring(0, 10) + '-' + Date.now().toString().substring(8);
+          const couponCode = `RENEW20-${generateSecureRandomString(10)}`;
           const expiryDate = new Date();
           expiryDate.setDate(expiryDate.getDate() + 7);
 
@@ -117,6 +120,7 @@ export const startCronJobs = () => {
             maxTotalUses: 1,
             applicableTiers: ['featured'],
             isPublic: false,
+            generatedForUserId: user._id,
           }).save();
 
           await emailService.sendExpiryReminder(user.email, agency.name, sub.currentPeriodEnd, couponCode, 20);
@@ -132,24 +136,10 @@ export const startCronJobs = () => {
   updateExpiredTask = cron.schedule('0 * * * *', async () => {
     await withDbConnection('expired subscriptions update', async () => {
       try {
-        const now = new Date();
-        const expired = await AgencyFeaturedSubscription.find({
-          status: { $in: ['active', 'trial'] },
-          currentPeriodEnd: { $lt: now },
-        });
-
-        for (const sub of expired) {
-          sub.status = 'expired';
-          await sub.save();
-
-          const agency = await Agency.findById(sub.agencyId);
-          if (agency?.isFeatured) {
-            agency.isFeatured = false;
-            agency.featuredEndDate = now;
-            await agency.save();
-          }
-        }
-        cronLogger.info('✅ Updated', expired.length, 'expired subscriptions');
+        const ended = await endFeaturedPeriods();
+        if (ended > 0) cronLogger.info(`✅ Ended ${ended} featured subscription(s)`);
+        const unpaid = await expireUnpaidOrders();
+        if (unpaid > 0) cronLogger.info(`Closed ${unpaid} unpaid order(s)`);
       } catch (error) {
         cronLogger.error('Expiry update cron error:', error);
       }

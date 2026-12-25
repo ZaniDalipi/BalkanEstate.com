@@ -3,6 +3,11 @@ import SalesHistory from '../models/SalesHistory';
 import { IUser } from '../models/User';
 import { apiLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
+import { pagingOf } from '../utils/paging';
+import { answerAppError } from '../shared/http';
+import { number, optional, readFields, text } from '../shared/validation';
+
+const SALE_SORTS = ['soldAt', 'salePrice', 'commission', 'daysOnMarket', 'createdAt'];
 
 /**
  * Get sales history for the current user (agent/seller)
@@ -17,15 +22,12 @@ export const getMySalesHistory = async (req: Request, res: Response): Promise<vo
     }
 
     const userId = String((req.user as IUser)._id);
-    const { page = 1, limit = 10, sortBy = 'soldAt', order = 'desc' } = req.query;
-
-    const pageNum = Number(page);
-    const limitNum = Number(limit);
-    const skip = (pageNum - 1) * limitNum;
+    const { sortBy = 'soldAt', order = 'desc' } = req.query;
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 10);
 
     // Build sort object
     const sort: any = {};
-    sort[String(sortBy)] = order === 'asc' ? 1 : -1;
+    sort[SALE_SORTS.includes(String(sortBy)) ? String(sortBy) : 'soldAt'] = order === 'asc' ? 1 : -1;
 
     // Fetch sales history
     const salesHistory = await SalesHistory.find({ sellerId: userId })
@@ -72,11 +74,7 @@ export const getAgentSalesHistory = async (req: Request, res: Response): Promise
   try {
     const agentId = getObjectIdParam(req, res, 'agentId');
     if (!agentId) return;
-    const { page = 1, limit = 10 } = req.query;
-
-    const pageNum = Number(page);
-    const limitNum = Number(limit);
-    const skip = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 10);
 
     // Fetch sales history
     const salesHistory = await SalesHistory.find({ sellerId: agentId })
@@ -153,7 +151,9 @@ export const updateSaleRecord = async (req: Request, res: Response): Promise<voi
 
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
-    const { commission, commissionRate, notes } = req.body;
+    const { commission, commissionRate, notes } = readFields(req.body, {
+      commission: optional(number({ min: 0, max: 100_000_000_000 })), commissionRate: optional(number({ min: 0, max: 100 })), notes: optional(text({ max: 5_000 })),
+    });
 
     const sale = await SalesHistory.findById(id);
 
@@ -178,6 +178,7 @@ export const updateSaleRecord = async (req: Request, res: Response): Promise<voi
 
     res.json({ sale });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Update sale record error:', error);
     res.status(500).json({ message: 'Error updating sale record' });
   }

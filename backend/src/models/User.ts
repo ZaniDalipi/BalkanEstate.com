@@ -237,6 +237,9 @@ export interface IUser extends Document {
     leftAt?: Date;
   };
 
+  /** First day of the free agency year; it starts once per account. */
+  agencyYearStartedAt?: Date;
+
   // Legacy Subscription Fields (kept for backwards compatibility - use subscription instead)
   proSubscription?: {
     isActive: boolean;
@@ -558,6 +561,9 @@ const UserSchema: Schema = new Schema(
       type: Date,
     },
     // Enterprise tier fields
+    agencyYearStartedAt: {
+      type: Date,
+    },
     isEnterpriseTier: {
       type: Boolean,
       default: false,

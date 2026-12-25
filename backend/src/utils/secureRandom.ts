@@ -16,11 +16,10 @@ export function generateSecureRandomString(
   length: number,
   charset: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 ): string {
-  const bytes = crypto.randomBytes(length);
   let result = '';
 
   for (let i = 0; i < length; i++) {
-    result += charset[bytes[i] % charset.length];
+    result += charset[crypto.randomInt(charset.length)];
   }
 
   return result;

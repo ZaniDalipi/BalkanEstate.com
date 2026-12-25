@@ -7,10 +7,10 @@
 | 1 | Admin route protection | Verified | 1, 2 |
 | 2 | Object-level authorization | Verified | 1, 2 |
 | 3 | API keys and secrets | In progress | 1, 4 |
-| 4 | Server-authoritative pricing | Pending | 3 |
-| 5 | Numeric validation | In progress | 1, 3 |
-| 6 | Payment verification | Pending | 3 |
-| 7 | Coupon redemption | Pending | 3 |
+| 4 | Server-authoritative pricing | Verified | 3 |
+| 5 | Numeric validation | Verified | 1, 3 |
+| 6 | Payment verification | Requires external configuration | 3 |
+| 7 | Coupon redemption | Verified | 3 |
 | 8 | Registration and privileges | Verified | 2 |
 | 9 | Authentication and codes | Verified | 2 |
 | 10 | AI security | Pending | 4 |
@@ -58,3 +58,33 @@ Changed on purpose: the "whitelisted domain" case in `security-admin-vpn.test.ts
 open the admin area).
 
 Not included: a second factor (TOTP) for admins. It needs a product decision on enrolment and recovery.
+
+## Phase 3 — financial integrity
+
+- **Prices.** `modules/billing` works out plan, price, discount, currency, period and rights on the server, in cents.
+  The browser sends a product and a code, nothing else that counts. Owners still set the prices of their listings;
+  "negotiable" (0) and starting prices are unchanged.
+- **Online payments.** Every checkout has a stored order. A Paysera message counts only with a valid signature, for our
+  project, for that order, in its currency and for its amount; it is handled once, in any order of arrival. Whatever
+  does not fit waits in `review` for an administrator (`/api/admin/payments/orders`). Refunds are recorded there.
+- **App stores.** Apple transactions are checked up to Apple's root certificate and Google's messages by their signed
+  token. Before, an Apple purchase was believed without that check. One purchase belongs to one account.
+- **Codes and coupons.** Each use is claimed in one conditional write, so the last one goes to one person; it is given
+  back when the work fails. Wrong codes are counted per person. A code made for somebody works for them only.
+- **Free offers.** One free agency year per account and one free featured trial per owner, also after an agency is
+  deleted and made again. None of them needs a card or turns into a charge.
+- **Numbers.** Listings, units, buildings, imports, codes, plans, sales and lists have limits (`listingNumbers`,
+  `unitRules`, `pagingOf`). Studios, basements and half bathrooms are allowed. No model stores an endless number.
+
+Tests: `modules/{billing,promotions,properties}/__tests__`, `modules/agencyAccess/__tests__/agencyCodes`,
+`unit-rules-prefill`, `planProductId.test.ts`.
+
+External configuration (control 6): Paysera project and password, `GOOGLE_PLAY_PUBSUB_AUDIENCE`,
+`GOOGLE_PLAY_PUBSUB_SERVICE_ACCOUNT`, the App Store settings. Without them these messages are refused. Tests use
+made-up accounts and certificates; no real provider was contacted.
+
+To know:
+- The agent trial in the code is **7 days with 10 listings**, not 30 days. It was left as it is.
+- Payments started before this version is deployed and finished after it land in `review`.
+- The web payment window is switched off in the frontend (`PAYMENTS_COMING_SOON`).
+- Joining an agency with a code still replaces the person's own plan, as before.

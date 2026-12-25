@@ -136,6 +136,7 @@ class PayseraService {
    * Verify callback signature from PaySera
    */
   public verifySignature(data: string, ss1: string): boolean {
+    if (!this.config.signPassword || !/^[a-f0-9]{32}$/i.test(ss1)) return false;
     const expectedSignature = this.generateSignature(data);
     // Use constant-time comparison to prevent timing attacks.
     // Simple === leaks information about how many bytes match,
@@ -221,7 +222,7 @@ class PayseraService {
   /**
    * Parse and verify callback data from PaySera
    */
-  public parseCallback(data: string, ss1: string): { valid: boolean; data?: PayseraCallbackData; metadata?: any } {
+  public parseCallback(data: string, ss1: string): { valid: boolean; data?: PayseraCallbackData; metadata?: { userId?: string; productId?: string; discountCode?: string } | null } {
     try {
       // Verify signature
       if (!this.verifySignature(data, ss1)) {
@@ -306,6 +307,10 @@ class PayseraService {
       de: 'GER', // German
     };
     return languageMap[lang.toLowerCase()] || 'ENG';
+  }
+
+  public get projectId(): string {
+    return this.config.projectId;
   }
 
   /**

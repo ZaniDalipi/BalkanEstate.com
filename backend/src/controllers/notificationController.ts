@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { pagingOf } from '../utils/paging';
 import { IUser } from '../models/User';
 import engagementService from '../services/engagementService';
 import { NotificationType } from '../models/Notification';
@@ -18,8 +19,8 @@ export const getNotifications = async (req: Request, res: Response): Promise<voi
     }
 
     const userId = String((req.user as IUser)._id);
-    const limit = parseInt(req.query.limit as string) || 20;
-    const offset = parseInt(req.query.offset as string) || 0;
+    const { limit } = pagingOf(req.query, 20);
+    const offset = Math.min(Math.max(parseInt(req.query.offset as string, 10) || 0, 0), 1_000_000);
     const type = req.query.type as NotificationType | undefined;
 
     const result = await engagementService.getNotifications(userId, { limit, offset, type });
@@ -180,7 +181,7 @@ export const getUnreadNotifications = async (req: Request, res: Response): Promi
     }
 
     const userId = String((req.user as IUser)._id);
-    const limit = parseInt(req.query.limit as string) || 10;
+    const { limit } = pagingOf(req.query, 10);
 
     const notifications = await engagementService.getUnreadNotifications(userId, limit);
 

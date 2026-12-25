@@ -2,6 +2,9 @@ import mongoose from 'mongoose';
 import { initializeDatabase } from '../utils/initDatabase';
 import { dbLogger } from '../utils/logger';
 import { encodeId } from '../utils/idObfuscation';
+import { refuseEndlessNumbers } from '../infrastructure/database/finiteNumbers';
+
+refuseEndlessNumbers();
 
 // Global Mongoose toJSON transform:
 // 1. Strips internal __v field

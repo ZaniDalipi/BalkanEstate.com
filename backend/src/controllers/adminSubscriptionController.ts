@@ -17,6 +17,9 @@ import { adminLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
 import { getObjectIdParam } from '../utils/validateParams';
 import { escapeRegex } from '../utils/escapeRegex';
+import { pagingOf } from '../utils/paging';
+import { answerAppError } from '../shared/http';
+import { integer, objectId, optional, readFields, text } from '../shared/validation';
 import { PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { createNotificationWithPush } from '../services/engagementService';
 
@@ -27,9 +30,7 @@ import { createNotificationWithPush } from '../services/engagementService';
  */
 export const getAllSubscriptions = async (req: Request, res: Response): Promise<void> => {
   try {
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 20;
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = pagingOf(req.query, 20);
 
     // Filters
     const status = req.query.status as string;
@@ -130,9 +131,7 @@ export const getSubscriptionById = async (req: Request, res: Response): Promise<
  */
 export const getAllPayments = async (req: Request, res: Response): Promise<void> => {
   try {
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 20;
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = pagingOf(req.query, 20);
 
     // Filters
     const status = req.query.status as string;
@@ -323,12 +322,9 @@ export const getPaymentStats = async (req: Request, res: Response): Promise<void
  */
 export const activateUserSubscription = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { userId, planName, durationDays, reason } = req.body;
-
-    if (!userId || !planName || !durationDays) {
-      res.status(400).json({ message: 'userId, planName, and durationDays are required' });
-      return;
-    }
+    const { userId, planName, durationDays, reason } = readFields(req.body, {
+      userId: objectId(), planName: text({ min: 1, max: 100 }), durationDays: integer({ min: 1, max: 3_660 }), reason: optional(text({ max: 1_000 })),
+    });
 
     const user = await User.findById(userId);
     if (!user) {
@@ -337,7 +333,7 @@ export const activateUserSubscription = async (req: Request, res: Response): Pro
     }
 
     const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + parseInt(durationDays));
+    expiresAt.setDate(expiresAt.getDate() + durationDays);
 
     // Update user
     const normalizedPlan = planName.toLowerCase().replace(/\s+/g, '_');
@@ -434,6 +430,7 @@ export const activateUserSubscription = async (req: Request, res: Response): Pro
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     adminLogger.error('[Admin] Error activating subscription:', error);
     res.status(500).json({ message: 'Error activating subscription' });
   }

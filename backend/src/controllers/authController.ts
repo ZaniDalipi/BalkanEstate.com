@@ -16,6 +16,7 @@ import { sendVerificationEmail } from '../services/emailVerificationService';
 import { resetLoginRateLimit } from '../middleware/rateLimiter';
 import { checkSignIn, confirmPassword, deviceOf, endAllSessions, signedInUser, startSession } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
+import { agencyPlanRuns } from '../modules/billing';
 import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
 import { answerAppError } from '../shared/http';
 import { email as emailField } from '../shared/validation';
@@ -500,10 +501,10 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
       }
 
       // Sync subscription based on role (owner = enterprise, agent = agency_agent)
-      if (!user.subscription || user.subscription.tier === 'free') {
-        // Get expiration from agency or use 1 year from now
-        const expiresAt = memberAgency.subscription?.expiresAt ||
-                          new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+      // Only while the agency's own plan runs: membership alone gives nothing
+      const planRuns = agencyPlanRuns(memberAgency);
+      if (planRuns && (!user.subscription || user.subscription.tier === 'free')) {
+        const expiresAt = memberAgency.subscription.expiresAt;
 
         const Product = (await import('../models/Product')).default;
 
@@ -567,19 +568,21 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
       // This is needed because getCurrentSubscription checks the Subscription collection first
       const Subscription = (await import('../models/Subscription')).default;
 
-      try {
+      if (planRuns) try {
         const existingAgentSubscription = await Subscription.findOne({ userId: user._id });
+        // A plan the member pays for themselves is never replaced
+        const paysThemselves = !!existingAgentSubscription && existingAgentSubscription.price > 0 && existingAgentSubscription.isActive();
         // Include userId so multiple agents sharing the same coupon code don't
         // collide on the (store, transactionId) compound unique index
         const agentCouponId = user.agency?.couponCode
           ? `${user.agency.couponCode}_${user._id}`
           : `agent_${user._id}`;
 
-        const subExpiresAt = user.subscription?.expiresAt ||
-                            memberAgency.subscription?.expiresAt ||
-                            new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+        const subExpiresAt = memberAgency.subscription.expiresAt;
 
-        if (isAgencyOwner && user.subscription?.tier === 'agency_owner') {
+        if (paysThemselves) {
+          authLogger.info(`Auto-sync: user ${user._id} keeps the plan they pay for`);
+        } else if (isAgencyOwner && user.subscription?.tier === 'agency_owner') {
           // Agency owner: ensure they have an enterprise Subscription document
           if (!existingAgentSubscription) {
             await Subscription.create({

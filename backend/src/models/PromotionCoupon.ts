@@ -1,4 +1,6 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { fromMinor, toMinor } from '../modules/billing/domain/money';
+import { discountMinor } from '../modules/billing/domain/quote';
 
 export type CouponDiscountType = 'percentage' | 'fixed';
 export type CouponStatus = 'active' | 'expired' | 'disabled';
@@ -47,7 +49,6 @@ export interface IPromotionCoupon extends Document {
   isValid(): boolean;
   canBeUsedBy(userId: mongoose.Types.ObjectId): Promise<boolean>;
   calculateDiscount(originalPrice: number): number;
-  recordUsage(userId: mongoose.Types.ObjectId, promotionId: mongoose.Types.ObjectId, discountApplied: number): Promise<void>;
 }
 
 const CouponUsageSchema = new Schema({
@@ -222,58 +223,7 @@ PromotionCouponSchema.methods.canBeUsedBy = async function(
 
 // Method to calculate discount amount
 PromotionCouponSchema.methods.calculateDiscount = function(originalPrice: number): number {
-  if (this.discountType === 'percentage') {
-    return (originalPrice * this.discountValue) / 100;
-  } else {
-    // Fixed amount discount, but not more than the original price
-    return Math.min(this.discountValue, originalPrice);
-  }
-};
-
-// Method to record usage
-PromotionCouponSchema.methods.recordUsage = async function(
-  userId: mongoose.Types.ObjectId,
-  promotionId: mongoose.Types.ObjectId,
-  discountApplied: number
-): Promise<void> {
-  this.usageHistory.push({
-    userId,
-    promotionId,
-    usedAt: new Date(),
-    discountApplied,
-  });
-
-  this.currentTotalUses += 1;
-
-  await this.save();
-};
-
-// Static method to find valid coupon by code
-PromotionCouponSchema.statics.findValidCoupon = async function(
-  code: string
-): Promise<IPromotionCoupon | null> {
-  const coupon = await this.findOne({
-    code: code.toUpperCase(),
-    status: 'active',
-  });
-
-  if (!coupon || !coupon.isValid()) {
-    return null;
-  }
-
-  return coupon;
-};
-
-// Static method to get public coupons
-PromotionCouponSchema.statics.getPublicCoupons = async function(): Promise<IPromotionCoupon[]> {
-  const now = new Date();
-
-  return this.find({
-    status: 'active',
-    isPublic: true,
-    validFrom: { $lte: now },
-    validUntil: { $gte: now },
-  }).select('-usageHistory -notes -createdBy');
+  return fromMinor(discountMinor(toMinor(originalPrice), this as unknown as IPromotionCoupon));
 };
 
 // Static method to expire old coupons

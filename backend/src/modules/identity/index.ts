@@ -2,7 +2,7 @@
 export { authenticateToken, isCurrentSession } from './application/authenticateToken';
 export { accountOf, checkSignIn, confirmPassword } from './application/credentials';
 export { deviceOf, endAllSessions, removeExpiredSessions, startSession } from './application/sessions';
-export { takeAttempt } from './infrastructure/attempts';
+export { countAttempt, secondsToWait, takeAttempt } from './infrastructure/attempts';
 export { signedInUser } from './presentation/signedInUser';
 export { changePasswordHandler, forgotPasswordHandler, resetPasswordHandler, setPasswordHandler, verifyPasswordHandler } from './presentation/passwordController';
 export { changeEmailHandler, resendVerificationHandler, verifyEmailHandler } from './presentation/emailController';

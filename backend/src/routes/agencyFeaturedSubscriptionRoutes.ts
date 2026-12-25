@@ -7,7 +7,7 @@ import {
   applyCoupon,
   checkExpiredSubscriptions,
   getAllFeaturedSubscriptions,
-} from '../controllers/agencyFeaturedSubscriptionController';
+} from '../modules/promotions/presentation/featuredAgencyController';
 import { optionalAuth, protect } from '../middleware/auth';
 import { checkAdminRole } from '../middleware/adminAuth';
 

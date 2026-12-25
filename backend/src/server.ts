@@ -90,6 +90,7 @@ import savedCityRoutes from './routes/savedCityRoutes';
 import savedSearchRoutes from './routes/savedSearchRoutes';
 import conversationRoutes from './routes/conversationRoutes';
 import paymentRoutes from './routes/paymentRoutes';
+import { payseraWebhookRouter } from './modules/billing';
 import subscriptionRoutes from './routes/subscriptionRoutes';
 import webhookRoutes from './routes/webhookRoutes';
 import productRoutes from './routes/productRoutes';
@@ -370,6 +371,7 @@ app.use('/api/og', ogRoutes);
 app.use('/api/auth', sensitiveRateLimiter, authRoutes);
 
 // Payment routes with payment-specific rate limiting
+app.use('/api/payments/paysera/webhook', payseraWebhookRouter);
 app.use('/api/payments', paymentRateLimiter, paymentRoutes);
 app.use('/api/subscriptions', paymentRateLimiter, subscriptionRoutes);
 app.use('/api/webhooks', webhookRoutes); // Webhooks from payment provider - no rate limit needed
