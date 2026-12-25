@@ -3,10 +3,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getDiscountCodes, createDiscountCode, createFullDiscountCode, deleteDiscountCode, deactivateDiscountCode, markDiscountCodeSent, generateBulkDiscountCodes, CreateDiscountCodeData, BulkDiscountCodeData } from '../../../data/discountCodeApi';
 import type { DiscountCode } from '../../../domain/discountCode';
 
-/** The cached discount codes (the optimistic delete reads `codes`, the list holds `discountCodes`). */
-type CodeList = { codes?: Array<DiscountCode & { _id?: string }>; discountCodes?: DiscountCode[] };
 import { adminDataKeys } from './adminDataKeys';
 import { invalidateAllDiscountCaches } from './cacheInvalidation';
+
+/** The cached discount-code list, as `getDiscountCodes` answers it. */
+type CodeList = { discountCodes?: DiscountCode[] };
 
 export function useDiscountCodes() {
   return useQuery({
@@ -41,11 +42,8 @@ export function useDeleteDiscountCode() {
       await queryClient.cancelQueries({ queryKey: adminDataKeys.discountCodes() });
       const previousCodes = queryClient.getQueryData(adminDataKeys.discountCodes());
 
-      // Filters `codes`, a field the list doesn't have, so the row stays until the refetch (kept as it was).
-      queryClient.setQueryData(adminDataKeys.discountCodes(), (old: CodeList | undefined) => ({
-        ...old,
-        codes: old?.codes?.filter((c) => c._id !== codeId),
-      }));
+      queryClient.setQueryData(adminDataKeys.discountCodes(), (old: CodeList | undefined) =>
+        old && { ...old, discountCodes: old.discountCodes?.filter((c) => c.id !== codeId) });
 
       return { previousCodes };
     },

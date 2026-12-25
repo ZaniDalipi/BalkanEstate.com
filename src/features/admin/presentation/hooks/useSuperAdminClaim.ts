@@ -20,7 +20,8 @@ export function useSuperAdminClaim(enabled: boolean) {
     onSuccess: () => {
       dispatch({ type: 'UPDATE_USER', payload: { role: UserRole.SUPER_ADMIN } });
       void qc.invalidateQueries({ queryKey: adminKeys.superAdminStatus() });
-      void qc.invalidateQueries({ queryKey: userKeys.adminList() });
+      // Every cached admin user list and user (the lists are keyed by their filters).
+      void qc.invalidateQueries({ queryKey: userKeys.admin() });
     },
   });
   return { status, claim };
