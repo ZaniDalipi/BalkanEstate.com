@@ -1,0 +1,573 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SEO (characterization) > a bare listing: no price tags, today as the date, no video 1`] = `
+[
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "RealEstateListing",
+      "Residence",
+    ],
+    "datePosted": "2024-06-21T10:00:00.000Z",
+    "description": "Search property for sale and rent in ten Balkan countries — Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia — with maps, floor plans, virtual tours and buying guides.",
+    "image": [
+      "https://balkanestateai.com/og-image.jpg",
+    ],
+    "inLanguage": "en",
+    "name": "Plot | BalkanEstateAI",
+    "provider": {
+      "@type": "Organization",
+      "name": "BalkanEstateAI",
+      "url": "https://balkanestateai.com",
+    },
+    "url": "https://balkanestateai.com/en",
+  },
+]
+`;
+
+exports[`SEO (characterization) > a listing: product tags, the listing and video schemas 1`] = `"<title>Sea-view flat | BalkanEstateAI</title><link rel="canonical" href="https://balkanestateai.com/en/property/abc" data-rh="true"><link rel="alternate" hreflang="en" href="https://balkanestateai.com/en/property/abc" data-rh="true"><link rel="alternate" hreflang="sq" href="https://balkanestateai.com/sq/property/abc" data-rh="true"><link rel="alternate" hreflang="sr" href="https://balkanestateai.com/sr/property/abc" data-rh="true"><link rel="alternate" hreflang="bg" href="https://balkanestateai.com/bg/property/abc" data-rh="true"><link rel="alternate" hreflang="hr" href="https://balkanestateai.com/hr/property/abc" data-rh="true"><link rel="alternate" hreflang="bs" href="https://balkanestateai.com/bs/property/abc" data-rh="true"><link rel="alternate" hreflang="mk" href="https://balkanestateai.com/mk/property/abc" data-rh="true"><link rel="alternate" hreflang="sr-ME" href="https://balkanestateai.com/me/property/abc" data-rh="true"><link rel="alternate" hreflang="ro" href="https://balkanestateai.com/ro/property/abc" data-rh="true"><link rel="alternate" hreflang="el" href="https://balkanestateai.com/el/property/abc" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://balkanestateai.com/en/property/abc" data-rh="true"><meta name="description" content="Two bedrooms" data-rh="true"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" data-rh="true"><meta property="og:type" content="product" data-rh="true"><meta property="og:site_name" content="BalkanEstateAI" data-rh="true"><meta property="og:title" content="Sea-view flat | BalkanEstateAI" data-rh="true"><meta property="og:description" content="Two bedrooms" data-rh="true"><meta property="og:image" content="https://balkanestateai.com/og-image.jpg" data-rh="true"><meta property="og:image:alt" content="Sea-view flat" data-rh="true"><meta property="og:url" content="https://balkanestateai.com/en/property/abc" data-rh="true"><meta property="og:locale" content="en_US" data-rh="true"><meta property="og:locale:alternate" content="sq_AL" data-rh="true"><meta property="og:locale:alternate" content="sr_RS" data-rh="true"><meta property="og:locale:alternate" content="bg_BG" data-rh="true"><meta property="og:locale:alternate" content="hr_HR" data-rh="true"><meta property="og:locale:alternate" content="bs_BA" data-rh="true"><meta property="og:locale:alternate" content="mk_MK" data-rh="true"><meta property="og:locale:alternate" content="sr_ME" data-rh="true"><meta property="og:locale:alternate" content="ro_RO" data-rh="true"><meta property="og:locale:alternate" content="el_GR" data-rh="true"><meta name="twitter:card" content="summary_large_image" data-rh="true"><meta name="twitter:title" content="Sea-view flat | BalkanEstateAI" data-rh="true"><meta name="twitter:description" content="Two bedrooms" data-rh="true"><meta name="twitter:image" content="https://balkanestateai.com/og-image.jpg" data-rh="true"><meta name="twitter:image:alt" content="Sea-view flat" data-rh="true"><script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":["RealEstateListing","House"],"name":"Sea-view flat | BalkanEstateAI","description":"Two bedrooms","url":"https://balkanestateai.com/en/property/abc","inLanguage":"en","image":["https://cdn.example/1.jpg"],"datePosted":"2023-11-14T22:13:20.000Z","dateModified":"2024-01-02T00:00:00.000Z","numberOfBedrooms":2,"numberOfBathroomsTotal":1,"floorSize":{"@type":"QuantitativeValue","value":80,"unitCode":"MTK","unitText":"m²"},"offers":{"@type":"Offer","price":150000,"priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://balkanestateai.com/en/property/abc","validFrom":"2023-11-14T22:13:20.000Z","priceSpecification":{"@type":"PriceSpecification","price":150000,"priceCurrency":"EUR"}},"address":{"@type":"PostalAddress","streetAddress":"Rr. Butrinti 4","addressLocality":"Sarandë","addressCountry":"Albania","addressRegion":"Sarandë"},"geo":{"@type":"GeoCoordinates","latitude":39.87,"longitude":20},"category":"Rental","provider":{"@type":"Organization","name":"BalkanEstateAI","url":"https://balkanestateai.com"}}</script><script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":"VideoObject","inLanguage":"en","name":"Sea-view flat | BalkanEstateAI - Property Tour","description":"Virtual tour of Two bedrooms","thumbnailUrl":"https://balkanestateai.com/og-image.jpg","contentUrl":"https://video.example/v.mp4","embedUrl":"https://tour.example/t","uploadDate":"2023-11-14T22:13:20.000Z","potentialAction":{"@type":"WatchAction","target":"https://balkanestateai.com/en/property/abc"}}</script>"`;
+
+exports[`SEO (characterization) > a plain page: defaults, canonical, hreflang and the website schema 1`] = `"<title>BalkanEstateAI</title><link rel="canonical" href="https://balkanestateai.com/en" data-rh="true"><link rel="alternate" hreflang="en" href="https://balkanestateai.com/en" data-rh="true"><link rel="alternate" hreflang="sq" href="https://balkanestateai.com/sq" data-rh="true"><link rel="alternate" hreflang="sr" href="https://balkanestateai.com/sr" data-rh="true"><link rel="alternate" hreflang="bg" href="https://balkanestateai.com/bg" data-rh="true"><link rel="alternate" hreflang="hr" href="https://balkanestateai.com/hr" data-rh="true"><link rel="alternate" hreflang="bs" href="https://balkanestateai.com/bs" data-rh="true"><link rel="alternate" hreflang="mk" href="https://balkanestateai.com/mk" data-rh="true"><link rel="alternate" hreflang="sr-ME" href="https://balkanestateai.com/me" data-rh="true"><link rel="alternate" hreflang="ro" href="https://balkanestateai.com/ro" data-rh="true"><link rel="alternate" hreflang="el" href="https://balkanestateai.com/el" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://balkanestateai.com/en" data-rh="true"><meta name="description" content="Search property for sale and rent in ten Balkan countries — Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia — with maps, floor plans, virtual tours and buying guides." data-rh="true"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" data-rh="true"><meta property="og:type" content="website" data-rh="true"><meta property="og:site_name" content="BalkanEstateAI" data-rh="true"><meta property="og:title" content="BalkanEstateAI" data-rh="true"><meta property="og:description" content="Search property for sale and rent in ten Balkan countries — Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia — with maps, floor plans, virtual tours and buying guides." data-rh="true"><meta property="og:image" content="https://balkanestateai.com/og-image.jpg" data-rh="true"><meta property="og:image:alt" content="BalkanEstateAI - Property for sale in the Balkans" data-rh="true"><meta property="og:url" content="https://balkanestateai.com/en" data-rh="true"><meta property="og:locale" content="en_US" data-rh="true"><meta property="og:locale:alternate" content="sq_AL" data-rh="true"><meta property="og:locale:alternate" content="sr_RS" data-rh="true"><meta property="og:locale:alternate" content="bg_BG" data-rh="true"><meta property="og:locale:alternate" content="hr_HR" data-rh="true"><meta property="og:locale:alternate" content="bs_BA" data-rh="true"><meta property="og:locale:alternate" content="mk_MK" data-rh="true"><meta property="og:locale:alternate" content="sr_ME" data-rh="true"><meta property="og:locale:alternate" content="ro_RO" data-rh="true"><meta property="og:locale:alternate" content="el_GR" data-rh="true"><meta name="twitter:card" content="summary_large_image" data-rh="true"><meta name="twitter:title" content="BalkanEstateAI" data-rh="true"><meta name="twitter:description" content="Search property for sale and rent in ten Balkan countries — Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia — with maps, floor plans, virtual tours and buying guides." data-rh="true"><meta name="twitter:image" content="https://balkanestateai.com/og-image.jpg" data-rh="true"><meta name="twitter:image:alt" content="BalkanEstateAI - Property for sale in the Balkans" data-rh="true"><script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":"WebSite","@id":"http://localhost:3000/#website","name":"BalkanEstateAI","alternateName":["Balkan Estate AI","BalkanEstate"],"description":"Search property for sale and rent in ten Balkan countries — Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia — with maps, floor plans, virtual tours and buying guides.","url":"http://localhost:3000","inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"http://localhost:3000/search?q={search_term_string}"},"query-input":"required name=search_term_string"},"publisher":{"@type":"Organization","@id":"http://localhost:3000/#organization","name":"BalkanEstateAI","url":"http://localhost:3000","logo":{"@type":"ImageObject","url":"http://localhost:3000/icons/icon-512x512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/balkanestateai/","https://www.tiktok.com/@balkanestateai","https://facebook.com/balkanestateai","https://www.producthunt.com/@balkanestateai"]}}</script>"`;
+
+exports[`SEO (characterization) > a results page lists at most 20 items; an empty one falls back to nothing 1`] = `
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "description": "Search property for sale and rent in ten Balkan countries — Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia — with maps, floor plans, virtual tours and buying guides.",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "image": "https://cdn.example/0.jpg",
+        "name": "Home 0",
+        "position": 1,
+        "url": "https://x.example/p/0",
+      },
+      {
+        "@type": "ListItem",
+        "name": "Home 1",
+        "position": 2,
+        "url": "http://localhost:3000/en/property/1",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 2",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 2000,
+            "priceCurrency": "USD",
+          },
+          "url": "https://x.example/p/2",
+        },
+        "name": "Home 2",
+        "position": 3,
+        "url": "https://x.example/p/2",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "name": "Home 3",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 3000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/3",
+        },
+        "name": "Home 3",
+        "position": 4,
+        "url": "http://localhost:3000/en/property/3",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 4",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 4000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/4",
+        },
+        "name": "Home 4",
+        "position": 5,
+        "url": "https://x.example/p/4",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 5",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 5000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/5",
+        },
+        "name": "Home 5",
+        "position": 6,
+        "url": "http://localhost:3000/en/property/5",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 6",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 6000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/6",
+        },
+        "name": "Home 6",
+        "position": 7,
+        "url": "https://x.example/p/6",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 7",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 7000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/7",
+        },
+        "name": "Home 7",
+        "position": 8,
+        "url": "http://localhost:3000/en/property/7",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 8",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 8000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/8",
+        },
+        "name": "Home 8",
+        "position": 9,
+        "url": "https://x.example/p/8",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 9",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 9000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/9",
+        },
+        "name": "Home 9",
+        "position": 10,
+        "url": "http://localhost:3000/en/property/9",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 10",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 10000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/10",
+        },
+        "name": "Home 10",
+        "position": 11,
+        "url": "https://x.example/p/10",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 11",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 11000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/11",
+        },
+        "name": "Home 11",
+        "position": 12,
+        "url": "http://localhost:3000/en/property/11",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 12",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 12000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/12",
+        },
+        "name": "Home 12",
+        "position": 13,
+        "url": "https://x.example/p/12",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 13",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 13000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/13",
+        },
+        "name": "Home 13",
+        "position": 14,
+        "url": "http://localhost:3000/en/property/13",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 14",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 14000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/14",
+        },
+        "name": "Home 14",
+        "position": 15,
+        "url": "https://x.example/p/14",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 15",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 15000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/15",
+        },
+        "name": "Home 15",
+        "position": 16,
+        "url": "http://localhost:3000/en/property/15",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 16",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 16000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/16",
+        },
+        "name": "Home 16",
+        "position": 17,
+        "url": "https://x.example/p/16",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 17",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 17000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/17",
+        },
+        "name": "Home 17",
+        "position": 18,
+        "url": "http://localhost:3000/en/property/17",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 18",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 18000,
+            "priceCurrency": "EUR",
+          },
+          "url": "https://x.example/p/18",
+        },
+        "name": "Home 18",
+        "position": 19,
+        "url": "https://x.example/p/18",
+      },
+      {
+        "@type": "ListItem",
+        "item": {
+          "@type": "RealEstateListing",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Albania",
+            "addressLocality": "Tirana",
+          },
+          "name": "Home 19",
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "price": 19000,
+            "priceCurrency": "EUR",
+          },
+          "url": "http://localhost:3000/en/property/19",
+        },
+        "name": "Home 19",
+        "position": 20,
+        "url": "http://localhost:3000/en/property/19",
+      },
+    ],
+    "name": "Results | BalkanEstateAI",
+    "numberOfItems": 22,
+    "url": "https://balkanestateai.com/en",
+  },
+]
+`;
+
+exports[`SEO (characterization) > a titled page in Albanian with its own canonical, image and extra JSON-LD 1`] = `"<title>Guides | BalkanEstateAI</title><link rel="canonical" href="https://balkanestateai.com/sq/guides/albania?page=2" data-rh="true"><link rel="alternate" hreflang="en" href="https://balkanestateai.com/en/guides/albania" data-rh="true"><link rel="alternate" hreflang="sq" href="https://balkanestateai.com/sq/guides/albania" data-rh="true"><link rel="alternate" hreflang="sr" href="https://balkanestateai.com/sr/guides/albania" data-rh="true"><link rel="alternate" hreflang="bg" href="https://balkanestateai.com/bg/guides/albania" data-rh="true"><link rel="alternate" hreflang="hr" href="https://balkanestateai.com/hr/guides/albania" data-rh="true"><link rel="alternate" hreflang="bs" href="https://balkanestateai.com/bs/guides/albania" data-rh="true"><link rel="alternate" hreflang="mk" href="https://balkanestateai.com/mk/guides/albania" data-rh="true"><link rel="alternate" hreflang="sr-ME" href="https://balkanestateai.com/me/guides/albania" data-rh="true"><link rel="alternate" hreflang="ro" href="https://balkanestateai.com/ro/guides/albania" data-rh="true"><link rel="alternate" hreflang="el" href="https://balkanestateai.com/el/guides/albania" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://balkanestateai.com/en/guides/albania" data-rh="true"><meta name="description" content="All guides" data-rh="true"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" data-rh="true"><meta property="og:type" content="article" data-rh="true"><meta property="og:site_name" content="BalkanEstateAI" data-rh="true"><meta property="og:title" content="Guides | BalkanEstateAI" data-rh="true"><meta property="og:description" content="All guides" data-rh="true"><meta property="og:image" content="https://cdn.example/g.jpg" data-rh="true"><meta property="og:image:alt" content="Guides" data-rh="true"><meta property="og:url" content="https://balkanestateai.com/sq/guides/albania?page=2" data-rh="true"><meta property="og:locale" content="sq_AL" data-rh="true"><meta property="og:locale:alternate" content="en_US" data-rh="true"><meta property="og:locale:alternate" content="sr_RS" data-rh="true"><meta property="og:locale:alternate" content="bg_BG" data-rh="true"><meta property="og:locale:alternate" content="hr_HR" data-rh="true"><meta property="og:locale:alternate" content="bs_BA" data-rh="true"><meta property="og:locale:alternate" content="mk_MK" data-rh="true"><meta property="og:locale:alternate" content="sr_ME" data-rh="true"><meta property="og:locale:alternate" content="ro_RO" data-rh="true"><meta property="og:locale:alternate" content="el_GR" data-rh="true"><meta name="twitter:card" content="summary_large_image" data-rh="true"><meta name="twitter:title" content="Guides | BalkanEstateAI" data-rh="true"><meta name="twitter:description" content="All guides" data-rh="true"><meta name="twitter:image" content="https://cdn.example/g.jpg" data-rh="true"><meta name="twitter:image:alt" content="Guides" data-rh="true"><script type="application/ld+json" data-rh="true">{"@type":"Article","name":"A"}</script><script type="application/ld+json" data-rh="true">{"@type":"CollectionPage"}</script><script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":"WebSite","@id":"http://localhost:3000/#website","name":"BalkanEstateAI","alternateName":["Balkan Estate AI","BalkanEstate"],"description":"Search property for sale and rent in ten Balkan countries — Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania and Serbia — with maps, floor plans, virtual tours and buying guides.","url":"http://localhost:3000","inLanguage":"sq","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"http://localhost:3000/search?q={search_term_string}"},"query-input":"required name=search_term_string"},"publisher":{"@type":"Organization","@id":"http://localhost:3000/#organization","name":"BalkanEstateAI","url":"http://localhost:3000","logo":{"@type":"ImageObject","url":"http://localhost:3000/icons/icon-512x512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/balkanestateai/","https://www.tiktok.com/@balkanestateai","https://facebook.com/balkanestateai","https://www.producthunt.com/@balkanestateai"]}}</script>"`;
+
+exports[`SEO (characterization) > an agency and an agent, with and without ratings 1`] = `
+[
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Montenegro",
+        "addressLocality": "Budva",
+        "streetAddress": "Main 1",
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "bestRating": "5",
+        "ratingCount": 12,
+        "ratingValue": "4.7",
+        "worstRating": "1",
+      },
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 44.0165,
+          "longitude": 21.0059,
+        },
+        "geoRadius": "500",
+      },
+      "description": "Coast",
+      "email": "a@example.com",
+      "foundingDate": "2010",
+      "image": "https://cdn.example/l.png",
+      "inLanguage": "en",
+      "logo": "https://cdn.example/l.png",
+      "makesOffer": {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "40 Active Property Listings",
+        },
+      },
+      "name": "Adriatic Homes",
+      "numberOfEmployees": 6,
+      "priceRange": "€€-€€€€",
+      "telephone": "+382",
+      "url": "https://adriatic.example",
+    },
+  ],
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 44.0165,
+          "longitude": 21.0059,
+        },
+        "geoRadius": "500",
+      },
+      "inLanguage": "en",
+      "name": "New",
+      "priceRange": "€€-€€€€",
+    },
+  ],
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Albania",
+        "addressLocality": "Tirana",
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "bestRating": "5",
+        "ratingCount": 7,
+        "ratingValue": "4.9",
+        "worstRating": "1",
+      },
+      "description": "Sea views",
+      "email": "ana@example.com",
+      "image": "https://cdn.example/a.jpg",
+      "inLanguage": "en",
+      "knowsAbout": [
+        "villas",
+      ],
+      "knowsLanguage": [
+        "sq",
+        "en",
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "9 Active Property Listings",
+        },
+      },
+      "name": "Ana",
+      "priceRange": "€€-€€€€",
+      "telephone": "+355",
+      "worksFor": {
+        "@type": "RealEstateAgent",
+        "name": "Adriatic Homes",
+        "url": "http://localhost:3000/agencies/adriatic-homes",
+      },
+    },
+  ],
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "inLanguage": "en",
+      "name": "Bo",
+      "priceRange": "€€-€€€€",
+    },
+  ],
+]
+`;
