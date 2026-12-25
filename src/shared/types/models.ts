@@ -1,4 +1,6 @@
 import type { SpaceItem } from '../property/spaceItems';
+import type { TestimonialDTO } from '@/backend/src/contracts/agent';
+import type { AgencyProfileDTO } from '@/backend/src/contracts/agency';
 import type { ParkingType } from '../property/typeAttributes';
 /**
  * @deprecated Import from '@/src/shared/types' instead for better code organization.
@@ -69,20 +71,8 @@ export interface Seller {
     agentId?: string;
 }
 
-export interface Testimonial {
-    quote: string;
-    clientName: string;
-    rating: number;
-    createdAt?: string;
-    userId?: {
-        _id: string;
-        id?: string;
-        name: string;
-        avatarUrl?: string;
-        avatarOptions?: string;
-        gender?: 'male' | 'female' | 'other';
-    };
-}
+/** A client's review of an agent, as the API sends it (its contract). */
+export type Testimonial = TestimonialDTO;
 
 export interface User {
     id: string;
@@ -107,7 +97,8 @@ export interface User {
     agencyId?: string | null; // Agency ID for agents; null right after leaving an agency
     licenseNumber?: string;
     licenseVerified?: boolean;
-    licenseVerificationDate?: Date;
+    /** ISO date, as the API sends it. */
+    licenseVerificationDate?: string;
     listingsCount?: number;
     totalListingsCreated?: number;
     testimonials?: Testimonial[];
@@ -234,66 +225,14 @@ export interface Agent extends User {
     scoreBreakdown?: { rating: number; sales: number; active: number; reviews: number };
 }
 
-export interface Agency {
-    _id: string;
-    /** Obfuscated id from the API's toJSON (most responses send both). */
-    id?: string;
-    slug?: string;
-    name: string;
-    description?: string;
-    logo?: string;
-    coverImage?: string;
-    email: string;
-    phone: string;
-    city?: string;
-    country?: string;
-    address?: string;
-    zipCode?: string;
-    lat?: number;
-    lng?: number;
-    website?: string;
-    totalProperties: number;
-    totalAgents: number;
-    yearsInBusiness?: number;
-    isFeatured: boolean;
-    featuredStartDate?: string;
-    featuredEndDate?: string;
-    adRotationOrder?: number;
-    specializations?: string[];
-    specialties?: string[];
-    certifications?: string[];
-    languages?: string[];
-    serviceAreas?: string[];
-    facebookUrl?: string;
-    instagramUrl?: string;
-    linkedinUrl?: string;
-    twitterUrl?: string;
+/** The agency's public profile (the API's contract) plus what only its own team is sent. */
+export interface Agency extends AgencyProfileDTO {
+    /** Not sent by the API (no such field): kept for older screens. */
     type?: 'standard' | 'luxury' | 'commercial' | 'boutique' | 'team';
-    businessHours?: {
-        monday?: string;
-        tuesday?: string;
-        wednesday?: string;
-        thursday?: string;
-        friday?: string;
-        saturday?: string;
-        sunday?: string;
-    };
     agents?: any[]; // Array of agent objects
     ownerId?: string | { _id: string; name: string; email: string; role?: string }; // Owner user ID (also the creator/admin) - can be populated
     admins?: string[]; // Array of admin user IDs
     invitationCode?: string; // Code required to join agency
-    logoPosition?: { x: number; y: number };
-    coverPosition?: { x: number; y: number };
-    createdAt?: string;
-    updatedAt?: string;
-    totalListings?: number;
-    salesStats?: {
-        salesLast12Months: number;
-        totalSales: number;
-        minPrice: number;
-        maxPrice: number;
-        averagePrice: number;
-    };
     subscription?: {
         status: 'active' | 'trial' | 'expired' | 'canceled';
         startDate?: string;
@@ -303,8 +242,6 @@ export interface Agency {
         autoRenew?: boolean;
         listingsLimit?: number;
     };
-    score?: number;
-    scoreBreakdown?: { listings: number; team: number; experience: number; featured: number };
 }
 
 /**

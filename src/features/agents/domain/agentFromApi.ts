@@ -2,32 +2,13 @@
  * Agents as the server sends them (the agent document with its user and
  * agency populated, or only their ids) turned into the `Agent` the screens read.
  */
-import { UserRole, type Agent, type AgentScoreBreakdown, type Testimonial } from '@/src/shared/types';
+import { UserRole, type Agent } from '@/src/shared/types';
+import type { AgentAgencyDTO, AgentDTO, AgentUserDTO } from '@/backend/src/contracts/agent';
 
-export interface RawAgentUser {
-  _id?: string; id?: string; name?: string; email?: string; phone?: string;
-  avatarUrl?: string; avatarOptions?: string | null; gender?: Agent['gender'];
-  city?: string; country?: string; address?: string;
-}
-
-export interface RawAgentAgency {
-  _id?: string; id?: string; logo?: string; coverGradient?: string; coverImage?: string; slug?: string;
-}
-
-export interface RawAgent {
-  _id?: string; id?: string;
-  userId?: RawAgentUser | string | null;
-  agencyId?: RawAgentAgency | string | null;
-  agencyName?: string; agentId?: string;
-  licenseNumber?: string; licenseCountry?: string; licenseVerified?: boolean; licenseVerificationDate?: Agent['licenseVerificationDate'];
-  licenseStatus?: Agent['licenseStatus'];
-  testimonials?: Testimonial[]; rating?: number; totalSalesValue?: number; totalSales?: number;
-  activeListings?: number; totalReviews?: number; bio?: string; specializations?: string[];
-  yearsOfExperience?: number; languages?: string[]; serviceAreas?: string[];
-  websiteUrl?: string; facebookUrl?: string; instagramUrl?: string; linkedinUrl?: string;
-  officeAddress?: string; officePhone?: string; lat?: number; lng?: number;
-  score?: number; scoreBreakdown?: AgentScoreBreakdown | null;
-}
+// The API's shapes, from its contract (shared with the API and the functions).
+export type RawAgentUser = AgentUserDTO;
+export type RawAgentAgency = AgentAgencyDTO;
+export type RawAgent = AgentDTO;
 
 const objectOf = <T extends object>(value: T | string | null | undefined): Partial<T> =>
   (value && typeof value === 'object' ? value : {});

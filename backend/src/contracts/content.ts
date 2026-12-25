@@ -4,6 +4,8 @@
  * Cloudflare functions (`functions/`). See contracts/README.md.
  */
 
+import type { Gender } from './common';
+
 /** Every category, in the order the filters show them. */
 export const ARTICLE_CATEGORIES = [
   'market', 'investment', 'regulation', 'development', 'tourism', 'guide', 'lifestyle',
@@ -24,7 +26,7 @@ export interface ArticleAuthorDTO {
   avatarUrl?: string;
   /** Their generated character, shown when there is no uploaded photo. */
   avatarOptions?: string;
-  gender?: 'male' | 'female' | 'other';
+  gender?: Gender;
 }
 
 /** An article in a list (`GET /api/articles`). */

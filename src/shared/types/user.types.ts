@@ -1,5 +1,7 @@
 // User domain types
 
+import type { TestimonialDTO } from '@/backend/src/contracts/agent';
+
 export enum UserRole {
   BUYER = 'buyer',
   PRIVATE_SELLER = 'private_seller',
@@ -8,20 +10,8 @@ export enum UserRole {
   SUPER_ADMIN = 'super_admin',
 }
 
-export interface Testimonial {
-  quote: string;
-  clientName: string;
-  rating: number;
-  createdAt?: string;
-  userId?: {
-    _id: string;
-    id?: string;
-    name: string;
-    avatarUrl?: string;
-    avatarOptions?: string;
-    gender?: 'male' | 'female' | 'other';
-  };
-}
+/** A client's review of an agent, as the API sends it (its contract). */
+export type Testimonial = TestimonialDTO;
 
 export type SubscriptionTier = 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer';
 export type SubscriptionStatus = 'active' | 'canceled' | 'expired' | 'trial';
@@ -127,7 +117,8 @@ export interface User {
   agencyId?: string;
   licenseNumber?: string;
   licenseVerified?: boolean;
-  licenseVerificationDate?: Date;
+  /** ISO date, as the API sends it. */
+  licenseVerificationDate?: string;
   listingsCount?: number;
   totalListingsCreated?: number;
   testimonials?: Testimonial[];

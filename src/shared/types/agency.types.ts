@@ -1,71 +1,23 @@
 // Agency domain types
 
 import { User, Testimonial } from './user.types';
+import type {
+  AgencyProfileDTO, AgencySalesStatsDTO, AgencyScoreBreakdownDTO, BusinessHoursDTO,
+} from '@/backend/src/contracts/agency';
+import type { AgentScoreBreakdownDTO } from '@/backend/src/contracts/agent';
 
+/** Not an API field (the API's agency has no type): kept for older screens. */
 export type AgencyType = 'standard' | 'luxury' | 'commercial' | 'boutique' | 'team';
 
-export interface BusinessHours {
-  monday?: string;
-  tuesday?: string;
-  wednesday?: string;
-  thursday?: string;
-  friday?: string;
-  saturday?: string;
-  sunday?: string;
-}
+// The API's shapes, from its contract (shared with the API and the functions).
+export type BusinessHours = BusinessHoursDTO;
+export type AgencySalesStats = AgencySalesStatsDTO;
+export type AgencyScoreBreakdown = AgencyScoreBreakdownDTO;
+export type AgentScoreBreakdown = AgentScoreBreakdownDTO;
 
-export interface AgencySalesStats {
-  salesLast12Months: number;
-  totalSales: number;
-  minPrice: number;
-  maxPrice: number;
-  averagePrice: number;
-}
-
-export interface AgencyScoreBreakdown {
-  listings: number;
-  team: number;
-  experience: number;
-  featured: number;
-}
-
-export interface Agency {
-  _id: string;
-  slug?: string;
-  name: string;
-  description?: string;
-  logo?: string;
-  coverImage?: string;
-  /** A banner gradient, by preset id or classes, used without a cover image. */
-  coverGradient?: string;
-  email: string;
-  phone: string;
-  city?: string;
-  country?: string;
-  address?: string;
-  zipCode?: string;
-  lat?: number;
-  lng?: number;
-  website?: string;
-  registrationNumber?: string; // Official business registration / tax ID
-  totalProperties: number;
-  totalAgents: number;
-  yearsInBusiness?: number;
-  isFeatured: boolean;
-  featuredStartDate?: string;
-  featuredEndDate?: string;
-  adRotationOrder?: number;
-  specializations?: string[];
-  specialties?: string[];
-  certifications?: string[];
-  languages?: string[];
-  serviceAreas?: string[];
-  facebookUrl?: string;
-  instagramUrl?: string;
-  linkedinUrl?: string;
-  twitterUrl?: string;
+/** The agency's public profile (the API's contract) plus what only its own team is sent. */
+export interface Agency extends AgencyProfileDTO {
   type?: AgencyType;
-  businessHours?: BusinessHours;
   agents?: Agent[];
   ownerId?: string | { _id: string; name: string; email: string; role?: string };
   admins?: string[];
@@ -84,19 +36,6 @@ export interface Agency {
     expired: number;
     canGenerateMore: boolean;
   };
-  createdAt?: string;
-  updatedAt?: string;
-  totalListings?: number;
-  salesStats?: AgencySalesStats;
-  score?: number;
-  scoreBreakdown?: AgencyScoreBreakdown;
-}
-
-export interface AgentScoreBreakdown {
-  rating: number;
-  sales: number;
-  active: number;
-  reviews: number;
 }
 
 export interface Agent extends User {

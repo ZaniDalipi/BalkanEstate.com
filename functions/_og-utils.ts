@@ -34,6 +34,8 @@ import { marketTranslator } from './_market-i18n';
 import { isCloudinaryPhotoUrl } from '../src/infrastructure/media/legacyCloudinary';
 import { parseMediaUrl, mediaFileUrl, MEDIA_MASTER_FILE } from '../backend/src/shared/media/mediaVariants';
 import type { ArticleAuthorDTO, ArticleDetailDTO } from '../backend/src/contracts/content';
+import type { AgentAgencyDTO, AgentDTO, AgentUserDTO } from '../backend/src/contracts/agent';
+import type { AgencyProfileDTO } from '../backend/src/contracts/agency';
 import {
   SITE_URL,
   SITE_NAME,
@@ -754,33 +756,16 @@ export async function handleArticleOgRequest(context: PagesContext, slug: string
 
 // ─── Agent profile ────────────────────────────────────────────────────────────
 
-export interface AgentData {
-  agentId?: string;
-  bio?: string;
-  specializations?: string[];
-  serviceAreas?: string[];
-  languages?: string[];
-  yearsOfExperience?: number;
-  rating?: number;
-  totalReviews?: number;
-  activeListings?: number;
-  totalSales?: number;
-  agencyName?: string;
+/** The parts of the API's agent (its contract) the page uses. */
+export type AgentData = Pick<AgentDTO,
+  'agentId' | 'bio' | 'specializations' | 'serviceAreas' | 'languages' | 'yearsOfExperience'
+  | 'rating' | 'totalReviews' | 'activeListings' | 'totalSales' | 'agencyName'
+> & {
   /** Populated by the API: the user account behind the agent profile. */
-  userId?: {
-    name?: string;
-    avatarUrl?: string;
-    city?: string;
-    country?: string;
-  };
+  userId?: Pick<AgentUserDTO, 'name' | 'avatarUrl' | 'city' | 'country'>;
   /** Populated by the API: the agency the agent belongs to. */
-  agencyId?: {
-    name?: string;
-    logo?: string;
-    coverImage?: string;
-    slug?: string;
-  };
-}
+  agencyId?: Pick<AgentAgencyDTO, 'name' | 'logo' | 'coverImage' | 'slug'>;
+};
 
 /**
  * The agent's own profile picture is what makes the shared link recognisable,
@@ -884,19 +869,11 @@ export async function handleAgentOgRequest(context: PagesContext, slug: string, 
 
 // ─── Agency profile ───────────────────────────────────────────────────────────
 
-export interface AgencyData {
-  name?: string;
-  slug?: string;
-  description?: string;
-  logo?: string;
-  coverImage?: string;
-  city?: string;
-  country?: string;
-  address?: string;
-  website?: string;
-  totalAgents?: number;
-  totalProperties?: number;
-}
+/** The parts of the API's agency profile (its contract) the page uses; any may be missing. */
+export type AgencyData = Partial<Pick<AgencyProfileDTO,
+  'name' | 'slug' | 'description' | 'logo' | 'coverImage' | 'city' | 'country' | 'address' | 'website'
+  | 'totalAgents' | 'totalProperties'
+>>;
 
 /**
  * The logo is an agency's profile picture and the thing people recognise in a
