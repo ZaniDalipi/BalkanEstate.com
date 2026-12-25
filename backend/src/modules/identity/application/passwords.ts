@@ -69,7 +69,7 @@ export const resetPassword = async (token: unknown, newPassword: unknown, req: R
 export const changePassword = async (user: IUser, currentPassword: unknown, newPassword: unknown, req: Request): Promise<void> => {
   if (!currentPassword || !newPassword) throw AppError.badRequest('MISSING_FIELDS', 'Current password and new password are required');
   if (!user.password) throw AppError.badRequest('NO_PASSWORD', 'You don\'t have a password set. Use the set password option first.');
-  await confirmPassword(user, currentPassword, req, 'Current password is incorrect');
+  await confirmPassword(user, currentPassword, req, { message: 'Current password is incorrect' });
   if (currentPassword === newPassword) throw AppError.badRequest('SAME_PASSWORD', 'New password must be different from current password', 'newPassword');
   user.password = checkNewPassword(newPassword, user);
   await user.save();

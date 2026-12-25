@@ -16,7 +16,7 @@ export interface ChangeConfirmation { confirmation: string; validForSeconds: num
 
 const confirmWithPassword = async (user: IUser, password: unknown, req: Request): Promise<void> => {
   if (!user.password) throw AppError.badRequest('NO_PASSWORD', 'This account has no password. Please use a code from your app.', 'password');
-  await confirmPassword(user, password, req).catch((error: unknown) => {
+  await confirmPassword(user, password, req, { kind: 'change.confirm' }).catch((error: unknown) => {
     // Not a 401: the website would take that for an ended session and send the password a second time.
     if (error instanceof AppError && error.code === 'INCORRECT_PASSWORD') throw AppError.badRequest('INCORRECT_PASSWORD', 'Incorrect password', 'password');
     throw error;
