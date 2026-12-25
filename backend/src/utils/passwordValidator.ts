@@ -16,6 +16,12 @@ interface PasswordValidationResult {
   strength: 'weak' | 'medium' | 'strong';
 }
 
+/**
+ * bcrypt reads 72 bytes and ignores the rest. A Greek or Cyrillic letter takes two bytes. Only new passwords
+ * are checked: an older, longer one goes on working.
+ */
+export const MAX_PASSWORD_BYTES = 72;
+
 // Common weak passwords to reject
 const COMMON_PASSWORDS = [
   'password', 'Password1', 'Password123', '12345678', 'qwerty',
@@ -35,9 +41,8 @@ export const validatePassword = (password: string): PasswordValidationResult => 
     errors.push('Password must be at least 8 characters long');
   }
 
-  // Check maximum length (prevent DoS via bcrypt)
-  if (password.length > 128) {
-    errors.push('Password must not exceed 128 characters');
+  if (Buffer.byteLength(password, 'utf8') > MAX_PASSWORD_BYTES) {
+    errors.push(`Password is too long: at most ${MAX_PASSWORD_BYTES} Latin letters and digits, or about half as many Greek or Cyrillic letters`);
   }
 
   // Check for uppercase letter

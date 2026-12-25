@@ -66,6 +66,12 @@ describe('validatePhone', () => {
 });
 
 describe('validatePassword', () => {
+  it('refuses more than the 72 bytes the server reads, counting Greek and Cyrillic letters twice', () => {
+    expect(validatePassword('Aa1' + 'm'.repeat(69)).isValid).toBe(true);
+    expect(validatePassword('Aa1' + 'm'.repeat(70))).toEqual({ isValid: false, error: 'Password is too long' });
+    expect(validatePassword('Aa1' + 'ж'.repeat(35))).toEqual({ isValid: false, error: 'Password is too long' });
+  });
+
   it('should reject empty password', () => {
     expect(validatePassword('')).toEqual({ isValid: false, error: 'Password is required' });
   });

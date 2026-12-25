@@ -6,6 +6,7 @@ import type { IListingSource } from '../models/ListingSource';
 import type { FetchOptions, PageCache, RawListing } from './listingAdapters/types';
 import { extractMappedFields, parsePriceAmount } from './listingNormalizerService';
 import { resolveLocation } from './listingAttributes/resolveLocation';
+import { generateSecureToken } from '../utils/secureRandom';
 
 export interface PreviewListing {
   rawId: string;
@@ -42,7 +43,7 @@ setInterval(() => {
 const createSession = (sourceId: string, items: PreviewListing[], raws: RawListing[]): string => {
   const rawMap: Record<string, RawListing> = {};
   for (const r of raws) rawMap[r.id] = r;
-  const previewId = `prev-${sourceId.slice(-6)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+  const previewId = `prev-${sourceId.slice(-6)}-${generateSecureToken(12)}`;
   sessions.set(previewId, { sourceId, items, rawMap, createdAt: Date.now() });
   return previewId;
 };

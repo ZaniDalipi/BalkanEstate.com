@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
@@ -148,6 +149,11 @@ const ResetPasswordPage: React.FC = () => {
             !requirements.hasNumber || !requirements.hasSpecialChar || !requirements.noSequential ||
             !requirements.notCommon) {
             setError(t('resetPassword.errors.requirementsFailed'));
+            return;
+        }
+
+        if (isPasswordTooLong(password)) {
+            setError(t('auth:validation.password.tooLong', 'Password is too long. Use at most 72 Latin letters, digits and signs, or about 36 Greek or Cyrillic letters.'));
             return;
         }
 

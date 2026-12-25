@@ -113,6 +113,12 @@ const DEFAULT_PASSWORD_REQUIREMENTS: PasswordRequirements = {
 };
 
 /**
+ * The server's hash reads 72 bytes and ignores the rest. A Latin letter is one
+ * byte, a Greek or Cyrillic one is two.
+ */
+export const isPasswordTooLong = (password: string): boolean => new TextEncoder().encode(password).length > 72;
+
+/**
  * Validate password strength
  */
 export function validatePassword(
@@ -129,7 +135,7 @@ export function validatePassword(
     return { isValid: false, error: `Password must be at least ${reqs.minLength} characters` };
   }
 
-  if (password.length > 128) {
+  if (isPasswordTooLong(password)) {
     return { isValid: false, error: 'Password is too long' };
   }
 

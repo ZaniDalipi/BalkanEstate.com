@@ -125,13 +125,9 @@ export function replaceVariables(template: string, variables: Record<string, str
   // the same pattern inside user-supplied values is left untouched.
   result = result.replace(/\{\{#if\s+\w+\}\}[\s\S]*?\{\{\/if\}\}/g, '');
 
-  for (const [key, value] of Object.entries(variables)) {
-    // Allow optional whitespace inside braces: {{ key }} or {{key}}
-    const regex = new RegExp(`\\{\\{\\s*${key}\\s*\\}\\}`, 'g');
-    // A function replacement inserts the value literally ($&, $` etc. are not expanded).
-    result = result.replace(regex, () => value ?? '');
-  }
-  return result;
+  // One pass: what a person typed may itself look like {{a placeholder}}, and is never filled in.
+  return result.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (placeholder: string, key: string) =>
+    Object.prototype.hasOwnProperty.call(variables, key) ? variables[key] ?? '' : placeholder);
 }
 
 /**
