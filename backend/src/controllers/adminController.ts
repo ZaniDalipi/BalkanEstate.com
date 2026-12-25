@@ -10,6 +10,7 @@ import { geocodeAddressWithRateLimit } from '../services/geocodingService';
 import { getWhitelistConfig } from '../middleware/adminAuth';
 import { adminLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
+import { disconnectUser } from '../infrastructure/realtime/rooms';
 import { emitPropertyUpdated } from '../sockets/propertySocket';
 import { migratePropertySchema } from '../utils/migratePropertySchema';
 import { getObjectIdParam } from '../utils/validateParams';
@@ -175,7 +176,7 @@ export const updateUserAdmin = async (req: Request, res: Response): Promise<void
       'name', 'phone', 'city', 'country',
       'status', 'isEmailVerified', 'licenseVerified',
       'licenseNumber', 'bio', 'languages', 'specializations',
-      'serviceAreas', 'avatarUrl avatarOptions gender', 'avatarOptions',
+      'serviceAreas', 'avatarOptions',
       'agencyName',
     ];
 
@@ -337,6 +338,7 @@ export const deleteUser = async (req: Request, res: Response): Promise<void> => 
     await archiveDeletedListings(listings, adminActor(req));
     await Property.deleteMany({ sellerId: id });
     await user.deleteOne();
+    disconnectUser(id);
 
     // The user and their listings are gone: remove the listings' media and the
     // user's personal files. Best-effort — logged, never blocks the delete.

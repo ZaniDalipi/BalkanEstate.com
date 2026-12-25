@@ -465,12 +465,13 @@ export const changePassword = async (currentPassword: string, newPassword: strin
   return response;
 };
 
-export const changeEmail = async (newEmail: string): Promise<{ message: string; requiresVerification: boolean }> => {
+/** `password`: the account's current one; accounts that sign in with Google or Apple have none. */
+export const changeEmail = async (newEmail: string, password?: string): Promise<{ message: string; requiresVerification: boolean }> => {
   const response = await secureAuthRequest<{ message: string; requiresVerification: boolean }>('/auth/change-email', {
     method: 'POST',
     requiresAuth: true,
-    body: { newEmail },
-    sensitiveFields: ['newEmail'],
+    body: { newEmail, ...(password ? { password } : {}) },
+    sensitiveFields: password ? ['newEmail', 'password'] : ['newEmail'],
   });
 
   // Email change logs out the user, so remove local tokens

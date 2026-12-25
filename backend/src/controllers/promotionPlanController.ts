@@ -1,3 +1,4 @@
+import { pickFields } from '../shared/validation';
 import { Request, Response } from 'express';
 import PromotionPlan from '../models/PromotionPlan';
 import { promotionLogger } from '../utils/logger';
@@ -50,6 +51,13 @@ export const getAdminPromotionPlans = async (req: Request, res: Response) => {
   }
 };
 
+/** The fields staff may set on a promotion plan. */
+const PLAN_FIELDS = [
+  'category', 'tier', 'name', 'description', 'icon', 'pricing', 'isAddOn', 'features', 'visibilityMultiplier',
+  'displayOrder', 'badge', 'badgeColor', 'highlighted', 'cardStyle', 'isSpecialOffer', 'availableFrom', 'availableTo',
+  'originalPriceMultiplier', 'offerLabel', 'isActive', 'isVisible',
+] as const;
+
 // Create a new promotion plan (admin only)
 export const createPromotionPlan = async (req: Request, res: Response) => {
   try {
@@ -63,7 +71,7 @@ export const createPromotionPlan = async (req: Request, res: Response) => {
       }
     }
 
-    const plan = new PromotionPlan(req.body);
+    const plan = new PromotionPlan(pickFields(req.body, PLAN_FIELDS));
     await plan.save();
 
     // Invalidate promotion plans cache so changes appear immediately
@@ -95,7 +103,7 @@ export const updatePromotionPlan = async (req: Request, res: Response): Promise<
 
     const plan = await PromotionPlan.findByIdAndUpdate(
       id,
-      { $set: req.body },
+      { $set: pickFields(req.body, PLAN_FIELDS) },
       { new: true, runValidators: true }
     );
 

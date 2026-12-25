@@ -10,6 +10,13 @@ import PromotionCoupon from '../models/PromotionCoupon';
 import { getObjectIdParam } from '../utils/validateParams';
 import { agencyLogger } from '../utils/logger';
 import { archiveDeletedListings } from '../services/listingArchiveService';
+import { agencyRoleOf, isManager, workScope } from '../modules/agencyAccess';
+
+/** Whose listings and leads this request may touch: managers the whole team's, members their own. */
+const ownWork = (req: Request): string[] => workScope(req.agency as IAgency, req.user?._id);
+const mayManage = (req: Request): boolean => isManager(agencyRoleOf(req.agency as IAgency, req.user?._id));
+
+const PROPERTY_SORTS = ['createdAt', 'updatedAt', 'price', 'views', 'saves', 'inquiries', 'title', 'status'] as const;
 
 /**
  * Parse pagination query params with defaults and clamping.
@@ -49,7 +56,7 @@ export const getOverview = async (
 ): Promise<void> => {
   try {
     const agency = req.agency as IAgency;
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Start of current month for "this month" queries
     const now = new Date();
@@ -170,6 +177,8 @@ export const getOverview = async (
     res.status(200).json({
       activeListings: activeListingsCount,
       totalAgents: agency.agents.length,
+      // Money, exports and handing out leads are for the owner and admins; the page hides them for others.
+      canManage: mayManage(req),
       inquiriesThisMonth,
       totalPropertyViews: views,
       totalViews: views,
@@ -270,7 +279,7 @@ export const getAgents = async (
         listingsCount: agent.listingsCount || 0,
         joinedAt: agentDetail?.joinedAt,
         isActive: agentDetail?.isActive ?? true,
-        couponCode: agentDetail?.couponCode,
+        couponCode: mayManage(req) ? agentDetail?.couponCode : undefined,
         avgResponseTime: formatResponseTime(responseTimeMap.get(String(agent._id))),
       };
     });
@@ -309,7 +318,7 @@ export const getAgentPerformance = async (
     const isAgencyAgent = agency.agents.some(
       (id) => String(id) === agentId
     );
-    if (!isAgencyAgent) {
+    if (!isAgencyAgent || !ownWork(req).includes(agentId)) {
       res.status(404).json({ message: 'Agent not found in this agency' });
       return;
     }
@@ -409,11 +418,10 @@ export const getProperties = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { page, limit, skip } = parsePagination(req.query);
     const { status, listingType, agentId, sortBy = 'createdAt', order = 'desc' } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     const filter: any = {
       sellerId: { $in: agentUserIds },
@@ -430,16 +438,13 @@ export const getProperties = async (
 
     if (agentId && typeof agentId === 'string') {
       // Verify the filtered agent belongs to this agency
-      const isAgencyAgent = agency.agents.some(
-        (id) => String(id) === agentId
-      );
-      if (isAgencyAgent) {
+      if (ownWork(req).includes(agentId)) {
         filter.sellerId = new mongoose.Types.ObjectId(agentId);
       }
     }
 
     const sortOrder = order === 'asc' ? 1 : -1;
-    const sortField = typeof sortBy === 'string' ? sortBy : 'createdAt';
+    const sortField = PROPERTY_SORTS.find((field) => field === sortBy) ?? 'createdAt';
 
     const [properties, total] = await Promise.all([
       Property.find(filter)
@@ -502,7 +507,7 @@ export const bulkPropertyAction = async (
       return;
     }
 
-    const agentUserIds = agency.agents.map((id) => String(id));
+    const agentUserIds = ownWork(req);
 
     // Validate all property IDs are valid ObjectIds
     const validPropertyIds = propertyIds.filter(
@@ -588,11 +593,10 @@ export const getInquiries = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { page, limit, skip } = parsePagination(req.query);
     const { status, type, agentId } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     const filter: any = {
       recipientId: { $in: agentUserIds },
@@ -607,10 +611,7 @@ export const getInquiries = async (
     }
 
     if (agentId && typeof agentId === 'string') {
-      const isAgencyAgent = agency.agents.some(
-        (id) => String(id) === agentId
-      );
-      if (isAgencyAgent) {
+      if (ownWork(req).includes(agentId)) {
         filter.recipientId = new mongoose.Types.ObjectId(agentId);
       }
     }
@@ -741,10 +742,9 @@ export const getAnalytics = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { period = '30d' } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Calculate date range based on period
     const now = new Date();
@@ -978,7 +978,7 @@ export const exportAnalytics = async (
     const agency = req.agency as IAgency;
     const { period = '30d' } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     const now = new Date();
     let startDate: Date;
@@ -1021,7 +1021,7 @@ export const exportAnalytics = async (
 
     // Per-agent summary
     const agentSummary = await Promise.all(
-      agency.agents.map(async (agentUserId) => {
+      ownWork(req).map(async (agentUserId) => {
         const agentObjId = new mongoose.Types.ObjectId(String(agentUserId));
         const agent = await User.findById(agentObjId).select('name email').lean();
 
@@ -1071,7 +1071,7 @@ export const getFinancial = async (
 ): Promise<void> => {
   try {
     const agency = req.agency as IAgency;
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Revenue from sold and rented properties
     const [soldRevenue, rentedRevenue, promotedCount] = await Promise.all([
@@ -1233,10 +1233,9 @@ export const getTeamFeed = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { page, limit, skip } = parsePagination(req.query);
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Fetch agency-related notifications for all team members
     const agencyNotificationTypes = [

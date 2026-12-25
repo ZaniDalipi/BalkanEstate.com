@@ -32,6 +32,7 @@ export const getAgencyOverview = async (agencyId: string): Promise<OverviewData>
   });
 
   return {
+    canManage: raw.canManage === true,
     activeListings: (raw.activeListings as number) ?? 0,
     totalAgents: (raw.totalAgents as number) ?? 0,
     inquiriesThisMonth: (raw.inquiriesThisMonth as number) ?? 0,

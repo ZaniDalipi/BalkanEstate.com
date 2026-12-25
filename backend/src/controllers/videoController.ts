@@ -4,6 +4,7 @@ import User, { IUser } from '../models/User';
 import { generatePropertyVideo, VideoGenerationOptions } from '../services/videoGenerationService';
 import { videoLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
+import { followTikTok, isTikTokShortLink, tiktokUrl } from '../utils/tiktokLink';
 
 const VIDEO_FORMATS = ['vertical', 'horizontal', 'square'] as const;
 const VIDEO_QUALITIES = ['standard', 'mobile'] as const;
@@ -165,22 +166,11 @@ export const generateVideo = async (req: Request, res: Response): Promise<void> 
  */
 export const resolveTikTokShortLink = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { url } = req.body;
+    // People paste it with or without the protocol, and phones still share http links.
+    const pasted = typeof req.body?.url === 'string' ? req.body.url.trim() : '';
+    const url = tiktokUrl(`https://${pasted.replace(/^https?:\/\//i, '')}`);
 
-    if (!url || typeof url !== 'string') {
-      res.status(400).json({ message: 'Missing or invalid URL parameter' });
-      return;
-    }
-
-    // Validate that it's a TikTok short link
-    const shortLinkPatterns = [
-      /v[mt]\.tiktok\.com\/([^\s/?#]+)/i, // vm.tiktok.com or vt.tiktok.com
-      /tiktok\.com\/t\/([^\s/?#]+)/i, // tiktok.com/t/CODE
-    ];
-
-    const isShortLink = shortLinkPatterns.some(pattern => pattern.test(url));
-
-    if (!isShortLink) {
+    if (!url || !isTikTokShortLink(url)) {
       res.status(400).json({ message: 'Invalid TikTok short link format' });
       return;
     }
@@ -190,8 +180,7 @@ export const resolveTikTokShortLink = async (req: Request, res: Response): Promi
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
 
-      const response = await fetch(url, {
-        redirect: 'follow',
+      const response = await followTikTok(url, {
         signal: controller.signal,
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -211,11 +200,11 @@ export const resolveTikTokShortLink = async (req: Request, res: Response): Promi
 
       clearTimeout(timeoutId);
 
-      if (!response.ok && response.status !== 200) {
-        videoLogger.warn(`TikTok returned status ${response.status} for ${url}`);
+      if (response && response.status !== 200) {
+        videoLogger.warn(`TikTok returned status ${response.status} for a short link`);
       }
 
-      const finalUrl = response.url;
+      const finalUrl = response?.url ?? '';
 
       // Extract video ID and username from the full URL
       // Expected format: https://www.tiktok.com/@username/video/123456789

@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 import User, { IUser } from '../models/User';
+import { recordSecurityEvent } from '../infrastructure/audit/securityEvents';
+import { endAllSessions } from '../modules/identity/application/sessions';
 import { activityLogger } from './activityLogger';
 import { notifyAdmins } from './adminNotificationService';
 import {
@@ -45,6 +47,11 @@ export async function changeUserRole(actor: IUser, targetId: string, newRole: un
   if (!updated) {
     return { ok: false, status: 409, code: 'SAME_ROLE', message: 'The role changed meanwhile; reload and try again.' };
   }
+
+  // Whoever loses an admin role is signed out everywhere, open sockets included.
+  // Others keep their session: the role is read from the account on every request.
+  if (isAdminRole(previousRole)) await endAllSessions(String(updated._id), 'role_changed');
+  recordSecurityEvent({ type: 'admin.role_changed', userId: String(actor._id), details: { target: String(updated._id), from: previousRole, to: decision.newRole } });
 
   activityLogger
     .logAdminAction(String(actor._id), actor.email, 'role_changed', String(updated._id), { from: previousRole, to: decision.newRole })

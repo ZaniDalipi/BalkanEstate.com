@@ -69,7 +69,8 @@ export const ENV_VARIABLES: readonly EnvVariable[] = [
     { name: 'APPLE_PRIVATE_KEY_PATH', purpose: 'Sign in with Apple: path of the key file.', secret: true },
   ]),
   ...group('Admin access', [
-    { name: 'ADMIN_ALLOWED_IPS', purpose: 'Addresses the admin API accepts, comma separated. Empty = any address.' },
+    { name: 'ADMIN_IP_CHECK', purpose: '"true" lets only ADMIN_ALLOWED_IPS reach the admin API. Fill that list first.' },
+    { name: 'ADMIN_ALLOWED_IPS', purpose: 'Addresses and ranges for ADMIN_IP_CHECK, comma separated.' },
     { name: 'ADMIN_ALLOWED_DOMAINS', purpose: 'Shown in the admin panel only; a Host header proves nothing, so it grants no access.' },
     { name: 'DISABLE_ADMIN_VPN_CHECK', purpose: 'Skips the address check outside production.' },
     { name: 'ADMIN_NOTIFICATIONS', purpose: 'Turns admin alert emails on or off.' },

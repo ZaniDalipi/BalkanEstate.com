@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   createAgentRequest,
   getAllAgentRequests,
@@ -17,8 +18,8 @@ router.post('/', createAgentRequest);
 router.get('/agent/:agentId', protect, getAgentRequests);
 
 // Admin routes
-router.get('/stats', protect, getAgentRequestStats);
-router.get('/', protect, getAllAgentRequests);
-router.patch('/:id/status', protect, updateAgentRequestStatus);
+router.get('/stats', protect, requirePermission('inquiries.read'), getAgentRequestStats);
+router.get('/', protect, requirePermission('inquiries.read'), getAllAgentRequests);
+router.patch('/:id/status', protect, requirePermission('inquiries.manage'), updateAgentRequestStatus);
 
 export default router;

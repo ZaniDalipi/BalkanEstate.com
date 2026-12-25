@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAgencyInquiries, useAgencyAgents, useAssignInquiry } from '../../hooks';
+import { useAgencyInquiries, useAgencyAgents, useAgencyOverview, useAssignInquiry } from '../../hooks';
 import type { InquiryFilters } from '../../types';
 import InquiryTable from './InquiryTable';
 import InquiryFiltersBar from './InquiryFilters';
@@ -17,6 +17,7 @@ const LeadsInquiriesSection: React.FC<LeadsInquiriesSectionProps> = ({ agencyId 
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const { inquiries, total, isLoading } = useAgencyInquiries(agencyId, filters);
+  const { overview } = useAgencyOverview(agencyId);
   const { agents } = useAgencyAgents(agencyId);
   const { assignInquiry, isLoading: isAssigning } = useAssignInquiry(agencyId);
 
@@ -60,6 +61,7 @@ const LeadsInquiriesSection: React.FC<LeadsInquiriesSectionProps> = ({ agencyId 
         inquiries={inquiries}
         isLoading={isLoading || isAssigning}
         agents={agentOptions}
+        canAssign={!!overview?.canManage}
         onAssign={handleAssign}
         total={total}
         page={filters.page ?? 1}

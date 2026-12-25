@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   createDiscountCode,
   generateDiscountCodes,
@@ -22,11 +23,11 @@ router.post('/validate', couponValidationRateLimiterIP, decryptPayload, validate
 router.post('/redeem', protect, redeemDiscountCode);
 
 // Admin routes (authentication required)
-router.post('/', protect, createDiscountCode);
-router.post('/generate', protect, generateDiscountCodes);
-router.get('/', protect, getAllDiscountCodes);
-router.patch('/:id/deactivate', protect, deactivateDiscountCode);
-router.patch('/:id/mark-sent', protect, markDiscountCodeSent);
-router.delete('/:id', protect, deleteDiscountCode);
+router.post('/', protect, requirePermission('promotions.manage'), createDiscountCode);
+router.post('/generate', protect, requirePermission('promotions.manage'), generateDiscountCodes);
+router.get('/', protect, requirePermission('promotions.read'), getAllDiscountCodes);
+router.patch('/:id/deactivate', protect, requirePermission('promotions.manage'), deactivateDiscountCode);
+router.patch('/:id/mark-sent', protect, requirePermission('promotions.manage'), markDiscountCodeSent);
+router.delete('/:id', protect, requirePermission('promotions.manage'), deleteDiscountCode);
 
 export default router;

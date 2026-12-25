@@ -1,5 +1,6 @@
+import { pickFields } from '../shared/validation';
 import { Request, Response } from 'express';
-import ListingSource from '../models/ListingSource';
+import ListingSource, { type ListingAdapterType } from '../models/ListingSource';
 import Property from '../models/Property';
 import { runSource } from '../services/listingIngestService';
 import { previewSource, getPreviewSession, deletePreviewSession } from '../services/listingPreviewService';
@@ -22,12 +23,15 @@ export const get = async (req: Request, res: Response): Promise<void> => {
   res.json({ source });
 };
 
+/** What staff set themselves; run results and counters belong to the importer. */
+const SOURCE_FIELDS = ['name', 'slug', 'baseUrl', 'enabled', 'adapterType', 'adapterConfig', 'fieldMap', 'schedule', 'rateLimitRpm', 'userId', 'acceptedTermsAt'] as const;
+
 /** POST /api/admin/listing-sources */
 export const create = async (req: Request, res: Response): Promise<void> => {
   const adapterConfig = feedConfigOrRespond(res, req.body?.adapterType, req.body?.adapterConfig);
   if (!adapterConfig) return;
   try {
-    const source = await ListingSource.create({ ...req.body, adapterConfig });
+    const source = await ListingSource.create({ ...pickFields(req.body, SOURCE_FIELDS), adapterConfig });
     res.status(201).json({ source });
   } catch (err) {
     res.status(400).json({ message: (err as Error).message });
@@ -36,14 +40,14 @@ export const create = async (req: Request, res: Response): Promise<void> => {
 
 /** PUT /api/admin/listing-sources/:id */
 export const update = async (req: Request, res: Response): Promise<void> => {
-  const body = { ...(req.body ?? {}) };
+  const body = pickFields(req.body, SOURCE_FIELDS);
   if (body.adapterConfig !== undefined || body.adapterType !== undefined) {
     const existing = await ListingSource.findById(req.params.id).select('adapterType adapterConfig').lean();
     if (!existing) {
       res.status(404).json({ message: 'ListingSource not found' });
       return;
     }
-    const checked = feedConfigOrRespond(res, body.adapterType ?? existing.adapterType, body.adapterConfig ?? existing.adapterConfig);
+    const checked = feedConfigOrRespond(res, (body.adapterType ?? existing.adapterType) as ListingAdapterType, body.adapterConfig ?? existing.adapterConfig);
     if (!checked) return;
     body.adapterConfig = checked;
   }

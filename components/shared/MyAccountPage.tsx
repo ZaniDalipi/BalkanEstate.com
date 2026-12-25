@@ -21,6 +21,7 @@ import DefaultAvatar from './DefaultAvatar';
 import AvatarCustomizer, { type AvatarOptions, parseAvatarOptions, getDefaultAvatarOptions } from './AvatarCustomizer';
 import AgentLicenseModal from './AgentLicenseModal';
 import AgencyManagementSection from './AgencyManagementSection';
+import { ConfirmPasswordField } from '../../src/components/ConfirmPasswordField';
 import { switchRole, joinAgencyByInvitationCode, getAgencies, updateAgentProfile, changeEmail, getLoginHistory, changePassword, setPasswordForSocialUser } from '../../services/apiService';
 import { submitLicense, getLicenseFormatHint } from '../../src/features/credentials/api/licenseApi';
 import Footer from './Footer';
@@ -1278,11 +1279,20 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
         }));
     };
 
+    // The address is how the account is recovered, so changing it takes the password.
+    const needsPasswordForEmail = user.hasPassword === true;
+    const [emailPassword, setEmailPassword] = useState('');
+    const [emailPasswordError, setEmailPasswordError] = useState<string | null>(null);
+
     const handleSaveChanges = async (e: React.FormEvent) => {
         e.preventDefault();
 
         // If email has changed, confirm and handle separately
         if (formData.email !== user.email) {
+            if (needsPasswordForEmail && !emailPassword) {
+                setEmailPasswordError(t('security.enterPasswordToConfirm', 'Enter your password to confirm'));
+                return;
+            }
             const confirmed = await confirm({
                 title: t('profile.emailChangeTitle', 'Change Email Address?'),
                 message: t('profile.emailChangeConfirm', 'Changing your email to "{{email}}" will require you to verify the new address. You will be logged out and need to verify before logging back in.').replace('{{email}}', formData.email),
@@ -1293,12 +1303,14 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
 
             setIsSaving(true);
             try {
-                await changeEmail(formData.email);
+                await changeEmail(formData.email, emailPassword || undefined);
                 // Logout the user after successful email change
                 onLogout();
                 return;
             } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to change email');
+                const reason = err instanceof Error ? err.message : 'Failed to change email';
+                if (needsPasswordForEmail) setEmailPasswordError(reason);
+                else setError(reason);
                 setIsSaving(false);
                 return;
             }
@@ -1732,6 +1744,14 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
                         <p className="mt-1 text-xs text-amber-600 font-medium">
                             {t('profile.emailChangeWarning', 'Changing your email will require re-verification and you will be logged out.')}
                         </p>
+                    )}
+                    {formData.email !== user.email && needsPasswordForEmail && (
+                        <ConfirmPasswordField
+                            id="emailChangePassword"
+                            value={emailPassword}
+                            onChange={(value) => { setEmailPassword(value); setEmailPasswordError(null); }}
+                            error={emailPasswordError}
+                        />
                     )}
                 </div>
                 <div className="md:col-span-2">

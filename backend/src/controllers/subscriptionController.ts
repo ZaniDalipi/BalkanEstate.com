@@ -711,7 +711,8 @@ export const verifySubscription = async (req: Request, res: Response): Promise<v
 export const activateTestProSubscription = async (req: Request, res: Response): Promise<void> => {
   try {
     // Only allow in development mode
-    if (process.env.NODE_ENV === 'production') {
+    // Named environments only: a server where NODE_ENV was forgotten must not hand out free plans.
+    if (process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') {
       res.status(403).json({ message: 'This endpoint is only available in development mode' });
       return;
     }

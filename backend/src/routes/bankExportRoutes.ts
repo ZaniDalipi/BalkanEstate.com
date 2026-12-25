@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   createExport,
   getExports,
@@ -11,6 +12,7 @@ const router = express.Router();
 
 // All routes require authentication (admin check is done in controller)
 router.use(protect);
+router.use(requirePermission('data.export'));
 
 router.post('/', createExport);
 router.get('/', getExports);

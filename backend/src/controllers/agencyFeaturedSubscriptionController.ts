@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { agencyRoleOf, isManager } from '../modules/agencyAccess';
 import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
 import Agency from '../models/Agency';
 import PromotionCoupon from '../models/PromotionCoupon';
@@ -226,17 +227,20 @@ export const getFeaturedSubscription = async (req: Request, res: Response): Prom
     if (!agencyId) return;
 
     // Fetch both subscription and agency data in parallel for optimal performance
-    const [subscription, agency] = await Promise.all([
+    const [stored, agency] = await Promise.all([
       AgencyFeaturedSubscription.findOne({
         agencyId,
       })
         .sort({ createdAt: -1 })
-        .select('-__v') // Exclude version key for lighter payload
+        .select('-__v -externalSubscriptionId -externalCustomerId -metadata -notes')
         .lean(), // Use lean() for faster query as we don't need Mongoose document methods
       Agency.findById(agencyId)
-        .select('isFeatured featuredStartDate featuredEndDate')
+        .select('isFeatured featuredStartDate featuredEndDate ownerId admins agents')
         .lean()
     ]);
+    // Anybody may ask whether an agency is featured; how it was paid is for the people who run it.
+    const runsAgency = !!agency && isManager(agencyRoleOf(agency, req.user?._id));
+    const subscription = stored && { ...stored, ...(runsAgency ? {} : { userId: undefined, appliedCouponCode: undefined, appliedCouponId: undefined }) };
 
     if (!subscription) {
       // No subscription found, but return agency featured status

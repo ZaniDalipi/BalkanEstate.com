@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../shared/authorization';
 import {
   getFeaturedCitiesController,
   getCitiesByCountryController,
@@ -34,11 +35,11 @@ router.get('/economic/:country', getEconomicIndicatorsController);
 router.get('/geodata/:city/:country', getCityGeoDataController);
 
 // Admin routes
-router.get('/market-digest/preview', protect, previewCityMarketDigestController);
-router.post('/market-digest/run', protect, runCityMarketDigestController);
-router.post('/update-market-data', protect, triggerMarketDataUpdateController);
-router.post('/refresh-images', protect, refreshCityImagesController);
-router.post('/seed-images', protect, seedCityImagesController);
-router.post('/suburbs/:city/:country/refresh', protect, refreshSuburbDataController);
+router.get('/market-digest/preview', protect, requirePermission('market.read'), previewCityMarketDigestController);
+router.post('/market-digest/run', protect, requirePermission('market.manage'), runCityMarketDigestController);
+router.post('/update-market-data', protect, requirePermission('market.manage'), triggerMarketDataUpdateController);
+router.post('/refresh-images', protect, requirePermission('market.manage'), refreshCityImagesController);
+router.post('/seed-images', protect, requirePermission('market.manage'), seedCityImagesController);
+router.post('/suburbs/:city/:country/refresh', protect, requirePermission('market.manage'), refreshSuburbDataController);
 
 export default router;

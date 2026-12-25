@@ -109,11 +109,11 @@ const AgencyDashboardSidebar: React.FC<AgencyDashboardSidebarProps> = ({
           label: t('agencyDashboard:sidebar.analytics', 'Analytics'),
           icon: <SoftIcon name="trendUp" className="w-6 h-6" />,
         },
-        {
-          id: 'financial',
+        ...(overview?.canManage ? [{
+          id: 'financial' as const,
           label: t('agencyDashboard:sidebar.financial', 'Financial'),
           icon: <SoftIcon name="cash" className="w-6 h-6" />,
-        },
+        }] : []),
       ],
     },
     {

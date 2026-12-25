@@ -9,7 +9,7 @@ import {
   seedPromotionPlans,
 } from '../controllers/promotionPlanController';
 import { protect } from '../middleware/auth';
-import { checkAdminRole } from '../middleware/adminAuth';
+import { requirePermission } from '../shared/authorization';
 
 const router = express.Router();
 
@@ -17,11 +17,11 @@ const router = express.Router();
 router.get('/', getPromotionPlans);
 
 // Admin routes
-router.get('/admin', protect, checkAdminRole, getAdminPromotionPlans);
-router.post('/', protect, checkAdminRole, createPromotionPlan);
-router.put('/:id', protect, checkAdminRole, updatePromotionPlan);
-router.delete('/:id', protect, checkAdminRole, deletePromotionPlan);
-router.post('/:id/toggle-status', protect, checkAdminRole, togglePromotionPlanStatus);
-router.post('/seed', protect, checkAdminRole, seedPromotionPlans);
+router.get('/admin', protect, requirePermission('promotions.read'), getAdminPromotionPlans);
+router.post('/', protect, requirePermission('promotions.manage'), createPromotionPlan);
+router.put('/:id', protect, requirePermission('promotions.manage'), updatePromotionPlan);
+router.delete('/:id', protect, requirePermission('promotions.manage'), deletePromotionPlan);
+router.post('/:id/toggle-status', protect, requirePermission('promotions.manage'), togglePromotionPlanStatus);
+router.post('/seed', protect, requirePermission('promotions.manage'), seedPromotionPlans);
 
 export default router;

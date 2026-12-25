@@ -2,6 +2,7 @@ import MediaAsset from '../models/MediaAsset';
 import { presignedMasterUrl, storedUrlFor } from './media/r2MediaStore';
 import { getR2Config } from '../config/r2';
 import FileRecord, { IFileRecord } from '../models/FileRecord';
+import { isAdminRole } from '../utils/roleChangePolicy';
 import { mediaLogger } from '../utils/logger';
 
 /**
@@ -101,7 +102,7 @@ export const checkFileAccess = async (
   }
 
   // Admins can access any file
-  if (userRole === 'admin') {
+  if (isAdminRole(userRole)) {
     return record;
   }
 
@@ -222,7 +223,7 @@ export const batchGetSignedUrls = async (
 
   for (const record of records) {
     const isOwner = record.userId.toString() === userId;
-    const isAdmin = userRole === 'admin';
+    const isAdmin = isAdminRole(userRole);
 
     if (isOwner || isAdmin) {
       signedUrls[record.publicId] = await generateSignedUrl(record.publicId, record.url);

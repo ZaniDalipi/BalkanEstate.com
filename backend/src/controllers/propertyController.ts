@@ -27,6 +27,7 @@ import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../config/subscriptionConstan
 import ArchivedListing from '../models/ArchivedListing';
 import { notifyAdmins } from '../services/adminNotificationService';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../services/listingArchiveService';
+import { sameId } from '../shared/authorization';
 import { sanitizeProperty } from '../utils/responseSanitizer';
 import {
   emitPropertyCreated,
@@ -232,7 +233,7 @@ export const getProperty = async (
         if (agency) seller.agencyLogo = agency.logo;
       }
 
-      res.json({ property: sanitizeProperty(enrichedProperty, 'detail') });
+      res.json({ property: sanitizeProperty(enrichedProperty, 'detail', { forOwner: sameId(seller?._id, (req.user as IUser | undefined)?._id) }) });
       return;
     }
 
@@ -262,7 +263,7 @@ export const getProperty = async (
     }
 
     // Sanitize: detail context keeps phone for "Call Seller" button, strips email/license
-    res.json({ property: sanitizeProperty(enrichedProperty, 'detail') });
+    res.json({ property: sanitizeProperty(enrichedProperty, 'detail', { forOwner: sameId(seller?._id, (req.user as IUser | undefined)?._id) }) });
   } catch (error: any) {
     propertyLogger.error('Get property error:', error);
     res.status(500).json({ message: 'Error fetching property' });

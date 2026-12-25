@@ -2,4 +2,4 @@
 export { allow, deny, denyHidden, enforce, type Decision } from './decision';
 export { PERMISSIONS, hasPermission, toActor, type Actor, type Permission } from './permissions';
 export { childOf, idOf, isOneOf, ownerOnly, sameId } from './ownership';
-export { requirePermission } from './requirePermission';
+export { refuse, requirePermission } from './requirePermission';

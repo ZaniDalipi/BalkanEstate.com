@@ -75,7 +75,12 @@ export function validateRedirectUrl(url: string, fallbackUrl?: string): string {
  * Build a safe redirect URL from the configured FRONTEND_URL and a path.
  * Ensures the resulting URL always points to the trusted frontend domain.
  */
-export function buildFrontendRedirectUrl(path: string, queryParams?: Record<string, string>): string {
+export function buildFrontendRedirectUrl(
+  path: string,
+  queryParams?: Record<string, string>,
+  /** Goes behind the `#`: a browser never sends that part to a server, a log or another site. */
+  fragment?: Record<string, string>,
+): string {
   const baseUrl = getFrontendUrl();
 
   // Ensure path starts with /
@@ -88,6 +93,8 @@ export function buildFrontendRedirectUrl(path: string, queryParams?: Record<stri
       url.searchParams.set(key, value);
     }
   }
+
+  if (fragment) url.hash = new URLSearchParams(fragment).toString();
 
   return url.toString();
 }

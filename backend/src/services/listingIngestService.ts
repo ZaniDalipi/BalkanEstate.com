@@ -10,6 +10,7 @@ import {
   emitPropertyCreated,
   emitPropertyUpdated,
   emitListingIngestProgress,
+  type ListingIngestProgress,
 } from '../sockets/propertySocket';
 import { cronLogger } from '../utils/logger';
 import type { RawListing } from './listingAdapters/types';
@@ -55,7 +56,7 @@ interface RunOptions {
   signal?: AbortSignal;
 }
 
-export type IngestProgress = Parameters<typeof emitListingIngestProgress>[1];
+export type IngestProgress = ListingIngestProgress;
 
 const log = cronLogger;
 
@@ -180,7 +181,7 @@ export const runSource = async (
   // Progress goes to the socket and, when the caller watches the run (a
   // background job the page polls), to the caller too.
   const report = (progress: IngestProgress): void => {
-    emitListingIngestProgress(String(source._id), progress);
+    emitListingIngestProgress(String(source._id), progress, source.userId);
     options.onProgress?.(progress);
   };
   const reviewMode = Boolean(source.userId);

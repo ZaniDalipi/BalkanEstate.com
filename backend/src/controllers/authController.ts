@@ -3,7 +3,6 @@ import mongoose from 'mongoose';
 import User from '../models/User';
 import Agent from '../models/Agent';
 import Agency from '../models/Agency';
-// generateToken moved to refreshTokenService - using generateTokenPair instead
 import {
   IUser,
   IEmailPreferences,
@@ -11,73 +10,31 @@ import {
   OPTIONAL_EMAIL_PREFERENCE_KEYS,
   OptionalEmailPreferenceKey,
 } from '../models/User';
-import crypto from 'crypto';
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../services/mediaService';
 import { validatePassword, passwordContainsUserInfo } from '../utils/passwordValidator';
 import { sendVerificationEmail } from '../services/emailVerificationService';
-import { generateTokenPair } from '../services/refreshTokenService';
-import { loginRateLimiterAccount, resetLoginRateLimit } from '../middleware/rateLimiter';
+import { resetLoginRateLimit } from '../middleware/rateLimiter';
+import { checkSignIn, confirmPassword, deviceOf, endAllSessions, signedInUser, startSession } from '../modules/identity';
+import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
+import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
+import { answerAppError } from '../shared/http';
+import { email as emailField } from '../shared/validation';
 import { activityLogger } from '../services/activityLogger';
 import { notifyAdmins } from '../services/adminNotificationService';
 import { authLogger } from '../utils/logger';
 import { generateSecureAgentId } from '../utils/secureRandom';
-import { setRefreshTokenCookie, clearRefreshTokenCookie, getRefreshTokenFromRequest } from '../utils/cookieUtils';
+import { setRefreshTokenCookie } from '../utils/cookieUtils';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
 import { validateLicenseNumber } from '../utils/licenseValidation';
 import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
-
-/**
- * Build a sanitized user response object for public-facing auth endpoints (login/signup).
- * Only includes fields the frontend needs; strips internal/sensitive details.
- */
-const buildSafeUserResponse = (user: IUser) => ({
-  id: String(user._id),
-  email: user.email,
-  name: user.name,
-  phone: user.phone,
-  role: user.role,
-  provider: user.provider || 'local',
-  hasPassword: !!user.password,
-  avatarUrl: user.avatarUrl ?? null,
-  avatarOptions: user.avatarOptions ?? null,
-  gender: user.gender,
-  city: user.city,
-  country: user.country,
-  isSubscribed: user.isSubscribed,
-  isEmailVerified: user.isEmailVerified,
-  activeListingsLimit: user.getActiveListingsLimit(),
-  // Only include agent/agency fields if user is an agent
-  ...(user.role === 'agent' ? {
-    agencyId: user.agencyId ? String(user.agencyId) : undefined,
-    agencyName: user.agencyName,
-    agentId: user.agentId,
-    licenseNumber: user.licenseNumber,
-    trialActive: user.isTrialActive(),
-    trialEndDate: user.trialEndDate,
-    trialExpiring: user.isTrialExpiring(),
-  } : {}),
-  // Subscription info — include all fields needed by frontend limit checks
-  subscriptionPlan: user.subscriptionPlan,
-  subscription: user.subscription ? {
-    tier: user.subscription.tier,
-    status: user.subscription.status,
-    listingsLimit: user.subscription.listingsLimit,
-    activeListingsCount: user.subscription.activeListingsCount,
-    listingsCreatedThisMonth: user.subscription.listingsCreatedThisMonth || 0,
-    monthResetDate: user.subscription.monthResetDate,
-    promotionCoupons: user.subscription.promotionCoupons,
-    savedSearchesLimit: user.subscription.savedSearchesLimit,
-    expiresAt: user.subscription.expiresAt,
-  } : undefined,
-});
 
 // @desc    Register new user
 // @route   POST /api/auth/signup
 // @access  Public
 export const signup = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { email, password, confirmPassword, name, phone, role, licenseNumber, agencyInvitationCode, languages } = req.body;
+    const { password, confirmPassword, role } = req.body ?? {};
 
     // ============================================
     // STEP 0: Enforce allowed registration roles
@@ -90,17 +47,15 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
     // STEP 1: Validate ALL inputs BEFORE any database writes
     // ============================================
 
-    // Validate required fields
-    if (!email || !password || !name) {
+    // The codes the registration form already knows
+    if (!req.body?.email || !password || !req.body?.name) {
       res.status(400).json({
         message: 'Email, password, and name are required',
         code: 'MISSING_REQUIRED_FIELDS'
       });
       return;
     }
-
-    // Validate phone number (required for all signups)
-    if (!phone || typeof phone !== 'string' || phone.trim() === '') {
+    if (typeof req.body.phone !== 'string' || req.body.phone.trim() === '') {
       res.status(400).json({
         message: 'Phone number is required',
         code: 'PHONE_REQUIRED'
@@ -108,29 +63,11 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // Phone must start with + and a valid country code, followed by 6-12 digits
-    const phoneRegex = /^\+\d{1,4}\d{6,12}$/;
-    const cleanPhone = phone.replace(/[\s\-()]/g, '');
-    if (!phoneRegex.test(cleanPhone)) {
-      res.status(400).json({
-        message: 'Invalid phone number format. Must include country code (e.g., +383 44 123 456)',
-        code: 'INVALID_PHONE_FORMAT'
-      });
-      return;
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      res.status(400).json({
-        message: 'Invalid email format',
-        code: 'INVALID_EMAIL_FORMAT'
-      });
-      return;
-    }
+    // Reads only what a new account may say about itself
+    const { email, name, phone, licenseNumber, agencyInvitationCode, languages } = readSignup(req.body);
 
     // Validate password confirmation if provided
-    if (confirmPassword && password !== confirmPassword) {
+    if (typeof password !== 'string' || (confirmPassword && password !== confirmPassword)) {
       res.status(400).json({
         message: 'Passwords do not match',
         code: 'PASSWORD_MISMATCH'
@@ -184,25 +121,6 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       // License number is optional — agents can register without one
       // and provide it later from their profile
       if (licenseNumber) {
-        // Validate license number format
-        const licenseRegex = /^[A-Z0-9-]+$/i;
-        if (!licenseRegex.test(licenseNumber)) {
-          res.status(400).json({
-            message: 'Invalid license number format. Only letters, numbers, and hyphens are allowed.',
-            code: 'INVALID_LICENSE_FORMAT'
-          });
-          return;
-        }
-
-        // Validate license number length
-        if (licenseNumber.length < 5 || licenseNumber.length > 30) {
-          res.status(400).json({
-            message: 'License number must be between 5 and 30 characters',
-            code: 'INVALID_LICENSE_LENGTH'
-          });
-          return;
-        }
-
         // Check if license number already exists in User or Agent collection
         // Use a generic error message to prevent license enumeration
         const existingUserWithLicense = await User.findOne({ licenseNumber: licenseNumber });
@@ -253,7 +171,7 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       email: email.toLowerCase(),
       password,
       name,
-      phone: cleanPhone,
+      phone,
       role: sanitizedRole,
       licenseNumber: sanitizedRole === 'agent' && licenseNumber ? licenseNumber : undefined,
       agencyName: agencyName,
@@ -283,8 +201,8 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
           agencyId: agencyId || undefined,
           agentId: generatedAgentId!,
           ...(hasLicense ? { licenseNumber } : {}),
-          licenseVerified: hasLicense,
-          licenseVerificationDate: hasLicense ? new Date() : undefined,
+          // Only an admin who has seen the licence can verify it
+          licenseVerified: false,
           licenseStatus: hasLicense ? 'pending' : 'none',
           languages: agentLanguages,
           isActive: true,
@@ -353,11 +271,7 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
     }
 
     // Generate token pair
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: req.ip || req.socket.remoteAddress,
-    };
-    const tokens = await generateTokenPair(user, deviceInfo);
+    const tokens = await startSession(user, deviceOf(req));
 
     // Log successful signup
     activityLogger.logSignup(String(user._id), user.email, sanitizedRole, req);
@@ -377,13 +291,14 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       accessToken: tokens.accessToken,
       // refreshToken is set as httpOnly cookie only - never exposed in response body
       user: {
-        ...buildSafeUserResponse(user),
+        ...signedInUser(user),
         availableRoles: user.availableRoles,
         activeRole: user.activeRole,
         requiresSubscription: sanitizedRole === 'agent' && !user.isSubscribed,
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Signup error:', error);
 
     // Handle MongoDB duplicate key errors with generic messages
@@ -421,66 +336,27 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // Find user by email or phone
-    let user;
-    const identifier = email ? email.toLowerCase() : phone?.trim();
+    // An operator or a list is not an address
+    const byEmail = email ? emailField()(email) : null;
+    const identifier = byEmail?.ok ? byEmail.value : (typeof phone === 'string' ? phone.trim().slice(0, 40) : '');
+    const user = identifier
+      ? await User.findOne(byEmail?.ok ? { email: identifier } : { phone: identifier })
+      : null;
 
-    if (email) {
-      user = await User.findOne({ email: identifier });
-    } else if (phone) {
-      user = await User.findOne({ phone: identifier });
-    }
-
-    // Generic error message to prevent account enumeration
-    const invalidCredentialsMsg = 'Invalid credentials';
-
-    if (!user) {
-      // Use timing-safe comparison to prevent timing attacks
-      // Perform fake password comparison to maintain consistent response time
-      await User.findOne({ email: 'nonexistent@example.com' });
-      res.status(401).json({ message: invalidCredentialsMsg });
-      return;
-    }
-
-    // Check account-level rate limiting
-    const rateLimitResult = loginRateLimiterAccount(user.email);
-    if (!rateLimitResult.allowed) {
-      res.status(429).json({
-        message: 'Too many failed login attempts for this account. Please try again later.',
-        retryAfter: rateLimitResult.retryAfter,
-      });
-      return;
-    }
-
-    // Check if account is locked (production only — skip in dev to allow free testing)
-    if (process.env.NODE_ENV === 'production' && user.isAccountLocked()) {
-      const lockTime = user.lockUntil!.getTime() - Date.now();
-      const minutesRemaining = Math.ceil(lockTime / (60 * 1000));
-
-      res.status(423).json({
-        message: `Account temporarily locked due to multiple failed login attempts. Please try again in ${minutesRemaining} minutes.`,
-        lockedUntil: user.lockUntil,
-      });
-      return;
-    }
-
-    // Check if user has a password (local auth)
-    // Use generic message to avoid revealing that the account exists or uses social login
-    if (!user.password) {
-      res.status(401).json({
-        message: invalidCredentialsMsg,
-      });
-      return;
-    }
-
-    // Check password
-    const isMatch = await user.comparePassword(password);
+    // Unknown account, wrong password and an account without a password look the same
+    const isMatch = await checkSignIn(user, identifier || String(email ?? '').slice(0, 254), password, req);
 
     // Get client info for logging
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     const userAgent = req.headers['user-agent'] || 'unknown';
 
-    if (!isMatch) {
+    if (!user || !isMatch) {
+      if (!user) {
+        activityLogger.logLoginFailed(identifier, 'Unknown account', req);
+        res.status(401).json({ message: 'Invalid credentials' });
+        return;
+      }
+
       // Log failed login attempt
       if (!user.loginHistory) user.loginHistory = [];
       user.loginHistory.push({
@@ -497,15 +373,12 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         user.loginHistory = user.loginHistory.slice(-100);
       }
 
-      // Increment failed login attempts (production only)
-      if (process.env.NODE_ENV === 'production') {
-        await user.incrementLoginAttempts();
-      }
+      await user.save();
 
       // Log failed login attempt
-      activityLogger.logLoginFailed(email, 'Invalid password', req);
+      activityLogger.logLoginFailed(user.email, 'Invalid password', req);
 
-      res.status(401).json({ message: invalidCredentialsMsg });
+      res.status(401).json({ message: 'Invalid credentials' });
       return;
     }
 
@@ -553,11 +426,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     resetLoginRateLimit(user.email, clientIp, isAdminUser);
 
     // Generate token pair (access + refresh)
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: clientIp,
-    };
-    const tokens = await generateTokenPair(user, deviceInfo);
+    const tokens = await startSession(user, deviceOf(req));
 
     // Set refresh token as httpOnly cookie (not accessible to JS)
     setRefreshTokenCookie(res, tokens.refreshToken);
@@ -565,9 +434,10 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     res.json({
       accessToken: tokens.accessToken,
       // refreshToken is set as httpOnly cookie only - never exposed in response body
-      user: buildSafeUserResponse(user),
+      user: signedInUser(user),
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Login error:', error);
     res.status(500).json({ message: 'An error occurred during login' });
   }
@@ -596,19 +466,8 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
 
     // **AUTO-SYNC AGENCY DATA**: Comprehensive sync for users in agencies
     // This fixes users who joined via coupon before the sync fix was implemented
-    const Agency = (await import('../models/Agency')).default;
-    const Agent = (await import('../models/Agent')).default;
-    let memberAgency: any = null;
-
-    // Method 1: Check if user has agency.agencyId reference
-    if (user.agency?.agencyId) {
-      memberAgency = await Agency.findById(user.agency.agencyId);
-    }
-
-    // Method 2: Check if user is in an agency's agents array
-    if (!memberAgency) {
-      memberAgency = await Agency.findOne({ agents: user._id });
-    }
+    // Membership is what the agency's own lists say, not what the account remembers
+    const memberAgency = await memberAgencyOf(user._id);
 
     // If user is in an agency, sync ALL relevant fields
     if (memberAgency) {
@@ -644,7 +503,6 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
       if (!user.subscription || user.subscription.tier === 'free') {
         // Get expiration from agency or use 1 year from now
         const expiresAt = memberAgency.subscription?.expiresAt ||
-                          memberAgency.featuredSubscription?.expiresAt ||
                           new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
         const Product = (await import('../models/Product')).default;
@@ -819,7 +677,6 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     // Handle both ObjectId and string userId formats for compatibility
     const userIdVariants = [user._id, String(user._id)];
 
-
     // PRIORITY 1: Check for active/trial subscriptions
     let dbSubscription = await Subscription.findOne({
       userId: { $in: userIdVariants },
@@ -916,7 +773,6 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     const activeListingsCount = existingProperties.length;
     const privateSellerCount = existingProperties.filter((p: any) => p.createdAsRole === 'private_seller').length;
     const agentCount = existingProperties.filter((p: any) => p.createdAsRole === 'agent').length;
-
 
     if (!user.subscription) {
       // Initialize new subscription
@@ -1065,7 +921,7 @@ export const updateProfile = async (
       return;
     }
 
-    const { name, phone, city, country, address, avatarUrl, gender } = req.body;
+    const { name, phone, city, country, address, avatarUrl, gender } = readProfile(req.body);
 
     const currentUser = req.user as IUser;
     const user = await User.findById(String(currentUser._id));
@@ -1114,7 +970,6 @@ export const updateProfile = async (
 
     await user.save();
 
-
     res.json({
       user: {
         id: user._id,
@@ -1137,16 +992,10 @@ export const updateProfile = async (
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Update profile error:', error);
     res.status(500).json({ message: 'Error updating profile' });
   }
-};
-
-// @desc    Logout user
-// @route   POST /api/auth/logout
-// @access  Private
-export const logout = async (req: Request, res: Response): Promise<void> => {
-  res.json({ message: 'Logged out successfully' });
 };
 
 // @desc    Set user's public key for E2E encryption
@@ -1166,10 +1015,7 @@ export const setPublicKey = async (req: Request, res: Response): Promise<void> =
       return;
     }
 
-    // Validate that it's a valid JWK format (basic check)
-    try {
-      JSON.parse(publicKey);
-    } catch (error) {
+    if (!readPublicKey(publicKey)) {
       res.status(400).json({ message: 'Invalid public key format' });
       return;
     }
@@ -1210,21 +1056,18 @@ export const oauthCallback = async (req: Request, res: Response): Promise<void> 
     }
 
     // Generate tokens using the refresh token service (same as normal login)
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: req.ip || req.socket.remoteAddress,
-    };
-    const tokens = await generateTokenPair(user, deviceInfo);
+    const tokens = await startSession(user, deviceOf(req));
 
     const token = tokens.accessToken;
 
     // Set refresh token as httpOnly cookie (same as login/signup)
     setRefreshTokenCookie(res, tokens.refreshToken);
 
-    // SECURITY: Only pass access token in URL, NOT refresh token or user data
+    // SECURITY: Only pass access token, NOT refresh token or user data, and pass it
+    // behind the '#', which stays in the browser (no server log, no Referer).
     // The refresh token is in the httpOnly cookie (not visible to JS or URL logs).
     // User data will be fetched securely via /api/auth/me endpoint.
-    const redirectUrl = buildFrontendRedirectUrl('/auth/callback', { token });
+    const redirectUrl = buildFrontendRedirectUrl('/auth/callback', undefined, { token });
     res.redirect(redirectUrl);
   } catch (error: any) {
     const redirectUrl = buildFrontendRedirectUrl('/auth/callback', { error: 'server_error' });
@@ -1242,7 +1085,8 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    const { role, licenseNumber, licenseCountry, agencyInvitationCode, agentId, languages, phone } = req.body;
+    const { role } = req.body ?? {};
+    const { licenseNumber, licenseCountry, agencyInvitationCode, languages, phone } = readRoleChange(req.body);
 
     // Validate role
     const validRoles = ['buyer', 'private_seller', 'agent'];
@@ -1317,7 +1161,14 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
         user.agencyName = existingAgentRecord.agencyName;
         user.agentId = existingAgentRecord.agentId;
         user.licenseNumber = existingAgentRecord.licenseNumber;
-        user.agencyId = existingAgentRecord.agencyId;
+        // Back into the agency only while the agency still counts them in
+        const stillMemberOf = await memberAgencyOf(user._id);
+        if (!stillMemberOf) {
+          existingAgentRecord.agencyId = undefined;
+          existingAgentRecord.agencyName = 'Independent Agent';
+          user.agencyName = 'Independent Agent';
+        }
+        user.agencyId = stillMemberOf?._id as typeof user.agencyId;
         existingAgentRecord.isActive = true;
         await existingAgentRecord.save();
         await user.save();
@@ -1399,8 +1250,7 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
         agencyName = agency.name; // Use verified agency name
       }
 
-      // Generate agent ID if not provided using secure random
-      const generatedAgentId = agentId || generateSecureAgentId();
+      const generatedAgentId = generateSecureAgentId();
 
       // Start a MongoDB session for atomic operations
       const session = await mongoose.startSession();
@@ -1510,7 +1360,6 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       await user.save();
     }
 
-
     res.json({
       message: 'Role updated successfully',
       user: {
@@ -1533,188 +1382,9 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Switch role error:', error);
     res.status(500).json({ message: 'Error switching role' });
-  }
-};
-
-export const requestPasswordReset = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  try {
-    const { email } = req.body;
-
-    if (!email) {
-      res.status(400).json({ message: 'Email is required' });
-      return;
-    }
-
-    // Find user by email
-    const user = await User.findOne({ email: email.toLowerCase() });
-
-    // Always return same success message to prevent account enumeration
-    const successMessage = 'If an account with that email exists, a password reset link has been sent.';
-
-    if (!user) {
-      // Don't reveal if user exists or not for security
-      res.json({ message: successMessage });
-      return;
-    }
-
-    // Check if user is a local auth user (has password)
-    if (user.provider !== 'local' || !user.password) {
-      // Don't reveal account type - return same message
-      res.json({ message: successMessage });
-      return;
-    }
-
-    // Generate reset token
-    const resetToken = crypto.randomBytes(32).toString('hex');
-
-    // Hash token before saving to database
-    const hashedToken = crypto
-      .createHash('sha256')
-      .update(resetToken)
-      .digest('hex');
-
-    // Set token and expiration (1 hour)
-    user.resetPasswordToken = hashedToken;
-    user.resetPasswordExpires = new Date(Date.now() + 1800000); // 30 minutes from now
-
-    await user.save();
-
-    // Send password reset email using the new method with noreply@ address
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-    const resetUrl = `${frontendUrl}/reset-password?token=${resetToken}`;
-
-    try {
-      const { sendPasswordResetEmail } = await import('../services/emailService');
-      await sendPasswordResetEmail({
-        email: user.email,
-        userName: user.name,
-        resetUrl,
-      });
-    } catch (emailError) {
-      // Still return success message to prevent account enumeration
-    }
-
-    res.json({
-      message: successMessage,
-    });
-  } catch (error: any) {
-    authLogger.error('Forgot password error:', error);
-    res.status(500).json({ message: 'Error processing request' });
-  }
-};
-
-// @desc    Reset password with token
-// @route   POST /api/auth/reset-password
-// @access  Public
-export const resetPassword = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  try {
-    const { token, newPassword } = req.body;
-
-    if (!token || !newPassword) {
-      res.status(400).json({ message: 'Token and new password are required' });
-      return;
-    }
-
-    // Hash the provided token to compare with stored hash
-    const hashedToken = crypto
-      .createHash('sha256')
-      .update(token)
-      .digest('hex');
-
-    // SECURITY: Atomically find AND claim the reset token to prevent race conditions.
-    // Without this, two concurrent requests with the same token could both pass
-    // the findOne check and reset the password.
-    const user = await User.findOneAndUpdate(
-      {
-        resetPasswordToken: hashedToken,
-        resetPasswordExpires: { $gt: Date.now() },
-      },
-      {
-        $unset: { resetPasswordToken: 1, resetPasswordExpires: 1 },
-      },
-      { new: true }
-    );
-
-    if (!user) {
-      res.status(400).json({ message: 'Invalid or expired reset token' });
-      return;
-    }
-
-    // Validate password strength using production-grade validation
-    const passwordValidation = validatePassword(newPassword);
-    if (!passwordValidation.isValid) {
-      res.status(400).json({
-        message: 'Password does not meet security requirements',
-        errors: passwordValidation.errors,
-      });
-      return;
-    }
-
-    // Check if password contains user info (email, name)
-    const userInfo = [user.email.split('@')[0], user.name];
-    if (passwordContainsUserInfo(newPassword, userInfo)) {
-      res.status(400).json({
-        message: 'Password should not contain your email or name',
-      });
-      return;
-    }
-
-    // Set new password (will be hashed by pre-save hook)
-    // Token was already cleared atomically above to prevent race conditions
-    user.password = newPassword;
-
-    await user.save();
-
-    // SECURITY: Revoke all existing refresh tokens so old sessions can't
-    // access the account after a password reset. This is critical because
-    // the reset may have been triggered due to a compromised account.
-    try {
-      const { revokeAllRefreshTokens } = await import('../services/refreshTokenService');
-      await revokeAllRefreshTokens(String(user._id));
-    } catch {
-      // Continue even if revocation fails — new tokens still work
-    }
-
-    // Generate new token pair (access + refresh)
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: req.ip || req.socket.remoteAddress,
-    };
-    const tokens = await generateTokenPair(user, deviceInfo);
-
-    // Set refresh token as httpOnly cookie
-    setRefreshTokenCookie(res, tokens.refreshToken);
-
-    res.json({
-      message: 'Password reset successful',
-      accessToken: tokens.accessToken,
-      // refreshToken is set as httpOnly cookie only - never exposed in response body
-      user: {
-        id: String(user._id),
-        email: user.email,
-        name: user.name,
-        phone: user.phone,
-        role: user.role,
-        avatarUrl: user.avatarUrl,
-        city: user.city,
-        country: user.country,
-        agencyName: user.agencyName,
-        agentId: user.agentId,
-        licenseNumber: user.licenseNumber,
-        isSubscribed: user.isSubscribed,
-      },
-    });
-  } catch (error: any) {
-    authLogger.error('Reset password error:', error);
-    res.status(500).json({ message: 'Error resetting password' });
   }
 };
 
@@ -1751,7 +1421,6 @@ export const uploadAvatar = async (
       return;
     }
 
-
     // Delete old avatar if exists
     if (user.avatarPublicId) {
       try {
@@ -1774,7 +1443,6 @@ export const uploadAvatar = async (
     user.avatarPublicId = uploadResult.publicId;
     user.avatarOptions = undefined;
     await user.save();
-
 
     res.json({
       avatarUrl: uploadResult.url,
@@ -1816,6 +1484,11 @@ export const saveAvatarOptions = async (req: Request, res: Response): Promise<vo
     let { avatarOptions } = req.body;
     if (!avatarOptions) {
       res.status(400).json({ message: 'avatarOptions is required' });
+      return;
+    }
+
+    if (JSON.stringify(avatarOptions).length > 4_000) {
+      res.status(400).json({ message: 'avatarOptions is too large' });
       return;
     }
 
@@ -1881,496 +1554,6 @@ export const saveAvatarOptions = async (req: Request, res: Response): Promise<vo
   }
 };
 
-// @desc    Refresh access token
-// @route   POST /api/auth/refresh-token
-// @access  Public
-export const refreshToken = async (req: Request, res: Response): Promise<void> => {
-  try {
-    // Read refresh token from httpOnly cookie first, fall back to body
-    const token = getRefreshTokenFromRequest(req);
-
-    if (!token) {
-      res.status(400).json({ message: 'Refresh token is required' });
-      return;
-    }
-
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: req.ip || req.socket.remoteAddress,
-    };
-
-    const { refreshAccessToken } = await import('../services/refreshTokenService');
-    const result = await refreshAccessToken(token, deviceInfo);
-
-    if (!result.success) {
-      clearRefreshTokenCookie(res);
-      res.status(401).json({ message: result.error || 'Invalid refresh token' });
-      return;
-    }
-
-    // Set new refresh token as httpOnly cookie
-    if (result.refreshToken) {
-      setRefreshTokenCookie(res, result.refreshToken);
-    }
-
-    res.json({
-      accessToken: result.accessToken,
-      // refreshToken is set as httpOnly cookie only - never exposed in response body
-    });
-  } catch (error: any) {
-    authLogger.error('Refresh token error:', error);
-    res.status(500).json({ message: 'Error refreshing token' });
-  }
-};
-
-// @desc    Verify email with token
-// @route   POST /api/auth/verify-email
-// @access  Public
-export const verifyEmail = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { token } = req.body;
-
-    if (!token) {
-      res.status(400).json({ success: false, message: 'Verification token is required' });
-      return;
-    }
-
-    const { verifyEmailToken, sendWelcomeEmail } = await import('../services/emailVerificationService');
-    const result = await verifyEmailToken(token);
-
-    if (!result.success) {
-      res.status(400).json({ success: false, message: result.message });
-      return;
-    }
-
-    // Send welcome email
-    if (result.user) {
-      try {
-        await sendWelcomeEmail(result.user);
-      } catch (emailError) {
-        // Don't block verification if email fails
-      }
-    }
-
-    // Generate tokens so user is automatically logged in after verification
-    let accessToken: string | undefined;
-    if (result.user) {
-      try {
-        const deviceInfo = {
-          userAgent: req.headers['user-agent'],
-          ipAddress: req.ip || req.socket.remoteAddress,
-        };
-        const tokens = await generateTokenPair(result.user, deviceInfo);
-        accessToken = tokens.accessToken;
-        setRefreshTokenCookie(res, tokens.refreshToken);
-      } catch {
-        // Don't block verification if token generation fails
-      }
-    }
-
-    res.json({
-      success: true,
-      message: result.message,
-      accessToken,
-      user: result.user ? {
-        ...buildSafeUserResponse(result.user),
-      } : undefined,
-    });
-  } catch (error: any) {
-    authLogger.error('Verify email error:', error);
-    res.status(500).json({ success: false, message: 'Error verifying email' });
-  }
-};
-
-// @desc    Resend verification email
-// @route   POST /api/auth/resend-verification
-// @access  Public
-export const resendVerificationEmail = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { email } = req.body;
-
-    if (!email) {
-      res.status(400).json({ message: 'Email is required' });
-      return;
-    }
-
-    const { resendVerificationEmail: resendEmail } = await import('../services/emailVerificationService');
-    const result = await resendEmail(email);
-
-    // Always return success to prevent account enumeration
-    res.json({ message: result.message });
-  } catch (error: any) {
-    authLogger.error('Resend verification email error:', error);
-    res.status(500).json({ message: 'Error resending verification email' });
-  }
-};
-
-// @desc    Logout user (revoke refresh token)
-// @route   POST /api/auth/logout
-// @access  Private
-export const enhancedLogout = async (req: Request, res: Response): Promise<void> => {
-  try {
-    // Read refresh token from httpOnly cookie first, fall back to body
-    const token = getRefreshTokenFromRequest(req);
-
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const userId = String((req.user as IUser)._id);
-
-    if (token) {
-      // Revoke specific refresh token
-      const { revokeRefreshToken } = await import('../services/refreshTokenService');
-      await revokeRefreshToken(userId, token);
-    }
-
-    // Clear the httpOnly refresh token cookie
-    clearRefreshTokenCookie(res);
-
-    res.json({ message: 'Logged out successfully' });
-  } catch (error: any) {
-    authLogger.error('Logout error:', error);
-    res.status(500).json({ message: 'Error logging out' });
-  }
-};
-
-// @desc    Logout from all devices
-// @route   POST /api/auth/logout-all
-// @access  Private
-export const logoutAllDevices = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const userId = String((req.user as IUser)._id);
-
-    const { revokeAllRefreshTokens } = await import('../services/refreshTokenService');
-    await revokeAllRefreshTokens(userId);
-
-    // Clear the httpOnly refresh token cookie
-    clearRefreshTokenCookie(res);
-
-    res.json({ message: 'Logged out from all devices successfully' });
-  } catch (error: any) {
-    authLogger.error('Logout all devices error:', error);
-    res.status(500).json({ message: 'Error logging out' });
-  }
-};
-
-// @desc    Get active sessions
-// @route   GET /api/auth/sessions
-// @access  Private
-export const getActiveSessions = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const userId = String((req.user as IUser)._id);
-
-    const { getActiveSessions: getSessions } = await import('../services/refreshTokenService');
-    const sessions = await getSessions(userId);
-
-    res.json({ sessions });
-  } catch (error: any) {
-    authLogger.error('Fetch sessions error:', error);
-    res.status(500).json({ message: 'Error fetching sessions' });
-  }
-};
-
-// @desc    Get login history
-// @route   GET /api/auth/login-history
-// @access  Private
-export const getLoginHistory = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const user = await User.findById((req.user as IUser)._id).select('loginHistory');
-
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    // Return login history sorted by most recent first
-    const history = user.loginHistory || [];
-    const sortedHistory = history.sort((a, b) =>
-      new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-    );
-
-    // SECURITY: Mask IP addresses - show only first segments for user identification
-    // e.g. "192.168.1.42" -> "192.168.***"
-    const maskIP = (ip?: string): string => {
-      if (!ip) return 'unknown';
-      const parts = ip.replace('::ffff:', '').split('.');
-      if (parts.length === 4) return `${parts[0]}.${parts[1]}.***.***`;
-      // IPv6: show first 2 groups
-      const v6parts = ip.split(':');
-      if (v6parts.length > 2) return `${v6parts[0]}:${v6parts[1]}:***`;
-      return '***';
-    };
-
-    const sanitizedHistory = sortedHistory.map((entry: any) => ({
-      timestamp: entry.timestamp,
-      success: entry.success,
-      ipAddress: maskIP(entry.ipAddress),
-      deviceInfo: entry.deviceInfo,
-      failureReason: entry.failureReason,
-    }));
-
-    res.json({
-      loginHistory: sanitizedHistory,
-      total: sanitizedHistory.length,
-    });
-  } catch (error: any) {
-    authLogger.error('Fetch login history error:', error);
-    res.status(500).json({ message: 'Error fetching login history' });
-  }
-};
-
-// @desc    Verify current user's password (for sensitive admin actions)
-// @route   POST /api/auth/verify-password
-// @access  Private
-export const verifyPassword = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const { password } = req.body;
-    if (!password) {
-      res.status(400).json({ message: 'Password is required' });
-      return;
-    }
-
-    const user = await User.findById((req.user as IUser)._id);
-    if (!user || !user.password) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    const isMatch = await user.comparePassword(password);
-    if (!isMatch) {
-      res.status(401).json({ message: 'Incorrect password' });
-      return;
-    }
-
-    res.json({ verified: true });
-  } catch (error: any) {
-    authLogger.error('Verify password error:', error);
-    res.status(500).json({ message: 'Password verification failed' });
-  }
-};
-
-// @desc    Change password for logged-in user
-// @route   POST /api/auth/change-password
-// @access  Private
-export const changePassword = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const { currentPassword, newPassword } = req.body;
-
-    if (!currentPassword || !newPassword) {
-      res.status(400).json({ message: 'Current password and new password are required' });
-      return;
-    }
-
-    const user = await User.findById((req.user as IUser)._id);
-
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    // Check if user has a password to change
-    if (!user.password) {
-      res.status(400).json({
-        message: 'You don\'t have a password set. Use the set password option first.'
-      });
-      return;
-    }
-
-    // Verify current password
-    const isMatch = await user.comparePassword(currentPassword);
-    if (!isMatch) {
-      res.status(401).json({ message: 'Current password is incorrect' });
-      return;
-    }
-
-    // Check if new password is same as current
-    const isSameAsCurrent = await user.comparePassword(newPassword);
-    if (isSameAsCurrent) {
-      res.status(400).json({
-        message: 'New password must be different from current password'
-      });
-      return;
-    }
-
-    // Validate new password strength
-    const passwordValidation = validatePassword(newPassword);
-    if (!passwordValidation.isValid) {
-      res.status(400).json({
-        message: 'Password does not meet security requirements',
-        errors: passwordValidation.errors,
-      });
-      return;
-    }
-
-    // Check if password contains user info (email, name)
-    const userInfo = [user.email.split('@')[0], user.name];
-    if (passwordContainsUserInfo(newPassword, userInfo)) {
-      res.status(400).json({
-        message: 'Password should not contain your email or name',
-      });
-      return;
-    }
-
-    // Update password (will be hashed by pre-save hook)
-    user.password = newPassword;
-    await user.save();
-
-    // Optionally, revoke all refresh tokens to force re-login on all devices
-    // This is a security best practice when password changes
-    try {
-      const { revokeAllRefreshTokens } = await import('../services/refreshTokenService');
-      await revokeAllRefreshTokens(String(user._id));
-    } catch (error) {
-      // Continue even if this fails
-    }
-
-    // Send confirmation email
-    try {
-      const emailService = await import('../services/emailService');
-      await emailService.sendEmail({
-        to: user.email,
-        subject: 'Password Changed Successfully - Balkan Estate',
-        html: `
-          <!DOCTYPE html>
-          <html>
-          <head>
-            <style>
-              body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-              .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-              .header { background-color: #10b981; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
-              .content { background-color: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
-              .footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; }
-              .warning { background-color: #fef3c7; padding: 15px; border-radius: 6px; margin: 15px 0; border-left: 4px solid #f59e0b; }
-            </style>
-          </head>
-          <body>
-            <div class="container">
-              <div class="header">
-                <h1>Password Changed Successfully</h1>
-              </div>
-              <div class="content">
-                <p>Hi ${user.name},</p>
-                <p>Your password for your Balkan Estate account has been changed successfully.</p>
-                <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
-                <div class="warning">
-                  <p><strong>⚠️ Didn't make this change?</strong></p>
-                  <p>If you didn't change your password, please contact our support team immediately at support@balkanestateai.com</p>
-                </div>
-                <p>For your security, you have been logged out of all devices. Please log in again with your new password.</p>
-                <div class="footer">
-                  <p>This is an automated message from Balkan Estate. Please do not reply to this email.</p>
-                </div>
-              </div>
-            </div>
-          </body>
-          </html>
-        `,
-        text: `Hi ${user.name},\n\nYour password for your Balkan Estate account has been changed successfully on ${new Date().toLocaleString()}.\n\nIf you didn't make this change, please contact our support team immediately.\n\nFor your security, you have been logged out of all devices.`,
-      });
-    } catch (emailError) {
-      // Don't block the response if email fails
-    }
-
-    res.json({
-      message: 'Password changed successfully. You have been logged out of all devices for security.',
-    });
-  } catch (error: any) {
-    authLogger.error('Change password error:', error);
-    res.status(500).json({ message: 'Error changing password' });
-  }
-};
-
-// @desc    Set password for social login users (who don't have a password yet)
-// @route   POST /api/auth/set-password
-// @access  Private
-export const setPassword = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const { newPassword } = req.body;
-
-    if (!newPassword) {
-      res.status(400).json({ message: 'New password is required' });
-      return;
-    }
-
-    const user = await User.findById((req.user as IUser)._id);
-
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    // Only allow setting a password if user doesn't have one yet
-    if (user.password) {
-      res.status(400).json({
-        message: 'You already have a password. Use change password instead.',
-      });
-      return;
-    }
-
-    // Validate new password strength
-    const passwordValidation = validatePassword(newPassword);
-    if (!passwordValidation.isValid) {
-      res.status(400).json({
-        message: 'Password does not meet security requirements',
-        errors: passwordValidation.errors,
-      });
-      return;
-    }
-
-    // Check if password contains user info (email, name)
-    const userInfo = [user.email.split('@')[0], user.name];
-    if (passwordContainsUserInfo(newPassword, userInfo)) {
-      res.status(400).json({
-        message: 'Password should not contain your email or name',
-      });
-      return;
-    }
-
-    // Set the password (keep original provider — user remains a social account)
-    user.password = newPassword;
-    await user.save();
-
-    res.json({
-      message: 'Password set successfully. You can now log in with your email and password.',
-    });
-  } catch (error: any) {
-    authLogger.error('Set password error:', error);
-    res.status(500).json({ message: 'Error setting password' });
-  }
-};
-
 // @desc    Delete user account permanently
 // @route   POST /api/auth/delete-account
 // @access  Private
@@ -2396,11 +1579,7 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
         res.status(400).json({ message: 'Password is required to delete your account' });
         return;
       }
-      const isMatch = await user.comparePassword(password);
-      if (!isMatch) {
-        res.status(401).json({ message: 'Incorrect password' });
-        return;
-      }
+      await confirmPassword(user, password, req);
     }
 
     // If user owns an agency, prevent deletion (must delete agency first)
@@ -2415,13 +1594,12 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
     }
 
     // Clean up related data
-    const { revokeAllRefreshTokens } = await import('../services/refreshTokenService');
     const Property = (await import('../models/Property')).default;
     const Subscription = (await import('../models/Subscription')).default;
     const PromotionCoupon = (await import('../models/PromotionCoupon')).default;
 
     // Revoke all refresh tokens
-    await revokeAllRefreshTokens(userId);
+    await endAllSessions(userId, 'account_deleted');
 
     // Cancel active subscriptions
     await Subscription.updateMany(
@@ -2467,10 +1645,11 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
     // Delete the user
     await User.findByIdAndDelete(userId);
 
-    authLogger.info(`🗑️ Account deleted: ${user.email} (${userId})`);
+    authLogger.info(`🗑️ Account deleted: ${userId}`);
 
     res.json({ message: 'Your account has been permanently deleted.' });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Error deleting account:', error);
     res.status(500).json({ message: 'Error deleting account' });
   }
@@ -2562,7 +1741,8 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const { newRole, licenseNumber, licenseCountry, agencyName } = req.body;
+    const { newRole } = req.body ?? {};
+    const { licenseNumber, licenseCountry } = readRoleChange(req.body);
 
     if (!newRole) {
       res.status(400).json({ message: 'New role is required' });
@@ -2611,7 +1791,8 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
         user.licenseNumber = licenseNumber;
         user.licenseVerified = false; // Pending admin review
       }
-      user.agencyName = agencyName;
+      // An agency's name comes with its membership, never from the request
+      if (!user.agencyId) user.agencyName = 'Independent Agent';
     }
 
     // Add role to availableRoles
@@ -2648,6 +1829,7 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Add role error:', error);
     res.status(500).json({ message: 'Error adding role' });
   }
@@ -2802,75 +1984,3 @@ export const unsubscribeFromEmails = async (req: Request, res: Response): Promis
   }
 };
 
-// @desc    Change user email (requires re-verification)
-// @route   POST /api/auth/change-email
-// @access  Private
-export const changeEmail = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (!req.user) {
-      res.status(401).json({ message: 'Not authorized' });
-      return;
-    }
-
-    const { newEmail } = req.body;
-
-    if (!newEmail || typeof newEmail !== 'string') {
-      res.status(400).json({ message: 'New email is required' });
-      return;
-    }
-
-    const trimmedEmail = newEmail.trim().toLowerCase();
-
-    // Basic email validation
-    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
-    if (!emailRegex.test(trimmedEmail)) {
-      res.status(400).json({ message: 'Invalid email format' });
-      return;
-    }
-
-    const currentUser = req.user as IUser;
-    const user = await User.findById(String(currentUser._id));
-
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    // Check if new email is the same as current
-    if (user.email === trimmedEmail) {
-      res.status(400).json({ message: 'New email is the same as your current email' });
-      return;
-    }
-
-    // Check if email is already taken by another user
-    const existingUser = await User.findOne({ email: trimmedEmail });
-    if (existingUser) {
-      res.status(409).json({ message: 'This email is already in use by another account' });
-      return;
-    }
-
-    // Update email and mark as unverified
-    user.email = trimmedEmail;
-    user.isEmailVerified = false;
-    await user.save();
-
-    // Send verification email to the new address
-    await sendVerificationEmail(user);
-
-    // Clear refresh token cookie to force logout
-    clearRefreshTokenCookie(res);
-
-    // Invalidate all refresh tokens for this user
-    await User.findByIdAndUpdate(user._id, {
-      $set: { refreshTokens: [] },
-    });
-
-    res.json({
-      message: 'Email changed successfully. Please verify your new email address to continue.',
-      requiresVerification: true,
-    });
-  } catch (error: any) {
-    authLogger.error('Change email error:', error);
-    res.status(500).json({ message: 'Failed to change email' });
-  }
-};

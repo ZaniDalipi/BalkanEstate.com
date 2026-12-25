@@ -1,6 +1,8 @@
 import express, { Request, Response } from 'express';
 import { protect } from '../middleware/auth';
-import { checkAdminRole, logAdminAction } from '../middleware/adminAuth';
+import { checkAdminAddress, checkAdminRole, logAdminAction } from '../middleware/adminAuth';
+import { requireAdminPermission } from '../modules/adminAccess';
+import { requireRecentPassword } from '../modules/identity';
 import { valuationAdminRouter } from '../modules/valuation';
 import { invalidateCache } from '../middleware/cache';
 import { getObjectIdParam } from '../utils/validateParams';
@@ -148,14 +150,16 @@ import {
 const router = express.Router();
 
 // All admin routes require: authentication + admin role
+router.use(checkAdminAddress);
 router.use(protect);
 router.use(checkAdminRole);
+router.use(requireAdminPermission);
 
 // ===== Valuation & Referral Intelligence =====
 router.use(valuationAdminRouter);
 
 // ===== Dashboard & Statistics =====
-router.get('/stats', getAdminStats);
+router.get('/stats', logAdminAction('VIEW_ADMIN_STATS'), getAdminStats);
 router.get('/config', getSystemConfig);
 
 // ===== Activity Logs =====
@@ -225,6 +229,7 @@ router.delete('/inquiries/:id', logAdminAction('DELETE_INQUIRY'), deleteInquiry)
 
 // ===== Subscription & Payment Management =====
 router.get('/subscriptions', logAdminAction('VIEW_SUBSCRIPTIONS'), getAllSubscriptions);
+router.get('/subscriptions/products', logAdminAction('VIEW_PRODUCTS'), getAllProducts);
 router.get('/subscriptions/:id', logAdminAction('VIEW_SUBSCRIPTION'), getSubscriptionById);
 router.post('/subscriptions/activate', logAdminAction('ACTIVATE_SUBSCRIPTION'), activateUserSubscription);
 router.post('/subscriptions/:id/cancel', logAdminAction('CANCEL_SUBSCRIPTION'), cancelSubscription);
@@ -237,7 +242,6 @@ router.get('/payments', logAdminAction('VIEW_PAYMENTS'), getAllPayments);
 router.get('/payments/:id', logAdminAction('VIEW_PAYMENT'), getPaymentById);
 
 // ===== Carryover Testing & Debugging =====
-router.get('/subscriptions/products', logAdminAction('VIEW_PRODUCTS'), getAllProducts);
 router.get('/subscriptions/product-config/:productId', logAdminAction('VIEW_PRODUCT_CONFIG'), getProductConfig);
 router.get('/subscriptions/carryover/:userId', logAdminAction('VIEW_CARRYOVER_STATS'), getCarryoverStats);
 router.post('/subscriptions/trigger-renewal/:userId', logAdminAction('TRIGGER_RENEWAL'), triggerSubscriptionRenewal);
@@ -491,8 +495,8 @@ for (const base of ['/promo-slots', '/ad-banners']) {
 
 // ===== System Settings Management =====
 router.get('/system-settings', logAdminAction('VIEW_SYSTEM_SETTINGS'), getSystemSettings);
-router.patch('/system-settings', logAdminAction('UPDATE_SYSTEM_SETTINGS'), updateSystemSettings);
-router.post('/system-settings/reset', logAdminAction('RESET_SYSTEM_SETTINGS'), resetSystemSettings);
+router.patch('/system-settings', requireRecentPassword, logAdminAction('UPDATE_SYSTEM_SETTINGS'), updateSystemSettings);
+router.post('/system-settings/reset', requireRecentPassword, logAdminAction('RESET_SYSTEM_SETTINGS'), resetSystemSettings);
 router.get('/alert-settings', logAdminAction('VIEW_ALERT_SETTINGS'), getAdminAlertSettings);
 router.put('/alert-settings', logAdminAction('UPDATE_ALERT_SETTINGS'), updateAdminAlertSettings);
 router.post('/alert-settings/test', logAdminAction('TEST_ALERT_EMAIL'), testAdminAlert);
@@ -823,7 +827,7 @@ router.delete('/articles/:id', logAdminAction('DELETE_ARTICLE'), async (req: Req
 });
 
 // GET /api/admin/articles/:id - Get single article by ID for editing
-router.get('/articles/:id', async (req: Request, res: Response): Promise<void> => {
+router.get('/articles/:id', logAdminAction('VIEW_ARTICLE'), async (req: Request, res: Response): Promise<void> => {
   try {
     const article = await Article.findById(req.params.id)
       .populate('author', 'name email')

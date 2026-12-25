@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { processTrialManagement } from '../services/trialManagementService';
-import { cleanupAllExpiredTokens } from '../services/refreshTokenService';
+import { removeExpiredSessions } from '../modules/identity';
 import { cronLogger } from '../utils/logger';
 
 /**
@@ -38,7 +38,7 @@ export const startTrialManagementJob = (): void => {
     cronLogger.info('[Cron Job] Cleaning up expired refresh tokens...');
 
     try {
-      const cleanedCount = await cleanupAllExpiredTokens();
+      const cleanedCount = await removeExpiredSessions();
       cronLogger.info(`[Cron Job] Cleaned up ${cleanedCount} expired refresh tokens`);
     } catch (error) {
       cronLogger.error('[Cron Job] Error cleaning up refresh tokens:', error);
@@ -58,6 +58,6 @@ export const runTrialManagementManually = async (): Promise<void> => {
 
 export const runTokenCleanupManually = async (): Promise<void> => {
   cronLogger.info('[Manual] Running token cleanup...');
-  const cleanedCount = await cleanupAllExpiredTokens();
+  const cleanedCount = await removeExpiredSessions();
   cronLogger.info(`[Manual] Cleaned up ${cleanedCount} tokens`);
 };

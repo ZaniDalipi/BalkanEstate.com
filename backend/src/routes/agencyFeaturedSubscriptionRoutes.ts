@@ -8,14 +8,14 @@ import {
   checkExpiredSubscriptions,
   getAllFeaturedSubscriptions,
 } from '../controllers/agencyFeaturedSubscriptionController';
-import { protect } from '../middleware/auth';
+import { optionalAuth, protect } from '../middleware/auth';
 import { checkAdminRole } from '../middleware/adminAuth';
 
 const router = express.Router();
 
 // Agency owner routes
 router.post('/agencies/:agencyId/featured-subscription', protect, createFeaturedSubscription);
-router.get('/agencies/:agencyId/featured-subscription', getFeaturedSubscription);
+router.get('/agencies/:agencyId/featured-subscription', optionalAuth, getFeaturedSubscription);
 router.delete('/agencies/:agencyId/featured-subscription', protect, cancelFeaturedSubscription);
 // No payment provider confirms this yet, so only an admin may mark it paid
 // (otherwise any signed-in user could feature any agency for free).
