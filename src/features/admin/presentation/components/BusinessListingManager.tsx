@@ -1,89 +1,19 @@
-import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
-import React, { useState, useEffect, useCallback } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { getAdminBusinessListings, deleteAdminBusinessListing } from '../../data/businessListingAdminApi';
-import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
-import { TrashIcon, MagnifyingGlassIcon, ChevronLeftIcon, ChevronRightIcon } from '@/src/shared/icons';
+import { MagnifyingGlassIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import type { BusinessListing } from '@/src/shared/types/businessListing.types';
-import { messageOf } from '../../domain/errorMessage';
+import { useBusinessListingAdmin } from '../hooks/useBusinessListingAdmin';
+import { listingIdOf } from '../../domain/adminBusinessListing';
+import BusinessListingRow from './business-listings/BusinessListingRow';
+import BusinessListingPager from './business-listings/BusinessListingPager';
 
-/** A listing as the admin API returns it: owner may be missing and includes the email. */
-interface AdminBusinessListing extends Omit<BusinessListing, 'owner'> {
-  _id: string;
-  owner?: BusinessListing['owner'] & { email?: string };
-}
-
+/** Admin › Business listings: search the directory, page through it, delete a listing. */
 const BusinessListingManager: React.FC = () => {
   const { t } = useTranslation(['admin', 'businessDirectory']);
-  const { confirm } = useConfirmation();
-
-  const [listings, setListings] = useState<AdminBusinessListing[]>([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [isLoading, setIsLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
-
-  const fetchListings = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const params = new URLSearchParams({
-        page: String(page),
-        limit: '15',
-        ...(search && { search }),
-      });
-      const data = await getAdminBusinessListings<AdminBusinessListing>(params);
-      setListings(data.listings || []);
-      setTotal(data.total || 0);
-      setTotalPages(data.totalPages || 1);
-    } catch (err) {
-      setError(messageOf(err) || 'Failed to fetch business listings');
-    } finally {
-      setIsLoading(false);
-    }
-  }, [page, search]);
-
-  useEffect(() => {
-    fetchListings();
-  }, [fetchListings]);
-
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => setSuccessMessage(null), 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [successMessage]);
-
-  const handleDelete = useCallback(async (listing: AdminBusinessListing) => {
-    const confirmed = await confirm({
-      title: t('admin:ui.businessListingManager.deleteBusinessListing', 'Delete Business Listing'),
-      message: `Are you sure you want to delete "${listing.name}"? This action cannot be undone.`,
-      confirmLabel: 'Delete',
-      cancelLabel: 'Cancel',
-      type: 'danger',
-    });
-
-    if (!confirmed) return;
-
-    try {
-      await deleteAdminBusinessListing(listing._id || listing.id);
-      setListings(prev => prev.filter(l => (l._id || l.id) !== (listing._id || listing.id)));
-      setTotal(prev => prev - 1);
-      setSuccessMessage(`"${listing.name}" deleted successfully`);
-    } catch (err) {
-      setError(messageOf(err) || 'Failed to delete listing');
-    }
-  }, [confirm, t]);
-
-  const handleSearchSubmit = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
-    setPage(1);
-    fetchListings();
-  }, [fetchListings]);
+  const {
+    listings, total, totalPages, page, setPage, search, setSearch, isLoading, error, dismissError,
+    successMessage, handleDelete, handleSearchSubmit,
+  } = useBusinessListingAdmin();
 
   return (
     <div className="space-y-6">
@@ -122,7 +52,7 @@ const BusinessListingManager: React.FC = () => {
       {error && (
         <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm flex items-center justify-between">
           <span>{error}</span>
-          <button onClick={() => setError(null)} className="text-red-400 hover:text-red-600">&times;</button>
+          <button onClick={dismissError} className="text-red-400 hover:text-red-600">&times;</button>
         </div>
       )}
       {successMessage && (
@@ -159,56 +89,7 @@ const BusinessListingManager: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-neutral-100">
                 {listings.map((listing) => (
-                  <tr key={listing._id || listing.id} className="hover:bg-neutral-50 transition-colors">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        {listing.logoUrl ? (
-                          <img src={optimizeImageUrl(listing.logoUrl, { width: 64 }) || listing.logoUrl} alt="" className="w-8 h-8 rounded-lg object-cover" />
-                        ) : (
-                          <SoftIcon name="store" className="w-8 h-8 flex-shrink-0" />
-                        )}
-                        <div>
-                          <p className="font-medium text-neutral-900 truncate max-w-[200px]">{listing.name}</p>
-                          {listing.contactPhone && (
-                            <p className="text-xs text-neutral-400">{listing.contactPhone}</p>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div>
-                        <p className="text-neutral-700">{listing.owner?.name || t('admin:ui.businessListingManager.unknown', 'Unknown')}</p>
-                        <p className="text-xs text-neutral-400">{listing.owner?.email || ''}</p>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="px-2 py-1 bg-primary/10 text-primary rounded-md text-xs font-medium capitalize">
-                        {listing.category?.replace(/_/g, ' ')}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-neutral-600">
-                      {listing.city}{listing.country ? `, ${listing.country}` : ''}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className={`px-2 py-1 rounded-md text-xs font-medium ${
-                        listing.listingType === 'business'
-                          ? 'bg-blue-50 text-blue-600'
-                          : 'bg-violet-50 text-violet-600'
-                      }`}>
-                        {listing.listingType}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-neutral-600">{listing.views || 0}</td>
-                    <td className="px-4 py-3 text-right">
-                      <button
-                        onClick={() => handleDelete(listing)}
-                        className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                        title={t('admin:ui.businessListingManager.deleteListing', 'Delete listing')}
-                      >
-                        <TrashIcon className="w-4 h-4" />
-                      </button>
-                    </td>
-                  </tr>
+                  <BusinessListingRow key={listingIdOf(listing)} listing={listing} handleDelete={handleDelete} />
                 ))}
               </tbody>
             </table>
@@ -217,29 +98,7 @@ const BusinessListingManager: React.FC = () => {
       </div>
 
       {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-neutral-500">
-            {t('admin:ui.businessListingManager.page', 'Page')} {page} of {totalPages}
-          </p>
-          <div className="flex gap-2">
-            <button
-              onClick={() => setPage(p => Math.max(1, p - 1))}
-              disabled={page <= 1}
-              className="p-2 border border-neutral-300 rounded-lg hover:bg-neutral-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            >
-              <ChevronLeftIcon className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-              disabled={page >= totalPages}
-              className="p-2 border border-neutral-300 rounded-lg hover:bg-neutral-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            >
-              <ChevronRightIcon className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
+      {totalPages > 1 && <BusinessListingPager page={page} totalPages={totalPages} setPage={setPage} />}
     </div>
   );
 };

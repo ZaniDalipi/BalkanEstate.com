@@ -77,6 +77,9 @@ export const adminKeys = {
   villaApprovals: (status?: string) => [...adminKeys.all, 'villaApprovals', ...(status ? [status] : [])] as const,
   /** The licence verification queue (`/admin/pending-licenses`). */
   licenseQueue: () => [...adminKeys.all, 'licenseQueue'] as const,
+  /** The business directory table: every page, and one page for a search. */
+  businessListings: () => [...adminKeys.all, 'businessListings'] as const,
+  businessListingPage: (page: number, search: string) => [...adminKeys.businessListings(), page, search] as const,
   /** The interaction heatmap per date range. */
   heatmap: (dateRange: string) => [...adminKeys.all, 'heatmap', dateRange] as const,
 };
