@@ -1,4 +1,6 @@
 import { Request } from 'express';
+import { clientIpOf } from '../infrastructure/security/clientIp';
+import { redact } from '../infrastructure/security/redaction';
 import ActivityLog, { ActivityCategory, ActivitySeverity } from '../models/ActivityLog';
 
 /**
@@ -40,24 +42,13 @@ class ActivityLogger {
         severity,
         userId,
         userEmail,
-        metadata,
-        ipAddress: req ? this.getClientIp(req) : undefined,
+        metadata: redact(metadata) as Record<string, unknown>,
+        ipAddress: req ? clientIpOf(req) : undefined,
         userAgent: req?.headers['user-agent'],
       });
     } catch {
       // Silently fail - logging should never break the app
     }
-  }
-
-  /**
-   * Get client IP from request
-   */
-  private getClientIp(req: Request): string {
-    const forwarded = req.headers['x-forwarded-for'];
-    if (typeof forwarded === 'string') {
-      return forwarded.split(',')[0].trim();
-    }
-    return req.ip || req.socket?.remoteAddress || 'unknown';
   }
 
   // ============ AUTH EVENTS ============

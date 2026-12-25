@@ -26,10 +26,13 @@ import { serverLogger } from './utils/logger';
 // Import and initialize Sentry for error monitoring (must be early)
 import { initSentry, setupSentry, attachSentryErrorHandler } from './lib/sentry';
 import { uploadErrorHandler } from './middleware/uploadErrors';
+import { apiNotFound, errorHandler, safeErrorResponses } from './middleware/errorHandler';
+import { trustedProxyHops } from './infrastructure/security/clientIp';
 
 // Import security middleware
 import {
   validateEnvironment,
+  applyRequestSanitizers,
   applySecurityMiddleware,
   getCorsConfig,
   generalRateLimiter,
@@ -161,7 +164,7 @@ import { initializePushService } from './services/pushNotificationService';
 const app: Application = express();
 
 // Trust reverse proxy (required in production behind nginx/load balancer)
-app.set('trust proxy', 1);
+app.set('trust proxy', trustedProxyHops());
 
 // CORS must be the absolute first middleware so preflight OPTIONS requests
 // always get proper headers before any other middleware can interfere
@@ -286,6 +289,9 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
 
+// Needs the parsed body, so it comes after the parsers.
+applyRequestSanitizers(app);
+
 // Logging (in development)
 if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
@@ -297,6 +303,8 @@ app.use(compression());
 // Response encryption (activates only when client sends X-Response-Key header)
 import { encryptResponse } from './middleware/encryptResponse';
 app.use(encryptResponse);
+// After it, so an error body is cleaned before it is encrypted.
+app.use(safeErrorResponses);
 
 // Setup Swagger API documentation (development only — never in production)
 // API docs expose endpoint schemas and could aid attackers
@@ -440,6 +448,7 @@ app.use('/api/image-proxy', imageProxyRoutes); // Proxy external scraped images 
 // pointing at it keeps working.
 app.use('/api/promo-slots', adBannerRoutes);
 app.use('/api/ad-banners', adBannerRoutes);
+app.use('/api', apiNotFound);
 
 // ============================================================================
 // FRONTEND SERVING + SOCIAL MEDIA OG TAG INJECTION
@@ -516,22 +525,7 @@ attachSentryErrorHandler(app);
 // through to the generic 500 handler below.
 app.use(uploadErrorHandler);
 
-// Error handler
-app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
-  serverLogger.error('❌ Error:', err);
-
-  const statusCode = err.statusCode || 500;
-
-  // SECURITY: In production, never expose raw error messages — they may contain
-  // MongoDB details, file paths, or other internal info. Only show them in development.
-  const isDev = process.env.NODE_ENV === 'development';
-  const message = isDev ? (err.message || 'Internal server error') : 'Internal server error';
-
-  res.status(statusCode).json({
-    message,
-    ...(isDev && { stack: err.stack }),
-  });
-});
+app.use(errorHandler);
 
 // Start server
 const PORT = process.env.PORT || 5001;

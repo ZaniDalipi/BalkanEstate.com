@@ -1,3 +1,4 @@
+import { clientIpOf } from '../infrastructure/security/clientIp';
 import { Request, Response } from 'express';
 import { Types } from 'mongoose';
 import ListingSource from '../models/ListingSource';
@@ -640,10 +641,7 @@ export const acceptTerms = async (req: Request, res: Response): Promise<void> =>
   const userId = requireUserId(req, res);
   if (!userId) return;
 
-  const ip =
-    (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0]?.trim() ||
-    req.socket.remoteAddress ||
-    undefined;
+  const ip = clientIpOf(req);
 
   await ListingSourceTermsAcceptance.findOneAndUpdate(
     { userId: new Types.ObjectId(userId), version: CURRENT_TERMS_VERSION },

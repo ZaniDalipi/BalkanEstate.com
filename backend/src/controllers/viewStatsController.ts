@@ -1,3 +1,4 @@
+import { clientIpOf } from '../infrastructure/security/clientIp';
 import { Request, Response } from 'express';
 import crypto from 'crypto';
 import PageView, { EntityType } from '../models/PageView';
@@ -158,7 +159,7 @@ export const trackView = async (req: Request, res: Response): Promise<void> => {
     }
 
     const viewerId = req.user ? String((req.user as IUser)._id) : undefined;
-    const ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.ip || '';
+    const ip = clientIpOf(req);
     const ipHash = hashIP(ip);
     const userAgent = req.headers['user-agent'] || '';
     const deviceType = detectDeviceType(userAgent);
