@@ -193,11 +193,11 @@ now means only the folder at the top, and the module is in Git from phase 4 on.
 
 | Check | Result |
 |---|---|
-| Server tests | 260 suites, 2,777 tests, all passed |
-| Website tests | 545 files, 3,925 tests passed, 1 skipped (as before) |
+| Server tests | 265 suites, 2,855 tests. All passed except 3 that depend on timing and passed when run alone: one about stopping a feed fetch (fails now and then on earlier commits too) and two that needed an index before it was built (repaired since) |
+| Website tests | 556 files, 3,983 tests, 1 skipped (as before). Two slow ones ran out of time next to the others and passed when run alone |
 | Server types and build | No errors |
 | Website types | 72 known errors, as before this work, none new |
-| Website build and `build:check` | Passed, 837 files |
+| Website build and `build:check` | Passed, 844 files |
 | `secrets:scan` | No credentials |
 | Lint | The project has no lint script |
 | Fresh clone of the branch | `npm ci` and both builds pass |

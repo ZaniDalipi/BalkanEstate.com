@@ -19,6 +19,9 @@ const expectCode = (res: request.Response, status: number, code: string, details
   if (details) expect(res.body.details).toMatchObject(details);
 };
 
+// A taken unit number is noticed by the unique index, which mongoose builds in the background.
+beforeAll(async () => { await DevelopmentUnit.init(); });
+
 describe('unit editor (PATCH unit)', () => {
   it('names the field and the problem for each kind of bad value', async () => {
     const t = await setupDevelopment();
