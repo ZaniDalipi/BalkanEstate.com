@@ -11,7 +11,7 @@
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
 | 3 | Frontend modularization | **Done except one item** (B1–B9; open: the session/listing state still in `AppContext`) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Pushed to `refactor/modular-architecture` up to `82e255981` (2026-12-25); later commits local |
 | 4 | Backend modularization | **Structure done, layers partial** | 2026-12-24 | — | All code is in 24 modules with enforced boundaries; 494 old imports still break a layer or ownership rule. [Phase 4](#phase-4--current-state-resume-here), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md). |
-| 5 | Shared contracts & monorepo | Pending | — | — | |
+| 5 | Shared contracts & monorepo | **In progress**: batch 1 done | 2026-12-25 | — | Contracts in `backend/src/contracts/`, no workspaces ([ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md)). [Phase 5](#phase-5--shared-contracts) |
 | 6 | Final validation & cleanup | Pending | — | — | |
 
 ## Phase 1 deliverables
@@ -61,7 +61,7 @@
 | D1 | Pilot = Blog & News (`backend/src/modules/content`, `src/features/blog`) | **Applied** (Phase 2 authorised by the user) | 2026-12-02 |
 | D2 | Older `docs/architecture/*` get a superseded banner; deletion in Phase 6 | Applied (banner only); deletion awaiting approval | 2026-12-01 |
 | D3 | Security findings S1–S5 handled as a separate hotfix batch before Phase 2 | S1 and S2 applied 2026-12-24 under the Phase 4 brief (critical fixes as isolated commits); S3–S5 **awaiting approval** | 2026-12-01 |
-| D4 | No monorepo now; `contracts/` folder in Phase 5 | **Awaiting approval** | 2026-12-01 |
+| D4 | No monorepo now; `contracts/` folder in Phase 5 | **Applied** in Phase 5 (plan approved 2026-12-25), with the folder in `backend/src/contracts/` ([ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md)) | 2026-12-25 |
 | D5 | Keep express-validator (no zod); no new runtime dependencies | Applied in the pilot: no new dependencies; validation as pure domain functions (express-validator chains would have changed 400 responses) | 2026-12-02 |
 | D6 | Boundary checks by a repo script first; ESLint decision in Phase 3 | Applied: `scripts/check-boundaries.mjs`; ESLint added, scoped to migrated code ([ADR-0004](decisions/ADR-0004-eslint-scoped.md)) | 2026-12-02 |
 | D7 | Add vitest + jest to CI; optional test gate on `deploy.yml` | CI part **applied** in P3-B1 (user decision); `deploy.yml` not touched | 2026-12-02 |
@@ -229,7 +229,63 @@ new tests that failed on the old code), `84cc747a1` (test helper).
 5. Jobs run in the web process without a lock: one instance only. Several skip no run when the database is down.
 6. With your approval, delete `backend/src/tests/` (never ran) and `listingCarryoverService.ts` (only used there).
 
-Phase 5 has not been started.
+## Phase 5 — shared contracts
+
+**Batch 1 (2026-12-25), local commits:** `b249cfd94` (1a content, the boundary rules, ADR-0011), `455947f3d` (1b agents
+and agencies), `cb0a2230f` (1c the listing), and the docs commit after them. No behaviour change.
+
+- **Where:** `backend/src/contracts/` (`common`, `content`, `agent`, `agency`, `property`): types and `as const` lists
+  only. The backend imports them like `shared/`; the web app re-exports them from the feature or `src/shared` file
+  that had its own copy, under the old names; `functions/` import them relatively. `check:boundaries` enforces it
+  (a contract imports only contracts and no package; the web app, functions and scripts reach into `backend/src` only
+  for the contracts and `mediaVariants`). The new rules were shown to flag four deliberately bad imports.
+- **One definition now:** article, news and the admin article body; agent (with user, agency, testimonial, score) and
+  the agency's public profile; the listing's 17 stored value lists (property type, photo tag, listing type, status,
+  rent period, role, promotion tier, construction, parking, space items, furnishing, heating, condition, view,
+  energy, orientation, video format), the photo, the populated seller and the listing's core fields.
+  `functions/`' `ArticleData`, `AgentData`, `AgencyData` and `PropertyData` are slices of the contracts.
+- **Backend lists replaced by the contract's:** `articleRules`, `shared/listing` (property types, photo tags, parking,
+  space items), properties' `constructionStatus`, and 12 inline enums of the Property schema.
+  `contracts/__tests__/schemaEnums.test.ts` checks 22 schema enums against the contract lists; it passed against the
+  unchanged schemas first.
+- **Type corrections (no runtime change):** `User.licenseVerificationDate` is a string (ISO), as sent; both copies
+  of the web app's `Agency` extend the contract's profile, so each gains the optional fields only the other had.
+- **Test edits:** `seo-crawlable-pages.test.ts`'s fixture gets `satisfies PropertyData` (typing only). New tests:
+  `schemaEnums.test.ts` (backend), `properties/tests/propertyContract.test.ts` (a contract-shaped listing is a
+  `PropertyRecord` and maps).
+
+**Drift found and left as it is (recorded, not changed):**
+- `src/shared/types/models.ts` (deprecated, about 415 importers) still holds its own copies of 13 types that differ
+  from the per-domain files (`Property`, `User`, `Agent`, `Seller`, `Message`, `Conversation`, …) and a second
+  `UserRole` enum.
+- The web app's `Agency.type` (`'standard' | 'luxury' | …`) has no API field behind it.
+- A listing photo's `tag` is filled with `'other'` by Mongoose; a `lean()` read of an old photo may send none. The web
+  app already reads it defensively.
+
+**Batch 2 (next):** residences (`functions/_og-residence.ts`' `ResidenceData`) and business listings
+(`_og-business.ts`' `BusinessData`); the full listing written field by field (merging the two `Property` copies);
+the other domains; an id-format helper (`isPropertyId` and the backend's id shape check); folding `models.ts`'
+duplicates into the per-domain files. **Batch 3:** optional checks of responses against the contracts in development.
+
+**Validation (2026-12-25, at `cb0a2230f` plus `0fb8c36f1`):**
+- Frontend and backend `tsc` clean; `eslint src backend/src` clean; `check:boundaries` OK.
+- Vitest: 811 files and 6,307 tests pass, 1 skipped (one new file and test).
+- Backend jest (2 workers, the performance test left out as in CI): 243/244 suites, 2,461/2,462 tests, 8 snapshots
+  unchanged. The one failure, `type-attributes.test.ts`, parsed the web app's parking list as text; that list is now
+  the contract's, so the test was changed to check that both sides use it (`0fb8c36f1`, 11/11; the suite alone was
+  re-run, not the whole jest run).
+- `npm run build`: 285 prerendered pages, 152 sitemap URLs. Entry 210,389 B and up-front total 1,690,138 B, both
+  55 B more than before (the contract lists now in the bundle). Smoke on `vite preview`: 59/59 routes.
+- The backend compiled with its own `tsconfig` into a scratch folder: `dist/contracts/*.js` are there, and the
+  compiled Property schema loads with the contract's enums. `wrangler pages functions build` compiles.
+- Docker: not built. The daemon starts in this container, but an image build here needs the proxy's certificate
+  inside the build, which would mean changing the build context. The contracts are inside `backend/`, the context
+  both compose files use, so `COPY . .` includes them.
+- E2E (seeded local backend, placeholder secrets): 185 passed, 76 skipped, 21 failed. Against the run at
+  `82e255981` (22 failed): two residence-explorer tests now pass, and one test failed that passed then:
+  `balkan-explorer` "pinches to zoom and drags with one finger once zoomed" (chromium). Run three times alone it
+  failed once in three on this code and once in three on `ab80e4fb6` (before Phase 5): a flaky gesture test, not
+  this change. The other 20 are the known failures.
 
 ## Phase 3 — current state
 

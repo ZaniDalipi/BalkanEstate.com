@@ -18,9 +18,9 @@ import it from the backend.
 ## Decision
 - The contracts live in `backend/src/contracts/`, one file per domain: types and `as const` value lists,
   importing nothing else.
-- The backend imports them like any shared folder. The web app imports them only from a feature's own
-  `domain/` or `data/` file, which re-exports them under the names the feature already used. The functions
-  import them relatively.
+- The backend imports them like any shared folder. The web app imports them only in the file that had its own
+  copy (a feature's `domain/` or `data/` file, or `src/shared/types` and `src/shared/property`), which re-exports
+  them under the names it already used. The functions import them relatively.
 - `npm run check:boundaries` enforces it:
   - a contract file imports no package and no other backend folder;
   - the web app, the functions and the scripts reach into `backend/src` only for the contracts (and

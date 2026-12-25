@@ -83,7 +83,8 @@ flowchart TB
 | application | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ |
 | presentation | ✓ | ✓, not `models/` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-Every layer may import `shared/` and `config/`; all but the domain may import `backend/src/infrastructure/`.
+Every layer may import `contracts/`, `shared/` and `config/`; all but the domain may import `backend/src/infrastructure/`.
+`backend/src/contracts/` itself imports only other contract files and no package (Phase 5, ADR-0011).
 The domain may use `crypto`, `cheerio`, `domhandler` and `polygon-clipping`: they compute and call nobody.
 Web packages are `express`, `multer`, `express-validator` and `express-rate-limit`.
 
@@ -119,6 +120,12 @@ Review the diff: it may only remove lines, or move one with the code it belongs 
 | `layer`, `shared-uses-module` | 2, 2 | single cases |
 
 ## 3. Cross-boundary contracts
+- **API shapes (Phase 5).** The shapes the API sends and accepts live once, in `backend/src/contracts/<domain>.ts`:
+  types and `as const` value lists only. The backend imports them like `shared/`; the web app imports them only from
+  a feature's (or `src/shared`'s) own file, which re-exports them under its old names; `functions/` import them
+  relatively. The web app, `functions/` and `scripts/` may reach into `backend/src` only there and in
+  `shared/media/mediaVariants.ts` (`check:boundaries`, rule 5). The frontend's pure-code list allows them in
+  `domain/` and `data/` layers. See [ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md).
 - **API contract.** For the paths a module serves, its URL, method, status codes and JSON shape are frozen during Phases 2–4. Consumers: the SPA, `functions/*.ts` and `scripts/prerender.mjs`. A contract test per migrated endpoint group is required (see the pilot).
 - **Socket events.** Event names and payloads in `modules/messaging/presentation/chatSocket.ts` and `modules/properties/infrastructure/propertySocket.ts` are frozen. The frontend gets one typed event map in `src/infrastructure/realtime`.
 - **IDs.** `id` obfuscation (`shared/utils/idObfuscation`, global `toJSON`) stays in place. The frontend never sees raw `_id`, except in the existing admin paths that already use `_id`.

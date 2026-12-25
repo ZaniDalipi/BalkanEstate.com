@@ -3,8 +3,9 @@
 The shapes the API sends and accepts, written once for its three users:
 
 - the API itself (`backend/src/modules/*`), by relative import;
-- the web app (`src/`), through the feature's own `domain/` file, which re-exports
-  from `@/backend/src/contracts/<file>` under the names the feature already used;
+- the web app (`src/`), through the file that had its own copy (a feature's `domain/`
+  or `data/` file, `src/shared/types`, `src/shared/property`), which re-exports from
+  `@/backend/src/contracts/<file>` under the names it already used;
 - the Cloudflare functions (`functions/`), by relative import (`../backend/src/contracts/<file>`).
 
 They live in the backend because its build (`rootDir: ./src`) and both Docker

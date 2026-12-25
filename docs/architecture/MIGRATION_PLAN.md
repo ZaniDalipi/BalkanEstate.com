@@ -147,6 +147,11 @@ Not part of the six phases. It needs separate approval. These are small, behavio
 - **Acceptance:** no DTO is defined in more than one place; the `functions/` types come from `contracts/`.
 - **Rollback:** revert; the types are compile-time only.
 - **DoD:** contracts in place; a monorepo ADR is recorded.
+- **As built (2026-12-25):** the contracts live in `backend/src/contracts/`, not a root `contracts/` folder: the
+  backend's `rootDir` and both Docker build contexts see nothing outside `backend/`, and `mediaVariants` was already
+  shared this way. No workspaces ([ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md)). Batch 1 done
+  (content, agents, agencies, the listing's value lists, seller and core fields); progress in
+  [MIGRATION_PROGRESS.md](MIGRATION_PROGRESS.md#phase-5--shared-contracts).
 
 ## Phase 6 — Final validation & cleanup
 - **Objectives:** remove the temporary scaffolding and prove nothing regressed.
