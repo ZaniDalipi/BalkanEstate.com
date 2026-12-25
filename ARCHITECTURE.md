@@ -1460,7 +1460,7 @@ Key decisions:
   outbound calls cap response size (`maxContentLength`) and never follow
   redirects; the tile URL from the remote TileJSON is only used on the same
   https host (`isTrustedTemplate`, SSRF). All `/api` routes sit behind
-  `generalRateLimiter`, and lookups exist only for real listings, each place
+  `limiterFor('general')`, and lookups exist only for real listings, each place
   once per cache period. OSM names render as text, never HTML.
 - **Page menu order and "you are here"** come from the layout, not the list
   (`sectionPositions.ts`): sections are ordered by where they sit, and the
@@ -1681,7 +1681,7 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 - **Limits per plan** (`subscriptionConstants.ts`, or the product in the admin panel): a free account has 3 insights,
   90 listing photos, 3 chat messages and 3 room styles a month. `withMonthlyQuota` (`utils/monthlyQuota.ts`) takes the
   use in one database step *before* the AI call and gives it back if the call fails, so requests sent at the same
-  moment can't pass the limit. Never check a counter first and raise it later. `aiRateLimiter` (60 an hour) runs
+  moment can't pass the limit. Never check a counter first and raise it later. `limiterFor('ai')` (60 an hour) runs
   after auth, so it counts per account.
 - **Input:** text from the browser goes into prompts only through `placeText` and `isAnswerLanguage` (`domain/requestText.ts`).
 - **Cost:** each call logs its tokens, its price and the month's total. Photos are shrunk to 1024px before they

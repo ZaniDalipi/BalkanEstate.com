@@ -336,13 +336,10 @@ export const apiCache = (req: Request, res: Response, next: NextFunction): void 
   const path = req.baseUrl + req.path;
   const ttl = getCacheTTL(path);
 
-  if (!ttl) {
-    next();
-    return;
-  }
-
-  if (isBlacklisted(path)) {
-    if (isPersonalPath(path)) res.setHeader('Cache-Control', 'private, no-store');
+  // Nothing below keeps this answer. What a signed-in person reads is not kept
+  // by the browser or by a proxy either; a handler may still decide otherwise.
+  if (!ttl || isBlacklisted(path)) {
+    if (req.headers.authorization || isPersonalPath(path)) res.setHeader('Cache-Control', 'private, no-store');
     next();
     return;
   }

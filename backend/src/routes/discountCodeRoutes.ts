@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import { requirePermission } from '../shared/authorization';
 import {
@@ -12,12 +13,11 @@ import {
 } from '../modules/promotions/presentation/discountCodeController';
 import { optionalAuth, protect } from '../middleware/auth';
 import { decryptPayload } from '../middleware/decryptPayload';
-import { couponValidationRateLimiterIP } from '../middleware/rateLimiter';
 
 const router = express.Router();
 
 // Public routes (rate-limited to prevent code enumeration)
-router.post('/validate', couponValidationRateLimiterIP, optionalAuth, decryptPayload, validateDiscountCode);
+router.post('/validate', limiterFor('code'), optionalAuth, decryptPayload, validateDiscountCode);
 
 // Protected routes (authentication required)
 router.post('/redeem', protect, redeemDiscountCode);

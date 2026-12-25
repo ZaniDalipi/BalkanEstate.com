@@ -7,7 +7,7 @@ process.env.SKIP_TEST_DB = 'true';
 import express from 'express';
 import request from 'supertest';
 import rateLimit from 'express-rate-limit';
-import { RedisRateLimitStore, rateLimitStore, type RedisLike } from '../middleware/redisRateLimitStore';
+import { RedisRateLimitStore, rateLimitStore, type RedisLike } from '../infrastructure/rateLimiting/redisStore';
 
 /** Just enough Redis: counters with millisecond expiry, on a controllable clock. */
 function fakeRedis() {

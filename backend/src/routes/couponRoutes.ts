@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import { requirePermission } from '../shared/authorization';
 import {
@@ -10,7 +11,6 @@ import {
   deleteCoupon,
 } from '../modules/promotions/presentation/couponController';
 import { protect } from '../middleware/auth';
-import { couponValidationRateLimiterIP } from '../middleware/rateLimiter';
 
 const router = express.Router();
 
@@ -18,7 +18,7 @@ const router = express.Router();
 router.get('/public', getPublicCoupons); // Get public coupons
 
 // Protected routes (rate-limited to prevent code enumeration)
-router.post('/validate', couponValidationRateLimiterIP, protect, validateCoupon); // Validate a coupon code
+router.post('/validate', limiterFor('code'), protect, validateCoupon); // Validate a coupon code
 
 // Admin routes
 router.post('/', protect, requirePermission('promotions.manage'), createCoupon); // Create coupon (admin)

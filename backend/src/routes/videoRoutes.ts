@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import {
   generateVideo,
@@ -57,7 +58,7 @@ const router = express.Router();
  *       502:
  *         description: Failed to follow redirect
  */
-router.post('/resolve-tiktok-short-link', resolveTikTokShortLink);
+router.post('/resolve-tiktok-short-link', limiterFor('linkLookup'), resolveTikTokShortLink);
 
 /**
  * @swagger
@@ -177,6 +178,6 @@ router.get('/preview/:propertyId', protect, getVideoPreview);
  *       404:
  *         $ref: '#/components/responses/NotFound'
  */
-router.post('/generate/:propertyId', protect, generateVideo);
+router.post('/generate/:propertyId', protect, limiterFor('video'), generateVideo);
 
 export default router;

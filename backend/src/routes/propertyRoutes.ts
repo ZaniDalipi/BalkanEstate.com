@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import {
   getProperty,
@@ -23,7 +24,6 @@ import { visibleListing } from '../modules/properties';
 import { getMapClusters, getProperties, listingQuery } from '../modules/properties';
 import { getFeatureMatches } from '../controllers/featureMatchController';
 import { acceptFiles } from '../modules/uploads';
-import { mutationRateLimiter } from '../middleware/security';
 import { validatePropertyId } from '../middleware/propertyValidation';
 import { MAX_PROPERTY_IMAGES } from '../config/uploadLimits';
 import { indexNowOnSuccess } from '../middleware/indexNowOnSuccess';
@@ -204,21 +204,21 @@ router.get('/:id', optionalAuth, getProperty);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.post('/', protect, mutationRateLimiter, indexNowOnSuccess(), createProperty);
-router.put('/:id', protect, mutationRateLimiter, indexNowOnSuccess(), updateProperty);
-router.delete('/:id', protect, mutationRateLimiter, indexNowOnSuccess({ deleted: true }), deleteProperty);
+router.post('/', protect, limiterFor('write'), indexNowOnSuccess(), createProperty);
+router.put('/:id', protect, limiterFor('write'), indexNowOnSuccess(), updateProperty);
+router.delete('/:id', protect, limiterFor('write'), indexNowOnSuccess({ deleted: true }), deleteProperty);
 router.get('/my/listings', protect, getMyListings);
 // Upload images - can be used with or without propertyId
 const propertyImagesUpload = acceptFiles('photo', 'images', MAX_PROPERTY_IMAGES);
-router.post('/upload-images', protect, mutationRateLimiter, propertyImagesUpload, uploadImages);
-router.post('/:propertyId/upload-images', protect, mutationRateLimiter, propertyImagesUpload, uploadImages);
-router.patch('/:id/mark-sold', protect, mutationRateLimiter, indexNowOnSuccess(), markAsSold);
-router.patch('/:id/mark-rented', protect, mutationRateLimiter, indexNowOnSuccess(), markAsRented);
-router.patch('/:id/mark-available', protect, mutationRateLimiter, indexNowOnSuccess(), markAsAvailable);
-router.patch('/:id/reassign-role', protect, mutationRateLimiter, reassignPropertyRole);
-router.patch('/:id/renew', protect, mutationRateLimiter, indexNowOnSuccess(), renewProperty);
-router.post('/:id/rental-history', protect, mutationRateLimiter, addRentalHistoryEntry);
-router.delete('/:id/rental-history/:entryId', protect, mutationRateLimiter, deleteRentalHistoryEntry);
+router.post('/upload-images', protect, limiterFor('write'), propertyImagesUpload, uploadImages);
+router.post('/:propertyId/upload-images', protect, limiterFor('write'), propertyImagesUpload, uploadImages);
+router.patch('/:id/mark-sold', protect, limiterFor('write'), indexNowOnSuccess(), markAsSold);
+router.patch('/:id/mark-rented', protect, limiterFor('write'), indexNowOnSuccess(), markAsRented);
+router.patch('/:id/mark-available', protect, limiterFor('write'), indexNowOnSuccess(), markAsAvailable);
+router.patch('/:id/reassign-role', protect, limiterFor('write'), reassignPropertyRole);
+router.patch('/:id/renew', protect, limiterFor('write'), indexNowOnSuccess(), renewProperty);
+router.post('/:id/rental-history', protect, limiterFor('write'), addRentalHistoryEntry);
+router.delete('/:id/rental-history/:entryId', protect, limiterFor('write'), deleteRentalHistoryEntry);
 router.get('/:id/price-history', validatePropertyId, optionalAuth, visibleListing, getPropertyPriceHistory);
 router.get('/:id/area-prices', validatePropertyId, optionalAuth, visibleListing, getAreaPrices);
 router.get('/:id/air-quality', validatePropertyId, optionalAuth, visibleListing, getPropertyAirQuality);

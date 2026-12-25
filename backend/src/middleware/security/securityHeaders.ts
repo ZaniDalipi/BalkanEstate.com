@@ -6,6 +6,27 @@ import { buildSafeHttpsRedirect } from '../../utils/redirectValidation';
 import { ALLOWED_PHOTO_HOSTS } from '../../config/imageHosts';
 import { isDevelopment, isProduction } from './environment';
 
+/** Players and tours a listing may show in a frame. Keep in step with `public/_headers`. */
+export const EMBED_HOSTS = [
+  'www.youtube.com',
+  'player.vimeo.com',
+  'www.tiktok.com',
+  'www.instagram.com',
+  'www.facebook.com',
+  'www.google.com',
+  'z360-virtual-tour.vercel.app',
+  'my.matterport.com',
+  'kuula.co',
+] as const;
+
+/** Device features the website itself uses: voice search and "near me". Everything else is off. */
+const PERMISSIONS_POLICY = 'camera=(), microphone=(self), geolocation=(self), payment=(), usb=(), serial=(), bluetooth=()';
+
+export const permissionsPolicy = (_req: Request, res: Response, next: NextFunction): void => {
+  res.setHeader('Permissions-Policy', PERMISSIONS_POLICY);
+  next();
+};
+
 /**
  * Generate a per-request CSP nonce.
  * The nonce is attached to res.locals.cspNonce so it can be injected into
@@ -89,9 +110,7 @@ export const helmetConfig = helmet({
           'http://127.0.0.1:5001',
         ] : []),
       ],
-      frameSrc: [
-        "'self'",
-      ],
+      frameSrc: ["'self'", ...EMBED_HOSTS.map(host => `https://${host}`)],
       objectSrc: ["'none'"],
       mediaSrc: ["'self'", ...ALLOWED_PHOTO_HOSTS.map(host => `https://${host}`), 'blob:'],
       workerSrc: ["'self'", 'blob:'],

@@ -32,6 +32,7 @@ import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';
 import { queryClient } from '../src/app/config/queryClient';
 import { refreshResidenceViews } from '../src/features/developments/api/refreshResidenceViews';
+import { useAccountBoundary } from '../src/features/auth/session/useAccountBoundary';
 import { propertyKeys } from '../src/features/properties/api/propertyKeys';
 
 const initialSearchPageState: SearchPageState = {
@@ -352,6 +353,9 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
             isSessionExpiredModalOpen: true,
             isAuthenticated: false,
             currentUser: null,
+            savedHomes: [],
+            savedSearches: [],
+            conversations: [],
         };
     case 'HIDE_SESSION_EXPIRED_MODAL':
         return { ...state, isSessionExpiredModalOpen: false };
@@ -392,6 +396,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
+  useAccountBoundary(state.currentUser?.id ?? null, state.isSessionExpiredModalOpen, queryClient);
 
   const checkAuthStatus = useCallback(async () => {
     const hasSession = hasLikelyValidSession();

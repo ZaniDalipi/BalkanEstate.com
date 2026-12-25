@@ -1,5 +1,5 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
-import rateLimit from 'express-rate-limit';
 import { protect } from '../middleware/auth';
 import {
   listPublic,
@@ -26,16 +26,6 @@ import { publicResidencePricing } from '../controllers/residenceBillingControlle
 
 const router = express.Router();
 
-// Same budget as the platform's other public inquiry endpoints (inquiryRoutes).
-const unitInquiryRateLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 30,
-  message: { message: 'Too many inquiries sent. Please try again later.' },
-  standardHeaders: true,
-  legacyHeaders: false,
-  skip: () => process.env.NODE_ENV === 'development' || !process.env.NODE_ENV,
-});
-
 /**
  * Public development routes. Read endpoints expose only published developments
  * and never any private ownership/lead/team information. The follow endpoints
@@ -55,8 +45,8 @@ router.get('/:slug/scene', getPublishedScene);
 router.get('/:slug/views', listPublicViews);
 router.get('/:slug/developer', getPublicDeveloperProfile);
 router.get('/:slug/units/:unitId', getPublicUnit);
-router.post('/:slug/units/:unitId/inquiries', unitInquiryRateLimiter, sendUnitInquiry);
-router.post('/:slug/inquiries', unitInquiryRateLimiter, sendResidenceInquiry);
+router.post('/:slug/units/:unitId/inquiries', limiterFor('unitInquiry'), sendUnitInquiry);
+router.post('/:slug/inquiries', limiterFor('unitInquiry'), sendResidenceInquiry);
 router.get('/:slug/units', listPublicUnits);
 
 // Follow / alerts (signed-in buyers)

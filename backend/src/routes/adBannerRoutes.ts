@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import {
   getPublicAdBanners,
@@ -9,7 +10,7 @@ const router = express.Router();
 
 // Public — visitors fetch active banners and report impressions/clicks.
 router.get('/', getPublicAdBanners);
-router.post('/:id/impression', trackAdBannerImpression);
-router.post('/:id/click', trackAdBannerClick);
+router.post('/:id/impression', limiterFor('tracking'), trackAdBannerImpression);
+router.post('/:id/click', limiterFor('tracking'), trackAdBannerClick);
 
 export default router;

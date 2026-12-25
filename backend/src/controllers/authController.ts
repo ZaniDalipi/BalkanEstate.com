@@ -13,7 +13,6 @@ import {
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../services/mediaService';
 import { validatePassword, passwordContainsUserInfo } from '../utils/passwordValidator';
 import { sendVerificationEmail } from '../services/emailVerificationService';
-import { resetLoginRateLimit } from '../middleware/rateLimiter';
 import { checkSignIn, confirmPassword, deviceOf, endAllSessions, signedInUser, startSession } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
 import { agencyPlanRuns } from '../modules/billing';
@@ -420,11 +419,6 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     }
 
     await user.save();
-
-    // Reset rate limits on successful login
-    // Admins also get their IP limit cleared so they can switch accounts freely
-    const isAdminUser = user.role === 'admin' || user.role === 'super_admin';
-    resetLoginRateLimit(user.email, clientIp, isAdminUser);
 
     // Generate token pair (access + refresh)
     const tokens = await startSession(user, deviceOf(req));

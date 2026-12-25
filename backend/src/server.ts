@@ -35,12 +35,11 @@ import {
   applyRequestSanitizers,
   applySecurityMiddleware,
   getCorsConfig,
-  generalRateLimiter,
-  sensitiveRateLimiter,
-  paymentRateLimiter,
   xssSanitizer,
   getSocketCorsConfig,
+  applyBodyParsers,
 } from './middleware/security';
+import { limiterFor } from './infrastructure/rateLimiting';
 
 // CSRF protection (double-submit cookie pattern)
 import { csrfCookie, csrfValidation } from './middleware/csrf';
@@ -286,9 +285,11 @@ initializePushService();
 // ============================================================================
 applySecurityMiddleware(app);
 
+// Before the body is read, so a flood is turned away cheaply.
+app.use('/api', limiterFor('general'));
+
 // Body parser & cookie parser
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+applyBodyParsers(app);
 app.use(cookieParser());
 
 // Needs the parsed body, so it comes after the parsers.
@@ -338,9 +339,6 @@ app.use('/', sitemapRoutes);
 // API ROUTES with Rate Limiting & CSRF Protection
 // ============================================================================
 
-// Apply general rate limiting to all API routes
-app.use('/api', generalRateLimiter);
-
 // CSRF protection: set token cookie on every response, validate on mutations
 // This prevents cross-origin forged requests (e.g., malicious sites tricking
 // users into making API calls). Combined with JWT auth, provides defense-in-depth.
@@ -368,12 +366,12 @@ app.use('/api', apiCache);
 app.use('/api/og', ogRoutes);
 
 // Sensitive routes with stricter rate limiting (auth, password reset, etc.)
-app.use('/api/auth', sensitiveRateLimiter, authRoutes);
+app.use('/api/auth', limiterFor('auth'), authRoutes);
 
 // Payment routes with payment-specific rate limiting
 app.use('/api/payments/paysera/webhook', payseraWebhookRouter);
-app.use('/api/payments', paymentRateLimiter, paymentRoutes);
-app.use('/api/subscriptions', paymentRateLimiter, subscriptionRoutes);
+app.use('/api/payments', limiterFor('payment'), paymentRoutes);
+app.use('/api/subscriptions', limiterFor('payment'), subscriptionRoutes);
 app.use('/api/webhooks', webhookRoutes); // Webhooks from payment provider - no rate limit needed
 
 // Standard API routes
@@ -403,7 +401,7 @@ app.use('/api/agents', agentRoutes);
 app.use('/api/agent-requests', agentRequestRoutes);
 app.use('/api/geocoding', geocodingRoutes);
 app.use('/api/pois', poiRoutes); // Places of interest for the search map
-// AI-powered routers apply aiRateLimiter themselves, after auth, so it counts per user
+// AI-powered routers apply their limiter themselves, after auth, so it counts per user
 app.use('/api/neighborhood-insights', neighborhoodInsightsRoutes);
 app.use('/api/ai', aiRoutes); // AI-powered endpoints (description, distances, chat, search names)
 app.use('/api/sales-history', salesHistoryRoutes);
@@ -412,7 +410,7 @@ app.use('/api/game-rewards', gameRewardRoutes);
 app.use('/api/cities', cityMarketDataRoutes); // City market data and recommendations
 app.use('/api/market-pages', marketPageRoutes); // Country/city landing pages (property for sale / rent in …)
 app.use('/api/market-prices', marketPriceRouter); // Property prices by country and city (JSON + CSV)
-app.use('/api/admin', sensitiveRateLimiter, adminRoutes); // Admin panel routes (VPN + admin role required)
+app.use('/api/admin', limiterFor('admin'), adminRoutes); // Admin panel routes (VPN + admin role required)
 app.use('/api/license', licenseRoutes); // Agent license verification
 app.use('/api/credentials', credentialRoutes); // Agent credentials management
 app.use('/api/view-stats', viewStatsRoutes); // View statistics tracking
@@ -441,8 +439,8 @@ app.use('/api/articles', articleRoutes); // Public blog articles
 app.use('/api/testimonials', testimonialRoutes); // User testimonials (submit + public list)
 app.use('/api/push', pushRoutes); // Push notification subscriptions
 app.use('/api/business-listings', businessListingRoutes); // Business directory listings
-app.use('/api/admin/listing-sources', sensitiveRateLimiter, listingSourceRoutes); // Universal external-listing ingestion (admin only)
-app.use('/api/listing-sources', sensitiveRateLimiter, userListingSourceRoutes); // Per-user external-listing feeds
+app.use('/api/admin/listing-sources', limiterFor('feeds'), listingSourceRoutes); // Universal external-listing ingestion (admin only)
+app.use('/api/listing-sources', limiterFor('feeds'), userListingSourceRoutes); // Per-user external-listing feeds
 app.use('/api/image-proxy', imageProxyRoutes); // Proxy external scraped images to avoid CORS
 // Advertising banners (public list + impression/click tracking).
 // Served under a neutral path: ad blockers match "/ad-banners" and abort the

@@ -2,57 +2,27 @@ import cors from 'cors';
 import { apiLogger } from '../../utils/logger';
 import { isDevelopment } from './environment';
 
-/**
- * Configure CORS for production
- */
+const PRODUCTION_ORIGINS = ['https://balkanestateai.com', 'https://www.balkanestateai.com'];
+const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
+
+/** The websites that may call the API with a visitor's cookies: ours, and those in ALLOWED_ORIGINS. */
+const allowedOrigins = (): string[] => {
+  const extra = (process.env.ALLOWED_ORIGINS ?? '').split(',').map((origin) => origin.trim()).filter(Boolean);
+  return [...new Set([...(isDevelopment ? [] : PRODUCTION_ORIGINS), ...extra])];
+};
+
+const isAllowed = (origins: string[], origin: string): boolean =>
+  origins.includes(origin) || (isDevelopment && LOCAL_ORIGIN.test(origin));
+
 export const getCorsConfig = () => {
-  // Parse allowed origins from environment
-  const allowedOriginsEnv = process.env.ALLOWED_ORIGINS || '';
-  const allowedOrigins = allowedOriginsEnv
-    .split(',')
-    .map(origin => origin.trim())
-    .filter(Boolean);
-
-  // Default allowed origins
-  const defaultOrigins = isDevelopment
-    ? [
-        'http://localhost:5173',
-        'http://localhost:3000',
-        'http://127.0.0.1:5173',
-        'http://127.0.0.1:3000',
-      ]
-    : [
-        'https://balkanestateai.com',
-        'https://www.balkanestateai.com',
-      ];
-
-  const origins = [...new Set([...defaultOrigins, ...allowedOrigins])];
-
+  const origins = allowedOrigins();
   return cors({
     origin: (origin, callback) => {
-      // In production, only allow requests with no origin for non-browser clients
-      // (mobile apps, webhooks). These are further protected by auth middleware.
-      if (!origin) {
-        callback(null, true);
-        return;
-      }
-
-      if (origins.includes(origin)) {
-        callback(null, true);
-      } else if (isDevelopment) {
-        // In development, allow any localhost origin
-        if (origin.includes('localhost') || origin.includes('127.0.0.1')) {
-          callback(null, true);
-        } else {
-          // Use callback(null, false) instead of callback(new Error(...)) to avoid
-          // triggering Express error handler which strips CORS headers from the response
-          apiLogger.warn(`CORS blocked origin: ${origin}`);
-          callback(null, false);
-        }
-      } else {
-        apiLogger.warn(`CORS blocked origin: ${origin}`);
-        callback(null, false);
-      }
+      // No origin: not a browser on another website (an app, a webhook, a page of our own).
+      const allowed = !origin || isAllowed(origins, origin);
+      if (!allowed) apiLogger.warn(`CORS blocked origin: ${origin}`);
+      // Not an error: that would lose the answer's headers. The browser refuses without them.
+      callback(null, allowed);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -68,28 +38,12 @@ export const getCorsConfig = () => {
       'X-Valuation-Token',
       'Idempotency-Key',
     ],
-    exposedHeaders: ['X-Total-Count', 'X-Page', 'X-Per-Page'],
+    exposedHeaders: ['X-Total-Count', 'X-Page', 'X-Per-Page', 'X-Request-ID', 'Retry-After'],
     maxAge: 86400, // 24 hours
   });
 };
 
-/**
- * Get Socket.IO CORS config
- */
 export const getSocketCorsConfig = () => {
-  const allowedOriginsEnv = process.env.ALLOWED_ORIGINS || '';
-  const allowedOrigins = allowedOriginsEnv
-    .split(',')
-    .map(origin => origin.trim())
-    .filter(Boolean);
-
-  const defaultOrigins = isDevelopment
-    ? ['http://localhost:5173', 'http://localhost:3000']
-    : ['https://balkanestateai.com', 'https://www.balkanestateai.com'];
-
-  return {
-    origin: [...new Set([...defaultOrigins, ...allowedOrigins])],
-    methods: ['GET', 'POST'],
-    credentials: true,
-  };
+  const origins: Array<string | RegExp> = allowedOrigins();
+  return { origin: isDevelopment ? [...origins, LOCAL_ORIGIN] : origins, methods: ['GET', 'POST'], credentials: true };
 };

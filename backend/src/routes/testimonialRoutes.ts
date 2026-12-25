@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express, { Request, Response } from 'express';
 import Testimonial from '../models/Testimonial';
 import { protect } from '../middleware/auth';
@@ -25,7 +26,7 @@ router.get('/', async (req: Request, res: Response) => {
 });
 
 // POST /api/testimonials - Authenticated: submit a testimonial for review
-router.post('/', protect, async (req: Request, res: Response): Promise<void> => {
+router.post('/', protect, limiterFor('write'), async (req: Request, res: Response): Promise<void> => {
   try {
     const user = (req as any).user;
     const { quote, rating, profession, country } = req.body;
