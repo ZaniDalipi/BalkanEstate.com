@@ -11,7 +11,7 @@
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
 | 3 | Frontend modularization | **Done except one item** (B1–B9; open: the session/listing state still in `AppContext`) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Pushed to `refactor/modular-architecture` up to `82e255981` (2026-12-25); later commits local |
 | 4 | Backend modularization | **Structure done, layers partial** | 2026-12-24 | — | All code is in 24 modules with enforced boundaries; 494 old imports still break a layer or ownership rule. [Phase 4](#phase-4--current-state-resume-here), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md). |
-| 5 | Shared contracts & monorepo | **In progress**: batch 1 done | 2026-12-25 | — | Contracts in `backend/src/contracts/`, no workspaces ([ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md)). [Phase 5](#phase-5--shared-contracts) |
+| 5 | Shared contracts & monorepo | **In progress**: batches 1 and 2 done (batch 3, development-time response checks, left) | 2026-12-25 | — | Contracts in `backend/src/contracts/`, no workspaces ([ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md)). [Phase 5](#phase-5--shared-contracts) |
 | 6 | Final validation & cleanup | Pending | — | — | |
 
 ## Phase 1 deliverables
@@ -255,17 +255,13 @@ and agencies), `cb0a2230f` (1c the listing), and the docs commit after them. No 
   `PropertyRecord` and maps).
 
 **Drift found and left as it is (recorded, not changed):**
-- `src/shared/types/models.ts` (deprecated, about 415 importers) still holds its own copies of 13 types that differ
-  from the per-domain files (`Property`, `User`, `Agent`, `Seller`, `Message`, `Conversation`, …) and a second
-  `UserRole` enum.
+- ~~`src/shared/types/models.ts` held its own copies of types that differ from the per-domain files and a second
+  `UserRole` enum~~: folded in batch 2c.
 - The web app's `Agency.type` (`'standard' | 'luxury' | …`) has no API field behind it.
 - A listing photo's `tag` is filled with `'other'` by Mongoose; a `lean()` read of an old photo may send none. The web
   app already reads it defensively.
 
-**Batch 2 (next):** residences (`functions/_og-residence.ts`' `ResidenceData`) and business listings
-(`_og-business.ts`' `BusinessData`); the full listing written field by field (merging the two `Property` copies);
-the other domains; an id-format helper (`isPropertyId` and the backend's id shape check); folding `models.ts`'
-duplicates into the per-domain files. **Batch 3:** optional checks of responses against the contracts in development.
+**Batch 3 (next, optional):** checks of responses against the contracts in development builds.
 
 **Validation (2026-12-25, at `cb0a2230f` plus `0fb8c36f1`):**
 - Frontend and backend `tsc` clean; `eslint src backend/src` clean; `check:boundaries` OK.
@@ -286,6 +282,48 @@ duplicates into the per-domain files. **Batch 3:** optional checks of responses 
   `balkan-explorer` "pinches to zoom and drags with one finger once zoomed" (chromium). Run three times alone it
   failed once in three on this code and once in three on `ab80e4fb6` (before Phase 5): a flaky gesture test, not
   this change. The other 20 are the known failures.
+
+**Batch 2 (2026-12-25), local commits:** `25eed6f22` (2a residences and business listings), `7d1edf262` (2b id
+formats), `573041fbb` (2c one definition of each shared type), `cdef27810` (2d the full listing and the account's
+lists), and the docs commit after them. No runtime change.
+
+- **New contracts:** `residence.ts` (23 value lists from `modules/residences/domain/developments.ts`, the builder's
+  social networks, the public residence, building, builder and units summary), `business.ts` (categories, listing
+  types, price ranges, payment methods, the directory listing, its page, category summary and create body),
+  `ids.ts` (the 24-hex ObjectId and 16-character public id patterns; the README now allows format patterns),
+  `user.ts` (roles, sign-in providers, subscription tiers and statuses), and in `property.ts` the full `PropertyDTO`
+  with its helper shapes (floor plans, space items, price intervals, rental history, viewing hours, auction).
+- **Backend:** the residences domain, the BusinessListing and User schemas, `roleChangePolicy`, `idObfuscation` and
+  `validateParams` use the contract lists and patterns (same values). `schemaEnums.test.ts` now checks 54 schema
+  enums (residences, directory and User added; nested sub-documents, plain nested objects and string arrays read).
+- **Web app:** `developments/domain/types` and `shared/types/businessListing.types` re-export the contract;
+  `isPropertyId`, `slug.ts` (imported relatively, because the functions bundle it) and the seller-name check use the
+  id patterns; `PropertyRecord` is `PropertyDTO`, with a compile-time check that fails when the client `Property`
+  gains a field the contract lacks (tried with a probe field). The `UserRole` enum is checked against `USER_ROLES`
+  the same way.
+- **`models.ts` folded (2c):** its 30 duplicates of per-domain types are re-exports now; the 9 that had drifted
+  (`User`, `Agent`, `Agency`, `AppView`, `AuthModalView`, `PendingSubscription`, `Seller`, `Conversation`,
+  `Property`) were merged to the union of both versions in the per-domain file, and `UserRole` is one enum.
+- **Functions:** `ResidenceData` and `BusinessData` are slices of the contracts.
+- **Type corrections (no runtime change):** the web app's `SubscriptionStatus` gains `grace` and
+  `pending_cancellation` (the schema stores them); `Agency.agents` is `Agent[]` (was `any[]`).
+- **Test edits:** `villa-property-transform.test.ts` reads its client `Property` fixture as a `PropertyRecord`
+  (typing only; the wire type has no `'any'` filter values). New tests: `residenceContract.test.ts`,
+  `businessContract.test.ts`.
+
+**Validation (2026-12-25, at `cdef27810`):**
+- Frontend and backend `tsc` clean; `eslint src backend/src` clean; `check:boundaries` OK.
+- Vitest: 813 files and 6,323 tests pass, 1 skipped. Backend jest (2 workers, the performance test left out):
+  244/244 suites, 2,494/2,494 tests, 8 snapshots unchanged.
+- `npm run build`: 285 prerendered pages, 152 sitemap URLs; entry 210,405 B and up-front 1,690,154 B (+16 B each).
+  Smoke: 59/59 routes. Backend compiled to a scratch folder (`dist/contracts` has the 9 files; the compiled
+  Development and Property schemas load with the contract enums). `wrangler pages functions build` compiles.
+  Docker: not built (as in batch 1).
+- E2E (seeded local backend, placeholder secrets): 186 passed, 76 skipped, 20 failed. Against batch 1's run (21):
+  the balkan-explorer pinch test and the residence phone-sheet test passed this time; one test failed that passed
+  then, residence-explorer "unit without a listing accepts an inquiry" (chromium). Run four times alone it failed
+  three times both on this code and on `221efe857` (before batch 2), against the same backend and data: flaky, not
+  this change. The other 19 are the known failures.
 
 ## Phase 3 — current state
 

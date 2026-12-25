@@ -121,7 +121,7 @@ Review the diff: it may only remove lines, or move one with the code it belongs 
 
 ## 3. Cross-boundary contracts
 - **API shapes (Phase 5).** The shapes the API sends and accepts live once, in `backend/src/contracts/<domain>.ts`:
-  types and `as const` value lists only. The backend imports them like `shared/`; the web app imports them only from
+  types, `as const` value lists and id format patterns only. The backend imports them like `shared/`; the web app imports them only from
   a feature's (or `src/shared`'s) own file, which re-exports them under its old names; `functions/` import them
   relatively. The web app, `functions/` and `scripts/` may reach into `backend/src` only there and in
   `shared/media/mediaVariants.ts` (`check:boundaries`, rule 5). The frontend's pure-code list allows them in

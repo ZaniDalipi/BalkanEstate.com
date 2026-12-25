@@ -100,8 +100,8 @@ infrastructure/  database, logging, cache, jobs, realtime, storage, security    
 - `scripts/boundaries/backend-exceptions.json` lists old violations. It may only shrink; never add one for new code.
 - A new or changed endpoint, model or schedule changes `appContract.test.ts`'s snapshot: check that only yours moved.
 - Never change a Mongoose model name (it decides the collection). Admin endpoints get `checkAdminRole` on the route.
-- API shapes (DTOs, value lists the schema enforces) are defined once in `backend/src/contracts/<domain>.ts`, types and
-  `as const` lists only. The web app re-exports them from its own `domain/`/`src/shared` file
+- API shapes (DTOs, value lists the schema enforces) are defined once in `backend/src/contracts/<domain>.ts`, types,
+  `as const` lists and id patterns (`ids.ts`) only. The web app re-exports them from its own `domain/`/`src/shared` file
   (`@/backend/src/contracts/<x>`); `functions/` import them relatively. Never copy a shape to another side.
 
 Query keys: a migrated feature owns its keys in `data/<f>Keys.ts` (keep existing key shapes when
