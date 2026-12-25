@@ -1,21 +1,28 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSiteContent, saveSiteContent, deleteSiteContent, setSiteContentActive } from '../../data/siteContentApi';
 import { validateYouTubeUrl } from '@/src/shared/utils/validation';
 import { messageOf } from '../../domain/errorMessage';
+import { adminKeys } from '../../data/adminKeys';
 import type { SiteContent, HowItWorksFormData } from '../../domain/siteContent';
 import { emptyHowItWorksForm, formFromSiteContent, howItWorksSubmitData } from '../../domain/howItWorksContent';
 import { useHowItWorksFormLists } from './useHowItWorksFormLists';
 export type { Step, FAQ, SiteContent, HowItWorksFormData } from '../../domain/siteContent';
 
+const NO_CONTENT: SiteContent[] = [];
+const loadHowItWorks = async () => (await getSiteContent()).filter((item: SiteContent) => item.section === 'how-it-works');
+
 /**
  * The how-it-works admin: the items (videos, guides, FAQs, features) by tab,
  * the add/edit form with its list editing, and save, delete and the active
- * switch. The list loads in an effect and reloads after each change.
+ * switch. The list is a query and reloads after each change; the form is
+ * its own state, so a reload never touches what is being typed.
  */
 export function useHowItWorksManager() {
-  const [content, setContent] = useState<SiteContent[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const list = useQuery({ queryKey: adminKeys.howItWorksContent(), queryFn: loadHowItWorks });
+  const content = list.data ?? NO_CONTENT;
+  const [actionError, setActionError] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState<SiteContent | null>(null);
   // Validation error shown inside the form (the page-level error sits behind the modal).
@@ -25,21 +32,11 @@ export function useHowItWorksManager() {
   const [formData, setFormData] = useState<HowItWorksFormData>(emptyHowItWorksForm(0));
   const lists = useHowItWorksFormLists(formData, setFormData);
 
-  const fetchContent = async () => {
-    try {
-      const data = await getSiteContent();
-      setContent(data.filter((item: SiteContent) => item.section === 'how-it-works'));
-      setError(null);
-    } catch (err) {
-      setError(messageOf(err));
-    } finally {
-      setIsLoading(false);
-    }
+  /** A change went through: its error line clears and the list reloads. */
+  const changed = () => {
+    setActionError(null);
+    void queryClient.invalidateQueries({ queryKey: adminKeys.howItWorksContent() });
   };
-
-  useEffect(() => {
-    fetchContent();
-  }, []);
 
   const resetForm = () => {
     setFormError(null);
@@ -65,7 +62,7 @@ export function useHowItWorksManager() {
       setShowModal(false);
       setEditingItem(null);
       resetForm();
-      fetchContent();
+      changed();
     } catch (err) {
       setFormError(messageOf(err));
     }
@@ -76,18 +73,18 @@ export function useHowItWorksManager() {
 
     try {
       await deleteSiteContent(id);
-      fetchContent();
+      changed();
     } catch (err) {
-      setError(messageOf(err));
+      setActionError(messageOf(err));
     }
   };
 
   const handleToggleActive = async (item: SiteContent) => {
     try {
       await setSiteContentActive(item.id, !item.isActive);
-      fetchContent();
+      changed();
     } catch (err) {
-      setError(messageOf(err));
+      setActionError(messageOf(err));
     }
   };
 
@@ -111,8 +108,8 @@ export function useHowItWorksManager() {
     // Data
     content,
     filteredContent,
-    isLoading,
-    error,
+    isLoading: list.isLoading,
+    error: actionError ?? (list.isError ? messageOf(list.error) : null),
     activeTab,
     setActiveTab,
 
