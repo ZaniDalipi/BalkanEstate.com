@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import { apiLogger } from '../../utils/logger';
 import { clientIpMiddleware } from '../../infrastructure/security/clientIp';
 import { hppProtection, mongoSanitization, stableQuery } from './requestSanitizers';
-import { cspNonceMiddleware, enforceHttps, helmetConfig } from './securityHeaders';
+import { cspNonceMiddleware, enforceHttps, helmetConfig, permissionsPolicy } from './securityHeaders';
 
 /**
  * Gives every request a random id: in the logs, in the security events and in
@@ -41,6 +41,7 @@ export const applySecurityMiddleware = (app: Application): void => {
   // The nonce must exist before Helmet writes the policy.
   app.use(cspNonceMiddleware);
   app.use(helmetConfig);
+  app.use(permissionsPolicy);
 };
 
 /** After the body parsers: these look at what was sent. */

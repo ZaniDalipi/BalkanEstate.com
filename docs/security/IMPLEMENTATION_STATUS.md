@@ -16,7 +16,7 @@
 | 10 | AI security | Verified | 4 |
 | 11 | Safe rendering (XSS) | Verified | 4 |
 | 12 | File uploads | Verified | 4 |
-| 13 | Git secrets and deployment settings | Pending | 5 |
+| 13 | Git secrets and deployment settings | Requires external configuration | 5 |
 | 14 | MongoDB query safety | Verified | 1, 4 |
 
 ## Phase 1 — foundations
@@ -117,3 +117,38 @@ To know:
 - Older documents keep a bad link until it is changed; the pages do not turn it into a link.
 - `xssSanitizer` still escapes quotes in some typed fields before they are stored ("O'Brien"), as before.
 - Refusals of a file are answered in English, with a `code`.
+
+## Phase 5 — transport, limits and delivery
+
+- **Limits.** One table (`infrastructure/rateLimiting/rules.ts`) with every limit, per visitor or per account; shared by
+  all instances through Redis. `RATE_LIMITS` changes a number without a release. Sign-in counts wrong passwords only,
+  the payment limit no longer counts reading, the admin panel gets room to work, and public forms, trackers and uploads
+  that had no limit have one. A flood is turned away before its body is read.
+- **Headers.** The website sends HSTS, `object-src 'none'`, `base-uri 'self'` and may be framed by itself only. The API
+  sends a strict policy with the players and tours we embed. The website's own header had switched off the microphone, so
+  voice search could not work; it is allowed for our own pages now.
+- **Bodies.** 1 MB, and 10 MB only where articles, units and feed samples are sent.
+- **Other websites.** One list of allowed origins; in development a name that merely contains "localhost" is refused.
+- **Caching.** What a signed-in person reads is `no-store`. Signing out, or signing in as somebody else, wipes the
+  answers in memory and the personal traces on the device (`useAccountBoundary`). Before, signing out kept them.
+- **Git and delivery.** `scripts/security` finds credentials before a commit (`npm run hooks:install`) and in CI, and
+  checks the built website for source maps, server settings and keys before it is published. Workflows can only read the
+  code; build files are kept for a day; the backend and website tests run in CI; Dependabot tells about updates.
+  `.env.example` files hold names only, and a test keeps the server's equal to the list in the code.
+- **Dependencies.** Removed what nothing used: both old Google AI packages, `docker`, `dicebear`, `resend`, `stripe`,
+  `web-push` and `rss-parser` from the website, `express-mongo-sanitize` from the server. Updated `vite`, `maplibre-gl`,
+  `react-router`, `dompurify`, `sharp`, `mongoose` and the database driver. Advisories of critical or high severity in
+  what is shipped went to 0 for the website; the server still has some that need a new major version.
+
+Tests: `security/{transport,environment}`, `general-rate-limit`, `redis-rate-limit-store`, `ai-rate-limit`,
+`api-cache-isolation`, `useAccountBoundary.test.tsx`, `src/tests/security/secretScan.test.ts`.
+
+External configuration (control 13): replacing the credentials that were ever in Git or in a browser, restricting the
+Google keys, GitHub's own secret scanning and branch protection. See `CREDENTIAL_ROTATION.md`.
+
+To know:
+- Without `REDIS_URL` every instance counts for itself.
+- A full `script-src` policy is not enforced on the static website: advertising and analytics load scripts from hosts
+  that change. Article and user HTML is cleaned instead.
+- There is no page made to be embedded on other websites. If one is made, give that address its own `frame-ancestors`.
+- Unfinished listings stay on the device after signing out; they are stored per account and expire after three days.

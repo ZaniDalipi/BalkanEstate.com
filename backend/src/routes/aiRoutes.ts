@@ -1,7 +1,7 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import { acceptFiles } from '../modules/uploads';
 import { protect } from '../middleware/auth';
-import { aiRateLimiter, roomStyleCooldownLimiter } from '../middleware/security';
 import { MAX_AI_ANALYSIS_IMAGES } from '../config/uploadLimits';
 import {
   generateDescription,
@@ -15,7 +15,7 @@ const router = express.Router();
 
 // All AI routes require authentication; the hourly limit counts per user, so it
 // has to come after protect
-router.use(protect, aiRateLimiter);
+router.use(protect, limiterFor('ai'));
 
 // POST /api/ai/generate-description - Generate property description from images
 // The file cap must match what the listing form allows to upload; a lower cap
@@ -39,7 +39,7 @@ router.post('/generate-search-name', generateSearchName);
 router.get('/room-style/usage', getRoomStyleUsage);
 
 // POST /api/ai/restyle-room - Restyle a room photo into a chosen interior design style
-// roomStyleCooldownLimiter caps rapid-fire spam (3/min per user) on top of the monthly quota.
-router.post('/restyle-room', roomStyleCooldownLimiter, restyleRoom);
+// limiterFor('roomStyle') caps rapid-fire spam (3/min per user) on top of the monthly quota.
+router.post('/restyle-room', limiterFor('roomStyle'), restyleRoom);
 
 export default router;

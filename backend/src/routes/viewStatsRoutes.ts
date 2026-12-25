@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import {
   trackView,
@@ -45,7 +46,7 @@ const router = express.Router();
  *       201:
  *         description: View tracked successfully
  */
-router.post('/track', optionalAuth, trackView);
+router.post('/track', limiterFor('tracking'), optionalAuth, trackView);
 
 /**
  * @swagger
@@ -72,9 +73,9 @@ router.post('/track', optionalAuth, trackView);
  *       200:
  *         description: Duration updated
  */
-router.patch('/:viewId/duration', updateViewDuration);
+router.patch('/:viewId/duration', limiterFor('tracking'), updateViewDuration);
 // Also accept POST for navigator.sendBeacon() which only sends POST requests
-router.post('/:viewId/duration', updateViewDuration);
+router.post('/:viewId/duration', limiterFor('tracking'), updateViewDuration);
 
 /**
  * @swagger

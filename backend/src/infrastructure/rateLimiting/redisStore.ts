@@ -1,6 +1,6 @@
 import Redis from 'ioredis';
 import type { ClientRateLimitInfo, Options, Store } from 'express-rate-limit';
-import { apiLogger } from '../utils/logger';
+import { apiLogger } from '../../utils/logger';
 
 /**
  * Rate-limit counters in Redis, so every server instance shares them and they

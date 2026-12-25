@@ -34,6 +34,7 @@ export const ENV_VARIABLES: readonly EnvVariable[] = [
     { name: 'FRONTEND_DIST_PATH', purpose: 'Folder with the built website, when this server delivers it.' },
     { name: 'ALLOWED_ORIGINS', purpose: 'Extra websites that may call the API, comma separated.' },
     { name: 'TRUST_PROXY_HOPS', purpose: 'How many proxies stand in front of the server (1 = the hosting edge).', format: /^[0-5]$/ },
+    { name: 'RATE_LIMITS', purpose: 'Other numbers for the limits in infrastructure/rateLimiting/rules.ts, as "login=50,upload=500".', format: /^\w+=\d+(,\w+=\d+)*$/ },
     { name: 'CSRF_COOKIE_DOMAIN', purpose: 'Domain of the CSRF cookie when website and API have different hosts.' },
     { name: 'DEBUG', purpose: 'true writes debug lines to the log.' },
     { name: 'RELEASE_VERSION', purpose: 'Release name in error reports.' },

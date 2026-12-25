@@ -230,8 +230,8 @@ included; anything else returns 404.
 | `POST /scenes/:id/publish`, `/unpublish` | `publish` (rate limited) |
 | `DELETE /scenes/:id` | `scene.edit` |
 
-**Rate limiting.** Mutations use `mutationRateLimiter` and uploads use
-`uploadRateLimiter`.
+**Rate limiting.** Mutations use `limiterFor('write')`; `acceptFile(s)` limits
+uploads by itself.
 
 **Uploads.** Accepted types are jpeg, png, webp and avif, up to 10 MB. SVG is
 refused.

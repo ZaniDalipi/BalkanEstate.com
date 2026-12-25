@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import {
   createValuationController,
@@ -6,13 +7,12 @@ import {
   getCityStatsController,
 } from '../controllers/propertyValuationController';
 import { protect, optionalAuth } from '../middleware/auth';
-import { aiRateLimiter } from '../middleware/security';
 
 const router = express.Router();
 
 // Every route is rate limited: per user when signed in, per IP for anonymous
 // visitors. optionalAuth identifies the user first without requiring a login.
-router.use(optionalAuth, aiRateLimiter);
+router.use(optionalAuth, limiterFor('ai'));
 
 // Public routes
 router.post('/', createValuationController);

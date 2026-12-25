@@ -7,54 +7,44 @@
  *   /api/admin/valuation-intelligence  valuationAdminRouter (after protect + checkAdminRole)
  */
 
-import express, { type Request } from 'express';
-import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
+import express from 'express';
+import { limiterFor } from '../../../infrastructure/rateLimiting';
 import { optionalAuth, protect } from '../../../middleware/auth';
 import * as v from './valuationController';
 import * as r from './referralController';
 import * as a from './adminController';
 
-const isTest = process.env.NODE_ENV === 'test';
-const perCaller = (windowMs: number, max: number) => rateLimit({
-  windowMs, max, standardHeaders: true, legacyHeaders: false, skip: () => isTest,
-  // Per account when signed in, per IP otherwise: anonymous visitors do not share one bucket.
-  keyGenerator: (req: Request) => (req.user?._id ? `u:${req.user._id.toString()}` : `ip:${ipKeyGenerator(req.ip ?? '')}`),
-  message: { success: false, code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' },
-});
-const valuationLimit = perCaller(60 * 60 * 1000, 30);
-const writeLimit = perCaller(15 * 60 * 1000, 20);
-
 export const valuationV2Router = express.Router();
 valuationV2Router.get('/config', v.getConfig);
-valuationV2Router.post('/', optionalAuth, valuationLimit, v.create);
+valuationV2Router.post('/', optionalAuth, limiterFor('valuation'), v.create);
 valuationV2Router.get('/history', protect, v.history);
 valuationV2Router.get('/:id', optionalAuth, v.get);
 valuationV2Router.delete('/:id', optionalAuth, v.remove);
-valuationV2Router.post('/:id/recalculate', optionalAuth, valuationLimit, v.recalculate);
-valuationV2Router.post('/:id/feedback', optionalAuth, writeLimit, v.feedback);
-valuationV2Router.post('/:id/alerts', protect, writeLimit, v.alerts);
+valuationV2Router.post('/:id/recalculate', optionalAuth, limiterFor('valuation'), v.recalculate);
+valuationV2Router.post('/:id/feedback', optionalAuth, limiterFor('valuationWrite'), v.feedback);
+valuationV2Router.post('/:id/alerts', protect, limiterFor('valuationWrite'), v.alerts);
 valuationV2Router.get('/:id/agents', optionalAuth, v.agents);
 valuationV2Router.get('/:id/trend', optionalAuth, v.trend);
-valuationV2Router.post('/:id/seller-requests', protect, writeLimit, v.sellerRequest);
+valuationV2Router.post('/:id/seller-requests', protect, limiterFor('valuationWrite'), v.sellerRequest);
 
 export const sellerRequestRouter = express.Router();
 sellerRequestRouter.use(protect);
 sellerRequestRouter.get('/mine', r.mySellerRequests);
-sellerRequestRouter.post('/:id/withdraw', writeLimit, r.withdraw);
+sellerRequestRouter.post('/:id/withdraw', limiterFor('valuationWrite'), r.withdraw);
 
 export const referralRouter = express.Router();
 referralRouter.use(protect);
 referralRouter.get('/agent', r.agentInbox);
 referralRouter.get('/participation', r.getParticipation);
-referralRouter.post('/participation', writeLimit, r.join);
-referralRouter.post('/participation/opt-out', writeLimit, r.leave);
+referralRouter.post('/participation', limiterFor('valuationWrite'), r.join);
+referralRouter.post('/participation/opt-out', limiterFor('valuationWrite'), r.leave);
 referralRouter.get('/transactions', r.myContributions);
-referralRouter.post('/transactions', writeLimit, r.contribute);
+referralRouter.post('/transactions', limiterFor('valuationWrite'), r.contribute);
 referralRouter.get('/agency/:agencyId', r.agencyInbox);
 referralRouter.get('/:id', r.getOne);
-referralRouter.post('/:id/transition', writeLimit, r.move);
-referralRouter.post('/:id/assign', writeLimit, r.assign);
-referralRouter.post('/:id/claim', writeLimit, r.claim);
+referralRouter.post('/:id/transition', limiterFor('valuationWrite'), r.move);
+referralRouter.post('/:id/assign', limiterFor('valuationWrite'), r.assign);
+referralRouter.post('/:id/claim', limiterFor('valuationWrite'), r.claim);
 referralRouter.get('/:id/listing-draft', r.draft);
 
 export const valuationAdminRouter = express.Router();

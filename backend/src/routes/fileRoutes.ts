@@ -1,3 +1,4 @@
+import { limiterFor } from '../infrastructure/rateLimiting';
 import express from 'express';
 import {
   getSignedUrl,
@@ -7,7 +8,6 @@ import {
   deleteFile,
 } from '../controllers/fileController';
 import { protect } from '../middleware/auth';
-import { mutationRateLimiter } from '../middleware/security';
 
 const router = express.Router();
 
@@ -139,6 +139,6 @@ router.get('/open/{*publicId}', openFile);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.delete('/{*publicId}', mutationRateLimiter, deleteFile);
+router.delete('/{*publicId}', limiterFor('write'), deleteFile);
 
 export default router;
