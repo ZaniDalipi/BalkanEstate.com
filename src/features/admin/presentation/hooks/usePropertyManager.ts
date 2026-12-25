@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { getAdminPropertyPage, updateAdminProperty, deleteAdminProperty } from '../../data/propertyAdminApi';
-import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
+import { adminKeys } from '../../data/adminKeys';
 import type { Property, PropertyEditForm } from '../../domain/adminProperty';
 import {
   emptyPropertyEditForm, formatAdminDateTime, formatAdminPrice, pinState, propertyEditFormFrom, propertyListStats,
@@ -11,17 +12,20 @@ import {
 import { useFlashMessages } from './useFlashMessages';
 export type { PropertyImage, Property, PropertyEditForm } from '../../domain/adminProperty';
 
+type Page = Awaited<ReturnType<typeof getAdminPropertyPage>>;
+const NO_PROPERTIES: Property[] = [];
+
 /**
- * The admin property table: one page of listings for the filters (loaded in
- * an effect), the view and edit windows, and save, promote and delete, which
- * update the loaded rows in place rather than reloading.
+ * The admin property table: one page of listings for the filters (a query;
+ * the last page stays shown while the next loads), the view and edit
+ * windows, and save, promote and delete, which update the cached rows in
+ * place rather than reloading.
  */
 export function usePropertyManager() {
   const { t } = useTranslation(['admin']);
   const { confirm } = useConfirmation();
-  const [properties, setProperties] = useState<Property[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const { error, setError, successMessage, flashError, flashSuccess } = useFlashMessages();
+  const queryClient = useQueryClient();
+  const { error: flashMessage, successMessage, flashError, flashSuccess } = useFlashMessages();
 
   // Filter states
   const [searchQuery, setSearchQuery] = useState('');
@@ -40,30 +44,30 @@ export function usePropertyManager() {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalProperties, setTotalProperties] = useState(0);
-
-  const fetchProperties = async () => {
-    try {
-      setIsLoading(true);
-      const params = propertyPageParams(currentPage, { status: filterStatus, type: filterType, promoted: filterPromoted, search: searchQuery });
-      const data = await getAdminPropertyPage(params);
-      setProperties(data.properties || []);
-      setTotalPages(data.pagination?.totalPages || 1);
-      setTotalProperties(data.pagination?.totalItems || 0);
-    } catch {
-      setError('Failed to load properties');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const load = useLatestRef(() => {
-    fetchProperties();
+  const filters = { status: filterStatus, type: filterType, promoted: filterPromoted, search: searchQuery };
+  const listKey = adminKeys.propertiesList({ page: currentPage, ...filters });
+  const list = useQuery({
+    queryKey: listKey,
+    queryFn: () => getAdminPropertyPage(propertyPageParams(currentPage, filters)),
+    placeholderData: keepPreviousData,
   });
-  useEffect(() => {
-    load.current();
-  }, [currentPage, filterStatus, filterType, filterPromoted, searchQuery, load]);
+  const properties = list.data?.properties || NO_PROPERTIES;
+  const totalPages = list.data?.pagination?.totalPages || 1;
+  const totalProperties = list.data?.pagination?.totalItems || 0;
+  // As before: loading while any load of the page runs, and a failed load says so.
+  const isLoading = list.isFetching;
+  const error = flashMessage ?? (list.isError ? 'Failed to load properties' : null);
+
+  /** Changes the shown page's cached rows (and its total) without reloading it. */
+  const updateRows = (change: (rows: Property[]) => Property[], totalChange = 0) =>
+    queryClient.setQueryData<Page>(listKey, (old) => old && {
+      ...old,
+      properties: change(old.properties || []),
+      ...(totalChange && { pagination: { ...old.pagination, totalItems: (old.pagination?.totalItems || 0) + totalChange } }),
+    });
+
+  /** Reloads the property lists (the refresh button). */
+  const fetchProperties = () => queryClient.invalidateQueries({ queryKey: adminKeys.properties() });
 
   const handleViewProperty = (property: Property) => {
     setViewingProperty(property);
@@ -92,8 +96,8 @@ export function usePropertyManager() {
       const updateData = propertyUpdateBody(editForm, pin === 'valid');
       await updateAdminProperty(editingProperty._id, updateData);
 
-      // Update local state instead of refetching entire list
-      setProperties(prev => prev.map(p =>
+      // Update the cached rows instead of refetching the entire list
+      updateRows(rows => rows.map(p =>
         p._id === editingProperty._id ? { ...p, ...updateData } : p
       ));
       setIsEditModalOpen(false);
@@ -109,7 +113,7 @@ export function usePropertyManager() {
     try {
       await updateAdminProperty(property._id, { isPromoted: promoting });
       const now = new Date();
-      setProperties(prev => prev.map(p => (p._id === property._id ? withPromotion(p, promoting, now) : p)));
+      updateRows(rows => rows.map(p => (p._id === property._id ? withPromotion(p, promoting, now) : p)));
       flashSuccess(`Property ${promoting ? 'promoted for 1 week' : 'unpromoted'} successfully`);
     } catch {
       flashError('Failed to update property');
@@ -129,9 +133,8 @@ export function usePropertyManager() {
     try {
       await deleteAdminProperty(propertyId);
 
-      // Update local state instead of refetching entire list
-      setProperties(prev => prev.filter(p => p._id !== propertyId));
-      setTotalProperties(prev => prev - 1);
+      // Update the cached rows instead of refetching the entire list
+      updateRows(rows => rows.filter(p => p._id !== propertyId), -1);
       flashSuccess('Property deleted successfully');
     } catch {
       flashError('Failed to delete property');

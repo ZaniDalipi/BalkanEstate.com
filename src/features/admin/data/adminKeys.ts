@@ -10,7 +10,7 @@ export const adminKeys = {
 
   // Properties
   properties: () => [...adminKeys.all, 'properties'] as const,
-  propertiesList: (filters?: { page?: number; limit?: number; status?: string }) =>
+  propertiesList: (filters?: { page?: number; limit?: number; status?: string; type?: string; promoted?: string; search?: string }) =>
     [...adminKeys.properties(), 'list', { filters }] as const,
 
   // Products/Pricing

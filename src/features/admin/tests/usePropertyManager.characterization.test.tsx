@@ -7,6 +7,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Property } from '@/src/features/admin/domain/adminProperty';
 
 const m = vi.hoisted(() => ({
@@ -34,7 +35,10 @@ const plot = { _id: 'p3', status: 'sold' } as unknown as Property;
 const submit = { preventDefault: vi.fn() } as unknown as React.FormEvent;
 
 const setup = async () => {
-  const r = renderHook(() => usePropertyManager());
+  // The page is a query: each test gets its own cache, without retries.
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  const r = renderHook(() => usePropertyManager(), { wrapper });
   await waitFor(() => expect(r.result.current.isLoading).toBe(false));
   return r;
 };
