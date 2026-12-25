@@ -58,6 +58,9 @@ Tests: `modules/{identity,adminAccess,agencyAccess,messaging,realtime}/__tests__
 Changed on purpose: the "whitelisted domain" case in `security-admin-vpn.test.ts` (it expected the `Host` header to
 open the admin area).
 
+Added later: signing in with Google no longer opens an account that somebody else prepared with the same address, and
+needs a verified address and a matching `state` (`externalSignIn.test.ts`, with Google played by the test).
+
 Added later: two-step sign-in for admins (`modules/identity/__tests__/{secondStep,secondStepRules}`,
 `src/features/auth/two-step`), and waits of 1, 5, 10, 15, 30 and 45 minutes with a countdown from the sixth wrong
 password on (`accountSecurity`, `AuthModal.login.test.tsx`). Tests that expected the old waits were changed on purpose.

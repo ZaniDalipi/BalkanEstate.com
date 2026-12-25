@@ -1,11 +1,13 @@
 /** Identity: sign-in, sessions, passwords and email addresses of an account. See docs/security/AUTHENTICATION_SECURITY.md. */
 export { authenticateToken, isCurrentSession } from './application/authenticateToken';
 export { accountOf, checkSignIn, confirmPassword, tooManyAttempts } from './application/credentials';
+export { signInWithProvider, type ExternalProfile } from './application/externalSignIn';
 export { forgetSecondFactor, removeSecondFactor } from './application/secondFactor';
 export { addToSignInHistory } from './application/signInHistory';
 export { deviceOf, endAllSessions, removeExpiredSessions, startSession } from './application/sessions';
 export { countAttempt, secondsToWait, takeAttempt } from './infrastructure/attempts';
 export { needsSecondStep } from './domain/secondStepPolicy';
+export { rememberOAuthState, requireOAuthState } from './presentation/oauthState';
 export { openSession } from './presentation/openSession';
 export { signedInUser } from './presentation/signedInUser';
 export { changePasswordHandler, forgotPasswordHandler, resetPasswordHandler, setPasswordHandler, verifyPasswordHandler } from './presentation/passwordController';

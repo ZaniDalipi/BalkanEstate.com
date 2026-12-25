@@ -14,6 +14,7 @@ server from the same push. So everything under *Before* comes before the merge.
   - [ ] `GOOGLE_PLAY_PUBSUB_AUDIENCE` and `GOOGLE_PLAY_PUBSUB_SERVICE_ACCOUNT`, if Android purchases are used
   - [ ] `ALLOWED_ORIGINS`, if any website besides `balkanestateai.com` calls the API
   - [ ] no `VITE_` copy of a secret: the server refuses to start with one
+  - [ ] `BACKEND_URL` is the same host the website calls (`VITE_API_URL`); otherwise signing in with Google is refused
 - [ ] Cloudflare: no caching of `/api/*`, webhooks without a challenge, private bucket without a public address.
 - [ ] The exposed Google key is replaced ([CREDENTIAL_ROTATION.md](CREDENTIAL_ROTATION.md)).
 - [ ] App purchases, if used: Apple's root fingerprint compared once ([PAYMENT_SECURITY.md](PAYMENT_SECURITY.md)).

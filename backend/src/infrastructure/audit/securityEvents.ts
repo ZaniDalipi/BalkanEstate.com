@@ -21,6 +21,7 @@ export const SECURITY_EVENTS = {
   'auth.password_reset_requested': { category: 'auth', severity: 'info' },
   'auth.password_reset_completed': { category: 'auth', severity: 'warning' },
   'auth.email_changed': { category: 'auth', severity: 'warning' },
+  'auth.unconfirmed_account_claimed': { category: 'security', severity: 'warning' },
   'auth.sessions_revoked': { category: 'auth', severity: 'info' },
   'auth.second_step_failed': { category: 'security', severity: 'warning' },
   'auth.second_step_enabled': { category: 'auth', severity: 'warning' },

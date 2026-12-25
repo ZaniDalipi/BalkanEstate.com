@@ -52,6 +52,14 @@ export const resetPassword = async (token: unknown, newPassword: unknown, req: R
   const user = await User.findOneAndUpdate({ _id: owner._id, ...link }, { $unset: { resetPasswordToken: 1, resetPasswordExpires: 1 } }, { new: true });
   if (!user) throw refused;
   user.password = password;
+  if (!user.isEmailVerified) {
+    // The link proves the address. A Google or Apple link from before may be somebody else's.
+    user.isEmailVerified = true;
+    user.provider = 'local';
+    user.providerId = undefined;
+    user.emailVerificationToken = undefined;
+    user.emailVerificationExpires = undefined;
+  }
   await user.save();
   await endAllSessions(String(user._id), 'password_reset');
   recordSecurityEvent({ type: 'auth.password_reset_completed', userId: String(user._id), req });
