@@ -1,28 +1,27 @@
-import type { ListingType, Property } from '@/src/shared/types';
-import type { PropertySellerDTO } from '@/backend/src/contracts/property';
+import type { Property } from '@/src/shared/types';
+import type { ApiDate, PropertyDTO, PropertySellerDTO } from '@/backend/src/contracts/property';
 
 /** A date as the API sends it: an ISO string (or, from older code paths, epoch ms). */
-export type DateLike = string | number | Date;
+export type DateLike = ApiDate;
 
 /** The seller as the API populates it on a listing (`sellerId` is the populated user): the API contract's. */
 export type PropertySellerRecord = PropertySellerDTO;
 
-type RecordDates = 'soldAt' | 'rentedAt' | 'rentedUntil' | 'createdAt' | 'lastRenewed' | 'availableFrom'
-  | 'promotionStartDate' | 'promotionEndDate' | 'sourceFetchedAt' | 'priceReducedAt';
-
 /**
- * A listing as the API returns it: the client's `Property` fields, with Mongo's `_id`,
- * the populated seller in `sellerId`, and dates as strings. Every field may be missing:
+ * A listing as the API returns it: the API contract's `PropertyDTO` (Mongo's `_id`,
+ * the populated seller in `sellerId`, dates as strings). Every field may be missing:
  * the same mapper also reads partial rows (an imported draft's preview, a market page row).
  */
-export type PropertyRecord = Partial<Omit<Property, 'id' | 'sellerId' | 'seller' | 'listingType' | 'createdAsRole' | RecordDates>> & {
-  id?: string;
-  /** The role the listing was posted as, as the API spells it ('agent', 'private_seller'). */
-  createdAsRole?: string;
-  _id?: string;
-  sellerId?: string | PropertySellerRecord | null;
-  listingType?: ListingType;
-} & Partial<Record<RecordDates, DateLike>>;
+export type PropertyRecord = PropertyDTO;
+
+/**
+ * Compile-time check: every field of the client `Property` is in the contract,
+ * except `seller`, which the mapper builds from `sellerId`. A new client field
+ * without a contract field fails the type-check here.
+ */
+type MissingFromContract = Exclude<keyof Property, keyof PropertyDTO | 'seller'>;
+const contractCoversProperty: [MissingFromContract] extends [never] ? true : MissingFromContract = true;
+void contractCoversProperty;
 
 /** The body sent to create or update a listing. */
 export type PropertyPayload = Record<string, unknown>;

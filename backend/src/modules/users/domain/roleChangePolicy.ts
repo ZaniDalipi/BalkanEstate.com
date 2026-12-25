@@ -8,8 +8,11 @@
  *  - The last super admin can never lose the role.
  */
 
-export const USER_ROLES = ['buyer', 'private_seller', 'agent', 'admin', 'super_admin'] as const;
-export type UserRole = (typeof USER_ROLES)[number];
+// The roles are the API contract's list.
+import { USER_ROLES, type UserRoleValue } from '../../../contracts/user';
+
+export { USER_ROLES };
+export type UserRole = UserRoleValue;
 
 const ADMIN_ROLES: readonly UserRole[] = ['admin', 'super_admin'];
 

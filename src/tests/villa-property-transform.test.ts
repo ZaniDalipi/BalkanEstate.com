@@ -10,6 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { transformBackendProperty } from '../features/properties/domain/propertyFromRecord';
 import { transformToBackendProperty } from '../features/properties/domain/propertyToRecord';
+import type { PropertyRecord } from '../features/properties/domain/propertyRecord';
 import type { Property } from '@/src/shared/types/models';
 
 const VILLA_FIELDS = [
@@ -70,10 +71,12 @@ describe('luxury-villa property transformers', () => {
   });
 
   it('reads every daily-rental field back off the API response', () => {
+    // The client Property's types allow 'any' (a filter value) where the wire
+    // type does not; this fixture holds API values, so it is read as a record.
     const parsed = transformBackendProperty({
       _id: 'abc123',
       ...rentalVilla,
-    });
+    } as PropertyRecord);
     for (const field of VILLA_FIELDS) {
       expect(parsed, `${field} must survive the read path`).toHaveProperty(field);
     }

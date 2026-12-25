@@ -15,6 +15,8 @@ import {
   type Condition, type Energy, type Facing, type Furnishing, type Heating, type View,
   type FloorplanSpotDTO, type PropertyImageDTO, type PropertyImageTag, type PropertyType, type PromotionTier,
   type PropertyStatus, type ListingType, type RentPeriod,
+  type FloorplanLevelDTO, type ListingAuctionDTO, type PriceIntervalDTO, type RentalHistoryEntryDTO,
+  type VisitAvailabilityDTO,
 } from '@/backend/src/contracts/property';
 
 // The listing's stored values are the API contract's (shared with the API and the functions).
@@ -62,10 +64,7 @@ export type PropertyPromotionTier = PromotionTier;
 export type FloorplanSpot = FloorplanSpotDTO;
 
 /** One floor's plan (Floor 1, Floor 2, Attic…). */
-export interface FloorplanLevel {
-  url: string;
-  label?: string;
-}
+export type FloorplanLevel = FloorplanLevelDTO;
 
 /** A listing photo: its room tag and, when the seller marked it, where it was taken on the plan. */
 export type PropertyImage = PropertyImageDTO;
@@ -87,21 +86,9 @@ export interface Seller {
 }
 
 // Price interval for time-based pricing
-export interface PriceInterval {
-  price: number;
-  startDate: number; // Unix timestamp
-  endDate?: number; // Unix timestamp, undefined means ongoing
-  label?: string; // Optional label like "Summer Sale", "Holiday Special"
-}
+export type PriceInterval = PriceIntervalDTO;
 
-export interface RentalHistoryEntry {
-  _id: string;
-  startDate: number; // Unix timestamp
-  endDate: number; // Unix timestamp
-  monthlyRent: number;
-  tenantName?: string;
-  notes?: string;
-}
+export type RentalHistoryEntry = RentalHistoryEntryDTO;
 
 export interface PriceHistoryEntry {
   id: string;
@@ -131,15 +118,7 @@ export interface PropertyPriceHistoryResponse {
  * auction house). Dates are ISO strings. Lists carry only startsAt, endsAt,
  * mode and startingPrice.
  */
-export interface ListingAuction {
-  startsAt: string;
-  endsAt?: string;
-  mode: 'online' | 'in_person';
-  startingPrice?: number;
-  location?: string;
-  url?: string;
-  depositNote?: string;
-}
+export type ListingAuction = ListingAuctionDTO;
 
 export interface Property {
   id: string;
@@ -317,14 +296,7 @@ export interface Property {
   sourceFetchedAt?: number;
 }
 
-export interface VisitAvailability {
-  enabled: boolean;
-  days: number[]; // 0=Sunday, 1=Monday, ..., 6=Saturday
-  startTime: string; // e.g. "09:00"
-  endTime: string; // e.g. "18:00"
-  slotDurationMinutes: number; // e.g. 30
-  notes?: string;
-}
+export type VisitAvailability = VisitAvailabilityDTO;
 
 export type SellerType = 'any' | 'agent' | 'private';
 

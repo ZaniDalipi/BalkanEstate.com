@@ -21,6 +21,9 @@ import { ARTICLE_CATEGORIES, ARTICLE_STATUSES, COVER_FITS } from '../content';
 import { LICENSE_STATUSES } from '../agent';
 import { GENDERS } from '../common';
 import {
+  AUTH_PROVIDERS, LEGACY_SUBSCRIPTION_STATUSES, SUBSCRIPTION_STATUSES, SUBSCRIPTION_TIERS, USER_ROLES,
+} from '../user';
+import {
   CONSTRUCTION_STATUSES, ENERGY_RATINGS, FURNISHINGS, GENERATED_VIDEO_FORMATS, HEATING_TYPES, LISTING_ROLES,
   LISTING_TYPES, ORIENTATIONS, PARKING_TYPES, PROMOTION_TIERS, PROPERTY_CONDITIONS, PROPERTY_IMAGE_TAGS,
   PROPERTY_STATUSES, PROPERTY_TYPES, RENT_PERIODS, SPACE_ITEM_KINDS, VIEW_TYPES,
@@ -50,8 +53,9 @@ type ModelSchema = { modelName: string; schema: mongoose.Schema };
  */
 const enumOf = (model: ModelSchema, path: string): string[] => {
   let schema: mongoose.Schema | undefined = model.schema;
-  let type: EnumPath | undefined;
-  for (const part of path.split('.')) {
+  // A nested plain object (`subscription.tier`) is one path; sub-documents are walked.
+  let type = model.schema.path(path) as EnumPath | undefined;
+  for (const part of type ? [] : path.split('.')) {
     // A String path with `enum` keeps its values in `enumValues` (not in Mongoose's types).
     type = schema?.path(part) as EnumPath | undefined;
     schema = type?.schema;
@@ -70,6 +74,14 @@ describe('contract value lists match the schema enums', () => {
     ['Article.coverImageFit', asModel(Article), 'coverImageFit', COVER_FITS],
     ['Agent.licenseStatus', asModel(Agent), 'licenseStatus', LICENSE_STATUSES],
     ['User.gender', asModel(User), 'gender', GENDERS],
+    ['User.role', asModel(User), 'role', USER_ROLES],
+    ['User.availableRoles', asModel(User), 'availableRoles', USER_ROLES],
+    ['User.activeRole', asModel(User), 'activeRole', USER_ROLES],
+    ['User.primaryRole', asModel(User), 'primaryRole', USER_ROLES],
+    ['User.provider', asModel(User), 'provider', AUTH_PROVIDERS],
+    ['User.subscriptionStatus', asModel(User), 'subscriptionStatus', LEGACY_SUBSCRIPTION_STATUSES],
+    ['User.subscription.tier', asModel(User), 'subscription.tier', SUBSCRIPTION_TIERS],
+    ['User.subscription.status', asModel(User), 'subscription.status', SUBSCRIPTION_STATUSES],
     ['Property.propertyType', asModel(Property), 'propertyType', PROPERTY_TYPES],
     ['Property.images.tag', asModel(Property), 'images.tag', PROPERTY_IMAGE_TAGS],
     ['Property.listingType', asModel(Property), 'listingType', LISTING_TYPES],

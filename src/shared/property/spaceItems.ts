@@ -8,19 +8,14 @@
  * "Terrace 2", … in the reader's own language.
  */
 
-import { SPACE_ITEM_KINDS, type SpaceItemKind } from '@/backend/src/contracts/property';
+import { SPACE_ITEM_KINDS, type SpaceItemDTO, type SpaceItemKind } from '@/backend/src/contracts/property';
 
 // The kinds are the API contract's list.
 export { SPACE_ITEM_KINDS };
 export type { SpaceItemKind };
 
-export interface SpaceItem {
-  kind: SpaceItemKind;
-  /** The seller's own name; empty means "use the numbered default". */
-  name?: string;
-  /** This one's area in m²; absent when not given. */
-  area?: number;
-}
+/** One balcony, terrace, basement room or parking spot (the API contract's). */
+export type SpaceItem = SpaceItemDTO;
 
 /** Longest name a seller may give one space. */
 export const MAX_SPACE_NAME_LENGTH = 40;

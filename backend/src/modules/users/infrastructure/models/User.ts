@@ -3,6 +3,9 @@ import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { encryptionPlugin } from '../../../../infrastructure/security/fieldEncryption';
 import { defaultAvatarOptionsForUser } from '../../domain/defaultAvatar';
+import {
+  AUTH_PROVIDERS, LEGACY_SUBSCRIPTION_STATUSES, SUBSCRIPTION_STATUSES, SUBSCRIPTION_TIERS, USER_ROLES,
+} from '../../../../contracts/user';
 
 /**
  * Per-category email opt-ins.
@@ -374,7 +377,7 @@ const UserSchema: Schema = new Schema(
     },
     provider: {
       type: String,
-      enum: ['local', 'google', 'facebook', 'apple'],
+      enum: [...AUTH_PROVIDERS],
       default: 'local',
     },
     providerId: {
@@ -400,22 +403,22 @@ const UserSchema: Schema = new Schema(
     },
     role: {
       type: String,
-      enum: ['buyer', 'private_seller', 'agent', 'admin', 'super_admin'],
+      enum: [...USER_ROLES],
       default: 'buyer',
     },
     availableRoles: {
       type: [String],
-      enum: ['buyer', 'private_seller', 'agent', 'admin', 'super_admin'],
+      enum: [...USER_ROLES],
       default: ['buyer'], // Will be updated in pre-save hook
     },
     activeRole: {
       type: String,
-      enum: ['buyer', 'private_seller', 'agent', 'admin', 'super_admin'],
+      enum: [...USER_ROLES],
       default: 'buyer', // Will be updated in pre-save hook
     },
     primaryRole: {
       type: String,
-      enum: ['buyer', 'private_seller', 'agent', 'admin', 'super_admin'],
+      enum: [...USER_ROLES],
       default: 'buyer', // Will be updated in pre-save hook
     },
     city: {
@@ -534,7 +537,7 @@ const UserSchema: Schema = new Schema(
     },
     subscriptionStatus: {
       type: String,
-      enum: ['active', 'expired', 'trial', 'grace', 'canceled'],
+      enum: [...LEGACY_SUBSCRIPTION_STATUSES],
     },
     subscriptionRenewalDate: {
       type: Date,
@@ -658,13 +661,13 @@ const UserSchema: Schema = new Schema(
     subscription: {
       tier: {
         type: String,
-        enum: ['free', 'pro', 'agency_owner', 'agency_agent', 'buyer'],
+        enum: [...SUBSCRIPTION_TIERS],
         default: 'free',
         index: true,
       },
       status: {
         type: String,
-        enum: ['active', 'canceled', 'expired', 'trial', 'grace', 'pending_cancellation'],
+        enum: [...SUBSCRIPTION_STATUSES],
         default: 'active',
       },
       startDate: Date,

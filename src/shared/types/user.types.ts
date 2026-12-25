@@ -1,6 +1,9 @@
 // User domain types
 
 import type { TestimonialDTO } from '@/backend/src/contracts/agent';
+import type {
+  AuthProvider, LegacySubscriptionStatus, SubscriptionStatus, SubscriptionTier, UserRoleValue,
+} from '@/backend/src/contracts/user';
 
 export enum UserRole {
   BUYER = 'buyer',
@@ -10,11 +13,19 @@ export enum UserRole {
   SUPER_ADMIN = 'super_admin',
 }
 
+/**
+ * Compile-time check: the enum's values are exactly the API contract's roles
+ * (`USER_ROLES`); a role added on one side only fails the type-check here.
+ */
+type RoleDrift = Exclude<UserRoleValue, `${UserRole}`> | Exclude<`${UserRole}`, UserRoleValue>;
+const rolesMatchContract: [RoleDrift] extends [never] ? true : RoleDrift = true;
+void rolesMatchContract;
+
 /** A client's review of an agent, as the API sends it (its contract). */
 export type Testimonial = TestimonialDTO;
 
-export type SubscriptionTier = 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer';
-export type SubscriptionStatus = 'active' | 'canceled' | 'expired' | 'trial';
+// The tiers and statuses are the API contract's (the User schema's lists).
+export type { SubscriptionTier, SubscriptionStatus };
 export type SubscriptionPlan = 'free' | 'pro_monthly' | 'pro_yearly' | 'enterprise_yearly';
 
 export interface PromotionCoupons {
@@ -107,7 +118,7 @@ export interface User {
   gender?: 'male' | 'female' | 'other';
   phone: string;
   role: UserRole;
-  provider?: 'local' | 'google' | 'facebook' | 'apple';
+  provider?: AuthProvider;
   hasPassword?: boolean;
   isEmailVerified?: boolean;
   city?: string;
@@ -131,7 +142,7 @@ export interface User {
   // Legacy subscription fields
   subscriptionPlan?: string;
   subscriptionProductName?: string;
-  subscriptionStatus?: 'active' | 'expired' | 'trial' | 'grace' | 'canceled';
+  subscriptionStatus?: LegacySubscriptionStatus;
   subscriptionExpiresAt?: string | Date;
   subscriptionStartedAt?: string | Date;
   subscriptionRenewalDate?: string | Date;
