@@ -122,7 +122,7 @@ export const readRefreshCookie = (res: { headers: Record<string, unknown> }) => 
  * Signs up a user via the API and returns the accessToken.
  * Centralizes token extraction so tests don't break if response shape changes.
  */
-export const getAuthToken = async (app: express.Express, userOverrides: Record<string, any> = {}) => {
+export const getAuthToken = async (app: express.Application, userOverrides: Record<string, any> = {}) => {
   const payload = createSignupPayload(userOverrides);
 
   const res = await request(app)
