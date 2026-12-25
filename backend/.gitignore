@@ -34,7 +34,8 @@ pnpm-debug.log*
 *.old
 *.log
 .DS_Store
-uploads/
+# Only the folder at the top: src/modules/uploads is code.
+/uploads/
 .har
 
 # Media migration / check reports (scripts/migrateCloudinaryToR2.ts, checkMediaLinks.ts)
