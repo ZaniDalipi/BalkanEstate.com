@@ -1,0 +1,198 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SunPositionControl (characterization) > desktop: collapsed and expanded, at noon, in day and night styles 1`] = `
+"<div class="
+      w-[200px] max-w-[calc(100vw-2rem)]
+      bg-white/95
+      backdrop-blur-sm rounded-xl shadow-lg border
+      border-neutral-200
+      transition-all duration-300
+      p-2
+    "><button class="
+          flex items-center gap-2 w-full
+          text-neutral-800
+        "><div class="
+          p-1 rounded-md bg-gradient-to-br from-yellow-300 to-sky-400 flex-shrink-0
+        "><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></div><div class="flex flex-col items-start min-w-0 flex-1"><span class="text-xs font-semibold truncate">12:00 PM</span><span class="text-[10px] truncate text-primary"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">property:map3d.cardinalDirections.S (180°)</span></div><svg class="w-3 h-3 flex-shrink-0 transition-transform " fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div>"
+`;
+
+exports[`SunPositionControl (characterization) > desktop: collapsed and expanded, at noon, in day and night styles 2`] = `
+"<div class="
+      w-[200px] max-w-[calc(100vw-2rem)]
+      bg-white/95
+      backdrop-blur-sm rounded-xl shadow-lg border
+      border-neutral-200
+      transition-all duration-300
+      p-3
+    "><button class="
+          flex items-center gap-2 w-full
+          text-neutral-800
+        "><div class="
+          p-1 rounded-md bg-gradient-to-br from-yellow-300 to-sky-400 flex-shrink-0
+        "><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></div><div class="flex flex-col items-start min-w-0 flex-1"><span class="text-xs font-semibold truncate">12:00 PM</span><span class="text-[10px] truncate text-primary"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">property:map3d.cardinalDirections.S (180°)</span></div><svg class="w-3 h-3 flex-shrink-0 transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button><div class="mt-3 space-y-3"><div class="flex justify-center"><div class="relative w-24 h-24"><div class="
+        absolute inset-0 rounded-full border
+        bg-white/90 border-neutral-300
+      "><div class="absolute top-0.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-red-600">N</div><div class="absolute bottom-0.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-neutral-600">S</div><div class="absolute left-0.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-neutral-600">W</div><div class="absolute right-0.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-neutral-600">E</div><div class="absolute inset-3 rounded-full border border-neutral-200"></div><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary"></div><div class="absolute top-1/2 left-1/2 w-full h-full" style="transform: translate(-50%, -50%) rotate(89.99999680547154deg); transform-origin: center;"><div class="
+              absolute left-1/2 -translate-x-1/2
+              w-5 h-5 rounded-full flex items-center justify-center text-[10px]
+              transition-all duration-300
+              bg-gradient-to-br from-yellow-300 to-orange-400 shadow-md shadow-orange-300/50
+            " style="top: 4px;"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-4 h-4"></div><div class="
+              absolute left-1/2 -translate-x-1/2 w-0.5 h-7
+              bg-gradient-to-t from-transparent to-orange-400/50
+            " style="top: 22px;"></div></div></div></div></div><div class="text-center p-1.5 rounded-lg bg-neutral-100"><p class="text-[10px] text-neutral-500">search:map.sunDirection</p><p class="text-sm font-bold text-primary">property:map3d.cardinalDirections.South (180°)</p><p class="text-[10px] text-neutral-400">search:map.noon</p></div><div class="text-[10px] p-1.5 rounded-lg bg-blue-50 border border-blue-200"><p class="font-medium text-blue-700"><img src="/images/illustrations/soft/lightbulb.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">search:map.orientationTip:</p><p class="leading-tight text-blue-600">search:map.southWindows</p></div><div class="space-y-1"><input type="range" min="0" max="23" class="
+                w-full h-1.5 rounded-lg appearance-none cursor-pointer
+                bg-neutral-200 [&amp;::-webkit-slider-thumb]:bg-primary
+                [&amp;::-webkit-slider-thumb]:appearance-none
+                [&amp;::-webkit-slider-thumb]:w-3
+                [&amp;::-webkit-slider-thumb]:h-3
+                [&amp;::-webkit-slider-thumb]:rounded-full
+                [&amp;::-webkit-slider-thumb]:cursor-pointer
+                [&amp;::-webkit-slider-thumb]:shadow-md
+              " value="12"><div class="flex justify-between text-[9px] text-neutral-400"><span>search:ui.sunPositionControl.n12am</span><span>search:ui.sunPositionControl.n6am</span><span>search:ui.sunPositionControl.n12pm</span><span>search:ui.sunPositionControl.n6pm</span><span>search:ui.sunPositionControl.n11pm</span></div></div><div class="flex justify-between text-[10px] px-1 text-primary"><span><img src="/images/illustrations/soft/sunrise.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">4:28 AM</span><span><img src="/images/illustrations/soft/sunset.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">7:32 PM</span></div><div class="flex items-center gap-1"><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md text-[10px] font-medium
+                transition-all
+                bg-neutral-100 text-neutral-600 hover:bg-neutral-200
+              " title="search:map.sunrise - 4:28 AM"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m3.343-5.657L5.636 5.636m12.728 0l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707"></path><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 19v3M5 19l1.5 2M19 19l-1.5 2"></path></svg></button><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md text-[10px] font-medium
+                transition-all
+                bg-gradient-to-r from-yellow-300 to-sky-400 text-slate-800 shadow-sm
+              " title="search:map.noon"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></button><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md text-[10px] font-medium
+                transition-all
+                bg-neutral-100 text-neutral-600 hover:bg-neutral-200
+              " title="search:map.sunset - 7:32 PM"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m3.343-5.657L5.636 5.636m12.728 0l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707"></path><path d="M12 16a4 4 0 100-8"></path><path stroke-linecap="round" d="M3 19h18"></path></svg></button><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md
+                transition-all
+                bg-neutral-100 text-neutral-700 hover:bg-neutral-200
+              " title="search:map.playAnimation"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></button></div><div class="space-y-1"><p class="text-[10px] text-neutral-500">search:map.season</p><div class="flex items-center gap-1"><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-neutral-100 text-neutral-600 hover:bg-neutral-200
+                  " title="search:map.seasons.spring"><img src="/images/illustrations/soft/flower.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-neutral-100 text-neutral-600 hover:bg-neutral-200
+                  " title="search:map.seasons.summer"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-neutral-100 text-neutral-600 hover:bg-neutral-200
+                  " title="search:map.seasons.autumn"><img src="/images/illustrations/soft/leafAutumn.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-neutral-100 text-neutral-600 hover:bg-neutral-200
+                  " title="search:map.seasons.winter"><img src="/images/illustrations/soft/snowflake.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button></div></div></div></div>"
+`;
+
+exports[`SunPositionControl (characterization) > desktop: collapsed and expanded, at noon, in day and night styles 3`] = `
+"<div class="
+      w-[200px] max-w-[calc(100vw-2rem)]
+      bg-slate-900/95
+      backdrop-blur-sm rounded-xl shadow-lg border
+      border-cyan-500/30
+      transition-all duration-300
+      p-3
+    "><button class="
+          flex items-center gap-2 w-full
+          text-white
+        "><div class="
+          p-1 rounded-md bg-gradient-to-br from-yellow-300 to-sky-400 flex-shrink-0
+        "><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></div><div class="flex flex-col items-start min-w-0 flex-1"><span class="text-xs font-semibold truncate">12:00 PM</span><span class="text-[10px] truncate text-cyan-400"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">property:map3d.cardinalDirections.S (180°)</span></div><svg class="w-3 h-3 flex-shrink-0 transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button><div class="mt-3 space-y-3"><div class="flex justify-center"><div class="relative w-24 h-24"><div class="
+        absolute inset-0 rounded-full border
+        bg-slate-800/80 border-cyan-500/30
+      "><div class="absolute top-0.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-red-400">N</div><div class="absolute bottom-0.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-slate-400">S</div><div class="absolute left-0.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">W</div><div class="absolute right-0.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">E</div><div class="absolute inset-3 rounded-full border border-slate-700"></div><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-cyan-400"></div><div class="absolute top-1/2 left-1/2 w-full h-full" style="transform: translate(-50%, -50%) rotate(89.99999680547154deg); transform-origin: center;"><div class="
+              absolute left-1/2 -translate-x-1/2
+              w-5 h-5 rounded-full flex items-center justify-center text-[10px]
+              transition-all duration-300
+              bg-gradient-to-br from-yellow-300 to-orange-400 shadow-md shadow-orange-300/50
+            " style="top: 4px;"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-4 h-4"></div><div class="
+              absolute left-1/2 -translate-x-1/2 w-0.5 h-7
+              bg-gradient-to-t from-transparent to-orange-400/50
+            " style="top: 22px;"></div></div></div></div></div><div class="text-center p-1.5 rounded-lg bg-slate-800/50"><p class="text-[10px] text-slate-400">search:map.sunDirection</p><p class="text-sm font-bold text-cyan-400">property:map3d.cardinalDirections.South (180°)</p><p class="text-[10px] text-slate-500">search:map.noon</p></div><div class="text-[10px] p-1.5 rounded-lg bg-cyan-900/30 border border-cyan-500/20"><p class="font-medium text-cyan-300"><img src="/images/illustrations/soft/lightbulb.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">search:map.orientationTip:</p><p class="leading-tight text-cyan-200/80">search:map.southWindows</p></div><div class="space-y-1"><input type="range" min="0" max="23" class="
+                w-full h-1.5 rounded-lg appearance-none cursor-pointer
+                bg-slate-700 [&amp;::-webkit-slider-thumb]:bg-cyan-400
+                [&amp;::-webkit-slider-thumb]:appearance-none
+                [&amp;::-webkit-slider-thumb]:w-3
+                [&amp;::-webkit-slider-thumb]:h-3
+                [&amp;::-webkit-slider-thumb]:rounded-full
+                [&amp;::-webkit-slider-thumb]:cursor-pointer
+                [&amp;::-webkit-slider-thumb]:shadow-md
+              " value="12"><div class="flex justify-between text-[9px] text-slate-500"><span>search:ui.sunPositionControl.n12am</span><span>search:ui.sunPositionControl.n6am</span><span>search:ui.sunPositionControl.n12pm</span><span>search:ui.sunPositionControl.n6pm</span><span>search:ui.sunPositionControl.n11pm</span></div></div><div class="flex justify-between text-[10px] px-1 text-cyan-300"><span><img src="/images/illustrations/soft/sunrise.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">4:28 AM</span><span><img src="/images/illustrations/soft/sunset.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none inline-block w-3.5 h-3.5 mr-0.5 align-[-2px]">7:32 PM</span></div><div class="flex items-center gap-1"><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md text-[10px] font-medium
+                transition-all
+                bg-slate-800 text-slate-300 hover:bg-slate-700
+              " title="search:map.sunrise - 4:28 AM"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m3.343-5.657L5.636 5.636m12.728 0l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707"></path><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 19v3M5 19l1.5 2M19 19l-1.5 2"></path></svg></button><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md text-[10px] font-medium
+                transition-all
+                bg-gradient-to-r from-yellow-300 to-sky-400 text-slate-800 shadow-sm
+              " title="search:map.noon"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></button><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md text-[10px] font-medium
+                transition-all
+                bg-slate-800 text-slate-300 hover:bg-slate-700
+              " title="search:map.sunset - 7:32 PM"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m3.343-5.657L5.636 5.636m12.728 0l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707"></path><path d="M12 16a4 4 0 100-8"></path><path stroke-linecap="round" d="M3 19h18"></path></svg></button><button class="
+                flex-1 flex items-center justify-center p-1.5 rounded-md
+                transition-all
+                bg-slate-800 text-slate-200 hover:bg-slate-700
+              " title="search:map.playAnimation"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></button></div><div class="space-y-1"><p class="text-[10px] text-slate-400">search:map.season</p><div class="flex items-center gap-1"><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-slate-800 text-slate-300 hover:bg-slate-700
+                  " title="search:map.seasons.spring"><img src="/images/illustrations/soft/flower.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-slate-800 text-slate-300 hover:bg-slate-700
+                  " title="search:map.seasons.summer"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-slate-800 text-slate-300 hover:bg-slate-700
+                  " title="search:map.seasons.autumn"><img src="/images/illustrations/soft/leafAutumn.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="
+                    flex-1 flex items-center justify-center p-1.5 rounded-md text-xs
+                    transition-all
+                    bg-slate-800 text-slate-300 hover:bg-slate-700
+                  " title="search:map.seasons.winter"><img src="/images/illustrations/soft/snowflake.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button></div></div></div></div>"
+`;
+
+exports[`SunPositionControl (characterization) > desktop: the seasons are reported and move sunrise and sunset 1`] = `
+[
+  "4:28 AM7:32 PM",
+  "7:32 AM4:28 PM",
+  "4:28 AM7:32 PM",
+]
+`;
+
+exports[`SunPositionControl (characterization) > phone: collapsed and expanded, and its buttons 1`] = `
+"<div class="
+        bg-white/98
+        backdrop-blur-lg rounded-2xl shadow-md border
+        border-neutral-200
+        transition-all duration-300
+        p-2
+      "><button class="
+            flex items-center gap-2 w-full
+            text-neutral-800
+          "><div class="p-1.5 rounded-lg bg-gradient-to-br from-yellow-300 to-sky-400 flex-shrink-0"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5"></div><span class="text-sm font-semibold">12:00 PM</span><svg class="w-4 h-4 flex-shrink-0 transition-transform ml-auto " fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div>"
+`;
+
+exports[`SunPositionControl (characterization) > phone: collapsed and expanded, and its buttons 2`] = `
+"<div class="
+        bg-white/98
+        backdrop-blur-lg rounded-2xl shadow-md border
+        border-neutral-200
+        transition-all duration-300
+        p-3 w-[200px]
+      "><button class="
+            flex items-center gap-2 w-full
+            text-neutral-800
+          "><div class="p-1.5 rounded-lg bg-gradient-to-br from-yellow-300 to-sky-400 flex-shrink-0"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5"></div><span class="text-sm font-semibold">12:00 PM</span><svg class="w-4 h-4 flex-shrink-0 transition-transform ml-auto rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button><div class="mt-3 space-y-3"><div class="px-1"><input type="range" min="0" max="23" class="
+                  w-full h-2 rounded-full appearance-none cursor-pointer
+                  bg-neutral-200 [&amp;::-webkit-slider-thumb]:bg-primary
+                  [&amp;::-webkit-slider-thumb]:appearance-none
+                  [&amp;::-webkit-slider-thumb]:w-5
+                  [&amp;::-webkit-slider-thumb]:h-5
+                  [&amp;::-webkit-slider-thumb]:rounded-full
+                  [&amp;::-webkit-slider-thumb]:cursor-pointer
+                  [&amp;::-webkit-slider-thumb]:shadow-md
+                  [&amp;::-webkit-slider-thumb]:border-2
+                  [&amp;::-webkit-slider-thumb]:border-white
+                " value="12"></div><div class="flex items-center gap-1"><button class="flex-1 p-2.5 rounded-xl text-base transition-all active:scale-95 bg-neutral-100"><img src="/images/illustrations/soft/sunrise.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="flex-1 p-2.5 rounded-xl text-base transition-all active:scale-95 bg-yellow-400 text-slate-800 shadow-md"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="flex-1 p-2.5 rounded-xl text-base transition-all active:scale-95 bg-neutral-100"><img src="/images/illustrations/soft/sunset.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="flex-1 p-2.5 rounded-xl text-base transition-all active:scale-95 bg-neutral-100">▶️</button></div><div class="flex items-center gap-1"><button class="flex-1 p-2 rounded-xl text-base transition-all active:scale-95 bg-neutral-100"><img src="/images/illustrations/soft/flower.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="flex-1 p-2 rounded-xl text-base transition-all active:scale-95 bg-neutral-100"><img src="/images/illustrations/soft/sun.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="flex-1 p-2 rounded-xl text-base transition-all active:scale-95 bg-neutral-100"><img src="/images/illustrations/soft/leafAutumn.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button><button class="flex-1 p-2 rounded-xl text-base transition-all active:scale-95 bg-neutral-100"><img src="/images/illustrations/soft/snowflake.svg" alt="" aria-hidden="true" draggable="false" decoding="async" class="object-contain select-none w-5 h-5 mx-auto"></button></div></div></div>"
+`;
