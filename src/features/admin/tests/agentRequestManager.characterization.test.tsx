@@ -5,7 +5,8 @@
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render as rtlRender, screen, waitFor, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { AgentRequest } from '@/src/features/admin/domain/agentRequest';
 
 const api = vi.hoisted(() => ({
@@ -16,6 +17,12 @@ const api = vi.hoisted(() => ({
 vi.mock('@/src/features/admin/data/agentRequestAdminApi', () => api);
 
 import AgentRequestManager from '@/src/features/admin/presentation/components/AgentRequestManager';
+
+// The list and the counts are queries: each render gets its own cache, without retries.
+const render = (ui: React.ReactElement) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return rtlRender(ui, { wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider> });
+};
 
 const CREATED = '2026-03-10T12:00:00.000Z';
 const DONE = '2026-03-12T12:00:00.000Z';
@@ -82,7 +89,8 @@ describe('AgentRequestManager (characterization)', () => {
     fireEvent.click(screen.getByText('table.next'));
     await waitFor(() => expect(lastParams()).toBe('page=2&limit=20&status=completed'));
     expect((screen.getByText('table.previous') as HTMLButtonElement).disabled).toBe(false);
-    expect(api.getAgentRequestStats).toHaveBeenCalledTimes(3);
+    // The counts do not depend on the page or filter, so they are not asked again (was 3: once per load).
+    expect(api.getAgentRequestStats).toHaveBeenCalledTimes(1);
   });
 
   it('the detail window: markup, status change, then outcome and notes saved', async () => {

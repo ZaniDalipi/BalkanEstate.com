@@ -1,18 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getAgentRequestPage, getAgentRequestStats, updateAgentRequest } from '../../data/agentRequestAdminApi';
-import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
-import type { AgentRequest, AgentRequestStats } from '../../domain/agentRequest';
+import { adminKeys } from '../../data/adminKeys';
+import type { AgentRequest } from '../../domain/agentRequest';
 import { matchesAgentRequestSearch } from '../../domain/agentRequestDisplay';
+import { useFlashMessages } from './useFlashMessages';
 
-/** The admin's agent requests: a page of them with the counts, the filters, and the open request. */
+const NO_REQUESTS: AgentRequest[] = [];
+const PAGE_SIZE = 20;
+
+/** The admin's agent requests: a page of them (query) with the counts (query), the filters, and the open request. */
 export function useAgentRequests() {
   const { t } = useTranslation(['admin']);
-  const [requests, setRequests] = useState<AgentRequest[]>([]);
-  const [stats, setStats] = useState<AgentRequestStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const [updateError, setUpdateError] = useState<string | null>(null);
+  const { successMessage, flashSuccess } = useFlashMessages();
 
   // Filter states
   const [searchQuery, setSearchQuery] = useState('');
@@ -26,57 +29,37 @@ export function useAgentRequests() {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-
-  const fetchRequests = async () => {
-    try {
-      setIsLoading(true);
-
-      const params = new URLSearchParams({
-        page: currentPage.toString(),
-        limit: '20',
-        ...(filterStatus !== 'all' && { status: filterStatus }),
-      });
-
-      const data = await getAgentRequestPage(params);
-      setRequests(data.agentRequests || []);
-      setTotalPages(data.pagination?.pages || 1);
-    } catch {
-      setError(t('admin:ui.agentRequestManager.failedToLoadAgentRequests', 'Failed to load agent requests'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const fetchStats = async () => {
-    try {
-      const data = await getAgentRequestStats();
-      setStats(data.stats);
-    } catch {
-      // Error removed
-    }
-  };
-
-  const load = useLatestRef(() => {
-    fetchRequests();
-    fetchStats();
+  const list = useQuery({
+    queryKey: adminKeys.agentRequestsList({ page: currentPage, limit: PAGE_SIZE, status: filterStatus }),
+    queryFn: () => getAgentRequestPage(new URLSearchParams({
+      page: currentPage.toString(),
+      limit: String(PAGE_SIZE),
+      ...(filterStatus !== 'all' && { status: filterStatus }),
+    })),
+    placeholderData: keepPreviousData,
   });
-  useEffect(() => {
-    load.current();
-  }, [currentPage, filterStatus, load]);
+  // The counts do not depend on the page or the filter: loaded once, and again after a change.
+  const statsQuery = useQuery({
+    queryKey: [...adminKeys.agentRequests(), 'stats'] as const,
+    queryFn: getAgentRequestStats,
+  });
+  const requests = list.data?.agentRequests || NO_REQUESTS;
+  const totalPages = list.data?.pagination?.pages || 1;
+  const stats = statsQuery.data?.stats ?? null;
+  // As before: loading while any load of the list runs.
+  const isLoading = list.isFetching;
+  const error = updateError
+    ?? (list.isError ? t('admin:ui.agentRequestManager.failedToLoadAgentRequests', 'Failed to load agent requests') : null);
 
   const updateRequest = async (requestId: string, updates: { status?: string; outcome?: string; notes?: string }) => {
     try {
       await updateAgentRequest(requestId, updates);
 
-      setSuccessMessage(t('notifications.updated'));
-      setTimeout(() => setSuccessMessage(null), 3000);
-      fetchRequests();
-      fetchStats();
+      flashSuccess(t('notifications.updated'));
+      void queryClient.invalidateQueries({ queryKey: adminKeys.agentRequests() });
       setIsDetailModalOpen(false);
     } catch {
-      setError(t('errors.updateFailed'));
-      // Error removed
+      setUpdateError(t('errors.updateFailed'));
     }
   };
 
