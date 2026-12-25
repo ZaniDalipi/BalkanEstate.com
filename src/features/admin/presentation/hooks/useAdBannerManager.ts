@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getAdBanners, uploadAdBannerImage, saveAdBanner, deleteAdBanner, setAdBannerActive } from '../../data/adBannerAdminApi';
-import { adminKeys } from '../../data/adminKeys';
+import { adBannerKeys } from '../../data/adBannerKeys';
 import type { AdBannerAdmin } from '@/src/features/promo';
 import { messageOf } from '../../domain/errorMessage';
 import {
@@ -18,7 +18,7 @@ const NO_BANNERS: AdBannerAdmin[] = [];
  */
 export function useAdBannerManager() {
   const queryClient = useQueryClient();
-  const list = useQuery({ queryKey: adminKeys.adBanners(), queryFn: () => getAdBanners<AdBannerAdmin>() });
+  const list = useQuery({ queryKey: adBannerKeys.all(), queryFn: () => getAdBanners<AdBannerAdmin>() });
   const banners = list.data?.banners || NO_BANNERS;
   const [actionError, setActionError] = useState<string | null>(null);
   const [clearedLoadError, setClearedLoadError] = useState<unknown>(null);
@@ -32,7 +32,7 @@ export function useAdBannerManager() {
   // A failed load shows its message until something clears the line.
   const loadError = list.error && list.error !== clearedLoadError ? messageOf(list.error) || null : null;
   const clearError = () => { setActionError(null); setClearedLoadError(list.error); };
-  const reload = () => { void queryClient.invalidateQueries({ queryKey: adminKeys.adBanners() }); };
+  const reload = () => { void queryClient.invalidateQueries({ queryKey: adBannerKeys.all() }); };
   /** Runs an action; a failure puts its message on the error line. */
   const attempt = async (action: () => Promise<void>) => {
     try {

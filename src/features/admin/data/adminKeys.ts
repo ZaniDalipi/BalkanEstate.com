@@ -1,3 +1,5 @@
+import { adBannerKeys } from './adBannerKeys';
+
 // Admin query keys. The shapes are unchanged from the two factories they
 // replace (the feature's own and the admin entries of src/shared/query/queryKeys).
 export const adminKeys = {
@@ -81,8 +83,8 @@ export const adminKeys = {
   systemSettings: () => [...adminKeys.all, 'systemSettings'] as const,
   /** The how-it-works items (videos, guides, FAQs, features). */
   howItWorksContent: () => [...adminKeys.all, 'howItWorksContent'] as const,
-  /** The promo slots (ad banners) the admin manages. */
-  adBanners: () => [...adminKeys.all, 'adBanners'] as const,
+  /** The promo slots (ad banners) the admin manages (kept in adBannerKeys, see there). */
+  adBanners: adBannerKeys.all,
   /** The business directory table: every page, and one page for a search. */
   businessListings: () => [...adminKeys.all, 'businessListings'] as const,
   businessListingPage: (page: number, search: string) => [...adminKeys.businessListings(), page, search] as const,
