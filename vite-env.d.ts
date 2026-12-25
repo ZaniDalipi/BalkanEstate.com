@@ -9,6 +9,8 @@ interface ImportMetaEnv {
    */
   readonly VITE_MEDIA_CDN_URL?: string;
   readonly VITE_GOOGLE_CLIENT_ID?: string;
+  /** 'off' silences the development-time API contract warnings. */
+  readonly VITE_CONTRACT_CHECKS?: string;
   readonly VITE_GOOGLE_MAPS_KEY?: string;
   readonly VITE_GOOGLE_MAPS_MAP_ID?: string;
   readonly VITE_FACEBOOK_APP_ID?: string;

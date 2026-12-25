@@ -11,7 +11,7 @@
 | 2 | Pilot feature implementation (Blog & News) | **Done: in review** | 2026-12-02 | 2026-12-02 | [PILOT_IMPLEMENTATION.md](PILOT_IMPLEMENTATION.md). Local commits only. The planned CI and test-harness gates are not done (out of the authorised pilot scope): see D7, D9 |
 | 3 | Frontend modularization | **Done except one item** (B1–B9; open: the session/listing state still in `AppContext`) | 2026-12-02 | — | [FRONTEND_MIGRATION_PLAN.md](FRONTEND_MIGRATION_PLAN.md), ledger [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md). Pushed to `refactor/modular-architecture` up to `82e255981` (2026-12-25); later commits local |
 | 4 | Backend modularization | **Structure done, layers partial** | 2026-12-24 | — | All code is in 24 modules with enforced boundaries; 494 old imports still break a layer or ownership rule. [Phase 4](#phase-4--current-state-resume-here), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md). |
-| 5 | Shared contracts & monorepo | **In progress**: batches 1 and 2 done (batch 3, development-time response checks, left) | 2026-12-25 | — | Contracts in `backend/src/contracts/`, no workspaces ([ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md)). [Phase 5](#phase-5--shared-contracts) |
+| 5 | Shared contracts & monorepo | **Done**: batches 1–3 (contracts, one definition of each shared type, development-time response checks) | 2026-12-25 | — | Contracts in `backend/src/contracts/`, no workspaces ([ADR-0011](decisions/ADR-0011-contracts-in-backend-no-workspaces.md)). [Phase 5](#phase-5--shared-contracts) |
 | 6 | Final validation & cleanup | Pending | — | — | |
 
 ## Phase 1 deliverables
@@ -261,8 +261,6 @@ and agencies), `cb0a2230f` (1c the listing), and the docs commit after them. No 
 - A listing photo's `tag` is filled with `'other'` by Mongoose; a `lean()` read of an old photo may send none. The web
   app already reads it defensively.
 
-**Batch 3 (next, optional):** checks of responses against the contracts in development builds.
-
 **Validation (2026-12-25, at `cb0a2230f` plus `0fb8c36f1`):**
 - Frontend and backend `tsc` clean; `eslint src backend/src` clean; `check:boundaries` OK.
 - Vitest: 811 files and 6,307 tests pass, 1 skipped (one new file and test).
@@ -324,6 +322,25 @@ lists), and the docs commit after them. No runtime change.
   then, residence-explorer "unit without a listing accepts an inquiry" (chromium). Run four times alone it failed
   three times both on this code and on `221efe857` (before batch 2), against the same backend and data: flaky, not
   this change. The other 19 are the known failures.
+
+**Batch 3 (2026-12-25): development-time response checks.**
+- `src/infrastructure/api/contractChecks/`: `contractRules.ts` (how each record is recognised: listing, article,
+  agent, user, residence, building, unit, directory listing; and which fields must hold a contract list value or
+  match an id pattern), `findContractProblems.ts` (pure walk of a response, capped at 5,000 objects),
+  `reportContractProblems.ts` (one `console.warn` per endpoint, field and value; ids in the path become `:id`),
+  `checkResponseInDevelopment.ts` (loads the reporter on demand).
+- `apiRequest` passes each successful response (after decryption) to it. Runs only in `npm run dev`: production
+  builds drop it (the condition is false at build time; the checker's code is not in `dist/`, checked), tests skip
+  it, and `VITE_CONTRACT_CHECKS=off` silences it. No runtime change in production.
+- Only the runtime parts of the contracts (value lists, id patterns) can be checked; the shapes are checked by the
+  compiler. New test: `contractChecks.test.ts` (8 tests).
+- **Validation:** `tsc`, eslint, `check:boundaries` clean; vitest 814 files, 6,331 tests pass, 1 skipped;
+  `npm run build` 285 pages and 152 sitemap URLs, entry unchanged (210,405 B), up-front +11 B (the empty call).
+  Backend unchanged, so jest and E2E were not re-run.
+- **Tried on the seeded local backend** (dev server, 12 public pages and a listing page): one finding.
+  `GET /api/properties/:id/area-prices` sends the nearby listings' raw database ids (`neighbours[].id`,
+  24 hex characters) where every other endpoint sends the 16-character public id. Pages still work (the listing
+  page accepts both). Recorded, not changed here.
 
 ## Phase 3 — current state
 

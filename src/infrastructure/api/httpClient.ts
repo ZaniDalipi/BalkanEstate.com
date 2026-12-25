@@ -10,6 +10,7 @@ import {
   isEncryptedPayload,
   type ResponseKeyInfo,
 } from './payloadEncryption';
+import { checkResponseInDevelopment } from './contractChecks/checkResponseInDevelopment';
 
 /**
  * Read the CSRF token from the __csrf cookie set by the backend.
@@ -200,8 +201,9 @@ export const apiRequest = async <T>(
 
   // Decrypt response if it came back encrypted
   if (keyInfo && isEncryptedPayload(rawData)) {
+    let decrypted: unknown;
     try {
-      return await decryptResponse(rawData, keyInfo.rawKey) as T;
+      decrypted = await decryptResponse(rawData, keyInfo.rawKey);
     } catch {
       // Key mismatch (server restarted?) — invalidate and retry once
       invalidatePublicKey();
@@ -210,8 +212,11 @@ export const apiRequest = async <T>(
       }
       throw new Error('Failed to decrypt server response');
     }
+    checkResponseInDevelopment(method, endpoint, decrypted);
+    return decrypted as T;
   }
 
+  checkResponseInDevelopment(method, endpoint, rawData);
   return rawData as T;
 };
 
