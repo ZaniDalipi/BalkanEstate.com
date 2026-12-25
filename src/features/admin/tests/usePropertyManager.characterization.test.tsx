@@ -17,7 +17,8 @@ vi.mock('@/src/features/admin/data/propertyAdminApi', () => ({
 }));
 vi.mock('@/src/shared/hooks/useConfirmation', () => ({ useConfirmation: () => ({ confirm: m.confirm }) }));
 
-import { usePropertyManager, getPropertyImage, getAllPropertyImages } from '@/src/features/admin/presentation/hooks/usePropertyManager';
+import { usePropertyManager } from '@/src/features/admin/presentation/hooks/usePropertyManager';
+import { getPropertyImage, getAllPropertyImages } from '@/src/features/admin/domain/adminPropertyList';
 
 const villa = {
   _id: 'p1', title: 'Sea villa', price: 500000, status: 'active', address: 'Coast 1', city: 'Budva', country: 'Montenegro',
@@ -129,7 +130,7 @@ describe('usePropertyManager (characterization)', () => {
     const { result } = await setup();
     await act(() => result.current.handleTogglePromoted(villa));
     expect(m.updateAdminProperty).toHaveBeenLastCalledWith('p1', { isPromoted: true });
-    const promoted = result.current.properties[0];
+    const promoted = result.current.properties[0] as Property & { promotionStartDate?: Date; promotionEndDate?: Date };
     expect(promoted).toMatchObject({ isPromoted: true, promotionTier: 'standard' });
     const start = promoted.promotionStartDate as Date, end = promoted.promotionEndDate as Date;
     expect(end.getTime() - start.getTime()).toBe(7 * 24 * 60 * 60 * 1000);

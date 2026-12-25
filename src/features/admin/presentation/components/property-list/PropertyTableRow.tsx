@@ -2,7 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { EyeIcon, PencilIcon, StarIcon, TrashIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { getPropertyImage, type Property } from '../../hooks/usePropertyManager';
+import type { Property } from '../../hooks/usePropertyManager';
+import { getPropertyImage } from '../../../domain/adminPropertyList';
 import type { PropertyRowActions } from './propertyRowActions';
 
 /** One listing in the admin table, with view, promote, edit and delete. */

@@ -4,45 +4,24 @@ import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { getAdminPropertyPage, updateAdminProperty, deleteAdminProperty } from '../../data/propertyAdminApi';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 import type { Property, PropertyEditForm } from '../../domain/adminProperty';
+import {
+  emptyPropertyEditForm, formatAdminDateTime, formatAdminPrice, pinState, propertyEditFormFrom, propertyListStats,
+  propertyPageParams, propertyStatusBadge, propertyTypeLabel, propertyUpdateBody, withPromotion,
+} from '../../domain/adminPropertyList';
+import { useFlashMessages } from './useFlashMessages';
 export type { PropertyImage, Property, PropertyEditForm } from '../../domain/adminProperty';
 
-// Helper function to get the best available image URL
-export const getPropertyImage = (property: Property): string | null => {
-  if (property.imageUrl) {
-    return property.imageUrl;
-  }
-  if (property.images && property.images.length > 0 && property.images[0]?.url) {
-    return property.images[0].url;
-  }
-  return null;
-};
-
-// Helper to get all image URLs
-export const getAllPropertyImages = (property: Property): string[] => {
-  const allImages: string[] = [];
-
-  if (property.imageUrl) {
-    allImages.push(property.imageUrl);
-  }
-
-  if (property.images && property.images.length > 0) {
-    property.images.forEach(img => {
-      if (img?.url && !allImages.includes(img.url)) {
-        allImages.push(img.url);
-      }
-    });
-  }
-
-  return allImages;
-};
-
+/**
+ * The admin property table: one page of listings for the filters (loaded in
+ * an effect), the view and edit windows, and save, promote and delete, which
+ * update the loaded rows in place rather than reloading.
+ */
 export function usePropertyManager() {
   const { t } = useTranslation(['admin']);
   const { confirm } = useConfirmation();
   const [properties, setProperties] = useState<Property[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const { error, setError, successMessage, flashError, flashSuccess } = useFlashMessages();
 
   // Filter states
   const [searchQuery, setSearchQuery] = useState('');
@@ -53,25 +32,7 @@ export function usePropertyManager() {
   // Edit modal
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingProperty, setEditingProperty] = useState<Property | null>(null);
-  const [editForm, setEditForm] = useState<PropertyEditForm>({
-    title: '',
-    price: 0,
-    status: 'active',
-    address: '',
-    city: '',
-    country: '',
-    beds: 0,
-    baths: 0,
-    livingRooms: 0,
-    sqft: 0,
-    yearBuilt: new Date().getFullYear(),
-    parking: 0,
-    propertyType: 'house',
-    description: '',
-    isPromoted: false,
-    lat: 0,
-    lng: 0,
-  });
+  const [editForm, setEditForm] = useState<PropertyEditForm>(() => emptyPropertyEditForm(new Date().getFullYear()));
 
   // View modal
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
@@ -85,16 +46,7 @@ export function usePropertyManager() {
   const fetchProperties = async () => {
     try {
       setIsLoading(true);
-
-      const params = new URLSearchParams({
-        page: currentPage.toString(),
-        limit: '15',
-        ...(filterStatus !== 'all' && { status: filterStatus }),
-        ...(filterType !== 'all' && { propertyType: filterType }),
-        ...(filterPromoted !== 'all' && { isPromoted: filterPromoted }),
-        ...(searchQuery && { search: searchQuery }),
-      });
-
+      const params = propertyPageParams(currentPage, { status: filterStatus, type: filterType, promoted: filterPromoted, search: searchQuery });
       const data = await getAdminPropertyPage(params);
       setProperties(data.properties || []);
       setTotalPages(data.pagination?.totalPages || 1);
@@ -120,25 +72,7 @@ export function usePropertyManager() {
 
   const handleEditProperty = (property: Property) => {
     setEditingProperty(property);
-    setEditForm({
-      title: property.title || '',
-      price: property.price || 0,
-      status: property.status,
-      address: property.address || '',
-      city: property.city || '',
-      country: property.country || '',
-      beds: property.beds || property.bedrooms || 0,
-      baths: property.baths || property.bathrooms || 0,
-      livingRooms: property.livingRooms || 0,
-      sqft: property.sqft || property.area || 0,
-      yearBuilt: property.yearBuilt || new Date().getFullYear(),
-      parking: property.parking || 0,
-      propertyType: property.propertyType || 'house',
-      description: property.description || '',
-      isPromoted: property.isPromoted || false,
-      lat: property.lat ?? 0,
-      lng: property.lng ?? 0,
-    });
+    setEditForm(propertyEditFormFrom(property, new Date().getFullYear()));
     setIsEditModalOpen(true);
   };
 
@@ -148,22 +82,14 @@ export function usePropertyManager() {
 
     // lat/lng are required on the model, so never send a half-typed or
     // out-of-range pin — leave the stored one alone instead.
-    const hasValidPin =
-      Number.isFinite(editForm.lat) && Number.isFinite(editForm.lng) &&
-      Math.abs(editForm.lat) <= 90 && Math.abs(editForm.lng) <= 180 &&
-      !(editForm.lat === 0 && editForm.lng === 0);
-
-    if (!hasValidPin && (editForm.lat !== 0 || editForm.lng !== 0)) {
-      setError('Enter a valid map location (latitude -90..90, longitude -180..180)');
-      setTimeout(() => setError(null), 5000);
+    const pin = pinState(editForm.lat, editForm.lng);
+    if (pin === 'invalid') {
+      flashError('Enter a valid map location (latitude -90..90, longitude -180..180)');
       return;
     }
 
     try {
-      // Strip price fields - only property owner can change price
-      const { price: _price, lat, lng, ...rest } = editForm;
-      const updateData = hasValidPin ? { ...rest, lat, lng } : rest;
-
+      const updateData = propertyUpdateBody(editForm, pin === 'valid');
       await updateAdminProperty(editingProperty._id, updateData);
 
       // Update local state instead of refetching entire list
@@ -172,11 +98,9 @@ export function usePropertyManager() {
       ));
       setIsEditModalOpen(false);
       setEditingProperty(null);
-      setSuccessMessage('Property updated successfully');
-      setTimeout(() => setSuccessMessage(null), 3000);
+      flashSuccess('Property updated successfully');
     } catch {
-      setError('Failed to update property');
-      setTimeout(() => setError(null), 5000);
+      flashError('Failed to update property');
     }
   };
 
@@ -184,28 +108,11 @@ export function usePropertyManager() {
     const promoting = !property.isPromoted;
     try {
       await updateAdminProperty(property._id, { isPromoted: promoting });
-
       const now = new Date();
-      const promotionEndDate = promoting
-        ? new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
-        : undefined;
-
-      setProperties(prev => prev.map(p =>
-        p._id === property._id
-          ? {
-              ...p,
-              isPromoted: promoting,
-              promotionTier: promoting ? (p.promotionTier ?? 'standard') : undefined,
-              promotionStartDate: promoting ? now : undefined,
-              promotionEndDate,
-            }
-          : p
-      ));
-      setSuccessMessage(`Property ${promoting ? 'promoted for 1 week' : 'unpromoted'} successfully`);
-      setTimeout(() => setSuccessMessage(null), 3000);
+      setProperties(prev => prev.map(p => (p._id === property._id ? withPromotion(p, promoting, now) : p)));
+      flashSuccess(`Property ${promoting ? 'promoted for 1 week' : 'unpromoted'} successfully`);
     } catch {
-      setError('Failed to update property');
-      setTimeout(() => setError(null), 5000);
+      flashError('Failed to update property');
     }
   };
 
@@ -225,66 +132,10 @@ export function usePropertyManager() {
       // Update local state instead of refetching entire list
       setProperties(prev => prev.filter(p => p._id !== propertyId));
       setTotalProperties(prev => prev - 1);
-      setSuccessMessage('Property deleted successfully');
-      setTimeout(() => setSuccessMessage(null), 3000);
+      flashSuccess('Property deleted successfully');
     } catch {
-      setError('Failed to delete property');
-      setTimeout(() => setError(null), 5000);
+      flashError('Failed to delete property');
     }
-  };
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'EUR',
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
-  // Includes the exact time (hour and minute) alongside the date — listings
-  // show created/updated timestamps, so admins can see precisely when each
-  // happened, not just the day.
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
-
-  const getStatusBadgeColor = (status: string) => {
-    switch (status) {
-      case 'active':
-        return 'bg-green-100 text-green-800';
-      case 'pending':
-        return 'bg-yellow-100 text-yellow-800';
-      case 'sold':
-        return 'bg-gray-100 text-gray-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const getPropertyTypeLabel = (type: string) => {
-    const types: Record<string, string> = {
-      house: 'House',
-      apartment: 'Apartment',
-      villa: 'Villa',
-      land: 'Land',
-      commercial: 'Commercial',
-      other: 'Other',
-    };
-    return types[type] || type;
-  };
-
-  // Stats calculation
-  const stats = {
-    total: totalProperties,
-    active: properties.filter(p => p.status === 'active').length,
-    pending: properties.filter(p => p.status === 'pending').length,
-    promoted: properties.filter(p => p.isPromoted).length,
   };
 
   return {
@@ -293,7 +144,7 @@ export function usePropertyManager() {
     isLoading,
     error,
     successMessage,
-    stats,
+    stats: propertyListStats(properties, totalProperties),
     totalProperties,
     totalPages,
     currentPage,
@@ -330,9 +181,9 @@ export function usePropertyManager() {
     handleDeleteProperty,
 
     // Helpers
-    formatPrice,
-    formatDate,
-    getStatusBadgeColor,
-    getPropertyTypeLabel,
+    formatPrice: formatAdminPrice,
+    formatDate: formatAdminDateTime,
+    getStatusBadgeColor: propertyStatusBadge,
+    getPropertyTypeLabel: propertyTypeLabel,
   };
 }

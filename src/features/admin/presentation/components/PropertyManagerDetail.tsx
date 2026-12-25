@@ -1,7 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/src/shared/icons';
-import { type Property, type PropertyEditForm, getAllPropertyImages } from '../hooks/usePropertyManager';
+import type { Property, PropertyEditForm } from '../hooks/usePropertyManager';
+import { getAllPropertyImages } from '../../domain/adminPropertyList';
 import AdminPropertyLocationEditor from './AdminPropertyLocationEditor';
 import PropertySpecGrid from './property-detail/PropertySpecGrid';
 import PropertyOwnerCard from './property-detail/PropertyOwnerCard';
