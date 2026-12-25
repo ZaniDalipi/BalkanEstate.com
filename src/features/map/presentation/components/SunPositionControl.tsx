@@ -3,7 +3,7 @@
 // Includes sun compass showing cardinal directions - important for property orientation
 
 import React from 'react';
-import { type Season } from './SunArcAnimation';
+import { type Season } from '../../domain/sunArc';
 import { useSunControl } from './sun-control/useSunControl';
 import { SunCompass } from './sun-control/SunCompass';
 import { CompactSunControl } from './sun-control/CompactSunControl';

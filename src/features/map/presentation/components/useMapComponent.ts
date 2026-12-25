@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Property } from '@/src/shared/types/models';
 import type { MapCluster } from '@/src/shared/geo/mapCluster';
 import L from 'leaflet';
-import { type Season } from './SunArcAnimation';
+import { type Season } from '../../domain/sunArc';
 import { MapOptionType, ClimateRiskType } from './MapOptionsPanel';
 import { MAP_TILE_LAYERS } from '@/src/shared/map/mapStyles';
 import { navigate } from '@/src/app/router/navigation';

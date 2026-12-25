@@ -1,6 +1,6 @@
 import type React from 'react';
 import type L from 'leaflet';
-import type { Season } from '../SunArcAnimation';
+import type { Season } from '../../../domain/sunArc';
 import type { MapOptionType, ClimateRiskType } from '../MapOptionsPanel';
 import type { TileLayerType } from '../useMapComponent';
 

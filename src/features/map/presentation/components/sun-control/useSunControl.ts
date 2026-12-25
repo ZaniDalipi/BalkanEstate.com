@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { getTimePeriod } from '../Buildings3DLayer';
-import { type Season, calculateSunriseSunset, getSeasonDayOfYear } from '../SunArcAnimation';
+import { type Season, calculateSunriseSunset, getSeasonDayOfYear } from '../../../domain/sunArc';
 import { calculateSunAzimuth, getCardinalDirection, getCardinalDirectionFull } from '../../../domain/sunCompass';
 
 interface Options {

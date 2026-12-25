@@ -1,5 +1,5 @@
 import type { SoftIconName } from '@/src/shared/illustrations';
-import type { Season } from '../SunArcAnimation';
+import type { Season } from '../../../domain/sunArc';
 
 // Season icons and labels
 export const SEASONS: { id: Season; icon: SoftIconName; label: string }[] = [
