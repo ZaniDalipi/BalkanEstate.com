@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import { apiRequest } from '@/src/shared/api';
+import { ConfirmationCancelled } from '@/src/shared/api/changeConfirmation';
 import { ArrowPathIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AdminAlertEmailsCard } from './settings/AdminAlertEmailsCard';
@@ -89,10 +90,6 @@ const SystemSettings: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [settings, setSettings] = useState<SystemSettingsData>(DEFAULT_SETTINGS);
-  const [showPasswordModal, setShowPasswordModal] = useState(false);
-  const [pendingAction, setPendingAction] = useState<'save' | 'reset' | null>(null);
-  const [password, setPassword] = useState('');
-  const [passwordError, setPasswordError] = useState('');
 
   useEffect(() => {
     fetchSettings();
@@ -122,43 +119,7 @@ const SystemSettings: React.FC = () => {
     { id: 'pricing', title: t('admin:settings.pricingTab'), description: t('admin:settings.pricingDesc'), icon: <SoftIcon name="cash" className="w-7 h-7 flex-shrink-0" /> },
   ];
 
-  const requestPasswordConfirmation = (action: 'save' | 'reset') => {
-    setPendingAction(action);
-    setPassword('');
-    setPasswordError('');
-    setShowPasswordModal(true);
-  };
-
-  const verifyPasswordAndExecute = async () => {
-    if (!password.trim()) {
-      setPasswordError(t('admin:settings.passwordRequired'));
-      return;
-    }
-
-    try {
-      // Verify password with the server
-      await apiRequest('/auth/verify-password', {
-        method: 'POST',
-        body: { password },
-        requiresAuth: true,
-      });
-
-      setShowPasswordModal(false);
-      setPassword('');
-      setPasswordError('');
-
-      if (pendingAction === 'save') {
-        await executeSave();
-      } else if (pendingAction === 'reset') {
-        await executeReset();
-      }
-      setPendingAction(null);
-    } catch {
-      setPasswordError(t('admin:settings.incorrectPassword'));
-    }
-  };
-
-  const executeSave = async () => {
+  const saveSettings = async () => {
     setIsSaving(true);
     setSaveMessage(null);
 
@@ -170,15 +131,16 @@ const SystemSettings: React.FC = () => {
       });
       setSaveMessage({ type: 'success', text: t('admin:settings.savedSuccess') });
       setTimeout(() => setSaveMessage(null), 5000);
-    } catch {
-      setSaveMessage({ type: 'error', text: t('admin:settings.savedError') });
+    } catch (error) {
+      setSaveMessage({ type: 'error', text: error instanceof ConfirmationCancelled ? error.message : t('admin:settings.savedError') });
       setTimeout(() => setSaveMessage(null), 5000);
     } finally {
       setIsSaving(false);
     }
   };
 
-  const executeReset = async () => {
+  const resetSettings = async () => {
+    if (!window.confirm(t('admin:settings.resetSure', 'Set all settings back to their defaults?'))) return;
     try {
       const data = await apiRequest<{ settings: SystemSettingsData }>('/admin/system-settings/reset', {
         method: 'POST',
@@ -189,8 +151,8 @@ const SystemSettings: React.FC = () => {
       }
       setSaveMessage({ type: 'success', text: t('admin:settings.resetSuccess') });
       setTimeout(() => setSaveMessage(null), 5000);
-    } catch {
-      setSaveMessage({ type: 'error', text: t('admin:settings.resetError') });
+    } catch (error) {
+      setSaveMessage({ type: 'error', text: error instanceof ConfirmationCancelled ? error.message : t('admin:settings.resetError') });
       setTimeout(() => setSaveMessage(null), 5000);
     }
   };
@@ -556,13 +518,13 @@ const SystemSettings: React.FC = () => {
             {/* Save Button */}
             <div className="mt-8 pt-6 border-t border-gray-200 flex justify-end gap-4">
               <button
-                onClick={() => requestPasswordConfirmation('reset')}
+                onClick={resetSettings}
                 className="px-6 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
               >
                 {t('admin:settings.reset')}
               </button>
               <button
-                onClick={() => requestPasswordConfirmation('save')}
+                onClick={saveSettings}
                 disabled={isSaving}
                 className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors flex items-center gap-2"
               >
@@ -579,54 +541,6 @@ const SystemSettings: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Password Confirmation Modal */}
-      {showPasswordModal && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 dialog-fit">
-            <div className="flex items-center gap-3 mb-4">
-              <SoftIcon name="lock" className="w-10 h-10 flex-shrink-0" />
-              <div>
-                <h3 className="text-lg font-bold text-gray-900">{t('admin:settings.confirmPassword')}</h3>
-                <p className="text-sm text-gray-500">{t('admin:settings.confirmPasswordDesc')}</p>
-              </div>
-            </div>
-
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">{t('admin:settings.password')}</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => { setPassword(e.target.value); setPasswordError(''); }}
-                onKeyDown={(e) => e.key === 'Enter' && verifyPasswordAndExecute()}
-                className={`w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
-                  passwordError ? 'border-red-300' : 'border-gray-300'
-                }`}
-                placeholder={t('admin:settings.enterPassword')}
-                autoFocus
-              />
-              {passwordError && (
-                <p className="text-sm text-red-600 mt-1">{passwordError}</p>
-              )}
-            </div>
-
-            <div className="flex gap-3">
-              <button
-                onClick={() => { setShowPasswordModal(false); setPendingAction(null); setPassword(''); }}
-                className="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 font-medium transition-colors"
-              >
-                {t('admin:confirmations.cancel')}
-              </button>
-              <button
-                onClick={verifyPasswordAndExecute}
-                className="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition-colors"
-              >
-                {t('admin:settings.confirm')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

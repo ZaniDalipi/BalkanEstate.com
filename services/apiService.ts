@@ -28,6 +28,7 @@ import {
   type ResponseKeyInfo,
 } from '@/src/shared/api/payloadEncryption';
 import { stopForSecondStep } from '@/src/features/auth/two-step/pendingSecondStep';
+import { askForConfirmation, confirmationHeader, isConfirmationRequired } from '@/src/shared/api/changeConfirmation';
 import { tokenService } from '@/src/shared/api/tokenService';
 import { buildConstructionFields } from '@/shared/property/construction';
 import { copyTypeAttributes } from '@/shared/property/typeAttributes';
@@ -160,6 +161,8 @@ const apiRequest = async <T>(endpoint: string, options: RequestOptions = {}, ret
     await ensureCsrfToken();
   }
 
+  const confirmation = confirmationHeader();
+
   // Include CSRF token on mutation requests (double-submit cookie pattern)
   const csrfHeaders: Record<string, string> = {};
   if (MUTATION_METHODS.has(method)) {
@@ -167,6 +170,7 @@ const apiRequest = async <T>(endpoint: string, options: RequestOptions = {}, ret
     if (csrfToken) {
       csrfHeaders['X-CSRF-Token'] = csrfToken;
     }
+    Object.assign(csrfHeaders, confirmation);
   }
 
   const config: RequestInit = {
@@ -226,6 +230,10 @@ const apiRequest = async <T>(endpoint: string, options: RequestOptions = {}, ret
       let error = rawError;
       if (keyInfo && rawError?.__encrypted) {
         try { error = await decryptResponse(rawError, keyInfo.rawKey); } catch { /* use raw */ }
+      }
+      if (isConfirmationRequired(response.status, error)) {
+        await askForConfirmation(confirmation);
+        return apiRequest<T>(endpoint, options, retryCount);
       }
       const err: any = new Error(error.message || 'An error occurred');
       err.code = error.code || null;

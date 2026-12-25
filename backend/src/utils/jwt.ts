@@ -66,6 +66,19 @@ export const verifySecondStepTicket = (token: string): TokenClaims => {
   return decoded;
 };
 
+/** One change of an admin that saves in several steps fits in; a second change a while later asks again. */
+export const CHANGE_CONFIRMATION_SECONDS = 60;
+
+/** What an admin holds after proving again who they are, right before a change. */
+export const generateChangeConfirmation = (userId: string, sessionVersion = 0): string =>
+  jwt.sign({ id: userId, type: 'change_confirmation', sv: sessionVersion }, getJwtSecret(), { expiresIn: CHANGE_CONFIRMATION_SECONDS });
+
+export const verifyChangeConfirmation = (token: string): TokenClaims => {
+  const decoded = verify(token, getJwtSecret());
+  if (decoded.type !== 'change_confirmation') throw new JsonWebTokenError('Invalid token type');
+  return decoded;
+};
+
 // Verify access token
 export const verifyAccessToken = (token: string): TokenClaims => {
   const decoded = verify(token, getJwtSecret());

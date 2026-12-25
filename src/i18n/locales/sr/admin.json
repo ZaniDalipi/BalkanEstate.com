@@ -513,13 +513,7 @@
     "savedError": "Чување подешавања није успело. Покушајте поново.",
     "resetSuccess": "Подешавања су враћена на подразумевана.",
     "resetError": "Враћање подешавања није успело.",
-    "confirmPassword": "Потврдите лозинку",
-    "confirmPasswordDesc": "Унесите лозинку да примените измене.",
-    "password": "Лозинка",
-    "enterPassword": "Унесите лозинку...",
-    "passwordRequired": "Лозинка је обавезна.",
-    "incorrectPassword": "Погрешна лозинка. Покушајте поново.",
-    "confirm": "Потврди"
+    "resetSure": "Vratiti sva podešavanja na početne vrednosti?"
   },
   "reports": {
     "title": "Извештаји",

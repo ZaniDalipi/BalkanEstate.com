@@ -513,13 +513,7 @@
     "savedError": "Failed to save settings. Please try again.",
     "resetSuccess": "Settings reset to defaults.",
     "resetError": "Failed to reset settings.",
-    "confirmPassword": "Confirm Your Password",
-    "confirmPasswordDesc": "Enter your password to apply changes.",
-    "password": "Password",
-    "enterPassword": "Enter your password...",
-    "passwordRequired": "Password is required.",
-    "incorrectPassword": "Incorrect password. Please try again.",
-    "confirm": "Confirm"
+    "resetSure": "Set all settings back to their defaults?"
   },
   "reports": {
     "title": "Reports",

@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { sanitizeArticleHtml } from '@/src/shared/utils/sanitize';
-import { tokenService } from '@/src/shared/api/tokenService';
-import { csrfHeaders } from '@/src/shared/api/httpClient';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
+import { apiRequest, uploadRequest } from '@/src/shared/api';
 import { convertToUploadableImage } from '@/shared/utils/imageConversion';
 import { SoftIcon } from '@/src/shared/illustrations';
 
@@ -35,6 +33,21 @@ const BALKAN_COUNTRIES = [
   { name: 'Serbia', code: 'RS', flag: '🇷🇸' },
   { name: 'Slovenia', code: 'SI', flag: '🇸🇮' },
 ];
+
+interface LoadedArticle {
+  title?: string;
+  excerpt?: string;
+  content?: string;
+  category?: string;
+  country?: string;
+  countryCode?: string;
+  tags?: string[];
+  coverImageUrl?: string;
+  coverImagePublicId?: string;
+  coverImageFit?: 'cover' | 'contain' | 'fill';
+  status?: 'draft' | 'published';
+  isFeatured?: boolean;
+}
 
 type ActiveSection = 'write' | 'preview';
 
@@ -90,14 +103,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
   const loadArticle = async (id: string) => {
     try {
       setFetchingArticle(true);
-      const token = tokenService.getAccessToken();
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/${id}`, {
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error(t('admin:ui.articleManagerForm.failedToLoadArticle', 'Failed to load article'));
-      const data = await res.json();
-      const a = data.article;
+      const { article: a } = await apiRequest<{ article: LoadedArticle }>(`/admin/articles/${id}`, { requiresAuth: true });
       setTitle(a.title || '');
       setExcerpt(a.excerpt || '');
       setCategory(a.category || 'guide');
@@ -186,17 +192,9 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
       setCoverUploading(true);
       // Convert HEIC/HEIF to JPEG so the cover image renders in browsers.
       const file = await convertToUploadableImage(selected);
-      const token = tokenService.getAccessToken();
       const formData = new FormData();
       formData.append('image', file);
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/upload-image`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}`, ...csrfHeaders() },
-        body: formData,
-      });
-      if (!res.ok) throw new Error(t('admin:ui.articleManagerForm.uploadFailed', 'Upload failed'));
-      const data = await res.json();
+      const data = await uploadRequest<{ url: string; publicId?: string }>('/admin/articles/upload-image', formData);
       setCoverImageUrl(data.url);
       setCoverImagePublicId(data.publicId || '');
     } catch {
@@ -215,17 +213,9 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
       setInlineUploading(true);
       // Convert HEIC/HEIF to JPEG so the inserted image renders in browsers.
       const file = await convertToUploadableImage(selected);
-      const token = tokenService.getAccessToken();
       const formData = new FormData();
       formData.append('image', file);
-      const res = await fetch(`${API_CONFIG.BASE_URL}/admin/articles/upload-image`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}`, ...csrfHeaders() },
-        body: formData,
-      });
-      if (!res.ok) throw new Error(t('admin:ui.articleManagerForm.uploadFailed', 'Upload failed'));
-      const data = await res.json();
+      const data = await uploadRequest<{ url: string; publicId?: string }>('/admin/articles/upload-image', formData);
 
       // Restore focus + selection before inserting so execCommand works
       editorRef.current?.focus();
@@ -314,7 +304,6 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
     try {
       setLoading(true);
       setError('');
-      const token = tokenService.getAccessToken();
       const payload = {
         title: title.trim(),
         excerpt: excerpt.trim(),
@@ -330,22 +319,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
         isFeatured,
       };
 
-      const method = articleId ? 'PATCH' : 'POST';
-      const url = articleId
-        ? `${API_CONFIG.BASE_URL}/admin/articles/${articleId}`
-        : `${API_CONFIG.BASE_URL}/admin/articles`;
-
-      const res = await fetch(url, {
-        method,
-        credentials: 'include',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...csrfHeaders() },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error((errData as any).message || 'Failed to save article');
-      }
+      await apiRequest(articleId ? `/admin/articles/${articleId}` : '/admin/articles', { method: articleId ? 'PATCH' : 'POST', body: payload, requiresAuth: true });
 
       setSaveSuccess(true);
       setTimeout(() => {

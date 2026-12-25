@@ -1,8 +1,8 @@
 import express, { Request, Response } from 'express';
 import { protect } from '../middleware/auth';
 import { checkAdminAddress, checkAdminRole, logAdminAction } from '../middleware/adminAuth';
-import { requireAdminPermission } from '../modules/adminAccess';
-import { requireRecentPassword, resetUserSecondStepHandler, userSecondStepHandler } from '../modules/identity';
+import { requireAdminPermission, requireConfirmedAdminChange } from '../modules/adminAccess';
+import { resetUserSecondStepHandler, userSecondStepHandler } from '../modules/identity';
 import { valuationAdminRouter } from '../modules/valuation';
 import { invalidateCache } from '../middleware/cache';
 import { getObjectIdParam } from '../utils/validateParams';
@@ -155,6 +155,7 @@ router.use(checkAdminAddress);
 router.use(protect);
 router.use(checkAdminRole);
 router.use(requireAdminPermission);
+router.use(requireConfirmedAdminChange);
 
 // ===== Valuation & Referral Intelligence =====
 router.use(valuationAdminRouter);
@@ -475,8 +476,8 @@ for (const base of ['/promo-slots', '/ad-banners']) {
 
 // ===== System Settings Management =====
 router.get('/system-settings', logAdminAction('VIEW_SYSTEM_SETTINGS'), getSystemSettings);
-router.patch('/system-settings', requireRecentPassword, logAdminAction('UPDATE_SYSTEM_SETTINGS'), updateSystemSettings);
-router.post('/system-settings/reset', requireRecentPassword, logAdminAction('RESET_SYSTEM_SETTINGS'), resetSystemSettings);
+router.patch('/system-settings', logAdminAction('UPDATE_SYSTEM_SETTINGS'), updateSystemSettings);
+router.post('/system-settings/reset', logAdminAction('RESET_SYSTEM_SETTINGS'), resetSystemSettings);
 router.get('/alert-settings', logAdminAction('VIEW_ALERT_SETTINGS'), getAdminAlertSettings);
 router.put('/alert-settings', logAdminAction('UPDATE_ALERT_SETTINGS'), updateAdminAlertSettings);
 router.post('/alert-settings/test', logAdminAction('TEST_ALERT_EMAIL'), testAdminAlert);

@@ -32,6 +32,10 @@ jest.mock('../middleware/auth', () => ({
     next();
   },
 }));
+jest.mock('../modules/identity', () => ({
+  ...jest.requireActual('../modules/identity'),
+  requireConfirmedChange: (_req: any, _res: any, next: any) => next(),
+}));
 jest.mock('../middleware/adminAuth', () => ({
   ...jest.requireActual('../middleware/adminAuth'),
   checkAdminRole: (_req: any, _res: any, next: any) => next(),

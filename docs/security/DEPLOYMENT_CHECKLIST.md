@@ -30,8 +30,8 @@ Worth a look afterwards, reading only: that these four collections have their un
 ## The order
 
 1. **Staging** with its own database and keys: deploy both, go through the list in [SECURITY_TESTING.md](SECURITY_TESTING.md#by-hand-on-staging).
-2. **Server and website close together, the server first.** The old website goes on working for visitors, but some admin
-   and agency screens need the new one (saving system settings asks for a password the old page does not offer). Check
+2. **Server and website close together, the server first.** The old website goes on working for visitors, but some
+   agency screens need the new one, and no admin can change anything on the old one (it cannot ask for the confirmation). Check
    `/health` for the commit, and the log for `[ENV WARNING]`.
 3. **Website.** Merging publishes it. To keep the order, turn off Railway's automatic deploy or deploy the server from the branch first.
 4. **Every admin signs in at once** and connects an authenticator app; before that, a password alone could connect one.

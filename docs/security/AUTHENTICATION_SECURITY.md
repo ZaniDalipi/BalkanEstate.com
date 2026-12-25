@@ -93,6 +93,22 @@ Every account with the role `admin` or `super_admin` needs it; there is no switc
 Until an admin has connected an app, whoever knows the password can connect theirs. So admins set it up right after the
 release.
 
+## Confirming a change
+
+Before any change in the admin area the admin proves who they are once more: `POST /auth/confirm-change` with the
+password or a code of the app. The answer is a signed token for 60 seconds (`CHANGE_CONFIRMATION_SECONDS`), which goes
+along as `X-Change-Confirmation`. One change that saves in several steps, or a few in a row, so ask once.
+
+- The token lives only in the memory of the page that asked. A session taken elsewhere can look, but change nothing.
+- It belongs to one admin and ends with "sign out everywhere". It signs nobody in.
+- Wrong passwords and codes count towards the same waits as elsewhere.
+- An admin without a password (Google only) uses a code.
+- On the website the shared HTTP client does all of it: a refusal with `CONFIRMATION_REQUIRED` opens the dialog
+  (`src/features/auth/confirm-change`), then the same request goes again. Screens need no code for it.
+
+It does not help against somebody who sits at the admin's open browser and knows the password, nor against a harmful
+script inside the page itself during those 60 seconds.
+
 ## Google and Apple
 
 One rule for both (`application/externalSignIn.ts`):

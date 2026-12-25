@@ -513,13 +513,7 @@
     "savedError": "Čuvanje postavki nije uspjelo. Pokušajte ponovo.",
     "resetSuccess": "Postavke su vraćene na zadane.",
     "resetError": "Vraćanje postavki nije uspjelo.",
-    "confirmPassword": "Potvrdite lozinku",
-    "confirmPasswordDesc": "Unesite lozinku da primijenite izmjene.",
-    "password": "Lozinka",
-    "enterPassword": "Unesite lozinku...",
-    "passwordRequired": "Lozinka je obavezna.",
-    "incorrectPassword": "Pogrešna lozinka. Pokušajte ponovo.",
-    "confirm": "Potvrdi"
+    "resetSure": "Vratiti sve postavke na početne vrijednosti?"
   },
   "reports": {
     "title": "Izvještaji",

@@ -1,5 +1,4 @@
 import type { Request, Response } from 'express';
-import User from '../../../models/User';
 import { AppError, handle } from '../../../shared/http';
 import { email, readFields } from '../../../shared/validation';
 import { clearRefreshTokenCookie } from '../../../utils/cookieUtils';
@@ -28,7 +27,6 @@ export const verifyPasswordHandler = handle(async (req: Request, res: Response) 
   if (!req.body?.password) throw AppError.badRequest('MISSING_FIELDS', 'Password is required', 'password');
   if (!user.password) throw AppError.notFound('User not found');
   await confirmPassword(user, req.body.password, req);
-  await User.updateOne({ _id: user._id }, { $set: { passwordConfirmedAt: new Date() } });
   res.json({ verified: true });
 }, 'Password verification failed');
 

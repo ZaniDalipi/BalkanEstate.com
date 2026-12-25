@@ -1,4 +1,5 @@
 import express from 'express';
+import { requireConfirmedChange } from '../modules/identity';
 import { requirePermission } from '../shared/authorization';
 import { acceptFile } from '../modules/uploads';
 import {
@@ -63,11 +64,11 @@ router.post('/:id/coupons/send-promotion-email', protect, sendPromotionCouponsEm
 router.get('/:id/agents', protect, getAgencyAgents); // Get agent list with details (owner only)
 
 // Migration route (run once to fix existing agents)
-router.post('/migrate-agent-subscriptions', protect, requirePermission('billing.manage'), migrateAgentSubscriptions);
+router.post('/migrate-agent-subscriptions', protect, requirePermission('billing.manage'), requireConfirmedChange, migrateAgentSubscriptions);
 
 // Leaderboard and admin routes (must be before catch-all /:country/:name)
 router.get('/leaderboard', getTopAgencies);
-router.post('/admin/recompute-scores', protect, requirePermission('agencies.manage'), recomputeAgencyScores);
+router.post('/admin/recompute-scores', protect, requirePermission('agencies.manage'), requireConfirmedChange, recomputeAgencyScores);
 
 // Catch-all public lookup routes (must be LAST — /:country/:name matches any two-segment path)
 router.get('/:country/:name', optionalAuth, getAgency); // Format: /agencies/:country/:name (e.g., /agencies/albania/zano-real-estate)

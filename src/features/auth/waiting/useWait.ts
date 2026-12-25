@@ -27,8 +27,10 @@ export const useWait = (): Wait => {
   const startFrom = useCallback((error: unknown): boolean => {
     const seconds = retryAfterOf(error);
     if (seconds === null) return false;
-    setNow(Date.now());
-    setWait({ until: Date.now() + seconds * 1000, total: seconds });
+    // One point in time for both, or the first second shown is one too many.
+    const start = Date.now();
+    setNow(start);
+    setWait({ until: start + seconds * 1000, total: seconds });
     return true;
   }, []);
   const clear = useCallback(() => setWait(null), []);

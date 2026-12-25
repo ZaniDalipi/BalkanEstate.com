@@ -33,6 +33,7 @@ export const getCorsConfig = () => {
       'Accept',
       'Origin',
       'X-CSRF-Token',
+      'X-Change-Confirmation',
       'X-Response-Key',
       // Valuation V2: owner token of an anonymous estimate, and replay protection for seller requests.
       'X-Valuation-Token',

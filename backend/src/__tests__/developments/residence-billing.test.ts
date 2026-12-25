@@ -12,6 +12,7 @@ import DiscountCode from '../../models/DiscountCode';
 import Notification from '../../models/Notification';
 import { RESIDENCE_PRODUCTS } from '../../config/residenceBilling';
 import { runResidenceBillingJob } from '../../services/developments/billing/residenceBillingJob';
+import { adminHeaders } from '../security/helpers';
 import { buildApp, setupDevelopment, addMember, makeUser, tokenFor } from './helpers/explorerHarness';
 
 const app = buildApp();
@@ -192,7 +193,7 @@ describe('building limit', () => {
     const admin = await makeUser({ role: 'admin' });
     const granted = await request(app)
       .post(`${DASH}/${t.devEnc}/billing/grant`)
-      .set(auth(tokenFor(admin._id)))
+      .set(adminHeaders(String(admin._id)))
       .send({ months: 12, extraBuildings: 1, note: 'launch partner' });
     expect(granted.status).toBe(201);
     expect(granted.body.billing.buildings).toMatchObject({ limit: 6, extra: 1 });
