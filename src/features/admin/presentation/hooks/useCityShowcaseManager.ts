@@ -6,7 +6,7 @@ import { cityShowcaseKeys, cityDirectoryKeys } from '@/src/shared/query/queryKey
 import { validateCityShowcase } from '@/src/shared/utils/validation';
 import { getAdminCityShowcase, createCityShowcase, updateCityShowcase, deleteCityShowcase, importCitiesIntoShowcase, type AdminCityShowcase } from '../../data/cityShowcaseAdminApi';
 import { ensureCityInDirectory } from '../../data/cityDirectoryApi';
-import type { CityShowcaseDraft } from '../components/CityShowcaseForm';
+import type { CityShowcaseDraft } from '../../domain/cityShowcaseDraft';
 
 interface UseCityShowcaseManager {
     rows: AdminCityShowcase[];
