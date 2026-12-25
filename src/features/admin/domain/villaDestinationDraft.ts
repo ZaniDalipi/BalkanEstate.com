@@ -52,3 +52,67 @@ export const emptyDraft = (order: number): DestinationDraft => ({
     imageUrl: '', imagePublicId: '', imageCredit: '', imageCreditUrl: '', imageCity: '', imageCountry: '',
     lat: '', lng: '', zoom: '12', displayOrder: String(order), isActive: true,
 });
+
+/** What a saved destination row holds (the fields the draft round-trips). */
+export interface DestinationRowFields {
+    _id: string;
+    name: string;
+    query: string;
+    country: string;
+    lat: number;
+    lng: number;
+    zoom: number;
+    displayOrder: number;
+    isActive: boolean;
+    imageUrl?: string;
+    imagePublicId?: string;
+    imageCredit?: string;
+    imageCreditUrl?: string;
+    imageCity?: string;
+    imageCountry?: string;
+}
+
+/** A saved row as an editable draft: numbers become strings, missing texts empty. */
+export const draftFromRow = <R extends DestinationRowFields>(row: R) => ({
+    ...row,
+    lat: String(row.lat), lng: String(row.lng), zoom: String(row.zoom), displayOrder: String(row.displayOrder),
+    imageCity: row.imageCity ?? '', imageCountry: row.imageCountry ?? '', imageUrl: row.imageUrl ?? '',
+    imagePublicId: row.imagePublicId ?? '', imageCredit: row.imageCredit ?? '', imageCreditUrl: row.imageCreditUrl ?? '',
+});
+
+/** The body sent to save a draft: trimmed texts, numbers, and blanks left out or emptied. */
+export const destinationBody = (draft: DestinationDraft) => ({
+    name: draft.name.trim(),
+    query: draft.query.trim(),
+    country: draft.country.trim(),
+    imageUrl: draft.imageUrl || undefined,
+    imagePublicId: draft.imagePublicId || undefined,
+    imageCredit: draft.imageCredit || '',
+    imageCreditUrl: draft.imageCreditUrl || '',
+    imageCity: draft.imageCity.trim() || undefined,
+    imageCountry: draft.imageCountry.trim() || undefined,
+    lat: Number(draft.lat),
+    lng: Number(draft.lng),
+    zoom: Number(draft.zoom),
+    displayOrder: Number(draft.displayOrder),
+    isActive: draft.isActive,
+});
+
+/** A row with a draft's edits applied, as the list shows it before the server answers. */
+export const withDraftApplied = <R extends DestinationRowFields>(row: R, draft: DestinationDraft): R => ({
+    ...row,
+    name: draft.name.trim(),
+    query: draft.query.trim(),
+    country: draft.country.trim(),
+    lat: Number(draft.lat),
+    lng: Number(draft.lng),
+    zoom: Number(draft.zoom),
+    displayOrder: Number(draft.displayOrder),
+    isActive: draft.isActive,
+});
+
+/** How many of the shipped destination queries no row has yet. */
+export const missingDestinationCount = (rows: { query: string }[], shippedQueries: string[]): number => {
+    const present = new Set(rows.map(r => r.query));
+    return shippedQueries.filter(q => !present.has(q)).length;
+};
