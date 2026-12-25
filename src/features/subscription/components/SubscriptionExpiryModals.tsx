@@ -2,6 +2,7 @@ import React, { useState, useCallback } from 'react';
 import PaymentWindow from '../../../../components/shared/PaymentWindow';
 import { useAppContext } from '../../../../context/AppContext';
 import { API_URL } from '../../../shared/api/config';
+import { csrfHeaders, ensureCsrfToken } from '../../../shared/api/httpClient';
 import { tokenService } from '../../../shared/api/tokenService';
 import {
   ExpiryCheckResult,
@@ -64,12 +65,14 @@ const SubscriptionExpiryModals: React.FC<Props> = ({
         return;
       }
 
+      await ensureCsrfToken();
       const response = await fetch(`${API_URL}/payments/reactivate-subscription`, {
         method: 'POST',
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
+          ...csrfHeaders(),
         },
         body: JSON.stringify({ productId: expiryInfo.productId }),
       });

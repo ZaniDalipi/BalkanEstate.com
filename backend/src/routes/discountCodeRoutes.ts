@@ -9,15 +9,15 @@ import {
   deactivateDiscountCode,
   markDiscountCodeSent,
   deleteDiscountCode,
-} from '../controllers/discountCodeController';
-import { protect } from '../middleware/auth';
+} from '../modules/promotions/presentation/discountCodeController';
+import { optionalAuth, protect } from '../middleware/auth';
 import { decryptPayload } from '../middleware/decryptPayload';
 import { couponValidationRateLimiterIP } from '../middleware/rateLimiter';
 
 const router = express.Router();
 
 // Public routes (rate-limited to prevent code enumeration)
-router.post('/validate', couponValidationRateLimiterIP, decryptPayload, validateDiscountCode);
+router.post('/validate', couponValidationRateLimiterIP, optionalAuth, decryptPayload, validateDiscountCode);
 
 // Protected routes (authentication required)
 router.post('/redeem', protect, redeemDiscountCode);

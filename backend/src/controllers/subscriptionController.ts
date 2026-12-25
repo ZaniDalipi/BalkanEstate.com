@@ -5,197 +5,9 @@ import PaymentRecord from '../models/PaymentRecord';
 import Product from '../models/Product';
 import User from '../models/User';
 import { getGooglePlayService } from '../services/googlePlayService';
-import { getAppStoreService } from '../services/appStoreService';
+import { canUndoCancellation } from '../modules/billing/domain/plan';
 import { subscriptionLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
-
-/**
- * @desc    Create a new subscription (web purchases)
- * @route   POST /api/subscriptions
- * @access  Private
- */
-export const createSubscription = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const userId = (req as any).user?._id;
-    const { productId, store, purchaseToken, transactionId } = req.body;
-
-    if (!userId) {
-      res.status(401).json({ message: 'User not authenticated' });
-      return;
-    }
-
-    // Find the product
-    const product = await Product.findOne({ productId });
-    if (!product) {
-      res.status(404).json({ message: 'Product not found' });
-      return;
-    }
-
-    // Validate purchase based on store
-    if (store === 'google' && purchaseToken) {
-      const googlePlayService = getGooglePlayService();
-      await googlePlayService.validateSubscription(
-        product.googlePlayProductId!,
-        purchaseToken
-      );
-    } else if (store === 'apple' && transactionId) {
-      const appStoreService = getAppStoreService();
-      await appStoreService.validateTransaction(transactionId);
-    } else if (store === 'web') {
-      // Web purchases are activated by the payment provider's confirmation
-      // (or a 100% coupon), never by the client asking for it.
-      res.status(400).json({
-        message: 'Web subscriptions are activated after payment confirmation',
-        code: 'WEB_PURCHASE_NOT_ALLOWED',
-      });
-      return;
-    } else {
-      res.status(400).json({ message: 'Invalid store or missing purchase information' });
-      return;
-    }
-
-    // Calculate dates
-    const startDate = new Date();
-    const expirationDate = new Date();
-
-    if (product.billingPeriod === 'monthly') {
-      expirationDate.setMonth(expirationDate.getMonth() + 1);
-    } else if (product.billingPeriod === 'yearly') {
-      expirationDate.setFullYear(expirationDate.getFullYear() + 1);
-    }
-
-    // Create subscription
-    const subscription = await Subscription.create({
-      userId,
-      store,
-      productId: product.productId,
-      googlePlayProductId: product.googlePlayProductId,
-      appStoreProductId: product.appStoreProductId,
-      externalProductId: product.externalProductId,
-      purchaseToken: store === 'google' ? purchaseToken : undefined,
-      transactionId: store === 'apple' ? transactionId : undefined,
-      startDate,
-      expirationDate,
-      renewalDate: expirationDate,
-      status: 'active',
-      autoRenewing: true,
-      price: product.price,
-      currency: product.currency,
-    });
-
-    // Create subscription event
-    await SubscriptionEvent.create({
-      subscriptionId: subscription._id,
-      userId,
-      eventType: 'subscription_purchased',
-      store,
-      metadata: { productId, price: product.price },
-    });
-
-    // Create payment record
-    await PaymentRecord.create({
-      userId,
-      subscriptionId: subscription._id,
-      store,
-      storeTransactionId: transactionId || purchaseToken || `web_${Date.now()}`,
-      transactionType: 'charge',
-      transactionDate: startDate,
-      amount: product.price,
-      currency: product.currency,
-      status: 'completed',
-      productId: product.productId,
-    });
-
-    // Update user subscription status and initialize proSubscription
-    const user = await User.findById(userId);
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    user.isSubscribed = true;
-    user.subscriptionPlan = product.productId;
-    user.subscriptionExpiresAt = expirationDate;
-
-    // Initialize unified Pro subscription (20 active listings shared)
-    user.proSubscription = {
-      isActive: true,
-      plan: product.billingPeriod === 'monthly' ? 'pro_monthly' : 'pro_yearly',
-      expiresAt: expirationDate,
-      startedAt: startDate,
-      totalListingsLimit: product.listingsLimit || 20, // 20 active listings for Pro
-      activeListingsCount: 0,
-      privateSellerCount: 0,
-      agentCount: 0,
-      promotionCoupons: {
-        monthly: product.promotionCoupons || 3,
-        available: product.promotionCoupons || 3,
-        used: 0,
-        highlightCoupons: product.highlightedCoupons || 2, // All Pro users get 2 coupons
-        usedHighlightCoupons: 0,
-      },
-    };
-
-    // Initialize modern unified subscription system
-    const monthStart = new Date(startDate);
-    monthStart.setDate(1);
-    monthStart.setHours(0, 0, 0, 0);
-
-    // Map product tier to subscription tier
-    let subscriptionTier: 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer' = 'pro';
-    if (product.tier === 'agency') {
-      subscriptionTier = user.agency?.role === 'owner' ? 'agency_owner' : 'agency_agent';
-    } else if (product.tier === 'buyer') {
-      subscriptionTier = 'buyer';
-    } else if (product.tier === 'free') {
-      subscriptionTier = 'free';
-    }
-
-    user.subscription = {
-      tier: subscriptionTier,
-      status: 'active',
-      startDate,
-      expiresAt: expirationDate,
-      listingsLimit: product.listingsLimit || 20,
-      activeListingsCount: 0,
-      privateSellerCount: 0,
-      agentCount: 0,
-      listingsCreatedThisMonth: 0,
-      monthResetDate: monthStart,
-      promotionCoupons: product.promotionCoupons ? {
-        monthly: product.promotionCoupons,
-        available: product.promotionCoupons,
-        used: 0,
-        rollover: 0,
-        lastRefresh: monthStart,
-      } : undefined,
-      savedSearchesLimit: product.savedSearchesLimit,
-      totalPaid: product.price,
-    };
-
-    await user.save();
-
-    res.status(201).json({
-      message: 'Subscription created successfully',
-      subscription: {
-        id: subscription._id,
-        productId: subscription.productId,
-        status: subscription.status,
-        startDate: subscription.startDate,
-        expirationDate: subscription.expirationDate,
-      },
-      user: {
-        id: user._id,
-        email: user.email,
-        isSubscribed: user.isSubscribed,
-        subscriptionPlan: user.subscriptionPlan,
-      },
-    });
-  } catch (error: any) {
-    subscriptionLogger.error('Error creating subscription:', error);
-    res.status(500).json({ message: 'Error creating subscription' });
-  }
-};
 
 /**
  * @desc    Get user's active subscriptions
@@ -519,6 +331,11 @@ export const restoreSubscription = async (req: Request, res: Response): Promise<
       res.status(400).json({ message: 'Subscription is not pending cancellation' });
       return;
     }
+    // Taking a cancellation back is free only while the paid time runs; a store subscription is resumed in its store.
+    if (!canUndoCancellation(subscription, new Date())) {
+      res.status(402).json({ message: 'The paid period has ended. Please subscribe again.', code: 'PAYMENT_REQUIRED' });
+      return;
+    }
 
     // Restore subscription
     subscription.status = 'active';
@@ -631,75 +448,6 @@ export const getSubscriptionPayments = async (req: Request, res: Response): Prom
   } catch (error: any) {
     subscriptionLogger.error('Error getting subscription payments:', error);
     res.status(500).json({ message: 'Error getting subscription payments' });
-  }
-};
-
-/**
- * @desc    Verify and sync subscription status with store
- * @route   POST /api/subscriptions/:id/verify
- * @access  Private
- */
-export const verifySubscription = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const userId = (req as any).user?._id;
-    const id = getObjectIdParam(req, res, 'id');
-    if (!id) return;
-
-    if (!userId) {
-      res.status(401).json({ message: 'User not authenticated' });
-      return;
-    }
-
-    const subscription = await Subscription.findOne({ _id: id, userId });
-
-    if (!subscription) {
-      res.status(404).json({ message: 'Subscription not found' });
-      return;
-    }
-
-    let storeData: any = null;
-
-    // Verify with the appropriate store
-    if (subscription.store === 'google' && subscription.purchaseToken) {
-      const googlePlayService = getGooglePlayService();
-      storeData = await googlePlayService.validateSubscription(
-        subscription.googlePlayProductId!,
-        subscription.purchaseToken
-      );
-
-      // Update subscription based on store data
-      const expiryDate = new Date(parseInt(storeData.expiryTimeMillis));
-      subscription.expirationDate = expiryDate;
-      subscription.autoRenewing = storeData.autoRenewing;
-
-      if (storeData.purchaseState === 0 && expiryDate > new Date()) {
-        subscription.status = 'active';
-      } else {
-        subscription.status = 'expired';
-      }
-    } else if (subscription.store === 'apple' && subscription.transactionId) {
-      const appStoreService = getAppStoreService();
-      storeData = await appStoreService.getSubscriptionStatus(subscription.transactionId);
-
-      // Parse and update based on App Store response
-      // (Implementation depends on response structure)
-    }
-
-    await subscription.save();
-
-    res.status(200).json({
-      message: 'Subscription verified and synced',
-      subscription: {
-        id: subscription._id,
-        status: subscription.status,
-        expirationDate: subscription.expirationDate,
-        autoRenewing: subscription.autoRenewing,
-        isActive: subscription.isActive(),
-      },
-    });
-  } catch (error: any) {
-    subscriptionLogger.error('Error verifying subscription:', error);
-    res.status(500).json({ message: 'Error verifying subscription' });
   }
 };
 
@@ -928,7 +676,7 @@ export const getExpiryCheck = async (req: Request, res: Response): Promise<void>
 export const requestMoreListings = async (req: Request, res: Response): Promise<void> => {
   try {
     const userId = (req as any).user?._id;
-    const { message } = req.body;
+    const message = typeof req.body?.message === 'string' ? req.body.message.trim().slice(0, 2_000) : '';
 
     if (!userId) {
       res.status(401).json({ message: 'User not authenticated' });
@@ -953,7 +701,7 @@ export const requestMoreListings = async (req: Request, res: Response): Promise<
       userEmail: user.email,
       userName: user.name,
       userRole: user.role,
-      message: message || '',
+      message,
       currentPlan: user.subscriptionPlan || 'Free',
       currentListingLimit: user.subscription?.listingsLimit || 0,
       pricePerMonth,

@@ -39,7 +39,7 @@ import { AuthorizationError, NotFoundError } from './developmentListingService';
 import { requireRefInDevelopment, toObjectId } from './developmentRefs';
 import { recordDevelopmentAudit, diffFields } from './developmentAudit';
 import { applyAvailabilityTransition, isDuplicateKeyError } from './developmentInventoryService';
-import { assertUnitValue } from './unitRules';
+import { assertUnitNumber, assertUnitValue } from './unitRules';
 import { applyErrorMeta, type ErrorDetails } from './errorMeta';
 import { resolveEffectiveAvailability, type AvailabilitySource } from './unitAvailability';
 import { assertTypeChangeKeepsLinks, resolveLinkedUnits, unlinkEverywhere, UnitLinkConflictError } from './unitLinks';
@@ -397,7 +397,10 @@ export const updateUnit = async (params: UpdateUnitParams): Promise<DashboardUni
       if (value === null) $unset[field] = '';
       else if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
         throw new ValidationError(`${field} must be a non-negative number or null`, { code: 'FIELD_NOT_NUMBER', field });
-      } else $set[field] = value;
+      } else {
+        assertUnitNumber(field, value);
+        $set[field] = value;
+      }
     } else if (field in STRING_FIELDS) {
       if (value === null) $unset[field] = '';
       else if (typeof value !== 'string') throw new ValidationError(`${field} must be a string or null`, { code: 'FIELD_INVALID', field });
@@ -898,11 +901,18 @@ const optCount = (
   if (value === null) $unset[field] = '';
   else if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
     throw new ValidationError(`${field} must be a non-negative integer or null`, { code: 'FIELD_NOT_NUMBER', field });
+  } else if (value > 300) {
+    throw new ValidationError(`${field} must be at most 300`, { code: 'FIELD_RANGE', field, params: { min: 0, max: 300 } });
   } else $set[field] = value;
 };
 
+const FLOOR_LEVELS = [-20, 300] as const;
+const ORDERS = [-100_000, 100_000] as const;
+
 const finiteNumber = (value: unknown, field: string): number => {
   if (typeof value !== 'number' || !Number.isFinite(value)) throw new ValidationError(`${field} must be a number`, { code: 'FIELD_NOT_NUMBER', field });
+  const [min, max] = field === 'level' ? FLOOR_LEVELS : ORDERS;
+  if (value < min || value > max) throw new ValidationError(`${field} is out of range`, { code: 'FIELD_RANGE', field, params: { min, max } });
   return value;
 };
 

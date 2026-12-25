@@ -8,7 +8,7 @@ import {
   getCouponDetails,
   updateCoupon,
   deleteCoupon,
-} from '../controllers/couponController';
+} from '../modules/promotions/presentation/couponController';
 import { protect } from '../middleware/auth';
 import { couponValidationRateLimiterIP } from '../middleware/rateLimiter';
 

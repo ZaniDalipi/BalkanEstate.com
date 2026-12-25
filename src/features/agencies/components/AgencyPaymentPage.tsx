@@ -48,7 +48,7 @@ const AgencyPaymentPage: React.FC = () => {
   const [enterprisePlan, setEnterprisePlan] = useState<EnterprisePlan>(DEFAULT_ENTERPRISE_PLAN);
   const [loadingPlan, setLoadingPlan] = useState(true);
   const [couponCode, setCouponCode] = useState('');
-  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number } | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number; finalPrice: number } | null>(null);
   const [applyingCoupon, setApplyingCoupon] = useState(false);
 
   const pendingAgencyData = state.pendingAgencyData;
@@ -115,16 +115,17 @@ const AgencyPaymentPage: React.FC = () => {
     setError('');
 
     try {
-      const data = await apiRequest<any>('/coupons/validate', {
+      const data = await apiRequest<any>('/discount-codes/validate', {
         method: 'POST',
-        body: { code: couponCode, productId: enterprisePlan.productId },
+        body: { code: couponCode.trim(), planId: enterprisePlan.productId, purchaseAmount: enterprisePlan.price },
         requiresAuth: true,
       });
 
       if (data.valid) {
         setAppliedCoupon({
-          code: couponCode,
-          discount: data.discountPercent || data.discountAmount || 0,
+          code: couponCode.trim(),
+          discount: Math.round((1 - data.discount.finalPrice / enterprisePlan.price) * 100),
+          finalPrice: data.discount.finalPrice,
         });
       } else {
         setError(data.message || t('payment.invalidCoupon', 'Invalid coupon code'));
@@ -141,11 +142,8 @@ const AgencyPaymentPage: React.FC = () => {
     setCouponCode('');
   };
 
-  const calculateFinalPrice = () => {
-    if (!appliedCoupon) return enterprisePlan.price;
-    const discount = (enterprisePlan.price * appliedCoupon.discount) / 100;
-    return Math.max(0, enterprisePlan.price - discount);
-  };
+  // The server works the price out again; this is only what the page shows.
+  const finalPrice = appliedCoupon?.finalPrice ?? enterprisePlan.price;
 
   // One request at a time: a double click must not start two payments or create two agencies
   const busyRef = useRef(false);
@@ -157,24 +155,23 @@ const AgencyPaymentPage: React.FC = () => {
     setError('');
 
     try {
-      const data = await apiRequest<any>('/payments/create-checkout-session', {
+      if (finalPrice === 0 && appliedCoupon) {
+        await apiRequest('/payments/apply-free-subscription', {
+          method: 'POST', body: { productId: enterprisePlan.productId, discountCode: appliedCoupon.code }, requiresAuth: true,
+        });
+        dispatch({ type: 'SET_CURRENT_USER', payload: await apiRequest<any>('/auth/me', { requiresAuth: true }) });
+        return;
+      }
+
+      const data = await apiRequest<any>('/payments/create-payment', {
         method: 'POST',
-        body: {
-          productId: enterprisePlan.productId,
-          couponCode: appliedCoupon?.code,
-          successUrl: `${window.location.origin}/create-agency/confirm`,
-          cancelUrl: `${window.location.origin}/create-agency/payment`,
-          metadata: {
-            agencyCreation: true,
-            agencyData: JSON.stringify(pendingAgencyData),
-          },
-        },
+        body: { productId: enterprisePlan.productId, discountCode: appliedCoupon?.code, amount: finalPrice },
         requiresAuth: true,
       });
 
-      if (data.url) {
+      if (data.paymentUrl) {
         // Redirect to payment checkout (validated against allowlist)
-        const validatedUrl = validatePaymentRedirectUrl(data.url);
+        const validatedUrl = validatePaymentRedirectUrl(data.paymentUrl);
         if (validatedUrl) {
           window.location.href = validatedUrl;
         } else {
@@ -258,7 +255,6 @@ const AgencyPaymentPage: React.FC = () => {
     return null;
   }
 
-  const finalPrice = calculateFinalPrice();
 
   // ─── CONFIRM MODE: User already has Enterprise subscription ───────────────
   if (isConfirmMode) {

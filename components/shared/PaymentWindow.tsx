@@ -15,6 +15,7 @@ import { validatePaymentRedirectUrl } from '../../src/utils/security';
 import { tokenService } from '../../src/shared/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { planProductId } from '@/src/features/subscription/utils/planProductId';
 
 // ====== Encrypted Session Storage ======
 // AES-256-GCM encryption for payment data stored in sessionStorage.
@@ -391,6 +392,16 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
           return;
         }
 
+        if (data.paymentStatus === 'failed') {
+          clearInterval(pollingIntervalRef.current!);
+          pollingIntervalRef.current = null;
+          setIsPolling(false);
+          setPollingMessage('');
+          setErrorMessage(t('payment:errors.paymentNotCompleted', 'The payment was not completed. Nothing was charged for this plan. You can try again.'));
+          setShowError(true);
+          return;
+        }
+
         // Update polling message based on status
         if (data.paymentStatus === 'processing') {
           setPollingMessage(t('payment:polling.processing'));
@@ -443,26 +454,6 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
       return;
     }
 
-    // Resolve effective plan ID - same fallback logic as payment creation
-    let effectivePlanId = productId;
-    if (!effectivePlanId) {
-      if (planName.toLowerCase().includes('buyer') && planInterval === 'month') {
-        effectivePlanId = 'buyer_monthly';
-      } else if (planName.toLowerCase().includes('buyer') && planInterval === 'year') {
-        effectivePlanId = 'buyer_yearly';
-      } else if (planName.toLowerCase().includes('seller') && planInterval === 'month') {
-        effectivePlanId = 'seller_pro_monthly';
-      } else if (planName.toLowerCase().includes('seller') && planInterval === 'year') {
-        effectivePlanId = 'seller_pro_yearly';
-      } else if (planName.toLowerCase().includes('agent') && planInterval === 'month') {
-        effectivePlanId = 'agent_pro_monthly';
-      } else if (planName.toLowerCase().includes('agent') && planInterval === 'year') {
-        effectivePlanId = 'agent_pro_yearly';
-      } else if (planName.toLowerCase().includes('enterprise')) {
-        effectivePlanId = 'seller_enterprise_yearly';
-      }
-    }
-
     setValidatingCode(true);
     setCodeValidation(null);
 
@@ -470,7 +461,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
       // Encrypt the discount code before sending
       const rawBody = {
         code: sanitizeDiscountCode(trimmedCode),
-        planId: effectivePlanId,
+        planId: planProductId(planName, planInterval, productId),
         purchaseAmount: planPrice,
       };
       const encryptedBody = await encryptSensitiveFields(rawBody, ['code']);
@@ -529,6 +520,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
 
   const handlePayment = async () => {
     setIsProcessing(true);
+    const finalProductId = planProductId(planName, planInterval, productId);
 
     try {
       // Get auth token from localStorage
@@ -546,7 +538,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
         const freeBody = await encryptSensitiveFields({
           planName,
           planInterval,
-          productId: productId,
+          productId: finalProductId,
           discountCode: appliedDiscountCode ? sanitizeDiscountCode(appliedDiscountCode) : undefined,
         }, ['discountCode']);
 
@@ -582,28 +574,6 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
           onSuccess(data.subscriptionId || 'free_subscription_' + Date.now());
         }, 1000);
         return;
-      }
-
-      // Determine product ID if not provided (must match DB product IDs)
-      let finalProductId = productId;
-      if (!finalProductId) {
-        if (planName.toLowerCase().includes('buyer') && planInterval === 'month') {
-          finalProductId = 'buyer_monthly';
-        } else if (planName.toLowerCase().includes('buyer') && planInterval === 'year') {
-          finalProductId = 'buyer_yearly';
-        } else if (planName.toLowerCase().includes('seller') && planInterval === 'month') {
-          finalProductId = 'seller_pro_monthly';
-        } else if (planName.toLowerCase().includes('seller') && planInterval === 'year') {
-          finalProductId = 'seller_pro_yearly';
-        } else if (planName.toLowerCase().includes('agent') && planInterval === 'month') {
-          finalProductId = 'agent_pro_monthly';
-        } else if (planName.toLowerCase().includes('agent') && planInterval === 'year') {
-          finalProductId = 'agent_pro_yearly';
-        } else if (planName.toLowerCase().includes('enterprise')) {
-          finalProductId = 'enterprise_tier_' + Date.now();
-        } else {
-          finalProductId = 'buyer_monthly';
-        }
       }
 
       // Create unified payment session with backend (routes to Paysera)

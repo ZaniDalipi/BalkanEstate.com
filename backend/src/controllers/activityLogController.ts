@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { pagingOf } from '../utils/paging';
 import { activityLogger } from '../services/activityLogger';
 import { ActivityCategory, ActivitySeverity } from '../models/ActivityLog';
 import { getObjectIdParam } from '../utils/validateParams';
@@ -16,9 +17,8 @@ export const getActivityLogs = async (req: Request, res: Response): Promise<void
       userId,
       startDate,
       endDate,
-      page = '1',
-      limit = '50',
     } = req.query;
+    const { page, limit } = pagingOf(req.query, 50);
 
     const result = await activityLogger.getLogs({
       category: category as ActivityCategory | undefined,
@@ -26,8 +26,8 @@ export const getActivityLogs = async (req: Request, res: Response): Promise<void
       userId: userId as string | undefined,
       startDate: startDate ? new Date(startDate as string) : undefined,
       endDate: endDate ? new Date(endDate as string) : undefined,
-      page: parseInt(page as string, 10),
-      limit: Math.min(parseInt(limit as string, 10), 100), // Cap at 100
+      page,
+      limit,
     });
 
     res.status(200).json({
@@ -72,12 +72,12 @@ export const getUserActivityLogs = async (req: Request, res: Response): Promise<
   try {
     const userId = getObjectIdParam(req, res, 'userId');
     if (!userId) return;
-    const { page = '1', limit = '50' } = req.query;
+    const { page, limit } = pagingOf(req.query, 50);
 
     const result = await activityLogger.getLogs({
       userId,
-      page: parseInt(page as string, 10),
-      limit: Math.min(parseInt(limit as string, 10), 100),
+      page,
+      limit,
     });
 
     res.status(200).json({

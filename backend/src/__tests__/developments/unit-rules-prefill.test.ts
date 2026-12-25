@@ -14,6 +14,9 @@ describe('unit rules: fixed outlook values and euros only', () => {
     expect((await patch({ currency: 'USD' })).body.message).toMatch(/euros/);
     expect((await patch({ orientation: 'sideways' })).status).toBe(400);
     expect((await patch({ viewType: 'volcano' })).status).toBe(400);
+    expect((await patch({ beds: 100_000 })).status).toBe(400);
+    expect((await patch({ price: 1e15 })).status).toBe(400);
+    expect((await patch({ beds: 0 })).status).toBe(200);
     expect((await patch({ orientation: 'southEast', viewType: 'sea', currency: 'eur' })).status).toBe(200);
     expect(await DevelopmentUnit.findById(t.unit._id).lean()).toMatchObject({ orientation: 'southEast', viewType: 'sea', currency: 'EUR' });
   });

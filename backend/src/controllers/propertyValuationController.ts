@@ -1,6 +1,7 @@
 import { sameId } from '../shared/authorization';
 import { isAdminRole } from '../utils/roleChangePolicy';
 import { Request, Response } from 'express';
+import { pagingOf } from '../utils/paging';
 import {
   createPropertyValuation,
   getUserValuations,
@@ -163,7 +164,7 @@ export const getValuationHistoryController = async (req: Request, res: Response)
     }
 
     const userId = (req.user as any)._id.toString();
-    const limit = parseInt(req.query.limit as string) || 10;
+    const { limit } = pagingOf(req.query, 10);
 
     const valuations = await getUserValuations(userId, limit);
 

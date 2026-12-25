@@ -1,5 +1,6 @@
 import { clientIpOf } from '../infrastructure/security/clientIp';
 import { Request, Response } from 'express';
+import { pagingOf } from '../utils/paging';
 import Analytics, { AnalyticsEventType, AnalyticsCategory } from '../models/Analytics';
 import SubscriptionEvent from '../models/SubscriptionEvent';
 import User from '../models/User';
@@ -93,8 +94,6 @@ export const trackEvent = async (req: Request, res: Response) => {
 export const getActivityLog = async (req: Request, res: Response) => {
   try {
     const {
-      page = 1,
-      limit = 20,
       category,
       dateRange = 'week',
       eventType,
@@ -127,13 +126,13 @@ export const getActivityLog = async (req: Request, res: Response) => {
       query.eventType = eventType;
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 20);
 
     const [activities, total] = await Promise.all([
       Analytics.find(query)
         .sort({ timestamp: -1 })
         .skip(skip)
-        .limit(Number(limit))
+        .limit(limitNum)
         .populate('userId', 'name email role')
         .lean(),
       Analytics.countDocuments(query),
@@ -142,10 +141,10 @@ export const getActivityLog = async (req: Request, res: Response) => {
     res.json({
       activities,
       pagination: {
-        page: Number(page),
-        limit: Number(limit),
+        page: pageNum,
+        limit: limitNum,
         total,
-        totalPages: Math.ceil(total / Number(limit)),
+        totalPages: Math.ceil(total / limitNum),
       },
     });
   } catch (error) {
@@ -477,13 +476,13 @@ export const getNavigationHeatmap = async (req: Request, res: Response) => {
  */
 export const getRecentSubscriptions = async (req: Request, res: Response) => {
   try {
-    const { limit = 10 } = req.query;
+    const { limit } = pagingOf(req.query, 10);
 
     const events = await SubscriptionEvent.find({
       eventType: { $in: ['subscription_purchased', 'subscription_canceled', 'subscription_renewed'] },
     })
       .sort({ eventDate: -1 })
-      .limit(Number(limit))
+      .limit(limit)
       .populate('userId', 'name email')
       .lean();
 

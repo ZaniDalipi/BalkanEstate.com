@@ -1,4 +1,6 @@
 import { Request, Response } from 'express';
+import { answerAppError } from '../shared/http';
+import { integer, optional, readFields, text } from '../shared/validation';
 import {
   createBankExport,
   getExportHistory,
@@ -82,11 +84,13 @@ export const getExports = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    const { limit = 50, skip = 0, status } = req.query;
+    const { limit = 50, skip = 0, status } = readFields(req.query, {
+      limit: optional(integer({ min: 1, max: 200 })), skip: optional(integer({ min: 0, max: 1_000_000 })), status: optional(text({ max: 40 })),
+    });
 
     const exports = await getExportHistory({
-      limit: parseInt(limit as string),
-      skip: parseInt(skip as string),
+      limit,
+      skip,
       status: status as string,
     });
 
@@ -106,6 +110,7 @@ export const getExports = async (req: Request, res: Response): Promise<void> => 
       })),
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Error getting exports:', error);
     res.status(500).json({ message: 'Error getting exports' });
   }

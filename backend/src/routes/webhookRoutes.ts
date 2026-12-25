@@ -1,15 +1,10 @@
 import express from 'express';
-import { handleGooglePlayNotification } from '../controllers/googlePlayWebhookController';
-import { handleAppStoreNotification } from '../controllers/appStoreWebhookController';
+import { appStoreWebhook, googlePlayWebhook } from '../modules/billing/presentation/storeController';
 
 const router = express.Router();
 
-// Webhook endpoints (no authentication - verified via cryptographic signature)
-
-// Google Play — Mobile app subscriptions
-router.post('/google-play', handleGooglePlayNotification);
-
-// App Store — iOS app subscriptions
-router.post('/app-store', handleAppStoreNotification);
+// No sign-in: each message proves who sent it (Google's service account, Apple's certificate).
+router.post('/google-play', googlePlayWebhook);
+router.post('/app-store', appStoreWebhook);
 
 export default router;

@@ -33,6 +33,8 @@ export const ATTEMPT_POLICIES = {
   'email.change': { free: 5, waitsMs: [15 * MINUTE, 60 * MINUTE], forgetAfterMs: 24 * 60 * MINUTE },
   /** Agency invitation codes tried by one account. */
   'agency.code': { free: 10, waitsMs: [MINUTE, 5 * MINUTE, 15 * MINUTE, 60 * MINUTE], forgetAfterMs: 120 * MINUTE },
+  /** Discount and promotion codes tried by one account. The pages check a code before and while it is used, so more are free. */
+  'promo.code': { free: 30, waitsMs: [MINUTE, 5 * MINUTE, 15 * MINUTE], forgetAfterMs: 60 * MINUTE },
 } as const satisfies Record<string, AttemptPolicy>;
 
 export type AttemptKind = keyof typeof ATTEMPT_POLICIES;

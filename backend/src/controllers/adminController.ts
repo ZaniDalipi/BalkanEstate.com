@@ -15,6 +15,7 @@ import { emitPropertyUpdated } from '../sockets/propertySocket';
 import { migratePropertySchema } from '../utils/migratePropertySchema';
 import { getObjectIdParam } from '../utils/validateParams';
 import { escapeRegex } from '../utils/escapeRegex';
+import { pagingOf } from '../utils/paging';
 import { sendLicenseRejectionEmail } from '../services/emailService';
 import {
   archiveDeletedListing,
@@ -113,7 +114,7 @@ export const getAdminStats = async (req: Request, res: Response): Promise<void> 
 // @access  Private/Admin + VPN
 export const getAllUsers = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { role, isSubscribed, licenseVerified, search, page = 1, limit = 50, sortBy = 'createdAt', order = 'desc' } = req.query;
+    const { role, isSubscribed, licenseVerified, search, sortBy = 'createdAt', order = 'desc' } = req.query;
 
     const query: any = {};
     if (role) query.role = role;
@@ -131,9 +132,7 @@ export const getAllUsers = async (req: Request, res: Response): Promise<void> =>
     // SECURITY: Whitelist sortBy to prevent sorting by internal/sensitive fields
     const ALLOWED_SORT_FIELDS = ['createdAt', 'updatedAt', 'name', 'email', 'role', 'isSubscribed', 'phone', 'city', 'country'];
     const safeSortBy = ALLOWED_SORT_FIELDS.includes(String(sortBy)) ? String(sortBy) : 'createdAt';
-    const pageNum = Math.max(1, Number(page) || 1);
-    const limitNum = Math.min(100, Math.max(1, Number(limit) || 20));
-    const skip = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
     const sortOrder = order === 'asc' ? 1 : -1;
 
     const users = await User.find(query)
@@ -148,10 +147,10 @@ export const getAllUsers = async (req: Request, res: Response): Promise<void> =>
     res.json({
       users,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
     });
   } catch (error: any) {
@@ -369,15 +368,14 @@ export const deleteUser = async (req: Request, res: Response): Promise<void> => 
 // @access  Private/Admin + VPN
 export const getAllAgenciesAdmin = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { page = 1, limit = 50 } = req.query;
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
 
     const agencies = await Agency.find()
       .populate('ownerId', 'name email subscription')
       .populate('agents', 'name email role subscription agencyName')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(Number(limit))
+      .limit(limitNum)
       .lean();
 
     const total = await Agency.countDocuments();
@@ -422,10 +420,10 @@ export const getAllAgenciesAdmin = async (req: Request, res: Response): Promise<
     res.json({
       agencies: enhancedAgencies,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
     });
   } catch (error: any) {
@@ -623,7 +621,7 @@ export const deleteAgency = async (req: Request, res: Response): Promise<void> =
 // @access  Private/Admin + VPN
 export const getAllPropertiesAdmin = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { status, search, page = 1, limit = 50, isPromoted, propertyType } = req.query;
+    const { status, search, isPromoted, propertyType } = req.query;
 
     const query: any = {};
     if (status) query.status = status;
@@ -639,13 +637,13 @@ export const getAllPropertiesAdmin = async (req: Request, res: Response): Promis
       ];
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
 
     const properties = await Property.find(query)
       .populate('sellerId', 'name email role avatarUrl avatarOptions gender')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(Number(limit))
+      .limit(limitNum)
       .lean();
 
     const total = await Property.countDocuments(query);
@@ -653,10 +651,10 @@ export const getAllPropertiesAdmin = async (req: Request, res: Response): Promis
     res.json({
       properties,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
     });
   } catch (error: any) {
@@ -952,6 +950,8 @@ export const getPropertiesMissingCoords = async (req: Request, res: Response): P
 
 // ===== Inquiry Management =====
 
+const INQUIRY_SORTS = ['createdAt', 'updatedAt', 'status', 'type', 'buyerName', 'recipientName', 'propertyTitle'];
+
 // @desc    Get all inquiries with filters
 // @route   GET /api/admin/inquiries
 // @access  Private/Admin
@@ -961,8 +961,6 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
       type,
       status,
       search,
-      page = 1,
-      limit = 50,
       sortBy = 'createdAt',
       order = 'desc'
     } = req.query;
@@ -981,7 +979,7 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
       ];
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
     const sortOrder = order === 'asc' ? 1 : -1;
 
     // High-priority inquiries (advertising requests) always sort to the top.
@@ -989,9 +987,9 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
     const inquiries = await Inquiry.find(query)
       .populate('recipientId', 'name email role avatarUrl avatarOptions gender')
       .populate('propertyId', 'title images price city country')
-      .sort({ priority: 1, [String(sortBy)]: sortOrder })
+      .sort({ priority: 1, [INQUIRY_SORTS.includes(String(sortBy)) ? String(sortBy) : 'createdAt']: sortOrder })
       .skip(skip)
-      .limit(Number(limit))
+      .limit(limitNum)
       .lean();
 
     const total = await Inquiry.countDocuments(query);
@@ -1008,10 +1006,10 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
     res.json({
       inquiries,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
       counts: {
         byStatus: statusCounts.reduce((acc: any, item: any) => {

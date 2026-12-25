@@ -44,6 +44,7 @@
     "title": "Gabim në Pagesë",
     "loginRequired": "Ju lutemi identifikohuni për të përfunduar blerjen",
     "paymentFailed": "Dështoi inicializimi i pagesës",
+    "paymentNotCompleted": "Pagesa nuk u përfundua. Nuk u faturua asgjë për këtë plan. Mund të provoni përsëri.",
     "whatToDo": "Çfarë mund të bëni:",
     "checkConnection": "Kontrolloni lidhjen tuaj të internetit",
     "tryAgain": "Provoni përsëri pas disa momenteve",

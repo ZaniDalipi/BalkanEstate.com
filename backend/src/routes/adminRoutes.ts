@@ -48,7 +48,7 @@ import {
   deactivateDiscountCode,
   markDiscountCodeSent,
   deleteDiscountCode,
-} from '../controllers/discountCodeController';
+} from '../modules/promotions/presentation/discountCodeController';
 import {
   sendTestMonthlyCouponEmail,
   sendTestAgencyCouponEmail,
@@ -139,6 +139,7 @@ import { getArchivedListingsAdmin } from '../controllers/archivedListingControll
 import { getAdminAlertSettings, testAdminAlert, updateAdminAlertSettings } from '../controllers/adminAlertSettingsController';
 import { isAllowedPhotoUrl, allowedPhotoHostsHint } from '../config/imageHosts';
 import Article from '../models/Article';
+import { getOrders, postAcceptOrder, postDismissOrder, postRefund } from '../modules/billing';
 import {
   addAgencyExtraAdmin,
   getAgencyAllowanceAdmin,
@@ -239,6 +240,10 @@ router.patch('/users/:userId/listing-counter', logAdminAction('UPDATE_LISTING_CO
 router.patch('/subscriptions/manage/:userId', logAdminAction('MANAGE_USER_SUBSCRIPTION'), manageUserSubscription);
 router.get('/payments/stats', logAdminAction('VIEW_PAYMENT_STATS'), getPaymentStats);
 router.get('/payments', logAdminAction('VIEW_PAYMENTS'), getAllPayments);
+router.get('/payments/orders', logAdminAction('VIEW_PAYMENT_ORDERS'), getOrders);
+router.post('/payments/orders/:orderId/accept', logAdminAction('ACCEPT_PAYMENT_ORDER'), postAcceptOrder);
+router.post('/payments/orders/:orderId/dismiss', logAdminAction('DISMISS_PAYMENT_ORDER'), postDismissOrder);
+router.post('/payments/orders/:orderId/refund', logAdminAction('REFUND_PAYMENT_ORDER'), postRefund);
 router.get('/payments/:id', logAdminAction('VIEW_PAYMENT'), getPaymentById);
 
 // ===== Carryover Testing & Debugging =====
