@@ -4,10 +4,17 @@
  */
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render as rtlRender, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ArticleManagerForm from '../presentation/admin/ArticleManagerForm';
 import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { API_URL } from '@/src/infrastructure/api/config';
+
+// The form loads the article with a query: each render gets its own client.
+const render = (ui: React.ReactElement) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return rtlRender(ui, { wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider> });
+};
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
