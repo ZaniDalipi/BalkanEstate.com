@@ -7,6 +7,7 @@ import * as api from '../api';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import type { SavedSearchCounts } from '../api';
+import { useScrollToOnce } from '../hooks/useLinkedSavedSearch';
 import SavedSearchAlerts from './SavedSearchAlerts';
 import SavedSearchResults from './SavedSearchResults';
 
@@ -15,11 +16,14 @@ interface SavedSearchAccordionProps {
   /** Undefined while they are counted, or when that failed. */
   counts: SavedSearchCounts | undefined;
   isCounting: boolean;
+  /** A link opened the page for this search: start open and in view. */
+  isLinked?: boolean;
 }
 
-const SavedSearchAccordion: React.FC<SavedSearchAccordionProps> = ({ search, counts, isCounting }) => {
+const SavedSearchAccordion: React.FC<SavedSearchAccordionProps> = ({ search, counts, isCounting, isLinked = false }) => {
   const { t } = useTranslation(['saved']);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(isLinked);
+  const cardRef = useScrollToOnce<HTMLDivElement>(isLinked);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isRenaming, setIsRenaming] = useState(false);
   const [newName, setNewName] = useState(search.name);
@@ -97,7 +101,7 @@ const SavedSearchAccordion: React.FC<SavedSearchAccordionProps> = ({ search, cou
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
+    <div ref={cardRef} className="scroll-mt-20 bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
       {/* Header - Mobile Responsive */}
       <div className="w-full p-4">
         <div className="flex items-start sm:items-center gap-3">

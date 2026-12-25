@@ -97,6 +97,10 @@
     "cancelButton": "Odustani"
   },
   "sortBy": "Sortiraj po",
+  "linked": {
+    "missingTitle": "Nismo pronašli tu sačuvanu pretragu",
+    "missingText": "Možda je obrisana ili sačuvana s drugim računom."
+  },
   "favorites": {
     "badge": "Vaša kolekcija omiljenih",
     "heroTitle": "Vaša odabrana",

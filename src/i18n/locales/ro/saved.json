@@ -97,6 +97,10 @@
     "cancelButton": "Anulează"
   },
   "sortBy": "Sortează după",
+  "linked": {
+    "missingTitle": "Nu am găsit acea căutare salvată",
+    "missingText": "Este posibil să fi fost ștearsă sau salvată cu alt cont."
+  },
   "favorites": {
     "badge": "Colecția dvs. de favorite",
     "heroTitle": "Colecția dvs.",

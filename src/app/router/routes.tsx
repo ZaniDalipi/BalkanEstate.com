@@ -155,7 +155,7 @@ const pageRoutes: AppRoute[] = [
   page('developments/:slug', { view: 'developments', detail: 'residence', pageParams: ['slug'] }, guarded(<PublicDevelopmentPage />)),
 
   // The user's own space
-  page('saved-searches', { view: 'saved-searches', ...noindex }, <SavedSearchesPage />),
+  ...aliases(['saved-searches', 'saved-searches/:searchId'], { view: 'saved-searches', ...noindex, pageParams: ['searchId'] }, <SavedSearchesPage />),
   page('saved-properties', { view: 'saved-properties', ...noindex }, <SavedPropertiesPage />),
   page('inbox', { view: 'inbox', ...noindex }, <InboxPage />),
   page('account', { view: 'account', ...noindex }, <MyAccountPage />),

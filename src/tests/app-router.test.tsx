@@ -78,6 +78,8 @@ describe('route table', () => {
     ['/en/search?city=Tirana', 'search', undefined],
     ['/sq/rent', 'rentals', undefined],
     ['/en/property/p1', 'search', 'property'],
+    ['/en/saved-searches', 'saved-searches', undefined],
+    ['/en/saved-searches/s1', 'saved-searches', undefined],
     ['/en/agents/a7', 'agents', 'agent'],
     ['/en/agencies/albania/zano-real-estate', 'agencies', 'agency'],
     ['/en/business-directory/acme-law_Ab12', 'business-directory', 'business-listing'],

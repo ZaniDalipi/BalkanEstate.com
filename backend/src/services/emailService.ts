@@ -3,6 +3,7 @@ import { Resend } from 'resend';
 import User, { DEFAULT_EMAIL_PREFERENCES, IEmailPreferences } from '../models/User';
 import { CITY_MARKET_DIGEST_EMAIL_TYPE } from '../config/cityMarketDigest';
 import { getPromoTemplate, BRAND_COLORS } from '../templates/emailTemplates';
+import { savedSearchUrl } from '../utils/savedSearchUrl';
 import { emailLogger } from '../utils/logger';
 import { getActiveEmailConfig, renderEmailWithSiteSettings, buildCouponCodesHtml, getSiteSettingsForEmail } from '../utils/emailTemplateRenderer';
 
@@ -1430,6 +1431,8 @@ class EmailService {
     recipientEmail: string;
     recipientName: string;
     searchName: string;
+    /** The saved search this came from; the email links to it. */
+    searchId?: string;
     property: {
       id: string;
       title: string;
@@ -1450,6 +1453,7 @@ class EmailService {
     }
 
     const frontendUrl = process.env.FRONTEND_URL || 'https://balkanestateai.com';
+    const searchUrl = savedSearchUrl(frontendUrl, params.searchId);
 
     // Try admin-editable template first
     const alertConfig = await getActiveEmailConfig('property-alert');
@@ -1499,7 +1503,7 @@ class EmailService {
         propertyCards: propertyCard,
         propertyCard,
         propertyId:    safePropId,
-        searchUrl:     `${frontendUrl}/search`,
+        searchUrl,
         frontendUrl,
       };
 
@@ -1629,7 +1633,7 @@ class EmailService {
 
       <!-- Secondary action -->
       <p style="text-align: center; margin: 16px 0 0 0;">
-        <a href="${frontendUrl}/saved-searches" style="color: #6b7280; font-size: 13px; text-decoration: none;">Manage your alerts →</a>
+        <a href="${searchUrl}" style="color: #6b7280; font-size: 13px; text-decoration: none;">View all matches →</a>
       </p>
     </div>
 
@@ -1654,6 +1658,8 @@ class EmailService {
     recipientEmail: string;
     recipientName: string;
     searchName: string;
+    /** The saved search this came from; the email links to it. */
+    searchId?: string;
     properties: Array<{
       id: string;
       title: string;
@@ -1675,6 +1681,7 @@ class EmailService {
     }
 
     const frontendUrl = process.env.FRONTEND_URL || 'https://balkanestateai.com';
+    const searchUrl = savedSearchUrl(frontendUrl, params.searchId);
     const frequencyLabel = params.frequency === 'daily' ? 'Daily' : params.frequency === 'weekly' ? 'Weekly' : '';
 
     // Sanitize user inputs
@@ -1708,6 +1715,7 @@ class EmailService {
         propertyCount: String(params.properties.length),
         frequencyLabel,
         propertyCards,
+        searchUrl,
         frontendUrl,
       };
       const { html: renderedHtml, subject: renderedSubject } = await renderEmailWithSiteSettings(config, variables);
@@ -1715,7 +1723,7 @@ class EmailService {
         to: params.recipientEmail,
         subject: renderedSubject,
         html: renderedHtml,
-        text: `${params.properties.length} new properties match your saved search "${params.searchName}"`,
+        text: `${params.properties.length} new properties match your saved search "${params.searchName}"\n\nSee them all: ${searchUrl}`,
         category: config.fromCategory as any,
       });
       return;
@@ -1790,7 +1798,7 @@ class EmailService {
       ${params.properties.length > 5 ? `<p style="color: #6b7280; font-size: 13px; text-align: center; margin: 12px 0;" class="ec-text-muted">+${params.properties.length - 5} more properties</p>` : ''}
 
       <!-- CTA -->
-      <a href="${frontendUrl}/search"
+      <a href="${searchUrl}"
          style="display: block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 14px; text-align: center;" class="ec-cta">
         View All Properties →
       </a>
@@ -1805,7 +1813,7 @@ class EmailService {
       to: params.recipientEmail,
       subject: `🏠 ${params.properties.length} new properties match "${params.searchName}"`,
       html,
-      text: `${params.properties.length} new properties match your saved search "${params.searchName}"`,
+      text: `${params.properties.length} new properties match your saved search "${params.searchName}"\n\nSee them all: ${searchUrl}`,
       category: 'alerts',
     });
   }
@@ -2122,6 +2130,8 @@ class EmailService {
     recipientEmail: string;
     recipientName: string;
     searchName: string;
+    /** The saved search this came from; the email links to it. */
+    searchId?: string;
     property: {
       id: string;
       title: string;
@@ -2145,6 +2155,7 @@ class EmailService {
     }
 
     const frontendUrl = process.env.FRONTEND_URL || 'https://balkanestateai.com';
+    const searchUrl = savedSearchUrl(frontendUrl, params.searchId);
     const isIncrease = !!params.property.isPriceIncrease;
     const priceDiff = Math.abs(params.property.previousPrice - params.property.newPrice);
 
@@ -2264,6 +2275,7 @@ class EmailService {
         propertyCard,
         propertyId: params.property.id,
         propertyUrl: `${frontendUrl}/property/${params.property.id}`,
+        searchUrl,
         frontendUrl,
         urgencyText,
         ctaText,
@@ -2419,7 +2431,7 @@ class EmailService {
 
       <!-- Secondary action -->
       <p style="text-align: center; margin: 16px 0 0 0;">
-        <a href="${frontendUrl}/saved-searches" style="color: #6b7280; font-size: 13px; text-decoration: none;">Manage your saved searches →</a>
+        <a href="${searchUrl}" style="color: #6b7280; font-size: 13px; text-decoration: none;">Open this saved search →</a>
       </p>
     </div>
 

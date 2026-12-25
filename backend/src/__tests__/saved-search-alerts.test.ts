@@ -56,6 +56,13 @@ describe('saved-search alerts', () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
+  it('name the search they came from, for the link', async () => {
+    await saveSearch({});
+    await addListing();
+    await processNewListingAlerts('instant');
+    expect(sent.mock.calls[0][0].searchId).toBe(String((await SavedSearch.findOne().lean())?._id));
+  });
+
   it('are sent once per listing, not on every run', async () => {
     await saveSearch({});
     await addListing();

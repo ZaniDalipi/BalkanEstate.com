@@ -97,6 +97,10 @@
     "showing": "Showing {{shown}} of {{total}}",
     "openSearch": "Open this search"
   },
+  "linked": {
+    "missingTitle": "We couldn't find that saved search",
+    "missingText": "It may have been deleted, or saved with another account."
+  },
   "favorites": {
     "badge": "Your Favorites Collection",
     "heroTitle": "Your Curated",
