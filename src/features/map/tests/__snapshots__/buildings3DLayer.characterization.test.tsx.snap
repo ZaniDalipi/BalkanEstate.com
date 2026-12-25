@@ -1,0 +1,263 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Buildings3DLayer > loads the script when the plugin is missing and sets up once it arrives > scripts added before the first one loads 1`] = `2`;
+
+exports[`Buildings3DLayer > shows a popup and calls back on a building click > levels only 1`] = `
+"
+      <div style="min-width: 150px; font-family: system-ui, -apple-system, sans-serif;">
+        
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+          <i data-icon="building" data-size="18"></i>
+          <span style="font-weight: 500; color: #374151;">Building</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; color: #6b7280; font-size: 13px;">
+          <i data-icon="ruler" data-size="16"></i>
+          <span>Height: ~12m (4 floors)</span>
+        </div>
+      </div>
+    "
+`;
+
+exports[`Buildings3DLayer > shows a popup and calls back on a building click > named, with height 1`] = `
+"
+      <div style="min-width: 150px; font-family: system-ui, -apple-system, sans-serif;">
+        <strong>Sky Tower</strong><br/>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+          <i data-icon="building" data-size="18"></i>
+          <span style="font-weight: 500; color: #374151;">Apartments</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; color: #6b7280; font-size: 13px;">
+          <i data-icon="ruler" data-size="16"></i>
+          <span>Height: 43m</span>
+        </div>
+      </div>
+    "
+`;
+
+exports[`building light by hour > keeps the data sources 1`] = `
+[
+  "https://{s}.data.osmbuildings.org/0.2/59fcc2e8/tile/{z}/{x}/{y}.json",
+  "https://{s}.data.osmbuildings.org/0.2/anonymous/tile/{z}/{x}/{y}.json",
+]
+`;
+
+exports[`building light by hour > names the period and colours of every hour 1`] = `
+[
+  [
+    0,
+    "night",
+    {
+      "roofColor": "rgba(45, 55, 80, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(30, 40, 65, 0.92)",
+    },
+  ],
+  [
+    1,
+    "night",
+    {
+      "roofColor": "rgba(45, 55, 80, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(30, 40, 65, 0.92)",
+    },
+  ],
+  [
+    2,
+    "night",
+    {
+      "roofColor": "rgba(45, 55, 80, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(30, 40, 65, 0.92)",
+    },
+  ],
+  [
+    3,
+    "night",
+    {
+      "roofColor": "rgba(45, 55, 80, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(30, 40, 65, 0.92)",
+    },
+  ],
+  [
+    4,
+    "night",
+    {
+      "roofColor": "rgba(45, 55, 80, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(30, 40, 65, 0.92)",
+    },
+  ],
+  [
+    5,
+    "dawn",
+    {
+      "roofColor": "rgba(200, 160, 140, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(180, 140, 130, 0.9)",
+    },
+  ],
+  [
+    6,
+    "dawn",
+    {
+      "roofColor": "rgba(200, 160, 140, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(180, 140, 130, 0.9)",
+    },
+  ],
+  [
+    7,
+    "morning",
+    {
+      "roofColor": "rgba(180, 175, 165, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(200, 195, 180, 0.9)",
+    },
+  ],
+  [
+    8,
+    "morning",
+    {
+      "roofColor": "rgba(180, 175, 165, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(200, 195, 180, 0.9)",
+    },
+  ],
+  [
+    9,
+    "morning",
+    {
+      "roofColor": "rgba(180, 175, 165, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(200, 195, 180, 0.9)",
+    },
+  ],
+  [
+    10,
+    "morning",
+    {
+      "roofColor": "rgba(180, 175, 165, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(200, 195, 180, 0.9)",
+    },
+  ],
+  [
+    11,
+    "noon",
+    {
+      "roofColor": "rgba(195, 195, 190, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(220, 220, 215, 0.9)",
+    },
+  ],
+  [
+    12,
+    "noon",
+    {
+      "roofColor": "rgba(195, 195, 190, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(220, 220, 215, 0.9)",
+    },
+  ],
+  [
+    13,
+    "noon",
+    {
+      "roofColor": "rgba(195, 195, 190, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(220, 220, 215, 0.9)",
+    },
+  ],
+  [
+    14,
+    "afternoon",
+    {
+      "roofColor": "rgba(190, 180, 165, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(210, 200, 180, 0.9)",
+    },
+  ],
+  [
+    15,
+    "afternoon",
+    {
+      "roofColor": "rgba(190, 180, 165, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(210, 200, 180, 0.9)",
+    },
+  ],
+  [
+    16,
+    "afternoon",
+    {
+      "roofColor": "rgba(190, 180, 165, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(210, 200, 180, 0.9)",
+    },
+  ],
+  [
+    17,
+    "sunset",
+    {
+      "roofColor": "rgba(220, 160, 90, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(200, 150, 100, 0.9)",
+    },
+  ],
+  [
+    18,
+    "sunset",
+    {
+      "roofColor": "rgba(220, 160, 90, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(200, 150, 100, 0.9)",
+    },
+  ],
+  [
+    19,
+    "sunset",
+    {
+      "roofColor": "rgba(220, 160, 90, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(200, 150, 100, 0.9)",
+    },
+  ],
+  [
+    20,
+    "dusk",
+    {
+      "roofColor": "rgba(120, 100, 130, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(100, 90, 120, 0.9)",
+    },
+  ],
+  [
+    21,
+    "dusk",
+    {
+      "roofColor": "rgba(120, 100, 130, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(100, 90, 120, 0.9)",
+    },
+  ],
+  [
+    22,
+    "night",
+    {
+      "roofColor": "rgba(45, 55, 80, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(30, 40, 65, 0.92)",
+    },
+  ],
+  [
+    23,
+    "night",
+    {
+      "roofColor": "rgba(45, 55, 80, 0.88)",
+      "shadows": true,
+      "wallColor": "rgba(30, 40, 65, 0.92)",
+    },
+  ],
+]
+`;

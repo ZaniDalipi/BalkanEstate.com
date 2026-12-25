@@ -1,0 +1,86 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SelectableCadastreLayer with WFS > asks the WFS for the parcels in view and draws them 1`] = `"service=WFS&version=2.0.0&request=GetFeature&typeNames=CP.CadastralParcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=41.3%2C19.8%2C41.4%2C19.9%2CEPSG%3A4326&count=100&typeName=CP.CadastralParcel"`;
+
+exports[`SelectableCadastreLayer with WFS > asks the WFS for the parcels in view and draws them 2`] = `
+[
+  [
+    "p1",
+    {
+      "color": "#0252CD",
+      "fillColor": "#0252CD",
+      "fillOpacity": 0.1,
+      "weight": 2,
+    },
+    0.8,
+  ],
+  [
+    "p2",
+    {
+      "color": "#0252CD",
+      "fillColor": "#0252CD",
+      "fillOpacity": 0.1,
+      "weight": 2,
+    },
+    0.8,
+  ],
+]
+`;
+
+exports[`SelectableCadastreLayer with WFS > selects a clicked parcel: red, reported, with a popup > WFS requests after selecting 1`] = `1`;
+
+exports[`SelectableCadastreLayer with WFS > selects a clicked parcel: red, reported, with a popup > popup 1`] = `
+"
+      <div class="p-2 min-w-[180px]">
+        <h3 class="font-bold text-base mb-2">Cadastre Parcel</h3>
+        <div class="space-y-1 text-sm">
+          <div><strong>ID:</strong> p1</div>
+          <div><strong>Area:</strong> 1,234.5 m²</div>
+          <div><strong>Label:</strong> 12/4</div>
+          <div><strong>Municipality:</strong> Tiranë</div>
+        </div>
+        <button
+          onclick="event.stopPropagation(); window.dispatchEvent(new CustomEvent('parcel-details', { detail: {&quot;id&quot;:&quot;p1&quot;,&quot;areaValue&quot;:1234.5,&quot;label&quot;:&quot;12/4&quot;,&quot;municipality&quot;:&quot;Tiranë&quot;} }))"
+          class="mt-2 w-full bg-blue-600 text-white py-1 px-3 rounded hover:bg-blue-700 text-sm"
+        >
+          Select Parcel
+        </button>
+      </div>
+    "
+`;
+
+exports[`SelectableCadastreLayer with WMS > falls back to WMS tiles when the WFS fails 1`] = `
+{
+  "format": "image/png",
+  "height": 256,
+  "layers": "CP.CadastralParcel",
+  "request": "GetMap",
+  "service": "WMS",
+  "styles": "default",
+  "transparent": true,
+  "version": "1.3.0",
+  "width": 256,
+}
+`;
+
+exports[`SelectableCadastreLayer with WMS > uses WMS straight away without a WFS, and reads a clicked parcel 1`] = `"service=WMS&version=1.1.1&request=GetFeatureInfo&layers=CP.CadastralParcel&query_layers=CP.CadastralParcel&info_format=application%2Fjson&feature_count=1&i=123&j=457&width=800&height=600&crs=EPSG%3A4326&bbox=41.3%2C19.8%2C41.4%2C19.9"`;
+
+exports[`SelectableCadastreLayer with WMS > uses WMS straight away without a WFS, and reads a clicked parcel 2`] = `
+"
+      <div class="p-2 min-w-[180px]">
+        <h3 class="font-bold text-base mb-2">Cadastre Parcel</h3>
+        <div class="space-y-1 text-sm">
+          <div><strong>ID:</strong> AL-77</div>
+          <div><strong>Area:</strong> 900 m²</div>
+          
+          
+        </div>
+        <button
+          onclick="event.stopPropagation(); window.dispatchEvent(new CustomEvent('parcel-details', { detail: {&quot;nationalCadastralReference&quot;:&quot;AL-77&quot;,&quot;area&quot;:900} }))"
+          class="mt-2 w-full bg-blue-600 text-white py-1 px-3 rounded hover:bg-blue-700 text-sm"
+        >
+          Select Parcel
+        </button>
+      </div>
+    "
+`;
