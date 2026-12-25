@@ -13,9 +13,10 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock('@/src/features/admin/data/siteContentApi', () => api);
 
+import { useHowItWorksManager } from '@/src/features/admin/presentation/hooks/useHowItWorksManager';
 import {
-  useHowItWorksManager, convertToYouTubeEmbedUrl, isYouTubeUrl, SUBSECTIONS, CATEGORIES, CONTENT_TYPES, ICON_OPTIONS,
-} from '@/src/features/admin/presentation/hooks/useHowItWorksManager';
+  convertToYouTubeEmbedUrl, isYouTubeUrl, SUBSECTIONS, CATEGORIES, CONTENT_TYPES, ICON_OPTIONS,
+} from '@/src/features/admin/domain/howItWorksContent';
 
 const video = {
   id: 'c1', key: 'intro', type: 'video', contentType: 'video', url: 'https://www.youtube.com/embed/abcdefghijk', title: 'Intro',

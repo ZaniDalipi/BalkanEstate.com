@@ -2,7 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@/src/shared/icons';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { ICON_OPTIONS, type HowItWorksFormData, type Step } from '../../hooks/useHowItWorksManager';
+import type { HowItWorksFormData, Step } from '../../hooks/useHowItWorksManager';
+import { ICON_OPTIONS } from '../../../domain/howItWorksContent';
 
 /** The steps of a guide: add, edit, reorder and remove. */
 const HowItWorksStepsEditor: React.FC<{

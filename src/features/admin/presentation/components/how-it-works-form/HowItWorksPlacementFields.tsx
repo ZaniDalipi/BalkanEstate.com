@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SUBSECTIONS, CATEGORIES, type HowItWorksFormData } from '../../hooks/useHowItWorksManager';
+import type { HowItWorksFormData } from '../../hooks/useHowItWorksManager';
+import { SUBSECTIONS, CATEGORIES } from '../../../domain/howItWorksContent';
 
 /** Where the content shows and how it is labelled: subsection, category, time, difficulty and order. */
 const HowItWorksPlacementFields: React.FC<{ formData: HowItWorksFormData; setFormData: React.Dispatch<React.SetStateAction<HowItWorksFormData>> }> = ({ formData, setFormData }) => {

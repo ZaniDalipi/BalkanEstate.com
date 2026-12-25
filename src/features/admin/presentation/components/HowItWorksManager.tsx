@@ -9,7 +9,8 @@ import {
   XCircleIcon,
 } from '@/src/shared/icons';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
-import { useHowItWorksManager, SUBSECTIONS, CATEGORIES, convertToYouTubeEmbedUrl, isYouTubeUrl } from '../hooks/useHowItWorksManager';
+import { useHowItWorksManager } from '../hooks/useHowItWorksManager';
+import { SUBSECTIONS, CATEGORIES, convertToYouTubeEmbedUrl, isYouTubeUrl } from '../../domain/howItWorksContent';
 import HowItWorksManagerForm from './HowItWorksManagerForm';
 
 const HowItWorksManager: React.FC = () => {

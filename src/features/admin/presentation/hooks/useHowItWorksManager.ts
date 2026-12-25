@@ -2,94 +2,16 @@ import { useState, useEffect } from 'react';
 import { getSiteContent, saveSiteContent, deleteSiteContent, setSiteContentActive } from '../../data/siteContentApi';
 import { validateYouTubeUrl } from '@/src/shared/utils/validation';
 import { messageOf } from '../../domain/errorMessage';
-import type { Step, FAQ, SiteContent, HowItWorksFormData } from '../../domain/siteContent';
+import type { SiteContent, HowItWorksFormData } from '../../domain/siteContent';
+import { emptyHowItWorksForm, formFromSiteContent, howItWorksSubmitData } from '../../domain/howItWorksContent';
+import { useHowItWorksFormLists } from './useHowItWorksFormLists';
 export type { Step, FAQ, SiteContent, HowItWorksFormData } from '../../domain/siteContent';
 
-export const SUBSECTIONS = [
-  { id: 'getting-started', label: 'Getting Started' },
-  { id: 'premium-features', label: 'Premium Features' },
-  { id: 'agencies', label: 'For Agencies' },
-  { id: 'agents', label: 'For Agents' },
-  { id: 'buyers', label: 'For Buyers' },
-  { id: 'sellers', label: 'For Sellers' },
-];
-
-export const CATEGORIES = [
-  { id: 'registration', label: 'Registration & Login' },
-  { id: 'subscription', label: 'Subscriptions & Payments' },
-  { id: 'listing-creation', label: 'Creating Listings' },
-  { id: 'listing-promotion', label: 'Promoting Listings' },
-  { id: 'agency-creation', label: 'Creating an Agency' },
-  { id: 'agency-management', label: 'Managing Agency' },
-  { id: 'become-agent', label: 'Becoming an Agent' },
-  { id: 'agent-profile', label: 'Agent Profile' },
-  { id: 'property-search', label: 'Searching Properties' },
-  { id: 'saved-searches', label: 'Saved Searches & Alerts' },
-  { id: 'messaging', label: 'Messaging & Inquiries' },
-  { id: 'account-settings', label: 'Account Settings' },
-  { id: 'general', label: 'General' },
-];
-
-export const CONTENT_TYPES = [
-  { id: 'video', label: 'Video Tutorial', iconId: 'PlayCircleIcon' },
-  { id: 'guide', label: 'Step-by-Step Guide', iconId: 'BookOpenIcon' },
-  { id: 'faq', label: 'FAQ Section', iconId: 'QuestionMarkCircleIcon' },
-  { id: 'feature', label: 'Feature Highlight', iconId: 'SparklesIcon' },
-];
-
 /**
- * Converts any YouTube URL format to an embed URL.
- * Supports: watch?v=, youtu.be/, shorts/, embed/, and live/ URLs.
- * Returns the original URL if it's not a recognized YouTube URL.
+ * The how-it-works admin: the items (videos, guides, FAQs, features) by tab,
+ * the add/edit form with its list editing, and save, delete and the active
+ * switch. The list loads in an effect and reloads after each change.
  */
-export function convertToYouTubeEmbedUrl(url: string): string {
-  if (!url) return url;
-  const trimmed = url.trim();
-
-  // Already an embed URL
-  if (trimmed.includes('youtube.com/embed/')) return trimmed;
-
-  // Extract video ID from various YouTube URL formats
-  const patterns = [
-    /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
-    /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
-    /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
-    /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
-  ];
-
-  for (const pattern of patterns) {
-    const match = trimmed.match(pattern);
-    if (match) {
-      return `https://www.youtube.com/embed/${match[1]}`;
-    }
-  }
-
-  return trimmed;
-}
-
-/**
- * Checks if a URL is any kind of YouTube URL (not just embed).
- */
-export function isYouTubeUrl(url: string): boolean {
-  if (!url) return false;
-  return /(?:youtube\.com|youtu\.be)/.test(url);
-}
-
-export const ICON_OPTIONS = [
-  { id: 'user', label: 'User' },
-  { id: 'building', label: 'Building' },
-  { id: 'document', label: 'Document' },
-  { id: 'credit-card', label: 'Credit Card' },
-  { id: 'check', label: 'Check' },
-  { id: 'search', label: 'Search' },
-  { id: 'home', label: 'Home' },
-  { id: 'star', label: 'Star' },
-  { id: 'bell', label: 'Bell' },
-  { id: 'chat', label: 'Chat' },
-  { id: 'settings', label: 'Settings' },
-  { id: 'upload', label: 'Upload' },
-];
-
 export function useHowItWorksManager() {
   const [content, setContent] = useState<SiteContent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -100,23 +22,8 @@ export function useHowItWorksManager() {
   const [formError, setFormError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'all' | 'video' | 'guide' | 'faq'>('all');
 
-  const [formData, setFormData] = useState<HowItWorksFormData>({
-    key: '',
-    type: 'video',
-    contentType: 'video',
-    url: '',
-    title: '',
-    description: '',
-    subsection: 'getting-started',
-    category: 'general',
-    order: 0,
-    steps: [],
-    faqs: [],
-    features: [],
-    estimatedTime: '',
-    difficulty: 'easy',
-    tags: [],
-  });
+  const [formData, setFormData] = useState<HowItWorksFormData>(emptyHowItWorksForm(0));
+  const lists = useHowItWorksFormLists(formData, setFormData);
 
   const fetchContent = async () => {
     try {
@@ -134,6 +41,11 @@ export function useHowItWorksManager() {
     fetchContent();
   }, []);
 
+  const resetForm = () => {
+    setFormError(null);
+    setFormData(emptyHowItWorksForm(content.length));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -148,18 +60,7 @@ export function useHowItWorksManager() {
     }
 
     try {
-
-      // For guides, we don't need URL; set a placeholder
-      // For videos, auto-convert YouTube URLs to embed format
-      const submitData = {
-        ...formData,
-        section: 'how-it-works',
-        url: formData.contentType === 'guide' || formData.contentType === 'faq'
-          ? 'placeholder'
-          : convertToYouTubeEmbedUrl(formData.url),
-      };
-
-      await saveSiteContent(editingItem?.id, submitData);
+      await saveSiteContent(editingItem?.id, howItWorksSubmitData(formData));
 
       setShowModal(false);
       setEditingItem(null);
@@ -168,27 +69,6 @@ export function useHowItWorksManager() {
     } catch (err) {
       setFormError(messageOf(err));
     }
-  };
-
-  const resetForm = () => {
-    setFormError(null);
-    setFormData({
-      key: '',
-      type: 'video',
-      contentType: 'video',
-      url: '',
-      title: '',
-      description: '',
-      subsection: 'getting-started',
-      category: 'general',
-      order: content.length,
-      steps: [],
-      faqs: [],
-      features: [],
-      estimatedTime: '',
-      difficulty: 'easy',
-      tags: [],
-    });
   };
 
   const handleDelete = async (id: string) => {
@@ -213,23 +93,7 @@ export function useHowItWorksManager() {
 
   const openEditModal = (item: SiteContent) => {
     setEditingItem(item);
-    setFormData({
-      key: item.key,
-      type: item.type,
-      contentType: item.contentType || 'video',
-      url: item.url,
-      title: item.title,
-      description: item.description || '',
-      subsection: item.subsection || 'getting-started',
-      category: item.category || 'general',
-      order: item.order,
-      steps: item.steps || [],
-      faqs: item.faqs || [],
-      features: item.features || [],
-      estimatedTime: item.estimatedTime || '',
-      difficulty: item.difficulty || 'easy',
-      tags: item.tags || [],
-    });
+    setFormData(formFromSiteContent(item));
     setShowModal(true);
   };
 
@@ -237,111 +101,6 @@ export function useHowItWorksManager() {
     setEditingItem(null);
     resetForm();
     setShowModal(true);
-  };
-
-  // Step management functions
-  const addStep = () => {
-    setFormData((prev) => ({
-      ...prev,
-      steps: [
-        ...prev.steps,
-        {
-          stepNumber: prev.steps.length + 1,
-          title: '',
-          description: '',
-          icon: 'check',
-          duration: '',
-          tips: [],
-        },
-      ],
-    }));
-  };
-
-  const updateStep = (index: number, field: keyof Step, value: Step[keyof Step]) => {
-    setFormData((prev) => ({
-      ...prev,
-      steps: prev.steps.map((step, i) =>
-        i === index ? { ...step, [field]: value } : step
-      ),
-    }));
-  };
-
-  const removeStep = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      steps: prev.steps
-        .filter((_, i) => i !== index)
-        .map((step, i) => ({ ...step, stepNumber: i + 1 })),
-    }));
-  };
-
-  const moveStep = (index: number, direction: 'up' | 'down') => {
-    if (direction === 'up' && index === 0) return;
-    if (direction === 'down' && index === formData.steps.length - 1) return;
-
-    const newSteps = [...formData.steps];
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    [newSteps[index], newSteps[targetIndex]] = [newSteps[targetIndex], newSteps[index]];
-
-    setFormData((prev) => ({
-      ...prev,
-      steps: newSteps.map((step, i) => ({ ...step, stepNumber: i + 1 })),
-    }));
-  };
-
-  // FAQ management functions
-  const addFAQ = () => {
-    setFormData((prev) => ({
-      ...prev,
-      faqs: [
-        ...prev.faqs,
-        {
-          question: '',
-          answer: '',
-          order: prev.faqs.length,
-        },
-      ],
-    }));
-  };
-
-  const updateFAQ = (index: number, field: keyof FAQ, value: FAQ[keyof FAQ]) => {
-    setFormData((prev) => ({
-      ...prev,
-      faqs: prev.faqs.map((faq, i) =>
-        i === index ? { ...faq, [field]: value } : faq
-      ),
-    }));
-  };
-
-  const removeFAQ = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      faqs: prev.faqs
-        .filter((_, i) => i !== index)
-        .map((faq, i) => ({ ...faq, order: i })),
-    }));
-  };
-
-  // Feature management functions
-  const addFeature = () => {
-    setFormData((prev) => ({
-      ...prev,
-      features: [...prev.features, ''],
-    }));
-  };
-
-  const updateFeature = (index: number, value: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      features: prev.features.map((f, i) => (i === index ? value : f)),
-    }));
-  };
-
-  const removeFeature = (index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      features: prev.features.filter((_, i) => i !== index),
-    }));
   };
 
   const filteredContent = activeTab === 'all'
@@ -372,20 +131,7 @@ export function useHowItWorksManager() {
     openEditModal,
     openAddModal,
 
-    // Step management
-    addStep,
-    updateStep,
-    removeStep,
-    moveStep,
-
-    // FAQ management
-    addFAQ,
-    updateFAQ,
-    removeFAQ,
-
-    // Feature management
-    addFeature,
-    updateFeature,
-    removeFeature,
+    // Step, FAQ and feature management
+    ...lists,
   };
 }

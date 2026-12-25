@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { convertToYouTubeEmbedUrl, isYouTubeUrl, type HowItWorksFormData } from '../../hooks/useHowItWorksManager';
+import type { HowItWorksFormData } from '../../hooks/useHowItWorksManager';
+import { convertToYouTubeEmbedUrl, isYouTubeUrl } from '../../../domain/howItWorksContent';
 
 /** The video link (YouTube links become embed links) and its preview. */
 const HowItWorksVideoFields: React.FC<{ formData: HowItWorksFormData; setFormData: React.Dispatch<React.SetStateAction<HowItWorksFormData>> }> = ({ formData, setFormData }) => {
