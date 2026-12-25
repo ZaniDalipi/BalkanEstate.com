@@ -2,7 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon, ArrowPathIcon } from '@/src/shared/icons';
 import { useDiscountCodeManager } from '../hooks/useDiscountCodeManager';
-import { CreateCodeModal, BulkGenerateModal } from './DiscountCodeManagerForm';
+import { CreateCodeModal } from './discount-code-form/CreateCodeModal';
+import { BulkGenerateModal } from './discount-code-form/BulkGenerateModal';
 
 const DiscountCodeManager: React.FC = () => {
   const {

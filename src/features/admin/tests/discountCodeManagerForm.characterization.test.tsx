@@ -6,7 +6,8 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { BulkGenerateModal, CreateCodeModal } from '@/src/features/admin/presentation/components/DiscountCodeManagerForm';
+import { CreateCodeModal } from '@/src/features/admin/presentation/components/discount-code-form/CreateCodeModal';
+import { BulkGenerateModal } from '@/src/features/admin/presentation/components/discount-code-form/BulkGenerateModal';
 import type { BulkForm, NewCodeForm } from '@/src/features/admin/presentation/hooks/useDiscountCodeManager';
 
 const code: NewCodeForm = {
