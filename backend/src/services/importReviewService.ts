@@ -22,13 +22,14 @@ import { invalidateCache } from '../middleware/cache';
 import { encodeId } from '../utils/idObfuscation';
 import { cronLogger } from '../utils/logger';
 import { typeSafeUpdate } from '../config/typeAttributes';
+import { usesMonthlyAllowance } from '../utils/listingAllowance';
 
 /**
  * Review queue for listings fetched from user-owned external feeds.
  *
  * A sync never publishes or changes a live listing for a user's feed: new
  * listings and changes to published ones are parked here as drafts, and only
- * go live when the owner accepts them (optionally after editing). The monthly
+ * go live when the owner accepts them (optionally after editing). The owner's
  * listing limit is charged at accept time, since that's when a listing is
  * actually created.
  */
@@ -337,14 +338,18 @@ export const updateDraft = async (
 
 /** Mirror the counters a native listing create bumps (see propertyController). */
 const incrementUserCountersForPublish = async (userId: Types.ObjectId): Promise<void> => {
-  const user = await User.findById(userId).select('role').lean();
-  const role = (user as { role?: string } | null)?.role;
-  const roleCountField = role === 'agent' ? 'subscription.agentCount' : 'subscription.privateSellerCount';
+  const user = await User.findById(userId).select('role subscription subscriptionPlan').lean();
+  const roleCountField = user?.role === 'agent' ? 'subscription.agentCount' : 'subscription.privateSellerCount';
+  const monthly = Boolean(user && usesMonthlyAllowance(user));
+  // The first listing of a new month starts the count over.
+  if (monthly && listingLimitService.isMonthBoundaryPassed(user?.subscription?.monthResetDate)) {
+    await listingLimitService.resetMonthlyCounter(String(userId));
+  }
   await User.updateOne(
     { _id: userId },
     {
       $inc: {
-        'subscription.listingsCreatedThisMonth': 1,
+        ...(monthly && { 'subscription.listingsCreatedThisMonth': 1 }),
         'subscription.activeListingsCount': 1,
         [roleCountField]: 1,
         listingsCount: 1,
@@ -352,15 +357,6 @@ const incrementUserCountersForPublish = async (userId: Types.ObjectId): Promise<
       },
     }
   );
-};
-
-const remainingCapacity = async (userId: Types.ObjectId): Promise<number> => {
-  try {
-    return (await listingLimitService.getMonthlyUsage(String(userId))).remaining;
-  } catch {
-    // No subscription / plan — the user can't create listings.
-    return 0;
-  }
 };
 
 /** Re-geocode when the owner corrected the location the feed sent. */
@@ -428,11 +424,13 @@ export const acceptDraft = async (
     return { propertyId: encodeId(String(live._id)), kind: 'update' };
   }
 
-  if ((await remainingCapacity(userId)) <= 0) {
+  const usage = await listingLimitService.getListingUsage(String(userId));
+  if (usage.remaining <= 0) {
     throw new ReviewError(
-      'You have reached your monthly listing limit. Upgrade your plan or publish next month.',
+      `You have reached your listing limit (${usage.used}/${usage.limit}). Upgrade your plan to publish more.`,
       403,
-      'LISTING_LIMIT_REACHED'
+      'LISTING_LIMIT_REACHED',
+      { limit: usage.limit, used: usage.used }
     );
   }
 
@@ -534,7 +532,7 @@ export interface BulkResult {
 }
 
 /**
- * Accept or reject several drafts. Runs sequentially so the monthly limit is
+ * Accept or reject several drafts. Runs sequentially so the listing limit is
  * checked per listing; once the limit is hit the remaining accepts fail with
  * the same code instead of each re-querying.
  */

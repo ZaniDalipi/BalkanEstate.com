@@ -1,4 +1,5 @@
 import { apiRequest } from '@/src/shared/api';
+import type { UpdatedSubscription } from '@/src/shared/hooks/useApplySubscription';
 
 /**
  * Review queue for listings fetched from the user's external feeds.
@@ -82,6 +83,14 @@ export type DraftPatch = Partial<Omit<DraftFields, 'currency'>>;
 export interface BulkReviewResult {
   succeeded: string[];
   failed: { id: string; code: string; message: string }[];
+  /** The owner's listing counts after publishing; absent when rejecting. */
+  updatedSubscription?: UpdatedSubscription | null;
+}
+
+export interface AcceptResult {
+  propertyId: string;
+  kind: DraftKind;
+  updatedSubscription?: UpdatedSubscription | null;
 }
 
 const BASE = '/listing-sources/review';
@@ -116,7 +125,7 @@ export const updateImportDraft = async (id: string, data: DraftPatch): Promise<I
   return res.draft;
 };
 
-export const acceptImportDraft = (id: string): Promise<{ propertyId: string; kind: DraftKind }> =>
+export const acceptImportDraft = (id: string): Promise<AcceptResult> =>
   apiRequest(`${BASE}/${id}/accept`, { method: 'POST', requiresAuth: true });
 
 /** Link a listing published through the create-listing form back to its draft. */

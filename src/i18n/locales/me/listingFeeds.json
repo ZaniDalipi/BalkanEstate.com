@@ -203,7 +203,7 @@
     "priceOnRequest": "Cijena na upit",
     "blockingHint": "Dodajte podatke koji nedostaju prije objave.",
     "bulkResult": "Uspješno: {{ok}}, neuspješno: {{failed}}",
-    "limitReached": "Dostigli ste mjesečni limit oglasa — preostali oglasi nisu objavljeni.",
+    "limitReached": "Dostigli ste limit oglasa — preostali oglasi nisu objavljeni.",
     "previous": "Prethodna",
     "next": "Sljedeća",
     "pageOf": "Stranica {{page}} od {{pages}}",

@@ -62,6 +62,7 @@ import { buildZoneDynamics } from '../services/zoneDynamicsService';
 import { getSeasonalAirQuality, AirQualityUnavailableError } from '../services/airQualityService';
 import { getSurroundingsWithin, SurroundingsUnavailableError } from '../services/surroundings/surroundingsService';
 import { hasUsableLocation } from '../utils/coordinates';
+import { usesMonthlyAllowance } from '../utils/listingAllowance';
 
 /**
  * Single source of truth for the client-settable property fields.
@@ -525,7 +526,7 @@ export const createProperty = async (
 
     // Check listing limits based on subscription tier
     const tier = user.subscription.tier || 'free';
-    const isProUser = !!(user.subscriptionPlan && (tier === 'pro' || tier === 'agency_agent' || tier === 'agency_owner'));
+    const isProUser = usesMonthlyAllowance(user);
     let monthlyAllowance = 0;
 
     if (isProUser) {

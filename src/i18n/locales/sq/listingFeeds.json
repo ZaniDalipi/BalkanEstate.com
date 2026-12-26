@@ -203,7 +203,7 @@
     "priceOnRequest": "Çmimi sipas kërkesës",
     "blockingHint": "Plotësoni të dhënat që mungojnë para publikimit.",
     "bulkResult": "{{ok}} u kryen, {{failed}} dështuan",
-    "limitReached": "Keni arritur limitin mujor të listimeve — listimet e mbetura nuk u publikuan.",
+    "limitReached": "Keni arritur limitin e listimeve — listimet e mbetura nuk u publikuan.",
     "previous": "Mbrapa",
     "next": "Para",
     "pageOf": "Faqja {{page}} nga {{pages}}",

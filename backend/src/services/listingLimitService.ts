@@ -1,5 +1,7 @@
 import User from '../models/User';
 import Product from '../models/Product';
+import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
+import { usesMonthlyAllowance } from '../utils/listingAllowance';
 import { logger } from '../utils/logger';
 
 /**
@@ -14,7 +16,16 @@ import { logger } from '../utils/logger';
  * - January: 5 created (under limit)
  * - February: counter resets to 0, can create 30 more
  * - Old listings from January stay active
+ *
+ * Accounts without a listing plan have no monthly counter: they are capped by
+ * how many listings they have live (see `getListingUsage`).
  */
+
+export interface ListingUsage {
+  limit: number;
+  used: number;
+  remaining: number;
+}
 
 class ListingLimitService {
   /**
@@ -153,6 +164,25 @@ class ListingLimitService {
       });
       throw error;
     }
+  }
+
+  /**
+   * How many more listings this user may publish, by the same rules as the
+   * create-listing form (`propertyController.createProperty`).
+   */
+  async getListingUsage(userId: string): Promise<ListingUsage> {
+    const user = await User.findById(userId).select('role subscription subscriptionPlan').lean();
+    if (!user) throw new Error('User not found');
+
+    if (usesMonthlyAllowance(user)) {
+      const { monthlyAllowance, created, remaining } = await this.getMonthlyUsage(userId);
+      return { limit: monthlyAllowance, used: created, remaining };
+    }
+
+    const buyerWithoutListings = user.role === 'buyer' && user.subscription?.listingsLimit === 0;
+    const limit = buyerWithoutListings ? 0 : FREE_TIER_LIMITS.LISTINGS;
+    const used = user.subscription?.activeListingsCount || 0;
+    return { limit, used, remaining: Math.max(0, limit - used) };
   }
 
   /**

@@ -12,6 +12,7 @@ import {
   restoreDraft,
   updateDraft,
 } from '../services/importReviewService';
+import { readSubscriptionCounters, type SubscriptionCounters } from '../services/subscriptionCounters';
 import type {
   ImportedListingDraftKind,
   ImportedListingDraftStatus,
@@ -52,6 +53,10 @@ const sendError = (res: Response, err: unknown): void => {
   }
   res.status(500).json({ message: (err as Error).message || 'Request failed' });
 };
+
+/** The new listing counts for the page. The listing is live either way, so a failed read is not an error. */
+const countersAfterPublish = (userId: Types.ObjectId): Promise<SubscriptionCounters | null> =>
+  readSubscriptionCounters(userId).catch(() => null);
 
 /** GET /api/listing-sources/review?status=&kind=&sourceId=&page=&limit= */
 export const list = async (req: Request, res: Response): Promise<void> => {
@@ -139,7 +144,8 @@ export const accept = async (req: Request, res: Response): Promise<void> => {
   const draftId = requireDraftId(req, res);
   if (!draftId) return;
   try {
-    res.json(await acceptDraft(userId, draftId));
+    const result = await acceptDraft(userId, draftId);
+    res.json({ ...result, updatedSubscription: await countersAfterPublish(userId) });
   } catch (err) {
     sendError(res, err);
   }
@@ -215,7 +221,10 @@ export const bulk = async (req: Request, res: Response): Promise<void> => {
     return;
   }
   try {
-    res.json(await bulkReview(userId, entries, action));
+    const result = await bulkReview(userId, entries, action);
+    res.json(
+      action === 'accept' ? { ...result, updatedSubscription: await countersAfterPublish(userId) } : result
+    );
   } catch (err) {
     sendError(res, err);
   }

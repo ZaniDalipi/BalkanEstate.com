@@ -203,7 +203,7 @@
     "priceOnRequest": "Price on request",
     "blockingHint": "Add the missing details before publishing.",
     "bulkResult": "{{ok}} done, {{failed}} failed",
-    "limitReached": "You reached your monthly listing limit — the remaining listings were not published.",
+    "limitReached": "You reached your listing limit — the remaining listings were not published.",
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {{page}} of {{pages}}",

@@ -15,6 +15,7 @@ import User from '../models/User';
 import SalesHistory from '../models/SalesHistory';
 import ArchivedListing from '../models/ArchivedListing';
 import { propertyLogger } from '../utils/logger';
+import { readSubscriptionCounters, type SubscriptionCounters } from './subscriptionCounters';
 
 export const RENEW_COOLDOWN_HOURS = 24;
 export const RENEW_COOLDOWN_MS = RENEW_COOLDOWN_HOURS * 60 * 60 * 1000;
@@ -87,14 +88,6 @@ export const LISTING_ROLES: readonly ListingRole[] = ['private_seller', 'agent']
 export const isListingRole = (value: unknown): value is ListingRole =>
   typeof value === 'string' && (LISTING_ROLES as readonly string[]).includes(value);
 
-export interface SubscriptionCounters {
-  activeListingsCount?: number;
-  privateSellerCount?: number;
-  agentCount?: number;
-  listingsLimit?: number;
-  tier?: string;
-}
-
 export type ReassignResult =
   | { ok: true; changed: boolean; previousRole: string | undefined; subscription: SubscriptionCounters | null }
   | { ok: false; reason: 'not_found' | 'forbidden' | 'external' | 'user_not_found' | 'agent_required' };
@@ -136,16 +129,7 @@ const shiftRoleCounters = async (
   if (from) stage[from] = { $max: [0, { $subtract: [{ $ifNull: [`$${from}`, 0] }, 1] }] };
 
   await User.updateOne({ _id: userId, subscription: { $type: 'object' } }, [{ $set: stage }]);
-  const fresh = await User.findById(userId).select('subscription').lean();
-  const s = fresh?.subscription;
-  if (!s) return null;
-  return {
-    activeListingsCount: s.activeListingsCount,
-    privateSellerCount: s.privateSellerCount,
-    agentCount: s.agentCount,
-    listingsLimit: s.listingsLimit,
-    tier: s.tier,
-  };
+  return readSubscriptionCounters(userId);
 };
 
 /**

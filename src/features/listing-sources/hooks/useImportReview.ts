@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useApplySubscription, type UpdatedSubscription } from '@/src/shared/hooks/useApplySubscription';
 import { importReviewKeys, propertyKeys } from '@/src/shared/query/queryKeys';
 import {
   type DraftPatch,
@@ -41,15 +42,17 @@ export const usePendingImportCount = (enabled = true) =>
 
 /**
  * Every mutation that changes the queue refreshes the lists and the badge;
- * publishing also refreshes property queries so "My Listings" picks it up.
+ * publishing also refreshes property queries so "My Listings" picks it up, and
+ * the owner's listing counts so the create-listing form shows what is left.
  */
 const useReviewMutation = <TArgs, TResult>(
   fn: (args: TArgs) => Promise<TResult>,
-  { publishes = false } = {}
+  { publishes = false, onSuccess }: { publishes?: boolean; onSuccess?: (result: NoInfer<TResult>) => void } = {}
 ) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: fn,
+    onSuccess,
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: importReviewKeys.all });
       if (publishes) void queryClient.invalidateQueries({ queryKey: propertyKeys.all });
@@ -58,13 +61,16 @@ const useReviewMutation = <TArgs, TResult>(
 };
 
 export const useImportReviewActions = () => {
-  const accept = useReviewMutation((id: string) => acceptImportDraft(id), { publishes: true });
+  const applySubscription = useApplySubscription();
+  const applyCounts = (result: { updatedSubscription?: UpdatedSubscription | null }) =>
+    applySubscription(result.updatedSubscription);
+  const accept = useReviewMutation((id: string) => acceptImportDraft(id), { publishes: true, onSuccess: applyCounts });
   const reject = useReviewMutation((id: string) => rejectImportDraft(id));
   const restore = useReviewMutation((id: string) => restoreImportDraft(id));
   const edit = useReviewMutation(({ id, data }: { id: string; data: DraftPatch }) => updateImportDraft(id, data));
   const bulk = useReviewMutation(
     ({ ids, action }: { ids: string[]; action: 'accept' | 'reject' }) => bulkReviewImportDrafts(ids, action),
-    { publishes: true }
+    { publishes: true, onSuccess: applyCounts }
   );
   return { accept, reject, restore, edit, bulk };
 };

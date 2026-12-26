@@ -203,7 +203,7 @@
     "priceOnRequest": "Preț la cerere",
     "blockingHint": "Completează detaliile lipsă înainte de publicare.",
     "bulkResult": "{{ok}} reușite, {{failed}} eșuate",
-    "limitReached": "Ai atins limita lunară de anunțuri — anunțurile rămase nu au fost publicate.",
+    "limitReached": "Ai atins limita de anunțuri — anunțurile rămase nu au fost publicate.",
     "previous": "Anterioara",
     "next": "Următoarea",
     "pageOf": "Pagina {{page}} din {{pages}}",

@@ -11,7 +11,7 @@ const mockDraftFindOneAndUpdate = jest.fn();
 const mockDraftCreate = jest.fn();
 const mockSourceFindOne = jest.fn();
 const mockSourceUpdateOne = jest.fn();
-const mockGetMonthlyUsage = jest.fn();
+const mockGetListingUsage = jest.fn();
 
 jest.mock('../models/Property', () => ({
   __esModule: true,
@@ -47,7 +47,7 @@ jest.mock('../models/User', () => ({
 }));
 jest.mock('../services/listingLimitService', () => ({
   __esModule: true,
-  default: { getMonthlyUsage: (...a: unknown[]) => mockGetMonthlyUsage(...a) },
+  default: { getListingUsage: (...a: unknown[]) => mockGetListingUsage(...a) },
 }));
 jest.mock('../services/geocodingService', () => ({ geocodeAddress: jest.fn(async () => null) }));
 jest.mock('../sockets/propertySocket', () => ({
@@ -172,10 +172,10 @@ describe('acceptDraft', () => {
       original: incoming,
     });
 
-  it('refuses to publish past the monthly listing limit', async () => {
+  it('refuses to publish past the listing limit', async () => {
     mockDraftFindOne.mockResolvedValue(pendingNew());
     mockSourceFindOne.mockResolvedValue({ slug: 'user-feed' });
-    mockGetMonthlyUsage.mockResolvedValue({ remaining: 0 });
+    mockGetListingUsage.mockResolvedValue({ limit: 3, used: 3, remaining: 0 });
 
     await expect(acceptDraft(userId, 'id')).rejects.toMatchObject({ code: 'LISTING_LIMIT_REACHED' });
     expect(mockPropertyFindOneAndUpdate).not.toHaveBeenCalled();
@@ -193,7 +193,7 @@ describe('acceptDraft', () => {
     const propertyId = new Types.ObjectId();
     mockDraftFindOne.mockResolvedValue(draft);
     mockSourceFindOne.mockResolvedValue({ slug: 'user-feed' });
-    mockGetMonthlyUsage.mockResolvedValue({ remaining: 3 });
+    mockGetListingUsage.mockResolvedValue({ remaining: 3 });
     mockPropertyFindOneAndUpdate.mockResolvedValue({ _id: propertyId, toObject: () => ({}) });
 
     await expect(acceptDraft(userId, 'id')).resolves.toMatchObject({ kind: 'new' });

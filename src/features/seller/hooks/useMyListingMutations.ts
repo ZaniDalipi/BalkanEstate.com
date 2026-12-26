@@ -8,6 +8,7 @@
 
 import { useCallback } from 'react';
 import { useAppContext } from '@/context/AppContext';
+import { useApplySubscription } from '@/src/shared/hooks/useApplySubscription';
 import * as api from '@/services/apiService';
 import type { Property, PropertyStatus, UserRole } from '@/types';
 import type { MyListingsCounts } from '@/src/features/properties/api';
@@ -29,21 +30,13 @@ const announceStatusChange = (detail?: Record<string, unknown>) => {
 };
 
 export function useMyListingMutations({ listings, setListings, setCounts, refetch }: MyListingMutationsArgs) {
-  const { state, dispatch } = useAppContext();
+  const { dispatch } = useAppContext();
+  const applySubscription = useApplySubscription();
   const { pending, feedback, run, dismiss } = useListingTasks();
-  const subscription = state.currentUser?.subscription;
 
   const patch = useCallback(
     (id: string, change: Partial<Property>) => setListings((prev) => prev.map((p) => (p.id === id ? { ...p, ...change } : p))),
     [setListings]
-  );
-
-  const applySubscription = useCallback(
-    (updated?: Record<string, unknown> | null) => {
-      if (!updated) return;
-      dispatch({ type: 'UPDATE_USER', payload: { subscription: { ...subscription, ...updated } as NonNullable<typeof subscription> } });
-    },
-    [dispatch, subscription]
   );
 
   const renew = useCallback(
