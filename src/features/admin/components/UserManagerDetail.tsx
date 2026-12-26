@@ -14,6 +14,7 @@ import { useUpdateUserListingCounter, useUpdateUserListingLimit } from '../hooks
 import UserAvatar from '@/components/shared/UserAvatar';
 import { RoleSelect } from './roles/RoleSelect';
 import { PlanSelect } from './PlanSelect';
+import { UserTwoStep } from './roles/UserTwoStep';
 
 interface UserManagerDetailProps {
   // Detail modal
