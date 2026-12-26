@@ -11,7 +11,7 @@
 # =============================================================================
 
 # ── Stage 1: Build frontend ──────────────────────────────────────────────────
-FROM node:22-alpine AS frontend-builder
+FROM node:26-alpine AS frontend-builder
 
 WORKDIR /app
 
@@ -27,7 +27,7 @@ COPY . .
 RUN npm run build
 
 # ── Stage 2: Build backend ───────────────────────────────────────────────────
-FROM node:22-alpine AS backend-builder
+FROM node:26-alpine AS backend-builder
 
 WORKDIR /app/backend
 
@@ -42,7 +42,7 @@ COPY backend/ .
 RUN npm run build
 
 # ── Stage 3: Production image ─────────────────────────────────────────────────
-FROM node:22-alpine AS production
+FROM node:26-alpine AS production
 
 WORKDIR /app
 
