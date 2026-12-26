@@ -39,7 +39,7 @@ import {
   getSocketCorsConfig,
   applyBodyParsers,
 } from './middleware/security';
-import { limiterFor } from './infrastructure/rateLimiting';
+import { limiterFor, repeatLimits } from './infrastructure/rateLimiting';
 
 // CSRF protection (double-submit cookie pattern)
 import { csrfCookie, csrfValidation } from './middleware/csrf';
@@ -286,7 +286,7 @@ initializePushService();
 applySecurityMiddleware(app);
 
 // Before the body is read, so a flood is turned away cheaply.
-app.use('/api', limiterFor('general'));
+app.use('/api', limiterFor('general'), repeatLimits);
 
 // Body parser & cookie parser
 applyBodyParsers(app);

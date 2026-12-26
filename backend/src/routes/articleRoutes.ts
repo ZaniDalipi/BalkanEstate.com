@@ -1,4 +1,5 @@
 import express, { Request, Response } from 'express';
+import { limiterFor } from '../infrastructure/rateLimiting';
 import Article from '../models/Article';
 
 const router = express.Router();
@@ -142,7 +143,7 @@ router.get('/:slug', async (req: Request, res: Response): Promise<void> => {
 // ── POST /api/articles/:slug/view ─────────────────────────────────────────
 // Increments view count. Called once per session by the client (deduplicated
 // via sessionStorage). Fire-and-forget — always returns 204.
-router.post('/:slug/view', async (req: Request, res: Response): Promise<void> => {
+router.post('/:slug/view', limiterFor('tracking'), async (req: Request, res: Response): Promise<void> => {
   try {
     const slug = String(req.params.slug || '');
     if (/^[a-z0-9-]{1,200}$/.test(slug)) {
