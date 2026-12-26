@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chosenPlace, readCity, withChosen, writeCity, type PlaceChoice } from './directoryPlaces';
+import { chosenPlace, readCity, withChosen, writeCity, type PlaceChoice } from '../domain/directoryPlaces';
 
 const CHOICES: PlaceChoice[] = [
   { code: 'AL', count: 3, cities: [{ name: 'Durrës', count: 1 }, { name: 'Tirana', count: 2 }] },

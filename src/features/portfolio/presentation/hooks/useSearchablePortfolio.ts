@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Property } from '@/types';
-import { countVocabulary, listingFacts, type ListingFacts, type Say } from '../domain/listingFacts';
-import { readPortfolioQuery, saysSomething } from '../domain/portfolioQuery';
-import { searchPortfolio } from '../domain/portfolioSearch';
+import { countVocabulary, listingFacts, type ListingFacts, type Say } from '../../domain/listingFacts';
+import { readPortfolioQuery, saysSomething } from '../../domain/portfolioQuery';
+import { searchPortfolio } from '../../domain/portfolioSearch';
 
 /** The listings that match, in their order. What each one says is worked out once per language, and only when searched. */
 export function useSearchablePortfolio(listings: readonly Property[], typed: string): readonly Property[] {

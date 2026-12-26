@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { PortfolioStatus } from '../domain/portfolioView';
+import type { PortfolioStatus } from '../../domain/portfolioView';
 
 /** The names of the status tabs. */
 export function useStatusNames(): Record<PortfolioStatus, string> {

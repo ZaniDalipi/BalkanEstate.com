@@ -1,7 +1,9 @@
 /** The countries and cities a directory of agencies or agents can be narrowed to. Pure. */
 
-import { getCountryData } from '../geo/countries';
-import { normalizePlaceName } from '../geo/normalize';
+import { getCountryData } from '@/src/shared/geo/countries';
+import { normalizePlaceName } from '@/src/shared/geo/normalize';
+
+export type Directory = 'agencies' | 'agents';
 
 /** What the link holds; empty for everywhere. */
 export interface DirectoryPlace {

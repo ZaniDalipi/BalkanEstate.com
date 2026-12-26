@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { PlaceFilter } from '@/src/shared/directory-places';
+import { PlaceFilter } from '@/src/features/directory-places';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AGENCY_SORTS, type AgencySearch, type AgencySearchChange } from '../../domain/agencySearch';
 

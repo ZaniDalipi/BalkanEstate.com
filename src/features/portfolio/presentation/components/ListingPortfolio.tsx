@@ -6,7 +6,7 @@ import PropertyCard from '@/src/features/property-details/components/PropertyCar
 import PropertyCardSkeleton from '@/src/features/property-details/components/PropertyCardSkeleton';
 import { useRefreshing } from '@/src/shared/hooks/useRefreshing';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
-import { portfolioView } from '../domain/portfolioView';
+import { portfolioView } from '../../domain/portfolioView';
 import { usePortfolioParams } from '../hooks/usePortfolioParams';
 import { useSearchablePortfolio } from '../hooks/useSearchablePortfolio';
 import { PortfolioEmpty, PortfolioFailed } from './PortfolioNotice';

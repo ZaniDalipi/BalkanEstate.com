@@ -8,7 +8,7 @@ import { getPropertiesBySellerId } from '@/src/features/properties/api/propertyA
 import { useTrackView } from '@/src/features/view-stats/hooks';
 import { updateAgentProfile, toggleSavedAgent, checkSavedAgent, getAgent as fetchAgentById } from '@/src/features/agents/api/agentApi';
 import { Credential, getCredentials, getAgentPublicCredentials } from '@/src/features/credentials/api/credentialApi';
-import { useAgentTab } from '@/src/features/agents/hooks/useAgentTab';
+import { useAgentTab } from '../presentation/hooks/useAgentTab';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { sendMessage } from '@/src/features/conversations/api/conversationApi';
 import { API_URL } from '@/src/shared/api/config';

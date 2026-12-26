@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListingTypePicture } from '@/src/shared/illustrations';
-import type { PortfolioStatus, PortfolioType, PortfolioView } from '../domain/portfolioView';
+import type { PortfolioStatus, PortfolioType, PortfolioView } from '../../domain/portfolioView';
 import { useStatusNames } from '../hooks/useStatusNames';
 
 interface PortfolioTabsProps {

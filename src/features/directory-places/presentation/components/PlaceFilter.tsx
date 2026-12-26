@@ -1,7 +1,7 @@
 import React, { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { chosenPlace, EVERYWHERE, hasDirectoryPlace, readCity, withChosen, writeCity, type DirectoryPlace } from './directoryPlaces';
-import { useDirectoryPlaces, type Directory } from './useDirectoryPlaces';
+import { chosenPlace, EVERYWHERE, hasDirectoryPlace, readCity, withChosen, writeCity, type Directory, type DirectoryPlace } from '../../domain/directoryPlaces';
+import { useDirectoryPlaces } from '../hooks/useDirectoryPlaces';
 
 interface PlaceFilterProps {
   directory: Directory;

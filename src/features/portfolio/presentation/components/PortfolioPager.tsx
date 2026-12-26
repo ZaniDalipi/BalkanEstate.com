@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/constants';
-import { pageWindow } from '../domain/paging';
+import { pageWindow } from '../../domain/paging';
 
 interface PortfolioPagerProps {
   page: number;

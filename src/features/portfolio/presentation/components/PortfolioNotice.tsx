@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
-import type { PortfolioStatus, PortfolioView } from '../domain/portfolioView';
+import type { PortfolioStatus, PortfolioView } from '../../domain/portfolioView';
 import type { PortfolioChange } from '../hooks/usePortfolioParams';
 import { useStatusNames } from '../hooks/useStatusNames';
 

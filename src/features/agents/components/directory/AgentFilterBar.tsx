@@ -4,7 +4,7 @@ import { useAppContext } from '@/context/AppContext';
 import { UserCircleIcon } from '@/constants';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { PlaceFilter } from '@/src/shared/directory-places';
+import { PlaceFilter } from '@/src/features/directory-places';
 import { AGENT_SORTS, activeAgentFilters, type AgentSearch, type AgentSearchChange } from '../../domain/agentSearch';
 import { hasPlace } from '../../domain/agentPlace';
 import AgentFilterPanel from './AgentFilterPanel';

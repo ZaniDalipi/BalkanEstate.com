@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
-import { PORTFOLIO_STATUSES, PORTFOLIO_TYPES, type PortfolioStatus, type PortfolioType } from '../domain/portfolioView';
+import { PORTFOLIO_STATUSES, PORTFOLIO_TYPES, type PortfolioStatus, type PortfolioType } from '../../domain/portfolioView';
 
 const PARSERS = {
   q: parseAsString.withDefault(''),

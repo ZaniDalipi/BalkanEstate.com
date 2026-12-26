@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlassIcon } from '@/constants';
-import { MAX_QUERY } from '../domain/portfolioQuery';
+import { MAX_QUERY } from '../../domain/portfolioQuery';
 
 interface PortfolioSearchBoxProps {
   text: string;
