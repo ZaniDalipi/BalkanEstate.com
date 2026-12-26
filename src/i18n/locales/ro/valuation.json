@@ -203,7 +203,9 @@
       "pdf": "Descarcă PDF",
       "recalculate": "Recalculează",
       "saved": "Salvat în contul dvs.",
-      "signInToSave": "Conectați-vă pentru a păstra această evaluare în cont și a fi anunțat când se schimbă."
+      "signInToSave": "Conectați-vă pentru a păstra această evaluare în cont și a fi anunțat când se schimbă.",
+      "pdfHint": "Descarcă PDF deschide fereastra de tipărire, unde puteți salva raportul ca PDF sau îl puteți tipări.",
+      "pdfError": "Acest browser nu poate salva un PDF. Deschideți pagina în Safari sau Chrome și încercați din nou."
     },
     "admin": {
       "acceptance": "Rata de acceptare",
@@ -688,6 +690,19 @@
       "next": "Continuă",
       "progress": "Pașii evaluării",
       "submit": "Vezi estimarea mea"
+    },
+    "report": {
+      "title": "Raport de evaluare a proprietății",
+      "reference": "Referință",
+      "property": "Proprietatea",
+      "address": "Adresă",
+      "precision": "Precizia locației",
+      "source": "Sursă",
+      "price": "Preț",
+      "area": "Suprafață",
+      "perSqm": "Preț pe m²",
+      "distance": "Distanță",
+      "date": "Data"
     }
   }
 }

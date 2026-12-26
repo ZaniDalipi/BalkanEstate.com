@@ -83,7 +83,8 @@
     "myAgentProfile": "Profili im i agjentit",
     "licensedFirst": "Të licencuarit fillimisht",
     "licensedOnly": "Vetëm agjentë të licencuar",
-    "verified": "Të verifikuar"
+    "verified": "Të verifikuar",
+    "nearest": "Më të afërtit të parët"
   },
   "results": {
     "title": "Agjentë Imobiliarë në Ballkan",
@@ -1154,5 +1155,13 @@
     "agentProfileHeader": {
       "viewProfile": "Shiko profilin"
     }
+  },
+  "near": {
+    "title": "Agjentë pranë: {{place}}",
+    "titleNoName": "Agjentë pranë pronës suaj",
+    "found": "Të gjetur brenda {{km}} km: {{total}}",
+    "showAll": "Shfaq të gjithë agjentët",
+    "none": "Ende nuk ka agjentë pranë këtij vendi",
+    "noneHelp": "Mund të kontaktoni agjentë nga vende të tjera."
   }
 }

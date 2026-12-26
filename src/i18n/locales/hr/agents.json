@@ -83,7 +83,8 @@
     "myAgentProfile": "Moj profil agenta",
     "licensedFirst": "Najprije licencirani",
     "licensedOnly": "Samo licencirani agenti",
-    "verified": "Provjereni"
+    "verified": "Provjereni",
+    "nearest": "Najbliži prvo"
   },
   "results": {
     "title": "Agenti za nekretnine na Balkanu",
@@ -1155,5 +1156,13 @@
     "agentProfileHeader": {
       "viewProfile": "Pogledaj profil"
     }
+  },
+  "near": {
+    "title": "Agenti u blizini: {{place}}",
+    "titleNoName": "Agenti u blizini Vaše nekretnine",
+    "found": "Pronađeno u krugu od {{km}} km: {{total}}",
+    "showAll": "Prikaži sve agente",
+    "none": "Još nema agenata u blizini ovog mjesta",
+    "noneHelp": "I dalje možete kontaktirati agente iz drugih mjesta."
   }
 }

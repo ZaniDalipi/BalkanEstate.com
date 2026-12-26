@@ -203,7 +203,9 @@
       "pdf": "Shkarko PDF",
       "recalculate": "Rillogarit",
       "saved": "U ruajt në llogarinë tuaj.",
-      "signInToSave": "Hyni për ta ruajtur këtë vlerësim në llogarinë tuaj dhe për të marrë njoftime kur ndryshon."
+      "signInToSave": "Hyni për ta ruajtur këtë vlerësim në llogarinë tuaj dhe për të marrë njoftime kur ndryshon.",
+      "pdfHint": "Shkarko PDF hap dritaren e printimit, ku mund ta ruani raportin si PDF ose ta printoni.",
+      "pdfError": "Ky shfletues nuk mund të ruajë PDF. Hapeni këtë faqe në Safari ose Chrome dhe provoni përsëri."
     },
     "admin": {
       "acceptance": "Shkalla e pranimit",
@@ -688,6 +690,19 @@
       "next": "Vazhdo",
       "progress": "Hapat e vlerësimit",
       "submit": "Shiko vlerësimin tim"
+    },
+    "report": {
+      "title": "Raport i vlerësimit të pronës",
+      "reference": "Referenca",
+      "property": "Prona",
+      "address": "Adresa",
+      "precision": "Saktësia e vendndodhjes",
+      "source": "Burimi",
+      "price": "Çmimi",
+      "area": "Sipërfaqja",
+      "perSqm": "Çmimi për m²",
+      "distance": "Largësia",
+      "date": "Data"
     }
   }
 }

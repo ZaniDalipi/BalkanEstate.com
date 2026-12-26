@@ -1,36 +1,20 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { EvidenceCategory, ValuationV2 } from '../../../domain/valuationV2Types';
+import type { ValuationV2 } from '../../../domain/valuationV2Types';
 import { qualityLevel } from '../../../domain/resultPresentation';
 import { GLASS_CARD } from '../styles';
+import { useEvidenceTiles } from './useEvidenceTiles';
 import { useFormat } from './useFormat';
 
 const QUALITY: Record<string, string> = { strong: 'Strong', moderate: 'Moderate', limited: 'Limited', insufficient: 'Insufficient' };
 const QUALITY_BAR: Record<string, string> = { strong: 'bg-emerald-500', moderate: 'bg-sky-500', limited: 'bg-amber-500', insufficient: 'bg-slate-300' };
-export const CATEGORY_LABELS: Record<EvidenceCategory, string> = {
-  VERIFIED_TRANSACTION: 'Verified sale', AUTHORIZED_TRANSACTION: 'Authorised sale record', AGENCY_CONFIRMED_TRANSACTION: 'Agency-confirmed sale',
-  ACTIVE_LISTING: 'Asking price (active listing)', HISTORICAL_LISTING: 'Asking price (past listing)', OFFICIAL_MARKET_INDEX: 'Official index', REGIONAL_REFERENCE: 'Regional reference',
-};
-
-const AREA_LABELS: Record<string, string> = {
-  building: 'Same building', neighbourhood: 'Neighbourhood', 'similar-segment': 'Similar homes in the city', city: 'Whole city',
-};
-const radiusText = (m: number) => (m < 1000 ? `${m} m` : `${(m / 1000).toFixed(1)} km`);
 
 export const EvidenceSummary: React.FC<{ valuation: ValuationV2 }> = ({ valuation: v }) => {
   const { t } = useTranslation('valuation');
-  const f = useFormat();
   const e = v.evidence;
   const level = qualityLevel(e.quality);
-  const tiles: [string, string][] = [
-    [t('v2.evidence.comparables', 'Independent comparables'), String(e.independentCount)],
-    [t('v2.evidence.sales', 'Share from verified sales'), `${Math.round(e.transactionShare * 100)}%`],
-    [t('v2.evidence.radius', 'Search area'), e.searchRadiusM ? radiusText(e.searchRadiusM)
-      : e.ringReached && AREA_LABELS[e.ringReached] ? t(`v2.evidence.area.${e.ringReached}`, AREA_LABELS[e.ringReached]) : '—'],
-    [t('v2.evidence.mainSource', 'Main source'), e.dominantCategory ? t(`v2.categories.${e.dominantCategory}`, CATEGORY_LABELS[e.dominantCategory]) : '—'],
-    [t('v2.evidence.period', 'Evidence dates'), e.oldestObservation ? `${f.date(e.oldestObservation)} – ${f.date(e.newestObservation)}` : '—'],
-    [t('v2.evidence.calculated', 'Calculated'), f.date(v.calculatedAt)],
-  ];
+  const f = useFormat();
+  const tiles = [...useEvidenceTiles(v), [t('v2.evidence.calculated', 'Calculated'), f.date(v.calculatedAt)] as const];
   return (
     <section className={`${GLASS_CARD} p-5 sm:p-6`} aria-labelledby="v2-evidence-title">
       <div className="flex flex-wrap items-center justify-between gap-3">

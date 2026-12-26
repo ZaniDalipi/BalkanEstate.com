@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ComparableV2 } from '../../../domain/valuationV2Types';
 import { approxDistance } from '../../../domain/resultPresentation';
-import { CATEGORY_LABELS } from './EvidenceSummary';
+import { CATEGORY_LABELS } from './useEvidenceTiles';
 import { useFormat } from './useFormat';
 
 /** Comparable cards. Never an address: approximate distance only. */

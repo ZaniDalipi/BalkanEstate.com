@@ -203,7 +203,9 @@
       "pdf": "Preuzmi PDF",
       "recalculate": "Izračunaj ponovno",
       "saved": "Spremljeno na vaš račun.",
-      "signInToSave": "Prijavite se kako biste sačuvali ovu procjenu na svom računu i dobivali obavijesti o promjenama."
+      "signInToSave": "Prijavite se kako biste sačuvali ovu procjenu na svom računu i dobivali obavijesti o promjenama.",
+      "pdfHint": "Preuzmi PDF otvara prozor za ispis, gdje izvješće možete spremiti kao PDF ili ispisati.",
+      "pdfError": "Ovaj preglednik ne može spremiti PDF. Otvorite ovu stranicu u Safariju ili Chromeu i pokušajte ponovno."
     },
     "admin": {
       "acceptance": "Stopa prihvaćanja",
@@ -688,6 +690,19 @@
       "next": "Nastavi",
       "progress": "Koraci procjene",
       "submit": "Prikaži moju procjenu"
+    },
+    "report": {
+      "title": "Izvješće o procjeni nekretnine",
+      "reference": "Referenca",
+      "property": "Nekretnina",
+      "address": "Adresa",
+      "precision": "Preciznost lokacije",
+      "source": "Izvor",
+      "price": "Cijena",
+      "area": "Površina",
+      "perSqm": "Cijena po m²",
+      "distance": "Udaljenost",
+      "date": "Datum"
     }
   }
 }

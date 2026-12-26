@@ -92,7 +92,8 @@
     },
     "licensedFirst": "Licensed First",
     "licensedOnly": "Licensed Agents Only",
-    "verified": "Verified"
+    "verified": "Verified",
+    "nearest": "Nearest first"
   },
   "results": {
     "title": "Real Estate Agents in the Balkans",
@@ -1157,5 +1158,13 @@
     "agentProfileHeader": {
       "viewProfile": "View profile"
     }
+  },
+  "near": {
+    "title": "Agents near {{place}}",
+    "titleNoName": "Agents near your property",
+    "found": "Found within {{km}} km: {{total}}",
+    "showAll": "Show all agents",
+    "none": "No agents near this place yet",
+    "noneHelp": "You can still contact agents from other places."
   }
 }

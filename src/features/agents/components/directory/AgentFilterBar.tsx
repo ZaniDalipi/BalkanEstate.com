@@ -5,6 +5,7 @@ import { UserCircleIcon } from '@/constants';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { AGENT_SORTS, activeAgentFilters, type AgentSearch, type AgentSearchChange } from '../../domain/agentSearch';
+import { hasPlace } from '../../domain/agentPlace';
 import AgentFilterPanel from './AgentFilterPanel';
 
 interface AgentFilterBarProps {
@@ -37,6 +38,7 @@ const AgentFilterBar: React.FC<AgentFilterBarProps> = ({ search, update }) => {
               <option value="sales">{t('agents:filters.mostSales')}</option>
               <option value="licensed">{t('agents:filters.licensedFirst', 'Licensed First')}</option>
               <option value="name">{t('agents:filters.nameAZ')}</option>
+              {(hasPlace(search) || search.sort === 'nearest') && <option value="nearest">{t('agents:filters.nearest', 'Nearest first')}</option>}
             </select>
           </div>
           <div className="flex items-center gap-2 flex-wrap">

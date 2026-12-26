@@ -3,6 +3,7 @@ import type { ValuationV2 } from '../../../domain/valuationV2Types';
 import { isNoEstimate } from '../../../domain/resultPresentation';
 import { useValuationTrend } from '../../hooks/useValuationV2';
 import { AgentRecommendationsSection } from '../agents/AgentRecommendationsSection';
+import { ValuationReport } from '../report/ValuationReport';
 import { ComparablesSection } from './ComparablesSection';
 import { Disclaimer } from './Disclaimer';
 import { EvidenceSummary } from './EvidenceSummary';
@@ -22,7 +23,7 @@ interface Props {
   onRecalculate: () => void;
   onNew: () => void;
   onDelete: () => void;
-  onPrint: () => void;
+  onPrint: () => boolean;
 }
 
 export const ValuationResultV2: React.FC<Props> = ({ valuation: v, signedIn, agentMatching, consentVersion, ...actions }) => {
@@ -41,6 +42,7 @@ export const ValuationResultV2: React.FC<Props> = ({ valuation: v, signedIn, age
       {!none && <FeedbackPanel valuationId={v.id} />}
       <ResultActions valuationId={v.id} signedIn={signedIn} {...actions} />
       <Disclaimer />
+      <ValuationReport valuation={v} trend={trend.data} />
     </div>
   );
 };

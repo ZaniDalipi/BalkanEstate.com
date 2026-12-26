@@ -1,7 +1,9 @@
 /** What the agent directory can be asked. The link holds it; the database answers it. */
 
+import { hasPlace, writePoint, type MapPoint } from './agentPlace';
+
 export const AGENT_SEARCH_FIELDS = ['all', 'name', 'location', 'specialization'] as const;
-export const AGENT_SORTS = ['rating', 'experience', 'sales', 'licensed', 'name'] as const;
+export const AGENT_SORTS = ['rating', 'experience', 'sales', 'licensed', 'name', 'nearest'] as const;
 export const AGENT_RATINGS = [3, 4, 4.5] as const;
 export const AGENT_EXPERIENCE = [1, 3, 5, 10] as const;
 export const AGENT_PRICES = ['affordable', 'mid', 'luxury'] as const;
@@ -28,6 +30,12 @@ export interface AgentSearch {
   price: (typeof AGENT_PRICES)[number] | null;
   licensed: boolean;
   sort: (typeof AGENT_SORTS)[number];
+  /** Only agents close to this place: a point, the city's name, or both. */
+  near: MapPoint | null;
+  city: string;
+  area: string;
+  /** ISO code; tells cities of the same name apart. */
+  country: string;
 }
 
 /** Null puts a value back to its default. */
@@ -52,6 +60,10 @@ export function agentRequest(search: AgentSearch, page: number, limit: number): 
   if (search.minExperience) params.set('minExperience', String(search.minExperience));
   if (search.price) params.set('price', search.price);
   if (search.licensed) params.set('licensed', 'true');
+  if (hasPlace(search)) {
+    if (search.near) params.set('near', writePoint(search.near));
+    for (const part of ['city', 'area', 'country'] as const) if (search[part].trim()) params.set(part, search[part].trim());
+  }
   return params;
 }
 

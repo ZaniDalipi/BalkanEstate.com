@@ -72,7 +72,7 @@ const MetricCard: React.FC<MetricCardProps> = ({
 };
 
 const AgencyScoringPanel: React.FC<AgencyScoringPanelProps> = ({
-  defaultCollapsed = false,
+  defaultCollapsed = true,
   className,
 }) => {
   const { t } = useTranslation(['agencies', 'common']);
@@ -121,7 +121,7 @@ const AgencyScoringPanel: React.FC<AgencyScoringPanelProps> = ({
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <SoftIcon name="building" className="w-6 h-6 flex-shrink-0" />
-          <span className="text-sm font-bold text-gray-900 truncate">
+          <span className="min-w-0 text-sm font-bold leading-snug text-gray-900">
             {t('agencies:scoring.panelTitle', 'How the agency score works')}
           </span>
           <span className="hidden sm:inline-flex items-center text-xs text-gray-400 bg-gray-100 rounded-full px-2.5 py-0.5 whitespace-nowrap flex-shrink-0">
