@@ -5,6 +5,7 @@
  * Used for monitoring payment activity and troubleshooting user subscription issues.
  */
 
+import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import Subscription from '../models/Subscription';
@@ -1093,7 +1094,8 @@ export const manageUserSubscription = async (req: Request, res: Response): Promi
       }
 
       const isAgencyMember = isAgencyAgentProduct(subscriptionPlan);
-      if (isAgencyMember && !user.agencyId) {
+      // The agency's own list decides: a profile that only names an agency gets nothing from it
+      if (isAgencyMember && !(await memberAgencyOf(user._id))) {
         res.status(400).json({ message: 'This plan is only for members of an agency. Add the user to an agency first.' });
         return;
       }

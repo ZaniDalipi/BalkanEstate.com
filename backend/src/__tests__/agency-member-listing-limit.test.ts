@@ -190,8 +190,15 @@ describe('an admin giving the member plan', () => {
   it('gives an agency member the plan and its limit', async () => {
     const { agency } = await makeAgency();
     const user = await makeUser({ agencyId: agency._id, agency: { agencyId: agency._id, role: 'agent' } });
+    await Agency.updateOne({ _id: agency._id }, { $push: { agents: user._id } });
     expect((await activate(user._id)).statusCode).toBe(200);
     expect((await me(user)).subscription).toMatchObject({ tier: 'agency_agent', listingsLimit: MEMBER_LIMIT });
+  });
+
+  it('refuses it for someone whose profile names an agency that does not list them', async () => {
+    const { agency } = await makeAgency();
+    const user = await makeUser({ agencyId: agency._id, agency: { agencyId: agency._id, role: 'agent' } });
+    expect((await activate(user._id)).statusCode).toBe(400);
   });
 
   it('refuses it for someone without an agency', async () => {
