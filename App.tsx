@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo, lazy, Suspense, startTransition, useReducer } from 'react';
 import { RouterProvider, Outlet } from 'react-router-dom';
-import { useSubscriptionExpiry } from './src/features/subscription/hooks/useSubscriptionExpiry';
+import { useSubscriptionExpiry } from './src/features/subscription';
 import { useTranslation } from 'react-i18next';
 // Page transitions use lightweight CSS instead of framer-motion to reduce initial bundle
 import { HelmetProvider } from 'react-helmet-async';
@@ -63,7 +63,7 @@ const AlertDialog = lazy(() => import('./components/shared/AlertDialog'));
 const SecondStep = lazyWithRetry(() => import('./src/features/auth/two-step/SecondStepDialog'));
 const ConfirmChangeDialog = lazyWithRetry(() => import('./src/features/auth/confirm-change/ConfirmChangeDialog'));
 const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/components/SessionExpiredModal'));
-const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/components/SubscriptionExpiryModals'));
+const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/SubscriptionExpiryModals.lazy'));
 const EnterpriseCreationForm = lazy(() => import('./src/features/seller/components/EnterpriseCreationForm'));
 const ListingLimitWarningModal = lazy(() => import('./components/shared/ListingLimitWarningModal'));
 const StickyAdBanner = lazy(() => import('./src/features/promo/components/StickyBar'));
@@ -600,6 +600,7 @@ const MainLayout: React.FC = () => {
               expiryInfo={expiryInfo}
               expiredPhase={expiredPhase}
               onDismissWarning={refetchExpiry}
+              onReachedZero={refetchExpiry}
               onDismissExpired={dismissExpiredModal}
               onDismissExpiredFinal={dismissExpiredModalFinal}
               onPaymentSuccess={clearExpiredModal}

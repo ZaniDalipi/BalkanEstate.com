@@ -1,4 +1,11 @@
 {
+  "countdown": {
+    "day": "zi",
+    "days": "zile",
+    "hours": "h",
+    "minutes": "min",
+    "seconds": "sec"
+  },
   "modal": {
     "title": "Alegeți Planul Dumneavoastră",
     "tabs": {
@@ -460,7 +467,6 @@
   "ui": {
     "subscriptionExpiryModals": {
       "subscriptionExpiringSoon": "Abonamentul expiră în curând",
-      "lessThan": "Mai puțin de",
       "your": "Abonamentul tău",
       "subscriptionExpiresOn": "expiră pe",
       "afterThatYourAccountWill": ". După aceea, contul tău va trece la planul gratuit.",

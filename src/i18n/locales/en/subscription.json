@@ -1,4 +1,11 @@
 {
+  "countdown": {
+    "day": "day",
+    "days": "days",
+    "hours": "hr",
+    "minutes": "min",
+    "seconds": "sec"
+  },
   "modal": {
     "title": "Choose Your Plan",
     "tabs": {
@@ -458,7 +465,6 @@
   "ui": {
     "subscriptionExpiryModals": {
       "subscriptionExpiringSoon": "Subscription Expiring Soon",
-      "lessThan": "Less than",
       "your": "Your",
       "subscriptionExpiresOn": "subscription expires on",
       "afterThatYourAccountWill": ". After that, your account will be downgraded to the free plan.",

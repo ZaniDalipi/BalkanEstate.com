@@ -7,6 +7,7 @@ import { User } from '../../types';
 import PaymentWindow from './PaymentWindow';
 import { planLevel, withOwnPlan } from './subscription/ownPlan';
 import { OwnPlanFailed, OwnPlanLoading } from './subscription/OwnPlanStates';
+import { PlanTimeLeft } from '@/src/features/subscription';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
 import { RoomStylerUsageCard } from '../../src/features/room-styler';
 import { replacePlaceholders, ProductValues } from '../../src/shared/utils/featurePlaceholders';
@@ -809,6 +810,14 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     setShowUpgradeModal(false);
   };
 
+  // Buying the plan again adds its time after the days that are left
+  const handleRenew = () => {
+    const plan = subscriptionDetails?.currentPlan;
+    if (!plan) return;
+    setSelectedPlanForPayment({ name: plan.name, price: plan.price, interval: plan.period === 'year' ? 'year' : 'month', productId: plan.id });
+    setShowPaymentWindow(true);
+  };
+
   const handlePaymentSuccess = async (paymentIntentId: string) => {
     setShowPaymentWindow(false);
     setSelectedPlanForPayment(null);
@@ -1067,6 +1076,11 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
   const isPendingCancellation = subscription?.status === 'pending_cancellation';
   const isCancelledButActive = subscription?.status === 'canceled' && subscriptionDetails && !subscriptionDetails.isExpired;
 
+  // Cancelled plans have their own button below, and only a plan on sale can be bought again
+  const canRenew = !isPendingCancellation && !isCancelledButActive
+    && subscription?.productId === subscriptionDetails?.currentPlanKey && subscription?.productId !== 'agency_agent_yearly'
+    && shopProducts.some(p => p.productId === subscription?.productId && p.price > 0);
+
   if (loading) return <OwnPlanLoading />;
   // Unknown is not the same as "no plan"
   if (loadFailed && !subscription) return <OwnPlanFailed onRetry={() => { setLoading(true); void fetchSubscription(); }} />;
@@ -1199,27 +1213,12 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
             </p>
           </div>
 
-          {/* Days remaining progress */}
-          <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4 min-w-[200px] md:min-w-[220px] flex-shrink-0">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-white/80">{t('management.timeRemaining', 'Time Remaining')}</span>
-              <span className="text-2xl font-bold">{subscriptionDetails.daysRemaining}</span>
-            </div>
-            <div className="text-xs text-white/70 text-right mb-2">
-              {subscriptionDetails.daysRemaining === 1 ? t('management.dayLeft', 'day left') : t('management.daysLeft', 'days left')}
-            </div>
-            <div className="w-full bg-white/30 rounded-full h-3 overflow-hidden">
-              <div
-                className="bg-white h-full rounded-full transition-all duration-500 relative"
-                style={{ width: `${100 - subscriptionDetails.progressPercent}%` }}
-              >
-              </div>
-            </div>
-            <div className="flex justify-between text-xs text-white/70 mt-2">
-              <span>{subscriptionDetails.daysUsed} {t('management.used', 'used')}</span>
-              <span>{subscriptionDetails.totalDays} {t('management.total', 'total')}</span>
-            </div>
-          </div>
+          <PlanTimeLeft
+            {...subscriptionDetails}
+            expiresAt={subscription.expirationDate}
+            onReachedZero={fetchSubscription}
+            onRenew={canRenew ? handleRenew : undefined}
+          />
         </div>
 
         {/* Subscription dates */}

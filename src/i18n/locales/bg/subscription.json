@@ -1,4 +1,11 @@
 {
+  "countdown": {
+    "day": "ден",
+    "days": "дни",
+    "hours": "ч",
+    "minutes": "мин",
+    "seconds": "сек"
+  },
   "modal": {
     "title": "Изберете Вашия План",
     "subtitle": "Отключете премиум функции за по-добро изживяване с имоти",
@@ -515,7 +522,6 @@
   "ui": {
     "subscriptionExpiryModals": {
       "subscriptionExpiringSoon": "Абонаментът изтича скоро",
-      "lessThan": "По-малко от",
       "your": "Вашият",
       "subscriptionExpiresOn": "абонамент изтича на",
       "afterThatYourAccountWill": ". След това профилът ви ще премине към безплатния план.",

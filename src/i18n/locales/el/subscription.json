@@ -1,4 +1,11 @@
 {
+  "countdown": {
+    "day": "ημέρα",
+    "days": "ημέρες",
+    "hours": "ώρ.",
+    "minutes": "λεπτ.",
+    "seconds": "δευτ."
+  },
   "modal": {
     "title": "Επιλέξτε το Πλάνο σας",
     "tabs": {
@@ -460,7 +467,6 @@
   "ui": {
     "subscriptionExpiryModals": {
       "subscriptionExpiringSoon": "Η συνδρομή λήγει σύντομα",
-      "lessThan": "Λιγότερο από",
       "your": "Η συνδρομή σας",
       "subscriptionExpiresOn": "λήγει στις",
       "afterThatYourAccountWill": ". Μετά ο λογαριασμός σας θα μεταβεί στο δωρεάν πρόγραμμα.",

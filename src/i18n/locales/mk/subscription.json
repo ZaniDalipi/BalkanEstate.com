@@ -1,4 +1,11 @@
 {
+  "countdown": {
+    "day": "ден",
+    "days": "дена",
+    "hours": "ч",
+    "minutes": "мин",
+    "seconds": "сек"
+  },
   "modal": {
     "title": "Изберете Ваш План",
     "tabs": {
@@ -460,7 +467,6 @@
   "ui": {
     "subscriptionExpiryModals": {
       "subscriptionExpiringSoon": "Претплатата наскоро истекува",
-      "lessThan": "Помалку од",
       "your": "Вашата",
       "subscriptionExpiresOn": "претплата истекува на",
       "afterThatYourAccountWill": ". Потоа вашата сметка ќе премине на бесплатниот план.",

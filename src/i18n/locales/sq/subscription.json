@@ -1,4 +1,11 @@
 {
+  "countdown": {
+    "day": "ditë",
+    "days": "ditë",
+    "hours": "orë",
+    "minutes": "min",
+    "seconds": "sek"
+  },
   "modal": {
     "title": "Zgjidhni Planin Tuaj",
     "tabs": {
@@ -460,7 +467,6 @@
   "ui": {
     "subscriptionExpiryModals": {
       "subscriptionExpiringSoon": "Abonimi skadon së shpejti",
-      "lessThan": "Më pak se",
       "your": "Abonimi juaj",
       "subscriptionExpiresOn": "skadon më",
       "afterThatYourAccountWill": ". Pas kësaj, llogaria juaj do të kalojë në planin falas.",
