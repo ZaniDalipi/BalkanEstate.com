@@ -239,7 +239,8 @@
     "slotBooked": "I rezervuar tashmë",
     "at": "në",
     "confirmNote": "Një email konfirmimi do t'ju dërgohet në adresën tuaj.",
-    "submitting": "Duke planifikuar..."
+    "submitting": "Duke planifikuar...",
+    "seeMine": "Shiko vizitat e mia"
   },
   "status": {
     "markAsRented": "Sheno si te dhene me Qira",

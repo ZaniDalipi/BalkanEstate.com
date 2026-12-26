@@ -239,7 +239,8 @@
     "slotBooked": "Већ заузето",
     "at": "у",
     "confirmNote": "Е-порука са потврдом биће послата на вашу адресу.",
-    "submitting": "Заказује се..."
+    "submitting": "Заказује се...",
+    "seeMine": "Моја разгледања"
   },
   "status": {
     "markAsRented": "Označi kao iznajmljeno",

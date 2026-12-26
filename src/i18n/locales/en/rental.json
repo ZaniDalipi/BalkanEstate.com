@@ -241,7 +241,8 @@
     "slotBooked": "Already booked",
     "at": "at",
     "confirmNote": "A confirmation email will be sent to your email address.",
-    "submitting": "Scheduling..."
+    "submitting": "Scheduling...",
+    "seeMine": "See my viewings"
   },
   "status": {
     "markAsRented": "Mark as Rented",

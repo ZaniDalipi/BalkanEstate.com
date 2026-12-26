@@ -1509,6 +1509,18 @@
     "unitAvailable": {
       "title": "Нов дом в {{residence}}",
       "message": "Обект {{unit}} вече е свободен."
+    },
+    "viewingApproved": {
+      "title": "Огледът е одобрен",
+      "message": "Вашият оглед на {{listing}} на {{date}} в {{time}} е потвърден."
+    },
+    "viewingDeclined": {
+      "title": "Огледът е отказан",
+      "message": "Заявката ви за оглед на {{listing}} на {{date}} в {{time}} беше отхвърлена."
+    },
+    "viewingCancelled": {
+      "title": "Огледът е отменен",
+      "message": "Собственикът отмени огледа ви на {{listing}} на {{date}} в {{time}}."
     }
   },
   "builder": {

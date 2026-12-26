@@ -86,6 +86,7 @@ export const paths = {
   savedProperties: () => '/saved-properties',
   inbox: (query?: QueryInit) => withQuery('/inbox', query),
   account: (tab?: string) => (tab ? `/account/${seg(tab)}` : '/account'),
+  sentViewings: () => '/account/viewings?show=sent',
   analytics: () => '/analytics',
 
   admin: (section?: AdminSection) => (section && section !== 'dashboard' ? `/admin/${section}` : '/admin'),

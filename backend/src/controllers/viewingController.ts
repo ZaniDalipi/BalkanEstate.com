@@ -8,6 +8,8 @@ import { apiLogger } from '../utils/logger';
 import { getObjectIdParam, isValidObjectId } from '../utils/validateParams';
 import { resolveId } from '../utils/idObfuscation';
 import { viewingSlots } from '../utils/clockTime';
+import { internationalPhone } from '../modules/identity';
+import { tellVisitor, viewingsOfVisitor } from '../modules/viewings';
 
 /** Validate HH:MM time slot format */
 const TIME_SLOT_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -18,7 +20,6 @@ const DATE_REGEX = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;
 /** Maximum allowed string lengths for visitor fields */
 const MAX_NAME_LENGTH = 200;
 const MAX_EMAIL_LENGTH = 254;
-const MAX_PHONE_LENGTH = 30;
 const MAX_MESSAGE_LENGTH = 2000;
 
 
@@ -111,8 +112,10 @@ export const scheduleViewing = async (req: Request, res: Response): Promise<void
       res.status(400).json({ message: 'Invalid email' });
       return;
     }
-    if (visitorPhone != null && (typeof visitorPhone !== 'string' || visitorPhone.length > MAX_PHONE_LENGTH)) {
-      res.status(400).json({ message: `Phone must be at most ${MAX_PHONE_LENGTH} characters` });
+    // The same rules as for the number of a new account
+    const phone = visitorPhone ? internationalPhone(visitorPhone) : null;
+    if (phone?.ok === false) {
+      res.status(400).json({ message: `Phone ${phone.reason}`, field: 'visitorPhone' });
       return;
     }
     if (visitorMessage != null && (typeof visitorMessage !== 'string' || visitorMessage.length > MAX_MESSAGE_LENGTH)) {
@@ -205,12 +208,13 @@ export const scheduleViewing = async (req: Request, res: Response): Promise<void
     // ── Create the viewing ──
     const trimmedName = visitorName.trim();
     const trimmedEmail = visitorEmail.trim().toLowerCase();
-    const trimmedPhone = visitorPhone?.trim() || undefined;
+    const trimmedPhone = phone?.ok ? phone.value : undefined;
     const trimmedMessage = visitorMessage?.trim() || undefined;
 
     const viewing = await Viewing.create({
       propertyId: property._id,
       sellerId: property.sellerId,
+      visitorId: req.user?._id,
       visitorName: trimmedName,
       visitorEmail: trimmedEmail,
       visitorPhone: trimmedPhone,
@@ -380,6 +384,24 @@ export const getSellerViewings = async (req: Request, res: Response): Promise<vo
 };
 
 /**
+ * @desc    The viewings the signed-in person asked for
+ * @route   GET /api/viewings/mine
+ * @access  Private
+ */
+export const getMyViewings = async (req: Request, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ message: 'Not authorized' });
+      return;
+    }
+    res.json({ viewings: await viewingsOfVisitor(req.user) });
+  } catch (error) {
+    apiLogger.error('Get my viewings error:', error);
+    res.status(500).json({ message: 'Error fetching viewings' });
+  }
+};
+
+/**
  * @desc    Update viewing status (approve/reject/complete)
  * @route   PATCH /api/viewings/:viewingId/status
  * @access  Private (seller/agent who owns the property)
@@ -469,6 +491,8 @@ export const updateViewingStatus = async (req: Request, res: Response): Promise<
         },
       }).catch(err => apiLogger.error('Failed to create viewing notification:', err));
     }
+
+    tellVisitor(viewing, oldStatus, propertyTitle).catch(err => apiLogger.error('Failed to tell the visitor about their viewing:', err));
 
     // ── Send email notifications (non-blocking — don't delay the response) ──
     if (status === 'confirmed' && oldStatus === 'pending') {

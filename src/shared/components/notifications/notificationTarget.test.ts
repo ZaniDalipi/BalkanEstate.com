@@ -22,6 +22,7 @@ describe('notificationTarget', () => {
 
   it('keeps the existing targets', () => {
     expect(notificationTarget({ type: 'new_viewing' })?.path).toBe('/account/viewings');
+    expect(notificationTarget({ type: 'viewing_approved', data: { actionUrl: '/account/viewings?show=sent' } })?.path).toBe('/account/viewings?show=sent');
     expect(notificationTarget({ type: 'price_drop', data: { propertyId: 'p1' } })?.path).toBe('/property/p1');
     expect(notificationTarget({ type: 'agency_join_request', data: { agencyId: 'a1', agencySlug: 'best' } })?.path).toBe('/agencies/best');
     expect(notificationTarget({ type: 'new_message', data: { conversationId: 'c1' } })?.path).toBe('/inbox');

@@ -3,6 +3,8 @@ import mongoose, { Document, Schema } from 'mongoose';
 export interface IViewing extends Document {
   propertyId: mongoose.Types.ObjectId;
   sellerId: mongoose.Types.ObjectId;
+  /** The visitor's account, when they were signed in. */
+  visitorId?: mongoose.Types.ObjectId;
   // Visitor info
   visitorName: string;
   visitorEmail: string;
@@ -33,6 +35,10 @@ const ViewingSchema: Schema = new Schema(
       ref: 'User',
       required: true,
       index: true,
+    },
+    visitorId: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
     },
     // Visitor info
     visitorName: {
@@ -87,6 +93,7 @@ const ViewingSchema: Schema = new Schema(
 // Compound indexes
 ViewingSchema.index({ propertyId: 1, date: 1 });
 ViewingSchema.index({ visitorEmail: 1, status: 1 });
+ViewingSchema.index({ visitorId: 1, createdAt: -1 }, { sparse: true });
 ViewingSchema.index({ sellerId: 1, date: 1, status: 1 });
 
 export default mongoose.model<IViewing>('Viewing', ViewingSchema);

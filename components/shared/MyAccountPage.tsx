@@ -1,5 +1,6 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useShowOpenedPart } from '@/src/shared/hooks/useShowOpenedPart';
 import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import PasswordTooLongNotice from '@/src/features/auth/components/PasswordTooLongNotice';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +13,7 @@ import MyPromotions from './MyPromotions';
 import MyMeasurements from './MyMeasurements';
 import UserListingsSuggestions from './UserListingsSuggestions';
 
-const ViewingRequestsTab = lazy(() => import('./ViewingRequestsTab'));
+const ViewingsTab = lazy(() => import('@/src/features/viewings/components/ViewingsTab'));
 const MyBusinessListings = lazy(() => import('./MyBusinessListings'));
 const MyListingFeeds = lazy(() => import('../../src/features/listing-sources/components/MyListingFeeds'));
 const ImportReviewQueue = lazy(() => import('../../src/features/listing-sources/components/review/ImportReviewQueue'));
@@ -2166,8 +2167,11 @@ const MyAccountPage: React.FC = () => {
     const [unreadViewingCount, setUnreadViewingCount] = useState(0);
 
     // The tab is the URL's: /account/:tab
-    const urlTab = useParams().tab || 'listings';
+    const chosenTab = useParams().tab;
+    const urlTab = chosenTab || 'listings';
     const activeTab: AccountTab = tabRouteMap[urlTab] || 'listings';
+
+    const contentRef = useShowOpenedPart<HTMLDivElement>(state.currentUser ? chosenTab : undefined);
 
     const token = tokenService.getAccessToken();
 
@@ -2228,7 +2232,7 @@ const MyAccountPage: React.FC = () => {
     // Redirect users without seller tabs to profile if they land on a seller-only tab
     useEffect(() => {
         if (!state.currentUser) return;
-        if (!hasSellerTabs && (activeTab === 'listings' || activeTab === 'developments' || activeTab === 'performance' || activeTab === 'subscription' || activeTab === 'promotions' || activeTab === 'viewings' || activeTab === 'feeds' || activeTab === 'importReview')) {
+        if (!hasSellerTabs && (activeTab === 'listings' || activeTab === 'developments' || activeTab === 'performance' || activeTab === 'subscription' || activeTab === 'promotions' || activeTab === 'feeds' || activeTab === 'importReview')) {
             setActiveTab('profile', { replace: true });
         }
     }, [hasSellerTabs, activeTab, setActiveTab, state.currentUser]);
@@ -2319,7 +2323,7 @@ const MyAccountPage: React.FC = () => {
             case 'measurements':
                  return <MyMeasurements userId={state.currentUser!.id} />;
             case 'viewings':
-                 return hasSellerTabs ? <Suspense fallback={<div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}><ViewingRequestsTab /></Suspense> : null;
+                 return <Suspense fallback={<div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}><ViewingsTab canReceive={hasSellerTabs} /></Suspense>;
             case 'security':
                  return <SecuritySettings logoutAllDevices={logoutAllDevices} />;
             case 'notifications':
@@ -2404,11 +2408,11 @@ const MyAccountPage: React.FC = () => {
                                         <TabButton label={t('account:tabs.residences', 'Residences')} icon={<SoftIcon name="building" className="w-7 h-7" />} isActive={activeTab === 'developments'} onClick={() => setActiveTab('developments')} tabKey="developments" />
                                         <TabButton label={t('account:tabs.promotions', 'My Promotions')} icon={<SoftIcon name="star" className="w-7 h-7" />} isActive={activeTab === 'promotions'} onClick={() => setActiveTab('promotions')} tabKey="promotions" />
                                         <TabButton label={t('account:tabs.performance')} icon={<SoftIcon name="chart" className="w-7 h-7" />} isActive={activeTab === 'performance'} onClick={() => setActiveTab('performance')} tabKey="performance" />
-                                        <TabButton label={t('account:tabs.viewings', 'Viewing Requests')} icon={<SoftIcon name="calendar" className="w-7 h-7" />} isActive={activeTab === 'viewings'} onClick={() => setActiveTab('viewings')} tabKey="viewings" hasUnread={unreadViewingCount > 0} />
                                         <TabButton label={t('account:tabs.feeds', 'External Feeds')} icon={<SoftIcon name="globe" className="w-7 h-7" />} isActive={activeTab === 'feeds'} onClick={() => setActiveTab('feeds')} tabKey="feeds" />
                                         <TabButton label={t('account:tabs.importReview', 'Imported Drafts')} icon={<SoftIcon name="docCheck" className="w-7 h-7" />} isActive={activeTab === 'importReview'} onClick={() => setActiveTab('importReview')} tabKey="importReview" badgeCount={pendingImportCount?.total} />
                                     </>
                                 )}
+                                <TabButton label={t('account:tabs.viewings', 'Viewing Requests')} icon={<SoftIcon name="calendar" className="w-7 h-7" />} isActive={activeTab === 'viewings'} onClick={() => setActiveTab('viewings')} tabKey="viewings" hasUnread={unreadViewingCount > 0} />
                                 <TabButton label={t('account:tabs.myBusinesses', 'My Businesses')} icon={<SoftIcon name="store" className="w-7 h-7" />} isActive={activeTab === 'businesses'} onClick={() => setActiveTab('businesses')} tabKey="businesses" />
                                 <TabButton label={t('account:tabs.profileSettings')} icon={<SoftIcon name="user" className="w-7 h-7" />} isActive={activeTab === 'profile'} onClick={() => setActiveTab('profile')} tabKey="profile" />
                                 <TabButton label={t('account:tabs.subscription', 'Subscription')} icon={<SoftIcon name="card" className="w-7 h-7" />} isActive={activeTab === 'subscription'} onClick={() => setActiveTab('subscription')} tabKey="subscription" />
@@ -2424,7 +2428,7 @@ const MyAccountPage: React.FC = () => {
                     </div>
 
                     {/* Content - Liquid Glass */}
-                    <div className="lg:col-span-3">
+                    <div ref={contentRef} className="scroll-mt-20 lg:col-span-3">
                         <div className="bg-white/40 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_8px_48px_rgba(0,0,0,0.08)] border border-white/50 ring-1 ring-white/20 min-h-[600px]">
                             {renderContent()}
                         </div>

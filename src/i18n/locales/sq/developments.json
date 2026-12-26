@@ -1509,6 +1509,18 @@
     "unitAvailable": {
       "title": "Shtëpi e re në dispozicion te {{residence}}",
       "message": "Njësia {{unit}} tani është në dispozicion."
+    },
+    "viewingApproved": {
+      "title": "Vizita u miratua",
+      "message": "Vizita jote në {{listing}} më {{date}} në orën {{time}} u konfirmua."
+    },
+    "viewingDeclined": {
+      "title": "Vizita u refuzua",
+      "message": "Kërkesa jote për të vizituar {{listing}} më {{date}} në orën {{time}} u refuzua."
+    },
+    "viewingCancelled": {
+      "title": "Vizita u anulua",
+      "message": "Vizita jote në {{listing}} më {{date}} në orën {{time}} u anulua nga pronari."
     }
   },
   "builder": {

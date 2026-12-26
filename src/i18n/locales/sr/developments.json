@@ -1520,6 +1520,18 @@
     "unitAvailable": {
       "title": "Нови дом доступан у {{residence}}",
       "message": "Јединица {{unit}} је сада доступна."
+    },
+    "viewingApproved": {
+      "title": "Разгледање одобрено",
+      "message": "Ваше разгледање: {{listing}}, {{date}} у {{time}}, је потврђено."
+    },
+    "viewingDeclined": {
+      "title": "Разгледање одбијено",
+      "message": "Ваш захтев за разгледање: {{listing}}, {{date}} у {{time}}, је одбијен."
+    },
+    "viewingCancelled": {
+      "title": "Разгледање отказано",
+      "message": "Власник је отказао ваше разгледање: {{listing}}, {{date}} у {{time}}."
     }
   },
   "builder": {

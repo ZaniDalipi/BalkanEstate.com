@@ -1509,6 +1509,18 @@
     "unitAvailable": {
       "title": "Нов дом достапен во {{residence}}",
       "message": "Единицата {{unit}} сега е достапна."
+    },
+    "viewingApproved": {
+      "title": "Разгледувањето е одобрено",
+      "message": "Вашето разгледување: {{listing}}, {{date}} во {{time}}, е потврдено."
+    },
+    "viewingDeclined": {
+      "title": "Разгледувањето е одбиено",
+      "message": "Вашето барање за разгледување: {{listing}}, {{date}} во {{time}}, е одбиено."
+    },
+    "viewingCancelled": {
+      "title": "Разгледувањето е откажано",
+      "message": "Сопственикот го откажа вашето разгледување: {{listing}}, {{date}} во {{time}}."
     }
   },
   "builder": {

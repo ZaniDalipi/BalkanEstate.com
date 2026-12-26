@@ -674,7 +674,20 @@
     "markCompleted": "Marchează ca Finalizat",
     "updating": "Se actualizează...",
     "cancelViewing": "Anulează Vizionarea",
-    "requested": "Solicitat"
+    "requested": "Solicitat",
+    "mine": {
+      "received": "Primite",
+      "sent": "Trimise de mine",
+      "title": "Vizionările mele",
+      "subtitle": "Locuințele pe care ai cerut să le vizitezi și răspunsul proprietarului.",
+      "emptyTitle": "Nu ai cerut încă nicio vizionare",
+      "emptyText": "Deschide o locuință care îți place și alege ziua și ora vizitei.",
+      "browse": "Caută locuințe",
+      "loadFailed": "Vizionările tale nu au putut fi încărcate.",
+      "owner": "Proprietar: {{name}}",
+      "waiting": "Se așteaptă răspunsul proprietarului",
+      "gone": "Această locuință nu mai este listată"
+    }
   },
   "floorPlan": {
     "viewer": {

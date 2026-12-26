@@ -25,7 +25,8 @@ const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim
 const isLocalPath = (p: string) => /^\/(?!\/)/.test(p);
 
 export function notificationTarget({ type, data }: NotificationTargetInput): NotificationTarget | null {
-  if (VIEWING_TYPES.has(type)) return { path: paths.account('viewings'), direction: 'morph' };
+  // An answer to a request you sent carries the page of the requests you sent.
+  if (VIEWING_TYPES.has(type)) return { path: data?.actionUrl === paths.sentViewings() ? paths.sentViewings() : paths.account('viewings'), direction: 'morph' };
   // The host manages open houses (and sees who's coming) from My Listings.
   if (type === 'open_house_rsvp') return { path: paths.account('listings'), direction: 'morph' };
   if (!data) return null;
