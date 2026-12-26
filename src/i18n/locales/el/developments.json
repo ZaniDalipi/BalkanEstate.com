@@ -1509,6 +1509,18 @@
     "unitAvailable": {
       "title": "Νέο σπίτι διαθέσιμο στο {{residence}}",
       "message": "Η μονάδα {{unit}} είναι πλέον διαθέσιμη."
+    },
+    "viewingApproved": {
+      "title": "Η επίσκεψη εγκρίθηκε",
+      "message": "Η επίσκεψή σας στο {{listing}} στις {{date}}, ώρα {{time}}, επιβεβαιώθηκε."
+    },
+    "viewingDeclined": {
+      "title": "Η επίσκεψη απορρίφθηκε",
+      "message": "Το αίτημά σας για επίσκεψη στο {{listing}} στις {{date}}, ώρα {{time}}, απορρίφθηκε."
+    },
+    "viewingCancelled": {
+      "title": "Η επίσκεψη ακυρώθηκε",
+      "message": "Ο ιδιοκτήτης ακύρωσε την επίσκεψή σας στο {{listing}} στις {{date}}, ώρα {{time}}."
     }
   },
   "builder": {

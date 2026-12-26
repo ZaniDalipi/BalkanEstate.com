@@ -5,10 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
 import { API_CONFIG } from '@/src/shared/constants/app.constants';
 import { apiRequest } from '@/src/shared/api';
-import PhoneInput from '@/src/shared/components/ui/PhoneInput';
+import { tokenService } from '@/src/shared/api/tokenService';
+import { navigate } from '@/src/app/router/navigation';
+import { paths } from '@/src/app/router/paths';
 import ConfirmationModal from '@/src/shared/components/ui/ConfirmationModal';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { viewingSlots } from '@/src/shared/utils/clockTime';
+import { useVisitorDetails } from '../hooks/useVisitorDetails';
+import VisitorDetailsStep from './VisitorDetailsStep';
 
 interface ScheduleViewingModalProps {
     property: Property;
@@ -36,9 +40,6 @@ interface AvailabilityData {
 
 type Step = 'datetime' | 'details' | 'confirm';
 const STEPS: Step[] = ['datetime', 'details', 'confirm'];
-
-// Validation helpers
-const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 /** Convert "14:30" → "2:30 PM" */
 function formatTime12h(time: string): string {
@@ -80,14 +81,11 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
     const [step, setStep] = useState<Step>('datetime');
     const [selectedDate, setSelectedDate] = useState('');
     const [selectedTime, setSelectedTime] = useState('');
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [phone, setPhone] = useState('');
-    const [message, setMessage] = useState('');
+    const visitor = useVisitorDetails(isOpen);
+    const { name, email, phone, message } = visitor.details;
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
-    const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
     // Availability from backend (with property.visitAvailability as fallback)
     const [availability, setAvailability] = useState<AvailabilityData | null>(null);
@@ -156,14 +154,9 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
             setStep('datetime');
             setSelectedDate('');
             setSelectedTime('');
-            setName('');
-            setEmail('');
-            setPhone('');
-            setMessage('');
             setIsSubmitted(false);
             setIsSubmitting(false);
             setError('');
-            setFieldErrors({});
             setShowCloseConfirmation(false);
         }
     }, [isOpen]);
@@ -215,19 +208,6 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
         }));
     }, [availability, selectedDate]);
 
-    // Validation
-    const validateDetails = useCallback(() => {
-        const errors: Record<string, string> = {};
-        if (!name.trim()) errors.name = t('rental:viewing.errors.nameRequired', 'Name is required');
-        if (!email.trim()) {
-            errors.email = t('rental:viewing.errors.emailRequired', 'Email is required');
-        } else if (!isValidEmail(email)) {
-            errors.email = t('rental:viewing.errors.emailInvalid', 'Please enter a valid email');
-        }
-        setFieldErrors(errors);
-        return Object.keys(errors).length === 0;
-    }, [name, email, t]);
-
     const handleSubmit = async () => {
         setError('');
 
@@ -236,8 +216,8 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
             setError(t('rental:viewing.errors.selectDateAndTime', 'Please select a date and time.'));
             return;
         }
-        if (!name.trim() || !email.trim() || !isValidEmail(email.trim())) {
-            setError(t('rental:viewing.errors.invalidDetails', 'Please provide valid contact details.'));
+        if (!visitor.validate()) {
+            setStep('details');
             return;
         }
 
@@ -254,6 +234,8 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
         try {
             await apiRequest('/viewings', {
                 method: 'POST',
+                // Signed in, the request shows in their account
+                requiresAuth: tokenService.isSignedIn(),
                 body: {
                     propertyId: property.id,
                     date: selectedDate,
@@ -298,9 +280,9 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
     };
 
     const canProceedToDetails = selectedDate && selectedTime;
-    const canProceedToConfirm = name.trim() && email.trim() && isValidEmail(email);
+    const canProceedToConfirm = name.trim() && email.trim();
 
-    const hasUnsavedChanges = !isSubmitted && (selectedDate || selectedTime || name || email || phone || message);
+    const hasUnsavedChanges = !isSubmitted && (selectedDate || selectedTime || visitor.isChanged);
 
     const requestClose = useCallback(() => {
         if (isSubmitting) return;
@@ -449,6 +431,14 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
                                     </svg>
                                     {t('rental:viewing.addToCalendar', 'Add to Calendar')}
                                 </button>
+                                {tokenService.isSignedIn() && (
+                                    <button
+                                        onClick={() => navigate(paths.sentViewings())}
+                                        className="min-h-[44px] px-4 py-2.5 bg-white border border-neutral-200 hover:border-blue-300 text-neutral-700 text-sm font-medium rounded-lg transition-all hover:bg-blue-50"
+                                    >
+                                        {t('rental:viewing.seeMine', 'See my viewings')}
+                                    </button>
+                                )}
                                 <button
                                     onClick={onClose}
                                     className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-all"
@@ -534,55 +524,7 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
                             )}
                         </div>
                     ) : step === 'details' ? (
-                        /* Step 2: Contact Details */
-                        <div className="space-y-4">
-                            <p className="text-sm text-neutral-500">
-                                {t('rental:viewing.enterDetails', 'Enter your contact details so the owner can confirm.')}
-                            </p>
-                            <div>
-                                <label className="block text-xs font-medium text-neutral-600 mb-1">{t('rental:viewing.name', 'Full Name')} <span className="text-red-500">*</span></label>
-                                <input
-                                    type="text"
-                                    value={name}
-                                    onChange={(e) => { setName(e.target.value); setFieldErrors(prev => ({ ...prev, name: '' })); }}
-                                    className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all ${
-                                        fieldErrors.name ? 'border-red-300 bg-red-50' : 'border-neutral-200'
-                                    }`}
-                                    placeholder={t('rental:viewing.placeholders.name', 'John Doe')}
-                                />
-                                {fieldErrors.name && <p className="text-xs text-red-500 mt-1">{fieldErrors.name}</p>}
-                            </div>
-                            <div>
-                                <label className="block text-xs font-medium text-neutral-600 mb-1">{t('rental:viewing.email', 'Email')} <span className="text-red-500">*</span></label>
-                                <input
-                                    type="email"
-                                    value={email}
-                                    onChange={(e) => { setEmail(e.target.value); setFieldErrors(prev => ({ ...prev, email: '' })); }}
-                                    className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all ${
-                                        fieldErrors.email ? 'border-red-300 bg-red-50' : 'border-neutral-200'
-                                    }`}
-                                    placeholder={t('rental:viewing.placeholders.email', 'john@example.com')}
-                                />
-                                {fieldErrors.email && <p className="text-xs text-red-500 mt-1">{fieldErrors.email}</p>}
-                            </div>
-                            <div>
-                                <label className="block text-xs font-medium text-neutral-600 mb-1">{t('rental:viewing.phone', 'Phone')} <span className="text-neutral-400">({t('rental:viewing.optional', 'optional')})</span></label>
-                                <PhoneInput
-                                    value={phone}
-                                    onChange={setPhone}
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-xs font-medium text-neutral-600 mb-1">{t('rental:viewing.message', 'Message')} <span className="text-neutral-400">({t('rental:viewing.optional', 'optional')})</span></label>
-                                <textarea
-                                    value={message}
-                                    onChange={(e) => setMessage(e.target.value)}
-                                    rows={3}
-                                    className="w-full px-3 py-2.5 text-sm border border-neutral-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
-                                    placeholder={t('rental:viewing.messagePlaceholder', 'Any questions or preferences...')}
-                                />
-                            </div>
-                        </div>
+                        <VisitorDetailsStep {...visitor} />
                     ) : (
                         /* Step 3: Confirmation */
                         <div className="space-y-4">
@@ -668,7 +610,7 @@ const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({ property, i
                         {step === 'details' && (
                             <button
                                 onClick={() => {
-                                    if (validateDetails()) setStep('confirm');
+                                    if (visitor.validate()) setStep('confirm');
                                 }}
                                 className={`px-6 py-2.5 text-sm font-semibold rounded-lg transition-all shadow-sm ${
                                     canProceedToConfirm

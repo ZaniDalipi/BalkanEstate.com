@@ -239,7 +239,8 @@
     "slotBooked": "Deja rezervat",
     "at": "la",
     "confirmNote": "Un email de confirmare va fi trimis la adresa ta.",
-    "submitting": "Se programează..."
+    "submitting": "Se programează...",
+    "seeMine": "Vizionările mele"
   },
   "status": {
     "markAsRented": "Marchează ca Închiriată",

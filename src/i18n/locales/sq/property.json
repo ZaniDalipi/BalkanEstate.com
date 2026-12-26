@@ -673,7 +673,20 @@
     "markCompleted": "Shëno si të Përfunduar",
     "updating": "Duke përditësuar...",
     "cancelViewing": "Anulo Vizitën",
-    "requested": "Kërkuar"
+    "requested": "Kërkuar",
+    "mine": {
+      "received": "Të marra",
+      "sent": "Të dërguara nga unë",
+      "title": "Vizitat e mia",
+      "subtitle": "Shtëpitë që ke kërkuar t’i vizitosh dhe përgjigjja e pronarit.",
+      "emptyTitle": "Nuk ke kërkuar ende asnjë vizitë",
+      "emptyText": "Hap një shtëpi që të pëlqen dhe zgjidh ditën dhe orën e vizitës.",
+      "browse": "Shfleto shtëpitë",
+      "loadFailed": "Vizitat e tua nuk u ngarkuan dot.",
+      "owner": "Pronari: {{name}}",
+      "waiting": "Në pritje të përgjigjes së pronarit",
+      "gone": "Kjo shtëpi nuk është më e listuar"
+    }
   },
   "floorPlan": {
     "viewer": {

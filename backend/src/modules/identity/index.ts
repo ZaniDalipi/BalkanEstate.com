@@ -7,6 +7,7 @@ export { forgetSecondFactor, removeSecondFactor } from './application/secondFact
 export { addToSignInHistory } from './application/signInHistory';
 export { deviceOf, endAllSessions, removeExpiredSessions, startSession } from './application/sessions';
 export { countAttempt, secondsToWait, takeAttempt } from './infrastructure/attempts';
+export { internationalPhone } from './domain/accountFields';
 export { needsSecondStep } from './domain/secondStepPolicy';
 export { rememberOAuthState, requireOAuthState } from './presentation/oauthState';
 export { openSession } from './presentation/openSession';

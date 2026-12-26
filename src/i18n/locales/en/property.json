@@ -680,7 +680,20 @@
     "markCompleted": "Mark Completed",
     "updating": "Updating...",
     "cancelViewing": "Cancel Viewing",
-    "requested": "Requested"
+    "requested": "Requested",
+    "mine": {
+      "received": "Received",
+      "sent": "Sent by me",
+      "title": "My viewings",
+      "subtitle": "The homes you asked to visit, and what the owner answered.",
+      "emptyTitle": "You have not asked for a viewing yet",
+      "emptyText": "Open a home you like and choose a day and time to visit it.",
+      "browse": "Browse homes",
+      "loadFailed": "Your viewings could not be loaded.",
+      "owner": "Owner: {{name}}",
+      "waiting": "Waiting for the owner’s answer",
+      "gone": "This home is no longer listed"
+    }
   },
   "floorPlan": {
     "viewer": {

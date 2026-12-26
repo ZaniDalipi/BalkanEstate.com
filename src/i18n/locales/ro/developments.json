@@ -1520,6 +1520,18 @@
     "unitAvailable": {
       "title": "Locuință nouă disponibilă în {{residence}}",
       "message": "Unitatea {{unit}} este acum disponibilă."
+    },
+    "viewingApproved": {
+      "title": "Vizionare aprobată",
+      "message": "Vizionarea pentru {{listing}} din {{date}}, ora {{time}}, este confirmată."
+    },
+    "viewingDeclined": {
+      "title": "Vizionare refuzată",
+      "message": "Cererea de vizionare pentru {{listing}} din {{date}}, ora {{time}}, a fost refuzată."
+    },
+    "viewingCancelled": {
+      "title": "Vizionare anulată",
+      "message": "Proprietarul a anulat vizionarea pentru {{listing}} din {{date}}, ora {{time}}."
     }
   },
   "builder": {

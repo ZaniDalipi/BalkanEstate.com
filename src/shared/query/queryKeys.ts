@@ -31,6 +31,16 @@ export const productKeys = {
 };
 
 // ============================================================================
+// Viewing Query Keys
+// Used by: the account's viewings
+// ============================================================================
+
+export const viewingKeys = {
+  all: ['viewings'] as const,
+  mine: () => [...viewingKeys.all, 'mine'] as const,
+};
+
+// ============================================================================
 // Room Styler Query Keys
 // Used by: RoomStylerModal usage meter, MyAccountPage AI usage meter
 // ============================================================================

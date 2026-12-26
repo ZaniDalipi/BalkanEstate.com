@@ -1509,6 +1509,18 @@
     "unitAvailable": {
       "title": "New home available at {{residence}}",
       "message": "Unit {{unit}} is now available."
+    },
+    "viewingApproved": {
+      "title": "Viewing approved",
+      "message": "Your viewing of {{listing}} on {{date}} at {{time}} is confirmed."
+    },
+    "viewingDeclined": {
+      "title": "Viewing declined",
+      "message": "Your request to view {{listing}} on {{date}} at {{time}} was declined."
+    },
+    "viewingCancelled": {
+      "title": "Viewing cancelled",
+      "message": "Your viewing of {{listing}} on {{date}} at {{time}} was cancelled by the owner."
     }
   },
   "builder": {

@@ -11,6 +11,9 @@ export const NOTICE_TEXT: Record<string, { title: string; message: string }> = {
   trialEnded: { title: '{{name}} is offline', message: 'The free trial of {{name}} has ended. Buy a Project Pass to put it back online.' },
   agencyGrace: { title: '{{name}}: renew your agency plan', message: 'Your agency subscription has ended. {{name}} stays public until {{date}}; renew to keep it online.' },
   agencyOffline: { title: '{{name}} is offline', message: 'Your agency subscription has ended, so {{name}} is offline. Renew to put it back online.' },
+  viewingApproved: { title: 'Viewing approved', message: 'Your viewing of {{listing}} on {{date}} at {{time}} is confirmed.' },
+  viewingDeclined: { title: 'Viewing declined', message: 'Your request to view {{listing}} on {{date}} at {{time}} was declined.' },
+  viewingCancelled: { title: 'Viewing cancelled', message: 'Your viewing of {{listing}} on {{date}} at {{time}} was cancelled by the owner.' },
   unitAvailable: { title: 'New home available at {{residence}}', message: 'Unit {{unit}} is now available.' },
 };
 

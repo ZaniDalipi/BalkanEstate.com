@@ -674,7 +674,20 @@
     "markCompleted": "Označi kao Završeno",
     "updating": "Ažuriranje...",
     "cancelViewing": "Otkaži Razgledavanje",
-    "requested": "Zatraženo"
+    "requested": "Zatraženo",
+    "mine": {
+      "received": "Primljeni",
+      "sent": "Moji zahtjevi",
+      "title": "Moja razgledavanja",
+      "subtitle": "Nekretnine koje želite razgledati i odgovor vlasnika.",
+      "emptyTitle": "Još niste zatražili razgledavanje",
+      "emptyText": "Otvorite nekretninu koja vam se sviđa i odaberite dan i vrijeme razgledavanja.",
+      "browse": "Pregledaj nekretnine",
+      "loadFailed": "Vaša razgledavanja nije moguće učitati.",
+      "owner": "Vlasnik: {{name}}",
+      "waiting": "Čeka se odgovor vlasnika",
+      "gone": "Ova nekretnina više nije u ponudi"
+    }
   },
   "floorPlan": {
     "viewer": {

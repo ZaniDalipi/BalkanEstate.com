@@ -8,6 +8,7 @@ import {
   getCachedDefaultPhoneCode,
 } from '@/constants/phoneCountryCodes';
 
+import { exceededPhoneLimit } from '@/constants/phoneLengths';
 import { useTranslation } from 'react-i18next';
 interface PhoneInputProps {
   value: string; // E.164 full phone, e.g. "+38971234567" or ""
@@ -97,9 +98,10 @@ export function buildFullPhone(countryCode: string, localDigits: string): string
 export function validateFullPhone(
   fullPhone: string,
   required = true,
-  t?: (key: string, fallback: string) => string
+  t?: (key: string, fallback: string, options?: Record<string, string>) => string
 ): string | null {
-  const tr = t ?? ((_key: string, fallback: string) => fallback);
+  const tr = t ?? ((_key: string, fallback: string, options: Record<string, string> = {}) =>
+    fallback.replace(/{{(\w+)}}/g, (_, name: string) => options[name] ?? ''));
 
   if (!fullPhone || !fullPhone.replace(/\D/g, '')) {
     return required
@@ -107,10 +109,20 @@ export function validateFullPhone(
       : null;
   }
 
-  const { localDigits } = parsePhoneValue(fullPhone);
+  const { countryCode, localDigits } = parsePhoneValue(fullPhone);
 
   if (!/^\d+$/.test(localDigits)) {
     return tr('auth:validation.phone.digitsOnly', 'Phone number must contain only digits');
+  }
+
+  // The same limit per country as registration has.
+  const max = exceededPhoneLimit(countryCode, localDigits);
+  if (max !== null) {
+    return tr(
+      'auth:validation.phone.tooLong',
+      'This number has too many digits. Numbers with {{code}} have at most {{max}}.',
+      { code: countryCode, max: String(max) }
+    );
   }
 
   if (localDigits.length < 6 || localDigits.length > 12) {
