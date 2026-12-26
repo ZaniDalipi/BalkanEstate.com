@@ -8,19 +8,16 @@
  * carries no state and must land on the same page.
  */
 
-import React, { lazy, useEffect, useLayoutEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
 import { useAppContext } from '@/context/AppContext';
-import { UserRole, type Agency, type Property } from '@/types';
+import { UserRole } from '@/types';
+import { DetailPageSkeleton } from '@/src/shared/components/ui/DetailPageSkeleton';
 import { isLanguageSupported, type LanguageCode } from '@/src/i18n';
 import { activateLanguage, detectPreferredLanguage } from '@/src/utils/languageRouting';
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
-import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 import { tokenService } from '@/src/shared/api/tokenService';
-import { API_CONFIG } from '@/src/shared/constants/app.constants';
 import { getProperty, propertyKeys } from '@/src/features/properties/api';
 import { routeImporters } from '@/src/app/navigation/routePreload';
 import { lazyWithRetry } from './lazyWithRetry';
@@ -29,26 +26,14 @@ import { paths } from './paths';
 import { useOpenSidebar } from './layoutContext';
 import { readLastPage } from './lastPage';
 import { EditListingRoute } from './EditListingRoute';
+import { NotFoundPage, RouteLoadError } from './RouteLoadError';
+import { useRouteState } from './useRouteState';
 import { RememberLastPage } from './RememberLastPage';
 import { signedInLandingPage } from '@/src/shared/auth/authReturn';
 
 const PropertyDetailsPage = lazyWithRetry(routeImporters.propertyDetails);
-const AgencyDetailPage = lazyWithRetry(routeImporters.agencyDetail);
 const SellerDashboard = lazy(() => import('@/src/features/seller/components/SellerDashboard'));
 const SearchPage = lazy(() => import('@/src/features/search/components').then(m => ({ default: m.SearchPage })));
-const NotFoundPage = lazy(() => import('@/src/components/ui/not-found-2').then(m => ({ default: m.NotFound })));
-
-/** Navigation state a page may be handed by the link that opened it. */
-export interface RouteState {
-  property?: Property;
-  agency?: Agency;
-  importDraft?: import('@/types').ImportDraftToPublish;
-}
-
-export function useRouteState(): RouteState {
-  const { state } = useLocation();
-  return (state && typeof state === 'object' ? state : {}) as RouteState;
-}
 
 /** Redirect to an app path in the current language, keeping the query string. */
 export const Redirect: React.FC<{ to: string; keepQuery?: boolean }> = ({ to, keepQuery = true }) => {
@@ -89,8 +74,6 @@ export const LanguageGate: React.FC = () => {
   );
 };
 
-const PageLoader: React.FC = () => <RouteLoader />;
-
 /** `/property/:propertyId` — the listing a card passed along, or fetched. */
 export const PropertyRoute: React.FC = () => {
   const { propertyId = '' } = useParams();
@@ -116,11 +99,13 @@ export const PropertyRoute: React.FC = () => {
       return <RouteLoadError onRetry={() => refetch()} retrying={isFetching} />;
     }
     if (isError || (!isLoading && !usePassed)) return <NotFoundPage />;
-    return <PageLoader />;
+    return <DetailPageSkeleton />;
   }
   return (
     <QueryErrorBoundary>
-      <PropertyDetailsPage property={property} />
+      <Suspense fallback={<DetailPageSkeleton />}>
+        <PropertyDetailsPage property={property} />
+      </Suspense>
     </QueryErrorBoundary>
   );
 };
@@ -130,35 +115,6 @@ function isMissing(error: unknown): boolean {
   const status = (error as { statusCode?: number } | null)?.statusCode;
   return status === 404 || status === 400 || status === 410;
 }
-
-/** A detail page that could not be loaded for a reason other than "not found". */
-const RouteLoadError: React.FC<{ onRetry: () => void; retrying?: boolean }> = ({ onRetry, retrying }) => {
-  const { t } = useTranslation('common');
-  return (
-    <div role="alert" className="flex min-h-[60vh] items-center justify-center px-4">
-      {/* A transient failure must never be indexed as the page's content. */}
-      <Helmet>
-        <meta name="robots" content="noindex" />
-      </Helmet>
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold text-neutral-900">
-          {t('loadError.title', 'This page could not be loaded')}
-        </h1>
-        <p className="mt-2 text-neutral-600">
-          {t('loadError.description', 'Check your connection and try again. If it keeps happening, our servers may be busy.')}
-        </p>
-        <button
-          type="button"
-          onClick={onRetry}
-          disabled={retrying}
-          className="mt-5 rounded-lg bg-primary px-6 py-2 font-medium text-white hover:bg-primary-dark disabled:opacity-60"
-        >
-          {retrying ? t('loadError.retrying', 'Retrying…') : t('loadError.retry', 'Try again')}
-        </button>
-      </div>
-    </div>
-  );
-};
 
 /** `/create-listing`, `/create-rental`, `/edit-listing/:propertyId`. */
 export const ListingEditorRoute: React.FC<{ kind: 'sale' | 'rent' | 'edit' }> = ({ kind }) => {
@@ -171,65 +127,6 @@ export const ListingEditorRoute: React.FC<{ kind: 'sale' | 'rent' | 'edit' }> = 
       initialListingType={kind}
       importDraft={importDraft ?? null}
     />
-  );
-};
-
-/**
- * The agency's slug from the URL — `country/name`, or an id. Old links joined
- * the two with a comma (`serbia,belgrade-homes`).
- */
-function normalizeAgencySlug(slug: string): string {
-  return slug.replace(',', '/').replace(/\/+$/, '');
-}
-
-/** null: the API says there is no such agency. Throws on network/server errors. */
-async function fetchAgency(slug: string): Promise<Agency | null> {
-  // The token lets the backend recognise the owner (and add them as a member).
-  const token = tokenService.getAccessToken();
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const path = slug.split('/').map(encodeURIComponent).join('/');
-  const response = await fetch(`${API_CONFIG.BASE_URL}/agencies/${path}`, { headers });
-  if (response.status === 404 || response.status === 400) return null;
-  const contentType = response.headers.get('content-type');
-  if (!response.ok || !contentType?.includes('application/json')) {
-    throw new Error(`Agency request failed (${response.status})`);
-  }
-  const data = await response.json();
-  return (data.agency as Agency) ?? null;
-}
-
-/** `/agencies/:country/:name` (or `/agencies/:id`) */
-export const AgencyRoute: React.FC = () => {
-  const slug = normalizeAgencySlug(useParams()['*'] ?? '');
-  const passed = useRouteState().agency;
-  const [agency, setAgency] = useState<Agency | null | undefined | 'error'>(passed ?? undefined);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    if (passed) {
-      setAgency(passed);
-      return;
-    }
-    let cancelled = false;
-    setAgency(undefined);
-    fetchAgency(slug)
-      .then(
-        (result) => { if (!cancelled) setAgency(result); },
-        () => { if (!cancelled) setAgency('error'); },
-      );
-    return () => {
-      cancelled = true;
-    };
-  }, [slug, passed, attempt]);
-
-  if (agency === undefined) return <PageLoader />;
-  if (agency === 'error') return <RouteLoadError onRetry={() => setAttempt((n) => n + 1)} />;
-  if (agency === null) return <NotFoundPage />;
-  return (
-    <QueryErrorBoundary>
-      <AgencyDetailPage agency={agency} />
-    </QueryErrorBoundary>
   );
 };
 

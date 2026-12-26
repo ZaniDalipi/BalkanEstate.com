@@ -628,18 +628,8 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         navigate(paths.agent(agentIdentifier));
     };
 
-    const handleAgencyClick = async () => {
-        if (!agent.agencyId) return;
-
-        try {
-            const response = await fetch(`${API_URL}/agencies/${agent.agencyId}`);
-            if (response.ok) {
-                const data = await response.json();
-                navigate(paths.agencyOf(data.agency), { state: { agency: data.agency } });
-            }
-        } catch (error) {
-            // Error removed
-        }
+    const handleAgencyClick = () => {
+        if (agent.agencyId) navigate(paths.agency(agent.agencyId), { direction: 'up' });
     };
 
     // Handle opening edit modal

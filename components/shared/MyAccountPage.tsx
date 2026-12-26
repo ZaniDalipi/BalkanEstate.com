@@ -1017,18 +1017,8 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
         }
     };
 
-    const handleAgencyClick = async () => {
-        if (formData?.agencyId) {
-            try {
-                const response = await fetch(`${API_URL}/agencies/${formData.agencyId}`, { credentials: 'include' });
-                if (response.ok) {
-                    const data = await response.json();
-                    navigate(paths.agencyOf(data.agency), { state: { agency: data.agency } });
-                }
-            } catch (error) {
-                // Failed to fetch agency details
-            }
-        }
+    const handleAgencyClick = () => {
+        if (formData?.agencyId) navigate(paths.agency(formData.agencyId), { direction: 'up' });
     };
 
     useEffect(() => {
@@ -2279,19 +2269,9 @@ const MyAccountPage: React.FC = () => {
         navigate(paths.search());
     };
 
-    const handleAgencyClick = async () => {
-        if (state.currentUser?.agencyId) {
-            try {
-                // Fetch the agency details
-                const response = await fetch(`${API_URL}/agencies/${state.currentUser.agencyId}`, { credentials: 'include' });
-                if (response.ok) {
-                    const data = await response.json();
-                    navigate(paths.agencyOf(data.agency), { state: { agency: data.agency } });
-                }
-            } catch (error) {
-                // Silent error handling
-            }
-        }
+    // Opens at once; the page shows its placeholders while it loads
+    const handleAgencyClick = () => {
+        if (state.currentUser?.agencyId) navigate(paths.agency(state.currentUser.agencyId), { direction: 'up' });
     };
 
     const roleDisplayMap: Record<UserRole, string> = {

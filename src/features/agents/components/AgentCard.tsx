@@ -7,8 +7,6 @@ import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import { ChevronRightIcon } from '@/constants';
 import { useAppContext } from '@/context/AppContext';
 import { formatPrice } from '@/utils/currency';
-import { slugify } from '@/utils/slug';
-import { API_URL } from '@/src/shared/api/config';
 import { cn } from '@/lib/utils';
 import { calcScore, getAchievementBadge, MAX_SCORE } from '../utils/agentScoring';
 import { navigate } from '@/src/app/router/navigation';
@@ -118,25 +116,11 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
     navigate(paths.agent(agentIdentifier), { direction: 'up' });
   };
 
-  const handleAgencyClick = async (e: React.MouseEvent) => {
+  const handleAgencyClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-
-    if (!agent.agencyName || agent.agencyName === 'Independent Agent') {
-      return;
-    }
-
-    const agencyIdentifier = agent.agencyId || slugify(agent.agencyName);
-
-    try {
-      const response = await fetch(`${API_URL}/agencies/${agencyIdentifier}`);
-
-      if (response.ok) {
-        const data = await response.json();
-        navigate(paths.agencyOf(data.agency), { state: { agency: data.agency }, direction: 'up' });
-      }
-    } catch (error) {
-      // Error removed
-    }
+    if (!agent.agencyName || agent.agencyName === 'Independent Agent') return;
+    // Without a known agency, the list of agencies is the next best thing
+    navigate(agent.agencyId ? paths.agency(agent.agencyId) : paths.agencies(), { direction: 'up' });
   };
 
   return (
