@@ -35,7 +35,7 @@ export const getConversations = async (
     const conversations = await Conversation.find({
       $or: [{ buyerId: String((req.user as IUser)._id) }, { sellerId: String((req.user as IUser)._id) }],
     })
-      .populate('propertyId', 'title imageUrl images price city country address propertyType sellerId')
+      .populate('propertyId', 'title imageUrl images price isNegotiable city country address propertyType sellerId')
       .populate('buyerId', 'name email phone avatarUrl avatarOptions gender')
       .populate('sellerId', 'name email phone avatarUrl avatarOptions gender role agencyName')
       .sort({ lastMessageAt: -1 });
@@ -81,7 +81,7 @@ export const getConversation = async (
     if (!id) return;
 
     const conversation = await Conversation.findById(id)
-      .populate('propertyId', 'title imageUrl images price city country address propertyType sellerId')
+      .populate('propertyId', 'title imageUrl images price isNegotiable city country address propertyType sellerId')
       .populate('buyerId', 'name email phone avatarUrl avatarOptions gender')
       .populate('sellerId', 'name email phone avatarUrl avatarOptions gender role agencyName');
 
@@ -182,7 +182,7 @@ export const createConversation = async (
         buyerId,
         sellerId: property.sellerId,
       })
-        .populate('propertyId', 'title imageUrl images price city country address propertyType sellerId')
+        .populate('propertyId', 'title imageUrl images price isNegotiable city country address propertyType sellerId')
         .populate('buyerId', 'name email phone avatarUrl avatarOptions gender')
         .populate('sellerId', 'name email phone avatarUrl avatarOptions gender role agencyName');
 
@@ -197,7 +197,7 @@ export const createConversation = async (
         await property.save();
         await incrementInquiryCount(String(property.sellerId));
 
-        await conversation.populate('propertyId', 'title images price city country address propertyType sellerId');
+        await conversation.populate('propertyId', 'title images price isNegotiable city country address propertyType sellerId');
         await conversation.populate('buyerId', 'name email phone avatarUrl avatarOptions gender');
         await conversation.populate('sellerId', 'name email phone avatarUrl avatarOptions gender role agencyName');
       }
