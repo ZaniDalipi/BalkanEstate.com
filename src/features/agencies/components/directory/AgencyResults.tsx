@@ -24,7 +24,7 @@ const AgencyResults: React.FC<AgencyResultsProps> = ({ found, searching, mine, o
   }
   return (
     <div className="space-y-6 sm:space-y-8">
-      <AgencyScoringPanel defaultCollapsed={false} />
+      <AgencyScoringPanel />
       <AgencyGrid agencies={agencies} total={total} />
       {found.isLoadingMore && <AgencyCardsSkeleton count={3} />}
       {found.isError && !found.isLoadingMore && (

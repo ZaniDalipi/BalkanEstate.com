@@ -203,7 +203,9 @@
       "pdf": "Download PDF",
       "recalculate": "Recalculate",
       "saved": "Saved to your account.",
-      "signInToSave": "Sign in to keep this valuation in your account and get notified when it changes."
+      "signInToSave": "Sign in to keep this valuation in your account and get notified when it changes.",
+      "pdfHint": "Download PDF opens the print window, where you can save the report as a PDF or print it.",
+      "pdfError": "This browser cannot save a PDF. Open this page in Safari or Chrome and try again."
     },
     "admin": {
       "acceptance": "Acceptance rate",
@@ -688,6 +690,19 @@
       "next": "Continue",
       "progress": "Valuation steps",
       "submit": "See my estimate"
+    },
+    "report": {
+      "title": "Property valuation report",
+      "reference": "Reference",
+      "property": "The property",
+      "address": "Address",
+      "precision": "Location precision",
+      "source": "Source",
+      "price": "Price",
+      "area": "Area",
+      "perSqm": "Price per m²",
+      "distance": "Distance",
+      "date": "Date"
     }
   }
 }

@@ -51,7 +51,7 @@ export const paths = {
   createRental: () => '/create-rental',
   editListing: (propertyId: string) => `/edit-listing/${seg(propertyId)}`,
 
-  agents: () => '/agents',
+  agents: (query?: QueryInit) => withQuery('/agents', query),
   agent: (agentId: string) => `/agents/${seg(agentId)}`,
   agencies: () => '/agencies',
   /**

@@ -4,4 +4,5 @@ export { valuationV2Router, sellerRequestRouter, referralRouter, valuationAdminR
 export { runValuation } from './domain/valuationEngine';
 export { runBacktest } from './application/backtestService';
 export { ESTIMATE_FIELDS, type EstimateInput } from './domain/estimateInput';
-export { placeSpellings } from './domain/places';
+export { haversineMetres, placeSpellings, resolveCity, resolveCountryCode } from './domain/places';
+export { boundingBox } from './infrastructure/evidenceRepository';

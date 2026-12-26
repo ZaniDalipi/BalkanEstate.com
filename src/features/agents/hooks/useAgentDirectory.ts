@@ -23,6 +23,8 @@ export function useAgentDirectory(search: AgentSearch) {
   return {
     agents: query.data?.pages.flatMap((page) => page.agents) ?? [],
     total: query.data?.pages.at(-1)?.pagination.total ?? 0,
+    /** How far around the place these agents were found; for a search near one. */
+    radiusKm: query.data?.pages.at(-1)?.near?.radiusKm,
     /** Nothing to show for this search yet. */
     isLoading: query.isLoading || query.isPlaceholderData || refreshing,
     isLoadingMore: query.isFetchingNextPage,

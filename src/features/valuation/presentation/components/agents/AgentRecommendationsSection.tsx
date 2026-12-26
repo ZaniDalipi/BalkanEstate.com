@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useAppContext } from '@/context/AppContext';
+import { agentsNearQuery } from '@/src/features/agents/domain/agentPlace';
+import { valuedPlace } from '../../../domain/valuationAnswers';
 import type { ValuationV2 } from '../../../domain/valuationV2Types';
 import { useAgentRecommendations, useValuationAlert } from '../../hooks/useValuationV2';
 import { useValuationAnalytics } from '../../hooks/useValuationAnalytics';
@@ -74,7 +76,7 @@ export const AgentRecommendationsSection: React.FC<Props> = ({ valuation: v, con
               {t('v2.agents.cta', 'Request a free consultation')}{chosen.length > 0 ? ` (${chosen.length})` : ''}
             </button>
           )}
-          <button type="button" className={GLASS_BUTTON} onClick={() => navigate(paths.agents())}>{t('v2.agents.explore', 'Explore local agents')}</button>
+          <button type="button" className={GLASS_BUTTON} onClick={() => navigate(paths.agents(agentsNearQuery(valuedPlace(v))))}>{t('v2.agents.explore', 'Explore local agents')}</button>
         </div>
       )}
       {open && (

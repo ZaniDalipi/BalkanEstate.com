@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   MagnifyingGlassIcon
 } from '@/constants';
-import HeroFigure from './HeroFigure';
+import HeroStat from './HeroStat';
 
 interface AgenciesHeroBannerProps {
   searchQuery: string;
@@ -54,32 +54,9 @@ const AgenciesHeroBanner: React.FC<AgenciesHeroBannerProps> = ({
 
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
-            <div className="relative group">
-              <div className="relative bg-blue-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-blue-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgencies} /></div>
-                <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
-                  {t('agencies.professionalAgencies')}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative group">
-              <div className="relative bg-emerald-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-emerald-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgents} /></div>
-                <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
-                  {t('agencies.expertAgents')}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative group">
-              <div className="relative bg-violet-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-violet-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalProperties} /></div>
-                <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
-                  {t('agencies.listedProperties')}
-                </div>
-              </div>
-            </div>
+            <HeroStat tone="blue" value={totalAgencies} label={t('agencies.professionalAgencies')} />
+            <HeroStat tone="emerald" value={totalAgents} label={t('agencies.expertAgents')} />
+            <HeroStat tone="violet" value={totalProperties} label={t('agencies.listedProperties')} />
           </div>
 
           {/* Search box - Glass morphism */}

@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { parseAsArrayOf, parseAsBoolean, parseAsNumberLiteral, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { createParser, parseAsArrayOf, parseAsBoolean, parseAsNumberLiteral, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
 import {
   AGENT_EXPERIENCE,
   AGENT_PRICES,
@@ -10,6 +10,7 @@ import {
   type AgentSearch,
   type AgentSearchChange,
 } from '../domain/agentSearch';
+import { readPoint, writePoint } from '../domain/agentPlace';
 
 const PARSERS = {
   q: parseAsString.withDefault(''),
@@ -20,6 +21,10 @@ const PARSERS = {
   price: parseAsStringLiteral(AGENT_PRICES),
   licensed: parseAsBoolean.withDefault(false),
   sort: parseAsStringLiteral(AGENT_SORTS).withDefault('rating'),
+  near: createParser({ parse: readPoint, serialize: writePoint, eq: (a, b) => writePoint(a) === writePoint(b) }),
+  city: parseAsString.withDefault(''),
+  area: parseAsString.withDefault(''),
+  country: parseAsString.withDefault(''),
 };
 
 /** The agent directory's search, held by the link alone. A choice is a step Back can undo. */

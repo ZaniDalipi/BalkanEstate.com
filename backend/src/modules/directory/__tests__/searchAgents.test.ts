@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import request from 'supertest';
 import '../../../__tests__/setup';
 import Agent from '../../../models/Agent';
+import Property from '../../../models/Property';
 import User from '../../../models/User';
 import agentRoutes from '../../../routes/agentRoutes';
 
@@ -18,6 +19,7 @@ async function agent(name: string, fields: Record<string, unknown> = {}, person:
     userId, agentId: `AGT-${made}`, agencyName: 'Independent', isActive: true, licenseVerified: false, rating: 0, score: 0,
     totalSales: 0, totalSalesValue: 0, activeListings: 0, specializations: [], languages: [], serviceAreas: [], testimonials: [], ...fields,
   } as never);
+  return userId;
 }
 
 const ask = async (query: Record<string, string> = {}) => {
@@ -95,5 +97,61 @@ describe('GET /api/agents', () => {
     await agent('B', { activeListings: 3 });
     await agent('C', { activeListings: 9, isActive: false });
     expect((await request(app).get('/api/agents/totals')).body).toEqual({ agents: 2, activeListings: 7 });
+  });
+
+  describe('near a place', () => {
+    const CENTAR = { near: '41.99,21.43', city: 'Skopje', area: 'Centar', country: 'MK', sort: 'nearest' };
+    const listing = (sellerId: mongoose.Types.ObjectId, lat: number, lng: number, fields: Record<string, unknown> = {}) =>
+      Property.collection.insertOne({ sellerId, lat, lng, status: 'active', createdAsRole: 'agent', ...fields } as never);
+    const nearby = async (query: Record<string, string>) =>
+      (await request(app).get('/api/agents').query(query)).body as { near?: { radiusKm: number }; pagination: { total: number } };
+
+    it('lists only agents tied to it, nearest first', async () => {
+      await agent('Serves the city', { score: 99, serviceAreas: ['Shkup'] });
+      await agent('Office a street away', { lat: 41.991, lng: 21.431 });
+      await agent('Serves the neighbourhood', { serviceAreas: ['Скопје', 'Centar'] });
+      await listing(await agent('Sells two km away'), 42.008, 21.43);
+      await agent('Lives in the city', { score: 50 }, { city: 'Skopje' });
+      await agent('In Zagreb', { score: 100, lat: 45.81, lng: 15.98, serviceAreas: ['Zagreb', 'Centar'] });
+      await agent('No location at all', { score: 100 });
+      expect((await ask(CENTAR)).names).toEqual(['Office a street away', 'Serves the neighbourhood', 'Sells two km away']);
+      expect((await nearby(CENTAR)).near).toEqual({ radiusKm: 5 });
+    });
+
+    it('widens the search only as far as it needs to', async () => {
+      await agent('Close', { lat: 41.991, lng: 21.431 });
+      await agent('In the city', { serviceAreas: ['Skopje'] });
+      await agent('In Tetovo', { lat: 42.0097, lng: 20.9714 });
+      expect((await ask(CENTAR)).names).toEqual(['Close', 'In the city', 'In Tetovo']);
+      expect((await nearby(CENTAR)).near).toEqual({ radiusKm: 50 });
+      expect((await nearby({ ...CENTAR, search: 'close' })).near).toEqual({ radiusKm: 5 });
+    });
+
+    it('takes a city without a map position, and never part of another name', async () => {
+      await agent('Bar', { serviceAreas: ['Bar, Montenegro'] });
+      await agent('Barajevo', { serviceAreas: ['Barajevo'] });
+      expect((await ask({ city: 'Bar', country: 'ME', sort: 'nearest' })).names).toEqual(['Bar']);
+      expect((await ask({ city: 'Bar', sort: 'rating' })).names).toEqual(['Bar']);
+    });
+
+    it('ignores listings that are gone or not sold as an agent', async () => {
+      const seller = await agent('Was here');
+      await listing(seller, 41.99, 21.43, { status: 'sold' });
+      await listing(seller, 41.99, 21.43, { createdAsRole: 'private_seller' });
+      expect(await ask(CENTAR)).toEqual({ names: [], total: 0 });
+    });
+
+    it('keeps the filters, the other orders and the pages', async () => {
+      for (let i = 0; i < 5; i += 1) await agent(`Agent ${i}`, { lat: 41.99 + i / 1000, lng: 21.43, rating: i, licenseVerified: i > 0 });
+      expect((await ask({ ...CENTAR, licensed: 'true' })).names).toEqual(['Agent 1', 'Agent 2', 'Agent 3', 'Agent 4']);
+      expect((await ask({ ...CENTAR, sort: 'rating' })).names[0]).toBe('Agent 4');
+      expect(await ask({ ...CENTAR, page: '2', limit: '3' })).toEqual({ names: ['Agent 3', 'Agent 4'], total: 5 });
+    });
+
+    it.each(['near=x', 'near=1', 'near=91,0', 'near=,', 'near[$ne]=1', 'city[$ne]=1', 'city=%20'])('lists everyone for a place that is none: %s', async (query) => {
+      await agent('Ana');
+      const { body, status } = await request(app).get(`/api/agents?sort=nearest&${query}`);
+      expect([status, body.pagination.total, body.near]).toEqual([200, 1, undefined]);
+    });
   });
 });

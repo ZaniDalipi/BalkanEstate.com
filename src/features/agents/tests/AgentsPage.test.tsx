@@ -39,7 +39,8 @@ function answer(input: string) {
   const page = Number(url.searchParams.get('page'));
   const limit = Number(url.searchParams.get('limit'));
   const agents = Array.from({ length: Math.max(0, Math.min(limit, total - (page - 1) * limit)) }, (_, i) => agent((page - 1) * limit + i));
-  return json({ agents, pagination: { page, limit, total, pages: Math.ceil(total / limit) } });
+  const near = url.searchParams.has('city') ? { near: { radiusKm: 5 } } : {};
+  return json({ agents, pagination: { page, limit, total, pages: Math.ceil(total / limit) }, ...near });
 }
 
 beforeEach(() => {
@@ -112,6 +113,26 @@ describe('agents page', () => {
     open('/agents?q=nobody&licensed=true');
     await screen.findByText('agents:results.noAgentsFound');
     fireEvent.click(screen.getByText('agents:filters.clearAllFilters'));
+    await screen.findByText('Agent 0');
+    expect(link()).toEqual({});
+  });
+
+  it('lists the agents near a place, and leads back to all of them', async () => {
+    open('/agents?near=42.00,21.43&city=Skopje&area=Centar&country=MK&sort=nearest');
+    expect(screen.getByTestId('near-count-skeleton')).toBeInTheDocument();
+    await screen.findByText('Agent 0');
+    expect(lastAsked()).toEqual({ near: '42.00,21.43', city: 'Skopje', area: 'Centar', country: 'MK', sort: 'nearest', page: '1', limit: '9' });
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('near.title');
+    expect(screen.getByText('near.found')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('near.showAll'));
+    await waitFor(() => expect(link()).toEqual({}));
+    await waitFor(() => expect(lastAsked()).toEqual({ sort: 'rating', page: '1', limit: '9' }));
+  });
+
+  it('offers all agents when none are near the place', async () => {
+    open('/agents?city=Skopje&q=nobody');
+    await screen.findByText('agents:near.none');
+    fireEvent.click(screen.getByText('agents:near.showAll'));
     await screen.findByText('Agent 0');
     expect(link()).toEqual({});
   });

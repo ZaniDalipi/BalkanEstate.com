@@ -83,7 +83,8 @@
     "myAgentProfile": "Profilul meu de agent",
     "licensedFirst": "Mai întâi cei licențiați",
     "licensedOnly": "Doar agenți licențiați",
-    "verified": "Verificați"
+    "verified": "Verificați",
+    "nearest": "Cei mai apropiați primii"
   },
   "results": {
     "title": "Agenți imobiliari în Balcani",
@@ -1155,5 +1156,13 @@
     "agentProfileHeader": {
       "viewProfile": "Vezi profilul"
     }
+  },
+  "near": {
+    "title": "Agenți în apropiere: {{place}}",
+    "titleNoName": "Agenți în apropierea proprietății dvs.",
+    "found": "Găsiți pe o rază de {{km}} km: {{total}}",
+    "showAll": "Arată toți agenții",
+    "none": "Încă nu există agenți în apropierea acestui loc",
+    "noneHelp": "Puteți contacta în continuare agenți din alte locuri."
   }
 }

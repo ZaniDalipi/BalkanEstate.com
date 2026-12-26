@@ -1,14 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  SoftIcon
-} from '@/src/shared/illustrations';
-import type { SoftIconName } from '@/src/shared/illustrations';
-import {
   MagnifyingGlassIcon
 } from '@/constants';
 
-import HeroFigure from './HeroFigure';
+import HeroSearchTabs, { type HeroSearchTab } from './HeroSearchTabs';
+import HeroStat from './HeroStat';
 import { AGENT_QUICK_SEARCHES, type AgentQuickSearch, type AgentSearchField as SearchTab } from '@/src/features/agents/domain/agentSearch';
 
 interface AgentsHeroBannerProps {
@@ -39,11 +36,11 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
 }) => {
   const { t } = useTranslation(['agents']);
 
-  const searchTabs = [
-    { id: 'all' as SearchTab, label: t('search.tabs.all'), icon: 'search' as SoftIconName },
-    { id: 'name' as SearchTab, label: t('search.tabs.name'), icon: 'users' as SoftIconName },
-    { id: 'location' as SearchTab, label: t('search.tabs.location'), icon: 'pin' as SoftIconName },
-    { id: 'specialization' as SearchTab, label: t('search.tabs.specialization'), icon: 'star' as SoftIconName },
+  const searchTabs: HeroSearchTab<SearchTab>[] = [
+    { id: 'all', label: t('search.tabs.all'), icon: 'search' },
+    { id: 'name', label: t('search.tabs.name'), icon: 'users' },
+    { id: 'location', label: t('search.tabs.location'), icon: 'pin' },
+    { id: 'specialization', label: t('search.tabs.specialization'), icon: 'star' },
   ];
 
   const getPlaceholder = () => {
@@ -82,32 +79,9 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
 
           {/* Stats row - Glass morphism cards */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-3xl mx-auto mb-8 sm:mb-10">
-            <div className="relative group">
-              <div className="relative bg-emerald-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-emerald-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgents} /></div>
-                <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
-                  {t('stats.verifiedAgents')}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative group">
-              <div className="relative bg-blue-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-blue-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalAgencies} /></div>
-                <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
-                  {t('stats.professionalAgencies')}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative group">
-              <div className="relative bg-violet-500/25 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 text-center hover:bg-violet-500/35 transition-all">
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"><HeroFigure value={totalProperties} /></div>
-                <div className="text-[10px] sm:text-xs lg:text-sm text-white/60 font-medium uppercase tracking-wide">
-                  {t('agencies.listedProperties')}
-                </div>
-              </div>
-            </div>
+            <HeroStat tone="emerald" value={totalAgents} label={t('stats.verifiedAgents')} />
+            <HeroStat tone="blue" value={totalAgencies} label={t('stats.professionalAgencies')} />
+            <HeroStat tone="violet" value={totalProperties} label={t('agencies.listedProperties')} />
           </div>
 
           {/* Search box - Glass morphism */}
@@ -122,26 +96,7 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
                 </p>
               </div>
 
-              {/* Search tabs */}
-              <div className="flex justify-center gap-1.5 sm:gap-2 mb-4 overflow-x-auto pb-2 scrollbar-hide">
-                {searchTabs.map((tab) => {
-                  return (
-                    <button
-                      key={tab.id}
-                      aria-pressed={searchTab === tab.id}
-                      onClick={() => onSearchTabChange(tab.id)}
-                      className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
-                        searchTab === tab.id
-                          ? 'bg-white text-primary shadow-lg'
-                          : 'bg-white/10 text-white/70 hover:bg-white/20 hover:text-white'
-                      }`}
-                    >
-                      <SoftIcon name={tab.icon} className="w-4 h-4 sm:w-5 sm:h-5" />
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              <HeroSearchTabs tabs={searchTabs} active={searchTab} onChange={onSearchTabChange} label={t('search.title')} />
 
               {/* Search input */}
               <div className="relative mb-4">
@@ -218,13 +173,6 @@ const AgentsHeroBanner: React.FC<AgentsHeroBannerProps> = ({
         @keyframes float {
           0%, 100% { transform: translateY(0px) rotate(0deg); }
           50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
         }
       `}</style>
     </div>

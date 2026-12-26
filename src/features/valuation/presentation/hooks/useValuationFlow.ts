@@ -1,8 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { deleteValuationV2 } from '../../data/valuationV2Api';
 import { forgetOwnerToken } from '../../data/ownerTokens';
+import { reportFileName } from '../../domain/valuationAnswers';
+import { printAs } from '../printAs';
 import { toRequestBody, type WizardDraft } from '../../domain/wizard';
 import type { ValuationV2 } from '../../domain/valuationV2Types';
 import { useCreateValuationV2, useRecalculateValuationV2, useValuationV2 } from './useValuationV2';
@@ -12,6 +15,7 @@ const show = (id: string | null) => navigate(id ? `${paths.valuation()}?id=${enc
 
 /** The V2 flow: which valuation is shown (from the URL), and the actions on it. */
 export function useValuationFlow(language: string) {
+  const { t } = useTranslation('valuation');
   const [params] = useSearchParams();
   const id = params.get('id');
   const query = useValuationV2(id);
@@ -47,6 +51,10 @@ export function useValuationFlow(language: string) {
       if (!id) return;
       try { await deleteValuationV2(id); } finally { forgetOwnerToken(id); show(null); }
     },
-    print: () => { track('valuation_report_downloaded', {}); window.print(); },
+    print: () => {
+      if (!query.data || !printAs(reportFileName(t('v2.report.title', 'Property valuation report'), query.data))) return false;
+      track('valuation_report_downloaded', {});
+      return true;
+    },
   };
 }

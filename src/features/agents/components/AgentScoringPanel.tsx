@@ -7,7 +7,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import type { SoftIconName } from '@/src/shared/illustrations';
 
 interface AgentScoringPanelProps {
-  /** Start collapsed (overrides the default responsive behaviour) */
+  /** Folded up until the visitor opens it, unless told otherwise. */
   defaultCollapsed?: boolean;
   className?: string;
 }
@@ -74,7 +74,7 @@ const MetricCard: React.FC<MetricCardProps> = ({
 };
 
 const AgentScoringPanel: React.FC<AgentScoringPanelProps> = ({
-  defaultCollapsed = false,
+  defaultCollapsed = true,
   className,
 }) => {
   const { t } = useTranslation(['agents', 'common']);
@@ -123,7 +123,7 @@ const AgentScoringPanel: React.FC<AgentScoringPanelProps> = ({
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <SoftIcon name="chart" className="w-6 h-6 flex-shrink-0" />
-          <span className="text-sm font-bold text-gray-900 truncate">
+          <span className="min-w-0 text-sm font-bold leading-snug text-gray-900">
             {t('agents:scoring.panelTitle', 'How the ranking score works')}
           </span>
           <span className="hidden sm:inline-flex items-center text-xs text-gray-400 bg-gray-100 rounded-full px-2.5 py-0.5 whitespace-nowrap flex-shrink-0">
