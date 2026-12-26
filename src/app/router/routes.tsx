@@ -25,9 +25,9 @@ import { paths, type BusinessDirectoryTab } from './paths';
 import { registerRouter } from './navigation';
 import RouteErrorPage from './RouteErrorPage';
 import { businessIdFromSlug } from '@/utils/slug';
+import { AgencyRoute } from './AgencyRoute';
 import {
   AdminRoute,
-  AgencyRoute,
   AuthModalRoute,
   LanguageGate,
   LanguageRedirect,

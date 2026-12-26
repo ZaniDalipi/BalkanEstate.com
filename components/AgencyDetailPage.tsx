@@ -93,6 +93,7 @@ interface Agent {
 
 // Extended Agency type to include optional id and rating for compatibility
 interface ExtendedAgency extends Agency {
+  achievements?: Achievement[];
   id?: string;
   rating?: number;
   promotionCoupons?: {
@@ -123,6 +124,8 @@ interface ExtendedAgency extends Agency {
 
 interface AgencyDetailPageProps {
   agency: ExtendedAgency;
+  /** What the route has loaded already; fresh, it is not loaded a second time. */
+  loaded?: { properties: any[]; isFresh: boolean };
 }
 
 // Gradient presets for agency banners
@@ -147,7 +150,7 @@ const resolveGradientCss = (stored?: string): string => {
   return preset?.css ?? DEFAULT_GRADIENT_CSS;
 };
 
-const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
+const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) => {
   const { t } = useTranslation(['agencyDetails', 'nav', 'common']);
   const { state, dispatch } = useAppContext();
   const { currentUser, isAuthenticated } = state;
@@ -161,10 +164,10 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
     enabled: !!(agency._id || agency.id),
   });
 
-  const [agents, setAgents] = useState<Agent[]>([]);
-  const [agencyProperties, setAgencyProperties] = useState<any[]>([]);
-  const [agencyAchievements, setAgencyAchievements] = useState<Achievement[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [agents, setAgents] = useState<Agent[]>(loaded ? agency.agents || [] : []);
+  const [agencyProperties, setAgencyProperties] = useState<any[]>(loaded?.properties ?? []);
+  const [agencyAchievements, setAgencyAchievements] = useState<Achievement[]>(loaded ? agency.achievements || [] : []);
+  const [loading, setLoading] = useState(!loaded);
   const [isJoinRequestsModalOpen, setIsJoinRequestsModalOpen] = useState(false);
   const [joinRequestsRefreshKey, setJoinRequestsRefreshKey] = useState(0);
   const [pendingJoinRequestCount, setPendingJoinRequestCount] = useState(0);
@@ -297,7 +300,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
   // Scroll to top on mount and when agency changes
   useEffect(() => {
     window.scrollTo(0, 0);
-    fetchAgencyData();
+    if (!loaded?.isFresh) fetchAgencyData(!!loaded);
   }, [agency._id]);
 
   // Fetch promotion coupon codes for agency members
