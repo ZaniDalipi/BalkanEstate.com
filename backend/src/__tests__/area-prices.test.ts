@@ -7,6 +7,7 @@
 import mongoose from 'mongoose';
 import Property from '../models/Property';
 import { getAreaPrices } from '../controllers/propertyController';
+import { encodeId, resolveId } from '../utils/idObfuscation';
 
 const sellerId = new mongoose.Types.ObjectId();
 const subjectId = new mongoose.Types.ObjectId();
@@ -66,7 +67,14 @@ describe('getAreaPrices', () => {
     expect(body.radiusKm).toBe(1);
     expect(body.sameTypeOnly).toBe(true);
     expect(body.neighbours).toHaveLength(8);
-    expect(body.neighbours.map((x: any) => x.id)).not.toContain(String(subjectId));
+    // Public ids, as every other listing endpoint sends: 16 base64url
+    // characters that resolve back to the listing. The subject is compared in
+    // that same form, so it is really absent rather than merely spelt differently.
+    const ids: string[] = body.neighbours.map((x: any) => x.id);
+    expect(ids.every((id) => /^[A-Za-z0-9_-]{16}$/.test(id))).toBe(true);
+    expect(ids.every((id) => /^[a-f0-9]{24}$/.test(resolveId(id) ?? ''))).toBe(true);
+    expect(body.subject.id).toBe(encodeId(String(subjectId)));
+    expect(ids).not.toContain(body.subject.id);
     // Nearest first: the sold home 55 m away
     expect(body.neighbours[0]).toMatchObject({ status: 'sold', price: 140_000, pricePerSqm: 1400, value: 1400, closedPrice: 140_000 });
     expect(body.neighbours[0].closedAt).toBeDefined();

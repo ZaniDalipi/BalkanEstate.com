@@ -22,6 +22,7 @@ import {
   TREND_QUARTERS,
   type AreaListing,
 } from '../services/areaPricesService';
+import { encodeId, resolveId } from '../utils/idObfuscation';
 
 const SALE = basisFor('sale');
 const MONTHLY = basisFor('rent', 'monthly');
@@ -142,6 +143,14 @@ describe('closedEvents', () => {
 });
 
 describe('toNeighbour', () => {
+  it('sends the public id, never the raw ObjectId', () => {
+    const hex = '65a1b2c3d4e5f60718293a4b';
+    const n = toNeighbour(listing({ _id: hex }), 42.66, 21.16, SALE);
+    expect(n.id).toBe(encodeId(hex));
+    expect(n.id).toMatch(/^[A-Za-z0-9_-]{16}$/);
+    expect(resolveId(n.id)).toBe(hex);
+  });
+
   it('measures distance from the centre and reports the sale', () => {
     const soldAt = new Date('2026-05-01T00:00:00Z');
     const n = toNeighbour(listing({ status: 'sold', soldAt, lat: 42.67 }), 42.66, 21.16, SALE);

@@ -28,6 +28,7 @@ import ArchivedListing from '../models/ArchivedListing';
 import { notifyAdmins } from '../services/adminNotificationService';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../services/listingArchiveService';
 import { sanitizeProperty } from '../utils/responseSanitizer';
+import { encodeId } from '../utils/idObfuscation';
 import {
   emitPropertyCreated,
   emitPropertyUpdated,
@@ -2299,7 +2300,7 @@ export const getAreaPrices = async (
       propertyType: subject.propertyType,
       sameTypeOnly,
       subject: {
-        id: String(subject._id),
+        id: encodeId(String(subject._id)),
         price: subjectPrice,
         sqft: subject.sqft,
         pricePerSqm: pricePerSqm(subjectPrice, subject.sqft),

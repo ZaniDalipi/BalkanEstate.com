@@ -13,6 +13,8 @@
  * one, and nightly lets are only ever compared with other nightly lets.
  */
 
+import { encodeId } from '../utils/idObfuscation';
+
 /** Radii tried in turn until enough neighbours are found. */
 export const AREA_RADII_KM = [1, 2, 4, 8] as const;
 
@@ -67,6 +69,7 @@ export interface AreaListing {
 }
 
 export interface Neighbour {
+  /** Public (encoded) id, like every other listing endpoint sends — never the raw ObjectId. */
   id: string;
   title?: string;
   address?: string;
@@ -220,7 +223,7 @@ export const toNeighbour = (l: AreaListing, centerLat: number, centerLng: number
   const latest = closedEvents(l, basis).sort((a, b) => b.at.getTime() - a.at.getTime())[0];
   const listedAt = toDate(l.createdAt);
   return {
-    id: String(l._id),
+    id: encodeId(String(l._id)),
     title: l.title,
     address: l.address,
     city: l.city,
