@@ -94,4 +94,26 @@ describe('Registering', () => {
     fireEvent.submit(field('email').form as HTMLFormElement);
     await waitFor(() => expect(app.signup).toHaveBeenLastCalledWith('ana@example.com', 'Vrt-Kuca-7!Zid', { role: 'buyer', phone: '+38344123456' }));
   });
+
+  it('says while typing that a password is too long, and refuses it until it is shorter', async () => {
+    const tooLong = /^Password is too long\. Use at most 72 Latin letters/;
+    const long = 'Vrt-Kuca-7!Zid'.repeat(6);
+    type('email', 'ana@example.com');
+    type('phone', '44123456');
+    type('password', long.slice(0, 72));
+    expect(screen.queryByText(tooLong)).toBeNull();
+    type('password', long);
+    type('confirmPassword', long);
+    expect(screen.getByRole('alert').textContent).toMatch(tooLong);
+    expect(field('password').getAttribute('aria-invalid')).toBe('true');
+    fireEvent.submit(field('email').form as HTMLFormElement);
+    expect(app.signup).not.toHaveBeenCalled();
+    expect(screen.getAllByText(tooLong)).toHaveLength(1);
+
+    type('password', 'Vrt-Kuca-7!Zid');
+    type('confirmPassword', 'Vrt-Kuca-7!Zid');
+    expect(screen.queryByText(tooLong)).toBeNull();
+    fireEvent.submit(field('email').form as HTMLFormElement);
+    await waitFor(() => expect(app.signup).toHaveBeenCalled());
+  });
 });
