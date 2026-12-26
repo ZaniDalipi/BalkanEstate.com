@@ -215,6 +215,8 @@ export const promotionPlanKeys = {
 
 export const adminKeys = {
   all: ['admin'] as const,
+  /** How many users, listings, agencies and inquiries there are. */
+  stats: () => ['admin', 'stats'] as const,
   products: () => productKeys.adminAll(),
   users: (params?: { page?: number; limit?: number; role?: string; search?: string }) =>
     userKeys.adminList(params),

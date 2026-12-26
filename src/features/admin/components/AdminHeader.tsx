@@ -12,17 +12,14 @@ import {
 import { SoftIcon } from '@/src/shared/illustrations';
 import { tokenService } from '@/src/shared/api/tokenService';
 import UserAvatar from '@/components/shared/UserAvatar';
+import type { AdminStats } from '../hooks/useAdminStats';
+import AdminQuickStats from './AdminQuickStats';
 import { useAppContext } from '@/context/AppContext';
 
 interface AdminHeaderProps {
-  stats?: {
-    totalUsers?: number;
-    totalProperties?: number;
-    totalAgencies?: number;
-    newInquiries?: number;
-    unverifiedUsers?: number;
-  };
-  isLoadingStats: boolean;
+  stats?: AdminStats['overview'];
+  /** Set when the totals could not be loaded. */
+  onRetryStats?: () => void;
   onMenuClick: () => void;
   onBackToSite: () => void;
   userName: string;
@@ -31,7 +28,7 @@ interface AdminHeaderProps {
 
 const AdminHeader: React.FC<AdminHeaderProps> = ({
   stats,
-  isLoadingStats,
+  onRetryStats,
   onMenuClick,
   onBackToSite,
   userName,
@@ -61,30 +58,6 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const quickStats = [
-    {
-      label: t('admin:sidebar.users'),
-      value: stats?.totalUsers || 0,
-      icon: <SoftIcon name="users" className="w-5 h-5" />
-    },
-    {
-      label: t('admin:sidebar.properties'),
-      value: stats?.totalProperties || 0,
-      icon: <SoftIcon name="home" className="w-5 h-5" />
-    },
-    {
-      label: t('admin:sidebar.agencies'),
-      value: stats?.totalAgencies || 0,
-      icon: <SoftIcon name="building" className="w-5 h-5" />
-    },
-    {
-      label: t('admin:sidebar.inquiries'),
-      value: stats?.newInquiries || 0,
-      icon: <SoftIcon name="envelope" className="w-5 h-5" />,
-      isAlert: (stats?.newInquiries || 0) > 0
-    }
-  ];
-
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
       <div className="px-4 lg:px-6">
@@ -100,18 +73,8 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({
             </button>
 
             {/* Quick stats - hidden on mobile */}
-            <div className="hidden md:flex items-center gap-6">
-              {quickStats.map((stat, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <span className="flex-shrink-0">{stat.icon}</span>
-                  <div className="text-sm">
-                    <span className="text-gray-500">{stat.label}:</span>
-                    <span className={`ml-1 font-semibold ${stat.isAlert ? 'text-red-600' : 'text-gray-900'}`}>
-                      {isLoadingStats ? '...' : stat.value.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-              ))}
+            <div className="hidden md:block">
+              <AdminQuickStats stats={stats} onRetry={onRetryStats} />
             </div>
           </div>
 

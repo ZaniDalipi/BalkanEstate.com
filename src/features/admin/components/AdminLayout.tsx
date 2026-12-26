@@ -1,26 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import AdminSidebar from './AdminSidebar';
 import AdminHeader from './AdminHeader';
-import { API_URL } from '@/src/shared/api/config';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { isAdminRole } from './roles/roleChoices';
+import { useAdminStats } from '../hooks/useAdminStats';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-
-interface AdminStats {
-  overview: {
-    totalUsers: number;
-    totalAgents: number;
-    totalAgencies: number;
-    totalProperties: number;
-    activeDiscountCodes: number;
-    totalInquiries?: number;
-    newInquiries?: number;
-    unverifiedUsers?: number;
-    pendingVillas?: number;
-  };
-}
 
 export type AdminView =
   | 'dashboard'
@@ -65,62 +51,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({
   const { state } = useAppContext();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sidebarMobileOpen, setSidebarMobileOpen] = useState(false);
-  const [stats, setStats] = useState<AdminStats | null>(null);
-  const [isLoadingStats, setIsLoadingStats] = useState(true);
-
-  // Fetch admin stats for header - only if user is admin
-  useEffect(() => {
-    // Only fetch if user is authenticated and is admin
-    const isAdmin = state.currentUser?.role === 'admin';
-
-    if (!isAdmin) {
-      // Keep the loading placeholder while the session is still being restored,
-      // so the header doesn't flash zeros before currentUser is known.
-      if (!state.isAuthenticating) {
-        setStats(null);
-        setIsLoadingStats(false);
-      }
-      return;
-    }
-
-    let isActive = true;
-
-    const fetchStats = async () => {
-      const token = tokenService.getAccessToken();
-
-      if (!token) {
-        if (isActive) setIsLoadingStats(false);
-        return;
-      }
-
-      try {
-        const response = await fetch(`${API_URL}/admin/stats`, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          if (isActive) setStats(data);
-        }
-      } catch (err) {
-        // Error removed
-      } finally {
-        if (isActive) setIsLoadingStats(false);
-      }
-    };
-
-    fetchStats();
-
-    // Keep the header counters in sync with the dashboard (same 30s cadence)
-    const interval = setInterval(fetchStats, 30000);
-
-    return () => {
-      isActive = false;
-      clearInterval(interval);
-    };
-  }, [state.currentUser?.role, state.isAuthenticating]);
+  const { data: stats, isError, refetch } = useAdminStats(isAdminRole(state.currentUser?.role));
 
   const handleBackToSite = () => {
     navigate(paths.search());
@@ -159,7 +90,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({
         {/* Header */}
         <AdminHeader
           stats={stats?.overview}
-          isLoadingStats={isLoadingStats}
+          onRetryStats={isError ? () => void refetch() : undefined}
           onMenuClick={() => setSidebarMobileOpen(true)}
           onBackToSite={handleBackToSite}
           userName={state.currentUser?.name || 'Admin'}

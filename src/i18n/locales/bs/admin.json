@@ -749,7 +749,8 @@
     "usersReview": "Pregledaj u odjeljku Korisnici",
     "settings": "Postavke",
     "logout": "Odjava",
-    "backToSite": "Nazad na stranicu"
+    "backToSite": "Nazad na stranicu",
+    "statsFailed": "Ukupni brojevi se nisu mogli učitati."
   },
   "userDetail": {
     "title": "Detalji korisnika",
