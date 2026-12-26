@@ -10,6 +10,7 @@ import { residenceUpPath } from './src/features/developments/utils/residenceUpPa
 import { MobileTopBarActions } from './src/app/components/MobileTopBarActions';
 import { PageStage } from './src/app/components/PageStage';
 import { RotateDeviceOverlay } from './src/app/components/RotateDeviceOverlay';
+import TooFastNotice from './src/app/components/TooFastNotice';
 import { AppProvider, useAppContext } from './context/AppContext';
 import { AlertProvider } from './context/AlertContext';
 import { ConfirmationProvider } from './src/shared/hooks/useConfirmation';
@@ -822,6 +823,7 @@ const AppShell: React.FC = () => {
                     <SecondStep />
                 </Suspense>
             )}
+            <TooFastNotice />
             {/* Before any change an admin makes */}
             {isConfirmingChange && (
                 <Suspense fallback={null}>

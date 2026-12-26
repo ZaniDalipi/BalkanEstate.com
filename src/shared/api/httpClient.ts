@@ -3,6 +3,7 @@
 
 import { API_URL } from './config';
 import { askForConfirmation, confirmationHeader, isConfirmationRequired } from './changeConfirmation';
+import { announceWait } from './waitAnnouncement';
 import { tokenService, hasLikelyValidSession } from './tokenService';
 import {
   generateResponseKey,
@@ -192,6 +193,7 @@ export const apiRequest = async <T>(
       err.code = error.code || null;
       err.statusCode = response.status;
       err.details = error;
+      announceWait(endpoint, method, err);
       throw err;
     }
 
@@ -278,11 +280,13 @@ export const uploadRequest = async <T>(
       await askForConfirmation(confirmation);
       return uploadRequest<T>(endpoint, formData, retryCount, method);
     }
-    throw Object.assign(new Error(errorData.message || response.statusText || 'Upload failed'), {
+    const error = Object.assign(new Error(errorData.message || response.statusText || 'Upload failed'), {
       code: errorData.code || null,
       statusCode: response.status,
       details: errorData,
     });
+    announceWait(endpoint, method, error);
+    throw error;
   }
 
   return response.json();

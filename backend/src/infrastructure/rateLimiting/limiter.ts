@@ -2,6 +2,7 @@ import rateLimit, { type RateLimitRequestHandler } from 'express-rate-limit';
 import type { Request } from 'express';
 import { recordSecurityEvent } from '../audit/securityEvents';
 import { visitorOf } from '../security/clientIp';
+import { actionOf } from './actions';
 import { rateLimitStore } from './redisStore';
 import { parseRateLimits, RATE_RULES, type RateRule, type RateRuleName } from './rules';
 
@@ -12,6 +13,7 @@ const accountOf = (req: Request): string | undefined => {
 };
 
 const keyFor = (per: RateRule['per'], req: Request): string => {
+  if (per === 'action') return `${visitorOf(req)}|${actionOf(req)}`;
   const account = per === 'account' ? accountOf(req) : undefined;
   return account ? `account:${account}` : visitorOf(req);
 };
@@ -22,7 +24,7 @@ const buildLimiter = (name: RateRuleName): RateLimitRequestHandler => {
   const { windowMs, max, per, counts, message, except = [] }: RateRule = RATE_RULES[name];
   const limit = parseRateLimits(process.env.RATE_LIMITS)[name] ?? max;
   const env = process.env.NODE_ENV;
-  const off = !env || env === 'development' || env === 'test';
+  const off = !env || env === 'test';
   return rateLimit({
     windowMs,
     limit,
@@ -50,8 +52,8 @@ const limiters = new Map<RateRuleName, RateLimitRequestHandler>();
 /**
  * The limiter for one rule; routes that name the same rule share its counters,
  * and so do all instances when REDIS_URL is set. When Redis cannot be reached
- * the request goes through. Off in development and in tests, unless the module
- * is loaded for another NODE_ENV.
+ * the request goes through. Off in tests only, unless the module is loaded for
+ * another NODE_ENV: what one tries at home behaves like the live site.
  */
 export const limiterFor = (name: RateRuleName): RateLimitRequestHandler => {
   const limiter = limiters.get(name) ?? buildLimiter(name);

@@ -4,8 +4,11 @@ const HOUR = 60 * MINUTE;
 export interface RateRule {
   windowMs: number;
   max: number;
-  /** Who shares one counter: a visitor (address), or the signed-in account (the address without one). */
-  per: 'visitor' | 'account';
+  /**
+   * Who shares one counter: a visitor (address), the signed-in account (the address without one),
+   * or a visitor doing one and the same thing.
+   */
+  per: 'visitor' | 'account' | 'action';
   /** What is counted; everything by default. */
   counts?: 'failures' | 'writes';
   message: string;
@@ -14,6 +17,8 @@ export interface RateRule {
 }
 
 const rule = (per: RateRule['per'], max: number, windowMs: number, message: string, counts?: RateRule['counts']): RateRule => ({ per, max, windowMs, message, counts });
+
+const AGAIN = 'You did this many times in a short while. Please wait before trying again.';
 
 /**
  * Every limit of the API, in one place. They stop floods and guessing; browsing,
@@ -26,6 +31,17 @@ export const RATE_RULES = {
     ...rule('visitor', 3000, 5 * MINUTE, "You're moving a little fast — please wait a moment and try again."),
     except: ['/health', '/image-proxy'],
   },
+
+  // On every change of the API at once, see repeatLimits.ts. A person stays far below; a loop does not.
+  /** One change repeated by one visitor. */
+  actionMinute: rule('action', 30, MINUTE, AGAIN),
+  actionQuarter: rule('action', 120, 15 * MINUTE, AGAIN),
+  actionHour: rule('action', 300, HOUR, AGAIN),
+  /** Changes people make in a row: hearts, chat, sorting photos. */
+  quickMinute: rule('action', 120, MINUTE, AGAIN),
+  /** All changes of one visitor together, for a script that takes turns. */
+  writes: rule('visitor', 1000, 15 * MINUTE, AGAIN),
+
   imageProxy: rule('visitor', 1500, 5 * MINUTE, 'Too many image requests. Please try again shortly.'),
 
   auth: rule('visitor', 600, 15 * MINUTE, 'Too many requests. Please try again later.'),

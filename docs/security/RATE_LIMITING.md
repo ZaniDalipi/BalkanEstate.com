@@ -6,6 +6,11 @@ All of them are in one table, `backend/src/infrastructure/rateLimiting/rules.ts`
 | Limit | Most | In a | Counted per | What counts |
 |---|---|---|---|---|
 | `general` | 3000 | 5 minutes | visitor | every request |
+| `actionMinute` | 30 | minute | visitor and action | every change |
+| `actionQuarter` | 120 | 15 minutes | visitor and action | every change |
+| `actionHour` | 300 | hour | visitor and action | every change |
+| `quickMinute` | 120 | minute | visitor and action | changes made in a row |
+| `writes` | 1000 | 15 minutes | visitor | every change |
 | `imageProxy` | 1500 | 5 minutes | visitor | every request |
 | `auth` | 600 | 15 minutes | visitor | every request |
 | `login` | 30 | 15 minutes | visitor | failed tries |
@@ -41,7 +46,7 @@ All of them are in one table, `backend/src/infrastructure/rateLimiting/rules.ts`
 
 - Reaching one answers `429` with `Retry-After` and `{ success: false, code: "RATE_LIMITED", error, message, retryAfter }`,
   and records `rate_limit.reached` once per window.
-- They are off in development and tests, on in staging and production.
+- They are off in tests only. In development they work as on the live site.
 - `RATE_LIMITS="login=50,upload=500"` changes numbers after a restart, without a release. Unknown names and numbers
   below 1 are ignored.
 - The messages of payment providers are mounted before the visitors' limits: all of them come from a few addresses, and
@@ -50,6 +55,20 @@ All of them are in one table, `backend/src/infrastructure/rateLimiting/rules.ts`
 Next to these: growing waits per account for passwords and codes, and per visitor for new accounts
 ([AUTHENTICATION_SECURITY.md](AUTHENTICATION_SECURITY.md)), ceilings for AI ([AI_SECURITY.md](AI_SECURITY.md)), limits
 of open connections, and the quotas of the plans.
+
+## The same thing again and again
+
+`repeatLimits` stands before every route of `/api` and looks at each change (POST, PUT, PATCH, DELETE). The same action
+from the same visitor, whichever listing or person it is about, may be repeated 30 times a minute, 120 times in 15
+minutes and 300 times an hour. Refused requests count too, so a loop that goes on waits a minute, then up to a quarter,
+then up to an hour. A new route is covered without doing anything.
+
+Things people do in a row (hearts, chat, photos, reviewing imports, the admin panel) may be done 120 times a minute.
+Messages of the page itself (view counts) and of payment providers are not counted here; the former have `tracking`. The
+lists are in `infrastructure/rateLimiting/actions.ts`. The website shows the time left on any page
+(`src/app/components/TooFastNotice.tsx`).
+
+An attack from thousands of addresses at once cannot be stopped inside the server: that is Cloudflare's part.
 
 ## Shared counting
 
