@@ -13,6 +13,7 @@ import { geocodeAgency } from '../services/geocodingService';
 import { uploadImage, deleteImage, deleteAgencyMedia, isMediaStorageConfigured, mediaStorageNotConfiguredMessage } from '../services/mediaService';
 import { generateSecureAgentId } from '../utils/secureRandom';
 import { getParam, getObjectIdParam, isValidObjectId } from '../utils/validateParams';
+import { isWholeAgencySlug, newAgencySlug } from '../utils/agencySlug';
 
 import PromotionCoupon from '../models/PromotionCoupon';
 import { ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
@@ -640,6 +641,18 @@ export const getAgency = async (
     }
 
     agencyLogger.info(`✅ Agency found via ${lookupMethod}: ${agency.name} (ID: ${agency._id})`);
+
+    // An agency saved without a whole address gets one now, so its page can move to it.
+    // The page still opens by id when that fails.
+    if (!isWholeAgencySlug(agency.slug)) {
+      try {
+        const slug = await newAgencySlug(Agency, agency);
+        await Agency.updateOne({ _id: agency._id }, { $set: { slug } });
+        agency.slug = slug;
+      } catch (slugError) {
+        agencyLogger.error(`Could not give agency ${agency._id} an address:`, slugError);
+      }
+    }
 
     // Validate that populated fields were successful
     if (!agency.ownerId) {
@@ -2192,7 +2205,7 @@ export const leaveAgency = async (
         agentEmail: user.email,
         totalAgents: agency.agents.length,
         subscriptionRevoked,
-        actionUrl: `/agency/${agency.slug || agency._id}`,
+        actionUrl: `/agencies/${agency.slug || agency._id}`,
         actionLabel: 'View Agency',
       },
     }).catch(err => agencyLogger.error('Failed to create leave notification:', err));

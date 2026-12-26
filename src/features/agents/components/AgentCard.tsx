@@ -120,7 +120,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, index = 0 }) => {
     e.stopPropagation();
     if (!agent.agencyName || agent.agencyName === 'Independent Agent') return;
     // Without a known agency, the list of agencies is the next best thing
-    navigate(agent.agencyId ? paths.agency(agent.agencyId) : paths.agencies(), { direction: 'up' });
+    navigate(agent.agencyId ? paths.agencyOf({ slug: agent.agencySlug, id: agent.agencyId }) : paths.agencies(), { direction: 'up' });
   };
 
   return (

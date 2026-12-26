@@ -46,11 +46,10 @@ const AgencyPropertyCard: React.FC<AgencyPropertyCardProps> = ({
   const { t } = useTranslation(['agencyDetails']);
 
   const handleViewAgency = () => {
-    const target = agencySlug || agencyId;
     if (onNavigateToAgency) {
-      onNavigateToAgency(target);
+      onNavigateToAgency(agencySlug || agencyId);
     } else {
-      navigate(paths.agency(target));
+      navigate(paths.agencyOf({ slug: agencySlug, id: agencyId }));
     }
   };
 

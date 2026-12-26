@@ -32,6 +32,9 @@ export function withQuery(path: string, query?: QueryInit): string {
 
 export type BusinessDirectoryTab = 'businesses' | 'individuals' | 'mine';
 
+/** False for a slug with a part missing (`north-macedonia/`), which opens no page. */
+export const isWholeAgencySlug = (slug: string | undefined): slug is string => !!slug && slug.split(/[,/]/).every(Boolean);
+
 export const paths = {
   home: () => '/',
   search: (query?: QueryInit) => withQuery('/search', query),
@@ -59,9 +62,13 @@ export const paths = {
    * (`serbia,belgrade-homes`) is written the same way.
    */
   agency: (slug: string) => `/agencies/${slug.split(/[,/]/).filter(Boolean).map(seg).join('/')}`,
-  /** An agency record's page: by slug when it has one, else by id. */
+  /**
+   * An agency record's page: by slug when it has one, else by id. Use this
+   * wherever the slug may be known; an id link still opens the page, which
+   * then moves to the slug (`useOneAgencyUrl`).
+   */
   agencyOf: (agency: { slug?: string; _id?: string; id?: string }): string =>
-    paths.agency(agency.slug || agency._id || agency.id || ''),
+    paths.agency((isWholeAgencySlug(agency.slug) ? agency.slug : agency._id || agency.id) || ''),
   // Residences / Developments
   developments: (query?: QueryInit) => withQuery('/developments', query),
   development: (slug: string) => `/developments/${seg(slug)}`,

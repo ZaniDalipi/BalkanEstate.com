@@ -32,7 +32,7 @@ export function notificationTarget({ type, data }: NotificationTargetInput): Not
   if (!data) return null;
 
   const agencyId = str(data.agencyId);
-  if (agencyId && AGENCY_TYPES.has(type)) return { path: paths.agency(str(data.agencySlug) ?? agencyId), direction: 'up' };
+  if (agencyId && AGENCY_TYPES.has(type)) return { path: paths.agencyOf({ slug: str(data.agencySlug), id: agencyId }), direction: 'up' };
 
   const propertyId = str(data.propertyId);
   if (propertyId) return { path: paths.property(propertyId), direction: 'up' };

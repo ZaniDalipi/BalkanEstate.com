@@ -1207,7 +1207,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
           agents: agencyData.totalAgents || 0,
           defaultValue: `${agencyData.name} is a trusted real estate agency in ${agencyData.city || 'the Balkans'}. Browse ${agencyData.totalProperties || 0} listings and connect with ${agencyData.totalAgents || 0} professional agents.`,
         })}
-        canonical={`${typeof window !== 'undefined' ? window.location.origin : ''}/agencies/${agency.slug}`}
+        canonical={`${typeof window !== 'undefined' ? window.location.origin : ''}${paths.agencyOf(agency)}`}
         image={agencyData.logo || agencyData.coverImage}
         type="website"
         agency={{

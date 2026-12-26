@@ -3,6 +3,7 @@ import { calcAgencyScoreBreakdown } from '../utils/scoringUtils';
 import { generateSecureRandomString, generateSecureAgencyCouponCode } from '../utils/secureRandom';
 import { encryptionPlugin } from '../utils/fieldEncryption';
 import { webAddressRule } from '../shared/validation';
+import { isWholeAgencySlug, newAgencySlug } from '../utils/agencySlug';
 
 export interface IAgencyCoupon {
   code: string;
@@ -27,7 +28,7 @@ export interface IAgencyViewStats {
 export interface IAgency extends Document {
   ownerId: mongoose.Types.ObjectId; // User who owns the agency
   name: string;
-  slug: string; // URL-friendly identifier: "{country}/{name}"
+  slug: string; // URL-friendly identifier: "{country}/{name}", see utils/agencySlug
   invitationCode: string; // Unique code for agents to join: format "AGY-{agencyId}-{randomString}"
   description?: string;
   logo?: string;
@@ -669,40 +670,9 @@ AgencySchema.index({ agents: 1 }); // For agent lookup queries
 
 // Generate slug and invitation code before saving
 AgencySchema.pre<IAgency>('save', async function (next) {
-  // Generate slug from country and name if not provided
-  if (!this.slug && this.country) {
-    // Convert country to URL-friendly format
-    const countrySlug = this.country
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')  // Replace non-alphanumeric with dashes
-      .replace(/^-+|-+$/g, '');     // Remove leading/trailing dashes
-
-    // Convert name to URL-friendly format
-    const nameSlug = this.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')  // Replace non-alphanumeric with dashes
-      .replace(/^-+|-+$/g, '');     // Remove leading/trailing dashes
-
-    // Combine with forward slash: country/name
-    const baseSlug = `${countrySlug}/${nameSlug}`;
-
-    // Check for slug collision and append unique suffix if needed
-    const AgencyModel = this.constructor as any;
-    let slug = baseSlug;
-    let attempts = 0;
-    while (await AgencyModel.findOne({ slug, _id: { $ne: this._id } }).lean()) {
-      attempts++;
-      const suffix = generateSecureRandomString(4, 'abcdefghijklmnopqrstuvwxyz0123456789');
-      slug = `${baseSlug}-${suffix}`;
-      if (attempts > 10) break; // Safety limit
-    }
-    this.slug = slug;
-  } else if (!this.slug) {
-    // Fallback if no country: just use name
-    this.slug = this.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '');
+  // The agency's address is made once; a later change of name keeps it
+  if (!isWholeAgencySlug(this.slug)) {
+    this.slug = await newAgencySlug(this.constructor as mongoose.Model<IAgency>, this);
   }
 
   // Generate invitation code if not provided using secure random

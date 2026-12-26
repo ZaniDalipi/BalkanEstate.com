@@ -601,7 +601,7 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     };
 
     const handleAgencyClick = () => {
-        if (agent.agencyId) navigate(paths.agency(agent.agencyId), { direction: 'up' });
+        if (agent.agencyId) navigate(paths.agencyOf({ slug: agent.agencySlug, id: agent.agencyId }), { direction: 'up' });
     };
 
     // Handle opening edit modal

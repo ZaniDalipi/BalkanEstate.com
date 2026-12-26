@@ -67,7 +67,7 @@ const AgencyDashboardLayout: React.FC<AgencyDashboardLayoutProps> = ({
 
   const handleBrowseProperties = () => navigate(paths.search());
 
-  // The public agency page. The backend resolves agencies by id or slug.
+  // The public agency page; opened by id, it moves to the URL with the agency's name.
   const handleBackToAgency = () => {
     if (agencyId) navigate(paths.agency(agencyId));
   };

@@ -38,6 +38,7 @@ describe('path builders', () => {
     expect(paths.agency('albania/zano-real-estate')).toBe('/agencies/albania/zano-real-estate');
     expect(paths.agency('serbia,belgrade-homes')).toBe('/agencies/serbia/belgrade-homes');
     expect(paths.agencyOf({ _id: 'abc123' })).toBe('/agencies/abc123');
+    expect(paths.agencyOf({ slug: 'north-macedonia/', _id: 'abc123' })).toBe('/agencies/abc123');
   });
 
   it('builds query strings and drops empty values', () => {

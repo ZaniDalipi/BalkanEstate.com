@@ -53,6 +53,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
   const [couponRedemptionSuccess, setCouponRedemptionSuccess] = useState<{
     agencyName: string;
     agencyId: string;
+    agencySlug?: string;
     subscription: { tier: string; expiresAt: string; listingsLimit: number };
   } | null>(null);
 
@@ -326,6 +327,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
         setCouponRedemptionSuccess({
           agencyName: data.agency.name,
           agencyId: data.agency.id,
+          agencySlug: data.agency.slug,
           subscription: data.subscription,
         });
 
@@ -488,7 +490,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
                       type="button"
                       onClick={() => {
                         // Navigate to the agency page
-                        navigate(paths.agency(couponRedemptionSuccess.agencyId));
+                        navigate(paths.agencyOf({ slug: couponRedemptionSuccess.agencySlug, id: couponRedemptionSuccess.agencyId }));
                         handleCancel();
                       }}
                       className="px-4 py-2 bg-green-600 text-white text-sm font-semibold rounded-lg hover:bg-green-700 transition-colors"

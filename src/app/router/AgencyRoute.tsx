@@ -10,6 +10,7 @@ import { API_CONFIG } from '@/src/shared/constants/app.constants';
 import { agencyKeys } from '@/src/shared/query/queryKeys';
 import { lazyWithRetry } from './lazyWithRetry';
 import { NotFoundPage, RouteLoadError } from './RouteLoadError';
+import { useOneAgencyUrl } from './useOneAgencyUrl';
 import { useRouteState } from './useRouteState';
 
 const AgencyDetailPage = lazyWithRetry(routeImporters.agencyDetail);
@@ -47,9 +48,11 @@ async function fetchAgency(slug: string): Promise<LoadedAgency | null> {
 /**
  * `/agencies/:country/:name` (or `/agencies/:id`): the agency a card passed
  * along at once, or placeholders shaped like the page until it has loaded.
+ * Whichever link opened it, the URL ends up as the one with the agency's name.
  */
 export const AgencyRoute: React.FC = () => {
-  const slug = normalizeAgencySlug(useParams()['*'] ?? '');
+  const address = useParams()['*'] ?? '';
+  const slug = normalizeAgencySlug(address);
   const passed = useRouteState().agency;
   const { data, isError, isFetching, refetch, dataUpdatedAt } = useQuery({
     queryKey: agencyKeys.publicAgency(slug),
@@ -57,10 +60,15 @@ export const AgencyRoute: React.FC = () => {
     enabled: !passed,
     retry: 1,
     refetchOnWindowFocus: false,
+    // Never another agency's answer while this one loads: its slug would take the URL.
+    placeholderData: undefined,
   });
+  const agency = passed ?? data?.agency;
+  const isMoving = useOneAgencyUrl(address, agency);
 
   if (!passed && data === null) return <NotFoundPage />;
-  const agency = passed ?? data?.agency;
+  // The page mounts once, at the URL it keeps.
+  if (isMoving) return <DetailPageSkeleton />;
   if (!agency) {
     return isError ? <RouteLoadError onRetry={() => void refetch()} retrying={isFetching} /> : <DetailPageSkeleton />;
   }
