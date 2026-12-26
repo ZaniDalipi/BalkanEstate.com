@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { restoreRaisedLetters } from '../utils/companyNameHtml';
 import SiteSettings from '../models/SiteSettings';
 import { apiLogger } from '../utils/logger';
 import { clearSiteSettingsCache } from '../utils/emailTemplateRenderer';
@@ -25,6 +26,10 @@ export const updateSiteSettings = async (req: Request, res: Response): Promise<v
     // Remove fields that shouldn't be updated directly
     delete updateData._id;
     delete updateData.createdAt;
+
+    if (typeof updateData.companyNameFormatted === 'string') {
+      updateData.companyNameFormatted = restoreRaisedLetters(updateData.companyNameFormatted);
+    }
 
     // Add modification metadata
     updateData.lastModified = new Date();
