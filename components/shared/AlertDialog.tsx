@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useId, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
 import { XMarkIcon } from '../../constants';
 
-import { useTranslation } from 'react-i18next';
 export type AlertType = 'error' | 'warning' | 'success' | 'info';
 
 export interface AlertAction {
   label: string;
+  /** Runs after the dialog has closed; every button closes it. */
   onClick: () => void;
   variant?: 'primary' | 'secondary' | 'danger';
   href?: string; // Optional link for navigation
@@ -33,7 +35,16 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
   icon,
 }) => {
   const { t } = useTranslation();
+  const titleId = useId();
+  const layer = useRef<HTMLDivElement>(null);
+  useEscapeLayer(layer, onClose, isOpen);
   if (!isOpen) return null;
+
+  // Closed first, so an action can open the next dialog
+  const choose = (action: AlertAction): void => {
+    onClose();
+    action.onClick();
+  };
 
   // Icon colors and backgrounds based on type
   const typeStyles = {
@@ -94,14 +105,14 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
   // Default actions if none provided
   const displayActions = actions || [
     {
-      label: 'Close',
+      label: t('common:ui.alertDialog.close', 'Close'),
       onClick: onClose,
       variant: 'secondary' as const,
     },
   ];
 
   const getButtonClasses = (variant?: 'primary' | 'secondary' | 'danger') => {
-    const baseClasses = 'px-4 py-2 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
+    const baseClasses = 'min-h-[44px] px-4 py-2 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
 
     switch (variant) {
       case 'primary':
@@ -115,7 +126,7 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-[9999] flex justify-center items-center p-4" onClick={onClose}>
+    <div ref={layer} role="alertdialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 bg-black/50 z-[9999] flex justify-center items-center p-4" onClick={onClose}>
       <div
         className="bg-white rounded-xl shadow-lg max-w-md w-full relative dialog-fit"
         onClick={(e) => e.stopPropagation()}
@@ -123,8 +134,9 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
         {/* Close button */}
         {showCloseButton && (
           <button
+            type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 text-neutral-400 hover:text-neutral-600 transition-colors z-10"
+            className="absolute top-1 right-1 flex h-11 w-11 items-center justify-center text-neutral-400 hover:text-neutral-600 transition-colors z-10"
             aria-label={t('common:ui.alertDialog.close', 'Close')}
           >
             <XMarkIcon className="w-5 h-5" />
@@ -141,7 +153,7 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
           </div>
 
           {/* Title */}
-          <h3 className={`text-xl font-bold text-center mb-3 ${styles.titleColor}`}>
+          <h3 id={titleId} className={`text-xl font-bold text-center mb-3 ${styles.titleColor}`}>
             {title}
           </h3>
 
@@ -160,14 +172,15 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
                   key={index}
                   href={action.href}
                   className={getButtonClasses(action.variant)}
-                  onClick={action.onClick}
+                  onClick={() => choose(action)}
                 >
                   {action.label}
                 </a>
               ) : (
                 <button
                   key={index}
-                  onClick={action.onClick}
+                  type="button"
+                  onClick={() => choose(action)}
                   className={getButtonClasses(action.variant)}
                 >
                   {action.label}

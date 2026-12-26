@@ -234,11 +234,13 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
   // Check if current user is the owner (private seller or agent)
   const isOwner = React.useMemo(() => {
     if (!currentUser) return false;
+    // Said by the server: the seller's id is masked in listings, so it rarely equals the account's
+    if (property.isMine) return true;
     const userId = String(currentUser.id || currentUser._id);
     // Check if user is the seller (covers both private sellers and agents)
     if (property.sellerId && String(property.sellerId) === userId) return true;
     return false;
-  }, [currentUser, property.sellerId]);
+  }, [currentUser, property.isMine, property.sellerId]);
 
   // Who is selling, resolved through the shared fallback chain (name → agency
   // → role label) so the sidebar, the mobile sheet and the property cards all

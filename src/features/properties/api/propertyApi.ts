@@ -19,6 +19,7 @@ export function transformBackendProperty(backendProp: any): Property {
   return {
     id: backendProp.id || backendProp._id,
     sellerId: String(sellerId),
+    isMine: backendProp.isMine === true,
     status: backendProp.status,
     title: backendProp.title,
     soldAt: backendProp.soldAt ? new Date(backendProp.soldAt).getTime() : undefined,

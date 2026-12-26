@@ -350,6 +350,8 @@ export interface Property {
     propertyId?: string; // Custom property ID assigned by agency/agent
     title?: string;
     sellerId: string;
+    /** The signed-in person published it; said by the server when one listing is opened. */
+    isMine?: boolean;
     listingType: ListingType;
     status: PropertyStatus;
     soldAt?: number;

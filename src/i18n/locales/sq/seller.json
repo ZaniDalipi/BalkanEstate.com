@@ -1,4 +1,12 @@
 {
+  "editNotAllowed": {
+    "title": "Nuk mund ta ndryshoni këtë shpallje",
+    "signInTitle": "Hyni për ta ndryshuar këtë shpallje",
+    "message": "Vetëm personi që e ka publikuar shpalljen mund ta ndryshojë.",
+    "myListings": "Shpalljet e mia",
+    "signIn": "Hyni",
+    "view": "Shiko shpalljen"
+  },
   "roleSelector": {
     "title": "Posto Listimin Si",
     "description": "Zgjidhni cilin rol të përdorni kur krijoni këtë listim. Çdo rol ka limite dhe abonime të veçanta.",

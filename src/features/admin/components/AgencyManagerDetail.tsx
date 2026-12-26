@@ -58,7 +58,7 @@ const AgencyManagerDetail: React.FC<AgencyManagerDetailProps> = ({
     <>
       {/* View Modal */}
       {isViewModalOpen && viewingAgency && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
               <h3 className="text-xl font-bold">{t('admin:agencyManager.agencyDetails')}</h3>
@@ -319,7 +319,7 @@ const AgencyManagerDetail: React.FC<AgencyManagerDetailProps> = ({
 
       {/* Edit Modal */}
       {isEditModalOpen && editingAgency && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white z-10">
               <h3 className="text-xl font-bold">{t('admin:agencyManager.editAgency')}</h3>
