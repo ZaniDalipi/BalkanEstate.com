@@ -1715,6 +1715,7 @@
       "proMonthly": "Pro Monthly",
       "proYearly": "Pro Yearly",
       "agencyYearly": "Agency Yearly",
+      "agencyAgentYearly": "Agency Pro (agency member)",
       "startDate": "Start Date",
       "expirationDate": "Expiration Date",
       "source2": "Source:",

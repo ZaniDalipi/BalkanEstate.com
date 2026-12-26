@@ -6,7 +6,7 @@ import Agency from '../models/Agency';
 import User, { IUser } from '../models/User';
 import Agent from '../models/Agent';
 import Property from '../models/Property';
-import Subscription from '../models/Subscription';
+import Subscription, { ISubscription } from '../models/Subscription';
 import Product from '../models/Product';
 import { geocodeAgency } from '../services/geocodingService';
 import { uploadImage, deleteImage, deleteAgencyMedia, isMediaStorageConfigured, mediaStorageNotConfiguredMessage } from '../services/mediaService';
@@ -21,6 +21,8 @@ import { agencyLogger } from '../utils/logger';
 import { createNotificationWithPush } from '../services/engagementService';
 import { syncAgentAttributesToAgency, recalculateAgencyAttributes } from '../services/agencyAttributeSyncService';
 import { calcAgencyScoreBreakdown } from '../utils/scoringUtils';
+import { recordAgencyMemberPlan } from '../services/agencyMemberPlan';
+import { agencyAgentListingLimit, NO_LISTING_OVERRIDE } from '../utils/planListingLimit';
 
 // Helper function to generate unique Agent ID using secure random
 function generateAgentId(): string {
@@ -1512,11 +1514,12 @@ export const joinAgencyByInvitationCode = async (
       return;
     }
 
-    // Check if user has an active Pro subscription
+    // Check if user has an active Pro subscription. Members of another agency
+    // have theirs through that agency, and may move to this one.
     const userTier = user.subscription?.tier;
     const userSubStatus = user.subscription?.status;
     const hasProSubscription =
-      (userTier === 'pro' || userTier === 'agency_owner') &&
+      (userTier === 'pro' || userTier === 'agency_owner' || userTier === 'agency_agent') &&
       (userSubStatus === 'active' || userSubStatus === 'trial');
 
     if (!hasProSubscription) {
@@ -1569,7 +1572,7 @@ export const joinAgencyByInvitationCode = async (
 
     // Get agent product limits from DB, fallback to defaults
     const agentProduct = await Product.findOne({ productId: 'agency_agent_yearly' }).lean();
-    const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
+    const agentListingsLimit = agencyAgentListingLimit(agentProduct);
 
     // Determine subscription expiration from the agency's subscription
     const agencyExpiresAt = agency.subscription?.expiresAt ||
@@ -1626,6 +1629,8 @@ export const joinAgencyByInvitationCode = async (
     user.subscription.tier = 'agency_agent';
     user.subscription.status = 'active';
     user.subscription.listingsLimit = agentListingsLimit;
+    user.activeListingsLimit = NO_LISTING_OVERRIDE; // follow the member plan, not a limit from before
+    user.subscription.savedSearchesLimit = -1; // unlimited, like the plan says
     user.subscription.expiresAt = agencyExpiresAt;
     // Initialize monthly listing tracking (30 per month, resets from subscription start)
     user.subscription.monthlyListingsCreated = 0;
@@ -1659,6 +1664,8 @@ export const joinAgencyByInvitationCode = async (
     const existingSubscription = await Subscription.findOne({ userId: user._id });
     const inviteToken = `invite_${agency._id}_${user._id}`;
 
+    let memberSubscription: ISubscription;
+
     if (existingSubscription) {
       existingSubscription.productId = 'agency_agent_yearly';
       existingSubscription.store = 'agency_coupon';
@@ -1673,9 +1680,10 @@ export const joinAgencyByInvitationCode = async (
       existingSubscription.isAcknowledged = true;
       existingSubscription.expiryReminderSent = false;
       await existingSubscription.save();
+      memberSubscription = existingSubscription;
       agencyLogger.info(`✅ Updated Subscription document for user ${user._id} (invitation code join)`);
     } else {
-      await Subscription.create({
+      memberSubscription = await Subscription.create({
         userId: user._id,
         productId: 'agency_agent_yearly',
         store: 'agency_coupon',
@@ -1691,6 +1699,9 @@ export const joinAgencyByInvitationCode = async (
       });
       agencyLogger.info(`✅ Created Subscription document for user ${user._id} (invitation code join)`);
     }
+
+    recordAgencyMemberPlan(user, memberSubscription, agentProduct?.name);
+    await user.save();
 
     // Also update the Agent document with both agency name and ID
     const Agent = mongoose.model('Agent');
@@ -2465,7 +2476,7 @@ export const redeemAgentCoupon = async (
     }
 
     // Dynamic limits from DB product, fallback to constants
-    const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
+    const agentListingsLimit = agencyAgentListingLimit(agentProduct);
 
     // Initialize subscription if doesn't exist
     if (!user.subscription) {
@@ -2493,6 +2504,8 @@ export const redeemAgentCoupon = async (
     const subscriptionExpiresAt = new Date(coupon.expiresAt);
     const uniqueToken = `${couponCode}_${user._id}`;
 
+    let memberSubscription: ISubscription;
+
     try {
       const existingSubscription = await Subscription.findOne({ userId: user._id });
 
@@ -2511,9 +2524,10 @@ export const redeemAgentCoupon = async (
         existingSubscription.isAcknowledged = true;
         existingSubscription.expiryReminderSent = false;
         await existingSubscription.save();
+        memberSubscription = existingSubscription;
         agencyLogger.info(`✅ Updated Subscription document for user ${user._id}`);
       } else {
-        await Subscription.create({
+        memberSubscription = await Subscription.create({
           userId: user._id,
           productId: 'agency_agent_yearly',
           store: 'agency_coupon',
@@ -2538,7 +2552,7 @@ export const redeemAgentCoupon = async (
           `Duplicate subscription key for user ${user._id} / coupon ${couponCode}, ` +
           `falling back to findOneAndUpdate`
         );
-        await Subscription.findOneAndUpdate(
+        memberSubscription = await Subscription.findOneAndUpdate(
           { userId: user._id },
           {
             $set: {
@@ -2557,7 +2571,7 @@ export const redeemAgentCoupon = async (
               expiryReminderSent: false,
             },
           },
-          { upsert: true }
+          { upsert: true, new: true }
         );
       } else {
         throw subError;
@@ -2568,6 +2582,8 @@ export const redeemAgentCoupon = async (
     user.subscription.tier = 'agency_agent';
     user.subscription.status = 'active';
     user.subscription.listingsLimit = agentListingsLimit;
+    user.activeListingsLimit = NO_LISTING_OVERRIDE; // follow the member plan, not a limit from before
+    user.subscription.savedSearchesLimit = -1; // unlimited, like the plan says
     // Initialize monthly listing tracking (30 per month, resets from subscription start)
     user.subscription.monthlyListingsCreated = 0;
     const couponNextReset = new Date();
@@ -2593,8 +2609,7 @@ export const redeemAgentCoupon = async (
     // Set top-level agency fields for UI compatibility
     user.agencyId = agency._id as any;
     user.agencyName = agency.name;
-    user.isSubscribed = true;
-    user.subscriptionPlan = 'agency_agent_yearly';
+    recordAgencyMemberPlan(user, memberSubscription, agentProduct?.name);
 
     await user.save();
 
@@ -2740,6 +2755,7 @@ export const redeemAgentCoupon = async (
 
     res.status(200).json({
       message: `Successfully joined ${agency.name} with yearly Pro subscription!`,
+      subscriptionPlan: user.subscriptionPlan,
       subscription: {
         tier: user.subscription.tier,
         status: user.subscription.status,
@@ -3359,7 +3375,7 @@ export const migrateAgentSubscriptions = async (
 
     // Get agent listings limit from DB product (configurable in admin)
     const agentProduct = await Product.findOne({ productId: 'agency_agent_yearly' }).lean();
-    const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
+    const agentListingsLimit = agencyAgentListingLimit(agentProduct);
 
     for (const agency of agencies) {
       const agencyExpiresAt = agency.subscription?.expiresAt ||
@@ -3400,6 +3416,7 @@ export const migrateAgentSubscriptions = async (
           // User has a subscription but not agency_agent - update tier
           user.subscription.tier = 'agency_agent';
           user.subscription.listingsLimit = agentListingsLimit;
+          user.activeListingsLimit = NO_LISTING_OVERRIDE;
           user.subscription.expiresAt = agencyExpiresAt;
           userUpdated = true;
         }
