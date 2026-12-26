@@ -11,6 +11,7 @@ import { triggerCityMarketDigest } from '../application/cityMarketDigestJob';
 import { previewCityMarketDigest } from '../application/cityMarketDigestService';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getParam, getPlaceParam } from '../../../shared/utils/validateParams';
+import { encodeId } from '../../../shared/utils/idObfuscation';
 
 /** Admin gate used by the write endpoints in this controller. */
 const isAdmin = (req: Request): boolean =>
@@ -29,7 +30,8 @@ export const getFeaturedCitiesController = async (req: Request, res: Response): 
     res.json({
       success: true,
       count: cities.length,
-      cities,
+      // Public ids, like every other id the API sends (the page uses them only as keys).
+      cities: cities.map((city: { _id?: unknown }) => (city._id ? { ...city, _id: encodeId(String(city._id)) } : city)),
     });
   } catch (error: any) {
     apiLogger.error('Error fetching featured cities:', error);

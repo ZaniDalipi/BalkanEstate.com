@@ -17,6 +17,9 @@ const ALWAYS_STRIP_FIELDS = ['__v', 'password', 'resetPasswordToken', 'resetPass
 /** Property snapshot fields that expose creator PII */
 const PROPERTY_CREATOR_PII_FIELDS = ['createdByEmail', 'createdByLicenseNumber'] as const;
 
+/** A listing's place in a residence (development, building, entrance, floor, unit). */
+const RESIDENCE_LINK_FIELDS = ['developmentId', 'buildingId', 'entranceId', 'floorId', 'unitId'] as const;
+
 /** Fields only needed on property detail pages — strip from list/bulk responses to reduce payload */
 const PROPERTY_DETAIL_ONLY_FIELDS = [
   'rentalHistory',        // Only shown in RentalHistorySection (detail page)
@@ -81,6 +84,8 @@ const sanitizeSeller = (seller: any, context: 'list' | 'detail'): any => {
 
   // Obfuscate seller ID
   obfuscateId(cleaned);
+  // The agency is linked by its public id too (the listing page opens it with it).
+  if (cleaned.agencyId) cleaned.agencyId = encodeId(String(cleaned.agencyId));
 
   // Always strip email and licenseNumber — frontend never uses these
   delete cleaned.email;
@@ -107,6 +112,11 @@ export const sanitizeProperty = (property: any, context: 'list' | 'detail' = 'li
 
   // Obfuscate property ID
   obfuscateId(cleaned);
+
+  // The residence a listing belongs to: public ids, like every other id sent.
+  for (const field of RESIDENCE_LINK_FIELDS) {
+    if (cleaned[field]) cleaned[field] = encodeId(String(cleaned[field]));
+  }
 
   // Strip creator PII snapshot fields (frontend never uses these)
   for (const field of PROPERTY_CREATOR_PII_FIELDS) {

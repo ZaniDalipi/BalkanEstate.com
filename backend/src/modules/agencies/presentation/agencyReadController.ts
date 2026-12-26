@@ -8,6 +8,9 @@ import Agent from '../infrastructure/models/Agent';
 import { Property } from '../../properties/models';
 import { getParam, getObjectIdParam, isValidObjectId } from '../../../shared/utils/validateParams';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
+import { decodeId } from '../../../shared/utils/idObfuscation';
+import { PUBLIC_ID_PATTERN } from '../../../contracts/ids';
+import { withPublicIds } from '../domain/leaderboardIds';
 import { generateAgentId } from '../domain/agentId';
 
 // @desc    Get all agencies (public, with featured rotation)
@@ -162,10 +165,14 @@ export const getAgency = async (
     let agency;
     let lookupMethod = '';
 
-    if (isValidObjectId(identifier)) {
+    // A database id, or the public id listings send for their seller's agency.
+    const agencyObjectId = isValidObjectId(identifier)
+      ? identifier
+      : PUBLIC_ID_PATTERN.test(identifier) ? decodeId(identifier) : null;
+    if (agencyObjectId) {
       lookupMethod = 'ID';
-      agencyLogger.info(`🔑 Attempting lookup by ObjectId: ${identifier}`);
-      agency = await Agency.findById(identifier)
+      agencyLogger.info(`🔑 Attempting lookup by ObjectId: ${agencyObjectId}`);
+      agency = await Agency.findById(agencyObjectId)
         .populate('ownerId', 'name email phone avatarUrl avatarOptions gender')
         .populate('agents', 'name email phone avatarUrl avatarOptions gender role agencyName licenseNumber agentId city country stats.activeListings stats.totalSalesValue stats.propertiesSold stats.rating')
         .populate('admins', 'name email phone avatarUrl avatarOptions gender');
@@ -552,8 +559,9 @@ export const getTopAgencies = async (req: Request, res: Response): Promise<void>
   try {
     const limitNum = Math.min(Math.max(Number(req.query.limit) || 10, 1), 50);
     const agencies = await Agency.find({})
-      .populate('ownerId', 'name email')
-      .populate('agents', 'name email avatarUrl avatarOptions gender')
+      // A public list: no e-mail addresses.
+      .populate('ownerId', 'name')
+      .populate('agents', 'name avatarUrl avatarOptions gender')
       .sort({ score: -1, isFeatured: -1 })
       .limit(limitNum)
       .lean();
@@ -597,7 +605,7 @@ export const getTopAgencies = async (req: Request, res: Response): Promise<void>
       return (b.totalProperties || 0) - (a.totalProperties || 0);
     });
 
-    res.json({ agencies: agenciesWithCounts });
+    res.json({ agencies: agenciesWithCounts.map(withPublicIds) });
   } catch (error: any) {
     agencyLogger.error('Get top agencies error:', error);
     res.status(500).json({ message: 'Error fetching leaderboard' });

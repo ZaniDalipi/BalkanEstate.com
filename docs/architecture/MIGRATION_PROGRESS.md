@@ -349,6 +349,15 @@ lists), and the docs commit after them. No runtime change.
   building-card test passed 3/3, the phone-sheet test failed 2/3. The residence explorer's tests are timing
   sensitive; not caused by batch 3. The other 19 are the known failures, and the `id-obfuscation` tests still
   fail as before.
+- **Raw database ids removed from the public responses the E2E tests inspect (2026-12-26):** listings' seller
+  `agencyId` and residence links (`developmentId`, `buildingId`, `entranceId`, `floorId`, `unitId`), in
+  `sanitizeProperty`; the agency leaderboard's agency, owner and agent `_id`s (`agencies/domain/leaderboardIds.ts`),
+  which also no longer sends the owner's and agents' e-mail addresses; and the featured cities' `_id`. The agency
+  lookup (`GET /api/agencies/:idOrSlug`) now also accepts the public id, so the listing page's agency card still
+  opens the agency (checked in the browser). Intended API changes. New tests: `public-ids-in-responses.test.ts`,
+  `featured-cities-public-ids.test.ts`. Both `id-obfuscation` E2E tests pass on desktop and mobile now.
+  Still sending raw ids, not covered by those tests: the agencies API in general (list, detail, dashboard), which
+  the web app addresses by `_id` in many places; changing it is a larger, separate decision.
 
 ## Phase 3 — current state
 
