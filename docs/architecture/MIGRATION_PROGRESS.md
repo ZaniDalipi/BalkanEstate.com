@@ -342,6 +342,13 @@ lists), and the docs commit after them. No runtime change.
   24 hex characters) where every other endpoint sends the 16-character public id. Pages still worked (the listing
   page accepts both). **Fixed after batch 3:** `subject.id` and `neighbours[].id` are public ids now (intended API
   change; `area-prices.test.ts` asserts it); the check is silent on the listing page.
+- **E2E after batch 3 and the fix (2026-12-26, at `53baa376e`):** 185 passed, 76 skipped, 21 failed. Against
+  batch 2: "unit without a listing accepts an inquiry" passed; two other residence-explorer tests failed ("building
+  card opens a building" and the phone-sheet drag test, which also failed in batch 1). Run alone three times each
+  with the development check on and with `VITE_CONTRACT_CHECKS=off`, the results were the same both ways: the
+  building-card test passed 3/3, the phone-sheet test failed 2/3. The residence explorer's tests are timing
+  sensitive; not caused by batch 3. The other 19 are the known failures, and the `id-obfuscation` tests still
+  fail as before.
 
 ## Phase 3 — current state
 
