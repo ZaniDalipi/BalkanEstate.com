@@ -1,4 +1,12 @@
 {
+  "editNotAllowed": {
+    "title": "Nu puteți edita acest anunț",
+    "signInTitle": "Autentificați-vă pentru a edita acest anunț",
+    "message": "Doar persoana care a publicat un anunț îl poate modifica.",
+    "myListings": "Anunțurile mele",
+    "signIn": "Autentificare",
+    "view": "Vezi anunțul"
+  },
   "roleSelector": {
     "title": "Publică anunțul ca",
     "description": "Alege ce rol dorești să folosești la crearea acestui anunț. Fiecare rol are limite de anunțuri și abonamente separate.",

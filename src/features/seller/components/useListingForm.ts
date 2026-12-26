@@ -1177,8 +1177,7 @@ export const useListingForm = (
     // One send at a time: the lock is a ref so a double click lands on it
     // before React has re-rendered the button as disabled.
     const submitLockRef = useRef(false);
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    const submitOnce = async (): Promise<void> => {
         if (submitLockRef.current) return;
         submitLockRef.current = true;
         try {
@@ -1186,6 +1185,14 @@ export const useListingForm = (
         } finally {
             submitLockRef.current = false;
         }
+    };
+    // For "Try again" in the error dialog: sends the form as it is by then
+    const submitAgainRef = useRef(submitOnce);
+    submitAgainRef.current = submitOnce;
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        await submitOnce();
     };
 
     const submitListing = async () => {
@@ -1771,11 +1778,12 @@ export const useListingForm = (
                     t('newListing:errors.failedToSubmit'),
                     errorMessage,
                     [
-                        {
+                        // Trying again does not help somebody who may not do this
+                        ...(err.statusCode === 403 ? [] : [{
                             label: t('common:actions.tryAgain'),
-                            onClick: () => {},
-                            variant: 'primary',
-                        },
+                            onClick: () => { void submitAgainRef.current(); },
+                            variant: 'primary' as const,
+                        }]),
                         {
                             label: t('common:actions.close'),
                             onClick: () => {},

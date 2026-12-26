@@ -106,7 +106,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-50 z-[9999] flex justify-center items-center p-4"
+      className="fixed inset-0 bg-black/50 z-[9999] flex justify-center items-center p-4"
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"

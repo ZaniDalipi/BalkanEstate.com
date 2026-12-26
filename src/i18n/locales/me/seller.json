@@ -1,4 +1,12 @@
 {
+  "editNotAllowed": {
+    "title": "Ne možete uređivati ovaj oglas",
+    "signInTitle": "Prijavite se da uredite ovaj oglas",
+    "message": "Oglas može mijenjati samo osoba koja ga je objavila.",
+    "myListings": "Moji oglasi",
+    "signIn": "Prijavi se",
+    "view": "Pogledaj oglas"
+  },
   "roleSelector": {
     "title": "Objavite Oglas Kao",
     "description": "Odaberite koju ulogu želite koristiti pri kreiranju ovog oglasa. Svaka uloga ima zasebne limite oglasa i pretplate.",

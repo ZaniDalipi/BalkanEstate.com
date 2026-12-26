@@ -158,6 +158,13 @@ export const ALLOWED_UPDATE_FIELDS = ALLOWED_PROPERTY_FIELDS.filter(
  * ═══════════════════════════════════════════════════════════════════════════
  */
 
+/** `isMine` tells the page whether to offer editing: ids cannot be compared there, listings carry masked ones. */
+const listingPage = (listing: Parameters<typeof sanitizeProperty>[0], req: Request) => {
+  const seller = listing.sellerId as { _id?: unknown } | null | undefined;
+  const isMine = sameId(seller?._id, (req.user as IUser | undefined)?._id);
+  return { ...sanitizeProperty(listing, 'detail', { forOwner: isMine }), isMine };
+};
+
 // @desc    Get single property
 // @route   GET /api/properties/:id
 // @access  Public
@@ -235,7 +242,7 @@ export const getProperty = async (
         if (agency) seller.agencyLogo = agency.logo;
       }
 
-      res.json({ property: sanitizeProperty(enrichedProperty, 'detail', { forOwner: sameId(seller?._id, (req.user as IUser | undefined)?._id) }) });
+      res.json({ property: listingPage(enrichedProperty, req) });
       return;
     }
 
@@ -265,7 +272,7 @@ export const getProperty = async (
     }
 
     // Sanitize: detail context keeps phone for "Call Seller" button, strips email/license
-    res.json({ property: sanitizeProperty(enrichedProperty, 'detail', { forOwner: sameId(seller?._id, (req.user as IUser | undefined)?._id) }) });
+    res.json({ property: listingPage(enrichedProperty, req) });
   } catch (error: any) {
     propertyLogger.error('Get property error:', error);
     res.status(500).json({ message: 'Error fetching property' });
