@@ -26,6 +26,8 @@ import {
 } from '../src/features/saved/api/savedApi';
 import { MUNICIPALITY_DATA } from '../services/propertyService';
 import { socketService } from '../services/socketService';
+import { useIncomingMessages } from '@/src/features/messaging/hooks/useIncomingMessages';
+import { withNewMessage } from '@/src/features/messaging/utils/inbox';
 import { notificationService } from '../services/notificationService';
 import { tokenService, hasLikelyValidSession } from '../src/shared/api/tokenService';
 import { navigate } from '../src/app/router/navigation';
@@ -222,20 +224,8 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
     }
     case 'SET_ACTIVE_CONVERSATION':
         return { ...state, activeConversationId: action.payload };
-    case 'ADD_MESSAGE': {
-        const { conversationId, message } = action.payload;
-        return {
-            ...state,
-            conversations: state.conversations.map(c => {
-                if (c.id !== conversationId) return c;
-                // Avoid adding duplicate messages
-                if (c.messages.some(m => m.id === message.id)) {
-                    return c;
-                }
-                return { ...c, messages: [...c.messages, message] };
-            })
-        };
-    }
+    case 'ADD_MESSAGE':
+        return { ...state, conversations: withNewMessage(state.conversations, action.payload.conversationId, action.payload.message) };
     // FIX: Add missing reducer case for creating a new conversation or adding a message to an existing one.
     case 'CREATE_OR_ADD_MESSAGE': {
         const { propertyId, message } = action.payload;
@@ -719,47 +709,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, []);
 
-  // Global socket listener: incoming messages from any conversation
-  // Increments unread count when the user is NOT viewing that conversation,
-  // and shows a browser notification if permission is granted.
-  React.useEffect(() => {
-    if (!state.currentUser) return;
-    const userId = state.currentUser.id;
-
-    const unsubscribe = socketService.onAnyMessage(({ conversationId, message }) => {
-      // Determine sender — skip own messages
-      const senderId = typeof message.senderId === 'object' && message.senderId !== null
-        ? (message.senderId as any)._id || (message.senderId as any).id
-        : message.senderId;
-      if (String(senderId) === String(userId)) return;
-
-      // Check if user is currently looking at this conversation
-      const isViewingConversation =
-        !document.hidden &&
-        window.location.pathname.includes('inbox') &&
-        state.activeConversationId === conversationId;
-
-      if (!isViewingConversation) {
-        // Bump the unread count in local state
-        dispatch({ type: 'INCREMENT_CONVERSATION_UNREAD', payload: { conversationId, forUserId: userId } });
-      }
-
-      // Always show a browser notification if permission granted and not in the active conversation
-      if (!isViewingConversation && Notification.permission === 'granted') {
-        const conv = state.conversations.find(c => c.id === conversationId);
-        const senderName = conv
-          ? (String(conv.buyerId) === String(userId) ? conv.seller?.name : conv.buyer?.name) || 'Someone'
-          : 'Someone';
-        notificationService.showNotification(`New message from ${senderName}`, {
-          body: (message as any).text || '[Image]',
-          tag: `msg-${conversationId}`,
-          requireInteraction: false,
-        });
-      }
-    });
-
-    return () => { unsubscribe(); };
-  }, [state.currentUser, state.activeConversationId, state.conversations, dispatch]);
+  useIncomingMessages(state.currentUser?.id, state.conversations, dispatch);
 
   // Listen for user updates from WebSocket (agency joins, profile changes, etc.)
   React.useEffect(() => {

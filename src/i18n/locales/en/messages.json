@@ -1,5 +1,6 @@
 {
   "inbox": {
+    "sending": "Sending…",
     "title": "Messages",
     "inboxTitle": "Inbox - Messages",
     "allConversations": "All Conversations",

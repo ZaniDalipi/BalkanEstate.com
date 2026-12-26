@@ -1,6 +1,8 @@
 import { io, Socket } from 'socket.io-client';
 import { Message } from '../types';
 import { tokenService } from '../src/shared/api/tokenService';
+import { messageFromServer, type MessageOnServer } from '../src/features/conversations/api/messageFromServer';
+import { retryWhenTurnedAway } from './socketRetry';
 
 // Property event types for real-time updates
 export interface PropertyEvent {
@@ -31,6 +33,10 @@ class SocketService {
   private newNotificationHandlers: Set<(data: any) => void> = new Set();
   private globalMessageHandlers: Set<(data: { conversationId: string; message: Message }) => void> = new Set();
   private currentUserId: string | null = null;
+  private stopRetrying: () => void = () => undefined;
+  /** Conversations on screen. Joined again on every connection: a new connection starts in no conversation. */
+  private openConversations: Set<string> = new Set();
+  private connectedHandlers: Set<() => void> = new Set();
 
   // Property real-time handlers
   private propertyCreatedHandlers: Set<(data: PropertyEvent) => void> = new Set();
@@ -40,7 +46,8 @@ class SocketService {
   private propertyBulkHandlers: Set<(data: PropertyBulkEvent) => void> = new Set();
 
   connect(token: string, userId?: string) {
-    if (this.socket?.connected) {
+    // One connection for the whole session; a dropped one comes back by itself.
+    if (this.socket) {
       return;
     }
 
@@ -69,23 +76,18 @@ class SocketService {
       transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionDelay: 1000,
-      reconnectionAttempts: 5,
+      reconnectionDelayMax: 10_000,
     });
+    this.stopRetrying = retryWhenTurnedAway(this.socket, async () => tokenService.hasValidToken() || tokenService.forceRefresh());
 
     this.socket.on('connect', () => {
-      // Connected to WebSocket server
-    });
-
-    this.socket.on('disconnect', (_reason) => {
-      // Disconnected from WebSocket server
-    });
-
-    this.socket.on('connect_error', (_error) => {
-      // WebSocket connection error - silent handling
+      this.openConversations.forEach((id) => this.socket?.emit('join-conversation', id));
+      this.connectedHandlers.forEach((handler) => handler());
     });
 
     // Handle incoming messages
-    this.socket.on('message-received', (data: { conversationId: string; message: Message }) => {
+    this.socket.on('message-received', (raw: { conversationId: string; message: MessageOnServer }) => {
+      const data = { conversationId: raw.conversationId, message: messageFromServer(raw.message) };
       // Dispatch to conversation-specific handlers
       const handlers = this.messageHandlers.get(data.conversationId);
       if (handlers) {
@@ -166,6 +168,7 @@ class SocketService {
   }
 
   disconnect() {
+    this.stopRetrying();
     if (this.socket) {
       this.socket.disconnect();
       this.socket = null;
@@ -174,6 +177,7 @@ class SocketService {
 
   // Join a conversation room
   joinConversation(conversationId: string) {
+    this.openConversations.add(conversationId);
     if (this.socket?.connected) {
       this.socket.emit('join-conversation', conversationId);
     }
@@ -181,9 +185,21 @@ class SocketService {
 
   // Leave a conversation room
   leaveConversation(conversationId: string) {
+    this.openConversations.delete(conversationId);
     if (this.socket?.connected) {
       this.socket.emit('leave-conversation', conversationId);
     }
+  }
+
+  /** Whether this conversation is on screen right now, in a visible tab. */
+  isReading(conversationId: string): boolean {
+    return this.openConversations.has(conversationId) && !document.hidden;
+  }
+
+  /** Called on every (re)connect: the moment to fetch what was missed in between. */
+  onConnected(handler: () => void) {
+    this.connectedHandlers.add(handler);
+    return () => { this.connectedHandlers.delete(handler); };
   }
 
   // Send typing indicator

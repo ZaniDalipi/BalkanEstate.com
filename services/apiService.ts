@@ -19,6 +19,7 @@
  */
 
 import { getSavedSearches } from '../src/features/saved/api/savedApi';
+import { messageFromServer } from '../src/features/conversations/api/messageFromServer';
 import { Property, Seller, User, UserRole, SavedSearch, Message, Conversation, Filters } from '../types';
 import {
   encryptSensitiveFields,
@@ -1003,7 +1004,7 @@ export const getConversation = async (conversationId: string): Promise<{ convers
 
   return {
     conversation: transformBackendConversation(response.conversation),
-    messages: response.messages.map(transformBackendMessage),
+    messages: response.messages.map(messageFromServer),
   };
 };
 
@@ -1047,7 +1048,7 @@ export const sendMessage = async (conversationId: string, message: Message): Pro
   });
 
   return {
-    message: transformBackendMessage(response.message),
+    message: messageFromServer(response.message),
     securityWarnings: response.securityWarnings,
   };
 };
@@ -1408,7 +1409,7 @@ function transformBackendConversation(backendConv: any): Conversation {
       agencyName: seller.agencyName,
     } : undefined,
     messages: [],
-    lastMessage: backendConv.lastMessage ? transformBackendMessage(backendConv.lastMessage) : undefined,
+    lastMessage: backendConv.lastMessage ? messageFromServer(backendConv.lastMessage) : undefined,
     lastMessageAt: backendConv.lastMessageAt ? new Date(backendConv.lastMessageAt).getTime() : undefined,
     createdAt: new Date(backendConv.createdAt).getTime(),
     isRead: backendConv.buyerUnreadCount === 0 && backendConv.sellerUnreadCount === 0,
@@ -1418,22 +1419,6 @@ function transformBackendConversation(backendConv: any): Conversation {
 }
 
 // Transform backend message to frontend Message type
-function transformBackendMessage(backendMsg: any): Message {
-  const sender = backendMsg.senderId || null;
-  
-  return {
-    id: backendMsg.id || backendMsg._id,
-    senderId: sender ? (sender.id || sender._id || sender) : null,
-    text: backendMsg.text,
-    imageUrl: backendMsg.imageUrl,
-    encryptedMessage: backendMsg.encryptedMessage,
-    encryptedKeys: backendMsg.encryptedKeys,
-    iv: backendMsg.iv,
-    timestamp: new Date(backendMsg.createdAt).getTime(),
-    isRead: backendMsg.isRead,
-  };
-}
-
 // --- AGENCY API ---
 
 export const getAgencies = async (filters?: {
