@@ -111,7 +111,12 @@
       "inquiries": "Упити",
       "inquiriesHandled": "Обрађени упити",
       "listings": "Огласи"
-    }
+    },
+    "remove": "Уклони",
+    "removeName": "Уклони: {{name}}",
+    "removing": "Уклањање…",
+    "removeFailed": "Агент није уклоњен.",
+    "yourAgency": "ваша агенција"
   },
   "properties": {
     "title": "Управљање некретнинама",

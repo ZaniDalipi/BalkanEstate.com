@@ -16,6 +16,7 @@ import { sendVerificationEmail } from '../services/emailVerificationService';
 import { addToSignInHistory, allowNewAccount, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
 import { agencyPlanRuns } from '../modules/billing';
+import { forgetMember } from '../modules/agencyAccess';
 import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
 import { AppError, answerAppError } from '../shared/http';
 import { email as emailField } from '../shared/validation';
@@ -1572,12 +1573,7 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
     );
 
     // Remove user from any agency they're a member of (not owner - blocked above)
-    if (user.agencyId) {
-      await Agency.updateOne(
-        { _id: user.agencyId },
-        { $pull: { agents: user._id, members: user._id } }
-      );
-    }
+    await forgetMember(user._id);
 
     // Delete agent profile if exists
     if (user.agentId) {

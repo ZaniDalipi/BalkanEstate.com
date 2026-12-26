@@ -2,50 +2,26 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { DashboardAgent } from '../../types';
-import UserAvatar from '@/components/shared/UserAvatar';
+import AgentRow, { SkeletonRow } from './AgentRow';
 
 interface AgentTableProps {
   agents: DashboardAgent[];
   isLoading: boolean;
   onSelectAgent?: (agent: DashboardAgent) => void;
   selectedAgentId?: string;
+  onRemove?: (agent: DashboardAgent) => void;
+  removingId?: string;
 }
-
-const SkeletonRow: React.FC = () => (
-  <tr className="">
-    <td className="px-4 py-3"><div className="flex items-center gap-3"><div className="w-9 h-9 bg-gray-200 rounded-full" /><div className="h-4 bg-gray-200 rounded w-24" /></div></td>
-    <td className="px-4 py-3 hidden sm:table-cell"><div className="h-4 bg-gray-200 rounded w-10 mx-auto" /></td>
-    <td className="px-4 py-3 hidden md:table-cell"><div className="h-4 bg-gray-200 rounded w-10 mx-auto" /></td>
-    <td className="px-4 py-3 hidden md:table-cell"><div className="h-4 bg-gray-200 rounded w-20 mx-auto" /></td>
-    <td className="px-4 py-3 hidden lg:table-cell"><div className="h-4 bg-gray-200 rounded w-16 mx-auto" /></td>
-    <td className="px-4 py-3 hidden lg:table-cell"><div className="h-4 bg-gray-200 rounded w-20 mx-auto" /></td>
-    <td className="px-4 py-3"><div className="h-5 bg-gray-200 rounded-full w-16" /></td>
-  </tr>
-);
-
-const statusStyles: Record<DashboardAgent['status'], string> = {
-  active: 'bg-green-50 text-green-700',
-  inactive: 'bg-gray-100 text-gray-600',
-  pending: 'bg-amber-50 text-amber-700',
-};
 
 const AgentTable: React.FC<AgentTableProps> = ({
   agents,
   isLoading,
   onSelectAgent,
   selectedAgentId,
+  onRemove,
+  removingId,
 }) => {
   const { t } = useTranslation(['agencyDashboard']);
-
-  const formatDate = (dateStr: string): string => {
-    try {
-      return new Date(dateStr).toLocaleDateString(undefined, {
-        year: 'numeric', month: 'short', day: 'numeric',
-      });
-    } catch {
-      return dateStr;
-    }
-  };
 
   if (!isLoading && agents.length === 0) {
     return (
@@ -78,10 +54,11 @@ const AgentTable: React.FC<AgentTableProps> = ({
               <th className="px-4 py-3 text-left font-semibold">{t('agencyDashboard:agents.name', 'Agent')}</th>
               <th className="px-4 py-3 text-center font-semibold hidden sm:table-cell">{t('agencyDashboard:agents.listings', 'Listings')}</th>
               <th className="px-4 py-3 text-center font-semibold hidden md:table-cell">{t('agencyDashboard:agents.inquiries', 'Inquiries')}</th>
-              <th className="px-4 py-3 text-center font-semibold hidden md:table-cell">{t('agencyDashboard:agents.couponCode', 'Code Used')}</th>
-              <th className="px-4 py-3 text-center font-semibold hidden lg:table-cell">{t('agencyDashboard:agents.responseTime', 'Avg Response')}</th>
+              <th className="px-4 py-3 text-center font-semibold hidden 2xl:table-cell">{t('agencyDashboard:agents.couponCode', 'Code Used')}</th>
+              <th className="px-4 py-3 text-center font-semibold hidden 2xl:table-cell">{t('agencyDashboard:agents.responseTime', 'Avg Response')}</th>
               <th className="px-4 py-3 text-center font-semibold hidden lg:table-cell">{t('agencyDashboard:agents.joined', 'Joined')}</th>
               <th className="px-4 py-3 text-center font-semibold">{t('agencyDashboard:agents.status', 'Status')}</th>
+              <th className="px-2 py-3"><span className="sr-only">{t('agencyDashboard:agents.remove', 'Remove')}</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -89,49 +66,14 @@ const AgentTable: React.FC<AgentTableProps> = ({
               Array.from({ length: 4 }).map((_, i) => <SkeletonRow key={i} />)
             ) : (
               agents.map((agent) => (
-                <tr
+                <AgentRow
                   key={agent.userId}
-                  onClick={() => onSelectAgent?.(agent)}
-                  className={`cursor-pointer transition-colors hover:bg-indigo-50/50 ${
-                    selectedAgentId === agent.userId ? 'bg-indigo-50' : ''
-                  }`}
-                >
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full overflow-hidden bg-indigo-50 flex-shrink-0">
-                        <UserAvatar
-                          src={agent.avatar || undefined}
-                          alt={agent.name}
-                          gender={agent.gender}
-                          seed={agent.userId || agent.name}
-                          avatarOptions={agent.avatarOptions}
-                          width={72}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <span className="font-medium text-gray-900 truncate max-w-[160px]">{agent.name}</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-center text-gray-700 hidden sm:table-cell">{agent.activeListings}</td>
-                  <td className="px-4 py-3 text-center text-gray-700 hidden md:table-cell">{agent.inquiriesHandled}</td>
-                  <td className="px-4 py-3 text-center hidden md:table-cell">
-                    {agent.couponCode ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-violet-50 text-violet-700 rounded-md font-mono text-[11px]">
-                        <SoftIcon name="ticket" className="w-4 h-4 flex-shrink-0" />
-                        {agent.couponCode}
-                      </span>
-                    ) : (
-                      <span className="text-gray-300 text-xs">-</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-center text-gray-500 hidden lg:table-cell">{agent.avgResponseTime}</td>
-                  <td className="px-4 py-3 text-center text-gray-500 hidden lg:table-cell">{formatDate(agent.joinedAt)}</td>
-                  <td className="px-4 py-3 text-center">
-                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${statusStyles[agent.status]}`}>
-                      {agent.status}
-                    </span>
-                  </td>
-                </tr>
+                  agent={agent}
+                  isSelected={selectedAgentId === agent.userId}
+                  isRemoving={removingId === agent.userId}
+                  onSelect={() => onSelectAgent?.(agent)}
+                  onRemove={onRemove && (() => onRemove(agent))}
+                />
               ))
             )}
           </tbody>

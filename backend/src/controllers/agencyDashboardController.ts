@@ -10,7 +10,7 @@ import PromotionCoupon from '../models/PromotionCoupon';
 import { getObjectIdParam } from '../utils/validateParams';
 import { agencyLogger } from '../utils/logger';
 import { archiveDeletedListings } from '../services/listingArchiveService';
-import { agencyRoleOf, isManager, workScope } from '../modules/agencyAccess';
+import { agencyRoleOf, canRemoveMember, isManager, memberRecord, workScope } from '../modules/agencyAccess';
 
 /** Whose listings and leads this request may touch: managers the whole team's, members their own. */
 const ownWork = (req: Request): string[] => workScope(req.agency as IAgency, req.user?._id);
@@ -260,11 +260,17 @@ export const getAgents = async (
       ])
     );
 
+    // Active listings, counted the way the overview counts them
+    const listingCounts = await Property.aggregate<{ _id: mongoose.Types.ObjectId; count: number }>([
+      { $match: { sellerId: { $in: allAgentObjectIds }, status: 'active', createdAsRole: 'agent' } },
+      { $group: { _id: '$sellerId', count: { $sum: 1 } } },
+    ]);
+    const listingsOf = new Map(listingCounts.map(({ _id, count }) => [String(_id), count]));
+
     // Apply pagination to the populated array
     const paginatedAgents = allAgents.slice(skip, skip + limit).map((agent) => {
-      const agentDetail = populatedAgency.agentDetails?.find(
-        (ad) => String(ad.userId) === String(agent._id)
-      );
+      const agentDetail = memberRecord(populatedAgency.agentDetails, agent._id);
+      const isOwner = String(populatedAgency.ownerId) === String(agent._id);
 
       return {
         id: agent._id,
@@ -276,8 +282,10 @@ export const getAgents = async (
         agentId: agent.agentId,
         licenseNumber: agent.licenseNumber,
         stats: agent.stats || {},
-        listingsCount: agent.listingsCount || 0,
-        joinedAt: agentDetail?.joinedAt,
+        listingsCount: listingsOf.get(String(agent._id)) ?? 0,
+        // The owner has been there since the agency was made
+        joinedAt: agentDetail?.joinedAt ?? (isOwner ? populatedAgency.createdAt : undefined),
+        canRemove: canRemoveMember(agency, req.user?._id, agent._id).allowed,
         isActive: agentDetail?.isActive ?? true,
         couponCode: mayManage(req) ? agentDetail?.couponCode : undefined,
         avgResponseTime: formatResponseTime(responseTimeMap.get(String(agent._id))),

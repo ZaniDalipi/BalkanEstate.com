@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAgency } from '@/src/features/agencies/hooks/useAgency';
 import { useAgencyAgents } from '../../hooks/useAgencyAgents';
-import type { DashboardAgent } from '../../types';
+import { useRemoveAgent } from '../../hooks/useRemoveAgent';
 import AgentTable from './AgentTable';
 import AgentPerformanceCard from './AgentPerformanceCard';
 import InviteAgentPanel from './InviteAgentPanel';
@@ -14,7 +15,11 @@ interface AgentManagementSectionProps {
 const AgentManagementSection: React.FC<AgentManagementSectionProps> = ({ agencyId }) => {
   const { t } = useTranslation(['agencyDashboard']);
   const { agents, isLoading, error, refetch } = useAgencyAgents(agencyId);
-  const [selectedAgent, setSelectedAgent] = useState<DashboardAgent | null>(null);
+  const [selectedAgentId, setSelectedAgentId] = useState<string>();
+  const { agency } = useAgency(agencyId);
+  const { remove, removingId, error: removeError } = useRemoveAgent(agencyId, agency?.name);
+  // Somebody who was taken out is no longer selected
+  const selectedAgent = agents.find((agent) => agent.userId === selectedAgentId);
 
   if (error) {
     return (
@@ -44,11 +49,19 @@ const AgentManagementSection: React.FC<AgentManagementSectionProps> = ({ agencyI
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 space-y-6">
+          {removeError && (
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {t('agencyDashboard:agents.removeFailed', 'The agent could not be removed.')} {removeError.message}
+            </p>
+          )}
+
           <AgentTable
             agents={agents}
             isLoading={isLoading}
-            onSelectAgent={setSelectedAgent}
-            selectedAgentId={selectedAgent?.userId}
+            onSelectAgent={(agent) => setSelectedAgentId(agent.userId)}
+            selectedAgentId={selectedAgentId}
+            onRemove={remove}
+            removingId={removingId}
           />
 
           {selectedAgent && (

@@ -111,7 +111,12 @@
       "inquiries": "Kërkesat",
       "inquiriesHandled": "Kërkesat e Trajtuara",
       "listings": "Listimet"
-    }
+    },
+    "remove": "Hiq",
+    "removeName": "Hiq {{name}}",
+    "removing": "Po hiqet…",
+    "removeFailed": "Agjenti nuk u hoq dot.",
+    "yourAgency": "agjencia jote"
   },
   "properties": {
     "title": "Menaxhimi i Pronave",

@@ -71,6 +71,7 @@ export const getDashboardAgents = async (agencyId: string): Promise<DashboardAge
     joinedAt: (a.joinedAt as string) ?? '',
     status: mapAgentStatus(a.isActive, a.status as string),
     couponCode: (a.couponCode as string) ?? undefined,
+    canRemove: a.canRemove === true,
   }));
 };
 

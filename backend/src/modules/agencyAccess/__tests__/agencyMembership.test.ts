@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import request from 'supertest';
 import '../../../models/Property';
 import '../../../models/Agent';
@@ -6,6 +7,7 @@ import agencyDashboardRoutes from '../../../routes/agencyDashboardRoutes';
 import Agency from '../../../models/Agency';
 import AgencyJoinRequest from '../../../models/AgencyJoinRequest';
 import User from '../../../models/User';
+import { forgetMember } from '..';
 import { appWith, makeAgency, signInAs, type Person } from '../../../__tests__/security/helpers';
 
 const app = appWith('/api/agencies', agencyRoutes);
@@ -50,6 +52,38 @@ describe('who belongs to an agency', () => {
     const agency = await makeAgency(owner, { agents: [owner.id, member.id] });
     expect((await request(app).put(`/api/agencies/${agency._id}`).set(stranger.auth).send({ name: 'Mine now' })).status).toBe(403);
     expect((await request(app).delete(`/api/agencies/${agency._id}/agents/${member.id}`).set(stranger.auth)).status).toBe(403);
+  });
+
+  it('an agency admin takes out members, never the owner or another admin', async () => {
+    const [owner, chief, second, member] = await Promise.all([agent(), agent(), agent(), agent()]);
+    const agency = await makeAgency(owner, { agents: [owner.id, chief.id, second.id, member.id], admins: [chief.id, second.id] });
+    const takeOut = (who: Person, by = chief) => request(app).delete(`/api/agencies/${agency._id}/agents/${who.id}`).set(by.auth);
+    for (const who of [owner, second]) expect((await takeOut(who)).body.code).toBe('NOT_ALLOWED');
+    expect((await takeOut(chief, member)).status).toBe(403);
+    expect((await takeOut(member)).status).toBe(200);
+    expect((await Agency.findById(agency._id).lean())!.agents.map(String)).toEqual([owner.id, chief.id, second.id]);
+  });
+
+  it('counts the same people everywhere, without accounts that were deleted', async () => {
+    const [owner, member, deleted] = await Promise.all([agent(), agent(), agent()]);
+    const agency = await makeAgency(owner, { agents: [owner.id, member.id, deleted.id], totalAgents: 3 });
+    await User.deleteOne({ _id: deleted.id });
+    const get = async (path: string) => (await request(app).get(`/api/agency-dashboard/${agency._id}${path}`).set(owner.auth)).body;
+    expect((await get('/overview')).totalAgents).toBe(2);
+    const { agents, total } = await get('/agents');
+    expect(total).toBe(2);
+    expect(agents.map((one: { canRemove: boolean }) => one.canRemove)).toEqual([false, true]);
+    expect(Date.parse(agents[0].joinedAt)).not.toBeNaN();
+    const stored = (await Agency.findById(agency._id).lean())!;
+    expect([stored.agents.length, stored.totalAgents]).toEqual([2, 2]);
+  });
+
+  it('a deleted account leaves its agency', async () => {
+    const [owner, chief] = await Promise.all([agent(), agent()]);
+    const agency = await makeAgency(owner, { agents: [owner.id, chief.id], admins: [chief.id], totalAgents: 2 });
+    await forgetMember(new mongoose.Types.ObjectId(chief.id));
+    const stored = (await Agency.findById(agency._id).lean())!;
+    expect([stored.agents.map(String), stored.admins, stored.totalAgents]).toEqual([[owner.id], [], 1]);
   });
 
   it('invitation codes cannot be tried without end', async () => {

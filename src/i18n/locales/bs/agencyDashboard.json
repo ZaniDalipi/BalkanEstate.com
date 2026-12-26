@@ -111,7 +111,12 @@
       "inquiries": "Upiti",
       "inquiriesHandled": "Obrađeni upiti",
       "listings": "Oglasi"
-    }
+    },
+    "remove": "Ukloni",
+    "removeName": "Ukloni: {{name}}",
+    "removing": "Uklanjanje…",
+    "removeFailed": "Agent nije uklonjen.",
+    "yourAgency": "vaša agencija"
   },
   "properties": {
     "title": "Upravljanje nekretninama",

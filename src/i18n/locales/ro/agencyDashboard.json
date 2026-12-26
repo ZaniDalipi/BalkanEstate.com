@@ -111,7 +111,12 @@
       "inquiries": "Solicitări",
       "inquiriesHandled": "Solicitări gestionate",
       "listings": "Anunțuri"
-    }
+    },
+    "remove": "Elimină",
+    "removeName": "Elimină: {{name}}",
+    "removing": "Se elimină…",
+    "removeFailed": "Agentul nu a putut fi eliminat.",
+    "yourAgency": "agenția dvs."
   },
   "properties": {
     "title": "Gestionarea proprietăților",

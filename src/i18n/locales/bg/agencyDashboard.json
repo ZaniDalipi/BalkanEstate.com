@@ -111,7 +111,12 @@
       "inquiries": "Запитвания",
       "inquiriesHandled": "Обработени запитвания",
       "listings": "Обяви"
-    }
+    },
+    "remove": "Премахни",
+    "removeName": "Премахни: {{name}}",
+    "removing": "Премахва се…",
+    "removeFailed": "Агентът не беше премахнат.",
+    "yourAgency": "вашата агенция"
   },
   "properties": {
     "title": "Управление на имоти",

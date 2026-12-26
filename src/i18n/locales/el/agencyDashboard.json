@@ -111,7 +111,12 @@
       "inquiries": "Ερωτήματα",
       "inquiriesHandled": "Ερωτήματα που διεκπεραιώθηκαν",
       "listings": "Καταχωρίσεις"
-    }
+    },
+    "remove": "Αφαίρεση",
+    "removeName": "Αφαίρεση: {{name}}",
+    "removing": "Αφαιρείται…",
+    "removeFailed": "Ο σύμβουλος δεν αφαιρέθηκε.",
+    "yourAgency": "το γραφείο σας"
   },
   "properties": {
     "title": "Διαχείριση ακινήτων",
