@@ -1323,5 +1323,26 @@
       "seeHome": "Vezi locuința",
       "notNow": "Nu acum"
     }
+  },
+  "portfolio": {
+    "active": "Anunțuri active",
+    "sold": "Vândute",
+    "rented": "Închiriate",
+    "statusLabel": "Stare",
+    "searchLabel": "Caută în aceste proprietăți",
+    "searchPlaceholder": "Oraș, tip, camere, preț, ID…",
+    "noMatchesHint": "Încearcă un oraș, un tip de proprietate, o dotare, „2 camere” sau „sub 100k”.",
+    "pageOf": "Pagina {{page}} din {{total}}",
+    "failed": "Aceste proprietăți nu au putut fi încărcate.",
+    "retry": "Încearcă din nou",
+    "all": "Toate",
+    "noListings": "Nu sunt anunțuri disponibile",
+    "clearSearch": "Șterge căutarea",
+    "noMatches": "Nicio proprietate nu corespunde căutării",
+    "showingRange": "Se afișează {{from}}–{{to}} din {{total}}",
+    "pagination": "Pagini de anunțuri",
+    "previousPage": "Anterioara",
+    "nextPage": "Următoarea",
+    "goToPage": "Pagina {{page}}"
   }
 }

@@ -105,13 +105,7 @@
   "properties": {
     "activeListings": "LISTIME AKTIVE",
     "soldProperties": "PRONA TË SHITURA",
-    "activeListingsTitle": "Listime Aktive",
-    "soldPropertiesTitle": "Prona të Shitura",
     "propertiesCount": "{{count}} prona",
-    "noActiveListings": "Nuk ka listime aktive për momentin",
-    "noSoldProperties": "Ende pa prona të shitura",
-    "checkBackSoon": "Kontrolloni së shpejti për prona të reja",
-    "soldWillAppear": "Pronat e shitura do të shfaqen këtu",
     "map": "Harta e pronave",
     "activeCount": "{{count}} aktive",
     "soldCount": "{{count}} të shitura",
@@ -122,10 +116,7 @@
     "soldCountLabel": "Të shitura ({{count}})",
     "serviceAreaLocation": "Vendndodhja e zonës së shërbimit",
     "portfolio": "Portofoli i pronave",
-    "totalProperties": "{{count}} prona gjithsej",
-    "rented": "Me qira",
-    "allCount": "Të gjitha ({{count}})",
-    "forRentCount": "Me qira ({{count}})"
+    "totalProperties": "{{count}} prona gjithsej"
   },
   "editModal": {
     "title": "Redakto Agjencin",

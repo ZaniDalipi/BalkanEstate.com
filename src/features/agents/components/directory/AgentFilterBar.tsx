@@ -32,7 +32,7 @@ const AgentFilterBar: React.FC<AgentFilterBarProps> = ({ search, update }) => {
               aria-label={t('agents:filters.sortBy')}
               value={search.sort}
               onChange={(e) => update({ sort: AGENT_SORTS.find((sort) => sort === e.target.value) ?? null })}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
+              className="select-chevron min-h-11 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
             >
               <option value="rating">{t('agents:filters.highestRated')}</option>
               <option value="experience">{t('agents:filters.mostExperienced')}</option>

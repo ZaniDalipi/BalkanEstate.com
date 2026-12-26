@@ -1324,5 +1324,26 @@
       "seeHome": "Pogledaj nekretninu",
       "notNow": "Ne sada"
     }
+  },
+  "portfolio": {
+    "active": "Aktivni oglasi",
+    "sold": "Prodato",
+    "rented": "Izdato",
+    "statusLabel": "Status",
+    "searchLabel": "Pretraži ove nekretnine",
+    "searchPlaceholder": "Grad, vrsta, sobe, cijena, ID…",
+    "noMatchesHint": "Pokušajte sa gradom, vrstom nekretnine, karakteristikom, „2 sobe“ ili „do 100k“.",
+    "pageOf": "Stranica {{page}} od {{total}}",
+    "failed": "Ove nekretnine nijesu mogle da se učitaju.",
+    "retry": "Pokušaj ponovo",
+    "all": "Sve",
+    "noListings": "Nema dostupnih oglasa",
+    "clearSearch": "Očisti pretragu",
+    "noMatches": "Nijedna nekretnina ne odgovara pretrazi",
+    "showingRange": "Prikazano {{from}}–{{to}} od {{total}}",
+    "pagination": "Stranice oglasa",
+    "previousPage": "Prethodna",
+    "nextPage": "Sljedeća",
+    "goToPage": "Stranica {{page}}"
   }
 }

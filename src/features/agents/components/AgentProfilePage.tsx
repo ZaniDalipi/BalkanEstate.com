@@ -156,6 +156,8 @@ const AgentProfilePage: React.FC<AgentProfilePageProps> = ({ agent }) => {
                             rentedProperties={profile.rentedProperties}
                             allAgentProperties={profile.allAgentProperties}
                             loadingProperties={profile.loadingProperties}
+                            propertiesFailed={profile.propertiesFailed}
+                            onRetryProperties={profile.retryProperties}
                             hasValidCoordinates={profile.hasValidCoordinates}
                             mapCardOpen={profile.mapCardOpen}
                             setMapCardOpen={profile.setMapCardOpen}

@@ -1,5 +1,5 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Agent } from '@/types';
 import {
@@ -12,19 +12,16 @@ import {
 import StarRating from '@/components/shared/StarRating';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import { formatPrice } from '@/utils/currency';
-import PropertyCard from '@/src/features/property-details/components/PropertyCard';
-import PropertyCardSkeleton from '@/src/features/property-details/components/PropertyCardSkeleton';
 import AgentReviewForm from '@/components/shared/AgentReviewForm';
 import { AchievementsSection } from '@/src/features/achievements';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { AgentStats, MarketInsights } from './useAgentProfile';
-import { filterPropertiesByQuery, parseSearchTerms } from '../utils/propertySearch';
-import { pageSlice, pageWindow } from '../utils/listingPagination';
+import { ListingPortfolio } from '@/src/features/portfolio';
 import { Credential } from '@/src/features/credentials/api/credentialApi';
 import CredentialsSection from '@/src/features/credentials/components/CredentialsSection';
-import { ListingTypePicture, SoftIcon } from '@/src/shared/illustrations';
+import { SoftIcon } from '@/src/shared/illustrations';
 
 // Component to fix map rendering issues in dynamic containers
 const MapInvalidator: React.FC = () => {
@@ -49,124 +46,6 @@ const MapInvalidator: React.FC = () => {
     return null;
 };
 
-interface PaginatedListingGridProps {
-    heading: string;
-    items: any[];
-    /** Corner stamp for listings that are no longer on the market. */
-    badge?: { label: string; className: string };
-    /**
-     * Changing this sends the grid back to page one — a new filter or search
-     * describes a different list, and page 3 of the old one means nothing.
-     */
-    resetKey: string;
-}
-
-/**
- * One section of the listings tab: a heading, a page of cards, and the pager
- * that moves between pages. Owns its own page so the sold and rented sections
- * can be browsed without disturbing the active one.
- */
-const PaginatedListingGrid: React.FC<PaginatedListingGridProps> = ({ heading, items, badge, resetKey }) => {
-    const { t } = useTranslation(['agents']);
-    const [page, setPage] = useState(1);
-    const topRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => { setPage(1); }, [resetKey]);
-
-    // The stored page is clamped rather than corrected: a list that shrinks
-    // under the page a visitor is on would otherwise show them nothing.
-    const { page: currentPage, totalPages, firstIndex, items: shown } = pageSlice(items, page);
-
-    const goToPage = (next: number) => {
-        setPage(Math.min(Math.max(1, next), totalPages));
-        // Back to the top of this section, not the top of the document: the
-        // next page starts where the heading is, and landing mid-grid reads
-        // as if nothing happened.
-        topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-
-    const pagerButton = 'min-w-[2.5rem] h-10 px-3 rounded-xl border text-sm font-medium transition-colors';
-
-    return (
-        <div>
-            <div ref={topRef} className="scroll-mt-24 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-4">
-                <h3 className="text-lg font-semibold text-gray-900">{heading}</h3>
-                {totalPages > 1 && (
-                    <p className="text-sm text-gray-500">
-                        {t('profilePage.listingsTab.showingRange', {
-                            from: firstIndex + 1,
-                            to: firstIndex + shown.length,
-                            total: items.length,
-                            defaultValue: 'Showing {{from}}–{{to}} of {{total}}',
-                        })}
-                    </p>
-                )}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 lg:gap-8">
-                {shown.map(prop => (
-                    badge ? (
-                        <div key={prop.id} className="relative">
-                            <PropertyCard property={prop} wide />
-                            <div className={`absolute top-3 right-3 text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-lg z-10 ${badge.className}`}>
-                                {badge.label}
-                            </div>
-                        </div>
-                    ) : (
-                        <PropertyCard key={prop.id} property={prop} wide />
-                    )
-                ))}
-            </div>
-
-            {totalPages > 1 && (
-                <nav
-                    className="flex flex-wrap justify-center items-center gap-2 mt-8"
-                    aria-label={t('profilePage.listingsTab.pagination', { defaultValue: 'Listing pages' })}
-                >
-                    <button
-                        type="button"
-                        onClick={() => goToPage(currentPage - 1)}
-                        disabled={currentPage <= 1}
-                        className={`${pagerButton} border-gray-200 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white`}
-                    >
-                        {t('profilePage.listingsTab.previousPage', { defaultValue: 'Previous' })}
-                    </button>
-
-                    {pageWindow(currentPage, totalPages).map((pageNumber, i) => (
-                        pageNumber === null ? (
-                            <span key={`gap-${i}`} className="px-1 text-gray-400 select-none" aria-hidden="true">…</span>
-                        ) : (
-                            <button
-                                key={pageNumber}
-                                type="button"
-                                onClick={() => goToPage(pageNumber)}
-                                aria-current={pageNumber === currentPage ? 'page' : undefined}
-                                aria-label={t('profilePage.listingsTab.goToPage', { page: pageNumber, defaultValue: 'Page {{page}}' })}
-                                className={`${pagerButton} ${
-                                    pageNumber === currentPage
-                                        ? 'border-blue-600 bg-blue-600 text-white'
-                                        : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
-                                }`}
-                            >
-                                {pageNumber}
-                            </button>
-                        )
-                    ))}
-
-                    <button
-                        type="button"
-                        onClick={() => goToPage(currentPage + 1)}
-                        disabled={currentPage >= totalPages}
-                        className={`${pagerButton} border-gray-200 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white`}
-                    >
-                        {t('profilePage.listingsTab.nextPage', { defaultValue: 'Next' })}
-                    </button>
-                </nav>
-            )}
-        </div>
-    );
-};
-
 interface AgentProfileTabsProps {
     agent: Agent;
     stats: AgentStats;
@@ -178,6 +57,8 @@ interface AgentProfileTabsProps {
     rentedProperties: any[];
     allAgentProperties: any[];
     loadingProperties: boolean;
+    propertiesFailed: boolean;
+    onRetryProperties: () => void;
     hasValidCoordinates: boolean;
     mapCardOpen: boolean;
     setMapCardOpen: (open: boolean) => void;
@@ -205,6 +86,8 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
     rentedProperties,
     allAgentProperties,
     loadingProperties,
+    propertiesFailed,
+    onRetryProperties,
     hasValidCoordinates,
     mapCardOpen,
     setMapCardOpen,
@@ -224,33 +107,6 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
     // The agent's pin on the map: only when the parent says the coordinates are valid.
     const agentPosition: [number, number] | null =
         hasValidCoordinates && agent.lat != null && agent.lng != null ? [agent.lat, agent.lng] : null;
-    const [listingTypeFilter, setListingTypeFilter] = useState<'all' | 'sale' | 'rent'>('all');
-    const [listingSearch, setListingSearch] = useState('');
-
-    // Terms are derived once per keystroke rather than per property: the
-    // sanitising in parseSearchTerms would otherwise run for every card.
-    const searchTerms = useMemo(() => parseSearchTerms(listingSearch), [listingSearch]);
-    const isSearching = searchTerms.length > 0;
-
-    // One source of truth for what the listings tab shows: the count printed
-    // under the search box and the grids below are the same lists.
-    const visibleListings = useMemo(() => {
-        const byType = (list: any[]) => (listingTypeFilter === 'all'
-            ? list
-            : list.filter(p => (p?.listingType || 'sale') === listingTypeFilter));
-        return {
-            active: filterPropertiesByQuery(byType(activeListings || []), listingSearch),
-            sold: filterPropertiesByQuery(byType(soldProperties || []), listingSearch),
-            rented: filterPropertiesByQuery(byType(rentedProperties || []), listingSearch),
-        };
-    }, [activeListings, soldProperties, rentedProperties, listingTypeFilter, listingSearch]);
-
-    // Either control describes a different list, so every grid starts over at
-    // page one when one of them changes.
-    const listingsResetKey = `${listingTypeFilter}|${listingSearch}`;
-
-    const listingMatchCount = visibleListings.active.length + visibleListings.sold.length + visibleListings.rented.length;
-    const totalListingCount = (activeListings?.length || 0) + (soldProperties?.length || 0) + (rentedProperties?.length || 0);
 
     return (
         <div className="bg-white rounded-lg sm:rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 mb-4 sm:mb-6 lg:mb-8 overflow-hidden sticky top-0 md:top-16 z-30">
@@ -791,7 +647,7 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                 {activeTab === 'listings' && (
                     <div className="space-y-8">
                         {/* Listings Header */}
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <h2 className="text-2xl font-bold text-gray-900 mb-2">
                                     {t('profilePage.listingsTab.properties', { name: firstName })}
@@ -803,158 +659,20 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                             </div>
                             <button
                                 onClick={onSearchAllProperties}
-                                className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold"
+                                className="flex min-h-11 items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold"
                             >
                                 <MagnifyingGlassIcon className="w-5 h-5" />
                                 {t('profilePage.listingsTab.searchAllProperties')}
                             </button>
                         </div>
 
-                        {/* Search this agent's listings. Filters in place — the
-                            "Search all properties" link above is the way out to
-                            the global search. */}
-                        <div className="relative">
-                            <MagnifyingGlassIcon className="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                            <input
-                                type="search"
-                                value={listingSearch}
-                                onChange={(e) => setListingSearch(e.target.value)}
-                                onKeyDown={(e) => { if (e.key === 'Escape') setListingSearch(''); }}
-                                maxLength={200}
-                                placeholder={t('profilePage.listingsTab.searchPlaceholder', 'Search by title, city, address or ID')}
-                                aria-label={t('profilePage.listingsTab.searchLabel', "Search this agent's properties")}
-                                /* The native search cancel button is hidden: the
-                                   field already has one that matches the app. */
-                                className="w-full h-11 pl-11 pr-11 rounded-xl border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-colors [&::-webkit-search-cancel-button]:appearance-none"
-                            />
-                            {listingSearch.length > 0 && (
-                                <button
-                                    type="button"
-                                    onClick={() => setListingSearch('')}
-                                    aria-label={t('profilePage.listingsTab.clearSearch', 'Clear search')}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
-                                >
-                                    <span aria-hidden="true" className="text-lg leading-none">&times;</span>
-                                </button>
-                            )}
-                        </div>
-                        {isSearching && (
-                            <p className="mt-2 text-xs text-gray-500" role="status" aria-live="polite">
-                                {t('profilePage.listingsTab.searchResults', {
-                                    matches: listingMatchCount,
-                                    total: totalListingCount,
-                                    defaultValue: 'Showing {{matches}} of {{total}} properties',
-                                })}
-                            </p>
-                        )}
-
-                        {/* Listing Type Filter (Sale / Rent) */}
-                        {(() => {
-                            const allProps = [...activeListings, ...soldProperties, ...rentedProperties];
-                            const saleCount = allProps.filter(p => (p.listingType || 'sale') === 'sale').length;
-                            const rentCount = allProps.filter(p => p.listingType === 'rent').length;
-                            if (saleCount > 0 && rentCount > 0) {
-                                return (
-                                    <div className="flex gap-2 mb-6">
-                                        <button
-                                            onClick={() => setListingTypeFilter('all')}
-                                            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                                                listingTypeFilter === 'all' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                                            }`}
-                                        >
-                                            {t('profilePage.listingsTab.all', 'All')} ({allProps.length})
-                                        </button>
-                                        <button
-                                            onClick={() => setListingTypeFilter('sale')}
-                                            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                                                listingTypeFilter === 'sale' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                                            }`}
-                                        >
-                                            <ListingTypePicture type="sale" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('profilePage.listingsTab.forSale', 'For Sale')} ({saleCount})
-                                        </button>
-                                        <button
-                                            onClick={() => setListingTypeFilter('rent')}
-                                            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                                                listingTypeFilter === 'rent' ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
-                                            }`}
-                                        >
-                                            <ListingTypePicture type="rent" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('profilePage.listingsTab.forRent', 'For Rent')} ({rentCount})
-                                        </button>
-                                    </div>
-                                );
-                            }
-                            return null;
-                        })()}
-
-                        {/* Active Listings */}
-                        {(() => {
-                            const { active: filteredActive, sold: filteredSold, rented: filteredRented } = visibleListings;
-
-                            // A search that matches nothing needs its own answer:
-                            // the "no listings" copy below reads as if the agent
-                            // has none at all.
-                            if (isSearching && listingMatchCount === 0) {
-                                return (
-                                    <div className="text-center py-12 bg-gray-50 rounded-2xl">
-                                        <p className="text-gray-900 font-medium">
-                                            {t('profilePage.listingsTab.noMatches', 'No properties match your search')}
-                                        </p>
-                                        <p className="text-gray-500 text-sm mt-1">
-                                            {t('profilePage.listingsTab.noMatchesHint', 'Try a city, a property type, or part of the title.')}
-                                        </p>
-                                        <button
-                                            type="button"
-                                            onClick={() => setListingSearch('')}
-                                            className="mt-4 px-4 py-2 rounded-full bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors"
-                                        >
-                                            {t('profilePage.listingsTab.clearSearch', 'Clear search')}
-                                        </button>
-                                    </div>
-                                );
-                            }
-
-                            return (
-                                <>
-                                    {loadingProperties ? (
-                                        <div>
-                                            <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('profilePage.listingsTab.activeListings')}</h3>
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 lg:gap-8">
-                                                <PropertyCardSkeleton />
-                                                <PropertyCardSkeleton />
-                                            </div>
-                                        </div>
-                                    ) : filteredActive.length > 0 ? (
-                                        <PaginatedListingGrid
-                                            heading={`${t('profilePage.listingsTab.activeListings')} (${filteredActive.length})`}
-                                            items={filteredActive}
-                                            resetKey={listingsResetKey}
-                                        />
-                                    ) : filteredSold.length === 0 && filteredRented.length === 0 ? (
-                                        <div className="text-center py-12 bg-gray-50 rounded-2xl">
-                                            <p className="text-gray-500">{t('profilePage.listingsTab.noListings', 'No listings available')}</p>
-                                        </div>
-                                    ) : null}
-
-                                    {filteredSold.length > 0 && (
-                                        <PaginatedListingGrid
-                                            heading={`${t('profilePage.listingsTab.soldProperties')} (${filteredSold.length})`}
-                                            items={filteredSold}
-                                            badge={{ label: t('profilePage.listingsTab.soldBadge'), className: 'bg-red-600' }}
-                                            resetKey={listingsResetKey}
-                                        />
-                                    )}
-
-                                    {filteredRented.length > 0 && (
-                                        <PaginatedListingGrid
-                                            heading={`${t('profilePage.listingsTab.rentedProperties', 'Rented Properties')} (${filteredRented.length})`}
-                                            items={filteredRented}
-                                            badge={{ label: t('profilePage.listingsTab.rentedBadge', 'RENTED'), className: 'bg-orange-600' }}
-                                            resetKey={listingsResetKey}
-                                        />
-                                    )}
-                                </>
-                            );
-                        })()}
+                        <ListingPortfolio
+                            listings={allAgentProperties}
+                            columns="two"
+                            loading={loadingProperties}
+                            failed={propertiesFailed}
+                            onRetry={onRetryProperties}
+                        />
                     </div>
                 )}
 

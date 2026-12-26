@@ -10,8 +10,8 @@ interface PlaceFilterProps {
 }
 
 const SELECT =
-  'min-h-11 w-full min-w-0 truncate rounded-xl border border-gray-200 bg-gray-50 px-3 text-base sm:text-sm transition-colors focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary';
-const LINK = 'min-h-11 rounded-lg px-3 text-sm font-semibold text-primary hover:underline';
+  'select-chevron min-h-11 w-full min-w-0 truncate rounded-xl border border-gray-200 bg-gray-50 px-3 text-base sm:text-sm transition-colors focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary';
+const LINK = 'min-h-11 flex-shrink-0 whitespace-nowrap rounded-lg px-3 text-sm font-semibold text-primary hover:underline';
 
 /** Country, then city: narrows a directory to who is there. A city can be picked without its country. */
 const PlaceFilter: React.FC<PlaceFilterProps> = ({ directory, place, onChange }) => {
@@ -31,7 +31,7 @@ const PlaceFilter: React.FC<PlaceFilterProps> = ({ directory, place, onChange })
   }
   if (isLoading) {
     return (
-      <div data-testid="place-filter-skeleton" aria-hidden="true" className="grid grid-cols-2 gap-3 sm:max-w-lg">
+      <div data-testid="place-filter-skeleton" aria-hidden="true" className="grid grid-cols-1 gap-3 sm:max-w-lg sm:grid-cols-2">
         {[0, 1].map((n) => <div key={n} className="mt-6 h-11 animate-shimmer rounded-xl bg-neutral-200" />)}
       </div>
     );
@@ -48,7 +48,7 @@ const PlaceFilter: React.FC<PlaceFilterProps> = ({ directory, place, onChange })
 
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-3">
-      <div className="grid min-w-0 grid-cols-2 gap-3 sm:w-full sm:max-w-lg">
+      <div className="grid min-w-0 grid-cols-1 gap-3 sm:w-full sm:grid-cols-2 sm:max-w-lg">
         <div className="min-w-0">
           <label htmlFor={`${id}-country`} className="mb-1 block text-sm font-medium text-gray-700">{t('common:placeFilter.country', 'Country')}</label>
           <select id={`${id}-country`} className={SELECT} value={chosen.country} onChange={(e) => onChange({ country: e.target.value, city: '' })}>

@@ -147,13 +147,7 @@
     },
     "activeListings": "АКТИВНИ ОБЯВИ",
     "soldProperties": "ПРОДАДЕНИ ИМОТИ",
-    "activeListingsTitle": "Активни обяви",
-    "soldPropertiesTitle": "Продадени имоти",
     "propertiesCount": "Имоти: {{count}}",
-    "noActiveListings": "В момента няма активни обяви",
-    "noSoldProperties": "Все още няма продадени имоти",
-    "checkBackSoon": "Очаквайте скоро нови имоти",
-    "soldWillAppear": "Продадените имоти ще се появят тук",
     "map": "Карта на имотите",
     "activeCount": "{{count}} активни",
     "soldCount": "{{count}} продадени",
@@ -164,10 +158,7 @@
     "soldCountLabel": "Продадени ({{count}})",
     "serviceAreaLocation": "Местоположение на района на обслужване",
     "portfolio": "Портфолио от имоти",
-    "totalProperties": "Общо имоти: {{count}}",
-    "rented": "Отдаден",
-    "allCount": "Всички ({{count}})",
-    "forRentCount": "Под наем ({{count}})"
+    "totalProperties": "Общо имоти: {{count}}"
   },
   "editModal": {
     "title": "Редактирай Агенцията",

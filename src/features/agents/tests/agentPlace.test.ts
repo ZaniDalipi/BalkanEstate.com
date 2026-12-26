@@ -4,7 +4,7 @@ import { agentRequest, type AgentSearch } from '../domain/agentSearch';
 
 const SEARCH: AgentSearch = {
   q: '', in: 'all', specialization: [], minRating: null, minExperience: null, price: null, licensed: false, sort: 'rating',
-  near: null, city: '', area: '', country: '',
+  near: null, city: '', area: '', country: '', inCountry: '', inCity: '',
 };
 
 describe('agents near a place', () => {
@@ -25,7 +25,7 @@ describe('agents near a place', () => {
     expect(Object.fromEntries(agentRequest(near, 1, 9))).toEqual({ sort: 'nearest', page: '1', limit: '9', near: '42.00,21.43', city: 'Skopje', area: 'Centar', country: 'MK' });
     expect(Object.fromEntries(agentRequest({ ...SEARCH, area: 'Centar' }, 1, 9))).toEqual({ sort: 'rating', page: '1', limit: '9' });
     expect([hasPlace(near), hasPlace(SEARCH), placeName(near)]).toEqual([true, false, 'Centar, Skopje']);
-    expect(withoutPlace(near)).toEqual({ near: null, city: null, area: null, country: null, sort: null });
+    expect(withoutPlace(near)).toEqual({ near: null, city: null, area: null, country: null, inCountry: null, inCity: null, sort: null });
     expect(withoutPlace({ ...near, sort: 'sales' })).not.toHaveProperty('sort');
   });
 });

@@ -64,7 +64,7 @@ const AgencyFilterBar: React.FC<AgencyFilterBarProps> = ({ search, update, hasAg
             aria-label={t('filters.sortBy')}
             value={search.sort}
             onChange={(e) => update({ sort: AGENCY_SORTS.find((sort) => sort === e.target.value) ?? null })}
-            className="w-full sm:w-auto bg-gray-50 border border-gray-200 rounded-xl sm:rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base focus:ring-2 focus:ring-primary focus:bg-white focus:border-primary transition-all"
+            className="select-chevron min-h-11 w-full sm:w-auto bg-gray-50 border border-gray-200 rounded-xl sm:rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base focus:ring-2 focus:ring-primary focus:bg-white focus:border-primary transition-all"
           >
             <option value="properties">{t('agencies.sortMostProperties')}</option>
             <option value="agents">{t('agencies.sortMostAgents')}</option>

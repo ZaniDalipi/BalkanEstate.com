@@ -122,7 +122,7 @@ To add a page: a builder in `paths.ts`, a lazy import and a route in
 | Page | React Router | which page, ids, tabs, sections |
 | Server data | TanStack Query | properties, agents, listings |
 | Client state | Zustand | `uiStore` |
-| Search filters | the URL (nuqs) | Buy: `useSearchFilters`; Rent and Villas: `useListingsPage`. Open Buy with `openSearch(...)`, a saved search with `openSavedSearch(...)`, from `src/features/search`. See [Search](docs/architecture/search/README.md) |
+| Search filters | the URL (nuqs) | Buy: `useSearchFilters`; Rent and Villas: `useListingsPage`. Open Buy with `openSearch(...)`, a saved search with `openSavedSearch(...)`, from `src/features/search`. Agency and agent pages keep their listings' search, tab and page in the URL too (`ListingPortfolio` from `src/features/portfolio`); the agencies and agents directories their country and city (`src/shared/directory-places`). See [Search](docs/architecture/search/README.md) |
 | App state | `AppContext` (`useReducer`) | session and user, saved homes, comparison list, conversations, modals, alerts |
 
 ### Data Fetching

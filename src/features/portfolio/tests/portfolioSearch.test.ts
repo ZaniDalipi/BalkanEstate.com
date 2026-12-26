@@ -1,86 +1,156 @@
 /**
- * Searching an agent's own listings. A visitor on a profile page types what
- * they remember — a city with the diacritics dropped, a property ID off an
- * email, half a title — so the filter has to be forgiving without becoming
- * useless (two terms narrow, they don't widen).
+ * Searching inside an agency's or agent's listings, the way people type: what
+ * they remember, in their own language, with numbers written any way.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type { Property } from '@/types';
-import { filterPropertiesByQuery, matchesPropertyQuery, parseSearchTerms } from '@/src/features/agents/utils/propertySearch';
+import { countVocabulary, listingFacts, type Say } from '../domain/listingFacts';
+import { readPortfolioQuery } from '../domain/portfolioQuery';
+import { searchPortfolio } from '../domain/portfolioSearch';
 
-const property = (over: Partial<Property> = {}): Property => ({
-    id: 'p1',
-    sellerId: 'agent-1',
-    listingType: 'sale',
-    status: 'active',
-    price: 120000,
-    address: 'Rruga e Kavajës 12',
-    city: 'Tirana',
-    country: 'Albania',
-    sqft: 90,
-    yearBuilt: 2020,
-    description: 'A bright apartment with a balcony overlooking the boulevard.',
-    specialFeatures: [],
-    materials: [],
-    amenities: [],
-    propertyType: 'apartment',
-    title: 'Shitet apartament 2+1',
-    ...over,
+const property = (over: Partial<Property>): Property => ({
+  sellerId: 'agent-1', listingType: 'sale', status: 'active', price: 0, address: '', city: 'Tirana', country: 'Albania', sqft: 0, yearBuilt: 0,
+  description: '', specialFeatures: [], materials: [], amenities: [], propertyType: 'apartment', ...over,
 } as Property);
 
-const listings: Property[] = [
-    property({ id: 'a', title: 'Shitet apartament 2+1', city: 'Tirana', propertyType: 'apartment', propertyId: 'BE-101' }),
-    property({ id: 'b', title: 'Porto Lalzi Shitet Vilë', city: 'Durrës', propertyType: 'villa', propertyId: 'BE-102' }),
-    property({ id: 'c', title: 'Shitet Tokë Liqeni i Thatë', city: 'Tirana', propertyType: 'land', propertyId: 'BE-103' }),
+const LISTINGS = [
+  property({
+    id: 'flat', title: 'Shitet Apartament 2+1, 86 m²', address: 'Rruga e Kavajës 12', price: 98000, beds: 2, livingRooms: 1, baths: 1, sqft: 86,
+    floorNumber: 3, totalFloors: 8, yearBuilt: 2020, propertyId: 'BE-104', hasElevator: true, furnishing: 'furnished', description: 'Pranë liqenit artificial.',
+  }),
+  property({
+    id: 'villa', title: 'Porto Lalzi Vilë', city: 'Durrës', propertyType: 'luxury-villa', price: 650000, beds: 4, baths: 3, sqft: 320, landArea: 500,
+    hasPool: true, viewType: 'sea', heatingType: 'heat-pump', amenities: ['Smart home'], seller: { type: 'agent', name: 'Arta Hoxha', phone: '' },
+  }),
+  property({ id: 'rental', title: 'Studio me qira', listingType: 'rent', price: 450, beds: 1, sqft: 38, orientation: 'southEast', hasBalcony: true, balconies: 2 }),
+  property({ id: 'land', title: 'Tokë Liqeni i Thatë', propertyType: 'land', price: 120000, sqft: 1200, propertyId: 'BE-105' }),
+  property({ id: 'belgrade', title: 'Stan na Vračaru', city: 'Belgrade', country: 'Serbia', price: 210000, beds: 3, sqft: 97, status: 'sold', heatingType: 'gas', furnishing: 'unfurnished' }),
 ];
 
-describe('agent listing search', () => {
-    it('matches a city typed without its diacritics', () => {
-        expect(filterPropertiesByQuery(listings, 'durres').map(p => p.id)).toEqual(['b']);
-    });
+const ENGLISH: Say = (_key, english) => english;
+const SERBIAN: Say = (key, english) =>
+  ({ 'property:features.bedrooms': 'Спаваће собе', 'property:features.floor': 'Спрат', 'property:amenities.pool': 'Базен', 'property:types.land': 'Земљиште', 'common:countryByCode.RS': 'Србија' })[key] ?? english;
 
-    it('finds a property by its ID', () => {
-        expect(filterPropertiesByQuery(listings, 'be-103').map(p => p.id)).toEqual(['c']);
-    });
+const find = (typed: string, say = ENGLISH, listings = LISTINGS) =>
+  searchPortfolio(listings.map((listing) => ({ property: listing, facts: listingFacts(listing, say) })), readPortfolioQuery(typed, countVocabulary(say)))
+    .map((listing) => listing.property.id);
 
-    it('matches part of a title, whatever the case', () => {
-        expect(filterPropertiesByQuery(listings, 'APARTAMENT').map(p => p.id)).toEqual(['a']);
-    });
+describe('searching a portfolio', () => {
+  it('leaves the list alone when nothing was typed', () => {
+    expect(find('')).toHaveLength(5);
+    expect(find('  € ')).toHaveLength(5);
+  });
 
-    it('narrows on every term rather than widening', () => {
-        // "villa" alone hits b; adding "tirana" must leave nothing, not both.
-        expect(filterPropertiesByQuery(listings, 'villa tirana')).toEqual([]);
-        expect(filterPropertiesByQuery(listings, 'land tirana').map(p => p.id)).toEqual(['c']);
-    });
+  it.each([
+    ['durres', ['villa']],
+    ['Rruga e Kavajes', ['flat']],
+    ['BE-105', ['land']],
+    ['be 104', ['flat']],
+    ['Београд', ['belgrade']],
+    ['Serbia', ['belgrade']],
+    ['Arta', ['villa']],
+  ])('finds the place, reference or person: %s', (typed, ids) => {
+    expect(find(typed)).toEqual(ids);
+  });
 
-    it('leaves the list alone when nothing was typed', () => {
-        expect(filterPropertiesByQuery(listings, '')).toHaveLength(3);
-        expect(filterPropertiesByQuery(listings, '   ')).toHaveLength(3);
-    });
+  it.each([
+    ['flat', ['flat', 'rental', 'belgrade']],
+    ['villa', ['villa']],
+    ['land', ['land']],
+    ['for rent', ['rental']],
+    ['sold', ['belgrade']],
+    ['pool', ['villa']],
+    ['sea view', ['villa']],
+    ['heat pump', ['villa']],
+    ['smart home', ['villa']],
+    ['lift', ['flat']],
+    ['balcony', ['rental']],
+    ['south east', ['rental']],
+    ['furnished', ['flat']],
+    ['studio', ['rental']],
+    ['ready 2020', []],
+    ['built 2020', ['flat']],
+  ])('finds the attribute: %s', (typed, ids) => {
+    expect(find(typed)).toEqual(ids);
+  });
 
-    it('does not match on the description, which would hit almost everything', () => {
-        expect(filterPropertiesByQuery(listings, 'balcony')).toEqual([]);
-    });
+  it.each([
+    ['2+1', ['flat']],
+    ['2 bedrooms', ['flat']],
+    ['3 bed', ['belgrade']],
+    ['2+ bedrooms', ['flat', 'villa', 'belgrade']],
+    ['at least 3 bedrooms', ['villa', 'belgrade']],
+    ['2-3 rooms', ['flat', 'belgrade']],
+    ['floor 3', ['flat']],
+    ['3rd floor', ['flat']],
+    ['8 floors', ['flat']],
+    ['2 bedrooms tirana', ['flat']],
+  ])('counts rooms and floors: %s', (typed, ids) => {
+    expect(find(typed)).toEqual(ids);
+  });
 
-    it('sanitises the query through the shared validator', () => {
-        // Script tags are stripped rather than matched literally, and the
-        // 200-character cap keeps a pasted wall of text from being one term.
-        expect(parseSearchTerms('<script>alert(1)</script>')).not.toContain('<script>');
-        expect(parseSearchTerms('x'.repeat(500))[0].length).toBeLessThanOrEqual(200);
-    });
+  it.each([
+    ['98000', ['flat']],
+    ['98k', ['flat']],
+    ['98.000 €', ['flat']],
+    ['€98 000', ['flat']],
+    ['under 100k', ['flat', 'rental']],
+    ['under 500 €', ['flat', 'rental', 'land', 'belgrade']],
+    ['nën 100.000 euro', ['flat', 'rental']],
+    ['100k - 250k', ['land', 'belgrade']],
+    ['100-250k', ['land', 'belgrade']],
+    ['od 100000 do 130000', ['land']],
+    ['over 0.5m', ['villa']],
+  ])('reads money: %s', (typed, ids) => {
+    expect(find(typed)).toEqual(ids);
+  });
 
-    it('survives properties with missing or malformed fields', () => {
-        const broken = [
-            { id: 'x' } as Property,
-            null as unknown as Property,
-            property({ id: 'y', title: undefined, city: 'Tirana' }),
-        ];
-        expect(() => filterPropertiesByQuery(broken, 'tirana')).not.toThrow();
-        expect(filterPropertiesByQuery(broken, 'tirana').map(p => p?.id)).toEqual(['y']);
-    });
+  it.each([
+    ['86 m2', ['flat']],
+    ['86m²', ['flat']],
+    ['500 m2', ['villa']],
+    ['1.200 m2', ['land']],
+    ['over 90 m2', ['villa', 'land', 'belgrade']],
+    ['80-100 m2', ['flat', 'belgrade']],
+    ['under 50 sqm', ['rental']],
+    // Nothing has exactly 95: the closest will do.
+    ['95 m2', ['flat', 'belgrade']],
+  ])('reads sizes: %s', (typed, ids) => {
+    expect(find(typed)).toEqual(ids);
+  });
 
-    it('treats an empty term list as a match for anything', () => {
-        expect(matchesPropertyQuery(listings[0], [])).toBe(true);
-    });
+  it.each([
+    ['2 спаваће собе', ['flat']],
+    ['2 spavaća soba', ['flat']],
+    ['sprat 3', ['flat']],
+    ['базен', ['villa']],
+    ['Земљиште', ['land']],
+    ['Србија', ['belgrade']],
+  ])("answers in the visitor's language: %s", (typed, ids) => {
+    expect(find(typed, SERBIAN)).toEqual(ids);
+  });
+
+  it('narrows on every word, and takes quotes and leaving out', () => {
+    expect(find('villa tirana')).toEqual([]);
+    expect(find('apartment tirana under 100k furnished')).toEqual(['flat']);
+    expect(find('"porto lalzi"')).toEqual(['villa']);
+    expect(find('"lalzi porto"')).toEqual([]);
+    expect(find('tirana -land')).toEqual(['flat', 'rental']);
+  });
+
+  it('looks in the descriptions, and past typing mistakes, only when nothing else fits', () => {
+    expect(find('liqeni')).toEqual(['land']);
+    expect(find('artificial')).toEqual(['flat']);
+    expect(find('apartmnt belgrde')).toEqual(['belgrade']);
+    expect(find('zzzzzz')).toEqual([]);
+  });
+
+  it('survives half-filled listings and anything typed', () => {
+    const broken = [{ id: 'x' } as Property, property({ id: 'y', title: undefined, amenities: undefined as unknown as string[] })];
+    expect(find('tirana', ENGLISH, broken)).toEqual(['y']);
+    for (const typed of ['(((', '-', '+', '" "', '<script>alert(1)</script>', 'x'.repeat(5000), '9'.repeat(40), '1+', '-- 3 -']) {
+      expect(() => find(typed)).not.toThrow();
+    }
+  });
 });
