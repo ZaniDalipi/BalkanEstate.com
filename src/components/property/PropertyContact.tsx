@@ -144,6 +144,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
           {/* Call Button */}
           {property.seller?.phone ? (
             <a
+              data-track="call_seller"
               href={`tel:${property.seller.phone}`}
               className="flex flex-col items-center justify-center p-3 rounded-xl border-2 bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-green-50 hover:border-green-200 hover:text-green-600 transition-all duration-200"
             >
@@ -162,6 +163,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
 
           {/* Email / Message Button */}
           <button
+            data-track="email_seller"
             onClick={() => setShowInquiryModal(true)}
             className="flex flex-col items-center justify-center p-3 rounded-xl border-2 bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-blue-50 hover:border-blue-200 hover:text-blue-600 transition-all duration-200"
           >
@@ -172,6 +174,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
           {/* Share Button */}
           <div className="relative">
             <button
+              data-track="share_listing"
               onClick={handleShare}
               className="w-full flex flex-col items-center justify-center p-3 rounded-xl border-2 bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-blue-50 hover:border-blue-200 hover:text-blue-500 transition-all duration-200"
             >
@@ -232,6 +235,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
         {/* Schedule Visit Button */}
         {property.status !== 'sold' && (
           <button
+            data-track="schedule_viewing"
             onClick={property.visitAvailability?.enabled ? handleScheduleVisit : undefined}
             disabled={!property.visitAvailability?.enabled}
             className={`w-full mt-3 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${property.visitAvailability?.enabled ? 'bg-primary hover:bg-primary-dark text-white shadow-md hover:shadow-lg' : 'bg-neutral-100 text-neutral-400 cursor-not-allowed'}`}
@@ -388,6 +392,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
           )}
 
           <button
+            data-track="message_seller"
             onClick={onContactSeller}
             disabled={isCreatingConversation || property.status === 'sold'}
             className="w-full flex justify-center items-center gap-2 py-3 sm:py-2.5 px-4 border border-primary text-primary rounded-xl text-sm font-semibold bg-white hover:bg-primary-light active:bg-primary-light/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-h-[48px]"
@@ -407,6 +412,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
           {/* Email Inquiry Button - For quick inquiries without account */}
           {property.status !== 'sold' && (
             <button
+              data-track="email_seller"
               onClick={() => setShowInquiryModal(true)}
               className="w-full flex justify-center items-center gap-2 py-3 sm:py-2.5 px-4 border border-green-500 text-green-600 rounded-xl text-sm font-semibold bg-white hover:bg-green-50 active:bg-green-100 transition-colors min-h-[48px]"
             >
@@ -494,6 +500,7 @@ export const PropertyContact: React.FC<PropertyContactProps> = ({
 
             {/* Visit Agency Button */}
             <button
+              data-track="visit_agency"
               onClick={handleVisitAgency}
               className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 sm:gap-2 group text-sm sm:text-base"
             >

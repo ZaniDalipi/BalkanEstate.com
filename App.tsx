@@ -83,6 +83,7 @@ const SplashScreen = lazy(() => import('./src/components/ui/SplashScreen'));
 
 // Global liquid glass SVG filter (needed for glass buttons & controls)
 import { LiquidGlassFilter } from './components/ui/liquid-glass-button';
+import { useVisitorEvents } from './src/app/hooks/useVisitorEvents';
 import { LogoLoader } from './src/shared/components/ui/LogoLoader';
 import { RouteLoader } from './src/shared/components/ui/RouteLoader';
 
@@ -196,6 +197,8 @@ const GlobalHead: React.FC = () => {
   // Analytics and marketing tags may only load once the user has consented to
   // that category — they are not strictly necessary, so they need prior consent.
   const cookieConsent = useCookieConsent();
+  // Our own counts, for the admin's heatmap
+  useVisitorEvents(cookieConsent.analytics);
 
   return (
     <Suspense fallback={null}>

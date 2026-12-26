@@ -308,6 +308,7 @@ const HighlightedCardInner = memo<HighlightedCardInnerProps>(({
 
         {/* iOS-style Favorite Button - frosted glass */}
         <button
+          data-track="save_listing"
           onClick={onFavoriteClick}
           className={`absolute top-2.5 right-2.5 w-8 h-8 flex items-center justify-center rounded-full transition-all duration-200 z-10 active:scale-90 ${
             isFavorited

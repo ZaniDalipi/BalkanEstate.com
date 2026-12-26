@@ -2323,5 +2323,28 @@
     "testing": "Slanje…",
     "testSent": "Probna e-poruka poslana na {{list}}. Provjerite pristiglu poštu (i neželjenu).",
     "testFailed": "Slanje nije uspjelo na {{list}}."
+  },
+  "heatmap": {
+    "whoIsCounted": "Broje se posjetitelji koji su prihvatili analitičke kolačiće. Posjeti prije početka brojanja nisu prikazani.",
+    "ranges": {
+      "today": "Danas",
+      "week": "Tjedan",
+      "month": "Mjesec"
+    },
+    "devices": {
+      "desktop": "Računalo",
+      "tablet": "Tablet",
+      "mobile": "Telefon"
+    },
+    "buttons": {
+      "message_seller": "Poruka prodavatelju",
+      "email_seller": "E-mail prodavatelju",
+      "call_seller": "Poziv prodavatelju",
+      "schedule_viewing": "Zahtjev za razgledavanje",
+      "save_listing": "Spremi oglas",
+      "share_listing": "Podijeli oglas",
+      "ask_agent": "Kontaktiraj agenta",
+      "visit_agency": "Posjeti agenciju"
+    }
   }
 }

@@ -2316,5 +2316,28 @@
     "testing": "Se trimite…",
     "testSent": "Emailul de test a fost trimis la {{list}}. Verifică inboxul (și spamul).",
     "testFailed": "Nu s-a putut trimite la {{list}}."
+  },
+  "heatmap": {
+    "whoIsCounted": "Se numără vizitatorii care au acceptat cookie-urile de analiză. Vizitele dinaintea începerii numărării nu sunt afișate.",
+    "ranges": {
+      "today": "Astăzi",
+      "week": "Săptămână",
+      "month": "Lună"
+    },
+    "devices": {
+      "desktop": "Calculator",
+      "tablet": "Tabletă",
+      "mobile": "Telefon"
+    },
+    "buttons": {
+      "message_seller": "Mesaj către vânzător",
+      "email_seller": "E-mail către vânzător",
+      "call_seller": "Apel către vânzător",
+      "schedule_viewing": "Cerere de vizionare",
+      "save_listing": "Salvează un anunț",
+      "share_listing": "Distribuie un anunț",
+      "ask_agent": "Contactează un agent",
+      "visit_agency": "Vizitează agenția"
+    }
   }
 }

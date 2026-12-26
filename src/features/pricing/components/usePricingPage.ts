@@ -4,6 +4,7 @@ import { useAppContext } from '@/context/AppContext';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import { UserRole } from '@/types';
 import { usePricingPageData, type Product } from '../hooks/usePricingData';
+import { recordVisitorEvent } from '@/src/shared/analytics/visitorEvents';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 
@@ -196,6 +197,7 @@ export function usePricingPage() {
   };
 
   const handlePlanSelection = (product: Product) => {
+    recordVisitorEvent('subscription_button_click', product.productId);
     // Require authentication to proceed
     if (!state.isAuthenticated || !state.currentUser) {
       dispatch({

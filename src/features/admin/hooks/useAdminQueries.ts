@@ -66,7 +66,6 @@ export const adminKeys = {
   activityLog: (filters?: { limit?: number; offset?: number }) =>
     [...adminKeys.all, 'activityLog', { filters }] as const,
   dashboardStats: () => [...adminKeys.all, 'dashboardStats'] as const,
-  heatmapData: (days?: number) => [...adminKeys.all, 'heatmap', { days }] as const,
   recentSubscriptions: (limit?: number) => [...adminKeys.all, 'recentSubscriptions', { limit }] as const,
 
   // Payments
@@ -384,16 +383,6 @@ export function useDashboardStats() {
     gcTime: 5 * 60 * 1000, // 5 minutes
     refetchOnWindowFocus: true,
     refetchInterval: 60 * 1000, // Poll every 60 seconds
-  });
-}
-
-export function useHeatmapData(days: number = 30) {
-  return useQuery({
-    queryKey: adminKeys.heatmapData(days),
-    queryFn: () => apiRequest(`/analytics/heatmap-data?days=${days}`, { requiresAuth: true }),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    gcTime: 10 * 60 * 1000,
-    refetchOnWindowFocus: true,
   });
 }
 

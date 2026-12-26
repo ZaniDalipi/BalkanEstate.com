@@ -28,11 +28,11 @@ const AdminQuickStats: React.FC<Props> = ({ stats, onRetry }) => {
     { label: t('admin:sidebar.inquiries', 'Inquiries'), value: stats?.totalInquiries, icon: 'envelope', alert: (stats?.newInquiries ?? 0) > 0 },
   ];
   return (
-    <dl aria-busy={!stats} className="flex items-center gap-4 lg:gap-6">
+    <dl aria-busy={!stats} className="flex items-center gap-4 2xl:gap-6">
       {totals.map(({ label, value, icon, alert }) => (
         <div key={label} className="flex items-center gap-1.5 whitespace-nowrap text-sm lg:gap-2">
           <SoftIcon name={icon} className="h-5 w-5 flex-shrink-0" />
-          <dt className="sr-only text-gray-500 lg:not-sr-only">{label}:</dt>
+          <dt className="sr-only text-gray-500 2xl:not-sr-only">{label}:</dt>
           <dd title={label} className={`font-semibold ${alert ? 'text-red-600' : 'text-gray-900'}`}>
             {stats ? (value ?? 0).toLocaleString() : <span className="inline-block h-4 w-8 animate-shimmer rounded bg-gray-200 align-middle" />}
           </dd>

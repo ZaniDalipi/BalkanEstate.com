@@ -2331,5 +2331,28 @@
     "testing": "Duke dërguar…",
     "testSent": "Email-i prove u dërgua te {{list}}. Kontrolloni kutinë (dhe spam-in).",
     "testFailed": "Nuk u dërgua te {{list}}."
+  },
+  "heatmap": {
+    "whoIsCounted": "Numërohen vizitorët që pranuan cookies analitike. Vizitat para fillimit të numërimit nuk shfaqen.",
+    "ranges": {
+      "today": "Sot",
+      "week": "Java",
+      "month": "Muaji"
+    },
+    "devices": {
+      "desktop": "Kompjuter",
+      "tablet": "Tablet",
+      "mobile": "Telefon"
+    },
+    "buttons": {
+      "message_seller": "Mesazh shitësit",
+      "email_seller": "Email shitësit",
+      "call_seller": "Telefono shitësin",
+      "schedule_viewing": "Kërko një vizitë",
+      "save_listing": "Ruaj një shpallje",
+      "share_listing": "Ndaj një shpallje",
+      "ask_agent": "Kontakto një agjent",
+      "visit_agency": "Vizito agjencinë"
+    }
   }
 }

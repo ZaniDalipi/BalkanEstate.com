@@ -217,6 +217,8 @@ export const adminKeys = {
   all: ['admin'] as const,
   /** How many users, listings, agencies and inquiries there are. */
   stats: () => ['admin', 'stats'] as const,
+  /** What visitors looked at and used, per time range. */
+  heatmap: (range: string) => ['admin', 'heatmap', range] as const,
   products: () => productKeys.adminAll(),
   users: (params?: { page?: number; limit?: number; role?: string; search?: string }) =>
     userKeys.adminList(params),
