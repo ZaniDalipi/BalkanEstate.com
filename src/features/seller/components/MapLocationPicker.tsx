@@ -499,7 +499,7 @@ const MapLocationPicker: React.FC<MapLocationPickerProps> = ({ lat, lng, address
 
       {/* Search box with geolocation button */}
       <div className="flex gap-2">
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <input
             type="text"
             value={searchQuery}

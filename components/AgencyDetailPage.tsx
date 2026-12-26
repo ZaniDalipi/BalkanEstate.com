@@ -26,21 +26,15 @@ import { useTrackView } from '../src/features/view-stats/hooks';
 import { useConfirmation } from '../src/shared/hooks/useConfirmation';
 import { useNotification } from '../src/shared/hooks/useNotification';
 import Footer from './shared/Footer';
-import AchievementsSection, { Achievement } from './shared/AchievementsSection';
-import {
-  getAgencyAchievements,
-  addAgencyAchievement,
-  updateAgencyAchievement,
-  deleteAgencyAchievement
-} from '../src/features/achievements/api/achievementApi';
+import { AchievementsSection } from '../src/features/achievements';
+import { managesAgency } from '../src/features/agencies/utils/managesAgency';
+import EditAgencyDialog from '../src/features/agencies/components/edit/EditAgencyDialog';
 import { API_URL } from '../src/shared/api/config';
 import { csrfHeaders as _csrfHeaders, ensureCsrfToken as _ensureCsrf } from '../src/shared/api/httpClient';
-import MapLocationPicker from '../src/features/seller/components/MapLocationPicker';
 import { searchLocation } from '../services/osmService';
 import { toggleAgencyFavorite, checkAgencyFavorite } from '../src/features/saved/api/savedApi';
 import { SocialShare } from '../src/components/marketing/SocialShare';
 import { goBack, navigate } from '@/src/app/router/navigation';
-import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { paths } from '@/src/app/router/paths';
 import { ListingTypePicture, SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { externalHref } from '@/src/shared/utils/externalUrl';
@@ -93,7 +87,6 @@ interface Agent {
 
 // Extended Agency type to include optional id and rating for compatibility
 interface ExtendedAgency extends Agency {
-  achievements?: Achievement[];
   id?: string;
   rating?: number;
   promotionCoupons?: {
@@ -166,7 +159,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
 
   const [agents, setAgents] = useState<Agent[]>(loaded ? agency.agents || [] : []);
   const [agencyProperties, setAgencyProperties] = useState<any[]>(loaded?.properties ?? []);
-  const [agencyAchievements, setAgencyAchievements] = useState<Achievement[]>(loaded ? agency.achievements || [] : []);
   const [loading, setLoading] = useState(!loaded);
   const [isJoinRequestsModalOpen, setIsJoinRequestsModalOpen] = useState(false);
   const [joinRequestsRefreshKey, setJoinRequestsRefreshKey] = useState(0);
@@ -182,7 +174,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   const [showAllMembers, setShowAllMembers] = useState(true);
   const [isLeavingAgency, setIsLeavingAgency] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [isSavingAgency, setIsSavingAgency] = useState(false);
   const [propertyView, setPropertyView] = useState<'active' | 'sold' | 'rented'>('active');
   const [propertyTypeView, setPropertyTypeView] = useState<'all' | 'sale' | 'rent'>('all');
   const [subscriptionKey, setSubscriptionKey] = useState(0);
@@ -202,38 +193,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   const dragStartRef = useRef<{ x: number; y: number; posX: number; posY: number } | null>(null);
   const coverDragCounter = useRef(0);
   const logoDragCounter = useRef(0);
-  const [editForm, setEditForm] = useState({
-    name: '',
-    description: '',
-    website: '',
-    phone: '',
-    email: '',
-    address: '',
-    city: '',
-    country: '',
-    zipCode: '',
-    lat: 0,
-    lng: 0,
-    facebookUrl: '',
-    instagramUrl: '',
-    linkedinUrl: '',
-    twitterUrl: '',
-    yearsInBusiness: 0,
-    specialties: [] as string[],
-    specializations: [] as string[],
-    serviceAreas: [] as string[],
-    certifications: [] as string[],
-    languages: [] as string[],
-    businessHours: {
-      monday: '',
-      tuesday: '',
-      wednesday: '',
-      thursday: '',
-      friday: '',
-      saturday: '',
-      sunday: '',
-    },
-  });
 
   // Check if current user is owner - handle both populated and unpopulated ownerId
   const agencyOwnerId = typeof agencyData.ownerId === 'object' && agencyData.ownerId !== null
@@ -242,9 +201,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   const isOwner = currentUser && agencyOwnerId && (String(agencyOwnerId) === String(currentUser.id) || String(agencyOwnerId) === String(currentUser._id));
 
   // Check if current user is admin (owner or in admins array)
-  const isAdmin = isOwner || (currentUser && agencyData.admins && agencyData.admins.some(adminId =>
-    String(adminId) === String(currentUser.id) || String(adminId) === String(currentUser._id)
-  ));
+  const isAdmin = managesAgency(agencyData, currentUser);
 
   // Check if current user is a platform-level admin or super admin
   const isPlatformAdmin = currentUser?.role === 'admin' || currentUser?.role === 'super_admin';
@@ -438,50 +395,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
     };
   }, [agencyData._id, agencyData.id]);
 
-  // Geocode when city/country changes in edit form to update marker position
-  const geocodeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  useEffect(() => {
-    if (!isEditModalOpen) return;
-
-    const city = editForm.city?.trim();
-    const country = editForm.country?.trim();
-    if (!city && !country) return;
-
-    // Don't geocode if city/country haven't actually changed from the original
-    if (city === (agencyData.city || '').trim() && country === (agencyData.country || '').trim()) return;
-
-    if (geocodeTimeoutRef.current) clearTimeout(geocodeTimeoutRef.current);
-    geocodeTimeoutRef.current = setTimeout(async () => {
-      try {
-        const query = [city, country].filter(Boolean).join(', ');
-        if (query.length < 3) return;
-
-        const countryCodeMap: Record<string, string> = {
-          'Serbia': 'RS', 'Kosovo': 'XK', 'Albania': 'AL', 'North Macedonia': 'MK',
-          'Bosnia and Herzegovina': 'BA', 'Montenegro': 'ME', 'Croatia': 'HR',
-          'Slovenia': 'SI', 'Bulgaria': 'BG', 'Romania': 'RO', 'Greece': 'GR',
-        };
-        const countryCode = country ? countryCodeMap[country] : undefined;
-        const results = await searchLocation(query, countryCode);
-
-        if (results.length > 0) {
-          const best = results[0];
-          setEditForm(prev => ({
-            ...prev,
-            lat: parseFloat(best.lat),
-            lng: parseFloat(best.lon),
-          }));
-        }
-      } catch {
-        // Geocoding failed silently — user can still set location via map
-      }
-    }, 800);
-
-    return () => {
-      if (geocodeTimeoutRef.current) clearTimeout(geocodeTimeoutRef.current);
-    };
-  }, [editForm.city, editForm.country, isEditModalOpen]);
-
   // Check if agency is favourited on load
   useEffect(() => {
     if (!isAuthenticated || !agency._id) return;
@@ -559,10 +472,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
         setAgencyData(data.agency);
         setAgents(data.agency.agents || []);
         setAgencyProperties(data.properties || []);
-        // Set achievements from agency data or fetch separately
-        if (data.agency.achievements) {
-          setAgencyAchievements(data.agency.achievements);
-        }
       } else {
         // Fallback to prop data if API fails
         setAgencyData(agency);
@@ -570,13 +479,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
         setAgencyProperties([]);
       }
 
-      // Also try to fetch achievements separately if not in agency data
-      try {
-        const achievements = await getAgencyAchievements(agency._id || agency.id || '');
-        setAgencyAchievements(achievements);
-      } catch {
-        // Achievements fetch failed, use what we have
-      }
     } catch (_error) {
       // Fallback to prop data on error
       setAgencyData(agency);
@@ -901,208 +803,10 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
     }
   };
 
-  const handleOpenEditModal = () => {
-    setEditForm({
-      name: agencyData.name,
-      description: agencyData.description || '',
-      website: agencyData.website || '',
-      phone: agencyData.phone || '',
-      email: agencyData.email || '',
-      address: agencyData.address || '',
-      city: agencyData.city || '',
-      country: agencyData.country || '',
-      zipCode: agencyData.zipCode || '',
-      lat: agencyData.lat || 0,
-      lng: agencyData.lng || 0,
-      facebookUrl: agencyData.facebookUrl || '',
-      instagramUrl: agencyData.instagramUrl || '',
-      linkedinUrl: agencyData.linkedinUrl || '',
-      twitterUrl: agencyData.twitterUrl || '',
-      yearsInBusiness: agencyData.yearsInBusiness || 0,
-      specialties: agencyData.specialties || [],
-      specializations: agencyData.specializations || [],
-      serviceAreas: agencyData.serviceAreas || [],
-      certifications: agencyData.certifications || [],
-      languages: agencyData.languages || [],
-      businessHours: {
-        monday: agencyData.businessHours?.monday || '',
-        tuesday: agencyData.businessHours?.tuesday || '',
-        wednesday: agencyData.businessHours?.wednesday || '',
-        thursday: agencyData.businessHours?.thursday || '',
-        friday: agencyData.businessHours?.friday || '',
-        saturday: agencyData.businessHours?.saturday || '',
-        sunday: agencyData.businessHours?.sunday || '',
-      },
-    });
-    setIsEditModalOpen(true);
-  };
-
-  const handleSaveAgency = async (e: React.FormEvent | React.MouseEvent) => {
-    e.preventDefault();
-
-    // Frontend validation
-    if (!editForm.name || !editForm.name.trim()) {
-      await error(t('messages.errorTitle', 'Error'), t('messages.nameRequired', 'Agency name is required'));
-      return;
-    }
-
-    if (editForm.name.trim().length < 2) {
-      await error(t('messages.errorTitle', 'Error'), t('agencies:ui.agencyDetailPage.agencyNameMustBeAt', 'Agency name must be at least 2 characters'));
-      return;
-    }
-
-    if (editForm.description && editForm.description.length > 5000) {
-      await error(t('messages.errorTitle', 'Error'), t('agencies:ui.agencyDetailPage.descriptionMustBeUnder5', 'Description must be under 5,000 characters'));
-      return;
-    }
-
-    if (editForm.email && editForm.email.trim()) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(editForm.email.trim())) {
-        await error(t('messages.errorTitle', 'Error'), t('agencies:ui.agencyDetailPage.pleaseEnterAValidEmail', 'Please enter a valid email address'));
-        return;
-      }
-    }
-
-    if (editForm.phone && editForm.phone.trim()) {
-      const phoneClean = editForm.phone.replace(/[\s\-().]/g, '');
-      if (phoneClean.length < 6 || !/^\+?\d+$/.test(phoneClean)) {
-        await error(t('messages.errorTitle', 'Error'), t('agencies:ui.agencyDetailPage.pleaseEnterAValidPhone', 'Please enter a valid phone number'));
-        return;
-      }
-    }
-
-    // Validate URL fields
-    const urlFields = [
-      { name: t('fields.website', 'Website'), value: editForm.website },
-      { name: 'Facebook', value: editForm.facebookUrl },
-      { name: 'Instagram', value: editForm.instagramUrl },
-      { name: 'LinkedIn', value: editForm.linkedinUrl },
-      { name: 'Twitter', value: editForm.twitterUrl },
-    ];
-    for (const { name: fieldName, value } of urlFields) {
-      if (value && value.trim()) {
-        try {
-          new URL(value);
-        } catch {
-          await error(t('messages.errorTitle', 'Error'), t('messages.invalidUrl', `Invalid URL for {{field}}. Please include https://`, { field: fieldName }));
-          return;
-        }
-      }
-    }
-
-    // Sanitize: filter empty strings from arrays, trim text fields
-    const sanitizedForm = {
-      ...editForm,
-      name: editForm.name.trim(),
-      description: (editForm.description || '').trim(),
-      website: (editForm.website || '').trim(),
-      phone: (editForm.phone || '').trim(),
-      email: (editForm.email || '').trim(),
-      address: (editForm.address || '').trim(),
-      city: (editForm.city || '').trim(),
-      country: (editForm.country || '').trim(),
-      specialties: editForm.specialties.filter(s => s.trim()),
-      specializations: editForm.specializations.filter(s => s.trim()),
-      serviceAreas: editForm.serviceAreas.filter(s => s.trim()),
-      certifications: editForm.certifications.filter(s => s.trim()),
-      languages: editForm.languages.filter(s => s.trim()),
-    };
-
-    // Optimistic update: apply changes immediately, close modal, save in background
-    const previousData = { ...agencyData };
-    setAgencyData(prev => ({ ...prev, ...sanitizedForm }));
+  const handleAgencySaved = (changed: Partial<Agency>) => {
+    setAgencyData(prev => ({ ...prev, ...changed }));
     setIsEditModalOpen(false);
-    setIsSavingAgency(true);
-
-    try {
-      const token = tokenService.getAccessToken();
-
-      await _ensureCsrf();
-      const response = await fetch(`${API_URL}/agencies/${agencyData._id}`, {
-        method: 'PUT',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-          ..._csrfHeaders(),
-        },
-        body: JSON.stringify(sanitizedForm),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Failed to update agency');
-      }
-
-      const data = await response.json();
-      // Apply server response to ensure data consistency
-      setAgencyData(prev => ({ ...prev, ...data.agency }));
-      await success(t('messages.agencyUpdatedTitle', 'Agency Updated'), t('messages.agencyUpdated'));
-    } catch (err) {
-      // Revert optimistic update on failure
-      setAgencyData(previousData);
-      await error(t('messages.errorTitle', 'Error'), err instanceof Error ? err.message : t('messages.updateFailed', 'Failed to update agency'));
-    } finally {
-      setIsSavingAgency(false);
-    }
-  };
-
-  // Achievement handlers
-  // agencyData.id is the obfuscated ObjectId from the toJSON transform; backend decodes it via getObjectIdParam
-  const handleAddAchievement = async (achievement: Omit<Achievement, 'id' | 'createdAt' | 'isVerified'>) => {
-    const agencyId = agencyData.id || '';
-    if (!agencyId) return;
-    try {
-      const newAchievement = await addAgencyAchievement(agencyId, {
-        type: achievement.type,
-        title: achievement.title,
-        description: achievement.description,
-        dateReceived: achievement.dateReceived,
-        expiryDate: achievement.expiryDate,
-        issuingOrganization: achievement.issuingOrganization,
-        documentUrl: achievement.documentUrl,
-      });
-      setAgencyAchievements(prev => [...prev, newAchievement]);
-      await success(t('achievements.addedTitle', 'Achievement Added'), t('achievements.addedMessage', 'The achievement has been added successfully'));
-    } catch (err) {
-      await error(t('messages.errorTitle', 'Error'), err instanceof Error ? err.message : t('achievements.addFailed', 'Failed to add achievement'));
-      throw err;
-    }
-  };
-
-  const handleEditAchievement = async (id: string, achievement: Partial<Achievement>) => {
-    const agencyId = agencyData.id || '';
-    if (!agencyId) return;
-    try {
-      const updated = await updateAgencyAchievement(agencyId, id, {
-        type: achievement.type,
-        title: achievement.title,
-        description: achievement.description,
-        dateReceived: achievement.dateReceived,
-        expiryDate: achievement.expiryDate,
-        issuingOrganization: achievement.issuingOrganization,
-        documentUrl: achievement.documentUrl,
-      });
-      setAgencyAchievements(prev => prev.map(a => a.id === id ? updated : a));
-      await success(t('achievements.updatedTitle', 'Achievement Updated'), t('achievements.updatedMessage', 'The achievement has been updated successfully'));
-    } catch (err) {
-      await error(t('messages.errorTitle', 'Error'), err instanceof Error ? err.message : t('achievements.updateFailed', 'Failed to update achievement'));
-      throw err;
-    }
-  };
-
-  const handleDeleteAchievement = async (id: string) => {
-    const agencyId = agencyData.id || '';
-    if (!agencyId) return;
-    try {
-      await deleteAgencyAchievement(agencyId, id);
-      setAgencyAchievements(prev => prev.filter(a => a.id !== id));
-      await success(t('achievements.deletedTitle', 'Achievement Deleted'), t('achievements.deletedMessage', 'The achievement has been deleted'));
-    } catch (err) {
-      await error(t('messages.errorTitle', 'Error'), err instanceof Error ? err.message : t('achievements.deleteFailed', 'Failed to delete achievement'));
-      throw err;
-    }
+    void success(t('messages.agencyUpdatedTitle', 'Agency Updated'), t('messages.agencyUpdated', 'Agency updated successfully!'));
   };
 
   const uploadLogoFile = async (selected: File) => {
@@ -2079,7 +1783,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
               <SoftIcon name="building" className="w-14 h-14 flex-shrink-0" />
               <div>
                 <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-1">{t('agencyDetails:about.title', { agencyName: agencyData.name })}</h2>
-                {agencyData.yearsInBusiness && (
+                {(agencyData.yearsInBusiness ?? 0) > 0 && (
                   <div className="flex items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 rounded-full text-primary text-xs font-medium">
                       {t('agencyDetails:about.yearsOfExcellence', '{{years}}+ Years of Excellence', { years: agencyData.yearsInBusiness })}
@@ -2126,16 +1830,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
               );
             })()}
 
-            {/* Achievements Display - Public View */}
-            {agencyAchievements.length > 0 && (
-              <div className="mb-8">
-                <AchievementsSection
-                  achievements={agencyAchievements}
-                  isOwner={false}
-                  entityType="agency"
-                />
-              </div>
-            )}
+            <AchievementsSection owner={{ kind: 'agency', id: String(agencyData._id || agencyData.id || '') }} className="mb-8" />
 
             {/* Quick Stats Row - Liquid Glass */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
@@ -2675,7 +2370,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
                     {t('actions.goToDashboard', 'Go to Dashboard')}
                   </button>
                   <button
-                    onClick={handleOpenEditModal}
+                    onClick={() => setIsEditModalOpen(true)}
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-lg "
                   >
                     <PencilIcon className="w-4 h-4" />
@@ -3312,371 +3007,8 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
         onSuccess={handleSubscriptionSuccess}
       />
 
-      {/* Edit Agency Modal */}
       {isEditModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
-            {/* Modal Header */}
-            <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
-              <div className="flex items-center gap-3">
-                <SoftIcon name="pencil" className="w-10 h-10 flex-shrink-0" />
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900">{t('agencyDetails:editModal.title')}</h3>
-                  <p className="text-xs text-slate-500">{t('agencyDetails:editModal.subtitle', 'Update your agency information')}</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsEditModalOpen(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700 transition-colors"
-              >
-                <XMarkIcon className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-8 overflow-y-auto max-h-[calc(90vh-140px)]">
-              {/* Basic Information */}
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                  {t('agencyDetails:editModal.basicInfo')}
-                </h4>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    {t('agencyDetails:editModal.agencyName')} {t('agencyDetails:common.required', '*')}
-                  </label>
-                  <input
-                    type="text"
-                    value={editForm.name}
-                    onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    {t('agencyDetails:editModal.description')}
-                  </label>
-                  <textarea
-                    value={editForm.description}
-                    onChange={(e) => {
-                      if (e.target.value.length <= 5000) {
-                        setEditForm({ ...editForm, description: e.target.value });
-                      }
-                    }}
-                    className={`w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm resize-none ${
-                      editForm.description.length > 4800 ? 'border-amber-300' : 'border-slate-200'
-                    }`}
-                    rows={4}
-                    placeholder={t('agencies:ui.agencyDetailPage.tellClientsAboutYourAgency', 'Tell clients about your agency...')}
-                  />
-                  <div className="flex justify-between mt-1">
-                    <p className="text-xs text-slate-400">{t('agencyDetails:editModal.descriptionHint', 'Use line breaks to separate paragraphs')}</p>
-                    <span className={`text-xs ${
-                      editForm.description.length > 4800 ? 'text-amber-500 font-medium' : 'text-slate-400'
-                    }`}>
-                      {editForm.description.length}/5,000
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.email')} {t('agencyDetails:common.required', '*')}
-                    </label>
-                    <input
-                      type="email"
-                      value={editForm.email}
-                      onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.phone')} {t('agencyDetails:common.required', '*')}
-                    </label>
-                    <PhoneInput
-                      value={editForm.phone || ''}
-                      onChange={(v) => setEditForm({ ...editForm, phone: v })}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.website')}
-                    </label>
-                    <input
-                      type="url"
-                      value={editForm.website}
-                      onChange={(e) => setEditForm({ ...editForm, website: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                      placeholder="https://example.com"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.yearsInBusiness')}
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={editForm.yearsInBusiness}
-                      onChange={(e) => setEditForm({ ...editForm, yearsInBusiness: Number(e.target.value) })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Location */}
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                  {t('agencyDetails:editModal.location')}
-                </h4>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    {t('agencyDetails:editModal.address')}
-                  </label>
-                  <input
-                    type="text"
-                    value={editForm.address}
-                    onChange={(e) => setEditForm({ ...editForm, address: e.target.value })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.city')}
-                    </label>
-                    <input
-                      type="text"
-                      value={editForm.city}
-                      onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.country')}
-                    </label>
-                    <input
-                      type="text"
-                      value={editForm.country}
-                      onChange={(e) => setEditForm({ ...editForm, country: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.zipCode')}
-                    </label>
-                    <input
-                      type="text"
-                      value={editForm.zipCode}
-                      onChange={(e) => setEditForm({ ...editForm, zipCode: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    />
-                  </div>
-                </div>
-
-                {/* Map Location Picker - Same as listing creation */}
-                <MapLocationPicker
-                  lat={editForm.lat ?? 42.0}
-                  lng={editForm.lng ?? 21.0}
-                  address={editForm.address}
-                  country={editForm.country}
-                  city={editForm.city}
-                  onLocationChange={(lat, lng) => setEditForm(prev => ({ ...prev, lat, lng }))}
-                  onAddressChange={(address) => setEditForm(prev => ({ ...prev, address }))}
-                />
-              </div>
-
-              {/* Social Media */}
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-                  {t('agencyDetails:editModal.socialMedia')}
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.facebookUrl')}
-                    </label>
-                    <input
-                      type="url"
-                      value={editForm.facebookUrl}
-                      onChange={(e) => setEditForm({ ...editForm, facebookUrl: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                      placeholder="https://facebook.com/..."
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.instagramUrl')}
-                    </label>
-                    <input
-                      type="url"
-                      value={editForm.instagramUrl}
-                      onChange={(e) => setEditForm({ ...editForm, instagramUrl: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                      placeholder="https://instagram.com/..."
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.linkedinUrl')}
-                    </label>
-                    <input
-                      type="url"
-                      value={editForm.linkedinUrl}
-                      onChange={(e) => setEditForm({ ...editForm, linkedinUrl: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                      placeholder="https://linkedin.com/..."
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                      {t('agencyDetails:editModal.twitterUrl')}
-                    </label>
-                    <input
-                      type="url"
-                      value={editForm.twitterUrl}
-                      onChange={(e) => setEditForm({ ...editForm, twitterUrl: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                      placeholder="https://twitter.com/..."
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Specialties & Certifications */}
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
-                  {t('agencyDetails:editModal.specialtiesCerts')}
-                </h4>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    {t('agencyDetails:editModal.specialtiesLabel')}
-                  </label>
-                  <input
-                    type="text"
-                    value={editForm.specialties.join(', ')}
-                    onChange={(e) => setEditForm({
-                      ...editForm,
-                      specialties: e.target.value.split(',').map(s => s.trim())
-                    })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    placeholder={t('agencies:ui.agencyDetailPage.residentialCommercialLuxuryProperties', 'Residential, Commercial, Luxury Properties')}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    {t('agencyDetails:editModal.certificationsLabel')}
-                  </label>
-                  <input
-                    type="text"
-                    value={editForm.certifications.join(', ')}
-                    onChange={(e) => setEditForm({
-                      ...editForm,
-                      certifications: e.target.value.split(',').map(s => s.trim())
-                    })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    placeholder={t('agencies:ui.agencyDetailPage.licensedRealEstateAgencyIso', 'Licensed Real Estate Agency, ISO Certified')}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    {t('agencyDetails:editModal.languagesLabel')}
-                  </label>
-                  <input
-                    type="text"
-                    value={editForm.languages.join(', ')}
-                    onChange={(e) => setEditForm({
-                      ...editForm,
-                      languages: e.target.value.split(',').map(s => s.trim())
-                    })}
-                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm"
-                    placeholder={t('agencies:ui.agencyDetailPage.englishSerbianCroatianAlbanian', 'English, Serbian, Croatian, Albanian')}
-                  />
-                  <p className="text-xs text-slate-400 mt-1.5">{t('agencyDetails:editModal.languagesHint')}</p>
-                </div>
-              </div>
-
-              {/* Business Hours */}
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                  {t('agencyDetails:editModal.businessHours')}
-                </h4>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  {['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map((day) => (
-                    <div key={day}>
-                      <label className="block text-xs font-medium text-slate-600 mb-1.5 capitalize">
-                        {day.slice(0, 3)}
-                      </label>
-                      <input
-                        type="text"
-                        value={editForm.businessHours[day as keyof typeof editForm.businessHours]}
-                        onChange={(e) => setEditForm({
-                          ...editForm,
-                          businessHours: { ...editForm.businessHours, [day]: e.target.value }
-                        })}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-xs"
-                        placeholder={t('agencies:ui.agencyDetailPage.n9am6pm', '9AM - 6PM')}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Achievements Section */}
-              <div className="space-y-4 border-t border-slate-100 pt-6">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                  {t('agencyDetails:editModal.achievements', 'Awards & Achievements')}
-                </h4>
-                <AchievementsSection
-                  achievements={agencyAchievements}
-                  isOwner={isOwner || isAdmin}
-                  onAdd={handleAddAchievement}
-                  onEdit={handleEditAchievement}
-                  onDelete={handleDeleteAchievement}
-                  entityType="agency"
-                  className="bg-slate-50 rounded-xl p-4"
-                />
-              </div>
-            </div>
-
-            {/* Action Buttons - Fixed Footer */}
-            <div className="px-6 py-4 border-t border-slate-100 flex gap-3 bg-slate-50">
-              <button
-                type="button"
-                onClick={() => setIsEditModalOpen(false)}
-                className="flex-1 px-5 py-2.5 border border-slate-200 text-slate-700 rounded-xl hover:bg-white font-medium transition-colors text-sm"
-              >
-                {t('agencyDetails:common.cancel')}
-              </button>
-              <button
-                type="button"
-                onClick={handleSaveAgency}
-                className="flex-1 px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 font-medium transition-colors text-sm shadow-lg "
-              >
-                {t('agencyDetails:editModal.saveChanges')}
-              </button>
-            </div>
-          </div>
-        </div>
+        <EditAgencyDialog agency={agencyData} onClose={() => setIsEditModalOpen(false)} onSaved={handleAgencySaved} />
       )}
 
       {/* Footer */}

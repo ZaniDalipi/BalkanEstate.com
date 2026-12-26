@@ -369,7 +369,8 @@
     "dateNotReal": "Ovaj datum ne postoji. Provjerite dan i mjesec.",
     "dateTooEarly": "Odaberite {{date}} ili kasnije",
     "dateTooLate": "Odaberite {{date}} ili ranije",
-    "timeInvalid": "Unesite vrijeme kao hh:mm, od 00:00 do 23:59"
+    "timeInvalid": "Unesite vrijeme kao hh:mm, od 00:00 do 23:59",
+    "webAddress": "Unesite web-adresu, na primjer www.example.com"
   },
   "placeholders": {
     "searchCity": "Pretraži grad, adresu...",
@@ -434,6 +435,29 @@
       "expiryDate": "Datum Isteka",
       "documentUrl": "URL Dokumenta/Certifikata",
       "documentHint": "Poveznica na vaš certifikat ili popratnu dokumentaciju"
+    },
+    "tooMany": "Popis je pun. Uklonite jedno postignuće da biste dodali novo.",
+    "notAllowed": "Ovo mogu mijenjati samo vlasnik agencije i njezini administratori.",
+    "saveFailed": "Nije spremljeno. Provjerite vezu i pokušajte ponovo; ono što ste upisali još je ovdje.",
+    "removeTitle": "Ukloniti ovo postignuće?",
+    "removeMessage": "\"{{title}}\" i njegov certifikat više se neće prikazivati. Ovo se ne može poništiti.",
+    "removed": "Uklonjeno.",
+    "removeFailed": "Nije uklonjeno. Provjerite vezu i pokušajte ponovo.",
+    "loadFailed": "Postignuća se nisu mogla učitati.",
+    "saved": "Spremljeno. Posjetitelji to sada vide na stranici.",
+    "document": {
+      "label": "Certifikat",
+      "choose": "Učitajte PDF ili fotografiju",
+      "hint": "PDF, JPG, PNG ili HEIC, do {{max}} MB. Može ga otvoriti svatko tko posjeti stranicu.",
+      "attached": "Certifikat je priložen",
+      "preparing": "Priprema datoteke…",
+      "replace": "Odaberite drugu datoteku",
+      "remove": "Ukloni certifikat",
+      "link": "Ili poveznica na njega",
+      "wrongType": "Odaberite PDF ili fotografiju (JPG, PNG, WebP ili HEIC). Word dokument prvo spremite kao PDF.",
+      "tooLarge": "Ova datoteka je veća od {{max}} MB. Odaberite manju.",
+      "empty": "Ova datoteka je prazna. Odaberite drugu.",
+      "refused": "Ova datoteka nije prihvaćena. Odaberite običan PDF ili fotografiju certifikata."
     }
   },
   "saving": "Spremanje...",

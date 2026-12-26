@@ -372,7 +372,8 @@
     "dateNotReal": "This date doesn't exist. Check the day and the month.",
     "dateTooEarly": "Choose {{date}} or later",
     "dateTooLate": "Choose {{date}} or earlier",
-    "timeInvalid": "Enter the time as hh:mm, from 00:00 to 23:59"
+    "timeInvalid": "Enter the time as hh:mm, from 00:00 to 23:59",
+    "webAddress": "Enter a web address, for example www.example.com"
   },
   "placeholders": {
     "searchCity": "Search city, address...",
@@ -437,6 +438,29 @@
       "expiryDate": "Expiry Date",
       "documentUrl": "Document/Certificate URL",
       "documentHint": "Link to your certificate or supporting documentation"
+    },
+    "tooMany": "The list is full. Remove an achievement to add another one.",
+    "notAllowed": "Only the agency owner and its admins can change this.",
+    "saveFailed": "It was not saved. Check your connection and try again; what you typed is still here.",
+    "removeTitle": "Remove this achievement?",
+    "removeMessage": "\"{{title}}\" and its certificate will no longer be shown. This cannot be undone.",
+    "removed": "Removed.",
+    "removeFailed": "It was not removed. Check your connection and try again.",
+    "loadFailed": "The achievements could not be loaded.",
+    "saved": "Saved. Visitors see it on the page now.",
+    "document": {
+      "label": "Certificate",
+      "choose": "Upload a PDF or a photo",
+      "hint": "PDF, JPG, PNG or HEIC, up to {{max}} MB. Everybody who visits the page can open it.",
+      "attached": "A certificate is attached",
+      "preparing": "Preparing the file…",
+      "replace": "Choose another file",
+      "remove": "Remove the certificate",
+      "link": "Or a link to it",
+      "wrongType": "Choose a PDF or a photo (JPG, PNG, WebP or HEIC). A Word file can be saved as a PDF first.",
+      "tooLarge": "This file is larger than {{max}} MB. Choose a smaller one.",
+      "empty": "This file is empty. Choose another one.",
+      "refused": "This file could not be accepted. Choose a plain PDF or a photo of the certificate."
     }
   },
   "saving": "Saving...",

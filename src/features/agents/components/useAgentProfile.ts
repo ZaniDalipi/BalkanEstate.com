@@ -7,13 +7,6 @@ import { getAgencyAgents, getAllAgents } from '@/services/apiService';
 import { getPropertiesBySellerId } from '@/src/features/properties/api/propertyApi';
 import { useTrackView } from '@/src/features/view-stats/hooks';
 import { updateAgentProfile, toggleSavedAgent, checkSavedAgent, getAgent as fetchAgentById } from '@/src/features/agents/api/agentApi';
-import { Achievement } from '@/components/shared/AchievementsSection';
-import {
-  getUserAchievements,
-  addUserAchievement,
-  updateUserAchievement,
-  deleteUserAchievement
-} from '@/src/features/achievements/api/achievementApi';
 import { Credential, getCredentials, getAgentPublicCredentials } from '@/src/features/credentials/api/credentialApi';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { sendMessage } from '@/src/features/conversations/api/conversationApi';
@@ -107,7 +100,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [isSavingProfile, setIsSavingProfile] = useState(false);
     const [agentData, setAgentData] = useState(agent);
-    const [agentAchievements, setAgentAchievements] = useState<Achievement[]>([]);
     const [agentCredentials, setAgentCredentials] = useState<Credential[]>([]);
     const [fetchedProperties, setFetchedProperties] = useState<any[]>([]);
     const [loadingProperties, setLoadingProperties] = useState(true);
@@ -402,26 +394,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         };
         checkIfSaved();
     }, [agent.id, state.isAuthenticated]);
-
-    // Fetch agent achievements
-    useEffect(() => {
-        const fetchAchievements = async () => {
-            const userId = agent.userId || agent.id;
-            if (!userId) return;
-            try {
-                const achievements = await getUserAchievements(userId);
-                if (isMountedRef.current) {
-                    setAgentAchievements(achievements);
-                }
-            } catch (error) {
-                // Error handling is done at API layer - silent fail
-                if (isMountedRef.current) {
-                    setAgentAchievements([]);
-                }
-            }
-        };
-        fetchAchievements();
-    }, [agent.id, agent.userId]);
 
     // Fetch agent credentials
     useEffect(() => {
@@ -735,56 +707,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         }));
     };
 
-    // Achievement handlers for agents
-    const handleAddAchievement = async (achievement: Omit<Achievement, 'id' | 'createdAt' | 'isVerified'>) => {
-        try {
-            const newAchievement = await addUserAchievement({
-                type: achievement.type,
-                title: achievement.title,
-                description: achievement.description,
-                dateReceived: achievement.dateReceived,
-                expiryDate: achievement.expiryDate,
-                issuingOrganization: achievement.issuingOrganization,
-                documentUrl: achievement.documentUrl,
-            });
-            setAgentAchievements(prev => [...prev, newAchievement]);
-            await success(t('achievements.addedTitle', 'Achievement Added'), t('achievements.addedMessage', 'The achievement has been added successfully'));
-        } catch (err) {
-            await showError(t('common:error', 'Error'), err instanceof Error ? err.message : t('achievements.addFailed', 'Failed to add achievement'));
-            throw err;
-        }
-    };
-
-    const handleEditAchievement = async (id: string, achievement: Partial<Achievement>) => {
-        try {
-            const updated = await updateUserAchievement(id, {
-                type: achievement.type,
-                title: achievement.title,
-                description: achievement.description,
-                dateReceived: achievement.dateReceived,
-                expiryDate: achievement.expiryDate,
-                issuingOrganization: achievement.issuingOrganization,
-                documentUrl: achievement.documentUrl,
-            });
-            setAgentAchievements(prev => prev.map(a => a.id === id ? updated : a));
-            await success(t('achievements.updatedTitle', 'Achievement Updated'), t('achievements.updatedMessage', 'The achievement has been updated successfully'));
-        } catch (err) {
-            await showError(t('common:error', 'Error'), err instanceof Error ? err.message : t('achievements.updateFailed', 'Failed to update achievement'));
-            throw err;
-        }
-    };
-
-    const handleDeleteAchievement = async (id: string) => {
-        try {
-            await deleteUserAchievement(id);
-            setAgentAchievements(prev => prev.filter(a => a.id !== id));
-            await success(t('achievements.deletedTitle', 'Achievement Deleted'), t('achievements.deletedMessage', 'The achievement has been deleted'));
-        } catch (err) {
-            await showError(t('common:error', 'Error'), err instanceof Error ? err.message : t('achievements.deleteFailed', 'Failed to delete achievement'));
-            throw err;
-        }
-    };
-
     // Handler for viewing a property from the map popup
     const handleViewProperty = useCallback((propertyId: string) => {
         navigate(paths.property(propertyId));
@@ -834,7 +756,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         agencyData,
         isEditModalOpen, setIsEditModalOpen,
         isSavingProfile,
-        agentAchievements,
         agentCredentials, setAgentCredentials,
         loadingProperties,
         editForm, setEditForm,
@@ -875,9 +796,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         handleSaveProfile,
         handleAddArrayItem,
         handleRemoveArrayItem,
-        handleAddAchievement,
-        handleEditAchievement,
-        handleDeleteAchievement,
         handleViewProperty,
         handleLicenseSubmitted,
     };

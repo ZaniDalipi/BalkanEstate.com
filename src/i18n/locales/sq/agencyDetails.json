@@ -161,7 +161,11 @@
     "saveChanges": "Ruaj Ndryshimet",
     "subtitle": "Përditësoni informacionin e agjencisë",
     "descriptionHint": "Përdorni rreshta të rinj për të ndarë paragrafët",
-    "achievements": "Çmime dhe arritje"
+    "achievements": "Çmime dhe arritje",
+    "checkFields": "Diçka mungon ose nuk është ende në rregull. Shihni fushat e shënuara.",
+    "fieldRefused": "Kontrolloni këtë fushë",
+    "nameTaken": "Një agjenci tjetër e ka tashmë këtë emër.",
+    "saveFailed": "Ndryshimet nuk u ruajtën. Kontrolloni lidhjen dhe provoni përsëri; ajo që shkruat është ende këtu."
   },
   "confirmations": {
     "removeAgent": "Jeni i sigurt që dëshironi të hiqni {{name}} nga {{agency}}?",

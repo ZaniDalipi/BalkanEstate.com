@@ -369,7 +369,8 @@
     "dateNotReal": "Ovaj datum ne postoji. Provjerite dan i mjesec.",
     "dateTooEarly": "Odaberite {{date}} ili kasnije",
     "dateTooLate": "Odaberite {{date}} ili ranije",
-    "timeInvalid": "Unesite vrijeme kao hh:mm, od 00:00 do 23:59"
+    "timeInvalid": "Unesite vrijeme kao hh:mm, od 00:00 do 23:59",
+    "webAddress": "Unesite veb adresu, na primjer www.example.com"
   },
   "placeholders": {
     "searchCity": "Pretraži grad, adresu...",
@@ -434,6 +435,29 @@
       "expiryDate": "Datum Isteka",
       "documentUrl": "URL Dokumenta/Sertifikata",
       "documentHint": "Link ka sertifikatu ili pratećoj dokumentaciji"
+    },
+    "tooMany": "Lista je puna. Uklonite jedno dostignuće da biste dodali novo.",
+    "notAllowed": "Ovo mogu mijenjati samo vlasnik agencije i njeni administratori.",
+    "saveFailed": "Nije sačuvano. Provjerite vezu i pokušajte ponovo; ono što ste upisali je još uvijek ovdje.",
+    "removeTitle": "Ukloniti ovo dostignuće?",
+    "removeMessage": "\"{{title}}\" i njegov sertifikat više se neće prikazivati. Ovo se ne može poništiti.",
+    "removed": "Uklonjeno.",
+    "removeFailed": "Nije uklonjeno. Provjerite vezu i pokušajte ponovo.",
+    "loadFailed": "Dostignuća se nisu mogla učitati.",
+    "saved": "Sačuvano. Posjetioci to sada vide na stranici.",
+    "document": {
+      "label": "Sertifikat",
+      "choose": "Učitajte PDF ili fotografiju",
+      "hint": "PDF, JPG, PNG ili HEIC, do {{max}} MB. Može ga otvoriti svako ko posjeti stranicu.",
+      "attached": "Sertifikat je priložen",
+      "preparing": "Priprema fajla…",
+      "replace": "Izaberite drugi fajl",
+      "remove": "Ukloni sertifikat",
+      "link": "Ili link do njega",
+      "wrongType": "Izaberite PDF ili fotografiju (JPG, PNG, WebP ili HEIC). Word dokument prvo sačuvajte kao PDF.",
+      "tooLarge": "Ovaj fajl je veći od {{max}} MB. Izaberite manji.",
+      "empty": "Ovaj fajl je prazan. Izaberite drugi.",
+      "refused": "Ovaj fajl nije prihvaćen. Izaberite običan PDF ili fotografiju sertifikata."
     }
   },
   "saving": "Čuvanje...",

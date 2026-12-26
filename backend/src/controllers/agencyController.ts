@@ -23,7 +23,9 @@ import { AppError, answerAppError } from '../shared/http';
 import {
   agencyByInvitationCode, agencyRoleOf, canRemoveMember, claimAgentCoupon, isManager, leaveOtherAgencies, memberRecord, readInvitationCode, releaseAgentCoupon,
   requireJoinable, usePoolCoupon, withoutMemberFields,
+  agencyContactProblem,
 } from '../modules/agencyAccess';
+import { shownAchievements, type AchievementRecord } from '../modules/achievements';
 import { agencyYearFor } from '../modules/billing';
 import { countUnknownCode, refuseGuessers, startFeatured } from '../modules/promotions';
 import AgencyJoinRequest from '../models/AgencyJoinRequest';
@@ -821,6 +823,7 @@ export const getAgency = async (
 
     const agencyWithStats = {
       ...publicAgencyFields,
+      achievements: shownAchievements(agencyFields.achievements as unknown as AchievementRecord[]),
       ...(viewerRole ? { invitationCode, promotionCoupons, subscription } : {}),
       ...(agentCouponsData ? { agentCoupons: agentCouponsData } : {}),
       salesStats,
@@ -896,6 +899,12 @@ export const updateAgency = async (
       }
     }
 
+    const contactProblem = agencyContactProblem({ name, email, phone }, agency);
+    if (contactProblem) {
+      res.status(400).json(contactProblem);
+      return;
+    }
+
     if (description !== undefined && typeof description === 'string' && description.length > 5000) {
       res.status(400).json({ message: 'Description must be under 5000 characters' });
       return;
@@ -905,7 +914,7 @@ export const updateAgency = async (
     const urlFields: Record<string, string | undefined> = { website, facebookUrl, instagramUrl, linkedinUrl, twitterUrl };
     for (const [fieldName, value] of Object.entries(urlFields)) {
       if (!isWebAddress(value)) {
-        res.status(400).json({ message: `Invalid URL for ${fieldName}` });
+        res.status(400).json({ field: fieldName, message: `Invalid URL for ${fieldName}` });
         return;
       }
     }

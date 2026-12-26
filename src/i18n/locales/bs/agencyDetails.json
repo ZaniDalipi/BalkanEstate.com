@@ -161,7 +161,11 @@
     "saveChanges": "Sačuvajte Promjene",
     "subtitle": "Ažurirajte podatke o agenciji",
     "descriptionHint": "Koristite nove redove za odvajanje pasusa",
-    "achievements": "Nagrade i dostignuća"
+    "achievements": "Nagrade i dostignuća",
+    "checkFields": "Nešto nedostaje ili još nije ispravno. Pogledajte označena polja.",
+    "fieldRefused": "Provjerite ovo polje",
+    "nameTaken": "Druga agencija već ima ovo ime.",
+    "saveFailed": "Promjene nisu sačuvane. Provjerite vezu i pokušajte ponovo; ono što ste upisali je još uvijek ovdje."
   },
   "confirmations": {
     "removeAgent": "Da li ste sigurni da želite ukloniti {{name}} iz {{agency}}?",

@@ -2,6 +2,7 @@
 // pulled into nearly every form, and the barrel would drag the whole
 // country/city gazetteer along with it.
 import { normalizePlaceName } from '@/shared/geo/normalize';
+import { externalHref } from './externalUrl';
 import type { FloorplanSpot } from '@/shared/types/property.types';
 import type { CityPriceHistory, QuarterlyPricePoint } from '@/shared/types/cityInsights.types';
 import {
@@ -1100,7 +1101,7 @@ export function sanitizeCityPriceHistory(data: unknown): CityPriceHistory | null
  * is the English text, also the `defaultValue`.
  */
 export interface FieldCheck extends ValidationResult {
-  code?: 'dateIncomplete' | 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'timeInvalid';
+  code?: 'dateIncomplete' | 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'timeInvalid' | 'required' | 'minLength' | 'maxLength' | 'email' | 'webAddress';
   params?: Record<string, string | number>;
 }
 
@@ -1134,6 +1135,29 @@ export function validateDmyDate(value: string, range: { min?: Date; max?: Date }
     return fail('dateTooLate', 'Choose {{date}} or earlier', { date: dmyOf(range.max) });
   }
   return { isValid: true };
+}
+
+/** A text somebody typed: whether it is there (when `required`), and how long it is. */
+export function validateTextField(value: string, { required = false, min = 1, max }: { required?: boolean; min?: number; max: number }): FieldCheck {
+  const { length } = (value ?? '').trim();
+  if (length === 0) return required ? fail('required', 'This field is required') : { isValid: true };
+  if (length < min) return fail('minLength', 'Minimum {{count}} characters required', { count: min });
+  if (length > max) return fail('maxLength', 'Maximum {{count}} characters allowed', { count: max });
+  return { isValid: true };
+}
+
+/** A web page's address, with or without its https://. Empty is valid. */
+export function validateWebAddressField(value: string): FieldCheck {
+  const typed = (value ?? '').trim();
+  if (!typed) return { isValid: true };
+  const href = externalHref(typed);
+  return href && /\S\.\S/.test(new URL(href).hostname) ? { isValid: true } : fail('webAddress', 'Enter a web address, for example www.example.com');
+}
+
+/** An email address; empty is valid unless `required`. */
+export function validateEmailField(value: string, required = false): FieldCheck {
+  if (!(value ?? '').trim()) return required ? fail('required', 'This field is required') : { isValid: true };
+  return validateEmail(value).isValid && /\.[^.@]+$/.test(value.trim()) ? { isValid: true } : fail('email', 'Please enter a valid email address');
 }
 
 /** A clock time hh:mm on a 24-hour clock, 00:00–23:59. Empty is valid. */

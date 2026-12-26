@@ -15,8 +15,7 @@ import { formatPrice } from '@/utils/currency';
 import PropertyCard from '@/src/features/property-details/components/PropertyCard';
 import PropertyCardSkeleton from '@/src/features/property-details/components/PropertyCardSkeleton';
 import AgentReviewForm from '@/components/shared/AgentReviewForm';
-import AchievementsSection from '@/components/shared/AchievementsSection';
-import { Achievement } from '@/components/shared/AchievementsSection';
+import { AchievementsSection } from '@/src/features/achievements';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -188,7 +187,6 @@ interface AgentProfileTabsProps {
     canWriteReview: boolean | null | undefined;
     showReviewForm: boolean;
     setShowReviewForm: (show: boolean) => void;
-    agentAchievements: Achievement[];
     agentCredentials: Credential[];
     onContactAgent: () => void;
     onSearchAllProperties: () => void;
@@ -216,7 +214,6 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
     canWriteReview,
     showReviewForm,
     setShowReviewForm,
-    agentAchievements,
     agentCredentials,
     onContactAgent,
     onSearchAllProperties,
@@ -362,15 +359,7 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                         )}
 
                         {/* Achievements Display - Public View */}
-                        {agentAchievements.length > 0 && (
-                            <div className="mt-6 sm:mt-8">
-                                <AchievementsSection
-                                    achievements={agentAchievements}
-                                    isOwner={false}
-                                    entityType="agent"
-                                />
-                            </div>
-                        )}
+                        <AchievementsSection owner={{ kind: 'user', id: String(agent.userId || agent.id) }} className="mt-6 sm:mt-8" />
 
                         {/* Performance Stats */}
                         <div>

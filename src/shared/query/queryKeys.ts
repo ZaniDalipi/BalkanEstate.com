@@ -40,6 +40,12 @@ export const viewingKeys = {
   mine: () => [...viewingKeys.all, 'mine'] as const,
 };
 
+/** Awards and certificates on agency and agent pages. */
+export const achievementKeys = {
+  all: ['achievements'] as const,
+  of: (kind: 'agency' | 'user', id: string) => [...achievementKeys.all, kind, id] as const,
+};
+
 // ============================================================================
 // Room Styler Query Keys
 // Used by: RoomStylerModal usage meter, MyAccountPage AI usage meter
