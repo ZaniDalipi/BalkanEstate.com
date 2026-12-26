@@ -46,7 +46,7 @@
     "clsx": "^2.1.1",
     "dompurify": "^3.5.2",
     "earcut": "^3.2.3",
-    "framer-motion": "^12.23.25",
+    "framer-motion": "^15.0.3",
     "gsap": "^3.14.2",
     "heic2any": "^0.0.4",
     "i18next": "^25.7.3",
