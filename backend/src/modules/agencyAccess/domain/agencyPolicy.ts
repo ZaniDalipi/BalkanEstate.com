@@ -20,10 +20,14 @@ export const agencyRoleOf = (agency: AgencyPeople, userId: unknown): AgencyRole 
 
 export const isManager = (role: AgencyRole | null | undefined): boolean => role === 'owner' || role === 'admin';
 
-/** People who can be taken out of the agency: its members, except the owner. */
-export const canRemoveMember = (agency: AgencyPeople, userId: unknown): Decision => {
-  if (sameId(agency.ownerId, userId)) return deny('The owner cannot be removed from the agency');
-  return isOneOf(userId, agency.agents) ? allow : deny('This agent is not part of your agency');
+/** Who can be taken out: the owner takes out anybody but themselves, an admin takes out members. */
+export const canRemoveMember = (agency: AgencyPeople, byUserId: unknown, userId: unknown): Decision => {
+  const by = agencyRoleOf(agency, byUserId);
+  if (!isManager(by)) return deny('Only the agency owner and agency admins can remove agents');
+  const role = agencyRoleOf(agency, userId);
+  if (!role) return deny('This agent is not part of your agency');
+  if (role === 'owner') return deny('The owner cannot be removed from the agency');
+  return role === 'member' || by === 'owner' ? allow : deny('Only the owner can remove an agency admin');
 };
 
 /** Whose listings and leads somebody may work with: managers everybody's, members their own. */

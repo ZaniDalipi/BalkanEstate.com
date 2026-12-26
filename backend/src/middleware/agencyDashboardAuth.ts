@@ -3,7 +3,7 @@ import Agency, { IAgency } from '../models/Agency';
 import { IUser } from '../models/User';
 import { getObjectIdParam } from '../utils/validateParams';
 import { agencyLogger } from '../utils/logger';
-import { agencyRoleOf } from '../modules/agencyAccess';
+import { agencyRoleOf, keepRealMembers } from '../modules/agencyAccess';
 
 // Extend Express Request to include agency
 declare global {
@@ -72,6 +72,8 @@ export const agencyDashboardAuth = async (
       });
       return;
     }
+
+    await keepRealMembers(agency);
 
     // 5. Attach agency to request for downstream handlers
     req.agency = agency;

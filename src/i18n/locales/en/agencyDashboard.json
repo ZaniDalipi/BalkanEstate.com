@@ -111,7 +111,12 @@
       "inquiries": "Inquiries",
       "inquiriesHandled": "Inquiries Handled",
       "listings": "Listings"
-    }
+    },
+    "remove": "Remove",
+    "removeName": "Remove {{name}}",
+    "removing": "Removing…",
+    "removeFailed": "The agent could not be removed.",
+    "yourAgency": "your agency"
   },
   "properties": {
     "title": "Property Management",

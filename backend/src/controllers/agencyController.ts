@@ -21,7 +21,7 @@ import { tellAccount, tellAgencyVisitors } from '../infrastructure/realtime/room
 import { agencyLogger } from '../utils/logger';
 import { AppError, answerAppError } from '../shared/http';
 import {
-  agencyByInvitationCode, agencyRoleOf, canRemoveMember, claimAgentCoupon, isManager, leaveOtherAgencies, readInvitationCode, releaseAgentCoupon,
+  agencyByInvitationCode, agencyRoleOf, canRemoveMember, claimAgentCoupon, isManager, leaveOtherAgencies, memberRecord, readInvitationCode, releaseAgentCoupon,
   requireJoinable, usePoolCoupon, withoutMemberFields,
 } from '../modules/agencyAccess';
 import { agencyYearFor } from '../modules/billing';
@@ -1113,16 +1113,12 @@ export const removeAgentFromAgency = async (
       return;
     }
 
-    // Check ownership
-    if (agency.ownerId.toString() !== String((req.user as IUser)._id)) {
-      res.status(403).json({ message: 'Not authorized to modify this agency' });
-      return;
-    }
-
     // Everything below downgrades the account's plan, so it has to be one of this agency's people.
-    const removable = canRemoveMember(agency, agentId);
+    const removable = canRemoveMember(agency, (req.user as IUser)._id, agentId);
     if (removable.allowed === false) {
-      res.status(400).json({ message: removable.reason, code: 'NOT_A_MEMBER' });
+      const isMember = agencyRoleOf(agency, agentId) !== null;
+      const mayTry = isManager(agencyRoleOf(agency, (req.user as IUser)._id));
+      res.status(mayTry && !isMember ? 400 : 403).json({ message: removable.reason, code: mayTry && !isMember ? 'NOT_A_MEMBER' : 'NOT_ALLOWED' });
       return;
     }
 
@@ -1132,6 +1128,8 @@ export const removeAgentFromAgency = async (
     );
     agency.admins = agency.admins?.filter((adminId) => String(adminId) !== agentId);
     agency.totalAgents = agency.agents.length;
+    const record = memberRecord(agency.agentDetails, agentId);
+    if (record) Object.assign(record, { isActive: false, leftAt: new Date() });
     await agency.save();
 
     // Clear ALL agent's agency info and downgrade subscription in User model

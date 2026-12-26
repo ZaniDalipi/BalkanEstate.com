@@ -2903,15 +2903,15 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                           </a>
                         )}
 
-                        {/* Admin Actions - Only visible to owner */}
-                        {isOwner && !isAgentOwner && (
+                        {/* The owner manages everybody, an agency admin can take members out */}
+                        {isAdmin && !isAgentOwner && (isOwner || !isAgentAdmin) && (
                           <div className="flex gap-1.5 ml-auto">
-                            <button
+                            {isOwner && <button
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleToggleAdmin(agentId, agent.name, isAgentAdmin || false);
                               }}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold rounded-md transition-colors ${
+                              className={`inline-flex min-h-[44px] items-center gap-1 px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                                 isAgentAdmin
                                   ? 'text-slate-500 bg-slate-100 hover:bg-slate-200'
                                   : 'text-sky-600 bg-sky-50 hover:bg-sky-100'
@@ -2920,7 +2920,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                             >
                               <ShieldCheckIcon className="w-3 h-3" />
                               {isAgentAdmin ? t('agencyDetails:teamMembers.removeAdmin') : t('agencyDetails:teamMembers.makeAdmin')}
-                            </button>
+                            </button>}
 
                             <button
                               onClick={(e) => {
@@ -2928,7 +2928,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency }) => {
                                 handleRemoveAgent(agentId, agent.name);
                               }}
                               disabled={removingAgentId === agentId}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-wait"
+                              className="inline-flex min-h-[44px] items-center gap-1 px-3 py-1 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-wait"
                               title={t('agencies:ui.agencyDetailPage.removeAgentFromAgency', 'Remove agent from agency')}
                             >
                               {removingAgentId === agentId ? (

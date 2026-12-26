@@ -45,6 +45,8 @@ export interface DashboardAgent {
   joinedAt: string;
   status: 'active' | 'inactive' | 'pending';
   couponCode?: string;
+  /** Whether the person looking may take this agent out of the agency. */
+  canRemove: boolean;
 }
 
 // --- Properties ---

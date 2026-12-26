@@ -111,7 +111,12 @@
       "inquiries": "Прашања",
       "inquiriesHandled": "Обработени прашања",
       "listings": "Огласи"
-    }
+    },
+    "remove": "Отстрани",
+    "removeName": "Отстрани: {{name}}",
+    "removing": "Се отстранува…",
+    "removeFailed": "Агентот не е отстранет.",
+    "yourAgency": "вашата агенција"
   },
   "properties": {
     "title": "Управување со имоти",
