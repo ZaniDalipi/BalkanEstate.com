@@ -15,6 +15,7 @@ import { validatePaymentRedirectUrl } from '../../src/utils/security';
 import { tokenService } from '../../src/shared/api/tokenService';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { recordVisitorEvent } from '@/src/shared/analytics/visitorEvents';
 import { planProductId } from '@/src/features/subscription/utils/planProductId';
 
 // ====== Encrypted Session Storage ======
@@ -304,6 +305,12 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
     }
   }, [isOpen, state.isAuthenticated, onError, onClose, t]);
 
+  // Plans only: a promotion is paid once and is no step towards a subscription
+  const planId = planInterval === 'once' ? null : planProductId(planName, planInterval, productId);
+  useEffect(() => {
+    if (isOpen && planId) recordVisitorEvent('subscription_modal_opened', planId);
+  }, [isOpen, planId]);
+
   // Clean up payment window and polling on unmount
   useEffect(() => {
     return () => {
@@ -510,6 +517,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
   const handlePayment = async () => {
     setIsProcessing(true);
     const finalProductId = planProductId(planName, planInterval, productId);
+    if (planId) recordVisitorEvent('subscription_checkout_started', planId);
 
     try {
       // Get auth token from localStorage

@@ -116,6 +116,7 @@ const AgentContactForm: React.FC = () => {
 
             <button
               type="submit"
+              data-track="ask_agent"
               disabled={request.isPending}
               className="w-full bg-primary text-white px-6 sm:px-8 py-3 sm:py-4 rounded-md font-bold text-sm sm:text-lg hover:bg-primary-dark transition-colors flex items-center justify-center gap-1 sm:gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >

@@ -2340,5 +2340,28 @@
     "testing": "Sending…",
     "testSent": "Test email sent to {{list}}. Check the inbox (and spam).",
     "testFailed": "Could not send to {{list}}."
+  },
+  "heatmap": {
+    "whoIsCounted": "Counts visitors who accepted analytics cookies. Visits from before counting began are not shown.",
+    "ranges": {
+      "today": "Today",
+      "week": "Week",
+      "month": "Month"
+    },
+    "devices": {
+      "desktop": "Computer",
+      "tablet": "Tablet",
+      "mobile": "Phone"
+    },
+    "buttons": {
+      "message_seller": "Message the seller",
+      "email_seller": "Email the seller",
+      "call_seller": "Call the seller",
+      "schedule_viewing": "Request a viewing",
+      "save_listing": "Save a listing",
+      "share_listing": "Share a listing",
+      "ask_agent": "Contact an agent",
+      "visit_agency": "Visit the agency"
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { trackedButtonName } from '@/src/shared/analytics/trackedButtons';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -245,7 +246,7 @@ export const HeatmapPanel: React.FC<HeatmapPanelProps> = ({ heatmapData }) => {
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium text-gray-400 w-6">{index + 1}.</span>
                   <div>
-                    <span className="text-sm font-medium text-gray-700">{click.button}</span>
+                    <span className="text-sm font-medium text-gray-700">{trackedButtonName(t, click.button)}</span>
                     <span className="text-xs text-gray-400 block">{click.page}</span>
                   </div>
                 </div>

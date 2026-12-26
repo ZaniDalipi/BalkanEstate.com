@@ -1,330 +1,55 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SoftIcon } from '@/src/shared/illustrations';
-import { API_URL } from '@/src/shared/api/config';
-import { tokenService } from '@/src/shared/api/tokenService';
+import { HEATMAP_RANGES, useHeatmap, type HeatmapRange } from '../hooks/useHeatmap';
+import HeatmapCards from './heatmap/HeatmapCards';
 
-interface NavigationHeatmapData {
-  pageViews: Array<{ path: string; views: number; uniqueVisitors: number }>;
-  buttonClicks: Array<{ button: string; page: string; clicks: number }>;
-  userFlows: Array<{ flow: string; count: number }>;
-  deviceBreakdown: Record<string, number>;
-  subscriptionFunnel: {
-    pricingPageViews: number;
-    subscribeButtonClicks: number;
-    modalOpened: number;
-    checkoutStarted: number;
-    completed: number;
-  };
-  dateRange: string;
-}
+const RANGE_NAMES: Record<HeatmapRange, string> = { today: 'Today', week: 'Week', month: 'Month' };
 
+const Placeholders: React.FC<{ label: string }> = ({ label }) => (
+  <div role="status" aria-label={label} className="space-y-4 sm:space-y-6">
+    <div className="h-64 animate-shimmer rounded-xl bg-gray-200" />
+    <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+      {[0, 1, 2, 3].map((card) => <div key={card} className="h-56 animate-shimmer rounded-xl bg-gray-200" />)}
+    </div>
+  </div>
+);
+
+/** What visitors look at and use, and how far they come towards a plan. */
 const InteractionHeatmap: React.FC = () => {
-  const { t } = useTranslation(['admin']);
-  const [data, setData] = useState<NavigationHeatmapData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [dateRange, setDateRange] = useState<'today' | 'week' | 'month'>('week');
-
-  useEffect(() => {
-    fetchHeatmapData();
-  }, [dateRange]);
-
-  const fetchHeatmapData = async () => {
-    try {
-      setIsLoading(true);
-      const token = tokenService.getAccessToken();
-      const response = await fetch(
-        `${API_URL}/analytics/heatmap?dateRange=${dateRange}`,
-        {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
-        }
-      );
-
-      if (!response.ok) throw new Error(t('admin:ui.interactionHeatmap.failedToFetchHeatmapData', 'Failed to fetch heatmap data'));
-
-      const heatmapData = await response.json();
-      setData(heatmapData);
-      setError(null);
-    } catch (err) {
-      setError(t('admin:errors.failedToLoadAnalytics', 'Failed to load analytics data'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  if (isLoading) {
-    return (
-      <div className="bg-white rounded-xl shadow-sm p-8 text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-        <p className="mt-4 text-gray-600">{t('admin:loading.loadingHeatmap')}</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="bg-white rounded-xl shadow-sm p-8">
-        <div className="text-center text-red-600">
-          <SoftIcon name="warning" className="w-12 h-12 mx-auto mb-4" />
-          <p className="font-semibold">{error}</p>
-          <button
-            onClick={fetchHeatmapData}
-            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-          >
-            {t('common.retry', 'Retry')}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  const getConversionRate = () => {
-    if (!data?.subscriptionFunnel.subscribeButtonClicks) return 0;
-    return (
-      (data.subscriptionFunnel.completed / data.subscriptionFunnel.subscribeButtonClicks) * 100
-    ).toFixed(1);
-  };
+  const { t } = useTranslation(['admin', 'common']);
+  const [range, setRange] = useState<HeatmapRange>('week');
+  const { data, isError, refetch } = useHeatmap(range);
 
   return (
-    <div className="space-y-6">
-      {/* Header with Date Range Selector */}
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900">
-          {t('admin:analytics.interactionHeatmap', 'Interaction Heatmap')}
-        </h2>
-        <div className="flex gap-2">
-          {(['today', 'week', 'month'] as const).map((range) => (
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">{t('admin:analytics.interactionHeatmap', 'Interaction Heatmap')}</h2>
+          <p className="mt-1 max-w-2xl text-sm text-gray-600">
+            {t('admin:heatmap.whoIsCounted', 'Counts visitors who accepted analytics cookies. Visits from before counting began are not shown.')}
+          </p>
+        </div>
+        <div className="flex flex-shrink-0 gap-2">
+          {HEATMAP_RANGES.map((name) => (
             <button
-              key={range}
-              onClick={() => setDateRange(range)}
-              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                dateRange === range
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
+              key={name} type="button" aria-pressed={range === name} onClick={() => setRange(name)}
+              className={`min-h-[44px] flex-1 rounded-lg px-4 font-medium transition-colors ${range === name ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
             >
-              {t(`admin:analytics.${range}`, range.charAt(0).toUpperCase() + range.slice(1))}
+              {t(`admin:heatmap.ranges.${name}`, RANGE_NAMES[name])}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Subscription Funnel */}
-      <div className="bg-white rounded-xl shadow-sm p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">
-          {t('admin:analytics.subscriptionFunnel', 'Subscription Funnel')}
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-          <div className="text-center p-4 bg-blue-50 rounded-lg">
-            <div className="text-2xl font-bold text-blue-600">
-              {data?.subscriptionFunnel.pricingPageViews || 0}
-            </div>
-            <div className="text-sm text-gray-600 mt-2">
-              {t('admin:analytics.pricingPageViews', 'Pricing Page Views')}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">1</div>
-          </div>
-
-          <div className="flex items-center justify-center text-gray-400">→</div>
-
-          <div className="text-center p-4 bg-green-50 rounded-lg">
-            <div className="text-2xl font-bold text-green-600">
-              {data?.subscriptionFunnel.subscribeButtonClicks || 0}
-            </div>
-            <div className="text-sm text-gray-600 mt-2">
-              {t('admin:analytics.subscribeButtonClicks', 'Subscribe Button Clicks')}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">2</div>
-          </div>
-
-          <div className="flex items-center justify-center text-gray-400">→</div>
-
-          <div className="text-center p-4 bg-purple-50 rounded-lg">
-            <div className="text-2xl font-bold text-purple-600">
-              {data?.subscriptionFunnel.modalOpened || 0}
-            </div>
-            <div className="text-sm text-gray-600 mt-2">
-              {t('admin:analytics.modalOpened', 'Modal Opened')}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">3</div>
-          </div>
+      {isError && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-red-50 p-4 text-sm text-red-800">
+          <p>{t('admin:errors.failedToLoadAnalytics', 'Failed to load analytics data')}</p>
+          <button type="button" onClick={() => void refetch()} className="min-h-[44px] rounded-lg bg-red-600 px-4 font-semibold text-white hover:bg-red-700">
+            {t('common:tryAgain', 'Try Again')}
+          </button>
         </div>
-
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="text-center p-4 bg-orange-50 rounded-lg">
-            <div className="text-2xl font-bold text-orange-600">
-              {data?.subscriptionFunnel.checkoutStarted || 0}
-            </div>
-            <div className="text-sm text-gray-600 mt-2">
-              {t('admin:analytics.checkoutStarted', 'Checkout Started')}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">4</div>
-          </div>
-
-          <div className="text-center p-4 bg-red-50 rounded-lg">
-            <div className="text-2xl font-bold text-red-600">
-              {data?.subscriptionFunnel.completed || 0}
-            </div>
-            <div className="text-sm text-gray-600 mt-2">
-              {t('admin:analytics.completed', 'Completed')}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">5</div>
-          </div>
-
-          <div className="text-center p-4 bg-indigo-50 rounded-lg">
-            <div className="text-2xl font-bold text-indigo-600">
-              {getConversionRate()}%
-            </div>
-            <div className="text-sm text-gray-600 mt-2">
-              {t('admin:analytics.conversionRate', 'Conversion Rate')}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">{t('admin:ui.interactionHeatmap.clicksToCompletion', 'Clicks to Completion')}</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Top Pages and Button Clicks */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Top Pages */}
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            {t('admin:analytics.topPages', 'Top Pages')}
-          </h3>
-          {data?.pageViews && data.pageViews.length > 0 ? (
-            <div className="space-y-3">
-              {data.pageViews.map((page, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex-1">
-                    <div className="text-sm font-medium text-gray-900 truncate">
-                      {page.path}
-                    </div>
-                    <div className="text-xs text-gray-500">
-                      {page.uniqueVisitors} {t('admin:ui.interactionHeatmap.uniqueVisitors', 'unique visitors')}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-lg font-bold text-blue-600">{page.views}</div>
-                    <div className="text-xs text-gray-500">{t('admin:ui.interactionHeatmap.views', 'views')}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              <SoftIcon name="clock" className="w-8 h-8 mx-auto mb-2" />
-              <p className="text-sm">{t('admin:analytics.noPageData', 'No page view data available')}</p>
-            </div>
-          )}
-        </div>
-
-        {/* Top Button Clicks */}
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            {t('admin:analytics.topButtonClicks', 'Top Button Clicks')}
-          </h3>
-          {data?.buttonClicks && data.buttonClicks.length > 0 ? (
-            <div className="space-y-3">
-              {data.buttonClicks.map((btn, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex-1">
-                    <div className="text-sm font-medium text-gray-900 truncate">
-                      {btn.button}
-                    </div>
-                    <div className="text-xs text-gray-500 truncate">
-                      {t('admin:ui.interactionHeatmap.on', 'on')} {btn.page}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-lg font-bold text-green-600">{btn.clicks}</div>
-                    <div className="text-xs text-gray-500">{t('admin:ui.interactionHeatmap.clicks', 'clicks')}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              <SoftIcon name="clock" className="w-8 h-8 mx-auto mb-2" />
-              <p className="text-sm">{t('admin:analytics.noButtonData', 'No button click data available')}</p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Device Breakdown and User Flows */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Device Breakdown */}
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            {t('admin:analytics.deviceBreakdown', 'Device Breakdown')}
-          </h3>
-          {data?.deviceBreakdown && Object.keys(data.deviceBreakdown).length > 0 ? (
-            <div className="space-y-3">
-              {Object.entries(data.deviceBreakdown).map(([device, count]) => {
-                const total = Object.values(data.deviceBreakdown).reduce((a, b) => a + b, 0);
-                const percentage = ((count / total) * 100).toFixed(1);
-                return (
-                  <div key={device} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                    <div className="flex-1">
-                      <div className="text-sm font-medium text-gray-900 capitalize">
-                        {device}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="w-24 bg-gray-200 rounded-full h-2">
-                        <div
-                          className="bg-blue-600 h-2 rounded-full"
-                          style={{ width: `${percentage}%` }}
-                        ></div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-sm font-bold text-gray-900">{count}</div>
-                        <div className="text-xs text-gray-500">{percentage}%</div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              <SoftIcon name="clock" className="w-8 h-8 mx-auto mb-2" />
-              <p className="text-sm">{t('admin:analytics.noDeviceData', 'No device data available')}</p>
-            </div>
-          )}
-        </div>
-
-        {/* Common User Flows */}
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            {t('admin:analytics.commonUserFlows', 'Common User Flows')}
-          </h3>
-          {data?.userFlows && data.userFlows.length > 0 ? (
-            <div className="space-y-3">
-              {data.userFlows.map((flow, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex-1">
-                    <div className="text-sm font-medium text-gray-900 truncate">
-                      {flow.flow}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-lg font-bold text-purple-600">{flow.count}</div>
-                    <div className="text-xs text-gray-500">{t('admin:ui.interactionHeatmap.sessions', 'sessions')}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              <SoftIcon name="clock" className="w-8 h-8 mx-auto mb-2" />
-              <p className="text-sm">{t('admin:analytics.noFlowData', 'No user flow data available')}</p>
-            </div>
-          )}
-        </div>
-      </div>
+      )}
+      {data ? <HeatmapCards data={data} /> : !isError && <Placeholders label={t('admin:loading.loadingHeatmap', 'Loading heatmap…')} />}
     </div>
   );
 };

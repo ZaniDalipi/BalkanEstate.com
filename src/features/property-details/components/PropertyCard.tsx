@@ -549,6 +549,7 @@ const PropertyCardInner = memo<PropertyCardInnerProps>(({
 
           {/* iOS-style Favorite Button - frosted glass */}
           <button
+            data-track="save_listing"
             onClick={onFavoriteClick}
             className={`w-8 h-8 flex items-center justify-center rounded-full transition-[background-color,transform] duration-200 touch-manipulation focus:outline-none active:scale-90 ${
               isFavorited
