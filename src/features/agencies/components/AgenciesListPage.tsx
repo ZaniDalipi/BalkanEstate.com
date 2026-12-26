@@ -5,6 +5,7 @@ import Footer from '@/components/shared/Footer';
 import { useAppContext } from '@/context/AppContext';
 import { SEO } from '@/src/components/seo';
 import { useSearchBox } from '@/src/shared/hooks/useSearchBox';
+import { ALL_AGENCIES, isNarrowed } from '../domain/agencySearch';
 import { useAgencyDirectory } from '../hooks/useAgencyDirectory';
 import { useAgencySearch } from '../hooks/useAgencySearch';
 import { useCreateAgency } from '../hooks/useCreateAgency';
@@ -26,6 +27,10 @@ const AgenciesListPage: React.FC = () => {
   const box = useSearchBox(search.q, (text, history) => update({ q: text || null }, history));
   // A link to "my agency" opened by someone without one lists them all.
   const mine = search.show === 'mine' && Boolean(ownAgencyId);
+  const clear = () => {
+    box.drop();
+    update(ALL_AGENCIES);
+  };
   const featured = search.show === 'featured';
 
   return (
@@ -69,7 +74,7 @@ const AgenciesListPage: React.FC = () => {
               </p>
               {found.summary && found.agencies.length > 0 && <AgencyStatsRow summary={found.summary} />}
             </div>
-            <AgencyResults found={found} searching={Boolean(search.q)} mine={mine} onCreate={createAgency} />
+            <AgencyResults found={found} searching={isNarrowed(search) && !mine} mine={mine} onCreate={createAgency} onClear={clear} />
           </div>
 
           <CreateAgencyCta onCreate={createAgency} />

@@ -28,7 +28,7 @@ export const placeName = (search: Pick<AgentSearch, 'area' | 'city'>): string =>
 
 /** Back to agents everywhere; an order by distance goes with the place. */
 export const withoutPlace = (search: AgentSearch): AgentSearchChange => ({
-  near: null, city: null, area: null, country: null, ...(search.sort === 'nearest' ? { sort: null } : {}),
+  near: null, city: null, area: null, country: null, inCountry: null, inCity: null, ...(search.sort === 'nearest' ? { sort: null } : {}),
 });
 
 /** The query of a link to the agents closest to a home. */

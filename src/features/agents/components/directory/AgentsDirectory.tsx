@@ -35,7 +35,7 @@ const AgentsDirectory: React.FC = () => {
   };
   const quickSearch = ({ label, change }: AgentQuickSearch) =>
     change ? update(change) : box.submit(t(`search.quickSearch.${label}`));
-  const searching = Boolean(search.q) || activeAgentFilters(search) > 0 || nearPlace;
+  const searching = Boolean(search.q) || activeAgentFilters(search) > 0 || nearPlace || Boolean(search.inCountry || search.inCity);
 
   return (
     <div className="bg-neutral-50 flex flex-col relative">

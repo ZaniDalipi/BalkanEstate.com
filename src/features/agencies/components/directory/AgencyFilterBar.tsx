@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { PlaceFilter } from '@/src/shared/directory-places';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { AGENCY_SORTS, type AgencySearch, type AgencySearchChange } from '../../domain/agencySearch';
 
@@ -9,7 +10,7 @@ interface AgencyFilterBarProps {
   hasAgency: boolean;
 }
 
-/** All, featured or one's own agency, and the order. */
+/** All, featured or one's own agency, the order, and the country and city. */
 const AgencyFilterBar: React.FC<AgencyFilterBarProps> = ({ search, update, hasAgency }) => {
   const { t } = useTranslation('agents');
 
@@ -71,6 +72,15 @@ const AgencyFilterBar: React.FC<AgencyFilterBarProps> = ({ search, update, hasAg
             <option value="name">{t('agencies.sortAlphabetical')}</option>
           </select>
         </div>
+      </div>
+
+      <div className="mt-4 border-t border-gray-100 pt-4">
+        <PlaceFilter
+          directory="agencies"
+          place={search}
+          // One's own agency is one agency wherever it is: choosing a place looks through all of them.
+          onChange={({ country, city }) => update({ country: country || null, city: city || null, ...(search.show === 'mine' ? { show: null } : {}) })}
+        />
       </div>
     </div>
   );

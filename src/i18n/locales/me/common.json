@@ -970,5 +970,14 @@
   "rotateDevice": {
     "title": "Okrenite telefon uspravno",
     "body": "BalkanEstate na telefonima radi u uspravnom položaju. Zarotirajte telefon da nastavite."
+  },
+  "placeFilter": {
+    "country": "Država",
+    "city": "Grad",
+    "allCountries": "Sve države",
+    "allCities": "Svi gradovi",
+    "clear": "Prikaži sva mjesta",
+    "failed": "Spisak država i gradova nije mogao da se učita.",
+    "retry": "Pokušaj ponovo"
   }
 }

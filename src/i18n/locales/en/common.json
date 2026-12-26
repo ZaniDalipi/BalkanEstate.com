@@ -990,5 +990,14 @@
   "rotateDevice": {
     "title": "Turn your phone upright",
     "body": "BalkanEstate works in portrait mode on phones. Rotate your phone to keep going."
+  },
+  "placeFilter": {
+    "country": "Country",
+    "city": "City",
+    "allCountries": "All countries",
+    "allCities": "All cities",
+    "clear": "Show all places",
+    "failed": "The list of countries and cities could not be loaded.",
+    "retry": "Try again"
   }
 }

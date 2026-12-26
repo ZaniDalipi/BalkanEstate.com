@@ -4,6 +4,7 @@ import { useAppContext } from '@/context/AppContext';
 import { UserCircleIcon } from '@/constants';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { PlaceFilter } from '@/src/shared/directory-places';
 import { AGENT_SORTS, activeAgentFilters, type AgentSearch, type AgentSearchChange } from '../../domain/agentSearch';
 import { hasPlace } from '../../domain/agentPlace';
 import AgentFilterPanel from './AgentFilterPanel';
@@ -13,7 +14,7 @@ interface AgentFilterBarProps {
   update: (change: AgentSearchChange) => void;
 }
 
-/** Sort order, the way to one's own profile, and the filters behind a button. */
+/** Sort order, the way to one's own profile, the country and city, and the filters behind a button. */
 const AgentFilterBar: React.FC<AgentFilterBarProps> = ({ search, update }) => {
   const { t } = useTranslation('agents');
   const { state } = useAppContext();
@@ -71,6 +72,17 @@ const AgentFilterBar: React.FC<AgentFilterBarProps> = ({ search, update }) => {
           </button>
           </div>
         </div>
+
+        {/* "Agents near here" already has its place, in the header. */}
+        {!hasPlace(search) && (
+          <div className="mt-4 border-t border-gray-100 pt-4">
+            <PlaceFilter
+              directory="agents"
+              place={{ country: search.inCountry, city: search.inCity }}
+              onChange={({ country, city }) => update({ inCountry: country || null, inCity: city || null })}
+            />
+          </div>
+        )}
 
         {showFilters && <AgentFilterPanel search={search} update={update} />}
       </div>

@@ -970,5 +970,14 @@
   "rotateDevice": {
     "title": "Țineți telefonul vertical",
     "body": "BalkanEstate funcționează în modul portret pe telefoane. Rotiți telefonul pentru a continua."
+  },
+  "placeFilter": {
+    "country": "Țară",
+    "city": "Oraș",
+    "allCountries": "Toate țările",
+    "allCities": "Toate orașele",
+    "clear": "Arată toate locurile",
+    "failed": "Lista țărilor și orașelor nu a putut fi încărcată.",
+    "retry": "Încearcă din nou"
   }
 }

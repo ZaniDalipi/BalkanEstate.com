@@ -517,3 +517,13 @@ export const referralKeys = {
   contributions: () => [...referralKeys.all, 'transactions'] as const,
   admin: (section: string) => [...referralKeys.all, 'admin', section] as const,
 };
+
+// ============================================================================
+// Directory Place Query Keys
+// Used by: the country and city filter of the agencies and agents pages
+// ============================================================================
+
+export const directoryPlaceKeys = {
+  all: ['directory-places'] as const,
+  of: (directory: 'agencies' | 'agents') => [...directoryPlaceKeys.all, directory] as const,
+};

@@ -36,6 +36,9 @@ export interface AgentSearch {
   area: string;
   /** ISO code; tells cities of the same name apart. */
   country: string;
+  /** Only agents who live or work here, in any order; not used together with a place to be near. */
+  inCountry: string;
+  inCity: string;
 }
 
 /** Null puts a value back to its default. */
@@ -63,6 +66,8 @@ export function agentRequest(search: AgentSearch, page: number, limit: number): 
   if (hasPlace(search)) {
     if (search.near) params.set('near', writePoint(search.near));
     for (const part of ['city', 'area', 'country'] as const) if (search[part].trim()) params.set(part, search[part].trim());
+  } else {
+    for (const part of ['inCountry', 'inCity'] as const) if (search[part].trim()) params.set(part, search[part].trim());
   }
   return params;
 }

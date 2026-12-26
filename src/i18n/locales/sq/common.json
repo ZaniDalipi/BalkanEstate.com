@@ -970,5 +970,14 @@
   "rotateDevice": {
     "title": "Ktheni telefonin në vertikal",
     "body": "BalkanEstate funksionon në modalitetin vertikal në telefona. Rrotulloni telefonin për të vazhduar."
+  },
+  "placeFilter": {
+    "country": "Shteti",
+    "city": "Qyteti",
+    "allCountries": "Të gjitha shtetet",
+    "allCities": "Të gjitha qytetet",
+    "clear": "Shfaq të gjitha vendet",
+    "failed": "Lista e shteteve dhe qyteteve nuk u ngarkua dot.",
+    "retry": "Provo përsëri"
   }
 }
