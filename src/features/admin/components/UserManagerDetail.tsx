@@ -13,7 +13,7 @@ import { approveLicense, rejectLicense } from '../api/adminApi';
 import { useUpdateUserListingCounter, useUpdateUserListingLimit } from '../hooks/useAdminData';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { RoleSelect } from './roles/RoleSelect';
-import { UserTwoStep } from './roles/UserTwoStep';
+import { PlanSelect } from './PlanSelect';
 
 interface UserManagerDetailProps {
   // Detail modal
@@ -810,25 +810,7 @@ function SubscriptionEditPanel({ editingUser }: { editingUser: User }) {
         </span>
       </div>
 
-      {/* Plan selector */}
-      <div>
-        <label className="block text-xs font-medium text-gray-600 mb-1">{t('admin:ui.userManagerDetail.plan', 'Plan')}</label>
-        <select
-          value={plan}
-          onChange={(e) => setPlan(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
-        >
-          <option value="">{t('admin:ui.userManagerDetail.selectPlan', '— Select Plan —')}</option>
-          <option value="seller_pro_monthly">{t('admin:ui.userManagerDetail.sellerProMonthly', 'Seller Pro Monthly')}</option>
-          <option value="seller_pro_yearly">{t('admin:ui.userManagerDetail.sellerProYearly', 'Seller Pro Yearly')}</option>
-          <option value="seller_enterprise_yearly">{t('admin:ui.userManagerDetail.sellerEnterpriseYearly', 'Seller Enterprise Yearly')}</option>
-          <option value="buyer_monthly">{t('admin:ui.userManagerDetail.buyerMonthly', 'Buyer Monthly')}</option>
-          <option value="buyer_yearly">{t('admin:ui.userManagerDetail.buyerYearly', 'Buyer Yearly')}</option>
-          <option value="pro_monthly">{t('admin:ui.userManagerDetail.proMonthly', 'Pro Monthly')}</option>
-          <option value="pro_yearly">{t('admin:ui.userManagerDetail.proYearly', 'Pro Yearly')}</option>
-          <option value="agency_yearly">{t('admin:ui.userManagerDetail.agencyYearly', 'Agency Yearly')}</option>
-        </select>
-      </div>
+      <PlanSelect value={plan} onChange={setPlan} />
 
       {/* Date pickers */}
       <div className="grid grid-cols-2 gap-3">

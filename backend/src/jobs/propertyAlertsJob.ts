@@ -193,6 +193,7 @@ export async function processNewListingAlerts(frequency: 'instant' | 'daily' | '
               recipientEmail: user.email,
               recipientName: user.name || 'User',
               searchName: search.name,
+              searchId: String(search._id),
               property: {
                 id: String(property._id),
                 title: property.title || `${property.address}, ${property.city}`,
@@ -228,6 +229,7 @@ export async function processNewListingAlerts(frequency: 'instant' | 'daily' | '
             recipientEmail: user.email,
             recipientName: user.name || 'User',
             searchName: search.name,
+            searchId: String(search._id),
             properties: matchingProperties.map(p => ({
               id: String(p._id),
               title: p.title || `${p.address}, ${p.city}`,
@@ -502,6 +504,7 @@ async function processSavedSearchPriceDropAlerts(): Promise<void> {
             recipientEmail: user.email,
             recipientName: user.name || 'User',
             searchName: search.name,
+            searchId: String(search._id),
             property: {
               id: String(property._id),
               title: property.title || `${property.address}, ${property.city}`,
@@ -791,6 +794,7 @@ export async function processInstantAlertsForProperty(propertyId: string): Promi
           recipientEmail: user.email,
           recipientName: user.name || 'User',
           searchName: search.name,
+          searchId: String(search._id),
           property: {
             id: String(property._id),
             title: property.title || `${property.address}, ${property.city}`,
@@ -970,6 +974,7 @@ export async function processInstantPriceDropForProperty(
           recipientEmail: user.email,
           recipientName: user.name || 'User',
           searchName: search.name,
+          searchId: String(search._id),
           property: {
             id: String(property._id),
             title: property.title || `${property.address}, ${property.city}`,

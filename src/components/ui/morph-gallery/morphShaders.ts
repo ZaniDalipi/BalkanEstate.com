@@ -119,13 +119,14 @@ void main() {
   // photo or the other rather than already half-dissolved.
   float adjusted = u_progress * (1.0 + 2.0 * u_edge) - u_edge;
 
-  float noise = fbm(v_uv * u_scale + vec2(0.0, u_progress * u_direction)) * 0.5 + 0.5;
+  float noise = fbm(v_uv * u_scale + vec2(0.0, u_progress * u_drift * 2.0 * u_direction)) * 0.5 + 0.5;
   noise = smoothstep(0.0, 2.0, length(texture2D(u_to, coverUV(v_uv, u_toAspect)).rgb) + noise);
 
   float mixFactor = 1.0 - smoothstep(adjusted - u_edge, adjusted + u_edge, noise);
 
   // Both frames slide, by different amounts and in opposite directions, so the
   // tatters have parallax against each other instead of sitting in one plane.
+  // With no drift the photos hold still and only the dissolve moves.
   vec2 fromUV = v_uv + vec2(0.0, noise * u_progress * u_drift * u_direction);
   vec2 toUV = v_uv + vec2(0.0, noise * (1.0 - u_progress) * -0.5 * u_drift * u_direction);
 

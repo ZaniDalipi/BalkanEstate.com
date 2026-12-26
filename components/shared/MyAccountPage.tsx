@@ -1459,7 +1459,14 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
 
             // Update user in context with new agency info
             if (data.user) {
-                dispatch({ type: 'UPDATE_USER', payload: data.user });
+                dispatch({
+                    type: 'UPDATE_USER',
+                    payload: {
+                        ...data.user,
+                        // The member plan replaces the old limits at once, without a reload
+                        ...(data.subscription && { subscription: { ...user.subscription, ...data.subscription } }),
+                    },
+                });
                 setFormData(prev => ({
                     ...prev,
                     agencyName: data.user.agencyName,

@@ -16,6 +16,9 @@ export const easeInOutQuint = (t: number): number => {
   return x < 0.5 ? 16 * x ** 5 : 1 - (-2 * x + 2) ** 5 / 2;
 };
 
+/** Quadratic out: answers a tap at once and settles gently. For short dissolves. */
+export const easeOutQuad = (t: number): number => 1 - (1 - Math.min(Math.max(t, 0), 1)) ** 2;
+
 /**
  * `object-fit: cover` as a UV scale about the centre. Both factors are <= 1:
  * the sampled window shrinks, so the image crops rather than stretches.

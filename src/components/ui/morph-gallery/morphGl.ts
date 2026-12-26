@@ -91,10 +91,23 @@ export const loadTextureImage = (src: string): Promise<HTMLImageElement> =>
 
 /** Uploads a photo. Throws if the browser refuses it (e.g. a tainted image). */
 export const uploadTexture = (gl: WebGLRenderingContext, img: HTMLImageElement): WebGLTexture => {
+  const tex = bindNewTexture(gl);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  return tex;
+};
+
+/** Copies the frame just drawn into a texture. Call right after drawing, in the same task. */
+export const snapshotTexture = (gl: WebGLRenderingContext, canvas: HTMLCanvasElement): WebGLTexture => {
+  const tex = bindNewTexture(gl);
+  // RGB: the context has no alpha channel to copy.
+  gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, canvas.width, canvas.height, 0);
+  return tex;
+};
+
+const bindNewTexture = (gl: WebGLRenderingContext): WebGLTexture => {
   const tex = gl.createTexture();
   if (!tex) throw new Error('could not create texture');
   gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
   // Photos are not powers of two: in WebGL1 clamp + linear is the only legal
   // pair, and the wrong one renders black with no error.
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);

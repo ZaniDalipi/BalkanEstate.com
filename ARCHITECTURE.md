@@ -107,6 +107,10 @@ src/app/router/
   page it opened over (`authReturn.ts`), and `returnAfterSignIn()` goes back
   there after email, sign-up and Google/Apple sign-in, or stays put when the
   user is already on it.
+- **Saved-search emails open their search.** They link to
+  `/saved-searches/:searchId` (`savedSearchUrl` on the backend), which opens
+  that search with its map. A signed-out visitor gets the sign-in window first
+  (`useSignInOnArrival`) and comes back to it.
 
 To add a page: a builder in `paths.ts`, a lazy import and a route in
 `routes.tsx`. If the sidebar lists it, add it to `VIEW_ORDER` in

@@ -97,6 +97,10 @@
     "showing": "Po shfaqen {{shown}} nga {{total}}",
     "openSearch": "Hape këtë kërkim"
   },
+  "linked": {
+    "missingTitle": "Nuk e gjetëm atë kërkim të ruajtur",
+    "missingText": "Mund të jetë fshirë ose ruajtur me një llogari tjetër."
+  },
   "favorites": {
     "badge": "Koleksioni juaj i të preferuarave",
     "heroTitle": "Të përzgjedhurat tuaja",

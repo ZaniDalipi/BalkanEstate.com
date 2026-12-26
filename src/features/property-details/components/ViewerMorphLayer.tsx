@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { MorphStage, supportsWebGL } from '@/src/components/ui/morph-gallery';
+import { MorphStage, easeOutQuad, supportsWebGL } from '@/src/components/ui/morph-gallery';
 import { getGallerySources, VIEWER_SIZES } from '@/config/galleryImages';
 
 interface ViewerMorphLayerProps {
@@ -8,6 +8,9 @@ interface ViewerMorphLayerProps {
   /** Zoomed or annotating: the plain photo underneath takes over, the morph waits hidden. */
   hidden: boolean;
 }
+
+/** People flick through dozens of photos: the change must never make them wait. */
+const PHOTO_CHANGE_MS = 300;
 
 /** The viewer shows every photo whole, never cropped. */
 const containAlways = () => false;
@@ -39,7 +42,11 @@ export const ViewerMorphLayer: React.FC<ViewerMorphLayerProps> = ({ urls, index,
       <MorphStage
         sources={sources}
         index={index}
-        duration={1400}
+        duration={PHOTO_CHANGE_MS}
+        easing={easeOutQuad}
+        // Wide and still: a soft dissolve in place. Any drift slides the photo up or down.
+        edge={1}
+        drift={0}
         shouldCover={containAlways}
         onStatusChange={(status) => status === 'unavailable' && setOff(true)}
       />

@@ -29,6 +29,12 @@ import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../co
 import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
 import { validateLicenseNumber } from '../utils/licenseValidation';
 import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
+import { recordAgencyMemberPlan } from '../services/agencyMemberPlan';
+import {
+  agencyAgentListingLimit,
+  effectiveListingLimit,
+  isAgencyAgentProduct,
+} from '../utils/planListingLimit';
 
 const emailTaken = (): AppError => new AppError(409, 'EMAIL_TAKEN', 'An account with this email already exists', 'email');
 
@@ -429,6 +435,9 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     // Membership is what the agency's own lists say, not what the account remembers
     const memberAgency = await memberAgencyOf(user._id);
 
+    // Determine if this user is the agency owner
+    const isAgencyOwner = !!memberAgency && String(memberAgency.ownerId) === String(user._id);
+
     // If user is in an agency, sync ALL relevant fields
     if (memberAgency) {
       let needsSync = false;
@@ -444,9 +453,6 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
         user.agencyName = memberAgency.name;
         needsSync = true;
       }
-
-      // Determine if this user is the agency owner
-      const isAgencyOwner = String(memberAgency.ownerId) === String(user._id);
 
       // Sync agency object
       if (!user.agency) {
@@ -491,7 +497,7 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
         } else {
           // Regular agency agent
           const agentProduct = await Product.findOne({ productId: 'agency_agent_yearly' }).lean();
-          const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
+          const agentListingsLimit = agencyAgentListingLimit(agentProduct);
 
           const authNextReset = new Date();
           authNextReset.setDate(authNextReset.getDate() + 30);
@@ -692,6 +698,16 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
         promotionCoupons = { monthly: proMonthlyCoupons, available: proMonthlyCoupons, used: 0, rollover: 0, lastRefresh: new Date() };
         savedSearchesLimit = dbProduct?.savedSearchesLimit ?? PRO_TIER_LIMITS.YEARLY.SAVED_SEARCHES;
         subscriptionExpiresAt = dbSubscription.expirationDate;
+      } else if (isAgencyAgentProduct(productId) && !isAgencyOwner) {
+        // A member of the agency, not its owner: their own plan, included in the
+        // agency's. Someone who left the agency no longer has it.
+        if (memberAgency) {
+          tier = 'agency_agent';
+          listingsLimit = agencyAgentListingLimit(dbProduct);
+          promotionCoupons = { monthly: 0, available: 0, used: 0, rollover: 0, lastRefresh: new Date() }; // shared agency pool
+          savedSearchesLimit = dbProduct?.savedSearchesLimit ?? ENTERPRISE_TIER_LIMITS.SAVED_SEARCHES;
+          subscriptionExpiresAt = dbSubscription.expirationDate;
+        }
       } else if (productId?.includes('enterprise') || productId?.includes('agency')) {
         tier = 'agency_owner';
         listingsLimit = dbProduct?.listingsLimit ?? ENTERPRISE_TIER_LIMITS.LISTINGS;
@@ -767,6 +783,10 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
         user.subscription.tier = 'agency_owner';
         user.subscription.listingsLimit = listingsLimit; // Use DB Product value (falls back to ENTERPRISE_TIER_LIMITS.LISTINGS)
         user.subscription.expiresAt = subscriptionExpiresAt;
+      } else if (tier === 'agency_agent' && dbSubscription) {
+        user.subscription.tier = 'agency_agent';
+        user.subscription.savedSearchesLimit = savedSearchesLimit;
+        recordAgencyMemberPlan(user, dbSubscription);
       }
 
       // **AUTO-DOWNGRADE: If NO valid subscription in DB, downgrade to free**
@@ -792,18 +812,14 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
       // user.subscription.listingsLimit and user.activeListingsLimit to the same value.
       // If activeListingsLimit differs from the product default, that's the admin
       // override and must be preserved (otherwise getMe stomps it on every call).
+      // Agency members are the exception: a limit left from before they joined
+      // (free, trial, Pro monthly) is not an override and gives way to their plan.
       if (listingsLimit > 0 && user.subscription.tier !== 'free' && user.subscription.tier !== 'buyer') {
-        const hasAdminOverride =
-          typeof user.activeListingsLimit === 'number' &&
-          user.activeListingsLimit !== listingsLimit;
-
-        if (hasAdminOverride) {
-          // Preserve admin's custom limit on subscription.listingsLimit
-          user.subscription.listingsLimit = user.activeListingsLimit as number;
-        } else if (user.subscription.listingsLimit !== listingsLimit) {
-          // No override — sync to product default
-          user.subscription.listingsLimit = listingsLimit;
-        }
+        user.subscription.listingsLimit = effectiveListingLimit({
+          tier: user.subscription.tier,
+          planLimit: listingsLimit,
+          storedOverride: user.activeListingsLimit,
+        });
       }
 
     }

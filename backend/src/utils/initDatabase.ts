@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import CityMarketData from '../models/CityMarketData';
 import EmailConfig from '../models/EmailConfig';
 import { updateAllCityMarketData, ensureAllFeaturedCitiesExist } from '../services/cityMarketDataService';
-import { seedEmailConfigs } from '../seeds/emailConfigSeed';
+import { pointDigestAtSavedSearch, seedEmailConfigs } from '../seeds/emailConfigSeed';
 import { ensurePropertySchemaSync } from './migratePropertySchema';
 import { dbLogger } from './logger';
 
@@ -232,6 +232,7 @@ export const initializeDatabase = async (): Promise<void> => {
       } else {
         dbLogger.info(`✅ Email configurations loaded (${emailConfigCount} templates)`);
       }
+      await pointDigestAtSavedSearch();
     } catch (error) {
       dbLogger.error('❌ Error initializing email configurations:', error);
     }

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   wrapIndex,
   easeInOutQuint,
+  easeOutQuad,
   coverScale,
   containScale,
   stepsBetween,
@@ -32,6 +33,18 @@ describe('easeInOutQuint', () => {
   it('clamps out-of-range input', () => {
     expect(easeInOutQuint(-1)).toBe(0);
     expect(easeInOutQuint(2)).toBe(1);
+  });
+});
+
+describe('easeOutQuad', () => {
+  it('starts at 0, ends at 1, and is past halfway early', () => {
+    expect(easeOutQuad(0)).toBe(0);
+    expect(easeOutQuad(1)).toBe(1);
+    expect(easeOutQuad(0.3)).toBeGreaterThan(0.5);
+  });
+  it('clamps out-of-range input', () => {
+    expect(easeOutQuad(-1)).toBe(0);
+    expect(easeOutQuad(2)).toBe(1);
   });
 });
 

@@ -244,7 +244,7 @@ export const defaultEmailConfigs = [
       { name: 'searchName', description: 'Name of the saved search', required: true, example: 'Apartments in Belgrade' },
       { name: 'location', description: 'Search location', required: true, example: 'Belgrade' },
       { name: 'propertyCards', description: 'HTML cards for each property', required: true, example: '<div>...</div>' },
-      { name: 'searchUrl', description: 'URL to view search results', required: true, example: 'https://balkanestateai.com/search?...' },
+      { name: 'searchUrl', description: 'The saved search on the site (asks to log in first)', required: true, example: 'https://balkanestateai.com/saved-searches' },
     ],
     isActive: true,
   },
@@ -1251,7 +1251,7 @@ export const defaultEmailConfigs = [
     `,
     ctaEnabled: true,
     ctaText: 'View All Properties →',
-    ctaUrl: '{{frontendUrl}}/search',
+    ctaUrl: '{{searchUrl}}',
     showUnsubscribe: true,
     unsubscribeType: 'propertyAlerts',
     footerReason: 'You\'re receiving this because you have alerts enabled for "{{searchName}}"',
@@ -1261,6 +1261,7 @@ export const defaultEmailConfigs = [
       { name: 'propertyCount', description: 'Number of properties', required: true, example: '5' },
       { name: 'frequencyLabel', description: 'Frequency label (Daily/Weekly)', required: false, example: 'Daily' },
       { name: 'propertyCards', description: 'HTML property cards', required: true, example: '<div>...</div>' },
+      { name: 'searchUrl', description: 'The saved search on the site (asks to log in first)', required: true, example: 'https://balkanestateai.com/saved-searches' },
       { name: 'frontendUrl', description: 'Frontend base URL', required: true, example: 'https://balkanestateai.com' },
     ],
     isActive: true,
@@ -1640,6 +1641,18 @@ export const defaultEmailConfigs = [
     isActive: true,
   },
 ];
+
+/**
+ * The digest's button used to open the plain search page. Templates live in the
+ * database, so existing ones are moved over here; one an admin has pointed
+ * elsewhere is left alone.
+ */
+export async function pointDigestAtSavedSearch(): Promise<void> {
+  await EmailConfig.updateOne(
+    { key: 'new-listings-digest', ctaUrl: '{{frontendUrl}}/search' },
+    { $set: { ctaUrl: '{{searchUrl}}' } }
+  );
+}
 
 // Function to seed email configurations
 export async function seedEmailConfigs(): Promise<void> {

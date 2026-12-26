@@ -22,6 +22,7 @@ import { answerAppError } from '../shared/http';
 import { integer, objectId, optional, readFields, text } from '../shared/validation';
 import { PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { createNotificationWithPush } from '../services/engagementService';
+import { agencyAgentListingLimit, isAgencyAgentProduct, NO_LISTING_OVERRIDE } from '../utils/planListingLimit';
 
 /**
  * @desc    Get all subscriptions with pagination and filters
@@ -955,6 +956,7 @@ export const adjustAgencyListingLimit = async (req: Request, res: Response): Pro
         owner.subscription.listingsLimit = newLimit;
       }
       owner.markModified('subscription');
+      owner.activeListingsLimit = newLimit; // recorded as an override, or /auth/me puts the plan's limit back
       await owner.save();
       ownerUpdated = true;
     }
@@ -965,7 +967,7 @@ export const adjustAgencyListingLimit = async (req: Request, res: Response): Pro
     if (agentIds.length > 0) {
       const result = await User.updateMany(
         { _id: { $in: agentIds } },
-        { $set: { 'subscription.listingsLimit': newLimit } }
+        { $set: { 'subscription.listingsLimit': newLimit, activeListingsLimit: newLimit } }
       );
       agentsUpdated = result.modifiedCount;
     }
@@ -1090,6 +1092,12 @@ export const manageUserSubscription = async (req: Request, res: Response): Promi
         return;
       }
 
+      const isAgencyMember = isAgencyAgentProduct(subscriptionPlan);
+      if (isAgencyMember && !user.agencyId) {
+        res.status(400).json({ message: 'This plan is only for members of an agency. Add the user to an agency first.' });
+        return;
+      }
+
       user.isSubscribed = true;
       user.subscriptionStatus = 'active';
       user.subscriptionPlan = subscriptionPlan;
@@ -1123,6 +1131,11 @@ export const manageUserSubscription = async (req: Request, res: Response): Promi
       if (user.subscription.listingsLimit) {
         user.activeListingsLimit = user.subscription.listingsLimit;
       }
+      if (isAgencyMember) {
+        user.subscription.tier = 'agency_agent';
+        user.subscription.listingsLimit = agencyAgentListingLimit(await Product.findOne({ productId: subscriptionPlan }).lean());
+        user.activeListingsLimit = NO_LISTING_OVERRIDE;
+      }
 
       // Sync activeRole and primaryRole to match the user's actual role
       const currentRole = user.role;
@@ -1135,6 +1148,9 @@ export const manageUserSubscription = async (req: Request, res: Response): Promi
       let subscription = user.activeSubscriptionId
         ? await Subscription.findById(user.activeSubscriptionId)
         : null;
+      if (!subscription && isAgencyMember) {
+        subscription = await Subscription.findOne({ userId, productId: subscriptionPlan }).sort({ expirationDate: -1 });
+      }
 
       if (subscription) {
         subscription.productId = subscriptionPlan;
@@ -1145,6 +1161,7 @@ export const manageUserSubscription = async (req: Request, res: Response): Promi
         subscription.autoRenewing = false;
         subscription.lastUpdated = new Date();
         await subscription.save();
+        user.activeSubscriptionId = subscription._id as mongoose.Types.ObjectId;
       } else {
         subscription = await Subscription.create({
           userId,

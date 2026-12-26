@@ -16,6 +16,10 @@ import SavedSearchesHeroBanner from '@/components/shared/SavedSearchesHeroBanner
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useSavedSearchCounts } from '../hooks/useSavedSearchResults';
+import { useLinkedSavedSearch } from '../hooks/useLinkedSavedSearch';
+import { useSignInOnArrival } from '../hooks/useSignInOnArrival';
+import LinkedSearchMissing from './LinkedSearchMissing';
+import SavedSearchesSkeleton from './SavedSearchesSkeleton';
 
 // Helper to validate a saved search has basic required fields
 // Note: drawnBoundsJSON validation happens in SavedSearchAccordion - corrupted bounds just won't show map area
@@ -28,7 +32,9 @@ const isValidSavedSearch = (search: SavedSearch): boolean => {
 const SavedSearchesPage: React.FC = () => {
   const { t } = useTranslation(['saved']);
   const { state, dispatch, addSavedSearch } = useAppContext();
-  const { savedSearches, isAuthenticated, currentUser } = state;
+  const { savedSearches, isAuthenticated, currentUser, isLoadingUserData } = state;
+  useSignInOnArrival();
+  const { linkedId, status: linkedStatus } = useLinkedSavedSearch(savedSearches, isLoadingUserData);
   const savedIds = useMemo(() => savedSearches.map((search) => search.id), [savedSearches]);
   const { counts, isLoading: isCounting } = useSavedSearchCounts(savedIds);
   const [isSavingExample, setIsSavingExample] = useState(false);
@@ -207,6 +213,8 @@ const SavedSearchesPage: React.FC = () => {
         );
     }
 
+    if (isLoadingUserData && sortedSearches.length === 0) return <SavedSearchesSkeleton />;
+
     if (sortedSearches.length === 0) {
         const handleSaveExample = async () => {
             const now = Date.now();
@@ -282,6 +290,7 @@ const SavedSearchesPage: React.FC = () => {
                 search={search}
                 counts={counts?.get(search.id)}
                 isCounting={isCounting}
+                isLinked={search.id === linkedId}
             />
           ))}
         </div>
@@ -312,6 +321,7 @@ const SavedSearchesPage: React.FC = () => {
 
       <main className="py-8 flex-grow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {isAuthenticated && linkedStatus === 'missing' && <LinkedSearchMissing />}
             {renderContent()}
         </div>
       </main>

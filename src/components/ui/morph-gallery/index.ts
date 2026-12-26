@@ -11,4 +11,4 @@ export type { MorphStageProps } from './MorphStage';
 export type { MorphStatus } from './useMorphRenderer';
 export type { MorphItem, MorphGalleryLabels } from './types';
 export { supportsWebGL } from './morphGl';
-export { wrapIndex, easeInOutQuint, coverScale, containScale } from './morphMath';
+export { wrapIndex, easeInOutQuint, easeOutQuad, coverScale, containScale } from './morphMath';

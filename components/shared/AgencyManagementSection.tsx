@@ -311,6 +311,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
               listingsLimit: data.subscription.listingsLimit,
               expiresAt: data.subscription.expiresAt,
             } as any,
+            ...(data.subscriptionPlan && { isSubscribed: true, subscriptionPlan: data.subscriptionPlan }),
             agencyId: data.agency.id,
             agencyName: data.agency.name ?? '',
           },

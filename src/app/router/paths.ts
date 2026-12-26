@@ -82,7 +82,8 @@ export const paths = {
   businessListingNew: (type?: 'business' | 'individual') => withQuery('/business-directory/new', type ? { type } : undefined),
   businessListing: (slugOrId: string) => `/business-directory/${seg(slugOrId)}`,
 
-  savedSearches: () => '/saved-searches',
+  /** All saved searches; with an id, that one opened. Alert emails link here (backend `savedSearchUrl`). */
+  savedSearches: (searchId?: string) => (searchId ? `/saved-searches/${seg(searchId)}` : '/saved-searches'),
   savedProperties: () => '/saved-properties',
   inbox: (query?: QueryInit) => withQuery('/inbox', query),
   account: (tab?: string) => (tab ? `/account/${seg(tab)}` : '/account'),

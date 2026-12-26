@@ -10,11 +10,13 @@ export interface MorphStageProps {
   loop?: boolean;
   /** Milliseconds of dissolve. */
   duration?: number;
+  /** Pace of the dissolve, 0..1 to 0..1. Must be a stable function. */
+  easing?: (t: number) => number;
   /** fbm frequency. Higher tears into finer shreds. */
   noiseScale?: number;
   /** Width of the dissolve front, in threshold units. 0 is a hard edge. */
   edge?: number;
-  /** How far the photos slide against each other while dissolving. */
+  /** How far the photos slide against each other while dissolving. 0 holds them still. */
   drift?: number;
   /** Photos either side of the visible one that keep a GPU texture. */
   keepRadius?: number;
@@ -35,6 +37,7 @@ export function MorphStage({
   index,
   loop = true,
   duration = 1500,
+  easing,
   noiseScale = 3.5,
   edge = 0.15,
   drift = 0.5,
@@ -51,7 +54,7 @@ export function MorphStage({
     loop,
     keepRadius,
     shouldCover,
-    tuning: { duration, noiseScale, edge, drift, reduced },
+    tuning: { duration, easing, noiseScale, edge, drift, reduced },
   });
 
   const notify = useRef(onStatusChange);
