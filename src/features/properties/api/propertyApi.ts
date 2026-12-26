@@ -324,7 +324,7 @@ export interface MapClustersAnswer {
 
 /** Counts per spot for a map view with too many matches to draw one by one. */
 export const getMapClusters = async (
-  filters: Filters,
+  filters: Filters | undefined,
   options: { extra?: ExtraParams; signal?: AbortSignal } = {}
 ): Promise<MapClustersAnswer> => {
   const params = new URLSearchParams();

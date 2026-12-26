@@ -2,10 +2,10 @@ import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { escapeRegex } from '../utils/escapeRegex';
 import { agencyText, ranksAgencies, searchAgencies } from '../modules/directory';
+import { agencyFigures, agencyListingFigures } from '../modules/properties';
 import Agency from '../models/Agency';
 import User, { IUser } from '../models/User';
 import Agent from '../models/Agent';
-import Property from '../models/Property';
 import Subscription from '../models/Subscription';
 import Product from '../models/Product';
 import { geocodeAgency } from '../services/geocodingService';
@@ -696,74 +696,13 @@ export const getAgency = async (
       }
     }
 
-    // Get agency's properties with error handling
-    let properties: any[] = [];
-    try {
-      const sellerIds = [agency.ownerId, ...agency.agents].filter(Boolean);
-      agencyLogger.info(`🏠 Fetching properties for ${sellerIds.length} sellers (owner + ${agency.agents.length} agents)`);
-
-      const rawProperties = await Property.find({
-        sellerId: { $in: sellerIds },
-        status: { $in: ['active', 'sold'] }, // Include both active and sold properties
-        createdAsRole: 'agent', // Only show listings posted as agent on the agency page
-      })
-        .populate('sellerId', 'name email phone avatarUrl avatarOptions gender role agencyName')
-        .sort({ createdAt: -1 })
-        .lean();
-
-      // Transform sellerId to seller for frontend compatibility
-      // PropertyCard expects: { type, name, avatarUrl, phone, agencyName, agencyLogo, agencyId }
-      properties = rawProperties.map((prop: any) => {
-        const sellerData = prop.sellerId;
-        return {
-          ...prop,
-          id: prop._id.toString(),
-          seller: sellerData ? {
-            type: sellerData.role === 'agent' ? 'agent' : 'private',
-            name: sellerData.name || 'Unknown',
-            avatarUrl: sellerData.avatarUrl,
-            phone: sellerData.phone || '',
-            agencyName: sellerData.agencyName || agency.name,
-            agencyLogo: agency.logo,
-            agencyId: String(agency._id),
-          } : {
-            type: 'agent',
-            name: 'Unknown Agent',
-            phone: '',
-            agencyName: agency.name,
-            agencyLogo: agency.logo,
-            agencyId: String(agency._id),
-          },
-        };
-      });
-
-      agencyLogger.info(`✅ Found ${properties.length} properties for agency`);
-    } catch (propertyError: any) {
-      agencyLogger.error(`⚠️  Error fetching properties for agency ${agency._id}:`, propertyError.message);
-      // Continue anyway, return agency without properties
-      properties = [];
-    }
-
-    // Calculate sales statistics
-    const soldProperties = properties.filter(p => p.status === 'sold');
-    const twelveMonthsAgo = Date.now() - (365 * 24 * 60 * 60 * 1000);
-    const soldPropertiesLast12Months = soldProperties.filter(p => {
-      return p.soldAt && p.soldAt >= twelveMonthsAgo;
+    // Counts and sales figures only: the listings themselves are read a page at
+    // a time from GET /agencies/:id/listings.
+    const sellerIds = [agency.ownerId, ...agency.agents].filter(Boolean).map((seller: any) => seller._id ?? seller);
+    const figures = await agencyListingFigures(sellerIds).catch((figuresError: Error) => {
+      agencyLogger.error(`⚠️  Error counting listings of agency ${agency._id}:`, figuresError.message);
+      return agencyFigures([]); // the agency is still worth showing
     });
-
-    const soldPrices = soldProperties.map(p => p.price).filter(Boolean);
-    const salesStats = {
-      salesLast12Months: soldPropertiesLast12Months.length,
-      totalSales: soldProperties.length,
-      minPrice: soldPrices.length > 0 ? Math.min(...soldPrices) : 0,
-      maxPrice: soldPrices.length > 0 ? Math.max(...soldPrices) : 0,
-      averagePrice: soldPrices.length > 0
-        ? soldPrices.reduce((sum, price) => sum + price, 0) / soldPrices.length
-        : 0,
-    };
-
-    // Include sales stats and calculated totals in agency object
-    const activeProperties = properties.filter(p => p.status === 'active' || p.status === 'pending');
 
     // SECURITY: Only include invitationCode for owner, admins, or existing members
     const requestUserId = req.user ? String((req.user as IUser)._id) : null;
@@ -818,12 +757,15 @@ export const getAgency = async (
       ...publicAgencyFields,
       ...(isMemberOrAdmin ? { invitationCode } : {}),
       ...(agentCouponsData ? { agentCoupons: agentCouponsData } : {}),
-      salesStats,
-      totalProperties: activeProperties.length,
+      salesStats: figures.salesStats,
+      listingCounts: figures.counts,
+      listingArea: figures.area,
+      listingTypes: figures.types,
+      totalProperties: figures.counts.active.sale + figures.counts.active.rent,
       totalAgents: agency.agents?.length || 0,
     };
 
-    res.json({ agency: agencyWithStats, properties });
+    res.json({ agency: agencyWithStats });
   } catch (error: any) {
     agencyLogger.error('❌ Get agency error:', error);
     agencyLogger.error('Stack trace:', error.stack);

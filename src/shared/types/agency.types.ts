@@ -22,6 +22,17 @@ export interface AgencySalesStats {
   averagePrice: number;
 }
 
+/** An agency's listings by status, for sale and for rent. */
+export type AgencyListingCounts = Record<'active' | 'sold' | 'rented', { sale: number; rent: number }>;
+
+/** A box on the map. */
+export interface AgencyListingArea {
+  south: number;
+  west: number;
+  north: number;
+  east: number;
+}
+
 export interface AgencyScoreBreakdown {
   listings: number;
   team: number;
@@ -88,6 +99,11 @@ export interface Agency {
   updatedAt?: string;
   totalListings?: number;
   salesStats?: AgencySalesStats;
+  listingCounts?: AgencyListingCounts;
+  /** The smallest box holding every listing; null when none is placed on the map. */
+  listingArea?: AgencyListingArea | null;
+  /** The property types among its listings. */
+  listingTypes?: string[];
   score?: number;
   scoreBreakdown?: AgencyScoreBreakdown;
 }

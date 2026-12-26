@@ -27,6 +27,7 @@ import {
   recomputeAgencyScores,
 } from '../controllers/agencyController';
 import { protect, optionalAuth } from '../middleware/auth';
+import { agencyListingQuery, getAgencyListings } from '../modules/properties';
 
 const router = express.Router();
 
@@ -49,6 +50,7 @@ const upload = multer({
 // Public routes
 router.get('/', getAgencies);
 router.get('/featured/rotation', getFeaturedAgencies);
+router.get('/:id/listings', agencyListingQuery, getAgencyListings); // One page of the agency's listings
 
 // Protected routes
 router.post('/', protect, createAgency);

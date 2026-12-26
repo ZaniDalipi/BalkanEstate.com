@@ -254,7 +254,7 @@ export const AgencyRoute: React.FC = () => {
   if (agency === null) return <NotFoundPage />;
   return (
     <QueryErrorBoundary>
-      <AgencyDetailPage agency={agency} />
+      <AgencyDetailPage agency={agency} isComplete={!passed} />
     </QueryErrorBoundary>
   );
 };
