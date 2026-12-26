@@ -8,15 +8,13 @@ jest.mock('../../services/listingIngestService', () => ({
   runSource: (...args: unknown[]) => runSourceMock(...args),
 }));
 
+import { waitFor } from '../helpers/waitFor';
 import ListingSource from '../../models/ListingSource';
 import { enqueueImport, loadImportQueue } from '../../services/feedResume/importQueue';
 import { getImportJob, startImportJob } from '../../services/listingRunJobs';
 import type { RawListing } from '../../services/listingAdapters/types';
 
 const raw = (id: string): RawListing => ({ id, url: `https://x/${id}`, raw: { title: id } });
-const waitFor = async (check: () => boolean | Promise<boolean>) => {
-  for (let i = 0; i < 100 && !(await check()); i++) await new Promise((r) => setTimeout(r, 20));
-};
 
 it('leaves only the listings not reached when the import stops part-way', async () => {
   const source = await ListingSource.create({ name: 'q', slug: 'queue-job', baseUrl: 'https://q.example', adapterType: 'htmlScrape' });
