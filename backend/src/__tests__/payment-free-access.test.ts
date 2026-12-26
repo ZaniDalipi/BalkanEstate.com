@@ -36,6 +36,25 @@ describe('no free subscriptions', () => {
     expect(after?.isSubscribed).toBeFalsy();
   });
 
+  it('the test plan for developers is gone', async () => {
+    const user = await makeUser();
+    const res = await request(app).post('/api/subscriptions/activate-test-pro').set(auth(tokenFor(user._id))).send({ plan: 'pro_yearly', durationMonths: 120 });
+    expect(res.status).toBe(404);
+    const after = await User.findById(user._id);
+    expect(after?.isSubscribed).toBeFalsy();
+    expect(after?.proSubscription?.isActive).toBeFalsy();
+  });
+
+  it('a made-up receipt starts nothing, also while the store is not connected', async () => {
+    await Product.create({
+      productId: 'pro_yearly', name: 'Pro', description: 'Pro', price: 200, currency: 'EUR', billingPeriod: 'yearly', isActive: true, googlePlayProductId: 'pro.yearly',
+    });
+    const user = await makeUser();
+    const res = await request(app).post('/api/subscriptions').set(auth(tokenFor(user._id))).send({ productId: 'pro_yearly', store: 'google', purchaseToken: 'made-up' });
+    expect(res.status).toBe(503);
+    expect(await Subscription.countDocuments({ userId: user._id })).toBe(0);
+  });
+
   it('POST /subscriptions with store "web" does not activate anything', async () => {
     await Product.create({
       productId: 'pro_monthly',

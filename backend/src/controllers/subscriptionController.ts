@@ -452,92 +452,6 @@ export const getSubscriptionPayments = async (req: Request, res: Response): Prom
 };
 
 /**
- * @desc    Activate Pro subscription for testing (Development Only)
- * @route   POST /api/subscriptions/activate-test-pro
- * @access  Private
- */
-export const activateTestProSubscription = async (req: Request, res: Response): Promise<void> => {
-  try {
-    // Only allow in development mode
-    // Named environments only: a server where NODE_ENV was forgotten must not hand out free plans.
-    if (process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') {
-      res.status(403).json({ message: 'This endpoint is only available in development mode' });
-      return;
-    }
-
-    const userId = (req as any).user?._id;
-    const { plan = 'pro_monthly', durationMonths = 1 } = req.body;
-
-    if (!userId) {
-      res.status(401).json({ message: 'User not authenticated' });
-      return;
-    }
-
-    const user = await User.findById(userId);
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    // Calculate expiration date
-    const startDate = new Date();
-    const expirationDate = new Date();
-    expirationDate.setMonth(expirationDate.getMonth() + durationMonths);
-
-    // Initialize/update Pro subscription (20 active listings shared)
-    user.proSubscription = {
-      isActive: true,
-      plan: plan as 'pro_monthly' | 'pro_yearly',
-      expiresAt: expirationDate,
-      startedAt: startDate,
-      totalListingsLimit: 20, // 20 active listings for Pro
-      activeListingsCount: user.proSubscription?.activeListingsCount || 0,
-      privateSellerCount: user.proSubscription?.privateSellerCount || 0,
-      agentCount: user.proSubscription?.agentCount || 0,
-      promotionCoupons: {
-        monthly: 3,
-        available: user.proSubscription?.promotionCoupons?.available || 3,
-        used: user.proSubscription?.promotionCoupons?.used || 0,
-        highlightCoupons: 2, // All Pro users get 2 coupons
-        usedHighlightCoupons: user.proSubscription?.promotionCoupons?.usedHighlightCoupons || 0,
-      },
-    };
-
-    // Update legacy fields
-    user.isSubscribed = true;
-    user.subscriptionPlan = 'test_pro_subscription';
-    user.subscriptionProductName = `Test Pro ${plan === 'pro_monthly' ? 'Monthly' : 'Yearly'}`;
-    user.subscriptionExpiresAt = expirationDate;
-    user.subscriptionStartedAt = startDate;
-    user.subscriptionStatus = 'active';
-
-    await user.save();
-
-    subscriptionLogger.info(`✅ Test Pro subscription activated for user ${user._id}`);
-    subscriptionLogger.info(`   Plan: ${plan}`);
-    subscriptionLogger.info(`   Expires: ${expirationDate.toISOString()}`);
-    subscriptionLogger.info(`   Listings: ${user.proSubscription?.activeListingsCount || 0}/15`);
-    subscriptionLogger.info(`   Highlight Coupons: ${user.proSubscription?.promotionCoupons?.highlightCoupons || 0}`);
-
-    res.status(200).json({
-      message: 'Test Pro subscription activated successfully',
-      user: {
-        id: user._id,
-        email: user.email,
-        role: user.role,
-        availableRoles: user.availableRoles,
-        isSubscribed: user.isSubscribed,
-        subscriptionPlan: user.subscriptionPlan,
-        subscriptionExpiresAt: user.subscriptionExpiresAt,
-      },
-    });
-  } catch (error: any) {
-    subscriptionLogger.error('Error activating test Pro subscription:', error);
-    res.status(500).json({ message: 'Error activating test Pro subscription' });
-  }
-};
-
-/**
  * @desc    Fix/sync user's proSubscription with active Subscription documents
  * @route   POST /api/subscriptions/sync-pro
  * @access  Private
@@ -610,7 +524,6 @@ export const syncProSubscription = async (req: Request, res: Response): Promise<
     } else {
       res.status(404).json({
         message: 'No active subscription found',
-        hint: 'Use /api/subscriptions/activate-test-pro to create a test subscription'
       });
     }
   } catch (error: any) {
