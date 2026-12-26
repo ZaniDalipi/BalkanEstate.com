@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import type { IUser } from '../models/User';
+import { authLogger } from '../utils/logger';
 import {
   sendEmailVerification,
   sendWelcomeEmail as sendWelcomeEmailService,
@@ -20,7 +21,8 @@ const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 const TOKEN_EXPIRY_HOURS = 24;
 
 /**
- * Generate and send email verification token
+ * Stores a new verification token and mails its link. Resolves once the token
+ * is stored: whoever is signing up must not wait for the mail server.
  */
 export const sendVerificationEmail = async (user: IUser): Promise<void> => {
   // Generate cryptographically secure random token
@@ -44,11 +46,11 @@ export const sendVerificationEmail = async (user: IUser): Promise<void> => {
   // Using the new sendEmailVerification method which uses noreply@ address
   const verificationUrl = `${FRONTEND_URL}/verify-email?token=${verificationToken}`;
 
-  await sendEmailVerification({
+  sendEmailVerification({
     email: user.email,
     userName: user.name,
     verificationUrl,
-  });
+  }).catch((error: unknown) => authLogger.error('Sending a verification mail failed:', error));
 };
 
 /**

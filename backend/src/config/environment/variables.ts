@@ -143,7 +143,7 @@ export const ENV_VARIABLES: readonly EnvVariable[] = [
     { name: 'EMAIL_FROM_INQUIRIES', purpose: 'Sender of inquiries.' },
     { name: 'EMAIL_FROM_NOREPLY', purpose: 'Sender of account emails.' },
     { name: 'EMAIL_FROM_SUPPORT', purpose: 'Sender of support emails.' },
-    { name: 'EMAIL_SEND_INTERVAL_MS', purpose: 'Pause between two emails.', format: WHOLE },
+    { name: 'EMAIL_SEND_INTERVAL_MS', purpose: 'Pause between two alert emails that wait in a row, in milliseconds.', format: WHOLE },
     { name: 'EXTERNAL_SELLER_EMAIL', purpose: 'Account that owns imported listings.' },
     { name: 'VAPID_PUBLIC_KEY', purpose: 'Web push; public by design.' },
     { name: 'VAPID_PRIVATE_KEY', purpose: 'Web push.', secret: true },

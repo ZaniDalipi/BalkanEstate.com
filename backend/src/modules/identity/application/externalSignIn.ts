@@ -48,7 +48,7 @@ const register = async (address: string, profile: ExternalProfile, link: Link): 
     stats: { totalViews: 0, totalSaves: 0, totalInquiries: 0, propertiesSold: 0, totalSalesValue: 0, lastUpdated: new Date() },
   });
   notifyAdmins({ kind: 'user_registered', userId: String(user._id), name: user.name, email: user.email, role: user.role, provider: profile.provider });
-  await sendWelcomeEmail(user).catch((error: unknown) => authLogger.error('Sending a welcome mail failed:', error));
+  sendWelcomeEmail(user).catch((error: unknown) => authLogger.error('Sending a welcome mail failed:', error));
   return user;
 };
 

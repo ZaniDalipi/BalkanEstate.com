@@ -164,7 +164,7 @@ it, and a test fails when the code reads a setting that is not on it or when thi
 | `EMAIL_FROM_INQUIRIES` | Sender of inquiries. |  |  |
 | `EMAIL_FROM_NOREPLY` | Sender of account emails. |  |  |
 | `EMAIL_FROM_SUPPORT` | Sender of support emails. |  |  |
-| `EMAIL_SEND_INTERVAL_MS` | Pause between two emails. |  |  |
+| `EMAIL_SEND_INTERVAL_MS` | Pause between two alert emails that wait in a row, in milliseconds. |  |  |
 | `EXTERNAL_SELLER_EMAIL` | Account that owns imported listings. |  |  |
 | `VAPID_PUBLIC_KEY` | Web push; public by design. |  |  |
 | `VAPID_PRIVATE_KEY` | Web push. | yes |  |
