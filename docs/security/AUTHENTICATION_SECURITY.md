@@ -57,6 +57,7 @@ Two layers. The limits per visitor are in [RATE_LIMITING.md](RATE_LIMITING.md). 
 | Second step of an admin | 5 | 1, 5, 10, 15, 30, 45 minutes | 2 hours |
 | Sign-in, one account from everywhere | 50 | 5, 15, 30 minutes | 1 hour |
 | Confirming one's own password | 11 | 1, 5, 10, 15, 30, 45 minutes | 2 hours |
+| New accounts from one visitor | 10 | 1, 5, 10, 15, 30, 45 minutes | 2 hours |
 | Reset mail | 1 | 1, 5, 15, 60 minutes | 2 hours |
 | Verification mail | 1 | 2, 5, 15, 60 minutes | 2 hours |
 | Changing the email address | 5 | 15, 60 minutes | 1 day |

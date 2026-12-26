@@ -243,7 +243,10 @@ const AuthPage: React.FC = () => {
     // Too many wrong passwords for one address; another one can still be tried
     const wait = useWait();
     const [waitingEmail, setWaitingEmail] = useState('');
-    const isWaiting = state.authModalView === 'login' && wait.left > 0 && sameEmail(email, waitingEmail);
+    // Too many new accounts from this connection, whatever the address
+    const signupWait = useWait();
+    const isSignup = state.authModalView === 'signup';
+    const isWaiting = isSignup ? signupWait.left > 0 : wait.left > 0 && sameEmail(email, waitingEmail);
 
     // Password requirements state for real-time feedback
     const [passwordRequirements, setPasswordRequirements] = useState<PasswordRequirements>({
@@ -484,6 +487,7 @@ const AuthPage: React.FC = () => {
                 setWaitingEmail(email);
                 return;
             }
+            if (isSignup && signupWait.startFrom(err)) return;
             if (isEmailTakenError(err)) {
                 setTakenEmail(email);
                 return;
@@ -567,7 +571,7 @@ const AuthPage: React.FC = () => {
                             </div>
                         )}
 
-                        {isWaiting && <WaitNotice wait={wait} className="mb-4" />}
+                        {isWaiting && <WaitNotice wait={isSignup ? signupWait : wait} reason={isSignup ? 'accounts' : 'tries'} className="mb-4" />}
 
                         {/* Phone held sideways: fields pair up two across (email | password;
                             signing up, email and phone get a row each, then password | confirm)

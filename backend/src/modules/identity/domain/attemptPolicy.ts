@@ -32,6 +32,8 @@ export const ATTEMPT_POLICIES = {
   'change.confirm': { free: 6, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
   /** Codes of an authenticator app and recovery codes, for one admin account. */
   'second_step.code': { free: 6, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
+  /** New accounts from one visitor. Enough for an office that signs up together; a script soon waits 45 minutes for each. */
+  'account.create': { free: 10, waitsMs: GROWING_WAITS, forgetAfterMs: 120 * MINUTE },
   /** Mails to one address. */
   'mail.password_reset': { free: 1, waitsMs: [MINUTE, 5 * MINUTE, 15 * MINUTE, 60 * MINUTE], forgetAfterMs: 120 * MINUTE },
   'mail.verification': { free: 1, waitsMs: [2 * MINUTE, 5 * MINUTE, 15 * MINUTE, 60 * MINUTE], forgetAfterMs: 120 * MINUTE },
