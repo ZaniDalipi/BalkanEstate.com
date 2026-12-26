@@ -40,6 +40,7 @@ export const MEDIA_ASSET_KINDS = [
   'avatar',
   'license',
   'credential',
+  'achievement',
   'agency-logo',
   'agency-cover',
   'development-cover',

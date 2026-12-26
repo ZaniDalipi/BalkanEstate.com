@@ -369,7 +369,8 @@
     "dateNotReal": "Kjo datë nuk ekziston. Kontrollo ditën dhe muajin.",
     "dateTooEarly": "Zgjidh {{date}} ose më vonë",
     "dateTooLate": "Zgjidh {{date}} ose më herët",
-    "timeInvalid": "Shkruaj orën si oo:mm, nga 00:00 deri në 23:59"
+    "timeInvalid": "Shkruaj orën si oo:mm, nga 00:00 deri në 23:59",
+    "webAddress": "Shkruani një adresë uebi, për shembull www.example.com"
   },
   "placeholders": {
     "searchCity": "Kërko qytet, adresë...",
@@ -434,6 +435,29 @@
       "expiryDate": "Data e Skadimit",
       "documentUrl": "URL e Dokumentit/Certifikimit",
       "documentHint": "Link për certifikimin ose dokumentacionin mbështetës"
+    },
+    "tooMany": "Lista është plot. Hiqni një arritje për të shtuar një tjetër.",
+    "notAllowed": "Vetëm pronari i agjencisë dhe administratorët e saj mund ta ndryshojnë këtë.",
+    "saveFailed": "Nuk u ruajt. Kontrolloni lidhjen dhe provoni përsëri; ajo që shkruat është ende këtu.",
+    "removeTitle": "Të hiqet kjo arritje?",
+    "removeMessage": "\"{{title}}\" dhe certifikata e saj nuk do të shfaqen më. Kjo nuk mund të zhbëhet.",
+    "removed": "U hoq.",
+    "removeFailed": "Nuk u hoq. Kontrolloni lidhjen dhe provoni përsëri.",
+    "loadFailed": "Arritjet nuk mund të ngarkoheshin.",
+    "saved": "U ruajt. Vizitorët e shohin tani në faqe.",
+    "document": {
+      "label": "Certifikata",
+      "choose": "Ngarkoni një PDF ose një foto",
+      "hint": "PDF, JPG, PNG ose HEIC, deri në {{max}} MB. Kushdo që viziton faqen mund ta hapë.",
+      "attached": "Një certifikatë është bashkëngjitur",
+      "preparing": "Skedari po përgatitet…",
+      "replace": "Zgjidhni një skedar tjetër",
+      "remove": "Hiqni certifikatën",
+      "link": "Ose një lidhje për të",
+      "wrongType": "Zgjidhni një PDF ose një foto (JPG, PNG, WebP ose HEIC). Një skedar Word mund të ruhet më parë si PDF.",
+      "tooLarge": "Ky skedar është më i madh se {{max}} MB. Zgjidhni një më të vogël.",
+      "empty": "Ky skedar është bosh. Zgjidhni një tjetër.",
+      "refused": "Ky skedar nuk mund të pranohej. Zgjidhni një PDF të thjeshtë ose një foto të certifikatës."
     }
   },
   "saving": "Duke ruajtur...",

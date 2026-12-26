@@ -36,8 +36,8 @@ export function useUpdateAgency() {
   const mutation = useMutation({
     mutationFn: async ({ agencyId, agencyData }: { agencyId: string; agencyData: any }) =>
       updateAgency(agencyId, agencyData),
-    onSuccess: (updatedAgency, { agencyId }) => {
-      queryClient.setQueryData(agencyKeys.detail(agencyId), updatedAgency);
+    onSuccess: (_answer, { agencyId }) => {
+      queryClient.invalidateQueries({ queryKey: agencyKeys.detail(agencyId) });
       queryClient.invalidateQueries({ queryKey: agencyKeys.lists() });
     },
   });

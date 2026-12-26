@@ -208,7 +208,11 @@
     "saveChanges": "Salvează modificările",
     "subtitle": "Actualizează informațiile agenției",
     "descriptionHint": "Folosește rânduri noi pentru a separa paragrafele",
-    "achievements": "Premii și realizări"
+    "achievements": "Premii și realizări",
+    "checkFields": "Ceva lipsește sau nu este încă în regulă. Vedeți câmpurile marcate.",
+    "fieldRefused": "Verificați acest câmp",
+    "nameTaken": "O altă agenție are deja acest nume.",
+    "saveFailed": "Modificările nu au fost salvate. Verificați conexiunea și încercați din nou; ce ați scris este încă aici."
   },
   "confirmations": {
     "delete": {

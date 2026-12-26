@@ -2076,6 +2076,9 @@ Height is handled separately:
 - **Centred dialogs** use `.dialog-fit` (`src/index.css`): capped at the visible
   height (minus notch and backdrop padding) and scrolling inside, so their
   buttons stay reachable at 360px tall. `Modal.tsx` already caps itself.
+- **Dialogs with a form** use `DialogFrame.tsx` with `DialogButtons.tsx`
+  (`src/shared/components/ui/`): the whole screen on phones, a sheet from
+  tablets up; only the middle scrolls, so Cancel and Save are always in view.
 - `e2e/responsive-layout.spec.ts` guards it: no sideways scroll on key pages
   from 360px phones to desktop in both orientations, and a compact header on a
   sideways phone.

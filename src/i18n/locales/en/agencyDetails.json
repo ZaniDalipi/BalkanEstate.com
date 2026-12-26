@@ -161,7 +161,11 @@
     "saveChanges": "Save Changes",
     "subtitle": "Update your agency information",
     "descriptionHint": "Use line breaks to separate paragraphs",
-    "achievements": "Awards & Achievements"
+    "achievements": "Awards & Achievements",
+    "checkFields": "Something is missing or not right yet. See the marked fields.",
+    "fieldRefused": "Check this field",
+    "nameTaken": "Another agency already has this name.",
+    "saveFailed": "The changes were not saved. Check your connection and try again; what you typed is still here."
   },
   "confirmations": {
     "removeAgent": "Are you sure you want to remove {{name}} from {{agency}}?",

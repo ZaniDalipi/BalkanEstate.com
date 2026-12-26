@@ -368,7 +368,8 @@
     "dateNotReal": "Această dată nu există. Verifică ziua și luna.",
     "dateTooEarly": "Alege {{date}} sau mai târziu",
     "dateTooLate": "Alege {{date}} sau mai devreme",
-    "timeInvalid": "Scrie ora ca hh:mm, de la 00:00 la 23:59"
+    "timeInvalid": "Scrie ora ca hh:mm, de la 00:00 la 23:59",
+    "webAddress": "Introduceți o adresă web, de exemplu www.example.com"
   },
   "placeholders": {
     "searchCity": "Caută oraș, adresă...",
@@ -434,6 +435,29 @@
       "expiryDate": "Data Expirării",
       "documentUrl": "URL Document/Certificat",
       "documentHint": "Link către certificatul sau documentația suport"
+    },
+    "tooMany": "Lista este plină. Eliminați o realizare pentru a adăuga alta.",
+    "notAllowed": "Doar proprietarul agenției și administratorii ei pot modifica acest lucru.",
+    "saveFailed": "Nu s-a salvat. Verificați conexiunea și încercați din nou; ce ați scris este încă aici.",
+    "removeTitle": "Eliminați această realizare?",
+    "removeMessage": "\"{{title}}\" și certificatul său nu vor mai fi afișate. Această acțiune nu poate fi anulată.",
+    "removed": "Eliminat.",
+    "removeFailed": "Nu a fost eliminat. Verificați conexiunea și încercați din nou.",
+    "loadFailed": "Realizările nu au putut fi încărcate.",
+    "saved": "Salvat. Vizitatorii îl văd acum pe pagină.",
+    "document": {
+      "label": "Certificat",
+      "choose": "Încărcați un PDF sau o fotografie",
+      "hint": "PDF, JPG, PNG sau HEIC, până la {{max}} MB. Îl poate deschide oricine vizitează pagina.",
+      "attached": "Un certificat este atașat",
+      "preparing": "Se pregătește fișierul…",
+      "replace": "Alegeți alt fișier",
+      "remove": "Eliminați certificatul",
+      "link": "Sau un link către el",
+      "wrongType": "Alegeți un PDF sau o fotografie (JPG, PNG, WebP sau HEIC). Un fișier Word se poate salva mai întâi ca PDF.",
+      "tooLarge": "Acest fișier depășește {{max}} MB. Alegeți unul mai mic.",
+      "empty": "Acest fișier este gol. Alegeți altul.",
+      "refused": "Acest fișier nu a putut fi acceptat. Alegeți un PDF simplu sau o fotografie a certificatului."
     }
   },
   "saving": "Se salvează...",

@@ -54,6 +54,7 @@ const NAMED_FOLDER_KINDS: ReadonlySet<MediaAssetKind> = new Set([
   'avatar',
   'license',
   'credential',
+  'achievement',
   'agency-logo',
   'agency-cover',
   'business-logo',

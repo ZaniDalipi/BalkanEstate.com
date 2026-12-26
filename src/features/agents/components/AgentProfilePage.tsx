@@ -165,7 +165,6 @@ const AgentProfilePage: React.FC<AgentProfilePageProps> = ({ agent }) => {
                             canWriteReview={profile.canWriteReview}
                             showReviewForm={profile.showReviewForm}
                             setShowReviewForm={profile.setShowReviewForm}
-                            agentAchievements={profile.agentAchievements}
                             agentCredentials={profile.agentCredentials}
                             onContactAgent={profile.handleContactAgent}
                             onSearchAllProperties={profile.handleSearchAllProperties}
@@ -268,17 +267,14 @@ const AgentProfilePage: React.FC<AgentProfilePageProps> = ({ agent }) => {
             {/* Edit Profile Modal */}
             <AgentEditModal
                 isOpen={profile.isEditModalOpen}
+                agentUserId={String(agent.userId || agent.id)}
                 onClose={() => profile.setIsEditModalOpen(false)}
                 editForm={profile.editForm}
                 setEditForm={profile.setEditForm}
                 isSavingProfile={profile.isSavingProfile}
-                agentAchievements={profile.agentAchievements}
                 onSaveProfile={profile.handleSaveProfile}
                 onAddArrayItem={profile.handleAddArrayItem}
                 onRemoveArrayItem={profile.handleRemoveArrayItem}
-                onAddAchievement={profile.handleAddAchievement}
-                onEditAchievement={profile.handleEditAchievement}
-                onDeleteAchievement={profile.handleDeleteAchievement}
                 agentCredentials={profile.agentCredentials}
                 onCredentialsChange={profile.setAgentCredentials}
                 licenseStatus={profile.agentData.licenseStatus || (profile.agentData.licenseVerified ? 'verified' : profile.agentData.licenseNumber ? 'pending' : 'none')}

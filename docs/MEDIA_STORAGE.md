@@ -21,6 +21,7 @@ users/
     ├── avatar/{photoId}_w640/
     ├── documents/license/{photoId}/                            (private bucket)
     ├── documents/credentials/{credentialId}/{photoId}/         (private bucket)
+    ├── documents/achievements/…                                (private bucket; also under agencies/, opened by visitors through /api/achievements/document/…)
     └── listings/
         ├── drafts/photos|floorplans/{photoId}/                 uploaded before the listing was saved
         ├── house-in-split-ab-123_6a65fc9e711eab833395ac47/     {title}-{your listing reference}_{id}

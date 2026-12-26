@@ -39,7 +39,7 @@ export interface MediaKeyContext {
 }
 
 /** Kinds stored in the private bucket (presigned URLs only). */
-export const PRIVATE_MEDIA_KINDS: ReadonlySet<MediaAssetKind> = new Set(['license', 'credential']);
+export const PRIVATE_MEDIA_KINDS: ReadonlySet<MediaAssetKind> = new Set(['license', 'credential', 'achievement']);
 
 export const DRAFTS_SEGMENT = 'drafts';
 
@@ -75,6 +75,8 @@ export const mediaFolder = (kind: MediaAssetKind, ctx: MediaKeyContext): string 
       return `${user}/documents/license`;
     case 'credential':
       return ctx.credentialId ? `${user}/documents/credentials/${seg(ctx.credentialId, 'unknown')}` : `${user}/documents/credentials`;
+    case 'achievement':
+      return ctx.agencyId ? `agencies/${namedSegment(ctx.agencyName, ctx.agencyId)}/documents/achievements` : `${user}/documents/achievements`;
     case 'agency-logo':
       return `agencies/${namedSegment(ctx.agencyName, ctx.agencyId || ctx.userId)}/logo`;
     case 'agency-cover':

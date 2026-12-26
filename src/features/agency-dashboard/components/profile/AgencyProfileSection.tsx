@@ -1,8 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAgency, useUpdateAgency } from '@/src/features/agencies/hooks';
+import { useAgency } from '@/src/features/agencies/hooks';
+import { useAppContext } from '@/context/AppContext';
+import { managesAgency } from '@/src/features/agencies/utils/managesAgency';
 import ProfileForm from './ProfileForm';
-import AchievementsPanel from './AchievementsPanel';
+import { AchievementsSection } from '@/src/features/achievements';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface AgencyProfileSectionProps {
@@ -11,8 +13,8 @@ interface AgencyProfileSectionProps {
 
 const AgencyProfileSection: React.FC<AgencyProfileSectionProps> = ({ agencyId }) => {
   const { t } = useTranslation(['agencyDashboard']);
+  const { state } = useAppContext();
   const { agency, isLoading, error } = useAgency(agencyId);
-  const { updateAgency, isLoading: isSaving } = useUpdateAgency();
 
   if (isLoading) {
     return (
@@ -38,7 +40,7 @@ const AgencyProfileSection: React.FC<AgencyProfileSectionProps> = ({ agencyId })
     );
   }
 
-  const agencyRecord = agency as Record<string, unknown>;
+  const canEdit = managesAgency(agency, state.currentUser);
 
   return (
     <div className="space-y-6">
@@ -48,25 +50,10 @@ const AgencyProfileSection: React.FC<AgencyProfileSectionProps> = ({ agencyId })
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-          <ProfileForm
-            agency={agencyRecord}
-            onSave={(agencyData) => updateAgency({ agencyId, agencyData })}
-            isSaving={isSaving}
-          />
+          <ProfileForm agency={agency} canEdit={canEdit} />
         </div>
         <div>
-          <AchievementsPanel
-            achievements={(agencyRecord.achievements as Array<{
-              id: string;
-              type: string;
-              title: string;
-              description?: string;
-              dateReceived: string;
-              issuingOrganization: string;
-              isVerified: boolean;
-            }>) || []}
-            agencyId={agencyId}
-          />
+          <AchievementsSection owner={{ kind: 'agency', id: agencyId }} canEdit={canEdit} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" />
         </div>
       </div>
     </div>

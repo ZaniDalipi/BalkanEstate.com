@@ -46,6 +46,7 @@ export type UploadType = Extract<
   | 'avatar'
   | 'license'
   | 'credential'
+  | 'achievement'
   | 'agency-logo'
   | 'agency-cover'
   | 'development-cover'
@@ -462,6 +463,8 @@ export const deleteListingMedia = async (
 export const deleteUserPersonalMedia = async (userId: string): Promise<void> => {
   try {
     await deleteWhere({ ownerId: userId, kind: { $in: ['avatar', 'license', 'credential'] } });
+    // A certificate somebody uploaded for their agency stays with the agency
+    await deleteWhere({ ownerId: userId, kind: 'achievement', agencyId: null });
   } catch (error: any) {
     mediaLogger.error(`❌ Failed to delete personal files of ${userId}:`, error.message);
   }

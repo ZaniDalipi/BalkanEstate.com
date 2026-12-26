@@ -4,6 +4,7 @@ export { claimAgentCoupon, leaveOtherAgencies, releaseAgentCoupon, requireJoinab
 export { forgetMember, keepRealMembers } from './application/members';
 export { usePoolCoupon } from './application/promotionPool';
 export { agencyRoleOf, canRemoveMember, isManager, workScope, type AgencyRole } from './domain/agencyPolicy';
+export { agencyContactProblem } from './domain/agencyContact';
 export { memberRecord } from './domain/memberRecord';
 export { withoutMemberFields } from './domain/publicAgency';
 export { requireAgencyManager } from './presentation/requireAgencyManager';
