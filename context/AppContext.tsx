@@ -34,6 +34,7 @@ import { navigate } from '../src/app/router/navigation';
 import { paths, pathForView } from '../src/app/router/paths';
 import { queryClient } from '../src/app/config/queryClient';
 import { refreshResidenceViews } from '../src/features/developments/api/refreshResidenceViews';
+import { usePlanUpdates } from '../src/app/hooks/usePlanUpdates';
 import { useAccountBoundary } from '../src/features/auth/session/useAccountBoundary';
 import { propertyKeys } from '../src/features/properties/api/propertyKeys';
 
@@ -712,6 +713,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useIncomingMessages(state.currentUser?.id, state.conversations, dispatch);
 
   // Listen for user updates from WebSocket (agency joins, profile changes, etc.)
+  usePlanUpdates(state.currentUser?.id ?? null, (payload) => dispatch({ type: 'UPDATE_USER', payload }));
+
   React.useEffect(() => {
     if (!state.currentUser) return;
 

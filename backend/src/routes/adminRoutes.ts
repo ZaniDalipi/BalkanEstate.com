@@ -81,7 +81,6 @@ import {
   activateAgencySubscription,
   deactivateAgencySubscription,
   getAgencySubscriptionHistory,
-  manageUserSubscription,
   getCarryoverStats,
   triggerSubscriptionRenewal,
   updateCarryoverFields,
@@ -139,7 +138,7 @@ import { getArchivedListingsAdmin } from '../controllers/archivedListingControll
 import { getAdminAlertSettings, testAdminAlert, updateAdminAlertSettings } from '../controllers/adminAlertSettingsController';
 import { isAllowedPhotoUrl, allowedPhotoHostsHint } from '../config/imageHosts';
 import Article from '../models/Article';
-import { getOrders, postAcceptOrder, postDismissOrder, postRefund } from '../modules/billing';
+import { getOrders, manageUserSubscription, postAcceptOrder, postDismissOrder, postRefund } from '../modules/billing';
 import {
   addAgencyExtraAdmin,
   getAgencyAllowanceAdmin,

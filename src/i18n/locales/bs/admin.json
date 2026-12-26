@@ -1705,19 +1705,9 @@
       "active2": "Aktivna",
       "inactive": "Neaktivna",
       "selectPlan": "— Odaberite plan —",
-      "sellerProMonthly": "Prodavac Pro mjesečno",
-      "sellerProYearly": "Prodavac Pro godišnje",
-      "sellerEnterpriseYearly": "Prodavac Enterprise godišnje",
-      "buyerMonthly": "Kupac mjesečno",
-      "buyerYearly": "Kupac godišnje",
-      "proMonthly": "Pro mjesečno",
-      "proYearly": "Pro godišnje",
-      "agencyYearly": "Agencija godišnje",
-      "agencyAgentYearly": "Agency Pro (član agencije)",
       "startDate": "Datum početka",
       "expirationDate": "Datum isteka",
       "source2": "Izvor:",
-      "updateDates": "Ažuriraj datume",
       "deactivate": "Deaktiviraj",
       "activateSubscription": "Aktiviraj pretplatu"
     },
@@ -2346,6 +2336,28 @@
       "share_listing": "Podijeli oglas",
       "ask_agent": "Kontaktiraj agenta",
       "visit_agency": "Posjeti agenciju"
+    }
+  },
+  "userPlan": {
+    "loading": "Učitavanje planova",
+    "loadFailed": "Planovi se nisu mogli učitati.",
+    "retry": "Pokušaj ponovo",
+    "noPlans": "Nema aktivnih planova. Prvo dodaj ili uključi plan pod Cijene.",
+    "unfinishedHint": "Račun ima naziv ovog plana, ali ne i sam plan. Pritisni “Aktiviraj” da ga uključiš.",
+    "saving": "Spremanje…",
+    "update": "Ažuriraj plan",
+    "ended": "Završen",
+    "unfinished": "Nije uključen",
+    "given": "Sačuvano. Plan je sada aktivan na računu korisnika.",
+    "taken": "Plan je završen. Korisnik je sada na besplatnom planu.",
+    "failed": "Plan se nije mogao sačuvati. Pokušaj ponovo.",
+    "problem": {
+      "noPlan": "Odaberi plan.",
+      "noExpiry": "Odaberi datum isteka.",
+      "expiryPassed": "Datum isteka mora biti u budućnosti.",
+      "expiryBeforeStart": "Datum isteka mora biti nakon datuma početka.",
+      "startInFuture": "Datum početka ne može biti u budućnosti.",
+      "tooLong": "Plan može trajati najviše {{years}} godina."
     }
   }
 }

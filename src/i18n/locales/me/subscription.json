@@ -292,7 +292,10 @@
     },
     "listingLimitYearly": "Godišnji oglasi",
     "listingUsageYearly": "{{used}} od {{limit}} ove godine",
-    "perYearLabel": "Godišnje"
+    "perYearLabel": "Godišnje",
+    "loadFailed": "Tvoj plan nije mogao da se učita. Pokušaj ponovo.",
+    "retry": "Pokušaj ponovo",
+    "givenPlan": "Dodijelio ti ga je BalkanEstate tim"
   },
   "featuredAgency": {
     "title": "Istaknuta Agencija",

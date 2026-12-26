@@ -134,6 +134,7 @@ const AgencyCreationModal: React.FC<AgencyCreationModalProps> = ({
       role: state.currentUser?.role,
       agentId: state.currentUser?.agentId,
       licenseNumber: state.currentUser?.licenseNumber,
+      agencyId: state.currentUser?.agencyId,
     },
   );
 

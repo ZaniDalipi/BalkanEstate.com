@@ -1704,19 +1704,9 @@
       "active2": "Activ",
       "inactive": "Inactiv",
       "selectPlan": "— Selectează planul —",
-      "sellerProMonthly": "Vânzător Pro lunar",
-      "sellerProYearly": "Vânzător Pro anual",
-      "sellerEnterpriseYearly": "Vânzător Enterprise anual",
-      "buyerMonthly": "Cumpărător lunar",
-      "buyerYearly": "Cumpărător anual",
-      "proMonthly": "Pro lunar",
-      "proYearly": "Pro anual",
-      "agencyYearly": "Agenție anual",
-      "agencyAgentYearly": "Agency Pro (membru al agenției)",
       "startDate": "Data de început",
       "expirationDate": "Data expirării",
       "source2": "Sursă:",
-      "updateDates": "Actualizează datele",
       "deactivate": "Dezactivează",
       "activateSubscription": "Activează abonamentul"
     },
@@ -2338,6 +2328,28 @@
       "share_listing": "Distribuie un anunț",
       "ask_agent": "Contactează un agent",
       "visit_agency": "Vizitează agenția"
+    }
+  },
+  "userPlan": {
+    "loading": "Se încarcă planurile",
+    "loadFailed": "Planurile nu au putut fi încărcate.",
+    "retry": "Încearcă din nou",
+    "noPlans": "Nu există planuri active. Adaugă sau activează mai întâi un plan la Prețuri.",
+    "unfinishedHint": "Contul poartă numele acestui plan, dar nu îl are. Apasă „Activează” pentru a-l porni.",
+    "saving": "Se salvează…",
+    "update": "Actualizează planul",
+    "ended": "Încheiat",
+    "unfinished": "Neactivat",
+    "given": "Salvat. Planul este acum activ în contul utilizatorului.",
+    "taken": "Planul s-a încheiat. Utilizatorul este acum pe planul gratuit.",
+    "failed": "Planul nu a putut fi salvat. Încearcă din nou.",
+    "problem": {
+      "noPlan": "Alege un plan.",
+      "noExpiry": "Alege o dată de expirare.",
+      "expiryPassed": "Data de expirare trebuie să fie în viitor.",
+      "expiryBeforeStart": "Data de expirare trebuie să fie după data de început.",
+      "startInFuture": "Data de început nu poate fi în viitor.",
+      "tooLong": "Un plan poate dura cel mult {{years}} ani."
     }
   }
 }

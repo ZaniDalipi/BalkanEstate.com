@@ -290,7 +290,10 @@
     },
     "listingLimitYearly": "Annual Listings",
     "listingUsageYearly": "{{used}} of {{limit}} this year",
-    "perYearLabel": "Per year"
+    "perYearLabel": "Per year",
+    "loadFailed": "Your plan could not be loaded. Please try again.",
+    "retry": "Try again",
+    "givenPlan": "Given to you by the BalkanEstate team"
   },
   "featuredAgency": {
     "title": "Featured Agency",

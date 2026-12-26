@@ -5,11 +5,13 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { useAppContext } from '../../context/AppContext';
 import { User } from '../../types';
 import PaymentWindow from './PaymentWindow';
+import { planLevel, withOwnPlan } from './subscription/ownPlan';
+import { OwnPlanFailed, OwnPlanLoading } from './subscription/OwnPlanStates';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
 import { RoomStylerUsageCard } from '../../src/features/room-styler';
 import { replacePlaceholders, ProductValues } from '../../src/shared/utils/featurePlaceholders';
 import { API_URL } from '../../src/shared/api/config';
-import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
+import { apiRequest, csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
 import { tokenService } from '../../src/shared/api/tokenService';
 
 interface SubscriptionManagementProps {
@@ -30,6 +32,8 @@ interface SubscriptionData {
   status: 'active' | 'expired' | 'trial' | 'grace' | 'canceled' | 'pending_cancellation';
   autoRenewing: boolean;
   price: number;
+  /** Given by hand in the admin area: free, but no coupon. */
+  givenByStaff?: boolean;
   currency: string;
   isAcknowledged: boolean;
   willCancelAt?: string;
@@ -58,6 +62,7 @@ interface ProductData {
     borderColor?: string;
     textColor?: string;
   };
+  tier?: string;
   // Limit fields for placeholder replacement
   listingsLimit?: number;
   listingsPerMonth?: number; // Monthly listing allowance
@@ -174,21 +179,6 @@ const PLAN_COLORS: Record<string, string> = {
   agency_agent_yearly: '#0d9488',
 };
 
-// Map product IDs to tiers
-const PLAN_TIERS: Record<string, number> = {
-  free: 0,
-  buyer_monthly: 1,          // Buyer Pro
-  buyer_pro_monthly: 1,
-  buyer_pro_yearly: 2,
-  seller_pro_monthly: 1,
-  pro_monthly: 1,
-  seller_pro_yearly: 2,
-  pro_yearly: 2,
-  seller_enterprise_yearly: 3,
-  agency_yearly: 3,          // Enterprise for agency creators
-  agency_agent_yearly: 2,
-};
-
 // Copy icon component
 const CopyIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -232,8 +222,12 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
   const { t } = useTranslation('subscription');
   const { state, dispatch } = useAppContext();
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [subscription, setSubscription] = useState<SubscriptionData | null>(null);
-  const [products, setProducts] = useState<ProductData[]>([]);
+  const [shopProducts, setShopProducts] = useState<ProductData[]>([]);
+  // The person's own plan, which the shop's list leaves out when it is hidden there
+  const [ownProduct, setOwnProduct] = useState<ProductData | null>(null);
+  const products = useMemo(() => withOwnPlan(shopProducts, ownProduct), [shopProducts, ownProduct]);
   const [selectedUpgrade, setSelectedUpgrade] = useState<string | null>(null);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
@@ -301,7 +295,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
         }
       }
       if (allProducts.length > 0) {
-        setProducts(allProducts);
+        setShopProducts(allProducts);
       }
     } catch {
       // Silently continue with empty products
@@ -311,25 +305,13 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
   // Fetch subscription data from backend
   const fetchSubscription = useCallback(async () => {
     try {
-      const token = tokenService.getAccessToken();
-      if (!token) {
-        setLoading(false);
-        return;
-      }
-
-      const response = await fetch(`${API_URL}/subscriptions/current`, {
-        credentials: 'include',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        // Always sync state: set subscription if present, clear it if null/absent
-        setSubscription(data.subscription || null);
-      }
-    } catch (error) {
+      const data = await apiRequest<{ subscription: SubscriptionData | null; product?: ProductData | null }>('/subscriptions/current', { requiresAuth: true });
+      // Always sync state: set subscription if present, clear it if null/absent
+      setSubscription(data.subscription || null);
+      setOwnProduct(data.product || null);
+      setLoadFailed(false);
+    } catch {
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -337,7 +319,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
   // Convert product to plan structure - using actual DB values
   const productToPlan = useCallback((product: ProductData): Plan => {
-    const tier = PLAN_TIERS[product.productId] || 0;
+    const tier = planLevel(product);
     const isPro = tier >= 1;
     const isEnterprise = tier >= 3;
 
@@ -355,7 +337,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       features: product.features,
       // Use actual DB values for all limits
       listingLimit: product.listingsLimit ?? LISTING_LIMITS[product.productId] ?? 3,
-      color: PLAN_COLORS[product.productId] || '#6b7280',
+      color: PLAN_COLORS[product.productId] || (tier >= 3 ? '#ea580c' : tier >= 1 ? '#0252CD' : '#6b7280'),
       tier: tier,
       badge: product.badge,
       badgeColor: product.badgeColor,
@@ -434,7 +416,9 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
   const userAgencyId = user?.agencyId;
   const userSubTier = user?.subscription?.tier;
   useEffect(() => {
-    // When agencyId or subscription tier changes in context, clear stale data and re-fetch
+    // When agencyId or subscription tier changes in context, clear stale data and re-fetch.
+    // Loading, not "no plan": that offer must never show while the answer is on its way.
+    setLoading(true);
     setSubscription(null);
     if (!userAgencyId) {
       setAgencyTeamData(null);
@@ -1079,22 +1063,13 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
   };
 
   // Check if subscription is pending cancellation or cancelled but not yet expired
+  const showsCoupon = !!subscriptionDetails?.isCoupon && !subscription?.givenByStaff;
   const isPendingCancellation = subscription?.status === 'pending_cancellation';
   const isCancelledButActive = subscription?.status === 'canceled' && subscriptionDetails && !subscriptionDetails.isExpired;
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-16">
-        <div className="text-center space-y-4">
-          <div className="relative w-16 h-16 mx-auto">
-            <div className="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
-            <div className="absolute inset-0 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-          </div>
-          <p className="text-neutral-600 font-medium">{t('management.loading', 'Loading your subscription...')}</p>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <OwnPlanLoading />;
+  // Unknown is not the same as "no plan"
+  if (loadFailed && !subscription) return <OwnPlanFailed onRetry={() => { setLoading(true); void fetchSubscription(); }} />;
 
   // Show "No Active Subscription" only if there's truly no subscription
   // OR if the subscription is cancelled AND expired
@@ -1177,7 +1152,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* Current Subscription Card */}
       <div className="rounded-2xl p-6 text-white shadow-md relative overflow-hidden" style={{ background: subscriptionDetails.currentPlan.color }}>
         {/* Coupon Badge - positioned to not overlap with content */}
-        {subscriptionDetails.isCoupon && (
+        {showsCoupon && (
           <div className="absolute top-0 left-0 right-0 flex justify-center -mt-0">
             <div className="flex items-center gap-1.5 px-4 py-1.5 bg-yellow-400 text-yellow-900 rounded-b-lg shadow-md">
               <SoftIcon name="ticket" className="w-5 h-5" />
@@ -1186,7 +1161,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
           </div>
         )}
 
-        <div className={`flex flex-col md:flex-row md:items-center md:justify-between gap-4 ${subscriptionDetails.isCoupon ? 'mt-4' : ''}`}>
+        <div className={`flex flex-col md:flex-row md:items-center md:justify-between gap-4 ${showsCoupon ? 'mt-4' : ''}`}>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-3 mb-2">
               <div className="p-1.5 bg-white/95 rounded-lg flex-shrink-0">
@@ -1198,7 +1173,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                   <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${getStatusColor(subscription.status)}`}>
                     {getStatusLabel(subscription.status)}
                   </span>
-                  {subscriptionDetails.isCoupon && (
+                  {showsCoupon && (
                     <span className="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">
                       {t('management.freeTrial', 'FREE TRIAL')}
                     </span>
@@ -1212,7 +1187,9 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
               </div>
             </div>
             <p className="text-white/80 text-sm">
-              {subscriptionDetails.isCoupon ? (
+              {subscription.givenByStaff ? (
+                t('management.givenPlan', 'Given to you by the BalkanEstate team')
+              ) : subscriptionDetails.isCoupon ? (
                 t('management.freeDescription', 'Free coupon subscription')
               ) : subscriptionDetails.currentPlan.price > 0 ? (
                 `€${subscriptionDetails.price}/${subscriptionDetails.currentPlan.period}`
@@ -1783,7 +1760,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       )}
 
       {/* Coupon Info Card */}
-      {subscriptionDetails.isCoupon && (
+      {showsCoupon && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
           <div className="flex items-start gap-3">
             <SoftIcon name="ticket" className="w-9 h-9 flex-shrink-0" />

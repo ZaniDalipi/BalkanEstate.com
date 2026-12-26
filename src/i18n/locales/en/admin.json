@@ -1709,19 +1709,9 @@
       "inactive": "Inactive",
       "plan": "Plan",
       "selectPlan": "— Select Plan —",
-      "sellerProMonthly": "Seller Pro Monthly",
-      "sellerProYearly": "Seller Pro Yearly",
-      "sellerEnterpriseYearly": "Seller Enterprise Yearly",
-      "buyerMonthly": "Buyer Monthly",
-      "buyerYearly": "Buyer Yearly",
-      "proMonthly": "Pro Monthly",
-      "proYearly": "Pro Yearly",
-      "agencyYearly": "Agency Yearly",
-      "agencyAgentYearly": "Agency Pro (agency member)",
       "startDate": "Start Date",
       "expirationDate": "Expiration Date",
       "source2": "Source:",
-      "updateDates": "Update Dates",
       "deactivate": "Deactivate",
       "activateSubscription": "Activate Subscription"
     },
@@ -2362,6 +2352,28 @@
       "share_listing": "Share a listing",
       "ask_agent": "Contact an agent",
       "visit_agency": "Visit the agency"
+    }
+  },
+  "userPlan": {
+    "loading": "Loading plans",
+    "loadFailed": "The plans could not be loaded.",
+    "retry": "Try again",
+    "noPlans": "There are no active plans. Add or switch on a plan under Pricing first.",
+    "unfinishedHint": "The account names this plan but does not have it. Press “Activate” to switch it on.",
+    "saving": "Saving…",
+    "update": "Update plan",
+    "ended": "Ended",
+    "unfinished": "Not switched on",
+    "given": "Saved. The plan is active on the user’s account now.",
+    "taken": "The plan has ended. The user is on Free now.",
+    "failed": "The plan could not be saved. Please try again.",
+    "problem": {
+      "noPlan": "Choose a plan.",
+      "noExpiry": "Choose an expiration date.",
+      "expiryPassed": "The expiration date must be in the future.",
+      "expiryBeforeStart": "The expiration date must be after the start date.",
+      "startInFuture": "The start date cannot be in the future.",
+      "tooLong": "A plan can run for at most {{years}} years."
     }
   }
 }

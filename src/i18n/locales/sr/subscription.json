@@ -292,7 +292,10 @@
     "listingLimitYearly": "Годишњи огласи",
     "listingUsageYearly": "{{used}} од {{limit}} ове године",
     "perYearLabel": "Годишње",
-    "cancelled": "Претплата је отказана"
+    "cancelled": "Претплата је отказана",
+    "loadFailed": "Твој план није могао да се учита. Покушај поново.",
+    "retry": "Покушај поново",
+    "givenPlan": "Доделио ти га је BalkanEstate тим"
   },
   "featuredAgency": {
     "title": "Истакнута Агенција",

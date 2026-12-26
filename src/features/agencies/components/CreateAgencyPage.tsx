@@ -136,6 +136,7 @@ const CreateAgencyPage: React.FC = () => {
       role: state.currentUser?.role,
       agentId: state.currentUser?.agentId,
       licenseNumber: state.currentUser?.licenseNumber,
+      agencyId: state.currentUser?.agencyId,
     }
   );
 

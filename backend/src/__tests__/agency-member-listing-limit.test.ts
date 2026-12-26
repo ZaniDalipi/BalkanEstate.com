@@ -13,7 +13,8 @@ import Product from '../models/Product';
 import Subscription from '../models/Subscription';
 import { getMe } from '../controllers/authController';
 import { joinAgencyByInvitationCode, redeemAgentCoupon } from '../controllers/agencyController';
-import { adjustAgencyListingLimit, manageUserSubscription } from '../controllers/adminSubscriptionController';
+import { adjustAgencyListingLimit } from '../controllers/adminSubscriptionController';
+import { manageUserSubscription } from '../modules/billing';
 import { effectiveListingLimit } from '../utils/planListingLimit';
 import { createMockUser } from './setup';
 
@@ -24,13 +25,15 @@ const DAY = 24 * 60 * 60 * 1000;
 const COUPON = 'ZAN-ABCD1234';
 const MEMBER_LIMIT = 30;
 
-const call = async (handler: (req: Request, res: Response) => Promise<void>, req: Record<string, unknown>) => {
-  const res: any = { statusCode: 200 };
-  res.status = jest.fn((code: number) => { res.statusCode = code; return res; });
-  res.json = jest.fn((body: unknown) => { res.body = body; return res; });
-  await handler(req as unknown as Request, res);
-  return res as { statusCode: number; body: any };
-};
+// Resolves with the answer, not with the handler: some handlers do not hand back a promise
+const call = (handler: (req: Request, res: Response, next: () => void) => unknown, req: Record<string, unknown>) =>
+  new Promise<{ statusCode: number; body: any }>((resolve) => {
+    const res: any = { statusCode: 200 };
+    res.set = () => res;
+    res.status = jest.fn((code: number) => { res.statusCode = code; return res; });
+    res.json = jest.fn((body: unknown) => { res.body = body; resolve(res); return res; });
+    void handler(req as unknown as Request, res, () => undefined);
+  });
 
 let emails = 0;
 const makeUser = (overrides: Record<string, unknown> = {}) =>
