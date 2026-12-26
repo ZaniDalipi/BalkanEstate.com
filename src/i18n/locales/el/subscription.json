@@ -292,7 +292,10 @@
     "listingLimitYearly": "Ετήσιες αγγελίες",
     "listingUsageYearly": "{{used}} από {{limit}} φέτος",
     "perYearLabel": "Ανά έτος",
-    "cancelled": "Η συνδρομή ακυρώθηκε"
+    "cancelled": "Η συνδρομή ακυρώθηκε",
+    "loadFailed": "Δεν ήταν δυνατή η φόρτωση του προγράμματός σας. Δοκιμάστε ξανά.",
+    "retry": "Δοκιμάστε ξανά",
+    "givenPlan": "Σας δόθηκε από την ομάδα του BalkanEstate"
   },
   "featuredAgency": {
     "title": "Προβεβλημένο Γραφείο",

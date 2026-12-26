@@ -292,7 +292,10 @@
     "listingLimitYearly": "Shpallje vjetore",
     "listingUsageYearly": "{{used}} nga {{limit}} këtë vit",
     "perYearLabel": "Në vit",
-    "cancelled": "Abonimi u anulua"
+    "cancelled": "Abonimi u anulua",
+    "loadFailed": "Plani yt nuk u ngarkua. Provo përsëri.",
+    "retry": "Provo përsëri",
+    "givenPlan": "Të është dhënë nga ekipi i BalkanEstate"
   },
   "featuredAgency": {
     "title": "Agjenci e Veçantë",

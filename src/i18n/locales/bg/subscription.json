@@ -310,7 +310,10 @@
     "cancelConfirmMessage": "Сигурни ли сте, че искате да откажете {{type}} {{plan}}?",
     "listingLimitYearly": "Годишни обяви",
     "listingUsageYearly": "{{used}} от {{limit}} тази година",
-    "perYearLabel": "На година"
+    "perYearLabel": "На година",
+    "loadFailed": "Планът ти не можа да се зареди. Опитай отново.",
+    "retry": "Опитай отново",
+    "givenPlan": "Предоставен ти от екипа на BalkanEstate"
   },
   "featuredAgency": {
     "title": "Представена Агенция",

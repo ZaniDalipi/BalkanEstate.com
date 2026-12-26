@@ -292,7 +292,10 @@
     },
     "listingLimitYearly": "Anunțuri anuale",
     "listingUsageYearly": "{{used}} din {{limit}} anul acesta",
-    "perYearLabel": "Pe an"
+    "perYearLabel": "Pe an",
+    "loadFailed": "Planul tău nu a putut fi încărcat. Încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "givenPlan": "Oferit de echipa BalkanEstate"
   },
   "featuredAgency": {
     "title": "Agenție Promovată",

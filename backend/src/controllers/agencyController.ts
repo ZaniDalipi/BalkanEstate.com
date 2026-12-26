@@ -200,8 +200,9 @@ export const createAgency = async (
         existingSubscription.isAcknowledged = true;
         existingSubscription.expiryReminderSent = false;
         await existingSubscription.save();
+        user.activeSubscriptionId = existingSubscription._id as mongoose.Types.ObjectId;
       } else {
-        await Subscription.create({
+        const created = await Subscription.create({
           userId: user._id,
           productId: 'agency_yearly',
           store: 'agency_creation',
@@ -216,7 +217,9 @@ export const createAgency = async (
           currency: 'EUR',
           isAcknowledged: true,
         });
+        user.activeSubscriptionId = created._id as mongoose.Types.ObjectId;
       }
+      await user.save(); // The account points to the plan it has now
       agencyLogger.info(`✅ Created Enterprise Subscription document for agency owner ${user._id}`);
     } catch (subError: any) {
       if (subError.code === 11000) {

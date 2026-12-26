@@ -1704,19 +1704,9 @@
       "inactive": "Joaktiv",
       "plan": "Plani",
       "selectPlan": "— Zgjidh planin —",
-      "sellerProMonthly": "Shitës Pro mujor",
-      "sellerProYearly": "Shitës Pro vjetor",
-      "sellerEnterpriseYearly": "Shitës Enterprise vjetor",
-      "buyerMonthly": "Blerës mujor",
-      "buyerYearly": "Blerës vjetor",
-      "proMonthly": "Pro mujor",
-      "proYearly": "Pro vjetor",
-      "agencyYearly": "Agjenci vjetor",
-      "agencyAgentYearly": "Agency Pro (anëtar agjencie)",
       "startDate": "Data e fillimit",
       "expirationDate": "Data e skadimit",
       "source2": "Burimi:",
-      "updateDates": "Përditëso datat",
       "deactivate": "Çaktivizo",
       "activateSubscription": "Aktivizo abonimin"
     },
@@ -2353,6 +2343,28 @@
       "share_listing": "Ndaj një shpallje",
       "ask_agent": "Kontakto një agjent",
       "visit_agency": "Vizito agjencinë"
+    }
+  },
+  "userPlan": {
+    "loading": "Po ngarkohen planet",
+    "loadFailed": "Planet nuk u ngarkuan.",
+    "retry": "Provo përsëri",
+    "noPlans": "Nuk ka plane aktive. Së pari shto ose aktivizo një plan te Çmimet.",
+    "unfinishedHint": "Llogaria e ka emrin e këtij plani, por jo vetë planin. Shtyp “Aktivizo” për ta ndezur.",
+    "saving": "Po ruhet…",
+    "update": "Përditëso planin",
+    "ended": "Përfundoi",
+    "unfinished": "I paaktivizuar",
+    "given": "U ruajt. Plani tani është aktiv në llogarinë e përdoruesit.",
+    "taken": "Plani përfundoi. Përdoruesi tani është në planin falas.",
+    "failed": "Plani nuk u ruajt. Provo përsëri.",
+    "problem": {
+      "noPlan": "Zgjidh një plan.",
+      "noExpiry": "Zgjidh datën e skadimit.",
+      "expiryPassed": "Data e skadimit duhet të jetë në të ardhmen.",
+      "expiryBeforeStart": "Data e skadimit duhet të jetë pas datës së fillimit.",
+      "startInFuture": "Data e fillimit nuk mund të jetë në të ardhmen.",
+      "tooLong": "Një plan mund të zgjasë më së shumti {{years}} vjet."
     }
   }
 }

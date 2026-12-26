@@ -5,6 +5,7 @@ import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import PasswordTooLongNotice from '@/src/features/auth/components/PasswordTooLongNotice';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
+import { hasPlanToJoinAgency } from '@/src/shared/utils/subscriptionHelpers';
 import { useAppContext } from '../../context/AppContext';
 import MyListings from './MyListings';
 import SubscriptionManagement from './SubscriptionManagement';
@@ -2139,11 +2140,7 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
             currentAgentId={user.agentId}
             currentPhone={user.phone}
             phoneOnly={pendingRole === UserRole.PRIVATE_SELLER && !user.phone}
-            hasProSubscription={
-                user.subscription?.tier === 'pro' &&
-                (user.subscription?.plan === 'pro_monthly' || user.subscription?.plan === 'pro_yearly') &&
-                (user.subscription?.status === 'active' || user.subscription?.status === 'trial')
-            }
+            hasProSubscription={hasPlanToJoinAgency(user.subscription)}
             onNavigateToPricing={() => {
                 setIsLicenseModalOpen(false);
                 setPendingRole(null);

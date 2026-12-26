@@ -5,6 +5,7 @@ import PaymentRecord from '../models/PaymentRecord';
 import Product from '../models/Product';
 import User from '../models/User';
 import { getGooglePlayService } from '../services/googlePlayService';
+import { currentSubscriptionOf, isGivenByStaff } from '../modules/billing';
 import { canUndoCancellation } from '../modules/billing/domain/plan';
 import { subscriptionLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
@@ -46,6 +47,10 @@ export const getUserSubscriptions = async (req: Request, res: Response): Promise
   }
 };
 
+/** The holder's own plan, also when it is not in the shop: the public list leaves hidden plans out. */
+const planToShow = (productId: string) =>
+  Product.findOne({ productId }).select('-googlePlayProductId -appStoreProductId -externalProductId -externalPriceId').lean();
+
 /**
  * @desc    Get user's current active subscription
  * @route   GET /api/subscriptions/current
@@ -60,25 +65,9 @@ export const getCurrentSubscription = async (req: Request, res: Response): Promi
       return;
     }
 
-    // Handle both ObjectId and string userId formats for compatibility
-    const userIdVariants = [userId, String(userId)];
-
-    // Find the most recent active/valid subscription for this user
-    // Include pending_cancellation and canceled that haven't expired yet
-    let subscription = await Subscription.findOne({
-      userId: { $in: userIdVariants },
-      status: { $in: ['active', 'trial', 'grace'] },
-      expirationDate: { $gt: new Date() },
-    }).sort({ createdAt: -1 });
-
-    // If no active subscription, check for pending_cancellation or canceled that hasn't expired
-    if (!subscription) {
-      subscription = await Subscription.findOne({
-        userId: { $in: userIdVariants },
-        status: { $in: ['pending_cancellation', 'canceled'] },
-        expirationDate: { $gt: new Date() },
-      }).sort({ createdAt: -1 });
-    }
+    // The same answer /auth/me gives: two rules here once showed two different plans
+    const holder = await User.findById(userId).select('activeSubscriptionId');
+    let subscription = await currentSubscriptionOf(holder ?? { _id: userId });
 
     // Safety net: if an agency_coupon subscription doc is still active but the user
     // is no longer part of an agency, auto-cancel the orphaned doc so the UI
@@ -87,7 +76,7 @@ export const getCurrentSubscription = async (req: Request, res: Response): Promi
       const subUser = await User.findById(userId).select('agencyId subscription').lean();
       if (!subUser?.agencyId) {
         // User left/was removed from agency but the Subscription doc wasn't cleaned up
-        subscription.status = 'canceled' as any;
+        subscription.status = 'canceled';
         subscription.canceledAt = new Date();
         subscription.expirationDate = new Date();
         subscription.cancellationReason = 'Agent no longer part of agency (auto-cleanup)';
@@ -152,6 +141,7 @@ export const getCurrentSubscription = async (req: Request, res: Response): Promi
             createdAt: user.proSubscription.startedAt || user.createdAt,
             updatedAt: user.updatedAt,
           },
+          product: await planToShow(user.subscriptionPlan || user.proSubscription.plan || 'pro_monthly'),
         });
         return;
       }
@@ -174,6 +164,7 @@ export const getCurrentSubscription = async (req: Request, res: Response): Promi
         status: subscription.status,
         autoRenewing: subscription.autoRenewing,
         price: subscription.price,
+        givenByStaff: isGivenByStaff(subscription),
         currency: subscription.currency,
         isAcknowledged: subscription.isAcknowledged,
         willCancelAt: subscription.willCancelAt,
@@ -181,6 +172,7 @@ export const getCurrentSubscription = async (req: Request, res: Response): Promi
         createdAt: subscription.createdAt,
         updatedAt: subscription.updatedAt,
       },
+      product: await planToShow(subscription.productId),
     });
   } catch (error: any) {
     subscriptionLogger.error('Error getting current subscription:', error);
@@ -471,12 +463,7 @@ export const syncProSubscription = async (req: Request, res: Response): Promise<
       return;
     }
 
-    // Find any active subscription for this user
-    const activeSubscription = await Subscription.findOne({
-      userId,
-      status: 'active',
-      expirationDate: { $gt: new Date() }
-    }).sort({ expirationDate: -1 });
+    const activeSubscription = await currentSubscriptionOf(user);
 
     if (activeSubscription) {
       subscriptionLogger.info(`🔄 Syncing Pro subscription for user ${user._id}`);

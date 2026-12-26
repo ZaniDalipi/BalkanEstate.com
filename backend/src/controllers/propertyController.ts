@@ -38,6 +38,7 @@ import {
 } from '../sockets/propertySocket';
 import { propertyLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
+import { currentSubscriptionOf } from '../modules/billing';
 import { isDraftListingKey } from '../services/media/mediaKeys';
 import { listingNumberProblems, mayView, PRICE, type Viewer } from '../modules/properties';
 import { getObjectIdParam, getParam } from '../utils/validateParams';
@@ -330,27 +331,9 @@ export const createProperty = async (
     }
 
     // **CRITICAL: Verify subscription status from database - this is the source of truth**
-    const Subscription = (await import('../models/Subscription')).default;
 
-    // First check for active/trial/grace subscriptions
-    let validSubscription = await Subscription.findOne({
-      userId: user._id,
-      status: { $in: ['active', 'trial', 'grace'] },
-      expirationDate: { $gt: new Date() }
-    }).sort({ expirationDate: -1 });
-
-    // Also check for cancelled subscriptions that haven't expired yet (user can still use until expiration)
-    if (!validSubscription) {
-      validSubscription = await Subscription.findOne({
-        userId: user._id,
-        status: 'canceled',
-        expirationDate: { $gt: new Date() }
-      }).sort({ expirationDate: -1 });
-
-      if (validSubscription) {
-        // User has cancelled subscription, still valid
-      }
-    }
+    // The plan that runs now, also one that was cancelled but is paid until later
+    const validSubscription = await currentSubscriptionOf(user);
 
     // **AUTO-DOWNGRADE: If NO valid subscription in DB but user thinks they have Pro, downgrade to free**
     // Skip agency tiers — agency_owner and agency_agent get subscriptions via the agency system, not the Subscription collection

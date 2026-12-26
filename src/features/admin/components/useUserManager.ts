@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useUsers, useUpdateUser, useDeleteUser } from '../hooks/useAdminData';
+import { useUserPlanForm } from '../hooks/useUserPlanForm';
 
 export interface User {
   _id: string;
@@ -102,6 +103,9 @@ export function useUserManager() {
     isEnterpriseTier: false,
   });
 
+  // The plan is saved on its own endpoint, but belongs to the same dialog
+  const planForm = useUserPlanForm(editingUser);
+
   // Detail modal — viewingUser is DERIVED from the users[] array via ID lookup
   // so any refetch or cache update reflects instantly in the open modal
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
@@ -184,6 +188,9 @@ export function useUserManager() {
   const handleUpdateUser = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingUser) return;
+
+    // A plan that was chosen but not yet activated is saved with the rest; its panel says why when it is refused
+    if (planForm.isDirty && (await planForm.save()).ok === false) return;
 
     // Strip sensitive fields - these are managed through dedicated endpoints
     const { email, isSubscribed, subscriptionPlan, subscriptionStatus, isEnterpriseTier, ...safeData } = editForm;
@@ -310,6 +317,8 @@ export function useUserManager() {
     filterVerification,
     setFilterVerification,
     isEditModalOpen,
+    planForm,
+    isSavingUser: updateUserMutation.isPending,
     setIsEditModalOpen,
     editingUser,
     editForm,

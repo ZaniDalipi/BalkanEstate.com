@@ -366,6 +366,8 @@ export function canCreateAgency(
     role?: UserRole | string;
     agentId?: string;
     licenseNumber?: string;
+    /** The agency the account belongs to now, if any. */
+    agencyId?: string;
   }
 ): { allowed: boolean; reason?: string } {
   // Must be an active agent first - check multiple indicators (matches backend logic)
@@ -384,8 +386,8 @@ export function canCreateAgency(
     };
   }
 
-  // Check if user already owns an agency (agency_owner tier means they already have one)
-  if (subscription?.tier === 'agency_owner') {
+  // The Enterprise plan alone is no agency: whoever has it may still need to create theirs
+  if (subscription?.tier === 'agency_owner' && userFields?.agencyId) {
     return {
       allowed: false,
       reason: 'You already own an agency',
@@ -397,42 +399,13 @@ export function canCreateAgency(
 }
 
 /**
- * Check if user can join an agency
- * Requires an active Pro (or higher) subscription
+ * Whether the account may join an agency with an invitation code. The same rule
+ * as on the server: a running Pro, Enterprise or agency plan.
  */
-export function canJoinAgency(subscription: UserSubscription | undefined): {
-  allowed: boolean;
-  reason?: string;
-} {
-  if (!subscription) {
-    return { allowed: false, reason: 'No subscription found' };
-  }
-
-  // Must have an active subscription
-  if (subscription.status !== 'active' && subscription.status !== 'trial') {
-    return {
-      allowed: false,
-      reason: 'Active Pro subscription required to join an agency',
-    };
-  }
-
-  // Must have Pro tier (not buyer, not agency_owner who already owns an agency)
-  if (subscription.tier !== 'pro') {
-    return {
-      allowed: false,
-      reason: 'Pro subscription required to join an agency. Please upgrade your plan.',
-    };
-  }
-
-  // Must be on a pro_monthly or pro_yearly plan (excludes buyer pro)
-  if (subscription.plan !== 'pro_monthly' && subscription.plan !== 'pro_yearly') {
-    return {
-      allowed: false,
-      reason: 'Pro Monthly or Pro Yearly subscription required to join an agency.',
-    };
-  }
-
-  return { allowed: true };
+export function hasPlanToJoinAgency(subscription: Pick<UserSubscription, 'tier' | 'status'> | undefined): boolean {
+  return !!subscription
+    && ['pro', 'agency_owner', 'agency_agent'].includes(subscription.tier)
+    && ['active', 'trial'].includes(subscription.status);
 }
 
 /**

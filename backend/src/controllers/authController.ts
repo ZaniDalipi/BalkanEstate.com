@@ -15,7 +15,7 @@ import { validatePassword, passwordContainsUserInfo } from '../utils/passwordVal
 import { sendVerificationEmail } from '../services/emailVerificationService';
 import { addToSignInHistory, allowNewAccount, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
-import { agencyPlanRuns } from '../modules/billing';
+import { agencyPlanRuns, currentSubscriptionOf, planAccess } from '../modules/billing';
 import { forgetMember } from '../modules/agencyAccess';
 import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
 import { AppError, answerAppError } from '../shared/http';
@@ -33,7 +33,6 @@ import { recordAgencyMemberPlan } from '../services/agencyMemberPlan';
 import {
   agencyAgentListingLimit,
   effectiveListingLimit,
-  isAgencyAgentProduct,
 } from '../utils/planListingLimit';
 
 const emailTaken = (): AppError => new AppError(409, 'EMAIL_TAKEN', 'An account with this email already exists', 'email');
@@ -629,7 +628,6 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
 
     // **AUTO-MIGRATION & SYNC**: Initialize or sync subscription object
     const Property = (await import('../models/Property')).default;
-    const Subscription = (await import('../models/Subscription')).default;
     const Product = (await import('../models/Product')).default;
 
     // Check if user has an active Pro subscription (legacy or new system)
@@ -641,39 +639,8 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     let subscriptionStatus: string = 'active';
     let subscriptionProductId: string | undefined;
 
-    // **CRITICAL: Check Subscriptions collection - this is the source of truth**
-    // Handle both ObjectId and string userId formats for compatibility
-    const userIdVariants = [user._id, String(user._id)];
-
-    // PRIORITY 1: Check for active/trial subscriptions
-    let dbSubscription = await Subscription.findOne({
-      userId: { $in: userIdVariants },
-      status: { $in: ['active', 'trial', 'grace'] },
-      expirationDate: { $gt: new Date() },
-    }).sort({ expirationDate: -1 });
-
-    // PRIORITY 2: If no active, check for pending_cancellation or cancelled subscription that hasn't expired yet
-    if (!dbSubscription) {
-      dbSubscription = await Subscription.findOne({
-        userId: { $in: userIdVariants },
-        status: { $in: ['pending_cancellation', 'canceled'] },
-        expirationDate: { $gt: new Date() },
-      }).sort({ expirationDate: -1 });
-
-    }
-
-    // Debug: Log all subscriptions for this user if none found
-    if (!dbSubscription) {
-      const allUserSubs = await Subscription.find({
-        userId: { $in: userIdVariants },
-      }).sort({ createdAt: -1 }).limit(3);
-
-      if (allUserSubs.length > 0) {
-        allUserSubs.forEach(sub => {
-        });
-      } else {
-      }
-    }
+    // **CRITICAL: The Subscriptions collection is the source of truth**
+    const dbSubscription = await currentSubscriptionOf(user);
 
     if (dbSubscription) {
       const productId = dbSubscription.productId;
@@ -682,50 +649,22 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
 
       // Look up product limits from DB - single source of truth
       const dbProduct = productId ? await Product.findOne({ productId }).lean() : null;
-
-      // Check if it's a Pro subscription
-      if (productId?.includes('pro') || productId === 'pro_monthly' || productId === 'pro_yearly') {
-        tier = 'pro';
-        // Use DB product listingsLimit if available, fallback to constants
-        if (productId === 'pro_monthly' || productId === 'seller_pro_monthly') {
-          listingsLimit = dbProduct?.listingsLimit ?? PRO_TIER_LIMITS.MONTHLY.LISTINGS;
-        } else if (productId === 'pro_yearly' || productId === 'seller_pro_yearly') {
-          listingsLimit = dbProduct?.listingsLimit ?? PRO_TIER_LIMITS.YEARLY.LISTINGS;
-        } else {
-          listingsLimit = dbProduct?.listingsLimit ?? PRO_TIER_LIMITS.YEARLY.LISTINGS;
-        }
-        const proMonthlyCoupons = dbProduct?.promotionCoupons ?? PRO_TIER_LIMITS.YEARLY.PROMOTION_COUPONS;
-        promotionCoupons = { monthly: proMonthlyCoupons, available: proMonthlyCoupons, used: 0, rollover: 0, lastRefresh: new Date() };
-        savedSearchesLimit = dbProduct?.savedSearchesLimit ?? PRO_TIER_LIMITS.YEARLY.SAVED_SEARCHES;
-        subscriptionExpiresAt = dbSubscription.expirationDate;
-      } else if (isAgencyAgentProduct(productId) && !isAgencyOwner) {
-        // A member of the agency, not its owner: their own plan, included in the
-        // agency's. Someone who left the agency no longer has it.
-        if (memberAgency) {
-          tier = 'agency_agent';
-          listingsLimit = agencyAgentListingLimit(dbProduct);
-          promotionCoupons = { monthly: 0, available: 0, used: 0, rollover: 0, lastRefresh: new Date() }; // shared agency pool
-          savedSearchesLimit = dbProduct?.savedSearchesLimit ?? ENTERPRISE_TIER_LIMITS.SAVED_SEARCHES;
-          subscriptionExpiresAt = dbSubscription.expirationDate;
-        }
-      } else if (productId?.includes('enterprise') || productId?.includes('agency')) {
-        tier = 'agency_owner';
-        listingsLimit = dbProduct?.listingsLimit ?? ENTERPRISE_TIER_LIMITS.LISTINGS;
-        const agencyMonthlyCoupons = dbProduct?.promotionCoupons ?? ENTERPRISE_TIER_LIMITS.PROMOTION_COUPONS;
-        promotionCoupons = { monthly: agencyMonthlyCoupons, available: agencyMonthlyCoupons, used: 0, rollover: 0, lastRefresh: new Date() };
-        savedSearchesLimit = dbProduct?.savedSearchesLimit ?? ENTERPRISE_TIER_LIMITS.SAVED_SEARCHES;
+      const access = planAccess(productId, dbProduct, { isMember: !!memberAgency, isOwner: isAgencyOwner });
+      if (access.tier !== 'free') {
+        ({ tier, listingsLimit, savedSearchesLimit } = access);
+        promotionCoupons = { monthly: access.promotionCoupons, available: access.promotionCoupons, used: 0, rollover: 0, lastRefresh: new Date() };
         subscriptionExpiresAt = dbSubscription.expirationDate;
       }
     } else {
       // **NO VALID SUBSCRIPTION FOUND** - check if user.subscription thinks they have Pro and downgrade
       // Skip agency tiers — agency_owner and agency_agent get subscriptions via the agency system, not the Subscription collection
-      if (user.subscription && user.subscription.tier !== 'free' && user.subscription.tier !== 'buyer' && user.subscription.tier !== 'agency_agent' && user.subscription.tier !== 'agency_owner') {
+      if (user.subscription && user.subscription.tier !== 'free' && user.subscription.tier !== 'agency_agent' && user.subscription.tier !== 'agency_owner') {
         subscriptionStatus = 'expired';
       }
     }
 
     // PRIORITY 2: Sync from proSubscription (legacy system) - only if not already Pro from Subscriptions
-    if (tier === 'free' && user.proSubscription?.isActive) {
+    if (tier === 'free' && user.proSubscription?.isActive && !(user.proSubscription.expiresAt && user.proSubscription.expiresAt <= new Date())) {
       tier = 'pro';
       // Legacy proSubscription - default to yearly limits
       listingsLimit = user.proSubscription.totalListingsLimit || PRO_TIER_LIMITS.YEARLY.LISTINGS;
@@ -783,6 +722,11 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
         user.subscription.tier = 'agency_owner';
         user.subscription.listingsLimit = listingsLimit; // Use DB Product value (falls back to ENTERPRISE_TIER_LIMITS.LISTINGS)
         user.subscription.expiresAt = subscriptionExpiresAt;
+      } else if (tier === 'buyer' && user.subscription.tier !== 'buyer' && !(memberAgency && agencyPlanRuns(memberAgency))) {
+        user.subscription.tier = 'buyer';
+        user.subscription.listingsLimit = listingsLimit;
+        user.subscription.savedSearchesLimit = savedSearchesLimit;
+        user.subscription.expiresAt = subscriptionExpiresAt;
       } else if (tier === 'agency_agent' && dbSubscription) {
         user.subscription.tier = 'agency_agent';
         user.subscription.savedSearchesLimit = savedSearchesLimit;
@@ -791,7 +735,7 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
 
       // **AUTO-DOWNGRADE: If NO valid subscription in DB, downgrade to free**
       // Skip agency tiers — agency_owner and agency_agent get subscriptions via the agency system, not the Subscription collection
-      if (subscriptionStatus === 'expired' && user.subscription.tier !== 'free' && user.subscription.tier !== 'buyer' && user.subscription.tier !== 'agency_agent' && user.subscription.tier !== 'agency_owner') {
+      if (subscriptionStatus === 'expired' && user.subscription.tier !== 'free' && user.subscription.tier !== 'agency_agent' && user.subscription.tier !== 'agency_owner') {
         user.subscription.tier = 'free';
         user.subscription.status = 'expired';
         user.subscription.listingsLimit = FREE_TIER_LIMITS.LISTINGS;
@@ -862,6 +806,9 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
         isSubscribed: user.isSubscribed,
         isEnterpriseTier: user.isEnterpriseTier || false,
         subscriptionPlan: user.subscriptionPlan,
+        subscriptionProductName: user.subscriptionProductName,
+        subscriptionStatus: user.subscriptionStatus,
+        subscriptionStartedAt: user.subscriptionStartedAt,
         subscriptionExpiresAt: user.subscriptionExpiresAt,
         // SECURITY: Only expose sanitized subscription info, not raw internal objects
         subscription: user.subscription ? {

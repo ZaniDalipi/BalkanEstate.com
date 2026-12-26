@@ -34,6 +34,8 @@ const UserManager: React.FC = () => {
     filterVerification,
     setFilterVerification,
     isEditModalOpen,
+    planForm,
+    isSavingUser,
     setIsEditModalOpen,
     editingUser,
     editForm,
@@ -340,6 +342,8 @@ const UserManager: React.FC = () => {
         setIsEditModalOpen={setIsEditModalOpen}
         editingUser={editingUser}
         editForm={editForm}
+        planForm={planForm}
+        isSavingUser={isSavingUser}
         setEditForm={setEditForm}
         handleUpdateUser={handleUpdateUser}
         handleEditUser={handleEditUser}
