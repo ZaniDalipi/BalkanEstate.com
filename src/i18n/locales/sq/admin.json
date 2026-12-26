@@ -748,7 +748,8 @@
     "usersReview": "Shqyrto në seksionin e Përdoruesve",
     "settings": "Cilësimet",
     "logout": "Dil",
-    "backToSite": "Kthehu në Sit"
+    "backToSite": "Kthehu në Sit",
+    "statsFailed": "Totalet nuk mund të ngarkoheshin."
   },
   "userDetail": {
     "title": "Detajet e Përdoruesit",

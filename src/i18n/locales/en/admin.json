@@ -748,7 +748,8 @@
     "usersReview": "Review in Users section",
     "settings": "Settings",
     "logout": "Logout",
-    "backToSite": "Back to Site"
+    "backToSite": "Back to Site",
+    "statsFailed": "The totals could not be loaded."
   },
   "userDetail": {
     "title": "User Details",

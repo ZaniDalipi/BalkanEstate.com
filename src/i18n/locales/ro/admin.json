@@ -749,7 +749,8 @@
     "usersReview": "Examinați în secțiunea Utilizatori",
     "settings": "Setări",
     "logout": "Deconectare",
-    "backToSite": "Înapoi la site"
+    "backToSite": "Înapoi la site",
+    "statsFailed": "Totalurile nu au putut fi încărcate."
   },
   "userDetail": {
     "title": "Detalii utilizator",

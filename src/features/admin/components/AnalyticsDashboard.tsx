@@ -6,34 +6,10 @@ import {
   ArrowTrendingDownIcon,
 } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import { useAdminStats } from '../hooks/useAdminStats';
 import { API_URL } from '@/src/shared/api/config';
 import { tokenService } from '@/src/shared/api/tokenService';
 import UserAvatar from '@/components/shared/UserAvatar';
-
-interface AdminStats {
-  overview: {
-    totalUsers: number;
-    totalAgents: number;
-    totalAgencies: number;
-    totalProperties: number;
-    activeDiscountCodes: number;
-    totalInquiries?: number;
-    newInquiries?: number;
-    unverifiedUsers?: number;
-    pendingProperties?: number;
-  };
-  recentActivity?: {
-    type: string;
-    message: string;
-    timestamp: string;
-    user?: string;
-  }[];
-  trends?: {
-    users: number;
-    properties: number;
-    inquiries: number;
-  };
-}
 
 interface PendingLicenseAgent {
   _id: string;
@@ -48,41 +24,14 @@ interface PendingLicenseAgent {
 
 const AnalyticsDashboard: React.FC = () => {
   const { t } = useTranslation(['admin']);
-  const [stats, setStats] = useState<AdminStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: stats, isFetching: isLoading, isError, refetch } = useAdminStats();
+  const fetchStats = () => void refetch();
   const [pendingLicenseAgents, setPendingLicenseAgents] = useState<PendingLicenseAgent[]>([]);
   const [pendingLicenseError, setPendingLicenseError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchStats();
     fetchPendingLicenses();
-    const interval = setInterval(fetchStats, 30000);
-    return () => clearInterval(interval);
   }, []);
-
-  const fetchStats = async () => {
-    try {
-      setIsLoading(true);
-      const token = tokenService.getAccessToken();
-      const response = await fetch(`${API_URL}/admin/stats`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) throw new Error(t('admin:ui.analyticsDashboard.failedToFetchStats', 'Failed to fetch stats'));
-
-      const data = await response.json();
-      setStats(data);
-      setError(null);
-    } catch (err) {
-      setError(t('admin:ui.analyticsDashboard.failedToLoadStatistics', 'Failed to load statistics'));
-      // Error removed
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const fetchPendingLicenses = async () => {
     try {
@@ -112,13 +61,13 @@ const AnalyticsDashboard: React.FC = () => {
     );
   }
 
-  if (error) {
+  if (isError && !stats) {
     return (
       <div className="bg-white rounded-xl shadow-sm p-8">
         <div className="text-center text-red-600">
           <SoftIcon name="warning" className="w-12 h-12 mx-auto mb-4" />
           <p className="font-semibold">{t('analyticsDashboard.errorLoadingDashboard')}</p>
-          <p className="text-sm mt-2">{error}</p>
+          <p className="text-sm mt-2">{t('admin:ui.analyticsDashboard.failedToLoadStatistics', 'Failed to load statistics')}</p>
           <button
             onClick={fetchStats}
             className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
