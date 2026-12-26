@@ -1,7 +1,7 @@
-import rateLimit, { ipKeyGenerator, type RateLimitRequestHandler } from 'express-rate-limit';
+import rateLimit, { type RateLimitRequestHandler } from 'express-rate-limit';
 import type { Request } from 'express';
 import { recordSecurityEvent } from '../audit/securityEvents';
-import { clientIpOf } from '../security/clientIp';
+import { visitorOf } from '../security/clientIp';
 import { rateLimitStore } from './redisStore';
 import { parseRateLimits, RATE_RULES, type RateRule, type RateRuleName } from './rules';
 
@@ -13,8 +13,7 @@ const accountOf = (req: Request): string | undefined => {
 
 const keyFor = (per: RateRule['per'], req: Request): string => {
   const account = per === 'account' ? accountOf(req) : undefined;
-  // An IPv6 visitor owns a whole network, so the network is counted.
-  return account ? `account:${account}` : ipKeyGenerator(clientIpOf(req));
+  return account ? `account:${account}` : visitorOf(req);
 };
 
 const isRead = (req: Request): boolean => ['GET', 'HEAD', 'OPTIONS'].includes(req.method);

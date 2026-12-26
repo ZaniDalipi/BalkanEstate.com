@@ -65,6 +65,16 @@ describe('Registering', () => {
     expect(screen.queryByText(MESSAGE)).toBeNull();
   });
 
+  it('counts down when too many accounts came from this connection, whatever the address', async () => {
+    app.signup.mockRejectedValue(Object.assign(new Error('Too many attempts'), { code: 'RATE_LIMITED', details: { retryAfter: 300 } }));
+    register('ana@example.com');
+    expect((await screen.findByRole('timer')).textContent).toBe('5:00');
+    expect(screen.getByText('Many accounts were created from this connection. Please wait 5 min before the next one.')).toBeTruthy();
+    register('ben@example.com');
+    expect(app.signup).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText('Too many attempts')).toBeNull();
+  });
+
   it('shows other refusals as before', async () => {
     app.signup.mockRejectedValue(Object.assign(new Error('Phone number is required'), { code: 'PHONE_REQUIRED' }));
     register('ana@example.com');

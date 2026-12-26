@@ -2,6 +2,7 @@
 export { authenticateToken, isCurrentSession } from './application/authenticateToken';
 export { accountOf, checkSignIn, confirmPassword, tooManyAttempts } from './application/credentials';
 export { signInWithProvider, type ExternalProfile } from './application/externalSignIn';
+export { allowNewAccount } from './application/newAccount';
 export { forgetSecondFactor, removeSecondFactor } from './application/secondFactor';
 export { addToSignInHistory } from './application/signInHistory';
 export { deviceOf, endAllSessions, removeExpiredSessions, startSession } from './application/sessions';

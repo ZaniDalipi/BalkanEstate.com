@@ -13,7 +13,7 @@ import {
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../services/mediaService';
 import { validatePassword, passwordContainsUserInfo } from '../utils/passwordValidator';
 import { sendVerificationEmail } from '../services/emailVerificationService';
-import { addToSignInHistory, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
+import { addToSignInHistory, allowNewAccount, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
 import { agencyPlanRuns } from '../modules/billing';
 import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
@@ -158,6 +158,8 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
     if (sanitizedRole === 'agent') {
       activeListingsLimit = 0; // Agents need Pro subscription to post
     }
+
+    await allowNewAccount(req);
 
     // Create user with initialized stats
     const user = await User.create({

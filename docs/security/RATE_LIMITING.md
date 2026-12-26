@@ -47,7 +47,7 @@ All of them are in one table, `backend/src/infrastructure/rateLimiting/rules.ts`
 - The messages of payment providers are mounted before the visitors' limits: all of them come from a few addresses, and
   each is checked by its signature.
 
-Next to these: growing waits per account for passwords and codes
+Next to these: growing waits per account for passwords and codes, and per visitor for new accounts
 ([AUTHENTICATION_SECURITY.md](AUTHENTICATION_SECURITY.md)), ceilings for AI ([AI_SECURITY.md](AI_SECURITY.md)), limits
 of open connections, and the quotas of the plans.
 

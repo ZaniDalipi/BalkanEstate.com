@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import { ipKeyGenerator } from 'express-rate-limit';
 import ipaddr from 'ipaddr.js';
 
 /**
@@ -40,6 +41,9 @@ export const clientIpMiddleware = (req: Request, _res: Response, next: NextFunct
 };
 
 export const clientIpOf = (req: Request): string => req.ip || req.socket?.remoteAddress || 'unknown';
+
+/** Who a visitor is for counting. With IPv6 one person owns a whole network, so the network is counted. */
+export const visitorOf = (req: Request): string => ipKeyGenerator(clientIpOf(req));
 
 /** How many proxies stand in front of the server (hosting edge = 1). */
 export const trustedProxyHops = (env: NodeJS.ProcessEnv = process.env): number => {
