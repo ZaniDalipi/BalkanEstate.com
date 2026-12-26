@@ -19,7 +19,6 @@ interface UIState {
   isEnterpriseModalOpen: boolean;
   isFiltersOpen: boolean;
   isListingLimitWarningOpen: boolean;
-  isDiscountGameOpen: boolean;
 
   // Active selections
   selectedPropertyId: string | null;
@@ -49,8 +48,6 @@ interface UIState {
   toggleFilters: () => void;
   openListingLimitWarning: () => void;
   closeListingLimitWarning: () => void;
-  openDiscountGame: () => void;
-  closeDiscountGame: () => void;
 
   // Actions - Selections
   setSelectedProperty: (id: string | null) => void;
@@ -79,7 +76,6 @@ export const useUIStore = create<UIState>()(
         isEnterpriseModalOpen: false,
         isFiltersOpen: false,
         isListingLimitWarningOpen: false,
-        isDiscountGameOpen: false,
         selectedPropertyId: null,
         selectedAgentId: null,
         selectedAgencyId: null,
@@ -113,8 +109,6 @@ export const useUIStore = create<UIState>()(
         openListingLimitWarning: () => set({ isListingLimitWarningOpen: true }),
         closeListingLimitWarning: () => set({ isListingLimitWarningOpen: false }),
 
-        openDiscountGame: () => set({ isDiscountGameOpen: true }),
-        closeDiscountGame: () => set({ isDiscountGameOpen: false }),
 
         // Selection actions
         setSelectedProperty: (id) => set({ selectedPropertyId: id }),

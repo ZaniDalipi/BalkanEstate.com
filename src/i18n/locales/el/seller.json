@@ -901,7 +901,6 @@
     "viewMyListings": "Δείτε τις Καταχωρήσεις μου",
     "switchRole": "Αλλαγή Ρόλου",
     "requestMoreListings": "Ζητήστε Περισσότερες Καταχωρήσεις",
-    "playForDiscount": "Παίξτε για έκπτωση",
     "saveDraft": "Αποθήκευση ως πρόχειρο"
   },
   "listings": {
@@ -1107,26 +1106,9 @@
       "highlighted": "Επισημασμένο:",
       "usedThisMonth": "Χρησιμοποιήθηκαν αυτόν τον μήνα:"
     },
-    "whackAnIconAnimation": {
-      "gameOver": "Τέλος παιχνιδιού!",
-      "yourScore": "Η βαθμολογία σας:",
-      "calculatingYourReward": "Υπολογισμός της ανταμοιβής σας...",
-      "time": "Χρόνος:",
-      "score": "Βαθμολογία:",
-      "whackAnIcon": "Χτύπα το εικονίδιο!",
-      "analyzingProperty": "Ανάλυση ακινήτου...",
-      "ourAiIsHardAt": "Η AI μας δουλεύει σκληρά. Παίξτε ένα παιχνίδι όσο περιμένετε!"
-    },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Μας εμπιστεύονται κορυφαία γραφεία σε όλα τα Βαλκάνια",
       "n11Countries50CitiesAi": "10 χώρες • αναζήτηση AI • αγγελίες σε 10 γλώσσες"
-    },
-    "aiAnalyzingAnimation": {
-      "claimYourDiscount": "Διεκδικήστε την έκπτωσή σας!",
-      "analyzingProperty": "Ανάλυση ακινήτου...",
-      "clickTheButtonToReveal": "Πατήστε το κουμπί για να αποκαλύψετε την ειδική εφάπαξ έκπτωση για την καταχώριση του ακινήτου σας.",
-      "ourAiIsHardAt": "Η AI μας δουλεύει σκληρά. Παίξτε με τα εικονίδια όσο περιμένετε!",
-      "revealMyDiscount": "Αποκάλυψη της έκπτωσής μου!"
     },
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Το γραφείο σας δημιουργήθηκε επιτυχώς. Τώρα έχετε αποκλειστική σελίδα γραφείου."

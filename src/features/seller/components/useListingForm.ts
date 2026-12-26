@@ -218,7 +218,7 @@ export const useListingForm = (
     prefill?: ListingPrefill | null,
     initialListingType: 'sale' | 'rent' = 'sale',
 ) => {
-    const { t } = useTranslation(['newListing', 'seller', 'common', 'validation']);
+    const { t } = useTranslation(['newListing', 'seller', 'common', 'validation', 'modals']);
     const { state, dispatch, updateUser, createListing, updateListing } = useAppContext();
     const { currentUser, properties, isPricingModalOpen, pendingProperty, isAuthenticating, isLoadingUserData } = state;
     const { showError, showWarning, showSuccess, showInfo, closeAlert } = useAlert();
@@ -1662,19 +1662,17 @@ export const useListingForm = (
                     ]
                 );
             } else if (errorCode === 'FREE_LISTING_LIMIT_REACHED' || errorCode === 'LISTING_LIMIT_REACHED') {
-                // Free tier — show upgrade prompt with discount game option
+                // Free tier — offer the plans
                 dispatch({ type: 'SET_PENDING_PROPERTY', payload: propertyToSave as any });
                 setPendingPropertyData(propertyToSave as any);
 
                 showWarning(
                     t('seller:errors.freeListingLimitReached', 'Free Listing Limit Reached'),
-                    t('seller:errors.freeListingLimitMessage', 'You have reached your free tier limit. Play a game to win a discount on Pro subscription, or save your listing as a draft!'),
+                    t('seller:errors.freeListingLimitMessage', 'You have reached your free limit of 3 active listings. Subscribe to Pro for 30 active listings!'),
                     [
                         {
-                            label: t('seller:actions.playForDiscount', 'Play for Discount'),
-                            onClick: () => {
-                                dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: true });
-                            },
+                            label: t('modals:listingLimit.viewPlans', 'View plans'),
+                            onClick: () => navigate(paths.pricing()),
                             variant: 'primary',
                         },
                         {
@@ -1716,9 +1714,7 @@ export const useListingForm = (
                     [
                         {
                             label: t('seller:actions.subscribeToPro'),
-                            onClick: () => {
-                                dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: true });
-                            },
+                            onClick: () => navigate(paths.pricing()),
                             variant: 'primary',
                         },
                         {

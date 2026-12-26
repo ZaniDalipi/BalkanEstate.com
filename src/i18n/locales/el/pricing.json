@@ -113,9 +113,6 @@
     "billedMonthly": "Μηνιαία χρέωση",
     "youSave": "Εξοικονομείτε €{{amount}}!"
   },
-  "discount": {
-    "off": "{{percent}}% ΕΚΠΤΩΣΗ"
-  },
   "benefits": {
     "moneyBack": "Εγγύηση επιστροφής χρημάτων",
     "moneyBackDesc": "7 ημέρες για μηνιαία, 30 ημέρες για ετήσια",
@@ -314,11 +311,6 @@
     "viewAllDeals": "Προβολή όλων των πακέτων προώθησης",
     "selectListing": "Επιλέξτε αγγελία για προώθηση με {{name}}",
     "selected": "Επιλέχθηκε — Επιλέξτε αγγελία"
-  },
-  "gameDiscount": {
-    "title": "Κερδίσατε έκπτωση {{percent}}%!",
-    "description": "Ο κωδικός σας {{code}} εφαρμόζεται αυτόματα στο ταμείο για τα πακέτα Pro και Enterprise.",
-    "validUntil": "Ισχύει έως {{date}}."
   },
   "role": {
     "buyerPlanOnly": "Πακέτο αγοραστή",

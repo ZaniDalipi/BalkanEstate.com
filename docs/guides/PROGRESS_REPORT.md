@@ -53,7 +53,7 @@ Installed modern state management libraries:
 - `src/app/store/filterStore.ts` - Filter state with localStorage persistence
 
 **UI Store Features:**
-- Modal management (auth, pricing, subscription, enterprise, filters, discount game)
+- Modal management (auth, pricing, subscription, enterprise, filters)
 - Active selections (property, agent, agency, conversation)
 - View management (search, saved-searches, saved-properties, inbox, account, etc.)
 - Selector hooks for optimized re-renders

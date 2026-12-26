@@ -901,7 +901,6 @@
     "viewMyListings": "Vezi Anunțurile Mele",
     "switchRole": "Schimbă Rolul",
     "requestMoreListings": "Solicită Mai Multe Anunțuri",
-    "playForDiscount": "Joacă pentru reducere",
     "saveDraft": "Salvează ca ciornă"
   },
   "listings": {
@@ -1108,26 +1107,9 @@
       "highlighted": "Evidențiat:",
       "usedThisMonth": "Folosite luna aceasta:"
     },
-    "whackAnIconAnimation": {
-      "gameOver": "Joc terminat!",
-      "yourScore": "Scorul tău:",
-      "calculatingYourReward": "Se calculează recompensa ta...",
-      "time": "Timp:",
-      "score": "Scor:",
-      "whackAnIcon": "Lovește iconița!",
-      "analyzingProperty": "Se analizează proprietatea...",
-      "ourAiIsHardAt": "AI-ul nostru lucrează din greu. Joacă un joc cât aștepți!"
-    },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "De încredere pentru agențiile de top din Balcani",
       "n11Countries50CitiesAi": "10 țări • căutare cu AI • anunțuri în 10 limbi"
-    },
-    "aiAnalyzingAnimation": {
-      "claimYourDiscount": "Revendică-ți reducerea!",
-      "analyzingProperty": "Se analizează proprietatea...",
-      "clickTheButtonToReveal": "Apasă butonul pentru a descoperi reducerea ta specială unică pentru listarea proprietății.",
-      "ourAiIsHardAt": "AI-ul nostru lucrează din greu. Joacă-te cu iconițele cât aștepți!",
-      "revealMyDiscount": "Descoperă-mi reducerea!"
     },
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Agenția ta a fost creată cu succes. Acum ai o pagină dedicată agenției."

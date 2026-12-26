@@ -113,9 +113,6 @@
     "billedMonthly": "Billed monthly",
     "youSave": "You save €{{amount}}!"
   },
-  "discount": {
-    "off": "{{percent}}% OFF"
-  },
   "benefits": {
     "moneyBack": "Money-Back Guarantee",
     "moneyBackDesc": "7 days for monthly, 30 days for yearly",
@@ -299,11 +296,6 @@
     "viewAllDeals": "View All Promotion Plans",
     "selectListing": "Select a listing to promote with {{name}}",
     "selected": "Selected — Choose Listing"
-  },
-  "gameDiscount": {
-    "title": "You won {{percent}}% off!",
-    "description": "Your code {{code}} is applied automatically at checkout on Pro and Enterprise plans.",
-    "validUntil": "Valid until {{date}}."
   },
   "role": {
     "buyerPlanOnly": "Buyer Plan",

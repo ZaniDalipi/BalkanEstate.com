@@ -214,7 +214,6 @@ interface PaymentWindowProps {
   discountPercent?: number;
   productId?: string;
   onEnterpriseSelected?: () => void; // Callback when enterprise plan needs agency creation
-  initialDiscountCode?: string; // Code to pre-fill and validate when the window opens (e.g. won in the discount game)
 }
 
 const PaymentWindow: React.FC<PaymentWindowProps> = ({
@@ -231,7 +230,6 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
   discountPercent = 0,
   productId,
   onEnterpriseSelected,
-  initialDiscountCode,
 }) => {
   const { t } = useTranslation(['payment', 'common']);
   const { state } = useAppContext();
@@ -502,15 +500,6 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
       setValidatingCode(false);
     }
   };
-
-  // Pre-fill and apply a code handed in by the caller as soon as the window opens
-  useEffect(() => {
-    if (isOpen && initialDiscountCode) {
-      setDiscountCode(initialDiscountCode);
-      handleValidateDiscountCode(initialDiscountCode);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, initialDiscountCode]);
 
   const handleRemoveDiscountCode = () => {
     setDiscountCode('');

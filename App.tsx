@@ -50,7 +50,6 @@ import './src/i18n';
 import { initSecurity } from './src/utils/security';
 initSecurity();
 
-import type { GameReward } from './components/shared/DiscountGameModal';
 
 // Core layout components (lazy loaded - can render after initial paint)
 const Sidebar = lazyWithRetry(() => import('./components/shared/Sidebar'));
@@ -67,7 +66,6 @@ const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/comp
 const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/components/SubscriptionExpiryModals'));
 const EnterpriseCreationForm = lazy(() => import('./src/features/seller/components/EnterpriseCreationForm'));
 const ListingLimitWarningModal = lazy(() => import('./components/shared/ListingLimitWarningModal'));
-const DiscountGameModal = lazy(() => import('./components/shared/DiscountGameModal'));
 const StickyAdBanner = lazy(() => import('./src/features/promo/components/StickyBar'));
 const HintsHost = lazy(() => import('./src/features/hints').then(m => ({ default: m.HintsHost })));
 const EventsAnnouncementDialog = lazy(() => import('./src/features/listing-events/announcement/EventsAnnouncementDialog'));
@@ -217,7 +215,7 @@ const GlobalHead: React.FC = () => {
 };
 
 const MainLayout: React.FC = () => {
-  const { state, dispatch, checkAuthStatus } = useAppContext();
+  const { state, dispatch } = useAppContext();
   const { t } = useTranslation(['nav', 'common']);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const openSidebar = useCallback(() => setIsSidebarOpen(true), []);
@@ -379,7 +377,7 @@ const MainLayout: React.FC = () => {
     goBack(parent);
   }, [isAgencyDetail, isAgentDetail, isBusinessDetail]);
 
-  const anyNonAuthModalOpen = state.isListingLimitWarningOpen || state.isDiscountGameOpen;
+  const anyNonAuthModalOpen = state.isListingLimitWarningOpen;
 
   /*
    * Two different things used to be one flag.
@@ -405,13 +403,7 @@ const MainLayout: React.FC = () => {
 
   const navigateToPricing = () => navigate(paths.pricing());
   
-  const handleWarningConfirm = () => {
-    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
-    dispatch({ type: 'TOGGLE_DISCOUNT_GAME', payload: true });
-  };
-
-  // Users already paying for listings win bonus listings; everyone else wins a discount code.
-  // Mirrors the backend rule in propertyController / gameRewardController.
+  // Paid plans count listings per month, the free one counts active listings (same rule as propertyController)
   const listingSubscription = state.currentUser?.subscription;
   const listingTier = listingSubscription?.tier || 'free';
   const isListingSubscriber = !!(
@@ -422,26 +414,6 @@ const MainLayout: React.FC = () => {
     ? (listingTier === 'pro' ? 'Pro' : 'Agency')
     : 'Free';
   const listingTierLimit = isListingSubscriber ? (listingSubscription?.listingsLimit || 20) : 3;
-
-  const closeDiscountGame = () => dispatch({ type: 'TOGGLE_DISCOUNT_GAME', payload: false });
-
-  const handleGameViewPlans = (reward: Extract<GameReward, { type: 'discount' }>) => {
-    const percent = reward.discountPercent;
-    dispatch({
-      type: 'SET_ACTIVE_DISCOUNT',
-      payload: { proYearly: percent, proMonthly: percent, enterprise: percent, code: reward.code, validUntil: reward.validUntil },
-    });
-    closeDiscountGame();
-    navigateToPricing();
-  };
-
-  const handleGameListingsAdded = async () => {
-    try {
-      await checkAuthStatus();
-    } finally {
-      closeDiscountGame();
-    }
-  };
 
   return (
     <div className="min-h-screen bg-white font-sans overflow-x-hidden max-w-full" style={{ height: '100dvh', WebkitTapHighlightColor: 'transparent' }}>
@@ -583,27 +555,13 @@ const MainLayout: React.FC = () => {
                     dispatch({ type: 'SET_PENDING_PROPERTY', payload: null });
                     dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
                 }}
-                onConfirm={handleWarningConfirm}
                 tierName={listingTierName}
                 listingLimit={listingTierLimit}
                 isSubscriber={isListingSubscriber}
-                onUseCode={(code) => {
-                    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
-                    handleGameViewPlans(code);
-                }}
                 onViewPlans={() => {
                     dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
                     navigateToPricing();
                 }}
-            />
-          )}
-          {state.isDiscountGameOpen && (
-            <DiscountGameModal
-                isOpen={state.isDiscountGameOpen}
-                isSubscriber={isListingSubscriber}
-                onClose={closeDiscountGame}
-                onViewPlans={handleGameViewPlans}
-                onListingsAdded={handleGameListingsAdded}
             />
           )}
           {state.isEnterpriseModalOpen && (

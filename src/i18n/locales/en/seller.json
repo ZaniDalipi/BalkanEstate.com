@@ -905,7 +905,6 @@
     "viewMyListings": "View My Listings",
     "switchRole": "Switch Role",
     "requestMoreListings": "Request More Listings",
-    "playForDiscount": "Play for Discount",
     "saveDraft": "Save as Draft"
   },
   "promotionHistory": {
@@ -1108,27 +1107,10 @@
       "highlighted": "Highlighted:",
       "usedThisMonth": "Used this month:"
     },
-    "whackAnIconAnimation": {
-      "gameOver": "Game Over!",
-      "yourScore": "Your Score:",
-      "calculatingYourReward": "Calculating your reward...",
-      "time": "Time:",
-      "score": "Score:",
-      "whackAnIcon": "Whack-an-Icon!",
-      "analyzingProperty": "Analyzing Property...",
-      "ourAiIsHardAt": "Our AI is hard at work. Feel free to play a game while you wait!"
-    },
     "onboarding": {
       "ai": ".AI",
       "trustedByLeadingAgenciesAcross": "Trusted by leading agencies across the Balkans",
       "n11Countries50CitiesAi": "10 countries • AI-powered search • Listings in 10 languages"
-    },
-    "aiAnalyzingAnimation": {
-      "claimYourDiscount": "Claim Your Discount!",
-      "analyzingProperty": "Analyzing Property...",
-      "clickTheButtonToReveal": "Click the button to reveal your special one-time discount for listing your property.",
-      "ourAiIsHardAt": "Our AI is hard at work. Feel free to play around with the icons while you wait!",
-      "revealMyDiscount": "Reveal My Discount!"
     },
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Your agency has been created successfully. You now have a dedicated agency page."

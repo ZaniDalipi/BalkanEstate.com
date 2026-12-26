@@ -106,7 +106,6 @@ import poiRoutes from './routes/poiRoutes';
 import neighborhoodInsightsRoutes from './routes/neighborhoodInsightsRoutes';
 import salesHistoryRoutes from './routes/salesHistoryRoutes';
 import discountCodeRoutes from './routes/discountCodeRoutes';
-import gameRewardRoutes from './routes/gameRewardRoutes';
 import agencyFeaturedSubscriptionRoutes from './routes/agencyFeaturedSubscriptionRoutes';
 import adminRoutes from './routes/adminRoutes';
 import cityMarketDataRoutes from './routes/cityMarketDataRoutes';
@@ -406,7 +405,6 @@ app.use('/api/neighborhood-insights', neighborhoodInsightsRoutes);
 app.use('/api/ai', aiRoutes); // AI-powered endpoints (description, distances, chat, search names)
 app.use('/api/sales-history', salesHistoryRoutes);
 app.use('/api/discount-codes', discountCodeRoutes);
-app.use('/api/game-rewards', gameRewardRoutes);
 app.use('/api/cities', cityMarketDataRoutes); // City market data and recommendations
 app.use('/api/market-pages', marketPageRoutes); // Country/city landing pages (property for sale / rent in …)
 app.use('/api/market-prices', marketPriceRouter); // Property prices by country and city (JSON + CSV)

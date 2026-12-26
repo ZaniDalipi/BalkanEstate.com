@@ -85,9 +85,7 @@ const initialState: AppState = {
   pendingSubscription: null,
   pendingAgencyData: null,
   searchPageState: initialSearchPageState,
-  activeDiscount: null,
   isListingLimitWarningOpen: false,
-  isDiscountGameOpen: false,
   isEnterpriseModalOpen: false,
   // FIX: Initialize allMunicipalities in the initial state.
   allMunicipalities: MUNICIPALITY_DATA,
@@ -314,12 +312,8 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                 ...action.payload,
             },
         };
-    case 'SET_ACTIVE_DISCOUNT':
-        return { ...state, activeDiscount: action.payload };
     case 'TOGGLE_LISTING_LIMIT_WARNING':
         return { ...state, isListingLimitWarningOpen: action.payload };
-    case 'TOGGLE_DISCOUNT_GAME':
-        return { ...state, isDiscountGameOpen: action.payload };
     case 'UPDATE_SAVED_SEARCH_ACCESS_TIME':
         return {
             ...state,
