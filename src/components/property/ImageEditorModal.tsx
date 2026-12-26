@@ -5,7 +5,7 @@ import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '../../../types';
 import { useAppContext } from '../../../context/AppContext';
-import { createConversation, sendMessage, uploadMessageImage } from '../../../services/apiService';
+import { useSendPhotoToChat } from '@/src/features/messaging/hooks/useSendPhotoToChat';
 import { ArrowUturnLeftIcon, XMarkIcon, ArrowDownTrayIcon } from '../../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { navigate } from '@/src/app/router/navigation';
@@ -28,7 +28,7 @@ interface ImageEditorModalProps {
  */
 export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, property, onClose }) => {
   const { t } = useTranslation(['modals']);
-  const { dispatch, state } = useAppContext();
+  const { dispatch } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(new Image());
@@ -40,7 +40,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
   const [currentPath, setCurrentPath] = useState<Path | null>(null);
   const [color, setColor] = useState('#FF0000');
   const [lineWidth, setLineWidth] = useState(5);
-  const [isSending, setIsSending] = useState(false);
+  const { send, isSending } = useSendPhotoToChat(property.id);
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   const [sentConversationId, setSentConversationId] = useState<string | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -215,69 +215,19 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
   };
 
   const handleSendToAgent = async () => {
-    if (isSending) return;
-
+    const canvas = canvasRef.current;
+    if (isSending || !canvas) return;
     try {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-
-      setIsSending(true);
-
-      canvas.toBlob(async (blob) => {
-        if (!blob) {
-          setIsSending(false);
-          return;
-        }
-
-        try {
-          let conversationId = state.conversations.find(c => c.property.id === property.id)?.id;
-
-          if (!conversationId) {
-            const newConv = await createConversation(property.id);
-            conversationId = newConv.id;
-            // Add the new conversation to global state so it's available in inbox
-            dispatch({ type: 'CREATE_CONVERSATION', payload: newConv });
-          }
-
-          const file = new File([blob], 'annotated-image.png', { type: 'image/png' });
-          const uploadedImageUrl = await uploadMessageImage(conversationId, file);
-
-          await sendMessage(conversationId, {
-            id: `msg-${Date.now()}`,
-            text: t('property:ui.imageEditorModal.iHaveSomeQuestionsAbout', 'I have some questions about this property. Please see my annotations:'),
-            imageUrl: uploadedImageUrl,
-            senderId: state.currentUser?.id || '',
-            timestamp: Date.now(),
-            isRead: false,
-          });
-
-          setSentConversationId(conversationId);
-          setShowSuccessDialog(true);
-        } catch (error) {
-          // Error removed
-          dispatch({
-            type: 'SHOW_ALERT',
-            payload: {
-              type: 'error',
-              title: t('common:error'),
-              message: t('imageEditor.failedToSend'),
-            },
-          });
-        } finally {
-          setIsSending(false);
-        }
-      }, 'image/png');
-    } catch (error) {
-      // Error removed
+      setSentConversationId(await send(
+        canvas,
+        t('property:ui.imageEditorModal.iHaveSomeQuestionsAbout', 'I have some questions about this property. Please see my annotations:'),
+      ));
+      setShowSuccessDialog(true);
+    } catch {
       dispatch({
         type: 'SHOW_ALERT',
-        payload: {
-          type: 'error',
-          title: t('common:error'),
-          message: t('imageEditor.failedToSend'),
-        },
+        payload: { type: 'error', title: t('common:error'), message: t('imageEditor.failedToSend') },
       });
-      setIsSending(false);
     }
   };
 

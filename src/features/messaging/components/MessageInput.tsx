@@ -4,7 +4,8 @@ import { PaperAirplaneIcon, PhotoIcon, XMarkIcon } from '@/constants';
 import { convertToUploadableImage, isHeicFile } from '@/shared/utils/imageConversion';
 
 interface MessageInputProps {
-    onSendMessage: (text: string, imageFile?: File) => Promise<void>;
+    /** Answers whether it was sent. */
+    onSendMessage: (text: string, imageFile?: File) => Promise<boolean>;
     onTyping?: (isTyping: boolean) => void;
     disabled?: boolean;
 }
@@ -14,7 +15,6 @@ const MessageInput: React.FC<MessageInputProps> = ({ onSendMessage, onTyping, di
     const [text, setText] = useState('');
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
-    const [isSending, setIsSending] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -59,26 +59,20 @@ const MessageInput: React.FC<MessageInputProps> = ({ onSendMessage, onTyping, di
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if ((text.trim() || imageFile) && !isSending) {
-            setIsSending(true);
+        if (!text.trim() && !imageFile) return;
+        onTyping?.(false);
+        if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
 
-            if (onTyping) {
-                onTyping(false);
-            }
-            if (typingTimeoutRef.current) {
-                clearTimeout(typingTimeoutRef.current);
-            }
+        // The message is in the conversation right away, so the field is free for the next one.
+        const [written, chosen, preview] = [text, imageFile, imagePreview];
+        setText('');
+        handleRemoveImage();
+        if (await onSendMessage(written.trim(), chosen || undefined)) return;
 
-            try {
-                await onSendMessage(text.trim(), imageFile || undefined);
-                setText('');
-                handleRemoveImage();
-            } catch (error) {
-                // Error removed
-            } finally {
-                setIsSending(false);
-            }
-        }
+        // Not sent: put it back, unless something new was started in the meantime.
+        setText(now => now || written);
+        setImageFile(now => now ?? chosen);
+        setImagePreview(now => now ?? preview);
     };
 
     return (
@@ -110,7 +104,7 @@ const MessageInput: React.FC<MessageInputProps> = ({ onSendMessage, onTyping, di
                 <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    disabled={disabled || isSending}
+                    disabled={disabled}
                     className="bg-neutral-200 text-neutral-700 rounded-full p-2.5 sm:p-3.5 hover:bg-neutral-300 disabled:bg-neutral-100 disabled:cursor-not-allowed transition-colors flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center"
                 >
                     <PhotoIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
@@ -125,21 +119,17 @@ const MessageInput: React.FC<MessageInputProps> = ({ onSendMessage, onTyping, di
                         }
                     }}
                     placeholder={t('inbox.typeMessage')}
-                    disabled={disabled || isSending}
+                    disabled={disabled}
                     rows={1}
                     className="block w-full text-sm sm:text-base bg-white border border-neutral-300 rounded-full text-neutral-900 shadow-sm px-3 sm:px-5 py-2 sm:py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all resize-none disabled:bg-neutral-100 disabled:cursor-not-allowed"
                     style={{ height: 'auto', minHeight: '40px' }}
                 />
                 <button
                     type="submit"
-                    disabled={disabled || isSending || (!text.trim() && !imageFile)}
+                    disabled={disabled || (!text.trim() && !imageFile)}
                     className="bg-primary text-white rounded-full p-2.5 sm:p-3.5 hover:bg-primary-dark disabled:bg-primary/50 disabled:cursor-not-allowed transition-colors flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center"
                 >
-                    {isSending ? (
-                        <div className="h-4 w-4 sm:h-5 sm:w-5 border-2 border-white border-t-transparent rounded-full animate-spin flex-shrink-0" />
-                    ) : (
-                        <PaperAirplaneIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
-                    )}
+                    <PaperAirplaneIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
                 </button>
             </form>
         </div>

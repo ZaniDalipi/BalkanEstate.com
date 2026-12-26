@@ -7,17 +7,14 @@ import Agent from '../models/Agent';
 import User, { IUser } from '../models/User';
 import { SECURITY_WARNING } from '../utils/messageFilter';
 import { compressImageForUpload, uploadMedia, deleteImage } from '../services/mediaService';
-import { sendNewMessageNotification } from '../services/emailService';
-import { createNotificationWithPush } from '../services/engagementService';
-import { closeConversationRoom, conversationRoom } from '../infrastructure/realtime/rooms';
-import { getSocketInstance } from '../utils/socketInstance';
+import { closeConversationRoom } from '../infrastructure/realtime/rooms';
 import { incrementInquiryCount } from '../utils/statsUpdater';
 import { apiLogger } from '../utils/logger';
 import { sanitizeConversation } from '../utils/responseSanitizer';
 import { getObjectIdParam } from '../utils/validateParams';
-import { resolveId, encodeId } from '../utils/idObfuscation';
+import { resolveId } from '../utils/idObfuscation';
 import { answerAppError } from '../shared/http';
-import { messagePhoto, readMessage } from '../modules/messaging';
+import { deliverLive, messagePhoto, readMessage, tellRecipient } from '../modules/messaging';
 
 const { isValidObjectId } = mongoose;
 
@@ -305,8 +302,6 @@ export const sendMessage = async (
     }
 
     const input = readMessage(req.body);
-    const { imageUrl } = input;
-    const text = input.content && 'text' in input.content ? input.content.text : undefined;
 
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
@@ -327,15 +322,12 @@ export const sendMessage = async (
       return;
     }
 
-    // Capture recipient ID before any populate calls change the field type
-    const recipientObjectId = isBuyer ? conversation.sellerId : conversation.buyerId;
-
     // Create message (E2E encrypted or plain text)
     // If text is provided, it will be sanitized by pre-save hook
     const message = await Message.create({
       conversationId: conversation._id,
       senderId: String((req.user as IUser)._id),
-      ...(await messagePhoto(imageUrl, id)),
+      ...(await messagePhoto(input.imageUrl, id)),
       ...input.content,
     });
 
@@ -348,88 +340,17 @@ export const sendMessage = async (
 
     await message.populate('senderId', 'name avatarUrl avatarOptions gender');
 
-    // Send email notification to recipient
-    try {
-      // Populate conversation with property and user details
-      await conversation.populate('propertyId', 'title images price city country address propertyType sellerId');
-      await conversation.populate('buyerId', 'name email');
-      await conversation.populate('sellerId', 'name email');
-
-      const sender = req.user as IUser;
-      const recipient = (isBuyer ? conversation.sellerId : conversation.buyerId) as any;
-      const property = conversation.propertyId as any;
-
-      // Only send email if recipient has an email
-      if (recipient && recipient.email) {
-        const messageText = text || (imageUrl ? '[Image message]' : '[Message]');
-        const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-
-        await sendNewMessageNotification({
-          recipientEmail: recipient.email as string,
-          recipientName: (recipient.name as string) || 'User',
-          senderName: sender.name || 'A user',
-          senderAvatarUrl: sender.avatarUrl,
-          messagePreview: messageText.substring(0, 150) + (messageText.length > 150 ? '...' : ''),
-          propertyTitle: property ? (property.title || `${property.address}, ${property.city}`) : '',
-          propertyAddress: property ? (property.address as string) : '',
-          propertyCity: property ? (property.city as string) : '',
-          propertyImageUrl: property ? (property.imageUrl || (property.images && property.images[0]?.url)) : undefined,
-          conversationUrl: `${frontendUrl}/inbox`,
-        });
-      }
-    } catch (emailError) {
-      apiLogger.error('Error sending email notification:', emailError);
-      // Don't fail the request if email fails
-    }
-
-    // Emit WebSocket event to conversation room for real-time delivery
-    const io = getSocketInstance();
-    if (io) {
-      const rawConversationId = String((conversation as any)._id);
-
-      // SECURITY: Only send safe message fields — exclude imagePublicId (internal storage key) and __v
-      const safeMessage = {
-        _id: message._id,
-        conversationId: message.conversationId,
-        senderId: message.senderId,
-        text: message.text,
-        encryptedMessage: message.encryptedMessage,
-        encryptedKeys: message.encryptedKeys,
-        iv: message.iv,
-        imageUrl: message.imageUrl,
-        isRead: message.isRead,
-        createdAt: message.createdAt,
-        updatedAt: message.updatedAt,
-      };
-
-      // Rooms are keyed by raw hex; emit encoded ID so frontend handlers can match
-      io.to(conversationRoom(rawConversationId)).emit('message-received', {
-        conversationId: encodeId(rawConversationId) || rawConversationId,
-        message: safeMessage,
-      });
-
-      apiLogger.info(`📨 Emitted message to conversation room: ${rawConversationId}`);
-    }
-
-    // Create in-app + push notification for the recipient (fire-and-forget)
-    try {
-      const sender = req.user as IUser;
-      const senderName = sender.name || 'Someone';
-      const messagePreview = text ? text.substring(0, 100) + (text.length > 100 ? '…' : '') : '[Image]';
-      const rawConvId = String((conversation as any)._id);
-
-      createNotificationWithPush({
-        userId: recipientObjectId,
-        type: 'new_message',
-        title: `New message from ${senderName}`,
-        message: messagePreview,
-        data: { conversationId: encodeId(rawConvId) || rawConvId },
-      }).catch((err: any) => {
-        apiLogger.error('In-app notification failed:', err);
-      });
-    } catch {
-      // Non-blocking — never fail the request over a notification error
-    }
+    const sender = req.user as IUser;
+    const delivery = {
+      conversationId: id,
+      buyerId: String(conversation.buyerId),
+      sellerId: String(conversation.sellerId),
+      recipientId: String(isBuyer ? conversation.sellerId : conversation.buyerId),
+      sender: { name: sender.name, avatarUrl: sender.avatarUrl },
+      message,
+    };
+    deliverLive(delivery);
+    tellRecipient(delivery);
 
     // Include security warnings if any (from server-side filtering)
     const response: any = { message };

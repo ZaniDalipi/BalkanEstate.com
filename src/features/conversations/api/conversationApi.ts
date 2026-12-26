@@ -4,24 +4,9 @@
 import { apiRequest, uploadRequest } from '@/src/shared/api';
 import type { Conversation, Message, Property } from '@/src/shared/types';
 import { transformBackendProperty } from '@/src/features/properties/api/propertyApi';
+import { messageFromServer } from './messageFromServer';
 
 // --- Transformers ---
-
-function transformBackendMessage(backendMsg: any): Message {
-  const sender = backendMsg.senderId || null;
-
-  return {
-    id: backendMsg.id || backendMsg._id,
-    senderId: sender ? (sender.id || sender._id || sender) : null,
-    text: backendMsg.text,
-    imageUrl: backendMsg.imageUrl,
-    encryptedMessage: backendMsg.encryptedMessage,
-    encryptedKeys: backendMsg.encryptedKeys,
-    iv: backendMsg.iv,
-    timestamp: new Date(backendMsg.createdAt).getTime(),
-    isRead: backendMsg.isRead,
-  };
-}
 
 function transformBackendConversation(backendConv: any): Conversation {
   const property = backendConv.propertyId || null;
@@ -56,7 +41,7 @@ function transformBackendConversation(backendConv: any): Conversation {
       : undefined,
     messages: [],
     lastMessage: backendConv.lastMessage
-      ? transformBackendMessage(backendConv.lastMessage)
+      ? messageFromServer(backendConv.lastMessage)
       : undefined,
     createdAt: new Date(backendConv.createdAt).getTime(),
     isRead: backendConv.buyerUnreadCount === 0 && backendConv.sellerUnreadCount === 0,
@@ -95,7 +80,7 @@ export const getConversation = async (
 
   return {
     conversation: transformBackendConversation(response.conversation),
-    messages: response.messages.map(transformBackendMessage),
+    messages: response.messages.map(messageFromServer),
   };
 };
 
@@ -139,7 +124,7 @@ export const sendMessage = async (
   );
 
   return {
-    message: transformBackendMessage(response.message),
+    message: messageFromServer(response.message),
     securityWarnings: response.securityWarnings,
   };
 };

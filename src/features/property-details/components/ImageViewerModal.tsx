@@ -5,7 +5,7 @@ import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from '@/constants';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { getGallerySources, warmGallery, VIEWER_SIZES } from '@/config/galleryImages';
 import { useAppContext } from '@/context/AppContext';
-import { createConversation, sendMessage, uploadMessageImage } from '../../../../services/apiService';
+import { useSendPhotoToChat } from '@/src/features/messaging/hooks/useSendPhotoToChat';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -47,7 +47,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     const [currentIndex, setCurrentIndex] = useState(startIndex);
     const [imageError, setImageError] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
-    const [isSendingToChat, setIsSendingToChat] = useState(false);
+    const { send: sendToChat, isSending: isSendingToChat } = useSendPhotoToChat(propertyId);
     const [showStyler, setShowStyler] = useState(false);
 
     // The AI Room Styler works on our own stored photos, and on external
@@ -194,45 +194,18 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     }, [buildAnnotatedCanvas]);
 
     const sendAnnotatedToChat = useCallback(async () => {
-        if (!propertyId || isSendingToChat) return;
-        const off = buildAnnotatedCanvas();
-        if (!off) return;
-        setIsSendingToChat(true);
+        if (isSendingToChat) return;
+        const drawnOn = buildAnnotatedCanvas();
+        if (!drawnOn) return;
         try {
-            off.toBlob(async (blob) => {
-                if (!blob) { setIsSendingToChat(false); return; }
-                try {
-                    let convId = state.conversations?.find((c: { property?: { id: string }; id: string }) => c.property?.id === propertyId)?.id;
-                    if (!convId) {
-                        const newConv = await createConversation(propertyId);
-                        convId = newConv.id;
-                        dispatch({ type: 'CREATE_CONVERSATION', payload: newConv });
-                    }
-                    const file = new File([blob], 'annotated-property.png', { type: 'image/png' });
-                    const imageUrl = await uploadMessageImage(convId, file);
-                    await sendMessage(convId, {
-                        id: `msg-${Date.now()}`,
-                        text: '',
-                        imageUrl,
-                        senderId: state.currentUser?.id || '',
-                        timestamp: Date.now(),
-                        isRead: false,
-                    } as Parameters<typeof sendMessage>[1]);
-                    dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: convId });
-                    navigate(paths.inbox());
-                    onClose();
-                } catch (err) {
-                    console.error('Failed to send annotated image:', err);
-                    dispatch({ type: 'SHOW_ALERT', payload: { type: 'error', title: t('property:imageViewer.annotate.sendError', 'Error'), message: t('property:imageViewer.annotate.sendFailed', 'Failed to send annotated image.') } });
-                    setIsSendingToChat(false);
-                }
-            }, 'image/png');
+            dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: await sendToChat(drawnOn) });
+            // The chat replaces this page. Closing the photo here as well would step back in history, away from the chat.
+            navigate(paths.inbox());
         } catch (err) {
-            console.error('Failed to export canvas:', err);
+            console.error('Failed to send annotated image:', err);
             dispatch({ type: 'SHOW_ALERT', payload: { type: 'error', title: t('property:imageViewer.annotate.sendError', 'Error'), message: t('property:imageViewer.annotate.sendFailed', 'Failed to send annotated image.') } });
-            setIsSendingToChat(false);
         }
-    }, [propertyId, isSendingToChat, buildAnnotatedCanvas, state, dispatch, onClose, t]);
+    }, [isSendingToChat, buildAnnotatedCanvas, sendToChat, dispatch, t]);
 
     // ── Zoom helpers ─────────────────────────────────────────────────────────
     const resetZoom = useCallback(() => { setZoom(1); setPanX(0); setPanY(0); }, []);

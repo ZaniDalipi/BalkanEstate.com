@@ -2,16 +2,18 @@ import type { TFunction } from 'i18next';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useRef, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Conversation, Message } from '@/types';
+import { Conversation } from '@/types';
 import { useAppContext } from '@/context/AppContext';
 import MessageInput from './MessageInput';
 import { formatPrice } from '@/utils/currency';
 import { ChevronLeftIcon, TrashIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
-import { getConversation, sendMessage as sendMessageAPI, uploadMessageImage, getSecurityWarning } from '@/services/apiService';
+import { getSecurityWarning } from '@/services/apiService';
 import { generatePropertySlug } from '@/utils/slug';
 import { socketService } from '@/services/socketService';
-import { notificationService } from '@/services/notificationService';
+import { useConversationMessages } from '../hooks/useConversationMessages';
+import { useTypingIndicator } from '../hooks/useTypingIndicator';
+import { isPending } from '../utils/thread';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { shouldOpenInNewTab } from '@/shared/utils/pwa';
@@ -48,21 +50,19 @@ const MessageImage: React.FC<{imageUrl: string; t: TFunction}> = ({imageUrl, t})
 
 const ConversationView: React.FC<ConversationViewProps> = ({ conversation, onBack }) => {
     const { t } = useTranslation(['messages']);
-    const { state, dispatch, deleteConversation } = useAppContext();
+    const { state, deleteConversation } = useAppContext();
     const { confirm } = useConfirmation();
     const { error } = useNotification();
     // Resolve property FIRST — must be declared before any hooks that depend on it
     const property = conversation.property || state.properties.find(p => p.id === conversation.propertyId);
     const resolvedImageUrl = property?.imageUrl || property?.images?.[0]?.url;
     const [imageError, setImageError] = useState(!resolvedImageUrl);
-    const [messages, setMessages] = useState<Message[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
     const [securityWarning, setSecurityWarning] = useState<string | null>(null);
     const [showSecurityAlert, setShowSecurityAlert] = useState(false);
-    const [isTyping, setIsTyping] = useState(false);
-    const [typingTimeout, setTypingTimeout] = useState<NodeJS.Timeout | null>(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const currentUserId = state.currentUser?.id;
+    const { messages, isLoading, send } = useConversationMessages(conversation.id);
+    const isTyping = useTypingIndicator(conversation.id, currentUserId);
     // For direct agent conversations (no property), derive display info from participants
     const isDirectConversation = !property;
     const isBuyer = String(conversation.buyerId) === String(currentUserId);
@@ -75,148 +75,24 @@ const ConversationView: React.FC<ConversationViewProps> = ({ conversation, onBac
     useEffect(scrollToBottom, [messages]);
 
     useEffect(() => {
-        const loadMessages = async () => {
-            try {
-                const data = await getConversation(conversation.id);
-                setMessages(data.messages);
-            } catch (err) {
-                // Error removed
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-        loadMessages();
         getSecurityWarning().then(setSecurityWarning).catch(() => {});
-        socketService.joinConversation(conversation.id);
+    }, []);
 
-        const unsubscribeMessage = socketService.onMessage(conversation.id, (message: Message) => {
-            // Properly extract sender ID from message (handle both string and populated object)
-            const messageSenderId = typeof message.senderId === 'object' && message.senderId !== null
-                ? (message.senderId as any)._id || (message.senderId as any).id
-                : message.senderId;
-
-            // Skip messages from self - sender already gets message from API response
-            // This prevents duplicates when backend broadcasts to all users in room
-            if (String(messageSenderId) === String(currentUserId)) {
-                return;
-            }
-
-            setMessages(prev => {
-                if (prev.some(m => m.id === message.id)) return prev;
-
-                playNotificationSound();
-                // Only show browser notification when the user is not actively viewing this conversation
-                if (document.hidden && Notification.permission === 'granted') {
-                    const isCurrentUserBuyer = String(conversation.buyer?.id || conversation.buyerId) === String(currentUserId);
-                    const otherPerson = isCurrentUserBuyer
-                        ? (conversation.seller || property?.seller)
-                        : (conversation.buyer || { name: 'User' });
-                    const senderName = otherPerson?.name || 'Someone';
-                    notificationService.showNotification(`New message from ${senderName}`, {
-                        body: message.text || '[Image]',
-                        tag: `msg-${conversation.id}`,
-                        requireInteraction: false,
-                    });
-                }
-
-                dispatch({ type: 'ADD_MESSAGE', payload: { conversationId: conversation.id, message } });
-                return [...prev, message];
-            });
-        });
-
-        const unsubscribeTyping = socketService.onTyping(conversation.id, (data) => {
-            if (data.userId !== currentUserId) {
-                setIsTyping(data.isTyping);
-                if (data.isTyping) {
-                    const timeout = setTimeout(() => setIsTyping(false), 3000);
-                    setTypingTimeout(timeout);
-                } else if (typingTimeout) {
-                    clearTimeout(typingTimeout);
-                    setTypingTimeout(null);
-                }
-            }
-        });
-
-        return () => {
-            socketService.leaveConversation(conversation.id);
-            unsubscribeMessage();
-            unsubscribeTyping();
-            if (typingTimeout) clearTimeout(typingTimeout);
-        };
-    }, [conversation.id, currentUserId]);
-
-    const playNotificationSound = () => {
-        try {
-            const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
-            const master = ctx.createGain();
-            master.gain.setValueAtTime(0.18, ctx.currentTime);
-            master.connect(ctx.destination);
-
-            const playTone = (freq: number, startTime: number, duration: number) => {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, startTime);
-                gain.gain.setValueAtTime(0, startTime);
-                gain.gain.linearRampToValueAtTime(1, startTime + 0.01);
-                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-                osc.connect(gain);
-                gain.connect(master);
-                osc.start(startTime);
-                osc.stop(startTime + duration);
-            };
-
-            // Two-tone soft chime: C6 → E6
-            playTone(1046.5, ctx.currentTime, 0.35);
-            playTone(1318.5, ctx.currentTime + 0.12, 0.45);
-            setTimeout(() => ctx.close(), 700);
-        } catch {
-            // Silently ignore audio errors
+    /** Answers whether it was sent, so what was written can be put back when it was not. */
+    const handleSendMessage = async (text: string, imageFile?: File): Promise<boolean> => {
+        const result = await send(text, imageFile);
+        if (result.ok === false) {
+            void error(
+                t('inbox.errorTitle', 'Error'),
+                result.reason === 'photo' ? t('inbox.failedToUploadImage') : t('inbox.failedToSendMessage'),
+            );
+            return false;
         }
-    };
-
-    const handleSendMessage = async (text: string, imageFile?: File) => {
-        let imageUrl: string | undefined;
-
-        if (imageFile) {
-            try {
-                imageUrl = await uploadMessageImage(conversation.id, imageFile);
-            } catch (err) {
-                // Error removed
-                await error(t('inbox.errorTitle', 'Error'), t('inbox.failedToUploadImage'));
-                throw err;
-            }
+        if (result.redacted) {
+            setShowSecurityAlert(true);
+            setTimeout(() => setShowSecurityAlert(false), 5000);
         }
-
-        const messageData: Message = {
-            id: `temp-${Date.now()}`,
-            senderId: currentUserId || 'user',
-            text: text || '',
-            imageUrl,
-            timestamp: Date.now(),
-            isRead: false,
-        };
-
-        try {
-            const result = await sendMessageAPI(conversation.id, messageData);
-
-            setMessages(prev => {
-                if (prev.some(m => m.id === result.message.id)) return prev;
-                return [...prev, result.message];
-            });
-
-            dispatch({ type: 'ADD_MESSAGE', payload: { conversationId: conversation.id, message: result.message } });
-
-            if (result.securityWarnings && result.securityWarnings.length > 0) {
-                setShowSecurityAlert(true);
-                setTimeout(() => setShowSecurityAlert(false), 5000);
-            }
-        } catch (err) {
-            // Error removed
-            await error(t('inbox.errorTitle', 'Error'), t('inbox.failedToSendMessage'));
-            throw err;
-        }
+        return true;
     };
 
     const handleDelete = async () => {
@@ -406,7 +282,10 @@ const ConversationView: React.FC<ConversationViewProps> = ({ conversation, onBac
                                             />
                                         </div>
                                     )}
-                                    <div className={`max-w-[75%] sm:max-w-md p-2.5 sm:p-3 rounded-2xl shadow-sm ${isCurrentUserMessage
+                                    {isPending(msg) && (
+                                        <span role="status" className="text-[11px] text-neutral-500">{t('inbox.sending', 'Sending…')}</span>
+                                    )}
+                                    <div className={`${isPending(msg) ? 'opacity-60 ' : ''}max-w-[75%] sm:max-w-md p-2.5 sm:p-3 rounded-2xl shadow-sm ${isCurrentUserMessage
                                         ? 'bg-primary text-white rounded-br-lg'
                                         : 'bg-neutral-100 text-neutral-800 rounded-bl-lg'
                                     }`}>
