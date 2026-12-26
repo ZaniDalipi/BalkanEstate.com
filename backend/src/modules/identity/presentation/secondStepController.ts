@@ -8,14 +8,14 @@ import { clearRefreshTokenCookie, setRefreshTokenCookie } from '../../../utils/c
 import { finishEnrolment, passSecondStep, removeSecondFactor, renewRecoveryCodes, secondFactorStatus, startEnrolment } from '../application/secondFactor';
 import { accountOfTicket } from '../application/secondStepTicket';
 import { deviceOf, startSession } from '../application/sessions';
-import { addToSignInHistory } from '../application/signInHistory';
+import { recordSignIn } from '../application/signInHistory';
 import { mayResetSecondStep } from '../domain/secondStepPolicy';
 import { adminAccountOf } from './adminAccount';
 import { signedInUser } from './signedInUser';
 
 const signIn = async (user: IUser, req: Request, res: Response) => {
-  addToSignInHistory(user, req);
   const tokens = await startSession(user, deviceOf(req), { secondStep: true });
+  await recordSignIn(user, req);
   setRefreshTokenCookie(res, tokens.refreshToken);
   activityLogger.logLogin(String(user._id), user.email, req);
   return { accessToken: tokens.accessToken, user: signedInUser(user) };

@@ -13,7 +13,7 @@ import {
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../services/mediaService';
 import { validatePassword, passwordContainsUserInfo } from '../utils/passwordValidator';
 import { sendVerificationEmail } from '../services/emailVerificationService';
-import { addToSignInHistory, allowNewAccount, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
+import { allowNewAccount, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, recordSignIn, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
 import { agencyPlanRuns, currentSubscriptionOf, planAccess } from '../modules/billing';
 import { forgetMember } from '../modules/agencyAccess';
@@ -357,8 +357,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         return;
       }
 
-      addToSignInHistory(user, req, 'Invalid password');
-      await user.save();
+      await recordSignIn(user, req, 'Invalid password');
 
       // Log failed login attempt
       activityLogger.logLoginFailed(user.email, 'Invalid password', req);
@@ -393,8 +392,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
     activityLogger.logLogin(String(user._id), user.email, req);
-    addToSignInHistory(user, req);
-    await user.save();
+    await recordSignIn(user, req);
 
     res.json({
       accessToken: session.accessToken,
