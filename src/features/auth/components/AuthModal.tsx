@@ -16,6 +16,7 @@ import { fullPhoneNumber, validatePhone } from '../utils/signupPhone';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useWait } from '../waiting/useWait';
 import { isPasswordTooLong } from '@/src/shared/utils/validation';
+import PasswordTooLongNotice from './PasswordTooLongNotice';
 import WaitNotice from '../waiting/WaitNotice';
 import { exceededPhoneLimit } from '@/constants/phoneLengths';
 
@@ -397,6 +398,8 @@ const AuthPage: React.FC = () => {
         }
     };
 
+    const newPasswordTooLong = state.authModalView === 'signup' && isPasswordTooLong(password);
+
     // --- Social Login Handlers ---
     const handleSocialLoginClick = (provider: SocialProvider) => {
         setIsLoading(true); // Disable buttons on main modal
@@ -677,7 +680,9 @@ const AuthPage: React.FC = () => {
                                             }
                                         })}
                                         onBlur={() => handleBlur('password')}
-                                        className={`${glassInputClasses(!!fieldErrors.password && touched.password)} pr-12`}
+                                        aria-invalid={newPasswordTooLong || undefined}
+                                        aria-describedby={newPasswordTooLong ? 'password-too-long' : undefined}
+                                        className={`${glassInputClasses(newPasswordTooLong || (!!fieldErrors.password && touched.password))} pr-12`}
                                         placeholder={t('auth:login.password')}
                                         autoComplete={state.authModalView === 'signup' ? 'new-password' : 'current-password'}
                                     />
@@ -694,10 +699,10 @@ const AuthPage: React.FC = () => {
                                         )}
                                     </button>
                                 </div>
-                                <ValidationError
-                                    message={fieldErrors.password}
-                                    show={!!touched.password && !!fieldErrors.password && state.authModalView === 'login'}
-                                />
+                                {state.authModalView === 'login' && (
+                                    <ValidationError message={fieldErrors.password} show={!!touched.password && !!fieldErrors.password} />
+                                )}
+                                {newPasswordTooLong && <PasswordTooLongNotice id="password-too-long" password={password} />}
                                 {state.authModalView === 'signup' && password && (
                                     <PasswordRequirementsIndicator requirements={passwordRequirements} />
                                 )}
