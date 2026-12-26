@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
 import ConversationList from './ConversationList';
 import ConversationView from './ConversationView';
+import { useOpenChat } from '../hooks/useOpenChat';
 import { SoftIcon } from '@/src/shared/illustrations';
 import PropertyCard from '@/src/features/property-details/components/PropertyCard';
 import { SEO } from '@/src/components/seo';
@@ -14,13 +15,11 @@ const InboxPage: React.FC = () => {
 
     // Responsive breakpoint detection
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-    const [isTablet, setIsTablet] = useState(window.innerWidth >= 768 && window.innerWidth < 1024);
 
     useEffect(() => {
         const checkScreenSize = () => {
             const width = window.innerWidth;
             setIsMobile(width < 768);
-            setIsTablet(width >= 768 && width < 1024);
         };
         window.addEventListener('resize', checkScreenSize);
         return () => window.removeEventListener('resize', checkScreenSize);
@@ -33,28 +32,7 @@ const InboxPage: React.FC = () => {
         }
     }, [isAuthenticated, conversations.length, properties.length, isLoadingProperties, fetchProperties]);
 
-    const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
-
-    // Use activeConversationId from global state if available (highest priority)
-    useEffect(() => {
-        if (activeConversationId) {
-            const conversation = conversations.find(c => c.id === activeConversationId);
-            if (conversation) {
-                setSelectedConversationId(activeConversationId);
-                setTimeout(() => {
-                    dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: null });
-                }, 100);
-            }
-        }
-    }, [activeConversationId, conversations, dispatch]);
-
-    // Auto-select first conversation on desktop when no conversation is selected
-    useEffect(() => {
-        if (!isMobile && !selectedConversationId && conversations.length > 0 && !activeConversationId) {
-            setSelectedConversationId(conversations[0].id);
-        }
-    }, [isMobile, selectedConversationId, conversations, activeConversationId]);
-
+    const { openId: selectedConversationId, open, close } = useOpenChat(isMobile);
     const selectedConversation = conversations.find(c => c.id === selectedConversationId) || null;
     const featuredProperties = properties.slice(0, 3);
 
@@ -138,7 +116,7 @@ const InboxPage: React.FC = () => {
                     <ConversationList
                         conversations={conversations}
                         selectedConversationId={selectedConversationId}
-                        onSelectConversation={setSelectedConversationId}
+                        onSelectConversation={open}
                     />
                 </div>
 
@@ -150,7 +128,7 @@ const InboxPage: React.FC = () => {
                     {selectedConversation ? (
                         <ConversationView
                             conversation={selectedConversation}
-                            onBack={() => isMobile && setSelectedConversationId(null)}
+                            onBack={close}
                         />
                     ) : activeConversationId ? (
                         <div className="h-full flex items-center justify-center text-center p-4">
