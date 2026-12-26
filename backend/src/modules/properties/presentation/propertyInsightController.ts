@@ -4,6 +4,7 @@ import PriceHistory from '../infrastructure/models/PriceHistory';
 import { getSeasonalAirQuality, AirQualityUnavailableError, getSurroundingsWithin, SurroundingsUnavailableError } from '../../geo';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
+import { encodeId } from '../../../shared/utils/idObfuscation';
 import { AREA_RADII_KM, MIN_NEIGHBOURS, MAX_NEIGHBOURS, boundingBox, distanceMeters, basisFor, fallbackTypesFor, normalizePrice, valueOf, toNeighbour, buildTrend, buildStats, pricePerSqm, type AreaListing } from '../domain/areaPricesService';
 import { buildZoneDynamics } from '../domain/zoneDynamicsService';
 import { hasUsableLocation } from '../../../shared/utils/coordinates';
@@ -244,7 +245,8 @@ export const getAreaPrices = async (
       propertyType: subject.propertyType,
       sameTypeOnly,
       subject: {
-        id: String(subject._id),
+        // Public ids, like every other listing response (the page links with them).
+        id: encodeId(String(subject._id)),
         price: subjectPrice,
         sqft: subject.sqft,
         pricePerSqm: pricePerSqm(subjectPrice, subject.sqft),
@@ -253,7 +255,7 @@ export const getAreaPrices = async (
       stats: buildStats(neighbours, subjectValue),
       trend: buildTrend(listings, basis),
       dynamics: buildZoneDynamics(neighbours),
-      neighbours: neighbours.slice(0, MAX_NEIGHBOURS),
+      neighbours: neighbours.slice(0, MAX_NEIGHBOURS).map((n) => ({ ...n, id: encodeId(n.id) })),
     });
   } catch (error: unknown) {
     propertyLogger.error('Get area prices error:', error);

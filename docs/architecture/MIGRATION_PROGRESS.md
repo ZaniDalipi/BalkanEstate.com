@@ -339,8 +339,9 @@ lists), and the docs commit after them. No runtime change.
   Backend unchanged, so jest and E2E were not re-run.
 - **Tried on the seeded local backend** (dev server, 12 public pages and a listing page): one finding.
   `GET /api/properties/:id/area-prices` sends the nearby listings' raw database ids (`neighbours[].id`,
-  24 hex characters) where every other endpoint sends the 16-character public id. Pages still work (the listing
-  page accepts both). Recorded, not changed here.
+  24 hex characters) where every other endpoint sends the 16-character public id. Pages still worked (the listing
+  page accepts both). **Fixed after batch 3:** `subject.id` and `neighbours[].id` are public ids now (intended API
+  change; `area-prices.test.ts` asserts it); the check is silent on the listing page.
 
 ## Phase 3 — current state
 

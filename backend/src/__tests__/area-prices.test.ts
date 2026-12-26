@@ -7,6 +7,8 @@
 import mongoose from 'mongoose';
 import Property from '../modules/properties/infrastructure/models/Property';
 import { getAreaPrices } from '../modules/properties/presentation/propertyInsightController';
+import { encodeId } from '../shared/utils/idObfuscation';
+import { PUBLIC_ID_PATTERN } from '../contracts/ids';
 
 const sellerId = new mongoose.Types.ObjectId();
 const subjectId = new mongoose.Types.ObjectId();
@@ -66,7 +68,12 @@ describe('getAreaPrices', () => {
     expect(body.radiusKm).toBe(1);
     expect(body.sameTypeOnly).toBe(true);
     expect(body.neighbours).toHaveLength(8);
-    expect(body.neighbours.map((x: any) => x.id)).not.toContain(String(subjectId));
+    const ids = body.neighbours.map((x: any) => x.id);
+    expect(ids).not.toContain(String(subjectId));
+    expect(ids).not.toContain(encodeId(String(subjectId)));
+    // Public ids, like the rest of the API.
+    expect(ids.every((id: string) => PUBLIC_ID_PATTERN.test(id))).toBe(true);
+    expect(body.subject.id).toBe(encodeId(String(subjectId)));
     // Nearest first: the sold home 55 m away
     expect(body.neighbours[0]).toMatchObject({ status: 'sold', price: 140_000, pricePerSqm: 1400, value: 1400, closedPrice: 140_000 });
     expect(body.neighbours[0].closedAt).toBeDefined();
