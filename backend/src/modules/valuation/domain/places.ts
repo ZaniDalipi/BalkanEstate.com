@@ -122,13 +122,16 @@ export function cityKey(name: string | undefined | null, country: CountryCode | 
   return resolveCity(name, country)?.id ?? `${country.toLowerCase()}-${foldPlaceName(name).replace(/ /g, '-')}`;
 }
 
+/** The listed cities a name can mean, in any spelling and any country. */
+export function citiesNamed(name: string): CityRecord[] {
+  const key = foldPlaceName(name);
+  return key ? CITIES.filter((city) => city.names.some((spelling) => foldPlaceName(spelling) === key)) : [];
+}
+
 /** Every spelling of the country or city a text names, in all our alphabets; none for other text. */
 export function placeSpellings(text: string): string[] {
-  const key = foldPlaceName(text);
-  if (!key) return [];
-  const country = countryIndex.get(key);
-  const cities = CITIES.filter((city) => city.names.some((name) => foldPlaceName(name) === key));
-  return [...(country ? COUNTRY_NAMES[country] : []), ...cities.flatMap((city) => city.names)];
+  const country = countryIndex.get(foldPlaceName(text));
+  return [...(country ? COUNTRY_NAMES[country] : []), ...citiesNamed(text).flatMap((city) => city.names)];
 }
 
 export function haversineMetres(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {

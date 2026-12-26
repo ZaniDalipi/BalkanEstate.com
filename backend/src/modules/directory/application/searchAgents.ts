@@ -5,10 +5,12 @@ import Agent from '../../../models/Agent';
 import User from '../../../models/User';
 import { pagingOf } from '../../../utils/paging';
 import { placeSpellings } from '../../valuation';
-import { agentConditions, agentSort, searchedFields } from '../domain/agentConditions';
+import { agentConditions, agentSort, searchedFields, searchesPlaces } from '../domain/agentConditions';
 import { placeOf, ringFor, type Place } from '../domain/nearness';
 import { textPattern } from '../domain/textPattern';
 import { agentDistances } from './agentsNear';
+import { agentPlaces } from './directoryPlaces';
+import { placeConditions } from './placeConditions';
 
 /** Alphabetical as people read it: "Žana" next to "Zana", whatever the case. */
 const READING_ORDER = { locale: 'en', strength: 1 } as const;
@@ -48,9 +50,14 @@ async function nearestFirst(place: Place, conditions: Condition[]) {
 
 export async function searchAgents(query: Record<string, unknown>) {
   const { page, limit, skip } = pagingOf(query, 50);
-  const pattern = textPattern(query.search, placeSpellings);
+  // `city` and `country` are taken by "agents near here", which also lists those around the place.
+  const inPlace = await placeConditions(
+    { country: query.inCountry, city: query.inCity, text: searchesPlaces(query.in) ? query.search : undefined },
+    agentPlaces,
+  );
+  const pattern = inPlace.textIsPlace ? null : textPattern(query.search, placeSpellings);
   const text = pattern ? [await textCondition(pattern, searchedFields(query.in))] : [];
-  const conditions: Condition[] = [...agentConditions(query), ...text];
+  const conditions: Condition[] = [...agentConditions(query), ...inPlace.conditions, ...text];
   const place = placeOf(query);
   const near = place && (await nearestFirst(place, conditions));
   const answer = near && { near: { radiusKm: near.radiusKm } };

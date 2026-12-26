@@ -10,6 +10,8 @@ import Property from '../../../models/Property';
 import { placeSpellings } from '../../valuation';
 import { compareAgencies, isAgencySort, type AgencyRow } from '../domain/agencyOrder';
 import { textPattern } from '../domain/textPattern';
+import { agencyPlaces } from './directoryPlaces';
+import { placeConditions } from './placeConditions';
 
 const SEARCHED = ['name', 'city', 'country', 'address', 'description', 'specialties', 'specializations', 'type'];
 
@@ -20,6 +22,12 @@ export const ranksAgencies = (sort: unknown): boolean => isAgencySort(sort);
 export function agencyText(raw: unknown): FilterQuery<IAgency> {
   const pattern = textPattern(raw, placeSpellings);
   return pattern ? { $or: SEARCHED.map((field) => ({ [field]: pattern })) } : {};
+}
+
+/** The directory's place and text: a text that names a place finds the agencies there, nobody who only mentions it. */
+export async function agencyFilter(query: Record<string, unknown>): Promise<FilterQuery<IAgency>> {
+  const { conditions, textIsPlace } = await placeConditions({ country: query.country, city: query.city, text: query.search }, agencyPlaces);
+  return { $and: [...conditions, textIsPlace ? {} : agencyText(query.search)] };
 }
 
 export async function searchAgencies(sort: unknown, filter: FilterQuery<IAgency>, skip: number, limit: number) {

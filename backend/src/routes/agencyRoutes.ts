@@ -29,12 +29,14 @@ import {
   recomputeAgencyScores,
 } from '../controllers/agencyController';
 import { protect, optionalAuth } from '../middleware/auth';
+import { getAgencyPlaces } from '../modules/directory';
 
 const router = express.Router();
 
 
 // Public routes
 router.get('/', getAgencies);
+router.get('/places', getAgencyPlaces);
 router.get('/featured/rotation', getFeaturedAgencies);
 
 // Protected routes
