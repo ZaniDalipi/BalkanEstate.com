@@ -155,6 +155,30 @@ describe('parseSearchQuery', () => {
     expect(parseSearchQuery('apartment under 80 sqm').intent.maxSqft).toBe(80);
   });
 
+  it.each([
+    ['house under 80 sqm', { maxSqft: 80 }],
+    ['apartment under 100 m2', { maxSqft: 100 }],
+    ['apartment up to 100 m²', { maxSqft: 100 }],
+    ['over 100 m2', { minSqft: 100 }],
+    ['at least 82.5 sq m', { minSqft: 82.5 }],
+    ['land from 1 200 square meters', { minSqft: 1200 }],
+    ['50-80 m2', { minSqft: 50, maxSqft: 80 }],
+    ['from 50 m2 to 80 m2', { minSqft: 50, maxSqft: 80 }],
+    ['between 1000 and 2000 sqm', { minSqft: 1000, maxSqft: 2000 }],
+  ])('never reads the size in "%s" as a price', (query, sizes) => {
+    const { intent, text } = parseSearchQuery(query);
+    const { minSqft, maxSqft, minPrice, maxPrice } = intent;
+    expect({ minSqft, maxSqft, minPrice, maxPrice }).toEqual({ minSqft: undefined, maxSqft: undefined, minPrice: undefined, maxPrice: undefined, ...sizes });
+    expect(text).toBe('');
+  });
+
+  it('reads a size and a price side by side', () => {
+    expect(parseSearchQuery('over 100 m2 under 200k in Tirana')).toMatchObject({ intent: { minSqft: 100, maxPrice: 200_000 }, terms: ['tirana'] });
+    expect(parseSearchQuery('under 250 000 80 m2').intent).toEqual({ maxPrice: 250_000, minSqft: 80 });
+    expect(parseSearchQuery('100k-200k 50-80 m²').intent).toEqual({ minPrice: 100_000, maxPrice: 200_000, minSqft: 50, maxSqft: 80 });
+    expect(parseSearchQuery('under 1.5m').intent).toEqual({ maxPrice: 1_500_000 });
+  });
+
   it('reads rent and sale', () => {
     expect(parseSearchQuery('apartments for rent in Tirana').intent.listingType).toBe('rent');
     expect(parseSearchQuery('houses for sale in Split').intent.listingType).toBe('sale');

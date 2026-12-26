@@ -16,6 +16,7 @@
  * plain-text path is never made worse by a failed parse.
  */
 
+import { AT_LEAST, AT_MOST, readSizes } from './sizes';
 import { foldText, tokenizeQuery } from './text';
 
 export type ParsedListingType = 'sale' | 'rent';
@@ -117,6 +118,9 @@ const readAmount = (digits: string, suffix?: string): number => {
   return value < 10_000 ? Math.round(value * 1_000) : Math.round(value);
 };
 
+/** The amount after "under" or "over": "300k", "€1.2m", "250 000 eur". */
+const LIMIT = String.raw`\s*[€$]?\s*(\d[\d\s.,]*)\s*([km])?(?:\s*(?:eur|euros?|€))?`;
+
 /** Everything the parser recognised, so it can be cut out of the free text. */
 interface Consumed {
   start: number;
@@ -134,12 +138,12 @@ export const parseSearchQuery = (raw: string): ParsedQuery => {
     consumed.push({ start: match.index, end: match.index + match[0].length });
   };
 
-  const scan = (pattern: RegExp, onMatch: (match: RegExpExecArray) => boolean): void => {
+  const scan = (pattern: RegExp, onMatch: (match: RegExpExecArray) => boolean, text = raw): void => {
     const scoped = new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`);
-    let match = scoped.exec(raw);
+    let match = scoped.exec(text);
     while (match) {
       if (onMatch(match)) take(match);
-      match = scoped.exec(raw);
+      match = scoped.exec(text);
     }
   };
 
@@ -158,6 +162,14 @@ export const parseSearchQuery = (raw: string): ParsedQuery => {
     return true;
   });
 
+  // ── Size ────────────────────────────────────────────────────────────────
+  const sizes = readSizes(raw);
+  if (sizes.min !== undefined) intent.minSqft = sizes.min;
+  if (sizes.max !== undefined) intent.maxSqft = sizes.max;
+  consumed.push(...sizes.spans);
+  // A size is never a price. Blanked, not cut, so offsets still point into `raw`.
+  const priced = sizes.spans.reduce((text, { start, end }) => text.slice(0, start) + ' '.repeat(end - start) + text.slice(end), raw);
+
   // ── Prices ──────────────────────────────────────────────────────────────
   // A range first: "100k-200k", "between 100k and 200k".
   scan(
@@ -171,44 +183,35 @@ export const parseSearchQuery = (raw: string): ParsedQuery => {
       intent.minPrice = min;
       intent.maxPrice = max;
       return true;
-    }
+    },
+    priced
   );
 
   if (intent.maxPrice === undefined) {
     scan(
-      /(?:under|below|less\s+than|up\s+to|max(?:imum)?|cheaper\s+than|deri)\s*[€$]?\s*(\d[\d\s.,]*)\s*([km])?(?:\s*(?:eur|euros?|€))?/gi,
+      new RegExp(AT_MOST + LIMIT, 'gi'),
       (match) => {
         const value = readAmount(match[1], match[2]);
         if (!Number.isFinite(value)) return false;
         intent.maxPrice = value;
         return true;
-      }
+      },
+      priced
     );
   }
 
   if (intent.minPrice === undefined) {
     scan(
-      /(?:over|above|more\s+than|from|at\s+least|min(?:imum)?|starting\s+at)\s*[€$]?\s*(\d[\d\s.,]*)\s*([km])?(?:\s*(?:eur|euros?|€))?/gi,
+      new RegExp(AT_LEAST + LIMIT, 'gi'),
       (match) => {
         const value = readAmount(match[1], match[2]);
         if (!Number.isFinite(value)) return false;
         intent.minPrice = value;
         return true;
-      }
+      },
+      priced
     );
   }
-
-  // ── Size ────────────────────────────────────────────────────────────────
-  scan(/(\d[\d\s.,]*)\s*(?:m2|m²|sqm|sq\.?\s?m|square\s+met(?:er|re)s?)\b/gi, (match) => {
-    const value = Number(match[1].replace(/[\s.,]/g, ''));
-    if (!Number.isFinite(value) || value <= 0) return false;
-    // "over 100 m2" / "100 m2" both read as a floor: people search for at
-    // least this much space far more often than at most.
-    const preceding = raw.slice(Math.max(0, (match.index ?? 0) - 12), match.index ?? 0).toLowerCase();
-    if (/(?:under|below|less\s+than|up\s+to|max)\s*$/.test(preceding)) intent.maxSqft = value;
-    else intent.minSqft = value;
-    return true;
-  });
 
   // ── Rooms ───────────────────────────────────────────────────────────────
   scan(/(\d+|one|two|three|four|five|six|seven|eight)[\s-]*(?:bed(?:room)?s?|br|dhoma|sobe?)\b/gi, (match) => {
