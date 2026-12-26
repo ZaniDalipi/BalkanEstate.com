@@ -6,6 +6,7 @@ import { getPromoTemplate, BRAND_COLORS } from '../templates/emailTemplates';
 import { emailLogger } from '../utils/logger';
 import { companyNameHtml } from '../utils/companyNameHtml';
 import { makeEmailReadable } from '../utils/emailReadability';
+import { MailQueue } from './mailQueue';
 import { getActiveEmailConfig, renderEmailWithSiteSettings, buildCouponCodesHtml, getSiteSettingsForEmail } from '../utils/emailTemplateRenderer';
 
 // =============================================================================
@@ -256,8 +257,8 @@ const DEFAULT_EMAIL_ADDRESSES: Record<EmailCategory, string> = {
   inquiries: 'BalkanEstateAI <inquiries@balkanestateai.com>',
 };
 
-// Minimum gap between consecutive email sends (ms). Default 5 minutes.
-const EMAIL_SEND_INTERVAL_MS = parseInt(process.env.EMAIL_SEND_INTERVAL_MS ?? '300000', 10);
+// Pause between alerts that wait in a row (ms). Default 5 minutes.
+const ALERT_PAUSE_MS = parseInt(process.env.EMAIL_SEND_INTERVAL_MS ?? '300000', 10);
 
 class EmailService {
   private transporter: Transporter | null = null;
@@ -265,11 +266,8 @@ class EmailService {
   private provider: EmailProvider = 'none';
   private fromEmails: Record<EmailCategory, string>;
 
-  // Simple in-memory send queue to avoid hitting provider rate limits
-  private sendQueue: Array<{ config: EmailConfig; resolve: () => void; reject: (err: unknown) => void }> = [];
-  private queueRunning = false;
-  private lastSentAt = 0; // timestamp of last successful/attempted send
-  private readonly MIN_SEND_GAP_MS = 1000; // 1 s between sends — safely under Resend's 2 req/s limit
+  /** 1 s between emails stays safely under Resend's limit of 2 a second. */
+  private readonly queue = new MailQueue(1000, ALERT_PAUSE_MS);
 
   constructor() {
     // Initialize from addresses (can be overridden via env vars)
@@ -295,6 +293,10 @@ class EmailService {
         host: process.env.SMTP_HOST || 'smtp.gmail.com',
         port: parseInt(process.env.SMTP_PORT || '587'),
         secure: process.env.SMTP_SECURE === 'true',
+        // The defaults are minutes: one mail server that does not answer would hold up every email
+        connectionTimeout: 15_000,
+        greetingTimeout: 15_000,
+        socketTimeout: 30_000,
         auth: {
           user: process.env.SMTP_USER,
           pass: process.env.SMTP_PASS,
@@ -341,41 +343,6 @@ class EmailService {
   }
 
   /**
-   * Background queue processor — sends one email at a time with a
-   * EMAIL_SEND_INTERVAL_MS gap (default 5 min) to stay under provider rate limits.
-   */
-  private async processQueue(): Promise<void> {
-    if (this.queueRunning) return;
-    this.queueRunning = true;
-    while (this.sendQueue.length > 0) {
-      // Always enforce minimum gap since last send (even when queue had only one item)
-      const sinceLastSend = Date.now() - this.lastSentAt;
-      const minWait = Math.max(0, this.MIN_SEND_GAP_MS - sinceLastSend);
-      if (minWait > 0) {
-        await new Promise(r => setTimeout(r, minWait));
-      }
-
-      const item = this.sendQueue.shift()!;
-      this.lastSentAt = Date.now();
-      try {
-        await this.dispatchEmail(item.config);
-        item.resolve();
-      } catch (err) {
-        item.reject(err);
-      }
-
-      // Extra breathing room between batched items (e.g. bulk campaigns)
-      if (this.sendQueue.length > 0) {
-        await new Promise(r => setTimeout(r, EMAIL_SEND_INTERVAL_MS));
-      }
-    }
-    this.queueRunning = false;
-  }
-
-  /**
-   * Enqueue an email. Returns a promise that resolves once the email is sent.
-   */
-  /**
    * Whether an email provider (Resend or SMTP) is configured.
    * When false, emails are logged but never actually delivered.
    */
@@ -383,11 +350,9 @@ class EmailService {
     return this.provider !== 'none';
   }
 
+  /** Resolves once the email was handed to the provider. Never make a person wait for this. */
   async sendEmail(config: EmailConfig): Promise<void> {
-    return new Promise((resolve, reject) => {
-      this.sendQueue.push({ config, resolve, reject });
-      this.processQueue().catch(err => emailLogger.error('Queue processor error:', err));
-    });
+    return this.queue.add(() => this.dispatchEmail(config), config.category === 'alerts' ? 'alerts' : 'direct');
   }
 
   /**

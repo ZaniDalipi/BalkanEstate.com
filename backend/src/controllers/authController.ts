@@ -256,12 +256,8 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       }
     }
 
-    // Send email verification (non-blocking)
-    try {
-      await sendVerificationEmail(user);
-    } catch (emailError) {
-      // Don't block signup if email fails
-    }
+    // The account exists already, so a failure here must not refuse the sign-up: the link can be sent again
+    await sendVerificationEmail(user).catch((error: unknown) => authLogger.error('Preparing a verification mail failed:', error));
 
     // Generate token pair
     const tokens = await startSession(user, deviceOf(req));
