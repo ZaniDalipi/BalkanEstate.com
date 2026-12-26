@@ -8,6 +8,8 @@
  */
 import EmailConfig, { IEmailConfig } from '../models/EmailConfig';
 import SiteSettings, { ISiteSettings } from '../models/SiteSettings';
+import { companyNameHtml } from './companyNameHtml';
+import { makeEmailReadable } from './emailReadability';
 
 // Cache site settings for 5 minutes to avoid DB calls on every email
 let _cachedSettings: ISiteSettings | null = null;
@@ -47,7 +49,7 @@ export async function getSiteSettingsVariables(): Promise<Record<string, string>
     // Hardcoded fallback
     return {
       companyName: 'BalkanEstateAI',
-      companyNameFormatted: 'BalkanEstate<sup>AI</sup>',
+      companyNameFormatted: companyNameHtml('BalkanEstate<sup>AI</sup>'),
       logoUrl: '',
       emailLogoUrl: '',
       supportEmail: 'support@balkanestateai.com',
@@ -76,7 +78,7 @@ export async function getSiteSettingsVariables(): Promise<Record<string, string>
   const darkColors = s.emailBrandColorsDark || {} as any;
   return {
     companyName: s.companyName,
-    companyNameFormatted: s.companyNameFormatted,
+    companyNameFormatted: companyNameHtml(s.companyNameFormatted || s.companyName),
     logoUrl: s.logoUrl,
     emailLogoUrl: s.emailLogoUrl,
     supportEmail: s.supportEmail,
@@ -271,14 +273,14 @@ export function renderEmailConfig(
         Need help? <a href="mailto:${supportEmail}" style="color:${brandPrimary};text-decoration:none;" class="ec-link">${supportEmail}</a>
       </p>
       <p style="color:#000000;font-size:11px;margin:4px 0 0 0;" class="ec-text-muted">
-        &copy; ${year} ${companyNameFormatted.replace(/<sup>/gi, '<span style="font-size:0.7em;vertical-align:super;line-height:0;">').replace(/<\/sup>/gi, '</span>')}. ${emailFooterText}
+        &copy; ${year} ${companyNameFormatted}. ${emailFooterText}
       </p>
     </div>
   </div>
 </body>
 </html>`;
 
-  return { html, subject };
+  return { html: makeEmailReadable(html), subject };
 }
 
 /**

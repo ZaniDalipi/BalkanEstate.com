@@ -4,6 +4,8 @@ import User, { DEFAULT_EMAIL_PREFERENCES, IEmailPreferences } from '../models/Us
 import { CITY_MARKET_DIGEST_EMAIL_TYPE } from '../config/cityMarketDigest';
 import { getPromoTemplate, BRAND_COLORS } from '../templates/emailTemplates';
 import { emailLogger } from '../utils/logger';
+import { companyNameHtml } from '../utils/companyNameHtml';
+import { makeEmailReadable } from '../utils/emailReadability';
 import { getActiveEmailConfig, renderEmailWithSiteSettings, buildCouponCodesHtml, getSiteSettingsForEmail } from '../utils/emailTemplateRenderer';
 
 // =============================================================================
@@ -319,7 +321,7 @@ class EmailService {
   }> {
     const s = await getSiteSettingsForEmail();
     const name = s?.companyName || 'BalkanEstateAI';
-    const nameFormatted = s?.companyNameFormatted || 'BalkanEstate<span style="font-size:0.7em;vertical-align:super;line-height:0;">AI</span>';
+    const nameFormatted = companyNameHtml(s?.companyNameFormatted || 'BalkanEstate<sup>AI</sup>');
     // Plain text version with Unicode superscript for email subjects/text
     const namePlain = name.includes('AI') ? name.replace('AI', '\u1d2c\u1d35') : `${name}\u1d2c\u1d35`;
     return {
@@ -406,6 +408,8 @@ class EmailService {
       throw new Error('Invalid email address format');
     }
 
+    const html = makeEmailReadable(config.html);
+
     // Get the appropriate "from" address based on category
     const fromAddress = this.getFromAddress(config.category || 'noreply');
 
@@ -424,7 +428,7 @@ class EmailService {
           from: fromAddress,
           to: config.to,
           subject: config.subject,
-          html: config.html,
+          html,
           text: config.text,
         });
         if (error) {
@@ -435,7 +439,7 @@ class EmailService {
           from: fromAddress,
           to: config.to,
           subject: config.subject,
-          html: config.html,
+          html,
           text: config.text || '',
         });
       }
@@ -525,8 +529,8 @@ class EmailService {
    * Helper to format numbers with + or - prefix for changes
    */
   private formatChange(change: number): string {
-    if (change > 0) return `<span style="color: #22c55e;">+${change}%</span>`;
-    if (change < 0) return `<span style="color: #ef4444;">${change}%</span>`;
+    if (change > 0) return `<span style="color: #15803d;">+${change}%</span>`;
+    if (change < 0) return `<span style="color: #dc2626;">${change}%</span>`;
     return `<span style="color: #6b7280;">0%</span>`;
   }
 
@@ -1844,7 +1848,7 @@ class EmailService {
 
     // Dynamic content based on direction
     const headerGradient = isIncrease
-      ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
+      ? 'linear-gradient(135deg, #b45309 0%, #92400e 100%)'
       : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
     const badgeText = isIncrease
       ? `📈 ${params.property.percentageDrop}% UP`
@@ -2159,7 +2163,7 @@ class EmailService {
 
     // Dynamic content based on direction
     const headerGradient = isIncrease
-      ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
+      ? 'linear-gradient(135deg, #b45309 0%, #92400e 100%)'
       : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
     const badgeText = isIncrease
       ? `📈 ${params.property.percentageDrop}% UP`
@@ -4226,7 +4230,7 @@ Questions? Contact us at support@balkanestateai.com
 
       // Safety net: if the DB template is missing {{couponCodesList}} and there
       // are codes to show, inject them just before the body closing tag.
-      if (couponCodesHtml && !html.includes(couponCodesHtml)) {
+      if (couponCodesHtml && !(params.couponCodes ?? []).every(({ code }) => html.includes(code))) {
         html = html.replace(
           '</div>\n</body>',
           `<div style="padding:0 24px 24px;">${couponCodesHtml}</div>\n</div>\n</body>`,
@@ -6746,7 +6750,7 @@ Questions? Contact us at support@balkanestateai.com
     .highlight { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 16px; margin: 20px 0; }
     .highlight p { margin: 0; color: #92400e; font-weight: 500; }
     .cta-button { display: block; width: fit-content; margin: 24px auto; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; text-align: center; }
-    .footer { color: #9ca3af; font-size: 12px; text-align: center; margin-top: 24px; }
+    .footer { color: #4b5563; font-size: 12px; text-align: center; margin-top: 24px; }
   </style>
 </head>
 <body>
@@ -6773,7 +6777,7 @@ Questions? Contact us at support@balkanestateai.com
       </p>
     </div>
     <div class="footer">
-      <p>© ${currentYear} BalkanEstateAI · <a href="${sanitizeUrlForHtml(params.renewalUrl)}" style="color: #9ca3af;">Manage Subscription</a></p>
+      <p>© ${currentYear} BalkanEstateAI · <a href="${sanitizeUrlForHtml(params.renewalUrl)}" style="color: #4b5563;">Manage Subscription</a></p>
     </div>
   </div>
 </body>
