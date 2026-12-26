@@ -769,7 +769,6 @@ export const getSystemConfig = async (req: Request, res: Response): Promise<void
       vpnWhitelistCount: getWhitelistConfig().ips.length,
       features: {
         discountCodes: true,
-        gamification: true,
         subscriptions: true,
         payments: true,
       },

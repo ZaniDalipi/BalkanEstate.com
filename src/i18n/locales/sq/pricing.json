@@ -113,9 +113,6 @@
     "billedMonthly": "Faturohet mujorisht",
     "youSave": "Ju kurseni €{{amount}}!"
   },
-  "discount": {
-    "off": "{{percent}}% ZBRITJE"
-  },
   "benefits": {
     "moneyBack": "Garancia e Kthimit të Parave",
     "moneyBackDesc": "7 ditë për mujore, 30 ditë për vjetore",
@@ -314,11 +311,6 @@
     "viewAllDeals": "Shiko të gjitha planet e promovimit",
     "selectListing": "Zgjidhni një shpallje për ta promovuar me {{name}}",
     "selected": "E zgjedhur — Zgjidhni shpalljen"
-  },
-  "gameDiscount": {
-    "title": "Fituat {{percent}}% zbritje!",
-    "description": "Kodi juaj {{code}} aplikohet automatikisht në pagesë për planet Pro dhe Enterprise.",
-    "validUntil": "I vlefshëm deri më {{date}}."
   },
   "role": {
     "buyerPlanOnly": "Plan për blerës",

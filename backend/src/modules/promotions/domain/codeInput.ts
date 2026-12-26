@@ -14,7 +14,7 @@ const amount = number({ min: 0, max: 100_000, maxDecimals: 2 });
 const discountValue = number({ min: 0.01, max: 100_000, maxDecimals: 2 });
 const DISCOUNT_TYPES = ['percentage', 'fixed'] as const;
 /** Codes for residences have a page of their own. */
-export const CODE_SOURCES = ['admin', 'promotion', 'referral', 'seasonal', 'gamification'] as const;
+export const CODE_SOURCES = ['admin', 'promotion', 'referral', 'seasonal'] as const;
 
 const shared = (now: Date) => ({
   discountType: optional(oneOf(DISCOUNT_TYPES)),

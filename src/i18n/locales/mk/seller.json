@@ -901,7 +901,6 @@
     "viewMyListings": "Прегледај ги моите огласи",
     "switchRole": "Промени улога",
     "requestMoreListings": "Затежи Повеќе Огласи",
-    "playForDiscount": "Играј за попуст",
     "saveDraft": "Зачувај како нацрт"
   },
   "listings": {
@@ -1107,26 +1106,9 @@
       "highlighted": "Нагласено:",
       "usedThisMonth": "Искористено овој месец:"
     },
-    "whackAnIconAnimation": {
-      "gameOver": "Крај на играта!",
-      "yourScore": "Вашиот резултат:",
-      "calculatingYourReward": "Се пресметува вашата награда...",
-      "time": "Време:",
-      "score": "Резултат:",
-      "whackAnIcon": "Удри ја иконата!",
-      "analyzingProperty": "Се анализира имотот...",
-      "ourAiIsHardAt": "Нашата AI напорно работи. Слободно играјте игра додека чекате!"
-    },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Доверба од водечки агенции низ Балканот",
       "n11Countries50CitiesAi": "10 земји • AI пребарување • огласи на 10 јазици"
-    },
-    "aiAnalyzingAnimation": {
-      "claimYourDiscount": "Подигнете го попустот!",
-      "analyzingProperty": "Се анализира имотот...",
-      "clickTheButtonToReveal": "Кликнете на копчето за да го откриете специјалниот еднократен попуст за објавување на имотот.",
-      "ourAiIsHardAt": "Нашата AI напорно работи. Слободно поиграјте си со иконите додека чекате!",
-      "revealMyDiscount": "Откриј го мојот попуст!"
     },
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Вашата агенција е успешно креирана. Сега имате посебна страница за агенцијата."

@@ -603,7 +603,6 @@
     "viewMyListings": "Shiko Listimet e Mia",
     "switchRole": "Ndërro Rolin",
     "requestMoreListings": "Kërkoni Më Shumë Listime",
-    "playForDiscount": "Luaj për zbritje",
     "saveDraft": "Ruaj si draft"
   },
   "myListings": {
@@ -1107,26 +1106,9 @@
       "highlighted": "E theksuar:",
       "usedThisMonth": "Përdorur këtë muaj:"
     },
-    "whackAnIconAnimation": {
-      "gameOver": "Loja mbaroi!",
-      "yourScore": "Rezultati juaj:",
-      "calculatingYourReward": "Po llogaritet shpërblimi juaj...",
-      "time": "Koha:",
-      "score": "Rezultati:",
-      "whackAnIcon": "Godit ikonën!",
-      "analyzingProperty": "Po analizohet prona...",
-      "ourAiIsHardAt": "AI jonë po punon fort. Mund të luani një lojë ndërsa prisni!"
-    },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "Besuar nga agjencitë kryesore në të gjithë Ballkanin",
       "n11Countries50CitiesAi": "10 vende • kërkim me AI • lista në 10 gjuhë"
-    },
-    "aiAnalyzingAnimation": {
-      "claimYourDiscount": "Merrni zbritjen tuaj!",
-      "analyzingProperty": "Po analizohet prona...",
-      "clickTheButtonToReveal": "Klikoni butonin për të zbuluar zbritjen tuaj speciale të njëhershme për publikimin e pronës.",
-      "ourAiIsHardAt": "AI jonë po punon fort. Mund të luani me ikonat ndërsa prisni!",
-      "revealMyDiscount": "Zbulo zbritjen time!"
     },
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Agjencia juaj u krijua me sukses. Tani keni një faqe të dedikuar agjencie."

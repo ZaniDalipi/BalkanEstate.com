@@ -401,16 +401,6 @@ export const listingDraftKeys = {
 };
 
 // ============================================================================
-// Discount Game Query Keys
-// Used by: ListingLimitWarningModal (eligibility), DiscountGameModal (invalidate after claim)
-// ============================================================================
-
-export const gameRewardKeys = {
-  all: ['gameRewards'] as const,
-  status: () => [...gameRewardKeys.all, 'status'] as const,
-};
-
-// ============================================================================
 // Terrain Query Keys
 // Used by: map terrain (slope) tool — heights grid for a drawn area's box
 // ============================================================================

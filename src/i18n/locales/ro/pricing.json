@@ -113,9 +113,6 @@
     "billedMonthly": "Facturat lunar",
     "youSave": "Economisiți €{{amount}}!"
   },
-  "discount": {
-    "off": "{{percent}}% REDUCERE"
-  },
   "benefits": {
     "moneyBack": "Garanția de returnare a banilor",
     "moneyBackDesc": "7 zile pentru lunar, 30 zile pentru anual",
@@ -314,11 +311,6 @@
     "viewAllDeals": "Vezi toate planurile de promovare",
     "selectListing": "Alege un anunț de promovat cu {{name}}",
     "selected": "Selectat — alege anunțul"
-  },
-  "gameDiscount": {
-    "title": "Ai câștigat {{percent}}% reducere!",
-    "description": "Codul tău {{code}} se aplică automat la plată pentru planurile Pro și Enterprise.",
-    "validUntil": "Valabil până la {{date}}."
   },
   "role": {
     "buyerPlanOnly": "Plan pentru cumpărători",

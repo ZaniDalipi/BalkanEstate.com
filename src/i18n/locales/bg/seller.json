@@ -905,7 +905,6 @@
     "viewMyListings": "Виж моите обяви",
     "switchRole": "Смени ролята",
     "requestMoreListings": "Поискай още обяви",
-    "playForDiscount": "Играй за отстъпка",
     "saveDraft": "Запази като чернова"
   },
   "promotionHistory": {
@@ -1107,26 +1106,9 @@
       "highlighted": "Акцентирано:",
       "usedThisMonth": "Използвани този месец:"
     },
-    "whackAnIconAnimation": {
-      "gameOver": "Край на играта!",
-      "yourScore": "Вашият резултат:",
-      "calculatingYourReward": "Изчисляване на наградата ви...",
-      "time": "Време:",
-      "score": "Резултат:",
-      "whackAnIcon": "Удари иконата!",
-      "analyzingProperty": "Анализиране на имота...",
-      "ourAiIsHardAt": "Нашият AI работи усилено. Поиграйте си, докато чакате!"
-    },
     "onboarding": {
       "trustedByLeadingAgenciesAcross": "С доверието на водещи агенции на Балканите",
       "n11Countries50CitiesAi": "10 държави • AI търсене • обяви на 10 езика"
-    },
-    "aiAnalyzingAnimation": {
-      "claimYourDiscount": "Вземете отстъпката си!",
-      "analyzingProperty": "Анализиране на имота...",
-      "clickTheButtonToReveal": "Натиснете бутона, за да разкриете специалната си еднократна отстъпка за публикуване на имота.",
-      "ourAiIsHardAt": "Нашият AI работи усилено. Поиграйте си с иконите, докато чакате!",
-      "revealMyDiscount": "Разкрий отстъпката ми!"
     },
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Агенцията ви е създадена успешно. Вече имате собствена страница на агенцията."

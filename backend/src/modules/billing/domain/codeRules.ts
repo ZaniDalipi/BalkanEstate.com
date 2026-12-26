@@ -8,7 +8,7 @@ export const ownershipProblem = (code: CodeFacts, userId?: string): CodeRefusal 
   if (code.source === 'residence') {
     return { code: 'CODE_OTHER_PRODUCT', message: 'This code is not valid for the selected plan' };
   }
-  // A game reward is issued to the person who played (`createdBy`).
+  // From the discount game that was removed: a code was issued to the person who played (`createdBy`).
   if (code.source === 'gamification' && userId && String(code.createdBy) !== userId) {
     return { code: 'CODE_OTHER_ACCOUNT', message: 'This code belongs to another account' };
   }

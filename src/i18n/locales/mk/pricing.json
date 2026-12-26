@@ -113,9 +113,6 @@
     "billedMonthly": "Месечна наплата",
     "youSave": "Заштедувате €{{amount}}!"
   },
-  "discount": {
-    "off": "{{percent}}% ПОПУСТ"
-  },
   "benefits": {
     "moneyBack": "Гаранција за поврат на пари",
     "moneyBackDesc": "7 дена за месечна, 30 дена за годишна",
@@ -314,11 +311,6 @@
     "viewAllDeals": "Види ги сите планови за промоција",
     "selectListing": "Изберете оглас за промоција со {{name}}",
     "selected": "Избрано — изберете оглас"
-  },
-  "gameDiscount": {
-    "title": "Освоивте {{percent}}% попуст!",
-    "description": "Вашиот код {{code}} автоматски се применува при плаќање за Pro и Enterprise планови.",
-    "validUntil": "Важи до {{date}}."
   },
   "role": {
     "buyerPlanOnly": "План за купувачи",
