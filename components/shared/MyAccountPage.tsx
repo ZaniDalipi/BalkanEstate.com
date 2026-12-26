@@ -1,6 +1,7 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { isPasswordTooLong } from '@/src/shared/utils/validation';
+import PasswordTooLongNotice from '@/src/features/auth/components/PasswordTooLongNotice';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useAppContext } from '../../context/AppContext';
@@ -543,7 +544,6 @@ const ChangePasswordSection: React.FC = () => {
 
     const validatePasswordStrength = (pw: string): string | null => {
         if (pw.length < 8) return t('security.passwordMinLength', 'Password must be at least 8 characters');
-        if (isPasswordTooLong(pw)) return t('auth:validation.password.tooLong', 'Password is too long. Use at most 72 Latin letters, digits and signs, or about 36 Greek or Cyrillic letters.');
         if (!/[A-Z]/.test(pw)) return t('security.passwordNeedsUppercase', 'Password must contain an uppercase letter');
         if (!/[a-z]/.test(pw)) return t('security.passwordNeedsLowercase', 'Password must contain a lowercase letter');
         if (!/\d/.test(pw)) return t('security.passwordNeedsNumber', 'Password must contain a number');
@@ -556,6 +556,7 @@ const ChangePasswordSection: React.FC = () => {
         setError(null);
         setSuccess(null);
 
+        if (isPasswordTooLong(newPassword)) return; // said at the field
         const strengthError = validatePasswordStrength(newPassword);
         if (strengthError) { setError(strengthError); return; }
         if (newPassword !== confirmPassword) { setError(t('security.passwordsDoNotMatch')); return; }
@@ -580,6 +581,7 @@ const ChangePasswordSection: React.FC = () => {
         setError(null);
         setSuccess(null);
 
+        if (isPasswordTooLong(newPassword)) return; // said at the field
         const strengthError = validatePasswordStrength(newPassword);
         if (strengthError) { setError(strengthError); return; }
         if (newPassword !== confirmPassword) { setError(t('security.passwordsDoNotMatch')); return; }
@@ -622,9 +624,10 @@ const ChangePasswordSection: React.FC = () => {
                     <div>
                         <label htmlFor="newPasswordSet" className="block text-sm font-medium text-gray-700 mb-1">{t('security.newPassword')}</label>
                         <div className="relative">
-                            <input type={showNewPassword ? "text" : "password"} id="newPasswordSet" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className={passwordInputClasses} required disabled={isLoading} />
+                            <input type={showNewPassword ? "text" : "password"} id="newPasswordSet" aria-invalid={isPasswordTooLong(newPassword) || undefined} aria-describedby={isPasswordTooLong(newPassword) ? 'newPassword-too-long' : undefined} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className={passwordInputClasses} required disabled={isLoading} />
                             <PasswordToggleButton show={showNewPassword} onToggle={() => setShowNewPassword(!showNewPassword)} />
                         </div>
+                        <PasswordTooLongNotice id="newPassword-too-long" password={newPassword} />
                         <p className="text-xs text-gray-500 mt-1">{t('security.passwordRequirements')}</p>
                     </div>
                     <div>
@@ -661,9 +664,10 @@ const ChangePasswordSection: React.FC = () => {
                 <div>
                     <label htmlFor="newPassword" className="block text-sm font-medium text-gray-700 mb-1">{t('security.newPassword')}</label>
                     <div className="relative">
-                        <input type={showNewPassword ? "text" : "password"} id="newPassword" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className={passwordInputClasses} required disabled={isLoading} />
+                        <input type={showNewPassword ? "text" : "password"} id="newPassword" aria-invalid={isPasswordTooLong(newPassword) || undefined} aria-describedby={isPasswordTooLong(newPassword) ? 'newPassword-too-long' : undefined} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className={passwordInputClasses} required disabled={isLoading} />
                         <PasswordToggleButton show={showNewPassword} onToggle={() => setShowNewPassword(!showNewPassword)} />
                     </div>
+                    <PasswordTooLongNotice id="newPassword-too-long" password={newPassword} />
                     <p className="text-xs text-gray-500 mt-1">{t('security.passwordRequirements')}</p>
                 </div>
                 <div>

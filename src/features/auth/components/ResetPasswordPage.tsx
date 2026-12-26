@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { isPasswordTooLong } from '@/src/shared/utils/validation';
+import PasswordTooLongNotice from './PasswordTooLongNotice';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
@@ -152,10 +153,7 @@ const ResetPasswordPage: React.FC = () => {
             return;
         }
 
-        if (isPasswordTooLong(password)) {
-            setError(t('auth:validation.password.tooLong', 'Password is too long. Use at most 72 Latin letters, digits and signs, or about 36 Greek or Cyrillic letters.'));
-            return;
-        }
+        if (isPasswordTooLong(password)) return; // said at the field
 
         if (!token) {
             setError(t('resetPassword.errors.tokenInvalid'));
@@ -235,6 +233,8 @@ const ResetPasswordPage: React.FC = () => {
                             id="password"
                             value={password}
                             onChange={handlePasswordChange}
+                            aria-invalid={isPasswordTooLong(password) || undefined}
+                            aria-describedby={isPasswordTooLong(password) ? 'password-too-long' : undefined}
                             className={floatingInputClasses}
                             placeholder=" "
                             required
@@ -250,6 +250,8 @@ const ResetPasswordPage: React.FC = () => {
                             {showPassword ? <EyeSlashIcon className="w-5 h-5" /> : <EyeIcon className="w-5 h-5" />}
                         </button>
                     </div>
+
+                    <PasswordTooLongNotice id="password-too-long" password={password} />
 
                     {/* Password Requirements */}
                     {password && <PasswordRequirementsIndicator requirements={passwordRequirements} t={t} />}
