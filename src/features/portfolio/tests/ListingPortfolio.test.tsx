@@ -61,7 +61,7 @@ describe('listing portfolio', () => {
     open();
     fireEvent.change(screen.getByRole('combobox', { name: 'Listing pages' }), { target: { value: '3' } });
     await waitFor(() => expect(cards()).toContain('Home 25'));
-    expect(within(screen.getByRole('combobox')).getAllByRole('option').map((option) => option.textContent)).toEqual(['Page 1 of 3', 'Page 2 of 3', 'Page 3 of 3']);
+    expect(within(screen.getByRole('combobox', { name: 'Listing pages' })).getAllByRole('option').map((option) => option.textContent)).toEqual(['Page 1 of 3', 'Page 2 of 3', 'Page 3 of 3']);
   });
 
   it('searches every listing, not only the page on screen, and starts at the first page', async () => {
@@ -91,6 +91,44 @@ describe('listing portfolio', () => {
     await waitFor(() => expect(cards()).toEqual(['Rental']));
     expect(link()).toEqual({ q: 'tirana', type: 'rent' });
     expect(screen.getByRole('button', { name: 'For Sale (25)' })).toBeInTheDocument();
+  });
+
+  it('filters by what a listing is, and says how many filters are set', async () => {
+    open('?page=2');
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'City' }), { target: { value: 'Durrës' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Price Range: Max' }), { target: { value: '30.000 €' } });
+    await waitFor(() => expect(link()).toEqual({ city: 'Durrës', maxPrice: '30000' }));
+    await waitFor(() => expect(cards()).toEqual(['Home 1', 'Home 2', 'Home 3']));
+    expect(screen.getByRole('button', { name: 'Filters (2)' })).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Filters' }));
+    await waitFor(() => expect(cards()).toHaveLength(12));
+    expect(link()).toEqual({});
+  });
+
+  it('explains a price range that is the wrong way round, and keeps the listings', async () => {
+    open('?minPrice=100000');
+    fireEvent.click(screen.getByRole('button', { name: /Filters/ }));
+    const max = screen.getByRole('textbox', { name: 'Price Range: Max' });
+    fireEvent.change(max, { target: { value: '5000' } });
+    expect(await screen.findByRole('alert')).toHaveTextContent('The maximum is lower than the minimum.');
+    expect(link()).toEqual({ minPrice: '100000' });
+    fireEvent.change(max, { target: { value: '120000' } });
+    await waitFor(() => expect(cards()).toEqual(['Home 10', 'Home 11', 'Home 12']));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('leads out of filters that leave nothing', async () => {
+    open('?kind=parking&beds=9');
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Filters' }));
+    await waitFor(() => expect(cards()).toHaveLength(12));
+  });
+
+  it('sorts all pages, not only the one on screen', async () => {
+    open('?page=2');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), { target: { value: 'price-desc' } });
+    await waitFor(() => expect(cards().slice(0, 2)).toEqual(['Home 30', 'Home 29']));
+    expect(link()).toEqual({ sort: 'price-desc' });
   });
 
   it('says when nothing matches and leads back', async () => {

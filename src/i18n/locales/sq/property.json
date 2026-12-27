@@ -1342,6 +1342,8 @@
     "pagination": "Faqet e listimeve",
     "previousPage": "E mëparshme",
     "nextPage": "Tjetra",
-    "goToPage": "Faqja {{page}}"
+    "goToPage": "Faqja {{page}}",
+    "rangeError": "Maksimumi është më i vogël se minimumi.",
+    "showResults": "Shfaq rezultatet ({{total}})"
   }
 }

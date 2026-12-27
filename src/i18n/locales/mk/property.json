@@ -1342,6 +1342,8 @@
     "pagination": "Страници со огласи",
     "previousPage": "Претходна",
     "nextPage": "Следна",
-    "goToPage": "Страница {{page}}"
+    "goToPage": "Страница {{page}}",
+    "rangeError": "Максимумот е помал од минимумот.",
+    "showResults": "Прикажи резултати ({{total}})"
   }
 }

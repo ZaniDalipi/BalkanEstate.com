@@ -1342,6 +1342,8 @@
     "pagination": "Listing pages",
     "previousPage": "Previous",
     "nextPage": "Next",
-    "goToPage": "Page {{page}}"
+    "goToPage": "Page {{page}}",
+    "rangeError": "The maximum is lower than the minimum.",
+    "showResults": "Show results ({{total}})"
   }
 }

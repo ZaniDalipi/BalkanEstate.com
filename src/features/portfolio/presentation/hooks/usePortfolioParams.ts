@@ -1,6 +1,12 @@
 import { useCallback } from 'react';
-import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { createParser, parseAsInteger, parseAsNumberLiteral, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { BUILDS, LISTING_KINDS, PORTFOLIO_SORTS, ROOM_STEPS, type PortfolioFilters, type PortfolioSort } from '../../domain/portfolioFilters';
 import { PORTFOLIO_STATUSES, PORTFOLIO_TYPES, type PortfolioStatus, type PortfolioType } from '../../domain/portfolioView';
+
+const parseAsAmount = createParser({
+  parse: (text) => (/^\d{1,9}$/.test(text) && Number(text) > 0 ? Number(text) : null),
+  serialize: String,
+});
 
 const PARSERS = {
   q: parseAsString.withDefault(''),
@@ -8,12 +14,23 @@ const PARSERS = {
   /** Absent: the first tab with something in it. */
   status: parseAsStringLiteral(PORTFOLIO_STATUSES),
   type: parseAsStringLiteral(PORTFOLIO_TYPES).withDefault('all'),
+  sort: parseAsStringLiteral(PORTFOLIO_SORTS).withDefault('newest'),
+  kind: parseAsStringLiteral(LISTING_KINDS),
+  city: parseAsString,
+  beds: parseAsNumberLiteral(ROOM_STEPS),
+  baths: parseAsNumberLiteral(ROOM_STEPS),
+  minPrice: parseAsAmount,
+  maxPrice: parseAsAmount,
+  minSize: parseAsAmount,
+  maxSize: parseAsAmount,
+  build: parseAsStringLiteral(BUILDS),
 };
 
-export interface PortfolioChange {
+export interface PortfolioChange extends Partial<PortfolioFilters> {
   q?: string | null;
   status?: PortfolioStatus | null;
   type?: PortfolioType | null;
+  sort?: PortfolioSort | null;
 }
 
 /**

@@ -37,7 +37,7 @@ const PortfolioTabs: React.FC<PortfolioTabsProps> = ({ view, onStatus, onType })
   ];
 
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
       <div role="group" aria-label={t('property:portfolio.statusLabel', 'Status')} className="rounded-xl bg-slate-100 p-1 lg:w-auto">
         <div className={ROW}>
           {tabs.map(({ status, count }) => {

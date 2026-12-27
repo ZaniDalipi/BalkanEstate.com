@@ -1342,6 +1342,8 @@
     "pagination": "Страници с обяви",
     "previousPage": "Предишна",
     "nextPage": "Следваща",
-    "goToPage": "Страница {{page}}"
+    "goToPage": "Страница {{page}}",
+    "rangeError": "Максимумът е по-малък от минимума.",
+    "showResults": "Покажи резултатите ({{total}})"
   }
 }
