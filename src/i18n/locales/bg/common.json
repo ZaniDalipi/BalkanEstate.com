@@ -358,6 +358,7 @@
     "dateTooEarly": "Изберете {{date}} или по-късно",
     "dateTooLate": "Изберете {{date}} или по-рано",
     "timeInvalid": "Въведете часа като чч:мм, от 00:00 до 23:59",
+    "timePassed": "Този час вече е минал. Изберете по-късен.",
     "webAddress": "Въведете уеб адрес, например www.example.com"
   },
   "placeholders": {

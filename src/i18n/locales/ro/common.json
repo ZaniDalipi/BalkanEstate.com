@@ -369,6 +369,7 @@
     "dateTooEarly": "Alege {{date}} sau mai târziu",
     "dateTooLate": "Alege {{date}} sau mai devreme",
     "timeInvalid": "Scrie ora ca hh:mm, de la 00:00 la 23:59",
+    "timePassed": "Această oră a trecut deja. Alegeți una mai târzie.",
     "webAddress": "Introduceți o adresă web, de exemplu www.example.com"
   },
   "placeholders": {

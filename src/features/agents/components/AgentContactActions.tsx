@@ -1,5 +1,6 @@
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Agent } from '@/types';
 import {
@@ -14,7 +15,7 @@ import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import UserAvatar from '@/components/shared/UserAvatar';
 import AgentInquiryModal from '@/src/features/inquiries/components/AgentInquiryModal';
 import { Agency } from '@/types';
-import { AppraisalFormData, ConsultationFormData, MarketInsights } from './useAgentProfile';
+import { AppraisalFormData, MarketInsights } from './useAgentProfile';
 
 interface AgentContactActionsProps {
     agent: Agent;
@@ -27,19 +28,14 @@ interface AgentContactActionsProps {
     loadingSimilarAgents: boolean;
     showAppraisalModal: boolean;
     setShowAppraisalModal: (show: boolean) => void;
-    showConsultationModal: boolean;
-    setShowConsultationModal: (show: boolean) => void;
     showInquiryModal: boolean;
     setShowInquiryModal: (show: boolean) => void;
     appraisalForm: AppraisalFormData;
     setAppraisalForm: React.Dispatch<React.SetStateAction<AppraisalFormData>>;
-    consultationForm: ConsultationFormData;
-    setConsultationForm: React.Dispatch<React.SetStateAction<ConsultationFormData>>;
     isSubmitting: boolean;
     currentUser: any;
     onRequestAppraisal: () => void;
     onSubmitAppraisal: (e: React.FormEvent) => void;
-    onSubmitConsultation: (e: React.FormEvent) => void;
     onRequestMarketReport: () => void;
     onSelectSimilarAgent: (agent: Agent) => void;
     onViewMoreAgents: () => void;
@@ -57,19 +53,14 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
     loadingSimilarAgents,
     showAppraisalModal,
     setShowAppraisalModal,
-    showConsultationModal,
-    setShowConsultationModal,
     showInquiryModal,
     setShowInquiryModal,
     appraisalForm,
     setAppraisalForm,
-    consultationForm,
-    setConsultationForm,
     isSubmitting,
     currentUser,
     onRequestAppraisal,
     onSubmitAppraisal,
-    onSubmitConsultation,
     onRequestMarketReport,
     onSelectSimilarAgent,
     onViewMoreAgents,
@@ -398,8 +389,9 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
             )}
 
             {/* Appraisal Request Modal */}
-            {showAppraisalModal && (
-                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            {/* Portalled: the page's entrance animation leaves a transform on this column, which would trap `fixed` inside it */}
+            {showAppraisalModal && createPortal(
+                <div className="fixed inset-0 bg-black/50 z-[5000] flex items-center justify-center p-4">
                     <div className="bg-white rounded-2xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
                         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
                             <h3 className="text-xl font-bold text-gray-900">{t('profilePage.appraisalModal.title')}</h3>
@@ -480,116 +472,8 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                             </div>
                         </form>
                     </div>
-                </div>
-            )}
-
-            {/* Consultation Request Modal */}
-            {showConsultationModal && (
-                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
-                        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-                            <h3 className="text-xl font-bold text-gray-900">{t('profilePage.consultationModal.title')}</h3>
-                            <button
-                                onClick={() => setShowConsultationModal(false)}
-                                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-                            >
-                                <XMarkIcon className="w-5 h-5 text-gray-500" />
-                            </button>
-                        </div>
-                        <form onSubmit={onSubmitConsultation} className="p-6 space-y-4">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                        {t('profilePage.consultationModal.preferredDate')}
-                                    </label>
-                                    <input
-                                        type="date"
-                                        required
-                                        value={consultationForm.date}
-                                        onChange={(e) => setConsultationForm({ ...consultationForm, date: e.target.value })}
-                                        min={new Date().toISOString().split('T')[0]}
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-[48px]"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                        {t('profilePage.consultationModal.preferredTime')}
-                                    </label>
-                                    <select
-                                        required
-                                        value={consultationForm.time}
-                                        onChange={(e) => setConsultationForm({ ...consultationForm, time: e.target.value })}
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-[48px]"
-                                    >
-                                        <option value="">{t('profilePage.consultationModal.selectTime')}</option>
-                                        <option value="09:00">{t('agents:ui.agentContactActions.n0900Am', '09:00 AM')}</option>
-                                        <option value="10:00">{t('agents:ui.agentContactActions.n1000Am', '10:00 AM')}</option>
-                                        <option value="11:00">{t('agents:ui.agentContactActions.n1100Am', '11:00 AM')}</option>
-                                        <option value="12:00">{t('agents:ui.agentContactActions.n1200Pm', '12:00 PM')}</option>
-                                        <option value="13:00">{t('agents:ui.agentContactActions.n0100Pm', '01:00 PM')}</option>
-                                        <option value="14:00">{t('agents:ui.agentContactActions.n0200Pm', '02:00 PM')}</option>
-                                        <option value="15:00">{t('agents:ui.agentContactActions.n0300Pm', '03:00 PM')}</option>
-                                        <option value="16:00">{t('agents:ui.agentContactActions.n0400Pm', '04:00 PM')}</option>
-                                        <option value="17:00">{t('agents:ui.agentContactActions.n0500Pm', '05:00 PM')}</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                    {t('profilePage.consultationModal.topic')}
-                                </label>
-                                <select
-                                    required
-                                    value={consultationForm.topic}
-                                    onChange={(e) => setConsultationForm({ ...consultationForm, topic: e.target.value })}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                                >
-                                    <option value="">{t('profilePage.consultationModal.selectTopic')}</option>
-                                    <option value="buying">{t('profilePage.consultationModal.buyingProperty')}</option>
-                                    <option value="selling">{t('profilePage.consultationModal.sellingProperty')}</option>
-                                    <option value="investing">{t('profilePage.consultationModal.realEstateInvestment')}</option>
-                                    <option value="market">{t('profilePage.consultationModal.marketAnalysis')}</option>
-                                    <option value="other">{t('profilePage.consultationModal.other')}</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                    {t('profilePage.consultationModal.additionalNotes')}
-                                </label>
-                                <textarea
-                                    value={consultationForm.notes}
-                                    onChange={(e) => setConsultationForm({ ...consultationForm, notes: e.target.value })}
-                                    rows={3}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-                                    placeholder={t('profilePage.consultationModal.whatToDiscuss')}
-                                />
-                            </div>
-                            <div className="flex gap-3 pt-4">
-                                <button
-                                    type="button"
-                                    onClick={() => setShowConsultationModal(false)}
-                                    className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors"
-                                >
-                                    {t('profilePage.consultationModal.cancel')}
-                                </button>
-                                <button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="flex-1 px-4 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-                                >
-                                    {isSubmitting ? (
-                                        <>
-                                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                            {t('profilePage.consultationModal.scheduling')}
-                                        </>
-                                    ) : (
-                                        t('profilePage.consultationModal.scheduleConsultation')
-                                    )}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                </div>,
+                document.body,
             )}
         </>
     );

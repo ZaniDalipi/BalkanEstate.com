@@ -844,7 +844,11 @@
       "whatToDiscuss": "O čemu želite razgovarati?",
       "cancel": "Otkaži",
       "scheduling": "Zakazivanje...",
-      "scheduleConsultation": "Zakažite Konsultaciju"
+      "scheduleConsultation": "Zakažite Konsultaciju",
+      "ownProfile": "Ovo je vaš profil, pa nema kome poslati zahtjev.",
+      "agentUnavailable": "Ovaj agent trenutno ne može primati poruke. Pokušajte ga nazvati.",
+      "tooMany": "Previše zahtjeva u kratkom vremenu. Sačekajte minutu i pokušajte ponovo.",
+      "sendFailed": "Vaš zahtjev nije poslan. Provjerite vezu i pokušajte ponovo; ono što ste unijeli je i dalje ovdje."
     },
     "editModal": {
       "title": "Uredi Profil",
@@ -1104,17 +1108,6 @@
       "verifiedBuyer": "Verifikovani kupac •",
       "recently": "Nedavno",
       "responseFrom": "Odgovor od"
-    },
-    "agentContactActions": {
-      "n0900Am": "09:00",
-      "n1000Am": "10:00",
-      "n1100Am": "11:00",
-      "n1200Pm": "12:00",
-      "n0100Pm": "13:00",
-      "n0200Pm": "14:00",
-      "n0300Pm": "15:00",
-      "n0400Pm": "16:00",
-      "n0500Pm": "17:00"
     },
     "serviceAreaMapPicker": {
       "findingArea": "Traži se područje…",

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useAppContext } from '@/context/AppContext';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
 import { formDraftKey } from '@/src/shared/utils/formDraftStorage';
@@ -181,7 +182,8 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
     'touch-action-manipulation',
   ].join(' ');
 
-  return (
+  // Portalled: a page animation leaves a transform on what opens this, which would trap `fixed` inside it
+  return createPortal(
     // Backdrop — tap outside to close
     <div
       role="dialog"
@@ -435,7 +437,8 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

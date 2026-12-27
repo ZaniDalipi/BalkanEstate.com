@@ -17,6 +17,7 @@ import AgentProfileTabs from './AgentProfileTabs';
 import AgentEditModal from './AgentEditModal';
 import AgentContactActions from './AgentContactActions';
 import MarketReportModal from './MarketReportModal';
+import ConsultationDialog from '../presentation/components/consultation/ConsultationDialog';
 
 // ─── Inline Helpers (not extracted) ─────────────────────────────────────────
 
@@ -188,19 +189,14 @@ const AgentProfilePage: React.FC<AgentProfilePageProps> = ({ agent }) => {
                             loadingSimilarAgents={profile.loadingSimilarAgents}
                             showAppraisalModal={profile.showAppraisalModal}
                             setShowAppraisalModal={profile.setShowAppraisalModal}
-                            showConsultationModal={profile.showConsultationModal}
-                            setShowConsultationModal={profile.setShowConsultationModal}
                             showInquiryModal={profile.showInquiryModal}
                             setShowInquiryModal={profile.setShowInquiryModal}
                             appraisalForm={profile.appraisalForm}
                             setAppraisalForm={profile.setAppraisalForm}
-                            consultationForm={profile.consultationForm}
-                            setConsultationForm={profile.setConsultationForm}
                             isSubmitting={profile.isSubmitting}
                             currentUser={profile.currentUser}
                             onRequestAppraisal={profile.handleRequestAppraisal}
                             onSubmitAppraisal={profile.handleSubmitAppraisal}
-                            onSubmitConsultation={profile.handleSubmitConsultation}
                             onRequestMarketReport={profile.handleRequestMarketReport}
                             onSelectSimilarAgent={profile.handleSelectSimilarAgent}
                             onViewMoreAgents={profile.handleViewMoreAgents}
@@ -254,6 +250,14 @@ const AgentProfilePage: React.FC<AgentProfilePageProps> = ({ agent }) => {
                     <CheckCircleIcon className="w-5 h-5 text-green-400" />
                     <span>{t('profilePage.linkCopied')}</span>
                 </div>
+            )}
+
+            {profile.showConsultationModal && (
+                <ConsultationDialog
+                    agent={agent}
+                    ownProfile={!!profile.isOwner}
+                    onClose={() => profile.setShowConsultationModal(false)}
+                />
             )}
 
             {/* Market Report Modal */}

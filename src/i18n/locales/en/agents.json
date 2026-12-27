@@ -852,7 +852,11 @@
       "whatToDiscuss": "What would you like to discuss?",
       "cancel": "Cancel",
       "scheduling": "Scheduling...",
-      "scheduleConsultation": "Schedule Consultation"
+      "scheduleConsultation": "Schedule Consultation",
+      "ownProfile": "This is your own profile, so there is nobody to send the request to.",
+      "agentUnavailable": "This agent cannot receive messages right now. Try calling instead.",
+      "tooMany": "Too many requests in a short time. Wait a minute and try again.",
+      "sendFailed": "Your request was not sent. Check your connection and try again; what you entered is still here."
     },
     "editModal": {
       "title": "Edit Profile",
@@ -1106,17 +1110,6 @@
       "verifiedBuyer": "Verified Buyer •",
       "recently": "Recently",
       "responseFrom": "Response from"
-    },
-    "agentContactActions": {
-      "n0900Am": "09:00 AM",
-      "n1000Am": "10:00 AM",
-      "n1100Am": "11:00 AM",
-      "n1200Pm": "12:00 PM",
-      "n0100Pm": "01:00 PM",
-      "n0200Pm": "02:00 PM",
-      "n0300Pm": "03:00 PM",
-      "n0400Pm": "04:00 PM",
-      "n0500Pm": "05:00 PM"
     },
     "serviceAreaMapPicker": {
       "findingArea": "Finding area…",

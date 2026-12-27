@@ -1101,7 +1101,7 @@ export function sanitizeCityPriceHistory(data: unknown): CityPriceHistory | null
  * is the English text, also the `defaultValue`.
  */
 export interface FieldCheck extends ValidationResult {
-  code?: 'dateIncomplete' | 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'timeInvalid' | 'required' | 'minLength' | 'maxLength' | 'email' | 'webAddress';
+  code?: 'dateIncomplete' | 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'timeInvalid' | 'timePassed' | 'required' | 'minLength' | 'maxLength' | 'email' | 'webAddress';
   params?: Record<string, string | number>;
 }
 
@@ -1165,6 +1165,16 @@ export function validateClockTime(value: string): FieldCheck {
   const v = (value ?? '').trim();
   if (v === '') return { isValid: true };
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? { isValid: true } : fail('timeInvalid', 'Enter the time as hh:mm, from 00:00 to 23:59');
+}
+
+/** A start time hh:mm on `day` (yyyy-mm-dd) that is still to come, on the visitor's clock. Valid while either is missing. */
+export function validateUpcomingTime(day: string, time: string, now: Date = new Date()): FieldCheck {
+  const typed = validateClockTime(time);
+  const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+  if (!typed.isValid || !date || !time) return typed;
+  const [hours, minutes] = time.split(':').map(Number);
+  const start = new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3]), hours, minutes);
+  return start.getTime() > now.getTime() ? { isValid: true } : fail('timePassed', 'This time has already passed. Choose a later one.');
 }
 
 /** Digits only (no minus, no decimal, no "e"), at most `maxDigits` of them. */

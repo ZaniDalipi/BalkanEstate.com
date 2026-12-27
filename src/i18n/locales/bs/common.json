@@ -370,6 +370,7 @@
     "dateTooEarly": "Odaberite {{date}} ili kasnije",
     "dateTooLate": "Odaberite {{date}} ili ranije",
     "timeInvalid": "Unesite vrijeme kao hh:mm, od 00:00 do 23:59",
+    "timePassed": "Ovo vrijeme je već prošlo. Odaberite kasnije.",
     "webAddress": "Unesite web adresu, na primjer www.example.com"
   },
   "placeholders": {

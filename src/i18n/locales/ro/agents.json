@@ -844,7 +844,11 @@
       "whatToDiscuss": "Despre ce ai dori să discutăm?",
       "cancel": "Anulează",
       "scheduling": "Se programează...",
-      "scheduleConsultation": "Programează Consultație"
+      "scheduleConsultation": "Programează Consultație",
+      "ownProfile": "Acesta este propriul dvs. profil, deci nu există cui să fie trimisă cererea.",
+      "agentUnavailable": "Acest agent nu poate primi mesaje acum. Încercați să sunați.",
+      "tooMany": "Prea multe cereri într-un timp scurt. Așteptați un minut și încercați din nou.",
+      "sendFailed": "Cererea dvs. nu a fost trimisă. Verificați conexiunea și încercați din nou; ce ați completat este încă aici."
     },
     "editModal": {
       "title": "Editează Profil",
@@ -1104,17 +1108,6 @@
       "verifiedBuyer": "Cumpărător verificat •",
       "recently": "Recent",
       "responseFrom": "Răspuns de la"
-    },
-    "agentContactActions": {
-      "n0900Am": "09:00",
-      "n1000Am": "10:00",
-      "n1100Am": "11:00",
-      "n1200Pm": "12:00",
-      "n0100Pm": "13:00",
-      "n0200Pm": "14:00",
-      "n0300Pm": "15:00",
-      "n0400Pm": "16:00",
-      "n0500Pm": "17:00"
     },
     "serviceAreaMapPicker": {
       "findingArea": "Se caută zona…",

@@ -370,6 +370,7 @@
     "dateTooEarly": "Zgjidh {{date}} ose më vonë",
     "dateTooLate": "Zgjidh {{date}} ose më herët",
     "timeInvalid": "Shkruaj orën si oo:mm, nga 00:00 deri në 23:59",
+    "timePassed": "Kjo orë ka kaluar. Zgjidhni një më të vonë.",
     "webAddress": "Shkruani një adresë uebi, për shembull www.example.com"
   },
   "placeholders": {

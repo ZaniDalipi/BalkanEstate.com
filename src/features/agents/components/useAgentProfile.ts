@@ -59,13 +59,6 @@ export interface AppraisalFormData {
     notes: string;
 }
 
-export interface ConsultationFormData {
-    date: string;
-    time: string;
-    topic: string;
-    notes: string;
-}
-
 // ─── Hook ────────────────────────────────────────────────────────────────────
 
 export function useAgentProfile({ agent }: { agent: Agent }) {
@@ -93,7 +86,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     const [showMarketReportModal, setShowMarketReportModal] = useState(false);
     const [showInquiryModal, setShowInquiryModal] = useState(false);
     const [appraisalForm, setAppraisalForm] = useState<AppraisalFormData>({ address: '', propertyType: '', notes: '' });
-    const [consultationForm, setConsultationForm] = useState<ConsultationFormData>({ date: '', time: '', topic: '', notes: '' });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [agencyGradient, setAgencyGradient] = useState<string>('bg-primary');
     const [mapCardOpen, setMapCardOpen] = useState(false);
@@ -550,33 +542,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         setShowConsultationModal(true);
     };
 
-    const handleSubmitConsultation = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        try {
-            // Send consultation request via message to agent
-            // Try userId (User ObjectId), then agentId (custom string), then agent id (Agent ObjectId)
-            const sellerId = String(agent.userId || agent.agentId || agent.id || '');
-            if (!sellerId) {
-                throw new Error('Unable to identify agent');
-            }
-            const conversation = await createConversation({ sellerId });
-            const messageText = `Consultation Request:\n\nPreferred Date: ${consultationForm.date}\nPreferred Time: ${consultationForm.time}\nTopic: ${consultationForm.topic}\nNotes: ${consultationForm.notes || 'No additional notes'}`;
-
-            // Actually send the message to the conversation
-            await sendMessage(conversation.id, { text: messageText } as any);
-
-            dispatch({ type: 'SET_ACTIVE_CONVERSATION', payload: conversation.id });
-            navigate(paths.inbox());
-            setShowConsultationModal(false);
-            setConsultationForm({ date: '', time: '', topic: '', notes: '' });
-        } catch (error) {
-            // Error removed
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
-
     const handleRequestMarketReport = () => {
         setShowMarketReportModal(true);
     };
@@ -755,7 +720,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         showMarketReportModal, setShowMarketReportModal,
         showInquiryModal, setShowInquiryModal,
         appraisalForm, setAppraisalForm,
-        consultationForm, setConsultationForm,
         isSubmitting,
         agencyGradient,
         mapCardOpen, setMapCardOpen,
@@ -792,7 +756,6 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         handleRequestAppraisal,
         handleSubmitAppraisal,
         handleScheduleConsultation,
-        handleSubmitConsultation,
         handleRequestMarketReport,
         handleMarketReportContact,
         handleSearchAllProperties,

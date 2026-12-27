@@ -10,12 +10,14 @@ interface Props {
   form?: string;
   saveLabel: string;
   saving: boolean;
+  /** On the button while it saves, instead of "Saving...". */
+  savingLabel?: string;
   /** Why the last try failed. */
   problem?: string;
 }
 
 /** Cancel and save at the bottom of a dialog, with the reason when saving did not work. */
-const DialogButtons: React.FC<Props> = ({ onCancel, onSave, form, saveLabel, saving, problem }) => {
+const DialogButtons: React.FC<Props> = ({ onCancel, onSave, form, saveLabel, saving, savingLabel, problem }) => {
   const { t } = useTranslation(['common']);
   return (
     <>
@@ -26,7 +28,7 @@ const DialogButtons: React.FC<Props> = ({ onCancel, onSave, form, saveLabel, sav
         </button>}
         <button type={form ? 'submit' : 'button'} form={form} onClick={onSave} disabled={saving} className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-dark disabled:opacity-60">
           {saving && <CircleSpinner size="xs" tone="onPrimary" />}
-          {saving ? t('common:saving', 'Saving...') : saveLabel}
+          {saving ? savingLabel ?? t('common:saving', 'Saving...') : saveLabel}
         </button>
       </div>
     </>

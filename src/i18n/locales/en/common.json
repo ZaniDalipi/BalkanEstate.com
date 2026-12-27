@@ -373,6 +373,7 @@
     "dateTooEarly": "Choose {{date}} or later",
     "dateTooLate": "Choose {{date}} or earlier",
     "timeInvalid": "Enter the time as hh:mm, from 00:00 to 23:59",
+    "timePassed": "This time has already passed. Choose a later one.",
     "webAddress": "Enter a web address, for example www.example.com"
   },
   "placeholders": {

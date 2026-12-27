@@ -775,7 +775,11 @@
       "whatToDiscuss": "Për çfarë dëshironi të diskutoni?",
       "cancel": "Anulo",
       "scheduling": "Duke planifikuar...",
-      "scheduleConsultation": "Cakto konsultim"
+      "scheduleConsultation": "Cakto konsultim",
+      "ownProfile": "Ky është profili juaj, prandaj nuk ka kujt t'i dërgohet kërkesa.",
+      "agentUnavailable": "Ky agjent nuk mund të marrë mesazhe tani. Provoni ta telefononi.",
+      "tooMany": "Shumë kërkesa në pak kohë. Prisni një minutë dhe provoni përsëri.",
+      "sendFailed": "Kërkesa juaj nuk u dërgua. Kontrolloni lidhjen dhe provoni përsëri; ajo që shkruat është ende këtu."
     },
     "editModal": {
       "title": "Redakto profilin",
@@ -1103,17 +1107,6 @@
       "verifiedBuyer": "Blerës i verifikuar •",
       "recently": "Së fundmi",
       "responseFrom": "Përgjigje nga"
-    },
-    "agentContactActions": {
-      "n0900Am": "09:00",
-      "n1000Am": "10:00",
-      "n1100Am": "11:00",
-      "n1200Pm": "12:00",
-      "n0100Pm": "13:00",
-      "n0200Pm": "14:00",
-      "n0300Pm": "15:00",
-      "n0400Pm": "16:00",
-      "n0500Pm": "17:00"
     },
     "serviceAreaMapPicker": {
       "findingArea": "Po gjendet zona…",

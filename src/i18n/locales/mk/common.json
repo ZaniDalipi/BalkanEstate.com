@@ -370,6 +370,7 @@
     "dateTooEarly": "Изберете {{date}} или подоцна",
     "dateTooLate": "Изберете {{date}} или порано",
     "timeInvalid": "Внесете го времето како чч:мм, од 00:00 до 23:59",
+    "timePassed": "Ова време веќе помина. Изберете подоцнежно.",
     "webAddress": "Внесете веб-адреса, на пример www.example.com"
   },
   "placeholders": {
