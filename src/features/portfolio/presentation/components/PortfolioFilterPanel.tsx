@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { countFilters, NO_FILTERS, ROOM_STEPS, BUILDS, type FilterOptions, type PortfolioFilters } from '../../domain/portfolioFilters';
+import { countFilters, NO_FILTERS, ROOM_STEPS, BUILDS, type FilterOptions, type PortfolioFilters, type RoomStep } from '../../domain/portfolioFilters';
 import ChoiceField from './ChoiceField';
 import RangeField from './RangeField';
 
@@ -19,7 +19,7 @@ const PortfolioFilterPanel: React.FC<PortfolioFilterPanelProps> = ({ id, filters
   const { t } = useTranslation(['property', 'search', 'common']);
   const any = t('search:filters.anyBedrooms', 'Any');
   const count = countFilters(filters);
-  const orMore = (n: number) => `${n}+`;
+  const orMore = (n: RoomStep) => `${n}+`;
   const builds = { ready: t('search:constructionOptions.ready', 'Ready to move in'), 'under-construction': t('search:constructionOptions.underConstruction', 'Under construction') };
 
   return (
